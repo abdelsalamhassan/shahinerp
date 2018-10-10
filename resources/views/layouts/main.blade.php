@@ -1,53 +1,47 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
 	<meta charset="UTF-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-	<title>Grandin I Fast build Admin dashboard for any platform</title>
-	<meta name="description" content="Grandin is a Dashboard & Admin Site Responsive Template by hencework." />
-	<meta name="keywords" content="admin, admin dashboard, admin template, cms, crm, Grandin Admin, Grandinadmin, premium admin templates, responsive admin, sass, panel, software, ui, visualization, web app, application" />
-	<meta name="author" content="hencework"/>
+	<!-- CSRF Token -->
+	<meta name="csrf-token" content="{{ csrf_token() }}">
+	<title>{{ config('app.name', 'Laravel') }}</title>
+	<meta name="description" content="Shahin ERP is a a complete ERP System suits all kinds of organizations" />
+	<meta name="keywords" content="Shahin, ERP, Shahin ERP, VMS, HRM, Stock, Sales, Recruitment" />
+	<meta name="author" content="MIS"/>
 
 	<!-- Favicon -->
-	<link rel="shortcut icon" href="favicon.ico">
-	<link rel="icon" href="favicon.ico" type="image/x-icon">
+	<link rel="shortcut icon" href="{{asset('favicon.ico')}}">
+	<link rel="icon" href="{{asset('favicon.ico')}}" type="image/x-icon">
 
 	<!-- Data table CSS -->
-	<link href="{{asset('vendors/bower_components/datatables/media/css/jquery.dataTables.min.css')}}" rel="stylesheet" type="text/css"/>
+	{{--<link href="{{asset('vendors/bower_components/datatables/media/css/jquery.dataTables.min.css')}}" rel="stylesheet" type="text/css"/>--}}
 
 	<!-- Custom CSS -->
+	@if(app()->getLocale() == 'en')
 	<link href="{{asset('dist/css/style.css')}}" rel="stylesheet" type="text/css">
+	@else
+		<link href="{{asset('dist/css/style_rtl.css')}}" rel="stylesheet" type="text/css">
+	@endif
+	@yield('addStyles')
 </head>
 
 <body>
-<!--Preloader-->
-<div class="preloader-it">
-	<div class="la-anim-1"></div>
-</div>
-<!--/Preloader-->
+@include('partials.preloader')
 <div class="wrapper theme-1-active pimary-color-pink">
+	@auth
+		@include('partials.navBar')
+		@include('partials.sideBarLeft')
+		@include('partials.sideBarRight')
+	@endauth
 
-	@include('partials.navBar')
+	@yield('contentTopHeader')
+
 	<!-- Main Content -->
 	<div class="page-wrapper">
 		<div class="container-fluid">
 
-			<!-- Title -->
-			<div class="row heading-bg">
-				<div class="col-lg-3 col-md-4 col-sm-4 col-xs-12">
-					<h5 class="txt-dark">blank page</h5>
-				</div>
-				<!-- Breadcrumb -->
-				<div class="col-lg-9 col-sm-8 col-md-8 col-xs-12">
-					<ol class="breadcrumb">
-						<li><a href="index.html">Dashboard</a></li>
-						<li><a href="#"><span>speciality pages</span></a></li>
-						<li class="active"><span>blank page</span></li>
-					</ol>
-				</div>
-				<!-- /Breadcrumb -->
-			</div>
-			<!-- /Title -->
+			@yield('pageContent')
 
 			@include('partials.footer')
 		</div>
@@ -66,8 +60,8 @@
 <script src="{{asset('vendors/bower_components/bootstrap/dist/js/bootstrap.min.js')}}"></script>
 
 <!-- Data table JavaScript -->
-<script src="{{asset('vendors/bower_components/datatables/media/js/jquery.dataTables.min.js')}}"></script>
-<script src="{{asset('dist/js/dataTables-data.js')}}"></script>
+{{--<script src="{{asset('vendors/bower_components/datatables/media/js/jquery.dataTables.min.js')}}"></script>--}}
+{{--<script src="{{asset('dist/js/dataTables-data.js')}}"></script>--}}
 
 <!-- Slimscroll JavaScript -->
 <script src="{{asset('dist/js/jquery.slimscroll.js')}}"></script>
