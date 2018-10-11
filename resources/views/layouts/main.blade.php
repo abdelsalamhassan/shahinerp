@@ -32,13 +32,13 @@
 	@auth
 		@include('partials.navBar')
 		@include('partials.sideBarLeft')
-		@include('partials.sideBarRight')
+		{{--@include('partials.sideBarRight')--}}
 	@endauth
 
 	@yield('contentTopHeader')
 
 	<!-- Main Content -->
-	<div class="page-wrapper">
+	<div class="page-wrapper @yield('addPageClass')">
 		<div class="container-fluid">
 
 			@yield('pageContent')

@@ -1,3 +1,77 @@
+@extends('layouts.main')
+
+@section('addStyles')
+    <link href="{{asset('vendors/bower_components/jasny-bootstrap/dist/css/jasny-bootstrap.min.css')}}" rel="stylesheet" type="text/css">
+@endsection
+
+@section('addPageClass')
+    pa-0 ma-0
+@endsection
+
+@section('pageContent')
+<!-- Row -->
+<div class="table-struct full-width full-height">
+    <div class="table-cell vertical-align-middle auth-form-wrap">
+        <div class="auth-form  ml-auto mr-auto no-float card-view pt-30 pb-30">
+            <div class="row">
+                <div class="col-sm-12 col-xs-12">
+                    <div class="mb-30">
+                        <h3 class="text-center txt-dark mb-10">Sign in to {{ config('app.name', 'Laravel') }}</h3>
+                        <h6 class="text-center nonecase-font txt-grey">Enter your details below</h6>
+                    </div>
+                    <div class="form-wrap">
+                        <form method="POST" action="{{ route('login') }}">
+                            @csrf
+
+                            <div class="form-group @if ($errors->has('email')){{' has-error has-dange'}} @endif">
+                                <label for="email" class="control-label mb-10" >{{ __('E-Mail Address') }}</label>
+                                <input id="email" type="email" class="form-control{{ $errors->has('email') ? ' is-invalid' : '' }}" name="email" value="{{ old('email') }}" required autofocus>
+
+                                @if ($errors->has('email'))
+                                    <div class="help-block with-errors">
+                                        {{ $errors->first('email') }}
+                                    </div>
+                                @endif
+                            </div>
+
+                            <div class="form-group @if ($errors->has('password')){{' has-error has-dange'}} @endif">
+                                <label for="password" class="pull-left control-label mb-10">{{ __('Password') }}</label>
+                                <a class="capitalize-font txt-primary block mb-10 pull-right font-12" href="{{ route('password.request') }}">{{ __('Forgot Your Password?') }}</a>
+                                <div class="clearfix"></div>
+                                <input id="password" type="password" class="form-control{{ $errors->has('password') ? ' is-invalid' : '' }}" name="password" required>
+
+                                @if ($errors->has('password'))
+                                    <div class="help-block with-errors">
+                                        {{ $errors->first('password') }}
+                                    </div>
+                                @endif
+                            </div>
+
+                            <div class="form-group">
+                                <div class="checkbox checkbox-primary pr-10 pull-left">
+                                    <input class="form-check-input" type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}>
+                                    <label for="remember">{{ __('Keep me logged in') }}</label>
+                                </div>
+                                <div class="clearfix"></div>
+                            </div>
+
+                            <div class="form-group text-center">
+                                <button type="submit" class="btn btn-primary  btn-rounded">{{ __('sign in') }}</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /Row -->
+@endsection
+
+@section('addScripts')
+    <script src="{{asset('vendors/bower_components/bootstrap-validator/dist/validator.min.js')}}"></script>
+@endsection
+{{--
 @extends('layouts.app')
 
 @section('content')
@@ -69,3 +143,4 @@
     </div>
 </div>
 @endsection
+--}}

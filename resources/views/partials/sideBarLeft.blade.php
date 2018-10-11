@@ -5,11 +5,11 @@
 		<!-- User Profile -->
 		<li>
 			<div class="user-profile text-center">
-				<img src="../img/user1.png" alt="user_auth" class="user-auth-img img-circle"/>
+				<img src="{{asset('/img/user1.png')}}" alt="user_auth" class="user-auth-img img-circle"/>
 				<div class="dropdown mt-5">
 					<a href="#" class="dropdown-toggle pr-0 bg-transparent" data-toggle="dropdown">{{ Auth::user()->name }} <span class="caret"></span></a>
 					<ul class="dropdown-menu user-auth-dropdown" data-dropdown-in="flipInX" data-dropdown-out="flipOutX">
-						<li>
+						{{--<li>
 							<a href="profile.html"><i class="zmdi zmdi-account"></i><span>Profile</span></a>
 						</li>
 						<li>
@@ -36,15 +36,16 @@
 								</li>
 							</ul>
 						</li>
-						<li class="divider"></li>
+						<li class="divider"></li>--}}
 						<li>
-							<a href="{{ route('logout') }}"><i class="zmdi zmdi-power"></i><span>Log Out</span></a>
+							<a href="{{ route('logout') }}" onclick="event.preventDefault();document.getElementById('logout-form').submit();"><i class="zmdi zmdi-power"></i><span>{{ __('Logout') }}</span></a>
 						</li>
 					</ul>
 				</div>
 			</div>
 		</li>
-		<!-- /User Profile -->
+		@yield('customLeftMenu')
+		{{--<!-- /User Profile -->
 		<li class="navigation-header">
 			<span>Main</span>
 			<i class="zmdi zmdi-more"></i>
@@ -440,7 +441,7 @@
 					</ul>
 				</li>
 			</ul>
-		</li>
+		</li>--}}
 	</ul>
 </div>
 <!-- /Left Sidebar Menu -->
