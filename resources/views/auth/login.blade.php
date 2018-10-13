@@ -8,6 +8,17 @@
     pa-0 ma-0
 @endsection
 
+@section('contentTopHeader')
+    <header class="sp-header">
+        <div class="sp-logo-wrap pull-left">
+            <a href="{{url('/')}}">
+                <img class="brand-img mr-10" src="{{asset('img/logo.jpg')}}" alt="brand"/>
+            </a>
+        </div>
+        <div class="clearfix"></div>
+    </header>
+@endsection
+
 @section('pageContent')
 <!-- Row -->
 <div class="table-struct full-width full-height">
