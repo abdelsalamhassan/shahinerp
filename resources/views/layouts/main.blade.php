@@ -28,7 +28,7 @@
 
 <body>
 @include('partials.preloader')
-<div class="wrapper theme-1-active pimary-color-pink">
+<div class="wrapper theme-1-active pimary-color-pink slide-nav-toggle">
 	@auth
 		@include('partials.navBar')
 		@include('partials.sideBarLeft')
@@ -40,6 +40,8 @@
 	<!-- Main Content -->
 	<div class="page-wrapper @yield('addPageClass')">
 		<div class="container-fluid">
+
+			@yield('breadCrumbs')
 
 			@yield('pageContent')
 

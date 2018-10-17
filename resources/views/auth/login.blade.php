@@ -15,6 +15,9 @@
                 <img class="brand-img mr-10" src="{{asset('img/logo.jpg')}}" alt="brand"/>
             </a>
         </div>
+        <div class="pull-right mr-20">
+           @include('partials.locale')
+        </div>
         <div class="clearfix"></div>
     </header>
 @endsection

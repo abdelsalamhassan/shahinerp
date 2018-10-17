@@ -2,7 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use function back;
 use Illuminate\Http\Request;
+use function redirect;
+use function session;
 
 class HomeController extends Controller
 {
@@ -13,7 +16,7 @@ class HomeController extends Controller
      */
     public function __construct()
     {
-        $this->middleware('auth');
+        $this->middleware('auth')->except('setLocale');
     }
 
     /**
@@ -25,4 +28,13 @@ class HomeController extends Controller
     {
         return view('home');
     }
+
+    public function setLocale(){
+    	if(session('locale') == 'ar'){
+    		session(['locale'=>'en']);
+		}else{
+			session(['locale'=>'ar']);
+		}
+		return back();
+	}
 }

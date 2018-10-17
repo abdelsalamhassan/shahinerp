@@ -312,5 +312,8 @@
 			</li>
 		</ul>
 	</div>
+
+	@include('partials.locale')
 </nav>
 <!-- /Top Menu Items -->
+
