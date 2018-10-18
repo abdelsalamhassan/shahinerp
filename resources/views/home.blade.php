@@ -1,5 +1,33 @@
 {{--@extends('layouts.main')--}}
+
 @extends('layouts.main')
+
+@section('addStyles')
+    <style>
+		.module-panel{
+			cursor: pointer;
+			border:1px solid darkgrey;
+			border-radius:15px;
+			color:#000000;
+		}
+		.module-panel:hover{
+			color:#ffffff;
+			background-color:#635bd6;
+		}
+		.module-panel:hover a{
+			color:#ffffff;
+		}
+		.module-panel i {
+			-webkit-transition: -webkit-transform .5s ease-in-out;
+			transition:         transform .5s ease-in-out;
+		}
+		.module-panel:hover i {
+			-webkit-transform: rotate(360deg);
+			transform: rotate(360deg);
+		}
+    </style>
+@endsection
+
 @section('breadCrumbs')
     @include('partials.breadCrumb')
 @endsection
@@ -22,20 +50,59 @@
     </div>
     <div class="row">
         <div class="col-md-2">
-            <div class="panel panel-default card-view">
+            <div class="panel panel-default card-view module-panel">
                 <div class="panel-wrapper collapse in">
-                    <div class="panel-body sm-data-box-1">
-                        <span class="uppercase-font weight-500 font-14 block text-center txt-dark">project completed</span>
-                        <div class="cus-sat-stat weight-500 txt-primary text-center mt-5">
-                            <i class="icon-handbag"></i>
-                        </div>
-                        <div class="progress-anim mt-20">
-                            <div class="progress">
-                                <div class="progress-bar progress-bar-primary wow animated progress-animated" role="progressbar" aria-valuenow="40.13" aria-valuemin="0" aria-valuemax="100" style="width: 40.13%;"></div>
-                            </div>
-                        </div>
-                    </div>
+					<a href="#">
+						<div class="panel-body sm-data-box-1">
+							<div class=" weight-500 text-center mt-5">
+								<i class="fa fa-car fa-3x"></i>
+							</div>
+							<span class="uppercase-font block text-center pt-15">Vehicles</span>
+						</div>
+					</a>
                 </div>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="panel panel-default card-view module-panel">
+                <a href="#">
+					<div class="panel-wrapper collapse in">
+						<div class="panel-body sm-data-box-1">
+							<div class=" weight-500 text-center mt-5">
+								<i class="fa fa-male fa-3x"></i>
+							</div>
+							<span class="uppercase-font block text-center pt-15">Human Resources</span>
+						</div>
+					</div>
+				</a>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="panel panel-default card-view module-panel">
+                <a href="#">
+					<div class="panel-wrapper collapse in">
+						<div class="panel-body sm-data-box-1">
+							<div class=" weight-500 text-center mt-5">
+								<i class="fa fa-users fa-3x"></i>
+							</div>
+							<span class="uppercase-font block text-center pt-15">User Management</span>
+						</div>
+					</div>
+				</a>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="panel panel-default card-view module-panel">
+                <a href="#">
+					<div class="panel-wrapper collapse in">
+						<div class="panel-body sm-data-box-1">
+							<div class=" weight-500 text-center mt-5">
+								<i class="fa fa-gear fa-3x"></i>
+							</div>
+							<span class="uppercase-font block text-center pt-15">System Settings</span>
+						</div>
+					</div>
+				</a>
             </div>
         </div>
     </div>

@@ -23,6 +23,14 @@
 	@else
 		<link href="{{asset('dist/css/style_rtl.css')}}" rel="stylesheet" type="text/css">
 	@endif
+	<style>
+		.img-flag{
+			width: 1.33333em;
+		}
+		.dropdown-menu.dropdown-locale{
+			min-width: auto;
+		}
+	</style>
 	@yield('addStyles')
 </head>
 
