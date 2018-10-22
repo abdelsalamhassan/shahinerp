@@ -29,6 +29,11 @@
         <div class="auth-form  ml-auto mr-auto no-float card-view pt-30 pb-30">
             <div class="row">
                 <div class="col-sm-12 col-xs-12">
+					@if ($errors->has('authentication'))
+					<div class="alert alert-danger alert-dismissable">
+						<button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>{{ $errors->first('authentication') }}
+					</div>
+					@endif
                     <div class="mb-30">
                         <h3 class="text-center txt-dark mb-10">Sign in to {{ config('app.name', 'Laravel') }}</h3>
                         <h6 class="text-center nonecase-font txt-grey">Enter your details below</h6>
