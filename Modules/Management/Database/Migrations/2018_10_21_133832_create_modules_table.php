@@ -16,9 +16,18 @@ class CreateModulesTable extends Migration
         Schema::create('modules', function (Blueprint $table) {
 			$table->increments('id');
 			$table->string('module_name')->unique();
+			$table->string('module_desc');
 			$table->boolean('module_status')->default('1');
-			$table->string('module_icon_class')->default('1');
-			$table->timestamps();
+			$table->string('module_icon_class')->default('fa-cubes');
+            $table->timestamps();
+            /*$table->integer('added_by')->unsigned();
+            $table->integer('updated_by')->unsigned();
+            $table->integer('deleted_by')->unsigned();
+            $table->softDeletes();
+
+            $table->foreign('added_by')->references('id')->on('users');
+            $table->foreign('updated_by')->references('id')->on('users');
+            $table->foreign('deleted_by')->references('id')->on('users');*/
         });
     }
 

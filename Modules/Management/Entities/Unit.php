@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class unit extends Model
 {
-    protected $fillable = ['unit_name','module_id','added_by','updated_by','deleted_by'];
+    protected $fillable = ['unit_name','module_id'];
 
     public function pages(){
     	return $this->hasMany(Page::class);

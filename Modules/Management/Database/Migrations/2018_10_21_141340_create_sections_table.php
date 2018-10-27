@@ -17,16 +17,18 @@ class CreateSectionsTable extends Migration
 			$table->increments('id');
 			$table->string('section_name')->unique();
 			$table->integer('page_id')->unsigned();
-			$table->integer('added_by')->unsigned();
-			$table->integer('updated_by')->unsigned();
 			$table->timestamps();
-			$table->integer('deleted_by')->unsigned();
-			$table->softDeletes();
-
-			$table->foreign('added_by')->references('id')->on('users');
-			$table->foreign('updated_by')->references('id')->on('users');
-			$table->foreign('deleted_by')->references('id')->on('users');
 			$table->foreign('page_id')->references('id')->on('pages');
+
+
+            /*$table->integer('added_by')->unsigned();
+            $table->integer('updated_by')->unsigned();
+            $table->integer('deleted_by')->unsigned();
+            $table->softDeletes();
+
+            $table->foreign('added_by')->references('id')->on('users');
+            $table->foreign('updated_by')->references('id')->on('users');
+            $table->foreign('deleted_by')->references('id')->on('users');*/
         });
     }
 

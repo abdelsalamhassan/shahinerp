@@ -17,14 +17,14 @@ class CreateGroupsTable extends Migration
             $table->increments('id');
 			$table->string('group_name')->unique();
 			$table->string('group_desc');
-			$table->integer('added_by')->unsigned();
-			$table->foreign('added_by')->references('id')->on('users');
-			$table->integer('updated_by')->unsigned();
-			$table->foreign('updated_by')->references('id')->on('users');
             $table->timestamps();
+        /*    $table->integer('added_by')->unsigned();
+            $table->foreign('added_by')->references('id')->on('users');
+            $table->integer('updated_by')->unsigned();
+            $table->foreign('updated_by')->references('id')->on('users');
 			$table->integer('deleted_by')->unsigned();
 			$table->foreign('deleted_by')->references('id')->on('users');
-            $table->softDeletes();
+            $table->softDeletes();*/
 
         });
     }

@@ -17,16 +17,17 @@ class CreateUnitsTable extends Migration
 			$table->increments('id');
 			$table->string('unit_name')->unique();
 			$table->integer('module_id')->unsigned();
-			$table->integer('added_by')->unsigned();
-			$table->integer('updated_by')->unsigned();
-			$table->timestamps();
-			$table->integer('deleted_by')->unsigned();
-			$table->softDeletes();
+            $table->timestamps();
 
-			$table->foreign('added_by')->references('id')->on('users');
-			$table->foreign('updated_by')->references('id')->on('users');
-			$table->foreign('deleted_by')->references('id')->on('users');
 			$table->foreign('module_id')->references('id')->on('modules');
+            /*$table->integer('added_by')->unsigned();
+            $table->integer('updated_by')->unsigned();
+            $table->integer('deleted_by')->unsigned();
+            $table->softDeletes();
+
+            $table->foreign('added_by')->references('id')->on('users');
+            $table->foreign('updated_by')->references('id')->on('users');
+            $table->foreign('deleted_by')->references('id')->on('users');*/
         });
     }
 

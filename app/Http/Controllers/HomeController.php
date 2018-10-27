@@ -31,7 +31,7 @@ class HomeController extends Controller
     public function index()
     {
         $modules = Entities\module::all();
-        return view('home',compact($modules));
+        return view('home',compact('modules'));
     }
 
     public function setLocale(){
