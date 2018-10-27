@@ -79,7 +79,7 @@
         </div>
         <div class="col-md-2">
             <div class="panel panel-default card-view module-panel">
-                <a href="#">
+                <a href="{{route('management.home')}}">
 					<div class="panel-wrapper collapse in">
 						<div class="panel-body sm-data-box-1">
 							<div class=" weight-500 text-center mt-5">

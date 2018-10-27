@@ -1,7 +1,7 @@
-@extends('management::layouts.master')
+@extends('layouts.main')
 
-@section('content')
-    <h1>Hello World</h1>
+@section('pageContent')
+    <h2>Management Dashboard</h2>
 
     <p>
         This view is loaded from module: {!! config('management.name') !!}

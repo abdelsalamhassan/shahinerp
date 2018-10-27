@@ -12,5 +12,6 @@
 */
 
 Route::prefix('management')->group(function() {
-    Route::get('/', 'ManagementController@index');
+    Route::get('/', 'ManagementController@index')->name('management.home');
+    Route::resource('groups','GroupController');//->except()
 });

@@ -1,4 +1,5 @@
-<!DOCTYPE html>
+@extends('layouts.main');
+{{--<!DOCTYPE html>
 <html lang="en">
     <head>
         <meta charset="utf-8">
@@ -6,14 +7,14 @@
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>Module Management</title>
 
-       {{-- Laravel Mix - CSS File --}}
-       {{-- <link rel="stylesheet" href="{{ mix('css/management.css') }}"> --}}
+       --}}{{-- Laravel Mix - CSS File --}}{{--
+       --}}{{-- <link rel="stylesheet" href="{{ mix('css/management.css') }}"> --}}{{--
 
     </head>
     <body>
         @yield('content')
 
-        {{-- Laravel Mix - JS File --}}
-        {{-- <script src="{{ mix('js/management.js') }}"></script> --}}
+        --}}{{-- Laravel Mix - JS File --}}{{--
+        --}}{{-- <script src="{{ mix('js/management.js') }}"></script> --}}{{--
     </body>
-</html>
+</html>--}}

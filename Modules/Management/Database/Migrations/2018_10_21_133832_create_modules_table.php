@@ -17,15 +17,8 @@ class CreateModulesTable extends Migration
 			$table->increments('id');
 			$table->string('module_name')->unique();
 			$table->boolean('module_status')->default('1');
-			$table->integer('added_by')->unsigned();
-			$table->integer('updated_by')->unsigned();
+			$table->string('module_icon_class')->default('1');
 			$table->timestamps();
-			$table->integer('deleted_by')->unsigned();
-			$table->softDeletes();
-
-			$table->foreign('added_by')->references('id')->on('users');
-			$table->foreign('updated_by')->references('id')->on('users');
-			$table->foreign('deleted_by')->references('id')->on('users');
         });
     }
 
