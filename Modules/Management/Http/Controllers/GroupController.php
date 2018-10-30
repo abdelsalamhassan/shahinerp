@@ -2,9 +2,12 @@
 
 namespace Modules\Management\Http\Controllers;
 
+use function compact;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Modules\Management\Entities\group;
+use function view;
 
 class GroupController extends Controller
 {
@@ -23,6 +26,9 @@ class GroupController extends Controller
      */
     public function index()
     {
+        $groups = Group::all();
+        $pageTitle = "User Groups";
+        return view('management::groups.index',compact(['groups','pageTitle']));
         //
     }
 

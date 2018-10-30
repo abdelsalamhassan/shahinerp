@@ -2,6 +2,7 @@
 
 namespace Modules\Management\Http\Controllers;
 
+use function compact;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
@@ -19,7 +20,8 @@ class ManagementController extends Controller
      */
     public function index()
     {
-        return view('management::index');
+        $pageTitle = "Management Module";
+        return view('management::index',compact(['pageTitle']));
     }
 
     /**

@@ -15,7 +15,7 @@
 	<link rel="icon" href="{{asset('favicon.ico')}}" type="image/x-icon">
 
 	<!-- Data table CSS -->
-	{{--<link href="{{asset('vendors/bower_components/datatables/media/css/jquery.dataTables.min.css')}}" rel="stylesheet" type="text/css"/>--}}
+	<link href="{{asset('vendors/bower_components/datatables/media/css/jquery.dataTables.min.css')}}" rel="stylesheet" type="text/css"/>
 
 	<!-- Custom CSS -->
 	@if(app()->getLocale() == 'en')
@@ -48,8 +48,9 @@
 	<!-- Main Content -->
 	<div class="page-wrapper @yield('addPageClass')">
 		<div class="container-fluid">
-
-			@yield('breadCrumbs')
+			@auth
+                @include('partials.breadCrumb')
+            @endauth
 
 			@yield('pageContent')
 
@@ -70,8 +71,8 @@
 <script src="{{asset('vendors/bower_components/bootstrap/dist/js/bootstrap.min.js')}}"></script>
 
 <!-- Data table JavaScript -->
-{{--<script src="{{asset('vendors/bower_components/datatables/media/js/jquery.dataTables.min.js')}}"></script>--}}
-{{--<script src="{{asset('dist/js/dataTables-data.js')}}"></script>--}}
+<script src="{{asset('vendors/bower_components/datatables/media/js/jquery.dataTables.min.js')}}"></script>
+<script src="{{asset('dist/js/dataTables-data.js')}}"></script>
 
 <!-- Slimscroll JavaScript -->
 <script src="{{asset('dist/js/jquery.slimscroll.js')}}"></script>

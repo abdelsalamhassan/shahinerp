@@ -31,11 +31,12 @@ class HomeController extends Controller
     public function index()
     {
         $modules = Entities\module::all();
-        return view('home',compact('modules'));
+        $pageTitle = "Home Page";
+        return view('home',compact(['modules','pageTitle']));
     }
 
     public function setLocale(){
-    	if(session() == 'ar'){
+    	if(session()->has('locale') && session('locale') == 'ar'){
     		session(['locale'=>'en']);
 		}else{
 			session(['locale'=>'ar']);

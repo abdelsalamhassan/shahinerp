@@ -28,9 +28,11 @@
     </style>
 @endsection
 
+{{--
 @section('breadCrumbs')
     @include('partials.breadCrumb')
 @endsection
+--}}
 
 @section('pageContent')
     <div class="row">

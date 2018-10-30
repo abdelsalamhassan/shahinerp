@@ -5,7 +5,7 @@
 		<!-- User Profile -->
 		<li>
 			<div class="user-profile text-center">
-				<img src="{{asset('/img/user1.png')}}" alt="user_auth" class="user-auth-img img-circle"/>
+				<img src="{{asset('/img/userimgs/user1.png')}}" alt="user_auth" class="user-auth-img img-circle"/>
 				<div class="dropdown mt-5">
 					<a href="#" class="dropdown-toggle pr-0 bg-transparent" data-toggle="dropdown">{{ Auth::user()->name }} <span class="caret"></span></a>
 					<ul class="dropdown-menu user-auth-dropdown" data-dropdown-in="flipInX" data-dropdown-out="flipOutX">
@@ -44,6 +44,11 @@
 				</div>
 			</div>
 		</li>
+        @foreach($modules_items as $modules_item)
+            <li>
+                <a href="{{url('/'.strtolower($modules_item->module_name))}}" data-toggle="collapse" data-target="#dashboard_dr"><div class="pull-left"><i class="fa {{$modules_item->module_icon_class}} mr-20"></i><span class="right-nav-text">{{$modules_item->module_desc}}</span></div><div class="pull-right"><i class="zmdi zmdi-caret-down"></i></div><div class="clearfix"></div></a>
+            </li>
+            @endforeach
 		@yield('customLeftMenu')
 		{{--<!-- /User Profile -->
 		<li class="navigation-header">

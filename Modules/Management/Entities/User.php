@@ -1,6 +1,6 @@
 <?php
 
-namespace App;
+namespace Modules\Management\Entities;
 
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
