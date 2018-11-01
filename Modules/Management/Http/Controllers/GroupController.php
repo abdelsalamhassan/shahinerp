@@ -2,11 +2,14 @@
 
 namespace Modules\Management\Http\Controllers;
 
+use function back;
 use function compact;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
-use Modules\Management\Entities\group;
+use Illuminate\Validation\Rule;
+use Modules\Management\Entities\Group;
+use function redirect;
 use function view;
 
 class GroupController extends Controller
@@ -16,7 +19,7 @@ class GroupController extends Controller
      */
     public function __construct()
     {
-        $this->middleware('auth');
+//        $this->middleware('auth');
     }
 
     /**
@@ -33,16 +36,6 @@ class GroupController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
-    {
-        //
-    }
-
-    /**
      * Store a newly created resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
@@ -51,28 +44,33 @@ class GroupController extends Controller
     public function store(Request $request)
     {
         //
-    }
+        $request->validate([
+            'group_name' => 'required|unique:groups|max:255',
+            'group_desc' => 'required|max:255'
+        ]);
 
-    /**
-     * Display the specified resource.
-     *
-     * @param  int  $id
-     * @return \Illuminate\Http\Response
-     */
-    public function show($id)
-    {
-        //
-    }
+        $group = new Group;
+        $group->group_name = $request->group_name;
+        $group->group_desc = $request->group_desc;
 
+        if($group->save()){
+            return redirect('/management/groups')->with('success_msg','Data has been saved successfully');
+        }else{
+            return redirect('/management/groups')->withErrors(['error_msg'=>'Failed to save data'])->withInput($request->input());
+        }
+    }
     /**
      * Show the form for editing the specified resource.
      *
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function edit($id)
+    public function edit(Group $group)
     {
-        //
+//        $group = Group::findOrFail($group);
+        $pageTitle = "User Groups";
+        return view('management::groups.edit',compact(['group','pageTitle']));
+
     }
 
     /**
@@ -82,9 +80,25 @@ class GroupController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, Group $group)
     {
         //
+        $request->validate([
+            'group_name' => [
+                'required',
+                'max:255',
+                Rule::unique('groups')->ignore($group->id),
+            ],
+            'group_desc' => 'required|max:255'
+        ]);
+        $group->group_name = $request->group_name;
+        $group->group_desc = $request->group_desc;
+
+        if($group->save()){
+            return redirect('/management/groups')->with('success_msg','Data has updated successfully');
+        }else{
+            return back()->withErrors(['error_msg'=>'Failed to update data'])->withInput($request->input());
+        }
     }
 
     /**

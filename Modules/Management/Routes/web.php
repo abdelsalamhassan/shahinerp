@@ -11,7 +11,12 @@
 |
 */
 
-Route::prefix('management')->group(function() {
+Route::prefix('management')->middleware('auth')->group(function() {
     Route::get('/', 'ManagementController@index')->name('management.home');
-    Route::resource('groups','GroupController');//->except()
+
+    /* Groups Routes*/
+    Route::get('groups','GroupController@index');
+    Route::post('groups','GroupController@store');
+    Route::get('groups/{group}','GroupController@edit');
+    Route::put('groups/{group}','GroupController@update');
 });

@@ -4,13 +4,13 @@
     <!-- Form Row -->
     <div class="row">
         <div class="col-md-12">
-            <div class="panel panel-primary card-view border-panel">
+            <div class="panel panel-default card-view border-panel">
                 <div class="refresh-container">
                     <div class="la-anim-1"></div>
                 </div>
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-light">Panel with action</h6>
+                        <h6 class="panel-title txt-dark">Panel with action</h6>
                     </div>
                     <div class="pull-right">
                         <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -23,14 +23,15 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form action="" method="post">
+                            <form action="/management/groups" method="post">
+                                @csrf
                                 <div class="form-group">
                                     <label class="control-label mb-10 text-left">Group Name</label>
-                                    <input name="group_name" type="text" class="form-control" >
+                                    <input name="group_name" type="text" class="form-control" value="{{ old('group_name') }}" required>
                                 </div>
                                 <div class="form-group">
                                     <label class="control-label mb-10 text-left">Group Description</label>
-                                    <textarea name="group_desc" class="form-control" rows="5"></textarea>
+                                    <textarea name="group_desc" class="form-control" rows="5" required>{{ old('group_desc') }}</textarea>
                                 </div>
                                 <div class="form-group mb-0">
                                     <button type="submit" class="btn btn-primary">Save Data</button>
@@ -58,43 +59,41 @@
                     <div class="panel-body">
                         <div class="table-wrap">
                             <div class="table-responsive">
-                                <table id="datable_1" class="table table-condensed table-hover table-bordered display" >
-                                    <thead class="thead-dark">
-                                        <tr class="active">
+                                <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
+                                    <thead class="bg-primary txt-light">
+                                        <tr>
                                             <th>#</th>
                                             <th>Group Name</th>
                                             <th>Group Description</th>
                                             <th>Created At</th>
-                                            <th>Created By</th>
                                             <th>Options</th>
                                         </tr>
                                     </thead>
 
                                     <tbody>
+                                    @forelse($groups as $group)
                                         <tr>
-                                            <td>Tiger Nixon</td>
-                                            <td>System Architect</td>
-                                            <td>Edinburgh</td>
-                                            <td>61</td>
-                                            <td>2011/04/25</td>
-                                            <td>$320,800</td>
+                                            <td>{{$loop->iteration}}</td>
+                                            <td>{{$group->group_name}}</td>
+                                            <td>{{$group->group_desc}}</td>
+                                            <td>{{$group->created_at}}</td>
+                                            <td>
+                                                <a href="/management/groups/{{$group->id}}">
+                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                                        <i class="fa fa-pencil"></i>
+                                                    </button>
+                                                </a>
+                                                <form class="inline-block" method="get" action="/management/pages/{{$group->id}}">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn btn-danger btn-icon-anim btn-square btn-xsm">
+                                                        <i class="fa fa-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </td>
                                         </tr>
-                                        <tr>
-                                            <td>Garrett Winters</td>
-                                            <td>Accountant</td>
-                                            <td>Tokyo</td>
-                                            <td>63</td>
-                                            <td>2011/07/25</td>
-                                            <td>$170,750</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Ashton Cox</td>
-                                            <td>Junior Technical Author</td>
-                                            <td>San Francisco</td>
-                                            <td>66</td>
-                                            <td>2009/01/12</td>
-                                            <td>$86,000</td>
-                                        </tr>
+                                        @empty
+                                    @endforelse
                                     </tbody>
                                 </table>
                             </div>

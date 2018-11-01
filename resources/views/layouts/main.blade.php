@@ -30,6 +30,21 @@
 		.dropdown-menu.dropdown-locale{
 			min-width: auto;
 		}
+        .btn-square.btn-xsm{
+            height: 27px;
+            width: 27px;
+            padding: 4px !important;
+        }
+        table.table-condensed tbody tr td{
+            padding:5px !important;
+        }
+        .table > thead.bg-primary > tr > th {
+            color: #fff !important;
+        }
+        table.txt-center tbody tr td,
+        table.txt-center thead tr th{
+            text-align:center !important;
+        }
 	</style>
 	@yield('addStyles')
 </head>
@@ -50,6 +65,7 @@
 		<div class="container-fluid">
 			@auth
                 @include('partials.breadCrumb')
+                @include('partials.notifications')
             @endauth
 
 			@yield('pageContent')
