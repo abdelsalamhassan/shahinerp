@@ -12,5 +12,7 @@
 */
 
 Route::prefix('vms')->group(function() {
-    Route::get('/', 'VmsController@index');
+    Route::get('/', 'VmsController@index')->name('vmsHome');
+	Route::get('countries','CountriesController@index');
+	Route::resource('cars','CarsController');
 });

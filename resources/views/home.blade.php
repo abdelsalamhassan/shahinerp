@@ -52,7 +52,7 @@
         <div class="col-md-2">
             <div class="panel panel-default card-view module-panel">
                 <div class="panel-wrapper collapse in">
-					<a href="#">
+					<a href="{{ route('vmsHome') }}">
 						<div class="panel-body sm-data-box-1">
 							<div class=" weight-500 text-center mt-5">
 								<i class="fa fa-car fa-3x"></i>

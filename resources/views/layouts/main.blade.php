@@ -11,17 +11,17 @@
 	<meta name="author" content="MIS"/>
 
 	<!-- Favicon -->
-	<link rel="shortcut icon" href="{{asset('favicon.ico')}}">
-	<link rel="icon" href="{{asset('favicon.ico')}}" type="image/x-icon">
+	<link rel="shortcut icon" href="{{ asset('favicon.ico') }}">
+	<link rel="icon" href="{{ asset('favicon.ico') }}" type="image/x-icon">
 
 	<!-- Data table CSS -->
-	{{--<link href="{{asset('vendors/bower_components/datatables/media/css/jquery.dataTables.min.css')}}" rel="stylesheet" type="text/css"/>--}}
+	{{--<link href="{{ asset('vendors/bower_components/datatables/media/css/jquery.dataTables.min.css' )}}" rel="stylesheet" type="text/css"/>--}}
 
 	<!-- Custom CSS -->
 	@if(app()->getLocale() == 'en')
-	<link href="{{asset('dist/css/style.css')}}" rel="stylesheet" type="text/css">
+	<link href="{{ asset('dist/css/style.css' )}}" rel="stylesheet" type="text/css">
 	@else
-		<link href="{{asset('dist/css/style_rtl.css')}}" rel="stylesheet" type="text/css">
+		<link href="{{ asset('dist/css/style_rtl.css' )}}" rel="stylesheet" type="text/css">
 	@endif
 	<style>
 		.img-flag{
