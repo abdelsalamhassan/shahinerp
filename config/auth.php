@@ -1,5 +1,7 @@
 <?php
 
+use Modules\Management\Database\Seeders\ModulesTableSeeder;
+
 return [
 
     /*
@@ -67,7 +69,8 @@ return [
     'providers' => [
         'users' => [
             'driver' => 'eloquent',
-            'model' => App\User::class,
+//            'model' => App\User::class,
+            'model' => Modules\Management\Entities\User::class,
         ],
 
         // 'users' => [

@@ -3,9 +3,13 @@
 namespace App\Http\Controllers;
 
 use function back;
+use function compact;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Session;
 use function redirect;
 use function session;
+use Modules\Management\Entities;
+
 
 class HomeController extends Controller
 {
@@ -26,11 +30,13 @@ class HomeController extends Controller
      */
     public function index()
     {
-        return view('home');
+        $modules = Entities\module::all();
+        $pageTitle = "Home Page";
+        return view('home',compact(['modules','pageTitle']));
     }
 
     public function setLocale(){
-    	if(session('locale') == 'ar'){
+    	if(session()->has('locale') && session('locale') == 'ar'){
     		session(['locale'=>'en']);
 		}else{
 			session(['locale'=>'ar']);

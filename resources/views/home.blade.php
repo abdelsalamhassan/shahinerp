@@ -28,9 +28,11 @@
     </style>
 @endsection
 
+{{--
 @section('breadCrumbs')
     @include('partials.breadCrumb')
 @endsection
+--}}
 
 @section('pageContent')
     <div class="row">
@@ -49,62 +51,30 @@
         </div>
     </div>
     <div class="row">
-        <div class="col-md-2">
-            <div class="panel panel-default card-view module-panel">
-                <div class="panel-wrapper collapse in">
-					<a href="{{ route('vmsHome') }}">
-						<div class="panel-body sm-data-box-1">
-							<div class=" weight-500 text-center mt-5">
-								<i class="fa fa-car fa-3x"></i>
-							</div>
-							<span class="uppercase-font block text-center pt-15">Vehicles</span>
-						</div>
-					</a>
-                </div>
-            </div>
-        </div>
-        <div class="col-md-2">
-            <div class="panel panel-default card-view module-panel">
-                <a href="#">
+		@forelse($modules as $module)
+			<div class="col-md-2">
+				<div class="panel panel-default card-view module-panel">
 					<div class="panel-wrapper collapse in">
-						<div class="panel-body sm-data-box-1">
-							<div class=" weight-500 text-center mt-5">
-								<i class="fa fa-male fa-3x"></i>
+						<a href="{{url('/'.strtolower($module->module_name))}}">
+							<div class="panel-body sm-data-box-1">
+								<div class=" weight-500 text-center mt-5">
+									<i class="fa {{$module->module_icon_class}} fa-3x"></i>
+								</div>
+								<span class="uppercase-font block text-center pt-15">{{$module->module_desc}}</span>
 							</div>
-							<span class="uppercase-font block text-center pt-15">Human Resources</span>
-						</div>
+						</a>
 					</div>
-				</a>
-            </div>
-        </div>
-        <div class="col-md-2">
-            <div class="panel panel-default card-view module-panel">
-                <a href="#">
-					<div class="panel-wrapper collapse in">
-						<div class="panel-body sm-data-box-1">
-							<div class=" weight-500 text-center mt-5">
-								<i class="fa fa-users fa-3x"></i>
-							</div>
-							<span class="uppercase-font block text-center pt-15">User Management</span>
-						</div>
-					</div>
-				</a>
-            </div>
-        </div>
-        <div class="col-md-2">
-            <div class="panel panel-default card-view module-panel">
-                <a href="#">
-					<div class="panel-wrapper collapse in">
-						<div class="panel-body sm-data-box-1">
-							<div class=" weight-500 text-center mt-5">
-								<i class="fa fa-gear fa-3x"></i>
-							</div>
-							<span class="uppercase-font block text-center pt-15">System Settings</span>
-						</div>
-					</div>
-				</a>
-            </div>
-        </div>
+				</div>
+			</div>
+		@empty
+			<div class="col-md-12">
+				<div class="alert alert-danger alert-dismissable">
+					<button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
+					<i class="zmdi zmdi-block pr-15 pull-left"></i><p class="pull-left">Opps! There are no modules to Access.</p>
+					<div class="clearfix"></div>
+				</div>
+			</div>
+		@endforelse
     </div>
 @endsection
 {{--
