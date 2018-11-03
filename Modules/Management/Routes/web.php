@@ -19,4 +19,10 @@ Route::prefix('management')->middleware('auth')->group(function() {
     Route::post('groups','GroupController@store');
     Route::get('groups/{group}','GroupController@edit');
     Route::put('groups/{group}','GroupController@update');
+
+    /* Groups Routes*/
+    Route::get('modules','ModuleController@index');
+/*    Route::post('groups','GroupController@store');
+    Route::get('groups/{group}','GroupController@edit');
+    Route::put('groups/{group}','GroupController@update');*/
 });
