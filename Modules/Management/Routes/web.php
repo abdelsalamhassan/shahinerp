@@ -22,4 +22,8 @@ Route::prefix('management')->middleware('auth')->group(function() {
     Route::delete('groups/{group}','GroupController@destroy');
 
 //    Route::resource('groups','GroupController');
+
+    /* Module Routes*/
+    Route::get('modules','ModuleController@index');
+    Route::get('modules/{module}/edit','ModuleController@edit');
 });

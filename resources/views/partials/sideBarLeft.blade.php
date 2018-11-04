@@ -44,6 +44,9 @@
 				</div>
 			</div>
 		</li>
+        <li>
+            <a href="{{url('/')}}" data-toggle="collapse" data-target="#dashboard_dr"><div class="pull-left"><i class="fa fa-home mr-20"></i><span class="right-nav-text">Home</span></div><div class="clearfix"></div></a>
+        </li>
         @foreach($modules_items as $modules_item)
             <li>
                 <a href="{{url('/'.strtolower($modules_item->module_name))}}" data-toggle="collapse" data-target="#dashboard_dr"><div class="pull-left"><i class="fa {{$modules_item->module_icon_class}} mr-20"></i><span class="right-nav-text">{{$modules_item->module_desc}}</span></div><div class="pull-right"><i class="zmdi zmdi-caret-down"></i></div><div class="clearfix"></div></a>
