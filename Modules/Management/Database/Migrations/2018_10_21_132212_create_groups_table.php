@@ -18,13 +18,13 @@ class CreateGroupsTable extends Migration
 			$table->string('group_name')->unique();
 			$table->string('group_desc');
             $table->timestamps();
-        /*    $table->integer('added_by')->unsigned();
+            $table->integer('added_by')->unsigned();
             $table->foreign('added_by')->references('id')->on('users');
-            $table->integer('updated_by')->unsigned();
+            $table->integer('updated_by')->unsigned()->nullable();
             $table->foreign('updated_by')->references('id')->on('users');
-			$table->integer('deleted_by')->unsigned();
+			$table->integer('deleted_by')->unsigned()->nullable();
 			$table->foreign('deleted_by')->references('id')->on('users');
-            $table->softDeletes();*/
+            $table->softDeletes();
 
         });
     }

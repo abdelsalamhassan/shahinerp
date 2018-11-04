@@ -35,7 +35,10 @@
                                     <textarea name="group_desc" class="form-control" rows="5" required>{{ $group->group_desc }}</textarea>
                                 </div>
                                 <div class="form-group mb-0">
-                                    <button type="submit" class="btn btn-primary">Save Data</button>
+                                    <button type="submit" class="btn btn-primary btn-icon-anim">Save Data</button>
+                                    <a href="/management/groups" class="btn btn-default ml-10 btn-icon-anim">
+                                        Cancel
+                                    </a>
                                 </div>
                             </form>
                         </div>

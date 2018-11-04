@@ -4,9 +4,13 @@ namespace Modules\Management\Http\Controllers;
 
 use function back;
 use function compact;
+use function count;
+use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Modules\Management\Entities\Group;
 use function redirect;
@@ -50,8 +54,9 @@ class GroupController extends Controller
         ]);
 
         $group = new Group;
-        $group->group_name = $request->group_name;
-        $group->group_desc = $request->group_desc;
+        $group->group_name  = $request->group_name;
+        $group->group_desc  = $request->group_desc;
+        $group->added_by    = Auth::user()->id;
 
         if($group->save()){
             return redirect('/management/groups')->with('success_msg','Data has been saved successfully');
@@ -93,6 +98,7 @@ class GroupController extends Controller
         ]);
         $group->group_name = $request->group_name;
         $group->group_desc = $request->group_desc;
+        $group->updated_by    = Auth::user()->id;
 
         if($group->save()){
             return redirect('/management/groups')->with('success_msg','Data has updated successfully');
@@ -107,8 +113,28 @@ class GroupController extends Controller
      * @param  int  $id
      * @return \Illuminate\Http\Response
      */
-    public function destroy($id)
+    public function destroy(Group $group)
     {
         //
+        $users = $group->users;
+
+//        dd($users);
+        if(count($users)){
+            return back()->withErrors(['error_msg'=>'Cannot Delete Group With Attached Users']);
+        }
+        try{
+            DB::beginTransaction();
+
+            $group->deleted_by = Auth::user()->id;
+            $group->save();
+            $group->delete();
+
+            DB::commit();
+
+            return back()->with('success_msg','User Group Has Been Deleted Successfully');
+        }catch (Exception $e){
+            DB::rollBack();
+            return back()->withErrors(['error_msg'=>'Failed To Delete User Group']);
+        }
     }
 }

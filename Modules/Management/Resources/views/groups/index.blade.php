@@ -10,7 +10,7 @@
                 </div>
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">Panel with action</h6>
+                        <h6 class="panel-title txt-dark">Add New User Group</h6>
                     </div>
                     <div class="pull-right">
                         <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -27,14 +27,14 @@
                                 @csrf
                                 <div class="form-group">
                                     <label class="control-label mb-10 text-left">Group Name</label>
-                                    <input name="group_name" type="text" class="form-control" value="{{ old('group_name') }}" required>
+                                    <input name="group_name" type="text" class="form-control input-sm" value="{{ old('group_name') }}" required>
                                 </div>
                                 <div class="form-group">
                                     <label class="control-label mb-10 text-left">Group Description</label>
                                     <textarea name="group_desc" class="form-control" rows="5" required>{{ old('group_desc') }}</textarea>
                                 </div>
                                 <div class="form-group mb-0">
-                                    <button type="submit" class="btn btn-primary">Save Data</button>
+                                    <button type="submit" class="btn btn-primary btn-icon-anim">Save Data</button>
                                 </div>
                             </form>
                         </div>
@@ -51,7 +51,7 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">data Table</h6>
+                        <h6 class="panel-title txt-dark">List Of User Groups</h6>
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -78,12 +78,12 @@
                                             <td>{{$group->group_desc}}</td>
                                             <td>{{$group->created_at}}</td>
                                             <td>
-                                                <a href="/management/groups/{{$group->id}}">
+                                                <a href="/management/groups/{{$group->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
-                                                <form class="inline-block" method="get" action="/management/pages/{{$group->id}}">
+                                                <form class="inline-block" method="post" action="/management/groups/{{$group->id}}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="btn btn-danger btn-icon-anim btn-square btn-xsm">

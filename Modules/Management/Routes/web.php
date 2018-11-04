@@ -17,6 +17,9 @@ Route::prefix('management')->middleware('auth')->group(function() {
     /* Groups Routes*/
     Route::get('groups','GroupController@index');
     Route::post('groups','GroupController@store');
-    Route::get('groups/{group}','GroupController@edit');
+    Route::get('groups/{group}/edit','GroupController@edit');
     Route::put('groups/{group}','GroupController@update');
+    Route::delete('groups/{group}','GroupController@destroy');
+
+//    Route::resource('groups','GroupController');
 });
