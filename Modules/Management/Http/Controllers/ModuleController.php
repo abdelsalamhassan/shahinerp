@@ -64,7 +64,8 @@ class ModuleController extends Controller
      */
     public function edit(Module $module)
     {
-        return view('management::edit');
+        $pageTitle = "Edit Module";
+        return view('management::modules.edit',compact(['module','pageTitle']));
     }
 
     /**

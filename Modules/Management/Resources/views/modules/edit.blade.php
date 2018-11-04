@@ -26,17 +26,21 @@
                             <form action="/management/modules/{{$module->id}}" method="post">
                                 @csrf
                                 @method('PUT')
-                                <div class="form-module">
+                                <div class="form-group">
                                     <label class="control-label mb-10 text-left">Module Name</label>
                                     <input name="module_name" type="text" class="form-control" value="{{ $module->module_name }}" readonly disabled />
                                 </div>
                                 <div class="form-group">
                                     <label class="control-label mb-10 text-left">Module Description</label>
+                                    <input name="module_desc" type="text" class="form-control" value="{{ $module->module_desc }}" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label mb-10 text-left">Module </label>
                                     <div class="input-group">
                                         <span class="input-group-addon">
-                                            <i class="fa {{$module->module_icon_class}}"></i>
+                                            <i class="fa fa-2x {{$module->module_icon_class}}"></i>
                                         </span>
-                                        <input name="module_desc" class="form-control" value="{{ $module->module_desc }}" required /></input>
+                                        <input name="module_icon_class" class="form-control" value="{{ $module->module_icon_class }}" required /></input>
                                     </div>
                                 </div>
                                 <div class="form-group mb-0">
@@ -53,4 +57,16 @@
         </div>
     </div>
     <!-- /Form Row -->
+@endsection
+
+@section('addScripts')
+    <script>
+        $(document).ready(function(){
+            $('input[name="module_icon_class"]').change(function(){
+                var classValue = $.trim($(this).val());
+                if(classValue.length>0)
+                    $("span.input-group-addon i").attr('class', 'fa fa-2x '+classValue);
+            });
+        });
+    </script>
 @endsection
