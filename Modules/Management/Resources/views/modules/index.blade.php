@@ -33,24 +33,32 @@
                                     @forelse($modules as $module)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
-                                            <td>{{$module->module_name}}</td>
+                                            <td><a href="{{url('/'.strtolower($module->module_name))}}" target="_blank">{{$module->module_name}}</a></td>
                                             <td>{{$module->module_desc}}</td>
                                             <td><i class="fa fa-2x {{$module->module_icon_class}}"></i></td>
                                             <td><span class="bold @if($module->module_status) txt-success @else txt-danger @endif">@if($module->module_status) Enabled @else Disabled @endif</span></td>
                                             <td>{{$module->created_at}}</td>
                                             <td>
-                                                <a href="/management/modules/{{$module->id}}/edit">
+                                                <a href="/management/modules/{{$module->id}}/edit" title="Edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
-                                                <form class="inline-block" method="get" action="/management/pages/{{$module->id}}">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit" class="btn btn-danger btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-trash"></i>
-                                                    </button>
-                                                </form>
+                                                @if($module->module_name != 'Management')
+                                                    @if($module->module_status)
+                                                        <a href="/management/modules/{{$module->id}}/disable" title="Disable">
+                                                            <button class="btn btn-danger btn-icon-anim btn-square btn-xsm">
+                                                                <i class="fa fa-times-circle"></i>
+                                                            </button>
+                                                        </a>
+                                                    @else
+                                                        <a href="/management/modules/{{$module->id}}/enable" title="Enable">
+                                                            <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                                                <i class="fa fa-check-square"></i>
+                                                            </button>
+                                                        </a>
+                                                    @endif
+                                                @endif
                                             </td>
                                         </tr>
                                         @empty

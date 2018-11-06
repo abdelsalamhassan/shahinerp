@@ -11,4 +11,8 @@ class unit extends Model
     public function pages(){
     	return $this->hasMany(Page::class);
 	}
+
+	public function module(){
+        return $this->belongsTo(Module::class);
+    }
 }
