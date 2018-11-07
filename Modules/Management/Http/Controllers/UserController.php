@@ -5,8 +5,10 @@ namespace Modules\Management\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 use Modules\Management\Entities\Group;
 use Modules\Management\Entities\User;
+use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
 {
@@ -23,21 +25,34 @@ class UserController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
-    public function create()
-    {
-        return view('management::create');
-    }
-
-    /**
      * Store a newly created resource in storage.
      * @param  Request $request
      * @return Response
      */
     public function store(Request $request)
     {
+        $request->validate([
+            'name'          => 'required|string|max:255',
+            'email'         => 'required|string|email|max:255|unique:users',
+            'user_groups'   => 'required|array|exists:groups,id',
+            'password'      => 'required|string|min:6|confirmed',
+        ]);
+        try{
+            DB::beginTransaction();
+            $user = User::create([
+                'name' => $request->name,
+                'email' => $request->email,
+                'password' => Hash::make($request->password),
+            ]);
+            $user->groups()->attach($request->user_groups);
+
+            DB::commit();
+
+            return back()->with('success_msg','User Account Has Been Created Successfully');
+        }catch (Exception $e){
+            DB::rollBack();
+            return back()->withErrors(['error_msg'=>'Failed To Create User Account'])->withInput($request->input());
+        }
     }
 
     /**
@@ -55,7 +70,7 @@ class UserController extends Controller
      */
     public function edit()
     {
-        return view('management::edit');
+        return view('management::users.edit');
     }
 
     /**

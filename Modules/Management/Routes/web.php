@@ -39,8 +39,8 @@ Route::prefix('management')->middleware('auth')->group(function() {
 
     /* Users Routes*/
     Route::get('users','UserController@index');
-//    Route::post('groups','GroupController@store');
-//    Route::get('groups/{group}/edit','GroupController@edit');
+    Route::post('users','UserController@store');
+    Route::get('users/{user}/edit','UserController@edit');
 //    Route::put('groups/{group}','GroupController@update');
 //    Route::delete('groups/{group}','GroupController@destroy');
 });

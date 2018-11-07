@@ -23,39 +23,38 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form method="POST" class="form-horizontal" action="/management/users/">
+                            <form method="POST" action="/management/users/">
                                 @csrf
-                                <div class="form-group row">
-                                    <label for="name" class="col-md-4 col-form-label text-md-right">{{ __('Name') }}</label>
+                                <div class="form-group">
+                                    <label for="name" class="control-label mb-10 text-left">{{ __('Name') }}</label>
                                     <input id="name" type="text" class="form-control" name="name" value="{{ old('name') }}" required autofocus>
                                 </div>
 
-                                <div class="form-group row">
-                                    <label for="email" class="col-md-4 col-form-label text-md-right">{{ __('E-Mail Address') }}</label>
-                                    <input id="email" type="email" class="form-control" name="email" value="{{ old('email') }}" required>
+                                <div class="form-group">
+                                    <label for="email" class="control-label mb-10 text-left">{{ __('E-Mail Address') }}</label>
+                                    <input id="email" type="email" class="form-control input-sm" name="email" value="{{ old('email') }}" required>
                                 </div>
 
-                                <div class="form-group row">
-                                    <label for="password" class="col-md-4 col-form-label text-md-right">{{ __('Password') }}</label>
+                                <div class="form-group">
+                                    <label for="password" class="control-label mb-10 text-left">{{ __('Password') }}</label>
                                     <input id="password" type="password" class="form-control" name="password" required>
                                 </div>
 
-                                <div class="form-group row">
-                                    <label for="password-confirm" class="col-md-4 col-form-label text-md-right">{{ __('Confirm Password') }}</label>
+                                <div class="form-group">
+                                    <label for="password-confirm" class="control-label mb-10 text-left">{{ __('Confirm Password') }}</label>
                                     <input id="password-confirm" type="password" class="form-control" name="password_confirmation" required>
                                 </div>
 
-                                <div class="form-group row">
-                                    <label for="password-confirm" class="col-md-4 col-form-label text-md-right">{{ __('User Group') }}</label>
-                                    <select class="form-control select2" name="group_id">
+                                <div class="form-group">
+                                    <label for="password-confirm" class="control-label mb-10 text-left">{{ __('User Group') }}</label>
+                                    <select class="form-control select2" name="user_groups[]" multiple>
                                     @foreach($groups as $group)
-                                        <li value="{{$group->id}}">{{$group->group_name}}</li>
+                                        <option value="{{$group->id}}" @if(is_array(old('user_groups'))&& in_array($group->id,old('user_groups'))) selected @endif>{{$group->group_name}}</option>
                                     @endforeach
                                     </select>
-                                    <input id="password-confirm" type="password" class="form-control" name="password_confirmation" required>
                                 </div>
 
-                                <div class="form-group row mb-0">
+                                <div class="form-group mb-0">
                                     <div class="col-md-6 offset-md-4">
                                         <button type="submit" class="btn btn-primary">
                                             {{ __('Register') }}
@@ -138,4 +137,13 @@
         </div>
     </div>
     <!-- /DataTable Row -->
+@endsection
+
+@section('addScripts')
+    <script>
+        $(document).ready(function(){
+            /* Select2 Init*/
+            $(".select2").select2();
+        });
+    </script>
 @endsection
