@@ -35,7 +35,7 @@
                                     <input name="module_desc" type="text" class="form-control" value="{{ $module->module_desc }}" />
                                 </div>
                                 <div class="form-group">
-                                    <label class="control-label mb-10 text-left">Module </label>
+                                    <label class="control-label mb-10 text-left">Module Icon</label>
                                     <div class="input-group">
                                         <span class="input-group-addon">
                                             <i class="fa fa-2x {{$module->module_icon_class}}"></i>
@@ -62,7 +62,7 @@
 @section('addScripts')
     <script>
         $(document).ready(function(){
-            $('input[name="module_icon_class"]').change(function(){
+            $('input[name="module_icon_class"]').keyup(function(){
                 var classValue = $.trim($(this).val());
                 if(classValue.length>0)
                     $("span.input-group-addon i").attr('class', 'fa fa-2x '+classValue);

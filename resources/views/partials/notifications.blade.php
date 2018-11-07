@@ -2,7 +2,7 @@
 {{--<div class="alert alert-success alert-dismissable">
     <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>Success! {{session('success_msg')}}.
 </div>--}}
-<div class="alert alert-success alert-dismissable alert-style-1">
+<div class="alert alert-success alert-dismissable alert-style-1 txt-success">
     <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
     <i class="zmdi zmdi-check"></i>Success! {{session('success_msg')}}
 </div>
@@ -29,7 +29,7 @@
     <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>Error!--}}
 {{--</div>--}}
 
-<div class="alert alert-danger alert-dismissable alert-style-1">
+<div class="alert alert-danger alert-dismissable alert-style-1 txt-danger">
     <button type="button" class="close" data-dismiss="alert" aria-hidden="true">&times;</button>
     <i class="zmdi zmdi-block"></i>Error!
     <ul>

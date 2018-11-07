@@ -14,6 +14,14 @@
 	<link rel="shortcut icon" href="{{ asset('favicon.ico') }}">
 	<link rel="icon" href="{{ asset('favicon.ico') }}" type="image/x-icon">
 
+    <!-- add additional css files -->
+    @yield('addStyles')
+
+    <!-- select2 CSS -->
+    <link href="{{asset("vendors/bower_components/select2/dist/css/select2.min.css")}}" rel="stylesheet" type="text/css"/>
+    <!-- bootstrap-select CSS -->
+    <link href="{{asset("vendors/bower_components/bootstrap-select/dist/css/bootstrap-select.min.css")}}" rel="stylesheet" type="text/css"/>
+
 	<!-- Data table CSS -->
 	<link href="{{asset('vendors/bower_components/datatables/media/css/jquery.dataTables.min.css')}}" rel="stylesheet" type="text/css"/>
 
@@ -46,7 +54,6 @@
             text-align:center !important;
         }
 	</style>
-	@yield('addStyles')
 </head>
 
 <body>
@@ -86,6 +93,12 @@
 <!-- Bootstrap Core JavaScript -->
 <script src="{{asset('vendors/bower_components/bootstrap/dist/js/bootstrap.min.js')}}"></script>
 
+
+<!-- Select2 JavaScript -->
+<script src="{{asset("vendors/bower_components/select2/dist/js/select2.full.min.js")}}"></script>
+<!-- Bootstrap Select JavaScript -->
+<script src="{{asset("vendors/bower_components/bootstrap-select/dist/js/bootstrap-select.min.js")}}"></script>
+
 <!-- Data table JavaScript -->
 <script src="{{asset('vendors/bower_components/datatables/media/js/jquery.dataTables.min.js')}}"></script>
 <script src="{{asset('dist/js/dataTables-data.js')}}"></script>
@@ -102,10 +115,12 @@
 <!-- Fancy Dropdown JS -->
 <script src="{{asset('dist/js/dropdown-bootstrap-extended.js')}}"></script>
 
+<!-- add additional JS files -->
+@yield('addScripts')
+
 <!-- Init JavaScript -->
 <script src="{{asset('dist/js/init.js')}}"></script>
 
-@yield('addScripts')
 </body>
 
 </html>

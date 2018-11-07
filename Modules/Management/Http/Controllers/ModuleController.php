@@ -2,10 +2,14 @@
 
 namespace Modules\Management\Http\Controllers;
 
+use function back;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\DB;
 use Modules\Management\Entities\Module;
+use function session;
 
 class ModuleController extends Controller
 {
@@ -73,15 +77,52 @@ class ModuleController extends Controller
      * @param  Request $request
      * @return Response
      */
-    public function update(Request $request)
+    public function update(Request $request, Module $module)
     {
+        $request->validate([
+            'module_desc'       => 'required|max:255',
+            'module_icon_class' => 'required|max:255'
+        ]);
+        $module->module_desc        = $request->module_desc;
+        $module->module_icon_class  = $request->module_icon_class;
+
+        if($module->save()){
+            return redirect('/management/modules')->with('success_msg','Data has updated successfully');
+        }else{
+            return back()->withErrors(['error_msg'=>'Failed to update data'])->withInput($request->input());
+        }
+
     }
 
     /**
      * Remove the specified resource from storage.
      * @return Response
      */
-    public function destroy()
+    public function disable(Module $module)
     {
+        if($module->module_status && $module->module_name != "Management"){
+            $comReturn = Artisan::call('module:disable',['module'=>$module->module_name]);
+            $module->module_status = false;
+            if($module->save()){
+                return back()->with('success_msg','Module has been Disabled Successfully');
+            }
+        }
+        return back()->withErrors(['error_msg'=>'Failed To Disable Module']);
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     * @return Response
+     */
+    public function enable(Module $module)
+    {
+        if(!$module->module_status){
+            $comReturn = Artisan::call('module:enable',['module'=>$module->module_name]);
+            $module->module_status = true;
+            if($module->save()){
+                return back()->with('success_msg','Module has been Enabled Successfully');
+            }
+        }
+        return back()->withErrors(['error_msg'=>'Failed To Enable Module']);
     }
 }
