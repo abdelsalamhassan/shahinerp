@@ -44,4 +44,12 @@ Route::prefix('management')->middleware('auth')->group(function() {
     Route::get('pages/{page}/edit','PageController@edit');
     Route::put('pages/{page}','PageController@update');
     Route::delete('pages/{page}','PageController@destroy');
+
+    /* Users Routes*/
+    Route::get('users','UserController@index');
+    Route::post('users','UserController@store');
+    Route::get('users/{user}/edit','UserController@edit');
+//    Route::put('groups/{group}','GroupController@update');
+//    Route::delete('groups/{group}','GroupController@destroy');
+
 });
