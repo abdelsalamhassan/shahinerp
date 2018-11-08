@@ -11,4 +11,8 @@ class page extends Model
     public function sections(){
     	return $this->hasMany(Section::class);
 	}
+
+	public function unit(){
+        return $this->belongsTo(Unit::class);
+    }
 }

@@ -2,6 +2,7 @@
 
 namespace Modules\Management\Http\Controllers;
 
+use function abort;
 use function back;
 use function compact;
 use Illuminate\Http\Request;
@@ -10,6 +11,7 @@ use Illuminate\Routing\Controller;
 use Modules\Management\Entities\Module;
 use Modules\Management\Entities\Unit;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Validator;
 
 class UnitController extends Controller
 {
@@ -23,6 +25,34 @@ class UnitController extends Controller
         $units          = Unit::all();
         $moduleItems    = Module::all();
         return view('management::units.index',compact(['pageTitle','moduleItems','units']));
+    }
+
+    public function getModuleUnits(Request $request){
+        if($request->ajax()){
+            $status     = 0;
+            $message    = '';
+
+            $validator = Validator::make($request->all(), [
+                'module_id' => 'required|integer|exists:modules,id'
+            ]);
+            if($validator->fails()){
+                $message    = 'Invalid Input Data';
+                $errors     = $validator->errors();
+                return response()->json(compact(['status','message','errors']));
+            }
+
+            $module     = Module::findOrFail($request->module_id);
+            $units      = $module->units;
+            if(count($units)){
+                $status  = 1;
+                $message = 'Data has been retrieved successfully';
+            }else{
+                $message = 'Data has not been found';
+            }
+            return response()->json(compact(['status','message','units']));
+        }else{
+            abort(404);
+        }
     }
 
     /**

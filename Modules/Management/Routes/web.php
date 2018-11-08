@@ -33,7 +33,15 @@ Route::prefix('management')->middleware('auth')->group(function() {
     /* Units Routes*/
     Route::get('units','UnitController@index');
     Route::post('units','UnitController@store');
+    Route::post('units/moduleUnits','UnitController@getModuleUnits');
     Route::get('units/{unit}/edit','UnitController@edit');
     Route::put('units/{unit}','UnitController@update');
     Route::delete('units/{unit}','UnitController@destroy');
+
+    /* Pages Routes*/
+    Route::get('pages','PageController@index');
+    Route::post('pages','PageController@store');
+    Route::get('pages/{page}/edit','PageController@edit');
+    Route::put('pages/{page}','PageController@update');
+    Route::delete('pages/{page}','PageController@destroy');
 });
