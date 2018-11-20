@@ -29,9 +29,15 @@
         <div class="auth-form  ml-auto mr-auto no-float card-view pt-30 pb-30">
             <div class="row">
                 <div class="col-sm-12 col-xs-12">
-					@if ($errors->has('authentication'))
+					@if (count($errors))
+					{{--@if ($errors->has('authentication'))--}}
 					<div class="alert alert-danger alert-dismissable">
-						<button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>{{ $errors->first('authentication') }}
+						<button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>Error!
+                        <ul>
+                            @foreach($errors->all() as $error)
+                                <li>{{$error}}</li>
+                            @endforeach
+                        </ul>{{-- $errors->first('authentication') --}}
 					</div>
 					@endif
                     <div class="mb-30">

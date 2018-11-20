@@ -109,7 +109,15 @@ class UserController extends Controller
      */
     public function activate(User $user)
     {
-
+        if(!$user->is_active){
+            $user->is_active = true;
+            if($user->save()){
+                return back()->with('success_msg','User Account Has Been Activated Successfully');
+            }else{
+                return back()->withErrors(['error_msg'=>'Failed To Activate User Account']);
+            }
+        }
+        return back()->withErrors(['error_msg'=>'User Account Is Already Active']);
     }
     /**
      * Remove the specified resource from storage.
@@ -117,6 +125,14 @@ class UserController extends Controller
      */
     public function deactivate(User $user)
     {
-
+        if($user->is_active){
+            $user->is_active = false;
+            if($user->save()){
+                return back()->with('success_msg','User Account Has Been Deactivated Successfully');
+            }else{
+                return back()->withErrors(['error_msg'=>'Failed To Deactivate User Account']);
+            }
+        }
+        return back()->withErrors(['error_msg'=>'User Account Is Already Inactive']);
     }
 }

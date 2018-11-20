@@ -13,14 +13,14 @@
                         <h6 class="panel-title txt-dark">Add New System User</h6>
                     </div>
                     <div class="pull-right">
-                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
+                        <a class="pull-left inline-block mr-15 collapsed" data-toggle="collapse" href="#collapse_1" aria-expanded="false">
                             <i class="zmdi zmdi-chevron-down"></i>
                             <i class="zmdi zmdi-chevron-up"></i>
                         </a>
                     </div>
                     <div class="clearfix"></div>
                 </div>
-                <div  id="collapse_1" class="panel-wrapper collapse in">
+                <div  id="collapse_1" class="panel-wrapper collapse">
                     <div  class="panel-body">
                         <div class="form-wrap">
                             <form method="POST" action="/management/users/">
@@ -136,7 +136,7 @@
                                                     @else
                                                     <form class="inline-block" method="post" action="/management/users/{{$user->id}}/activate">
                                                         @csrf
-                                                        <button type="submit" class="btn btn-danger btn-icon-anim btn-square btn-xsm">
+                                                        <button type="submit" class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                             <i class="fa fa-check"></i>
                                                         </button>
                                                     </form>

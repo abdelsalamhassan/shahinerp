@@ -11,7 +11,7 @@
 |
 */
 
-Route::prefix('management')->middleware('auth')->group(function() {
+Route::prefix('management')->middleware(['auth','isActive'])->group(function() {
     Route::get('/', 'ManagementController@index')->name('management.home');
 
     /* Groups Routes*/
@@ -54,4 +54,10 @@ Route::prefix('management')->middleware('auth')->group(function() {
     Route::post('users/{user}/deactivate','UserController@deactivate');
 //    Route::delete('groups/{group}','GroupController@destroy');
 
+    /* Pages Routes*/
+    Route::get('sections','SectionController@index');
+//    Route::post('pages','PageController@store');
+//    Route::get('pages/{page}/edit','PageController@edit');
+//    Route::put('pages/{page}','PageController@update');
+//    Route::delete('pages/{page}','PageController@destroy');
 });
