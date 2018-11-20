@@ -23,20 +23,30 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form action="/management/groups/{{$group->id}}" method="post">
+                            <form action="/management/users/{{$user->id}}" method="post">
                                 @csrf
                                 @method('PUT')
                                 <div class="form-group">
-                                    <label class="control-label mb-10 text-left">Group Name</label>
-                                    <input name="group_name" type="text" class="form-control" value="{{ $group->group_name }}" required>
+                                    <label for="name" class="control-label mb-10 text-left">{{ __('Name') }}</label>
+                                    <input id="name" type="text" class="form-control" name="name" value="{{ $user->name }}" required autofocus>
                                 </div>
+
                                 <div class="form-group">
-                                    <label class="control-label mb-10 text-left">Group Description</label>
-                                    <textarea name="group_desc" class="form-control" rows="5" required>{{ $group->group_desc }}</textarea>
+                                    <label for="email" class="control-label mb-10 text-left">{{ __('E-Mail Address') }}</label>
+                                    <input id="email" type="email" class="form-control input-sm" name="email" value="{{ $user->email }}" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="password-confirm" class="control-label mb-10 text-left">{{ __('User Group') }}</label>
+                                    <select class="form-control select2" id="user_groups" name="user_groups[]" multiple>
+                                        @foreach($groups as $group)
+                                            <option value="{{$group->id}}" @if(is_array($user->groupsIds())&& in_array($group->id,$user->groupsIds())) selected @endif>{{$group->group_name}}</option>
+                                        @endforeach
+                                    </select>
                                 </div>
                                 <div class="form-group mb-0">
                                     <button type="submit" class="btn btn-primary btn-icon-anim">Save Data</button>
-                                    <a href="/management/groups" class="btn btn-default ml-10 btn-icon-anim">
+                                    <a href="/management/users" class="btn btn-default ml-10 btn-icon-anim">
                                         Cancel
                                     </a>
                                 </div>
@@ -48,4 +58,13 @@
         </div>
     </div>
     <!-- /Form Row -->
+@endsection
+
+@section('addScripts')
+    <script>
+        $(document).ready(function(){
+            /* Select2 Init*/
+            $(".select2").select2();
+        });
+    </script>
 @endsection
