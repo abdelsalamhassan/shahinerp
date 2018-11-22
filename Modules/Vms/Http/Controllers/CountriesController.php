@@ -16,8 +16,8 @@ class CountriesController extends Controller
     public function index()
     {
 		$countries = Country::all();
-		
-        return view('vms::countries.countries',compact('countries'));
+        $pageTitle = "Countries";
+        return view('vms::countries.countries',compact(['countries','pageTitle']));
     }
 
     /**

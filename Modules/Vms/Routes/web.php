@@ -11,8 +11,18 @@
 |
 */
 
-Route::prefix('vms')->group(function() {
+Route::prefix('vms')->middleware('auth')->group(function() {
     Route::get('/', 'VmsController@index')->name('vmsHome');
 	Route::get('countries','CountriesController@index');
 	Route::resource('cars','CarsController');
+
+	/*Vehicles Types*/
+	Route::get('VehicleTypes','VehicleTypeController@index');
+	Route::post('VehicleTypes','VehicleTypeController@store');
+    Route::get('VehicleTypes/{vehicleType}/edit','VehicleTypeController@edit');
+    Route::put('VehicleTypes/{vehicleType}','VehicleTypeController@update');
+    Route::delete('VehicleTypes/{vehicleType}','VehicleTypeController@destroy');
+
+
+
 });

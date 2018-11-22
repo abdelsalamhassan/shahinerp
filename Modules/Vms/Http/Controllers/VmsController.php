@@ -14,7 +14,8 @@ class VmsController extends Controller
      */
     public function index()
     {
-        return view('vms::index');
+        $pageTitle = "VMS";
+        return view('vms::index',compact('pageTitle'));
     }
 
     /**
