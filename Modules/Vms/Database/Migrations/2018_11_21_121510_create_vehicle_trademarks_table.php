@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateCountriesTable extends Migration
+class CreateVehicleTrademarksTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,12 +13,12 @@ class CreateCountriesTable extends Migration
      */
     public function up()
     {
-        Schema::create('countries', function (Blueprint $table) {
+        Schema::create('vehicle_trademarks', function (Blueprint $table) {
             $table->increments('id');
-			$table->string('country_name_ar')->unique();
-			$table->string('country_name_en')->unique();
-			$table->integer('user_id')->unsigned();
-			$table->foreign('user_id')->references('id')->on('users');
+            $table->string('vehicle_trademark_ar')->unique();
+            $table->string('vehicle_trademark_en')->unique();
+            $table->integer('added_by')->unsigned();
+            $table->foreign('added_by')->references('id')->on('users');
             $table->timestamps();
         });
     }
@@ -30,6 +30,6 @@ class CreateCountriesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('countries');
+        Schema::dropIfExists('vehicle_trademark');
     }
 }
