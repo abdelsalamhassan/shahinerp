@@ -4,7 +4,7 @@
     <!-- Form Row -->
     <div class="row">
         <div class="col-md-12">
-            <div class="panel panel-default card-view border-panel">
+            <div id="edit_page_form_panel" class="panel panel-default card-view border-panel">
                 <div class="refresh-container">
                     <div class="la-anim-1"></div>
                 </div>
@@ -23,24 +23,32 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form action="/management/units/{{$unit->id}}" method="post">
+                            <form action="/management/pages/{{$page->id}}" method="post">
                                 @csrf
                                 @method('PUT')
                                 <div class="form-group">
                                     <label class="control-label mb-10 text-left">Model Name</label>
-                                    <select name="module_id" class="form-control select2" required>
+                                    <select name="module_id" id="module_id" class="form-control select2" required>
                                         @foreach($moduleItems as $moduleItem)
-                                            <option value="{{$moduleItem->id}}" @if($unit->module_id == $moduleItem->id) selected @endif>{{$moduleItem->module_name}}</option>
+                                            <option value="{{$moduleItem->id}}" @if($pageModule->id == $moduleItem->id) selected @endif>{{$moduleItem->module_name}}</option>
                                         @endforeach
                                     </select>
                                 </div>
                                 <div class="form-group">
                                     <label class="control-label mb-10 text-left">Unit Name</label>
-                                    <input name="unit_name" type="text" class="form-control input-sm" value="{{ $unit->unit_name }}" required>
+                                    <select id="unit_id" name="unit_id" class="form-control select2" required>
+                                        @foreach($moduleUnits as $moduleUnit)
+                                            <option value="{{$moduleUnit->id}}" @if($pageUnit->id == $moduleUnit->id) selected @endif>{{$moduleUnit->unit_name}}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label mb-10 text-left">Page Name</label>
+                                    <input name="page_name" type="text" class="form-control input-sm" value="{{ $page->page_name }}" required>
                                 </div>
                                 <div class="form-group mb-0">
                                     <button type="submit" class="btn btn-primary btn-icon-anim">Save Data</button>
-                                    <a href="/management/units" class="btn btn-default ml-10 btn-icon-anim">
+                                    <a href="/management/pages" class="btn btn-default ml-10 btn-icon-anim">
                                         Cancel
                                     </a>
                                 </div>
@@ -52,4 +60,75 @@
         </div>
     </div>
     <!-- /Form Row -->
+@endsection
+
+
+
+@section('addScripts')
+    <script>
+        $(document).ready(function(){
+            $('select#module_id').change(function(){
+                var module  = $(this).val();
+                var csrf    = $('meta[name="csrf-token"]').attr('content');
+                $('select#unit_id').empty();
+                $.ajax({
+                    url : '/management/units/moduleUnits/',
+                    type: 'POST',
+                    dataType: 'json',
+                    data: {
+                        _token      : csrf,
+                        module_id   : module
+                    },
+                    beforeSend: function() {
+                        $('div#edit_page_form_panel').block({
+                            message: '<i class="fa fa-spin fa-refresh fa-2x"></i>',
+                            overlayCSS: {
+                                backgroundColor: '#fff',
+                                opacity: 0.8,
+                                cursor: 'wait'
+                            },
+                            css: {
+                                border: 0,
+                                padding: 0,
+                                backgroundColor: 'transparent'
+                            }
+                        });
+                    },
+                    success: function(result){
+                        if(result.status){
+                            for(idx in result.units){
+                                $('select#unit_id').append('<option value="'+result.units[idx].id+'">'+result.units[idx].unit_name+'</option>');
+                            }
+                        }else{
+                            swal('Error',result.message,'error');
+                        }
+                    },
+                    error:function(reqObject,errStatus,errThrown){
+                        swal('Unexpected Error','Code('+errStatus+') : '+errThrown+', Please Contact System Admin.','error');
+                    },
+                    complete:function(){
+                        $('div#edit_page_form_panel').unblock();
+                    }
+                });
+            });
+            // swal("Good job!", "You clicked the button!", "success");
+
+            /*$('div#add_page_form_panel').block({
+                message: '<i class="fa fa-spin fa-refresh fa-2x"></i>',
+                timeout: 2000, //unblock after 2 seconds
+                overlayCSS: {
+                    backgroundColor: '#fff',
+                    opacity: 0.8,
+                    cursor: 'wait'
+                },
+                css: {
+                    border: 0,
+                    padding: 0,
+                    backgroundColor: 'transparent'
+                }
+            });*/
+            /* Select2 Init*/
+            $(".select2").select2();
+        });
+    </script>
 @endsection

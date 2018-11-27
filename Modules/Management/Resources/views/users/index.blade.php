@@ -129,14 +129,14 @@
                                                     @if($user->is_active)
                                                     <form class="inline-block" method="post" action="/management/users/{{$user->id}}/deactivate">
                                                         @csrf
-                                                        <button type="submit" class="btn btn-danger btn-icon-anim btn-square btn-xsm">
+                                                        <button type="submit" class="btn btn-danger btn-icon-anim btn-square btn-xsm btn-deactivate-user">
                                                             <i class="fa fa-ban"></i>
                                                         </button>
                                                     </form>
                                                     @else
                                                     <form class="inline-block" method="post" action="/management/users/{{$user->id}}/activate">
                                                         @csrf
-                                                        <button type="submit" class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                                        <button type="submit" class="btn btn-success btn-icon-anim btn-square btn-xsm btn-activate-user">
                                                             <i class="fa fa-check"></i>
                                                         </button>
                                                     </form>
@@ -161,8 +161,16 @@
 @section('addScripts')
     <script>
         $(document).ready(function(){
-            /* Select2 Init*/
-            $(".select2").select2();
+
+            $('button.btn-activate-user').click(function (e) {
+                e.preventDefault();
+                confirm($(this), 'Are you sure you want to activate user ?', '');
+            });
+
+            $('button.btn-deactivate-user').click(function (e) {
+                e.preventDefault();
+                confirm($(this), 'Are you sure you want to deactivate user ?', '');
+            });
         });
     </script>
 @endsection

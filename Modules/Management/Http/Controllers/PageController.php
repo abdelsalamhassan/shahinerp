@@ -7,8 +7,13 @@ use function compact;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Validation\Rule;
 use Modules\Management\Entities\Page;
 use Modules\Management\Entities\Module;
+use Illuminate\Support\Facades\Validator;
+use Modules\Management\Entities\Unit;
+use Modules\Management\Entities\User;
+use function redirect;
 
 class PageController extends Controller
 {
@@ -18,7 +23,7 @@ class PageController extends Controller
      */
     public function index()
     {
-        $pageTitle      = 'Modules Units';
+        $pageTitle      = 'Modules Unit Pages';
         $moduleItems    = Module::all();
         $pages          = Page::all();
         return view('management::pages.index',compact(['pageTitle','moduleItems','pages']));
@@ -49,21 +54,17 @@ class PageController extends Controller
     }
 
     /**
-     * Show the specified resource.
-     * @return Response
-     */
-    public function show()
-    {
-        return view('management::show');
-    }
-
-    /**
      * Show the form for editing the specified resource.
      * @return Response
      */
-    public function edit()
+    public function edit(Page $page)
     {
-        return view('management::edit');
+        $pageTitle      = "Edit Page Info";
+        $moduleItems    = Module::all();
+        $moduleUnits    = $page->unit->module->units;
+        $pageUnit       = $page->unit;
+        $pageModule     = $page->unit->module;
+        return view('management::pages.edit',compact(['pageTitle','page','moduleItems','moduleUnits','pageModule','pageUnit']));
     }
 
     /**
@@ -71,15 +72,71 @@ class PageController extends Controller
      * @param  Request $request
      * @return Response
      */
-    public function update(Request $request)
+    public function update(Request $request, Page $page)
     {
+        $request->validate([
+            'unit_id'   => 'required|integer|exists:units,id',
+            'page_name' => [
+                'required',
+                'max:255',
+                Rule::unique('pages')->ignore($page->id)
+            ]
+        ]);
+        $page->unit_id      = $request->unit_id;
+        $page->page_name    = $request->page_name;
+
+        if($page->save()){
+            return redirect('management/pages')->with('success_msg','Data has been saved successfully');
+        }else{
+            return back()->withErrors(['error_msg'=>'Failed to save data'])->withInput($request->input());
+        }
+
     }
 
     /**
      * Remove the specified resource from storage.
      * @return Response
      */
-    public function destroy()
+    public function destroy(Page $page)
     {
+        $sections = $page->sections;
+        if(count($sections)){
+            return back()->withErrors(['error_msg'=>'Cannot delete unit with related pages']);
+        }
+
+        if($page->delete()){
+            return back()->with('success_msg','Page has been deleted successfully');
+        }else{
+            return back()->withErrors(['error_msg'=>'Failed to delete data']);
+        }
     }
+
+    public function getUnitPages(Request $request){
+    if($request->ajax()){
+        $status     = 0;
+        $message    = '';
+
+        $validator = Validator::make($request->all(), [
+            'unit_id' => 'required|integer|exists:units,id'
+        ]);
+        if($validator->fails()){
+            $message    = 'Invalid Input Data';
+            $errors     = $validator->errors();
+            return response()->json(compact(['status','message','errors']));
+        }
+
+        $unit   = Unit::findOrFail($request->unit_id);
+        $pages  = $unit->pages;
+        if(count($pages)){
+            $status  = 1;
+            $message = 'Data has been retrieved successfully';
+        }else{
+            $message = 'Data has not been found';
+        }
+        return response()->json(compact(['status','message','pages']));
+    }else{
+        abort(404);
+    }
+}
+
 }

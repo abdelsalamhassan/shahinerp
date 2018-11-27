@@ -18,8 +18,17 @@ class SectionController extends Controller
     {
         $pageTitle      = 'Modules Units';
         $moduleItems    = Module::all();
+
+        $firstModule    = $moduleItems->first();
+
+        $units          = $firstModule->units;
+        $firstUnit      = $units->first();
+
+        $pages          = $firstUnit->pages;
+
         $sections       = Section::all();
-        return view('management::sections.index',compact(['pageTitle','moduleItems','sections']));
+
+        return view('management::sections.index',compact(['pageTitle','moduleItems','units','pages','sections']));
     }
 
     /**

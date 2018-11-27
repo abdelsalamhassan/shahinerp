@@ -97,7 +97,7 @@
                                                 <form class="inline-block" method="post" action="/management/pages/{{$page->id}}">
                                                     @csrf
                                                     @method('DELETE')
-                                                    <button type="submit" class="btn btn-danger btn-icon-anim btn-square btn-xsm">
+                                                    <button type="submit" class="btn btn-danger btn-icon-anim btn-square btn-xsm btn-delete-item">
                                                         <i class="fa fa-trash"></i>
                                                     </button>
                                                 </form>
@@ -134,19 +134,7 @@
                         module_id   : module
                     },
                     beforeSend: function() {
-                        $('div#add_page_form_panel').block({
-                            message: '<i class="fa fa-spin fa-refresh fa-2x"></i>',
-                            overlayCSS: {
-                                backgroundColor: '#fff',
-                                opacity: 0.8,
-                                cursor: 'wait'
-                            },
-                            css: {
-                                border: 0,
-                                padding: 0,
-                                backgroundColor: 'transparent'
-                            }
-                        });
+                        blockElement($('div#add_page_form_panel'));
                     },
                     success: function(result){
                         if(result.status){
@@ -154,33 +142,17 @@
                                 $('select#unit_id').append('<option value="'+result.units[idx].id+'">'+result.units[idx].unit_name+'</option>');
                             }
                         }else{
-                            swal('Error',result.message,'error');
+                            showError('Error',result.message);
                         }
                     },
                     error:function(reqObject,errStatus,errThrown){
-                        swal('Unexpected Error','Code('+errStatus+') : '+errThrown+', Please Contact System Admin.','error');
+                        showError('Unexpected Error','Code('+errStatus+') : '+errThrown+', Please Contact System Admin.');
                     },
                     complete:function(){
                         $('div#add_page_form_panel').unblock();
                     }
                 });
             });
-            // swal("Good job!", "You clicked the button!", "success");
-
-            /*$('div#add_page_form_panel').block({
-                message: '<i class="fa fa-spin fa-refresh fa-2x"></i>',
-                timeout: 2000, //unblock after 2 seconds
-                overlayCSS: {
-                    backgroundColor: '#fff',
-                    opacity: 0.8,
-                    cursor: 'wait'
-                },
-                css: {
-                    border: 0,
-                    padding: 0,
-                    backgroundColor: 'transparent'
-                }
-            });*/
             /* Select2 Init*/
             $(".select2").select2().trigger('change');
         });

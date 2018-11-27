@@ -36,11 +36,19 @@
                                 <div class="form-group">
                                     <label class="control-label mb-10 text-left">Unit Name</label>
                                     <select id="unit_id" name="unit_id" class="form-control select2" required>
+                                        @forelse($units as $unit)
+                                            <option value="{{$unit->id}}" @if(old('unit_id') == $unit->id) selected @endif>{{$unit->unit_name}}</option>
+                                        @empty
+                                        @endforelse
                                     </select>
                                 </div>
                                 <div class="form-group">
                                     <label class="control-label mb-10 text-left">Page Name</label>
-                                    <select id=page_id" name="page_id" class="form-control select2" required>
+                                    <select id="page_id" name="page_id" class="form-control select2" required>
+                                        @forelse($pages as $page)
+                                            <option value="{{$page->id}}" @if(old('page_id') == $page->id) selected @endif>{{$page->page_name}}</option>
+                                        @empty
+                                        @endforelse
                                     </select>
                                 </div>
                                 <div class="form-group">
@@ -104,7 +112,7 @@
                                                 <form class="inline-block" method="post" action="/management/sections/{{$section->id}}">
                                                     @csrf
                                                     @method('DELETE')
-                                                    <button type="submit" class="btn btn-danger btn-icon-anim btn-square btn-xsm">
+                                                    <button type="submit" class="btn btn-danger btn-icon-anim btn-square btn-xsm btn-delete-item">
                                                         <i class="fa fa-trash"></i>
                                                     </button>
                                                 </form>
@@ -132,6 +140,7 @@
                 var module  = $(this).val();
                 var csrf    = $('meta[name="csrf-token"]').attr('content');
                 $('select#unit_id').empty();
+                $('select#page_id').empty();
                 $.ajax({
                     url : '/management/units/moduleUnits/',
                     type: 'POST',
@@ -141,19 +150,7 @@
                         module_id   : module
                     },
                     beforeSend: function() {
-                        $('div#add_page_form_panel').block({
-                            message: '<i class="fa fa-spin fa-refresh fa-2x"></i>',
-                            overlayCSS: {
-                                backgroundColor: '#fff',
-                                opacity: 0.8,
-                                cursor: 'wait'
-                            },
-                            css: {
-                                border: 0,
-                                padding: 0,
-                                backgroundColor: 'transparent'
-                            }
-                        });
+                        blockElement($('div#add_page_form_panel'));
                     },
                     success: function(result){
                         if(result.status){
@@ -161,35 +158,53 @@
                                 $('select#unit_id').append('<option value="'+result.units[idx].id+'">'+result.units[idx].unit_name+'</option>');
                             }
                         }else{
-                            swal('Error',result.message,'error');
+                            showError('Error',result.message);
                         }
                     },
                     error:function(reqObject,errStatus,errThrown){
-                        swal('Unexpected Error','Code('+errStatus+') : '+errThrown+', Please Contact System Admin.','error');
+                        showError('Unexpected Error','Code('+errStatus+') : '+errThrown+', Please Contact System Admin.');
+                    },
+                    complete:function(){
+                        $('div#add_page_form_panel').unblock();
+                        $('select#unit_id').trigger('change');
+                    }
+                });
+            });
+
+            $('select#unit_id').change(function(){
+                var unit  = $(this).val();
+                var csrf    = $('meta[name="csrf-token"]').attr('content');
+                $('select#page_id').empty();
+                $.ajax({
+                    url : '/management/pages/unitPages/',
+                    type: 'POST',
+                    dataType: 'json',
+                    data: {
+                        _token      : csrf,
+                        unit_id   : unit
+                    },
+                    beforeSend: function() {
+                        blockElement($('div#add_page_form_panel'));
+                    },
+                    success: function(result){
+                        if(result.status){
+                            for(idx in result.pages){
+                                $('select#page_id').append('<option value="'+result.pages[idx].id+'">'+result.pages[idx].page_name+'</option>');
+                            }
+                        }else{
+                            showError('Error',result.message);
+                        }
+                    },
+                    error:function(reqObject,errStatus,errThrown){
+                        showError('Unexpected Error','Code('+errStatus+') : '+errThrown+', Please Contact System Admin.');
                     },
                     complete:function(){
                         $('div#add_page_form_panel').unblock();
                     }
                 });
             });
-            // swal("Good job!", "You clicked the button!", "success");
-
-            /*$('div#add_page_form_panel').block({
-                message: '<i class="fa fa-spin fa-refresh fa-2x"></i>',
-                timeout: 2000, //unblock after 2 seconds
-                overlayCSS: {
-                    backgroundColor: '#fff',
-                    opacity: 0.8,
-                    cursor: 'wait'
-                },
-                css: {
-                    border: 0,
-                    padding: 0,
-                    backgroundColor: 'transparent'
-                }
-            });*/
             /* Select2 Init*/
-            $(".select2").select2().trigger('change');
+            $(".select2").select2();
         });
     </script>
 @endsection
