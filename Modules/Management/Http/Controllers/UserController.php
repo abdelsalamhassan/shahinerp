@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\DB;
 use Modules\Management\Entities\Group;
 use Modules\Management\Entities\User;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Validation\Rule;
 
 class UserController extends Controller
 {
@@ -56,21 +57,14 @@ class UserController extends Controller
     }
 
     /**
-     * Show the specified resource.
-     * @return Response
-     */
-    public function show()
-    {
-        return view('management::show');
-    }
-
-    /**
      * Show the form for editing the specified resource.
      * @return Response
      */
-    public function edit()
+    public function edit(User $user)
     {
-        return view('management::users.edit');
+        $groups     = Group::all();
+        $pageTitle  = 'Edit User Information';
+        return view('management::users.edit',compact(['pageTitle','user','groups']));
     }
 
     /**
@@ -78,15 +72,67 @@ class UserController extends Controller
      * @param  Request $request
      * @return Response
      */
-    public function update(Request $request)
+    public function update(Request $request,User $user)
     {
+        $request->validate([
+            'name'          => 'required|string|max:255',
+            'email' => [
+                'required',
+                'string',
+                'email',
+                'max:255',
+                Rule::unique('users')->ignore($user->id),
+            ],
+            'user_groups'   => 'required|array|exists:groups,id'
+        ]);
+        try{
+            DB::beginTransaction();
+
+            $user->name     =  $request->name;
+            $user->email    =  $request->email;
+            $user->save();
+
+            $user->groups()->sync($request->user_groups);
+
+            DB::commit();
+
+            return  redirect('/management/users')->with('success_msg','User Account Has Been Updated Successfully');
+        }catch (Exception $e){
+            DB::rollBack();
+            return back()->withErrors(['error_msg'=>'Failed To Update User Account'])->withInput($request->input());
+        }
     }
 
     /**
      * Remove the specified resource from storage.
      * @return Response
      */
-    public function destroy()
+    public function activate(User $user)
     {
+        if(!$user->is_active){
+            $user->is_active = true;
+            if($user->save()){
+                return back()->with('success_msg','User Account Has Been Activated Successfully');
+            }else{
+                return back()->withErrors(['error_msg'=>'Failed To Activate User Account']);
+            }
+        }
+        return back()->withErrors(['error_msg'=>'User Account Is Already Active']);
+    }
+    /**
+     * Remove the specified resource from storage.
+     * @return Response
+     */
+    public function deactivate(User $user)
+    {
+        if($user->is_active){
+            $user->is_active = false;
+            if($user->save()){
+                return back()->with('success_msg','User Account Has Been Deactivated Successfully');
+            }else{
+                return back()->withErrors(['error_msg'=>'Failed To Deactivate User Account']);
+            }
+        }
+        return back()->withErrors(['error_msg'=>'User Account Is Already Inactive']);
     }
 }

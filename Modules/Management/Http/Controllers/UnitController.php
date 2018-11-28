@@ -101,7 +101,7 @@ class UnitController extends Controller
             'unit_name' => [
                 'required',
                 'max:255',
-                Rule::unique('units')->ignore($unit->id),
+                Rule::unique('units')->ignore($unit->id)
             ],
             'module_id' => 'required|integer|exists:modules,id'
         ]);

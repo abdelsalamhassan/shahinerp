@@ -127,6 +127,74 @@
 <!-- Init JavaScript -->
 <script src="{{asset('dist/js/init.js')}}"></script>
 
+<script>
+    function blockElement($element){
+        $element.block({
+            message: '<i class="fa fa-spin fa-refresh fa-2x"></i>',
+            overlayCSS: {
+                backgroundColor: '#fff',
+                opacity: 0.8,
+                cursor: 'wait'
+            },
+            css: {
+                border: 0,
+                padding: 0,
+                backgroundColor: 'transparent'
+            }
+        });
+    }
+
+    function confirm($submitButton, $title, $text){
+        swal({
+            title: $title.toString(),
+            text: $text.toString(),
+            type: "warning",
+            showCancelButton: true,
+            dangerMode: true,
+            confirmButtonText: "Confirm",
+            confirmButtonColor: "red",
+            cancelButtonText: "Cancel",
+            closeOnConfirm: false
+        }, function(isConfirmed){
+            if(isConfirmed){
+                $formElement = $submitButton.parent('form');
+                $linkElement = $submitButton.parent('a');
+                if($formElement.length){
+                    $formElement.submit();
+                }else if($linkElement.length){
+                    window.location.href = $linkElement.attr('href');
+                }else{
+                    showError('Error','Invalid Operation.');
+                }
+            }else{
+                return false;
+            }
+        });
+
+    }
+
+    function showError($title, $text) {
+        swal($title.toString(),$text.toString(),'error')
+    }
+
+    function showSuccess($title, $text) {
+        swal($title.toString(),$text.toString(),'success')
+    }
+
+    function showWarning($title, $text) {
+        swal($title.toString(),$text.toString(),'warning')
+    }
+
+    $(document).ready(function(){
+        $(".select2").select2();
+
+        $('button.btn-delete-item').click(function (e) {
+            e.preventDefault();
+            confirm($(this), 'Are you sure you want to delete the record ?', 'The record will be permanently deleted from system.')
+        });
+    })
+</script>
+
 </body>
 
 </html>

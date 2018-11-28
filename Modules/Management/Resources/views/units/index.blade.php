@@ -90,7 +90,7 @@
                                                 <form class="inline-block" method="post" action="/management/units/{{$unit->id}}">
                                                     @csrf
                                                     @method('DELETE')
-                                                    <button type="submit" class="btn btn-danger btn-icon-anim btn-square btn-xsm">
+                                                    <button type="submit" class="btn btn-danger btn-icon-anim btn-square btn-xsm btn-delete-item">
                                                         <i class="fa fa-trash"></i>
                                                     </button>
                                                 </form>
@@ -108,14 +108,4 @@
         </div>
     </div>
     <!-- /DataTable Row -->
-@endsection
-
-
-@section('addScripts')
-<script>
-    $(document).ready(function(){
-        /* Select2 Init*/
-        $(".select2").select2();
-    });
-</script>
 @endsection

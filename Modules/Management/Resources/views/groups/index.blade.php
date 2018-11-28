@@ -86,7 +86,7 @@
                                                 <form class="inline-block" method="post" action="/management/groups/{{$group->id}}">
                                                     @csrf
                                                     @method('DELETE')
-                                                    <button type="submit" class="btn btn-danger btn-icon-anim btn-square btn-xsm">
+                                                    <button type="submit" class="btn btn-danger btn-icon-anim btn-square btn-xsm btn-delete-item">
                                                         <i class="fa fa-trash"></i>
                                                     </button>
                                                 </form>

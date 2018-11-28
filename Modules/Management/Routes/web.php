@@ -11,7 +11,7 @@
 |
 */
 
-Route::prefix('management')->middleware('auth')->group(function() {
+Route::prefix('management')->middleware(['auth','isActive'])->group(function() {
     Route::get('/', 'ManagementController@index')->name('management.home');
 
     /* Groups Routes*/
@@ -41,6 +41,7 @@ Route::prefix('management')->middleware('auth')->group(function() {
     /* Pages Routes*/
     Route::get('pages','PageController@index');
     Route::post('pages','PageController@store');
+    Route::post('pages/unitPages','PageController@getUnitPages');
     Route::get('pages/{page}/edit','PageController@edit');
     Route::put('pages/{page}','PageController@update');
     Route::delete('pages/{page}','PageController@destroy');
@@ -49,7 +50,15 @@ Route::prefix('management')->middleware('auth')->group(function() {
     Route::get('users','UserController@index');
     Route::post('users','UserController@store');
     Route::get('users/{user}/edit','UserController@edit');
-//    Route::put('groups/{group}','GroupController@update');
+    Route::put('users/{user}','UserController@update');
+    Route::post('users/{user}/activate','UserController@activate');
+    Route::post('users/{user}/deactivate','UserController@deactivate');
 //    Route::delete('groups/{group}','GroupController@destroy');
 
+    /* Sections Routes*/
+    Route::get('sections','SectionController@index');
+//    Route::post('pages','PageController@store');
+//    Route::get('pages/{page}/edit','PageController@edit');
+//    Route::put('pages/{page}','PageController@update');
+//    Route::delete('pages/{page}','PageController@destroy');
 });

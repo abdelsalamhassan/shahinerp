@@ -73,7 +73,7 @@ class LoginController extends Controller
 				return redirect()
 					->back()
 					->withInput($request->only($this->username(), 'remember'))
-					->withErrors(['authentication' => __('Your User Account Has Been Deactivated')]);
+					->withErrors(['authentication' => __('Your User Account Is Currently Inactive')]);
 			}
 		}
 		/*if ($this->attemptLogin($request)) {

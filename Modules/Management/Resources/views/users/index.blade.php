@@ -13,14 +13,14 @@
                         <h6 class="panel-title txt-dark">Add New System User</h6>
                     </div>
                     <div class="pull-right">
-                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
+                        <a class="pull-left inline-block mr-15 collapsed" data-toggle="collapse" href="#collapse_1" aria-expanded="false">
                             <i class="zmdi zmdi-chevron-down"></i>
                             <i class="zmdi zmdi-chevron-up"></i>
                         </a>
                     </div>
                     <div class="clearfix"></div>
                 </div>
-                <div  id="collapse_1" class="panel-wrapper collapse in">
+                <div  id="collapse_1" class="panel-wrapper collapse">
                     <div  class="panel-body">
                         <div class="form-wrap">
                             <form method="POST" action="/management/users/">
@@ -47,7 +47,7 @@
 
                                 <div class="form-group">
                                     <label for="password-confirm" class="control-label mb-10 text-left">{{ __('User Group') }}</label>
-                                    <select class="form-control select2" name="user_groups[]" multiple>
+                                    <select class="form-control select2" id="user_groups" name="user_groups[]" multiple>
                                     @foreach($groups as $group)
                                         <option value="{{$group->id}}" @if(is_array(old('user_groups'))&& in_array($group->id,old('user_groups'))) selected @endif>{{$group->group_name}}</option>
                                     @endforeach
@@ -91,6 +91,7 @@
                                             <th>User Full Name</th>
                                             <th>User E-mail</th>
                                             <th>User Status</th>
+                                            <th>User Groups</th>
                                             <th>Created At</th>
                                             <th>Options</th>
                                         </tr>
@@ -109,6 +110,14 @@
                                                     <span class="txt-danger font-weight-bold" >{{__('Inactive')}}</span>
                                                 @endif
                                             </td>
+                                            <td>
+                                            @foreach($user->groups as $group)
+                                                <span class="label label-success">{{$group->group_name}}</span>
+                                                @if(!$loop->last)
+                                                    <br />
+                                                    @endif
+                                                @endforeach
+                                            </td>
                                             <td>{{$user->created_at}}</td>
                                             <td>
                                                 <a href="/management/users/{{$user->id}}/edit">
@@ -116,13 +125,23 @@
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
-                                                <form class="inline-block" method="post" action="/management/users/{{$user->id}}">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="submit" class="btn btn-danger btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-trash"></i>
-                                                    </button>
-                                                </form>
+                                                @if($user->name != 'admin')
+                                                    @if($user->is_active)
+                                                    <form class="inline-block" method="post" action="/management/users/{{$user->id}}/deactivate">
+                                                        @csrf
+                                                        <button type="submit" class="btn btn-danger btn-icon-anim btn-square btn-xsm btn-deactivate-user">
+                                                            <i class="fa fa-ban"></i>
+                                                        </button>
+                                                    </form>
+                                                    @else
+                                                    <form class="inline-block" method="post" action="/management/users/{{$user->id}}/activate">
+                                                        @csrf
+                                                        <button type="submit" class="btn btn-success btn-icon-anim btn-square btn-xsm btn-activate-user">
+                                                            <i class="fa fa-check"></i>
+                                                        </button>
+                                                    </form>
+                                                    @endif
+                                                @endif
                                             </td>
                                         </tr>
                                         @empty
@@ -142,8 +161,16 @@
 @section('addScripts')
     <script>
         $(document).ready(function(){
-            /* Select2 Init*/
-            $(".select2").select2();
+
+            $('button.btn-activate-user').click(function (e) {
+                e.preventDefault();
+                confirm($(this), 'Are you sure you want to activate user ?', '');
+            });
+
+            $('button.btn-deactivate-user').click(function (e) {
+                e.preventDefault();
+                confirm($(this), 'Are you sure you want to deactivate user ?', '');
+            });
         });
     </script>
 @endsection

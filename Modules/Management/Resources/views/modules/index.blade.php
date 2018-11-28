@@ -47,13 +47,13 @@
                                                 @if($module->module_name != 'Management')
                                                     @if($module->module_status)
                                                         <a href="/management/modules/{{$module->id}}/disable" title="Disable">
-                                                            <button class="btn btn-danger btn-icon-anim btn-square btn-xsm">
+                                                            <button class="btn btn-danger btn-icon-anim btn-square btn-xsm btn-disable-module">
                                                                 <i class="fa fa-times-circle"></i>
                                                             </button>
                                                         </a>
                                                     @else
                                                         <a href="/management/modules/{{$module->id}}/enable" title="Enable">
-                                                            <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                                            <button class="btn btn-success btn-icon-anim btn-square btn-xsm btn-enable-module">
                                                                 <i class="fa fa-check-square"></i>
                                                             </button>
                                                         </a>
@@ -73,4 +73,19 @@
         </div>
     </div>
     <!-- /DataTable Row -->
+@endsection
+
+@section('addScripts')
+    <script>
+        $(document).ready(function(){
+            $('button.btn-disable-module').click(function (e) {
+                e.preventDefault();
+                return confirm($(this), 'Are you sure you want to disable module ?', '');
+            });
+            $('button.btn-enable-module').click(function (e) {
+                e.preventDefault();
+                return confirm($(this), 'Are you sure you want to enable module ?', '');
+            });
+        });
+    </script>
 @endsection
