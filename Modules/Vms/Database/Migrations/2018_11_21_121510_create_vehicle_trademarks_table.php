@@ -30,6 +30,6 @@ class CreateVehicleTrademarksTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('vehicle_trademark');
+        Schema::dropIfExists('vehicle_trademarks');
     }
 }

@@ -13,8 +13,6 @@
 
 Route::prefix('vms')->middleware('auth')->group(function() {
     Route::get('/', 'VmsController@index')->name('vmsHome');
-	Route::get('countries','CountriesController@index');
-	Route::resource('cars','CarsController');
 
 	/*Vehicles Types*/
 	//<editor-fold>

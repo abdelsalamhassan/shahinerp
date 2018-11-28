@@ -6,7 +6,9 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Modules\Vms\Entities\VehicleModel;
-
+use Modules\Vms\Entities\VehicleTradeMark;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 class VehicleModelController extends Controller
 {
     /**
@@ -15,9 +17,10 @@ class VehicleModelController extends Controller
      */
     public function index()
     {
-        $vModels     = VehicleModel::all();
-        $pageTitle  = 'طراز المركبات';
-        return view('vms::vModels.index',compact(['pageTitle','vModels']));
+        $vModels        = VehicleModel::all();
+        $pageTitle      = 'طراز المركبات';
+        $vTrademarks    = VehicleTradeMark::all();
+        return view('vms::vModels.index',compact(['pageTitle','vModels','vTrademarks']));
     }
 
     /**
@@ -28,14 +31,16 @@ class VehicleModelController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'vehicle_model_ar'=>'required|unique:vehicle_models|max:255',
-            'vehicle_model_en'=>'required|unique:vehicle_models|max:255'
+            'vehicle_trademark_id'  =>'required|integer|exists:vehicle_trademarks,id',
+            'vehicle_model_ar'      =>'required|unique:vehicle_models|max:255',
+            'vehicle_model_en'      =>'required|unique:vehicle_models|max:255'
         ]);
 
         $vModel = new VehicleModel([
-            'vehicle_model_ar'  =>$request->vehicle_model_ar,
-            'vehicle_model_en'  =>$request->vehicle_model_en,
-            'added_by'          =>Auth::user()->id
+            'vehicle_trademark_id'  =>$request->vehicle_trademark_id,
+            'vehicle_model_ar'      =>$request->vehicle_model_ar,
+            'vehicle_model_en'      =>$request->vehicle_model_en,
+            'added_by'              =>Auth::user()->id
         ]);
 
         if($vModel->save()){
@@ -49,10 +54,10 @@ class VehicleModelController extends Controller
      * Show the form for editing the specified resource.
      * @return Response
      */
-    public function edit(VehicleModel $vModel)
+    public function edit(VehicleModel $vehicleModel)
     {
-        $pageTitle = 'تعديل نوع مركبة';
-        return view('vms::vTypes.edit',compact(['pageTitle','vModel']));
+        $pageTitle = 'تعديل طراز مركبة';
+        return view('vms::vModels.edit',compact(['pageTitle','vehicleModel']));
     }
 
     /**
@@ -60,25 +65,25 @@ class VehicleModelController extends Controller
      * @param  Request $request
      * @return Response
      */
-    public function update(Request $request, VehicleModel $vModel)
+    public function update(Request $request, VehicleModel $vehicleModel)
     {
         $request->validate([
             'vehicle_model_ar' => [
                 'required',
                 'max:255',
-                Rule::unique('vehicle_models')->ignore($vModel->id),
+                Rule::unique('vehicle_models')->ignore($vehicleModel->id),
             ],
             'vehicle_model_en' => [
                 'required',
                 'max:255',
-                Rule::unique('vehicle_models')->ignore($vModel->id),
+                Rule::unique('vehicle_models')->ignore($vehicleModel->id),
             ]
         ]);
-        $vModel->vehicle_model_ar = $request->vehicle_model_ar;
-        $vModel->vehicle_model_en = $request->vehicle_model_en;
+        $vehicleModel->vehicle_model_ar = $request->vehicle_model_ar;
+        $vehicleModel->vehicle_model_en = $request->vehicle_model_en;
 
 
-        if($vModel->save()){
+        if($vehicleModel->save()){
             return redirect('vms/VehicleModels')->with('success_msg','تمت عملية التعديل بنجاح');
         }else{
             return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());

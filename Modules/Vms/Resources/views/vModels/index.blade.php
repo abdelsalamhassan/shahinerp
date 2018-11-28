@@ -26,6 +26,15 @@
                             <form action="/vms/VehicleModels" method="post">
                                 @csrf
                                 <div class="form-group">
+                                    <label class="control-label mb-10 text-left">العلامة التجارية</label>
+                                    <select name="vehicle_trademark_id" class="select2">
+                                        @forelse($vTrademarks as $vTrademark)
+                                            <option value="{{$vTrademark->id}}">{{$vTrademark->vehicle_trademark_ar.' - '.$vTrademark->vehicle_trademark_en}}</option>
+                                            @empty
+                                        @endforelse
+                                    </select>
+                                </div>
+                                <div class="form-group">
                                     <label class="control-label mb-10 text-left">طراز المركبة - عربى</label>
                                     <input name="vehicle_model_ar" type="text" class="form-control input-sm" value="{{ old('vehicle_model_ar') }}" required>
                                 </div>
@@ -63,6 +72,7 @@
                                     <thead class="bg-primary txt-light">
                                         <tr>
                                             <th>#</th>
+                                            <th>العلامة التجارية</th>
                                             <th>طراز المركبة - عربى</th>
                                             <th>طراز المركبة - إنجليزى</th>
                                             <th>أضيف بواسطة</th>
@@ -75,6 +85,7 @@
                                     @forelse($vModels as $vModel)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
+                                            <td>{{$vModel->tradeMark->vehicle_trademark_ar.' - '.$vModel->tradeMark->vehicle_trademark_en}}</td>
                                             <td>{{$vModel->vehicle_model_ar}}</td>
                                             <td>{{$vModel->vehicle_model_en}}</td>
                                             <td>{{$vModel->user->name}}</td>
@@ -111,6 +122,7 @@
 @section('addScripts')
     <script>
         $(document).ready(function(){
+            $('select.select2').select2();
             $('button.frm_del_vtype_submit').click(function(){
                 var clickedButton = $(this);
                 swal({

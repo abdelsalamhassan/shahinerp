@@ -10,7 +10,7 @@
                 </div>
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">تعديل نوع مركبة</h6>
+                        <h6 class="panel-title txt-dark">تعديل طراز مركبة</h6>
                     </div>
                     <div class="pull-right">
                         <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -23,20 +23,20 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form action="/vms/VehicleTypes/{{$vehicleType->id}}" method="post">
+                            <form action="/vms/VehicleModels/{{$vehicleModel->id}}" method="post">
                                 @csrf
                                 @method('PUT')
                                 <div class="form-group">
-                                    <label class="control-label mb-10 text-left">نوع المركبة - عربى</label>
-                                    <input name="vehicle_type_ar" type="text" class="form-control input-sm" value="{{ $vehicleType->vehicle_type_ar }}" required>
+                                    <label class="control-label mb-10 text-left">طراز المركبة - عربى</label>
+                                    <input name="vehicle_model_ar" type="text" class="form-control input-sm" value="{{ $vehicleModel->vehicle_model_ar }}" required>
                                 </div>
                                 <div class="form-group">
-                                    <label class="control-label mb-10 text-left">نوع المركبة - إنجليزى</label>
-                                    <input name="vehicle_type_en" type="text" class="form-control input-sm" value="{{ $vehicleType->vehicle_type_en }}" required>
+                                    <label class="control-label mb-10 text-left">طراز المركبة - إنجليزى</label>
+                                    <input name="vehicle_model_en" type="text" class="form-control input-sm" value="{{ $vehicleModel->vehicle_model_en }}" required>
                                 </div>
                                 <div class="form-group mb-0">
                                     <button type="submit" class="btn btn-primary btn-icon-anim">حفظ</button>
-                                    <a href="/vms/VehicleTypes" class="btn btn-default ml-10 btn-icon-anim">
+                                    <a href="/vms/VehicleModels" class="btn btn-default ml-10 btn-icon-anim">
                                         إلغاء
                                     </a>
                                 </div>
