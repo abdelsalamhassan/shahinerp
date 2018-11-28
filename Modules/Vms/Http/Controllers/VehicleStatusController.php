@@ -5,9 +5,8 @@ namespace Modules\Vms\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
-use Modules\Vms\Entities\Country;
 
-class CountriesController extends Controller
+class VehicleStatusController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -15,9 +14,7 @@ class CountriesController extends Controller
      */
     public function index()
     {
-		$countries = Country::all();
-		
-        return view('vms::countries.countries',compact('countries'));
+        return view('vms::index');
     }
 
     /**

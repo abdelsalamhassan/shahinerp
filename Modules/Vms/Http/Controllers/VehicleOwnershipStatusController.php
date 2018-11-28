@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 
-class CarsController extends Controller
+class VehicleOwnershipStatusController extends Controller
 {
     /**
      * Display a listing of the resource.

@@ -1,0 +1,20 @@
+<?php
+
+namespace Modules\Vms\Entities;
+
+use Illuminate\Database\Eloquent\Model;
+use Modules\Management\Entities\User;
+use Modules\Vms\Entities\VehicleTrademark;
+
+class vehicleModel extends Model
+{
+    protected $fillable = ['vehicle_trademark_id','vehicle_model_ar','vehicle_model_en','added_by'];
+
+    public function user(){
+        return $this->belongsTo(User::class,'added_by');
+    }
+
+    public function tradeMark(){
+        return $this->belongsTo(VehicleTrademark::class,'vehicle_trademark_id');
+    }
+}

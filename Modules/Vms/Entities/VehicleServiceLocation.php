@@ -4,7 +4,7 @@ namespace Modules\Vms\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 
-class car extends Model
+class vehicleServiceLocation extends Model
 {
     protected $fillable = [];
 }
