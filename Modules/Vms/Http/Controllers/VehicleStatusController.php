@@ -5,6 +5,9 @@ namespace Modules\Vms\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Modules\Vms\Entities\VehicleStatus;
+use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\Auth;
 
 class VehicleStatusController extends Controller
 {
@@ -14,16 +17,9 @@ class VehicleStatusController extends Controller
      */
     public function index()
     {
-        return view('vms::index');
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
-    public function create()
-    {
-        return view('vms::create');
+        $vStatuses     = VehicleStatus::all();
+        $pageTitle  = 'حالات المركبات';
+        return view('vms::vStatuses.index',compact(['pageTitle','vStatuses']));
     }
 
     /**
@@ -33,24 +29,32 @@ class VehicleStatusController extends Controller
      */
     public function store(Request $request)
     {
-    }
+        $request->validate([
+            'vehicle_status_ar'=>'required|unique:vehicle_statuses|max:255',
+            'vehicle_status_en'=>'required|unique:vehicle_statuses|max:255'
+        ]);
 
-    /**
-     * Show the specified resource.
-     * @return Response
-     */
-    public function show()
-    {
-        return view('vms::show');
+        $vStatus = new VehicleStatus([
+            'vehicle_status_ar'   =>$request->vehicle_status_ar,
+            'vehicle_status_en'   =>$request->vehicle_status_en,
+            'added_by'          =>Auth::user()->id
+        ]);
+
+        if($vStatus->save()){
+            return back()->with('success_msg','تمت عملية الإضافة بنجاح');
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
+        }
     }
 
     /**
      * Show the form for editing the specified resource.
      * @return Response
      */
-    public function edit()
+    public function edit(VehicleStatus $vehicleStatus)
     {
-        return view('vms::edit');
+        $pageTitle = 'تعديل حالة مركبة';
+        return view('vms::vStatuses.edit',compact(['pageTitle','vehicleStatus']));
     }
 
     /**
@@ -58,15 +62,41 @@ class VehicleStatusController extends Controller
      * @param  Request $request
      * @return Response
      */
-    public function update(Request $request)
+    public function update(Request $request, VehicleStatus $vehicleStatus)
     {
+        $request->validate([
+            'vehicle_status_ar' => [
+                'required',
+                'max:255',
+                Rule::unique('vehicle_statuses')->ignore($vehicleStatus->id),
+            ],
+            'vehicle_status_en' => [
+                'required',
+                'max:255',
+                Rule::unique('vehicle_statuses')->ignore($vehicleStatus->id),
+            ]
+        ]);
+        $vehicleStatus->vehicle_status_ar = $request->vehicle_status_ar;
+        $vehicleStatus->vehicle_status_en = $request->vehicle_status_en;
+
+
+        if($vehicleStatus->save()){
+            return redirect('vms/VehicleStatuses')->with('success_msg','تمت عملية التعديل بنجاح');
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
+        }
     }
 
     /**
      * Remove the specified resource from storage.
      * @return Response
      */
-    public function destroy()
+    public function destroy(VehicleStatus $vehicleStatus)
     {
+        if($vehicleStatus->delete()){
+            return back()->with('success_msg','تمت عملية الحذف بنجاح');
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+        }
     }
 }
