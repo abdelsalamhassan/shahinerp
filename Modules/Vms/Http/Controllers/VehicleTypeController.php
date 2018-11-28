@@ -22,7 +22,6 @@ class VehicleTypeController extends Controller
         return view('vms::vTypes.index',compact(['pageTitle','vTypes']));
     }
 
-
     /**
      * Store a newly created resource in storage.
      * @param  Request $request
