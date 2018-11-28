@@ -5,6 +5,9 @@ namespace Modules\Vms\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
+use Modules\Vms\Entities\VehicleOwner;
 
 class VehicleOwnerController extends Controller
 {
@@ -14,16 +17,9 @@ class VehicleOwnerController extends Controller
      */
     public function index()
     {
-        return view('vms::index');
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
-    public function create()
-    {
-        return view('vms::create');
+        $vOwners        = VehicleOwner::all();
+        $pageTitle      = 'أسماء مالكي المركبات';
+        return view('vms::vOwners.index',compact(['pageTitle','vOwners']));
     }
 
     /**
@@ -33,24 +29,32 @@ class VehicleOwnerController extends Controller
      */
     public function store(Request $request)
     {
-    }
+        $request->validate([
+            'vehicle_owner_name_ar'      =>'required|unique:vehicle_owners|max:255',
+            'vehicle_owner_name_en'      =>'required|unique:vehicle_owners|max:255'
+        ]);
 
-    /**
-     * Show the specified resource.
-     * @return Response
-     */
-    public function show()
-    {
-        return view('vms::show');
+        $vOwner = new VehicleOwner([
+            'vehicle_owner_name_ar'      =>$request->vehicle_owner_name_ar,
+            'vehicle_owner_name_en'      =>$request->vehicle_owner_name_en,
+            'added_by'              =>Auth::user()->id
+        ]);
+
+        if($vOwner->save()){
+            return back()->with('success_msg','تمت عملية الإضافة بنجاح');
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
+        }
     }
 
     /**
      * Show the form for editing the specified resource.
      * @return Response
      */
-    public function edit()
+    public function edit(vehicleOwner $vehicleOwner)
     {
-        return view('vms::edit');
+        $pageTitle = 'تعديل إسم المالك';
+        return view('vms::vOwners.edit',compact(['pageTitle','vehicleOwner']));
     }
 
     /**
@@ -58,15 +62,41 @@ class VehicleOwnerController extends Controller
      * @param  Request $request
      * @return Response
      */
-    public function update(Request $request)
+    public function update(Request $request, vehicleOwner $vehicleOwner)
     {
+        $request->validate([
+            'vehicle_owner_name_ar' => [
+                'required',
+                'max:255',
+                Rule::unique('vehicle_owners')->ignore($vehicleOwner->id),
+            ],
+            'vehicle_owner_name_en' => [
+                'required',
+                'max:255',
+                Rule::unique('vehicle_owners')->ignore($vehicleOwner->id),
+            ]
+        ]);
+        $vehicleOwner->vehicle_owner_name_ar = $request->vehicle_owner_name_ar;
+        $vehicleOwner->vehicle_owner_name_en = $request->vehicle_owner_name_en;
+
+
+        if($vehicleOwner->save()){
+            return redirect('vms/VehicleOwners')->with('success_msg','تمت عملية التعديل بنجاح');
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
+        }
     }
 
     /**
      * Remove the specified resource from storage.
      * @return Response
      */
-    public function destroy()
+    public function destroy(VehicleOwner $vehicleOwner)
     {
+        if($vehicleOwner->delete()){
+            return back()->with('success_msg','تمت عملية الحذف بنجاح');
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+        }
     }
 }

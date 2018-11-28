@@ -5,6 +5,9 @@ namespace Modules\Vms\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Modules\Vms\Entities\VehicleServiceLocation;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 
 class VehicleServiceLocationController extends Controller
 {
@@ -14,16 +17,9 @@ class VehicleServiceLocationController extends Controller
      */
     public function index()
     {
-        return view('vms::index');
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
-    public function create()
-    {
-        return view('vms::create');
+        $vServiceLocations        = VehicleServiceLocation::all();
+        $pageTitle      = 'أماكن الخدمات';
+        return view('vms::vServiceLocations.index',compact(['pageTitle','vServiceLocations']));
     }
 
     /**
@@ -33,24 +29,32 @@ class VehicleServiceLocationController extends Controller
      */
     public function store(Request $request)
     {
-    }
+        $request->validate([
+            'vehicle_service_location_ar'      =>'required|unique:vehicle_service_locations|max:255',
+            'vehicle_service_location_en'      =>'required|unique:vehicle_service_locations|max:255'
+        ]);
 
-    /**
-     * Show the specified resource.
-     * @return Response
-     */
-    public function show()
-    {
-        return view('vms::show');
+        $vServiceLocations = new VehicleServiceLocation([
+            'vehicle_service_location_ar'      =>$request->vehicle_service_location_ar,
+            'vehicle_service_location_en'      =>$request->vehicle_service_location_en,
+            'added_by'                          =>Auth::user()->id
+        ]);
+
+        if($vServiceLocations->save()){
+            return back()->with('success_msg','تمت عملية الإضافة بنجاح');
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
+        }
     }
 
     /**
      * Show the form for editing the specified resource.
      * @return Response
      */
-    public function edit()
+    public function edit(VehicleServiceLocation $vehicleServiceLocation)
     {
-        return view('vms::edit');
+        $pageTitle = 'تعديل مكان خدمة';
+        return view('vms::vServiceLocations.edit',compact(['pageTitle','vehicleServiceLocation']));
     }
 
     /**
@@ -58,15 +62,41 @@ class VehicleServiceLocationController extends Controller
      * @param  Request $request
      * @return Response
      */
-    public function update(Request $request)
+    public function update(Request $request, VehicleServiceLocation $vehicleServiceLocation)
     {
+        $request->validate([
+            'vehicle_service_location_ar' => [
+                'required',
+                'max:255',
+                Rule::unique('vehicle_service_locations')->ignore($vehicleServiceLocation->id),
+            ],
+            'vehicle_service_location_en' => [
+                'required',
+                'max:255',
+                Rule::unique('vehicle_service_locations')->ignore($vehicleServiceLocation->id),
+            ]
+        ]);
+        $vehicleServiceLocation->vehicle_service_location_ar = $request->vehicle_service_location_ar;
+        $vehicleServiceLocation->vehicle_service_location_en = $request->vehicle_service_location_en;
+
+
+        if($vehicleServiceLocation->save()){
+            return redirect('vms/VehicleServiceLocations')->with('success_msg','تمت عملية التعديل بنجاح');
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
+        }
     }
 
     /**
      * Remove the specified resource from storage.
      * @return Response
      */
-    public function destroy()
+    public function destroy(VehicleServiceLocation $vehicleServiceLocation)
     {
+        if($vehicleServiceLocation->delete()){
+            return back()->with('success_msg','تمت عملية الحذف بنجاح');
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+        }
     }
 }
