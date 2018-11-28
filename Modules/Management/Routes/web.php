@@ -57,8 +57,8 @@ Route::prefix('management')->middleware(['auth','isActive'])->group(function() {
 
     /* Sections Routes*/
     Route::get('sections','SectionController@index');
-//    Route::post('pages','PageController@store');
-//    Route::get('pages/{page}/edit','PageController@edit');
-//    Route::put('pages/{page}','PageController@update');
-//    Route::delete('pages/{page}','PageController@destroy');
+    Route::post('sections','SectionController@store');
+//    Route::get('sections/{section}/edit','SectionController@edit');
+//    Route::put('sections/{section}','SectionController@update');
+//    Route::delete('sections/{section}','SectionController@destroy');
 });

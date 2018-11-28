@@ -32,30 +32,25 @@ class SectionController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
-    public function create()
-    {
-        return view('management::create');
-    }
-
-    /**
      * Store a newly created resource in storage.
      * @param  Request $request
      * @return Response
      */
     public function store(Request $request)
     {
-    }
+        $request->validate([
+            'page_id'       =>'required|integer|exists:pages,id',
+            'section_name'  =>'required|max:255|unique:sections'
+        ]);
 
-    /**
-     * Show the specified resource.
-     * @return Response
-     */
-    public function show()
-    {
-        return view('management::show');
+        $section = new Section;
+        $section->page_id       = $request->page_id;
+        $section->section_name  = $request->section_name;
+        if($section->save()){
+            return back()->with('success_msg','Data has been saved successfully');
+        }else{
+            return back()->withErrors(['error_msg'=>'Failed to save data'])->withInput($request->input());
+        }
     }
 
     /**
@@ -64,7 +59,12 @@ class SectionController extends Controller
      */
     public function edit()
     {
-        return view('management::edit');
+        /*$pageTitle      = "Edit Page Info";
+        $moduleItems    = Module::all();
+        $moduleUnits    = $page->unit->module->units;
+        $pageUnit       = $page->unit;
+        $pageModule     = $page->unit->module;
+        return view('management::pages.edit',compact(['pageTitle','page','moduleItems','moduleUnits','pageModule','pageUnit']));*/
     }
 
     /**
