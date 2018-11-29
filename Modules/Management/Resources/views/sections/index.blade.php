@@ -203,8 +203,6 @@
                     }
                 });
             });
-            /* Select2 Init*/
-            $(".select2").select2();
         });
     </script>
 @endsection

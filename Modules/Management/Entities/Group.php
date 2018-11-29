@@ -23,4 +23,12 @@ class group extends Model
     public function users(){
     	return $this->belongsToMany('Modules\Management\Entities\User')->withTimestamps();
 	}
+
+    public function sections(){
+        return $this->belongsToMany(Section::class,'action_group_section')->withPivot('action_id');
+    }
+
+    public function actions(){
+        return $this->belongsToMany(Action::class,'action_group_section')->withPivot('section_id');
+    }
 }

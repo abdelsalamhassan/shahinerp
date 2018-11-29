@@ -22,7 +22,7 @@ class UnitController extends Controller
     public function index()
     {
         $pageTitle      = 'Modules Units';
-        $units          = Unit::all();
+        $units          = Unit::with('module')->get();
         $moduleItems    = Module::all();
         return view('management::units.index',compact(['pageTitle','moduleItems','units']));
     }

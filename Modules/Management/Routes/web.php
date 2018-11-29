@@ -58,6 +58,13 @@ Route::prefix('management')->middleware(['auth','isActive'])->group(function() {
     /* Sections Routes*/
     Route::get('sections','SectionController@index');
     Route::post('sections','SectionController@store');
+    Route::get('sections/{section}/edit','SectionController@edit');
+    Route::put('sections/{section}','SectionController@update');
+    Route::delete('sections/{section}','SectionController@destroy');
+
+    /* Permissions Routes*/
+    Route::get('permissions','PermissionsController@index');
+//    Route::post('sections','SectionController@store');
 //    Route::get('sections/{section}/edit','SectionController@edit');
 //    Route::put('sections/{section}','SectionController@update');
 //    Route::delete('sections/{section}','SectionController@destroy');

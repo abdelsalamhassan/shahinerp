@@ -25,7 +25,7 @@ class PageController extends Controller
     {
         $pageTitle      = 'Modules Unit Pages';
         $moduleItems    = Module::all();
-        $pages          = Page::all();
+        $pages          = Page::with('unit.module')->get();
         return view('management::pages.index',compact(['pageTitle','moduleItems','pages']));
     }
 
