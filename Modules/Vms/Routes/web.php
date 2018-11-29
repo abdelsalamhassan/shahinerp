@@ -95,4 +95,12 @@ Route::prefix('vms')->middleware('auth')->group(function() {
     Route::delete('VehicleStatuses/{vehicleStatus}','VehicleStatusController@destroy');
     //</editor-fold>
 
+    /*Vehicles Classifications*/
+    //<editor-fold>
+    Route::get('VehicleClassifications','VehicleClassificationController@index');
+    Route::post('VehicleClassifications','VehicleClassificationController@store');
+    Route::get('VehicleClassifications/{vehicleClassification}/edit','VehicleClassificationController@edit');
+    Route::put('VehicleClassifications/{vehicleClassification}','VehicleClassificationController@update');
+    Route::delete('VehicleClassifications/{vehicleClassification}','VehicleClassificationController@destroy');
+    //</editor-fold>
 });
