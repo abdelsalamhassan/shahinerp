@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class action extends Model
 {
-    protected $fillable = [];
+    protected $fillable = ['action_name'];
 
 
     public function sections(){

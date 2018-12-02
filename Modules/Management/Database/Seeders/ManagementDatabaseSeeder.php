@@ -16,6 +16,6 @@ class ManagementDatabaseSeeder extends Seeder
     {
         Model::unguard();
 
-         $this->call(ModulesTableSeeder::class);
+         $this->call(ActionsTableSeeder::class);
     }
 }

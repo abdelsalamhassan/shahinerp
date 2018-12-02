@@ -9,6 +9,7 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Modules\Management\Entities\Module;
 use Modules\Management\Entities\Group;
+use Modules\Management\Entities\Action;
 
 class PermissionsController extends Controller
 {
@@ -18,10 +19,19 @@ class PermissionsController extends Controller
      */
     public function index()
     {
-        $pageTitle = "Permissions";
+        $groups             = Group::all();
+        $actions            = Action::all();
+        $pageTitle          = "Permissions";
         $permissionsModules = Module::with('units.pages.sections')->get();
-        $groups = Group::all();
-        dd($permissionsModules);
-        return view('management::permissions.index',compact(['pageTitle','permissionsModules','groups']));
+//        $firstGroupActions = $groups->first()->load('sections.actions');
+        $createAction   = Action::all()->where('action_name','=','Create')->first();
+        $readAction     = Action::all()->where('action_name','=','Read')->first();
+        $updateAction   = Action::all()->where('action_name','=','Update')->first();
+        $deleteAction   = Action::all()->where('action_name','=','Delete')->first();
+
+//        dd([$createAction,$readAction,$updateAction,$deleteAction]);
+        echo $createAction->action_name;
+        die('ss');
+        return view('management::permissions.index',compact(['pageTitle','permissionsModules','groups','actions']));
     }
 }
