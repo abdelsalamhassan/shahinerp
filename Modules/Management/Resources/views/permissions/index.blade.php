@@ -33,8 +33,27 @@
                                 </select>
                             </div>
                             <div class="form-group">
-                                <label class="control-label mb-10 text-left">Search Permissions</label>
-                                <input name="srch_perm_inp" id="srch_perm_inp" class="form-control" />
+                                <div class="input-group">
+                                    <span class="input-group-addon"><i class="fa fa-search"></i></span>
+                                    <input name="srch_perm_inp" id="srch_perm_inp" class="form-control" placeholder="Search Permissions" />
+                                </div>
+                                <div class="button-list inline-block">
+                                    <button id="btn_tree_expand_collapse_all" class="btn btn-primary btn-icon-anim btn-icon left-icon tree_collapse"> <i class="fa fa-plus"></i> <span>Expand All</span></button>
+                                    {{--<button class="btn btn-default btn-icon left-icon"> <i class="fa fa-bell"></i> <span>Default</span></button>--}}
+
+                                </div>
+                                <div class="form-inline form-group inline-block vertical-align-middle">
+                                    <label class="control-label mb-10 text-left block mt-5">Choose All Permissions :</label>
+                                    @foreach($actions as $action)
+                                        <div class="checkbox checkbox-danger inline-block  vertical-align-middle">
+                                            <input  id="chck_sel_perm_act_{{$action->id}}" class="chk_sel_permission_action" type="checkbox" value="{{$action->action_name}}" >
+                                            <label for="chck_sel_perm_act_{{$action->id}}">{{$action->action_name}}</label>
+                                        </div>
+                                    @endforeach
+                                    <button id="btn_tree_chck_all" class="btn btn-danger btn-icon-anim btn-icon left-icon"> <i class="fa fa-check-square"></i> <span>Check All</span></button>
+                                    <button id="btn_tree_unchck_all" class="btn btn-success btn-icon-anim btn-icon left-icon"> <i class="fa fa-square-o"></i> <span>Uncheck All</span></button>
+                                    <button id="btn_save_permissions" class="btn btn-primary btn-icon-anim btn-icon left-icon"> <i class="fa fa-save"></i> <span>Save Permissions</span></button>
+                                </div>
                             </div>
                             <div class="treeview" id="permissions_treeview">
 
@@ -78,12 +97,15 @@
                                     {
                                         text: '{{$section->section_name}}',//'Section : '.
                                         selectable:false,
+                                        checkable:true,
+                                        section_id :'{{$section->id}}',
                                         nodes: [
                                             @foreach($actions as $action)
                                             {
+                                                text: '{{$action->action_name}}',
+                                                action_id :'{{$action->id}}',
                                                 selectable:false,
-                                                checkable:true,
-                                                text: '{{$action->action_name}}'
+                                                checkable:true
                                             }@if(!$loop->last) , @endif
                                             @endforeach
                                         ]
@@ -109,18 +131,22 @@
             expandIcon:'fa fa-chevron-right',
             collapseIcon:'fa fa-chevron-down',
             showBorder:false,
-            showTags:true
-        });
-        /*var enabled_nodes = $('#permissions_treeview').treeview(true).getEnabled();
-        for(i in enabled_nodes){
-            var node_id = enabled_nodes[i].nodeId;
-            if(enabled_nodes[i].nodes.length > 0){
-
+            showTags:true,
+            onNodeChecked: function(event, checkedNode) {
+                if(typeof(checkedNode.nodes) != "undefined" && checkedNode.nodes.length > 0){
+                    for(i in checkedNode.nodes){
+                        $('#permissions_treeview').treeview('checkNode', [ checkedNode.nodes[i].nodeId, { silent: true } ]);
+                    }
+                }
+            },
+            onNodeUnchecked: function(event, uncheckedNode) {
+                if(typeof(uncheckedNode.nodes) != "undefined" && uncheckedNode.nodes.length > 0){
+                    for(i in uncheckedNode.nodes){
+                        $('#permissions_treeview').treeview('uncheckNode', [ uncheckedNode.nodes[i].nodeId, { silent: true } ]);
+                    }
+                }
             }
-            console.log(node_id);
-        }*/
-        // console.log($tree);
-        // console.log($('#permissions_treeview').treeview(true).getEnabled());
+        });
 
         $('input#srch_perm_inp').keyup(function(){
             var search_val = $.trim($(this).val());
@@ -130,10 +156,76 @@
                     exactMatch: false,      // like or equals
                     revealResults: true  // reveal matching nodes
                 }]);
-                // console.log(res);
             }
         });
 
-        $('')
+        $('button#btn_tree_expand_collapse_all').click(function(){
+            if($(this).hasClass('tree_expand')){
+                $(this).removeClass('tree_expand').addClass('tree_collapse');
+                $(this).find('i').removeClass('fa-minus').addClass('fa-plus');
+                $(this).find('span').text('Collapse All');
+                $('#permissions_treeview').treeview('expandAll', {silent: true });
+            }else if($(this).hasClass('tree_collapse')){
+                $(this).removeClass('tree_collapse').addClass('tree_expand');
+                $(this).find('span').text('Expand All');
+                $(this).find('i').removeClass('fa-plus').addClass('fa-minus');
+                $('#permissions_treeview').treeview('collapseAll', {silent: true });
+            }
+        });
+
+        $('button#btn_tree_chck_all').click(function(){
+
+            if( $('input.chk_sel_permission_action:checked').length === 0){
+                $('#permissions_treeview').treeview(true).checkAll();
+            }else{
+                $('input.chk_sel_permission_action:checked').each(function(){
+                    var permissionType =  $(this).val();
+                    switch(permissionType) {
+                        case 'Create':
+                            $('#permissions_treeview').treeview(true).checkAllCreate();
+                            break;
+                        case 'Read':
+                            $('#permissions_treeview').treeview(true).checkAllRead();
+                            break;
+                        case 'Update':
+                            $('#permissions_treeview').treeview(true).checkAllUpdate();
+                            break;
+                        case 'Delete':
+                            $('#permissions_treeview').treeview(true).checkAllDelete();
+                            break;
+                    }
+                })
+            }
+            console.log($('#permissions_treeview').treeview(true).getChecked());
+            console.log($('#permissions_treeview').treeview(true));
+        });
+
+        $('button#btn_tree_unchck_all').click(function(){
+            var actionArray = [];
+            $('input.chk_sel_permission_action:checked').each(function () {
+                actionArray.push($(this).val());
+            });;
+
+            if(actionArray.length === 0){
+                $('#permissions_treeview').treeview(true).uncheckAll();
+            }else{
+            }
+            console.log($('#permissions_treeview').treeview(true).getUnchecked());
+            console.log($('#permissions_treeview').treeview(true));
+        });
+
+        function addPermissions(){
+            var permissionsData = [];
+            var checkedNodes = $('#permissions_treeview').treeview(true).getChecked();
+            for(i in checkedNodes){
+                var current_node = checkedNodes[i];
+                if(typeof(current_node.nodes) != "undefined" && current_node.nodes.length > 0){
+                    var section_id = current_node.section_id
+                    for(i in uncheckedNode.nodes){
+                        $('#permissions_treeview').treeview('uncheckNode', [ uncheckedNode.nodes[i].nodeId, { silent: true } ]);
+                    }
+                }
+            }
+        }
     </script>
 @endsection

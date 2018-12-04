@@ -30,8 +30,8 @@ class PermissionsController extends Controller
         $deleteAction   = Action::all()->where('action_name','=','Delete')->first();
 
 //        dd([$createAction,$readAction,$updateAction,$deleteAction]);
-        echo $createAction->action_name;
-        die('ss');
+//        echo $createAction->action_name;
+//        die('ss');
         return view('management::permissions.index',compact(['pageTitle','permissionsModules','groups','actions']));
     }
 }
