@@ -23,7 +23,7 @@
                 </div>
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
-                        <div class="form-wrap">
+                        <div class="form-wrap col-md-7">
                             <div class="form-group">
                                 <label class="control-label mb-10 text-left">Group Name</label>
                                 <select name="group_id" id="group_id" class="form-control select2" required>
@@ -76,28 +76,28 @@
 @section('addScripts')
     <!-- Treeview JavaScript -->
     <script src="{{ asset('vendors/bower_components/bootstrap-treeview/src/js/bootstrap-treeview.js') }}"></script>
+
     <script>
         var permissionsData = [
           @foreach($permissionsModules as $module)
             {
-                text: '{{$module->module_name}}',//'Module : '.
+                text: 'Module : {{$module->module_name}}',
                 selectable:false,
                 nodes: [
                     @foreach($module->units as $unit)
                     {
-                        text: '{{$unit->unit_name}}',//'Unit : '.
+                        text: 'Unit : {{$unit->unit_name}}',
                         selectable:false,
                         nodes: [
                             @foreach($unit->pages as $page)
                             {
-                                text: '{{$page->page_name}}',//'Page : '.
+                                text: 'Page : {{$page->page_name}}',
                                 selectable:false,
                                 nodes: [
                                     @foreach($page->sections as $section)
                                     {
-                                        text: '{{$section->section_name}}',//'Section : '.
+                                        text: 'Section : {{$section->section_name}}',
                                         selectable:false,
-                                        checkable:true,
                                         section_id :'{{$section->id}}',
                                         nodes: [
                                             @foreach($actions as $action)
@@ -106,6 +106,22 @@
                                                 action_id :'{{$action->id}}',
                                                 selectable:false,
                                                 checkable:true
+                                                @if(count($firstGroupActions->sections))
+                                                    @foreach($firstGroupActions->sections as $groupSection)
+                                                        @if($groupSection->id == $section->id)
+                                                            @if(count($groupSection->actions))
+                                                                @foreach($groupSection->actions as $sectionAction)
+                                                                    @if($sectionAction->id == $action->id)
+                                                                        ,
+                                                                        state:{
+                                                                         checked:true
+                                                                        }
+                                                                    @endif
+                                                                @endforeach
+                                                            @endif
+                                                        @endif
+                                                    @endforeach
+                                                @endif
                                             }@if(!$loop->last) , @endif
                                             @endforeach
                                         ]
@@ -130,22 +146,9 @@
             levels:10000,
             expandIcon:'fa fa-chevron-right',
             collapseIcon:'fa fa-chevron-down',
+            searchResultBackColor:'#FFCCCC',
             showBorder:false,
-            showTags:true,
-            onNodeChecked: function(event, checkedNode) {
-                if(typeof(checkedNode.nodes) != "undefined" && checkedNode.nodes.length > 0){
-                    for(i in checkedNode.nodes){
-                        $('#permissions_treeview').treeview('checkNode', [ checkedNode.nodes[i].nodeId, { silent: true } ]);
-                    }
-                }
-            },
-            onNodeUnchecked: function(event, uncheckedNode) {
-                if(typeof(uncheckedNode.nodes) != "undefined" && uncheckedNode.nodes.length > 0){
-                    for(i in uncheckedNode.nodes){
-                        $('#permissions_treeview').treeview('uncheckNode', [ uncheckedNode.nodes[i].nodeId, { silent: true } ]);
-                    }
-                }
-            }
+            showTags:true
         });
 
         $('input#srch_perm_inp').keyup(function(){
@@ -156,6 +159,8 @@
                     exactMatch: false,      // like or equals
                     revealResults: true  // reveal matching nodes
                 }]);
+            }else{
+                $('#permissions_treeview').treeview('clearSearch');
             }
         });
 
@@ -174,45 +179,42 @@
         });
 
         $('button#btn_tree_chck_all').click(function(){
-
             if( $('input.chk_sel_permission_action:checked').length === 0){
                 $('#permissions_treeview').treeview(true).checkAll();
             }else{
                 $('input.chk_sel_permission_action:checked').each(function(){
                     var permissionType =  $(this).val();
-                    switch(permissionType) {
-                        case 'Create':
-                            $('#permissions_treeview').treeview(true).checkAllCreate();
-                            break;
-                        case 'Read':
-                            $('#permissions_treeview').treeview(true).checkAllRead();
-                            break;
-                        case 'Update':
-                            $('#permissions_treeview').treeview(true).checkAllUpdate();
-                            break;
-                        case 'Delete':
-                            $('#permissions_treeview').treeview(true).checkAllDelete();
-                            break;
-                    }
+                    checkAllPermission(permissionType, true);
                 })
             }
-            console.log($('#permissions_treeview').treeview(true).getChecked());
-            console.log($('#permissions_treeview').treeview(true));
         });
 
         $('button#btn_tree_unchck_all').click(function(){
-            var actionArray = [];
-            $('input.chk_sel_permission_action:checked').each(function () {
-                actionArray.push($(this).val());
-            });;
-
-            if(actionArray.length === 0){
+            if( $('input.chk_sel_permission_action:checked').length === 0){
                 $('#permissions_treeview').treeview(true).uncheckAll();
             }else{
+                $('input.chk_sel_permission_action:checked').each(function(){
+                    var permissionType =  $(this).val();
+                    checkAllPermission(permissionType, false);
+                })
             }
-            console.log($('#permissions_treeview').treeview(true).getUnchecked());
-            console.log($('#permissions_treeview').treeview(true));
         });
+
+        function checkAllPermission(permisisonType, checkStatus){
+            var allNodes =$('#permissions_treeview').treeview(true).getAllNodes();
+            if(allNodes.length>0){
+                for(counter in allNodes){
+                    if(allNodes[counter].text == permisisonType){
+                        if(checkStatus === true){
+                            $('#permissions_treeview').treeview('checkNode', [ allNodes[counter].nodeId, { silent: true } ]);
+                        }else if(checkStatus === false){
+                            $('#permissions_treeview').treeview('uncheckNode', [ allNodes[counter].nodeId, { silent: true } ]);
+                        }
+                    }
+                }
+                $('#permissions_treeview').treeview('expandAll', {silent: true });
+            }
+        }
 
         function addPermissions(){
             var permissionsData = [];
@@ -227,5 +229,61 @@
                 }
             }
         }
+
+
+        $('select#group_id').change(function(){
+            var group   = $(this).val();
+            var csrf    = $('meta[name="csrf-token"]').attr('content');
+            $.ajax({
+                url : '/management/permissions/groupPermissions/',
+                type: 'POST',
+                dataType: 'json',
+                data: {
+                    _token      : csrf,
+                    group_id   : group
+                },
+                beforeSend: function() {
+                    blockElement($('div#add_page_form_panel'));
+                },
+                success: function(result){
+                    if(result.status){
+                        $('#permissions_treeview').treeview(true).uncheckAll();
+
+                        var actionNodes =$('#permissions_treeview').treeview(true).getAllCheckable();
+                        if(allNodes.length>0){
+                            var groupSections = result.priviliges.sections;
+                            if(groupSections.length>0){
+                                for(scounter in groupSections){
+                                    var section_id      = groupSections[scounter].id;
+                                    var sectionActions =  groupSections[scounter].actions;
+                                    if(sectionActions.length > 0){
+
+                                    }
+
+                                }
+                            }
+                            for(counter in allNodes){
+                                if(allNodes[counter].text == permisisonType){
+                                    if(checkStatus === true){
+                                        $('#permissions_treeview').treeview('checkNode', [ allNodes[counter].nodeId, { silent: true } ]);
+                                    }else if(checkStatus === false){
+                                        $('#permissions_treeview').treeview('uncheckNode', [ allNodes[counter].nodeId, { silent: true } ]);
+                                    }
+                                }
+                            }
+                            $('#permissions_treeview').treeview('expandAll', {silent: true });
+                        }
+                    }else{
+                        showError('Error',result.message);
+                    }
+                },
+                error:function(reqObject,errStatus,errThrown){
+                    showError('Unexpected Error','Code('+errStatus+') : '+errThrown+', Please Contact System Admin.');
+                },
+                complete:function(){
+                    $('div#add_page_form_panel').unblock();
+                }
+            });
+        });
     </script>
 @endsection

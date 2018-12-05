@@ -112,6 +112,12 @@
 			getUnchecked: $.proxy(this.getUnchecked, this),
 			getDisabled: $.proxy(this.getDisabled, this),
 			getEnabled: $.proxy(this.getEnabled, this),
+            getAllNodes: $.proxy(this.getAllNodes, this),
+            getAllCheckable: $.proxy(this.getAllCheckable, this),
+            // getAllCreate: $.proxy(this.getAllCreate, this),
+            // getAllRead: $.proxy(this.getAllRead, this),
+            // getAllUpdate: $.proxy(this.getAllUpdate, this),
+            // getAllDelete: $.proxy(this.getAllDelete, this),
 
 			// Select methods
 			selectNode: $.proxy(this.selectNode, this),
@@ -128,12 +134,16 @@
 
 			// Expand / collapse methods
 			checkAll: $.proxy(this.checkAll, this),
-			checkAllCreate: $.proxy(this.checkAllCreate, this),
-			checkAllRead: $.proxy(this.checkAllRead, this),
-			checkAllUpdate: $.proxy(this.checkAllUpdate, this),
-			checkAllDelete: $.proxy(this.checkAllDelete, this),
+			// checkAllCreate: $.proxy(this.checkAllCreate, this),
+			// checkAllRead: $.proxy(this.checkAllRead, this),
+			// checkAllUpdate: $.proxy(this.checkAllUpdate, this),
+			// checkAllDelete: $.proxy(this.checkAllDelete, this),
 			checkNode: $.proxy(this.checkNode, this),
 			uncheckAll: $.proxy(this.uncheckAll, this),
+			// uncheckAllCreate: $.proxy(this.uncheckAllCreate, this),
+			// uncheckAllRead: $.proxy(this.uncheckAllRead, this),
+			// uncheckAllUpdate: $.proxy(this.uncheckAllUpdate, this),
+			// uncheckAllDelete: $.proxy(this.uncheckAllDelete, this),
 			uncheckNode: $.proxy(this.uncheckNode, this),
 			toggleNodeChecked: $.proxy(this.toggleNodeChecked, this),
 
@@ -810,18 +820,24 @@
 		Returns an array of Read Permission Nodes.
 		@returns {Array} nodes - Read Permission nodes
 	*/
-    /*Tree.prototype.getAllCreate = function () {
-        return this.findNodes('Create', 'g', 'text');
+    Tree.prototype.getAllNodes = function () {
+        return this.findNodes('.*', 'g', 'text');
     };
-	Tree.prototype.getAllRead   = function () {
-		return this.findNodes('Read', 'g', 'text');
-	};
-	Tree.prototype.getAllUpdate = function () {
-		return this.findNodes('Update', 'g', 'text');
-	};
-	Tree.prototype.getAllDelete = function () {
-		return this.findNodes('Delete', 'g', 'text');
-	};*/
+    Tree.prototype.getAllCheckable = function () {
+        return this.findNodes('true', 'g', 'checkable');
+    };
+    // Tree.prototype.getAllCreate = function () {
+     //    return this.findNodes('Create', 'g', 'text');
+    // };
+	// Tree.prototype.getAllRead   = function () {
+	// 	return this.findNodes('Read', 'g', 'text');
+	// };
+	// Tree.prototype.getAllUpdate = function () {
+	// 	return this.findNodes('Update', 'g', 'text');
+	// };
+	// Tree.prototype.getAllDelete = function () {
+	// 	return this.findNodes('Delete', 'g', 'text');
+	// };
 
 
 	/**
@@ -985,38 +1001,38 @@
      Check all Permissions tree nodes
      @param {optional Object} options
      */
-	Tree.prototype.checkAllCreate   = function (options) {
-		var identifiers = this.findNodes('Create', 'g', 'text');
-		this.forEachIdentifier(identifiers, options, $.proxy(function (node, options) {
-			this.setCheckedState(node, true, options);
-		}, this));
-
-		this.render();
-	};
-	Tree.prototype.checkAllRead     = function (options) {
-        var identifiers = this.findNodes('Read', 'g', 'text');
-		this.forEachIdentifier(identifiers, options, $.proxy(function (node, options) {
-			this.setCheckedState(node, true, options);
-		}, this));
-
-		this.render();
-	};
-	Tree.prototype.checkAllUpdate   = function (options) {
-        var identifiers = this.findNodes('Update', 'g', 'text');
-		this.forEachIdentifier(identifiers, options, $.proxy(function (node, options) {
-			this.setCheckedState(node, true, options);
-		}, this));
-
-		this.render();
-	};
-	Tree.prototype.checkAllDelete   = function (options) {
-        var identifiers = this.findNodes('Delete', 'g', 'text');
-		this.forEachIdentifier(identifiers, options, $.proxy(function (node, options) {
-			this.setCheckedState(node, true, options);
-		}, this));
-
-		this.render();
-	};
+	// Tree.prototype.checkAllCreate   = function (options) {
+	// 	var identifiers = this.findNodes('Create', 'g', 'text');
+	// 	this.forEachIdentifier(identifiers, options, $.proxy(function (node, options) {
+	// 		this.setCheckedState(node, true, options);
+	// 	}, this));
+    //
+	// 	this.render();
+	// };
+	// Tree.prototype.checkAllRead     = function (options) {
+     //    var identifiers = this.findNodes('Read', 'g', 'text');
+	// 	this.forEachIdentifier(identifiers, options, $.proxy(function (node, options) {
+	// 		this.setCheckedState(node, true, options);
+	// 	}, this));
+    //
+	// 	this.render();
+	// };
+	// Tree.prototype.checkAllUpdate   = function (options) {
+     //    var identifiers = this.findNodes('Update', 'g', 'text');
+	// 	this.forEachIdentifier(identifiers, options, $.proxy(function (node, options) {
+	// 		this.setCheckedState(node, true, options);
+	// 	}, this));
+    //
+	// 	this.render();
+	// };
+	// Tree.prototype.checkAllDelete   = function (options) {
+     //    var identifiers = this.findNodes('Delete', 'g', 'text');
+	// 	this.forEachIdentifier(identifiers, options, $.proxy(function (node, options) {
+	// 		this.setCheckedState(node, true, options);
+	// 	}, this));
+    //
+	// 	this.render();
+	// };
 
 	/**
 		Check a given tree node
@@ -1035,7 +1051,7 @@
 		Uncheck all tree nodes
 		@param {optional Object} options
 	*/
-	Tree.prototype.uncheckAll = function (options) {
+	Tree.prototype.uncheckAll       = function (options) {
 		var identifiers = this.findNodes('true', 'g', 'state.checked');
 		this.forEachIdentifier(identifiers, options, $.proxy(function (node, options) {
 			this.setCheckedState(node, false, options);
@@ -1043,6 +1059,43 @@
 
 		this.render();
 	};
+
+    /**
+     Uncheck all Permissions tree nodes
+     @param {optional Object} options
+     */
+	// Tree.prototype.uncheckAllCreate = function (options) {
+	// 	var identifiers = this.findNodes('Create', 'g', 'text');
+	// 	this.forEachIdentifier(identifiers, options, $.proxy(function (node, options) {
+	// 		this.setCheckedState(node, false, options);
+	// 	}, this));
+    //
+	// 	this.render();
+	// };
+	// Tree.prototype.uncheckAllRead   = function (options) {
+     //    var identifiers = this.findNodes('Read', 'g', 'text');
+	// 	this.forEachIdentifier(identifiers, options, $.proxy(function (node, options) {
+	// 		this.setCheckedState(node, false, options);
+	// 	}, this));
+    //
+	// 	this.render();
+	// };
+	// Tree.prototype.uncheckAllUpdate = function (options) {
+     //    var identifiers = this.findNodes('Update', 'g', 'text');
+	// 	this.forEachIdentifier(identifiers, options, $.proxy(function (node, options) {
+	// 		this.setCheckedState(node, false, options);
+	// 	}, this));
+    //
+	// 	this.render();
+	// };
+	// Tree.prototype.uncheckAllDelete = function (options) {
+     //    var identifiers = this.findNodes('Delete', 'g', 'text');
+	// 	this.forEachIdentifier(identifiers, options, $.proxy(function (node, options) {
+	// 		this.setCheckedState(node, false, options);
+	// 	}, this));
+    //
+	// 	this.render();
+	// };
 
 	/**
 		Uncheck a given tree node
