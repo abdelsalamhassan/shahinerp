@@ -196,6 +196,12 @@
             }
         });
 
+        $('button#btn_save_permissions').click(function () {
+            var group       = $('sel#group_id').val();
+            var permissions = [];
+            var checkedNodes = $('#permissions_treeview').treeview(true).getChecked();
+        });
+
         function checkAllPermission(permisisonType, checkStatus){
             var allNodes =$('#permissions_treeview').treeview(true).getAllNodes();
             if(allNodes.length>0){
