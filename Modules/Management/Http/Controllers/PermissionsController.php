@@ -24,7 +24,11 @@ class PermissionsController extends Controller
         $actions            = Action::all();
         $pageTitle          = "Permissions";
         $permissionsModules = Module::with('units.pages.sections')->get();
+
         $firstGroupActions = $groups->first()->load('sections.actions');
+
+//        $firstGroup = $groups->first();//->load('sections.actions');
+//        dd($firstGroup->sections->first()->pivot->action_id);
         $createAction   = Action::all()->where('action_name','=','Create')->first();
         $readAction     = Action::all()->where('action_name','=','Read')->first();
         $updateAction   = Action::all()->where('action_name','=','Update')->first();
@@ -52,7 +56,7 @@ class PermissionsController extends Controller
             }
 
             $group      = Group::findOrFail($request->group_id);
-            $priviliges = $group->load('sections.actions');
+            $priviliges = $group->load('sections');
             if($priviliges){
                 $status  = 1;
                 $message = 'Data has been retrieved successfully';

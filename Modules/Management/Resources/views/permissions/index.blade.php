@@ -109,15 +109,11 @@
                                                 @if(count($firstGroupActions->sections))
                                                     @foreach($firstGroupActions->sections as $groupSection)
                                                         @if($groupSection->id == $section->id)
-                                                            @if(count($groupSection->actions))
-                                                                @foreach($groupSection->actions as $sectionAction)
-                                                                    @if($sectionAction->id == $action->id)
-                                                                        ,
-                                                                        state:{
-                                                                         checked:true
-                                                                        }
-                                                                    @endif
-                                                                @endforeach
+                                                            @if($groupSection->pivot->action_id == $action->id)
+                                                                ,
+                                                                state:{
+                                                                 checked:true
+                                                                }
                                                             @endif
                                                         @endif
                                                     @endforeach
@@ -250,24 +246,20 @@
                         $('#permissions_treeview').treeview(true).uncheckAll();
 
                         var actionNodes =$('#permissions_treeview').treeview(true).getAllCheckable();
-                        if(allNodes.length>0){
+                        if(actionNodes.length>0){
                             var groupSections = result.priviliges.sections;
                             if(groupSections.length>0){
                                 for(scounter in groupSections){
                                     var section_id      = groupSections[scounter].id;
-                                    var sectionActions =  groupSections[scounter].actions;
-                                    if(sectionActions.length > 0){
-
-                                    }
-
-                                }
-                            }
-                            for(counter in allNodes){
-                                if(allNodes[counter].text == permisisonType){
-                                    if(checkStatus === true){
-                                        $('#permissions_treeview').treeview('checkNode', [ allNodes[counter].nodeId, { silent: true } ]);
-                                    }else if(checkStatus === false){
-                                        $('#permissions_treeview').treeview('uncheckNode', [ allNodes[counter].nodeId, { silent: true } ]);
+                                    var sectionActionID =  groupSections[scounter].pivot.action_id;
+                                    for(counter in actionNodes){
+                                        var actionNode = actionNodes[counter];
+                                        if(actionNode.action_id == sectionActionID){
+                                            var sectionNode = $('#permissions_treeview').treeview('getParent',actionNode.nodeId);
+                                            if(sectionNode.section_id == section_id){
+                                                $('#permissions_treeview').treeview('checkNode', [ actionNode.nodeId, { silent: true } ]);
+                                            }
+                                        }
                                     }
                                 }
                             }
