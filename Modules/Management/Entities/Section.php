@@ -13,10 +13,10 @@ class section extends Model
     }
 
     public function groups(){
-        return $this->belongsToMany(Group::class,'action_group_section')->withPivot('action_id');
+        return $this->belongsToMany(Group::class,'action_group_section')->withPivot('action_id')->withTimestamps();
     }
 
     public function actions(){
-        return $this->belongsToMany(Action::class,'action_group_section')->withPivot('group_id');
+        return $this->belongsToMany(Action::class,'action_group_section')->withPivot('group_id')->withTimestamps();
     }
 }

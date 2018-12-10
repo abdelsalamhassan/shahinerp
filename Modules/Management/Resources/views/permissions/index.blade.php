@@ -197,9 +197,80 @@
         });
 
         $('button#btn_save_permissions').click(function () {
-            var group       = $('sel#group_id').val();
-            var permissions = [];
-            var checkedNodes = $('#permissions_treeview').treeview(true).getChecked();
+            var csrf            = $('meta[name="csrf-token"]').attr('content');
+            var group           = $('select#group_id').val();
+            var checkedNodes    = $('#permissions_treeview').treeview(true).getChecked();
+            var permissionsData = [];
+            var sectionIds = [];
+
+            for(i in checkedNodes){
+                var current_node    = checkedNodes[i];$.inArray()
+                var action       = current_node.action_id;
+                var section      = $('#permissions_treeview').treeview('getParent', current_node.nodeId).section_id;
+                if(typeof(action) != "undefined" && typeof(section) != "undefined"){
+                    if(-1 === $.inArray(section,sectionIds)){
+                        sectionIds.push(section);
+                        permissionsData.push({
+                            section_id  : section,
+                            actions     :[{action_id:action}]
+                        });
+                    }else{
+                        for(pCounter in permissionsData){
+                            if(permissionsData[pCounter].section_id == section){
+                                permissionsData[pCounter].actions.push({action_id:action});
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+            if(permissionsData.length > 0){
+
+                swal({
+                    title: "Permissions Confirmation",
+                    text: "Are You Sure To Assign Permisions To Selected User Group ?",
+                    type: "warning",
+                    showCancelButton: true,
+                    dangerMode: true,
+                    confirmButtonText: "Confirm",
+                    confirmButtonColor: "red",
+                    cancelButtonText: "Cancel",
+                    closeOnConfirm: false
+                }, function(isConfirmed){
+                    if(isConfirmed){
+                        $.ajax({
+                            url : '/management/permissions/',
+                            type: 'POST',
+                            dataType: 'json',
+                            data: {
+                                _token      : csrf,
+                                group_id    : group,
+                                permissions : permissionsData
+                            },
+                            beforeSend: function() {
+                                blockElement($('div#add_page_form_panel'));
+                            },
+                            success: function(result){
+                                if(result.status){
+                                    showSuccess('Success', result.message);
+                                }else{
+                                    showError('Error',result.message);
+                                }
+                            },
+                            error:function(reqObject,errStatus,errThrown){
+                                showError('Unexpected Error','Code('+errStatus+') : '+errThrown+', Please Contact System Admin.');
+                            },
+                            complete:function(){
+                                $('div#add_page_form_panel').unblock();
+                            }
+                        });
+                    }else{
+                        return false;
+                    }
+                });
+            }else{
+                showError('Error', 'Please select permissions to assign to user group')
+            }
         });
 
         function checkAllPermission(permisisonType, checkStatus){
@@ -217,21 +288,6 @@
                 $('#permissions_treeview').treeview('expandAll', {silent: true });
             }
         }
-
-        function addPermissions(){
-            var permissionsData = [];
-            var checkedNodes = $('#permissions_treeview').treeview(true).getChecked();
-            for(i in checkedNodes){
-                var current_node = checkedNodes[i];
-                if(typeof(current_node.nodes) != "undefined" && current_node.nodes.length > 0){
-                    var section_id = current_node.section_id
-                    for(i in uncheckedNode.nodes){
-                        $('#permissions_treeview').treeview('uncheckNode', [ uncheckedNode.nodes[i].nodeId, { silent: true } ]);
-                    }
-                }
-            }
-        }
-
 
         $('select#group_id').change(function(){
             var group   = $(this).val();

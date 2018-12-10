@@ -10,10 +10,10 @@ class action extends Model
 
 
     public function sections(){
-        return $this->belongsToMany(Section::class,'action_group_section')->withPivot('group_id');
+        return $this->belongsToMany(Section::class,'action_group_section')->withPivot('group_id')->withTimestamps();
     }
 
     public function groups(){
-        return $this->belongsToMany(Action::class,'action_group_section')->withPivot('section_id');
+        return $this->belongsToMany(Action::class,'action_group_section')->withPivot('section_id')->withTimestamps();
     }
 }

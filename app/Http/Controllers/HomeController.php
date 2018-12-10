@@ -6,9 +6,11 @@ use function back;
 use function compact;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Session;
+use Modules\Management\Entities\Module;
 use function redirect;
 use function session;
 use Modules\Management\Entities;
+use Illuminate\Support\Facades\Auth;
 
 
 class HomeController extends Controller
@@ -30,7 +32,9 @@ class HomeController extends Controller
      */
     public function index()
     {
-        $modules = Entities\module::all();
+        $modules = Module::whereHas('units.pages.sections.groups',function($query){
+            $query->whereIn('group_id',Auth::user()->groupsIds());
+        })->with('units.pages')->get();
         $pageTitle = "Home Page";
         return view('home',compact(['modules','pageTitle']));
     }

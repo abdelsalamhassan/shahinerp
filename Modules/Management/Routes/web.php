@@ -65,8 +65,5 @@ Route::prefix('management')->middleware(['auth','isActive'])->group(function() {
     /* Permissions Routes*/
     Route::get('permissions','PermissionsController@index');
     Route::post('permissions/groupPermissions','PermissionsController@getGroupPermissions');
-//    Route::post('sections','SectionController@store');
-//    Route::get('sections/{section}/edit','SectionController@edit');
-//    Route::put('sections/{section}','SectionController@update');
-//    Route::delete('sections/{section}','SectionController@destroy');
+    Route::post('permissions','PermissionsController@store');
 });

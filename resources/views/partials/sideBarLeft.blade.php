@@ -58,6 +58,24 @@
                     <li>
                         <a href="{{url('/'.strtolower($modules_item->module_name))}}">{{$modules_item->module_name}} Home</a>
                     </li>
+                    @foreach($modules_item->units as $unit)
+                        @if($unit->has())
+                            @if(count($unit->pages) == 1)
+                                <a href="#{{--url('/'.strtolower($modules_item->module_name))--}}">{{$unit->pages->first()->page_name}}</a>
+                            @elseif(count($unit->pages) > 1)
+                                <li>
+                                    <a href="javascript:void(0);" data-toggle="collapse" data-target="#unit_{{$unit->id}}_ul">{{$unit->unit_name}}<div class="pull-right"><i class="zmdi zmdi-caret-down"></i></div><div class="clearfix"></div></a>
+                                    <ul id="unit_{{$unit->id}}_ul" class="collapse collapse-level-2">
+                                        @foreach($unit->pages as $page)
+                                            <li>
+                                                <a href="#">{{$page->page_name}}</a>
+                                            </li>
+                                        @endforeach
+                                    </ul>
+                                </li>
+                            @endif
+                        @endif
+                    @endforeach
                 </ul>
             </li>
             @endforeach

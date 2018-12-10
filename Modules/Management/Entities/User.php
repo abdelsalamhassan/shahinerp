@@ -2,10 +2,16 @@
 
 namespace Modules\Management\Entities;
 
+use function count;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Modules\Management\Entities\Group;
+use Modules\Management\Entities\Section;
+use Modules\Management\Entities\Action;
+use Modules\Management\Entities\Page;
+use Modules\Management\Entities\Unit;
+use Modules\Management\Entities\Module;
 
 class User extends Authenticatable
 {
@@ -36,4 +42,19 @@ class User extends Authenticatable
 	public function groupsIds(){
     	return $this->groups()->pluck('groups.id')->toArray();
 	}
+
+	public function hasPermission($section, $action){
+        $actionData = Action::where('action_name','=',$action)->first();
+        if(!is_null( $actionData)){
+            $actionId = $actionData->id;
+            $groups = $this->groups()->whereHas('sections',function($query)use($section,$actionId){
+                $query->where('action_id','=', $actionId);
+                $query->where('section_name','=', $section );
+            })->get();
+            if(count($groups) > 0){
+                return true;
+            }
+        }
+        return false;
+    }
 }
