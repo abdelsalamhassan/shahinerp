@@ -59,17 +59,27 @@
                         <a href="{{url('/'.strtolower($modules_item->module_name))}}">{{$modules_item->module_name}} Home</a>
                     </li>
                     @foreach($modules_item->units as $unit)
-                        @if($unit->has())
+                        @if(count($unit->pages()->whereHas('sections.groups',function($query){
+                            $query->whereIn('group_id',Auth::user()->groupsIds());
+                        })->get()))
                             @if(count($unit->pages) == 1)
+                                @if(count($unit->pages->first()->sections()->whereHas('groups',function($query){
+                                    $query->whereIn('group_id',Auth::user()->groupsIds());
+                                })->get()))
                                 <a href="#{{--url('/'.strtolower($modules_item->module_name))--}}">{{$unit->pages->first()->page_name}}</a>
+                                @endif
                             @elseif(count($unit->pages) > 1)
                                 <li>
                                     <a href="javascript:void(0);" data-toggle="collapse" data-target="#unit_{{$unit->id}}_ul">{{$unit->unit_name}}<div class="pull-right"><i class="zmdi zmdi-caret-down"></i></div><div class="clearfix"></div></a>
                                     <ul id="unit_{{$unit->id}}_ul" class="collapse collapse-level-2">
                                         @foreach($unit->pages as $page)
+                                            @if(count($page->sections()->whereHas('groups',function($query){
+                                                $query->whereIn('group_id',Auth::user()->groupsIds());
+                                            })->get()))
                                             <li>
                                                 <a href="#">{{$page->page_name}}</a>
                                             </li>
+                                            @endif
                                         @endforeach
                                     </ul>
                                 </li>

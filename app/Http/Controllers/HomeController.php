@@ -11,6 +11,7 @@ use function redirect;
 use function session;
 use Modules\Management\Entities;
 use Illuminate\Support\Facades\Auth;
+use function strtolower;
 
 
 class HomeController extends Controller
@@ -35,6 +36,10 @@ class HomeController extends Controller
         $modules = Module::whereHas('units.pages.sections.groups',function($query){
             $query->whereIn('group_id',Auth::user()->groupsIds());
         })->with('units.pages')->get();
+
+        if(count($modules) == 1){
+            return redirect(strtolower($modules->first()->module_name));
+        }
         $pageTitle = "Home Page";
         return view('home',compact(['modules','pageTitle']));
     }
