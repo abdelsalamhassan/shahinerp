@@ -4,6 +4,8 @@ namespace Modules\Management\Http\Controllers;
 
 use function back;
 use function compact;
+use function e;
+use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
@@ -14,6 +16,7 @@ use Illuminate\Support\Facades\Validator;
 use Modules\Management\Entities\Unit;
 use Modules\Management\Entities\User;
 use function redirect;
+use function url;
 
 class PageController extends Controller
 {
@@ -38,13 +41,23 @@ class PageController extends Controller
     {
         $request->validate([
             'unit_id'   => 'required|integer|exists:units,id',
-            'page_name' => 'required|unique:pages|max:255'
+            'page_name' => 'required|unique:pages|max:255',
+            'page_url' => [
+                'required|unique:pages|max:255',
+                function($attribute, $value, $fail) {
+                    try{
+                        $url = url($value);
+                    }catch (Exception $e){
+                        $fail($attribute.' is not a valid URL');
+                    }
+            }]
         ]);
 
 
         $page               = new Page;
         $page->unit_id      = $request->unit_id;
         $page->page_name    = $request->page_name;
+        $page->page_url     = $request->page_url;
 
         if($page->save()){
             return back()->with('success_msg','Data has been saved successfully');
@@ -80,10 +93,23 @@ class PageController extends Controller
                 'required',
                 'max:255',
                 Rule::unique('pages')->ignore($page->id)
+            ],
+            'page_url' => [
+                'required',
+                'max:255',
+                Rule::unique('pages')->ignore($page->id),
+                function($attribute, $value, $fail) {
+                    try{
+                        $url = url($value);
+                    }catch (Exception $e){
+                        $fail($attribute.' is not a valid URL');
+                    }
+                }
             ]
         ]);
         $page->unit_id      = $request->unit_id;
         $page->page_name    = $request->page_name;
+        $page->page_url     = $request->page_url;
 
         if($page->save()){
             return redirect('management/pages')->with('success_msg','Data has been saved successfully');

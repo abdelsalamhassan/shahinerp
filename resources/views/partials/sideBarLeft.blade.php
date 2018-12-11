@@ -37,6 +37,10 @@
 							</ul>
 						</li>
 						<li class="divider"></li>--}}
+                        <li>
+                            <a href="{{url('management/profile')}}"><i class="zmdi zmdi-account"></i><span>Profile</span></a>
+                        </li>
+                        <li class="divider">
 						<li>
 							<a href="{{ route('logout') }}" onclick="event.preventDefault();document.getElementById('logout-form').submit();"><i class="zmdi zmdi-power"></i><span>{{ __('Logout') }}</span></a>
 						</li>
@@ -46,6 +50,11 @@
 		</li>
         <li>
             <a href="{{url('/')}}" data-toggle="collapse" data-target="#dashboard_dr"><div class="pull-left"><i class="fa fa-home mr-20"></i><span class="right-nav-text">Home</span></div><div class="clearfix"></div></a>
+        </li>
+        <li><hr class="light-grey-hr mb-10"/></li>
+        <li class="navigation-header">
+            <span>System Modules</span>
+            <i class="zmdi zmdi-more"></i>
         </li>
         @foreach($modules_items as $modules_item)
             {{--<li>
@@ -77,7 +86,7 @@
                                                 $query->whereIn('group_id',Auth::user()->groupsIds());
                                             })->get()))
                                             <li>
-                                                <a href="#">{{$page->page_name}}</a>
+                                                <a href="{{(empty($page->page_url))?'#':url($page->page_url)}}">{{$page->page_name}}</a>
                                             </li>
                                             @endif
                                         @endforeach

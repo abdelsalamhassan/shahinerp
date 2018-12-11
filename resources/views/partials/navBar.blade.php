@@ -301,6 +301,9 @@
 						</ul>
 					</li>
 					<li class="divider"></li>--}}
+                    <li>
+                        <a href="{{url('management/profile')}}"><i class="zmdi zmdi-account"></i><span>Profile</span></a>
+                    </li>
 					<li>
 						<a href="{{ route('logout') }}" onclick="event.preventDefault();
                                                      document.getElementById('logout-form').submit();"><i class="zmdi zmdi-power"></i><span>{{ __('Logout') }}</span></a>

@@ -42,6 +42,10 @@
                                     <label class="control-label mb-10 text-left">Page Name</label>
                                     <input name="page_name" type="text" class="form-control input-sm" value="{{ old('page_name') }}" required>
                                 </div>
+                                <div class="form-group">
+                                    <label class="control-label mb-10 text-left">Page URL</label>
+                                    <input name="page_url" type="text" class="form-control input-sm" value="{{ old('page_url') }}" placeholder="/module/page" required>
+                                </div>
                                 <div class="form-group mb-0">
                                     <button type="submit" class="btn btn-primary btn-icon-anim">Save Data</button>
                                 </div>
@@ -75,6 +79,7 @@
                                             <th>Module Name</th>
                                             <th>Unit Name</th>
                                             <th>Page Name</th>
+                                            <th>Page Full URL</th>
                                             <th>Created At</th>
                                             <th>Options</th>
                                         </tr>
@@ -87,6 +92,7 @@
                                             <td>{{$page->unit->module->module_name}}</td>
                                             <td>{{$page->unit->unit_name}}</td>
                                             <td>{{$page->page_name}}</td>
+                                            <td><a href="{{(empty($page->page_url))?url('/'):url($page->page_url)}}">{{(empty($page->page_url))?url('/'):url($page->page_url)}}</a></td>
                                             <td>{{$page->created_at}}</td>
                                             <td>
                                                 <a href="/management/pages/{{$page->id}}/edit">

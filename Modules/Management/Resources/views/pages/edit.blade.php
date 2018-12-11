@@ -46,6 +46,10 @@
                                     <label class="control-label mb-10 text-left">Page Name</label>
                                     <input name="page_name" type="text" class="form-control input-sm" value="{{ $page->page_name }}" required>
                                 </div>
+                                <div class="form-group">
+                                    <label class="control-label mb-10 text-left">Page URL</label>
+                                    <input name="page_url" type="text" class="form-control input-sm" value="{{ $page->page_url }}" placeholder="/module/page" required>
+                                </div>
                                 <div class="form-group mb-0">
                                     <button type="submit" class="btn btn-primary btn-icon-anim">Save Data</button>
                                     <a href="/management/pages" class="btn btn-default ml-10 btn-icon-anim">
