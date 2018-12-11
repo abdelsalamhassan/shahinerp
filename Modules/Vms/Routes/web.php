@@ -103,4 +103,13 @@ Route::prefix('vms')->middleware('auth')->group(function() {
     Route::put('VehicleClassifications/{vehicleClassification}','VehicleClassificationController@update');
     Route::delete('VehicleClassifications/{vehicleClassification}','VehicleClassificationController@destroy');
     //</editor-fold>
+
+    /*Vehicles*/
+    //<editor-fold>
+    Route::get('Vehicle','VehicleController@index');
+    Route::post('Vehicle','VehicleController@store');
+    Route::get('Vehicle/{vehicle}/edit','VehicleController@edit');
+    Route::put('Vehicle/{vehicle}','VehicleController@update');
+    Route::delete('Vehicle/{vehicle}','VehicleController@destroy');
+    //</editor-fold>
 });
