@@ -43,14 +43,16 @@ class PageController extends Controller
             'unit_id'   => 'required|integer|exists:units,id',
             'page_name' => 'required|unique:pages|max:255',
             'page_url' => [
-                'required|unique:pages|max:255',
+                'required',
+                'unique:pages',
+                'max:255',
                 function($attribute, $value, $fail) {
                     try{
                         $url = url($value);
                     }catch (Exception $e){
                         $fail($attribute.' is not a valid URL');
                     }
-            }]
+                }]
         ]);
 
 
