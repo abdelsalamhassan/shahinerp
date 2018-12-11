@@ -75,7 +75,9 @@
                                 @if(count($unit->pages->first()->sections()->whereHas('groups',function($query){
                                     $query->whereIn('group_id',Auth::user()->groupsIds());
                                 })->get()))
-                                <a href="#{{--url('/'.strtolower($modules_item->module_name))--}}">{{$unit->pages->first()->page_name}}</a>
+                                    <li>
+                                        <a href="{{(empty($unit->pages->first()->page_url))?'#':url($unit->pages->first()->page_url)}}">{{$unit->pages->first()->page_name}}</a>
+                                    </li>
                                 @endif
                             @elseif(count($unit->pages) > 1)
                                 <li>
