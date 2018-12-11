@@ -1,0 +1,77 @@
+<?php
+
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
+
+class CreateVehiclesTable extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('vehicles', function (Blueprint $table) {
+            $table->increments('id');
+            $table->integer('vehicle_classification_id')->unsigned();
+            $table->integer('vehicle_type_id')->unsigned();
+            $table->integer('vehicle_trademark_id')->unsigned();
+            $table->integer('vehicle_model_id')->unsigned();
+            $table->year('vehicle_manufacturing_date');
+            $table->integer('vehicle_color_id')->unsigned();
+
+            //Plate No.
+            $table->string('vehicle_plate_char_ar');
+            $table->string('vehicle_plate_no_ar');
+            $table->string('vehicle_plate_char_en');
+            $table->string('vehicle_plate_no_en');
+
+            $table->string('vehicle_GPS_serial')->unique();
+
+            $table->integer('vehicle_driver_id')->unsigned();
+            $table->integer('vehicle_service_location_id')->unsigned();
+
+            $table->integer('vehicle_insurance_company_id')->unsigned();
+            $table->integer('vehicle_owner_id')->unsigned();
+            $table->integer('vehicle_status_id')->unsigned();
+            $table->integer('vehicle_ownership_status_id')->unsigned();
+
+            $table->string('vehicle_chassis_number')->unique();
+            $table->string('vehicle_identification_number')->unique(); //motor serial no.
+            $table->string('vehicle_gear_number')->unique();
+            $table->string('vehicle_license_number')->unique();
+            $table->integer('vehicle_number_of_keys')->unsigned();
+            $table->dateTimeTz('vehicle_license_end_date');
+            $table->dateTimeTz('vehicle_periodic_inspection_end_date');
+            $table->string('vehicle_insurance_policy_number');
+            $table->dateTimeTz('vehicle_insurance_policy_end_date');
+            $table->dateTimeTz('vehicle_balance_card_end_date');
+            $table->integer('vehicle_added_by')->unsigned();
+
+            $table->foreign('vehicle_added_by')->references('id')->on('users');
+
+            $table->foreign('vehicle_classification_id')->references('id')->on('vehicle_classifications');
+            $table->foreign('vehicle_type_id')->references('id')->on('vehicle_types');
+            $table->foreign('vehicle_trademark_id')->references('id')->on('vehicle_trademarks');
+            $table->foreign('vehicle_model_id')->references('id')->on('vehicle_models');
+            $table->foreign('vehicle_color_id')->references('id')->on('vehicle_colors');
+            $table->foreign('vehicle_service_location_id')->references('id')->on('vehicle_service_locations');
+            $table->foreign('vehicle_owner_id')->references('id')->on('vehicle_owners');
+            $table->foreign('vehicle_status_id')->references('id')->on('vehicle_statuses');
+            $table->foreign('vehicle_ownership_status_id')->references('id')->on('vehicle_ownership_statuses');
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('vehicles');
+    }
+}
