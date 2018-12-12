@@ -36,7 +36,9 @@ class UserController extends Controller
             'name'          => 'required|string|max:255',
             'email'         => 'required|string|email|max:255|unique:users',
             'user_groups'   => 'required|array|exists:groups,id',
-            'password'      => 'required|string|min:6|confirmed',
+            'password'      => 'required|string|min:6|regex:/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{6,}$/|confirmed'
+        ],[
+            'password.regex'=>'New Password Must Contain At Least One Capital Letter, One Small Letter, One Digit And One Special Charcter('.htmlspecialchars('#?!@$%^&*-').')'
         ]);
         try{
             DB::beginTransaction();

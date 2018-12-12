@@ -66,4 +66,9 @@ Route::prefix('management')->middleware(['auth','isActive'])->group(function() {
     Route::get('permissions','PermissionsController@index');
     Route::post('permissions/groupPermissions','PermissionsController@getGroupPermissions');
     Route::post('permissions','PermissionsController@store');
+
+    /* Profile Routes*/
+    Route::get('profile','ProfileController@index');
+    Route::post('changePassword','ProfileController@changePassword');
+    Route::post('changePicture','ProfileController@changePicture');
 });
