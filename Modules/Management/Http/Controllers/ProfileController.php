@@ -51,13 +51,26 @@ class ProfileController extends Controller
 
         $user->password = Hash::make($request->new_password);
         if($user->save()){
-            return back()->with('success_msg','Data has been saved successfully');
+            return back()->with('success_msg','Password has been changed successfully');
         }else{
             return back()->withErrors(['error_msg'=>'Failed To Change Password']);
         }
     }
 
-    public function changePicture(){
-
+    public function changePicture(Request $request){
+        $user = Auth::user();
+        $request->validate([
+            'profile_pic'   => 'required|file|image|mimes:jpeg,jpg,png,bmp,tiff,gif,svg|max:2048'
+        ]);
+        if($request->hasFile('profile_pic')){
+            $filePath = $request->file('profile_pic')->store('public/profile_pics');
+            if($filePath){
+                $user->profile_pic = $filePath;
+                if($user->save()){
+                    return back()->with('success_msg','Profile picture has been changed successfully');
+                }
+            }
+        }
+        return back()->withErrors(['error_msg'=>'Failed To Change Profile Picture']);
     }
 }

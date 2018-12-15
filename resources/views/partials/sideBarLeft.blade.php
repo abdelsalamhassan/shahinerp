@@ -5,7 +5,7 @@
 		<!-- User Profile -->
 		<li>
 			<div class="user-profile text-center">
-				<img src="{{asset('/img/userimgs/user1.png')}}" alt="user_auth" class="user-auth-img img-circle"/>
+				<img src="{{(Auth::user()->profile_pic)?Storage::url(Auth::user()->profile_pic):asset('img/profile.jpg')}}" alt="user_auth" class="user-auth-img img-circle"/>
 				<div class="dropdown mt-5">
 					<a href="#" class="dropdown-toggle pr-0 bg-transparent" data-toggle="dropdown">{{ Auth::user()->name }} <span class="caret"></span></a>
 					<ul class="dropdown-menu user-auth-dropdown" data-dropdown-in="flipInX" data-dropdown-out="flipOutX">

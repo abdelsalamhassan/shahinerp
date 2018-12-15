@@ -24,16 +24,17 @@
                     <div class="panel-body  pa-0">
                         <div class="profile-box">
                             <form enctype="multipart/form-data" method="post" action="/management/changePicture">
+                                @csrf
                                 <div class="profile-cover-pic social-infoc">
                                     <div></div>
                                     <div class="profile-image-overlay"></div>
                                 </div>
                                 <div class="profile-info text-center">
                                     <div class="profile-img-wrap">
-                                        <img class="inline-block mb-10" src="{{--asset('img/userimgs/user1.png')--}}{{'../img/mock1.jpg'}}" id="user_profile_img_preview" alt="user"/>
+                                        <img class="inline-block mb-10" src="{{(Auth::user()->profile_pic)?Storage::url(Auth::user()->profile_pic):asset('img/profile.jpg')}}{{--'../img/mock1.jpg'--}}" id="user_profile_img_preview" alt="user"/>
                                         <div class="fileupload btn btn-default">
                                             <span class="btn-text">edit</span>
-                                            <input class="upload" type="file" id="input_profile_pic" name="">
+                                            <input class="upload" type="file" id="input_profile_pic" name="profile_pic">
                                         </div>
                                     </div>
                                     <h5 class="block mt-10 mb-5 weight-500 capitalize-font txt-warning">{{$user->name}}</h5>
