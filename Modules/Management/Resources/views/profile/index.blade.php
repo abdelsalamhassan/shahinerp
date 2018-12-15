@@ -129,8 +129,6 @@
                     }
 
                     reader.readAsDataURL($input.files[0]);
-                }else{
-                    console.log('eee');
                 }
             });
         });

@@ -23,7 +23,7 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form action="/vms/VehicleTypes/{{$vehicleType->id}}" method="post">
+                            <form action="/vms/VehicleTypes/{{$vehicleType->id}}" method="post" enctype="multipart/form-data">
                                 @csrf
                                 @method('PUT')
                                 <div class="form-group">
@@ -33,6 +33,19 @@
                                 <div class="form-group">
                                     <label class="control-label mb-10 text-left">نوع المركبة - إنجليزى</label>
                                     <input name="vehicle_type_en" type="text" class="form-control input-sm" value="{{ $vehicleType->vehicle_type_en }}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label mb-10 text-left">صورة البروفايل</label>
+                                    <div class="fileinput fileinput-new input-group col-sm-6" data-provides="fileinput">
+                                        <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
+                                        <span class="input-group-addon fileupload btn btn-info btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">Select file</span> <span class="fileinput-exists btn-text">Change</span>
+                                            <input type="file" name="vehicle_profile_pic" id="vehicle_profile_pic" class="upload">
+                                        </span><a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text"> Remove</span></a>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label mb-10 text-left">عرض صورة البروفايل</label>
+                                    <img src="{{Storage::url($vehicleType->vehicle_profile_pic)}}" class="img-thumbnail preview-md block" id="img_vehicle_profile_preview" />
                                 </div>
                                 <div class="form-group mb-0">
                                     <button type="submit" class="btn btn-primary btn-icon-anim">حفظ</button>

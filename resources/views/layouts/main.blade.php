@@ -185,6 +185,18 @@
         swal($title.toString(),$text.toString(),'warning')
     }
 
+    function previewImage(input_file,imageID){
+        if (input_file.files) {
+            var reader = new FileReader();
+
+            reader.onload = function (e) {
+                $('img#'+imageID).attr('src', e.target.result);
+            }
+
+            reader.readAsDataURL(input_file.files[0]);
+        }
+    }
+
     $(document).ready(function(){
         $(".select2").select2();
 

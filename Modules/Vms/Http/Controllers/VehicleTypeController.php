@@ -30,21 +30,27 @@ class VehicleTypeController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'vehicle_type_ar'=>'required|unique:vehicle_types|max:255',
-            'vehicle_type_en'=>'required|unique:vehicle_types|max:255'
+            'vehicle_type_ar'       => 'required|unique:vehicle_types|max:255',
+            'vehicle_type_en'       => 'required|unique:vehicle_types|max:255',
+            'vehicle_profile_pic'   => 'required|file|image|mimes:jpeg,jpg,png,bmp,tiff,gif,svg|max:1024'
         ]);
 
-        $vType = new VehicleType([
-            'vehicle_type_ar'   =>$request->vehicle_type_ar,
-            'vehicle_type_en'   =>$request->vehicle_type_en,
-            'added_by'          =>Auth::user()->id
-        ]);
+        if($request->hasFile('vehicle_profile_pic')){
+            $filePath = $request->file('vehicle_profile_pic')->store('public/vehicle_profile');
+            if($filePath){
+                $vType = new VehicleType([
+                    'vehicle_type_ar'       => $request->vehicle_type_ar,
+                    'vehicle_type_en'       => $request->vehicle_type_en,
+                    'vehicle_profile_pic'   => $filePath,
+                    'added_by'              => Auth::user()->id
+                ]);
 
-        if($vType->save()){
-            return back()->with('success_msg','تمت عملية الإضافة بنجاح');
-        }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
+                if($vType->save()){
+                    return back()->with('success_msg','تمت عملية الإضافة بنجاح');
+                }
+            }
         }
+        return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
     }
 
     /**
