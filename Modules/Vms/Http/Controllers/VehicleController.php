@@ -14,7 +14,8 @@ class VehicleController extends Controller
      */
     public function index()
     {
-        return view('vms::index');
+        $pageTitle      = 'المركبات';
+        return view('vms::vehicles.index',compact(['pageTitle']));
     }
 
     /**
