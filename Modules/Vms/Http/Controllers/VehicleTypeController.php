@@ -80,11 +80,18 @@ class VehicleTypeController extends Controller
                 'required',
                 'max:255',
                 Rule::unique('vehicle_types')->ignore($vehicleType->id),
-            ]
+            ],
+            'vehicle_profile_pic'   => 'sometimes|file|image|mimes:jpeg,jpg,png,bmp,tiff,gif,svg|max:1024'
         ]);
         $vehicleType->vehicle_type_ar = $request->vehicle_type_ar;
         $vehicleType->vehicle_type_en = $request->vehicle_type_en;
 
+        if($request->hasFile('vehicle_profile_pic')){
+            $filePath = $request->file('vehicle_profile_pic')->store('public/vehicle_profile');
+            if($filePath){
+                $vehicleType->vehicle_profile_pic = $filePath;
+            }
+        }
 
         if($vehicleType->save()){
             return redirect('vms/VehicleTypes')->with('success_msg','تمت عملية التعديل بنجاح');

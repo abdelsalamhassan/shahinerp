@@ -1,5 +1,10 @@
 @extends('layouts.main')
 
+@section('addStyles')
+    <!-- Jasny-bootstrap CSS -->
+    <link href="{{asset('vendors/bower_components/jasny-bootstrap/dist/css/jasny-bootstrap.min.css')}}" rel="stylesheet" type="text/css"/>
+@endsection
+
 @section('pageContent')
     <!-- Form Row -->
     <div class="row">
@@ -61,4 +66,38 @@
         </div>
     </div>
     <!-- /Form Row -->
+@endsection
+
+@section('addScripts')
+    <script src="{{asset('vendors/bower_components/jasny-bootstrap/dist/js/jasny-bootstrap.min.js')}}"></script>
+    <script>
+        $(document).ready(function(){
+            $('button.frm_del_vtype_submit').click(function(){
+                var clickedButton = $(this);
+                swal({
+                    title: "هل تريد حقا حذف العنصر ؟",
+                    text: "سيتم حذف العنصر نهائيا من النظام",
+                    type: "warning",
+                    showCancelButton: true,
+                    dangerMode: true,
+                    confirmButtonText: "حذف العنصر",
+                    cancelButtonText: "إلغاء",
+                    closeOnConfirm: false
+                }, function(isConfirmed){
+                    if(isConfirmed){
+                        clickedButton.closest('form').submit();
+                    }else{
+                        return false;
+                    }
+                });
+            });
+
+            $('input#vehicle_profile_pic').change(function(e){
+                previewImage(e.target,'img_vehicle_profile_preview');
+            });
+            $('a.fileinput-exists').on('click',function () {
+                $('img#img_vehicle_profile_preview').attr('src','{{Storage::url($vehicleType->vehicle_profile_pic)}}');
+            })
+        });
+    </script>
 @endsection
