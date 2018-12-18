@@ -23,15 +23,28 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form action="/vms/VehicleStatuses" method="post">
+                            <form action="/vms/VehicleInsurancePolicies" method="post">
                                 @csrf
                                 <div class="form-group">
-                                    <label class="control-label mb-10 text-left">حالة المركبة - عربى</label>
-                                    <input name="vehicle_status_ar" type="text" class="form-control input-sm" value="{{ old('vehicle_status_ar') }}" required>
+                                    <label class="control-label mb-10 text-left">شركة التأمين</label>
+                                    <select name="insurance_company_id" id="insurance_company_id" class="select2">
+                                        @forelse($insuranceCompanies as $insuranceCompany)
+                                            <option value="{{$insuranceCompany->id}}" @if($insuranceCompany->id == old('insurance_company_id')) selected @endif>{{$insuranceCompany->vehicle_insurance_company_ar.' - '.$insuranceCompany->vehicle_insurance_company_ar }}</option>
+                                            @empty
+                                        @endforelse
+                                    </select>
                                 </div>
                                 <div class="form-group">
-                                    <label class="control-label mb-10 text-left">حالة المركبة - إنجليزى</label>
-                                    <input name="vehicle_status_en" type="text" class="form-control input-sm" value="{{ old('vehicle_status_en') }}" required>
+                                    <label class="control-label mb-10 text-left">رقم البوليصة</label>
+                                    <input name="policy_number" type="text" class="form-control input-sm" value="{{ old('start_date') }}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label mb-10 text-left">تاريخ البدء</label>
+                                    <input name="start_date" type="text" class="form-control input-sm" value="{{ old('start_date') }}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label mb-10 text-left">تاريخ الإنتهاء</label>
+                                    <input name="expiry_date" type="text" class="form-control input-sm" value="{{ old('expiry_date') }}" required>
                                 </div>
                                 <div class="form-group mb-0">
                                     <button type="submit" class="btn btn-primary btn-icon-anim">إضافة</button>
@@ -63,8 +76,10 @@
                                     <thead class="bg-primary txt-light">
                                         <tr>
                                             <th>#</th>
-                                            <th>حالة المركبة - عربى</th>
-                                            <th>حالة المركبة - إنجليزى</th>
+                                            <th>شركة التأمين</th>
+                                            <th>رقم البوليصة</th>
+                                            <th>تاريخ بدء الفعالية</th>
+                                            <th>تاريخ الإنتهاء</th>
                                             <th>أضيف بواسطة</th>
                                             <th>أضيف بتاريخ</th>
                                             <th>الخيارات</th>
@@ -72,7 +87,7 @@
                                     </thead>
 
                                     <tbody>
-                                    @forelse($vStatuses as $vStatus)
+                                    {{--@forelse($vStatuses as $vStatus)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
                                             <td>{{$vStatus->vehicle_status_ar}}</td>
@@ -95,7 +110,7 @@
                                             </td>
                                         </tr>
                                         @empty
-                                    @endforelse
+                                    @endforelse--}}
                                     </tbody>
                                 </table>
                             </div>

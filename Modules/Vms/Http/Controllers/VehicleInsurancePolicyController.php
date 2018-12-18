@@ -2,9 +2,12 @@
 
 namespace Modules\Vms\Http\Controllers;
 
+use function compact;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Modules\Vms\Entities\VehicleInsuranceCompany;
+use Modules\Vms\Entities\VehicleInsurancePolicy;
 
 class VehicleInsurancePolicyController extends Controller
 {
@@ -14,17 +17,12 @@ class VehicleInsurancePolicyController extends Controller
      */
     public function index()
     {
-        return view('vms::index');
+        $pageTitle          = "بوليصات التأمين على المركبات";
+        $insuranceCompanies = VehicleInsuranceCompany::all();
+        $insurancePolicies  = VehicleInsurancePolicy::with('insuranceCompany');
+        return view('vms::vInsurancePolicies.index',compact(['pageTitle','insuranceCompanies','insurancePolicies']));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
-    public function create()
-    {
-        return view('vms::create');
-    }
 
     /**
      * Store a newly created resource in storage.
