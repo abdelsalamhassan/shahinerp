@@ -27,6 +27,12 @@
 	<!-- Data table CSS -->
 	<link href="{{asset('vendors/bower_components/datatables/media/css/jquery.dataTables.min.css')}}" rel="stylesheet" type="text/css"/>
 
+    <!-- Bootstrap Datetimepicker CSS -->
+    <link href="{{asset('vendors/bower_components/eonasdan-bootstrap-datetimepicker/build/css/bootstrap-datetimepicker.min.css')}}" rel="stylesheet" type="text/css"/>
+
+    <!-- Bootstrap Daterangepicker CSS -->
+    <link href="{{asset('vendors/bower_components/bootstrap-daterangepicker/daterangepicker.css')}}" rel="stylesheet" type="text/css"/>
+
 	<!-- Custom CSS -->
 	@if(app()->getLocale() == 'en')
 	<link href="{{ asset('dist/css/style.css' )}}" rel="stylesheet" type="text/css">
@@ -120,6 +126,15 @@
 
 <!-- Fancy Dropdown JS -->
 <script src="{{asset('dist/js/dropdown-bootstrap-extended.js')}}"></script>
+
+<!-- Moment JavaScript -->
+<script type="text/javascript" src="{{asset('vendors/bower_components/moment/min/moment-with-locales.min.js')}}"></script>
+
+<!-- Bootstrap Datetimepicker JavaScript -->
+<script type="text/javascript" src="{{asset('vendors/bower_components/eonasdan-bootstrap-datetimepicker/build/js/bootstrap-datetimepicker.min.js')}}"></script>
+
+<!-- Bootstrap Daterangepicker JavaScript -->
+<script src="{{asset('vendors/bower_components/bootstrap-daterangepicker/daterangepicker.js')}}"></script>
 
 <!-- add additional JS files -->
 @yield('addScripts')

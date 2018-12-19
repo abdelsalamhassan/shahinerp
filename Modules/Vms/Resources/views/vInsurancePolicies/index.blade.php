@@ -27,25 +27,35 @@
                                 @csrf
                                 <div class="form-group">
                                     <label class="control-label mb-10 text-left">شركة التأمين</label>
-                                    <select name="insurance_company_id" id="insurance_company_id" class="select2">
+                                    <select name="insurance_company_id" id="insurance_company_id" class="select2" required>
                                         @forelse($insuranceCompanies as $insuranceCompany)
-                                            <option value="{{$insuranceCompany->id}}" @if($insuranceCompany->id == old('insurance_company_id')) selected @endif>{{$insuranceCompany->vehicle_insurance_company_ar.' - '.$insuranceCompany->vehicle_insurance_company_ar }}</option>
+                                            <option value="{{$insuranceCompany->id}}" @if($insuranceCompany->id == old('insurance_company_id')) selected @endif>{{$insuranceCompany->vehicle_insurance_company_ar.' - '.$insuranceCompany->vehicle_insurance_company_en }}</option>
                                             @empty
                                         @endforelse
                                     </select>
                                 </div>
                                 <div class="form-group">
                                     <label class="control-label mb-10 text-left">رقم البوليصة</label>
-                                    <input name="policy_number" type="text" class="form-control input-sm" value="{{ old('start_date') }}" required>
+                                    <input name="policy_number" type="text" class="form-control input-sm" value="{{ old('policy_number') }}" required>
                                 </div>
+
                                 <div class="form-group">
+                                    <label class="control-label mb-10 text-left">مدة الفعالية</label>
+                                    <div class="input-group input-daterange">
+                                        <div class="input-group-addon">من</div>
+                                        <input type="text" name="start_date" id="start_date" class="form-control" value="{{ old('start_date') }}" required>
+                                        <div class="input-group-addon">إلى</div>
+                                        <input name="expiry_date" id="expiry_date" type="text" class="form-control" value="{{ old('expiry_date') }}" required>
+                                    </div>
+                                </div>
+                                {{--<div class="form-group">
                                     <label class="control-label mb-10 text-left">تاريخ البدء</label>
-                                    <input name="start_date" type="text" class="form-control input-sm" value="{{ old('start_date') }}" required>
+                                    <input name="start_date" id="start_date" type="text" class="form-control input-sm" value="{{ old('start_date') }}" required>
                                 </div>
                                 <div class="form-group">
                                     <label class="control-label mb-10 text-left">تاريخ الإنتهاء</label>
-                                    <input name="expiry_date" type="text" class="form-control input-sm" value="{{ old('expiry_date') }}" required>
-                                </div>
+                                    <input name="expiry_date" id="expiry_date" type="text" class="form-control input-sm" value="{{ old('expiry_date') }}" required>
+                                </div>--}}
                                 <div class="form-group mb-0">
                                     <button type="submit" class="btn btn-primary btn-icon-anim">إضافة</button>
                                 </div>
@@ -78,7 +88,7 @@
                                             <th>#</th>
                                             <th>شركة التأمين</th>
                                             <th>رقم البوليصة</th>
-                                            <th>تاريخ بدء الفعالية</th>
+                                            <th>تاريخ البدء</th>
                                             <th>تاريخ الإنتهاء</th>
                                             <th>أضيف بواسطة</th>
                                             <th>أضيف بتاريخ</th>
@@ -87,20 +97,22 @@
                                     </thead>
 
                                     <tbody>
-                                    {{--@forelse($vStatuses as $vStatus)
+                                    @forelse($insurancePolicies as $insurancePolicy)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
-                                            <td>{{$vStatus->vehicle_status_ar}}</td>
-                                            <td>{{$vStatus->vehicle_status_en}}</td>
-                                            <td>{{$vStatus->user->name}}</td>
-                                            <td>{{$vStatus->created_at}}</td>
+                                            <td>{{$insurancePolicy->insuranceCompany->vehicle_insurance_company_ar.' - '.$insurancePolicy->insuranceCompany->vehicle_insurance_company_en}}</td>
+                                            <td>{{$insurancePolicy->policy_number}}</td>
+                                            <td>{{$insurancePolicy->start_date}}</td>
+                                            <td>{{$insurancePolicy->expiry_date}}</td>
+                                            <td>{{$insurancePolicy->user->name}}</td>
+                                            <td>{{$insurancePolicy->created_at}}</td>
                                             <td>
-                                                <a href="/vms/VehicleStatuses/{{$vStatus->id}}/edit">
+                                                <a href="/vms/VehicleInsurancePolicies/{{$insurancePolicy->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
-                                                <form class="inline-block frm_del_vtype" method="post" action="/vms/VehicleStatuses/{{$vStatus->id}}">
+                                                <form class="inline-block frm_del_vtype" method="post" action="/vms/VehicleInsurancePolicies/{{$insurancePolicy->id}}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
@@ -110,7 +122,7 @@
                                             </td>
                                         </tr>
                                         @empty
-                                    @endforelse--}}
+                                    @endforelse
                                     </tbody>
                                 </table>
                             </div>
@@ -126,6 +138,19 @@
 @section('addScripts')
     <script>
         $(document).ready(function(){
+            $('input#start_date').datetimepicker({
+                format: 'Y-M-D'
+            });
+            $('input#expiry_date').datetimepicker({
+                format: 'Y-M-D',
+                useCurrent: false //Important! See issue #1075
+            });
+            $("input#start_date").on("dp.change", function (e) {
+                $('input#expiry_date').data("DateTimePicker").minDate(e.date);
+            });
+            $("input#expiry_date").on("dp.change", function (e) {
+                $('input#start_date').data("DateTimePicker").maxDate(e.date);
+            });
             $('button.frm_del_vtype_submit').click(function(){
                 var clickedButton = $(this);
                 swal({
