@@ -17,6 +17,7 @@ class CreateVehicleColorsTable extends Migration
             $table->increments('id');
             $table->string('vehicle_color_ar')->unique();
             $table->string('vehicle_color_en')->unique();
+            $table->string('vehicle_color_hex')->unique();
             $table->integer('added_by')->unsigned();
             $table->foreign('added_by')->references('id')->on('users');
             $table->timestamps();

@@ -17,16 +17,23 @@ class CreateVehiclesTable extends Migration
             $table->increments('id');
             $table->integer('vehicle_classification_id')->unsigned();
             $table->integer('vehicle_type_id')->unsigned();
-            $table->integer('vehicle_trademark_id')->unsigned();
-            $table->integer('vehicle_model_id')->unsigned();
-            $table->year('vehicle_manufacturing_date');
+            $table->string('vehicle_description');
+            /*
+             * This Area For Unknown Icons After Description
+             * */
+
             $table->integer('vehicle_color_id')->unsigned();
 
             //Plate No.
-            $table->string('vehicle_plate_char_ar');
-            $table->string('vehicle_plate_no_ar');
-            $table->string('vehicle_plate_char_en');
-            $table->string('vehicle_plate_no_en');
+            $table->string('vehicle_plate_char_ar',4);
+            $table->string('vehicle_plate_no_ar',4);
+            $table->string('vehicle_plate_char_en',4);
+            $table->string('vehicle_plate_no_en',4);
+
+
+            $table->integer('vehicle_trademark_id')->unsigned();
+            $table->integer('vehicle_model_id')->unsigned();
+            $table->year('vehicle_manufacturing_year');
 
             $table->string('vehicle_GPS_serial')->unique();
 

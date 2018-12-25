@@ -1,5 +1,10 @@
 @extends('layouts.main')
 
+@section('addStyles')
+    <!-- Bootstrap Colorpicker CSS -->
+    <link href="{{asset('vendors/bower_components/mjolnic-bootstrap-colorpicker/dist/css/bootstrap-colorpicker.min.css')}}" rel="stylesheet" type="text/css"/>
+@endsection
+
 @section('pageContent')
     <!-- Form Row -->
     <div class="row">
@@ -33,6 +38,13 @@
                                     <label class="control-label mb-10 text-left">لون المركبة - إنجليزى</label>
                                     <input name="vehicle_color_en" type="text" class="form-control input-sm" value="{{ old('vehicle_color_en') }}" required>
                                 </div>
+                                <div class="form-group">
+                                    <label class="control-label mb-10 text-left">كود اللون</label>
+                                    <div class="input-group">
+                                        <input type="text" name="vehicle_color_hex" value="{{ (old('vehicle_color_hex'))?old('vehicle_color_hex'):'#0000FF' }}" class="form-control colorpicker"  maxlength="7" />
+                                        <span id="span_color_preview" class="input-group-addon"><i></i></span>
+                                    </div>
+                                </div>
                                 <div class="form-group mb-0">
                                     <button type="submit" class="btn btn-primary btn-icon-anim">إضافة</button>
                                 </div>
@@ -65,6 +77,7 @@
                                             <th>#</th>
                                             <th>لون المركبة - عربى</th>
                                             <th>لون المركبة - إنجليزى</th>
+                                            <th>كود اللون</th>
                                             <th>أضيف بواسطة</th>
                                             <th>أضيف بتاريخ</th>
                                             <th>الخيارات</th>
@@ -77,6 +90,7 @@
                                             <td>{{$loop->iteration}}</td>
                                             <td>{{$vColor->vehicle_color_ar}}</td>
                                             <td>{{$vColor->vehicle_color_en}}</td>
+                                            <td><i class="fa fa-circle fa-2x" title="{{$vColor->vehicle_color_hex}}" style="color: {{$vColor->vehicle_color_hex}}"></i></td>
                                             <td>{{$vColor->user->name}}</td>
                                             <td>{{$vColor->created_at}}</td>
                                             <td>
@@ -109,6 +123,9 @@
 @endsection
 
 @section('addScripts')
+    <!-- Bootstrap Colorpicker JavaScript -->
+    <script src="{{asset('vendors/bower_components/mjolnic-bootstrap-colorpicker/dist/js/bootstrap-colorpicker.min.js')}}"></script>
+
     <script>
         $(document).ready(function(){
             $('button.frm_del_vcolor_submit').click(function(){
@@ -129,6 +146,9 @@
                         return false;
                     }
                 });
+            });
+            $('input.colorpicker').colorpicker().on('create changeColor',function(e){
+                $('span#span_color_preview').css('background-color',e.target.value);
             });
         });
     </script>

@@ -8,6 +8,7 @@ use Illuminate\Routing\Controller;
 use Modules\Vms\Entities\VehicleColor;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
+use function substr;
 
 class VehicleColorController extends Controller
 {
@@ -31,12 +32,25 @@ class VehicleColorController extends Controller
     {
         $request->validate([
             'vehicle_color_ar'      =>'required|unique:vehicle_colors|max:255',
-            'vehicle_color_en'      =>'required|unique:vehicle_colors|max:255'
+            'vehicle_color_en'      =>'required|unique:vehicle_colors|max:255',
+            'vehicle_color_hex'     => [
+                'required',
+                'max:7',
+                'unique:vehicle_colors',
+                function ($attribute, $value, $fail) {
+                    $hash_char  = substr($value,0,1);
+                    $hex_num    = substr($value,1);
+                    if (!($hash_char === '#' && ctype_xdigit($hex_num))) {
+                        $fail($attribute.' is not a valid color code.');
+                    }
+                }
+            ]
         ]);
 
         $vColor = new VehicleColor([
             'vehicle_color_ar'      =>$request->vehicle_color_ar,
             'vehicle_color_en'      =>$request->vehicle_color_en,
+            'vehicle_color_hex'      =>$request->vehicle_color_hex,
             'added_by'              =>Auth::user()->id
         ]);
 
@@ -82,10 +96,23 @@ class VehicleColorController extends Controller
                 'required',
                 'max:255',
                 Rule::unique('vehicle_colors')->ignore($vehicleColor->id),
+            ],
+            'vehicle_color_hex'     => [
+                'required',
+                'max:7',
+                Rule::unique('vehicle_colors')->ignore($vehicleColor->id),
+                function ($attribute, $value, $fail) {
+                    $hash_char  = substr($value,0,1);
+                    $hex_num    = substr($value,1);
+                    if (!($hash_char === '#' && ctype_xdigit($hex_num))) {
+                        $fail($attribute.' is not a valid color code.');
+                    }
+                }
             ]
         ]);
         $vehicleColor->vehicle_color_ar = $request->vehicle_color_ar;
         $vehicleColor->vehicle_color_en = $request->vehicle_color_en;
+        $vehicleColor->vehicle_color_hex = $request->vehicle_color_hex;
 
 
         if($vehicleColor->save()){
