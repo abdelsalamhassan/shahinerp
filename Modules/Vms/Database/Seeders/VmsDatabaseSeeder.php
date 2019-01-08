@@ -16,6 +16,6 @@ class VmsDatabaseSeeder extends Seeder
     {
         Model::unguard();
 
-        // $this->call("OthersTableSeeder");
+         $this->call(VehicleColorsTableSeeder::class);
     }
 }

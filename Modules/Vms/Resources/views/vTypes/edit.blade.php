@@ -31,6 +31,12 @@
                             <form action="/vms/VehicleTypes/{{$vehicleType->id}}" method="post" enctype="multipart/form-data">
                                 @csrf
                                 @method('PUT')
+                                <select name="vehicle_classification_id" id="vehicle_classification_id" class="select2" required>
+                                    @forelse($vClasses as $vClass)
+                                        <option value="{{$vClass->id}}" @if($vClass->id == $vehicleType->vehicle_classification_id) selected @endif>{{$vClass->vehicle_classification_ar.' - '.$vClass->vehicle_classification_en }}</option>
+                                    @empty
+                                    @endforelse
+                                </select>
                                 <div class="form-group">
                                     <label class="control-label mb-10 text-left">نوع المركبة - عربى</label>
                                     <input name="vehicle_type_ar" type="text" class="form-control input-sm" value="{{ $vehicleType->vehicle_type_ar }}" required>

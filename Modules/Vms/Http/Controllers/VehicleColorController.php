@@ -18,7 +18,7 @@ class VehicleColorController extends Controller
      */
     public function index()
     {
-        $vColors        = VehicleColor::all();
+        $vColors        = VehicleColor::orderBy('vehicle_color_hex','asc')->get();
         $pageTitle      = 'الوان المركبات';
         return view('vms::vColors.index',compact(['pageTitle','vColors']));
     }

@@ -31,6 +31,15 @@
                             <form action="/vms/VehicleTypes" method="post" enctype="multipart/form-data">
                                 @csrf
                                 <div class="form-group">
+                                    <label class="control-label mb-10 text-left">تصنيف المركبة</label>
+                                    <select name="vehicle_classification_id" id="vehicle_classification_id" class="select2" required>
+                                        @forelse($vClasses as $vClass)
+                                            <option value="{{$vClass->id}}" @if($vClass->id == old('vehicle_classification_id')) selected @endif>{{$vClass->vehicle_classification_ar.' - '.$vClass->vehicle_classification_en }}</option>
+                                        @empty
+                                        @endforelse
+                                    </select>
+                                </div>
+                                <div class="form-group">
                                     <label class="control-label mb-10 text-left">نوع المركبة - عربى</label>
                                     <input name="vehicle_type_ar" type="text" class="form-control input-sm" value="{{ old('vehicle_type_ar') }}" required>
                                 </div>
@@ -82,6 +91,7 @@
                                     <thead class="bg-primary txt-light">
                                         <tr>
                                             <th>#</th>
+                                            <th>تصنيف المركبة</th>
                                             <th>نوع المركبة - عربى</th>
                                             <th>نوع المركبة - إنجليزى</th>
                                             <th>البروفايل</th>
@@ -95,6 +105,7 @@
                                     @forelse($vTypes as $vType)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
+                                            <td>{{$vType->vehicleClassification->vehicle_classification_ar.' - '.$vType->vehicleClassification->vehicle_classification_en}}</td>
                                             <td>{{$vType->vehicle_type_ar}}</td>
                                             <td>{{$vType->vehicle_type_en}}</td>
                                             <td><img src="{{Storage::url($vType->vehicle_profile_pic)}}" class="preview-sm" alt="Vehicle Profile" /> </td>

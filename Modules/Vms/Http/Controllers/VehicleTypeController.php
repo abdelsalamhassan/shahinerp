@@ -7,6 +7,7 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Modules\Vms\Entities\VehicleType;
+use Modules\Vms\Entities\VehicleClassification;
 use Illuminate\Validation\Rule;
 
 class VehicleTypeController extends Controller
@@ -17,9 +18,10 @@ class VehicleTypeController extends Controller
      */
     public function index()
     {
-        $vTypes     = VehicleType::all();
+        $vTypes     = VehicleType::with('vehicleClassification')->get();
+        $vClasses   = VehicleClassification::all();
         $pageTitle  = 'أنواع المركبات';
-        return view('vms::vTypes.index',compact(['pageTitle','vTypes']));
+        return view('vms::vTypes.index',compact(['pageTitle','vTypes','vClasses']));
     }
 
     /**
@@ -30,19 +32,21 @@ class VehicleTypeController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'vehicle_type_ar'       => 'required|unique:vehicle_types|max:255',
-            'vehicle_type_en'       => 'required|unique:vehicle_types|max:255',
-            'vehicle_profile_pic'   => 'required|file|image|mimes:jpeg,jpg,png,bmp,tiff,gif,svg|max:1024'
+            'vehicle_classification_id' => 'required|integer|exists:vehicle_classifications,id',
+            'vehicle_type_ar'           => 'required|unique:vehicle_types|max:255',
+            'vehicle_type_en'           => 'required|unique:vehicle_types|max:255',
+            'vehicle_profile_pic'       => 'required|file|image|mimes:jpeg,jpg,png,bmp,tiff,gif,svg|max:1024'
         ]);
 
         if($request->hasFile('vehicle_profile_pic')){
             $filePath = $request->file('vehicle_profile_pic')->store('public/vehicle_profile');
             if($filePath){
                 $vType = new VehicleType([
-                    'vehicle_type_ar'       => $request->vehicle_type_ar,
-                    'vehicle_type_en'       => $request->vehicle_type_en,
-                    'vehicle_profile_pic'   => $filePath,
-                    'added_by'              => Auth::user()->id
+                    'vehicle_classification_id' => $request->vehicle_classification_id,
+                    'vehicle_type_ar'           => $request->vehicle_type_ar,
+                    'vehicle_type_en'           => $request->vehicle_type_en,
+                    'vehicle_profile_pic'       => $filePath,
+                    'added_by'                  => Auth::user()->id
                 ]);
 
                 if($vType->save()){
@@ -60,7 +64,8 @@ class VehicleTypeController extends Controller
     public function edit(VehicleType $vehicleType)
     {
         $pageTitle = 'تعديل نوع مركبة';
-        return view('vms::vTypes.edit',compact(['pageTitle','vehicleType']));
+        $vClasses   = VehicleClassification::all();
+        return view('vms::vTypes.edit',compact(['pageTitle','vehicleType','vClasses']));
     }
 
     /**
@@ -71,6 +76,7 @@ class VehicleTypeController extends Controller
     public function update(Request $request, VehicleType $vehicleType)
     {
         $request->validate([
+            'vehicle_classification_id' => 'required|integer|exists:vehicle_classifications,id',
             'vehicle_type_ar' => [
                 'required',
                 'max:255',
@@ -83,8 +89,9 @@ class VehicleTypeController extends Controller
             ],
             'vehicle_profile_pic'   => 'sometimes|file|image|mimes:jpeg,jpg,png,bmp,tiff,gif,svg|max:1024'
         ]);
-        $vehicleType->vehicle_type_ar = $request->vehicle_type_ar;
-        $vehicleType->vehicle_type_en = $request->vehicle_type_en;
+        $vehicleType->vehicle_classification_id = $request->vehicle_classification_id;
+        $vehicleType->vehicle_type_ar           = $request->vehicle_type_ar;
+        $vehicleType->vehicle_type_en           = $request->vehicle_type_en;
 
         if($request->hasFile('vehicle_profile_pic')){
             $filePath = $request->file('vehicle_profile_pic')->store('public/vehicle_profile');
