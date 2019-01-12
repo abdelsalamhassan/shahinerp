@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Modules\Vms\Entities\VehicleModel;
-use Modules\Vms\Entities\VehicleTradeMark;
+use Modules\Vms\Entities\VehicleTrademark;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 class VehicleModelController extends Controller
@@ -19,7 +19,7 @@ class VehicleModelController extends Controller
     {
         $vModels        = VehicleModel::all();
         $pageTitle      = 'طراز المركبات';
-        $vTrademarks    = VehicleTradeMark::all();
+        $vTrademarks    = VehicleTrademark::all();
         return view('vms::vModels.index',compact(['pageTitle','vModels','vTrademarks']));
     }
 

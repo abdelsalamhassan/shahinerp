@@ -3,8 +3,86 @@
 namespace Modules\Vms\Entities;
 
 use Illuminate\Database\Eloquent\Model;
+use Modules\Management\Entities\User;
 
 class Vehicle extends Model
 {
-    protected $fillable = [];
+    protected $fillable = [
+        'vehicle_type_id',
+        'vehicle_trademark_id',
+        'vehicle_model_id',
+        'vehicle_color_id',
+        'vehicle_manufacturing_year',
+        'vehicle_description',
+        'vehicle_plate_char_ar',
+        'vehicle_plate_no_ar',
+        'vehicle_plate_char_en',
+        'vehicle_plate_no_en',
+        'vehicle_GPS_serial',
+        'vehicle_driver_id',
+        'vehicle_service_location_id',
+        'vehicle_insurance_policy_id',
+        'vehicle_working_status',
+        'vehicle_status_id',
+        'vehicle_owner_id',
+        'vehicle_ownership_status_id',
+        'vehicle_chassis_number',
+        'vehicle_engine_number',
+        'vehicle_gear_number',
+        'vehicle_license_number',
+        'vehicle_license_end_date',
+        'vehicle_periodic_inspection_end_date',
+        'vehicle_balance_card_start_date',
+        'vehicle_balance_card_end_date',
+        'vehicle_added_by'
+    ];
+
+    public function vehicleType(){
+        return $this->belongsTo(VehicleType::class);
+    }
+
+    public function vehicleTrademark(){
+        return $this->belongsTo(VehicleTrademark::class);
+    }
+
+    public function vehicleModel(){
+        return $this->belongsTo(VehicleModel::class);
+    }
+
+    public function vehicleColor(){
+        return $this->belongsTo(VehicleColor::class);
+    }
+
+    public function vehicleDriver(){
+        return $this->hasOne(VehicleDriver::class);
+    }
+
+    public function previousDrivers(){
+        return $this->hasMany(VehiclePreviousDriver::class);
+    }
+
+    public function serviceLocation(){
+        return $this->belongsTo(VehicleServiceLocation::class);
+    }
+
+    public function insurancePolicy(){
+        return $this->belongsTo(VehicleInsurancePolicy::class);
+    }
+
+    public function vehicleStatus(){
+        return $this->belongsTo(VehicleStatus::class);
+    }
+
+    public function vehicleOwner(){
+        return $this->belongsTo(VehicleOwner::class);
+    }
+
+    public function vehicleOwnershipStatus(){
+        return $this->belongsTo(VehicleOwnershipStatus::class);
+    }
+
+    public function user(){
+        return $this->belongsTo(User::class,'added_by');
+    }
+
 }

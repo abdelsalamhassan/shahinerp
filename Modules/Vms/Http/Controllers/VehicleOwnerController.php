@@ -51,7 +51,7 @@ class VehicleOwnerController extends Controller
      * Show the form for editing the specified resource.
      * @return Response
      */
-    public function edit(vehicleOwner $vehicleOwner)
+    public function edit(VehicleOwner $vehicleOwner)
     {
         $pageTitle = 'تعديل إسم المالك';
         return view('vms::vOwners.edit',compact(['pageTitle','vehicleOwner']));
@@ -62,7 +62,7 @@ class VehicleOwnerController extends Controller
      * @param  Request $request
      * @return Response
      */
-    public function update(Request $request, vehicleOwner $vehicleOwner)
+    public function update(Request $request, VehicleOwner $vehicleOwner)
     {
         $request->validate([
             'vehicle_owner_name_ar' => [

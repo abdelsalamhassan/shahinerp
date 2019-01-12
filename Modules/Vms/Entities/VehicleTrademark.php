@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Modules\Management\Entities\User;
 use Modules\Vms\Entities\VehicleModel;
 
-class vehicleTrademark extends Model
+class VehicleTrademark extends Model
 {
     protected $fillable = ['vehicle_trademark_ar','vehicle_trademark_en','added_by'];
 

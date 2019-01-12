@@ -51,21 +51,23 @@ class CreateVehiclesTable extends Migration
 
 
             $table->dateTime('vehicle_periodic_inspection_end_date');
-            $table->dateTime('vehicle_balance_card_end_date');
+            $table->dateTime('vehicle_balance_card_start_date')->nullable()->default(null);
+            $table->dateTime('vehicle_balance_card_end_date')->nullable()->default(null);
 
             $table->integer('vehicle_added_by')->unsigned();
 //            $table->foreign('vehicle_classification_id')->references('id')->on('vehicle_classifications');
-            $table->foreign('vehicle_added_by')->references('id')->on('users');
             $table->foreign('vehicle_type_id')->references('id')->on('vehicle_types');
             $table->foreign('vehicle_trademark_id')->references('id')->on('vehicle_trademarks');
             $table->foreign('vehicle_model_id')->references('id')->on('vehicle_models');
             $table->foreign('vehicle_color_id')->references('id')->on('vehicle_colors');
+            $table->foreign('vehicle_driver_id')->references('id')->on('vehicle_colors');
 
             $table->foreign('vehicle_service_location_id')->references('id')->on('vehicle_service_locations');
             $table->foreign('vehicle_insurance_policy_id')->references('id')->on('vehicle_insurance_policies');
             $table->foreign('vehicle_status_id')->references('id')->on('vehicle_statuses');
             $table->foreign('vehicle_owner_id')->references('id')->on('vehicle_owners');
             $table->foreign('vehicle_ownership_status_id')->references('id')->on('vehicle_ownership_statuses');
+            $table->foreign('vehicle_added_by')->references('id')->on('users');
             $table->timestamps();
         });
     }
@@ -77,6 +79,8 @@ class CreateVehiclesTable extends Migration
      */
     public function down()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('vehicles');
+        Schema::enableForeignKeyConstraints();
     }
 }

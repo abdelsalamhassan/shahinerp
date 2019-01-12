@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateVehiclesAccessoriesTable extends Migration
+class CreateVehicleKeyTypesTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,9 +13,12 @@ class CreateVehiclesAccessoriesTable extends Migration
      */
     public function up()
     {
-        Schema::create('vehicles_accessories', function (Blueprint $table) {
+        Schema::create('vehicle_key_types', function (Blueprint $table) {
             $table->increments('id');
-
+            $table->string('key_type_ar')->unique();
+            $table->string('key_type_en')->unique();
+            $table->integer('added_by')->unsigned();
+            $table->foreign('added_by')->references('id')->on('users');
             $table->timestamps();
         });
     }
@@ -27,6 +30,6 @@ class CreateVehiclesAccessoriesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('vehicles_accessories');
+        Schema::dropIfExists('vehicle_key_types');
     }
 }

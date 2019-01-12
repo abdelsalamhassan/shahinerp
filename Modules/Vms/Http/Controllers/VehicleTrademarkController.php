@@ -7,7 +7,7 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
-use Modules\Vms\Entities\VehicleTradeMark;
+use Modules\Vms\Entities\VehicleTrademark;
 
 class VehicleTrademarkController extends Controller
 {
@@ -17,7 +17,7 @@ class VehicleTrademarkController extends Controller
      */
     public function index()
     {
-        $vTrademarks     = VehicleTradeMark::all();
+        $vTrademarks     = VehicleTrademark::all();
         $pageTitle  = 'طراز المركبات';
         return view('vms::vTradeMarks.index',compact(['pageTitle','vTrademarks']));
     }
@@ -34,7 +34,7 @@ class VehicleTrademarkController extends Controller
             'vehicle_trademark_en'=>'required|unique:vehicle_trademarks|max:255'
         ]);
 
-        $vTrademark = new VehicleTradeMark([
+        $vTrademark = new VehicleTrademark([
             'vehicle_trademark_ar'  =>$request->vehicle_trademark_ar,
             'vehicle_trademark_en'  =>$request->vehicle_trademark_en,
             'added_by'          =>Auth::user()->id
@@ -51,7 +51,7 @@ class VehicleTrademarkController extends Controller
      * Show the form for editing the specified resource.
      * @return Response
      */
-    public function edit(VehicleTradeMark $vehicleTrademark)
+    public function edit(VehicleTrademark $vehicleTrademark)
     {
         $pageTitle = 'تعديل نوع مركبة';
         return view('vms::vTradeMarks.edit',compact(['pageTitle','vehicleTrademark']));
@@ -62,7 +62,7 @@ class VehicleTrademarkController extends Controller
      * @param  Request $request
      * @return Response
      */
-    public function update(Request $request, VehicleTradeMark $vehicleTrademark)
+    public function update(Request $request, VehicleTrademark $vehicleTrademark)
     {
         $request->validate([
             'vehicle_trademark_ar' => [
@@ -91,7 +91,7 @@ class VehicleTrademarkController extends Controller
      * Remove the specified resource from storage.
      * @return Response
      */
-    public function destroy(VehicleTradeMark $vehicleTrademark)
+    public function destroy(VehicleTrademark $vehicleTrademark)
     {
         if($vehicleTrademark->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');

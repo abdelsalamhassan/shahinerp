@@ -5,7 +5,7 @@ namespace Modules\Vms\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Modules\Management\Entities\User;
 
-class vehicleServiceLocation extends Model
+class VehicleServiceLocation extends Model
 {
     protected $fillable = ['vehicle_service_location_ar', 'vehicle_service_location_en', 'added_by'];
 
