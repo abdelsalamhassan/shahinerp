@@ -122,6 +122,33 @@ Route::prefix('vms')->middleware('auth')->group(function() {
     Route::delete('VehicleDrivers/{vehicleDriver}','VehicleDriverController@destroy');
     //</editor-fold>
 
+    /*Vehicles Kye Types*/
+    //<editor-fold>
+    Route::get('VehicleKeyTypes','VehicleKeyTypeController@index');
+    Route::post('VehicleKeyTypes','VehicleKeyTypeController@store');
+    Route::get('VehicleKeyTypes/{vehicleKeyType}/edit','VehicleKeyTypeController@edit');
+    Route::put('VehicleKeyTypes/{vehicleKeyType}','VehicleKeyTypeController@update');
+    Route::delete('VehicleKeyTypes/{vehicleKeyType}','VehicleKeyTypeController@destroy');
+    //</editor-fold>
+
+    /*Vehicles Accessory Types*/
+    //<editor-fold>
+    Route::get('VehicleAccessoryTypes','VehicleAccessoryTypeController@index');
+    Route::post('VehicleAccessoryTypes','VehicleAccessoryTypeController@store');
+    Route::get('VehicleAccessoryTypes/{vehicleAccessoryType}/edit','VehicleAccessoryTypeController@edit');
+    Route::put('VehicleAccessoryTypes/{vehicleAccessoryType}','VehicleAccessoryTypeController@update');
+    Route::delete('VehicleAccessoryTypes/{vehicleAccessoryType}','VehicleAccessoryTypeController@destroy');
+    //</editor-fold>
+
+    /*Vehicles Attachment Types*/
+    //<editor-fold>
+    Route::get('VehicleAttachmentTypes','VehicleAttachmentTypeController@index');
+    Route::post('VehicleAttachmentTypes','VehicleAttachmentTypeController@store');
+    Route::get('VehicleAttachmentTypes/{vehicleAttachmentType}/edit','VehicleAttachmentTypeController@edit');
+    Route::put('VehicleAttachmentTypes/{vehicleAttachmentType}','VehicleAttachmentTypeController@update');
+    Route::delete('VehicleAttachmentTypes/{vehicleAttachmentType}','VehicleAttachmentTypeController@destroy');
+    //</editor-fold>
+
     /*Vehicles*/
     //<editor-fold>
     Route::get('Vehicle','VehicleController@index');

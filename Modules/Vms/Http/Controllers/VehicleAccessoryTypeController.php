@@ -1,0 +1,101 @@
+<?php
+
+namespace Modules\Vms\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Illuminate\Routing\Controller;
+use Modules\Vms\Entities\VehicleAccessoryType;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
+
+class VehicleAccessoryTypeController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     * @return Response
+     */
+    public function index()
+    {
+        $vehicleAccessoryTypes  = VehicleAccessoryType::all();
+        $pageTitle  = 'أنواع ملحقات المركبات';
+        return view('vms::vAccessoryTypes.index',compact(['pageTitle','vehicleAccessoryTypes']));
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     * @param  Request $request
+     * @return Response
+     */
+    public function store(Request $request)
+    {
+        $request->validate([
+            'accessory_type_ar'      =>'required|unique:vehicle_accessory_types|max:255',
+            'accessory_type_en'      =>'required|unique:vehicle_accessory_types|max:255'
+        ]);
+
+        $vAccessoryType = new VehicleAccessoryType([
+            'accessory_type_ar'   =>$request->accessory_type_ar,
+            'accessory_type_en'   =>$request->accessory_type_en,
+            'added_by'      =>Auth::user()->id
+        ]);
+
+        if($vAccessoryType->save()){
+            return back()->with('success_msg','تمت عملية الإضافة بنجاح');
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
+        }
+    }
+    /**
+     * Show the form for editing the specified resource.
+     * @return Response
+     */
+    public function edit(VehicleAccessoryType $vehicleAccessoryType)
+    {
+        $pageTitle = 'تعديل ملحق المركبة';
+        return view('vms::vAccessoryTypes.edit',compact(['pageTitle','vehicleAccessoryType']));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     * @param  Request $request
+     * @return Response
+     */
+    public function update(Request $request, VehicleAccessoryType $vehicleAccessoryType)
+    {
+        $request->validate([
+            'accessory_type_ar' => [
+                'required',
+                'max:255',
+                Rule::unique('vehicle_accessory_types')->ignore($vehicleAccessoryType->id),
+            ],
+            'accessory_type_en' => [
+                'required',
+                'max:255',
+                Rule::unique('vehicle_accessory_types')->ignore($vehicleAccessoryType->id),
+            ]
+        ]);
+        $vehicleAccessoryType->accessory_type_ar = $request->accessory_type_ar;
+        $vehicleAccessoryType->accessory_type_en = $request->accessory_type_en;
+
+
+        if($vehicleAccessoryType->save()){
+            return redirect('vms/VehicleAccessoryTypes')->with('success_msg','تمت عملية التعديل بنجاح');
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
+        }
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     * @return Response
+     */
+    public function destroy(VehicleAccessoryType $vehicleAccessoryType)
+    {
+        if($vehicleAccessoryType->delete()){
+            return back()->with('success_msg','تمت عملية الحذف بنجاح');
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+        }
+    }
+}
