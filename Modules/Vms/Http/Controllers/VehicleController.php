@@ -5,6 +5,9 @@ namespace Modules\Vms\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Modules\Vms\Entities\Vehicle;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 
 class VehicleController extends Controller
 {
@@ -14,17 +17,9 @@ class VehicleController extends Controller
      */
     public function index()
     {
-        $pageTitle      = 'المركبات';
-        return view('vms::vehicles.index',compact(['pageTitle']));
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
-    public function create()
-    {
-        return view('vms::create');
+        $vehicles   = Vehicle::all();
+        $pageTitle  = 'المركبات';
+        return view('vms::vehicles.index',compact(['pageTitle','vehicles']));
     }
 
     /**
@@ -32,42 +27,110 @@ class VehicleController extends Controller
      * @param  Request $request
      * @return Response
      */
-    public function store(Request $request)
+    /*public function store(Request $request)
     {
-    }
+        $request->validate([
+            'vehicle_color_ar'      =>'required|unique:vehicle_colors|max:255',
+            'vehicle_color_en'      =>'required|unique:vehicle_colors|max:255',
+            'vehicle_color_hex'     => [
+                'required',
+                'max:7',
+                'unique:vehicle_colors',
+                function ($attribute, $value, $fail) {
+                    $hash_char  = substr($value,0,1);
+                    $hex_num    = substr($value,1);
+                    if (!($hash_char === '#' && ctype_xdigit($hex_num))) {
+                        $fail($attribute.' is not a valid color code.');
+                    }
+                }
+            ]
+        ]);
 
+        $vColor = new VehicleColor([
+            'vehicle_color_ar'      =>$request->vehicle_color_ar,
+            'vehicle_color_en'      =>$request->vehicle_color_en,
+            'vehicle_color_hex'      =>$request->vehicle_color_hex,
+            'added_by'              =>Auth::user()->id
+        ]);
+
+        if($vColor->save()){
+            return back()->with('success_msg','تمت عملية الإضافة بنجاح');
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
+        }
+    }*/
     /**
      * Show the specified resource.
      * @return Response
      */
-    public function show()
+    /*public function show()
     {
         return view('vms::show');
-    }
+    }*/
 
     /**
      * Show the form for editing the specified resource.
      * @return Response
      */
-    public function edit()
+    /*public function edit(VehicleColor $vehicleColor)
     {
-        return view('vms::edit');
-    }
+        $pageTitle = 'تعديل لون مركبة';
+        return view('vms::vColors.edit',compact(['pageTitle','vehicleColor']));
+    }*/
 
     /**
      * Update the specified resource in storage.
      * @param  Request $request
      * @return Response
      */
-    public function update(Request $request)
+    /*public function update(Request $request, VehicleColor $vehicleColor)
     {
-    }
+        $request->validate([
+            'vehicle_color_ar' => [
+                'required',
+                'max:255',
+                Rule::unique('vehicle_colors')->ignore($vehicleColor->id),
+            ],
+            'vehicle_color_en' => [
+                'required',
+                'max:255',
+                Rule::unique('vehicle_colors')->ignore($vehicleColor->id),
+            ],
+            'vehicle_color_hex'     => [
+                'required',
+                'max:7',
+                Rule::unique('vehicle_colors')->ignore($vehicleColor->id),
+                function ($attribute, $value, $fail) {
+                    $hash_char  = substr($value,0,1);
+                    $hex_num    = substr($value,1);
+                    if (!($hash_char === '#' && ctype_xdigit($hex_num))) {
+                        $fail($attribute.' is not a valid color code.');
+                    }
+                }
+            ]
+        ]);
+        $vehicleColor->vehicle_color_ar = $request->vehicle_color_ar;
+        $vehicleColor->vehicle_color_en = $request->vehicle_color_en;
+        $vehicleColor->vehicle_color_hex = $request->vehicle_color_hex;
+
+
+        if($vehicleColor->save()){
+            return redirect('vms/VehicleColors')->with('success_msg','تمت عملية التعديل بنجاح');
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
+        }
+    }*/
 
     /**
      * Remove the specified resource from storage.
      * @return Response
      */
-    public function destroy()
+    /*public function destroy(VehicleColor $vehicleColor)
     {
-    }
+        if($vehicleColor->delete()){
+            return back()->with('success_msg','تمت عملية الحذف بنجاح');
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+        }
+    }*/
 }
