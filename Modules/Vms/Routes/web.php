@@ -113,6 +113,15 @@ Route::prefix('vms')->middleware('auth')->group(function() {
     Route::delete('VehicleInsurancePolicies/{vehicleInsurancePolicy}','VehicleInsurancePolicyController@destroy');
     //</editor-fold>
 
+    /*Vehicles Insurance Policies*/
+    //<editor-fold>
+    Route::get('VehicleDrivers','VehicleDriverController@index');
+    Route::post('VehicleDrivers','VehicleDriverController@store');
+    Route::get('VehicleDrivers/{vehicleDriver}/edit','VehicleDriverController@edit');
+    Route::put('VehicleDrivers/{vehicleDriver}','VehicleDriverController@update');
+    Route::delete('VehicleDrivers/{vehicleDriver}','VehicleDriverController@destroy');
+    //</editor-fold>
+
     /*Vehicles*/
     //<editor-fold>
     Route::get('Vehicle','VehicleController@index');
