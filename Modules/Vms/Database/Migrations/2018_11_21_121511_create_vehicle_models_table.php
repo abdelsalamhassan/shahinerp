@@ -15,9 +15,11 @@ class CreateVehicleModelsTable extends Migration
     {
         Schema::create('vehicle_models', function (Blueprint $table) {
             $table->increments('id');
+            $table->integer('vehicle_trademark_id')->unsigned();
             $table->string('vehicle_model_ar')->unique();
             $table->string('vehicle_model_en')->unique();
             $table->integer('added_by')->unsigned();
+            $table->foreign('vehicle_trademark_id')->references('id')->on('vehicle_trademarks');
             $table->foreign('added_by')->references('id')->on('users');
             $table->timestamps();
         });
