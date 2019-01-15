@@ -27,9 +27,9 @@ class CreateVehiclesTable extends Migration
              * */
 
             //Plate No.
-            $table->string('vehicle_plate_char_ar',4);
+            $table->string('vehicle_plate_char_ar',8);
             $table->string('vehicle_plate_no_ar',4);
-            $table->string('vehicle_plate_char_en',4);
+            $table->string('vehicle_plate_char_en',3);
             $table->string('vehicle_plate_no_en',4);
             $table->string('vehicle_GPS_serial')->unique()->nullable();
             $table->integer('vehicle_driver_id')->unsigned()->nullable();

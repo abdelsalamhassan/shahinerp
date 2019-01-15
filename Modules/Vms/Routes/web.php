@@ -151,10 +151,10 @@ Route::prefix('vms')->middleware('auth')->group(function() {
 
     /*Vehicles*/
     //<editor-fold>
-    Route::get('Vehicle','VehicleController@index');
-    Route::post('Vehicle','VehicleController@store');
-    Route::get('Vehicle/{vehicle}/edit','VehicleController@edit');
-    Route::put('Vehicle/{vehicle}','VehicleController@update');
-    Route::delete('Vehicle/{vehicle}','VehicleController@destroy');
+    Route::get('Vehicles','VehicleController@index');
+    Route::post('Vehicles','VehicleController@store');
+    Route::get('Vehicles/{vehicle}/edit','VehicleController@edit');
+    Route::put('Vehicles/{vehicle}','VehicleController@update');
+    Route::delete('Vehicles/{vehicle}','VehicleController@destroy');
     //</editor-fold>
 });

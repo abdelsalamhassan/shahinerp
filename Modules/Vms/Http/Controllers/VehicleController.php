@@ -6,6 +6,25 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Modules\Vms\Entities\Vehicle;
+use Modules\Vms\Entities\VehicleClassification;
+use Modules\Vms\Entities\VehicleType;
+use Modules\Vms\Entities\VehicleTrademark;
+use Modules\Vms\Entities\VehicleModel;
+use Modules\Vms\Entities\VehicleColor;
+use Modules\Vms\Entities\VehicleServiceLocation;
+use Modules\Vms\Entities\VehicleAttachmentType;
+use Modules\Vms\Entities\VehicleAttachment;
+use Modules\Vms\Entities\VehicleKeyType;
+use Modules\Vms\Entities\VehicleKey;
+use Modules\Vms\Entities\VehicleAccessoryType;
+use Modules\Vms\Entities\VehicleAccessory;
+use Modules\Vms\Entities\VehicleDriver;
+use Modules\Vms\Entities\VehicleOwnershipStatus;
+use Modules\Vms\Entities\VehicleOwner;
+use Modules\Vms\Entities\VehicleInsurancePolicy;
+use Modules\Vms\Entities\VehicleInsuranceCompany;
+use Modules\Vms\Entities\VehiclePreviousDriver;
+use Modules\Vms\Entities\VehicleStatus;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 
@@ -17,9 +36,29 @@ class VehicleController extends Controller
      */
     public function index()
     {
-        $vehicles   = Vehicle::all();
+        $vehicles                   = Vehicle::all();
+        $vehicleClassifications     = VehicleClassification::all();
+        $vehicleTypes               = VehicleType::all();
+        $vehicleTrademarks          = VehicleTrademark::all();
+        $vehicleModels              = VehicleModel::all();
+        $vehicleColors              = VehicleColor::all();
+        $vehicleDrivers             = VehicleDriver::all();
+        $vehicleOwners              = VehicleOwner::all();
+        $vehicleInsurancePolicies   = VehicleInsurancePolicy::all();
+        $vehicleInsuranceCompanies  = VehicleInsuranceCompany::all();
+        $vehicleStatuses            = VehicleStatus::all();
+        $vehicleServiceLocations    = VehicleServiceLocation::all();
+        $vehicleAttachmentTypes     = VehicleAttachmentType::all();
+        $vehicleKeyTypes            = VehicleKeyType::all();
+        $vehicleAccessoryTypes      = VehicleAccessoryType::all();
+        $vehicleOwnershipStatuses   = VehicleOwnershipStatus::all();
+
         $pageTitle  = 'المركبات';
-        return view('vms::vehicles.index',compact(['pageTitle','vehicles']));
+        return view('vms::vehicles.index',compact([
+            'pageTitle','vehicles','vehicleClassifications','vehicleTypes','vehicleTrademarks','vehicleModels','vehicleColors','vehicleDrivers','vehicleOwners',
+            'vehicleInsurancePolicies','vehicleStatuses','vehicleServiceLocations','vehicleAttachmentTypes','vehicleKeyTypes','vehicleAccessoryTypes',
+            'vehicleOwnershipStatuses'
+        ]));
     }
 
     /**
