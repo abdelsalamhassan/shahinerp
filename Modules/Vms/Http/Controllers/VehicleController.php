@@ -44,8 +44,8 @@ class VehicleController extends Controller
         $vehicleColors              = VehicleColor::all();
         $vehicleDrivers             = VehicleDriver::all();
         $vehicleOwners              = VehicleOwner::all();
-        $vehicleInsurancePolicies   = VehicleInsurancePolicy::all();
-        $vehicleInsuranceCompanies  = VehicleInsuranceCompany::all();
+        $vehicleInsurancePolicies   = VehicleInsurancePolicy::with('insuranceCompany')->orderBy('expiry_date','desc')->get();
+//        $vehicleInsuranceCompanies  = VehicleInsuranceCompany::all();
         $vehicleStatuses            = VehicleStatus::all();
         $vehicleServiceLocations    = VehicleServiceLocation::all();
         $vehicleAttachmentTypes     = VehicleAttachmentType::all();
