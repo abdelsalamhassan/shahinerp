@@ -9,7 +9,7 @@
     <!-- Form Row -->
     <div class="row">
         <div class="col-md-12">
-            <div class="panel panel-default card-view border-panel">
+            <div id="add_vehicle_panel" class="panel panel-default card-view border-panel">
                 <div class="refresh-container">
                     <div class="la-anim-1"></div>
                 </div>
@@ -61,12 +61,17 @@
                                         </div>
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">لون المركبة</label>
-                                            <select name="vehicle_color_id" id="vehicle_color_id" class="select2" required>
-                                                @forelse($vehicleColors as $vehicleColor)
-                                                    <option value="{{$vehicleColor->id}}" @if($vehicleColor->id == old('vehicle_color_id')) selected @endif>{{$vehicleColor->vehicle_color_ar }}</option>
-                                                @empty
-                                                @endforelse
-                                            </select>
+                                            <div class="row">
+                                                <div class="col-md-10">
+                                                    <select name="vehicle_color_id" id="vehicle_color_id" class="select2" required>
+                                                        @forelse($vehicleColors as $vehicleColor)
+                                                            <option title="{{$vehicleColor->vehicle_color_hex}}" value="{{$vehicleColor->id}}" @if($vehicleColor->id == old('vehicle_color_id')) selected @endif>{{$vehicleColor->vehicle_color_ar }}</option>
+                                                        @empty
+                                                        @endforelse
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-2 pl-0"><i class="fa fa-square fa-3x" id="icolor_preview" style="color: {{$vehicleColors[0]->vehicle_color_hex}};"></i></div>
+                                            </div>
                                         </div>
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">سنة الصنع</label>
@@ -101,7 +106,8 @@
                                         </div>
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">السائق الحالى</label>
-                                            <select name="vehicle_driver_id" id="vehicle_driver_id" class="select2">
+                                            <select name="vehicle_driver_id" id="vehicle_driver_id">
+                                                <option></option>
                                                 @forelse($vehicleDrivers as $vehicleDriver)
                                                     <option value="{{$vehicleDriver->id}}" @if($vehicleDriver->id == old('vehicle_driver_id')) selected @endif>{{$vehicleDriver->employee_id.' - '.$vehicleDriver->employee_name_ar }}</option>
                                                 @empty
@@ -290,6 +296,9 @@
 @section('addScripts')
     <!-- Bootstrap Switch JavaScript -->
     <script src="{{asset('vendors/bower_components/bootstrap-switch/dist/js/bootstrap-switch.min.js')}}"></script>
+@endsection
+
+@section('addCustomScripts')
     <script>
         $(document).ready(function(){
             $('.bs-switch').bootstrapSwitch('state', true);
@@ -321,6 +330,54 @@
             $('input.txt_date_input').datetimepicker({
                 format: 'Y-MM-D'
             });
+
+            $('select#vehicle_driver_id').select2({
+                placeholder: "Select Option",
+                allowClear: true
+            });
+            $('select#vehicle_color_id').change(function(){
+                var hex_code = $(this).find('option:selected').attr('title');
+                if(hex_code!== null){
+                    $('i#icolor_preview').css('color',hex_code);
+                }else{
+                    showError('Error', 'Invalid Color Code');
+                }
+            });
+
+            $('select#vehicle_trademark_id').change(function(){
+                var trademark   = $(this).val();
+                var csrf        = $('meta[name="csrf-token"]').attr('content');
+                $('select#unit_id').empty();
+                $.ajax({
+                    url : '/vms/Vehicles/TrademarkModels/',
+                    type: 'POST',
+                    dataType: 'json',
+                    data: {
+                        _token      : csrf,
+                        trademark_id   : trademark
+                    },
+                    beforeSend: function() {
+                        blockElement($('div#add_vehicle_panel'));
+                    },
+                    success: function(result){
+                        if(result.status){
+                            for(idx in result.models){
+                                $('select#vehicle_model_id').append('<option value="'+result.models[idx].id+'">'+result.models[idx].vehicle_model_ar+'</option>');
+                            }
+                        }else{
+                            showError('Error',result.message);
+                        }
+                    },
+                    error:function(reqObject,errStatus,errThrown){
+                        showError('Unexpected Error','Code('+errStatus+') : '+errThrown+', Please Contact System Admin.');
+                    },
+                    complete:function(){
+                        $('div#add_vehicle_panel').unblock();
+                    }
+                });
+            });
+
+            $('select#vehicle_trademark_id').trigger('change');
         });
     </script>
 @endsection

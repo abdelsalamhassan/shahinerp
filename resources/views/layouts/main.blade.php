@@ -222,6 +222,9 @@
     })
 </script>
 
+<!-- add additional Custom JS Code -->
+@yield('addCustomScripts')
+
 </body>
 
 </html>

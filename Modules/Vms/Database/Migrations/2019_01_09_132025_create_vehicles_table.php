@@ -53,6 +53,7 @@ class CreateVehiclesTable extends Migration
             $table->dateTime('vehicle_periodic_inspection_end_date');
             $table->dateTime('vehicle_balance_card_start_date')->nullable()->default(null);
             $table->dateTime('vehicle_balance_card_end_date')->nullable()->default(null);
+            $table->text('vehicle_notes')->nullable()->default(null);
 
             $table->integer('vehicle_added_by')->unsigned();
 //            $table->foreign('vehicle_classification_id')->references('id')->on('vehicle_classifications');

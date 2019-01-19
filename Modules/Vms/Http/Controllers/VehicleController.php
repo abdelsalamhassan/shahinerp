@@ -5,6 +5,8 @@ namespace Modules\Vms\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Validator;
+use function is_null;
 use Modules\Vms\Entities\Vehicle;
 use Modules\Vms\Entities\VehicleClassification;
 use Modules\Vms\Entities\VehicleType;
@@ -40,8 +42,9 @@ class VehicleController extends Controller
         $vehicleClassifications     = VehicleClassification::all();
         $vehicleTypes               = VehicleType::all();
         $vehicleTrademarks          = VehicleTrademark::all();
-        $vehicleModels              = VehicleModel::all();
-        $vehicleColors              = VehicleColor::all();
+        $firstVehicleTrademark      = $vehicleTrademarks->first();
+        $vehicleModels              = (is_null($firstVehicleTrademark))?[]:$firstVehicleTrademark->models;//VehicleModel::all();
+        $vehicleColors              = VehicleColor::orderBy('vehicle_color_hex','asc')->get();
         $vehicleDrivers             = VehicleDriver::all();
         $vehicleOwners              = VehicleOwner::all();
         $vehicleInsurancePolicies   = VehicleInsurancePolicy::with('insuranceCompany')->orderBy('expiry_date','desc')->get();
@@ -172,4 +175,32 @@ class VehicleController extends Controller
             return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
         }
     }*/
+
+    public function getVehicleTrademarkModels(Request $request){
+        if($request->ajax()){
+            $status     = 0;
+            $message    = '';
+
+            $validator = Validator::make($request->all(), [
+                'trademark_id' => 'required|integer|exists:vehicle_trademarks,id'
+            ]);
+            if($validator->fails()){
+                $message    = 'Invalid Input Data';
+                $errors     = $validator->errors();
+                return response()->json(compact(['status','message','errors']));
+            }
+
+            $vehicleTrademark   = VehicleTrademark::findOrFail($request->trademark_id);
+            $models = $vehicleTrademark->models;
+            if(count($models)){
+                $status  = 1;
+                $message = 'Data has been retrieved successfully';
+            }else{
+                $message = 'Data has not been found';
+            }
+            return response()->json(compact(['status','message','pages']));
+        }else{
+            abort(404);
+        }
+    }
 }

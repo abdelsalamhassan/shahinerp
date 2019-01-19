@@ -153,6 +153,7 @@ Route::prefix('vms')->middleware('auth')->group(function() {
     //<editor-fold>
     Route::get('Vehicles','VehicleController@index');
     Route::post('Vehicles','VehicleController@store');
+    Route::post('Vehicles/TrademarkModels','VehicleController@getVehicleTrademarkModels');
     Route::get('Vehicles/{vehicle}/edit','VehicleController@edit');
     Route::put('Vehicles/{vehicle}','VehicleController@update');
     Route::delete('Vehicles/{vehicle}','VehicleController@destroy');
