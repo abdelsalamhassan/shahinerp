@@ -91,10 +91,10 @@
                                             <label class="control-label mb-10 text-left">رقم اللوحة - إنجليزى</label>
                                             <div class="row">
                                                 <div class="col-md-4">
-                                                    <input name="vehicle_plate_char_en" type="text" class="form-control input-sm" value="{{ old('vehicle_plate_char_en') }}" required maxlength="3" placeholder="ABC">
+                                                    <input name="vehicle_plate_char_en" id="vehicle_plate_char_en" type="text" class="form-control input-sm" value="{{ old('vehicle_plate_char_en') }}" required maxlength="3" placeholder="ABC">
                                                 </div>
                                                 <div class="col-md-4">
-                                                    <input name="vehicle_plate_no_en" type="text" class="form-control input-sm" value="{{ old('vehicle_plate_no_en') }}" required maxlength="4" placeholder="1234">
+                                                    <input name="vehicle_plate_no_en" id="vehicle_plate_no_en" type="text" class="form-control input-sm" value="{{ old('vehicle_plate_no_en') }}" required maxlength="4" placeholder="1234">
                                                 </div>
                                                 <div class="col-md-4">
                                                 </div>
@@ -144,10 +144,10 @@
                                             <label class="control-label mb-10 text-left">رقم اللوحة - عربى</label>
                                             <div class="row">
                                                 <div class="col-md-4">
-                                                    <input name="vehicle_plate_char_ar" type="text" class="form-control input-sm" value="{{ old('vehicle_plate_char_ar') }}" readonly maxlength="8" required>
+                                                    <input name="vehicle_plate_char_ar" id="vehicle_plate_char_ar" type="text" class="form-control input-sm" value="{{ old('vehicle_plate_char_ar') }}" readonly maxlength="8" required>
                                                 </div>
                                                 <div class="col-md-4">
-                                                    <input name="vehicle_plate_no_ar" type="text" class="form-control input-sm" value="{{ old('vehicle_plate_no_ar') }}" readonly maxlength="3" required>
+                                                    <input name="vehicle_plate_no_ar" id="vehicle_plate_no_ar" type="text" class="form-control input-sm" value="{{ old('vehicle_plate_no_ar') }}" readonly maxlength="3" required>
                                                 </div>
                                                 <div class="col-md-4">
                                                 </div>
@@ -300,6 +300,8 @@
 
 @section('addCustomScripts')
     <script>
+        var en_letters  = ['A','B','J','D','R','S','X','T','E','G','K','L','Z','N','H','U','V'];
+        var ar_letters  = ['ا','ب','ح','د','ر','س','ص','ط','ع','ق','ك','ل','م','ن','هـ','و','ى'];
         $(document).ready(function(){
             $('.bs-switch').bootstrapSwitch('state', true);
             /* Switchery Init*/
@@ -334,7 +336,7 @@
             $('select#vehicle_driver_id').select2({
                 placeholder: "Select Option",
                 allowClear: true
-            });
+            }).trigger('change');
             $('select#vehicle_color_id').change(function(){
                 var hex_code = $(this).find('option:selected').attr('title');
                 if(hex_code!== null){
@@ -347,7 +349,7 @@
             $('select#vehicle_trademark_id').change(function(){
                 var trademark   = $(this).val();
                 var csrf        = $('meta[name="csrf-token"]').attr('content');
-                $('select#unit_id').empty();
+                $('select#vehicle_model_id').empty();
                 $.ajax({
                     url : '/vms/Vehicles/TrademarkModels/',
                     type: 'POST',
@@ -377,7 +379,63 @@
                 });
             });
 
-            $('select#vehicle_trademark_id').trigger('change');
         });
+        $('input#vehicle_plate_char_en').keypress(function(event){
+            var key         = event.key.toUpperCase();
+            if(-1 == $.inArray(key,en_letters)){
+                return false;
+            }
+        });
+        $('input#vehicle_plate_char_en').keyup(function(){
+            var text    = $(this).val().toUpperCase();
+            var text_ar = '';
+            if(text.length > 0 && text.length <= 3){
+                for(i=text.length-1;i>=0;i--){
+                    var char = text[i];
+                    var ar_key = ar_letters[en_letters.indexOf(char)];
+                    if(text_ar.length ==0){
+                        text_ar += ar_key;
+                    }else{
+                        text_ar += ' '+ar_key;
+                    }
+                }
+            }
+            $(this).val(text);
+            $('input#vehicle_plate_char_ar').val(text_ar);
+        });
+        function translate_plate_alphabet(old_input_id,new_input_id){
+            var en_digits   = ['0','1','2','3','4','5','6','7','8','9','10'];
+            var ar_digits   = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩','١٠'];
+
+
+            var en_letters  = ['A','B','J','D','R','S','X','T','E','G','K','L','Z','N','H','U','V'];
+            var ar_letters  = ['ا','ب','ح','د','ر','س','ص','ط','ع','ق','ك','ل','م','ن','هـ','و','ى'];
+            var key         = event.key.toUpperCase();
+            var text        = $(this).val().toUpperCase();
+            if(-1 == $.inArray(key,en_letters)){
+                text = text.slice(0, -1);
+                $(this).val(text);
+                return false;
+            }
+            if(text.length==0){
+                $('input#vehicle_plate_char_ar').val('');
+            }
+
+            if(text.length <= 3){
+                var txt_ar      = '';
+                for(i in text){
+                    var char = text[i];
+                    var ar_key = ar_letters[en_letters.indexOf(char)];
+                    if(txt_ar.length ==0){
+                        txt_ar += ar_key;
+                    }else{
+                        txt_ar += ' '+ar_key;
+                    }
+                }
+                $(this).val(text);
+                $('input#vehicle_plate_char_ar').val(txt_ar);
+
+            }
+        }
     </script>
 @endsection
