@@ -302,6 +302,8 @@
     <script>
         var en_letters  = ['A','B','J','D','R','S','X','T','E','G','K','L','Z','N','H','U','V'];
         var ar_letters  = ['ا','ب','ح','د','ر','س','ص','ط','ع','ق','ك','ل','م','ن','هـ','و','ى'];
+        var en_digits   = ['0','1','2','3','4','5','6','7','8','9','10'];
+        var ar_digits   = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩','١٠'];
         $(document).ready(function(){
             $('.bs-switch').bootstrapSwitch('state', true);
             /* Switchery Init*/
@@ -403,39 +405,30 @@
             $(this).val(text);
             $('input#vehicle_plate_char_ar').val(text_ar);
         });
-        function translate_plate_alphabet(old_input_id,new_input_id){
-            var en_digits   = ['0','1','2','3','4','5','6','7','8','9','10'];
-            var ar_digits   = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩','١٠'];
-
-
-            var en_letters  = ['A','B','J','D','R','S','X','T','E','G','K','L','Z','N','H','U','V'];
-            var ar_letters  = ['ا','ب','ح','د','ر','س','ص','ط','ع','ق','ك','ل','م','ن','هـ','و','ى'];
-            var key         = event.key.toUpperCase();
-            var text        = $(this).val().toUpperCase();
-            if(-1 == $.inArray(key,en_letters)){
-                text = text.slice(0, -1);
-                $(this).val(text);
+        $('input#vehicle_plate_no_en').keypress(function(event){
+            if(event.keyCode < 48 || event.keyCode > 57){
                 return false;
             }
-            if(text.length==0){
-                $('input#vehicle_plate_char_ar').val('');
-            }
-
-            if(text.length <= 3){
-                var txt_ar      = '';
-                for(i in text){
+        });
+        $('input#vehicle_plate_no_en').keyup(function(){
+            var number  = parseInt($(this).val());
+            var text    = '';
+            var text_ar = '';
+            if(!isNaN(number) && number > 0 && number < 9999){
+                var text    = number.toString();
+                for(i in text){//i=text.length-1;i>=0;i--
                     var char = text[i];
-                    var ar_key = ar_letters[en_letters.indexOf(char)];
-                    if(txt_ar.length ==0){
-                        txt_ar += ar_key;
+                    var ar_key = ar_digits[en_digits.indexOf(char)];
+                    text_ar += ''+ar_key;/*
+                    if(text_ar.length ==0){
+                        text_ar += ar_key;
                     }else{
-                        txt_ar += ' '+ar_key;
-                    }
+                        text_ar += ' '+ar_key;
+                    }*/
                 }
-                $(this).val(text);
-                $('input#vehicle_plate_char_ar').val(txt_ar);
-
             }
-        }
+            $(this).val(text);
+            $('input#vehicle_plate_no_ar').val(text_ar);
+        });
     </script>
 @endsection

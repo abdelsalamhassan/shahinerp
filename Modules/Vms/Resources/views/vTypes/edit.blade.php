@@ -56,7 +56,7 @@
                                 </div>
                                 <div class="form-group">
                                     <label class="control-label mb-10 text-left">عرض صورة البروفايل</label>
-                                    <img src="{{Storage::url($vehicleType->vehicle_profile_pic)}}" class="img-thumbnail preview-md block" id="img_vehicle_profile_preview" />
+                                    <img src="@if(!is_null($vehicleType->vehicle_profile_pic)){{Storage::url($vehicleType->vehicle_profile_pic)}}@else {{asset('img/user.png')}} @endif" class="img-thumbnail preview-md block" id="img_vehicle_profile_preview" />
                                 </div>
                                 <div class="form-group mb-0">
                                     <button type="submit" class="btn btn-primary btn-icon-anim">حفظ</button>
