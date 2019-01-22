@@ -2,6 +2,7 @@
 
 namespace Modules\Vms\Http\Controllers;
 
+use function date;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
@@ -69,9 +70,32 @@ class VehicleController extends Controller
      * @param  Request $request
      * @return Response
      */
-    /*public function store(Request $request)
+    public function store(Request $request)
     {
         $request->validate([
+            'vehicle_type_id' => 'required|integer|exists:vehicle_types,id',
+            'vehicle_trademark_id' => 'required|integer|exists:vehicle_trademarks,id',
+            'vehicle_model_id' => 'required|integer|exists:vehicle_models,id',
+            'vehicle_color_id' => 'required|integer|exists:vehicle_colors,id',
+            'vehicle_manufacturing_year' => 'required|integer|between:1950,'.date(Y),
+            'vehicle_status_id' => 'required|integer|exists:vehicle_statuses,id',
+            'vehicle_plate_char_en' => 'required|sting|exists:vehicle_classifications,id',
+            'vehicle_plate_no_en' => 'required|integer|exists:vehicle_classifications,id',
+            'vehicle_classification_id' => 'required|integer|exists:vehicle_classifications,id',
+            'vehicle_classification_id' => 'required|integer|exists:vehicle_classifications,id',
+            'vehicle_classification_id' => 'required|integer|exists:vehicle_classifications,id',
+            'vehicle_classification_id' => 'required|integer|exists:vehicle_classifications,id',
+            'vehicle_classification_id' => 'required|integer|exists:vehicle_classifications,id',
+            'vehicle_classification_id' => 'required|integer|exists:vehicle_classifications,id',
+            'vehicle_classification_id' => 'required|integer|exists:vehicle_classifications,id',
+            'vehicle_classification_id' => 'required|integer|exists:vehicle_classifications,id',
+            'vehicle_classification_id' => 'required|integer|exists:vehicle_classifications,id',
+            'vehicle_classification_id' => 'required|integer|exists:vehicle_classifications,id',
+            'vehicle_classification_id' => 'required|integer|exists:vehicle_classifications,id',
+            'vehicle_classification_id' => 'required|integer|exists:vehicle_classifications,id',
+            'vehicle_classification_id' => 'required|integer|exists:vehicle_classifications,id',
+            'vehicle_classification_id' => 'required|integer|exists:vehicle_classifications,id',
+            'vehicle_classification_id' => 'required|integer|exists:vehicle_classifications,id',
             'vehicle_color_ar'      =>'required|unique:vehicle_colors|max:255',
             'vehicle_color_en'      =>'required|unique:vehicle_colors|max:255',
             'vehicle_color_hex'     => [
@@ -100,7 +124,7 @@ class VehicleController extends Controller
         }else{
             return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
         }
-    }*/
+    }
     /**
      * Show the specified resource.
      * @return Response
@@ -198,7 +222,7 @@ class VehicleController extends Controller
             }else{
                 $message = 'Data has not been found';
             }
-            return response()->json(compact(['status','message','pages']));
+            return response()->json(compact(['status','message','models']));
         }else{
             abort(404);
         }

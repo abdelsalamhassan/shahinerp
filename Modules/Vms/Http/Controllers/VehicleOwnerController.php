@@ -31,13 +31,15 @@ class VehicleOwnerController extends Controller
     {
         $request->validate([
             'vehicle_owner_name_ar'      =>'required|unique:vehicle_owners|max:255',
-            'vehicle_owner_name_en'      =>'required|unique:vehicle_owners|max:255'
+            'vehicle_owner_name_en'      =>'required|unique:vehicle_owners|max:255',
+            'vehicle_owner_identity'         =>'required|numeric|digits:10|unique:vehicle_owners'
         ]);
 
         $vOwner = new VehicleOwner([
-            'vehicle_owner_name_ar'      =>$request->vehicle_owner_name_ar,
-            'vehicle_owner_name_en'      =>$request->vehicle_owner_name_en,
-            'added_by'              =>Auth::user()->id
+            'vehicle_owner_name_ar'     =>$request->vehicle_owner_name_ar,
+            'vehicle_owner_name_en'     =>$request->vehicle_owner_name_en,
+            'vehicle_owner_identity'    =>$request->vehicle_owner_identity,
+            'added_by'                  =>Auth::user()->id
         ]);
 
         if($vOwner->save()){
@@ -74,10 +76,17 @@ class VehicleOwnerController extends Controller
                 'required',
                 'max:255',
                 Rule::unique('vehicle_owners')->ignore($vehicleOwner->id),
+            ],
+            'vehicle_owner_identity' => [
+                'required',
+                'numeric',
+                'digits:10',
+                Rule::unique('vehicle_owners')->ignore($vehicleOwner->id)
             ]
         ]);
-        $vehicleOwner->vehicle_owner_name_ar = $request->vehicle_owner_name_ar;
-        $vehicleOwner->vehicle_owner_name_en = $request->vehicle_owner_name_en;
+        $vehicleOwner->vehicle_owner_name_ar    = $request->vehicle_owner_name_ar;
+        $vehicleOwner->vehicle_owner_name_en    = $request->vehicle_owner_name_en;
+        $vehicleOwner->vehicle_owner_identity   = $request->vehicle_owner_identity;
 
 
         if($vehicleOwner->save()){

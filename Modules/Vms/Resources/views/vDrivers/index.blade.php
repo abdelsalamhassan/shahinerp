@@ -38,7 +38,11 @@
                                     <input name="employee_name_en" type="text" class="form-control input-sm" value="{{ old('employee_name_en') }}" required>
                                 </div>
                                 <div class="form-group">
-                                    <label class="control-label mb-10 text-left">رقم الجوال - إنجليزي</label>
+                                    <label class="control-label mb-10 text-left">رقم الهوية - الإقامة</label>
+                                    <input name="employee_identity" type="text" class="form-control input-sm" value="{{ old('employee_identity') }}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label mb-10 text-left">رقم الجوال</label>
                                     <input name="employee_mobile_number" type="text" class="form-control input-sm" value="{{ old('employee_mobile_number') }}" required maxlength="10">
                                 </div>
                                 <div class="form-group mb-0">
@@ -74,6 +78,7 @@
                                             <th>الرقم الوظيفى</th>
                                             <th>إسم السائق - عربى</th>
                                             <th>إسم السائق - إنجليزي</th>
+                                            <th>رقم الهوية - الإقامة</th>
                                             <th>رقم الجوال</th>
                                             <th>أضيف بواسطة</th>
                                             <th>أضيف بتاريخ</th>
@@ -88,6 +93,7 @@
                                             <td>{{$vDriver->employee_id}}</td>
                                             <td>{{$vDriver->employee_name_ar}}</td>
                                             <td>{{$vDriver->employee_name_en}}</td>
+                                            <td>{{$vDriver->employee_identity}}</td>
                                             <td>{{$vDriver->employee_mobile_number}}</td>
                                             <td>{{$vDriver->user->name}}</td>
                                             <td>{{$vDriver->created_at}}</td>

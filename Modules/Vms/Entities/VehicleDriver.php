@@ -11,7 +11,7 @@ use const STR_PAD_LEFT;
 
 class VehicleDriver extends Model
 {
-    protected $fillable = ['employee_id','employee_name_ar','employee_name_en','employee_mobile_number','added_by'];
+    protected $fillable = ['employee_id','employee_name_ar','employee_name_en','employee_mobile_number','employee_identity','added_by'];
 
     public function vehicle(){
         return $this->belongsTo(Vehicle::class);

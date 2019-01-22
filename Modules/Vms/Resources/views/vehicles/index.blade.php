@@ -81,9 +81,18 @@
                                                 @endfor
                                             </select>
                                         </div>
-                                        <div class="form-group col-md-2">
+                                        {{--<div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">وصف المركبة</label>
                                             <input name="vehicle_description" id="vehicle_description" type="text" class="form-control input-sm" value="{{ old('vehicle_status_en') }}" readonly required>
+                                        </div>--}}
+                                        <div class="form-group col-md-2">
+                                            <label class="control-label mb-10 text-left">حالة المركبة</label>
+                                            <select name="vehicle_status_id" id="vehicle_status_id" class="select2" required>
+                                                @forelse($vehicleStatuses as $vehicleStatus)
+                                                    <option value="{{$vehicleStatus->id}}" @if($vehicleStatus->id == old('vehicle_status_id')) selected @endif>{{ $vehicleStatus->vehicle_status_ar }}</option>
+                                                @empty
+                                                @endforelse
+                                            </select>
                                         </div>
                                     </div>
                                     <div class="row">
@@ -102,7 +111,7 @@
                                         </div>
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">سيريال جهاز التعقب</label>
-                                            <input name="vehicle_GPS_serial" type="text" class="form-control input-sm" value="{{ old('vehicle_GPS_serial') }}" required>
+                                            <input name="vehicle_GPS_serial" type="text" class="form-control input-sm" value="{{ old('vehicle_GPS_serial') }}" >
                                         </div>
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">السائق الحالى</label>
@@ -154,19 +163,10 @@
                                             </div>
                                         </div>
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">حالة المركبة</label>
-                                            <select name="vehicle_status_id" id="vehicle_status_id" class="select2" required>
-                                                @forelse($vehicleStatuses as $vehicleStatus)
-                                                    <option value="{{$vehicleStatus->id}}" @if($vehicleStatus->id == old('vehicle_status_id')) selected @endif>{{ $vehicleStatus->vehicle_status_ar }}</option>
-                                                @empty
-                                                @endforelse
-                                            </select>
-                                        </div>
-                                        <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">مالك المركبة</label>
                                             <select name="vehicle_owner_id" id="vehicle_owner_id" class="select2" required>
                                                 @forelse($vehicleOwners as $vehicleOwner)
-                                                    <option value="{{$vehicleOwner->id}}" @if($vehicleOwner->id == old('vehicle_owner_id')) selected @endif>{{ $vehicleOwner->vehicle_status_ar }}</option>
+                                                    <option value="{{$vehicleOwner->id}}" @if($vehicleOwner->id == old('vehicle_owner_id')) selected @endif>{{ $vehicleOwner->vehicle_owner_name_ar }}</option>
                                                 @empty
                                                 @endforelse
                                             </select>
@@ -188,12 +188,12 @@
                                             <label class="control-label mb-10 text-left">رقم المحرك</label>
                                             <input name="vehicle_engine_number" type="text" class="form-control input-sm" value="{{ old('vehicle_engine_number') }}" required>
                                         </div>
-                                    </div>
-                                    <div class="row">
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">رقم الجير</label>
                                             <input name="vehicle_gear_number" type="text" class="form-control input-sm" value="{{ old('vehicle_gear_number') }}" required>
                                         </div>
+                                    </div>
+                                    <div class="row">
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">رقم الإستمارة</label>
                                             <input name="vehicle_license_number" type="text" class="form-control input-sm" value="{{ old('vehicle_license_number') }}" required>
@@ -213,6 +213,13 @@
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">تاريخ إنتهاء كارت الميزان</label>
                                             <input name="vehicle_balance_card_end_date" id="vehicle_balance_card_end_date" type="text" class="form-control txt_date_input" value="{{ old('vehicle_balance_card_end_date') }}" required>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="form-group col-md-12">
+                                            <label class="control-label mb-10 text-left">الملاحظات</label>
+
+                                            <textarea name="vehicle_notes" class="form-control" rows="3" style="resize: none;">{{ old('vehicle_notes') }}</textarea>
                                         </div>
                                     </div>
                                 </div>

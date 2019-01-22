@@ -34,6 +34,10 @@
                                     <label class="control-label mb-10 text-left">إسم المالك - إنجليزي</label>
                                     <input name="vehicle_owner_name_en" type="text" class="form-control input-sm" value="{{ $vehicleOwner->vehicle_owner_name_en }}" required>
                                 </div>
+                                <div class="form-group">
+                                    <label class="control-label mb-10 text-left">رقم هوية المالك</label>
+                                    <input name="vehicle_owner_identity" type="text" class="form-control input-sm" value="{{ $vehicleOwner->vehicle_owner_identity }}" required>
+                                </div>
                                 <div class="form-group mb-0">
                                     <button type="submit" class="btn btn-primary btn-icon-anim">حفظ</button>
                                     <a href="/vms/VehicleOwners" class="btn btn-default ml-10 btn-icon-anim">

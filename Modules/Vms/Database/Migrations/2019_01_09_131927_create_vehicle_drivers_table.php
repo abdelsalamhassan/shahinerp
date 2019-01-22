@@ -18,6 +18,7 @@ class CreateVehicleDriversTable extends Migration
             $table->string('employee_id',10)->unique();
             $table->string('employee_name_ar');
             $table->string('employee_name_en');
+            $table->string('employee_identity');
             $table->string('employee_mobile_number',10);
             $table->integer('added_by')->unsigned();
             $table->foreign('added_by')->references('id')->on('users');

@@ -17,6 +17,7 @@ class CreateVehicleOwnersTable extends Migration
             $table->increments('id');
             $table->string('vehicle_owner_name_ar')->unique();
             $table->string('vehicle_owner_name_en')->unique();
+            $table->string('vehicle_owner_identity')->unique();
             $table->integer('added_by')->unsigned();
             $table->foreign('added_by')->references('id')->on('users');
             $table->timestamps();
@@ -30,6 +31,8 @@ class CreateVehicleOwnersTable extends Migration
      */
     public function down()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('vehicle_owners');
+        Schema::enableForeignKeyConstraints();
     }
 }

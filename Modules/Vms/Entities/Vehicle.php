@@ -13,7 +13,7 @@ class Vehicle extends Model
         'vehicle_model_id',
         'vehicle_color_id',
         'vehicle_manufacturing_year',
-        'vehicle_description',
+//        'vehicle_description',
         'vehicle_plate_char_ar',
         'vehicle_plate_no_ar',
         'vehicle_plate_char_en',
@@ -34,6 +34,7 @@ class Vehicle extends Model
         'vehicle_periodic_inspection_end_date',
         'vehicle_balance_card_start_date',
         'vehicle_balance_card_end_date',
+        'vehicle_notes',
         'vehicle_added_by'
     ];
 

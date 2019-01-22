@@ -39,7 +39,11 @@
                                     <input name="employee_name_en" type="text" class="form-control input-sm" value="{{ $vehicleDriver->employee_name_en }}" required>
                                 </div>
                                 <div class="form-group">
-                                    <label class="control-label mb-10 text-left">رقم الجوال - إنجليزي</label>
+                                    <label class="control-label mb-10 text-left">رقم الهوية - الإقامة</label>
+                                    <input name="employee_identity" type="text" class="form-control input-sm" value="{{ $vehicleDriver->employee_identity }}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label mb-10 text-left">رقم الجوال</label>
                                     <input name="employee_mobile_number" type="text" class="form-control input-sm" value="{{ $vehicleDriver->employee_mobile_number }}" required maxlength="10">
                                 </div>
                                 <div class="form-group mb-0">

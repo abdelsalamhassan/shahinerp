@@ -21,7 +21,7 @@ class CreateVehiclesTable extends Migration
             $table->integer('vehicle_model_id')->unsigned();
             $table->integer('vehicle_color_id')->unsigned();
             $table->year('vehicle_manufacturing_year');
-            $table->string('vehicle_description');
+//            $table->string('vehicle_description');
             /*
              * This Area For Unknown Icons After Description
              * */

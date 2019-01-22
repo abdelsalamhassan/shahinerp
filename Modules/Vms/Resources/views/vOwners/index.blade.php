@@ -33,6 +33,10 @@
                                     <label class="control-label mb-10 text-left">إسم المالك - إنجليزي</label>
                                     <input name="vehicle_owner_name_en" type="text" class="form-control input-sm" value="{{ old('vehicle_owner_name_en') }}" required>
                                 </div>
+                                <div class="form-group">
+                                    <label class="control-label mb-10 text-left">رقم هوية المالك</label>
+                                    <input name="vehicle_owner_identity" type="text" class="form-control input-sm" value="{{ old('vehicle_owner_identity ') }}" required>
+                                </div>
                                 <div class="form-group mb-0">
                                     <button type="submit" class="btn btn-primary btn-icon-anim">إضافة</button>
                                 </div>
@@ -65,6 +69,7 @@
                                             <th>#</th>
                                             <th>إسم المالك - عربي</th>
                                             <th>إسم المالك - إنجليزي</th>
+                                            <th>رقم هوية المالك</th>
                                             <th>أضيف بواسطة</th>
                                             <th>أضيف بتاريخ</th>
                                             <th>الخيارات</th>
@@ -77,6 +82,7 @@
                                             <td>{{$loop->iteration}}</td>
                                             <td>{{$vOwner->vehicle_owner_name_ar}}</td>
                                             <td>{{$vOwner->vehicle_owner_name_en}}</td>
+                                            <td>{{$vOwner->vehicle_owner_identity}}</td>
                                             <td>{{$vOwner->user->name}}</td>
                                             <td>{{$vOwner->created_at}}</td>
                                             <td>

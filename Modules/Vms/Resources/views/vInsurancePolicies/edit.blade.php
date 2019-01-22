@@ -69,10 +69,10 @@
     <script>
         $(document).ready(function(){
             $('input#start_date').datetimepicker({
-                format: 'Y-M-D'
+                format: 'YYYY-MM-DD'
             });
             $('input#expiry_date').datetimepicker({
-                format: 'Y-M-D',
+                format: 'YYYY-MM-DD',
                 useCurrent: false //Important! See issue #1075
             });
             $("input#start_date").on("dp.change", function (e) {

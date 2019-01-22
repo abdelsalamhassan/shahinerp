@@ -33,6 +33,7 @@ class VehicleDriverController extends Controller
             'employee_id'               =>'required|numeric|digits_between:1,10|unique:vehicle_drivers',
             'employee_name_ar'          =>'required|string|max:255',
             'employee_name_en'          =>'required|string|max:255',
+            'employee_identity'         =>'required|numeric|digits:10|unique:vehicle_drivers',
             'employee_mobile_number'    =>'required|numeric|digits:10|unique:vehicle_drivers'
         ]);
 
@@ -40,6 +41,7 @@ class VehicleDriverController extends Controller
             'employee_id'               =>$request->employee_id,
             'employee_name_ar'          =>$request->employee_name_ar,
             'employee_name_en'          =>$request->employee_name_en,
+            'employee_identity'         =>$request->employee_identity,
             'employee_mobile_number'    =>$request->employee_mobile_number,
             'added_by'                  =>Auth::user()->id
         ]);
@@ -76,6 +78,12 @@ class VehicleDriverController extends Controller
             ],
             'employee_name_ar'          =>'required|string|max:255',
             'employee_name_en'          =>'required|string|max:255',
+            'employee_identity' => [
+                'required',
+                'numeric',
+                'digits:10',
+                Rule::unique('vehicle_drivers')->ignore($vehicleDriver->id)
+            ],
             'employee_mobile_number' => [
                 'required',
                 'numeric',
@@ -86,6 +94,7 @@ class VehicleDriverController extends Controller
         $vehicleDriver->employee_id             = $request->employee_id;
         $vehicleDriver->employee_name_ar        = $request->employee_name_ar;
         $vehicleDriver->employee_name_en        = $request->employee_name_en;
+        $vehicleDriver->employee_identity       = $request->employee_identity;
         $vehicleDriver->employee_mobile_number  = $request->employee_mobile_number;
 
 
