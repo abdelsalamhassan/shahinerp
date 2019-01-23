@@ -30,8 +30,8 @@ class VehicleOwnershipStatusController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'vehicle_ownership_status_ar'=>'required|unique:vehicle_ownership_statuses|max:255',
-            'vehicle_ownership_status_en'=>'required|unique:vehicle_ownership_statuses|max:255'
+            'vehicle_ownership_status_ar'=>'required|unique:vehicle_ownership_statuses|max:190',
+            'vehicle_ownership_status_en'=>'required|unique:vehicle_ownership_statuses|max:190'
         ]);
 
         $vOwnershipStatus = new VehicleOwnershipStatus([
@@ -67,12 +67,12 @@ class VehicleOwnershipStatusController extends Controller
         $request->validate([
             'vehicle_ownership_status_ar' => [
                 'required',
-                'max:255',
+                'max:190',
                 Rule::unique('vehicle_ownership_statuses')->ignore($vehicleOwnershipStatus->id),
             ],
             'vehicle_ownership_status_en' => [
                 'required',
-                'max:255',
+                'max:190',
                 Rule::unique('vehicle_ownership_statuses')->ignore($vehicleOwnershipStatus->id),
             ]
         ]);

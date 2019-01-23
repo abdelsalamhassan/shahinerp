@@ -42,9 +42,9 @@ class CreateVehiclesTable extends Migration
             $table->integer('vehicle_owner_id')->unsigned();
             $table->integer('vehicle_ownership_status_id')->unsigned();
 
-            $table->string('vehicle_chassis_number')->unique();
-            $table->string('vehicle_engine_number')->unique(); //motor serial no.
-            $table->string('vehicle_gear_number')->unique();
+            $table->string('vehicle_chassis_number')->unique()->nullable()->default(null);
+            $table->string('vehicle_engine_number')->unique()->nullable()->default(null); //motor serial no.
+            $table->string('vehicle_gear_number')->unique()->nullable()->default(null);
 
             $table->string('vehicle_license_number')->unique();//رقم الإستمارة
             $table->dateTime('vehicle_license_end_date');
@@ -56,6 +56,8 @@ class CreateVehiclesTable extends Migration
             $table->text('vehicle_notes')->nullable()->default(null);
 
             $table->integer('vehicle_added_by')->unsigned();
+            $table->unique(['vehicle_plate_char_ar','vehicle_plate_no_ar']);
+            $table->unique(['vehicle_plate_char_en','vehicle_plate_no_en']);
 //            $table->foreign('vehicle_classification_id')->references('id')->on('vehicle_classifications');
             $table->foreign('vehicle_type_id')->references('id')->on('vehicle_types');
             $table->foreign('vehicle_trademark_id')->references('id')->on('vehicle_trademarks');
@@ -69,6 +71,7 @@ class CreateVehiclesTable extends Migration
             $table->foreign('vehicle_owner_id')->references('id')->on('vehicle_owners');
             $table->foreign('vehicle_ownership_status_id')->references('id')->on('vehicle_ownership_statuses');
             $table->foreign('vehicle_added_by')->references('id')->on('users');
+
             $table->timestamps();
         });
     }

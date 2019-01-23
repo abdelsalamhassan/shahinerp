@@ -35,7 +35,7 @@ class VehicleInsurancePolicyController extends Controller
     {
         $request->validate([
             'insurance_company_id'  =>'required|integer|exists:vehicle_insurance_companies,id',
-            'policy_number'         =>'required|string|unique:vehicle_insurance_policies|max:255',
+            'policy_number'         =>'required|string|unique:vehicle_insurance_policies|max:190',
             'start_date'            =>'required|date|before:expiry_date',
             'expiry_date'           =>'required|date|after:start_date'
         ]);
@@ -76,7 +76,7 @@ class VehicleInsurancePolicyController extends Controller
             'policy_number'         => [
                 'required',
                 'string',
-                'max:255',
+                'max:190',
                 Rule::unique('vehicle_insurance_policies')->ignore($vehicleInsurancePolicy->id)
             ],
             'start_date'            =>'required|date|before:expiry_date',

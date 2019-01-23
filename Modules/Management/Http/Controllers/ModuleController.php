@@ -80,8 +80,8 @@ class ModuleController extends Controller
     public function update(Request $request, Module $module)
     {
         $request->validate([
-            'module_desc'       => 'required|max:255',
-            'module_icon_class' => 'required|max:255'
+            'module_desc'       => 'required|max:190',
+            'module_icon_class' => 'required|max:190'
         ]);
         $module->module_desc        = $request->module_desc;
         $module->module_icon_class  = $request->module_icon_class;

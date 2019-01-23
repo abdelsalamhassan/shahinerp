@@ -30,8 +30,8 @@ class VehicleKeyTypeController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'key_type_ar'      =>'required|unique:vehicle_key_types|max:255',
-            'key_type_en'      =>'required|unique:vehicle_key_types|max:255'
+            'key_type_ar'      =>'required|unique:vehicle_key_types|max:190',
+            'key_type_en'      =>'required|unique:vehicle_key_types|max:190'
         ]);
 
        $vKeyType = new VehicleKeyType([
@@ -66,12 +66,12 @@ class VehicleKeyTypeController extends Controller
         $request->validate([
             'key_type_ar' => [
                 'required',
-                'max:255',
+                'max:190',
                 Rule::unique('vehicle_key_types')->ignore($VehicleKeyType->id),
             ],
             'key_type_en' => [
                 'required',
-                'max:255',
+                'max:190',
                 Rule::unique('vehicle_key_types')->ignore($VehicleKeyType->id),
             ]
         ]);

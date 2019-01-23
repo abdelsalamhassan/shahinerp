@@ -63,7 +63,7 @@ class Vehicle extends Model
     }
 
     public function serviceLocation(){
-        return $this->belongsTo(VehicleServiceLocation::class);
+        return $this->belongsTo(VehicleServiceLocation::class,'vehicle_service_location_id');
     }
 
     public function insurancePolicy(){
@@ -83,7 +83,7 @@ class Vehicle extends Model
     }
 
     public function user(){
-        return $this->belongsTo(User::class,'added_by');
+        return $this->belongsTo(User::class,'vehicle_added_by');
     }
 
 }

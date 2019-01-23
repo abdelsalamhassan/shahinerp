@@ -31,8 +31,8 @@ class VehicleDriverController extends Controller
     {
         $request->validate([
             'employee_id'               =>'required|numeric|digits_between:1,10|unique:vehicle_drivers',
-            'employee_name_ar'          =>'required|string|max:255',
-            'employee_name_en'          =>'required|string|max:255',
+            'employee_name_ar'          =>'required|string|max:190',
+            'employee_name_en'          =>'required|string|max:190',
             'employee_identity'         =>'required|numeric|digits:10|unique:vehicle_drivers',
             'employee_mobile_number'    =>'required|numeric|digits:10|unique:vehicle_drivers'
         ]);
@@ -76,8 +76,8 @@ class VehicleDriverController extends Controller
                 'digits_between:1,10',
                 Rule::unique('vehicle_drivers')->ignore($vehicleDriver->id),
             ],
-            'employee_name_ar'          =>'required|string|max:255',
-            'employee_name_en'          =>'required|string|max:255',
+            'employee_name_ar'          =>'required|string|max:190',
+            'employee_name_en'          =>'required|string|max:190',
             'employee_identity' => [
                 'required',
                 'numeric',

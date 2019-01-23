@@ -63,7 +63,7 @@ class UnitController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'unit_name' => 'required|unique:units|max:255',
+            'unit_name' => 'required|unique:units|max:190',
             'module_id' => 'required|integer|exists:modules,id'
         ]);
 
@@ -100,7 +100,7 @@ class UnitController extends Controller
         $request->validate([
             'unit_name' => [
                 'required',
-                'max:255',
+                'max:190',
                 Rule::unique('units')->ignore($unit->id)
             ],
             'module_id' => 'required|integer|exists:modules,id'

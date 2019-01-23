@@ -32,8 +32,8 @@ class VehicleModelController extends Controller
     {
         $request->validate([
             'vehicle_trademark_id'  =>'required|integer|exists:vehicle_trademarks,id',
-            'vehicle_model_ar'      =>'required|unique:vehicle_models|max:255',
-            'vehicle_model_en'      =>'required|unique:vehicle_models|max:255'
+            'vehicle_model_ar'      =>'required|unique:vehicle_models|max:190',
+            'vehicle_model_en'      =>'required|unique:vehicle_models|max:190'
         ]);
 
         $vModel = new VehicleModel([
@@ -70,12 +70,12 @@ class VehicleModelController extends Controller
         $request->validate([
             'vehicle_model_ar' => [
                 'required',
-                'max:255',
+                'max:190',
                 Rule::unique('vehicle_models')->ignore($vehicleModel->id),
             ],
             'vehicle_model_en' => [
                 'required',
-                'max:255',
+                'max:190',
                 Rule::unique('vehicle_models')->ignore($vehicleModel->id),
             ]
         ]);

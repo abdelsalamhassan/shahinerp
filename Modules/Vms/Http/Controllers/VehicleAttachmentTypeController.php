@@ -30,8 +30,8 @@ class VehicleAttachmentTypeController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'attachment_type_ar'      =>'required|unique:vehicle_attachment_types|max:255',
-            'attachment_type_en'      =>'required|unique:vehicle_attachment_types|max:255'
+            'attachment_type_ar'      =>'required|unique:vehicle_attachment_types|max:190',
+            'attachment_type_en'      =>'required|unique:vehicle_attachment_types|max:190'
         ]);
 
         $vAttachmentType = new VehicleAttachmentType([
@@ -66,12 +66,12 @@ class VehicleAttachmentTypeController extends Controller
         $request->validate([
             'attachment_type_ar' => [
                 'required',
-                'max:255',
+                'max:190',
                 Rule::unique('vehicle_attachment_types')->ignore($vehicleAttachmentType->id),
             ],
             'attachment_type_en' => [
                 'required',
-                'max:255',
+                'max:190',
                 Rule::unique('vehicle_attachment_types')->ignore($vehicleAttachmentType->id),
             ]
         ]);

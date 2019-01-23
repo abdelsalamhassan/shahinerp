@@ -33,8 +33,8 @@ class VehicleTypeController extends Controller
     {
         $request->validate([
             'vehicle_classification_id' => 'required|integer|exists:vehicle_classifications,id',
-            'vehicle_type_ar'           => 'required|unique:vehicle_types|max:255',
-            'vehicle_type_en'           => 'required|unique:vehicle_types|max:255',
+            'vehicle_type_ar'           => 'required|unique:vehicle_types|max:190',
+            'vehicle_type_en'           => 'required|unique:vehicle_types|max:190',
             'vehicle_profile_pic'       => 'sometimes|file|image|mimes:jpeg,jpg,png,bmp,tiff,gif,svg|max:1024'
         ]);
 
@@ -78,12 +78,12 @@ class VehicleTypeController extends Controller
             'vehicle_classification_id' => 'required|integer|exists:vehicle_classifications,id',
             'vehicle_type_ar' => [
                 'required',
-                'max:255',
+                'max:190',
                 Rule::unique('vehicle_types')->ignore($vehicleType->id),
             ],
             'vehicle_type_en' => [
                 'required',
-                'max:255',
+                'max:190',
                 Rule::unique('vehicle_types')->ignore($vehicleType->id),
             ],
             'vehicle_profile_pic'   => 'sometimes|file|image|mimes:jpeg,jpg,png,bmp,tiff,gif,svg|max:1024'

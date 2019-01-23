@@ -30,8 +30,8 @@ class VehicleStatusController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'vehicle_status_ar'=>'required|unique:vehicle_statuses|max:255',
-            'vehicle_status_en'=>'required|unique:vehicle_statuses|max:255'
+            'vehicle_status_ar'=>'required|unique:vehicle_statuses|max:190',
+            'vehicle_status_en'=>'required|unique:vehicle_statuses|max:190'
         ]);
 
         $vStatus = new VehicleStatus([
@@ -67,12 +67,12 @@ class VehicleStatusController extends Controller
         $request->validate([
             'vehicle_status_ar' => [
                 'required',
-                'max:255',
+                'max:190',
                 Rule::unique('vehicle_statuses')->ignore($vehicleStatus->id),
             ],
             'vehicle_status_en' => [
                 'required',
-                'max:255',
+                'max:190',
                 Rule::unique('vehicle_statuses')->ignore($vehicleStatus->id),
             ]
         ]);

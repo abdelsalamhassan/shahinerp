@@ -41,11 +41,11 @@ class PageController extends Controller
     {
         $request->validate([
             'unit_id'   => 'required|integer|exists:units,id',
-            'page_name' => 'required|unique:pages|max:255',
+            'page_name' => 'required|unique:pages|max:190',
             'page_url' => [
                 'required',
                 'unique:pages',
-                'max:255',
+                'max:190',
                 function($attribute, $value, $fail) {
                     try{
                         $url = url($value);
@@ -93,12 +93,12 @@ class PageController extends Controller
             'unit_id'   => 'required|integer|exists:units,id',
             'page_name' => [
                 'required',
-                'max:255',
+                'max:190',
                 Rule::unique('pages')->ignore($page->id)
             ],
             'page_url' => [
                 'required',
-                'max:255',
+                'max:190',
                 Rule::unique('pages')->ignore($page->id),
                 function($attribute, $value, $fail) {
                     try{

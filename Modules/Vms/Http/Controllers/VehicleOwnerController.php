@@ -30,8 +30,8 @@ class VehicleOwnerController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'vehicle_owner_name_ar'      =>'required|unique:vehicle_owners|max:255',
-            'vehicle_owner_name_en'      =>'required|unique:vehicle_owners|max:255',
+            'vehicle_owner_name_ar'      =>'required|unique:vehicle_owners|max:190',
+            'vehicle_owner_name_en'      =>'required|unique:vehicle_owners|max:190',
             'vehicle_owner_identity'         =>'required|numeric|digits:10|unique:vehicle_owners'
         ]);
 
@@ -69,12 +69,12 @@ class VehicleOwnerController extends Controller
         $request->validate([
             'vehicle_owner_name_ar' => [
                 'required',
-                'max:255',
+                'max:190',
                 Rule::unique('vehicle_owners')->ignore($vehicleOwner->id),
             ],
             'vehicle_owner_name_en' => [
                 'required',
-                'max:255',
+                'max:190',
                 Rule::unique('vehicle_owners')->ignore($vehicleOwner->id),
             ],
             'vehicle_owner_identity' => [

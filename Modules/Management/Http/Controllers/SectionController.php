@@ -42,7 +42,7 @@ class SectionController extends Controller
     {
         $request->validate([
             'page_id'       =>'required|integer|exists:pages,id',
-            'section_name'  =>'required|max:255|unique:sections'
+            'section_name'  =>'required|max:190|unique:sections'
         ]);
 
         $section = new Section;
@@ -84,7 +84,7 @@ class SectionController extends Controller
             'page_id'       =>'required|integer|exists:pages,id',
             'section_name'  =>[
                 'required',
-                'max:255',
+                'max:190',
                 Rule::unique('sections')->ignore($section->id)
             ]
         ]);

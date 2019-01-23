@@ -30,8 +30,8 @@ class VehicleClassificationController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'vehicle_classification_ar'      =>'required|unique:vehicle_classifications|max:255',
-            'vehicle_classification_en'      =>'required|unique:vehicle_classifications|max:255'
+            'vehicle_classification_ar'      =>'required|unique:vehicle_classifications|max:190',
+            'vehicle_classification_en'      =>'required|unique:vehicle_classifications|max:190'
         ]);
 
         $vClassification = new VehicleClassification([
@@ -66,12 +66,12 @@ class VehicleClassificationController extends Controller
         $request->validate([
             'vehicle_classification_ar' => [
                 'required',
-                'max:255',
+                'max:190',
                 Rule::unique('vehicle_classifications')->ignore($vehicleClassification->id),
             ],
             'vehicle_classification_en' => [
                 'required',
-                'max:255',
+                'max:190',
                 Rule::unique('vehicle_classifications')->ignore($vehicleClassification->id),
             ]
         ]);

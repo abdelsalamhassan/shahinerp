@@ -30,8 +30,8 @@ class VehicleTrademarkController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'vehicle_trademark_ar'=>'required|unique:vehicle_trademarks|max:255',
-            'vehicle_trademark_en'=>'required|unique:vehicle_trademarks|max:255'
+            'vehicle_trademark_ar'=>'required|unique:vehicle_trademarks|max:190',
+            'vehicle_trademark_en'=>'required|unique:vehicle_trademarks|max:190'
         ]);
 
         $vTrademark = new VehicleTrademark([
@@ -67,12 +67,12 @@ class VehicleTrademarkController extends Controller
         $request->validate([
             'vehicle_trademark_ar' => [
                 'required',
-                'max:255',
+                'max:190',
                 Rule::unique('vehicle_trademarks')->ignore($vehicleTrademark->id),
             ],
             'vehicle_trademark_en' => [
                 'required',
-                'max:255',
+                'max:190',
                 Rule::unique('vehicle_trademarks')->ignore($vehicleTrademark->id),
             ]
         ]);

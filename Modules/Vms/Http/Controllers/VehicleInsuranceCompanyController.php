@@ -29,8 +29,8 @@ class VehicleInsuranceCompanyController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'vehicle_insurance_company_ar'      =>'required|unique:vehicle_insurance_companies|max:255',
-            'vehicle_insurance_company_en'      =>'required|unique:vehicle_insurance_companies|max:255'
+            'vehicle_insurance_company_ar'      =>'required|unique:vehicle_insurance_companies|max:190',
+            'vehicle_insurance_company_en'      =>'required|unique:vehicle_insurance_companies|max:190'
         ]);
 
         $vInsuranceCompany = new VehicleInsuranceCompany([
@@ -66,12 +66,12 @@ class VehicleInsuranceCompanyController extends Controller
         $request->validate([
             'vehicle_insurance_company_ar' => [
                 'required',
-                'max:255',
+                'max:190',
                 Rule::unique('vehicle_insurance_companies')->ignore($vehicleInsuranceCompany->id),
             ],
             'vehicle_insurance_company_en' => [
                 'required',
-                'max:255',
+                'max:190',
                 Rule::unique('vehicle_insurance_companies')->ignore($vehicleInsuranceCompany->id),
             ]
         ]);

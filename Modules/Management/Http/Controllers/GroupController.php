@@ -49,8 +49,8 @@ class GroupController extends Controller
     {
         //
         $request->validate([
-            'group_name' => 'required|unique:groups|max:255',
-            'group_desc' => 'required|max:255'
+            'group_name' => 'required|unique:groups|max:190',
+            'group_desc' => 'required|max:190'
         ]);
 
         $group = new Group;
@@ -91,10 +91,10 @@ class GroupController extends Controller
         $request->validate([
             'group_name' => [
                 'required',
-                'max:255',
+                'max:190',
                 Rule::unique('groups')->ignore($group->id),
             ],
-            'group_desc' => 'required|max:255'
+            'group_desc' => 'required|max:190'
         ]);
         $group->group_name = $request->group_name;
         $group->group_desc = $request->group_desc;

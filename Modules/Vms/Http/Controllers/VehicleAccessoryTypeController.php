@@ -30,8 +30,8 @@ class VehicleAccessoryTypeController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'accessory_type_ar'      =>'required|unique:vehicle_accessory_types|max:255',
-            'accessory_type_en'      =>'required|unique:vehicle_accessory_types|max:255'
+            'accessory_type_ar'      =>'required|unique:vehicle_accessory_types|max:190',
+            'accessory_type_en'      =>'required|unique:vehicle_accessory_types|max:190'
         ]);
 
         $vAccessoryType = new VehicleAccessoryType([
@@ -66,12 +66,12 @@ class VehicleAccessoryTypeController extends Controller
         $request->validate([
             'accessory_type_ar' => [
                 'required',
-                'max:255',
+                'max:190',
                 Rule::unique('vehicle_accessory_types')->ignore($vehicleAccessoryType->id),
             ],
             'accessory_type_en' => [
                 'required',
-                'max:255',
+                'max:190',
                 Rule::unique('vehicle_accessory_types')->ignore($vehicleAccessoryType->id),
             ]
         ]);

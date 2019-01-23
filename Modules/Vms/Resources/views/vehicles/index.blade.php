@@ -3,6 +3,11 @@
 @section('addStyles')
     <!-- Bootstrap Switches CSS -->
     <link href="{{asset('vendors/bower_components/bootstrap-switch/dist/css/bootstrap3/bootstrap-switch.min.css')}}" rel="stylesheet" type="text/css"/>
+<style>
+    .table_vehicle_plate{
+        width: 100%;
+    }
+</style>
 @endsection
 
 @section('pageContent')
@@ -76,7 +81,7 @@
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">سنة الصنع</label>
                                             <select name="vehicle_manufacturing_year" id="vehicle_manufacturing_year" class="select2" required>
-                                                @for($year = intval(date('Y'));$year>=1950;$year--)
+                                                @for($year = intval(date('Y'));$year>=1970;$year--)
                                                     <option value="{{$year}}" @if($year == old('vehicle_manufacturing_year')) selected @endif>{{$year }}</option>
                                                 @endfor
                                             </select>
@@ -144,7 +149,7 @@
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">حالة عمل المركبة</label>
                                             <div>
-                                                <input name="vehicle_working_status" checked="checked" type="checkbox" class="js-switch js-switch-1"  data-color="#76c880" data-secondary-color="#ed6f56" />
+                                                <input name="vehicle_working_status" type="checkbox" value="1" checked="checked" class="js-switch js-switch-1"  data-color="#76c880" data-secondary-color="#ed6f56" />
                                             </div>
                                         </div>
                                     </div>
@@ -182,15 +187,15 @@
                                         </div>
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">رقم الشاص</label>
-                                            <input name="vehicle_chassis_number" type="text" class="form-control input-sm" value="{{ old('vehicle_chassis_number') }}" required>
+                                            <input name="vehicle_chassis_number" type="text" class="form-control input-sm" value="{{ old('vehicle_chassis_number') }}" >
                                         </div>
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">رقم المحرك</label>
-                                            <input name="vehicle_engine_number" type="text" class="form-control input-sm" value="{{ old('vehicle_engine_number') }}" required>
+                                            <input name="vehicle_engine_number" type="text" class="form-control input-sm" value="{{ old('vehicle_engine_number') }}" >
                                         </div>
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">رقم الجير</label>
-                                            <input name="vehicle_gear_number" type="text" class="form-control input-sm" value="{{ old('vehicle_gear_number') }}" required>
+                                            <input name="vehicle_gear_number" type="text" class="form-control input-sm" value="{{ old('vehicle_gear_number') }}" >
                                         </div>
                                     </div>
                                     <div class="row">
@@ -208,11 +213,11 @@
                                         </div>
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">تاريخ بداية كارت الميزان</label>
-                                            <input name="vehicle_balance_card_start_date" id="vehicle_balance_card_start_date" type="text" class="form-control txt_date_input" value="{{ old('vehicle_balance_card_start_date') }}" required>
+                                            <input name="vehicle_balance_card_start_date" id="vehicle_balance_card_start_date" type="text" class="form-control txt_date_input" value="{{ old('vehicle_balance_card_start_date') }}" >
                                         </div>
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">تاريخ إنتهاء كارت الميزان</label>
-                                            <input name="vehicle_balance_card_end_date" id="vehicle_balance_card_end_date" type="text" class="form-control txt_date_input" value="{{ old('vehicle_balance_card_end_date') }}" required>
+                                            <input name="vehicle_balance_card_end_date" id="vehicle_balance_card_end_date" type="text" class="form-control txt_date_input" value="{{ old('vehicle_balance_card_end_date') }}" >
                                         </div>
                                     </div>
                                     <div class="row">
@@ -251,28 +256,61 @@
                     <div class="panel-body">
                         <div class="table-wrap">
                             <div class="table-responsive">
-                                <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
+                                <table id="vehicles_table" class="table table-hover table-bordered display txt-center" >
                                     <thead class="bg-primary txt-light">
                                         <tr>
+                                            <th></th>
                                             <th>#</th>
-                                            <th>حالة المركبة - عربى</th>
-                                            <th>حالة المركبة - إنجليزى</th>
+                                            <th>التصنيف</th>
+                                            <th>النوع</th>
+                                            <th>بروفايل</th>
+                                            <th>العلامة التجارية</th>
+                                            <th>الطراز</th>
+                                            <th>اللون</th>
+                                            <th>رقم اللوحة</th>
+                                            <th>سنة الصنع</th>
+                                            <th>سيريل جهاز التعقب</th>
+                                            <th>السائق الحالى</th>
+                                            <th>مكان الخدمة</th>
+                                            <th>حالة العمل</th>
                                             <th>أضيف بواسطة</th>
-                                            <th>أضيف بتاريخ</th>
+                                            {{--<th>أضيف بتاريخ</th>--}}
                                             <th>الخيارات</th>
                                         </tr>
                                     </thead>
 
                                     <tbody>
-                                    {{--@forelse($vStatuses as $vStatus)
+                                    @forelse($vehicles as $vehicle)
                                         <tr>
+                                            <td></td>
                                             <td>{{$loop->iteration}}</td>
-                                            <td>{{$vStatus->vehicle_status_ar}}</td>
-                                            <td>{{$vStatus->vehicle_status_en}}</td>
-                                            <td>{{$vStatus->user->name}}</td>
-                                            <td>{{$vStatus->created_at}}</td>
+                                            <td>{{$vehicle->vehicleType->vehicleClassification->vehicle_classification_ar}}</td>
+                                            <td>{{$vehicle->vehicleType->vehicle_type_ar}}</td>
+                                            <td>@if(!is_null($vehicle->vehicleType->vehicle_profile_pic))<img src="{{Storage::url($vehicle->vehicleType->vehicle_profile_pic)}}" class="preview-sm" alt="Vehicle Profile" />@else{{'--'}}@endif </td>
+                                            <td>{{$vehicle->vehicleTrademark->vehicle_trademark_ar}}</td>
+                                            <td>{{$vehicle->vehicleModel->vehicle_model_ar}}</td>
+                                            <td>{{$vehicle->vehicleColor->vehicle_color_ar}} <span class="label" style="background-color: {{$vehicle->vehicleColor->vehicle_color_hex}};">&nbsp;&nbsp;&nbsp;</span> </td>
                                             <td>
-                                                <a href="/vms/VehicleStatuses/{{$vStatus->id}}/edit">
+                                                <table class="table_vehicle_plate">
+                                                    <tr>
+                                                        <td style="border-bottom: 1px solid lightgrey;">{{$vehicle->vehicle_plate_char_ar}}</td>
+                                                        <td style="border-bottom: 1px solid lightgrey;">{{$vehicle->vehicle_plate_no_ar}}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>{{$vehicle->vehicle_plate_char_en}}</td>
+                                                        <td>{{$vehicle->vehicle_plate_no_en}}</td>
+                                                    </tr>
+                                                </table>
+                                            </td>
+                                            <td>{{$vehicle->vehicle_manufacturing_year}}</td>
+                                            <td>{{$vehicle->vehicle_GPS_serial}}</td>
+                                            <td>{{$vehicle->employee_name_ar}}</td>
+                                            <td>{{$vehicle->serviceLocation->vehicle_service_location_ar}}</td>
+                                            <td><i class="fa fa-power-off fa-2x" style="color:@if($vehicle->vehicle_working_status) green @else red @endif;"></i></td>
+                                            <td>{{$vehicle->user->name}}</td>
+                                            {{-- <td>{{$vehicle->created_at}}</td>--}}
+                                            <td>--
+                                                {{--<a href="/vms/VehicleStatuses/{{$vStatus->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
@@ -283,11 +321,11 @@
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
                                                         <i class="fa fa-trash"></i>
                                                     </button>
-                                                </form>
+                                                </form>--}}
                                             </td>
                                         </tr>
                                         @empty
-                                    @endforelse--}}
+                                    @endforelse
                                     </tbody>
                                 </table>
                             </div>
@@ -388,54 +426,115 @@
                 });
             });
 
-        });
-        $('input#vehicle_plate_char_en').keypress(function(event){
-            var key         = event.key.toUpperCase();
-            if(-1 == $.inArray(key,en_letters)){
-                return false;
-            }
-        });
-        $('input#vehicle_plate_char_en').keyup(function(){
-            var text    = $(this).val().toUpperCase();
-            var text_ar = '';
-            if(text.length > 0 && text.length <= 3){
-                for(i=text.length-1;i>=0;i--){
-                    var char = text[i];
-                    var ar_key = ar_letters[en_letters.indexOf(char)];
-                    if(text_ar.length ==0){
-                        text_ar += ar_key;
-                    }else{
-                        text_ar += ' '+ar_key;
+            $('input#vehicle_plate_char_en').keypress(function(event){
+                var key         = event.key.toUpperCase();
+                if(-1 == $.inArray(key,en_letters)){
+                    return false;
+                }
+            });
+            $('input#vehicle_plate_char_en').keyup(function(){
+                var text    = $(this).val().toUpperCase();
+                var text_ar = '';
+                if(text.length > 0 && text.length <= 3){
+                    for(i=text.length-1;i>=0;i--){
+                        var char = text[i];
+                        var ar_key = ar_letters[en_letters.indexOf(char)];
+                        if(text_ar.length ==0){
+                            text_ar += ar_key;
+                        }else{
+                            text_ar += ' '+ar_key;
+                        }
                     }
                 }
-            }
-            $(this).val(text);
-            $('input#vehicle_plate_char_ar').val(text_ar);
-        });
-        $('input#vehicle_plate_no_en').keypress(function(event){
-            if(event.keyCode < 48 || event.keyCode > 57){
-                return false;
-            }
-        });
-        $('input#vehicle_plate_no_en').keyup(function(){
-            var number  = parseInt($(this).val());
-            var text    = '';
-            var text_ar = '';
-            if(!isNaN(number) && number > 0 && number < 9999){
-                var text    = number.toString();
-                for(i in text){//i=text.length-1;i>=0;i--
-                    var char = text[i];
-                    var ar_key = ar_digits[en_digits.indexOf(char)];
-                    text_ar += ''+ar_key;/*
+                $(this).val(text);
+                $('input#vehicle_plate_char_ar').val(text_ar);
+            });
+            $('input#vehicle_plate_no_en').keypress(function(event){
+                if(event.keyCode < 48 || event.keyCode > 57){
+                    return false;
+                }
+            });
+            $('input#vehicle_plate_no_en').keyup(function(){
+                var number  = parseInt($(this).val());
+                var text    = '';
+                var text_ar = '';
+                if(!isNaN(number) && number > 0 && number < 9999){
+                    var text    = number.toString();
+                    for(i in text){//i=text.length-1;i>=0;i--
+                        var char = text[i];
+                        var ar_key = ar_digits[en_digits.indexOf(char)];
+                        text_ar += ''+ar_key;/*
                     if(text_ar.length ==0){
                         text_ar += ar_key;
                     }else{
                         text_ar += ' '+ar_key;
                     }*/
+                    }
                 }
+                $(this).val(text);
+                $('input#vehicle_plate_no_ar').val(text_ar);
+            });
+
+            var vehiclesTable = $('table#vehicles_table').DataTable({
+                "columns": [
+                    {
+                        "class":          "details-control",
+                        "orderable":      false,
+                        "data":           null,
+                        "defaultContent": ""
+                    },
+                    { "data": "aaa" },
+                    { "data": "lastsss_name" },
+                    { "data": "podddsition" },
+                    { "data": "postytytyition" },
+                    { "data": "gttt" },
+                    { "data": "posifdgsdgtion" },
+                    { "data": "posfdgfdb ition" },
+                    { "data": "pobfdsgdsition" },
+                    { "data": "cxzbv" },
+                    { "data": "sdhgh" },
+                    { "data": "vXcb" },
+                    { "data": "posvcbdfghition" },
+                    { "data": "posidfgdfftion" },
+                    { "data": "posifdgsdfgtion" },
+                    { "data": "office" }
+                ]
+            });
+
+            function format ( d ) {
+                // `d` is the original data object for the row
+                return '<table cellpadding="5" cellspacing="0" border="0" style="padding-left:50px;">'+
+                    '<tr>'+
+                    '<td>Full name:</td>'+
+                    '<td>'+d.name+'</td>'+
+                    '</tr>'+
+                    '<tr>'+
+                    '<td>Extension number:</td>'+
+                    '<td>'+d.extn+'</td>'+
+                    '</tr>'+
+                    '<tr>'+
+                    '<td>Extra info:</td>'+
+                    '<td>And any further details here (images etc)...</td>'+
+                    '</tr>'+
+                    '</table>';
             }
-            $(this).val(text);
-            $('input#vehicle_plate_no_ar').val(text_ar);
+
+            // Add event listener for opening and closing details
+            $('table#vehicles_table tbody').on('click', 'td.details-control', function () {
+                var tr = $(this).closest('tr');
+                var row = vehiclesTable.row( tr );
+
+                if ( row.child.isShown() ) {
+                    // This row is already open - close it
+                    row.child.hide();
+                    tr.removeClass('shown');
+                }
+                else {
+                    // Open this row
+                    row.child( format(row.data()) ).show();
+                    tr.addClass('shown');
+                }
+            } );
         });
     </script>
 @endsection

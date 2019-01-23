@@ -31,8 +31,8 @@ class VehicleColorController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'vehicle_color_ar'      =>'required|unique:vehicle_colors|max:255',
-            'vehicle_color_en'      =>'required|unique:vehicle_colors|max:255',
+            'vehicle_color_ar'      =>'required|unique:vehicle_colors|max:190',
+            'vehicle_color_en'      =>'required|unique:vehicle_colors|max:190',
             'vehicle_color_hex'     => [
                 'required',
                 'max:7',
@@ -89,12 +89,12 @@ class VehicleColorController extends Controller
         $request->validate([
             'vehicle_color_ar' => [
                 'required',
-                'max:255',
+                'max:190',
                 Rule::unique('vehicle_colors')->ignore($vehicleColor->id),
             ],
             'vehicle_color_en' => [
                 'required',
-                'max:255',
+                'max:190',
                 Rule::unique('vehicle_colors')->ignore($vehicleColor->id),
             ],
             'vehicle_color_hex'     => [
