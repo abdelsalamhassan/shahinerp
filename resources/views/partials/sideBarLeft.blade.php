@@ -111,18 +111,18 @@
                     <a href="javascript:void(0);" data-toggle="collapse" data-target="#vehicles_data_requirements">مدخلات المركبات<div class="pull-right"><i class="zmdi zmdi-caret-down"></i></div><div class="clearfix"></div></a>
                     <ul id="vehicles_data_requirements" class="collapse collapse-level-2">
                         <li>
-                            <a href="{{url('/vms/VehicleClassifications')}}">تصنيفات المركبات</a>
-                            <a href="{{url('/vms/VehicleTypes')}}">انواع المركبات</a>
-                            <a href="{{url('/vms/VehicleTrademarks')}}">العلامات التجارية</a>
-                            <a href="{{url('/vms/VehicleModels')}}">طرازات المركبات</a>
-                            <a href="{{url('/vms/VehicleColors')}}">ألوان المركبات</a>
-                            <a href="{{url('/vms/VehicleServiceLocations')}}">أماكن الخدمة</a>
-                            <a href="{{url('/vms/VehicleStatuses')}}">حالات المركبات</a>
-                            <a href="{{url('/vms/VehicleInsuranceCompanies')}}">شركات التأمين</a>
-                            <a href="{{url('/vms/VehicleInsurancePolicies')}}">بوليصات التأمين</a>
-                            <a href="{{url('/vms/VehicleOwners')}}">مالكى المركبات</a>
-                            <a href="{{url('/vms/VehicleOwnershipStatuses')}}">حالات الملكية</a>
-                            <a href="{{url('/vms/VehicleDrivers')}}">سائقى المركبات</a>
+                            <a href="/vms/VehicleClassifications">تصنيفات المركبات</a>
+                            <a href="/vms/VehicleTypes">انواع المركبات</a>
+                            <a href="/vms/VehicleTrademarks">العلامات التجارية</a>
+                            <a href="/vms/VehicleModels">طرازات المركبات</a>
+                            <a href="/vms/VehicleColors">ألوان المركبات</a>
+                            <a href="/vms/VehicleServiceLocations">أماكن الخدمة</a>
+                            <a href="/vms/VehicleStatuses">حالات المركبات</a>
+                            <a href="/vms/VehicleInsuranceCompanies">شركات التأمين</a>
+                            <a href="/vms/VehicleInsurancePolicies">بوليصات التأمين</a>
+                            <a href="/vms/VehicleOwners">مالكى المركبات</a>
+                            <a href="/vms/VehicleOwnershipStatuses">حالات الملكية</a>
+                            <a href="/vms/VehicleDrivers">سائقى المركبات</a>
                         </li>
                     </ul>
                 </li>
