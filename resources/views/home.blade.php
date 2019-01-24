@@ -67,13 +67,29 @@
 				</div>
 			</div>
 		@empty
+            <div class="col-md-2">
+                <div class="panel panel-default card-view module-panel">
+                    <div class="panel-wrapper collapse in">
+                        <a href="{{url('/vms')}}">
+                            <div class="panel-body sm-data-box-1">
+                                <div class=" weight-500 text-center mt-5">
+                                    <i class="fa fa-car fa-3x"></i>
+                                </div>
+                                <span class="uppercase-font block text-center pt-15">إدارة المركبات</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+			{{--temporary commented till finish permissions
+
 			<div class="col-md-12">
 				<div class="alert alert-danger alert-dismissable">
 					<button type="button" class="close" data-dismiss="alert" aria-hidden="true">×</button>
 					<i class="zmdi zmdi-block pr-15 pull-left"></i><p class="pull-left">Opps! There are no modules to Access.</p>
 					<div class="clearfix"></div>
 				</div>
-			</div>
+			</div>--}}
 		@endforelse
     </div>
 @endsection

@@ -61,6 +61,18 @@
         table.txt-center thead tr th{
             text-align:center !important;
         }
+        td.details-control {
+            background: url('{{asset('img/navigate_open.png')}}') no-repeat center center;
+            cursor: pointer;
+            background-size: 24px 24px;
+            z-index: 10000;
+        }
+        tr.shown td.details-control {
+            background: url('{{asset('img/navigate_close.png')}}') no-repeat center center;
+            cursor: pointer;
+            background-size: 24px 24px;
+            z-index: 10000;
+        }
 	</style>
 </head>
 

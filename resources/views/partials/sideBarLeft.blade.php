@@ -100,6 +100,37 @@
                 </ul>
             </li>
             @endforeach
+
+        <li>
+            <a href="javascript:void(0);" data-toggle="collapse" data-target="#dashboard_vms"><div class="pull-left"><i class="fa fa-car mr-20"></i><span class="right-nav-text">إدارة المركبات</span></div><div class="pull-right"><i class="zmdi zmdi-caret-down"></i></div><div class="clearfix"></div></a>
+            <ul id="dashboard_vms" class="collapse collapse-level-1">
+                <li>
+                    <a href="{{url('/vms')}}">الرئيسية</a>
+                </li>
+                <li>
+                    <a href="javascript:void(0);" data-toggle="collapse" data-target="#vehicles_data_requirements">مدخلات المركبات<div class="pull-right"><i class="zmdi zmdi-caret-down"></i></div><div class="clearfix"></div></a>
+                    <ul id="vehicles_data_requirements" class="collapse collapse-level-2">
+                        <li>
+                            <a href="{{url('/vms/VehicleClassifications')}}">تصنيفات المركبات</a>
+                            <a href="{{url('/vms/VehicleTypes')}}">انواع المركبات</a>
+                            <a href="{{url('/vms/VehicleTrademarks')}}">العلامات التجارية</a>
+                            <a href="{{url('/vms/VehicleModels')}}">طرازات المركبات</a>
+                            <a href="{{url('/vms/VehicleColors')}}">ألوان المركبات</a>
+                            <a href="{{url('/vms/VehicleServiceLocations')}}">أماكن الخدمة</a>
+                            <a href="{{url('/vms/VehicleStatuses')}}">حالات المركبات</a>
+                            <a href="{{url('/vms/VehicleInsuranceCompanies')}}">شركات التأمين</a>
+                            <a href="{{url('/vms/VehicleInsurancePolicies')}}">بوليصات التأمين</a>
+                            <a href="{{url('/vms/VehicleOwners')}}">مالكى المركبات</a>
+                            <a href="{{url('/vms/VehicleOwnershipStatuses')}}">حالات الملكية</a>
+                            <a href="{{url('/vms/VehicleDrivers')}}">سائقى المركبات</a>
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="/vms/Vehicles">بيانات المركبات</a>
+                </li>
+            </ul>
+        </li>
 		@yield('customLeftMenu')
 		{{--<!-- /User Profile -->
 		<li class="navigation-header">
