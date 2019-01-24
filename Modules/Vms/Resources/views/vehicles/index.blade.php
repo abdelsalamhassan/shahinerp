@@ -7,6 +7,9 @@
     .table_vehicle_plate{
         width: 100%;
     }
+    table.dataTable.row-border tbody th, table.dataTable.row-border tbody td, table.dataTable.display tbody th, table.dataTable.display tbody td {
+        padding: 4px;
+    }
 </style>
 @endsection
 
@@ -248,7 +251,7 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">حالات المركبات</h6>
+                        <h6 class="panel-title txt-dark">بيانات المركبات</h6>
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -256,14 +259,14 @@
                     <div class="panel-body">
                         <div class="table-wrap">
                             <div class="table-responsive">
-                                <table id="vehicles_table" class="table table-hover table-bordered display txt-center" >
+                                <table id="vehicles_table" class="table striped table-hover table-bordered display txt-center" >
                                     <thead class="bg-primary txt-light">
                                         <tr>
                                             <th></th>
                                             <th>#</th>
                                             <th>التصنيف</th>
                                             <th>النوع</th>
-                                            <th>بروفايل</th>
+                                           {{-- <th>بروفايل</th> --}}
                                             <th>العلامة التجارية</th>
                                             <th>الطراز</th>
                                             <th>اللون</th>
@@ -286,11 +289,11 @@
                                             <td>{{$loop->iteration}}</td>
                                             <td>{{$vehicle->vehicleType->vehicleClassification->vehicle_classification_ar}}</td>
                                             <td>{{$vehicle->vehicleType->vehicle_type_ar}}</td>
-                                            <td>@if(!is_null($vehicle->vehicleType->vehicle_profile_pic))<img src="{{Storage::url($vehicle->vehicleType->vehicle_profile_pic)}}" class="preview-sm" alt="Vehicle Profile" />@else{{'--'}}@endif </td>
+                                           {{-- <td>@if(!is_null($vehicle->vehicleType->vehicle_profile_pic))<img src="{{Storage::url($vehicle->vehicleType->vehicle_profile_pic)}}" class="preview-sm" alt="Vehicle Profile" />@else{{'--'}}@endif </td>--}}
                                             <td>{{$vehicle->vehicleTrademark->vehicle_trademark_ar}}</td>
                                             <td>{{$vehicle->vehicleModel->vehicle_model_ar}}</td>
                                             <td>{{$vehicle->vehicleColor->vehicle_color_ar}} <span class="label" style="background-color: {{$vehicle->vehicleColor->vehicle_color_hex}};">&nbsp;&nbsp;&nbsp;</span> </td>
-                                            <td>
+                                            <td style="padding: 0 !important;">
                                                 <table class="table_vehicle_plate">
                                                     <tr>
                                                         <td style="border-bottom: 1px solid lightgrey;">{{$vehicle->vehicle_plate_char_ar}}</td>
@@ -489,7 +492,7 @@
                     { "data": "postytytyition" },
                     { "data": "gttt" },
                     { "data": "posifdgsdgtion" },
-                    { "data": "posfdgfdb ition" },
+                    //{ "data": "posfdgfdb ition" },
                     { "data": "pobfdsgdsition" },
                     { "data": "cxzbv" },
                     { "data": "sdhgh" },
