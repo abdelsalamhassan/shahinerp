@@ -23,7 +23,7 @@
                 <div  id="collapse_1" class="panel-wrapper collapse">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form method="POST" action="/management/users/">
+                            <form method="POST" action="/management/users">
                                 @csrf
                                 <div class="form-group">
                                     <label for="name" class="control-label mb-10 text-left">{{ __('Name') }}</label>
