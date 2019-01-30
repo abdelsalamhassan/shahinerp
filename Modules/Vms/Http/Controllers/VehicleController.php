@@ -33,6 +33,7 @@ use Modules\Vms\Entities\VehiclePreviousDriver;
 use Modules\Vms\Entities\VehicleStatus;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
+use Illuminate\Support\Facades\DB;
 use function str_split;
 use function strlen;
 use function strspn;
@@ -47,7 +48,7 @@ class VehicleController extends Controller
     public function index()
     {
         $vehicles                   = Vehicle::with(['vehicleType.vehicleClassification','vehicleTrademark','vehicleModel','vehicleColor','serviceLocation','insurancePolicy','vehicleStatus','vehicleOwner','vehicleOwnershipStatus','user'])
-            ->leftJoin('vehicle_drivers', 'vehicles.vehicle_driver_id', '=', 'vehicle_drivers.id')->get();
+            ->leftJoin('vehicle_drivers', 'vehicles.vehicle_driver_id', '=', 'vehicle_drivers.id')->select('*','vehicles.created_at','vehicles.id')->get();
         /*$vehicles->load(['vehicleDriver'=>function($query){
             $query->whereNotNull('vehicle_driver_id');
         }]);*/
@@ -84,7 +85,6 @@ class VehicleController extends Controller
      */
     public function store(Request $request)
     {
-//        dd($request);
         $request->validate([
             'vehicle_type_id'                       => 'required|integer|exists:vehicle_types,id',
             'vehicle_trademark_id'                  => 'required|integer|exists:vehicle_trademarks,id',
@@ -180,104 +180,246 @@ class VehicleController extends Controller
         if(count($vehicle_plate_exist)){
             return back()->withErrors(['error_msg'=>'لوحة المركبة تم تسجيلها من قبل'])->withInput($request->input());
         }
-//        dd($vehicle_plate_exist);
-        $vehicle = new Vehicle([
-            'vehicle_type_id'                       => $request->vehicle_type_id,
-            'vehicle_trademark_id'                  => $request->vehicle_trademark_id,
-            'vehicle_model_id'                      => $request->vehicle_model_id,
-            'vehicle_color_id'                      => $request->vehicle_color_id,
-            'vehicle_manufacturing_year'            => $request->vehicle_manufacturing_year,
-            'vehicle_plate_char_ar'                 => $request->vehicle_plate_char_ar,
-            'vehicle_plate_no_ar'                   => $request->vehicle_plate_no_ar,
-            'vehicle_plate_char_en'                 => $request->vehicle_plate_char_en,
-            'vehicle_plate_no_en'                   => $request->vehicle_plate_no_en,
-            'vehicle_GPS_serial'                    => $request->vehicle_GPS_serial,
-            'vehicle_driver_id'                     => $request->vehicle_driver_id,
-            'vehicle_service_location_id'           => $request->vehicle_service_location_id,
-            'vehicle_insurance_policy_id'           => $request->vehicle_insurance_policy_id,
-            'vehicle_working_status'                => ($request->vehicle_working_status)?true:false,
-            'vehicle_status_id'                     => $request->vehicle_status_id,
-            'vehicle_owner_id'                      => $request->vehicle_owner_id,
-            'vehicle_ownership_status_id'           => $request->vehicle_ownership_status_id,
-            'vehicle_chassis_number'                => $request->vehicle_chassis_number,
-            'vehicle_engine_number'                 => $request->vehicle_engine_number,
-            'vehicle_gear_number'                   => $request->vehicle_gear_number,
-            'vehicle_license_number'                => $request->vehicle_license_number,
-            'vehicle_license_end_date'              => $request->vehicle_license_end_date,
-            'vehicle_periodic_inspection_end_date'  => $request->vehicle_periodic_inspection_end_date,
-            'vehicle_balance_card_start_date'       => $request->vehicle_balance_card_start_date,
-            'vehicle_balance_card_end_date'         => $request->vehicle_balance_card_end_date,
-            'vehicle_notes'                         => $request->vehicle_notes,
-            'vehicle_added_by'                              => Auth::user()->id
-        ]);
+        /**/
+        try{
+            DB::beginTransaction();
+            $vehicle = Vehicle::create([
+                'vehicle_type_id'                       => $request->vehicle_type_id,
+                'vehicle_trademark_id'                  => $request->vehicle_trademark_id,
+                'vehicle_model_id'                      => $request->vehicle_model_id,
+                'vehicle_color_id'                      => $request->vehicle_color_id,
+                'vehicle_manufacturing_year'            => $request->vehicle_manufacturing_year,
+                'vehicle_plate_char_ar'                 => $request->vehicle_plate_char_ar,
+                'vehicle_plate_no_ar'                   => $request->vehicle_plate_no_ar,
+                'vehicle_plate_char_en'                 => $request->vehicle_plate_char_en,
+                'vehicle_plate_no_en'                   => $request->vehicle_plate_no_en,
+                'vehicle_GPS_serial'                    => $request->vehicle_GPS_serial,
+                'vehicle_driver_id'                     => $request->vehicle_driver_id,
+                'vehicle_service_location_id'           => $request->vehicle_service_location_id,
+                'vehicle_insurance_policy_id'           => $request->vehicle_insurance_policy_id,
+                'vehicle_working_status'                => ($request->vehicle_working_status)?true:false,
+                'vehicle_status_id'                     => $request->vehicle_status_id,
+                'vehicle_owner_id'                      => $request->vehicle_owner_id,
+                'vehicle_ownership_status_id'           => $request->vehicle_ownership_status_id,
+                'vehicle_chassis_number'                => $request->vehicle_chassis_number,
+                'vehicle_engine_number'                 => $request->vehicle_engine_number,
+                'vehicle_gear_number'                   => $request->vehicle_gear_number,
+                'vehicle_license_number'                => $request->vehicle_license_number,
+                'vehicle_license_end_date'              => $request->vehicle_license_end_date,
+                'vehicle_periodic_inspection_end_date'  => $request->vehicle_periodic_inspection_end_date,
+                'vehicle_balance_card_start_date'       => $request->vehicle_balance_card_start_date,
+                'vehicle_balance_card_end_date'         => $request->vehicle_balance_card_end_date,
+                'vehicle_notes'                         => $request->vehicle_notes,
+                'vehicle_added_by'                      => Auth::user()->id
+            ]);
+            if(!empty($request->vehicle_driver_id)){
+                $driver = VehiclePreviousDriver::create([
+                    'vehicle_id'=> $vehicle->id,
+                    'driver_id' => $request->vehicle_driver_id,
+                    'added_by'  => Auth::user()->id
+                ]);
+            }
+            DB::commit();
 
-        if($vehicle->save()){
             return back()->with('success_msg','تمت عملية إضافة المركبة بنجاح');
-        }else{
+        }catch (Exception $e){
+            DB::rollBack();
             return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المركبة'])->withInput($request->input());
         }
     }
-    /**
-     * Show the specified resource.
-     * @return Response
-     */
-    /*public function show()
-    {
-        return view('vms::show');
-    }*/
 
     /**
      * Show the form for editing the specified resource.
      * @return Response
      */
-    /*public function edit(VehicleColor $vehicleColor)
+    public function edit(Vehicle $vehicle)
     {
-        $pageTitle = 'تعديل لون مركبة';
-        return view('vms::vColors.edit',compact(['pageTitle','vehicleColor']));
-    }*/
+        $vehicleClassifications     = VehicleClassification::all();
+        $vehicleTypes               = VehicleType::all();
+        $vehicleTrademarks          = VehicleTrademark::all();
+        $vehicleModels              = $vehicle->vehicleModel->tradeMark->models;
+        $vehicleColors              = VehicleColor::orderBy('vehicle_color_hex','asc')->get();
+        $vehicleDrivers             = VehicleDriver::all();
+        $vehicleOwners              = VehicleOwner::all();
+        $vehicleInsurancePolicies   = VehicleInsurancePolicy::with('insuranceCompany')->orderBy('expiry_date','desc')->get();
+//        $vehicleInsuranceCompanies  = VehicleInsuranceCompany::all();
+        $vehicleStatuses            = VehicleStatus::all();
+        $vehicleServiceLocations    = VehicleServiceLocation::all();
+        $vehicleAttachmentTypes     = VehicleAttachmentType::all();
+        $vehicleKeyTypes            = VehicleKeyType::all();
+        $vehicleAccessoryTypes      = VehicleAccessoryType::all();
+        $vehicleOwnershipStatuses   = VehicleOwnershipStatus::all();
+        $pageTitle = 'تعديل بيانات مركبة';
+        return view('vms::vehicles.edit',compact(['pageTitle','vehicle','vehicleTypes','vehicleTrademarks','vehicleModels','vehicleColors','vehicleDrivers','vehicleOwners',
+            'vehicleInsurancePolicies','vehicleStatuses','vehicleServiceLocations','vehicleOwnershipStatuses']));
+    }
 
     /**
      * Update the specified resource in storage.
      * @param  Request $request
      * @return Response
      */
-    /*public function update(Request $request, VehicleColor $vehicleColor)
+    public function update(Request $request, Vehicle $vehicle)
     {
         $request->validate([
-            'vehicle_color_ar' => [
+            'vehicle_type_id'                       => 'required|integer|exists:vehicle_types,id',
+            'vehicle_trademark_id'                  => 'required|integer|exists:vehicle_trademarks,id',
+            'vehicle_model_id'                      => 'required|integer|exists:vehicle_models,id',
+            'vehicle_color_id'                      => 'required|integer|exists:vehicle_colors,id',
+            'vehicle_manufacturing_year'            => 'required|integer|between:1970,'.date('Y'),
+            'vehicle_status_id'                     => 'required|integer|exists:vehicle_statuses,id',
+            'vehicle_plate_char_en'                 => [
                 'required',
-                'max:190',
-                Rule::unique('vehicle_colors')->ignore($vehicleColor->id),
-            ],
-            'vehicle_color_en' => [
-                'required',
-                'max:190',
-                Rule::unique('vehicle_colors')->ignore($vehicleColor->id),
-            ],
-            'vehicle_color_hex'     => [
-                'required',
-                'max:7',
-                Rule::unique('vehicle_colors')->ignore($vehicleColor->id),
+                'string',
+                'alpha',
+                'size:3',
                 function ($attribute, $value, $fail) {
-                    $hash_char  = substr($value,0,1);
-                    $hex_num    = substr($value,1);
-                    if (!($hash_char === '#' && ctype_xdigit($hex_num))) {
-                        $fail($attribute.' is not a valid color code.');
+                    $value  = strtoupper($value);
+
+                    $is_valid_chars = (strlen($value)===strspn($value,"ABJDRSXTEGKLZNHUV"));
+                    if (!$is_valid_chars) {
+                        $fail($attribute.' has invalid Alphabets');
                     }
                 }
-            ]
+            ],
+            'vehicle_plate_no_en'                   => 'required|integer|gt:0|lt:10000',
+            'vehicle_plate_char_ar'                 => [
+                'required',
+                'string',
+                'required_with:vehicle_plate_char_en',
+                function ($attribute, $value, $fail) {
+                    $en_letters_arr  = ['A','B','J','D','R','S','X','T','E','G','K','L','Z','N','H','U','V'];
+                    $ar_letters_arr  = ['ا','ب','ح','د','ر','س','ص','ط','ع','ق','ك','ل','م','ن','هـ','و','ى'];
+
+                    $en_letters = strtoupper(Input::get('vehicle_plate_char_en'));
+                    $en_letters_split = str_split($en_letters);
+
+                    $text_ar = '';
+                    for($i=count($en_letters_split)-1;$i>=0;$i--){
+                        $char = $en_letters_split[$i];
+                        $ar_key = $ar_letters_arr[array_search($char,$en_letters_arr)];
+                        if(strlen($text_ar) ==0){
+                            $text_ar .= $ar_key;
+                        }else{
+                            $text_ar .= ' '.$ar_key;
+                        }
+                    }
+                    if($text_ar!==$value) {
+                        $fail($attribute.' Arabic plate alphabits does not match english one');
+                    }
+                }
+            ],
+            'vehicle_plate_no_ar'                   => [
+                'required',
+                'string',
+                'required_with:vehicle_plate_no_en',
+                'min:1',
+                'max:4',
+                function ($attribute, $value, $fail) {
+                    $en_digits_arr   = ['0','1','2','3','4','5','6','7','8','9','10'];
+                    $ar_digits_arr   = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩','١٠'];
+
+                    $en_letters = Input::get('vehicle_plate_no_en');
+                    $en_letters_split = str_split($en_letters);
+
+                    $text_ar = '';
+                    for($i=0;$i<count($en_letters_split);$i++){
+                        $char = $en_letters_split[$i];
+                        $ar_key = $ar_digits_arr[array_search($char,$en_digits_arr)];
+                        $text_ar .= $ar_key;
+                    }
+                    if($text_ar!==$value) {
+                        $fail($attribute.' Arabic plate number does not match english one');
+                    }
+                }
+            ],
+            'vehicle_GPS_serial'                    => 'string|nullable|max:190',
+            'vehicle_driver_id'                     => 'integer|nullable|exists:vehicle_drivers,id',
+            'vehicle_service_location_id'           => 'required|integer|exists:vehicle_service_locations,id',
+            'vehicle_insurance_policy_id'           => 'required|integer|exists:vehicle_insurance_policies,id',
+            'vehicle_working_status'                => 'boolean|nullable',
+            'vehicle_owner_id'                      => 'required|integer|exists:vehicle_owners,id',
+            'vehicle_ownership_status_id'           => 'required|integer|exists:vehicle_ownership_statuses,id',
+            'vehicle_chassis_number'                => [
+                'string',
+                'nullable',
+                'max:190',
+                Rule::unique('vehicles')->ignore($vehicle->id)
+            ],
+            'vehicle_engine_number'                 => [
+                'string',
+                'nullable',
+                'max:190',
+                Rule::unique('vehicles')->ignore($vehicle->id)
+            ],
+            'vehicle_gear_number'                   => [
+                'string',
+                'nullable',
+                'max:190',
+                Rule::unique('vehicles')->ignore($vehicle->id)
+            ],
+            'vehicle_license_number'                => [
+                'required',
+                'string',
+                'max:190',
+                Rule::unique('vehicles')->ignore($vehicle->id)
+            ],
+            'vehicle_license_end_date'              => 'required|date',
+            'vehicle_periodic_inspection_end_date'  => 'required|date',
+            'vehicle_balance_card_start_date'       => 'date|nullable|before:vehicle_balance_card_end_date',
+            'vehicle_balance_card_end_date'         => 'date|nullable|required_with:vehicle_balance_card_start_date|after:vehicle_periodic_inspection_end_date',
+            'vehicle_notes'                         => 'string|nullable'
         ]);
-        $vehicleColor->vehicle_color_ar = $request->vehicle_color_ar;
-        $vehicleColor->vehicle_color_en = $request->vehicle_color_en;
-        $vehicleColor->vehicle_color_hex = $request->vehicle_color_hex;
-
-
-        if($vehicleColor->save()){
-            return redirect('vms/VehicleColors')->with('success_msg','تمت عملية التعديل بنجاح');
-        }else{
+        $vehicle_plate_exist =  Vehicle::where('vehicle_plate_char_en',$request->vehicle_plate_char_en)
+            ->where('vehicle_plate_no_en',$request->vehicle_plate_no_en)->where('id','<>',$vehicle->id)->get();
+        if(count($vehicle_plate_exist)){
+            return back()->withErrors(['error_msg'=>'لوحة المركبة تم تسجيلها من قبل'])->withInput($request->input());
+        }
+        /**/
+        try{
+            DB::beginTransaction();
+            if($request->vehicle_driver_id != $vehicle->vehicle_driver_id){
+                $driver = VehiclePreviousDriver::create([
+                    'vehicle_id'=> $vehicle->id,
+                    'driver_id' => $request->vehicle_driver_id,
+                    'added_by'  => Auth::user()->id
+                ]);
+            }
+            $vehicle->vehicle_type_id                      = $request->vehicle_type_id;
+            $vehicle->vehicle_trademark_id                 = $request->vehicle_trademark_id;
+            $vehicle->vehicle_model_id                     = $request->vehicle_model_id;
+            $vehicle->vehicle_color_id                     = $request->vehicle_color_id;
+            $vehicle->vehicle_manufacturing_year           = $request->vehicle_manufacturing_year;
+            $vehicle->vehicle_plate_char_ar                = $request->vehicle_plate_char_ar;
+            $vehicle->vehicle_plate_no_ar                  = $request->vehicle_plate_no_ar;
+            $vehicle->vehicle_plate_char_en                = $request->vehicle_plate_char_en;
+            $vehicle->vehicle_plate_no_en                  = $request->vehicle_plate_no_en;
+            $vehicle->vehicle_GPS_serial                   = $request->vehicle_GPS_serial;
+            $vehicle->vehicle_driver_id                    = $request->vehicle_driver_id;
+            $vehicle->vehicle_service_location_id          = $request->vehicle_service_location_id;
+            $vehicle->vehicle_insurance_policy_id          = $request->vehicle_insurance_policy_id;
+            $vehicle->vehicle_working_status               = ($request->vehicle_working_status)?true:false;
+            $vehicle->vehicle_status_id                    = $request->vehicle_status_id;
+            $vehicle->vehicle_owner_id                     = $request->vehicle_owner_id;
+            $vehicle->vehicle_ownership_status_id          = $request->vehicle_ownership_status_id;
+            $vehicle->vehicle_chassis_number               = $request->vehicle_chassis_number;
+            $vehicle->vehicle_engine_number                = $request->vehicle_engine_number;
+            $vehicle->vehicle_gear_number                  = $request->vehicle_gear_number;
+            $vehicle->vehicle_license_number               = $request->vehicle_license_number;
+            $vehicle->vehicle_license_end_date             = $request->vehicle_license_end_date;
+            $vehicle->vehicle_periodic_inspection_end_date = $request->vehicle_periodic_inspection_end_date;
+            $vehicle->vehicle_balance_card_start_date      = $request->vehicle_balance_card_start_date;
+            $vehicle->vehicle_balance_card_end_date        = $request->vehicle_balance_card_end_date;
+            $vehicle->vehicle_notes                        = $request->vehicle_notes;
+            $vehicle->vehicle_added_by                     = Auth::user()->id;
+            $vehicle->save();
+            DB::commit();
+            return redirect('vms/Vehicles')->with('success_msg','تمت عملية التعديل بنجاح');
+        }catch (Exception $e){
+            DB::rollBack();
             return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
         }
-    }*/
+    }
 
     /**
      * Remove the specified resource from storage.

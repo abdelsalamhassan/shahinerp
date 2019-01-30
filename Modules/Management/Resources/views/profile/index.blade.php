@@ -93,7 +93,7 @@
                                                                         </div>
                                                                     </div>
                                                                     <div class="form-actions mt-10">
-                                                                        <button type="submit" class="btn btn-primary mr-10 mb-30">Change Password</button>
+                                                                        <button type="submit" class="btn btn-primary btn-icon-anim mr-10 mb-30">Change Password</button>
                                                                     </div>
                                                                 </form>
                                                             </div>

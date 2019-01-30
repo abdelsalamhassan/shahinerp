@@ -81,7 +81,10 @@
                             </div>
 
                             <div class="form-group text-center">
-                                <button type="submit" class="btn btn-primary  btn-rounded">{{ __('sign in') }}</button>
+                                <button type="submit" class="btn btn-primary btn-icon btn-icon-anim left-icon">
+                                    <span>{{ __('sign in') }}</span>
+                                    <i class="fa fa-sign-in fa-2x"></i>
+                                </button>
                             </div>
                         </form>
                     </div>

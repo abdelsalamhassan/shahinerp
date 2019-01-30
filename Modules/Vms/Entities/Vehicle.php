@@ -67,7 +67,7 @@ class Vehicle extends Model
     }
 
     public function insurancePolicy(){
-        return $this->belongsTo(VehicleInsurancePolicy::class);
+        return $this->belongsTo(VehicleInsurancePolicy::class,'vehicle_insurance_policy_id');
     }
 
     public function vehicleStatus(){

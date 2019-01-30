@@ -17,7 +17,7 @@
         </div>
 		<div class="form-group mb-0 pull-right">
 			<span class="inline-block pr-10">Remembered your password, </span>
-			<a class="inline-block btn btn-primary  btn-rounded" href="{{route('login')}}">Sign in</a>
+			<a class="inline-block btn btn-primary btn-icon-anim" href="{{route('login')}}">Sign in <i class="fa fa-sign-in fa-2x"></i></a>
 		</div>
         <div class="clearfix"></div>
     </header>
@@ -57,7 +57,10 @@
                                 </div>
 
                                 <div class="form-group text-center">
-                                    <button type="submit" class="btn btn-primary  btn-rounded">{{ __('Send Password Reset Link') }}</button>
+                                    <button type="submit" class="btn btn-primary btn-icon btn-icon-anim left-icon">
+                                        <span>{{ __('Send Password Reset Link') }}</span>
+                                        <i class="fa fa-envelope-o fa-2x"></i>
+                                    </button>
                                 </div>
                             </form>
                         </div>

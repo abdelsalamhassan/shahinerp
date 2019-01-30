@@ -1,0 +1,53 @@
+.table_vehicle_plate tbody tr:first-child td:first-child{
+    background-image: url("../../../img/vehicle_plate.png");
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: 65% 87%;
+}
+.table_vehicle_plate{
+    width: 115px;
+    color: black;
+    /*border: none !important;*/
+    font-weight: bold;
+    font-size: 12px;
+    direction: rtl;
+    margin-right: 3px;
+}
+.table_vehicle_plate td{
+    border: 1px solid black !important;
+    white-space: nowrap;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+.table_vehicle_plate tbody tr:first-child td:first-child {
+    width: 17%;
+}
+.table_vehicle_plate tbody tr td:nth-child(2){
+    width: 47%;
+}
+table.dataTable.row-border tbody th, table.dataTable.row-border tbody td, table.dataTable.display tbody th, table.dataTable.display tbody td {
+    padding: 4px;
+}
+div#icolor_preview{
+    width:37px;
+    height: 37px;
+    border: 1px solid grey;
+    margin-top: 3px;
+}
+div.div_vehicle_color_preview{
+    width:17px;
+    height: 17px;
+    border: 1px solid grey;
+    display:inline-block ;
+    -webkit-border-radius: 50%;
+    -moz-border-radius: 50%;
+    border-radius: 50%;
+    margin-right: 3px;
+}
+
+table.table_vehicle_details tr th{
+    width:10%;
+}
+table.table_vehicle_details tr td{
+    width:15%;
+}

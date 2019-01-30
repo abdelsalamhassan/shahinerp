@@ -47,15 +47,16 @@ class CreateVehiclesTable extends Migration
             $table->string('vehicle_gear_number')->unique()->nullable()->default(null);
 
             $table->string('vehicle_license_number')->unique();//رقم الإستمارة
-            $table->dateTime('vehicle_license_end_date');
+            $table->date('vehicle_license_end_date');
 
 
-            $table->dateTime('vehicle_periodic_inspection_end_date');
-            $table->dateTime('vehicle_balance_card_start_date')->nullable()->default(null);
-            $table->dateTime('vehicle_balance_card_end_date')->nullable()->default(null);
+            $table->date('vehicle_periodic_inspection_end_date');
+            $table->date('vehicle_balance_card_start_date')->nullable()->default(null);
+            $table->date('vehicle_balance_card_end_date')->nullable()->default(null);
             $table->text('vehicle_notes')->nullable()->default(null);
 
             $table->integer('vehicle_added_by')->unsigned();
+            $table->integer('vehicle_updated_by')->unsigned();
             $table->unique(['vehicle_plate_char_ar','vehicle_plate_no_ar']);
             $table->unique(['vehicle_plate_char_en','vehicle_plate_no_en']);
 //            $table->foreign('vehicle_classification_id')->references('id')->on('vehicle_classifications');

@@ -1,16 +1,7 @@
 @extends('layouts.main')
 
 @section('addStyles')
-    <!-- Bootstrap Switches CSS -->
-    <link href="{{asset('vendors/bower_components/bootstrap-switch/dist/css/bootstrap3/bootstrap-switch.min.css')}}" rel="stylesheet" type="text/css"/>
-<style>
-    .table_vehicle_plate{
-        width: 100%;
-    }
-    table.dataTable.row-border tbody th, table.dataTable.row-border tbody td, table.dataTable.display tbody th, table.dataTable.display tbody td {
-        padding: 4px;
-    }
-</style>
+    <link href="{{Module::asset('Vms:css/vehicle.css')}}" rel="stylesheet" type="text/css"/>
 @endsection
 
 @section('pageContent')
@@ -23,7 +14,7 @@
                 </div>
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">إضافة مركبة</h6>
+                        <h6 class="panel-title">إضافة مركبة</h6>
                     </div>
                     <div class="pull-right">
                         <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -78,7 +69,7 @@
                                                         @endforelse
                                                     </select>
                                                 </div>
-                                                <div class="col-md-2 pl-0"><i class="fa fa-square fa-3x" id="icolor_preview" style="color: {{$vehicleColors[0]->vehicle_color_hex}};"></i></div>
+                                                <div class="col-md-2 pl-0"><div id="icolor_preview" style="background-color: {{$vehicleColors[0]->vehicle_color_hex}};"></div></div>
                                             </div>
                                         </div>
                                         <div class="form-group col-md-2">
@@ -251,7 +242,7 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">بيانات المركبات</h6>
+                        <h6 class="panel-title">بيانات المركبات</h6>
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -263,7 +254,7 @@
                                     <thead class="bg-primary txt-light">
                                         <tr>
                                             <th></th>
-                                            <th>#</th>
+                                            <th>م</th>
                                             <th>التصنيف</th>
                                             <th>النوع</th>
                                            {{-- <th>بروفايل</th> --}}
@@ -272,12 +263,25 @@
                                             <th>اللون</th>
                                             <th>رقم اللوحة</th>
                                             <th>سنة الصنع</th>
-                                            <th>سيريل جهاز التعقب</th>
+                                            <th>رقم الإستمارة</th>
+                                            <th>إنتهاء الإستمارة</th>
+                                            <th>إنتهاء الفحص</th>
                                             <th>السائق الحالى</th>
+                                            <th>المالك</th>
                                             <th>مكان الخدمة</th>
-                                            <th>حالة العمل</th>
+                                            <th>الحالة</th>
+                                            <th>سيريال جهاز التعقب</th>
+                                            <th>بوليصة التأمين</th>
+                                            <th>حالة المركبة</th>
+                                            <th>حالة الملكية</th>
+                                            <th>رقم الشاص</th>
+                                            <th>رقم المحرك</th>
+                                            <th>رقم الجير</th>
+                                            <th>تاريخ بداية كارت الميزان</th>
+                                            <th>تاريخ إنتهاء كارت الميزان</th>
+                                            <th>الملاحظات</th>
                                             <th>أضيف بواسطة</th>
-                                            {{--<th>أضيف بتاريخ</th>--}}
+                                            <th>أضيف بتاريخ</th>
                                             <th>الخيارات</th>
                                         </tr>
                                     </thead>
@@ -292,12 +296,13 @@
                                            {{-- <td>@if(!is_null($vehicle->vehicleType->vehicle_profile_pic))<img src="{{Storage::url($vehicle->vehicleType->vehicle_profile_pic)}}" class="preview-sm" alt="Vehicle Profile" />@else{{'--'}}@endif </td>--}}
                                             <td>{{$vehicle->vehicleTrademark->vehicle_trademark_ar}}</td>
                                             <td>{{$vehicle->vehicleModel->vehicle_model_ar}}</td>
-                                            <td>{{$vehicle->vehicleColor->vehicle_color_ar}} <span class="label" style="background-color: {{$vehicle->vehicleColor->vehicle_color_hex}};">&nbsp;&nbsp;&nbsp;</span> </td>
+                                            <td><div class="div_vehicle_color_preview" style="background-color: {{$vehicle->vehicleColor->vehicle_color_hex}};"></div> {{$vehicle->vehicleColor->vehicle_color_ar}}</td>
                                             <td style="padding: 0 !important;">
                                                 <table class="table_vehicle_plate">
                                                     <tr>
-                                                        <td style="border-bottom: 1px solid lightgrey;">{{$vehicle->vehicle_plate_char_ar}}</td>
-                                                        <td style="border-bottom: 1px solid lightgrey;">{{$vehicle->vehicle_plate_no_ar}}</td>
+                                                        <td rowspan="2"></td>
+                                                        <td>{{$vehicle->vehicle_plate_char_ar}}</td>
+                                                        <td>{{$vehicle->vehicle_plate_no_ar}}</td>
                                                     </tr>
                                                     <tr>
                                                         <td>{{$vehicle->vehicle_plate_char_en}}</td>
@@ -306,19 +311,32 @@
                                                 </table>
                                             </td>
                                             <td>{{$vehicle->vehicle_manufacturing_year}}</td>
-                                            <td>{{$vehicle->vehicle_GPS_serial}}</td>
+                                            <td>{{$vehicle->vehicle_license_number}}</td><!--vehicle_GPS_serial-->
+                                            <td>{{$vehicle->vehicle_license_end_date}}</td>
+                                            <td>{{$vehicle->vehicle_periodic_inspection_end_date}}</td>
                                             <td>{{$vehicle->employee_name_ar}}</td>
+                                            <td>{{$vehicle->vehicleOwner->vehicle_owner_name_ar}}</td>
                                             <td>{{$vehicle->serviceLocation->vehicle_service_location_ar}}</td>
-                                            <td><i class="fa fa-power-off fa-2x" style="color:@if($vehicle->vehicle_working_status) green @else red @endif;"></i></td>
+                                            <td><i class="fa fa-power-off fa-lg" style="color:@if($vehicle->vehicle_working_status) green @else red @endif;"></i></td>
+                                            <td>{{$vehicle->vehicle_GPS_serial}}</td>
+                                            <td>{{ $vehicle->insurancePolicy->insuranceCompany->vehicle_insurance_company_ar.' - '.$vehicle->insurancePolicy->expiry_date }}</td>
+                                            <td>{{$vehicle->vehicleStatus->vehicle_status_ar}}</td>
+                                            <td>{{$vehicle->vehicleOwnershipStatus->vehicle_ownership_status_ar}}</td>
+                                            <td>{{$vehicle->vehicle_chassis_number}}</td>
+                                            <td>{{$vehicle->vehicle_engine_number}}</td>
+                                            <td>{{$vehicle->vehicle_gear_number}}</td>
+                                            <td>{{$vehicle->vehicle_balance_card_start_date}}</td>
+                                            <td>{{$vehicle->vehicle_balance_card_end_date}}</td>
+                                            <td>{{$vehicle->vehicle_notes}}</td>
                                             <td>{{$vehicle->user->name}}</td>
-                                            {{-- <td>{{$vehicle->created_at}}</td>--}}
+                                            <td>{{$vehicle->created_at}}</td>
                                             <td>--
-                                                {{--<a href="/vms/VehicleStatuses/{{$vStatus->id}}/edit">
+                                                {{--<a href="/vms/Vehicles/{{$vehicle->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
-                                                <form class="inline-block frm_del_vtype" method="post" action="/vms/VehicleStatuses/{{$vStatus->id}}">
+                                                <form class="inline-block frm_del_vtype" method="post" action="/vms/Vehicles/{{$vehicle->id}}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
@@ -341,203 +359,6 @@
     <!-- /DataTable Row -->
 @endsection
 
-@section('addScripts')
-    <!-- Bootstrap Switch JavaScript -->
-    <script src="{{asset('vendors/bower_components/bootstrap-switch/dist/js/bootstrap-switch.min.js')}}"></script>
-@endsection
-
 @section('addCustomScripts')
-    <script>
-        var en_letters  = ['A','B','J','D','R','S','X','T','E','G','K','L','Z','N','H','U','V'];
-        var ar_letters  = ['ا','ب','ح','د','ر','س','ص','ط','ع','ق','ك','ل','م','ن','هـ','و','ى'];
-        var en_digits   = ['0','1','2','3','4','5','6','7','8','9','10'];
-        var ar_digits   = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩','١٠'];
-        $(document).ready(function(){
-            $('.bs-switch').bootstrapSwitch('state', true);
-            /* Switchery Init*/
-            var elems = Array.prototype.slice.call(document.querySelectorAll('.js-switch'));
-            $('.js-switch-1').each(function() {
-                new Switchery($(this)[0], $(this).data());
-            });
-            $('button.frm_del_vtype_submit').click(function(){
-                var clickedButton = $(this);
-                swal({
-                    title: "هل تريد حقا حذف العنصر ؟",
-                    text: "سيتم حذف العنصر نهائيا من النظام",
-                    type: "warning",
-                    showCancelButton: true,
-                    dangerMode: true,
-                    confirmButtonText: "حذف العنصر",
-                    cancelButtonText: "إلغاء",
-                    closeOnConfirm: false
-                }, function(isConfirmed){
-                    if(isConfirmed){
-                        clickedButton.closest('form').submit();
-                    }else{
-                        return false;
-                    }
-                });
-            });//txt_date_input
-
-            $('input.txt_date_input').datetimepicker({
-                format: 'Y-MM-D'
-            });
-
-            $('select#vehicle_driver_id').select2({
-                placeholder: "Select Option",
-                allowClear: true
-            }).trigger('change');
-            $('select#vehicle_color_id').change(function(){
-                var hex_code = $(this).find('option:selected').attr('title');
-                if(hex_code!== null){
-                    $('i#icolor_preview').css('color',hex_code);
-                }else{
-                    showError('Error', 'Invalid Color Code');
-                }
-            });
-
-            $('select#vehicle_trademark_id').change(function(){
-                var trademark   = $(this).val();
-                var csrf        = $('meta[name="csrf-token"]').attr('content');
-                $('select#vehicle_model_id').empty();
-                $.ajax({
-                    url : '/vms/Vehicles/TrademarkModels/',
-                    type: 'POST',
-                    dataType: 'json',
-                    data: {
-                        _token      : csrf,
-                        trademark_id   : trademark
-                    },
-                    beforeSend: function() {
-                        blockElement($('div#add_vehicle_panel'));
-                    },
-                    success: function(result){
-                        if(result.status){
-                            for(idx in result.models){
-                                $('select#vehicle_model_id').append('<option value="'+result.models[idx].id+'">'+result.models[idx].vehicle_model_ar+'</option>');
-                            }
-                        }else{
-                            showError('Error',result.message);
-                        }
-                    },
-                    error:function(reqObject,errStatus,errThrown){
-                        showError('Unexpected Error','Code('+errStatus+') : '+errThrown+', Please Contact System Admin.');
-                    },
-                    complete:function(){
-                        $('div#add_vehicle_panel').unblock();
-                    }
-                });
-            });
-
-            $('input#vehicle_plate_char_en').keypress(function(event){
-                var key         = event.key.toUpperCase();
-                if(-1 == $.inArray(key,en_letters)){
-                    return false;
-                }
-            });
-            $('input#vehicle_plate_char_en').keyup(function(){
-                var text    = $(this).val().toUpperCase();
-                var text_ar = '';
-                if(text.length > 0 && text.length <= 3){
-                    for(i=text.length-1;i>=0;i--){
-                        var char = text[i];
-                        var ar_key = ar_letters[en_letters.indexOf(char)];
-                        if(text_ar.length ==0){
-                            text_ar += ar_key;
-                        }else{
-                            text_ar += ' '+ar_key;
-                        }
-                    }
-                }
-                $(this).val(text);
-                $('input#vehicle_plate_char_ar').val(text_ar);
-            });
-            $('input#vehicle_plate_no_en').keypress(function(event){
-                if(event.keyCode < 48 || event.keyCode > 57){
-                    return false;
-                }
-            });
-            $('input#vehicle_plate_no_en').keyup(function(){
-                var number  = parseInt($(this).val());
-                var text    = '';
-                var text_ar = '';
-                if(!isNaN(number) && number > 0 && number < 9999){
-                    var text    = number.toString();
-                    for(i in text){//i=text.length-1;i>=0;i--
-                        var char = text[i];
-                        var ar_key = ar_digits[en_digits.indexOf(char)];
-                        text_ar += ''+ar_key;/*
-                    if(text_ar.length ==0){
-                        text_ar += ar_key;
-                    }else{
-                        text_ar += ' '+ar_key;
-                    }*/
-                    }
-                }
-                $(this).val(text);
-                $('input#vehicle_plate_no_ar').val(text_ar);
-            });
-
-            var vehiclesTable = $('table#vehicles_table').DataTable({
-                "columns": [
-                    {
-                        "class":          "details-control",
-                        "orderable":      false,
-                        "data":           null,
-                        "defaultContent": ""
-                    },
-                    { "data": "aaa" },
-                    { "data": "lastsss_name" },
-                    { "data": "podddsition" },
-                    { "data": "postytytyition" },
-                    { "data": "gttt" },
-                    { "data": "posifdgsdgtion" },
-                    //{ "data": "posfdgfdb ition" },
-                    { "data": "pobfdsgdsition" },
-                    { "data": "cxzbv" },
-                    { "data": "sdhgh" },
-                    { "data": "vXcb" },
-                    { "data": "posvcbdfghition" },
-                    { "data": "posidfgdfftion" },
-                    { "data": "posifdgsdfgtion" },
-                    { "data": "office" }
-                ]
-            });
-
-            function format ( d ) {
-                // `d` is the original data object for the row
-                return '<table cellpadding="5" cellspacing="0" border="0" style="padding-left:50px;">'+
-                    '<tr>'+
-                    '<td>Full name:</td>'+
-                    '<td>'+d.name+'</td>'+
-                    '</tr>'+
-                    '<tr>'+
-                    '<td>Extension number:</td>'+
-                    '<td>'+d.extn+'</td>'+
-                    '</tr>'+
-                    '<tr>'+
-                    '<td>Extra info:</td>'+
-                    '<td>And any further details here (images etc)...</td>'+
-                    '</tr>'+
-                    '</table>';
-            }
-
-            // Add event listener for opening and closing details
-            $('table#vehicles_table tbody').on('click', 'td.details-control', function () {
-                var tr = $(this).closest('tr');
-                var row = vehiclesTable.row( tr );
-
-                if ( row.child.isShown() ) {
-                    // This row is already open - close it
-                    row.child.hide();
-                    tr.removeClass('shown');
-                }
-                else {
-                    // Open this row
-                    row.child( format(row.data()) ).show();
-                    tr.addClass('shown');
-                }
-            } );
-        });
-    </script>
+    <script src="{{Module::asset('Vms:js/vehicle.js')}}"></script>
 @endsection

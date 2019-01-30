@@ -44,6 +44,14 @@
                                         @endforeach
                                     </select>
                                 </div>
+                                <div class="form-group">
+                                    <label class="control-label mb-10" for="new_password_fld">New Password</label>
+                                    <input type="password" class="form-control" id="new_password_fld" name="new_password" />
+                                </div>
+                                <div class="form-group">
+                                    <label class="control-label mb-10" for="new_password_conf_fld">Retype New Password</label>
+                                    <input type="password" class="form-control" id="new_password_conf_fld" name="new_password_confirmation" />
+                                </div>
                                 <div class="form-group mb-0">
                                     <button type="submit" class="btn btn-primary btn-icon-anim">Save Data</button>
                                     <a href="/management/users" class="btn btn-default ml-10 btn-icon-anim">

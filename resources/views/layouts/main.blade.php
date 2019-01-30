@@ -64,14 +64,21 @@
         td.details-control {
             background: url('{{asset('img/navigate_open.png')}}') no-repeat center center;
             cursor: pointer;
-            background-size: 24px 24px;
+            background-size: 13px 17px;
             z-index: 10000;
         }
         tr.shown td.details-control {
             background: url('{{asset('img/navigate_close.png')}}') no-repeat center center;
             cursor: pointer;
-            background-size: 24px 24px;
+            background-size: 17px 13px;
             z-index: 10000;
+        }
+
+        .wrapper.theme-1-active.pimary-color-red .fixed-sidebar-left .side-nav > li > a.active, .wrapper.theme-2-active.pimary-color-red .fixed-sidebar-left .side-nav > li > a.active, .wrapper.theme-3-active.pimary-color-red .fixed-sidebar-left .side-nav > li > a.active, .wrapper.theme-4-active.pimary-color-red .fixed-sidebar-left .side-nav > li > a.active, .wrapper.theme-5-active.pimary-color-red .fixed-sidebar-left .side-nav > li > a.active, .wrapper.theme-6-active.pimary-color-red .fixed-sidebar-left .side-nav > li > a.active {
+            color: #d2252b;
+        }
+        .fixed-sidebar-left .side-nav > li > a.active {
+            color: #d2252b;
         }
 	</style>
 </head>

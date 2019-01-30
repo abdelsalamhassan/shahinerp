@@ -85,13 +85,20 @@ class UserController extends Controller
                 'max:190',
                 Rule::unique('users')->ignore($user->id),
             ],
+            'new_password'      => 'string|nullable|required_with:new_password_confirmation|min:6|regex:/^(?=.*?[A-Z])(?=.*?[a-z])(?=.*?[0-9])(?=.*?[#?!@$%^&*-]).{6,}$/|confirmed',
+//            'new_password'      => 'string|nullable|required_with:new_password',
             'user_groups'   => 'required|array|exists:groups,id'
+        ],[
+            'new_password.regex'=>'New Password Must Contain At Least One Capital Letter, One Small Letter, One Digit And One Special Charcter '.htmlspecialchars('#?!@$%^&*-').''
         ]);
         try{
             DB::beginTransaction();
 
             $user->name     =  $request->name;
             $user->email    =  $request->email;
+            if(!empty($request->new_password)){
+                $user->password = Hash::make($request->new_password);
+            }
             $user->save();
 
             $user->groups()->sync($request->user_groups);

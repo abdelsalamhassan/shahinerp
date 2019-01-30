@@ -12,7 +12,7 @@
 		}
 		.module-panel:hover{
 			color:#ffffff;
-			background-color:#635bd6;
+			background-color:#d2252b;
 		}
 		.module-panel:hover a{
 			color:#ffffff;
