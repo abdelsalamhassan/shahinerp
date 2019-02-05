@@ -18,6 +18,7 @@ class CreateVehicleAccessoriesTable extends Migration
             $table->integer('vehicle_id')->unsigned();
             $table->integer('accessory_type_id')->unsigned();
             $table->integer('quantity')->default(1);
+            $table->string('notes')->nullable()->default(null);
             $table->integer('added_by')->unsigned();
             $table->foreign('vehicle_id')->references('id')->on('vehicles');
             $table->foreign('accessory_type_id')->references('id')->on('vehicle_accessories');

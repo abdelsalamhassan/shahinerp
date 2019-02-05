@@ -123,6 +123,9 @@
                             <a href="/vms/VehicleOwners">مالكى المركبات</a>
                             <a href="/vms/VehicleOwnershipStatuses">حالات الملكية</a>
                             <a href="/vms/VehicleDrivers">سائقى المركبات</a>
+                            <a href="/vms/VehicleAttachmentTypes">أنواع المرفقات</a>
+                            <a href="/vms/VehicleAccessoryTypes">أنواع الملحقات</a>
+                            <a href="/vms/VehicleKeyTypes">أنواع المفاتيح</a>
                         </li>
                     </ul>
                 </li>

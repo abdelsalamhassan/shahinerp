@@ -11,6 +11,7 @@ class VehicleAccessory extends Model
         'vehicle_id',
         'accessory_type_id',
         'quantity',
+        'notes',
         'added_by'
     ];
 

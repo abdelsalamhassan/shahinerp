@@ -156,6 +156,16 @@ Route::prefix('vms')->middleware('auth')->group(function() {
     Route::post('Vehicles/TrademarkModels','VehicleController@getVehicleTrademarkModels');
     Route::get('Vehicles/{vehicle}/edit','VehicleController@edit');
     Route::put('Vehicles/{vehicle}','VehicleController@update');
+
+    Route::post('Vehicles/VehicleAttachments','VehicleController@getVehicleAttachments');
+    Route::post('Vehicles/AddVehicleAttachment','VehicleController@addVehicleAttachment');
+    Route::get('Vehicles/Download/{vehicle_attachment_id}','VehicleController@downloadVehicleAttachment');
+
+    Route::post('Vehicles/VehicleAccessories','VehicleController@getVehicleAccessories');
+    Route::post('Vehicles/AddVehicleAccessory','VehicleController@addVehicleAccessory');
+
+    Route::post('Vehicles/VehicleKeys','VehicleController@getVehicleKeys');
+    Route::post('Vehicles/AddVehicleKey','VehicleController@addVehicleKey');
     //Route::delete('Vehicles/{vehicle}','VehicleController@destroy');
     //</editor-fold>
 });

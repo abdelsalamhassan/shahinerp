@@ -10,18 +10,24 @@ class VehicleKey extends Model
     protected $fillable = [
         'vehicle_id',
         'key_type_id',
+        'quantity',
         'received_by',
         'notes',
         'added_by'
     ];
 
     public function keyType(){
-        return $this->belongsTo(VehicleKeyType::class);
+        return $this->belongsTo(VehicleKeyType::class,'key_type_id');
     }
 
     public function vehicle()
     {
         return $this->belongsTo(Vehicle::class);
+    }
+
+    public function keyHolder()
+    {
+        return $this->belongsTo(VehicleDriver::class,'received_by');
     }
 
     public function user(){

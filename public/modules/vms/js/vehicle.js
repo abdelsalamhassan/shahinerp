@@ -221,4 +221,327 @@ $(document).ready(function(){
             tr.addClass('shown');
         }
     } );
+
+
+    $('select#key_received_by').select2({
+        placeholder: "Select Option",
+        allowClear: true
+    }).trigger('change');
+    var attachments_table   = $('table#vehicles_attachments_table').DataTable();
+    var accessories_table   = $('table#vehicles_accessories_table').DataTable();
+    var keys_table          = $('table#vehicles_accessories_table').DataTable();
+
+    $('body').on('click','button.btn_vehicle_attachments',function (e) {
+        attachments_table.clear().draw();
+        var id                  = parseInt($(this).closest('td').find('input.hid_vehicle_id_inpt').val());
+        var csrf                = $('meta[name="csrf-token"]').attr('content');
+        $('input#attachment_vehicle_id').val(id);
+        var attachement_modal   = $('div#vehicle_attachment_modal').modal();
+        $.ajax({
+            url : '/vms/Vehicles/VehicleAttachments/',
+            type: 'POST',
+            dataType: 'json',
+            data: {
+                _token      : csrf,
+                vehicle_id  : id
+            },
+            beforeSend: function() {
+                blockElement($('div#vehicle_attachment_modal .modal-content'));
+            },
+            success: function(result){
+                if(result.status){
+                    reload_vehicle_attachment_table(result.vehicleAttachments);
+                }else{
+                    showError('Error',result.message);
+                }
+            },
+            error:function(reqObject,errStatus,errThrown){
+                showError('Unexpected Error','Code('+errStatus+') : '+errThrown+', Please Contact System Admin.');
+            },
+            complete:function(){
+                $('div#vehicle_attachment_modal .modal-content').unblock();
+            }
+        });
+
+    });
+
+    $('body').on('click','button.btn_vehicle_accessories',function (e) {
+        accessories_table.clear().draw();
+        var id                  = parseInt($(this).closest('td').find('input.hid_vehicle_id_inpt').val());
+        var csrf                = $('meta[name="csrf-token"]').attr('content');
+        $('input#accessory_vehicle_id').val(id);
+        var accessories_modal   = $('div#vehicle_accessories_modal').modal();
+        $.ajax({
+            url : '/vms/Vehicles/VehicleAccessories/',
+            type: 'POST',
+            dataType: 'json',
+            data: {
+                _token      : csrf,
+                vehicle_id  : id
+            },
+            beforeSend: function() {
+                blockElement($('div#vehicle_accessories_modal .modal-content'));
+            },
+            success: function(result){
+                if(result.status){
+                    reload_vehicle_accessories_table(result.vehicleAccessories);
+                }else{
+                    showError('Error',result.message);
+                }
+            },
+            error:function(reqObject,errStatus,errThrown){
+                showError('Unexpected Error','Code('+errStatus+') : '+errThrown+', Please Contact System Admin.');
+            },
+            complete:function(){
+                $('div#vehicle_accessories_modal .modal-content').unblock();
+            }
+        });
+
+    });
+
+    $('body').on('click','button.btn_vehicle_keys',function (e) {
+        keys_table.clear().draw();
+        var id                  = parseInt($(this).closest('td').find('input.hid_vehicle_id_inpt').val());
+        var csrf                = $('meta[name="csrf-token"]').attr('content');
+        $('input#key_vehicle_id').val(id);
+        var accessories_modal   = $('div#vehicle_keys_modal').modal();
+        $.ajax({
+            url : '/vms/Vehicles/VehicleKeys/',
+            type: 'POST',
+            dataType: 'json',
+            data: {
+                _token      : csrf,
+                vehicle_id  : id
+            },
+            beforeSend: function() {
+                blockElement($('div#vehicle_keys_modal .modal-content'));
+            },
+            success: function(result){
+                if(result.status){
+                    reload_vehicle_keys_table(result.vehicleKeys);
+                }else{
+                    showError('Error',result.message);
+                }
+            },
+            error:function(reqObject,errStatus,errThrown){
+                showError('Unexpected Error','Code('+errStatus+') : '+errThrown+', Please Contact System Admin.');
+            },
+            complete:function(){
+                $('div#vehicle_keys_modal .modal-content').unblock();
+            }
+        });
+
+    });
+
+    $('form#frm_add_vehicle_attachment').submit(function (e) {
+        e.preventDefault();
+        var csrf                = $('meta[name="csrf-token"]').attr('content');
+        var vehicle_id          = $('input#attachment_vehicle_id').val();
+        var attachment_type_id  = $('select#attachment_type_id').val();
+        var attachment_notes    = $('textarea#attachment_notes').val();
+        var vehicle_attachment  = $('input#vehicle_attachment')[0].files[0];
+        if(typeof(vehicle_id)!='undefined' && typeof(attachment_type_id)!='undefined' && typeof(vehicle_attachment)!='undefined'){
+            var attachment_data     = new FormData();
+            attachment_data.append('_token',csrf);
+            attachment_data.append('vehicle_id',vehicle_id);
+            attachment_data.append('attachment_type_id',attachment_type_id);
+            attachment_data.append('vehicle_attachment',vehicle_attachment);
+            attachment_data.append('attachment_notes',attachment_notes);
+            $.ajax({
+                url : '/vms/Vehicles/AddVehicleAttachment/',
+                type: 'POST',
+                processData: false,  // tell jQuery not to process the data
+                contentType: false,  // tell jQuery not to set contentType
+                dataType: 'json',
+                data: attachment_data,
+                beforeSend: function() {
+                    attachments_table.clear().draw();
+                    blockElement($('div#vehicle_attachment_modal .modal-content'));
+                },
+                success: function(result){
+                    if(result.status){
+                        if(result.vehicleAttachments){
+                            reload_vehicle_attachment_table(result.vehicleAttachments);
+                            $('.fileinput').fileinput('clear');
+                            $('select#attachment_type_id').val( $('select#attachment_type_id option:first').attr('value'));
+                            $('select#attachment_type_id').trigger( 'change');
+                            $('textarea#attachment_notes').val('');
+                        }
+                        showSuccess('Success',result.message);
+                    }else{
+                        showError('Error',result.message);
+                    }
+                },
+                error:function(reqObject,errStatus,errThrown){
+                    showError('Unexpected Error','Code('+errStatus+') : '+errThrown+', Please Contact System Admin.');
+                },
+                complete:function(){
+                    $('div#vehicle_attachment_modal .modal-content').unblock();
+                }
+            });
+        }else{
+            showError('Error','Please fill in all required fields');
+        }
+    });
+
+    $('form#frm_add_vehicle_accessory').submit(function (e) {
+        e.preventDefault();
+        var csrf                = $('meta[name="csrf-token"]').attr('content');
+        var id                  = $('input#accessory_vehicle_id').val();
+        var accessory_type      = $('select#accessory_type_id').val();
+        var accessory_quantity  = $('input#accessory_quantity').val();
+        var accessory_notes     = $('textarea#accessory_notes').val();
+        if(typeof(id)!='undefined' && typeof(accessory_type)!='undefined' && typeof(accessory_quantity)!='undefined'){
+            $.ajax({
+                url : '/vms/Vehicles/AddVehicleAccessory/',
+                type: 'POST',
+                dataType: 'json',
+                data: {
+                    _token              : csrf,
+                    vehicle_id          : id,
+                    accessory_type_id   : accessory_type,
+                    notes               : accessory_notes,
+                    quantity            : accessory_quantity,
+                },
+                beforeSend: function() {
+                    accessories_table.clear().draw();
+                    blockElement($('div#vehicle_accessories_modal .modal-content'));
+                },
+                success: function(result){
+                    if(result.status){
+                        if(result.vehicleAttachments){
+                            reload_vehicle_accessories_table(result.vehicleAccessories);
+                            $('select#accessory_type_id').val( $('select#accessory_type_id option:first').attr('value'));
+                            $('select#accessory_quantity').val(1);
+                            $('select#accessory_type_id').trigger( 'change');
+                            $('textarea#accessory_notes').val('');
+                        }
+                        showSuccess('Success',result.message);
+                    }else{
+                        showError('Error',result.message);
+                    }
+                },
+                error:function(reqObject,errStatus,errThrown){
+                    showError('Unexpected Error','Code('+errStatus+') : '+errThrown+', Please Contact System Admin.');
+                },
+                complete:function(){
+                    $('div#vehicle_accessories_modal .modal-content').unblock();
+                }
+            });
+        }else{
+            showError('Error','Please fill in all required fields');
+        }
+    });
+
+    $('form#frm_add_vehicle_key').submit(function (e) {
+        e.preventDefault();
+        var csrf        = $('meta[name="csrf-token"]').attr('content');
+        var id          = $('input#key_vehicle_id').val();
+        var key_type    = $('select#key_type_id').val();
+        var key_qty     = $('input#key_count').val();
+        var key_holder  = $('select#key_received_by').val();
+        var key_notes   = $('textarea#key_notes').val();
+        if(typeof(id)!='undefined' && typeof(key_type)!='undefined' && typeof(key_holder)!='undefined' && typeof(key_qty)!='undefined'){
+            $.ajax({
+                url : '/vms/Vehicles/AddVehicleKey/',
+                type: 'POST',
+                dataType: 'json',
+                data: {
+                    _token      : csrf,
+                    vehicle_id  : id,
+                    key_type_id : key_type,
+                    key_count   : key_qty,
+                    notes       : key_notes,
+                    received_by : key_holder,
+                },
+                beforeSend: function() {
+                    keys_table.clear().draw();
+                    blockElement($('div#vehicle_keys_modal .modal-content'));
+                },
+                success: function(result){
+                    if(result.status){
+                        if(result.vehicleKeys){
+                            reload_vehicle_keys_table(result.vehicleKeys);
+                            $('select#key_type_id').val( $('select#key_type_id option:first').attr('value'));
+                            $('select#key_type_id').trigger( 'change');
+                            $('select#key_received_by').val('');
+                            $('select#key_received_by').trigger( 'change');
+                            $('input#key_count').val(1);
+                            $('textarea#key_notes').val('');
+                        }
+                        showSuccess('Success',result.message);
+                    }else{
+                        showError('Error',result.message);
+                    }
+                },
+                error:function(reqObject,errStatus,errThrown){
+                    showError('Unexpected Error','Code('+errStatus+') : '+errThrown+', Please Contact System Admin.');
+                },
+                complete:function(){
+                    $('div#vehicle_keys_modal .modal-content').unblock();
+                }
+            });
+        }else{
+            showError('Error','Please fill in all required fields');
+        }
+    });
+
 });
+
+function reload_vehicle_attachment_table(vehicle_attachments){
+    var serial              = 1;
+    var attachments_table   = $('table#vehicles_attachments_table').DataTable();
+    attachments_table.clear();
+    if(typeof(vehicle_attachments) != "undefined" && vehicle_attachments.length > 0){
+        for(idx in vehicle_attachments){
+            attachments_table.row.add([
+                serial++,
+                vehicle_attachments[idx].attachment_type.attachment_type_ar,
+                vehicle_attachments[idx].notes,
+                vehicle_attachments[idx].user.name,
+                vehicle_attachments[idx].created_at,
+                '<a href="/vms/Vehicles/Download/'+vehicle_attachments[idx].id+'"><i class="fa fa-download"></i></a>'
+            ]);
+        }
+    }
+    attachments_table.draw();
+}
+
+function reload_vehicle_accessories_table(vehicle_accessories){
+    var serial              = 1;
+    var accessories_table   = $('table#vehicles_accessories_table').DataTable();
+    accessories_table.clear();
+    if(typeof(vehicle_accessories) != "undefined" && vehicle_accessories.length > 0){
+        for(idx in vehicle_accessories){
+            accessories_table.row.add([
+                serial++,
+                vehicle_accessories[idx].accessory_type.accessory_type_ar,
+                vehicle_accessories[idx].quantity,
+                vehicle_accessories[idx].notes,
+                vehicle_accessories[idx].user.name,
+                vehicle_accessories[idx].created_at
+            ]);
+        }
+    }
+    accessories_table.draw();
+}
+
+function reload_vehicle_keys_table(vehicle_keys){
+    var serial              = 1;
+    var keys_table   = $('table#vehicles_keys_table').DataTable();
+    keys_table.clear();
+    if(typeof(vehicle_keys) != "undefined" && vehicle_keys.length > 0){
+        for(idx in vehicle_keys){
+            keys_table.row.add([
+                serial++,
+                vehicle_keys[idx].key_type.key_type_ar,
+                vehicle_keys[idx].quantity,
+                (vehicle_keys[idx].key_holder != null)?vehicle_keys[idx].key_holder.employee_name_ar:'',
+                vehicle_keys[idx].notes,
+                vehicle_keys[idx].user.name,
+                vehicle_keys[idx].created_at
+            ]);
+        }
+    }
+    keys_table.draw();
+}

@@ -15,11 +15,13 @@ class CreateVehicleAttachmentsTable extends Migration
     {
         Schema::create('vehicle_attachments', function (Blueprint $table) {
             $table->increments('id');
+            $table->integer('vehicle_id')->unsigned();
             $table->integer('attachment_type_id')->unsigned();
             $table->string('attachment_path');
             $table->string('notes')->nullable()->default(null);
             $table->integer('added_by')->unsigned();
             $table->foreign('added_by')->references('id')->on('users');
+            $table->foreign('vehicle_id')->references('id')->on('vehicles');
             $table->foreign('attachment_type_id')->references('id')->on('vehicle_attachment_types');
             $table->timestamps();
         });

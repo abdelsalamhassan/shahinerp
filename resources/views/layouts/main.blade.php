@@ -33,6 +33,9 @@
     <!-- Bootstrap Daterangepicker CSS -->
     <link href="{{asset('vendors/bower_components/bootstrap-daterangepicker/daterangepicker.css')}}" rel="stylesheet" type="text/css"/>
 
+    <!-- Jasny-bootstrap CSS -->
+    <link href="{{asset('vendors/bower_components/jasny-bootstrap/dist/css/jasny-bootstrap.min.css')}}" rel="stylesheet" type="text/css"/>
+
 	<!-- Custom CSS -->
 	@if(app()->getLocale() == 'en')
 	<link href="{{ asset('dist/css/style.css' )}}" rel="stylesheet" type="text/css">
@@ -154,6 +157,8 @@
 
 <!-- Bootstrap Daterangepicker JavaScript -->
 <script src="{{asset('vendors/bower_components/bootstrap-daterangepicker/daterangepicker.js')}}"></script>
+
+<script src="{{asset('vendors/bower_components/jasny-bootstrap/dist/js/jasny-bootstrap.min.js')}}"></script>
 
 <!-- add additional JS files -->
 @yield('addScripts')

@@ -2,6 +2,7 @@
 
 namespace Modules\Vms\Http\Controllers;
 
+use function array_diff_assoc;
 use function array_search;
 use function count;
 use function date;
@@ -9,7 +10,9 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Input;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
+use function in_array;
 use function is_null;
 use Modules\Vms\Entities\Vehicle;
 use Modules\Vms\Entities\VehicleClassification;
@@ -31,9 +34,12 @@ use Modules\Vms\Entities\VehicleInsurancePolicy;
 use Modules\Vms\Entities\VehicleInsuranceCompany;
 use Modules\Vms\Entities\VehiclePreviousDriver;
 use Modules\Vms\Entities\VehicleStatus;
+use Modules\Vms\Entities\VehicleUpdate;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\DB;
+use function public_path;
+use function storage_path;
 use function str_split;
 use function strlen;
 use function strspn;
@@ -47,8 +53,8 @@ class VehicleController extends Controller
      */
     public function index()
     {
-        $vehicles                   = Vehicle::with(['vehicleType.vehicleClassification','vehicleTrademark','vehicleModel','vehicleColor','serviceLocation','insurancePolicy','vehicleStatus','vehicleOwner','vehicleOwnershipStatus','user'])
-            ->leftJoin('vehicle_drivers', 'vehicles.vehicle_driver_id', '=', 'vehicle_drivers.id')->select('*','vehicles.created_at','vehicles.id')->get();
+        $vehicles                   = Vehicle::with(['vehicleType.vehicleClassification','vehicleTrademark','vehicleModel','vehicleColor','vehicleDriver','serviceLocation','insurancePolicy','vehicleStatus','vehicleOwner','vehicleOwnershipStatus','user'])
+            ->get();//->leftJoin('vehicle_drivers', 'vehicles.vehicle_driver_id', '=', 'vehicle_drivers.id')->select('*','vehicles.created_at','vehicles.id')
         /*$vehicles->load(['vehicleDriver'=>function($query){
             $query->whereNotNull('vehicle_driver_id');
         }]);*/
@@ -377,14 +383,15 @@ class VehicleController extends Controller
         }
         /**/
         try{
+            $vehicl_array_org = $vehicle->toArray();
             DB::beginTransaction();
-            if($request->vehicle_driver_id != $vehicle->vehicle_driver_id){
+            /*if($request->vehicle_driver_id != $vehicle->vehicle_driver_id){
                 $driver = VehiclePreviousDriver::create([
                     'vehicle_id'=> $vehicle->id,
                     'driver_id' => $request->vehicle_driver_id,
                     'added_by'  => Auth::user()->id
                 ]);
-            }
+            }*/
             $vehicle->vehicle_type_id                      = $request->vehicle_type_id;
             $vehicle->vehicle_trademark_id                 = $request->vehicle_trademark_id;
             $vehicle->vehicle_model_id                     = $request->vehicle_model_id;
@@ -413,6 +420,75 @@ class VehicleController extends Controller
             $vehicle->vehicle_notes                        = $request->vehicle_notes;
             $vehicle->vehicle_added_by                     = Auth::user()->id;
             $vehicle->save();
+            $vehicle_modified_array = $vehicle->toArray();
+            $vehicle_modifications  = array_diff_assoc($vehicle_modified_array,$vehicl_array_org);
+            foreach ($vehicle_modifications as $col_name=>$new_val){
+                if(!in_array($col_name,['vehicle_added_by','created_at','updated_at'])){
+                    $old_value    = $vehicl_array_org[$col_name];
+                    $new_value    = $new_val;
+                    $old_reference=$old_value;
+                    $new_reference=$new_value;
+                    if($old_value!=$new_value){
+                        switch ($col_name){
+                            case 'vehicle_type_id':
+                                $old_value = VehicleType::findOrFail($old_value)->vehicle_type_ar;
+                                $new_value = VehicleType::findOrFail($new_value)->vehicle_type_ar;
+                                break;
+                            case 'vehicle_trademark_id':
+                                $old_value = VehicleTrademark::findOrFail($old_value)->vehicle_trademark_ar;
+                                $new_value = VehicleTrademark::findOrFail($new_value)->vehicle_trademark_ar;
+                                break;
+                            case 'vehicle_model_id':
+                                $old_value = VehicleModel::findOrFail($old_value)->vehicle_model_ar;
+                                $new_value = VehicleModel::findOrFail($new_value)->vehicle_model_ar;
+                                break;
+                            case 'vehicle_color_id':
+                                $old_value = VehicleColor::findOrFail($old_value)->vehicle_color_ar;
+                                $new_value = VehicleColor::findOrFail($new_value)->vehicle_color_ar;
+                                break;
+                            case 'vehicle_driver_id':
+                                $old_value = (!empty($old_value))?VehicleDriver::findOrFail($old_value)->employee_name_ar:null;
+                                $new_value = (!empty($new_value))?VehicleDriver::findOrFail($new_value)->employee_name_ar:null;
+                                break;
+                            case 'vehicle_service_location_id':
+                                $old_value = VehicleServiceLocation::findOrFail($old_value)->vehicle_service_location_ar;
+                                $new_value = VehicleServiceLocation::findOrFail($new_value)->vehicle_service_location_ar;
+                                break;
+                            case 'vehicle_insurance_policy_id':
+                                $old_value = VehicleInsurancePolicy::findOrFail($old_value)->policy_number;
+                                $new_value = VehicleInsurancePolicy::findOrFail($new_value)->policy_number;
+                                break;
+                            case 'vehicle_status_id':
+                                $old_value = VehicleStatus::findOrFail($old_value)->vehicle_status_ar;
+                                $new_value = VehicleStatus::findOrFail($new_value)->vehicle_status_ar;
+                                break;
+                            case 'vehicle_owner_id':
+                                $old_value = VehicleOwner::findOrFail($old_value)->vehicle_owner_name_ar;
+                                $new_value = VehicleOwner::findOrFail($new_value)->vehicle_owner_name_ar;
+                                break;
+                            case 'vehicle_ownership_status_id':
+                                $old_value = VehicleOwnershipStatus::findOrFail($old_value)->vehicle_ownership_status_ar;
+                                $new_value = VehicleOwnershipStatus::findOrFail($new_value)->vehicle_ownership_status_ar;
+                                break;
+                            default:
+                                $old_reference=null;
+                                $new_reference=null;
+                                break;
+                        }
+                        VehicleUpdate::create([
+                            'vehicle_id'        =>$vehicle->id,
+                            'modified_attribute'=>$col_name,
+                            'old_value'         =>$old_value,
+                            'new_value'         =>$new_value,
+                            'old_reference'     =>$old_reference,
+                            'new_reference'     =>$new_reference,
+                            'modified_by'       =>Auth::user()->id
+                        ]);
+                    }
+                }
+            }
+            /*DB::rollBack();
+            dd($vehicle_modifications);*/
             DB::commit();
             return redirect('vms/Vehicles')->with('success_msg','تمت عملية التعديل بنجاح');
         }catch (Exception $e){
@@ -457,6 +533,223 @@ class VehicleController extends Controller
                 $message = 'Data has not been found';
             }
             return response()->json(compact(['status','message','models']));
+        }else{
+            abort(404);
+        }
+    }
+
+    public function getVehicleAttachments(Request $request){
+        if($request->ajax()){
+            $status     = 0;
+            $message    = '';
+
+            $validator = Validator::make($request->all(), [
+                'vehicle_id' => 'required|integer|exists:vehicles,id'
+            ]);
+            if($validator->fails()){
+                $message    = 'Invalid Input Data';
+                $errors     = $validator->errors();
+                return response()->json(compact(['status','message','errors']));
+            }
+
+            $vehicleAttachments   = Vehicle::find($request->vehicle_id)->attachments()->latest()->get();
+            $vehicleAttachments->load(['attachmentType','user']);
+            if(count($vehicleAttachments)){
+                $status  = 1;
+                $message = 'Data has been retrieved successfully';
+            }else{
+                $message = 'Data has not been found';
+            }
+            return response()->json(compact(['status','message','vehicleAttachments']));
+        }else{
+            abort(404);
+        }
+    }
+
+    public function addVehicleAttachment(Request $request){
+        if($request->ajax()){
+            $status     = 0;
+            $message    = '';
+
+            $validator = Validator::make($request->all(), [
+                'vehicle_id'        => 'required|integer|exists:vehicles,id',
+                'attachment_type_id'=> 'required|integer|exists:vehicle_attachment_types,id',
+                'vehicle_attachment'=> 'file|required|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
+                'attachment_notes'  => 'string|nullable|max:190'
+            ]);
+            if($validator->fails()){
+                $message    = 'Invalid Input Data';
+                $errors     = $validator->errors();
+                return response()->json(compact(['status','message','errors']));
+            }
+
+
+            $filePath = $request->file('vehicle_attachment')->store('public/vehicle_attachments');
+            if($filePath){
+                $vehicleAttachment = new VehicleAttachment([
+                    'vehicle_id'        => $request->vehicle_id,
+                    'attachment_type_id'=> $request->attachment_type_id,
+                    'attachment_path'   => $filePath,
+                    'notes'             => $request->attachment_notes,
+                    'added_by'          => Auth::user()->id
+                ]);
+                if($vehicleAttachment->save()){
+                    $status  = 1;
+                    $message = 'Attachment has been added successfully';
+                }
+            }
+
+            $vehicleAttachments   = Vehicle::find($request->vehicle_id)->attachments()->latest()->get();
+            $vehicleAttachments->load(['attachmentType','user']);
+            if(!$status){
+                $message = 'Failed to add attachment';
+            }
+            return response()->json(compact(['status','message','vehicleAttachments']));
+        }else{
+            abort(404);
+        }
+    }
+
+    public function downloadVehicleAttachment($vehicle_attachment_id){
+        $vehicleAttachment = VehicleAttachment::find($vehicle_attachment_id);
+        return Storage::download($vehicleAttachment->attachment_path);
+    }
+
+    public function getVehicleAccessories(Request $request){
+        if($request->ajax()){
+            $status     = 0;
+            $message    = '';
+
+            $validator = Validator::make($request->all(), [
+                'vehicle_id' => 'required|integer|exists:vehicles,id'
+            ]);
+            if($validator->fails()){
+                $message    = 'Invalid Input Data';
+                $errors     = $validator->errors();
+                return response()->json(compact(['status','message','errors']));
+            }
+
+            $vehicleAccessories   = Vehicle::find($request->vehicle_id)->accessories()->latest()->get();
+            $vehicleAccessories->load(['accessoryType','user']);
+            if(count($vehicleAccessories)){
+                $status  = 1;
+                $message = 'Data has been retrieved successfully';
+            }else{
+                $message = 'Data has not been found';
+            }
+            return response()->json(compact(['status','message','vehicleAccessories']));
+        }else{
+            abort(404);
+        }
+    }
+
+    public function addVehicleAccessory(Request $request){
+        if($request->ajax()){
+            $status     = 0;
+            $message    = '';
+
+            $validator = Validator::make($request->all(), [
+                'vehicle_id'        => 'required|integer|exists:vehicles,id',
+                'accessory_type_id' => 'required|integer|exists:vehicle_accessory_types,id',
+                'quantity'          => 'integer|required|min:1',
+                'notes'             => 'string|nullable|max:190'
+            ]);
+            if($validator->fails()){
+                $message    = 'Invalid Input Data';
+                $errors     = $validator->errors();
+                return response()->json(compact(['status','message','errors']));
+            }
+
+
+            $vehicleAccessory = new VehicleAccessory([
+                'vehicle_id'        => $request->vehicle_id,
+                'accessory_type_id' => $request->accessory_type_id,
+                'quantity'          => $request->quantity,
+                'notes'             => $request->notes,
+                'added_by'          => Auth::user()->id
+            ]);
+            if($vehicleAccessory->save()){
+                $status  = 1;
+                $message = 'Accesssories has been added successfully';
+            }
+
+            $vehicleAccessories   = Vehicle::find($request->vehicle_id)->accessories()->latest()->get();
+            $vehicleAccessories->load(['accessoryType','user']);
+            if(!$status){
+                $message = 'Failed to add Accesssories';
+            }
+            return response()->json(compact(['status','message','vehicleAccessories']));
+        }else{
+            abort(404);
+        }
+    }
+
+    public function getVehicleKeys(Request $request){
+        if($request->ajax()){
+            $status     = 0;
+            $message    = '';
+
+            $validator = Validator::make($request->all(), [
+                'vehicle_id' => 'required|integer|exists:vehicles,id'
+            ]);
+            if($validator->fails()){
+                $message    = 'Invalid Input Data';
+                $errors     = $validator->errors();
+                return response()->json(compact(['status','message','errors']));
+            }
+
+            $vehicleKeys   = Vehicle::find($request->vehicle_id)->keys()->latest()->get();
+            $vehicleKeys->load(['keyType','keyHolder','user']);
+            if(count($vehicleKeys)){
+                $status  = 1;
+                $message = 'Data has been retrieved successfully';
+            }else{
+                $message = 'Data has not been found';
+            }
+            return response()->json(compact(['status','message','vehicleKeys']));
+        }else{
+            abort(404);
+        }
+    }
+
+    public function addVehicleKey(Request $request){
+        if($request->ajax()){
+            $status     = 0;
+            $message    = '';
+
+            $validator = Validator::make($request->all(), [
+                'vehicle_id'        => 'required|integer|exists:vehicles,id',
+                'key_type_id'       => 'required|integer|exists:vehicle_key_types,id',
+                'received_by'   => 'integer|sometimes|exists:vehicle_drivers,id',
+                'key_count'         => 'integer|required|min:1',
+                'key_notes'         => 'string|nullable|max:190'
+            ]);
+            if($validator->fails()){
+                $message    = 'Invalid Input Data';
+                $errors     = $validator->errors();
+                return response()->json(compact(['status','message','errors']));
+            }
+
+
+            $vehicleKey = new VehicleKey([
+                'vehicle_id'    => $request->vehicle_id,
+                'key_type_id'   => $request->key_type_id,
+                'received_by'   => $request->received_by,
+                'quantity'      => $request->key_count,
+                'notes'         => $request->notes,
+                'added_by'      => Auth::user()->id
+            ]);
+            if($vehicleKey->save()){
+                $status  = 1;
+                $message = 'Keys have been added successfully';
+            }
+
+            $vehicleKeys   = Vehicle::find($request->vehicle_id)->keys()->latest()->get();//->leftJoin('vehicle_drivers', 'vehicle_keys.received_by', '=', 'vehicle_drivers.id')
+            $vehicleKeys->load(['keyType','keyHolder','user']);
+            if(!$status){
+                $message = 'Failed to add Accesssories';
+            }
+            return response()->json(compact(['status','message','vehicleKeys']));
         }else{
             abort(404);
         }

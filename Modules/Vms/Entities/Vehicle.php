@@ -55,7 +55,7 @@ class Vehicle extends Model
     }
 
     public function vehicleDriver(){
-        return $this->hasOne(VehicleDriver::class);
+        return $this->belongsTo(VehicleDriver::class);
     }
 
     public function previousDrivers(){
@@ -84,6 +84,18 @@ class Vehicle extends Model
 
     public function user(){
         return $this->belongsTo(User::class,'vehicle_added_by');
+    }
+
+    public function attachments(){
+        return $this->hasMany(VehicleAttachment::class);
+    }
+
+    public function accessories(){
+        return $this->hasMany(VehicleAccessory::class);
+    }
+
+    public function keys(){
+        return $this->hasMany(VehicleKey::class);
     }
 
 }

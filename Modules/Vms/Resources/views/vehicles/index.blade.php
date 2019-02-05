@@ -14,7 +14,7 @@
                 </div>
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title">إضافة مركبة</h6>
+                        <h6 class="panel-title">{{__('vms::vehicle.add_new_vehicle')}}</h6>
                     </div>
                     <div class="pull-right">
                         <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -32,7 +32,7 @@
                                 <div class="form-body">
                                     <div class="row">
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">نوع المركبة</label>
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_type_id')}}</label>
                                             <select name="vehicle_type_id" id="vehicle_type_id" class="select2" required>
                                                 @forelse($vehicleTypes as $vehicleType)
                                                     <option value="{{$vehicleType->id}}" @if($vehicleType->id == old('vehicle_type_id')) selected @endif>{{ $vehicleType->vehicle_type_ar }}</option>
@@ -41,7 +41,7 @@
                                             </select>
                                         </div>
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">العلامة التجارية</label>
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_trademark_id')}}</label>
                                             <select name="vehicle_trademark_id" id="vehicle_trademark_id" class="select2" required>
                                                 @forelse($vehicleTrademarks as $vehicleTrademark)
                                                     <option value="{{$vehicleTrademark->id}}" @if($vehicleTrademark->id == old('vehicle_trademark_id')) selected @endif>{{$vehicleTrademark->vehicle_trademark_ar }}</option>
@@ -50,7 +50,7 @@
                                             </select>
                                         </div>
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">طراز المركبة</label>
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_model_id')}}</label>
                                             <select name="vehicle_model_id" id="vehicle_model_id" class="select2" required>
                                                 @forelse($vehicleModels as $vehicleModel)
                                                     <option value="{{$vehicleModel->id}}" @if($vehicleModel->id == old('vehicle_model_id')) selected @endif>{{$vehicleModel->vehicle_model_ar }}</option>
@@ -59,7 +59,7 @@
                                             </select>
                                         </div>
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">لون المركبة</label>
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_color_id')}}</label>
                                             <div class="row">
                                                 <div class="col-md-10">
                                                     <select name="vehicle_color_id" id="vehicle_color_id" class="select2" required>
@@ -73,7 +73,7 @@
                                             </div>
                                         </div>
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">سنة الصنع</label>
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_manufacturing_year')}}</label>
                                             <select name="vehicle_manufacturing_year" id="vehicle_manufacturing_year" class="select2" required>
                                                 @for($year = intval(date('Y'));$year>=1970;$year--)
                                                     <option value="{{$year}}" @if($year == old('vehicle_manufacturing_year')) selected @endif>{{$year }}</option>
@@ -85,7 +85,7 @@
                                             <input name="vehicle_description" id="vehicle_description" type="text" class="form-control input-sm" value="{{ old('vehicle_status_en') }}" readonly required>
                                         </div>--}}
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">حالة المركبة</label>
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_status_id')}}</label>
                                             <select name="vehicle_status_id" id="vehicle_status_id" class="select2" required>
                                                 @forelse($vehicleStatuses as $vehicleStatus)
                                                     <option value="{{$vehicleStatus->id}}" @if($vehicleStatus->id == old('vehicle_status_id')) selected @endif>{{ $vehicleStatus->vehicle_status_ar }}</option>
@@ -96,7 +96,7 @@
                                     </div>
                                     <div class="row">
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">رقم اللوحة - إنجليزى</label>
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_plate_en')}}</label>
                                             <div class="row">
                                                 <div class="col-md-4">
                                                     <input name="vehicle_plate_char_en" id="vehicle_plate_char_en" type="text" class="form-control input-sm" value="{{ old('vehicle_plate_char_en') }}" required maxlength="3" placeholder="ABC">
@@ -109,11 +109,11 @@
                                             </div>
                                         </div>
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">سيريال جهاز التعقب</label>
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_GPS_serial')}}</label>
                                             <input name="vehicle_GPS_serial" type="text" class="form-control input-sm" value="{{ old('vehicle_GPS_serial') }}" >
                                         </div>
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">السائق الحالى</label>
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_driver_id')}}</label>
                                             <select name="vehicle_driver_id" id="vehicle_driver_id">
                                                 <option></option>
                                                 @forelse($vehicleDrivers as $vehicleDriver)
@@ -123,7 +123,7 @@
                                             </select>
                                         </div>
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">مكان الخدمة</label>
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_service_location_id')}}</label>
                                             <select name="vehicle_service_location_id" id="vehicle_service_location_id" class="select2" required>
                                                 @forelse($vehicleServiceLocations as $serviceLocation)
                                                     <option value="{{$serviceLocation->id}}" @if($serviceLocation->id == old('vehicle_service_location_id')) selected @endif>{{ $serviceLocation->vehicle_service_location_ar }}</option>
@@ -132,7 +132,7 @@
                                             </select>
                                         </div>
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">بوليصة التأمين</label>
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_insurance_policy_id')}}</label>
                                             <select name="vehicle_insurance_policy_id" id="vehicle_insurance_policy_id" class="select2" required>
                                                 @forelse($vehicleInsurancePolicies as $insurancePolicy)
                                                     <option value="{{$insurancePolicy->id}}" @if($insurancePolicy->id == old('vehicle_insurance_policy_id')) selected @endif>{{ $insurancePolicy->insuranceCompany->vehicle_insurance_company_ar.' - '.$insurancePolicy->expiry_date }}</option>
@@ -141,7 +141,7 @@
                                             </select>
                                         </div>
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">حالة عمل المركبة</label>
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_working_status')}}</label>
                                             <div>
                                                 <input name="vehicle_working_status" type="checkbox" value="1" checked="checked" class="js-switch js-switch-1"  data-color="#76c880" data-secondary-color="#ed6f56" />
                                             </div>
@@ -149,7 +149,7 @@
                                     </div>
                                     <div class="row">
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">رقم اللوحة - عربى</label>
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_plate_ar')}}</label>
                                             <div class="row">
                                                 <div class="col-md-4">
                                                     <input name="vehicle_plate_char_ar" id="vehicle_plate_char_ar" type="text" class="form-control input-sm" value="{{ old('vehicle_plate_char_ar') }}" readonly maxlength="8" required>
@@ -162,7 +162,7 @@
                                             </div>
                                         </div>
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">مالك المركبة</label>
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_owner_id')}}</label>
                                             <select name="vehicle_owner_id" id="vehicle_owner_id" class="select2" required>
                                                 @forelse($vehicleOwners as $vehicleOwner)
                                                     <option value="{{$vehicleOwner->id}}" @if($vehicleOwner->id == old('vehicle_owner_id')) selected @endif>{{ $vehicleOwner->vehicle_owner_name_ar }}</option>
@@ -171,7 +171,7 @@
                                             </select>
                                         </div>
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">حالة الملكية</label>
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_ownership_status_id')}}</label>
                                             <select name="vehicle_ownership_status_id" id="vehicle_ownership_status_id" class="select2" required>
                                                 @forelse($vehicleOwnershipStatuses as $ownershipStatus)
                                                     <option value="{{$ownershipStatus->id}}" @if($ownershipStatus->id == old('vehicle_ownership_status_id')) selected @endif>{{ $ownershipStatus->vehicle_ownership_status_ar }}</option>
@@ -180,43 +180,43 @@
                                             </select>
                                         </div>
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">رقم الشاص</label>
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_chassis_number')}}</label>
                                             <input name="vehicle_chassis_number" type="text" class="form-control input-sm" value="{{ old('vehicle_chassis_number') }}" >
                                         </div>
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">رقم المحرك</label>
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_engine_number')}}</label>
                                             <input name="vehicle_engine_number" type="text" class="form-control input-sm" value="{{ old('vehicle_engine_number') }}" >
                                         </div>
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">رقم الجير</label>
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_gear_number')}}</label>
                                             <input name="vehicle_gear_number" type="text" class="form-control input-sm" value="{{ old('vehicle_gear_number') }}" >
                                         </div>
                                     </div>
                                     <div class="row">
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">رقم الإستمارة</label>
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_license_number')}}</label>
                                             <input name="vehicle_license_number" type="text" class="form-control input-sm" value="{{ old('vehicle_license_number') }}" required>
                                         </div>
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">تاريخ إنتهاء الإستمارة</label>
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_license_end_date')}}</label>
                                             <input name="vehicle_license_end_date" id="vehicle_license_end_date" type="text" class="form-control txt_date_input" value="{{ old('vehicle_license_end_date') }}" required>
                                         </div>
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">تاريخ إنتهاء الفحص الدورى</label>
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_periodic_inspection_end_date')}}</label>
                                             <input name="vehicle_periodic_inspection_end_date" id="vehicle_periodic_inspection_end_date" type="text" class="form-control txt_date_input" value="{{ old('vehicle_periodic_inspection_end_date') }}" required>
                                         </div>
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">تاريخ بداية كارت الميزان</label>
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_balance_card_start_date')}}</label>
                                             <input name="vehicle_balance_card_start_date" id="vehicle_balance_card_start_date" type="text" class="form-control txt_date_input" value="{{ old('vehicle_balance_card_start_date') }}" >
                                         </div>
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">تاريخ إنتهاء كارت الميزان</label>
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_balance_card_end_date')}}</label>
                                             <input name="vehicle_balance_card_end_date" id="vehicle_balance_card_end_date" type="text" class="form-control txt_date_input" value="{{ old('vehicle_balance_card_end_date') }}" >
                                         </div>
                                     </div>
                                     <div class="row">
                                         <div class="form-group col-md-12">
-                                            <label class="control-label mb-10 text-left">الملاحظات</label>
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_notes')}}</label>
 
                                             <textarea name="vehicle_notes" class="form-control" rows="3" style="resize: none;">{{ old('vehicle_notes') }}</textarea>
                                         </div>
@@ -224,7 +224,7 @@
                                 </div>
                                 <div class="form-actions">
                                     <div class="form-group mb-0">
-                                        <button type="submit" class="btn btn-primary btn-icon-anim">إضافة بيانات المركبة</button>
+                                        <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.add_new_vehicle_details')}}</button>
                                     </div>
                                 </div>
                             </form>
@@ -314,7 +314,7 @@
                                             <td>{{$vehicle->vehicle_license_number}}</td><!--vehicle_GPS_serial-->
                                             <td>{{$vehicle->vehicle_license_end_date}}</td>
                                             <td>{{$vehicle->vehicle_periodic_inspection_end_date}}</td>
-                                            <td>{{$vehicle->employee_name_ar}}</td>
+                                            <td>@if($vehicle->vehicleDriver){{$vehicle->vehicleDriver->employee_name_ar}}@endif</td>
                                             <td>{{$vehicle->vehicleOwner->vehicle_owner_name_ar}}</td>
                                             <td>{{$vehicle->serviceLocation->vehicle_service_location_ar}}</td>
                                             <td><i class="fa fa-power-off fa-lg" style="color:@if($vehicle->vehicle_working_status) green @else red @endif;"></i></td>
@@ -330,8 +330,9 @@
                                             <td>{{$vehicle->vehicle_notes}}</td>
                                             <td>{{$vehicle->user->name}}</td>
                                             <td>{{$vehicle->created_at}}</td>
-                                            <td>--
-                                                {{--<a href="/vms/Vehicles/{{$vehicle->id}}/edit">
+                                            <td>
+                                                <input type="hidden" class="hid_vehicle_id_inpt" value="{{$vehicle->id}}" />
+                                                <a href="/vms/Vehicles/{{$vehicle->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
@@ -342,7 +343,19 @@
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
                                                         <i class="fa fa-trash"></i>
                                                     </button>
-                                                </form>--}}
+                                                </form>
+                                                <button class="btn_vehicle_attachments btn btn-default btn-icon-anim btn-square btn-xsm" >
+                                                    <i class="fa fa-folder"></i>
+                                                </button>
+                                                <button class="btn_vehicle_accessories btn btn-primary btn-icon-anim btn-square btn-xsm">
+                                                    <i class="fa fa-wrench"></i>
+                                                </button>
+                                                <button class="btn_vehicle_keys btn btn-default btn-icon-anim btn-square btn-xsm">
+                                                    <i class="fa fa-key"></i>
+                                                </button>
+                                                <button class="btn_vehicle_history btn btn-primary btn-icon-anim btn-square btn-xsm">
+                                                    <i class="fa fa-history"></i>
+                                                </button>
                                             </td>
                                         </tr>
                                         @empty
@@ -356,7 +369,191 @@
             </div>
         </div>
     </div>
+
     <!-- /DataTable Row -->
+
+    <!-- Vehicle Attachments Modal -->
+    <div id="vehicle_attachment_modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+        <div class="modal-dialog bd-example-modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                    <h5 class="modal-title">مرفقات المركبة</h5>
+                </div>
+                <div class="modal-body">
+                    <form id="frm_add_vehicle_attachment">
+                        <input type="hidden" name="attachment_vehicle_id" id="attachment_vehicle_id" />
+                        <div class="form-group">
+                            <label  for ="attachment_type_id" class="control-label mb-10">نوع المرفق :</label>
+                            <select name="attachment_type_id" id="attachment_type_id" class="select2" required>
+                                @forelse($vehicleAttachmentTypes as $attachmentType)
+                                    <option value="{{$attachmentType->id}}">{{ $attachmentType->attachment_type_ar }}</option>
+                                @empty
+                                @endforelse
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="attachment_notes" class="control-label mb-10">المرفق:</label>
+                            <div class="fileinput fileinput-new input-group" data-provides="fileinput">
+                                <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
+                                <span class="input-group-addon fileupload btn btn-info btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">Select file</span> <span class="fileinput-exists btn-text">Change</span>
+                                <input type="file" name="vehicle_attachment" id="vehicle_attachment" class="upload">
+                            </span><a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text"> Remove</span></a>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="attachment_notes" class="control-label mb-10">الملاحظات:</label>
+                            <textarea class="form-control" name="attachment_notes" id="attachment_notes" style="resize: vertical; "></textarea>
+                        </div>
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary btn-icon-anim">إضافة المرفق</button>
+                        </div>
+                    </form>
+                    <hr class="light-grey-hr" />
+                    <table id="vehicles_attachments_table" class="table striped table-hover table-bordered display txt-center" >
+                        <thead class="bg-primary txt-light">
+                        <tr>
+                            <th>م</th>
+                            <th>نوع المرفق</th>
+                            <th>الملاحظات</th>
+                            <th>أضيف بواسطة</th>
+                            <th>أضيف بتاريخ</th>
+                            <th>تنزيل</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vehicle Accessories Modal -->
+    <div id="vehicle_accessories_modal" class="modal fade bd-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                    <h5 class="modal-title">ملحقات المركبة</h5>
+                </div>
+                <div class="modal-body">
+                    <form id="frm_add_vehicle_accessory">
+                        <input type="hidden" name="accessory_vehicle_id" id="accessory_vehicle_id" />
+                        <div class="form-group">
+                            <label  for ="accessory_type_id" class="control-label mb-10">نوع الملحق :</label>
+                            <select name="accessory_type_id" id="accessory_type_id" class="select2" required>
+                                @forelse($vehicleAccessoryTypes as $accessoryType)
+                                    <option value="{{$accessoryType->id}}">{{ $accessoryType->accessory_type_ar }}</option>
+                                @empty
+                                @endforelse
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="accessory_qty" class="control-label mb-10">الكمية:</label>
+                            <input type="number" class="form-control" min="1" value="1" name="accessory_quantity" id="accessory_quantity" />
+                        </div>
+                        <div class="form-group">
+                            <label for="accessory_notes" class="control-label mb-10">الملاحظات:</label>
+                            <textarea class="form-control" name="accessory_notes" id="accessory_notes" style="resize: vertical; "></textarea>
+                        </div>
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary btn-icon-anim">إضافة الملحق</button>
+                        </div>
+                    </form>
+                    <hr class="light-grey-hr" />
+                    <table id="vehicles_accessories_table" class="table striped table-hover table-bordered display txt-center" >
+                        <thead class="bg-primary txt-light">
+                        <tr>
+                            <th>م</th>
+                            <th>نوع الملحق</th>
+                            <th>الكمية</th>
+                            <th>الملاحظات</th>
+                            <th>أضيف بواسطة</th>
+                            <th>أضيف بتاريخ</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Vehicle Keys Modal -->
+    <div id="vehicle_keys_modal" class="modal fade bd-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                    <h5 class="modal-title">مفاتيح المركبة</h5>
+                </div>
+                <div class="modal-body">
+                    <form id="frm_add_vehicle_key">
+                        <input type="hidden" name="key_vehicle_id" id="key_vehicle_id" />
+                        <div class="form-group">
+                            <label  for ="key_type_id" class="control-label mb-10">نوع المفاتيح :</label>
+                            <select name="key_type_id" id="key_type_id" class="select2" required>
+                                @forelse($vehicleKeyTypes as $keyType)
+                                    <option value="{{$keyType->id}}">{{ $keyType->key_type_ar }}</option>
+                                @empty
+                                @endforelse
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="key_count" class="control-label mb-10">عدد المفاتيح :</label>
+                            <input type="number" class="form-control" min="1" value="1" name="key_count" id="key_count" />
+                        </div>
+                        <div class="form-group">
+                            <label  for ="key_received_by" class="control-label mb-10">المستلم :</label>
+                            <select name="key_received_by" id="key_received_by">
+                                <option></option>
+                                @forelse($vehicleDrivers as $vehicleDriver)
+                                    <option value="{{$vehicleDriver->id}}" @if($vehicleDriver->id == old('vehicle_driver_id')) selected @endif>{{$vehicleDriver->employee_id.' - '.$vehicleDriver->employee_name_ar }}</option>
+                                @empty
+                                @endforelse
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="key_notes" class="control-label mb-10">الملاحظات:</label>
+                            <textarea class="form-control" name="key_notes" id="key_notes" style="resize: vertical; "></textarea>
+                        </div>
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary btn-icon-anim">إضافة المفتاح</button>
+                        </div>
+                    </form>
+                    <hr class="light-grey-hr" />
+                    <table id="vehicles_keys_table" class="table striped table-hover table-bordered display txt-center" >
+                        <thead class="bg-primary txt-light">
+                        <tr>
+                            <th>م</th>
+                            <th>نوع المفاتيح</th>
+                            <th>عدد المفاتيح</th>
+                            <th>المستلم</th>
+                            <th>الملاحظات</th>
+                            <th>أضيف بواسطة</th>
+                            <th>أضيف بتاريخ</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
 @endsection
 
 @section('addCustomScripts')

@@ -1,10 +1,5 @@
 @extends('layouts.main')
 
-@section('addStyles')
-    <!-- Jasny-bootstrap CSS -->
-    <link href="{{asset('vendors/bower_components/jasny-bootstrap/dist/css/jasny-bootstrap.min.css')}}" rel="stylesheet" type="text/css"/>
-@endsection
-
 @section('pageContent')
     <!-- Form Row -->
     <div class="row">
@@ -141,7 +136,6 @@
 @endsection
 
 @section('addScripts')
-    <script src="{{asset('vendors/bower_components/jasny-bootstrap/dist/js/jasny-bootstrap.min.js')}}"></script>
     <script>
         $(document).ready(function(){
             $('button.frm_del_vtype_submit').click(function(){

@@ -19,7 +19,8 @@ class CreateVehicleKeysTable extends Migration
             $table->foreign('vehicle_id')->references('id')->on('vehicles');
             $table->integer('key_type_id')->unsigned();
             $table->foreign('key_type_id')->references('id')->on('vehicle_key_types');
-            $table->integer('received_by')->unsigned();
+            $table->integer('quantity')->default(1);
+            $table->integer('received_by')->unsigned()->nullable();
             $table->foreign('received_by')->references('id')->on('vehicle_drivers');
             $table->string('notes')->nullable()->default(null);
             $table->integer('added_by')->unsigned();
