@@ -51,7 +51,7 @@ $(document).ready(function(){
         var csrf        = $('meta[name="csrf-token"]').attr('content');
         $('select#vehicle_model_id').empty();
         $.ajax({
-            url : '/vms/Vehicles/TrademarkModels/',
+            url : '/vms/Vehicles/TrademarkModels',
             type: 'POST',
             dataType: 'json',
             data: {
@@ -238,7 +238,7 @@ $(document).ready(function(){
         $('input#attachment_vehicle_id').val(id);
         var attachement_modal   = $('div#vehicle_attachment_modal').modal();
         $.ajax({
-            url : '/vms/Vehicles/VehicleAttachments/',
+            url : '/vms/Vehicles/VehicleAttachments',
             type: 'POST',
             dataType: 'json',
             data: {
@@ -272,7 +272,7 @@ $(document).ready(function(){
         $('input#accessory_vehicle_id').val(id);
         var accessories_modal   = $('div#vehicle_accessories_modal').modal();
         $.ajax({
-            url : '/vms/Vehicles/VehicleAccessories/',
+            url : '/vms/Vehicles/VehicleAccessories',
             type: 'POST',
             dataType: 'json',
             data: {
@@ -306,7 +306,7 @@ $(document).ready(function(){
         $('input#key_vehicle_id').val(id);
         var accessories_modal   = $('div#vehicle_keys_modal').modal();
         $.ajax({
-            url : '/vms/Vehicles/VehicleKeys/',
+            url : '/vms/Vehicles/VehicleKeys',
             type: 'POST',
             dataType: 'json',
             data: {
@@ -348,7 +348,7 @@ $(document).ready(function(){
             attachment_data.append('vehicle_attachment',vehicle_attachment);
             attachment_data.append('attachment_notes',attachment_notes);
             $.ajax({
-                url : '/vms/Vehicles/AddVehicleAttachment/',
+                url : '/vms/Vehicles/AddVehicleAttachment',
                 type: 'POST',
                 processData: false,  // tell jQuery not to process the data
                 contentType: false,  // tell jQuery not to set contentType
@@ -393,7 +393,7 @@ $(document).ready(function(){
         var accessory_notes     = $('textarea#accessory_notes').val();
         if(typeof(id)!='undefined' && typeof(accessory_type)!='undefined' && typeof(accessory_quantity)!='undefined'){
             $.ajax({
-                url : '/vms/Vehicles/AddVehicleAccessory/',
+                url : '/vms/Vehicles/AddVehicleAccessory',
                 type: 'POST',
                 dataType: 'json',
                 data: {
@@ -443,7 +443,7 @@ $(document).ready(function(){
         var key_notes   = $('textarea#key_notes').val();
         if(typeof(id)!='undefined' && typeof(key_type)!='undefined' && typeof(key_holder)!='undefined' && typeof(key_qty)!='undefined'){
             $.ajax({
-                url : '/vms/Vehicles/AddVehicleKey/',
+                url : '/vms/Vehicles/AddVehicleKey',
                 type: 'POST',
                 dataType: 'json',
                 data: {
