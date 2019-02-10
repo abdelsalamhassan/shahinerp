@@ -1,5 +1,14 @@
 @extends('layouts.main')
 
+@section('addStyles')
+    <style>
+        img.user-img-preview{
+            width: 75px !important;
+            height: 75px !important;
+        }
+    </style>
+@endsection
+
 @section('pageContent')
     <!-- Form Row -->
     <div class="row">
@@ -92,6 +101,7 @@
                                             <th>User E-mail</th>
                                             <th>User Status</th>
                                             <th>User Groups</th>
+                                            {{--<th>Profile Picture</th>--}}
                                             <th>Created At</th>
                                             <th>Options</th>
                                         </tr>
@@ -118,6 +128,7 @@
                                                     @endif
                                                 @endforeach
                                             </td>
+                                            {{--<td><img src="{{($user->profile_pic)?Storage::url($user->profile_pic):asset('img/profile.jpg')}}" alt="user_profile_pic" class="img-thumbnail user-img-preview"/></td>--}}
                                             <td>{{$user->created_at}}</td>
                                             <td>
                                                 <a href="/management/users/{{$user->id}}/edit">

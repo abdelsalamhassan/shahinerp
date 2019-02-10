@@ -27,6 +27,15 @@
                                 @csrf
                                 @method('PUT')
                                 <div class="form-group">
+                                    <label class="control-label mb-10 text-left">العلامة التجارية</label>
+                                    <select name="vehicle_trademark_id" class="select2">
+                                        @forelse($vTrademarks as $vTrademark)
+                                            <option value="{{$vTrademark->id}}" @if($vehicleModel->vehicle_trademark_id == $vTrademark->id) selected @endif>{{$vTrademark->vehicle_trademark_ar.' - '.$vTrademark->vehicle_trademark_en}}</option>
+                                        @empty
+                                        @endforelse
+                                    </select>
+                                </div>
+                                <div class="form-group">
                                     <label class="control-label mb-10 text-left">طراز المركبة - عربى</label>
                                     <input name="vehicle_model_ar" type="text" class="form-control input-sm" value="{{ $vehicleModel->vehicle_model_ar }}" required>
                                 </div>

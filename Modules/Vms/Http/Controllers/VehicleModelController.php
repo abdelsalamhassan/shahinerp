@@ -56,8 +56,9 @@ class VehicleModelController extends Controller
      */
     public function edit(VehicleModel $vehicleModel)
     {
-        $pageTitle = 'تعديل طراز مركبة';
-        return view('vms::vModels.edit',compact(['pageTitle','vehicleModel']));
+        $pageTitle   = 'تعديل طراز مركبة';
+        $vTrademarks = VehicleTrademark::all();
+        return view('vms::vModels.edit',compact(['pageTitle','vehicleModel','vTrademarks']));
     }
 
     /**
@@ -68,19 +69,21 @@ class VehicleModelController extends Controller
     public function update(Request $request, VehicleModel $vehicleModel)
     {
         $request->validate([
-            'vehicle_model_ar' => [
+            'vehicle_trademark_id'  =>'required|integer|exists:vehicle_trademarks,id',
+            'vehicle_model_ar'      => [
                 'required',
                 'max:190',
                 Rule::unique('vehicle_models')->ignore($vehicleModel->id),
             ],
-            'vehicle_model_en' => [
+            'vehicle_model_en'      => [
                 'required',
                 'max:190',
                 Rule::unique('vehicle_models')->ignore($vehicleModel->id),
             ]
         ]);
-        $vehicleModel->vehicle_model_ar = $request->vehicle_model_ar;
-        $vehicleModel->vehicle_model_en = $request->vehicle_model_en;
+        $vehicleModel->vehicle_trademark_id = $request->vehicle_trademark_id;
+        $vehicleModel->vehicle_model_ar     = $request->vehicle_model_ar;
+        $vehicleModel->vehicle_model_en     = $request->vehicle_model_en;
 
 
         if($vehicleModel->save()){
