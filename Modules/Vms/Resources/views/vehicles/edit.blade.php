@@ -142,10 +142,13 @@
                                             </select>
                                         </div>
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">حالة عمل المركبة</label>
-                                            <div>
-                                                <input name="vehicle_working_status" type="checkbox" value="1"@if($vehicle->vehicle_working_status) checked="checked" @endif class="js-switch js-switch-1"  data-color="#76c880" data-secondary-color="#ed6f56" />
-                                            </div>
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_insurance_type_id')}}</label>
+                                            <select name="vehicle_insurance_type_id" id="vehicle_insurance_type_id" class="select2" required>
+                                                @forelse($vehicleInsuranceTypes as $insuranceType)
+                                                    <option value="{{$insuranceType->id}}" @if($insuranceType->id == $vehicle->vehicle_insurance_type_id) selected @endif>{{ $insuranceType->vehicle_insurance_type_ar }}</option>
+                                                @empty
+                                                @endforelse
+                                            </select>
                                         </div>
                                     </div>
                                     <div class="row">
@@ -213,6 +216,12 @@
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">تاريخ إنتهاء كارت الميزان</label>
                                             <input name="vehicle_balance_card_end_date" id="vehicle_balance_card_end_date" type="text" class="form-control txt_date_input" value="{{ $vehicle->vehicle_balance_card_end_date }}" >
+                                        </div>
+                                        <div class="form-group col-md-2">
+                                            <label class="control-label mb-10 text-left">حالة عمل المركبة</label>
+                                            <div>
+                                                <input name="vehicle_working_status" type="checkbox" value="1"@if($vehicle->vehicle_working_status) checked="checked" @endif class="js-switch js-switch-1"  data-color="#76c880" data-secondary-color="#ed6f56" />
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="row">

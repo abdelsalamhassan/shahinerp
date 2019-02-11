@@ -75,8 +75,8 @@
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_manufacturing_year')}}</label>
                                             <select name="vehicle_manufacturing_year" id="vehicle_manufacturing_year" class="select2" required>
-                                                @for($year = intval(date('Y'));$year>=1970;$year--)
-                                                    <option value="{{$year}}" @if($year == old('vehicle_manufacturing_year')) selected @endif>{{$year }}</option>
+                                                @for($year = (intval(date('Y'))+1);$year>=1970;$year--)
+                                                    <option value="{{$year}}" @if($year == old('vehicle_manufacturing_year') || $year == date('Y')) selected @endif>{{$year }}</option>
                                                 @endfor
                                             </select>
                                         </div>
@@ -141,10 +141,13 @@
                                             </select>
                                         </div>
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_working_status')}}</label>
-                                            <div>
-                                                <input name="vehicle_working_status" type="checkbox" value="1" checked="checked" class="js-switch js-switch-1"  data-color="#76c880" data-secondary-color="#ed6f56" />
-                                            </div>
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_insurance_type_id')}}</label>
+                                            <select name="vehicle_insurance_type_id" id="vehicle_insurance_type_id" class="select2" required>
+                                                @forelse($vehicleInsuranceTypes as $insuranceType)
+                                                    <option value="{{$insuranceType->id}}" @if($insuranceType->id == old('vehicle_insurance_type_id')) selected @endif>{{ $insuranceType->vehicle_insurance_type_ar }}</option>
+                                                @empty
+                                                @endforelse
+                                            </select>
                                         </div>
                                     </div>
                                     <div class="row">
@@ -212,6 +215,12 @@
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_balance_card_end_date')}}</label>
                                             <input name="vehicle_balance_card_end_date" id="vehicle_balance_card_end_date" type="text" class="form-control txt_date_input" value="{{ old('vehicle_balance_card_end_date') }}" >
+                                        </div>
+                                        <div class="form-group col-md-2">
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_working_status')}}</label>
+                                            <div>
+                                                <input name="vehicle_working_status" type="checkbox" value="1" checked="checked" class="js-switch js-switch-1"  data-color="#76c880" data-secondary-color="#ed6f56" />
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="row">

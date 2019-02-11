@@ -22,6 +22,7 @@ class Vehicle extends Model
         'vehicle_driver_id',
         'vehicle_service_location_id',
         'vehicle_insurance_policy_id',
+        'vehicle_insurance_type_id',
         'vehicle_working_status',
         'vehicle_status_id',
         'vehicle_owner_id',

@@ -118,6 +118,7 @@
                             <a href="/vms/VehicleColors">ألوان المركبات</a>
                             <a href="/vms/VehicleServiceLocations">أماكن الخدمة</a>
                             <a href="/vms/VehicleStatuses">حالات المركبات</a>
+                            <a href="/vms/VehicleInsuranceTypes">أنواع التأمين</a>
                             <a href="/vms/VehicleInsuranceCompanies">شركات التأمين</a>
                             <a href="/vms/VehicleInsurancePolicies">بوليصات التأمين</a>
                             <a href="/vms/VehicleOwners">مالكى المركبات</a>

@@ -32,6 +32,7 @@ use Modules\Vms\Entities\VehicleOwnershipStatus;
 use Modules\Vms\Entities\VehicleOwner;
 use Modules\Vms\Entities\VehicleInsurancePolicy;
 use Modules\Vms\Entities\VehicleInsuranceCompany;
+use Modules\Vms\Entities\VehicleInsuranceType;
 use Modules\Vms\Entities\VehiclePreviousDriver;
 use Modules\Vms\Entities\VehicleStatus;
 use Modules\Vms\Entities\VehicleUpdate;
@@ -69,6 +70,7 @@ class VehicleController extends Controller
         $vehicleOwners              = VehicleOwner::all();
         $vehicleInsurancePolicies   = VehicleInsurancePolicy::with('insuranceCompany')->orderBy('expiry_date','desc')->get();
 //        $vehicleInsuranceCompanies  = VehicleInsuranceCompany::all();
+        $vehicleInsuranceTypes      = VehicleInsuranceType::all();
         $vehicleStatuses            = VehicleStatus::all();
         $vehicleServiceLocations    = VehicleServiceLocation::all();
         $vehicleAttachmentTypes     = VehicleAttachmentType::all();
@@ -79,7 +81,7 @@ class VehicleController extends Controller
         $pageTitle  = 'المركبات';
         return view('vms::vehicles.index',compact([
             'pageTitle','vehicles','vehicleClassifications','vehicleTypes','vehicleTrademarks','vehicleModels','vehicleColors','vehicleDrivers','vehicleOwners',
-            'vehicleInsurancePolicies','vehicleStatuses','vehicleServiceLocations','vehicleAttachmentTypes','vehicleKeyTypes','vehicleAccessoryTypes',
+            'vehicleInsurancePolicies','vehicleInsuranceTypes','vehicleStatuses','vehicleServiceLocations','vehicleAttachmentTypes','vehicleKeyTypes','vehicleAccessoryTypes',
             'vehicleOwnershipStatuses'
         ]));
     }
@@ -167,6 +169,7 @@ class VehicleController extends Controller
             'vehicle_driver_id'                     => 'integer|nullable|exists:vehicle_drivers,id',
             'vehicle_service_location_id'           => 'required|integer|exists:vehicle_service_locations,id',
             'vehicle_insurance_policy_id'           => 'required|integer|exists:vehicle_insurance_policies,id',
+            'vehicle_insurance_type_id'             => 'required|integer|exists:vehicle_insurance_types,id',
             'vehicle_working_status'                => 'boolean|nullable',
             'vehicle_owner_id'                      => 'required|integer|exists:vehicle_owners,id',
             'vehicle_ownership_status_id'           => 'required|integer|exists:vehicle_ownership_statuses,id',
@@ -203,6 +206,7 @@ class VehicleController extends Controller
                 'vehicle_driver_id'                     => $request->vehicle_driver_id,
                 'vehicle_service_location_id'           => $request->vehicle_service_location_id,
                 'vehicle_insurance_policy_id'           => $request->vehicle_insurance_policy_id,
+                'vehicle_insurance_type_id'             => $request->vehicle_insurance_type_id,
                 'vehicle_working_status'                => ($request->vehicle_working_status)?true:false,
                 'vehicle_status_id'                     => $request->vehicle_status_id,
                 'vehicle_owner_id'                      => $request->vehicle_owner_id,
@@ -249,6 +253,7 @@ class VehicleController extends Controller
         $vehicleOwners              = VehicleOwner::all();
         $vehicleInsurancePolicies   = VehicleInsurancePolicy::with('insuranceCompany')->orderBy('expiry_date','desc')->get();
 //        $vehicleInsuranceCompanies  = VehicleInsuranceCompany::all();
+        $vehicleInsuranceTypes      = VehicleInsuranceType::all();
         $vehicleStatuses            = VehicleStatus::all();
         $vehicleServiceLocations    = VehicleServiceLocation::all();
         $vehicleAttachmentTypes     = VehicleAttachmentType::all();
@@ -257,7 +262,7 @@ class VehicleController extends Controller
         $vehicleOwnershipStatuses   = VehicleOwnershipStatus::all();
         $pageTitle = 'تعديل بيانات مركبة';
         return view('vms::vehicles.edit',compact(['pageTitle','vehicle','vehicleTypes','vehicleTrademarks','vehicleModels','vehicleColors','vehicleDrivers','vehicleOwners',
-            'vehicleInsurancePolicies','vehicleStatuses','vehicleServiceLocations','vehicleOwnershipStatuses']));
+            'vehicleInsurancePolicies','vehicleInsuranceTypes','vehicleStatuses','vehicleServiceLocations','vehicleOwnershipStatuses']));
     }
 
     /**
@@ -343,6 +348,7 @@ class VehicleController extends Controller
             'vehicle_driver_id'                     => 'integer|nullable|exists:vehicle_drivers,id',
             'vehicle_service_location_id'           => 'required|integer|exists:vehicle_service_locations,id',
             'vehicle_insurance_policy_id'           => 'required|integer|exists:vehicle_insurance_policies,id',
+            'vehicle_insurance_type_id'             => 'required|integer|exists:vehicle_insurance_types,id',
             'vehicle_working_status'                => 'boolean|nullable',
             'vehicle_owner_id'                      => 'required|integer|exists:vehicle_owners,id',
             'vehicle_ownership_status_id'           => 'required|integer|exists:vehicle_ownership_statuses,id',
@@ -405,6 +411,7 @@ class VehicleController extends Controller
             $vehicle->vehicle_driver_id                    = $request->vehicle_driver_id;
             $vehicle->vehicle_service_location_id          = $request->vehicle_service_location_id;
             $vehicle->vehicle_insurance_policy_id          = $request->vehicle_insurance_policy_id;
+            $vehicle->vehicle_insurance_type_id            = $request->vehicle_insurance_type_id;
             $vehicle->vehicle_working_status               = ($request->vehicle_working_status)?true:false;
             $vehicle->vehicle_status_id                    = $request->vehicle_status_id;
             $vehicle->vehicle_owner_id                     = $request->vehicle_owner_id;

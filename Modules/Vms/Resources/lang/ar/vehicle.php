@@ -14,6 +14,7 @@ return [
     'vehicle_driver_id' => 'السائق الحالى',
     'vehicle_service_location_id' => 'مكان الخدمة',
     'vehicle_insurance_policy_id' => 'بوليصة التأمين',
+    'vehicle_insurance_type_id' => 'نوع التأمين',
     'vehicle_working_status' => 'حالة عمل المركبة',
     'vehicle_plate_ar' => 'رقم اللوحة - عربى',
     'vehicle_owner_id' => 'مالك المركبة',

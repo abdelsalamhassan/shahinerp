@@ -35,6 +35,7 @@ class CreateVehiclesTable extends Migration
             $table->integer('vehicle_driver_id')->unsigned()->nullable();
             $table->integer('vehicle_service_location_id')->unsigned();
             $table->integer('vehicle_insurance_policy_id')->unsigned();
+            $table->integer('vehicle_insurance_type_id')->unsigned();
 
             $table->boolean('vehicle_working_status')->default(true);//on or off
             $table->integer('vehicle_status_id')->unsigned();//full vehicle status
@@ -56,7 +57,7 @@ class CreateVehiclesTable extends Migration
             $table->text('vehicle_notes')->nullable()->default(null);
 
             $table->integer('vehicle_added_by')->unsigned();
-            $table->integer('vehicle_updated_by')->unsigned();
+//            $table->integer('vehicle_updated_by')->unsigned();
             $table->unique(['vehicle_plate_char_ar','vehicle_plate_no_ar']);
             $table->unique(['vehicle_plate_char_en','vehicle_plate_no_en']);
 //            $table->foreign('vehicle_classification_id')->references('id')->on('vehicle_classifications');
@@ -68,6 +69,7 @@ class CreateVehiclesTable extends Migration
 
             $table->foreign('vehicle_service_location_id')->references('id')->on('vehicle_service_locations');
             $table->foreign('vehicle_insurance_policy_id')->references('id')->on('vehicle_insurance_policies');
+            $table->foreign('vehicle_insurance_type_id')->references('id')->on('vehicle_insurance_types');
             $table->foreign('vehicle_status_id')->references('id')->on('vehicle_statuses');
             $table->foreign('vehicle_owner_id')->references('id')->on('vehicle_owners');
             $table->foreign('vehicle_ownership_status_id')->references('id')->on('vehicle_ownership_statuses');
