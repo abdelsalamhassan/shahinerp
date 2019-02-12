@@ -225,6 +225,14 @@
                                         </div>
                                     </div>
                                     <div class="row">
+                                        <div class="form-group col-md-2">
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_current_price')}}</label>
+                                            <div>
+                                                <input name="vehicle_current_price" id="vehicle_current_price" type="number" value="{{ $vehicle->vehicle_current_price }}" min="1" step="0.01" class="form-control"  />
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
                                         <div class="form-group col-md-12">
                                             <label class="control-label mb-10 text-left">الملاحظات</label>
 

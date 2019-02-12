@@ -160,6 +160,8 @@ $(document).ready(function(){
             { "data": "vehicle_gear_number","visible":false },
             { "data": "vehicle_balance_card_start_date","visible":false },
             { "data": "vehicle_balance_card_end_date","visible":false },
+            { "data": "vehicle_insurance_type","visible":false },
+            { "data": "vehicle_current_price","visible":false },
             { "data": "vehicle_notes","visible":false },
             { "data": "user_name","visible":false },
             { "data": "vehicle_added_at","visible":false },
@@ -170,7 +172,9 @@ $(document).ready(function(){
 
     function format ( d ) {
         // `d` is the original data object for the row
-        var html= '<table cellpadding="5" cellspacing="0" border="0" class="table table-bordered table_vehicle_details" style="padding-left:50px;">\
+        var html= '\
+            <div class="datatable_div_slider">\
+                <table cellpadding="5" cellspacing="0" border="0" class="table table-bordered table_vehicle_details" style="padding-left:50px;">\
                     <tr>\
                         <th class="bg-primary">سيريال جهاز التعقب</th>\
                         <td>'+d.vehicle_GPS_serial+'</td>\
@@ -188,20 +192,27 @@ $(document).ready(function(){
                         <td>'+d.vehicle_engine_number+'</td>\
                         <th class="bg-primary">رقم الجير</th>\
                         <td>'+d.vehicle_gear_number+'</td>\
-                        <th class="bg-primary">أضيف بواسطة</th>\
-                        <td>'+d.user_name+'</td>\
+                        <th class="bg-primary">نوع التأمين</th>\
+                        <td>'+d.vehicle_insurance_type+'</td>\
                     </tr>\
                     <tr>\
                         <th class="bg-primary">تاريخ بداية كارت الميزان</th>\
                         <td>'+d.vehicle_balance_card_start_date+'</td>\
                         <th class="bg-primary">تاريخ إنتهاء كارت الميزان</th>\
                         <td>'+d.vehicle_balance_card_end_date+'</td>\
+                        <th class="bg-primary">قيمة المركبة</th>\
+                        <td>'+d.vehicle_current_price+'</td>\
+                        <th class="bg-primary">أضيف بواسطة</th>\
+                        <td>'+d.user_name+'</td>\
+                    </tr>\
+                    <tr>\
                         <th class="bg-primary">الملاحظات</th>\
-                        <td>'+d.vehicle_notes+'</td>\
+                        <td colspan="5">'+d.vehicle_notes+'</td>\
                         <th class="bg-primary">أضيف بتاريخ</th>\
                         <td>'+d.vehicle_added_at+'</td>\
                     </tr>\
-                </table>';
+                </table>\
+            </div>';
         return html;
     }
 
@@ -212,13 +223,18 @@ $(document).ready(function(){
 
         if ( row.child.isShown() ) {
             // This row is already open - close it
-            row.child.hide();
-            tr.removeClass('shown');
+            $('div.datatable_div_slider', row.child()).slideUp( function () {
+                row.child.hide();
+                tr.removeClass('shown');
+            } );
+            /*row.child.hide();
+            tr.removeClass('shown');*/
         }
         else {
             // Open this row
             row.child( format(row.data()) ).show();
             tr.addClass('shown');
+            $('div.datatable_div_slider', row.child()).slideDown();
         }
     } );
 

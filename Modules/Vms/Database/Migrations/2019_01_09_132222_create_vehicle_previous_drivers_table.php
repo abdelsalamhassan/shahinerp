@@ -32,6 +32,8 @@ class CreateVehiclePreviousDriversTable extends Migration
      */
     public function down()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('vehicle_previous_drivers');
+        Schema::enableForeignKeyConstraints();
     }
 }

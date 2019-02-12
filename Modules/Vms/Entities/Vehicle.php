@@ -35,6 +35,7 @@ class Vehicle extends Model
         'vehicle_periodic_inspection_end_date',
         'vehicle_balance_card_start_date',
         'vehicle_balance_card_end_date',
+        'vehicle_current_price',
         'vehicle_notes',
         'vehicle_added_by'
     ];
@@ -97,6 +98,15 @@ class Vehicle extends Model
 
     public function keys(){
         return $this->hasMany(VehicleKey::class);
+    }
+
+    public function insuranceType(){
+        return $this->belongsTo(VehicleInsuranceType::class,'vehicle_insurance_type_id');
+    }
+
+    public function vehicleValues()
+    {
+        return $this->hasMany(VehicleValue::class);
     }
 
 }

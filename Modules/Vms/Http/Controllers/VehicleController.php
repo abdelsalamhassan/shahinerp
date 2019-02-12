@@ -181,6 +181,7 @@ class VehicleController extends Controller
             'vehicle_periodic_inspection_end_date'  => 'required|date',
             'vehicle_balance_card_start_date'       => 'date|nullable|before:vehicle_balance_card_end_date',
             'vehicle_balance_card_end_date'         => 'date|nullable|required_with:vehicle_balance_card_start_date|after:vehicle_periodic_inspection_end_date',
+            'vehicle_current_price'                 => 'required|numeric|min:1',
             'vehicle_notes'                         => 'string|nullable'
         ]);
 
@@ -190,52 +191,58 @@ class VehicleController extends Controller
             return back()->withErrors(['error_msg'=>'لوحة المركبة تم تسجيلها من قبل'])->withInput($request->input());
         }
         /**/
-        try{
-            DB::beginTransaction();
-            $vehicle = Vehicle::create([
-                'vehicle_type_id'                       => $request->vehicle_type_id,
-                'vehicle_trademark_id'                  => $request->vehicle_trademark_id,
-                'vehicle_model_id'                      => $request->vehicle_model_id,
-                'vehicle_color_id'                      => $request->vehicle_color_id,
-                'vehicle_manufacturing_year'            => $request->vehicle_manufacturing_year,
-                'vehicle_plate_char_ar'                 => $request->vehicle_plate_char_ar,
-                'vehicle_plate_no_ar'                   => $request->vehicle_plate_no_ar,
-                'vehicle_plate_char_en'                 => $request->vehicle_plate_char_en,
-                'vehicle_plate_no_en'                   => $request->vehicle_plate_no_en,
-                'vehicle_GPS_serial'                    => $request->vehicle_GPS_serial,
-                'vehicle_driver_id'                     => $request->vehicle_driver_id,
-                'vehicle_service_location_id'           => $request->vehicle_service_location_id,
-                'vehicle_insurance_policy_id'           => $request->vehicle_insurance_policy_id,
-                'vehicle_insurance_type_id'             => $request->vehicle_insurance_type_id,
-                'vehicle_working_status'                => ($request->vehicle_working_status)?true:false,
-                'vehicle_status_id'                     => $request->vehicle_status_id,
-                'vehicle_owner_id'                      => $request->vehicle_owner_id,
-                'vehicle_ownership_status_id'           => $request->vehicle_ownership_status_id,
-                'vehicle_chassis_number'                => $request->vehicle_chassis_number,
-                'vehicle_engine_number'                 => $request->vehicle_engine_number,
-                'vehicle_gear_number'                   => $request->vehicle_gear_number,
-                'vehicle_license_number'                => $request->vehicle_license_number,
-                'vehicle_license_end_date'              => $request->vehicle_license_end_date,
-                'vehicle_periodic_inspection_end_date'  => $request->vehicle_periodic_inspection_end_date,
-                'vehicle_balance_card_start_date'       => $request->vehicle_balance_card_start_date,
-                'vehicle_balance_card_end_date'         => $request->vehicle_balance_card_end_date,
-                'vehicle_notes'                         => $request->vehicle_notes,
-                'vehicle_added_by'                      => Auth::user()->id
-            ]);
-            if(!empty($request->vehicle_driver_id)){
+        /*try{
+            DB::beginTransaction();*/
+        $vehicle = new Vehicle([
+            'vehicle_type_id'                       => $request->vehicle_type_id,
+            'vehicle_trademark_id'                  => $request->vehicle_trademark_id,
+            'vehicle_model_id'                      => $request->vehicle_model_id,
+            'vehicle_color_id'                      => $request->vehicle_color_id,
+            'vehicle_manufacturing_year'            => $request->vehicle_manufacturing_year,
+            'vehicle_plate_char_ar'                 => $request->vehicle_plate_char_ar,
+            'vehicle_plate_no_ar'                   => $request->vehicle_plate_no_ar,
+            'vehicle_plate_char_en'                 => $request->vehicle_plate_char_en,
+            'vehicle_plate_no_en'                   => $request->vehicle_plate_no_en,
+            'vehicle_GPS_serial'                    => $request->vehicle_GPS_serial,
+            'vehicle_driver_id'                     => $request->vehicle_driver_id,
+            'vehicle_service_location_id'           => $request->vehicle_service_location_id,
+            'vehicle_insurance_policy_id'           => $request->vehicle_insurance_policy_id,
+            'vehicle_insurance_type_id'             => $request->vehicle_insurance_type_id,
+            'vehicle_working_status'                => ($request->vehicle_working_status)?true:false,
+            'vehicle_status_id'                     => $request->vehicle_status_id,
+            'vehicle_owner_id'                      => $request->vehicle_owner_id,
+            'vehicle_ownership_status_id'           => $request->vehicle_ownership_status_id,
+            'vehicle_chassis_number'                => $request->vehicle_chassis_number,
+            'vehicle_engine_number'                 => $request->vehicle_engine_number,
+            'vehicle_gear_number'                   => $request->vehicle_gear_number,
+            'vehicle_license_number'                => $request->vehicle_license_number,
+            'vehicle_license_end_date'              => $request->vehicle_license_end_date,
+            'vehicle_periodic_inspection_end_date'  => $request->vehicle_periodic_inspection_end_date,
+            'vehicle_balance_card_start_date'       => $request->vehicle_balance_card_start_date,
+            'vehicle_balance_card_end_date'         => $request->vehicle_balance_card_end_date,
+            'vehicle_current_price'                 => $request->vehicle_current_price,
+            'vehicle_notes'                         => $request->vehicle_notes,
+            'vehicle_added_by'                      => Auth::user()->id
+        ]);
+        if($vehicle->save()){
+            return back()->with('success_msg','تمت عملية إضافة المركبة بنجاح');
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المركبة'])->withInput($request->input());
+        }
+            /*if(!empty($request->vehicle_driver_id)){
                 $driver = VehiclePreviousDriver::create([
                     'vehicle_id'=> $vehicle->id,
                     'driver_id' => $request->vehicle_driver_id,
                     'added_by'  => Auth::user()->id
                 ]);
-            }
-            DB::commit();
+            }*/
+            /*DB::commit();
 
             return back()->with('success_msg','تمت عملية إضافة المركبة بنجاح');
         }catch (Exception $e){
             DB::rollBack();
             return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المركبة'])->withInput($request->input());
-        }
+        }*/
     }
 
     /**
@@ -380,6 +387,7 @@ class VehicleController extends Controller
             'vehicle_periodic_inspection_end_date'  => 'required|date',
             'vehicle_balance_card_start_date'       => 'date|nullable|before:vehicle_balance_card_end_date',
             'vehicle_balance_card_end_date'         => 'date|nullable|required_with:vehicle_balance_card_start_date|after:vehicle_periodic_inspection_end_date',
+            'vehicle_current_price'                 => 'required|numeric|min:1',
             'vehicle_notes'                         => 'string|nullable'
         ]);
         $vehicle_plate_exist =  Vehicle::where('vehicle_plate_char_en',$request->vehicle_plate_char_en)
@@ -424,6 +432,7 @@ class VehicleController extends Controller
             $vehicle->vehicle_periodic_inspection_end_date = $request->vehicle_periodic_inspection_end_date;
             $vehicle->vehicle_balance_card_start_date      = $request->vehicle_balance_card_start_date;
             $vehicle->vehicle_balance_card_end_date        = $request->vehicle_balance_card_end_date;
+            $vehicle->vehicle_current_price                = $request->vehicle_current_price;
             $vehicle->vehicle_notes                        = $request->vehicle_notes;
             $vehicle->vehicle_added_by                     = Auth::user()->id;
             $vehicle->save();
@@ -464,6 +473,10 @@ class VehicleController extends Controller
                             case 'vehicle_insurance_policy_id':
                                 $old_value = VehicleInsurancePolicy::findOrFail($old_value)->policy_number;
                                 $new_value = VehicleInsurancePolicy::findOrFail($new_value)->policy_number;
+                                break;
+                            case 'vehicle_insurance_type_id':
+                                $old_value = VehicleInsuranceType::findOrFail($old_value)->vehicle_insurance_type_ar;
+                                $new_value = VehicleInsuranceType::findOrFail($new_value)->vehicle_insurance_type_ar;
                                 break;
                             case 'vehicle_status_id':
                                 $old_value = VehicleStatus::findOrFail($old_value)->vehicle_status_ar;

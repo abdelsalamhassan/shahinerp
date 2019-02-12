@@ -51,3 +51,7 @@ table.table_vehicle_details tr th{
 table.table_vehicle_details tr td{
     width:15%;
 }
+
+div.datatable_div_slider {
+    display: none;
+}
