@@ -39,6 +39,7 @@ use Modules\Vms\Entities\VehicleUpdate;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\DB;
+use function old;
 use function public_path;
 use function storage_path;
 use function str_split;
@@ -65,6 +66,9 @@ class VehicleController extends Controller
         $vehicleTrademarks          = VehicleTrademark::all();
         $firstVehicleTrademark      = $vehicleTrademarks->first();
         $vehicleModels              = (is_null($firstVehicleTrademark))?[]:$firstVehicleTrademark->models;//VehicleModel::all();
+        if(old('vehicle_trademark_id')){
+            $vehicleModels = VehicleTrademark::find(old('vehicle_trademark_id'))->models;
+        }
         $vehicleColors              = VehicleColor::orderBy('vehicle_color_hex','asc')->get();
         $vehicleDrivers             = VehicleDriver::all();
         $vehicleOwners              = VehicleOwner::all();
@@ -177,6 +181,7 @@ class VehicleController extends Controller
             'vehicle_engine_number'                 => 'string|nullable|unique:vehicles|max:190',
             'vehicle_gear_number'                   => 'string|nullable|unique:vehicles|max:190',
             'vehicle_license_number'                => 'required|string|unique:vehicles|max:190',
+            'vehicle_serial_number'                 => 'required|string|unique:vehicles|max:190',
             'vehicle_license_end_date'              => 'required|date',
             'vehicle_periodic_inspection_end_date'  => 'required|date',
             'vehicle_balance_card_start_date'       => 'date|nullable|before:vehicle_balance_card_end_date',
@@ -216,6 +221,7 @@ class VehicleController extends Controller
             'vehicle_engine_number'                 => $request->vehicle_engine_number,
             'vehicle_gear_number'                   => $request->vehicle_gear_number,
             'vehicle_license_number'                => $request->vehicle_license_number,
+            'vehicle_serial_number'                 => $request->vehicle_serial_number,
             'vehicle_license_end_date'              => $request->vehicle_license_end_date,
             'vehicle_periodic_inspection_end_date'  => $request->vehicle_periodic_inspection_end_date,
             'vehicle_balance_card_start_date'       => $request->vehicle_balance_card_start_date,
@@ -383,6 +389,12 @@ class VehicleController extends Controller
                 'max:190',
                 Rule::unique('vehicles')->ignore($vehicle->id)
             ],
+            'vehicle_serial_number'                => [
+                'required',
+                'string',
+                'max:190',
+                Rule::unique('vehicles')->ignore($vehicle->id)
+            ],
             'vehicle_license_end_date'              => 'required|date',
             'vehicle_periodic_inspection_end_date'  => 'required|date',
             'vehicle_balance_card_start_date'       => 'date|nullable|before:vehicle_balance_card_end_date',
@@ -428,6 +440,7 @@ class VehicleController extends Controller
             $vehicle->vehicle_engine_number                = $request->vehicle_engine_number;
             $vehicle->vehicle_gear_number                  = $request->vehicle_gear_number;
             $vehicle->vehicle_license_number               = $request->vehicle_license_number;
+            $vehicle->vehicle_serial_number                = $request->vehicle_serial_number;
             $vehicle->vehicle_license_end_date             = $request->vehicle_license_end_date;
             $vehicle->vehicle_periodic_inspection_end_date = $request->vehicle_periodic_inspection_end_date;
             $vehicle->vehicle_balance_card_start_date      = $request->vehicle_balance_card_start_date;

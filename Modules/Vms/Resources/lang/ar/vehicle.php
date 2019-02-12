@@ -28,5 +28,6 @@ return [
     'vehicle_balance_card_start_date' => 'تاريخ بداية كارت الميزان',
     'vehicle_balance_card_end_date' => 'تاريخ إنتهاء كارت الميزان',
     'vehicle_current_price' => 'القيمة الحالية للمركبة',
+    'vehicle_serial_number' => 'الرقم التسلسلي',
     'vehicle_notes' => 'الملاحظات على المركبة'
 ];

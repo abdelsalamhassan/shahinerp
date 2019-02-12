@@ -48,6 +48,7 @@ class CreateVehiclesTable extends Migration
             $table->string('vehicle_gear_number')->unique()->nullable()->default(null);
 
             $table->string('vehicle_license_number')->unique();//رقم الإستمارة
+            $table->string('vehicle_serial_number')->unique();//رقم الإستمارة التسلسلى
             $table->date('vehicle_license_end_date');
 
 

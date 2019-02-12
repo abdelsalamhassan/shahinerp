@@ -230,6 +230,12 @@
                                                 <input name="vehicle_current_price" id="vehicle_current_price" type="number" value="1" min="1" step="0.01" class="form-control"  />
                                             </div>
                                         </div>
+                                        <div class="form-group col-md-2">
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_serial_number')}}</label>
+                                            <div>
+                                                <input name="vehicle_serial_number" id="vehicle_serial_number" type="text" value="{{old('vehicle_serial_number')}}"  class="form-control" required />
+                                            </div>
+                                        </div>
                                     </div>
                                     <div class="row">
                                         <div class="form-group col-md-12">
@@ -298,6 +304,7 @@
                                             <th>تاريخ إنتهاء كارت الميزان</th>
                                             <th>نوع التأمين</th>
                                             <th>قيمة السيارة</th>
+                                            <th>الرقم التسلسلي</th>
                                             <th>الملاحظات</th>
                                             <th>أضيف بواسطة</th>
                                             <th>أضيف بتاريخ</th>
@@ -348,6 +355,7 @@
                                             <td>{{$vehicle->vehicle_balance_card_end_date}}</td>
                                             <td>{{$vehicle->insuranceType->vehicle_insurance_type_ar}}</td>
                                             <td>{{$vehicle->vehicle_current_price}}</td>
+                                            <td>{{$vehicle->vehicle_serial_number}}</td>
                                             <td>{{$vehicle->vehicle_notes}}</td>
                                             <td>{{$vehicle->user->name}}</td>
                                             <td>{{$vehicle->created_at}}</td>

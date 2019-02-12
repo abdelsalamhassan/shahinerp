@@ -162,6 +162,7 @@ $(document).ready(function(){
             { "data": "vehicle_balance_card_end_date","visible":false },
             { "data": "vehicle_insurance_type","visible":false },
             { "data": "vehicle_current_price","visible":false },
+            { "data": "vehicle_serial_number","visible":false },
             { "data": "vehicle_notes","visible":false },
             { "data": "user_name","visible":false },
             { "data": "vehicle_added_at","visible":false },
@@ -206,8 +207,10 @@ $(document).ready(function(){
                         <td>'+d.user_name+'</td>\
                     </tr>\
                     <tr>\
+                        <th class="bg-primary">الرقم التسلسلي</th>\
+                        <td>'+d.vehicle_serial_number+'</td>\
                         <th class="bg-primary">الملاحظات</th>\
-                        <td colspan="5">'+d.vehicle_notes+'</td>\
+                        <td colspan="3">'+d.vehicle_notes+'</td>\
                         <th class="bg-primary">أضيف بتاريخ</th>\
                         <td>'+d.vehicle_added_at+'</td>\
                     </tr>\
