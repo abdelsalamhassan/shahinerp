@@ -31,6 +31,7 @@ class Vehicle extends Model
         'vehicle_engine_number',
         'vehicle_gear_number',
         'vehicle_license_number',
+        'vehicle_serial_number',
         'vehicle_license_end_date',
         'vehicle_periodic_inspection_end_date',
         'vehicle_balance_card_start_date',

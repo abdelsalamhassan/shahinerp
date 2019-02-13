@@ -102,7 +102,7 @@ class VehicleController extends Controller
             'vehicle_trademark_id'                  => 'required|integer|exists:vehicle_trademarks,id',
             'vehicle_model_id'                      => 'required|integer|exists:vehicle_models,id',
             'vehicle_color_id'                      => 'required|integer|exists:vehicle_colors,id',
-            'vehicle_manufacturing_year'            => 'required|integer|between:1970,'.date('Y'),
+            'vehicle_manufacturing_year'            => 'required|integer|between:1970,'.date('Y', strtotime('+1 year')),
             'vehicle_status_id'                     => 'required|integer|exists:vehicle_statuses,id',
             'vehicle_plate_char_en'                 => [
                 'required',
@@ -181,7 +181,7 @@ class VehicleController extends Controller
             'vehicle_engine_number'                 => 'string|nullable|unique:vehicles|max:190',
             'vehicle_gear_number'                   => 'string|nullable|unique:vehicles|max:190',
             'vehicle_license_number'                => 'required|string|unique:vehicles|max:190',
-            'vehicle_serial_number'                 => 'required|string|unique:vehicles|max:190',
+            'vehicle_serial_number'                 => 'required|digits_between:1,15|unique:vehicles',
             'vehicle_license_end_date'              => 'required|date',
             'vehicle_periodic_inspection_end_date'  => 'required|date',
             'vehicle_balance_card_start_date'       => 'date|nullable|before:vehicle_balance_card_end_date',
@@ -391,8 +391,7 @@ class VehicleController extends Controller
             ],
             'vehicle_serial_number'                => [
                 'required',
-                'string',
-                'max:190',
+                'digits_between:1,15',
                 Rule::unique('vehicles')->ignore($vehicle->id)
             ],
             'vehicle_license_end_date'              => 'required|date',
