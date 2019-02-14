@@ -360,31 +360,36 @@
                                             <td>{{$vehicle->user->name}}</td>
                                             <td>{{$vehicle->created_at}}</td>
                                             <td>
-                                                <input type="hidden" class="hid_vehicle_id_inpt" value="{{$vehicle->id}}" />
-                                                <a href="/vms/Vehicles/{{$vehicle->id}}/edit">
-                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-pencil"></i>
+                                                <button class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_options_popover">
+                                                    <i class="ti-more"></i>
+                                                </button>
+                                                <div class="tbl_options_div hidden">
+                                                    <input type="hidden" class="hid_vehicle_id_inpt" value="{{$vehicle->id}}" />
+                                                    <a href="/vms/Vehicles/{{$vehicle->id}}/edit">
+                                                        <button class="btn btn-success btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="تعديل بيانات المركبة">
+                                                            <i class="fa fa-pencil"></i>
+                                                        </button>
+                                                    </a>
+                                                    <button class="btn_vehicle_attachments btn btn-default btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="مرفقات المركبة" >
+                                                        <i class="fa fa-folder"></i>
                                                     </button>
-                                                </a>
-                                                <form class="inline-block frm_del_vtype" method="post" action="/vms/Vehicles/{{$vehicle->id}}">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
-                                                        <i class="fa fa-trash"></i>
+                                                    <button class="btn_vehicle_accessories btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="ملحقات المركبة">
+                                                        <i class="fa fa-wrench"></i>
                                                     </button>
-                                                </form>
-                                                <button class="btn_vehicle_attachments btn btn-default btn-icon-anim btn-square btn-xsm" >
-                                                    <i class="fa fa-folder"></i>
-                                                </button>
-                                                <button class="btn_vehicle_accessories btn btn-primary btn-icon-anim btn-square btn-xsm">
-                                                    <i class="fa fa-wrench"></i>
-                                                </button>
-                                                <button class="btn_vehicle_keys btn btn-default btn-icon-anim btn-square btn-xsm">
-                                                    <i class="fa fa-key"></i>
-                                                </button>
-                                                <button class="btn_vehicle_history btn btn-primary btn-icon-anim btn-square btn-xsm">
-                                                    <i class="fa fa-history"></i>
-                                                </button>
+                                                    <button class="btn_vehicle_keys btn btn-default btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="مفاتيح المركبة">
+                                                        <i class="fa fa-key"></i>
+                                                    </button>
+                                                    {{--<button class="btn_vehicle_history btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="سجل التعديلات">
+                                                        <i class="fa fa-history"></i>
+                                                    </button>--}}
+                                                    <form class="inline-block frm_del_vtype" method="post" action="/vms/Vehicles/{{$vehicle->id}}">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit" data-toggle="tooltip" title="حذف بيانات المركبة">
+                                                            <i class="fa fa-trash"></i>
+                                                        </button>
+                                                    </form>
+                                                </div>
                                             </td>
                                         </tr>
                                         @empty

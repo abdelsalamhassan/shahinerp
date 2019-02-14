@@ -252,7 +252,8 @@ $(document).ready(function(){
 
     $('body').on('click','button.btn_vehicle_attachments',function (e) {
         attachments_table.clear().draw();
-        var id                  = parseInt($(this).closest('td').find('input.hid_vehicle_id_inpt').val());
+        $('button.btn_options_popover').popover('hide');
+        var id                  = parseInt($(this).closest('div').find('input.hid_vehicle_id_inpt').val());
         var csrf                = $('meta[name="csrf-token"]').attr('content');
         $('input#attachment_vehicle_id').val(id);
         var attachement_modal   = $('div#vehicle_attachment_modal').modal();
@@ -286,7 +287,8 @@ $(document).ready(function(){
 
     $('body').on('click','button.btn_vehicle_accessories',function (e) {
         accessories_table.clear().draw();
-        var id                  = parseInt($(this).closest('td').find('input.hid_vehicle_id_inpt').val());
+        $('button.btn_options_popover').popover('hide');
+        var id                  = parseInt($(this).closest('div').find('input.hid_vehicle_id_inpt').val());
         var csrf                = $('meta[name="csrf-token"]').attr('content');
         $('input#accessory_vehicle_id').val(id);
         var accessories_modal   = $('div#vehicle_accessories_modal').modal();
@@ -320,7 +322,8 @@ $(document).ready(function(){
 
     $('body').on('click','button.btn_vehicle_keys',function (e) {
         keys_table.clear().draw();
-        var id                  = parseInt($(this).closest('td').find('input.hid_vehicle_id_inpt').val());
+        $('button.btn_options_popover').popover('hide');
+        var id                  = parseInt($(this).closest('div').find('input.hid_vehicle_id_inpt').val());
         var csrf                = $('meta[name="csrf-token"]').attr('content');
         $('input#key_vehicle_id').val(id);
         var accessories_modal   = $('div#vehicle_keys_modal').modal();
@@ -504,6 +507,17 @@ $(document).ready(function(){
             showError('Error','Please fill in all required fields');
         }
     });
+
+    $('button.btn_options_popover').popover({
+        html        : true,
+        content     : function(){
+            return $(this).next('div').html();
+        },
+        animation   : true
+    });
+
+    $('body').tooltip( {selector: '[data-toggle=tooltip]'} );
+
 
 });
 
