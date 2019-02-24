@@ -135,7 +135,7 @@ class VehicleController extends Controller
                         $char = $en_letters_split[$i];
                         $index = array_search($char,$en_letters_arr);
                         if(false !== $index){
-                            if($index > 0 && $index < count($ar_letters_arr)){
+                            if($index >= 0 && $index < count($ar_letters_arr)){
                                 $ar_key = $ar_letters_arr[$index];
                                 if(strlen($text_ar) ==0){
                                     $text_ar .= $ar_key;
@@ -337,7 +337,7 @@ class VehicleController extends Controller
                         }*/
                         $index = array_search($char,$en_letters_arr);
                         if(false !== $index){
-                            if($index > 0 && $index < count($ar_letters_arr)){
+                            if($index >= 0 && $index < count($ar_letters_arr)){
                                 $ar_key = $ar_letters_arr[$index];
                                 if(strlen($text_ar) ==0){
                                     $text_ar .= $ar_key;
