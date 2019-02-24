@@ -34,7 +34,7 @@ class CreateVehiclesTable extends Migration
             $table->string('vehicle_GPS_serial')->unique()->nullable();
             $table->integer('vehicle_driver_id')->unsigned()->nullable();
             $table->integer('vehicle_service_location_id')->unsigned();
-            $table->integer('vehicle_insurance_policy_id')->unsigned();
+            $table->integer('vehicle_insurance_policy_id')->unsigned()->nullable();
             $table->integer('vehicle_insurance_type_id')->unsigned();
 
             $table->boolean('vehicle_working_status')->default(true);//on or off
@@ -47,9 +47,9 @@ class CreateVehiclesTable extends Migration
             $table->string('vehicle_engine_number')->unique()->nullable()->default(null); //motor serial no.
             $table->string('vehicle_gear_number')->unique()->nullable()->default(null);
 
-            $table->string('vehicle_license_number')->unique();//رقم الإستمارة
+            $table->string('vehicle_license_number')->unique()->nullable();//رقم الإستمارة
             $table->string('vehicle_serial_number')->unique();//رقم الإستمارة التسلسلى
-            $table->date('vehicle_license_end_date');
+            $table->date('vehicle_license_end_date')->nullable();
 
 
             $table->date('vehicle_periodic_inspection_end_date');

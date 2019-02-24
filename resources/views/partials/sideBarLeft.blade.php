@@ -112,20 +112,50 @@
                     <ul id="vehicles_data_requirements" class="collapse collapse-level-2">
                         <li>
                             <a href="/vms/VehicleClassifications">تصنيفات المركبات</a>
+                        </li>
+                        <li>
                             <a href="/vms/VehicleTypes">انواع المركبات</a>
+                        </li>
+                        <li>
                             <a href="/vms/VehicleTrademarks">العلامات التجارية</a>
+                        </li>
+                        <li>
                             <a href="/vms/VehicleModels">طرازات المركبات</a>
+                        </li>
+                        <li>
                             <a href="/vms/VehicleColors">ألوان المركبات</a>
+                        </li>
+                        <li>
                             <a href="/vms/VehicleServiceLocations">أماكن الخدمة</a>
+                        </li>
+                        <li>
                             <a href="/vms/VehicleStatuses">حالات المركبات</a>
+                        </li>
+                        <li>
                             <a href="/vms/VehicleInsuranceTypes">أنواع التأمين</a>
+                        </li>
+                        <li>
                             <a href="/vms/VehicleInsuranceCompanies">شركات التأمين</a>
+                        </li>
+                        <li>
                             <a href="/vms/VehicleInsurancePolicies">بوليصات التأمين</a>
+                        </li>
+                        <li>
                             <a href="/vms/VehicleOwners">مالكى المركبات</a>
+                        </li>
+                        <li>
                             <a href="/vms/VehicleOwnershipStatuses">حالات الملكية</a>
+                        </li>
+                        <li>
                             <a href="/vms/VehicleDrivers">سائقى المركبات</a>
+                        </li>
+                        <li>
                             <a href="/vms/VehicleAttachmentTypes">أنواع المرفقات</a>
+                        </li>
+                        <li>
                             <a href="/vms/VehicleAccessoryTypes">أنواع الملحقات</a>
+                        </li>
+                        <li>
                             <a href="/vms/VehicleKeyTypes">أنواع المفاتيح</a>
                         </li>
                     </ul>
@@ -133,6 +163,32 @@
                 <li>
                     <a href="/vms/Vehicles">بيانات المركبات</a>
                 </li>
+                {{--<li>
+                    <a href="javascript:void(0);" data-toggle="collapse" data-target="#vehicles_workshop_store">مستودع الورشة<div class="pull-right"><i class="zmdi zmdi-caret-down"></i></div><div class="clearfix"></div></a>
+                    <ul id="vehicles_workshop_store" class="collapse collapse-level-2">
+                        <li>
+                            <a href="/vms/StoreItemClassifications">تصنيفات المواد</a>
+                        </li>
+                        <li>
+                            <a href="/vms/StoreItemTypes">أنواع المواد</a>
+                        </li>
+                        <li>
+                            <a href="/vms/StoreItemUnits">وحدات المواد</a>
+                        </li>
+                        <li>
+                            <a href="/vms/StoreItemTrademarks">العلامات التجارية</a>
+                        </li>
+                        <li>
+                            <a href="/vms/StorePurchaseRequesters">جهات الشراء</a>
+                        </li>
+                        <li>
+                            <a href="/vms/StoreSuppliers">الموردين</a>
+                        </li>
+                        <li>
+                            <a href="/vms/StoreItems">أصناف المواد</a>
+                        </li>
+                    </ul>
+                </li>--}}
             </ul>
         </li>
 		@yield('customLeftMenu')

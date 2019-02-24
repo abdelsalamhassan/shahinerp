@@ -177,4 +177,72 @@ Route::prefix('vms')->middleware('auth')->group(function() {
     Route::post('Vehicles/AddVehicleKey','VehicleController@addVehicleKey');
     //Route::delete('Vehicles/{vehicle}','VehicleController@destroy');
     //</editor-fold>
+
+
+
+
+
+
+    /* Store Items Classifications */
+    //<editor-fold>
+    Route::get('StoreItemClassifications','StoreItemClassificationController@index');
+    Route::post('StoreItemClassifications','StoreItemClassificationController@store');
+    Route::get('StoreItemClassifications/{storeItemClassification}/edit','StoreItemClassificationController@edit');
+    Route::put('StoreItemClassifications/{storeItemClassification}','StoreItemClassificationController@update');
+//    Route::delete('StoreItemClassifications/{storeItemClassification}','StoreItemClassificationController@destroy');
+    //</editor-fold>
+
+    /* Store Items Trademarks */
+    //<editor-fold>
+    Route::get('StoreItemTrademarks','StoreItemTrademarkController@index');
+    Route::post('StoreItemTrademarks','StoreItemTrademarkController@store');
+    Route::get('StoreItemTrademarks/{storeItemTrademark}/edit','StoreItemTrademarkController@edit');
+    Route::put('StoreItemTrademarks/{storeItemTrademark}','StoreItemTrademarkController@update');
+    //Route::delete('StoreItemTrademarks/{storeItemTrademark}','StoreItemTrademarkController@destroy');
+    //</editor-fold>
+
+    /* Store Items Units */
+    //<editor-fold>
+    Route::get('StoreItemUnits','StoreItemUnitController@index');
+    Route::post('StoreItemUnits','StoreItemUnitController@store');
+    Route::get('StoreItemUnits/{storeItemUnit}/edit','StoreItemUnitController@edit');
+    Route::put('StoreItemUnits/{storeItemUnit}','StoreItemUnitController@update');
+//    Route::delete('StoreItemUnits/{storeItemUnit}','StoreItemUnitController@destroy');
+    //</editor-fold>
+
+    /* Store Items Types */
+    //<editor-fold>
+    Route::get('StoreItemTypes','StoreItemTypeController@index');
+    Route::post('StoreItemTypes','StoreItemTypeController@store');
+    Route::get('StoreItemTypes/{storeItemType}/edit','StoreItemTypeController@edit');
+    Route::put('StoreItemTypes/{storeItemType}','StoreItemTypeController@update');
+    Route::delete('StoreItemTypes/{storeItemType}','StoreItemTypeController@destroy');
+    //</editor-fold>
+
+    /* Store Purchase Requesters */
+    //<editor-fold>
+    Route::get('StorePurchaseRequesters','StorePurchaseRequesterController@index');
+    Route::post('StorePurchaseRequesters','StorePurchaseRequesterController@store');
+    Route::get('StorePurchaseRequesters/{storePurchaseRequester}/edit','StorePurchaseRequesterController@edit');
+    Route::put('StorePurchaseRequesters/{storePurchaseRequester}','StorePurchaseRequesterController@update');
+    //Route::delete('StorePurchaseRequesters/{storePurchaseRequester}','StorePurchaseRequesterController@destroy');
+    //</editor-fold>
+
+    /* Store Suppliers */
+    //<editor-fold>
+    Route::get('StoreSuppliers','StoreSupplierController@index');
+    Route::post('StoreSuppliers','StoreSupplierController@store');
+    Route::get('StoreSuppliers/{storeSupplier}/edit','StoreSupplierController@edit');
+    Route::put('StoreSuppliers/{storeSupplier}','StoreSupplierController@update');
+    //Route::delete('StoreSuppliers/{storeSupplier}','StoreSupplierController@destroy');
+    //</editor-fold>
+
+    /* Store Items */
+    //<editor-fold>
+    Route::get('StoreItems','StoreItemController@index');
+    Route::post('StoreItems','StoreItemController@store');
+    Route::get('StoreItems/{storeItem}/edit','StoreItemController@edit');
+    Route::put('StoreItems/{storeItem}','StoreItemController@update');
+    //Route::delete('StoreItems/{storeItem}','StoreItemController@destroy');
+    //</editor-fold>
 });

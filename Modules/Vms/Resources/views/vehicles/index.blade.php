@@ -133,7 +133,8 @@
                                         </div>
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_insurance_policy_id')}}</label>
-                                            <select name="vehicle_insurance_policy_id" id="vehicle_insurance_policy_id" class="select2" required>
+                                            <select name="vehicle_insurance_policy_id" id="vehicle_insurance_policy_id">
+                                                <option></option>
                                                 @forelse($vehicleInsurancePolicies as $insurancePolicy)
                                                     <option value="{{$insurancePolicy->id}}" @if($insurancePolicy->id == old('vehicle_insurance_policy_id')) selected @endif>{{ $insurancePolicy->insuranceCompany->vehicle_insurance_company_ar.' - '.$insurancePolicy->expiry_date }}</option>
                                                 @empty
@@ -198,15 +199,15 @@
                                     <div class="row">
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_license_number')}}</label>
-                                            <input name="vehicle_license_number" type="text" class="form-control input-sm" value="{{ old('vehicle_license_number') }}" required>
+                                            <input name="vehicle_license_number" type="text" class="form-control input-sm" value="{{ old('vehicle_license_number') }}" >
                                         </div>
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_license_end_date')}}</label>
-                                            <input name="vehicle_license_end_date" id="vehicle_license_end_date" type="text" class="form-control txt_date_input" value="{{ old('vehicle_license_end_date') }}" required>
+                                            <input name="vehicle_license_end_date" id="vehicle_license_end_date" type="text" class="form-control txt_date_input" value="{{ old('vehicle_license_end_date') }}" >
                                         </div>
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_periodic_inspection_end_date')}}</label>
-                                            <input name="vehicle_periodic_inspection_end_date" id="vehicle_periodic_inspection_end_date" type="text" class="form-control txt_date_input" value="{{ old('vehicle_periodic_inspection_end_date') }}" required>
+                                            <input name="vehicle_periodic_inspection_end_date" id="vehicle_periodic_inspection_end_date" type="text" class="form-control txt_date_input" value="{{ old('vehicle_periodic_inspection_end_date') }}" >
                                         </div>
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_balance_card_start_date')}}</label>
@@ -233,7 +234,7 @@
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_serial_number')}}</label>
                                             <div>
-                                                <input name="vehicle_serial_number" id="vehicle_serial_number" type="text" value="{{old('vehicle_serial_number')}}"  class="form-control" required />
+                                                <input name="vehicle_serial_number" id="vehicle_serial_number" type="text" value="{{old('vehicle_serial_number')}}" class="form-control" />
                                             </div>
                                         </div>
                                     </div>
@@ -345,7 +346,7 @@
                                             <td>{{$vehicle->serviceLocation->vehicle_service_location_ar}}</td>
                                             <td><i class="fa fa-power-off fa-lg" style="color:@if($vehicle->vehicle_working_status) green @else red @endif;"></i></td>
                                             <td>{{$vehicle->vehicle_GPS_serial}}</td>
-                                            <td>{{ $vehicle->insurancePolicy->insuranceCompany->vehicle_insurance_company_ar.' - '.$vehicle->insurancePolicy->expiry_date }}</td>
+                                            <td>@if($vehicle->insurancePolicy){{ $vehicle->insurancePolicy->insuranceCompany->vehicle_insurance_company_ar.' - '.$vehicle->insurancePolicy->expiry_date }}@endif</td>
                                             <td>{{$vehicle->vehicleStatus->vehicle_status_ar}}</td>
                                             <td>{{$vehicle->vehicleOwnershipStatus->vehicle_ownership_status_ar}}</td>
                                             <td>{{$vehicle->vehicle_chassis_number}}</td>

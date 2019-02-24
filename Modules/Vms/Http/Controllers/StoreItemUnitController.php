@@ -1,0 +1,101 @@
+<?php
+
+namespace Modules\Vms\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Illuminate\Routing\Controller;
+use Modules\Vms\Entities\StoreItemUnit;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
+
+class StoreItemUnitController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     * @return Response
+     */
+    public function index()
+    {
+        $itemUnits  = StoreItemUnit::with('user')->get();
+        $pageTitle  = 'وحدات المواد';
+        return view('vms::itemUnits.index',compact(['pageTitle','itemUnits']));
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     * @param  Request $request
+     * @return Response
+     */
+    public function store(Request $request)
+    {
+        $request->validate([
+            'item_unit_ar'      =>'required|unique:store_item_units|max:190',
+            'item_unit_en'      =>'required|unique:store_item_units|max:190'
+        ]);
+
+        $itemUnit = new StoreItemUnit([
+            'item_unit_ar'      =>$request->item_unit_ar,
+            'item_unit_en'      =>$request->item_unit_en,
+            'added_by'                       =>Auth::user()->id
+        ]);
+
+        if($itemUnit->save()){
+            return back()->with('success_msg','تمت عملية الإضافة بنجاح');
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
+        }
+    }
+    /**
+     * Show the form for editing the specified resource.
+     * @return Response
+     */
+    public function edit(StoreItemUnit $storeItemUnit)
+    {
+        $pageTitle = 'تعديل وحدة مادة';
+        return view('vms::itemUnits.edit',compact(['pageTitle','storeItemUnit']));
+    }
+
+    /**
+     * Update the specified resource in storage.
+     * @param  Request $request
+     * @return Response
+     */
+    public function update(Request $request, StoreItemUnit $storeItemUnit)
+    {
+        $request->validate([
+            'item_unit_ar' => [
+                'required',
+                'max:190',
+                Rule::unique('store_item_units')->ignore($storeItemUnit->id),
+            ],
+            'item_unit_en' => [
+                'required',
+                'max:190',
+                Rule::unique('store_item_units')->ignore($storeItemUnit->id),
+            ]
+        ]);
+        $storeItemUnit->item_unit_ar = $request->item_unit_ar;
+        $storeItemUnit->item_unit_en = $request->item_unit_en;
+
+
+        if($storeItemUnit->save()){
+            return redirect('vms/StoreItemUnits')->with('success_msg','تمت عملية التعديل بنجاح');
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
+        }
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     * @return Response
+     */
+    public function destroy(StoreItemUnit $storeItemUnit)
+    {
+        if($storeItemUnit->delete()){
+            return back()->with('success_msg','تمت عملية الحذف بنجاح');
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+        }
+    }
+}

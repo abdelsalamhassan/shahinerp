@@ -1,0 +1,15 @@
+<?php
+
+namespace Modules\Vms\Entities;
+
+use Illuminate\Database\Eloquent\Model;
+use Modules\Management\Entities\User;
+
+class StoreItemClassification extends Model
+{
+    protected $fillable = ['item_classification_ar', 'item_classification_en', 'added_by'];
+
+    public function user(){
+        return $this->belongsTo(User::class,'added_by');
+    }
+}

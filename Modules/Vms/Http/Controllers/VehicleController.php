@@ -112,7 +112,7 @@ class VehicleController extends Controller
                 function ($attribute, $value, $fail) {
                     $value  = strtoupper($value);
 
-                    $is_valid_chars = (strlen($value)===strspn($value,"ABJDRSXTEGKLZNHUV"));
+                    $is_valid_chars = (strlen($value)===strspn($value,"ABJDRSXTEGKLZNHUVMI"));
                     if (!$is_valid_chars) {
                         $fail($attribute.' has invalid Alphabets');
                     }
@@ -124,7 +124,7 @@ class VehicleController extends Controller
                 'string',
                 'required_with:vehicle_plate_char_en',
                 function ($attribute, $value, $fail) {
-                    $en_letters_arr  = ['A','B','J','D','R','S','X','T','E','G','K','L','Z','N','H','U','V'];
+                    $en_letters_arr  = ['A','B','J','D','R','S','X','T','E','G','K','L','Z','N','H','U','V','M','I'];
                     $ar_letters_arr  = ['ا','ب','ح','د','ر','س','ص','ط','ع','ق','ك','ل','م','ن','هـ','و','ى'];
 
                     $en_letters = strtoupper(Input::get('vehicle_plate_char_en'));
@@ -133,11 +133,19 @@ class VehicleController extends Controller
                     $text_ar = '';
                     for($i=count($en_letters_split)-1;$i>=0;$i--){
                         $char = $en_letters_split[$i];
-                        $ar_key = $ar_letters_arr[array_search($char,$en_letters_arr)];
-                        if(strlen($text_ar) ==0){
-                            $text_ar .= $ar_key;
-                        }else{
-                            $text_ar .= ' '.$ar_key;
+                        $index = array_search($char,$en_letters_arr);
+                        if(false !== $index){
+                            if($index > 0 && $index < count($ar_letters_arr)){
+                                $ar_key = $ar_letters_arr[$index];
+                                if(strlen($text_ar) ==0){
+                                    $text_ar .= $ar_key;
+                                }else{
+                                    $text_ar .= ' '.$ar_key;
+                                }
+                            }else{
+                                $text_ar = $en_letters;
+                                break;
+                            }
                         }
                     }
                     if($text_ar!==$value) {
@@ -172,7 +180,7 @@ class VehicleController extends Controller
             'vehicle_GPS_serial'                    => 'string|nullable|max:190',
             'vehicle_driver_id'                     => 'integer|nullable|exists:vehicle_drivers,id',
             'vehicle_service_location_id'           => 'required|integer|exists:vehicle_service_locations,id',
-            'vehicle_insurance_policy_id'           => 'required|integer|exists:vehicle_insurance_policies,id',
+            'vehicle_insurance_policy_id'           => 'integer|nullable|exists:vehicle_insurance_policies,id',
             'vehicle_insurance_type_id'             => 'required|integer|exists:vehicle_insurance_types,id',
             'vehicle_working_status'                => 'boolean|nullable',
             'vehicle_owner_id'                      => 'required|integer|exists:vehicle_owners,id',
@@ -180,13 +188,13 @@ class VehicleController extends Controller
             'vehicle_chassis_number'                => 'string|nullable|unique:vehicles|max:190',
             'vehicle_engine_number'                 => 'string|nullable|unique:vehicles|max:190',
             'vehicle_gear_number'                   => 'string|nullable|unique:vehicles|max:190',
-            'vehicle_license_number'                => 'required|string|unique:vehicles|max:190',
-            'vehicle_serial_number'                 => 'required|digits_between:1,15|unique:vehicles',
-            'vehicle_license_end_date'              => 'required|date',
-            'vehicle_periodic_inspection_end_date'  => 'required|date',
+            'vehicle_license_number'                => 'string|nullable|unique:vehicles|max:190',
+            'vehicle_serial_number'                 => 'string|nullable|digits_between:1,15|unique:vehicles',
+            'vehicle_license_end_date'              => 'date|nullable',
+            'vehicle_periodic_inspection_end_date'  => 'date|nullable',
             'vehicle_balance_card_start_date'       => 'date|nullable|before:vehicle_balance_card_end_date',
             'vehicle_balance_card_end_date'         => 'date|nullable|required_with:vehicle_balance_card_start_date|after:vehicle_periodic_inspection_end_date',
-            'vehicle_current_price'                 => 'required|numeric|min:1',
+            'vehicle_current_price'                 => 'numeric|nullable|min:1',
             'vehicle_notes'                         => 'string|nullable'
         ]);
 
@@ -300,7 +308,7 @@ class VehicleController extends Controller
                 function ($attribute, $value, $fail) {
                     $value  = strtoupper($value);
 
-                    $is_valid_chars = (strlen($value)===strspn($value,"ABJDRSXTEGKLZNHUV"));
+                    $is_valid_chars = (strlen($value)===strspn($value,"ABJDRSXTEGKLZNHUVMI"));
                     if (!$is_valid_chars) {
                         $fail($attribute.' has invalid Alphabets');
                     }
@@ -312,7 +320,7 @@ class VehicleController extends Controller
                 'string',
                 'required_with:vehicle_plate_char_en',
                 function ($attribute, $value, $fail) {
-                    $en_letters_arr  = ['A','B','J','D','R','S','X','T','E','G','K','L','Z','N','H','U','V'];
+                    $en_letters_arr  = ['A','B','J','D','R','S','X','T','E','G','K','L','Z','N','H','U','V','M','I'];
                     $ar_letters_arr  = ['ا','ب','ح','د','ر','س','ص','ط','ع','ق','ك','ل','م','ن','هـ','و','ى'];
 
                     $en_letters = strtoupper(Input::get('vehicle_plate_char_en'));
@@ -321,11 +329,25 @@ class VehicleController extends Controller
                     $text_ar = '';
                     for($i=count($en_letters_split)-1;$i>=0;$i--){
                         $char = $en_letters_split[$i];
-                        $ar_key = $ar_letters_arr[array_search($char,$en_letters_arr)];
+                       /* $ar_key = $ar_letters_arr[array_search($char,$en_letters_arr)];
                         if(strlen($text_ar) ==0){
                             $text_ar .= $ar_key;
                         }else{
                             $text_ar .= ' '.$ar_key;
+                        }*/
+                        $index = array_search($char,$en_letters_arr);
+                        if(false !== $index){
+                            if($index > 0 && $index < count($ar_letters_arr)){
+                                $ar_key = $ar_letters_arr[$index];
+                                if(strlen($text_ar) ==0){
+                                    $text_ar .= $ar_key;
+                                }else{
+                                    $text_ar .= ' '.$ar_key;
+                                }
+                            }else{
+                                $text_ar = $en_letters;
+                                break;
+                            }
                         }
                     }
                     if($text_ar!==$value) {
@@ -360,8 +382,8 @@ class VehicleController extends Controller
             'vehicle_GPS_serial'                    => 'string|nullable|max:190',
             'vehicle_driver_id'                     => 'integer|nullable|exists:vehicle_drivers,id',
             'vehicle_service_location_id'           => 'required|integer|exists:vehicle_service_locations,id',
-            'vehicle_insurance_policy_id'           => 'required|integer|exists:vehicle_insurance_policies,id',
-            'vehicle_insurance_type_id'             => 'required|integer|exists:vehicle_insurance_types,id',
+            'vehicle_insurance_policy_id'           => 'integer|nullable|exists:vehicle_insurance_policies,id',
+            'vehicle_insurance_type_id'             => 'integer|nullable|exists:vehicle_insurance_types,id',
             'vehicle_working_status'                => 'boolean|nullable',
             'vehicle_owner_id'                      => 'required|integer|exists:vehicle_owners,id',
             'vehicle_ownership_status_id'           => 'required|integer|exists:vehicle_ownership_statuses,id',
@@ -384,21 +406,22 @@ class VehicleController extends Controller
                 Rule::unique('vehicles')->ignore($vehicle->id)
             ],
             'vehicle_license_number'                => [
-                'required',
                 'string',
+                'nullable',
                 'max:190',
                 Rule::unique('vehicles')->ignore($vehicle->id)
             ],
             'vehicle_serial_number'                => [
-                'required',
+                'string',
+                'nullable',
                 'digits_between:1,15',
                 Rule::unique('vehicles')->ignore($vehicle->id)
             ],
-            'vehicle_license_end_date'              => 'required|date',
-            'vehicle_periodic_inspection_end_date'  => 'required|date',
+            'vehicle_license_end_date'              => 'date|nullable',
+            'vehicle_periodic_inspection_end_date'  => 'date|nullable',
             'vehicle_balance_card_start_date'       => 'date|nullable|before:vehicle_balance_card_end_date',
             'vehicle_balance_card_end_date'         => 'date|nullable|required_with:vehicle_balance_card_start_date|after:vehicle_periodic_inspection_end_date',
-            'vehicle_current_price'                 => 'required|numeric|min:1',
+            'vehicle_current_price'                 => 'numeric|nullable|min:1',
             'vehicle_notes'                         => 'string|nullable'
         ]);
         $vehicle_plate_exist =  Vehicle::where('vehicle_plate_char_en',$request->vehicle_plate_char_en)

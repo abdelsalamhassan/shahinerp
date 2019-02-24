@@ -5,9 +5,9 @@ namespace Modules\Vms\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Modules\Management\Entities\User;
 
-class VehicleValue extends Model
+class StoreItemUnit extends Model
 {
-    protected $fillable = ['vehicle_id', 'evaluation_year', 'evaluation_amount', 'added_by'];
+    protected $fillable = ['item_unit_ar', 'item_unit_en', 'added_by'];
 
     public function user(){
         return $this->belongsTo(User::class,'added_by');

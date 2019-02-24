@@ -134,7 +134,8 @@
                                         </div>
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">بوليصة التأمين</label>
-                                            <select name="vehicle_insurance_policy_id" id="vehicle_insurance_policy_id" class="select2" required>
+                                            <select name="vehicle_insurance_policy_id" id="vehicle_insurance_policy_id">
+                                                <option></option>
                                                 @forelse($vehicleInsurancePolicies as $insurancePolicy)
                                                     <option value="{{$insurancePolicy->id}}" @if($insurancePolicy->id == $vehicle->vehicle_insurance_policy_id) selected @endif>{{ $insurancePolicy->insuranceCompany->vehicle_insurance_company_ar.' - '.$insurancePolicy->expiry_date }}</option>
                                                 @empty
@@ -199,15 +200,15 @@
                                     <div class="row">
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">رقم الإستمارة</label>
-                                            <input name="vehicle_license_number" type="text" class="form-control input-sm" value="{{ $vehicle->vehicle_license_number }}" required>
+                                            <input name="vehicle_license_number" type="text" class="form-control input-sm" value="{{ $vehicle->vehicle_license_number }}" >
                                         </div>
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">تاريخ إنتهاء الإستمارة</label>
-                                            <input name="vehicle_license_end_date" id="vehicle_license_end_date" type="text" class="form-control txt_date_input" value="{{ $vehicle->vehicle_license_end_date }}" required>
+                                            <input name="vehicle_license_end_date" id="vehicle_license_end_date" type="text" class="form-control txt_date_input" value="{{ $vehicle->vehicle_license_end_date }}" >
                                         </div>
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">تاريخ إنتهاء الفحص الدورى</label>
-                                            <input name="vehicle_periodic_inspection_end_date" id="vehicle_periodic_inspection_end_date" type="text" class="form-control txt_date_input" value="{{ $vehicle->vehicle_periodic_inspection_end_date }}" required>
+                                            <input name="vehicle_periodic_inspection_end_date" id="vehicle_periodic_inspection_end_date" type="text" class="form-control txt_date_input" value="{{ $vehicle->vehicle_periodic_inspection_end_date }}" >
                                         </div>
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">تاريخ بداية كارت الميزان</label>
@@ -234,7 +235,7 @@
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_serial_number')}}</label>
                                             <div>
-                                                <input name="vehicle_serial_number" id="vehicle_serial_number" type="text" value="{{ $vehicle->vehicle_serial_number }}"  class="form-control" required />
+                                                <input name="vehicle_serial_number" id="vehicle_serial_number" type="text" value="{{ $vehicle->vehicle_serial_number }}"  class="form-control" />
                                             </div>
                                         </div>
                                     </div>

@@ -1,5 +1,5 @@
 
-var en_letters  = ['A','B','J','D','R','S','X','T','E','G','K','L','Z','N','H','U','V'];
+var en_letters  = ['A','B','J','D','R','S','X','T','E','G','K','L','Z','N','H','U','V','M','I'];
 var ar_letters  = ['ا','ب','ح','د','ر','س','ص','ط','ع','ق','ك','ل','م','ن','هـ','و','ى'];
 var en_digits   = ['0','1','2','3','4','5','6','7','8','9','10'];
 var ar_digits   = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩','١٠'];
@@ -9,7 +9,7 @@ $(document).ready(function(){
     $('.js-switch-1').each(function() {
         new Switchery($(this)[0], $(this).data());
     });
-    $('button.frm_del_vtype_submit').click(function(){
+    $('body').on('click','button.frm_del_vtype_submit',function(){
         var clickedButton = $(this);
         swal({
             title: "هل تريد حقا حذف العنصر ؟",
@@ -34,6 +34,10 @@ $(document).ready(function(){
     });
 
     $('select#vehicle_driver_id').select2({
+        placeholder: "Select Option",
+        allowClear: true
+    }).trigger('change');
+    $('select#vehicle_insurance_policy_id').select2({
         placeholder: "Select Option",
         allowClear: true
     }).trigger('change');
@@ -91,11 +95,17 @@ $(document).ready(function(){
         if(text.length > 0 && text.length <= 3){
             for(i=text.length-1;i>=0;i--){
                 var char = text[i];
-                var ar_key = ar_letters[en_letters.indexOf(char)];
-                if(text_ar.length ==0){
-                    text_ar += ar_key;
+                var index = en_letters.indexOf(char);
+                if(index >= ar_letters.length){
+                    text_ar = text;
+                    break;
                 }else{
-                    text_ar += ' '+ar_key;
+                    var ar_key = ar_letters[en_letters.indexOf(char)];
+                    if(text_ar.length ==0){
+                        text_ar += ar_key;
+                    }else{
+                        text_ar += ' '+ar_key;
+                    }
                 }
             }
         }
