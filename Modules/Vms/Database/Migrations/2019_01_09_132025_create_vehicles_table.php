@@ -67,7 +67,7 @@ class CreateVehiclesTable extends Migration
             $table->foreign('vehicle_trademark_id')->references('id')->on('vehicle_trademarks');
             $table->foreign('vehicle_model_id')->references('id')->on('vehicle_models');
             $table->foreign('vehicle_color_id')->references('id')->on('vehicle_colors');
-            $table->foreign('vehicle_driver_id')->references('id')->on('vehicle_colors');
+            $table->foreign('vehicle_driver_id')->references('id')->on('vehicle_drivers');
 
             $table->foreign('vehicle_service_location_id')->references('id')->on('vehicle_service_locations');
             $table->foreign('vehicle_insurance_policy_id')->references('id')->on('vehicle_insurance_policies');

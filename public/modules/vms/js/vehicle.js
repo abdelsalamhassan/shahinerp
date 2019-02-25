@@ -149,6 +149,7 @@ $(document).ready(function(){
             { "data": "serial" },
             { "data": "vehicle_classification_ar" },
             { "data": "vehicle_type_ar" },
+            { "data": "vehicle_profile" },
             { "data": "vehicle_trademark_ar" },
             { "data": "vehicle_model_ar" },
             { "data": "vehicle_color_ar" },
@@ -258,7 +259,7 @@ $(document).ready(function(){
     }).trigger('change');
     var attachments_table   = $('table#vehicles_attachments_table').DataTable();
     var accessories_table   = $('table#vehicles_accessories_table').DataTable();
-    var keys_table          = $('table#vehicles_accessories_table').DataTable();
+    var keys_table          = $('table#vehicles_keys_table').DataTable();
 
     $('body').on('click','button.btn_vehicle_attachments',function (e) {
         attachments_table.clear().draw();
