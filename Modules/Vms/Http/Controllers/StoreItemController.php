@@ -25,7 +25,7 @@ class StoreItemController extends Controller
         $itemTypes              = StoreItemType::all();
         $itemTrademarks         = StoreItemTrademark::all();
         $itemUnits              = StoreItemUnit::all();
-        $storeItems             = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit','user']);
+        $storeItems             = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit','user'])->get();
         $pageTitle              = 'مواد المستودع';
         return view('vms::storeItems.index',compact(['pageTitle','itemTypes','itemTrademarks','itemUnits','storeItems']));//,'itemClassifications'
     }

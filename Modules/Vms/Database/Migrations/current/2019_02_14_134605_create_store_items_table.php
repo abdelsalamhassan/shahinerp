@@ -26,7 +26,7 @@ class CreateStoreItemsTable extends Migration
             $table->foreign('item_trademark_id')->references('id')->on('store_item_trademarks');
             $table->foreign('item_unit_id')->references('id')->on('store_item_units');
             $table->foreign('added_by')->references('id')->on('users');
-            $table->unique(['item_type_id', 'item_trademark_id', 'item_specifications']);
+            $table->unique(['item_type_id', 'item_trademark_id', 'item_specifications'],'store_item_unique_description');
 
             $table->timestamps();
         });

@@ -35,15 +35,15 @@
                                 </div>
                                 <div class="form-group">
                                     <label class="control-label mb-10 text-left">إسم السائق - إنجليزي</label>
-                                    <input name="employee_name_en" type="text" class="form-control input-sm" value="{{ old('employee_name_en') }}" required>
+                                    <input name="employee_name_en" type="text" class="form-control input-sm" value="{{ old('employee_name_en') }}" >
                                 </div>
                                 <div class="form-group">
                                     <label class="control-label mb-10 text-left">رقم الهوية - الإقامة</label>
-                                    <input name="employee_identity" type="text" class="form-control input-sm" value="{{ old('employee_identity') }}" required>
+                                    <input name="employee_identity" type="text" class="form-control input-sm" value="{{ old('employee_identity') }}">
                                 </div>
                                 <div class="form-group">
                                     <label class="control-label mb-10 text-left">رقم الجوال</label>
-                                    <input name="employee_mobile_number" type="text" class="form-control input-sm" value="{{ old('employee_mobile_number') }}" required maxlength="10">
+                                    <input name="employee_mobile_number" type="text" class="form-control input-sm" value="{{ old('employee_mobile_number') }}" maxlength="10">
                                 </div>
                                 <div class="form-group mb-0">
                                     <button type="submit" class="btn btn-primary btn-icon-anim">إضافة</button>

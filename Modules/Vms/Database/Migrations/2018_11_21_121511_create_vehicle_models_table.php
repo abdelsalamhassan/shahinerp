@@ -16,11 +16,12 @@ class CreateVehicleModelsTable extends Migration
         Schema::create('vehicle_models', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('vehicle_trademark_id')->unsigned();
-            $table->string('vehicle_model_ar')->unique();
-            $table->string('vehicle_model_en')->unique();
+            $table->string('vehicle_model_ar');
+            $table->string('vehicle_model_en');
             $table->integer('added_by')->unsigned();
             $table->foreign('vehicle_trademark_id')->references('id')->on('vehicle_trademarks');
             $table->foreign('added_by')->references('id')->on('users');
+            $table->unique(['vehicle_trademark_id', 'vehicle_model_ar'],'vehicle_model_unique_key_constraint');
             $table->timestamps();
         });
     }

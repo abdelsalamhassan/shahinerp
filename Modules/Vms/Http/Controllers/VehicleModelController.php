@@ -32,9 +32,18 @@ class VehicleModelController extends Controller
     {
         $request->validate([
             'vehicle_trademark_id'  =>'required|integer|exists:vehicle_trademarks,id',
-            'vehicle_model_ar'      =>'required|unique:vehicle_models|max:190',
-            'vehicle_model_en'      =>'required|unique:vehicle_models|max:190'
+            'vehicle_model_ar'      =>'required|max:190',//unique:vehicle_models|
+            'vehicle_model_en'      =>'required|max:190'//unique:vehicle_models|
         ]);
+        $item_exists = VehicleModel::where([
+            ['vehicle_trademark_id','=',$request->vehicle_trademark_id],
+            ['vehicle_model_ar','=',$request->vehicle_model_ar]
+        ])->get();
+
+
+        if(count($item_exists)){
+            return back()->withErrors(['error_msg'=>'بيانات طراز المركبة تم إدخالها سابقا'])->withInput($request->input());
+        }
 
         $vModel = new VehicleModel([
             'vehicle_trademark_id'  =>$request->vehicle_trademark_id,
@@ -73,14 +82,26 @@ class VehicleModelController extends Controller
             'vehicle_model_ar'      => [
                 'required',
                 'max:190',
-                Rule::unique('vehicle_models')->ignore($vehicleModel->id),
+//                Rule::unique('vehicle_models')->ignore($vehicleModel->id),
             ],
             'vehicle_model_en'      => [
                 'required',
                 'max:190',
-                Rule::unique('vehicle_models')->ignore($vehicleModel->id),
+//                Rule::unique('vehicle_models')->ignore($vehicleModel->id),
             ]
         ]);
+
+
+        $item_exists = VehicleModel::where([
+            ['id','!=',$vehicleModel->id],
+            ['vehicle_trademark_id','=',$request->vehicle_trademark_id],
+            ['vehicle_model_ar','=',$request->vehicle_model_ar]
+        ])->get();
+        if(count($item_exists)){
+            return back()->withErrors(['error_msg'=>'بيانات طراز المركبة تم إدخالها سابقا'])->withInput($request->input());
+        }
+
+
         $vehicleModel->vehicle_trademark_id = $request->vehicle_trademark_id;
         $vehicleModel->vehicle_model_ar     = $request->vehicle_model_ar;
         $vehicleModel->vehicle_model_en     = $request->vehicle_model_en;
