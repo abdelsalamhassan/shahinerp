@@ -519,13 +519,24 @@ $(document).ready(function(){
         }
     });
 
+    var vSettingsPopover ={
+        html        : true,
+        selector    : 'button.btn_options_popover',
+        content     : function(){
+            return $(this).next('div').html();
+        },
+        animation   : true
+    }
+
+    $('body').popover(vSettingsPopover);
+    /*
     $('button.btn_options_popover').popover({
         html        : true,
         content     : function(){
             return $(this).next('div').html();
         },
         animation   : true
-    });
+    });*/
 
     $('body').tooltip( {selector: '[data-toggle=tooltip]'} );
 
