@@ -102,7 +102,7 @@ class VehicleController extends Controller
             'vehicle_trademark_id'                  => 'required|integer|exists:vehicle_trademarks,id',
             'vehicle_model_id'                      => 'required|integer|exists:vehicle_models,id',
             'vehicle_color_id'                      => 'required|integer|exists:vehicle_colors,id',
-            'vehicle_manufacturing_year'            => 'required|integer|between:1970,'.date('Y', strtotime('+1 year')),
+            'vehicle_manufacturing_year'            => 'nullable|integer|between:1970,'.date('Y', strtotime('+1 year')),
             'vehicle_status_id'                     => 'required|integer|exists:vehicle_statuses,id',
             'vehicle_plate_char_en'                 => [
                 'required',
@@ -298,7 +298,7 @@ class VehicleController extends Controller
             'vehicle_trademark_id'                  => 'required|integer|exists:vehicle_trademarks,id',
             'vehicle_model_id'                      => 'required|integer|exists:vehicle_models,id',
             'vehicle_color_id'                      => 'required|integer|exists:vehicle_colors,id',
-            'vehicle_manufacturing_year'            => 'required|integer|between:1970,'.date('Y'),
+            'vehicle_manufacturing_year'            => 'nullable|integer|between:1970,'.date('Y'),
             'vehicle_status_id'                     => 'required|integer|exists:vehicle_statuses,id',
             'vehicle_plate_char_en'                 => [
                 'required',

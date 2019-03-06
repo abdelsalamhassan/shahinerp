@@ -74,9 +74,10 @@
                                         </div>
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_manufacturing_year')}}</label>
-                                            <select name="vehicle_manufacturing_year" id="vehicle_manufacturing_year" class="select2" required>
+                                            <select name="vehicle_manufacturing_year" id="vehicle_manufacturing_year" class="select2optional" >
+                                                <option></option>
                                                 @for($year = (intval(date('Y'))+1);$year>=1970;$year--)
-                                                    <option value="{{$year}}" @if($year == old('vehicle_manufacturing_year') || $year == date('Y')) selected @endif>{{$year }}</option>
+                                                    <option value="{{$year}}" @if($year == old('vehicle_manufacturing_year')) selected @endif>{{$year }}</option>
                                                 @endfor
                                             </select>
                                         </div>

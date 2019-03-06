@@ -41,6 +41,10 @@ $(document).ready(function(){
         placeholder: "Select Option",
         allowClear: true
     }).trigger('change');
+    $('select.select2optional').select2({
+        placeholder: "Select Option",
+        allowClear: true
+    }).trigger('change');
     $('select#vehicle_color_id').change(function(){
         var hex_code = $(this).find('option:selected').attr('title');
         if(hex_code!== null){

@@ -75,7 +75,8 @@
                                         </div>
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">سنة الصنع</label>
-                                            <select name="vehicle_manufacturing_year" id="vehicle_manufacturing_year" class="select2" required>
+                                            <select name="vehicle_manufacturing_year" id="vehicle_manufacturing_year" class="select2optional" >
+                                                <option></option>
                                                 @for($year = intval(date('Y'));$year>=1970;$year--)
                                                     <option value="{{$year}}" @if($year == $vehicle->vehicle_manufacturing_year) selected @endif>{{$year }}</option>
                                                 @endfor
