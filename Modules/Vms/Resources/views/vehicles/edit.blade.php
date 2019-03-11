@@ -200,9 +200,13 @@
                                     </div>
                                     <div class="row">
                                         <div class="form-group col-md-2">
+                                            <label class="control-label mb-10 text-left">وزن المركبة(كجم)</label>
+                                            <input name="vehicle_weight" type="number" min="1" step="1" class="form-control input-sm" value="{{ $vehicle->vehicle_weight }}" >
+                                        </div>
+                                        {{--<div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">رقم الإستمارة</label>
                                             <input name="vehicle_license_number" type="text" class="form-control input-sm" value="{{ $vehicle->vehicle_license_number }}" >
-                                        </div>
+                                        </div>--}}
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">تاريخ إنتهاء الإستمارة</label>
                                             <input name="vehicle_license_end_date" id="vehicle_license_end_date" type="text" class="form-control txt_date_input" value="{{ $vehicle->vehicle_license_end_date }}" >

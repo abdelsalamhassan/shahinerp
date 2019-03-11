@@ -199,9 +199,13 @@
                                     </div>
                                     <div class="row">
                                         <div class="form-group col-md-2">
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_weight')}}</label>
+                                            <input name="vehicle_weight" type="number" min="1" step="1"  class="form-control input-sm" value="{{ old('vehicle_weight') }}" >
+                                        </div>
+                                        {{--<div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_license_number')}}</label>
                                             <input name="vehicle_license_number" type="text" class="form-control input-sm" value="{{ old('vehicle_license_number') }}" >
-                                        </div>
+                                        </div>--}}
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_license_end_date')}}</label>
                                             <input name="vehicle_license_end_date" id="vehicle_license_end_date" type="text" class="form-control txt_date_input" value="{{ old('vehicle_license_end_date') }}" >
@@ -288,7 +292,8 @@
                                             <th>اللون</th>
                                             <th>رقم اللوحة</th>
                                             <th>سنة الصنع</th>
-                                            <th>رقم الإستمارة</th>
+                                            {{--<th>رقم الإستمارة</th>--}}
+                                            <th>وزن المركبة(كجم)</th>
                                             <th>إنتهاء الإستمارة</th>
                                             <th>إنتهاء الفحص</th>
                                             <th>السائق الحالى</th>
@@ -339,7 +344,8 @@
                                                 </table>
                                             </td>
                                             <td>{{$vehicle->vehicle_manufacturing_year}}</td>
-                                            <td>{{$vehicle->vehicle_license_number}}</td><!--vehicle_GPS_serial-->
+                                            {{--<td>{{$vehicle->vehicle_license_number}}</td><!--vehicle_GPS_serial-->--}}
+                                            <td>{{$vehicle->vehicle_weight}}</td>
                                             <td>{{$vehicle->vehicle_license_end_date}}</td>
                                             <td>{{$vehicle->vehicle_periodic_inspection_end_date}}</td>
                                             <td>@if($vehicle->vehicleDriver){{$vehicle->vehicleDriver->employee_name_ar}}@endif</td>

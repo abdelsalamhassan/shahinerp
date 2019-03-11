@@ -56,7 +56,7 @@ class VehicleController extends Controller
     public function index()
     {
         $vehicles                   = Vehicle::with(['vehicleType.vehicleClassification','vehicleTrademark','vehicleModel','vehicleColor','vehicleDriver','serviceLocation','insurancePolicy','vehicleStatus','vehicleOwner','vehicleOwnershipStatus','user'])
-            ->get();//->leftJoin('vehicle_drivers', 'vehicles.vehicle_driver_id', '=', 'vehicle_drivers.id')->select('*','vehicles.created_at','vehicles.id')
+            ->latest()->get();//->leftJoin('vehicle_drivers', 'vehicles.vehicle_driver_id', '=', 'vehicle_drivers.id')->select('*','vehicles.created_at','vehicles.id')
         /*$vehicles->load(['vehicleDriver'=>function($query){
             $query->whereNotNull('vehicle_driver_id');
         }]);*/
@@ -188,7 +188,8 @@ class VehicleController extends Controller
             'vehicle_chassis_number'                => 'string|nullable|unique:vehicles|max:190',
             'vehicle_engine_number'                 => 'string|nullable|unique:vehicles|max:190',
             'vehicle_gear_number'                   => 'string|nullable|unique:vehicles|max:190',
-            'vehicle_license_number'                => 'string|nullable|unique:vehicles|max:190',
+            'vehicle_weight'                        => 'integer|nullable|min:1',
+//            'vehicle_license_number'                => 'string|nullable|unique:vehicles|max:190',
             'vehicle_serial_number'                 => 'string|nullable|digits_between:1,15|unique:vehicles',
             'vehicle_license_end_date'              => 'date|nullable',
             'vehicle_periodic_inspection_end_date'  => 'date|nullable',
@@ -228,7 +229,8 @@ class VehicleController extends Controller
             'vehicle_chassis_number'                => $request->vehicle_chassis_number,
             'vehicle_engine_number'                 => $request->vehicle_engine_number,
             'vehicle_gear_number'                   => $request->vehicle_gear_number,
-            'vehicle_license_number'                => $request->vehicle_license_number,
+            'vehicle_weight'                        => $request->vehicle_weight,
+//            'vehicle_license_number'                => $request->vehicle_license_number,
             'vehicle_serial_number'                 => $request->vehicle_serial_number,
             'vehicle_license_end_date'              => $request->vehicle_license_end_date,
             'vehicle_periodic_inspection_end_date'  => $request->vehicle_periodic_inspection_end_date,
@@ -405,12 +407,13 @@ class VehicleController extends Controller
                 'max:190',
                 Rule::unique('vehicles')->ignore($vehicle->id)
             ],
-            'vehicle_license_number'                => [
+            /*'vehicle_license_number'                => [
                 'string',
                 'nullable',
                 'max:190',
                 Rule::unique('vehicles')->ignore($vehicle->id)
-            ],
+            ],*/
+            'vehicle_weight'                        => 'integer|nullable|min:1',
             'vehicle_serial_number'                => [
                 'string',
                 'nullable',
@@ -461,7 +464,8 @@ class VehicleController extends Controller
             $vehicle->vehicle_chassis_number               = $request->vehicle_chassis_number;
             $vehicle->vehicle_engine_number                = $request->vehicle_engine_number;
             $vehicle->vehicle_gear_number                  = $request->vehicle_gear_number;
-            $vehicle->vehicle_license_number               = $request->vehicle_license_number;
+            $vehicle->vehicle_weight                       = $request->vehicle_weight;
+//            $vehicle->vehicle_license_number               = $request->vehicle_license_number;
             $vehicle->vehicle_serial_number                = $request->vehicle_serial_number;
             $vehicle->vehicle_license_end_date             = $request->vehicle_license_end_date;
             $vehicle->vehicle_periodic_inspection_end_date = $request->vehicle_periodic_inspection_end_date;
