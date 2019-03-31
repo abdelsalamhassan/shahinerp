@@ -243,6 +243,6 @@ Route::prefix('vms')->middleware('auth')->group(function() {
     Route::post('StoreItems','StoreItemController@store');
     Route::get('StoreItems/{storeItem}/edit','StoreItemController@edit');
     Route::put('StoreItems/{storeItem}','StoreItemController@update');
-    //Route::delete('StoreItems/{storeItem}','StoreItemController@destroy');
+//    Route::delete('StoreItems/{storeItem}','StoreItemController@destroy');
     //</editor-fold>
 });

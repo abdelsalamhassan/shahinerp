@@ -20,6 +20,7 @@ class CreateStoreItemsTable extends Migration
             $table->integer('item_trademark_id')->unsigned();
             $table->string('item_specifications');
             $table->integer('item_unit_id')->unsigned();
+            $table->integer('maximum_quantity')->unsigned()->nullable()->default(null);
             $table->decimal('item_current_price',12,2)->default(0);
             $table->integer('added_by')->unsigned();
             $table->foreign('item_type_id')->references('id')->on('store_item_types');

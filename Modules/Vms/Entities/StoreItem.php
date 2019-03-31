@@ -7,7 +7,7 @@ use Modules\Management\Entities\User;
 
 class StoreItem extends Model
 {
-    protected $fillable = [ 'item_type_id', 'item_trademark_id', 'item_specifications','item_unit_id', 'added_by' ];//, 'item_current_cost'
+    protected $fillable = [ 'item_type_id', 'item_trademark_id', 'item_specifications','item_unit_id', 'maximum_quantity', 'added_by' ];//, 'item_current_cost'
 
     public function user(){
         return $this->belongsTo(User::class,'added_by');

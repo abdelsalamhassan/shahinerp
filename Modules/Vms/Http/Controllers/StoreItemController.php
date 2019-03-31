@@ -41,14 +41,16 @@ class StoreItemController extends Controller
             'item_type_id'          =>'required|integer|exists:store_item_types,id',
             'item_trademark_id'     =>'required|integer|exists:store_item_trademarks,id',
             'item_specifications'   =>'required|string|max:190',
-            'item_unit_id'          =>'required|integer|exists:store_item_units,id'
+            'item_unit_id'          =>'required|integer|exists:store_item_units,id',
+            'maximum_quantity'      =>'integer|nullable|min:1'
         ]);
 
         $item_exists = StoreItem::where([
             ['item_type_id','=',$request->item_type_id],
             ['item_trademark_id','=',$request->item_trademark_id],
-            ['item_specifications','=',$request->item_specifications],
-            ['item_unit_id','=',$request->item_unit_id]
+            ['item_specifications','=',$request->item_specifications]
+//            ,
+//            ['item_unit_id','=',$request->item_unit_id]
         ])->get();
 
         if(count($item_exists)){
@@ -60,6 +62,7 @@ class StoreItemController extends Controller
             'item_trademark_id'     =>$request->item_trademark_id,
             'item_specifications'   =>$request->item_specifications,
             'item_unit_id'          =>$request->item_unit_id,
+            'maximum_quantity'      =>$request->maximum_quantity,
             'added_by'               =>Auth::user()->id
         ]);
 
@@ -75,8 +78,11 @@ class StoreItemController extends Controller
      */
     public function edit(StoreItem $storeItem)
     {
-        $pageTitle = 'تعديل تصنيف مواد';
-        return view('vms::storeItems.edit',compact(['pageTitle','storeItemClassification']));
+        $pageTitle = 'تعديل مادة';
+        $itemTypes              = StoreItemType::all();
+        $itemTrademarks         = StoreItemTrademark::all();
+        $itemUnits              = StoreItemUnit::all();
+        return view('vms::storeItems.edit',compact(['pageTitle','storeItem','itemTypes','itemTrademarks','itemUnits']));
     }
 
     /**
@@ -87,19 +93,29 @@ class StoreItemController extends Controller
     public function update(Request $request, StoreItem $storeItem)
     {
         $request->validate([
-            'item_classification_ar' => [
-                'required',
-                'max:190',
-                Rule::unique('store_items')->ignore($storeItem->id),
-            ],
-            'item_classification_en' => [
-                'required',
-                'max:190',
-                Rule::unique('store_items')->ignore($storeItem->id),
-            ]
+            'item_type_id'          =>'required|integer|exists:store_item_types,id',
+            'item_trademark_id'     =>'required|integer|exists:store_item_trademarks,id',
+            'item_specifications'   =>'required|string|max:190',
+            'item_unit_id'          =>'required|integer|exists:store_item_units,id',
+            'maximum_quantity'      =>'integer|nullable|min:1'
         ]);
-        $storeItem->item_classification_ar = $request->item_classification_ar;
-        $storeItem->item_classification_en = $request->item_classification_en;
+
+        $item_exists = StoreItem::where([
+            ['item_type_id','=',$request->item_type_id],
+            ['item_trademark_id','=',$request->item_trademark_id],
+            ['item_specifications','=',$request->item_specifications],
+//            ['item_unit_id','=',$request->item_unit_id],
+            ['id','!=',$storeItem->id]
+        ])->get();
+
+        if(count($item_exists)){
+            return back()->withErrors(['error_msg'=>'بيانات الصنف تم إدخالها سابقا'])->withInput($request->input());
+        }
+        $storeItem->item_type_id        = $request->item_type_id;
+        $storeItem->item_trademark_id   = $request->item_trademark_id;
+        $storeItem->item_specifications = $request->item_specifications;
+        $storeItem->item_unit_id        = $request->item_unit_id;
+        $storeItem->maximum_quantity    = $request->maximum_quantity;
 
 
         if($storeItem->save()){

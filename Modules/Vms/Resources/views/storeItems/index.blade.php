@@ -57,6 +57,10 @@
                                             @endforelse
                                         </select>
                                     </div>
+                                    <div class="form-group col-md-2">
+                                        <label class="control-label mb-10 text-left">الكمية القصوى</label>
+                                        <input name="maximum_quantity" type="number" step="1" class="form-control input-sm" value="{{ old('maximum_quantity') }}" >
+                                    </div>
                                     <div class="form-group pt-30 col-md-2">
                                         <button type="submit" class="btn btn-primary btn-icon-anim">إضافة</button>
                                     </div>
@@ -93,6 +97,7 @@
                                             <th>العلامة التجارية</th>
                                             <th>مواصفات المادة</th>
                                             <th>وحدة التخزين</th>
+                                            <th>الكمية القصوى</th>
                                             <th>أضيف بواسطة</th>
                                             <th>أضيف بتاريخ</th>
                                             <th>الخيارات</th>
@@ -108,6 +113,7 @@
                                             <td>{{$storeItem->itemTrademark->item_trademark_ar}}</td>
                                             <td>{{$storeItem->item_specifications}}</td>
                                             <td>{{$storeItem->itemUnit->item_unit_ar}}</td>
+                                            <td>{{$storeItem->maximum_quantity}}</td>
                                             <td>{{$storeItem->user->name}}</td>
                                             <td>{{$storeItem->created_at}}</td>
                                             <td>

@@ -163,7 +163,7 @@
                 <li>
                     <a href="/vms/Vehicles">بيانات المركبات</a>
                 </li>
-                {{--<li>
+                <li>
                     <a href="javascript:void(0);" data-toggle="collapse" data-target="#vehicles_workshop_store">مستودع الورشة<div class="pull-right"><i class="zmdi zmdi-caret-down"></i></div><div class="clearfix"></div></a>
                     <ul id="vehicles_workshop_store" class="collapse collapse-level-2">
                         <li>
@@ -188,7 +188,7 @@
                             <a href="/vms/StoreItems">أصناف المواد</a>
                         </li>
                     </ul>
-                </li>--}}
+                </li>
             </ul>
         </li>
 		@yield('customLeftMenu')
