@@ -107,6 +107,7 @@
                 <li>
                     <a href="{{url('/vms')}}">الرئيسية</a>
                 </li>
+                @if(Auth::user()->id != 5)
                 <li>
                     <a href="javascript:void(0);" data-toggle="collapse" data-target="#vehicles_data_requirements">مدخلات المركبات<div class="pull-right"><i class="zmdi zmdi-caret-down"></i></div><div class="clearfix"></div></a>
                     <ul id="vehicles_data_requirements" class="collapse collapse-level-2">
@@ -163,6 +164,7 @@
                 <li>
                     <a href="/vms/Vehicles">بيانات المركبات</a>
                 </li>
+                @endif
                 <li>
                     <a href="javascript:void(0);" data-toggle="collapse" data-target="#vehicles_workshop_store">مستودع الورشة<div class="pull-right"><i class="zmdi zmdi-caret-down"></i></div><div class="clearfix"></div></a>
                     <ul id="vehicles_workshop_store" class="collapse collapse-level-2">
