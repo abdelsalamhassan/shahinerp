@@ -162,9 +162,12 @@ Route::prefix('vms')->middleware('auth')->group(function() {
     //<editor-fold>
     Route::get('Vehicles','VehicleController@index');
     Route::post('Vehicles','VehicleController@store');
+    Route::post('ExternalVehicles','VehicleController@storeExternal');
     Route::post('Vehicles/TrademarkModels','VehicleController@getVehicleTrademarkModels');
     Route::get('Vehicles/{vehicle}/edit','VehicleController@edit');
+    Route::get('Vehicles/{vehicle}/editExternal','VehicleController@editExternal');
     Route::put('Vehicles/{vehicle}','VehicleController@update');
+    Route::put('Vehicles/{vehicle}/external','VehicleController@updateExternal');
 
     Route::post('Vehicles/VehicleAttachments','VehicleController@getVehicleAttachments');
     Route::post('Vehicles/AddVehicleAttachment','VehicleController@addVehicleAttachment');
@@ -175,7 +178,23 @@ Route::prefix('vms')->middleware('auth')->group(function() {
 
     Route::post('Vehicles/VehicleKeys','VehicleController@getVehicleKeys');
     Route::post('Vehicles/AddVehicleKey','VehicleController@addVehicleKey');
-    //Route::delete('Vehicles/{vehicle}','VehicleController@destroy');
+    Route::delete('Vehicles/{vehicle}','VehicleController@destroy');
+
+
+
+    /*Vehicles Authorizations*/
+    //<editor-fold>
+    Route::get('Authorizations','AuthorizationController@index');
+    Route::post('Authorizations','AuthorizationController@store');
+    Route::get('Authorizations/{authorization}/edit','AuthorizationController@edit');
+    Route::put('Authorizations/{authorization}','AuthorizationController@update');
+    Route::delete('Authorizations/{authorization}','AuthorizationController@destroy');
+    Route::get('Authorizations/{authorization}/cancel','AuthorizationController@cancel');
+    //</editor-fold>
+
+
+    Route::get('VehiclesReport','VehicleController@vehiclesReport');
+    Route::post('VehiclesReport','VehicleController@exportVehiclesExcel');
     //</editor-fold>
 
 
@@ -244,5 +263,46 @@ Route::prefix('vms')->middleware('auth')->group(function() {
     Route::get('StoreItems/{storeItem}/edit','StoreItemController@edit');
     Route::put('StoreItems/{storeItem}','StoreItemController@update');
 //    Route::delete('StoreItems/{storeItem}','StoreItemController@destroy');
+    //</editor-fold>
+
+    /* Store Items */
+    //<editor-fold>
+//    Route::get('StoreItemEntries','StoreItemEntryController@index');
+//    Route::post('StoreItemEntries','StoreItemEntryController@store');
+//    Route::get('StoreItemEntries/{storeItemEntry}/edit','StoreItemEntryController@edit');
+//    Route::put('StoreItemEntries/{storeItemEntry}','StoreItemEntryController@update');
+//    Route::delete('StoreItemEntries/{storeItemEntry}','StoreItemEntryController@destroy');
+    //</editor-fold>
+
+    /* Purchase Request */
+    //<editor-fold>
+    Route::get('PurchaseRequests','PurchaseRequestController@index');
+    Route::post('PurchaseRequests','PurchaseRequestController@store');
+    Route::post('PurchaseRequests/{purchaseRequest}/addItem','PurchaseRequestController@addPurchaseRequestItem');
+    Route::post('PurchaseRequests/{purchaseRequest}/addService','PurchaseRequestController@addPurchaseRequestService');
+    Route::post('PurchaseRequests/{purchaseRequest}/save','PurchaseRequestController@savePurchaseRequest');
+    Route::post('PurchaseRequests/{purchaseRequest}/approve','PurchaseRequestController@approvePurchaseRequest');
+    Route::get('PurchaseRequests/{purchaseRequest}','PurchaseRequestController@show');
+    Route::get('PurchaseRequests/{purchaseRequest}/print','PurchaseRequestController@printPurchaseRequest');
+    Route::delete('PurchaseRequests/{purchaseRequest}','PurchaseRequestController@destroy');
+    Route::delete('PurchaseRequestItem/{purchaseRequestItem}','PurchaseRequestController@deleteItem');
+    Route::delete('PurchaseRequestService/{purchaseRequestService}','PurchaseRequestController@deleteService');
+    //</editor-fold>
+
+    /* Purchase Invoices */
+    //<editor-fold>
+    Route::get('PurchaseInvoices','PurchaseInvoiceController@index');
+    Route::post('PurchaseInvoices','PurchaseInvoiceController@store');
+    Route::get('PurchaseInvoices/{purchaseInvoice}/edit','PurchaseInvoiceController@edit');
+    Route::post('PurchaseInvoices/{purchaseInvoice}/addItem','PurchaseInvoiceController@addPurchaseInvoiceItem');
+    Route::post('PurchaseInvoices/{purchaseInvoice}/addService','PurchaseInvoiceController@addPurchaseInvoiceService');
+    Route::post('PurchaseInvoices/{purchaseInvoice}/save','PurchaseInvoiceController@savePurchaseInvoice');
+//    Route::post('PurchaseRequests/{purchaseRequest}/approve','PurchaseRequestController@approvePurchaseRequest');
+    Route::get('PurchaseInvoices/{purchaseInvoice}','PurchaseInvoiceController@show');
+    Route::put('PurchaseInvoices/{purchaseInvoice}','PurchaseInvoiceController@update');
+    Route::get('PurchaseInvoices/{purchaseInvoice}/download','PurchaseInvoiceController@downloadInvoiceAttachment');
+    Route::delete('PurchaseInvoices/{purchaseInvoice}','PurchaseInvoiceController@destroy');
+    Route::delete('PurchaseInvoiceItem/{purchaseInvoiceItem}','PurchaseInvoiceController@deleteItem');
+    Route::delete('PurchaseInvoiceService/{purchaseInvoiceService}','PurchaseInvoiceController@deleteService');
     //</editor-fold>
 });

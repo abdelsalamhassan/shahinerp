@@ -15,7 +15,7 @@ class CreateVehicleDriversTable extends Migration
     {
         Schema::create('vehicle_drivers', function (Blueprint $table) {
             $table->increments('id');
-            $table->string('employee_id',10)->unique();
+            $table->string('employee_id',20)->unique();
             $table->string('employee_name_ar');
             $table->string('employee_name_en')->nullable()->default(null);
             $table->string('employee_identity')->nullable()->default(null);

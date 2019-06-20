@@ -5,8 +5,17 @@ namespace Modules\Vms\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Modules\Vms\Entities\StoreItem;
+//use Modules\Vms\Entities\StoreItemType;
+use Modules\Vms\Entities\StoreItemEntry;
+use Modules\Vms\Entities\StorePurchaseRequester;
+use Modules\Vms\Entities\StorePurchaseRequest;
+use Modules\Vms\Entities\PurchaseInvoice;
+use Modules\Vms\Entities\StoreSupplier;
+use Modules\Vms\Entities\Vehicle;
 
-class StorePurchaseRequestController extends Controller
+
+class StoreItemEntryController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -14,7 +23,15 @@ class StorePurchaseRequestController extends Controller
      */
     public function index()
     {
-        return view('vms::index');
+        $storeItems     = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit','user'])->get();
+        $requesters     = StorePurchaseRequester::latest();
+        $requests       = StorePurchaseRequest::latest();
+        $invoices       = PurchaseInvoice::latest();
+        $suppliers      = StoreSupplier::latest();
+        $vehicles       = Vehicle::all();
+        $storeEntries   = StoreItemEntry::with(['storeItem','vehicle','user'])->get();
+        $pageTitle      = 'مدخلات المستودع';
+        return view('vms::storeEntries.index',compact(['pageTitle','storeEntries','storeItems','requesters','requests','invoices','suppliers','vehicles']));
     }
 
     /**

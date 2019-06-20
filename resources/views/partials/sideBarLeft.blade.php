@@ -161,10 +161,19 @@
                         </li>
                     </ul>
                 </li>
+                @endif
                 <li>
                     <a href="/vms/Vehicles">بيانات المركبات</a>
                 </li>
-                @endif
+                <li>
+                    <a href="/vms/Authorizations">تفاويض المركبات</a>
+                </li>
+                <li>
+                    <a href="/vms/PurchaseRequests">طلبات الشراء</a>
+                </li>
+                <li>
+                    <a href="/vms/PurchaseInvoices">فواتير المشتريات</a>
+                </li>
                 <li>
                     <a href="javascript:void(0);" data-toggle="collapse" data-target="#vehicles_workshop_store">مستودع الورشة<div class="pull-right"><i class="zmdi zmdi-caret-down"></i></div><div class="clearfix"></div></a>
                     <ul id="vehicles_workshop_store" class="collapse collapse-level-2">
@@ -188,6 +197,17 @@
                         </li>
                         <li>
                             <a href="/vms/StoreItems">أصناف المواد</a>
+                        </li>
+                        <li>
+                            <a href="/vms/StoreItemEntries">إدخالات المستودع</a>
+                        </li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="javascript:void(0);" data-toggle="collapse" data-target="#vehicles_reports">تقارير المركبات<div class="pull-right"><i class="zmdi zmdi-caret-down"></i></div><div class="clearfix"></div></a>
+                    <ul id="vehicles_reports" class="collapse collapse-level-2">
+                        <li>
+                            <a href="/vms/VehiclesReport">تقرير بيانات المركبات</a>
                         </li>
                     </ul>
                 </li>

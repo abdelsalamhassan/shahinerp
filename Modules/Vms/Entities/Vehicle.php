@@ -3,10 +3,13 @@
 namespace Modules\Vms\Entities;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Management\Entities\User;
 
 class Vehicle extends Model
 {
+    use SoftDeletes;
+    protected $dates = ['deleted_at'];
     protected $fillable = [
         'vehicle_type_id',
         'vehicle_trademark_id',
@@ -39,6 +42,7 @@ class Vehicle extends Model
         'vehicle_balance_card_end_date',
         'vehicle_current_price',
         'vehicle_notes',
+        'is_external_vehicle',
         'vehicle_added_by'
     ];
 

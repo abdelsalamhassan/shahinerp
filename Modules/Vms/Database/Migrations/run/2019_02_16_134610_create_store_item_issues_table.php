@@ -16,6 +16,18 @@ class CreateStoreItemIssuesTable extends Migration
         Schema::create('store_item_issues', function (Blueprint $table) {
             $table->increments('id');
 
+            $table->integer('store_item_id')->unsigned();
+            $table->integer('vehicle_id')->unsigned()->nullable();
+            $table->integer('quantity');
+            $table->decimal('unit_price',12,2);
+            $table->decimal('total_price',12,2);
+            $table->text('issue_notes')->nullable()->default(null);
+            $table->integer('added_by')->unsigned();
+
+            $table->foreign('store_item_id')->references('id')->on('store_items');
+            $table->foreign('vehicle_id')->references('id')->on('vehicles');
+            $table->foreign('added_by')->references('id')->on('users');
+
             $table->timestamps();
         });
     }

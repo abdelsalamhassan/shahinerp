@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateStoreItemEntriesTable extends Migration
+class CreateItemIssueQuantitiesTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,17 +13,17 @@ class CreateStoreItemEntriesTable extends Migration
      */
     public function up()
     {
-        Schema::create('store_item_entries', function (Blueprint $table) {
+        Schema::create('item_issue_quantities', function (Blueprint $table) {
             $table->increments('id');
 
-            $table->integer('store_item_id')->unsigned();
-            $table->integer('vehicle_id')->unsigned()->nullable();
+            $table->integer('item_issue_id')->unsigned();
+            $table->integer('quantity_id')->unsigned();
             $table->integer('quantity');
             $table->decimal('unit_price',12,2);
-            $table->decimal('total_price',12,2);
             $table->integer('added_by')->unsigned();
 
-            $table->foreign('store_item_id')->references('id')->on('store_items');
+            $table->foreign('item_issue_id')->references('id')->on('store_item_issues');
+            $table->foreign('quantity_id')->references('id')->on('store_item_quantities');
             $table->foreign('added_by')->references('id')->on('users');
 
             $table->timestamps();
@@ -37,6 +37,6 @@ class CreateStoreItemEntriesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('store_item_entries');
+        Schema::dropIfExists('item_issue_quantities');
     }
 }

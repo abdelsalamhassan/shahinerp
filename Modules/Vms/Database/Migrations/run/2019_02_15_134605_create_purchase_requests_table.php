@@ -1,0 +1,46 @@
+<?php
+
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
+
+class CreatePurchaseRequestsTable extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('purchase_requests', function (Blueprint $table) {
+            $table->increments('id');
+
+            $table->string('request_number')->unique();
+            $table->date('request_date');
+            $table->text('request_notes')->nullable()->default(null);
+            $table->text('invoice_attachment')->nullable()->default(null);
+            $table->boolean('is_saved')->default(false);
+            $table->timestamp('saved_at')->nullable()->default(null);
+            $table->boolean('is_approved')->nullable()->default(null);
+            $table->integer('approved_by')->unsigned()->nullable()->default(null);
+            $table->timestamp('approved_at')->nullable()->default(null);
+            $table->integer('added_by')->unsigned();
+
+            $table->foreign('added_by')->references('id')->on('users');
+            $table->foreign('approved_by')->references('id')->on('users');
+            $table->timestamps();
+            $table->softDeletes();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('purchase_requests');
+    }
+}

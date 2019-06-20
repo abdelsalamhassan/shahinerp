@@ -1,0 +1,258 @@
+<?php
+
+namespace Modules\Vms\Http\Controllers;
+
+use function back;
+use function count;
+use function date;
+use function dd;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\View\View;
+use function intval;
+use Modules\Vms\Entities\PurchaseRequest;
+use Modules\Vms\Entities\PurchaseRequestItem;
+use Modules\Vms\Entities\PurchaseRequestService;
+use Modules\Vms\Entities\StoreItem;
+use Modules\Vms\Entities\StoreItemUnit;
+use Modules\Vms\Entities\Vehicle;
+use function redirect;
+use function str_pad;
+use const STR_PAD_LEFT;
+use Elibyy\TCPDF\Facades\TCPDF as PDF;
+
+class PurchaseRequestController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     * @return Response
+     */
+    public function index()
+    {
+        $pageTitle          = 'طلبات الشراء';
+        $purchaseRequests   = PurchaseRequest::with(['user'])->get();
+        return view('vms::purchase.index',compact(['pageTitle','purchaseRequests']));
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     * @param Request $request
+     * @return Response
+     */
+    public function store(Request $request)
+    {
+        $openRequest = PurchaseRequest::where('is_saved',0)->where('added_by',Auth::user()->id)->get();
+        if(count($openRequest)){
+            return back()->withErrors(['error_msg'=>'لديك أمر شراء تحت الإنشاء']);
+        }
+        $requestCode = date('Y').date('m').str_pad(1+PurchaseRequest::withTrashed()->where('request_date','like', date('Y-m').'-%')->count(),4,'0',STR_PAD_LEFT);
+        $purchaseRequest = new PurchaseRequest([
+            'request_number'    => $requestCode,
+            'request_date'      => date('Y-m-d'),
+            'added_by'          => Auth::user()->id
+        ]);
+        if($purchaseRequest->save()){
+            return redirect('vms/PurchaseRequests/'.$purchaseRequest->id)->with('success_msg','تم إنشاء طلب الشراء بنجاح');
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية إنشاء طلب الشراء']);
+        }
+    }
+
+    public function savePurchaseRequest(Request $request,PurchaseRequest $purchaseRequest)
+    {
+        $request->validate([
+            'request_notes' => 'string|nullable'
+        ]);
+        if(count($purchaseRequest->items) < 1 || count($purchaseRequest->services) < 1){
+            return back()->withErrors(['error_msg'=>'لم تتم إضافة أى أصناف أو خدمات لطلب الشراء']);
+        }
+        if(Auth::user()->id == $purchaseRequest->user->id){
+            if($purchaseRequest->is_saved){
+                return back()->withErrors(['error_msg'=>'تم حفظ طلب الشراء مسبقا']);
+            }
+            $purchaseRequest->is_saved = true;
+            $purchaseRequest->saved_at = date('Y-m-d H:i:s');
+            $purchaseRequest->request_notes = $request->request_notes;
+
+            if($purchaseRequest->save()){
+                return back()->with('success_msg','تمت عملية حفظ طلب الشراء بنجاح');
+            }else{
+                return back()->withErrors(['error_msg'=>'فشلت عملية حفظ طلب الشراء']);
+            }
+        }else{
+            return back()->withErrors(['error_msg'=>'طلب الشراء غير خاص بك']);
+        }
+    }
+
+    public function approvePurchaseRequest(Request $request,PurchaseRequest $purchaseRequest)
+    {
+        $request->validate([
+            'is_approved' => 'required|boolean'
+        ]);
+
+        if($purchaseRequest->is_approved){
+            return back()->withErrors(['error_msg'=>'تمت الموافقة على طلب الشراء مسبقا']);
+        }
+        $purchaseRequest->is_approved = $request->is_approved;
+        $purchaseRequest->approved_at = date('Y-m-d H:i:s');
+        $purchaseRequest->approved_by = Auth::user()->id;
+
+        if($purchaseRequest->save()){
+            return back()->with('success_msg','تمت عملية الموافقة طلب الشراء بنجاح');
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية الموافقة طلب الشراء']);
+        }
+    }
+
+    /**
+     * Show the specified resource.
+     * @param int $id
+     * @return Response
+     */
+    public function show(PurchaseRequest $purchaseRequest)
+    {
+        $pageTitle  = 'محتويات طلب الشراء';
+        $storeItems = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit'])->get();
+        $vehicles   = Vehicle::where('vehicle_ownership_status_id','!=',3)->latest()->get();
+        $units      = StoreItemUnit::all();
+        $purchaseRequest->load([
+            'items.storeItem.itemType',
+            'items.storeItem.itemTrademark',
+            'items.storeItem.itemUnit',
+            'items.vehicle',
+            'services.unit',
+            'services.vehicle',
+        ]);
+
+//        dd($purchaseRequest->items);
+
+//        dd($purchaseRequest);
+        return view('vms::purchase.show',compact(['pageTitle','purchaseRequest','storeItems','vehicles','units']));
+    }
+
+    public function printPurchaseRequest(PurchaseRequest $purchaseRequest){
+
+        /*$html = '<h1>طلب شراء</h1>';
+
+        PDF::SetTitle('رقم طلب الشراء');
+        PDF::SetFont('aealarabiya', '', 18);
+        PDF::AddPage();
+        PDF::writeHTML($html, true, false, true, false, '');
+
+        PDF::Output('hello_world.pdf');*/
+
+        $html = \Illuminate\Support\Facades\View::make('vms::purchase.print',compact(['pageTitle','purchaseRequest']));
+        $pdf = new PDF();
+        $pdf::SetTitle('Hello World');
+        $pdf::AddPage();
+        $pdf::writeHTML($html, true, false, true, false, '');
+        $pdf::Output('hello_world.pdf');
+/*        $pageTitle          = 'طلبات الشراء';
+        $purchaseRequest->load([
+            'items.storeItem.itemType',
+            'items.storeItem.itemTrademark',
+            'items.storeItem.itemUnit',
+            'items.vehicle',
+            'services.unit',
+            'services.vehicle',
+        ]);
+        return view('vms::purchase.print',compact(['pageTitle','purchaseRequest']));*/
+    }
+
+    public function addPurchaseRequestItem(Request $request,PurchaseRequest $purchaseRequest)
+    {
+        $request->validate([
+            'store_item_id' => 'required|integer|exists:store_items,id',
+            'vehicle_id'    => 'integer|nullable|exists:vehicles,id',
+            'quantity'      => 'required|integer|min:1',
+            'item_notes'    => 'string|nullable'
+        ]);
+
+        $item_exists = $purchaseRequest->items()->where('store_item_id','=',$request->store_item_id)->get();
+
+        if(count($item_exists)){
+            return back()->withErrors(['error_msg'=>'تمت إضافة الصنف مسبقا لطلب الشراء'])->withInput($request->input());
+        }
+
+        $item_store_quantity = intval(StoreItem::find($request->store_item_id)->itemQuantities()->sum('available_quantity'));
+        $item = new PurchaseRequestItem([
+            'request_id'        =>  $purchaseRequest->id,
+            'store_item_id'     =>  $request->store_item_id,
+            'vehicle_id'        =>  $request->vehicle_id,
+            'quantity'          =>  $request->quantity,
+            'stock_quantity'    =>  $item_store_quantity,
+            'item_notes'        =>  $request->item_notes,
+            'added_by'          => Auth::user()->id
+        ]);
+        if($item->save()){
+            return back()->with('success_msg','تمت عملية إضافة الصنف بنجاح');
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية إضافة الصنف'])->withInput($request->input());
+        }
+    }
+
+    public function addPurchaseRequestService(Request $request,PurchaseRequest $purchaseRequest)
+    {
+        $request->validate([
+            'service_description'   => 'required|string',
+            'unit_id'               => 'required|integer|exists:store_item_units,id',
+            'vehicle_id'            => 'integer|nullable|exists:vehicles,id',
+            'quantity'              => 'required|integer|min:1',
+            'service_notes'         => 'string|nullable'
+        ]);
+
+        $item_exists = $purchaseRequest->services()->where('service_description','=',$request->service_description)->get();
+
+        if(count($item_exists)){
+            return back()->withErrors(['error_msg'=>'تمت إضافة الخدمة مسبقا لطلب الشراء'])->withInput($request->input());
+        }
+
+        $service = new PurchaseRequestService([
+            'request_id'            =>  $purchaseRequest->id,
+            'service_description'   =>  $request->service_description,
+            'unit_id'               =>  $request->unit_id,
+            'vehicle_id'            =>  $request->vehicle_id,
+            'quantity'              =>  $request->quantity,
+            'service_notes'         =>  $request->service_notes,
+            'added_by'              => Auth::user()->id
+        ]);
+        if($service->save()){
+            return back()->with('success_msg','تمت عملية إضافة الخدمة بنجاح');
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية إضافة الخدمة'])->withInput($request->input());
+        }
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     * @param int $id
+     * @return Response
+     */
+    public function destroy(PurchaseRequest $purchaseRequest)
+    {
+        //
+        if($purchaseRequest->delete()){
+            return back()->with('success_msg','تمت عملية الحذف بنجاح');
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+        }
+    }
+
+    public function deleteItem(PurchaseRequestItem $purchaseRequestItem){
+        if($purchaseRequestItem->delete()){
+            return back()->with('success_msg','تمت عملية الحذف بنجاح');
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+        }
+    }
+
+    public function deleteService(PurchaseRequestService $purchaseRequestService){
+        if($purchaseRequestService->delete()){
+            return back()->with('success_msg','تمت عملية الحذف بنجاح');
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+        }
+    }
+}

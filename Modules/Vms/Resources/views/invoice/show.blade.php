@@ -1,0 +1,335 @@
+@extends('layouts.main')
+
+@section('addStyles')
+    <link href="{{Module::asset('Vms:css/vehicle.css')}}" rel="stylesheet" type="text/css"/>
+@endsection
+
+@section('pageContent')
+    @if(!$purchaseInvoice->is_saved)
+    <!-- Form Row -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="panel panel-default card-view border-panel">
+                <div class="refresh-container">
+                    <div class="la-anim-1"></div>
+                </div>
+                <div class="panel-heading">
+                    <div class="pull-left">
+                        <h6 class="panel-title txt-dark">إضافة عناصر الفاتورة</h6>
+                    </div>
+                    <div class="pull-right">
+                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
+                            <i class="zmdi zmdi-chevron-down"></i>
+                            <i class="zmdi zmdi-chevron-up"></i>
+                        </a>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                <div  id="collapse_1" class="panel-wrapper collapse in">
+                    <div  class="panel-body">
+                        <div  class="pills-struct">
+                            <ul role="tablist" class="nav nav-pills nav-pills-rounded">
+                                <li @if(!old('service_description')) class="active" @endif role="presentation"><a aria-expanded="true"  data-toggle="tab" role="tab" id="tab_add_request_item_lnk" href="#tab_add_request_item">إضافة أصناف</a></li>
+                                <li role="presentation" @if(old('service_description')) class="active" @endif><a  data-toggle="tab" id="tab_add_request_service_lnk" role="tab" href="#tab_add_request_service" aria-expanded="false">إضافة خدمات</a></li>
+                            </ul>
+                            <div class="tab-content">
+                                <div id="tab_add_request_item" class="tab-pane fade @if(!old('service_description')) active in @endif" role="tabpanel">
+                                    <div class="form-wrap">
+                                        <form action="/vms/PurchaseInvoices/{{$purchaseInvoice->id}}/addItem" method="post">
+                                            @csrf
+                                            <div class="form-body">
+                                                <div class="row">
+                                                    <div class="form-group col-md-2">
+                                                        <label class="control-label mb-10 text-left">إسم الصنف</label>
+                                                        <select name="store_item_id" id="store_item_id" required class="select2" style="direction: ltr">
+                                                            @forelse($storeItems as $storeItem)
+                                                                <option value="{{$storeItem->id}}" @if($storeItem->id == old('store_item_id')) selected @endif>
+                                                                    {{ $storeItem->itemType->item_type_ar }} -
+                                                                    {{ $storeItem->itemTrademark->item_trademark_ar }} -
+                                                                    {{ $storeItem->item_specifications }}
+                                                                    ({{ $storeItem->itemUnit->item_unit_ar }})
+                                                                </option>
+                                                            @empty
+                                                            @endforelse
+                                                        </select>
+                                                    </div>
+                                                    <div class="form-group col-md-2">
+                                                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}الكمية المطلوبة</label>
+                                                        <input name="quantity" id="item_quantity" type="number" min="1" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
+                                                    </div>
+                                                    <div class="form-group col-md-2">
+                                                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}سعر الوحدة</label>
+                                                        <input name="unit_price" id="item_unit_price" type="number" min="1.00" step="0.01" class="form-control input-sm" value="@if(old('unit_price')){{ old('unit_price') }}@else{{'1.00'}}@endif" >
+                                                    </div>
+                                                    <div class="form-group col-md-2">
+                                                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}إجمالى السعر</label>
+                                                        <input name="total_price" readonly id="item_total_price" type="number" min="1.00" step="0.01" class="form-control input-sm" value="@if(old('total_price')){{ old('total_price') }}@else{{'1.00'}}@endif" >
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="form-group col-md-4">
+                                                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_notes')--}}الملاحظات</label>
+
+                                                        <textarea name="item_notes" id="item_notes" class="form-control" rows="3" style="resize: none;"></textarea>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group mb-0">
+                                                <button type="submit" class="btn btn-primary btn-icon btn-icon-anim">
+                                                    <span>إضافة الصنف للفاتورة</span>
+                                                    <i class="fa fa-plus"></i>
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                                <div id="tab_add_request_service" class="tab-pane fade @if(old('service_description')) active in @endif" role="tabpanel">
+                                    <div class="form-wrap">
+                                        <form action="/vms/PurchaseInvoices/{{$purchaseInvoice->id}}/addService" method="post">
+                                            @csrf
+                                            <div class="form-body">
+                                                <div class="row">
+                                                    <div class="form-group col-md-2">
+                                                        <label class="control-label mb-10 text-left">وصف الخدمة المطلوبة</label>
+                                                        <input type="text" name="service_description" id="service_description" required class="form-control input-sm" />
+                                                    </div>
+                                                    <div class="form-group col-md-2">
+                                                        <label class="control-label mb-10 text-left">الوحدة</label>
+                                                        <select name="unit_id" id="unit_id" required class="select2" style="direction: ltr">
+                                                            @forelse($units as $unit)
+                                                                <option value="{{$unit->id}}" @if($unit->id == old('unit_id')) selected @endif>
+                                                                    {{ $unit->item_unit_ar }}
+                                                                </option>
+                                                            @empty
+                                                            @endforelse
+                                                        </select>
+                                                    </div>
+                                                    <div class="form-group col-md-2">
+                                                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}الكمية المطلوبة</label>
+                                                        <input name="quantity" id="service_quantity" type="number" min="1" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
+                                                    </div>
+                                                    <div class="form-group col-md-2">
+                                                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}سعر الوحدة</label>
+                                                        <input name="unit_price" id="service_unit_price" type="number" min="1" step="0.01" class="form-control input-sm" value="@if(old('unit_price')){{ old('unit_price') }}@else{{'1'}}@endif" >
+                                                    </div>
+                                                    <div class="form-group col-md-2">
+                                                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}السعر الإجمالى</label>
+                                                        <input name="total_price" id="service_total_price" readonly type="number" min="1" step="0.01" class="form-control input-sm" value="@if(old('total_price')){{ old('total_price') }}@else{{'1'}}@endif" >
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="form-group col-md-4">
+                                                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_notes')--}}الملاحظات</label>
+
+                                                        <textarea name="service_notes" class="form-control" rows="3" style="resize: none;"></textarea>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="form-group mb-0">
+                                                <button type="submit" class="btn btn-primary btn-icon btn-icon-anim">
+                                                    <span>إضافة الخدمة للفاتورة</span>
+                                                    <i class="fa fa-plus"></i>
+                                                </button>
+                                            </div>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /Form Row -->
+    @endif
+
+    <!-- DataTable Row -->
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="panel panel-default border-panel card-view">
+                <div class="panel-heading">
+                    <div class="pull-left">
+                        <h6 class="panel-title txt-dark">عناصر الفاتورة رقم : {{$purchaseInvoice->invoice_number}} للمورد : {{$purchaseInvoice->supplier->supplier_name_ar}}</h6>
+                    </div>
+                    {{--<div class="pull-right">
+                        <a href="/vms/PurchaseInvoices/{{$purchaseInvoice->id}}/print" title="طباعة طلب الشراء" target="_blank">
+                            <i class="fa fa-print fa-2x"></i>
+                        </a>
+                    </div>--}}
+                    <div class="clearfix"></div>
+                </div>
+                <div class="panel-wrapper collapse in">
+                    <div class="panel-body">
+                        <div class="table-wrap">
+                            <div class="table-responsive">
+                                <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
+                                    <thead class="bg-primary txt-light">
+                                    <tr>
+                                        <th>#</th>
+                                        <th>وصف الصنف أو الخدمة</th>
+                                        <th>الوحدة</th>
+                                        <th>الكمية</th>
+                                        <th>سعر الوحدة</th>
+                                        <th>الإجمالى</th>
+                                        <th>ملاحظات</th>
+                                        <th>أضيف بواسطة</th>
+                                        <th>أضيف بتاريخ</th>
+                                        <th>الخيارات</th>
+                                    </tr>
+                                    </thead>
+
+                                    <tbody>
+                                    @forelse($purchaseInvoice->items as $item)
+                                        <tr>
+                                            <td>{{$loop->iteration}}</td>
+                                            <td>
+                                                {{ $item->storeItem->itemType->item_type_ar }} -
+                                                {{ $item->storeItem->itemTrademark->item_trademark_ar }} -
+                                                {{ $item->storeItem->item_specifications }}
+                                            </td>
+                                            <td>{{ $item->storeItem->itemUnit->item_unit_ar }}</td>
+                                            <td>{{ $item->quantity }}</td>
+                                            <td>{{ $item->unit_price }}</td>
+                                            <td>{{ $item->total_price }}</td>
+                                            <td>{{ $item->item_notes }}</td>
+                                            <td>{{ $item->user->name }}</td>
+                                            <td>{{ $item->created_at }}</td>
+                                            <td>
+                                                @if(! $purchaseInvoice->is_saved)
+                                                <form class="inline-block frm_del_vClassification" method="post" action="/vms/PurchaseInvoiceItem/{{$item->id}}">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
+                                                        <i class="fa fa-trash"></i>
+                                                    </button>
+                                                </form>
+                                                @else
+                                                    {{'--'}}
+                                                @endif
+                                            </td>
+                                        </tr>
+                                    @empty
+                                    @endforelse
+
+                                    @forelse($purchaseInvoice->services as $service)
+                                        <tr>
+                                            <td>{{$loop->iteration}}</td>
+                                            <td>
+                                                {{ $service->service_description }}
+                                            </td>
+                                            <td>{{ $service->unit->item_unit_ar }}</td>
+                                            <td>{{ $service->quantity }}</td>
+                                            <td>{{ $service->unit_price }}</td>
+                                            <td>{{ $service->total_price }}</td>
+                                            <td>{{ $service->service_notes }}</td>
+                                            <td>{{ $service->user->name }}</td>
+                                            <td>{{ $service->created_at }}</td>
+                                            <td>
+                                                @if(! $purchaseInvoice->is_saved)
+                                                <form class="inline-block frm_del_vClassification" method="post" action="/vms/PurchaseInvoiceService/{{$service->id}}">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
+                                                        <i class="fa fa-trash"></i>
+                                                    </button>
+                                                </form>
+                                                    @else
+                                                    {{'--'}}
+                                                @endif
+                                            </td>
+                                        </tr>
+                                    @empty
+                                    @endforelse
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <hr class="light-grey-hr" />
+                        <h6>إجمالى قيمة الفاتورة  : {{$purchaseInvoice->total_amount}} SAR</h6>
+                        <hr class="light-grey-hr" />
+                        <div class="row">
+                            <div class="col-sm-4">
+                            </div>
+                            <div class="col-sm-4 text-center">
+                                @if(!$purchaseInvoice->is_saved)
+                                    <form class="inline-block" style="width: 75%;" method="post" action="/vms/PurchaseInvoices/{{$purchaseInvoice->id}}/save">
+                                        @csrf
+                                @endif
+                                        <div class="form-group">
+                                            <textarea name="invoice_notes" class="form-control" rows="5" style="resize: none;" placeholder="الملاحظات..." @if($purchaseInvoice->is_saved){{'disabled'}}@endif>{{$purchaseInvoice->invoice_notes}}</textarea>
+                                        </div>
+
+                                        @if(!$purchaseInvoice->is_saved)
+                                            <div class="form-group">
+                                                <button type="submit" class="btn btn-success btn-icon btn-icon-anim">
+                                                    <span>حفظ طلب الشراء</span>
+                                                    <i class="fa fa-save"></i>
+                                                </button>
+                                            </div>
+                                        @endif
+
+                                @if(!$purchaseInvoice->is_saved)
+                                    </form>
+                                @endif
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /DataTable Row -->
+@endsection
+
+@section('addCustomScripts')
+    <script>
+        $(document).ready(function(){
+            $('#item_quantity,#item_unit_price').change(function(){
+                var quantity    = parseInt($('#item_quantity').val());
+                var unitPrice   = parseFloat($('#item_unit_price').val());//($(this).val()).toFixed(2)
+                if(!isNaN(quantity) && !isNaN(unitPrice) && quantity > 0 && unitPrice > 0){
+                    $('#item_unit_price').val(unitPrice.toFixed(2));
+                    var totalPrice  = parseFloat(quantity*unitPrice).toFixed(2);
+                    $('#item_total_price').val(totalPrice);
+                }else{
+                    showError("Error","يرجى التأكد من القيم المدخلة")
+                }
+            });
+            $('#service_quantity,#service_unit_price').change(function(){
+                var quantity    = parseInt($('#service_quantity').val());
+                var unitPrice   = parseFloat($('#service_unit_price').val());//($(this).val()).toFixed(2)
+                if(!isNaN(quantity) && !isNaN(unitPrice) && quantity > 0 && unitPrice > 0){
+                    $('#service_unit_price').val(unitPrice.toFixed(2));
+                    var totalPrice  = parseFloat(quantity*unitPrice).toFixed(2);
+                    $('#service_total_price').val(totalPrice);
+                }else{
+                    showError("Error","يرجى التأكد من القيم المدخلة")
+                }
+            });
+        });
+
+        $('button.frm_del_vClassification_submit').click(function(){
+            var clickedButton = $(this);
+            swal({
+                title: "هل تريد حقا حذف العنصر ؟",
+                text: "سيتم حذف العنصر نهائيا من النظام",
+                type: "warning",
+                showCancelButton: true,
+                dangerMode: true,
+                confirmButtonText: "حذف العنصر",
+                confirmButtonColor: "red",
+                cancelButtonText: "إلغاء",
+                closeOnConfirm: false
+            }, function(isConfirmed){
+                if(isConfirmed){
+                    clickedButton.closest('form').submit();
+                }else{
+                    return false;
+                }
+            });
+        });
+    </script>
+@endsection
+

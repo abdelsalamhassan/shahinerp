@@ -56,6 +56,6 @@ div.datatable_div_slider {
     display: none;
 }
 
-table#vehicles_table{
-    width: 100%;
+table.vehicles_data_table{
+    width: 100% !important;
 }

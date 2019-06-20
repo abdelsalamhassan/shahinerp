@@ -98,6 +98,8 @@
                                             <th>مواصفات المادة</th>
                                             <th>وحدة التخزين</th>
                                             <th>الكمية القصوى</th>
+                                            <th>الكمية الحرة</th>
+                                            <th>الكمية المخصصة</th>
                                             <th>أضيف بواسطة</th>
                                             <th>أضيف بتاريخ</th>
                                             <th>الخيارات</th>
@@ -113,7 +115,9 @@
                                             <td>{{$storeItem->itemTrademark->item_trademark_ar}}</td>
                                             <td>{{$storeItem->item_specifications}}</td>
                                             <td>{{$storeItem->itemUnit->item_unit_ar}}</td>
-                                            <td>{{$storeItem->maximum_quantity}}</td>
+                                            <td>@if(!is_null($storeItem->maximum_quantity)){{$storeItem->maximum_quantity}}@else{{'--'}}@endif</td>
+                                            <td>{{$storeItem->itemFreeQuantity()}}</td>
+                                            <td>{{$storeItem->itemReservedQuantity()}}</td>
                                             <td>{{$storeItem->user->name}}</td>
                                             <td>{{$storeItem->created_at}}</td>
                                             <td>

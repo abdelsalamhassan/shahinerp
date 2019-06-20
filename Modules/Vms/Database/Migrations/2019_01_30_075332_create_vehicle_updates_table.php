@@ -17,8 +17,8 @@ class CreateVehicleUpdatesTable extends Migration
             $table->increments('id');
             $table->integer('vehicle_id')->unsigned();
             $table->string('modified_attribute');
-            $table->string('old_value')->nullable()->default(null);
-            $table->string('new_value')->nullable()->default(null);
+            $table->text('old_value')->nullable()->default(null);
+            $table->text('new_value')->nullable()->default(null);
             $table->integer('old_reference')->unsigned()->nullable()->default(null);
             $table->integer('new_reference')->unsigned()->nullable()->default(null);
             $table->integer('modified_by')->unsigned();

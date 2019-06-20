@@ -30,7 +30,7 @@ $(document).ready(function(){
     });//txt_date_input
 
     $('input.txt_date_input').datetimepicker({
-        format: 'Y-MM-D'
+        format: 'YYYY-MM-DD'
     });
 
     $('select#vehicle_driver_id').select2({
@@ -45,16 +45,20 @@ $(document).ready(function(){
         placeholder: "Select Option",
         allowClear: true
     }).trigger('change');
-    $('select#vehicle_color_id').change(function(){
+    $('select.select2optionalAll').select2({
+        placeholder: "الكل"
+    }).trigger('change');
+    $('select#vehicle_color_id,select#ex_vehicle_color_id').change(function(){
         var hex_code = $(this).find('option:selected').attr('title');
         if(hex_code!== null){
-            $('div#icolor_preview').css('background-color',hex_code);
+            $(this).parent('div').next('div').children('div').css('background-color',hex_code);
+            // $('div#icolor_preview').css('background-color',hex_code);
         }else{
             showError('Error', 'Invalid Color Code');
         }
     });
 
-    $('select#vehicle_trademark_id').change(function(){
+    $('select#vehicle_trademark_id:not([multiple])').change(function(){
         var trademark   = $(this).val();
         var csrf        = $('meta[name="csrf-token"]').attr('content');
         $('select#vehicle_model_id').empty();
@@ -87,13 +91,13 @@ $(document).ready(function(){
         });
     });
 
-    $('input#vehicle_plate_char_en').keypress(function(event){
+    $('input#vehicle_plate_char_en,input#ex_vehicle_plate_char_en').keypress(function(event){
         var key         = event.key.toUpperCase();
         if(-1 == $.inArray(key,en_letters)){
             return false;
         }
     });
-    $('input#vehicle_plate_char_en').keyup(function(){
+    $('input#vehicle_plate_char_en,input#ex_vehicle_plate_char_en').keyup(function(){
         var text    = $(this).val().toUpperCase();
         var text_ar = '';
         if(text.length > 0 && text.length <= 3){
@@ -114,14 +118,18 @@ $(document).ready(function(){
             }
         }
         $(this).val(text);
-        $('input#vehicle_plate_char_ar').val(text_ar);
+        if($(this).attr('id')== 'vehicle_plate_char_en'){
+            $('input#vehicle_plate_char_ar').val(text_ar);
+        }else if($(this).attr('id')== 'ex_vehicle_plate_char_en'){
+            $('input#ex_vehicle_plate_char_ar').val(text_ar);
+        }
     });
-    $('input#vehicle_plate_no_en').keypress(function(event){
+    $('input#vehicle_plate_no_en,input#ex_vehicle_plate_no_en').keypress(function(event){
         if(event.keyCode < 48 || event.keyCode > 57){
             return false;
         }
     });
-    $('input#vehicle_plate_no_en').keyup(function(){
+    $('input#vehicle_plate_no_en,input#ex_vehicle_plate_no_en').keyup(function(){
         var number  = parseInt($(this).val());
         var text    = '';
         var text_ar = '';
@@ -139,10 +147,14 @@ $(document).ready(function(){
             }
         }
         $(this).val(text);
-        $('input#vehicle_plate_no_ar').val(text_ar);
+        if($(this).attr('id') == 'vehicle_plate_no_en'){
+            $('input#vehicle_plate_no_ar').val(text_ar);
+        }else if($(this).attr('id') == 'ex_vehicle_plate_no_en'){
+            $('input#ex_vehicle_plate_no_ar').val(text_ar);
+        }
     });
 
-    var vehiclesTable = $('table#vehicles_table').DataTable({
+    /*var vehiclesTable = */$('table.vehicles_data_table').DataTable({
         "columns": [
             {
                 "class":          "details-control",
@@ -236,9 +248,9 @@ $(document).ready(function(){
     }
 
     // Add event listener for opening and closing details
-    $('table#vehicles_table tbody').on('click', 'td.details-control', function () {
+    $('table.vehicles_data_table tbody').on('click', 'td.details-control', function () {
         var tr = $(this).closest('tr');
-        var row = vehiclesTable.row( tr );
+        var row = /*vehiclesTable*/$(this).closest('table.vehicles_data_table').DataTable().row( tr );
 
         if ( row.child.isShown() ) {
             // This row is already open - close it
