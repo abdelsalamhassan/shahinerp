@@ -267,7 +267,7 @@
                                         </div>
 
                                         @if(!$purchaseRequest->is_saved)
-                                            <div class="form-group">
+                                            <div class="form-group inline-block">
                                                 <button type="submit" class="btn btn-success btn-icon btn-icon-anim">
                                                     <span>حفظ طلب الشراء</span>
                                                     <i class="fa fa-save"></i>
@@ -276,7 +276,7 @@
                                         @endif
                                         @if($purchaseRequest->is_saved && $purchaseRequest->is_approved===null)
 
-                                            <div class="form-group">
+                                            <div class="form-group inline-block">
                                                 <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_owner_id')--}}هل توافق على أمر الشراء ؟</label>
                                                 <div class="radio-list">
                                                     <div class="radio-inline pl-50">
@@ -299,6 +299,15 @@
                                             </button>
                                         @endif
 
+                                        @if(!$purchaseRequest->request_attachment)
+                                            <div class="form-group inline-block">
+                                                <button type="button" id="btn_purchase_attachment" class="btn btn-primary btn-sm btn-icon btn-icon-anim inline-block">
+                                                    <span>إضافة المرفق</span>
+                                                    <i class="fa fa-paperclip"></i>
+                                                </button>
+                                            </div>
+                                        @endif
+
                                 @if((!$purchaseRequest->is_saved) || ($purchaseRequest->is_saved && $purchaseRequest->is_approved===null))
                                     </form>
                                 @endif
@@ -311,6 +320,40 @@
         </div>
     </div>
     <!-- /DataTable Row -->
+
+
+    <!-- Vehicle Attachments Modal -->
+    <div id="purchase_attachment_modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+        <div class="modal-dialog bd-example-modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                    <h5 class="modal-title">مرفقات طلب الشراء</h5>
+                </div>
+                <div class="modal-body">
+                    <form id="frm_add_vehicle_attachment" method="post" action="/vms/PurchaseRequests/{{$purchaseRequest->id}}/upload" enctype="multipart/form-data">
+                        @csrf
+                        <div class="form-group">
+                            <label for="attachment_notes" class="control-label mb-10">المرفق:</label>
+                            <div class="fileinput fileinput-new input-group" data-provides="fileinput">
+                                <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
+                                <span class="input-group-addon fileupload btn btn-info btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">إختر المرفق</span> <span class="fileinput-exists btn-text">تغيير</span>
+                                <input type="file" name="request_attachment" id="request_attachment" class="upload" required>
+                            </span><a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text"> حذف</span></a>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary btn-icon-anim">إضافة المرفق</button>
+                        </div>
+                    </form>
+                    </table>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection
 
 @section('addCustomScripts')
@@ -319,6 +362,9 @@
             var sel = $('select.select2optional').select2({
                 placeholder: 'بدون مركبة'
             }).trigger('change');
+            $('button#btn_purchase_attachment').click(function () {
+                $('div#purchase_attachment_modal').modal();
+            })
         });
 
         $('button.frm_del_vClassification_submit').click(function(){

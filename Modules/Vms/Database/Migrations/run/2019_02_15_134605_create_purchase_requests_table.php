@@ -19,7 +19,7 @@ class CreatePurchaseRequestsTable extends Migration
             $table->string('request_number')->unique();
             $table->date('request_date');
             $table->text('request_notes')->nullable()->default(null);
-            $table->text('invoice_attachment')->nullable()->default(null);
+            $table->text('request_attachment')->nullable()->default(null);
             $table->boolean('is_saved')->default(false);
             $table->timestamp('saved_at')->nullable()->default(null);
             $table->boolean('is_approved')->nullable()->default(null);

@@ -13,6 +13,7 @@ class PurchaseRequest extends Model
         'request_number',
         'request_date',
         'request_notes',
+        'request_attachment',
         'is_saved',
         'saved_at',
         'is_approved',

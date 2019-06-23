@@ -191,7 +191,7 @@ class PurchaseInvoiceController extends Controller
         }
         if(Auth::user()->id == $purchaseInvoice->user->id){
             if($purchaseInvoice->is_saved){
-                return back()->withErrors(['error_msg'=>'تم حفظ طلب الشراء مسبقا']);
+                return back()->withErrors(['error_msg'=>'تم حفظ الفاتورة مسبقا']);
             }
             $purchaseInvoice->is_saved = true;
             $purchaseInvoice->saved_at = date('Y-m-d H:i:s');

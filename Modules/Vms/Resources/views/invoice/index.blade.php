@@ -100,6 +100,7 @@
                                             <th>إسم المورد</th>
                                             <th>تاريخ الفاتورة</th>
                                             <th>قيمة الفاتورة</th>
+                                            <th>حالة الفاتورة</th>
                                             <th>الملاحظات</th>
                                             <th>أضيف بواسطة</th>
                                             <th>أضيف بتاريخ</th>
@@ -115,6 +116,13 @@
                                             <td>{{$invoice->supplier->supplier_name_ar}}</td>
                                             <td>{{$invoice->invoice_date}}</td>
                                             <td>{{$invoice->total_amount}}</td>
+                                            <td>
+                                                @if($invoice->is_saved)
+                                                    <span class="label label-success font-15 bold">تم الحفظ</span>
+                                                    @else
+                                                    <span class="label label-default font-15 bold">تحت الإنشاء</span>
+                                                @endif
+                                            </td>
                                             <td>{{$invoice->invoice_notes}}</td>
                                             <td>{{$invoice->user->name}}</td>
                                             <td>{{$invoice->created_at}}</td>
@@ -155,6 +163,7 @@
         </div>
     </div>
     <!-- /DataTable Row -->
+
 @endsection
 
 

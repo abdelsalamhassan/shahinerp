@@ -263,7 +263,7 @@
                                         @if(!$purchaseInvoice->is_saved)
                                             <div class="form-group">
                                                 <button type="submit" class="btn btn-success btn-icon btn-icon-anim">
-                                                    <span>حفظ طلب الشراء</span>
+                                                    <span>حفظ بيانات الفاتورة</span>
                                                     <i class="fa fa-save"></i>
                                                 </button>
                                             </div>

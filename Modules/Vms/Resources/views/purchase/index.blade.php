@@ -45,6 +45,7 @@
                                             <th>رقم طلب الشراء</th>
                                             <th>تاريخ طلب الشراء</th>
                                             <th>حالة طلب الشراء</th>
+                                            <th>الملاحظات</th>
                                             <th>أضيف بواسطة</th>
                                             <th>أضيف بتاريخ</th>
                                             <th>الخيارات</th>
@@ -70,6 +71,7 @@
                                                     <span class="label label-warning font-15 bold">غير معرف</span>
                                                 @endif
                                             </td>
+                                            <td>{{$purchaseRequest->request_notes}}</td>
                                             <td>{{$purchaseRequest->user->name}}</td>
                                             <td>{{$purchaseRequest->created_at}}</td>
                                             <td>
@@ -78,6 +80,14 @@
                                                         <i class="fa fa-folder-open"></i>
                                                     </button>
                                                 </a>
+                                                @if($purchaseRequest->request_attachment)
+
+                                                    <a href="/vms/PurchaseRequests/{{$purchaseRequest->id}}/download" target="_blank">
+                                                        <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
+                                                            <i class="fa fa-download"></i>
+                                                        </button>
+                                                    </a>
+                                                @endif
                                                 @if(!$purchaseRequest->is_saved)
                                                 <form class="inline-block frm_del_vClassification" method="post" action="/vms/PurchaseRequests/{{$purchaseRequest->id}}">
                                                     @csrf

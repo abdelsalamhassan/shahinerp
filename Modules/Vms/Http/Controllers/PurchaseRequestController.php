@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 use function intval;
 use Modules\Vms\Entities\PurchaseRequest;
@@ -106,6 +107,31 @@ class PurchaseRequestController extends Controller
         }
     }
 
+    public function uploadAttachment(Request $request,PurchaseRequest $purchaseRequest)
+    {
+        $request->validate([
+            'request_attachment'    => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
+        ]);
+
+        if($purchaseRequest->request_attachment){
+            return back()->withErrors(['error_msg'=>'تمت إضافة المرفق مسبقا']);
+        }
+
+        $filePath = $request->file('request_attachment')->store('public/purchase_attchments');
+        if($filePath){
+
+            $purchaseRequest->request_attachment = $filePath;
+
+            if($purchaseRequest->save()){
+                return back()->with('success_msg','تمت إضافة المرفق بنجاح');
+            }else{
+                return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المرفق']);
+            }
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية رفع الملف']);
+        }
+    }
+
     /**
      * Show the specified resource.
      * @param int $id
@@ -160,6 +186,12 @@ class PurchaseRequestController extends Controller
         ]);
         return view('vms::purchase.print',compact(['pageTitle','purchaseRequest']));*/
     }
+
+    public function downloadRequestAttachment(PurchaseRequest $purchaseRequest)
+    {
+        return Storage::download($purchaseRequest->request_attachment);
+    }
+
 
     public function addPurchaseRequestItem(Request $request,PurchaseRequest $purchaseRequest)
     {
