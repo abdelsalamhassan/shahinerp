@@ -299,7 +299,7 @@
             });
             $('#service_quantity,#service_unit_price').change(function(){
                 var quantity    = parseInt($('#service_quantity').val());
-                var unitPrice   = parseFloat($('#service_unit_price').val());//($(this).val()).toFixed(2)
+                var unitPrice   = parseFloat($('#service_unit_price').val());
                 if(!isNaN(quantity) && !isNaN(unitPrice) && quantity > 0 && unitPrice > 0){
                     $('#service_unit_price').val(unitPrice.toFixed(2));
                     var totalPrice  = parseFloat(quantity*unitPrice).toFixed(2);

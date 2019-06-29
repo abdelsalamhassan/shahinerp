@@ -186,7 +186,7 @@ class PurchaseInvoiceController extends Controller
         $request->validate([
             'invoice_notes' => 'string|nullable'
         ]);
-        if(count($purchaseInvoice->items) < 1 || count($purchaseInvoice->services) < 1){
+        if(count($purchaseInvoice->items) < 1 && count($purchaseInvoice->services) < 1){
             return back()->withErrors(['error_msg'=>'لم تتم إضافة أى أصناف أو خدمات للفاتورة']);
         }
         if(Auth::user()->id == $purchaseInvoice->user->id){

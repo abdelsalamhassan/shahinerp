@@ -18,6 +18,7 @@ class CreateSectionsTable extends Migration
 			$table->string('section_name')->unique();
 			$table->integer('page_id')->unsigned();
 			$table->timestamps();
+            $table->softDeletes();
 			$table->foreign('page_id')->references('id')->on('pages');
 
 

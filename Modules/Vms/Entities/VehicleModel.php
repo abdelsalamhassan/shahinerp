@@ -3,11 +3,13 @@
 namespace Modules\Vms\Entities;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Management\Entities\User;
 use Modules\Vms\Entities\VehicleTrademark;
 
 class VehicleModel extends Model
 {
+    use SoftDeletes;
     protected $fillable = ['vehicle_trademark_id','vehicle_model_ar','vehicle_model_en','added_by'];
 
     public function user(){

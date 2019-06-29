@@ -3,10 +3,13 @@
 namespace Modules\Vms\Entities;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use function intval;
 use Modules\Management\Entities\User;
 
 class StoreItem extends Model
 {
+    use SoftDeletes;
     protected $fillable = [
         'item_type_id',
         'item_trademark_id',
@@ -37,6 +40,14 @@ class StoreItem extends Model
         return $this->hasMany(StoreItemQuantity::class,'store_item_id');
     }
 
+    public function itemFreeQuantities(){
+        return $this->hasMany(StoreItemQuantity::class,'store_item_id')->whereNull('vehicle_id')->where('available_quantity','>',0);
+    }
+
+    public function itemReservedQuantities(){
+        return $this->hasMany(StoreItemQuantity::class,'store_item_id')->whereNotNull('vehicle_id')->where('available_quantity','>',0);
+    }
+
     public function itemEntries(){
         return $this->hasMany(StoreItemEntry::class,'store_item_id');
     }
@@ -45,13 +56,18 @@ class StoreItem extends Model
         return $this->hasMany(StoreItemIssue::class,'store_item_id');
     }
 
+    public function itemTotalQuantity(){
+//        return StoreItemQuantity::where('store_item_id',$this->id)->whereNull('vehicle_id')->sum('quantity');
+        return intval($this->itemQuantities()->sum('available_quantity'));
+    }
+
     public function itemFreeQuantity(){
 //        return StoreItemQuantity::where('store_item_id',$this->id)->whereNull('vehicle_id')->sum('quantity');
-        return $this->itemQuantities()->whereNull('vehicle_id')->sum('available_quantity');
+        return intval($this->itemQuantities()->whereNull('vehicle_id')->sum('available_quantity'));
     }
 
     public function itemReservedQuantity(){
-        return $this->itemQuantities()->whereNotNull('vehicle_id')->sum('available_quantity');
+        return intval($this->itemQuantities()->whereNotNull('vehicle_id')->sum('available_quantity'));
     }
 
 //    public function itemFreeQuantity(){

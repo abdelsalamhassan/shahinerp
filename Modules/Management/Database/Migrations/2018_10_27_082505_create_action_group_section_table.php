@@ -22,6 +22,7 @@ class CreateActionGroupSectionTable extends Migration
             $table->foreign('section_id')->references('id')->on('sections');
             $table->foreign('action_id')->references('id')->on('actions');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

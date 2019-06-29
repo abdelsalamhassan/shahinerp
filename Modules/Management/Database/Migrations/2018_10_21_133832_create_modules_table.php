@@ -20,6 +20,7 @@ class CreateModulesTable extends Migration
 			$table->boolean('module_status')->default('1');
 			$table->string('module_icon_class')->default('fa-cubes');
             $table->timestamps();
+            $table->softDeletes();
             /*$table->integer('added_by')->unsigned();
             $table->integer('updated_by')->unsigned();
             $table->integer('deleted_by')->unsigned();

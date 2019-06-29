@@ -18,6 +18,7 @@ class CreateUnitsTable extends Migration
 			$table->string('unit_name')->unique();
 			$table->integer('module_id')->unsigned();
             $table->timestamps();
+            $table->softDeletes();
 
 			$table->foreign('module_id')->references('id')->on('modules');
             /*$table->integer('added_by')->unsigned();

@@ -24,6 +24,7 @@ class CreateStoreSuppliersTable extends Migration
             $table->foreign('added_by')->references('id')->on('users');
 
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

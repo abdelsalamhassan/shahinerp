@@ -24,6 +24,7 @@ class CreateVehicleAccessoriesTable extends Migration
             $table->foreign('accessory_type_id')->references('id')->on('vehicle_accessories');
             $table->foreign('added_by')->references('id')->on('users');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

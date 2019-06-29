@@ -24,6 +24,7 @@ class CreateVehicleAttachmentsTable extends Migration
             $table->foreign('vehicle_id')->references('id')->on('vehicles');
             $table->foreign('attachment_type_id')->references('id')->on('vehicle_attachment_types');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

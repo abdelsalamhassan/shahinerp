@@ -25,6 +25,7 @@ class CreateStoreItemEntriesTable extends Migration
             $table->integer('quantity');
             $table->decimal('unit_price',12,2);
             $table->decimal('total_price',12,2);
+            $table->text('entry_attachment')->nullable()->default(null);
             $table->text('entry_notes')->nullable()->default(null);
             $table->boolean('is_opening_balance')->default(false);
             $table->integer('added_by')->unsigned();
@@ -38,6 +39,7 @@ class CreateStoreItemEntriesTable extends Migration
             $table->foreign('added_by')->references('id')->on('users');
 
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

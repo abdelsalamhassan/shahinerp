@@ -3,10 +3,12 @@
 namespace Modules\Vms\Entities;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Management\Entities\User;
 
 class VehicleAccessory extends Model
 {
+    use SoftDeletes;
     protected $fillable = [
         'vehicle_id',
         'accessory_type_id',

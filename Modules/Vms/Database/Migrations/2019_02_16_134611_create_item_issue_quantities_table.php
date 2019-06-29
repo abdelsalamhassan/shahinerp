@@ -18,8 +18,8 @@ class CreateItemIssueQuantitiesTable extends Migration
 
             $table->integer('item_issue_id')->unsigned();
             $table->integer('quantity_id')->unsigned();
-            $table->integer('quantity');
-            $table->decimal('unit_price',12,2);
+            $table->integer('issue_quantity');
+            $table->decimal('issue_unit_price',12,2);
             $table->integer('added_by')->unsigned();
 
             $table->foreign('item_issue_id')->references('id')->on('store_item_issues');
@@ -27,6 +27,7 @@ class CreateItemIssueQuantitiesTable extends Migration
             $table->foreign('added_by')->references('id')->on('users');
 
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

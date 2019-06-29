@@ -98,6 +98,7 @@
                                             <th>مواصفات المادة</th>
                                             <th>وحدة التخزين</th>
                                             <th>الكمية القصوى</th>
+                                            <th>الكمية الكلية</th>
                                             <th>الكمية الحرة</th>
                                             <th>الكمية المخصصة</th>
                                             <th>أضيف بواسطة</th>
@@ -116,11 +117,17 @@
                                             <td>{{$storeItem->item_specifications}}</td>
                                             <td>{{$storeItem->itemUnit->item_unit_ar}}</td>
                                             <td>@if(!is_null($storeItem->maximum_quantity)){{$storeItem->maximum_quantity}}@else{{'--'}}@endif</td>
+                                            <td>{{$storeItem->itemTotalQuantity()}}</td>
                                             <td>{{$storeItem->itemFreeQuantity()}}</td>
                                             <td>{{$storeItem->itemReservedQuantity()}}</td>
                                             <td>{{$storeItem->user->name}}</td>
                                             <td>{{$storeItem->created_at}}</td>
                                             <td>
+                                                <a href="/vms/StoreItemQuantities/{{$storeItem->id}}/newEntry" target="_blank" title="إدخال كمية للمستودع">
+                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                                        <i class="fa fa-plus"></i>
+                                                    </button>
+                                                </a>
                                                 <a href="/vms/StoreItems/{{$storeItem->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>

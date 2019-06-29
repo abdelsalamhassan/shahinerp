@@ -23,7 +23,7 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form action="/vms/StoreItemEntries" method="post">
+                            <form action="/vms/StoreItemEntries" method="post" enctype="multipart/form-data">
                                 @csrf
                                 <div class="row">
                                     <div class="form-group col-md-2">
@@ -42,49 +42,64 @@
                                     </div>
                                     <div class="form-group col-md-2">
                                         <label class="control-label mb-10 text-left">جهة الشراء</label>
-                                        <select name="purchase_requester_id" name="purchase_requester_id" class="select2optional form-control" >
+                                        <select name="purchase_requester_id" name="purchase_requester_id" class="select2 form-control" >
                                             @forelse($requesters as $requester)
-                                                <option value="{{$requester->id}}" @if($requester->id == old('purchase_requester_id')) selected @endif>{{$requester->requester_name_ar }}</option>
+                                                <option value="{{$requester->id}}" @if($requester->id == old('purchase_requester_id')) selected @endif>{{$requester->purchase_requester_ar }}</option>
                                             @empty
                                             @endforelse
                                         </select>
                                     </div>
                                     <div class="form-group col-md-2">
                                         <label class="control-label mb-10 text-left">رقم طلب الشراء</label>
-                                        <select name="purchase_request_id" name="purchase_request_id" class="select2optional form-control" >
+                                        <select name="purchase_request_id" name="purchase_request_id" class="select2 form-control" >
                                             @forelse($requests as $request)
-                                                <option value="{{$request->id}}" @if($request->id == old('purchase_request_id')) selected @endif>{{$request->purchase_request_code }}</option>
+                                                <option value="{{$request->id}}" @if($request->id == old('purchase_request_id')) selected @endif>{{$request->request_number }}</option>
                                             @empty
                                             @endforelse
                                         </select>
                                     </div>
                                     <div class="form-group col-md-2">
                                         <label class="control-label mb-10 text-left">رقم فاتورة الشراء</label>
-                                        <select name="purchase_invoice_id" name="purchase_invoice_id" class="select2optional form-control" >
+                                        <select name="purchase_invoice_id" name="purchase_invoice_id" class="select2 form-control" >
                                             @forelse($invoices as $invoice)
-                                                <option value="{{$invoice->id}}" @if($invoice->id == old('purchase_invoice_id')) selected @endif>{{$invoice->purchase_invoice_number }}</option>
+                                                <option value="{{$invoice->id}}" @if($invoice->id == old('purchase_invoice_id')) selected @endif>{{$invoice->invoice_number }} - {{$invoice->supplier->supplier_name_ar }}</option>
+                                            @empty
+                                            @endforelse
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="form-group col-md-2">
+                                        <label class="control-label mb-10 text-left">إدخال على</label>
+                                        <select name="vehicle_id" id="vehicle_id" class="form-control" >
+                                            <option></option>
+                                            @forelse($vehicles as $vehicle)
+                                                <option value="{{$vehicle->id}}" @if($vehicle->id == old('vehicle_id')) selected @endif >{{$vehicle->vehicle_plate_no_en.' '.$vehicle->vehicle_plate_char_en }} - {{$vehicle->vehicle_plate_no_ar.' '.$vehicle->vehicle_plate_char_ar }}</option>
                                             @empty
                                             @endforelse
                                         </select>
                                     </div>
                                     <div class="form-group col-md-2">
-                                        <label class="control-label mb-10 text-left">إسم المورد</label>
-                                        <select name="supplier_id" name="supplier_id" class="select2optional form-control" >
-                                            @forelse($suppliers as $supplier)
-                                                <option value="{{$supplier->id}}" @if($supplier->id == old('supplier_id')) selected @endif>{{$supplier->supplier_name_ar }}</option>
-                                            @empty
-                                            @endforelse
-                                        </select>
+                                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}الكمية المطلوبة</label>
+                                        <input name="quantity" id="quantity" type="number" min="1" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
                                     </div>
-                                    {{--
-                                    <div class="form-group col-md-2">
-                                        <label class="control-label mb-10 text-left">مواصفات المادة</label>
-                                        <input name="item_specifications" type="text" class="form-control input-sm" value="{{ old('item_specifications') }}" required>
+                                    <div class="form-group col-md-3">
+                                        <label for="attachment_notes" class="control-label mb-10">المرفق:</label>
+                                        <div class="fileinput fileinput-new input-group" data-provides="fileinput">
+                                            <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
+                                            <span class="input-group-addon fileupload btn btn-default btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">إختر المرفق</span> <span class="fileinput-exists btn-text">تغيير</span>
+                                                <input type="file" name="entry_attachment" id="entry_attachment" class="upload" >
+                                            </span>
+                                            <a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text"> حذف</span></a>
+                                        </div>
                                     </div>
-                                    <div class="form-group col-md-2">
-                                        <label class="control-label mb-10 text-left">الكمية القصوى</label>
-                                        <input name="maximum_quantity" type="number" step="1" class="form-control input-sm" value="{{ old('maximum_quantity') }}" >
-                                    </div>--}}
+                                </div>
+                                <div class="row">
+                                    <div class="form-group col-md-4">
+                                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_notes')--}}الملاحظات</label>
+
+                                        <textarea name="entry_notes" id="entry_notes" class="form-control" rows="3" style="resize: none;"></textarea>
+                                    </div>
                                 </div>
                                 <div class="form-group pt-30 col-md-2">
                                     <button type="submit" class="btn btn-primary btn-icon-anim">إضافة</button>
@@ -104,7 +119,7 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">وحدات المواد</h6>
+                        <h6 class="panel-title txt-dark">مدخلات المستودع</h6>
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -116,14 +131,16 @@
                                     <thead class="bg-primary txt-light">
                                         <tr>
                                             <th>#</th>
-                                            <th>تصنيف المادة</th>
-                                            <th>نوع المادة</th>
-                                            <th>العلامة التجارية</th>
-                                            <th>مواصفات المادة</th>
-                                            <th>وحدة التخزين</th>
-                                            <th>الكمية القصوى</th>
-                                            <th>الكمية الحرة</th>
-                                            <th>الكمية المخصصة</th>
+                                            <th>إسم الصنف</th>
+                                            <th>الكمية</th>
+                                            <th>رقم طلب الشراء</th>
+                                            <th>رقم الفاتورة</th>
+                                            <th>المورد</th>
+                                            <th>سعر الحبة</th>
+                                            <th>إجمالى السعر</th>
+                                            <th>التخصيص</th>
+                                            <th>جهة الشراء</th>
+                                            <th>نوع الحركة</th>
                                             <th>أضيف بواسطة</th>
                                             <th>أضيف بتاريخ</th>
                                             <th>الخيارات</th>
@@ -131,26 +148,55 @@
                                     </thead>
 
                                     <tbody>
-                                    {{--@forelse($storeItems as $storeItem)
+                                    @forelse($storeEntries as $entry)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
-                                            <td>{{$storeItem->itemType->itemClassification->item_classification_ar}}</td>
-                                            <td>{{$storeItem->itemType->item_type_ar}}</td>
-                                            <td>{{$storeItem->itemTrademark->item_trademark_ar}}</td>
-                                            <td>{{$storeItem->item_specifications}}</td>
-                                            <td>{{$storeItem->itemUnit->item_unit_ar}}</td>
-                                            <td>{{$storeItem->maximum_quantity}}</td>
-                                            <td>{{$storeItem->itemFreeQuantity()}}</td>
-                                            <td>{{$storeItem->itemReservedQuantity()}}</td>
-                                            <td>{{$storeItem->user->name}}</td>
-                                            <td>{{$storeItem->created_at}}</td>
                                             <td>
-                                                <a href="/vms/StoreItems/{{$storeItem->id}}/edit">
+                                                {{ $entry->storeItem->itemType->item_type_ar }} -
+                                                {{ $entry->storeItem->itemTrademark->item_trademark_ar }} -
+                                                {{ $entry->storeItem->item_specifications }}
+                                            </td>
+                                            <td>{{$entry->quantity}}</td>
+                                            <td>{{$entry->purchaseRequest->request_number}}</td>
+                                            <td>{{$entry->purchaseInvoice->invoice_number}}</td>
+                                            <td>{{$entry->purchaseInvoice->supplier->supplier_name_ar}}</td>
+                                            <td>{{$entry->unit_price}}</td>
+                                            <td>{{$entry->total_price}}</td>
+                                            <td>
+                                                @if($entry->vehicle)
+                                                    {{$entry->vehicle->vehicle_plate_no_ar.' '.$entry->vehicle->vehicle_plate_char_ar }}
+                                                @else
+                                                    {{'للورشة'}}
+                                                @endif
+                                            </td>
+                                            <td>{{$entry->purchaseRequester->purchase_requester_ar}}</td>
+                                            <td>
+                                                @if($entry->is_opening_balance)
+                                                    {{'رصيد إفتتاحى'}}
+                                                @else
+                                                    {{'إدخال مواد'}}
+                                                @endif
+                                            </td>
+                                            <td>{{$entry->user->name}}</td>
+                                            <td>{{$entry->created_at}}</td>
+                                            <td>
+                                                @if($entry->entry_attachment)
+                                                    <a href="/vms/StoreItemEntries/{{$entry->id}}/download" target="_blank">
+                                                        <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
+                                                            <i class="fa fa-download"></i>
+                                                        </button>
+                                                    </a>
+                                                    @else
+                                                    <button class="btn btn-default btn-icon-anim btn-square btn-xsm" onclick="uploadAttachment('{{$entry->id}}')">
+                                                        <i class="fa fa-upload"></i>
+                                                    </button>
+                                                @endif
+                                                {{--<a href="/vms/StoreItems/{{$storeItem->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
-                                                </a>
-                                                <form class="inline-block frm_del_vClassification" method="post" action="/vms/StoreItems/{{$storeItem->id}}">
+                                                </a>--}}
+                                                <form class="inline-block frm_del_vClassification" method="post" action="/vms/StoreItemEntries/{{$entry->id}}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
@@ -160,7 +206,7 @@
                                             </td>
                                         </tr>
                                         @empty
-                                    @endforelse--}}
+                                    @endforelse
                                     </tbody>
                                 </table>
                             </div>
@@ -171,15 +217,50 @@
         </div>
     </div>
     <!-- /DataTable Row -->
+
+
+    <!-- Vehicle Attachments Modal -->
+    <div id="entry_attachment_modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+        <div class="modal-dialog bd-example-modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                    <h5 class="modal-title">مرفقات طلب الشراء</h5>
+                </div>
+                <div class="modal-body">
+                    <form id="frm_add_entry_attachment" method="post" action="" enctype="multipart/form-data">
+                        @csrf
+                        <div class="form-group">
+                            <label for="attachment_notes" class="control-label mb-10">المرفق:</label>
+                            <div class="fileinput fileinput-new input-group" data-provides="fileinput">
+                                <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
+                                <span class="input-group-addon fileupload btn btn-info btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">إختر المرفق</span> <span class="fileinput-exists btn-text">تغيير</span>
+                                <input type="file" name="add_entry_attachment" id="add_entry_attachment" class="upload" required>
+                            </span><a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text"> حذف</span></a>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary btn-icon-anim">إضافة المرفق</button>
+                        </div>
+                    </form>
+                    </table>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection
 
 
 @section('addCustomScripts')
-    <script src="{{Module::asset('Vms:js/vehicle.js')}}"></script>
-@endsection
-@section('addScripts')
     <script>
         $(document).ready(function(){
+            $('select#vehicle_id').select2({
+                placeholder: 'مستودع الورشة',
+                allowClear:true
+            }).trigger('change');
             $('button.frm_del_vClassification_submit').click(function(){
                 var clickedButton = $(this);
                 swal({
@@ -200,5 +281,15 @@
                 });
             });
         });
+
+        function uploadAttachment(entry_id) {
+
+            action_url = '/vms/StoreItemEntries/'+entry_id+'/upload';
+            $('form#frm_add_entry_attachment').attr('action',action_url);
+            $('div#entry_attachment_modal').modal();
+        }
     </script>
+@endsection
+@section('addScripts')
+    <script src="{{Module::asset('Vms:js/vehicle.js')}}"></script>
 @endsection

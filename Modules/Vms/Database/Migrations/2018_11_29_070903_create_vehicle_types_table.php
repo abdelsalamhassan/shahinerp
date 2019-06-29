@@ -23,6 +23,7 @@ class CreateVehicleTypesTable extends Migration
             $table->foreign('added_by')->references('id')->on('users');
             $table->foreign('vehicle_classification_id')->references('id')->on('vehicle_classifications');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

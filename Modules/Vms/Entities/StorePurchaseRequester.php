@@ -3,10 +3,12 @@
 namespace Modules\Vms\Entities;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Management\Entities\User;
 
 class StorePurchaseRequester extends Model
 {
+    use SoftDeletes;
     protected $fillable = ['purchase_requester_ar', 'purchase_requester_en', 'added_by'];
 
     public function user(){

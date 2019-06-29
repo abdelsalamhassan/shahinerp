@@ -23,6 +23,7 @@ class CreateVehicleModelsTable extends Migration
             $table->foreign('added_by')->references('id')->on('users');
             $table->unique(['vehicle_trademark_id', 'vehicle_model_ar'],'vehicle_model_unique_key_constraint');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

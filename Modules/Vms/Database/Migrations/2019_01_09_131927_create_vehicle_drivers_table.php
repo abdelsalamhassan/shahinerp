@@ -23,6 +23,7 @@ class CreateVehicleDriversTable extends Migration
             $table->integer('added_by')->unsigned();
             $table->foreign('added_by')->references('id')->on('users');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

@@ -3,10 +3,12 @@
 namespace Modules\Vms\Entities;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Management\Entities\User;
 
 class StoreItemIssue extends Model
 {
+    use SoftDeletes;
     protected $fillable = [
         'store_item_id',
         'vehicle_id',
@@ -14,6 +16,26 @@ class StoreItemIssue extends Model
         'unit_price',
         'total_price',
         'issue_notes',
+        'issue_attachment',
         'added_by'
     ];
+
+    public function storeItem()
+    {
+        return $this>$this->belongsTo(StoreItem::class,'store_item_id');
+    }
+
+    public function vehicle()
+    {
+        return $this>$this->belongsTo(Vehicle::class,'vehicle_id');
+    }
+
+    public function user(){
+        return $this->belongsTo(User::class,'added_by');
+    }
+
+    public function issueQuantities()
+    {
+        return $this->belongsToMany(StoreItemQuantity::class,'item_issue_quantities','item_issue_id','quantity_id')->withPivot('issue_quantity', 'issue_unit_price');;
+    }
 }

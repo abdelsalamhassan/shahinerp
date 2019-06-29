@@ -290,7 +290,6 @@ Route::prefix('vms')->middleware('auth')->group(function() {
     Route::post('PurchaseInvoices/{purchaseInvoice}/addItem','PurchaseInvoiceController@addPurchaseInvoiceItem');
     Route::post('PurchaseInvoices/{purchaseInvoice}/addService','PurchaseInvoiceController@addPurchaseInvoiceService');
     Route::post('PurchaseInvoices/{purchaseInvoice}/save','PurchaseInvoiceController@savePurchaseInvoice');
-//    Route::post('PurchaseRequests/{purchaseRequest}/approve','PurchaseRequestController@approvePurchaseRequest');
     Route::get('PurchaseInvoices/{purchaseInvoice}','PurchaseInvoiceController@show');
     Route::put('PurchaseInvoices/{purchaseInvoice}','PurchaseInvoiceController@update');
     Route::get('PurchaseInvoices/{purchaseInvoice}/download','PurchaseInvoiceController@downloadInvoiceAttachment');
@@ -301,8 +300,23 @@ Route::prefix('vms')->middleware('auth')->group(function() {
 
     /* Store Items Entries */
     //<editor-fold>
-//    Route::get('StoreItemEntries','StoreItemEntryController@index');
+    Route::get('StoreItemEntries','StoreItemEntryController@index');
+    Route::post('StoreItemEntries','StoreItemEntryController@store');
+    Route::get('StoreItemEntries/{storeItemEntry}/download','StoreItemEntryController@downloadEntryAttachment');
+    Route::post('StoreItemEntries/{storeItemEntry}/upload','StoreItemEntryController@uploadEntryAttachment');
+//    Route::get('StoreItemEntries/{storeItemEntry}/edit','StoreItemEntryController@edit');
+//    Route::put('StoreItemEntries/{storeItemEntry}','StoreItemEntryController@update');
+    Route::delete('StoreItemEntries/{storeItemEntry}','StoreItemEntryController@destroy');
+    //</editor-fold>
+
+    /* Store Items Quantities */
+    //<editor-fold>
+    Route::get('StoreItemQuantities','StoreItemQuantityController@index');
 //    Route::post('StoreItemEntries','StoreItemEntryController@store');
+    Route::get('StoreItemQuantities/{storeItem}/newEntry','StoreItemQuantityController@addNewQuantity');
+    Route::get('StoreItemQuantities/{storeItem}/newIssue','StoreItemQuantityController@issueFreeQuantity');
+    Route::get('StoreItemQuantities/{storeItemQuantity}/newReservedIssue','StoreItemQuantityController@issuereservedQuantity');
+//    Route::post('StoreItemEntries/{storeItemEntry}/upload','StoreItemEntryController@uploadEntryAttachment');
 //    Route::get('StoreItemEntries/{storeItemEntry}/edit','StoreItemEntryController@edit');
 //    Route::put('StoreItemEntries/{storeItemEntry}','StoreItemEntryController@update');
 //    Route::delete('StoreItemEntries/{storeItemEntry}','StoreItemEntryController@destroy');

@@ -3,10 +3,12 @@
 namespace Modules\Vms\Entities;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Management\Entities\User;
 
 class StoreItemType extends Model
 {
+    use SoftDeletes;
     protected $fillable = ['item_classification_id', 'item_type_ar', 'item_type_en', 'added_by'];
 
     public function user(){

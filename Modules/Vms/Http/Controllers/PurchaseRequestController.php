@@ -66,7 +66,7 @@ class PurchaseRequestController extends Controller
         $request->validate([
             'request_notes' => 'string|nullable'
         ]);
-        if(count($purchaseRequest->items) < 1 || count($purchaseRequest->services) < 1){
+        if(count($purchaseRequest->items) < 1 && count($purchaseRequest->services) < 1){
             return back()->withErrors(['error_msg'=>'لم تتم إضافة أى أصناف أو خدمات لطلب الشراء']);
         }
         if(Auth::user()->id == $purchaseRequest->user->id){

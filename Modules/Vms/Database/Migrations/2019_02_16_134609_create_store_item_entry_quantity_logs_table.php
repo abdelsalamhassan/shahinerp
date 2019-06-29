@@ -40,6 +40,7 @@ class CreateStoreItemEntryQuantityLogsTable extends Migration
 
 
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

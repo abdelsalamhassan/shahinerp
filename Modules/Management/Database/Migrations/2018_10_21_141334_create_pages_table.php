@@ -18,6 +18,7 @@ class CreatePagesTable extends Migration
 			$table->string('page_name')->unique();
 			$table->integer('unit_id')->unsigned();
 			$table->timestamps();
+            $table->softDeletes();
 			$table->foreign('unit_id')->references('id')->on('units');
             /*$table->integer('added_by')->unsigned();
             $table->integer('updated_by')->unsigned();

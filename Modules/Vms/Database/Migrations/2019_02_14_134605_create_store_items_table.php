@@ -31,6 +31,7 @@ class CreateStoreItemsTable extends Migration
             $table->unique(['item_type_id', 'item_trademark_id', 'item_specifications'],'store_item_unique_description');
 
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
