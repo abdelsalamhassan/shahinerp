@@ -225,7 +225,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                    <h5 class="modal-title">مرفقات طلب الشراء</h5>
+                    <h5 class="modal-title">مرفقات عملية الإدخال</h5>
                 </div>
                 <div class="modal-body">
                     <form id="frm_add_entry_attachment" method="post" action="" enctype="multipart/form-data">

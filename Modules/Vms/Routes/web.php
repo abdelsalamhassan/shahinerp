@@ -315,10 +315,24 @@ Route::prefix('vms')->middleware('auth')->group(function() {
 //    Route::post('StoreItemEntries','StoreItemEntryController@store');
     Route::get('StoreItemQuantities/{storeItem}/newEntry','StoreItemQuantityController@addNewQuantity');
     Route::get('StoreItemQuantities/{storeItem}/newIssue','StoreItemQuantityController@issueFreeQuantity');
-    Route::get('StoreItemQuantities/{storeItemQuantity}/newReservedIssue','StoreItemQuantityController@issuereservedQuantity');
+    Route::get('StoreItemQuantities/{storeItemQuantity}/newReservedIssue','StoreItemQuantityController@issueReservedQuantity');
 //    Route::post('StoreItemEntries/{storeItemEntry}/upload','StoreItemEntryController@uploadEntryAttachment');
 //    Route::get('StoreItemEntries/{storeItemEntry}/edit','StoreItemEntryController@edit');
 //    Route::put('StoreItemEntries/{storeItemEntry}','StoreItemEntryController@update');
 //    Route::delete('StoreItemEntries/{storeItemEntry}','StoreItemEntryController@destroy');
+    //</editor-fold>
+
+
+    /* Store Items Issues */
+    //<editor-fold>
+    Route::get('StoreItemIssues','StoreItemIssueController@index');
+    Route::post('StoreItemIssues/IssueFreeMaterial','StoreItemIssueController@issueFreeQuantity');
+    Route::post('StoreItemIssues/IssueReservedMaterial','StoreItemIssueController@issueReservedQuantity');
+    Route::post('StoreItemIssues/{storeItemIssue}/upload','StoreItemIssueController@uploadIssueAttachment');
+    Route::get('StoreItemIssues/{storeItemIssue}/download','StoreItemIssueController@downloadIssueAttachment');
+//    Route::post('StoreItemEntries','StoreItemEntryController@store');
+//    Route::get('StoreItemEntries/{storeItemEntry}/edit','StoreItemEntryController@edit');
+//    Route::put('StoreItemEntries/{storeItemEntry}','StoreItemEntryController@update');
+    Route::delete('StoreItemIssues/{storeItemIssue}','StoreItemIssueController@destroy');
     //</editor-fold>
 });

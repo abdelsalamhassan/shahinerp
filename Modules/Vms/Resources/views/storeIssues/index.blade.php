@@ -10,7 +10,7 @@
                 </div>
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">إدخال كمية مواد للمستودع</h6>
+                        <h6 class="panel-title txt-dark">صرف مواد حرة من المستودع</h6>
                     </div>
                     <div class="pull-right">
                         <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -40,8 +40,6 @@
                                             @endforelse
                                         </select>
                                     </div>
-                                </div>
-                                <div class="row">
                                     <div class="form-group col-md-2">
                                         <label class="control-label mb-10 text-left">صرف إلى</label>
                                         <select name="vehicle_id" id="vehicle_id" class="form-control select2">
@@ -105,14 +103,7 @@
                                             <th>#</th>
                                             <th>إسم الصنف</th>
                                             <th>الكمية</th>
-                                            <th>رقم طلب الشراء</th>
-                                            <th>رقم الفاتورة</th>
-                                            <th>المورد</th>
-                                            <th>سعر الحبة</th>
-                                            <th>إجمالى السعر</th>
-                                            <th>التخصيص</th>
-                                            <th>جهة الشراء</th>
-                                            <th>نوع الحركة</th>
+                                            <th>صرف إلى</th>
                                             <th>أضيف بواسطة</th>
                                             <th>أضيف بتاريخ</th>
                                             <th>الخيارات</th>
@@ -120,39 +111,26 @@
                                     </thead>
 
                                     <tbody>
-                                    {{--@forelse($storeEntries as $entry)
+                                    @forelse($storeIssues as $issue)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
                                             <td>
-                                                {{ $entry->storeItem->itemType->item_type_ar }} -
-                                                {{ $entry->storeItem->itemTrademark->item_trademark_ar }} -
-                                                {{ $entry->storeItem->item_specifications }}
+                                                {{ $issue->storeItem->itemType->item_type_ar }} -
+                                                {{ $issue->storeItem->itemTrademark->item_trademark_ar }} -
+                                                {{ $issue->storeItem->item_specifications }}
                                             </td>
-                                            <td>{{$entry->quantity}}</td>
-                                            <td>{{$entry->purchaseRequest->request_number}}</td>
-                                            <td>{{$entry->purchaseInvoice->invoice_number}}</td>
-                                            <td>{{$entry->purchaseInvoice->supplier->supplier_name_ar}}</td>
-                                            <td>{{$entry->unit_price}}</td>
-                                            <td>{{$entry->total_price}}</td>
+                                            <td>{{$issue->quantity}}</td>
                                             <td>
-                                                @if($entry->vehicle)
-                                                    {{$entry->vehicle->vehicle_plate_no_ar.' '.$entry->vehicle->vehicle_plate_char_ar }}
+                                                @if($issue->vehicle)
+                                                    {{$issue->vehicle->vehicle_plate_no_ar.' '.$issue->vehicle->vehicle_plate_char_ar }}
                                                 @else
                                                     {{'للورشة'}}
                                                 @endif
                                             </td>
-                                            <td>{{$entry->purchaseRequester->purchase_requester_ar}}</td>
-                                            <td>
-                                                @if($entry->is_opening_balance)
-                                                    {{'رصيد إفتتاحى'}}
-                                                @else
-                                                    {{'إدخال مواد'}}
-                                                @endif
-                                            </td>
-                                            <td>{{$entry->user->name}}</td>
-                                            <td>{{$entry->created_at}}</td>
-                                            <td>
-                                                @if($entry->entry_attachment)
+                                            <td>{{$issue->user->name}}</td>
+                                            <td>{{$issue->created_at}}</td>
+                                            <td>--
+                                                {{--@if($entry->entry_attachment)
                                                     <a href="/vms/StoreItemEntries/{{$entry->id}}/download" target="_blank">
                                                         <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                                             <i class="fa fa-download"></i>
@@ -162,23 +140,23 @@
                                                     <button class="btn btn-default btn-icon-anim btn-square btn-xsm" onclick="uploadAttachment('{{$entry->id}}')">
                                                         <i class="fa fa-upload"></i>
                                                     </button>
-                                                @endif
-                                                --}}{{--<a href="/vms/StoreItems/{{$storeItem->id}}/edit">
+                                                @endif--}}
+                                                {{--<a href="/vms/StoreItems/{{$storeItem->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
-                                                </a>--}}{{--
+                                                </a>
                                                 <form class="inline-block frm_del_vClassification" method="post" action="/vms/StoreItemEntries/{{$entry->id}}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
                                                         <i class="fa fa-trash"></i>
                                                     </button>
-                                                </form>
+                                                </form>--}}
                                             </td>
                                         </tr>
                                         @empty
-                                    @endforelse--}}
+                                    @endforelse
                                     </tbody>
                                 </table>
                             </div>

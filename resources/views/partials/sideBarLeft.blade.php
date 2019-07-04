@@ -201,6 +201,12 @@
                         <li>
                             <a href="/vms/StoreItemEntries">إدخالات المستودع</a>
                         </li>
+                        <li>
+                            <a href="/vms/StoreItemQuantities">مستوى المخزون</a>
+                        </li>
+                        <li>
+                            <a href="/vms/StoreItemIssues">إخراجات المستودع</a>
+                        </li>
                     </ul>
                 </li>
                 <li>

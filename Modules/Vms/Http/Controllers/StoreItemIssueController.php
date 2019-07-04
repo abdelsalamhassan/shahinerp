@@ -2,83 +2,205 @@
 
 namespace Modules\Vms\Http\Controllers;
 
+use function back;
+use function count;
+use function dd;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Modules\Vms\Entities\StoreItem;
 use Modules\Vms\Entities\StoreItemIssue;
+use Modules\Vms\Entities\StoreItemQuantity;
+use Modules\Vms\Entities\Vehicle;
 
 class StoreItemIssueController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     * @return Response
-     */
-    public function index()
+
+    public function issueFreeQuantity(Request $request)
     {
-        $storeItems     = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit','user'])->latest()->get();
-        $vehicles       = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
-        $storeIssues   = StoreItemIssue::with(['storeItem','vehicle','user'])->latest()->get();
-        $pageTitle      = 'مخرجات المستودع';
-        return view('vms::storeIssues.index',compact(['pageTitle','storeIssues','storeItems','vehicles']));//,'suppliers'
+        $request->validate([
+            'store_item_id'         => 'required|integer|exists:store_items,id',
+            'vehicle_id'            => 'nullable|integer|exists:vehicles,id',
+            'quantity'              => 'required|integer|min:1',
+            'issue_attachment'      => 'sometimes|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
+            'issue_notes'           => 'string|nullable'
+        ]);
+        $storeItem      = StoreItem::findOrFail($request->store_item_id);
+        $totalFreeQuantity   = $storeItem->itemFreeQuantity();
+        if($request->quantity > $totalFreeQuantity){
+            return back()->withErrors(['error_msg'=>'الكمية المصروفة أكبر من الكمية بالمستودع']);
+        }else{
+            $issueQuantity   = $request->quantity;
+            $filePath        = null;
+            $issueQuantities = [];
+            $unit_price      = 0.00;
+
+
+            $freeQuantities = $storeItem->itemFreeQuantities()->oldest()->get();
+            if(!count($freeQuantities)){
+                return back()->withErrors(['error_msg'=>'فشلت عملية إيجاد كمية الصنف بالمستودع']);
+            }
+            $unit_price = $freeQuantities->first()->avg_unit_price;
+
+             if($request->hasFile('issue_attachment')){
+				 $filePath = $request->file('issue_attachment')->store('public/store_issues_attchments');
+				 if(!$filePath){
+					 return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المرفق']);
+				 }
+			 }
+
+            try{
+                DB::beginTransaction();
+                foreach ($freeQuantities as $freeQuantity){
+                    if($issueQuantity > 0){
+                        if($unit_price == $freeQuantity->avg_unit_price){
+                            if($freeQuantity->available_quantity < $issueQuantity){
+                                $issueQuantities[$freeQuantity->id] = [
+                                    'issue_quantity'    => $freeQuantity->available_quantity,
+                                    'issue_unit_price'  => $freeQuantity->avg_unit_price,
+                                    'added_by'          => Auth::user()->id
+                                ];
+                                $issueQuantity-=$freeQuantity->available_quantity;
+                                $freeQuantity->available_quantity = 0;
+                            }else{
+                                $issueQuantities[$freeQuantity->id] = [
+                                    'issue_quantity'    => $issueQuantity,
+                                    'issue_unit_price'  => $freeQuantity->avg_unit_price,
+                                    'added_by'          => Auth::user()->id
+                                ];
+                                $freeQuantity->available_quantity-=$issueQuantity;
+                                $issueQuantity = 0;
+                            }
+                            $freeQuantity->save();
+                        }else{
+                            DB::rollBack();
+                            return back()->withErrors(['error_msg'=>'خطأ فى أسعار المواد الموجودة بالمستودع']);
+                        }
+                    }else{
+                        break;
+                    }
+                }
+
+                $issue = new StoreItemIssue([
+                    'store_item_id'     => $request->store_item_id,
+                    'vehicle_id'        => $request->vehicle_id,
+                    'quantity'          => $request->quantity,
+                    'unit_price'        => $unit_price,
+                    'total_price'       => $request->quantity*$unit_price,
+                    'issue_notes'       => $request->issue_notes,
+                    'issue_attachment'  => $filePath,
+                    'added_by'          => Auth::user()->id
+                ]);
+
+                $issue->save();
+
+                $issue->issueQuantities()->attach($issueQuantities);
+
+                DB::commit();
+
+                return back()->with('success_msg','تمت عملية صرف المواد بنجاح');
+            }catch (Exception $e){
+                DB::rollBack();
+                return back()->withErrors(['error_msg'=>'فشلت عملية صرف المواد']);
+            }
+        }
     }
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
-    public function create()
+    public function issueReservedQuantity(Request $request)
     {
-        return view('vms::create');
+        $request->validate([
+//            'store_item_id'   => 'required|integer|exists:store_items,id',
+            'quantity_id'       => 'required|integer|exists:store_item_quantities,id',
+            'vehicle_id'        => 'nullable|integer|exists:vehicles,id',
+            'quantity'          => 'required|integer|min:1',
+            'issue_attachment'  => 'sometimes|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
+            'issue_notes'       => 'string|nullable'
+        ]);
+        $storeItemQuantity = StoreItemQuantity::findOrFail($request->quantity_id);
+        if($request->quantity > $storeItemQuantity->available_quantity){
+            return back()->withErrors(['error_msg'=>'الكمية المصروفة أكبر من الكمية بالمستودع']);
+        }elseif ($request->vehicle_id != $storeItemQuantity->vehicle_id){
+            return back()->withErrors(['error_msg'=>'لا يمكن ']);
+        }else{
+            $filePath = null;
+            if($request->hasFile('issue_attachment')){
+				$filePath = $request->file('issue_attachment')->store('public/store_issues_attchments');
+				if(!$filePath){
+					return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المرفق']);
+				}
+			}
+			try{
+                DB::beginTransaction();
+
+                $storeItemQuantity->available_quantity-=$request->quantity;
+                $storeItemQuantity->save();
+
+                $issue = new StoreItemIssue([
+                    'store_item_id'     => $storeItemQuantity->store_item_id,
+                    'vehicle_id'        => $request->vehicle_id,
+                    'quantity'          => $request->quantity,
+                    'unit_price'        => $storeItemQuantity->avg_unit_price,
+                    'total_price'       => $request->quantity*$storeItemQuantity->avg_unit_price,
+                    'issue_notes'       => $request->issue_notes,
+                    'issue_attachment'  => $filePath,
+                    'added_by'          => Auth::user()->id
+                ]);
+
+                $issue->save();
+
+                $issue->issueQuantities()->attach($storeItemQuantity->id,[
+                    'issue_quantity'    => $request->quantity,
+                    'issue_unit_price'  => $storeItemQuantity->avg_unit_price,
+                    'added_by'          => Auth::user()->id
+                ]);
+
+                DB::commit();
+
+                return back()->with('success_msg','تمت عملية صرف المواد بنجاح');
+            }catch (Exception $e){
+                DB::rollBack();
+                return back()->withErrors(['error_msg'=>'فشلت عملية صرف المواد']);
+            }
+        }
     }
 
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Response
-     */
-    public function store(Request $request)
+
+    public function downloadIssueAttachment(StoreItemIssue $storeItemIssue)
     {
-        //
+        return Storage::download($storeItemIssue->issue_attachment);
     }
 
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Response
-     */
-    public function show($id)
-    {
-        return view('vms::show');
-    }
+    public function uploadIssueAttachment(Request $request, StoreItemIssue $storeItemIssue){
+        $request->validate([
+            'add_issue_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024'
+        ]);
 
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Response
-     */
-    public function edit($id)
-    {
-        return view('vms::edit');
-    }
+        if($storeItemIssue->issue_attachment){
+            return back()->withErrors(['error_msg'=>'تم رفع المرفق سابقا']);
+        }
 
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Response
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
+        $filePath = $request->file('add_issue_attachment')->store('public/store_issues_attchments');
+        if(!$filePath){
+            return back()->withErrors(['error_msg'=>'فشلت عملية رفع الملف المرفق']);
+        }
 
+        $storeItemIssue->issue_attachment = $filePath;
+        if($storeItemIssue->save()){
+            return back()->with('success_msg','تمت عملية إرفاق الملف بنجاح');
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المرفق']);
+        }
+    }
     /**
      * Remove the specified resource from storage.
      * @param int $id
      * @return Response
      */
-    public function destroy($id)
+    public function destroy(StoreItemIssue $storeItemIssue)
     {
-        //
+        dd($storeItemIssue);
     }
 }

@@ -22,12 +22,12 @@ class StoreItemIssue extends Model
 
     public function storeItem()
     {
-        return $this>$this->belongsTo(StoreItem::class,'store_item_id');
+        return $this->belongsTo(StoreItem::class,'store_item_id');
     }
 
     public function vehicle()
     {
-        return $this>$this->belongsTo(Vehicle::class,'vehicle_id');
+        return $this->belongsTo(Vehicle::class,'vehicle_id');
     }
 
     public function user(){
@@ -36,6 +36,6 @@ class StoreItemIssue extends Model
 
     public function issueQuantities()
     {
-        return $this->belongsToMany(StoreItemQuantity::class,'item_issue_quantities','item_issue_id','quantity_id')->withPivot('issue_quantity', 'issue_unit_price');;
+        return $this->belongsToMany(StoreItemQuantity::class,'item_issue_quantities','item_issue_id','quantity_id')->withPivot('issue_quantity', 'issue_unit_price');
     }
 }
