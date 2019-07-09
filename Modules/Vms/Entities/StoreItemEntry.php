@@ -56,4 +56,8 @@ class StoreItemEntry extends Model
     public function quantitiesLog(){
         return $this->hasMany(StoreItemEntryQuantityLog::class, 'log_entry_id');
     }
+
+    public function entryReturn(){
+        return $this->hasOne(StoreItemReturn::class,'item_entry_id');
+    }
 }

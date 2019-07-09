@@ -20,7 +20,7 @@ class CreateStoreItemEntriesTable extends Migration
             $table->integer('purchase_requester_id')->unsigned()->nullable();
             $table->integer('purchase_request_id')->unsigned()->nullable();
             $table->integer('purchase_invoice_id')->unsigned()->nullable();
-            $table->integer('supplier_id')->unsigned()->nullable();
+//            $table->integer('supplier_id')->unsigned()->nullable();
             $table->integer('vehicle_id')->unsigned()->nullable();
             $table->integer('quantity');
             $table->decimal('unit_price',12,2);
@@ -34,7 +34,7 @@ class CreateStoreItemEntriesTable extends Migration
             $table->foreign('purchase_requester_id')->references('id')->on('store_purchase_requesters');
             $table->foreign('purchase_request_id')->references('id')->on('purchase_requests');
             $table->foreign('purchase_invoice_id')->references('id')->on('purchase_invoices');
-            $table->foreign('supplier_id')->references('id')->on('store_suppliers');
+//            $table->foreign('supplier_id')->references('id')->on('store_suppliers');
             $table->foreign('vehicle_id')->references('id')->on('vehicles');
             $table->foreign('added_by')->references('id')->on('users');
 

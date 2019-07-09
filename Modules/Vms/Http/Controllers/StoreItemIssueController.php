@@ -11,6 +11,7 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use function intval;
 use Modules\Vms\Entities\StoreItem;
 use Modules\Vms\Entities\StoreItemIssue;
 use Modules\Vms\Entities\StoreItemQuantity;
@@ -18,6 +19,17 @@ use Modules\Vms\Entities\Vehicle;
 
 class StoreItemIssueController extends Controller
 {
+
+    /**
+     * Display a listing of the resource.
+     * @return Response
+     */
+    public function index()
+    {
+        $storeIssues    = StoreItemIssue::with(['storeItem','vehicle','user'])->latest()->get();
+        $pageTitle      = 'مخرجات المستودع';
+        return view('vms::storeIssues.index',compact(['pageTitle','storeIssues']));
+    }
 
     public function issueFreeQuantity(Request $request)
     {
@@ -194,6 +206,18 @@ class StoreItemIssueController extends Controller
             return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المرفق']);
         }
     }
+
+    public function returnIssueQuantity(Request $request){
+        $request->validate([
+            'item_issue_id'     => 'required|integer|exists:store_item_issues,id',
+            'return_quantity'   => 'required|integer|min:1',
+            'return_attachment' => 'sometimes|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
+            'return_notes'      => 'string|nullable'
+        ]);
+        $issue  = StoreItemIssue::findOrFail($request->item_issue_id);
+        $retQty = intval($issue->issueReturns()->sum('return_quantity'));
+        dd($request);
+    }
     /**
      * Remove the specified resource from storage.
      * @param int $id
@@ -201,6 +225,28 @@ class StoreItemIssueController extends Controller
      */
     public function destroy(StoreItemIssue $storeItemIssue)
     {
-        dd($storeItemIssue);
+        $storeIssueQuantities = $storeItemIssue->issueQuantities;
+//        if(!count($storeIssueQuantities)){
+//            return back()->withErrors(['error_msg'=>'خطأ فى تفاصيل عملية الإخراج']);
+//        }
+//        try{
+//            DB::beginTransaction();
+//            foreach ($storeIssueQuantities as $quantity){
+//                if($quantity->avg_unit_price == $storeItemIssue->unit_price){
+//                    $quantity->available_quantity += $quantity->pivot->issue_quantity;
+//                    $quantity->save();
+//                }else{
+//                    DB::rollBack();
+//                    return back()->withErrors(['error_msg'=>'تم تغيير سعر المواد يرجى إجراء عملية إعادة للمستودع']);
+//                }
+//            }
+//            $storeItemIssue->delete();
+//            DB::commit();
+//            return back()->with('success_msg','تم حذف عملية صرف المواد بنجاح');
+//        }catch (Exception $e){
+//            DB::rollBack();
+//            return back()->withErrors(['error_msg'=>'فشلت عملية حذف إخراج المواد']);
+//        }
+        dd($storeItemIssue,$storeIssueQuantities);
     }
 }

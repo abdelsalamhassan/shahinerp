@@ -330,9 +330,10 @@ Route::prefix('vms')->middleware('auth')->group(function() {
     Route::post('StoreItemIssues/IssueReservedMaterial','StoreItemIssueController@issueReservedQuantity');
     Route::post('StoreItemIssues/{storeItemIssue}/upload','StoreItemIssueController@uploadIssueAttachment');
     Route::get('StoreItemIssues/{storeItemIssue}/download','StoreItemIssueController@downloadIssueAttachment');
+    Route::post('StoreItemIssues/return','StoreItemIssueController@returnIssueQuantity');
 //    Route::post('StoreItemEntries','StoreItemEntryController@store');
 //    Route::get('StoreItemEntries/{storeItemEntry}/edit','StoreItemEntryController@edit');
 //    Route::put('StoreItemEntries/{storeItemEntry}','StoreItemEntryController@update');
-    Route::delete('StoreItemIssues/{storeItemIssue}','StoreItemIssueController@destroy');
+//    Route::delete('StoreItemIssues/{storeItemIssue}','StoreItemIssueController@destroy');
     //</editor-fold>
 });
