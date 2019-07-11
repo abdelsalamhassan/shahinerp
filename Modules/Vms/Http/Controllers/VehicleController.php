@@ -19,6 +19,7 @@ use function in_array;
 use function is_null;
 use Modules\Vms\Entities\Vehicle;
 use Modules\Vms\Entities\VehicleClassification;
+use Modules\Vms\Entities\VehiclesDataFile;
 use Modules\Vms\Entities\VehicleType;
 use Modules\Vms\Entities\VehicleTrademark;
 use Modules\Vms\Entities\VehicleModel;
@@ -34,9 +35,7 @@ use Modules\Vms\Entities\VehicleDriver;
 use Modules\Vms\Entities\VehicleOwnershipStatus;
 use Modules\Vms\Entities\VehicleOwner;
 use Modules\Vms\Entities\VehicleInsurancePolicy;
-use Modules\Vms\Entities\VehicleInsuranceCompany;
 use Modules\Vms\Entities\VehicleInsuranceType;
-use Modules\Vms\Entities\VehiclePreviousDriver;
 use Modules\Vms\Entities\VehicleStatus;
 use Modules\Vms\Entities\VehicleUpdate;
 use Illuminate\Support\Facades\Auth;
@@ -1591,4 +1590,62 @@ class VehicleController extends Controller
         }
         return (Collection::make($exported_data))->downloadExcel('Vehicles.xlsx');
     }
+
+    public function editVehiclesDataExcel(){
+        $pageTitle  = 'تعديل بيانات المركبات';
+        $dataFiles  = VehiclesDataFile::latest()->get();
+        return view('vms::vehicles.vEditGroup',compact(['pageTitle','dataFiles']));
+    }
+    public function uploadVehiclesDataFile(Request $request){
+        $request->validate([
+            'vehicles_data_file_type'   => 'required|string|in:values,dates',
+            'vehicles_data_file'        => 'required|file|mimes:xls,xlsx|max:1024',
+            'vehicles_data_notes'       => 'string|nullable'
+        ]);
+        $filePath = $request->file('vehicles_data_file')->store('public/vehicles_data_files');
+        if(!$filePath){
+            return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المرفق']);
+        }
+        $dataFile = new VehiclesDataFile([
+            'original_file_name'        => $request->file('vehicles_data_file')->getClientOriginalName(),
+            'vehicles_data_file_type'   => $request->vehicles_data_file_type,
+            'vehicles_data_file'        => $filePath,
+            'vehicles_data_notes'       => $request->vehicles_data_notes,
+            'added_by'                  => Auth::user()->id
+        ]);
+        if($dataFile->save()){
+            return back()->with('success_msg','تمت عملية رفع الملف بنجاح');
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية رفع ملف البيانات']);
+        }
+    }
+
+    public function downloadVehiclesDataFile(VehiclesDataFile $dataFile){
+        return Storage::download($dataFile->vehicles_data_file);
+    }
+
+    public function importVehiclesDataExcel(VehiclesDataFile $dataFile){
+        if(!$dataFile->is_processed){
+            $excelob = new Excel\Excel;
+
+            $data = Excel\Facades\Exce
+            dd($data);
+        }else{
+            return back()->withErrors(['error_msg'=>'تم إستيراد بيانات الملف سابقا']);
+        }
+
+    }
+
+    public function deleteVehiclesDataFile(VehiclesDataFile $dataFile){
+        if(!$dataFile->is_processed){
+            if($dataFile->delete()){
+                return back()->with('success_msg','تمت عملية حذف الملف بنجاح');
+            }else{
+                return back()->withErrors(['error_msg'=>'فشلت عملية حذف ملف البيانات']);
+            }
+        }else{
+            return back()->withErrors(['error_msg'=>'لا يمكن حذف الملف المورد']);
+        }
+    }
+
 }

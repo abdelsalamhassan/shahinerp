@@ -215,6 +215,9 @@
                         <li>
                             <a href="/vms/VehiclesReport">تقرير بيانات المركبات</a>
                         </li>
+                        <li>
+                            <a href="/vms/EditVehicles">تعديل بيانات المركبات</a>
+                        </li>
                     </ul>
                 </li>
             </ul>

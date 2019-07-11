@@ -195,6 +195,12 @@ Route::prefix('vms')->middleware('auth')->group(function() {
 
     Route::get('VehiclesReport','VehicleController@vehiclesReport');
     Route::post('VehiclesReport','VehicleController@exportVehiclesExcel');
+    Route::get('EditVehicles','VehicleController@editVehiclesDataExcel');
+    Route::post('UploadVehiclesDataFile','VehicleController@uploadVehiclesDataFile');
+    Route::get('DownloadVehiclesDataFile/{dataFile}','VehicleController@downloadVehiclesDataFile');
+    Route::get('ProcessVehiclesDataFile/{dataFile}','VehicleController@importVehiclesDataExcel');
+    Route::delete('DeleteVehiclesDataFile/{dataFile}','VehicleController@deleteVehiclesDataFile');
+    Route::get('ImportVehiclesData','VehicleController@editVehiclesDataExcel');
     //</editor-fold>
 
 

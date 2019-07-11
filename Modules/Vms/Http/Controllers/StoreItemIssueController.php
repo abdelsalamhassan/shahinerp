@@ -216,6 +216,9 @@ class StoreItemIssueController extends Controller
         ]);
         $issue  = StoreItemIssue::findOrFail($request->item_issue_id);
         $retQty = intval($issue->issueReturns()->sum('return_quantity'));
+        if($issue->quantity < ($request->return_quantity + $retQty)){
+            return back()->withErrors(['error_msg'=>'الكمية المرتجعة أكبر من الكمية المصروفة']);
+        }
         dd($request);
     }
     /**
