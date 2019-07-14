@@ -2,12 +2,17 @@
 
 namespace Modules\Vms\Http\Controllers;
 
+use function array_diff;
 use function array_diff_assoc;
 use function array_search;
 use function back;
+use Carbon\Carbon;
 use function count;
 use function date;
 use function dd;
+use Exception;
+use function explode;
+use function floatval;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
@@ -42,13 +47,17 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 use Illuminate\Support\Facades\DB;
 use function old;
+use PhpOffice\PhpSpreadsheet\Shared\Date;
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use function public_path;
 use function storage_path;
 use function str_split;
 use function strlen;
 use function strspn;
+use function strtotime;
 use function strtoupper;
 use Maatwebsite\Excel;
+use App\Imports\RowsImport;
 
 class VehicleController extends Controller
 {
@@ -1596,6 +1605,7 @@ class VehicleController extends Controller
         $dataFiles  = VehiclesDataFile::latest()->get();
         return view('vms::vehicles.vEditGroup',compact(['pageTitle','dataFiles']));
     }
+
     public function uploadVehiclesDataFile(Request $request){
         $request->validate([
             'vehicles_data_file_type'   => 'required|string|in:values,dates',
@@ -1626,10 +1636,184 @@ class VehicleController extends Controller
 
     public function importVehiclesDataExcel(VehiclesDataFile $dataFile){
         if(!$dataFile->is_processed){
-            $excelob = new Excel\Excel;
+            if($dataFile->added_by != Auth::user()->id){
+                return back()->withErrors(['error_msg'=>'ليس لديك الصلاحية لمعالجة بيانات الملف']);
+            }
+            $data = Excel\Facades\Excel::toArray(new RowsImport,$dataFile->vehicles_data_file);
+//            dd($data);
+            if (empty($data) || count($data) < 1){
+                return back()->withErrors(['error_msg'=>'لا توجد بيانات صالحة للتوريد']);
+            }else{
+                $vehiclesData= $data[0];
+                switch ($dataFile->vehicles_data_file_type){
+                    case 'values':
+                        $heading_data   = [
+                            'رقم اللوحة إنجليزى',
+                            'رقم اللوحة عربى',
+                            'القيمة الحالية للسيارة',
+                            'القيمة الجديدة السيارة',
+                        ];
+                        break;
+                    case 'dates':
+                        $heading_data   = [
+                            'رقم اللوحة إنجليزى',
+                            'رقم اللوحة عربى',
+                            'إنتهاء الإستمارة',
+                            'إنتهاء الفحص',
+                            'تاريخ بداية كارت الميزان',
+                            'تاريخ إنتهاء كارت الميزان'
+                        ];
+                        break;
+                }
 
-            $data = Excel\Facades\Exce
-            dd($data);
+                if(array_diff($heading_data,$vehiclesData[0])){
+                    return back()->withErrors(['error_msg'=>'الملف غير مطابق للمواصفات']);
+                }
+
+                DB::beginTransaction();
+                try{
+                    if($dataFile->vehicles_data_file_type == 'values'){
+                        for($counter = 1;$counter < count($vehiclesData);$counter++){
+                            $vehicle_plate_en   = $vehiclesData[$counter][0];
+                            $vehicle_plate_ar   = $vehiclesData[$counter][1];
+                            $vehicle_old_val    = $vehiclesData[$counter][2];
+                            $vehicle_new_val    = floatval($vehiclesData[$counter][3]);
+                            $exploded_plate_en  = explode(' ', $vehicle_plate_en);
+                            if(empty($vehicle_plate_en) || empty($vehicle_new_val) || (!isset($exploded_plate_en[0])) || (!isset($exploded_plate_en[1])) || empty($exploded_plate_en[0]) || empty($exploded_plate_en[1])){
+                                DB::rollBack();
+                                return back()->withErrors(['error_msg'=>'يرجى ملئ جميع البيانات المطلوبة بالملف']);
+                            }
+
+                            $vehicle =  Vehicle::where('vehicle_plate_char_en',$exploded_plate_en[1])
+                                ->where('vehicle_plate_no_en',$exploded_plate_en[0])
+                                ->first();
+                            if(empty($vehicle)){
+                                DB::rollBack();
+                                return back()->withErrors(['error_msg'=>'لم يتم التعرف على بعض المركبات بالملف يرجى التأكد من صحة بيانات المركبات']);
+                            }
+                            if($vehicle_new_val != $vehicle->vehicle_current_price){
+                                VehicleUpdate::create([
+                                    'vehicle_id'        => $vehicle->id,
+                                    'modified_attribute'=> 'vehicle_current_price',
+                                    'old_value'         => $vehicle->vehicle_current_price,
+                                    'new_value'         => $vehicle_new_val,
+                                    'modified_by'       => Auth::user()->id
+                                ]);
+                                $vehicle->vehicle_current_price = $vehicle_new_val;
+                                $vehicle->save();
+                            }
+                        }
+                    }else if($dataFile->vehicles_data_file_type == 'dates'){
+                        for($counter = 1;$counter < count($vehiclesData);$counter++){
+                            $vehicle_plate_en                       = $vehiclesData[$counter][0];
+                            $vehicle_plate_ar                       = $vehiclesData[$counter][1];
+                            $vehicle_license_end_date               = $vehiclesData[$counter][2];
+                            $vehicle_periodic_inspection_end_date   = $vehiclesData[$counter][3];
+                            $vehicle_balance_card_start_date        = $vehiclesData[$counter][4];
+                            $vehicle_balance_card_end_date          = $vehiclesData[$counter][5];
+                            $exploded_plate_en  = explode(' ', $vehicle_plate_en);
+                            if(empty($vehicle_plate_en) || (empty($vehicle_license_end_date) && empty($vehicle_periodic_inspection_end_date) && empty($vehicle_balance_card_start_date) && empty($vehicle_balance_card_end_date)) || (!isset($exploded_plate_en[0])) || (!isset($exploded_plate_en[1])) || empty($exploded_plate_en[0]) || empty($exploded_plate_en[1])){
+                                DB::rollBack();
+                                return back()->withErrors(['error_msg'=>'يجب إدخال قيمة أحد التواريخ المطلوبة على الأقل لكل مركبة بالملف']);
+                            }
+
+
+                            $vehicle =  Vehicle::where('vehicle_plate_char_en',$exploded_plate_en[1])
+                                ->where('vehicle_plate_no_en',$exploded_plate_en[0])
+                                ->first();
+                            if(empty($vehicle)){
+                                DB::rollBack();
+                                return back()->withErrors(['error_msg'=>'لم يتم التعرف على بعض المركبات بالملف يرجى التأكد من صحة بيانات المركبات']);
+                            }
+                            if(!empty($vehicle_license_end_date)){
+                                $timeStamp = (strtotime($vehicle_license_end_date))?strtotime($vehicle_license_end_date):Date::excelToTimestamp($vehicle_license_end_date);
+                                if($timeStamp){
+                                    $newDate = date('Y-m-d',$timeStamp);
+                                    if($newDate != $vehicle->vehicle_license_end_date){
+                                        VehicleUpdate::create([
+                                            'vehicle_id'        => $vehicle->id,
+                                            'modified_attribute'=> 'vehicle_license_end_date',
+                                            'old_value'         => $vehicle->vehicle_license_end_date,
+                                            'new_value'         => $newDate,
+                                            'modified_by'       => Auth::user()->id
+                                        ]);
+                                        $vehicle->vehicle_license_end_date = $newDate;
+                                    }
+                                }else{
+                                    DB::rollBack();
+                                    return back()->withErrors(['error_msg'=>'بعض صيغ التواريخ المدخلة غير صحيحة'.' '.$vehicle_license_end_date]);
+                                }
+                            }
+                            if(!empty($vehicle_periodic_inspection_end_date)){
+                                $timeStamp = (strtotime($vehicle_periodic_inspection_end_date))?strtotime($vehicle_periodic_inspection_end_date):Date::excelToTimestamp($vehicle_periodic_inspection_end_date);
+                                if($timeStamp){
+                                    $newDate = date('Y-m-d',$timeStamp);
+                                    if($newDate != $vehicle->vehicle_periodic_inspection_end_date){
+                                        VehicleUpdate::create([
+                                            'vehicle_id'        => $vehicle->id,
+                                            'modified_attribute'=> 'vehicle_periodic_inspection_end_date',
+                                            'old_value'         => $vehicle->vehicle_periodic_inspection_end_date,
+                                            'new_value'         => $newDate,
+                                            'modified_by'       => Auth::user()->id
+                                        ]);
+                                        $vehicle->vehicle_periodic_inspection_end_date = $newDate;
+                                    }
+                                }else{
+                                    DB::rollBack();
+                                    return back()->withErrors(['error_msg'=>'بعض صيغ التواريخ المدخلة غير صحيحة'.' '.$vehicle_periodic_inspection_end_date]);
+                                }
+                            }
+                            if(!empty($vehicle_balance_card_start_date)){
+                                $timeStamp = (strtotime($vehicle_balance_card_start_date))?strtotime($vehicle_balance_card_start_date):Date::excelToTimestamp($vehicle_balance_card_start_date);
+                                if($timeStamp){
+                                    $newDate = date('Y-m-d',$timeStamp);
+                                    if($newDate != $vehicle->vehicle_balance_card_start_date){
+                                        VehicleUpdate::create([
+                                            'vehicle_id'        => $vehicle->id,
+                                            'modified_attribute'=> 'vehicle_balance_card_start_date',
+                                            'old_value'         => $vehicle->vehicle_balance_card_start_date,
+                                            'new_value'         => $newDate,
+                                            'modified_by'       => Auth::user()->id
+                                        ]);
+                                        $vehicle->vehicle_balance_card_start_date = $newDate;
+                                    }
+                                }else{
+                                    DB::rollBack();
+                                    return back()->withErrors(['error_msg'=>'بعض صيغ التواريخ المدخلة غير صحيحة'.' '.$vehicle_balance_card_start_date]);
+                                }
+                            }
+                            if(!empty($vehicle_balance_card_end_date)){
+                                $timeStamp = (strtotime($vehicle_balance_card_end_date))?strtotime($vehicle_balance_card_end_date):Date::excelToTimestamp($vehicle_balance_card_end_date);
+                                if($timeStamp){
+                                    $newDate = date('Y-m-d',$timeStamp);
+                                    if($newDate != $vehicle->vehicle_balance_card_end_date) {
+                                        VehicleUpdate::create([
+                                            'vehicle_id' => $vehicle->id,
+                                            'modified_attribute' => 'vehicle_balance_card_end_date',
+                                            'old_value' => $vehicle->vehicle_balance_card_end_date,
+                                            'new_value' => $newDate,
+                                            'modified_by' => Auth::user()->id
+                                        ]);
+                                        $vehicle->vehicle_balance_card_end_date = $newDate;
+                                    }
+                                }else{
+                                    DB::rollBack();
+                                    return back()->withErrors(['error_msg'=>'بعض صيغ التواريخ المدخلة غير صحيحة'.' '.$vehicle_balance_card_end_date]);
+                                }
+                            }
+                            $vehicle->save();
+                        }
+                    }
+                    $dataFile->is_processed = true;
+                    $dataFile->save();
+                    DB::commit();
+                    return back()->with('success_msg','تمت معالجة بيانات الملف بنجاح');
+                }catch (Exception $e){
+                    DB::rollBack();
+//                    dd($e);
+                    return back()->withErrors(['error_msg'=>'فشلت عملية معالجة بيانات الملف']);
+                }
+            }
         }else{
             return back()->withErrors(['error_msg'=>'تم إستيراد بيانات الملف سابقا']);
         }

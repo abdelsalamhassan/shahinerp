@@ -53,7 +53,7 @@ class CreateVehiclesTable extends Migration
             $table->date('vehicle_license_end_date')->nullable()->default(null);
 
 
-            $table->date('vehicle_periodic_inspection_end_date');
+            $table->date('vehicle_periodic_inspection_end_date')->nullable()->default(null);
             $table->date('vehicle_balance_card_start_date')->nullable()->default(null);
             $table->date('vehicle_balance_card_end_date')->nullable()->default(null);
             $table->double('vehicle_current_price',12,2)->default(0.00);
