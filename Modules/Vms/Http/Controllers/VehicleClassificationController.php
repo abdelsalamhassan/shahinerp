@@ -46,6 +46,7 @@ class VehicleClassificationController extends Controller
             return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
         }
     }
+
     /**
      * Show the form for editing the specified resource.
      * @return Response

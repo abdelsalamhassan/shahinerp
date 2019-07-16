@@ -342,4 +342,23 @@ Route::prefix('vms')->middleware('auth')->group(function() {
 //    Route::put('StoreItemEntries/{storeItemEntry}','StoreItemEntryController@update');
 //    Route::delete('StoreItemIssues/{storeItemIssue}','StoreItemIssueController@destroy');
     //</editor-fold>
+
+
+    /*Traffic Violations Types*/
+    //<editor-fold>
+    Route::get('TrafficViolationTypes','TrafficViolationTypeController@index');
+    Route::post('TrafficViolationTypes','TrafficViolationTypeController@store');
+    Route::get('TrafficViolationTypes/{trafficViolationType}/edit','TrafficViolationTypeController@edit');
+    Route::put('TrafficViolationTypes/{trafficViolationType}','TrafficViolationTypeController@update');
+    Route::delete('TrafficViolationTypes/{trafficViolationType}','TrafficViolationTypeController@destroy');
+    //</editor-fold>
+
+    /*Traffic Violations*/
+    //<editor-fold>
+    Route::get('TrafficViolations','TrafficViolationController@index');
+    Route::post('TrafficViolations','TrafficViolationController@store');
+    Route::get('TrafficViolations/{trafficViolation}/edit','TrafficViolationController@edit');
+    Route::put('TrafficViolations/{trafficViolation}','TrafficViolationController@update');
+    Route::delete('TrafficViolations/{trafficViolation}','TrafficViolationController@destroy');
+    //</editor-fold>
 });
