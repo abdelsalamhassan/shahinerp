@@ -77,14 +77,14 @@
                                             <div class="radio-list">
                                                 <div class="radio-inline pl-0">
                                                         <span class="radio radio-primary">
-                                                            <input type="radio" name="is_paid" id="is_paid_yes" value="0" checked>
-                                                            <label for="is_paid_yes">غير مسددة</label>
+                                                            <input type="radio" name="is_paid" id="is_paid_no" value="0" checked>
+                                                            <label for="is_paid_no">غير مسددة</label>
                                                         </span>
                                                 </div>
                                                 <div class="radio-inline">
                                                         <span class="radio radio-primary">
-                                                            <input type="radio" name="is_paid" id="is_paid_no" value="1">
-                                                            <label for="is_paid_no">مسددة</label>
+                                                            <input type="radio" name="is_paid" id="is_paid_yes" value="1">
+                                                            <label for="is_paid_yes">مسددة</label>
                                                         </span>
                                                 </div>
                                             </div>

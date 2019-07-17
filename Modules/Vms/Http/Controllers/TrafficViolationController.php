@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 use Modules\Vms\Entities\TrafficViolation;
 use Modules\Vms\Entities\TrafficViolationType;
 use Modules\Vms\Entities\Vehicle;
@@ -74,18 +75,49 @@ class TrafficViolationController extends Controller
         $vehicles       = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
         $drivers        = VehicleDriver::all();
         $pageTitle      = 'المخالفات المرورية';
-        return view('vms::violations.index',compact(['pageTitle','violationTypes','vehicles','drivers','trafficViolation']));
+        return view('vms::violations.edit',compact(['pageTitle','violationTypes','vehicles','drivers','trafficViolation']));
     }
 
     /**
      * Update the specified resource in storage.
      * @param Request $request
-     * @param int $id
+     * @param TrafficViolation $trafficViolation
      * @return Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, TrafficViolation $trafficViolation)
     {
-        //
+        $request->validate([
+            'violation_type_id' => 'required|integer|exists:traffic_violation_types,id',
+            'violation_number'  => [
+                'required',
+                'max:190',
+                Rule::unique('traffic_violations')->ignore($trafficViolation->id),
+            ],
+            'violation_date'    => 'required|date',
+            'vehicle_id'        => 'required|integer|exists:vehicles,id',
+            'driver_id'         => 'required|integer|exists:vehicle_drivers,id',
+            'violation_value'   => 'required|numeric|min:1',
+            'is_paid'           => 'boolean',
+            'violation_notes'   => 'string|nullable'
+        ]);
+
+
+        $trafficViolation->violation_type_id    = $request->violation_type_id;
+        $trafficViolation->violation_number     = $request->violation_number;
+        $trafficViolation->violation_date       = $request->violation_date;
+        $trafficViolation->vehicle_id           = $request->vehicle_id;
+        $trafficViolation->driver_id            = $request->driver_id;
+        $trafficViolation->violation_value      = $request->violation_value;
+        $trafficViolation->is_paid              = $request->is_paid;
+        $trafficViolation->violation_notes      = $request->violation_notes;
+
+
+
+        if($trafficViolation->save()){
+            return redirect('vms/TrafficViolations')->with('success_msg','تمت عملية التعديل بنجاح');
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
+        }
     }
 
     /**
