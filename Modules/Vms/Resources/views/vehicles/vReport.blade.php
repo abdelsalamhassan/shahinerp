@@ -155,7 +155,7 @@
                                                     @endforelse
                                                 </select>
                                             </div>
-                                            <div class="form-group col-md-4">
+                                            <div class="form-group col-md-6">
                                                 <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_owner_id')--}}نوع التقرير</label>
                                                 <div class="radio-list">
                                                     <div class="radio-inline pl-0">
@@ -176,6 +176,23 @@
                                                             <label for="rprt_type_dates">تواريخ المستندات</label>
                                                         </span>
                                                     </div>
+                                                    <div class="radio-inline">
+                                                        <span class="radio radio-primary">
+                                                            <input type="radio" name="excel_vehicle_report_type" id="rprt_type_weights" value="weights">
+                                                            <label for="rprt_type_weights">أوزان المركبات</label>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="form-group col-md-2">
+                                                <div class="checkbox checkbox-primary pt-50">
+                                                    <input name="export_pdf" id="check_pdf_rprt" type="checkbox">
+                                                    <label for="check_pdf_rprt">
+                                                        <span>PDF</span>
+                                                        <i class="fa fa-file-pdf-o"></i>
+                                                    </label>
                                                 </div>
                                             </div>
                                             <div class="form-group col-md-2">

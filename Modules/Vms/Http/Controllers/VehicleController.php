@@ -7,6 +7,7 @@ use function array_diff_assoc;
 use function array_search;
 use function back;
 use Carbon\Carbon;
+use function compact;
 use function count;
 use function date;
 use function dd;
@@ -58,6 +59,7 @@ use function strtotime;
 use function strtoupper;
 use Maatwebsite\Excel;
 use App\Imports\RowsImport;
+use Elibyy\TCPDF\Facades\TCPDF as PDF;
 
 class VehicleController extends Controller
 {
@@ -77,6 +79,10 @@ class VehicleController extends Controller
             $query->whereNotNull('vehicle_driver_id');
         }]);*/
 //        dd($vehicles);
+        $orderArr = [4,1,2,3,5];
+        $vehicles = $vehicles->sortBy(function ($vehicle) use ($orderArr) {
+            return array_search($vehicle->vehicleType->vehicle_classification_id, $orderArr);
+        });
         $vehicleClassifications     = VehicleClassification::all();
         $vehicleTypes               = VehicleType::all();
         $vehicleTrademarks          = VehicleTrademark::all();
@@ -1317,14 +1323,6 @@ class VehicleController extends Controller
     }
 
     public function vehiclesReport(){
-
-/*        $vehicles                   = Vehicle::with(['vehicleType.vehicleClassification','vehicleTrademark','vehicleModel','vehicleColor','vehicleDriver','serviceLocation','insurancePolicy','vehicleStatus','vehicleOwner','vehicleOwnershipStatus','user'])
-            ->where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();//->leftJoin('vehicle_drivers', 'vehicles.vehicle_driver_id', '=', 'vehicle_drivers.id')->select('*','vehicles.created_at','vehicles.id')
-        $soldVehicles                   = Vehicle::with(['vehicleType.vehicleClassification','vehicleTrademark','vehicleModel','vehicleColor','vehicleDriver','serviceLocation','insurancePolicy','vehicleStatus','vehicleOwner','vehicleOwnershipStatus','user'])
-            ->where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','=',3)->latest()->get();//->leftJoin('vehicle_drivers', 'vehicles.vehicle_driver_id', '=', 'vehicle_drivers.id')->select('*','vehicles.created_at','vehicles.id')
-        $externalVehicles                   = Vehicle::with(['vehicleType.vehicleClassification','vehicleTrademark','vehicleModel','vehicleColor','vehicleDriver','serviceLocation','insurancePolicy','vehicleStatus','vehicleOwner','vehicleOwnershipStatus','user'])
-            ->where('is_external_vehicle','=',true)->latest()->get();//->leftJoin('vehicle_drivers', 'vehicles.vehicle_driver_id', '=', 'vehicle_drivers.id')->select('*','vehicles.created_at','vehicles.id')*/
-
         $vehicleTypes               = VehicleType::all();
         $vehicleTrademarks          = VehicleTrademark::all();
         $vehicleModels              = VehicleModel::all();
@@ -1345,8 +1343,7 @@ class VehicleController extends Controller
         ]));
     }
 
-    public function exportVehiclesExcel(Request $request){
-//dd($request);
+    public function exportVehicles(Request $request){
         $request->validate([
             'vehicle_type_id'                       => 'nullable|array',
             'vehicle_trademark_id'                  => 'nullable|array',
@@ -1438,7 +1435,7 @@ class VehicleController extends Controller
             'excel_vehicle_report_type'             => [
                 'string',
                 'required',
-                Rule::in(['all', 'values', 'dates']),
+                Rule::in(['all', 'values', 'dates','weights']),
             ]
             /*,
             'vehicle_chassis_number'                => 'string|nullable|unique:vehicles|max:190',
@@ -1488,7 +1485,12 @@ class VehicleController extends Controller
         if($request->vehicle_ownership_status_id){
             $vehiclesQuery->whereIn('vehicle_ownership_status_id',$request->vehicle_ownership_status_id);
         }
-        $vehicles       = $vehiclesQuery->latest()->get();
+
+        $vehicles = $vehiclesQuery->latest()->get();
+        $orderArr = [4,1,2,3,5];
+        $vehicles = $vehicles->sortBy(function ($vehicle) use ($orderArr) {
+            return array_search($vehicle->vehicleType->vehicle_classification_id, $orderArr);
+        });
         $heading_data   = [
             'التصنيف',
             'النوع',
@@ -1499,20 +1501,13 @@ class VehicleController extends Controller
             'رقم اللوحة إنجليزى',
             'سنة الصنع',
             'وزن المركبة(كجم)',
-            'إنتهاء الإستمارة',
-            'إنتهاء الفحص',
             'السائق الحالى',
             'المالك',
+            'هوية المالك',
             'مكان الخدمة',
             'سيريال جهاز التعقب',
             'بوليصة التأمين',
-            'حالة المركبة',
-            'حالة الملكية',
             'رقم الشاص',
-            'رقم المحرك',
-            'رقم الجير',
-            'تاريخ بداية كارت الميزان',
-            'تاريخ إنتهاء كارت الميزان',
             'نوع التأمين',
             'قيمة السيارة',
             'الرقم التسلسلي',
@@ -1521,14 +1516,23 @@ class VehicleController extends Controller
         switch ($request->excel_vehicle_report_type){
             case 'values':
                 $heading_data   = [
+                    'العلامة التجارية',
+                    'الطراز',
+                    'المالك',
+                    'هوية المالك',
+                    'السائق الحالى',
                     'رقم اللوحة إنجليزى',
                     'رقم اللوحة عربى',
-                    'القيمة الحالية للسيارة',
-                    'القيمة الجديدة السيارة',
+                    'القيمة الحالية للسيارة'
                 ];
                 break;
             case 'dates':
                 $heading_data   = [
+                    'العلامة التجارية',
+                    'الطراز',
+                    'المالك',
+                    'هوية المالك',
+                    'السائق الحالى',
                     'رقم اللوحة إنجليزى',
                     'رقم اللوحة عربى',
                     'إنتهاء الإستمارة',
@@ -1537,13 +1541,32 @@ class VehicleController extends Controller
                     'تاريخ إنتهاء كارت الميزان'
                 ];
                 break;
+            case 'weights':
+                $heading_data   = [
+                    'العلامة التجارية',
+                    'الطراز',
+                    'المالك',
+                    'هوية المالك',
+                    'السائق الحالى',
+                    'رقم اللوحة إنجليزى',
+                    'رقم اللوحة عربى',
+                    'وزن االمركبة'
+                ];
+                break;
         }
         $exported_data = [$heading_data];
 
+        $reportTitle = 'تقرير بيانات المركبات';
         switch ($request->excel_vehicle_report_type){
             case 'values':
+                $reportTitle = 'تقرير قيم المركبات';
                 foreach($vehicles as $vehicle){
                     $exported_data[]=[
+                        $vehicle->vehicleTrademark->vehicle_trademark_ar,
+                        $vehicle->vehicleModel->vehicle_model_ar,
+                        ($vehicle->vehicleOwner)?$vehicle->vehicleOwner->vehicle_owner_name_ar:'',
+                        ($vehicle->vehicleOwner)?$vehicle->vehicleOwner->vehicle_owner_identity:'',
+                        ($vehicle->vehicleDriver)?$vehicle->vehicleDriver->employee_name_ar:'',
                         $vehicle->vehicle_plate_no_en.' '.$vehicle->vehicle_plate_char_en,
                         $vehicle->vehicle_plate_char_ar.' '.$vehicle->vehicle_plate_no_ar,
                         $vehicle->vehicle_current_price,
@@ -1552,14 +1575,35 @@ class VehicleController extends Controller
                 }
                 break;
             case 'dates':
+                $reportTitle = 'تقرير تواريخ مستندات المركبات';
                 foreach($vehicles as $vehicle){
                     $exported_data[]=[
+                        $vehicle->vehicleTrademark->vehicle_trademark_ar,
+                        $vehicle->vehicleModel->vehicle_model_ar,
+                        ($vehicle->vehicleOwner)?$vehicle->vehicleOwner->vehicle_owner_name_ar:'',
+                        ($vehicle->vehicleOwner)?$vehicle->vehicleOwner->vehicle_owner_identity:'',
+                        ($vehicle->vehicleDriver)?$vehicle->vehicleDriver->employee_name_ar:'',
                         $vehicle->vehicle_plate_no_en.' '.$vehicle->vehicle_plate_char_en,
                         $vehicle->vehicle_plate_char_ar.' '.$vehicle->vehicle_plate_no_ar,
                         $vehicle->vehicle_license_end_date,
                         $vehicle->vehicle_periodic_inspection_end_date,
                         $vehicle->vehicle_balance_card_start_date,
                         $vehicle->vehicle_balance_card_end_date
+                    ];
+                }
+                break;
+            case 'weights':
+                $reportTitle = 'تقرير أوزان المركبات';
+                foreach($vehicles as $vehicle){
+                    $exported_data[]=[
+                        $vehicle->vehicleTrademark->vehicle_trademark_ar,
+                        $vehicle->vehicleModel->vehicle_model_ar,
+                        ($vehicle->vehicleOwner)?$vehicle->vehicleOwner->vehicle_owner_name_ar:'',
+                        ($vehicle->vehicleOwner)?$vehicle->vehicleOwner->vehicle_owner_identity:'',
+                        ($vehicle->vehicleDriver)?$vehicle->vehicleDriver->employee_name_ar:'',
+                        $vehicle->vehicle_plate_no_en.' '.$vehicle->vehicle_plate_char_en,
+                        $vehicle->vehicle_plate_char_ar.' '.$vehicle->vehicle_plate_no_ar,
+                        $vehicle->vehicle_weight
                     ];
                 }
                 break;
@@ -1575,20 +1619,13 @@ class VehicleController extends Controller
                         $vehicle->vehicle_plate_no_en.' '.$vehicle->vehicle_plate_char_en,
                         $vehicle->vehicle_manufacturing_year,
                         $vehicle->vehicle_weight,
-                        $vehicle->vehicle_license_end_date,
-                        $vehicle->vehicle_periodic_inspection_end_date,
                         ($vehicle->vehicleDriver)?$vehicle->vehicleDriver->employee_name_ar:'',
                         ($vehicle->vehicleOwner)?$vehicle->vehicleOwner->vehicle_owner_name_ar:'',
+                        ($vehicle->vehicleOwner)?$vehicle->vehicleOwner->vehicle_owner_identity:'',
                         ($vehicle->serviceLocation)?$vehicle->serviceLocation->vehicle_service_location_ar:'',
                         $vehicle->vehicle_GPS_serial,
                         ($vehicle->insurancePolicy && $vehicle->insurancePolicy->insuranceCompany)?$vehicle->insurancePolicy->insuranceCompany->vehicle_insurance_company_ar.' - '.$vehicle->insurancePolicy->expiry_date :'',
-                        ($vehicle->vehicleStatus)?$vehicle->vehicleStatus->vehicle_status_ar:'',
-                        ($vehicle->vehicleOwnershipStatus)?$vehicle->vehicleOwnershipStatus->vehicle_ownership_status_ar:'',
                         $vehicle->vehicle_chassis_number,
-                        $vehicle->vehicle_engine_number,
-                        $vehicle->vehicle_gear_number,
-                        $vehicle->vehicle_balance_card_start_date,
-                        $vehicle->vehicle_balance_card_end_date,
                         ($vehicle->insuranceType)?$vehicle->insuranceType->vehicle_insurance_type_ar:'',
                         $vehicle->vehicle_current_price,
                         $vehicle->vehicle_serial_number,
@@ -1597,7 +1634,19 @@ class VehicleController extends Controller
                 }
                 break;
         }
-        return (Collection::make($exported_data))->downloadExcel('Vehicles.xlsx');
+        if($request->export_pdf){
+            $view = \View::make('vms::vehicles.pdfReport',compact('heading_data','exported_data', 'reportTitle'));
+            $html_content = $view->render();
+            PDF::setRTL(true);
+            PDF::SetTitle('تقرير المركبات');
+            PDF::AddPage('L');
+//            PDF::Write(0, 'هلا والله');
+
+            PDF::writeHTML($html_content, true, false, true, false, '');
+            PDF::Output('VehiclesReport.pdf');
+        }else{
+            return (Collection::make($exported_data))->downloadExcel('Vehicles.xlsx');
+        }
     }
 
     public function editVehiclesDataExcel(){
@@ -1608,7 +1657,7 @@ class VehicleController extends Controller
 
     public function uploadVehiclesDataFile(Request $request){
         $request->validate([
-            'vehicles_data_file_type'   => 'required|string|in:values,dates',
+            'vehicles_data_file_type'   => 'required|string|in:values,dates,weights',
             'vehicles_data_file'        => 'required|file|mimes:xls,xlsx|max:1024',
             'vehicles_data_notes'       => 'string|nullable'
         ]);
@@ -1640,7 +1689,7 @@ class VehicleController extends Controller
                 return back()->withErrors(['error_msg'=>'ليس لديك الصلاحية لمعالجة بيانات الملف']);
             }
             $data = Excel\Facades\Excel::toArray(new RowsImport,$dataFile->vehicles_data_file);
-//            dd($data);
+
             if (empty($data) || count($data) < 1){
                 return back()->withErrors(['error_msg'=>'لا توجد بيانات صالحة للتوريد']);
             }else{
@@ -1648,20 +1697,40 @@ class VehicleController extends Controller
                 switch ($dataFile->vehicles_data_file_type){
                     case 'values':
                         $heading_data   = [
+                            'العلامة التجارية',
+                            'الطراز',
+                            'المالك',
+                            'هوية المالك',
+                            'السائق الحالى',
                             'رقم اللوحة إنجليزى',
                             'رقم اللوحة عربى',
-                            'القيمة الحالية للسيارة',
-                            'القيمة الجديدة السيارة',
+                            'القيمة الحالية للسيارة'
                         ];
                         break;
                     case 'dates':
                         $heading_data   = [
+                            'العلامة التجارية',
+                            'الطراز',
+                            'المالك',
+                            'هوية المالك',
+                            'السائق الحالى',
                             'رقم اللوحة إنجليزى',
                             'رقم اللوحة عربى',
                             'إنتهاء الإستمارة',
                             'إنتهاء الفحص',
                             'تاريخ بداية كارت الميزان',
                             'تاريخ إنتهاء كارت الميزان'
+                        ];
+                    case 'weights':
+                        $heading_data   = [
+                            'العلامة التجارية',
+                            'الطراز',
+                            'المالك',
+                            'هوية المالك',
+                            'السائق الحالى',
+                            'رقم اللوحة إنجليزى',
+                            'رقم اللوحة عربى',
+                            'وزن االمركبة'
                         ];
                         break;
                 }
@@ -1674,10 +1743,8 @@ class VehicleController extends Controller
                 try{
                     if($dataFile->vehicles_data_file_type == 'values'){
                         for($counter = 1;$counter < count($vehiclesData);$counter++){
-                            $vehicle_plate_en   = $vehiclesData[$counter][0];
-                            $vehicle_plate_ar   = $vehiclesData[$counter][1];
-                            $vehicle_old_val    = $vehiclesData[$counter][2];
-                            $vehicle_new_val    = floatval($vehiclesData[$counter][3]);
+                            $vehicle_plate_en   = $vehiclesData[$counter][5];
+                            $vehicle_new_val    = floatval($vehiclesData[$counter][7]);
                             $exploded_plate_en  = explode(' ', $vehicle_plate_en);
                             if(empty($vehicle_plate_en) || empty($vehicle_new_val) || (!isset($exploded_plate_en[0])) || (!isset($exploded_plate_en[1])) || empty($exploded_plate_en[0]) || empty($exploded_plate_en[1])){
                                 DB::rollBack();
@@ -1703,14 +1770,42 @@ class VehicleController extends Controller
                                 $vehicle->save();
                             }
                         }
+                    }else if($dataFile->vehicles_data_file_type == 'weights'){
+                        for($counter = 1;$counter < count($vehiclesData);$counter++){
+                            $vehicle_plate_en   = $vehiclesData[$counter][5];
+                            $vehicle_new_weight = floatval($vehiclesData[$counter][7]);
+                            $exploded_plate_en  = explode(' ', $vehicle_plate_en);
+                            if(empty($vehicle_plate_en) || empty($vehicle_new_weight) || (!isset($exploded_plate_en[0])) || (!isset($exploded_plate_en[1])) || empty($exploded_plate_en[0]) || empty($exploded_plate_en[1])){
+                                DB::rollBack();
+                                return back()->withErrors(['error_msg'=>'يرجى ملئ جميع البيانات المطلوبة بالملف']);
+                            }
+
+                            $vehicle =  Vehicle::where('vehicle_plate_char_en',$exploded_plate_en[1])
+                                ->where('vehicle_plate_no_en',$exploded_plate_en[0])
+                                ->first();
+                            if(empty($vehicle)){
+                                DB::rollBack();
+                                return back()->withErrors(['error_msg'=>'لم يتم التعرف على بعض المركبات بالملف يرجى التأكد من صحة بيانات المركبات']);
+                            }
+                            if($vehicle_new_weight != $vehicle->vehicle_weight){
+                                VehicleUpdate::create([
+                                    'vehicle_id'        => $vehicle->id,
+                                    'modified_attribute'=> 'vehicle_weight',
+                                    'old_value'         => $vehicle->vehicle_weight,
+                                    'new_value'         => $vehicle_new_weight,
+                                    'modified_by'       => Auth::user()->id
+                                ]);
+                                $vehicle->vehicle_weight = $vehicle_new_weight;
+                                $vehicle->save();
+                            }
+                        }
                     }else if($dataFile->vehicles_data_file_type == 'dates'){
                         for($counter = 1;$counter < count($vehiclesData);$counter++){
-                            $vehicle_plate_en                       = $vehiclesData[$counter][0];
-                            $vehicle_plate_ar                       = $vehiclesData[$counter][1];
-                            $vehicle_license_end_date               = $vehiclesData[$counter][2];
-                            $vehicle_periodic_inspection_end_date   = $vehiclesData[$counter][3];
-                            $vehicle_balance_card_start_date        = $vehiclesData[$counter][4];
-                            $vehicle_balance_card_end_date          = $vehiclesData[$counter][5];
+                            $vehicle_plate_en                       = $vehiclesData[$counter][5];
+                            $vehicle_license_end_date               = $vehiclesData[$counter][7];
+                            $vehicle_periodic_inspection_end_date   = $vehiclesData[$counter][8];
+                            $vehicle_balance_card_start_date        = $vehiclesData[$counter][9];
+                            $vehicle_balance_card_end_date          = $vehiclesData[$counter][10];
                             $exploded_plate_en  = explode(' ', $vehicle_plate_en);
                             if(empty($vehicle_plate_en) || (empty($vehicle_license_end_date) && empty($vehicle_periodic_inspection_end_date) && empty($vehicle_balance_card_start_date) && empty($vehicle_balance_card_end_date)) || (!isset($exploded_plate_en[0])) || (!isset($exploded_plate_en[1])) || empty($exploded_plate_en[0]) || empty($exploded_plate_en[1])){
                                 DB::rollBack();

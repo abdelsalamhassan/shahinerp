@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use function intval;
 use Modules\Vms\Entities\StoreItem;
+use Modules\Vms\Entities\StoreItemEntry;
 use Modules\Vms\Entities\StoreItemIssue;
 use Modules\Vms\Entities\StoreItemQuantity;
 use Modules\Vms\Entities\Vehicle;
@@ -229,27 +230,38 @@ class StoreItemIssueController extends Controller
     public function destroy(StoreItemIssue $storeItemIssue)
     {
         $storeIssueQuantities = $storeItemIssue->issueQuantities;
-//        if(!count($storeIssueQuantities)){
-//            return back()->withErrors(['error_msg'=>'خطأ فى تفاصيل عملية الإخراج']);
-//        }
-//        try{
-//            DB::beginTransaction();
-//            foreach ($storeIssueQuantities as $quantity){
-//                if($quantity->avg_unit_price == $storeItemIssue->unit_price){
-//                    $quantity->available_quantity += $quantity->pivot->issue_quantity;
-//                    $quantity->save();
-//                }else{
-//                    DB::rollBack();
-//                    return back()->withErrors(['error_msg'=>'تم تغيير سعر المواد يرجى إجراء عملية إعادة للمستودع']);
-//                }
-//            }
-//            $storeItemIssue->delete();
-//            DB::commit();
-//            return back()->with('success_msg','تم حذف عملية صرف المواد بنجاح');
-//        }catch (Exception $e){
-//            DB::rollBack();
-//            return back()->withErrors(['error_msg'=>'فشلت عملية حذف إخراج المواد']);
-//        }
-        dd($storeItemIssue,$storeIssueQuantities);
+        if(!count($storeIssueQuantities)){
+            return back()->withErrors(['error_msg'=>'خطأ فى تفاصيل عملية الإخراج']);
+        }
+
+        if((count($storeIssueQuantities) > 1) || (count($storeIssueQuantities) == 1 && empty($storeIssueQuantities[0]->vehicle_id))){
+            $issues_after   = StoreItemIssue::whereHas('issueQuantities', function($query){
+                $query->whereNull('vehicle_id');
+            })->where('store_item_id','=',$storeItemIssue->store_item_id)
+                ->where('created_at','>',$storeItemIssue->created_at)
+                ->get();
+            $entries_after  = StoreItemEntry::where('store_item_id','=',$storeItemIssue->store_item_id)->where('created_at','>',$storeItemIssue->created_at)->whereNull('vehicle_id')->get();
+            if(count($issues_after) > 0 || count($entries_after) > 0 ){
+                return back()->withErrors(['error_msg'=>'يرجى إلغاء عمليات الإخراج و الإدخال على الصنف التالية لعملية الإخراج المراد حذفها']);
+            }
+        }
+        try{
+            DB::beginTransaction();
+            foreach ($storeIssueQuantities as $quantity){
+                if($quantity->avg_unit_price == $storeItemIssue->unit_price){
+                    $quantity->available_quantity += $quantity->pivot->issue_quantity;
+                    $quantity->save();
+                }else{
+                    DB::rollBack();
+                    return back()->withErrors(['error_msg'=>'تم تغيير سعر المواد يرجى إجراء عملية إعادة للمستودع']);
+                }
+            }
+            $storeItemIssue->delete();
+            DB::commit();
+            return back()->with('success_msg','تم حذف عملية صرف المواد بنجاح');
+        }catch (Exception $e){
+            DB::rollBack();
+            return back()->withErrors(['error_msg'=>'فشلت عملية حذف إخراج المواد']);
+        }
     }
 }

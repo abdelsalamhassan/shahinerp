@@ -75,6 +75,12 @@
                                                             <label for="rprt_type_dates">تواريخ المستندات</label>
                                                         </span>
                                                     </div>
+                                                    <div class="radio-inline">
+                                                        <span class="radio radio-primary">
+                                                            <input type="radio" name="vehicles_data_file_type" id="rprt_type_weights" value="weights">
+                                                            <label for="rprt_type_weights">أوزان المركبات</label>
+                                                        </span>
+                                                    </div>
                                                 </div>
                                             </div>
                                         </div>
@@ -143,6 +149,8 @@
                                                 {{'قيم المركبات'}}
                                             @elseif($file->vehicles_data_file_type == 'dates')
                                                 {{'تواريخ المستندات'}}
+                                            @elseif($file->vehicles_data_file_type == 'weights')
+                                                {{'أوزان المركبات'}}
                                             @endif
                                             </td>
                                             <td>{{$file->vehicles_data_notes}}</td>

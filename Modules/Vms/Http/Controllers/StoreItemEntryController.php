@@ -40,7 +40,7 @@ class StoreItemEntryController extends Controller
         $storeItems     = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit','user'])->latest()->get();
         $requesters     = StorePurchaseRequester::latest()->get();
         $requests       = PurchaseRequest::where('is_approved','=','1')->latest()->get();
-        $invoices       = PurchaseInvoice::with('supplier')->latest()->get();
+        $invoices       = PurchaseInvoice::with('supplier')->where('is_saved','=',1)->latest()->get();
 //        $suppliers      = StoreSupplier::latest()->get();
         $vehicles       = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
         $storeEntries   = StoreItemEntry::with(['storeItem','vehicle','user','purchaseRequester','purchaseRequest','purchaseInvoice.supplier'])->latest()->get();

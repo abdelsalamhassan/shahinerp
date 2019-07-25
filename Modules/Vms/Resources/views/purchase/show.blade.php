@@ -360,7 +360,8 @@
     <script>
         $(document).ready(function(){
             var sel = $('select.select2optional').select2({
-                placeholder: 'بدون مركبة'
+                placeholder: 'بدون مركبة',
+                allowClear:true
             }).trigger('change');
             $('button#btn_purchase_attachment').click(function () {
                 $('div#purchase_attachment_modal').modal();

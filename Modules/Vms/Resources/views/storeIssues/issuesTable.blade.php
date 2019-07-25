@@ -56,14 +56,11 @@
                                                     <i class="fa fa-upload"></i>
                                                 </button>
                                             @endif
-                                            <form class="inline-block frm_del_vClassification" method="post" onsubmit="return false">
-                                                <input type="hidden" class="hid_issue_id" value="{{ $issue->id }}">
-                                                <input type="hidden" class="hid_issue_item_id" value="{{ $issue->storeItem->id }}">
-                                                <input type="hidden" class="hid_issue_qty" value="{{ $issue->quantity }}">
+                                            <form class="inline-block frm_del_vClassification" method="post" action="/vms/StoreItemIssues/{{$issue->id}}">
                                                 @csrf
-                                                {{--@method('DELETE')--}}
-                                                <button type="submit" class="btn btn-success btn-icon-anim btn-square btn-xsm btn_return_qty">
-                                                    <i class="fa fa-reply"></i>
+                                                @method('DELETE')
+                                                <button type="submit" class="btn btn-danger btn-icon-anim btn-square btn-xsm">
+                                                    <i class="fa fa-trash"></i>
                                                 </button>
                                             </form>
                                         </td>
@@ -117,6 +114,7 @@
 
 
 <!-- Issue Free Material Modal -->
+{{--
 <div id="modal_return_qty" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
     <div class="modal-dialog">
         <div class="modal-content">
@@ -145,7 +143,9 @@
                                 </select>
                             </div>
                             <div class="form-group col-md-4">
-                                <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}الكمية</label>
+                                <label class="control-label mb-10 text-left">--}}
+{{--__('vms::vehicle.vehicle_driver_id')--}}{{--
+الكمية</label>
                                 <input name="return_quantity" id="return_quantity" type="number" min="1" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
                             </div>
                         </div>
@@ -182,3 +182,4 @@
         </div>
     </div>
 </div>
+--}}

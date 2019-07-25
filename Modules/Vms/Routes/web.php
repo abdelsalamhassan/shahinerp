@@ -11,7 +11,7 @@
 |
 */
 
-Route::prefix('vms')->middleware('auth')->group(function() {
+Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     Route::get('/', 'VmsController@index')->name('vmsHome');
 
 	/*Vehicles Types*/
@@ -194,7 +194,7 @@ Route::prefix('vms')->middleware('auth')->group(function() {
 
 
     Route::get('VehiclesReport','VehicleController@vehiclesReport');
-    Route::post('VehiclesReport','VehicleController@exportVehiclesExcel');
+    Route::post('VehiclesReport','VehicleController@exportVehicles');
     Route::get('EditVehicles','VehicleController@editVehiclesDataExcel');
     Route::post('UploadVehiclesDataFile','VehicleController@uploadVehiclesDataFile');
     Route::get('DownloadVehiclesDataFile/{dataFile}','VehicleController@downloadVehiclesDataFile');
@@ -336,11 +336,11 @@ Route::prefix('vms')->middleware('auth')->group(function() {
     Route::post('StoreItemIssues/IssueReservedMaterial','StoreItemIssueController@issueReservedQuantity');
     Route::post('StoreItemIssues/{storeItemIssue}/upload','StoreItemIssueController@uploadIssueAttachment');
     Route::get('StoreItemIssues/{storeItemIssue}/download','StoreItemIssueController@downloadIssueAttachment');
-    Route::post('StoreItemIssues/return','StoreItemIssueController@returnIssueQuantity');
+//    Route::post('StoreItemIssues/return','StoreItemIssueController@returnIssueQuantity');
 //    Route::post('StoreItemEntries','StoreItemEntryController@store');
 //    Route::get('StoreItemEntries/{storeItemEntry}/edit','StoreItemEntryController@edit');
 //    Route::put('StoreItemEntries/{storeItemEntry}','StoreItemEntryController@update');
-//    Route::delete('StoreItemIssues/{storeItemIssue}','StoreItemIssueController@destroy');
+    Route::delete('StoreItemIssues/{storeItemIssue}','StoreItemIssueController@destroy');
     //</editor-fold>
 
 
@@ -355,10 +355,12 @@ Route::prefix('vms')->middleware('auth')->group(function() {
 
     /*Traffic Violations*/
     //<editor-fold>
-    Route::get('TrafficViolations','TrafficViolationController@index');
-    Route::post('TrafficViolations','TrafficViolationController@store');
-    Route::get('TrafficViolations/{trafficViolation}/edit','TrafficViolationController@edit');
-    Route::put('TrafficViolations/{trafficViolation}','TrafficViolationController@update');
-    Route::delete('TrafficViolations/{trafficViolation}','TrafficViolationController@destroy');
+    Route::get('ExternalMaintenance','VehicleMaintenanceServiceController@index');
+    Route::post('ExternalMaintenance','VehicleMaintenanceServiceController@store');
+    Route::post('ExternalMaintenance/GetServiceItems','VehicleMaintenanceServiceController@getPurchaseInvoiceServices');
+    Route::post('ExternalMaintenance/','VehicleMaintenanceServiceController@store');
+    Route::get('ExternalMaintenance/{maintenanceService}/edit','VehicleMaintenanceServiceController@edit');
+    Route::put('ExternalMaintenance/{maintenanceService}','VehicleMaintenanceServiceController@update');
+    Route::delete('ExternalMaintenance/{maintenanceService}','VehicleMaintenanceServiceController@destroy');
     //</editor-fold>
 });

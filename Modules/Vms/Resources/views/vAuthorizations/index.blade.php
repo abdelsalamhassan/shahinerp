@@ -131,6 +131,7 @@
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
                                             <td style="padding: 0 !important;">
+                                                @if($authorization->vehicle)
                                                 {{$authorization->vehicle->vehicle_plate_char_ar}}
                                                  -
                                                 {{$authorization->vehicle->vehicle_plate_no_ar}}
@@ -138,6 +139,7 @@
                                                 {{$authorization->vehicle->vehicle_plate_char_en}}
                                                  -
                                                 {{$authorization->vehicle->vehicle_plate_no_en}}
+                                                @endif
                                             </td>
                                             <td>{{$authorization->driver->employee_id.' - '.$authorization->driver->employee_name_ar}}</td>
                                             <td>{{$authorization->start_date}}</td>

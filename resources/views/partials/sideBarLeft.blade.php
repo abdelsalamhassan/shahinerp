@@ -213,6 +213,14 @@
                     </ul>
                 </li>
                 <li>
+                    <a href="javascript:void(0);" data-toggle="collapse" data-target="#traffic_violations">صيانة المركبات<div class="pull-right"><i class="zmdi zmdi-caret-down"></i></div><div class="clearfix"></div></a>
+                    <ul id="traffic_violations" class="collapse collapse-level-2">
+                        <li>
+                            <a href="/vms/ExternalMaintenance">الصيانة الخارجية</a>
+                        </li>
+                    </ul>
+                </li>
+                <li>
                     <a href="javascript:void(0);" data-toggle="collapse" data-target="#traffic_violations">المخالفات المرورية<div class="pull-right"><i class="zmdi zmdi-caret-down"></i></div><div class="clearfix"></div></a>
                     <ul id="traffic_violations" class="collapse collapse-level-2">
                         <li>
