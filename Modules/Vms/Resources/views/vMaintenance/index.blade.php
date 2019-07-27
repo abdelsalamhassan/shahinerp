@@ -134,16 +134,16 @@
                                     <thead class="bg-primary txt-light">
                                         <tr>
                                             <th>#</th>
-                                            <th>إسم الصنف</th>
+                                            <th>وصف الخدمة</th>
                                             <th>الكمية</th>
                                             <th>رقم طلب الشراء</th>
                                             <th>رقم الفاتورة</th>
                                             <th>المورد</th>
                                             <th>سعر الحبة</th>
                                             <th>إجمالى السعر</th>
-                                            <th>التخصيص</th>
-                                            <th>جهة الشراء</th>
-                                            <th>نوع الحركة</th>
+                                            <th>المركبة</th>
+                                            {{--<th>جهة الشراء</th>
+                                            <th>نوع الحركة</th>--}}
                                             <th>أضيف بواسطة</th>
                                             <th>أضيف بتاريخ</th>
                                             <th>الخيارات</th>
@@ -151,55 +151,53 @@
                                     </thead>
 
                                     <tbody>
-                                    {{--@forelse($storeEntries as $entry)
+                                    @forelse($maintenanceServices as $service)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
                                             <td>
-                                                {{ $entry->storeItem->itemType->item_type_ar }} -
-                                                {{ $entry->storeItem->itemTrademark->item_trademark_ar }} -
-                                                {{ $entry->storeItem->item_specifications }}
+                                                {{ $service->purchaseInvoiceService->service_description }}
                                             </td>
-                                            <td>{{$entry->quantity}}</td>
-                                            <td>{{$entry->purchaseRequest->request_number}}</td>
-                                            <td>{{$entry->purchaseInvoice->invoice_number}}</td>
-                                            <td>{{$entry->purchaseInvoice->supplier->supplier_name_ar}}</td>
-                                            <td>{{$entry->unit_price}}</td>
-                                            <td>{{$entry->total_price}}</td>
+                                            <td>{{$service->quantity}}</td>
+                                            <td>{{$service->purchaseRequest->request_number}}</td>
+                                            <td>{{$service->purchaseInvoiceService->invoice->invoice_number}}</td>
+                                            <td>{{$service->purchaseInvoiceService->invoice->supplier->supplier_name_ar}}</td>
+                                            <td>{{$service->unit_price}}</td>
+                                            <td>{{$service->total_price}}</td>
                                             <td>
-                                                @if($entry->vehicle)
-                                                    {{$entry->vehicle->vehicle_plate_no_ar.' '.$entry->vehicle->vehicle_plate_char_ar }}
+                                                @if($service->vehicle)
+                                                    {{$service->vehicle->vehicle_plate_no_ar.' '.$service->vehicle->vehicle_plate_char_ar }}
                                                 @else
                                                     {{'للورشة'}}
                                                 @endif
                                             </td>
-                                            <td>{{$entry->purchaseRequester->purchase_requester_ar}}</td>
+                                            {{--<td>{{$entry->purchaseRequester->purchase_requester_ar}}</td>
                                             <td>
                                                 @if($entry->is_opening_balance)
                                                     {{'رصيد إفتتاحى'}}
                                                 @else
                                                     {{'إدخال مواد'}}
                                                 @endif
-                                            </td>
-                                            <td>{{$entry->user->name}}</td>
-                                            <td>{{$entry->created_at}}</td>
+                                            </td>--}}
+                                            <td>{{$service->user->name}}</td>
+                                            <td>{{$service->created_at}}</td>
                                             <td>
-                                                @if($entry->entry_attachment)
-                                                    <a href="/vms/StoreItemEntries/{{$entry->id}}/download" target="_blank">
+                                                @if($service->service_attachment)
+                                                    <a href="/vms/ExternalMaintenance/{{$service->id}}/download" target="_blank">
                                                         <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                                             <i class="fa fa-download"></i>
                                                         </button>
                                                     </a>
                                                     @else
-                                                    <button class="btn btn-default btn-icon-anim btn-square btn-xsm" onclick="uploadAttachment('{{$entry->id}}')">
+                                                    <button class="btn btn-default btn-icon-anim btn-square btn-xsm" onclick="uploadAttachment('{{$service->id}}')">
                                                         <i class="fa fa-upload"></i>
                                                     </button>
                                                 @endif
-                                                --}}{{--<a href="/vms/StoreItems/{{$storeItem->id}}/edit">
+                                                {{--<a href="/vms/StoreItems/{{$storeItem->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
-                                                </a>--}}{{--
-                                                <form class="inline-block frm_del_vClassification" method="post" action="/vms/StoreItemEntries/{{$entry->id}}">
+                                                </a>--}}
+                                                <form class="inline-block frm_del_vClassification" method="post" action="/vms/ExternalMaintenance/{{$service->id}}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
@@ -209,7 +207,7 @@
                                             </td>
                                         </tr>
                                         @empty
-                                    @endforelse--}}
+                                    @endforelse
                                     </tbody>
                                 </table>
                             </div>
@@ -223,22 +221,22 @@
 
 
     <!-- Vehicle Attachments Modal -->
-    <div id="entry_attachment_modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+    <div id="service_attachment_modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
         <div class="modal-dialog bd-example-modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                    <h5 class="modal-title">مرفقات عملية الإدخال</h5>
+                    <h5 class="modal-title">مرفقات عملية الصيانة</h5>
                 </div>
                 <div class="modal-body">
-                    <form id="frm_add_entry_attachment" method="post" action="" enctype="multipart/form-data">
+                    <form id="frm_add_service_attachment" method="post" action="" enctype="multipart/form-data">
                         @csrf
                         <div class="form-group">
                             <label for="attachment_notes" class="control-label mb-10">المرفق:</label>
                             <div class="fileinput fileinput-new input-group" data-provides="fileinput">
                                 <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
                                 <span class="input-group-addon fileupload btn btn-info btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">إختر المرفق</span> <span class="fileinput-exists btn-text">تغيير</span>
-                                <input type="file" name="add_entry_attachment" id="add_entry_attachment" class="upload" required>
+                                <input type="file" name="add_service_attachment" id="add_service_attachment" class="upload" required>
                             </span><a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text"> حذف</span></a>
                             </div>
                         </div>
@@ -345,13 +343,22 @@
                     }
                 }
             });
+
+            $('input#quantity').change(function () {
+                var quantity    = parseInt($(this).val());
+                var unitPrice   = parseFloat($('input#unit_price').val());
+                if(!isNaN(quantity) && !isNaN(unitPrice)){
+                    var totalPrice = unitPrice*quantity;
+                    $('input#total_price').val(totalPrice);
+                }
+            })
         });
 
-        function uploadAttachment(entry_id) {
+        function uploadAttachment(service_id) {
 
-            action_url = '/vms/StoreItemEntries/'+entry_id+'/upload';
-            $('form#frm_add_entry_attachment').attr('action',action_url);
-            $('div#entry_attachment_modal').modal();
+            action_url = '/vms/ExternalMaintenance/'+service_id+'/upload';
+            $('form#frm_add_service_attachment').attr('action',action_url);
+            $('div#service_attachment_modal').modal();
         }
     </script>
 @endsection

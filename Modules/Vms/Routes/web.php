@@ -358,9 +358,10 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     Route::get('ExternalMaintenance','VehicleMaintenanceServiceController@index');
     Route::post('ExternalMaintenance','VehicleMaintenanceServiceController@store');
     Route::post('ExternalMaintenance/GetServiceItems','VehicleMaintenanceServiceController@getPurchaseInvoiceServices');
-    Route::post('ExternalMaintenance/','VehicleMaintenanceServiceController@store');
-    Route::get('ExternalMaintenance/{maintenanceService}/edit','VehicleMaintenanceServiceController@edit');
-    Route::put('ExternalMaintenance/{maintenanceService}','VehicleMaintenanceServiceController@update');
+    Route::get('ExternalMaintenance/{maintenanceService}/download','VehicleMaintenanceServiceController@downloadMaintenanceServiceAttachment');
+    Route::post('ExternalMaintenance/{maintenanceService}/upload','VehicleMaintenanceServiceController@uploadMaintenanceServiceAttachment');
+//    Route::get('ExternalMaintenance/{maintenanceService}/edit','VehicleMaintenanceServiceController@edit');
+//    Route::put('ExternalMaintenance/{maintenanceService}','VehicleMaintenanceServiceController@update');
     Route::delete('ExternalMaintenance/{maintenanceService}','VehicleMaintenanceServiceController@destroy');
     //</editor-fold>
 });

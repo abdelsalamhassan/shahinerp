@@ -3,6 +3,7 @@
 namespace Modules\Vms\Entities;
 
 use Illuminate\Database\Eloquent\Model;
+use Modules\Management\Entities\User;
 
 class VehicleMaintenanceService extends Model
 {
@@ -30,5 +31,10 @@ class VehicleMaintenanceService extends Model
     public function purchaseInvoiceService(){
         return $this->belongsTo(PurchaseInvoiceService::class,'invoice_service_id');
     }
+
+    public function purchaseRequest(){
+        return $this->belongsTo(PurchaseRequest::class,'purchase_request_id');
+    }
+
 
 }
