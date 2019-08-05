@@ -8,6 +8,7 @@ use function compact;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Modules\Management\Entities\Module;
 use Modules\Management\Entities\Unit;
 use Illuminate\Validation\Rule;
@@ -21,6 +22,9 @@ class UnitController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Units','Read') && !Auth::user()->hasPermission('Units','Create')){
+            abort(403);
+        }
         $pageTitle      = 'Modules Units';
         $units          = Unit::with('module')->get();
         $moduleItems    = Module::all();
@@ -28,6 +32,9 @@ class UnitController extends Controller
     }
 
     public function getModuleUnits(Request $request){
+        if(!Auth::user()->hasPermission('Units','Read')){
+            abort(403);
+        }
         if($request->ajax()){
             $status     = 0;
             $message    = '';
@@ -62,6 +69,9 @@ class UnitController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Units','Create')){
+            abort(403);
+        }
         $request->validate([
             'unit_name' => 'required|unique:units|max:190',
             'module_id' => 'required|integer|exists:modules,id'
@@ -84,6 +94,9 @@ class UnitController extends Controller
      */
     public function edit(Unit $unit)
     {
+        if(!Auth::user()->hasPermission('Units','Update')){
+            abort(403);
+        }
         $pageTitle      = 'Edit Module Unit';
         $moduleItems    = Module::all();
         return view('management::units.edit',compact(['pageTitle','unit','moduleItems']));
@@ -96,7 +109,9 @@ class UnitController extends Controller
      */
     public function update(Request $request, Unit $unit)
     {
-
+        if(!Auth::user()->hasPermission('Units','Update')){
+            abort(403);
+        }
         $request->validate([
             'unit_name' => [
                 'required',
@@ -122,6 +137,9 @@ class UnitController extends Controller
      */
     public function destroy(Unit $unit)
     {
+        if(!Auth::user()->hasPermission('Units','Delete')){
+            abort(403);
+        }
         $pages = $unit->pages;
         if(count($pages)){
             return back()->withErrors(['error_msg'=>'Cannot delete unit with related pages']);

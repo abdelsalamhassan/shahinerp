@@ -17,6 +17,9 @@ class VehicleModelController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Vehicles Models','Read') && !Auth::user()->hasPermission('Vehicles Models','Create')){
+            abort(403);
+        }
         $vModels        = VehicleModel::all();
         $pageTitle      = 'طراز المركبات';
         $vTrademarks    = VehicleTrademark::all();
@@ -30,6 +33,9 @@ class VehicleModelController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Vehicles Models','Create')){
+            abort(403);
+        }
         $request->validate([
             'vehicle_trademark_id'  =>'required|integer|exists:vehicle_trademarks,id',
             'vehicle_model_ar'      =>'required|max:190',//unique:vehicle_models|
@@ -65,6 +71,9 @@ class VehicleModelController extends Controller
      */
     public function edit(VehicleModel $vehicleModel)
     {
+        if(!Auth::user()->hasPermission('Vehicles Models','Update')){
+            abort(403);
+        }
         $pageTitle   = 'تعديل طراز مركبة';
         $vTrademarks = VehicleTrademark::all();
         return view('vms::vModels.edit',compact(['pageTitle','vehicleModel','vTrademarks']));
@@ -77,6 +86,9 @@ class VehicleModelController extends Controller
      */
     public function update(Request $request, VehicleModel $vehicleModel)
     {
+        if(!Auth::user()->hasPermission('Vehicles Models','Update')){
+            abort(403);
+        }
         $request->validate([
             'vehicle_trademark_id'  =>'required|integer|exists:vehicle_trademarks,id',
             'vehicle_model_ar'      => [
@@ -120,6 +132,9 @@ class VehicleModelController extends Controller
      */
     public function destroy(VehicleModel $vModel)
     {
+        if(!Auth::user()->hasPermission('Vehicles Models','Delete')){
+            abort(403);
+        }
         if($vModel->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
         }else{

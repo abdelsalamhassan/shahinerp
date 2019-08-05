@@ -5,6 +5,7 @@ namespace Modules\Management\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Modules\Management\Entities\Group;
 use Modules\Management\Entities\User;
@@ -19,6 +20,9 @@ class UserController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Users','Read') && !Auth::user()->hasPermission('Users','Create')){
+            abort(403);
+        }
         $pageTitle  = "Users Management";
         $groups     = Group::all();
         $users      = User::all();
@@ -32,6 +36,9 @@ class UserController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Users','Create')){
+            abort(403);
+        }
         $request->validate([
             'name'          => 'required|string|max:190',
             'email'         => 'required|string|email|max:190|unique:users',
@@ -64,6 +71,9 @@ class UserController extends Controller
      */
     public function edit(User $user)
     {
+        if(!Auth::user()->hasPermission('Users','Update')){
+            abort(403);
+        }
         $groups     = Group::all();
         $pageTitle  = 'Edit User Information';
         return view('management::users.edit',compact(['pageTitle','user','groups']));
@@ -76,6 +86,9 @@ class UserController extends Controller
      */
     public function update(Request $request,User $user)
     {
+        if(!Auth::user()->hasPermission('Users','Update')){
+            abort(403);
+        }
         $request->validate([
             'name'          => 'required|string|max:190',
             'email' => [
@@ -118,6 +131,9 @@ class UserController extends Controller
      */
     public function activate(User $user)
     {
+        if(!Auth::user()->hasPermission('Users','Update')){
+            abort(403);
+        }
         if(!$user->is_active){
             $user->is_active = true;
             if($user->save()){
@@ -134,6 +150,9 @@ class UserController extends Controller
      */
     public function deactivate(User $user)
     {
+        if(!Auth::user()->hasPermission('Users','Update')){
+            abort(403);
+        }
         if($user->is_active){
             $user->is_active = false;
             if($user->save()){

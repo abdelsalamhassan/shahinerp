@@ -20,6 +20,9 @@ class TrafficViolationController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Traffic Violations','Read') && !Auth::user()->hasPermission('Traffic Violations','Create')){
+            abort(403);
+        }
         $violationTypes = TrafficViolationType::all();
         $vehicles       = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
         $drivers        = VehicleDriver::all();
@@ -35,6 +38,9 @@ class TrafficViolationController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Traffic Violations','Read') && !Auth::user()->hasPermission('Traffic Violations','Create')){
+            abort(403);
+        }
         $request->validate([
             'violation_type_id' => 'required|integer|exists:traffic_violation_types,id',
             'violation_number'  => 'required|unique:traffic_violations|max:190',
@@ -71,6 +77,9 @@ class TrafficViolationController extends Controller
      */
     public function edit(TrafficViolation $trafficViolation)
     {
+        if(!Auth::user()->hasPermission('Traffic Violations','Read') && !Auth::user()->hasPermission('Traffic Violations','Create')){
+            abort(403);
+        }
         $violationTypes = TrafficViolationType::all();
         $vehicles       = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
         $drivers        = VehicleDriver::all();
@@ -86,6 +95,9 @@ class TrafficViolationController extends Controller
      */
     public function update(Request $request, TrafficViolation $trafficViolation)
     {
+        if(!Auth::user()->hasPermission('Traffic Violations','Update')){
+            abort(403);
+        }
         $request->validate([
             'violation_type_id' => 'required|integer|exists:traffic_violation_types,id',
             'violation_number'  => [
@@ -127,6 +139,9 @@ class TrafficViolationController extends Controller
      */
     public function destroy(TrafficViolation $trafficViolation)
     {
+        if(!Auth::user()->hasPermission('Traffic Violations','Delete')){
+            abort(403);
+        }
         if($trafficViolation->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
         }else{

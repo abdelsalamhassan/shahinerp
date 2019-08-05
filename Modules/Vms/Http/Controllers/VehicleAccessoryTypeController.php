@@ -17,6 +17,9 @@ class VehicleAccessoryTypeController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Accessories Types','Read') && !Auth::user()->hasPermission('Accessories Types','Create')){
+            abort(403);
+        }
         $vehicleAccessoryTypes  = VehicleAccessoryType::all();
         $pageTitle  = 'أنواع ملحقات المركبات';
         return view('vms::vAccessoryTypes.index',compact(['pageTitle','vehicleAccessoryTypes']));
@@ -29,6 +32,9 @@ class VehicleAccessoryTypeController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Accessories Types','Create')){
+            abort(403);
+        }
         $request->validate([
             'accessory_type_ar'      =>'required|unique:vehicle_accessory_types|max:190',
             'accessory_type_en'      =>'required|unique:vehicle_accessory_types|max:190'
@@ -52,6 +58,9 @@ class VehicleAccessoryTypeController extends Controller
      */
     public function edit(VehicleAccessoryType $vehicleAccessoryType)
     {
+        if(!Auth::user()->hasPermission('Accessories Types','Update')){
+            abort(403);
+        }
         $pageTitle = 'تعديل ملحق المركبة';
         return view('vms::vAccessoryTypes.edit',compact(['pageTitle','vehicleAccessoryType']));
     }
@@ -63,6 +72,9 @@ class VehicleAccessoryTypeController extends Controller
      */
     public function update(Request $request, VehicleAccessoryType $vehicleAccessoryType)
     {
+        if(!Auth::user()->hasPermission('Accessories Types','Update')){
+            abort(403);
+        }
         $request->validate([
             'accessory_type_ar' => [
                 'required',
@@ -92,6 +104,9 @@ class VehicleAccessoryTypeController extends Controller
      */
     public function destroy(VehicleAccessoryType $vehicleAccessoryType)
     {
+        if(!Auth::user()->hasPermission('Accessories Types','Delete')){
+            abort(403);
+        }
         if($vehicleAccessoryType->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
         }else{

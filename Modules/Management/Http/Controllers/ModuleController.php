@@ -2,11 +2,13 @@
 
 namespace Modules\Management\Http\Controllers;
 
+use function abort;
 use function back;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Artisan;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Modules\Management\Entities\Module;
 use function session;
@@ -19,6 +21,9 @@ class ModuleController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Modules','Read')){
+            abort(403);
+        }
         $installedModules   = \Nwidart\Modules\Facades\Module::all();
         if(count($installedModules)){
 
@@ -68,6 +73,9 @@ class ModuleController extends Controller
      */
     public function edit(Module $module)
     {
+        if(!Auth::user()->hasPermission('Modules','Update')){
+            abort(403);
+        }
         $pageTitle = "Edit Module";
         return view('management::modules.edit',compact(['module','pageTitle']));
     }
@@ -79,6 +87,9 @@ class ModuleController extends Controller
      */
     public function update(Request $request, Module $module)
     {
+        if(!Auth::user()->hasPermission('Modules','Update')){
+            abort(403);
+        }
         $request->validate([
             'module_desc'       => 'required|max:190',
             'module_icon_class' => 'required|max:190'
@@ -100,6 +111,9 @@ class ModuleController extends Controller
      */
     public function disable(Module $module)
     {
+        if(!Auth::user()->hasPermission('Modules','Update')){
+            abort(403);
+        }
         if($module->module_status && $module->module_name != "Management"){
             $comReturn = Artisan::call('module:disable',['module'=>$module->module_name]);
             $module->module_status = false;
@@ -116,6 +130,9 @@ class ModuleController extends Controller
      */
     public function enable(Module $module)
     {
+        if(!Auth::user()->hasPermission('Modules','Update')){
+            abort(403);
+        }
         if(!$module->module_status){
             $comReturn = Artisan::call('module:enable',['module'=>$module->module_name]);
             $module->module_status = true;

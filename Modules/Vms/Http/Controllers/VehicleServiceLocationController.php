@@ -17,6 +17,9 @@ class VehicleServiceLocationController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Service Locations','Read') && !Auth::user()->hasPermission('Service Locations','Create')){
+            abort(403);
+        }
         $vServiceLocations        = VehicleServiceLocation::all();
         $pageTitle      = 'أماكن الخدمات';
         return view('vms::vServiceLocations.index',compact(['pageTitle','vServiceLocations']));
@@ -29,6 +32,9 @@ class VehicleServiceLocationController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Service Locations','Create')){
+            abort(403);
+        }
         $request->validate([
             'vehicle_service_location_ar'      =>'required|unique:vehicle_service_locations|max:190',
             'vehicle_service_location_en'      =>'required|unique:vehicle_service_locations|max:190'
@@ -53,6 +59,9 @@ class VehicleServiceLocationController extends Controller
      */
     public function edit(VehicleServiceLocation $vehicleServiceLocation)
     {
+        if(!Auth::user()->hasPermission('Service Locations','Update')){
+            abort(403);
+        }
         $pageTitle = 'تعديل مكان خدمة';
         return view('vms::vServiceLocations.edit',compact(['pageTitle','vehicleServiceLocation']));
     }
@@ -64,6 +73,9 @@ class VehicleServiceLocationController extends Controller
      */
     public function update(Request $request, VehicleServiceLocation $vehicleServiceLocation)
     {
+        if(!Auth::user()->hasPermission('Service Locations','Update')){
+            abort(403);
+        }
         $request->validate([
             'vehicle_service_location_ar' => [
                 'required',
@@ -93,6 +105,9 @@ class VehicleServiceLocationController extends Controller
      */
     public function destroy(VehicleServiceLocation $vehicleServiceLocation)
     {
+        if(!Auth::user()->hasPermission('Service Locations','Delete')){
+            abort(403);
+        }
         if($vehicleServiceLocation->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
         }else{

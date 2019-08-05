@@ -18,6 +18,9 @@ class StoreItemTypeController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Items Types','Read') && !Auth::user()->hasPermission('Items Types','Create')){
+            abort(403);
+        }
         $itemTypes          = StoreItemType::with(['itemClassification','user'])->get();
         $itemClassifications= StoreItemClassification::all();
         $pageTitle          = 'تصنيفات المواد';
@@ -31,6 +34,9 @@ class StoreItemTypeController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Items Types','Create')){
+            abort(403);
+        }
         $request->validate([
             'item_classification_id'        =>'required|integer|exists:store_item_classifications,id',
             'item_type_ar'                  =>'required|unique:store_item_types|max:190',
@@ -56,6 +62,9 @@ class StoreItemTypeController extends Controller
      */
     public function edit(StoreItemType $storeItemType)
     {
+        if(!Auth::user()->hasPermission('Items Types','Update')){
+            abort(403);
+        }
         $pageTitle          = 'تعديل تصنيف مواد';
         $itemClassifications= StoreItemClassification::all();
         return view('vms::itemTypes.edit',compact(['pageTitle','storeItemType','itemClassifications']));
@@ -68,6 +77,9 @@ class StoreItemTypeController extends Controller
      */
     public function update(Request $request, StoreItemType $storeItemType)
     {
+        if(!Auth::user()->hasPermission('Items Types','Update')){
+            abort(403);
+        }
         $request->validate([
             'item_classification_id'=>'required|integer|exists:store_item_classifications,id',
             'item_type_ar'          => [
@@ -99,6 +111,9 @@ class StoreItemTypeController extends Controller
      */
     public function destroy(StoreItemType $storeItemType)
     {
+        if(!Auth::user()->hasPermission('Items Types','Delete')){
+            abort(403);
+        }
         if($storeItemType->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
         }else{

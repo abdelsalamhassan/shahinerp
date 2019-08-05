@@ -17,6 +17,9 @@ class TrafficViolationTypeController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Violations Types','Read') && !Auth::user()->hasPermission('Violations Types','Create')){
+            abort(403);
+        }
         $violationTypes = TrafficViolationType::all();
         $pageTitle      = 'أنواع المخالفات المرورية';
         return view('vms::violationTypes.index',compact(['pageTitle','violationTypes']));
@@ -29,6 +32,9 @@ class TrafficViolationTypeController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Violations Types','Create')){
+            abort(403);
+        }
         $request->validate([
             'violation_type_name_ar' =>'required|unique:traffic_violation_types|max:190',
             'violation_type_name_en' =>'required|unique:traffic_violation_types|max:190'
@@ -54,6 +60,9 @@ class TrafficViolationTypeController extends Controller
      */
     public function edit(TrafficViolationType $trafficViolationType)
     {
+        if(!Auth::user()->hasPermission('Violations Types','Update')){
+            abort(403);
+        }
         $pageTitle = 'تعديل نوع مخالفة مرورية';
         return view('vms::violationTypes.edit',compact(['pageTitle','trafficViolationType']));
     }
@@ -66,6 +75,9 @@ class TrafficViolationTypeController extends Controller
      */
     public function update(Request $request, TrafficViolationType $trafficViolationType)
     {
+        if(!Auth::user()->hasPermission('Violations Types','Update')){
+            abort(403);
+        }
         $request->validate([
             'violation_type_name_ar' => [
                 'required',
@@ -96,6 +108,9 @@ class TrafficViolationTypeController extends Controller
      */
     public function destroy(TrafficViolationType $trafficViolationType)
     {
+        if(!Auth::user()->hasPermission('Violations Types','Delete')){
+            abort(403);
+        }
         if($trafficViolationType->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
         }else{

@@ -21,6 +21,9 @@ class StoreItemController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Store Items','Read') && !Auth::user()->hasPermission('Store Items','Create')){
+            abort(403);
+        }
 //        $itemClassifications    = StoreItem::all();
         $itemTypes              = StoreItemType::all();
         $itemTrademarks         = StoreItemTrademark::all();
@@ -37,6 +40,9 @@ class StoreItemController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Store Items','Create')){
+            abort(403);
+        }
         $request->validate([
             'item_type_id'          =>'required|integer|exists:store_item_types,id',
             'item_trademark_id'     =>'required|integer|exists:store_item_trademarks,id',
@@ -78,6 +84,9 @@ class StoreItemController extends Controller
      */
     public function edit(StoreItem $storeItem)
     {
+        if(!Auth::user()->hasPermission('Store Items','Update')){
+            abort(403);
+        }
         $pageTitle = 'تعديل مادة';
         $itemTypes              = StoreItemType::all();
         $itemTrademarks         = StoreItemTrademark::all();
@@ -92,6 +101,9 @@ class StoreItemController extends Controller
      */
     public function update(Request $request, StoreItem $storeItem)
     {
+        if(!Auth::user()->hasPermission('Store Items','Update')){
+            abort(403);
+        }
         $request->validate([
             'item_type_id'          =>'required|integer|exists:store_item_types,id',
             'item_trademark_id'     =>'required|integer|exists:store_item_trademarks,id',
@@ -131,6 +143,9 @@ class StoreItemController extends Controller
      */
     public function destroy(StoreItem $storeItem)
     {
+        if(!Auth::user()->hasPermission('Store Items','Delete')){
+            abort(403);
+        }
         if($storeItem->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
         }else{

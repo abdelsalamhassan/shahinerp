@@ -17,6 +17,9 @@ class VehicleOwnerController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Vehicles Owners','Read') && !Auth::user()->hasPermission('Vehicles Owners','Create')){
+            abort(403);
+        }
         $vOwners        = VehicleOwner::all();
         $pageTitle      = 'أسماء مالكي المركبات';
         return view('vms::vOwners.index',compact(['pageTitle','vOwners']));
@@ -29,6 +32,9 @@ class VehicleOwnerController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Vehicles Owners','Create')){
+            abort(403);
+        }
         $request->validate([
             'vehicle_owner_name_ar'      =>'required|unique:vehicle_owners|max:190',
             'vehicle_owner_name_en'      =>'required|unique:vehicle_owners|max:190',
@@ -55,6 +61,9 @@ class VehicleOwnerController extends Controller
      */
     public function edit(VehicleOwner $vehicleOwner)
     {
+        if(!Auth::user()->hasPermission('Vehicles Owners','Update')){
+            abort(403);
+        }
         $pageTitle = 'تعديل إسم المالك';
         return view('vms::vOwners.edit',compact(['pageTitle','vehicleOwner']));
     }
@@ -66,6 +75,9 @@ class VehicleOwnerController extends Controller
      */
     public function update(Request $request, VehicleOwner $vehicleOwner)
     {
+        if(!Auth::user()->hasPermission('Vehicles Owners','Update')){
+            abort(403);
+        }
         $request->validate([
             'vehicle_owner_name_ar' => [
                 'required',
@@ -102,6 +114,9 @@ class VehicleOwnerController extends Controller
      */
     public function destroy(VehicleOwner $vehicleOwner)
     {
+        if(!Auth::user()->hasPermission('Vehicles Owners','Delete')){
+            abort(403);
+        }
         if($vehicleOwner->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
         }else{

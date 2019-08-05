@@ -3,11 +3,9 @@
 namespace Modules\Management\Entities;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
 
 class action extends Model
 {
-    use SoftDeletes;
     protected $fillable = ['action_name'];
 
 

@@ -25,6 +25,9 @@ class VehicleMaintenanceServiceController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('External Maintenance','Read') && !Auth::user()->hasPermission('External Maintenance','Create')){
+            abort(403);
+        }
         $invoices            = PurchaseInvoice::has('services')->with('supplier')->where('is_saved','=',1)->latest()->get();
         $requests            = PurchaseRequest::where('is_approved','=','1')->latest()->get();
         $vehicles            = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
@@ -35,6 +38,9 @@ class VehicleMaintenanceServiceController extends Controller
 
     public function getPurchaseInvoiceServices(Request $request)
     {
+        if(!Auth::user()->hasPermission('External Maintenance','Read')){
+            abort(403);
+        }
         if(!$request->ajax()){
             abort(404);
         }
@@ -69,7 +75,9 @@ class VehicleMaintenanceServiceController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        if(!Auth::user()->hasPermission('External Maintenance','Create')){
+            abort(403);
+        }
         $request->validate([
             'purchase_request_id'   => 'required|integer|exists:purchase_requests,id',
             'purchase_invoice_id'   => 'required|integer|exists:purchase_invoices,id',
@@ -132,10 +140,16 @@ class VehicleMaintenanceServiceController extends Controller
 
     public function downloadMaintenanceServiceAttachment(VehicleMaintenanceService $maintenanceService)
     {
+        if(!Auth::user()->hasPermission('External Maintenance','Read')){
+            abort(403);
+        }
         return Storage::download($maintenanceService->service_attachment);
     }
 
     public function uploadMaintenanceServiceAttachment(Request $request, VehicleMaintenanceService $maintenanceService){
+        if(!Auth::user()->hasPermission('External Maintenance','Update')){
+            abort(403);
+        }
         $request->validate([
             'add_service_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024'
         ]);
@@ -164,6 +178,9 @@ class VehicleMaintenanceServiceController extends Controller
      */
     public function destroy(VehicleMaintenanceService $maintenanceService)
     {
+        if(!Auth::user()->hasPermission('External Maintenance','Delete')){
+            abort(403);
+        }
         if($maintenanceService->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
         }else{

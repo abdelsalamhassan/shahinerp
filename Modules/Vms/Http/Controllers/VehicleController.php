@@ -69,6 +69,9 @@ class VehicleController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Vehicles Data','Read') && !Auth::user()->hasPermission('Vehicles Data','Create')){
+            abort(403);
+        }
         $vehicles                   = Vehicle::with(['vehicleType.vehicleClassification','vehicleTrademark','vehicleModel','vehicleColor','vehicleDriver','serviceLocation','insurancePolicy','vehicleStatus','vehicleOwner','vehicleOwnershipStatus','user'])
             ->where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();//->leftJoin('vehicle_drivers', 'vehicles.vehicle_driver_id', '=', 'vehicle_drivers.id')->select('*','vehicles.created_at','vehicles.id')
         $soldVehicles                   = Vehicle::with(['vehicleType.vehicleClassification','vehicleTrademark','vehicleModel','vehicleColor','vehicleDriver','serviceLocation','insurancePolicy','vehicleStatus','vehicleOwner','vehicleOwnershipStatus','user'])
@@ -119,6 +122,9 @@ class VehicleController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Vehicles Data','Create')){
+            abort(403);
+        }
         $request->validate([
             'vehicle_type_id'                       => 'required|integer|exists:vehicle_types,id',
             'vehicle_trademark_id'                  => 'required|integer|exists:vehicle_trademarks,id',
@@ -290,6 +296,9 @@ class VehicleController extends Controller
      */
     public function storeExternal(Request $request)
     {
+        if(!Auth::user()->hasPermission('Vehicles Data','Create')){
+            abort(403);
+        }
         $request->validate([
             'ex_vehicle_type_id'                       => 'required|integer|exists:vehicle_types,id',
             'ex_vehicle_trademark_id'                  => 'required|integer|exists:vehicle_trademarks,id',
@@ -461,6 +470,9 @@ class VehicleController extends Controller
      */
     public function edit(Vehicle $vehicle)
     {
+        if(!Auth::user()->hasPermission('Vehicles Data','Update')){
+            abort(403);
+        }
         $vehicleClassifications     = VehicleClassification::all();
         $vehicleTypes               = VehicleType::all();
         $vehicleTrademarks          = VehicleTrademark::all();
@@ -484,6 +496,9 @@ class VehicleController extends Controller
 
     public function editExternal(Vehicle $vehicle)
     {
+        if(!Auth::user()->hasPermission('Vehicles Data','Update')){
+            abort(403);
+        }
         if(!$vehicle->is_external_vehicle){
             return back()->withErrors(['error_msg'=>'عفوا : هذة المركبة ليست مركبة خارجية']);
         }
@@ -514,6 +529,9 @@ class VehicleController extends Controller
      */
     public function update(Request $request, Vehicle $vehicle)
     {
+        if(!Auth::user()->hasPermission('Vehicles Data','Update')){
+            abort(403);
+        }
         $request->validate([
             'vehicle_type_id'                       => 'required|integer|exists:vehicle_types,id',
             'vehicle_trademark_id'                  => 'required|integer|exists:vehicle_trademarks,id',
@@ -791,6 +809,9 @@ class VehicleController extends Controller
      */
     public function updateExternal(Request $request, Vehicle $vehicle)
     {
+        if(!Auth::user()->hasPermission('Vehicles Data','Update')){
+            abort(403);
+        }
         if(!$vehicle->is_external_vehicle){
             return back()->withErrors(['error_msg'=>'عفوا : هذة المركبة ليست مركبة خارجية']);
         }
@@ -1070,6 +1091,9 @@ class VehicleController extends Controller
      */
     public function destroy(Vehicle $vehicle)
     {
+        if(!Auth::user()->hasPermission('Vehicles Data','Delete')){
+            abort(403);
+        }
         if($vehicle->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
         }else{
@@ -1078,6 +1102,9 @@ class VehicleController extends Controller
     }
 
     public function getVehicleTrademarkModels(Request $request){
+        if(!Auth::user()->hasPermission('Vehicles Data','Read')){
+            abort(403);
+        }
         if($request->ajax()){
             $status     = 0;
             $message    = '';
@@ -1106,6 +1133,9 @@ class VehicleController extends Controller
     }
 
     public function getVehicleAttachments(Request $request){
+        if(!Auth::user()->hasPermission('Vehicles Data','Read')){
+            abort(403);
+        }
         if($request->ajax()){
             $status     = 0;
             $message    = '';
@@ -1134,6 +1164,9 @@ class VehicleController extends Controller
     }
 
     public function addVehicleAttachment(Request $request){
+        if(!Auth::user()->hasPermission('Vehicles Data','Create')){
+            abort(403);
+        }
         if($request->ajax()){
             $status     = 0;
             $message    = '';
@@ -1178,11 +1211,17 @@ class VehicleController extends Controller
     }
 
     public function downloadVehicleAttachment($vehicle_attachment_id){
+        if(!Auth::user()->hasPermission('Vehicles Data','Read')){
+            abort(403);
+        }
         $vehicleAttachment = VehicleAttachment::find($vehicle_attachment_id);
         return Storage::download($vehicleAttachment->attachment_path);
     }
 
     public function getVehicleAccessories(Request $request){
+        if(!Auth::user()->hasPermission('Vehicles Data','Read')){
+            abort(403);
+        }
         if($request->ajax()){
             $status     = 0;
             $message    = '';
@@ -1211,6 +1250,9 @@ class VehicleController extends Controller
     }
 
     public function addVehicleAccessory(Request $request){
+        if(!Auth::user()->hasPermission('Vehicles Data','Create')){
+            abort(403);
+        }
         if($request->ajax()){
             $status     = 0;
             $message    = '';
@@ -1252,6 +1294,9 @@ class VehicleController extends Controller
     }
 
     public function getVehicleKeys(Request $request){
+        if(!Auth::user()->hasPermission('Vehicles Data','Read')){
+            abort(403);
+        }
         if($request->ajax()){
             $status     = 0;
             $message    = '';
@@ -1280,6 +1325,9 @@ class VehicleController extends Controller
     }
 
     public function addVehicleKey(Request $request){
+        if(!Auth::user()->hasPermission('Vehicles Data','Create')){
+            abort(403);
+        }
         if($request->ajax()){
             $status     = 0;
             $message    = '';
@@ -1323,6 +1371,9 @@ class VehicleController extends Controller
     }
 
     public function vehiclesReport(){
+        if(!Auth::user()->hasPermission('Vehicles Report','Read')){
+            abort(403);
+        }
         $vehicleTypes               = VehicleType::all();
         $vehicleTrademarks          = VehicleTrademark::all();
         $vehicleModels              = VehicleModel::all();
@@ -1344,6 +1395,9 @@ class VehicleController extends Controller
     }
 
     public function exportVehicles(Request $request){
+        if(!Auth::user()->hasPermission('Vehicles Report','Read')){
+            abort(403);
+        }
         $request->validate([
             'vehicle_type_id'                       => 'nullable|array',
             'vehicle_trademark_id'                  => 'nullable|array',
@@ -1650,12 +1704,18 @@ class VehicleController extends Controller
     }
 
     public function editVehiclesDataExcel(){
+        if(!Auth::user()->hasPermission('Edit Vehicles Data','Update')){
+            abort(403);
+        }
         $pageTitle  = 'تعديل بيانات المركبات';
         $dataFiles  = VehiclesDataFile::latest()->get();
         return view('vms::vehicles.vEditGroup',compact(['pageTitle','dataFiles']));
     }
 
     public function uploadVehiclesDataFile(Request $request){
+        if(!Auth::user()->hasPermission('Edit Vehicles Data','Update')){
+            abort(403);
+        }
         $request->validate([
             'vehicles_data_file_type'   => 'required|string|in:values,dates,weights',
             'vehicles_data_file'        => 'required|file|mimes:xls,xlsx|max:1024',
@@ -1680,10 +1740,16 @@ class VehicleController extends Controller
     }
 
     public function downloadVehiclesDataFile(VehiclesDataFile $dataFile){
+        if(!Auth::user()->hasPermission('Edit Vehicles Data','Read')){
+            abort(403);
+        }
         return Storage::download($dataFile->vehicles_data_file);
     }
 
     public function importVehiclesDataExcel(VehiclesDataFile $dataFile){
+        if(!Auth::user()->hasPermission('Edit Vehicles Data','Update')){
+            abort(403);
+        }
         if(!$dataFile->is_processed){
             if($dataFile->added_by != Auth::user()->id){
                 return back()->withErrors(['error_msg'=>'ليس لديك الصلاحية لمعالجة بيانات الملف']);
@@ -1916,6 +1982,9 @@ class VehicleController extends Controller
     }
 
     public function deleteVehiclesDataFile(VehiclesDataFile $dataFile){
+        if(!Auth::user()->hasPermission('Edit Vehicles Data','Delete')){
+            abort(403);
+        }
         if(!$dataFile->is_processed){
             if($dataFile->delete()){
                 return back()->with('success_msg','تمت عملية حذف الملف بنجاح');

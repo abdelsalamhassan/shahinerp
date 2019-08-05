@@ -32,6 +32,9 @@ class PurchaseRequestController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Purchase Requests','Read') && !Auth::user()->hasPermission('Purchase Requests','Create')){
+            abort(403);
+        }
         $pageTitle          = 'طلبات الشراء';
         $purchaseRequests   = PurchaseRequest::with(['user'])->get();
         return view('vms::purchase.index',compact(['pageTitle','purchaseRequests']));
@@ -44,6 +47,9 @@ class PurchaseRequestController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Purchase Requests','Create')){
+            abort(403);
+        }
         $openRequest = PurchaseRequest::where('is_saved',0)->where('added_by',Auth::user()->id)->get();
         if(count($openRequest)){
             return back()->withErrors(['error_msg'=>'لديك أمر شراء تحت الإنشاء']);
@@ -63,6 +69,9 @@ class PurchaseRequestController extends Controller
 
     public function savePurchaseRequest(Request $request,PurchaseRequest $purchaseRequest)
     {
+        if(!Auth::user()->hasPermission('Purchase Requests','Update')){
+            abort(403);
+        }
         $request->validate([
             'request_notes' => 'string|nullable'
         ]);
@@ -89,6 +98,9 @@ class PurchaseRequestController extends Controller
 
     public function approvePurchaseRequest(Request $request,PurchaseRequest $purchaseRequest)
     {
+        if(!Auth::user()->hasPermission('Purchase Requests','Update')){
+            abort(403);
+        }
         $request->validate([
             'is_approved' => 'required|boolean'
         ]);
@@ -109,6 +121,9 @@ class PurchaseRequestController extends Controller
 
     public function uploadAttachment(Request $request,PurchaseRequest $purchaseRequest)
     {
+        if(!Auth::user()->hasPermission('Purchase Requests','Update')){
+            abort(403);
+        }
         $request->validate([
             'request_attachment'    => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
         ]);
@@ -139,6 +154,9 @@ class PurchaseRequestController extends Controller
      */
     public function show(PurchaseRequest $purchaseRequest)
     {
+        if(!Auth::user()->hasPermission('Purchase Requests','Read')){
+            abort(403);
+        }
         $pageTitle  = 'محتويات طلب الشراء';
         $storeItems = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit'])->get();
         $vehicles   = Vehicle::where('vehicle_ownership_status_id','!=',3)->latest()->get();
@@ -160,6 +178,9 @@ class PurchaseRequestController extends Controller
 
     public function printPurchaseRequest(PurchaseRequest $purchaseRequest){
 
+        if(!Auth::user()->hasPermission('Purchase Requests','Read')){
+            abort(403);
+        }
         /*$html = '<h1>طلب شراء</h1>';
 
         PDF::SetTitle('رقم طلب الشراء');
@@ -189,12 +210,18 @@ class PurchaseRequestController extends Controller
 
     public function downloadRequestAttachment(PurchaseRequest $purchaseRequest)
     {
+        if(!Auth::user()->hasPermission('Purchase Requests','Read')){
+            abort(403);
+        }
         return Storage::download($purchaseRequest->request_attachment);
     }
 
 
     public function addPurchaseRequestItem(Request $request,PurchaseRequest $purchaseRequest)
     {
+        if(!Auth::user()->hasPermission('Purchase Requests','Update')){
+            abort(403);
+        }
         $request->validate([
             'store_item_id' => 'required|integer|exists:store_items,id',
             'vehicle_id'    => 'integer|nullable|exists:vehicles,id',
@@ -227,6 +254,9 @@ class PurchaseRequestController extends Controller
 
     public function addPurchaseRequestService(Request $request,PurchaseRequest $purchaseRequest)
     {
+        if(!Auth::user()->hasPermission('Purchase Requests','Update')){
+            abort(403);
+        }
         $request->validate([
             'service_description'   => 'required|string',
             'unit_id'               => 'required|integer|exists:store_item_units,id',
@@ -264,6 +294,9 @@ class PurchaseRequestController extends Controller
      */
     public function destroy(PurchaseRequest $purchaseRequest)
     {
+        if(!Auth::user()->hasPermission('Purchase Requests','Delete')){
+            abort(403);
+        }
         //
         if($purchaseRequest->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
@@ -273,6 +306,9 @@ class PurchaseRequestController extends Controller
     }
 
     public function deleteItem(PurchaseRequestItem $purchaseRequestItem){
+        if(!Auth::user()->hasPermission('Purchase Requests','Update')){
+            abort(403);
+        }
         if($purchaseRequestItem->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
         }else{
@@ -281,6 +317,9 @@ class PurchaseRequestController extends Controller
     }
 
     public function deleteService(PurchaseRequestService $purchaseRequestService){
+        if(!Auth::user()->hasPermission('Purchase Requests','Update')){
+            abort(403);
+        }
         if($purchaseRequestService->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
         }else{

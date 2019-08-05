@@ -20,6 +20,9 @@ class AuthorizationController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Authorizations','Read') && !Auth::user()->hasPermission('Authorizations','Create')){
+            abort(403);
+        }
         $vehicles       = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
         $drivers        = VehicleDriver::all();
         $authorizations = Authorization::with(['vehicle','driver','user'])->get();
@@ -34,6 +37,9 @@ class AuthorizationController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Authorizations','Create')){
+            abort(403);
+        }
         $request->validate([
             'vehicle_id'        => 'required|integer|exists:vehicles,id',
             'driver_id'         => 'required|integer|exists:vehicle_drivers,id',
@@ -75,6 +81,9 @@ class AuthorizationController extends Controller
      */
     public function edit(Authorization $authorization)
     {
+        if(!Auth::user()->hasPermission('Authorizations','Update')){
+            abort(403);
+        }
         $vehicles   = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
         $drivers    = VehicleDriver::all();
         $pageTitle  = 'تعديل بيانات التفويض';
@@ -90,6 +99,9 @@ class AuthorizationController extends Controller
      */
     public function update(Request $request, Authorization $authorization)
     {
+        if(!Auth::user()->hasPermission('Authorizations','Update')){
+            abort(403);
+        }
         $request->validate([
             'vehicle_id'        => 'required|integer|exists:vehicles,id',
             'driver_id'         => 'required|integer|exists:vehicle_drivers,id',
@@ -125,6 +137,9 @@ class AuthorizationController extends Controller
 
     public function cancel(Request $request, Authorization $authorization)
     {
+        if(!Auth::user()->hasPermission('Authorizations','Update')){
+            abort(403);
+        }
         $authorization->is_cancelled    = 1;
         $authorization->cancelled_by    = Auth::user()->id;
         $authorization->cancelled_at    = date('Y-m-d H:i:s');
@@ -143,6 +158,9 @@ class AuthorizationController extends Controller
      */
     public function destroy(Authorization $authorization)
     {
+        if(!Auth::user()->hasPermission('Authorizations','Delete')){
+            abort(403);
+        }
         if($authorization->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
         }else{

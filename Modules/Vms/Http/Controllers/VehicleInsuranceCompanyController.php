@@ -16,6 +16,9 @@ class VehicleInsuranceCompanyController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Insurance Companies','Read') && !Auth::user()->hasPermission('Insurance Companies','Create')){
+            abort(403);
+        }
         $vInsuranceCompanies        = VehicleInsuranceCompany::all();
         $pageTitle      = 'الوان المركبات';
         return view('vms::vInsuranceCompanies.index',compact(['pageTitle','vInsuranceCompanies']));
@@ -28,6 +31,9 @@ class VehicleInsuranceCompanyController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Insurance Companies','Create')){
+            abort(403);
+        }
         $request->validate([
             'vehicle_insurance_company_ar'      =>'required|unique:vehicle_insurance_companies|max:190',
             'vehicle_insurance_company_en'      =>'required|unique:vehicle_insurance_companies|max:190'
@@ -52,6 +58,9 @@ class VehicleInsuranceCompanyController extends Controller
      */
     public function edit(VehicleInsuranceCompany $vehicleInsuranceCompany)
     {
+        if(!Auth::user()->hasPermission('Insurance Companies','Update')){
+            abort(403);
+        }
         $pageTitle = 'تعديل لون مركبة';
         return view('vms::vInsuranceCompanies.edit',compact(['pageTitle','vehicleInsuranceCompany']));
     }
@@ -63,6 +72,9 @@ class VehicleInsuranceCompanyController extends Controller
      */
     public function update(Request $request, VehicleInsuranceCompany $vehicleInsuranceCompany)
     {
+        if(!Auth::user()->hasPermission('Insurance Companies','Update')){
+            abort(403);
+        }
         $request->validate([
             'vehicle_insurance_company_ar' => [
                 'required',
@@ -92,6 +104,9 @@ class VehicleInsuranceCompanyController extends Controller
      */
     public function destroy(VehicleInsuranceCompany $vehicleInsuranceCompany)
     {
+        if(!Auth::user()->hasPermission('Insurance Companies','Delete')){
+            abort(403);
+        }
         if($vehicleInsuranceCompany->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
         }else{

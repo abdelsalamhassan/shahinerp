@@ -17,6 +17,9 @@ class VehicleOwnershipStatusController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Ownership Statuses','Read') && !Auth::user()->hasPermission('Ownership Statuses','Create')){
+            abort(403);
+        }
         $vOwnershipStatuses     = VehicleOwnershipStatus::all();
         $pageTitle  = 'أنواع المركبات';
         return view('vms::vOwnershipStatuses.index',compact(['pageTitle','vOwnershipStatuses']));
@@ -29,6 +32,9 @@ class VehicleOwnershipStatusController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Ownership Statuses','Create')){
+            abort(403);
+        }
         $request->validate([
             'vehicle_ownership_status_ar'=>'required|unique:vehicle_ownership_statuses|max:190',
             'vehicle_ownership_status_en'=>'required|unique:vehicle_ownership_statuses|max:190'
@@ -53,6 +59,9 @@ class VehicleOwnershipStatusController extends Controller
      */
     public function edit(VehicleOwnershipStatus $vehicleOwnershipStatus)
     {
+        if(!Auth::user()->hasPermission('Ownership Statuses','Update')){
+            abort(403);
+        }
         $pageTitle = 'تعديل نوع مركبة';
         return view('vms::vOwnershipStatuses.edit',compact(['pageTitle','vehicleOwnershipStatus']));
     }
@@ -64,6 +73,9 @@ class VehicleOwnershipStatusController extends Controller
      */
     public function update(Request $request, VehicleOwnershipStatus $vehicleOwnershipStatus)
     {
+        if(!Auth::user()->hasPermission('Ownership Statuses','Update')){
+            abort(403);
+        }
         $request->validate([
             'vehicle_ownership_status_ar' => [
                 'required',
@@ -93,6 +105,9 @@ class VehicleOwnershipStatusController extends Controller
      */
     public function destroy(VehicleOwnershipStatus $vehicleOwnershipStatus)
     {
+        if(!Auth::user()->hasPermission('Ownership Statuses','Delete')){
+            abort(403);
+        }
         if($vehicleOwnershipStatus->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
         }else{

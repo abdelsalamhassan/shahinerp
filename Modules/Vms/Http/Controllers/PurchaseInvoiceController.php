@@ -27,6 +27,9 @@ class PurchaseInvoiceController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Purchase Invoices','Read') && !Auth::user()->hasPermission('Purchase Invoices','Create')){
+            abort(403);
+        }
         $purchaseInvoices   = PurchaseInvoice::with(['supplier','user'])->get();
         $suppliers          = StoreSupplier::all();
         $pageTitle          = 'فواتير المشتريات';
@@ -40,6 +43,9 @@ class PurchaseInvoiceController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Purchase Invoices','Create')){
+            abort(403);
+        }
         $request->validate([
             'invoice_number'        => 'required|string',
             'invoice_date'          => 'required|date',
@@ -78,6 +84,9 @@ class PurchaseInvoiceController extends Controller
 
     public function addPurchaseInvoiceItem(Request $request,PurchaseInvoice $purchaseInvoice)
     {
+        if(!Auth::user()->hasPermission('Purchase Invoices','Update')){
+            abort(403);
+        }
         $request->validate([
             'store_item_id' => 'required|integer|exists:store_items,id',
             'quantity'      => 'required|integer|min:1',
@@ -130,6 +139,9 @@ class PurchaseInvoiceController extends Controller
 
     public function addPurchaseInvoiceService(Request $request,PurchaseInvoice $purchaseInvoice)
     {
+        if(!Auth::user()->hasPermission('Purchase Invoices','Update')){
+            abort(403);
+        }
         $request->validate([
             'service_description'   => 'required|string',
             'unit_id'               => 'required|integer|exists:store_item_units,id',
@@ -183,6 +195,9 @@ class PurchaseInvoiceController extends Controller
 
     public function savePurchaseInvoice(Request $request,PurchaseInvoice $purchaseInvoice)
     {
+        if(!Auth::user()->hasPermission('Purchase Invoices','Update')){
+            abort(403);
+        }
         $request->validate([
             'invoice_notes' => 'string|nullable'
         ]);
@@ -214,6 +229,9 @@ class PurchaseInvoiceController extends Controller
      */
     public function show(PurchaseInvoice $purchaseInvoice)
     {
+        if(!Auth::user()->hasPermission('Purchase Invoices','Read')){
+            abort(403);
+        }
         $pageTitle  = 'محتويات فاتورة المشتريات';
         $storeItems = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit'])->get();
 //        $vehicles   = Vehicle::where('vehicle_ownership_status_id','!=',3)->latest()->get();
@@ -233,6 +251,9 @@ class PurchaseInvoiceController extends Controller
 
     public function downloadInvoiceAttachment(PurchaseInvoice $purchaseInvoice)
     {
+        if(!Auth::user()->hasPermission('Purchase Invoices','Read')){
+            abort(403);
+        }
         return Storage::download($purchaseInvoice->invoice_attachment);
     }
 
@@ -243,6 +264,9 @@ class PurchaseInvoiceController extends Controller
      */
     public function edit(PurchaseInvoice $purchaseInvoice)
     {
+        if(!Auth::user()->hasPermission('Purchase Invoices','Update')){
+            abort(403);
+        }
         $pageTitle  = 'تعديل بيانات فاتورة مشتريات';
         $storeItems = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit'])->get();
         $suppliers          = StoreSupplier::all();
@@ -257,6 +281,9 @@ class PurchaseInvoiceController extends Controller
      */
     public function update(Request $request,PurchaseInvoice $purchaseInvoice)
     {
+        if(!Auth::user()->hasPermission('Purchase Invoices','Update')){
+            abort(403);
+        }
         $request->validate([
             'invoice_number'        => 'required|string',
             'invoice_date'          => 'required|date',
@@ -301,6 +328,9 @@ class PurchaseInvoiceController extends Controller
      */
     public function destroy(PurchaseInvoice $purchaseInvoice)
     {
+        if(!Auth::user()->hasPermission('Purchase Invoices','Delete')){
+            abort(403);
+        }
         if($purchaseInvoice->delete()){
             return back()->with('success_msg','تمت عملية حذف الفاتورة بنجاح');
         }else{
@@ -309,7 +339,9 @@ class PurchaseInvoiceController extends Controller
     }
 
     public function deleteItem(PurchaseInvoiceItem $purchaseInvoiceItem){
-
+        if(!Auth::user()->hasPermission('Purchase Invoices','Update')){
+            abort(403);
+        }
         $purchaseInvoiceItem->invoice->total_amount -= $purchaseInvoiceItem->total_price;
 
         try{
@@ -327,6 +359,9 @@ class PurchaseInvoiceController extends Controller
 
     public function deleteService(PurchaseInvoiceService $purchaseInvoiceService){
 
+        if(!Auth::user()->hasPermission('Purchase Invoices','Update')){
+            abort(403);
+        }
         $purchaseInvoiceService->invoice->total_amount -=  $purchaseInvoiceService->total_price;
 
         try{

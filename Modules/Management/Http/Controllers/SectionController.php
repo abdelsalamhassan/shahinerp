@@ -2,12 +2,15 @@
 
 namespace Modules\Management\Http\Controllers;
 
+use function dd;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Modules\Management\Entities\Module;
 use Modules\Management\Entities\Section;
 use Illuminate\Validation\Rule;
+use Nexmo\Call\Collection;
 use function redirect;
 
 class SectionController extends Controller
@@ -18,18 +21,22 @@ class SectionController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Sections','Read') && !Auth::user()->hasPermission('Sections','Create')){
+            abort(403);
+        }
         $pageTitle      = 'Modules Units';
         $moduleItems    = Module::all();
 
         $firstModule    = $moduleItems->first();
 
         $units          = $firstModule->units;
-        $firstUnit      = $units->first();
+        $firstUnit      = ($units)?$units->first():[];
 
-        $pages          = $firstUnit->pages;
+        $pages          = ($firstUnit)?$firstUnit->pages:[];
 
         $sections       = Section::with('page.unit.module')->get();//all();
 
+//        dd(compact(['pageTitle','moduleItems','units','pages','sections']));
         return view('management::sections.index',compact(['pageTitle','moduleItems','units','pages','sections']));
     }
 
@@ -40,6 +47,9 @@ class SectionController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Sections','Create')){
+            abort(403);
+        }
         $request->validate([
             'page_id'       =>'required|integer|exists:pages,id',
             'section_name'  =>'required|max:190|unique:sections'
@@ -61,6 +71,9 @@ class SectionController extends Controller
      */
     public function edit(Section $section)
     {
+        if(!Auth::user()->hasPermission('Sections','Update')){
+            abort(403);
+        }
         $pageTitle      = "Edit Section Info";
         $moduleItems    = Module::all();
         $sectionPage    = $section->page;
@@ -80,6 +93,9 @@ class SectionController extends Controller
      */
     public function update(Request $request,Section $section)
     {
+        if(!Auth::user()->hasPermission('Sections','Update')){
+            abort(403);
+        }
         $request->validate([
             'page_id'       =>'required|integer|exists:pages,id',
             'section_name'  =>[
@@ -103,6 +119,9 @@ class SectionController extends Controller
      */
     public function destroy(Section $section)
     {
+        if(!Auth::user()->hasPermission('Sections','Delete')){
+            abort(403);
+        }
         if($section->delete()){
             return back()->with('success_msg','Section has been deleted successfully');
         }else{

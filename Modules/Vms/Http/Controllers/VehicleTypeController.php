@@ -18,6 +18,9 @@ class VehicleTypeController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Vehicles Types','Read') && !Auth::user()->hasPermission('Vehicles Types','Create')){
+            abort(403);
+        }
         $vTypes     = VehicleType::with('vehicleClassification')->get();
         $vClasses   = VehicleClassification::all();
         $pageTitle  = 'أنواع المركبات';
@@ -31,6 +34,9 @@ class VehicleTypeController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Vehicles Types','Create')){
+            abort(403);
+        }
         $request->validate([
             'vehicle_classification_id' => 'required|integer|exists:vehicle_classifications,id',
             'vehicle_type_ar'           => 'required|unique:vehicle_types|max:190',
@@ -62,6 +68,9 @@ class VehicleTypeController extends Controller
      */
     public function edit(VehicleType $vehicleType)
     {
+        if(!Auth::user()->hasPermission('Vehicles Types','Update')){
+            abort(403);
+        }
         $pageTitle = 'تعديل نوع مركبة';
         $vClasses   = VehicleClassification::all();
         return view('vms::vTypes.edit',compact(['pageTitle','vehicleType','vClasses']));
@@ -74,6 +83,9 @@ class VehicleTypeController extends Controller
      */
     public function update(Request $request, VehicleType $vehicleType)
     {
+        if(!Auth::user()->hasPermission('Vehicles Types','Update')){
+            abort(403);
+        }
         $request->validate([
             'vehicle_classification_id' => 'required|integer|exists:vehicle_classifications,id',
             'vehicle_type_ar' => [
@@ -112,6 +124,9 @@ class VehicleTypeController extends Controller
      */
     public function destroy(VehicleType $vehicleType)
     {
+        if(!Auth::user()->hasPermission('Vehicles Types','Delete')){
+            abort(403);
+        }
         if($vehicleType->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
         }else{

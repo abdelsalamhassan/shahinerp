@@ -23,6 +23,9 @@ class PermissionsController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Permissions','Read') && !Auth::user()->hasPermission('Permissions','Create')){
+            abort(403);
+        }
         $groups             = Group::all();
         $actions            = Action::all();
         $pageTitle          = "Permissions";
@@ -32,6 +35,9 @@ class PermissionsController extends Controller
     }
 
     public function getGroupPermissions(Request $request){
+        if(!Auth::user()->hasPermission('Permissions','Read')){
+            abort(403);
+        }
         if($request->ajax()){
             $status     = 0;
             $message    = '';
@@ -60,6 +66,9 @@ class PermissionsController extends Controller
     }
 
     public function store (Request $request){
+        if(!Auth::user()->hasPermission('Permissions','Create') && !Auth::user()->hasPermission('Permissions','Update') && !Auth::user()->hasPermission('Permissions','Delete')){
+            abort(403);
+        }
         if($request->ajax()){
             $status     = 0;
             $message    = '';

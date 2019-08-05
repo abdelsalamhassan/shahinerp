@@ -17,6 +17,9 @@ class StoreSupplierController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Store Suppliers','Read') && !Auth::user()->hasPermission('Store Suppliers','Create')){
+            abort(403);
+        }
         $storeSuppliers    = StoreSupplier::with('user')->get();
         $pageTitle              = 'تصنيفات المواد';
         return view('vms::storeSuppliers.index',compact(['pageTitle','storeSuppliers']));
@@ -29,6 +32,9 @@ class StoreSupplierController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Store Suppliers','Create')){
+            abort(403);
+        }
         $request->validate([
             'supplier_name_ar'      =>'required|unique:store_suppliers|max:190',
             'supplier_name_en'      =>'required|unique:store_suppliers|max:190',
@@ -56,6 +62,9 @@ class StoreSupplierController extends Controller
      */
     public function edit(StoreSupplier $storeSupplier)
     {
+        if(!Auth::user()->hasPermission('Store Suppliers','Update')){
+            abort(403);
+        }
         $pageTitle = 'تعديل تصنيف مواد';
         return view('vms::storeSuppliers.edit',compact(['pageTitle','storeSupplier']));
     }
@@ -67,6 +76,9 @@ class StoreSupplierController extends Controller
      */
     public function update(Request $request, StoreSupplier $storeSupplier)
     {
+        if(!Auth::user()->hasPermission('Store Suppliers','Update')){
+            abort(403);
+        }
         $request->validate([
             'supplier_name_ar' => [
                 'required',
@@ -100,6 +112,9 @@ class StoreSupplierController extends Controller
      */
     public function destroy(StoreSupplier $storeSupplier)
     {
+        if(!Auth::user()->hasPermission('Store Suppliers','Delete')){
+            abort(403);
+        }
         if($storeSupplier->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
         }else{

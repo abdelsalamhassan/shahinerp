@@ -27,6 +27,9 @@ class StoreItemIssueController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Store Issues','Read') && !Auth::user()->hasPermission('Store Issues','Create')){
+            abort(403);
+        }
         $storeIssues    = StoreItemIssue::with(['storeItem','vehicle','user'])->latest()->get();
         $pageTitle      = 'مخرجات المستودع';
         return view('vms::storeIssues.index',compact(['pageTitle','storeIssues']));
@@ -34,6 +37,9 @@ class StoreItemIssueController extends Controller
 
     public function issueFreeQuantity(Request $request)
     {
+        if(!Auth::user()->hasPermission('Store Issues','Create')){
+            abort(403);
+        }
         $request->validate([
             'store_item_id'         => 'required|integer|exists:store_items,id',
             'vehicle_id'            => 'nullable|integer|exists:vehicles,id',
@@ -124,6 +130,9 @@ class StoreItemIssueController extends Controller
 
     public function issueReservedQuantity(Request $request)
     {
+        if(!Auth::user()->hasPermission('Store Issues','Create')){
+            abort(403);
+        }
         $request->validate([
 //            'store_item_id'   => 'required|integer|exists:store_items,id',
             'quantity_id'       => 'required|integer|exists:store_item_quantities,id',
@@ -183,10 +192,16 @@ class StoreItemIssueController extends Controller
 
     public function downloadIssueAttachment(StoreItemIssue $storeItemIssue)
     {
+        if(!Auth::user()->hasPermission('Store Issues','Read')){
+            abort(403);
+        }
         return Storage::download($storeItemIssue->issue_attachment);
     }
 
     public function uploadIssueAttachment(Request $request, StoreItemIssue $storeItemIssue){
+        if(!Auth::user()->hasPermission('Store Issues','Update')){
+            abort(403);
+        }
         $request->validate([
             'add_issue_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024'
         ]);
@@ -208,7 +223,7 @@ class StoreItemIssueController extends Controller
         }
     }
 
-    public function returnIssueQuantity(Request $request){
+    /*public function returnIssueQuantity(Request $request){
         $request->validate([
             'item_issue_id'     => 'required|integer|exists:store_item_issues,id',
             'return_quantity'   => 'required|integer|min:1',
@@ -221,7 +236,7 @@ class StoreItemIssueController extends Controller
             return back()->withErrors(['error_msg'=>'الكمية المرتجعة أكبر من الكمية المصروفة']);
         }
         dd($request);
-    }
+    }*/
     /**
      * Remove the specified resource from storage.
      * @param int $id
@@ -229,6 +244,9 @@ class StoreItemIssueController extends Controller
      */
     public function destroy(StoreItemIssue $storeItemIssue)
     {
+        if(!Auth::user()->hasPermission('Store Issues','Delete')){
+            abort(403);
+        }
         $storeIssueQuantities = $storeItemIssue->issueQuantities;
         if(!count($storeIssueQuantities)){
             return back()->withErrors(['error_msg'=>'خطأ فى تفاصيل عملية الإخراج']);

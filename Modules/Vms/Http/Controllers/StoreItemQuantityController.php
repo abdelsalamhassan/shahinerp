@@ -6,6 +6,7 @@ use function dd;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Modules\Vms\Entities\StoreItem;
 use Modules\Vms\Entities\StoreItemIssue;
 use Modules\Vms\Entities\StoreItemQuantity;
@@ -20,7 +21,11 @@ class StoreItemQuantityController extends Controller
      * @return Response
      */
     public function index()
-    {   $storeItems          = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit','user'])->latest()->get();
+    {
+        if(!Auth::user()->hasPermission('Stock Levels','Read') && !Auth::user()->hasPermission('Stock Levels','Create') && !Auth::user()->hasPermission('Store Issues','Read')){
+            abort(403);
+        }
+        $storeItems          = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit','user'])->latest()->get();
         $vehicles            = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
         $storeIssues         = StoreItemIssue::with(['storeItem','vehicle','user'])->latest()->get();
 //        dd($storeIssues);
@@ -36,6 +41,9 @@ class StoreItemQuantityController extends Controller
 
     public function addNewQuantity(StoreItem $storeItem)
     {
+        if(!Auth::user()->hasPermission('Store Entries','Create')){
+            abort(403);
+        }
         return redirect('/vms/StoreItemEntries')->withInput(['store_item_id'=>$storeItem->id]);
     }
 }

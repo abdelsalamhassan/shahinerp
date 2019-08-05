@@ -17,6 +17,9 @@ class StorePurchaseRequesterController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Purchase Requesters','Read') && !Auth::user()->hasPermission('Purchase Requesters','Create')){
+            abort(403);
+        }
         $storePurchaseRequesters    = StorePurchaseRequester::with('user')->get();
         $pageTitle              = 'تصنيفات المواد';
         return view('vms::purchaseRequesters.index',compact(['pageTitle','storePurchaseRequesters']));
@@ -29,6 +32,9 @@ class StorePurchaseRequesterController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Purchase Requesters','Create')){
+            abort(403);
+        }
         $request->validate([
             'purchase_requester_ar'      =>'required|unique:store_purchase_requesters|max:190',
             'purchase_requester_en'      =>'required|unique:store_purchase_requesters|max:190'
@@ -52,6 +58,9 @@ class StorePurchaseRequesterController extends Controller
      */
     public function edit(StorePurchaseRequester $storePurchaseRequester)
     {
+        if(!Auth::user()->hasPermission('Purchase Requesters','Update')){
+            abort(403);
+        }
         $pageTitle = 'تعديل تصنيف مواد';
         return view('vms::purchaseRequesters.edit',compact(['pageTitle','storePurchaseRequester']));
     }
@@ -63,6 +72,9 @@ class StorePurchaseRequesterController extends Controller
      */
     public function update(Request $request, StorePurchaseRequester $storePurchaseRequester)
     {
+        if(!Auth::user()->hasPermission('Purchase Requesters','Update')){
+            abort(403);
+        }
         $request->validate([
             'purchase_requester_ar' => [
                 'required',
@@ -92,6 +104,9 @@ class StorePurchaseRequesterController extends Controller
      */
     public function destroy(StorePurchaseRequester $storePurchaseRequester)
     {
+        if(!Auth::user()->hasPermission('Purchase Requesters','Delete')){
+            abort(403);
+        }
         if($storePurchaseRequester->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
         }else{

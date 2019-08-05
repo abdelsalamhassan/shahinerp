@@ -17,6 +17,9 @@ class VehicleInsuranceTypeController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Insurance Types','Read') && !Auth::user()->hasPermission('Insurance Types','Create')){
+            abort(403);
+        }
         $vInsuranceTypes        = VehicleInsuranceType::all();
         $pageTitle      = 'انواع التأمين';
         return view('vms::vInsuranceTypes.index',compact(['pageTitle','vInsuranceTypes']));
@@ -29,6 +32,9 @@ class VehicleInsuranceTypeController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Insurance Types','Create')){
+            abort(403);
+        }
         $request->validate([
             'vehicle_insurance_type_ar'      =>'required|unique:vehicle_insurance_types|max:190',
             'vehicle_insurance_type_en'      =>'required|unique:vehicle_insurance_types|max:190'
@@ -53,6 +59,9 @@ class VehicleInsuranceTypeController extends Controller
      */
     public function edit(VehicleInsuranceType $vehicleInsuranceType)
     {
+        if(!Auth::user()->hasPermission('Insurance Types','Update')){
+            abort(403);
+        }
         $pageTitle = 'تعديل نوع تأمين';
         return view('vms::vInsuranceTypes.edit',compact(['pageTitle','vehicleInsuranceType']));
     }
@@ -64,6 +73,9 @@ class VehicleInsuranceTypeController extends Controller
      */
     public function update(Request $request, VehicleInsuranceType $vehicleInsuranceType)
     {
+        if(!Auth::user()->hasPermission('Insurance Types','Update')){
+            abort(403);
+        }
         $request->validate([
             'vehicle_insurance_type_ar' => [
                 'required',
@@ -93,6 +105,9 @@ class VehicleInsuranceTypeController extends Controller
      */
     public function destroy(VehicleInsuranceType $vehicleInsuranceType)
     {
+        if(!Auth::user()->hasPermission('Insurance Types','Delete')){
+            abort(403);
+        }
         if($vehicleInsuranceType->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
         }else{

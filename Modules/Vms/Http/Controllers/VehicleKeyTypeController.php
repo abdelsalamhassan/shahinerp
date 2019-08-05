@@ -17,6 +17,9 @@ class VehicleKeyTypeController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Keys Types','Read') && !Auth::user()->hasPermission('Keys Types','Create')){
+            abort(403);
+        }
         $vehicleKeyTypes  = VehicleKeyType::all();
         $pageTitle  = 'أنواع مفاتيح المركبات';
         return view('vms::vKeyTypes.index',compact(['pageTitle','vehicleKeyTypes']));
@@ -29,6 +32,9 @@ class VehicleKeyTypeController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Keys Types','Create')){
+            abort(403);
+        }
         $request->validate([
             'key_type_ar'      =>'required|unique:vehicle_key_types|max:190',
             'key_type_en'      =>'required|unique:vehicle_key_types|max:190'
@@ -52,6 +58,9 @@ class VehicleKeyTypeController extends Controller
      */
     public function edit(VehicleKeyType $VehicleKeyType)
     {
+        if(!Auth::user()->hasPermission('Keys Types','Update')){
+            abort(403);
+        }
         $pageTitle = 'تعديل تصنيف المركبة';
         return view('vms::vKeyTypes.edit',compact(['pageTitle','VehicleKeyType']));
     }
@@ -63,6 +72,9 @@ class VehicleKeyTypeController extends Controller
      */
     public function update(Request $request, VehicleKeyType $VehicleKeyType)
     {
+        if(!Auth::user()->hasPermission('Keys Types','Update')){
+            abort(403);
+        }
         $request->validate([
             'key_type_ar' => [
                 'required',
@@ -92,6 +104,9 @@ class VehicleKeyTypeController extends Controller
      */
     public function destroy(VehicleKeyType $VehicleKeyType)
     {
+        if(!Auth::user()->hasPermission('Keys Types','Delete')){
+            abort(403);
+        }
         if($VehicleKeyType->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
         }else{

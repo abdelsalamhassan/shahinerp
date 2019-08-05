@@ -17,6 +17,9 @@ class StoreItemClassificationController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Items Classifications','Read') && !Auth::user()->hasPermission('Items Classifications','Create')){
+            abort(403);
+        }
         $itemClassifications    = StoreItemClassification::with('user')->get();
         $pageTitle              = 'تصنيفات المواد';
         return view('vms::itemClassifications.index',compact(['pageTitle','itemClassifications']));
@@ -29,6 +32,9 @@ class StoreItemClassificationController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Items Classifications','Create')){
+            abort(403);
+        }
         $request->validate([
             'item_classification_ar'      =>'required|unique:store_item_classifications|max:190',
             'item_classification_en'      =>'required|unique:store_item_classifications|max:190'
@@ -52,6 +58,9 @@ class StoreItemClassificationController extends Controller
      */
     public function edit(StoreItemClassification $storeItemClassification)
     {
+        if(!Auth::user()->hasPermission('Items Classifications','Update')){
+            abort(403);
+        }
         $pageTitle = 'تعديل تصنيف مواد';
         return view('vms::itemClassifications.edit',compact(['pageTitle','storeItemClassification']));
     }
@@ -63,6 +72,9 @@ class StoreItemClassificationController extends Controller
      */
     public function update(Request $request, StoreItemClassification $storeItemClassification)
     {
+        if(!Auth::user()->hasPermission('Items Classifications','Update')){
+            abort(403);
+        }
         $request->validate([
             'item_classification_ar' => [
                 'required',
@@ -92,6 +104,9 @@ class StoreItemClassificationController extends Controller
      */
     public function destroy(StoreItemClassification $storeItemClassification)
     {
+        if(!Auth::user()->hasPermission('Items Classifications','Delete')){
+            abort(403);
+        }
         if($storeItemClassification->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
         }else{

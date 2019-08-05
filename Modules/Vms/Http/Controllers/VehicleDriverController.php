@@ -17,6 +17,9 @@ class VehicleDriverController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Vehicles Drivers','Read') && !Auth::user()->hasPermission('Vehicles Drivers','Create')){
+            abort(403);
+        }
         $vDrivers   = VehicleDriver::all();
         $pageTitle  = 'سائقي المركبات';
         return view('vms::vDrivers.index',compact(['pageTitle','vDrivers']));
@@ -29,6 +32,9 @@ class VehicleDriverController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Vehicles Drivers','Create')){
+            abort(403);
+        }
         $request->validate([
             'employee_id'               =>'required|numeric|digits_between:1,20|unique:vehicle_drivers',
             'employee_name_ar'          =>'required|string|max:190',
@@ -58,6 +64,9 @@ class VehicleDriverController extends Controller
      */
     public function edit(VehicleDriver $vehicleDriver)
     {
+        if(!Auth::user()->hasPermission('Vehicles Drivers','Update')){
+            abort(403);
+        }
         $pageTitle = 'تعديل سائق المركبة';
         return view('vms::vDrivers.edit',compact(['pageTitle','vehicleDriver']));
     }
@@ -69,6 +78,9 @@ class VehicleDriverController extends Controller
      */
     public function update(Request $request, VehicleDriver $vehicleDriver)
     {
+        if(!Auth::user()->hasPermission('Vehicles Drivers','Update')){
+            abort(403);
+        }
         $request->validate([
             'employee_id' => [
                 'required',
@@ -111,6 +123,9 @@ class VehicleDriverController extends Controller
      */
     public function destroy(VehicleDriver $vehicleDriver)
     {
+        if(!Auth::user()->hasPermission('Vehicles Drivers','Delete')){
+            abort(403);
+        }
         if($vehicleDriver->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
         }else{

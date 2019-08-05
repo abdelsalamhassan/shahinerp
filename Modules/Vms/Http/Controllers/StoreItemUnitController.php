@@ -17,6 +17,9 @@ class StoreItemUnitController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Items Units','Read') && !Auth::user()->hasPermission('Items Units','Create')){
+            abort(403);
+        }
         $itemUnits  = StoreItemUnit::with('user')->get();
         $pageTitle  = 'وحدات المواد';
         return view('vms::itemUnits.index',compact(['pageTitle','itemUnits']));
@@ -29,6 +32,9 @@ class StoreItemUnitController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Items Units','Create')){
+            abort(403);
+        }
         $request->validate([
             'item_unit_ar'      =>'required|unique:store_item_units|max:190',
             'item_unit_en'      =>'required|unique:store_item_units|max:190'
@@ -52,6 +58,9 @@ class StoreItemUnitController extends Controller
      */
     public function edit(StoreItemUnit $storeItemUnit)
     {
+        if(!Auth::user()->hasPermission('Items Units','Update')){
+            abort(403);
+        }
         $pageTitle = 'تعديل وحدة مادة';
         return view('vms::itemUnits.edit',compact(['pageTitle','storeItemUnit']));
     }
@@ -63,6 +72,9 @@ class StoreItemUnitController extends Controller
      */
     public function update(Request $request, StoreItemUnit $storeItemUnit)
     {
+        if(!Auth::user()->hasPermission('Items Units','Update')){
+            abort(403);
+        }
         $request->validate([
             'item_unit_ar' => [
                 'required',
@@ -92,6 +104,9 @@ class StoreItemUnitController extends Controller
      */
     public function destroy(StoreItemUnit $storeItemUnit)
     {
+        if(!Auth::user()->hasPermission('Items Units','Delete')){
+            abort(403);
+        }
         if($storeItemUnit->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
         }else{

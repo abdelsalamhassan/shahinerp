@@ -17,6 +17,9 @@ class VehicleAttachmentTypeController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Attachment Types','Read') && !Auth::user()->hasPermission('Attachment Types','Create')){
+            abort(403);
+        }
         $vehicleAttachmentTypes  = VehicleAttachmentType::all();
         $pageTitle  = 'أنواع ملحقات المركبات';
         return view('vms::vAttachmentTypes.index',compact(['pageTitle','vehicleAttachmentTypes']));
@@ -29,6 +32,9 @@ class VehicleAttachmentTypeController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Attachment Types','Create')){
+            abort(403);
+        }
         $request->validate([
             'attachment_type_ar'      =>'required|unique:vehicle_attachment_types|max:190',
             'attachment_type_en'      =>'required|unique:vehicle_attachment_types|max:190'
@@ -52,6 +58,9 @@ class VehicleAttachmentTypeController extends Controller
      */
     public function edit(VehicleAttachmentType $vehicleAttachmentType)
     {
+        if(!Auth::user()->hasPermission('Attachment Types','Update')){
+            abort(403);
+        }
         $pageTitle = 'تعديل ملحق المركبة';
         return view('vms::vAttachmentTypes.edit',compact(['pageTitle','vehicleAttachmentType']));
     }
@@ -63,6 +72,9 @@ class VehicleAttachmentTypeController extends Controller
      */
     public function update(Request $request, VehicleAttachmentType $vehicleAttachmentType)
     {
+        if(!Auth::user()->hasPermission('Attachment Types','Update')){
+            abort(403);
+        }
         $request->validate([
             'attachment_type_ar' => [
                 'required',
@@ -92,6 +104,9 @@ class VehicleAttachmentTypeController extends Controller
      */
     public function destroy(VehicleAttachmentType $vehicleAttachmentType)
     {
+        if(!Auth::user()->hasPermission('Attachment Types','Delete')){
+            abort(403);
+        }
         if($vehicleAttachmentType->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
         }else{

@@ -37,6 +37,9 @@ class StoreItemEntryController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Store Entries','Read') && !Auth::user()->hasPermission('Store Entries','Create')){
+            abort(403);
+        }
         $storeItems     = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit','user'])->latest()->get();
         $requesters     = StorePurchaseRequester::latest()->get();
         $requests       = PurchaseRequest::where('is_approved','=','1')->latest()->get();
@@ -55,6 +58,9 @@ class StoreItemEntryController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Store Entries','Create')){
+            abort(403);
+        }
         $request->validate([
             'store_item_id'         => 'required|integer|exists:store_items,id',
             'purchase_requester_id' => 'required|integer|exists:store_purchase_requesters,id',
@@ -186,10 +192,16 @@ class StoreItemEntryController extends Controller
 
     public function downloadEntryAttachment(StoreItemEntry $storeItemEntry)
     {
+        if(!Auth::user()->hasPermission('Store Entries','Read')){
+            abort(403);
+        }
         return Storage::download($storeItemEntry->entry_attachment);
     }
 
     public function uploadEntryAttachment(Request $request, StoreItemEntry $storeItemEntry){
+        if(!Auth::user()->hasPermission('Store Entries','Update')){
+            abort(403);
+        }
         $request->validate([
             'add_entry_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024'
         ]);
@@ -235,6 +247,9 @@ class StoreItemEntryController extends Controller
      */
     public function destroy(StoreItemEntry $storeItemEntry)
     {
+        if(!Auth::user()->hasPermission('Store Entries','Delete')){
+            abort(403);
+        }
         if($storeItemEntry->vehicle_id){
             $quantity = $storeItemEntry->storeQuantity;
             if($quantity->available_quantity == $storeItemEntry->quantity && $quantity->vehicle_id == $storeItemEntry->vehicle_id && $quantity->avg_unit_price == $storeItemEntry->unit_price){

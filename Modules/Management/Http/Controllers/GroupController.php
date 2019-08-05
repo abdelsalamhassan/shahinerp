@@ -33,6 +33,9 @@ class GroupController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Groups','Read') && !Auth::user()->hasPermission('Groups','Create')){
+            abort(403);
+        }
         $groups = Group::all();
         $pageTitle = "User Groups";
         return view('management::groups.index',compact(['groups','pageTitle']));
@@ -47,6 +50,9 @@ class GroupController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Groups','Create')){
+            abort(403);
+        }
         //
         $request->validate([
             'group_name' => 'required|unique:groups|max:190',
@@ -72,6 +78,9 @@ class GroupController extends Controller
      */
     public function edit(Group $group)
     {
+        if(!Auth::user()->hasPermission('Groups','Update')){
+            abort(403);
+        }
 //        $group = Group::findOrFail($group);
         $pageTitle = "User Groups";
         return view('management::groups.edit',compact(['group','pageTitle']));
@@ -87,6 +96,9 @@ class GroupController extends Controller
      */
     public function update(Request $request, Group $group)
     {
+        if(!Auth::user()->hasPermission('Groups','Update')){
+            abort(403);
+        }
         //
         $request->validate([
             'group_name' => [
@@ -115,6 +127,9 @@ class GroupController extends Controller
      */
     public function destroy(Group $group)
     {
+        if(!Auth::user()->hasPermission('Groups','Delete')){
+            abort(403);
+        }
         //
         $users = $group->users;
 

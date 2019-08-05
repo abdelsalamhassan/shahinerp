@@ -19,12 +19,14 @@ class VehicleInsurancePolicyController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Insurance Policies','Read') && !Auth::user()->hasPermission('Insurance Policies','Create')){
+            abort(403);
+        }
         $pageTitle          = "بوليصات التأمين على المركبات";
         $insuranceCompanies = VehicleInsuranceCompany::all();
         $insurancePolicies  = VehicleInsurancePolicy::with(['insuranceCompany','user'])->get();
         return view('vms::vInsurancePolicies.index',compact(['pageTitle','insuranceCompanies','insurancePolicies']));
     }
-
 
     /**
      * Store a newly created resource in storage.
@@ -33,6 +35,9 @@ class VehicleInsurancePolicyController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Insurance Policies','Create')){
+            abort(403);
+        }
         $request->validate([
             'insurance_company_id'  =>'required|integer|exists:vehicle_insurance_companies,id',
             'policy_number'         =>'required|string|unique:vehicle_insurance_policies|max:190',
@@ -59,6 +64,9 @@ class VehicleInsurancePolicyController extends Controller
      */
     public function edit(VehicleInsurancePolicy $vehicleInsurancePolicy)
     {
+        if(!Auth::user()->hasPermission('Insurance Policies','Update')){
+            abort(403);
+        }
         $pageTitle          = "بوليصات التأمين على المركبات";
         $insuranceCompanies = VehicleInsuranceCompany::all();
         return view('vms::vInsurancePolicies.edit',compact(['pageTitle','insuranceCompanies','vehicleInsurancePolicy']));
@@ -71,6 +79,9 @@ class VehicleInsurancePolicyController extends Controller
      */
     public function update(Request $request, VehicleInsurancePolicy $vehicleInsurancePolicy)
     {
+        if(!Auth::user()->hasPermission('Insurance Policies','Update')){
+            abort(403);
+        }
         $request->validate([
             'insurance_company_id'  =>'required|integer|exists:vehicle_insurance_companies,id',
             'policy_number'         => [
@@ -100,6 +111,9 @@ class VehicleInsurancePolicyController extends Controller
      */
     public function destroy(VehicleInsurancePolicy $vehicleInsurancePolicy)
     {
+        if(!Auth::user()->hasPermission('Insurance Policies','Delete')){
+            abort(403);
+        }
         if($vehicleInsurancePolicy->delete()){
             return back()->with('success_msg','Insurance policy has been deleted successfully');
         }else{

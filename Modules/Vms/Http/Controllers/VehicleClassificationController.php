@@ -17,6 +17,9 @@ class VehicleClassificationController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Vehicles Classifications','Read') && !Auth::user()->hasPermission('Vehicles Classifications','Create')){
+            abort(403);
+        }
         $vClassifications        = VehicleClassification::all();
         $pageTitle               = 'تصنيف المركبات';
         return view('vms::vClassifications.index',compact(['pageTitle','vClassifications']));
@@ -29,6 +32,9 @@ class VehicleClassificationController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Vehicles Classifications','Create')){
+            abort(403);
+        }
         $request->validate([
             'vehicle_classification_ar'      =>'required|unique:vehicle_classifications|max:190',
             'vehicle_classification_en'      =>'required|unique:vehicle_classifications|max:190'
@@ -53,6 +59,9 @@ class VehicleClassificationController extends Controller
      */
     public function edit(VehicleClassification $vehicleClassification)
     {
+        if(!Auth::user()->hasPermission('Vehicles Classifications','Update')){
+            abort(403);
+        }
         $pageTitle = 'تعديل تصنيف المركبة';
         return view('vms::vClassifications.edit',compact(['pageTitle','vehicleClassification']));
     }
@@ -64,6 +73,9 @@ class VehicleClassificationController extends Controller
      */
     public function update(Request $request, VehicleClassification $vehicleClassification)
     {
+        if(!Auth::user()->hasPermission('Vehicles Classifications','Update')){
+            abort(403);
+        }
         $request->validate([
             'vehicle_classification_ar' => [
                 'required',
@@ -93,6 +105,9 @@ class VehicleClassificationController extends Controller
      */
     public function destroy(VehicleClassification $vehicleClassification)
     {
+        if(!Auth::user()->hasPermission('Vehicles Classifications','Delete')){
+            abort(403);
+        }
         if($vehicleClassification->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
         }else{

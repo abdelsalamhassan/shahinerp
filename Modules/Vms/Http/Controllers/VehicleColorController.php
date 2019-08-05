@@ -18,6 +18,9 @@ class VehicleColorController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Vehicles Colors','Read') && !Auth::user()->hasPermission('Vehicles Colors','Create')){
+            abort(403);
+        }
         $vColors        = VehicleColor::orderBy('vehicle_color_hex','asc')->get();
         $pageTitle      = 'الوان المركبات';
         return view('vms::vColors.index',compact(['pageTitle','vColors']));
@@ -30,6 +33,9 @@ class VehicleColorController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Vehicles Colors','Create')){
+            abort(403);
+        }
         $request->validate([
             'vehicle_color_ar'      =>'required|unique:vehicle_colors|max:190',
             'vehicle_color_en'      =>'required|unique:vehicle_colors|max:190',
@@ -60,14 +66,6 @@ class VehicleColorController extends Controller
             return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
         }
     }
-    /**
-     * Show the specified resource.
-     * @return Response
-     */
-    public function show()
-    {
-        return view('vms::show');
-    }
 
     /**
      * Show the form for editing the specified resource.
@@ -75,6 +73,9 @@ class VehicleColorController extends Controller
      */
     public function edit(VehicleColor $vehicleColor)
     {
+        if(!Auth::user()->hasPermission('Vehicles Colors','Update')){
+            abort(403);
+        }
         $pageTitle = 'تعديل لون مركبة';
         return view('vms::vColors.edit',compact(['pageTitle','vehicleColor']));
     }
@@ -86,6 +87,9 @@ class VehicleColorController extends Controller
      */
     public function update(Request $request, VehicleColor $vehicleColor)
     {
+        if(!Auth::user()->hasPermission('Vehicles Colors','Update')){
+            abort(403);
+        }
         $request->validate([
             'vehicle_color_ar' => [
                 'required',
@@ -128,6 +132,9 @@ class VehicleColorController extends Controller
      */
     public function destroy(VehicleColor $vehicleColor)
     {
+        if(!Auth::user()->hasPermission('Vehicles Colors','Delete')){
+            abort(403);
+        }
         if($vehicleColor->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
         }else{

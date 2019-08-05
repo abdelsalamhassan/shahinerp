@@ -9,6 +9,7 @@ use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 use Modules\Management\Entities\Page;
 use Modules\Management\Entities\Module;
@@ -26,6 +27,9 @@ class PageController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Pages','Read') && !Auth::user()->hasPermission('Pages','Create')){
+            abort(403);
+        }
         $pageTitle      = 'Modules Unit Pages';
         $moduleItems    = Module::all();
         $pages          = Page::with('unit.module')->get();
@@ -39,6 +43,9 @@ class PageController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Pages','Create')){
+            abort(403);
+        }
         $request->validate([
             'unit_id'   => 'required|integer|exists:units,id',
             'page_name' => 'required|unique:pages|max:190',
@@ -74,6 +81,9 @@ class PageController extends Controller
      */
     public function edit(Page $page)
     {
+        if(!Auth::user()->hasPermission('Pages','Update')){
+            abort(403);
+        }
         $pageTitle      = "Edit Page Info";
         $moduleItems    = Module::all();
         $moduleUnits    = $page->unit->module->units;
@@ -89,6 +99,9 @@ class PageController extends Controller
      */
     public function update(Request $request, Page $page)
     {
+        if(!Auth::user()->hasPermission('Pages','Update')){
+            abort(403);
+        }
         $request->validate([
             'unit_id'   => 'required|integer|exists:units,id',
             'page_name' => [
@@ -127,6 +140,9 @@ class PageController extends Controller
      */
     public function destroy(Page $page)
     {
+        if(!Auth::user()->hasPermission('Pages','Delete')){
+            abort(403);
+        }
         $sections = $page->sections;
         if(count($sections)){
             return back()->withErrors(['error_msg'=>'Cannot delete unit with related pages']);
@@ -140,6 +156,9 @@ class PageController extends Controller
     }
 
     public function getUnitPages(Request $request){
+    if(!Auth::user()->hasPermission('Pages','Read')){
+        abort(403);
+    }
     if($request->ajax()){
         $status     = 0;
         $message    = '';

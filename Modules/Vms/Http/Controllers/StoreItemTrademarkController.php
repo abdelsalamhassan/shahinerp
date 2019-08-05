@@ -17,6 +17,9 @@ class StoreItemTrademarkController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Items Trademarks','Read') && !Auth::user()->hasPermission('Items Trademarks','Create')){
+            abort(403);
+        }
         $itemTrademarks    = StoreItemTrademark::with('user')->get();
         $pageTitle              = 'تصنيفات المواد';
         return view('vms::itemTrademarks.index',compact(['pageTitle','itemTrademarks']));
@@ -29,6 +32,9 @@ class StoreItemTrademarkController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Items Trademarks','Create')){
+            abort(403);
+        }
         $request->validate([
             'item_trademark_ar'      =>'required|unique:store_item_trademarks|max:190',
             'item_trademark_en'      =>'required|unique:store_item_trademarks|max:190'
@@ -52,6 +58,9 @@ class StoreItemTrademarkController extends Controller
      */
     public function edit(StoreItemTrademark $storeItemTrademark)
     {
+        if(!Auth::user()->hasPermission('Items Trademarks','Update')){
+            abort(403);
+        }
         $pageTitle = 'تعديل تصنيف مواد';
         return view('vms::itemTrademarks.edit',compact(['pageTitle','storeItemTrademark']));
     }
@@ -63,6 +72,9 @@ class StoreItemTrademarkController extends Controller
      */
     public function update(Request $request, StoreItemTrademark $storeItemTrademark)
     {
+        if(!Auth::user()->hasPermission('Items Trademarks','Update')){
+            abort(403);
+        }
         $request->validate([
             'item_trademark_ar' => [
                 'required',
@@ -92,6 +104,9 @@ class StoreItemTrademarkController extends Controller
      */
     public function destroy(StoreItemTrademark $storeItemTrademark)
     {
+        if(!Auth::user()->hasPermission('Items Trademarks','Delete')){
+            abort(403);
+        }
         if($storeItemTrademark->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
         }else{

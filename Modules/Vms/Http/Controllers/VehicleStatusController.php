@@ -17,6 +17,9 @@ class VehicleStatusController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Vehicles Statuses','Read') && !Auth::user()->hasPermission('Vehicles Statuses','Create')){
+            abort(403);
+        }
         $vStatuses     = VehicleStatus::all();
         $pageTitle  = 'حالات المركبات';
         return view('vms::vStatuses.index',compact(['pageTitle','vStatuses']));
@@ -29,6 +32,9 @@ class VehicleStatusController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Vehicles Statuses','Create')){
+            abort(403);
+        }
         $request->validate([
             'vehicle_status_ar'=>'required|unique:vehicle_statuses|max:190',
             'vehicle_status_en'=>'required|unique:vehicle_statuses|max:190'
@@ -53,6 +59,9 @@ class VehicleStatusController extends Controller
      */
     public function edit(VehicleStatus $vehicleStatus)
     {
+        if(!Auth::user()->hasPermission('Vehicles Statuses','Update')){
+            abort(403);
+        }
         $pageTitle = 'تعديل حالة مركبة';
         return view('vms::vStatuses.edit',compact(['pageTitle','vehicleStatus']));
     }
@@ -64,6 +73,9 @@ class VehicleStatusController extends Controller
      */
     public function update(Request $request, VehicleStatus $vehicleStatus)
     {
+        if(!Auth::user()->hasPermission('Vehicles Statuses','Update')){
+            abort(403);
+        }
         $request->validate([
             'vehicle_status_ar' => [
                 'required',
@@ -93,6 +105,9 @@ class VehicleStatusController extends Controller
      */
     public function destroy(VehicleStatus $vehicleStatus)
     {
+        if(!Auth::user()->hasPermission('Vehicles Statuses','Delete')){
+            abort(403);
+        }
         if($vehicleStatus->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
         }else{
