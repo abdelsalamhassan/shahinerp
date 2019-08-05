@@ -62,10 +62,10 @@
             </li>
 --}}
             <li>
-                <a href="javascript:void(0);" data-toggle="collapse" data-target="#dashboard_{{$modules_item->module_name}}"><div class="pull-left"><i class="fa {{$modules_item->module_icon_class}} mr-20"></i><span class="right-nav-text">{{$modules_item->module_name}}</span></div><div class="pull-right"><i class="zmdi zmdi-caret-down"></i></div><div class="clearfix"></div></a>
+                <a href="javascript:void(0);" data-toggle="collapse" data-target="#dashboard_{{$modules_item->module_name}}"><div class="pull-left"><i class="fa {{$modules_item->module_icon_class}} mr-20"></i><span class="right-nav-text">@lang($modules_item->module_name){{--{{$modules_item->module_name}}--}}</span></div><div class="pull-right"><i class="zmdi zmdi-caret-down"></i></div><div class="clearfix"></div></a>
                 <ul id="dashboard_{{$modules_item->module_name}}" class="collapse collapse-level-1">
                     <li>
-                        <a href="{{url('/'.strtolower($modules_item->module_name))}}">{{$modules_item->module_name}} Home</a>
+                        <a href="{{url('/'.strtolower($modules_item->module_name))}}">@lang('Home'){{--{{$modules_item->module_name}} Home--}}</a>
                     </li>
                     @foreach($modules_item->units as $unit)
                         @if(count($unit->pages()->whereHas('sections.groups',function($query){
@@ -76,19 +76,19 @@
                                     $query->whereIn('group_id',Auth::user()->groupsIds());
                                 })->get()))
                                     <li>
-                                        <a href="{{(empty($unit->pages->first()->page_url))?'#':url($unit->pages->first()->page_url)}}">{{$unit->pages->first()->page_name}}</a>
+                                        <a href="{{(empty($unit->pages->first()->page_url))?'#':url($unit->pages->first()->page_url)}}">@lang($unit->pages->first()->page_name){{--{{$unit->pages->first()->page_name}}--}}</a>
                                     </li>
                                 @endif
                             @elseif(count($unit->pages) > 1)
                                 <li>
-                                    <a href="javascript:void(0);" data-toggle="collapse" data-target="#unit_{{$unit->id}}_ul">{{$unit->unit_name}}<div class="pull-right"><i class="zmdi zmdi-caret-down"></i></div><div class="clearfix"></div></a>
+                                    <a href="javascript:void(0);" data-toggle="collapse" data-target="#unit_{{$unit->id}}_ul">@lang($unit->unit_name){{--{{$unit->unit_name}}--}}<div class="pull-right"><i class="zmdi zmdi-caret-down"></i></div><div class="clearfix"></div></a>
                                     <ul id="unit_{{$unit->id}}_ul" class="collapse collapse-level-2">
                                         @foreach($unit->pages as $page)
                                             @if(count($page->sections()->whereHas('groups',function($query){
                                                 $query->whereIn('group_id',Auth::user()->groupsIds());
                                             })->get()))
                                             <li>
-                                                <a href="{{(empty($page->page_url))?'#':url($page->page_url)}}">{{$page->page_name}}</a>
+                                                <a href="{{(empty($page->page_url))?'#':url($page->page_url)}}">@lang($page->page_name){{--{{$page->page_name}}--}}</a>
                                             </li>
                                             @endif
                                         @endforeach
@@ -101,7 +101,7 @@
             </li>
             @endforeach
 
-        <li>
+        {{--<li>
             <a href="javascript:void(0);" data-toggle="collapse" data-target="#dashboard_vms"><div class="pull-left"><i class="fa fa-car mr-20"></i><span class="right-nav-text">إدارة المركبات</span></div><div class="pull-right"><i class="zmdi zmdi-caret-down"></i></div><div class="clearfix"></div></a>
             <ul id="dashboard_vms" class="collapse collapse-level-1">
                 <li>
@@ -240,7 +240,7 @@
                     </ul>
                 </li>
             </ul>
-        </li>
+        </li>--}}
 		@yield('customLeftMenu')
 		{{--<!-- /User Profile -->
 		<li class="navigation-header">
