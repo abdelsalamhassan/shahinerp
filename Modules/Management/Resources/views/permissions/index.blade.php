@@ -239,7 +239,7 @@
                 }, function(isConfirmed){
                     if(isConfirmed){
                         $.ajax({
-                            url : '/management/permissions/',
+                            url : '/management/permissions',
                             type: 'POST',
                             dataType: 'json',
                             data: {
@@ -293,7 +293,7 @@
             var group   = $(this).val();
             var csrf    = $('meta[name="csrf-token"]').attr('content');
             $.ajax({
-                url : '/management/permissions/groupPermissions/',
+                url : '/management/permissions/groupPermissions',
                 type: 'POST',
                 dataType: 'json',
                 data: {
