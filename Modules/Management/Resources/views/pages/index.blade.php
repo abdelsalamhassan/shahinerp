@@ -132,7 +132,7 @@
                 var csrf    = $('meta[name="csrf-token"]').attr('content');
                 $('select#unit_id').empty();
                 $.ajax({
-                    url : '/management/units/moduleUnits/',
+                    url : '/management/units/moduleUnits',
                     type: 'POST',
                     dataType: 'json',
                     data: {

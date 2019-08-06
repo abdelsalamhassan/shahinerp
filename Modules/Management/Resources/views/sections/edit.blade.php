@@ -82,7 +82,7 @@
                 $('select#unit_id').empty();
                 $('select#page_id').empty();
                 $.ajax({
-                    url : '/management/units/moduleUnits/',
+                    url : '/management/units/moduleUnits',
                     type: 'POST',
                     dataType: 'json',
                     data: {
@@ -116,7 +116,7 @@
                 var csrf    = $('meta[name="csrf-token"]').attr('content');
                 $('select#page_id').empty();
                 $.ajax({
-                    url : '/management/pages/unitPages/',
+                    url : '/management/pages/unitPages',
                     type: 'POST',
                     dataType: 'json',
                     data: {
