@@ -275,7 +275,7 @@
                                                 </button>
                                             </div>
                                         @endif
-                                        @if($purchaseRequest->is_saved && $purchaseRequest->is_approved===null)
+                                        @if($purchaseRequest->is_saved && (($purchaseRequest->is_stores_approved===null)||($purchaseRequest->is_stores_approved && $purchaseRequest->is_purchases_approved === null)||($purchaseRequest->is_purchases_approved && $purchaseRequest->is_finance_approved === null)||($purchaseRequest->is_finance_approved && $purchaseRequest->is_approved === null)))
 
                                             <div class="form-group inline-block">
                                                 <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_owner_id')--}}هل توافق على أمر الشراء ؟</label>

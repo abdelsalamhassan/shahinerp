@@ -16,6 +16,8 @@ class PurchaseRequest extends Model
         'request_attachment',
         'is_saved',
         'saved_at',
+
+
         'is_approved',
         'approved_by',
         'approved_at',
