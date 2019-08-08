@@ -30,9 +30,10 @@
                                     <tr>
                                         <td>{{$loop->iteration}}</td>
                                         <td>
-                                            {{ $issue->storeItem->itemType->item_type_ar }} -
+                                            {{--{{ $issue->storeItem->itemType->item_type_ar }} -
                                             {{ $issue->storeItem->itemTrademark->item_trademark_ar }} -
-                                            {{ $issue->storeItem->item_specifications }}
+                                            {{ $issue->storeItem->item_specifications }}--}}
+                                            {{ $issue->storeItem->item_description_ar }}
                                         </td>
                                         <td>{{$issue->quantity}}</td>
                                         <td>

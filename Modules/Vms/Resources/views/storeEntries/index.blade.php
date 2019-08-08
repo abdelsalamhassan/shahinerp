@@ -31,10 +31,10 @@
                                         <select name="store_item_id" name="store_item_id" class="select2 form-control" >
                                             @forelse($storeItems as $storeItem)
                                                 <option value="{{$storeItem->id}}" @if($storeItem->id == old('store_item_id')) selected @endif>
-                                                    {{ $storeItem->itemType->item_type_ar }} -
+                                                    {{--{{ $storeItem->itemType->item_type_ar }} -
                                                     {{ $storeItem->itemTrademark->item_trademark_ar }} -
-                                                    {{ $storeItem->item_specifications }}
-                                                    ({{ $storeItem->itemUnit->item_unit_ar }})
+                                                    {{ $storeItem->item_specifications }}--}}
+                                                    {{ $storeItem->item_description_ar }} - {{ $storeItem->itemUnit->item_unit_ar }}
                                                 </option>
                                             @empty
                                             @endforelse
@@ -152,9 +152,10 @@
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
                                             <td>
-                                                {{ $entry->storeItem->itemType->item_type_ar }} -
+                                                {{--{{ $entry->storeItem->itemType->item_type_ar }} -
                                                 {{ $entry->storeItem->itemTrademark->item_trademark_ar }} -
-                                                {{ $entry->storeItem->item_specifications }}
+                                                {{ $entry->storeItem->item_specifications }}--}}
+                                                {{ $entry->storeItem->item_description_ar }}
                                             </td>
                                             <td>{{$entry->quantity}}</td>
                                             <td>{{$entry->purchaseRequest->request_number}}</td>

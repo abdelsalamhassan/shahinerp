@@ -29,7 +29,7 @@
                                 <div class="row">
                                     <div class="form-group col-md-2">
                                         <label class="control-label mb-10 text-left">نوع المادة</label>
-                                        <select name="item_type_id" name="item_type_id" class="select2 form-control" >
+                                        <select name="item_type_id" id="item_type_id" class="select2 form-control" >
                                             @forelse($itemTypes as $itemType)
                                                 <option value="{{$itemType->id}}" @if($itemType->id == $storeItem->item_type_id)) selected @endif>{{$itemType->item_type_ar }}</option>
                                             @empty
@@ -38,7 +38,7 @@
                                     </div>
                                     <div class="form-group col-md-2">
                                         <label class="control-label mb-10 text-left">العلامة التجارية</label>
-                                        <select name="item_trademark_id" name="item_trademark_id" class="select2 form-control" >
+                                        <select name="item_trademark_id" id="item_trademark_id" class="select2 form-control" >
                                             @forelse($itemTrademarks as $itemTrademark)
                                                 <option value="{{$itemTrademark->id}}" @if($itemTrademark->id == $storeItem->item_trademark_id) selected @endif>{{$itemTrademark->item_trademark_ar }}</option>
                                             @empty
@@ -47,7 +47,13 @@
                                     </div>
                                     <div class="form-group col-md-2">
                                         <label class="control-label mb-10 text-left">مواصفات المادة</label>
-                                        <input name="item_specifications" type="text" class="form-control input-sm" value="{{ $storeItem->item_specifications }}" required>
+                                        <input name="item_specifications" id="item_specifications" type="text" class="form-control input-sm" value="{{ $storeItem->item_specifications }}" required>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="form-group col-md-2">
+                                        <label class="control-label mb-10 text-left">وصف المادة</label>
+                                        <input name="item_desc" id="item_desc" type="text" class="form-control input-sm" value="@if(app()->getLocale() == 'en') {{ $storeItem->item_description_en }} @else {{ $storeItem->item_description_ar }} @endif" readonly required >
                                     </div>
                                     <div class="form-group col-md-2">
                                         <label class="control-label mb-10 text-left">وحدة تخزين المادة</label>
@@ -77,4 +83,20 @@
         </div>
     </div>
     <!-- /Form Row -->
+@endsection
+
+@section('addScripts')
+    <script>
+        $(document).ready(function(){
+            $('select#item_type_id,select#item_trademark_id,input#item_specifications').change(function(){
+                var type        = $('select#item_type_id option:selected').text();
+                var trademark   = $('select#item_trademark_id option:selected').text();
+                var specs       = $.trim($('input#item_specifications').val());
+
+                var desc = [type,trademark,specs].join(' ');
+                $('input#item_desc').val(desc);
+            });
+            $('select').trigger('change');
+        });
+    </script>
 @endsection

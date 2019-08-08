@@ -14,6 +14,8 @@ class StoreItem extends Model
         'item_type_id',
         'item_trademark_id',
         'item_specifications',
+        'item_description_ar',
+        'item_description_en',
         'item_unit_id',
         'maximum_quantity',
         'avg_unit_price',

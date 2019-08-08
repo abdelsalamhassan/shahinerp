@@ -44,10 +44,10 @@
                                                         <select name="store_item_id" id="store_item_id" required class="select2" style="direction: ltr">
                                                             @forelse($storeItems as $storeItem)
                                                                 <option value="{{$storeItem->id}}" @if($storeItem->id == old('store_item_id')) selected @endif>
-                                                                    {{ $storeItem->itemType->item_type_ar }} -
+                                                                    {{--{{ $storeItem->itemType->item_type_ar }} -
                                                                     {{ $storeItem->itemTrademark->item_trademark_ar }} -
-                                                                    {{ $storeItem->item_specifications }}
-                                                                    ({{ $storeItem->itemUnit->item_unit_ar }})
+                                                                    {{ $storeItem->item_specifications }}--}}
+                                                                    {{ $storeItem->item_description_ar }} - {{ $storeItem->itemUnit->item_unit_ar }}
                                                                 </option>
                                                             @empty
                                                             @endforelse
@@ -192,9 +192,10 @@
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
                                             <td>
-                                                {{ $item->storeItem->itemType->item_type_ar }} -
+                                                {{--{{ $item->storeItem->itemType->item_type_ar }} -
                                                 {{ $item->storeItem->itemTrademark->item_trademark_ar }} -
-                                                {{ $item->storeItem->item_specifications }}
+                                                {{ $item->storeItem->item_specifications }}--}}
+                                                {{ $item->storeItem->item_description_ar }}
                                             </td>
                                             <td>{{ $item->storeItem->itemUnit->item_unit_ar }}</td>
                                             <td>{{ $item->quantity }}</td>

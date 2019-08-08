@@ -6,6 +6,7 @@ use function count;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use function implode;
 use Modules\Vms\Entities\StoreItem;
 use Modules\Vms\Entities\StoreItemType;
 use Modules\Vms\Entities\StoreItemTrademark;
@@ -62,11 +63,18 @@ class StoreItemController extends Controller
         if(count($item_exists)){
             return back()->withErrors(['error_msg'=>'بيانات الصنف تم إدخالها سابقا'])->withInput($request->input());
         }
+        $item_type      = StoreItemType::findOrFail($request->item_type_id);
+        $item_trademark = StoreItemTrademark::findOrFail($request->item_trademark_id);
+        $desc_ar = $item_type->item_type_ar.' '.$item_trademark->item_trademark_ar.' '.$request->item_specifications;
+        $desc_en = $item_type->item_type_en.' '.$item_trademark->item_trademark_en.' '.$request->item_specifications;
+
 
         $storeItem = new StoreItem([
             'item_type_id'          =>$request->item_type_id,
             'item_trademark_id'     =>$request->item_trademark_id,
             'item_specifications'   =>$request->item_specifications,
+            'item_description_ar'   =>$desc_ar,
+            'item_description_en'   =>$desc_en,
             'item_unit_id'          =>$request->item_unit_id,
             'maximum_quantity'      =>$request->maximum_quantity,
             'added_by'               =>Auth::user()->id
@@ -123,9 +131,18 @@ class StoreItemController extends Controller
         if(count($item_exists)){
             return back()->withErrors(['error_msg'=>'بيانات الصنف تم إدخالها سابقا'])->withInput($request->input());
         }
+
+        $item_type      = StoreItemType::findOrFail($request->item_type_id);
+        $item_trademark = StoreItemTrademark::findOrFail($request->item_trademark_id);
+        $desc_ar = $item_type->item_type_ar.' '.$item_trademark->item_trademark_ar.' '.$request->item_specifications;
+        $desc_en = $item_type->item_type_en.' '.$item_trademark->item_trademark_en.' '.$request->item_specifications;
+
+
         $storeItem->item_type_id        = $request->item_type_id;
         $storeItem->item_trademark_id   = $request->item_trademark_id;
         $storeItem->item_specifications = $request->item_specifications;
+        $storeItem->item_description_ar = $desc_ar;
+        $storeItem->item_description_en = $desc_en;
         $storeItem->item_unit_id        = $request->item_unit_id;
         $storeItem->maximum_quantity    = $request->maximum_quantity;
 

@@ -39,9 +39,10 @@
                                                     <tr>
                                                         <td>{{$loop->iteration}}</td>
                                                         <td>
-                                                            {{ $freeQuantity->itemType->item_type_ar }} -
+                                                            {{--{{ $freeQuantity->itemType->item_type_ar }} -
                                                             {{ $freeQuantity->itemTrademark->item_trademark_ar }} -
-                                                            {{ $freeQuantity->item_specifications }}
+                                                            {{ $freeQuantity->item_specifications }}--}}
+                                                            {{ $freeQuantity->item_description_ar }}
                                                         </td>
                                                         <td>{{ intval($freeQuantity->itemFreeQuantity())}}</td>
                                                         <td>
@@ -88,9 +89,10 @@
                                                     <tr>
                                                         <td>{{$loop->iteration}}</td>
                                                         <td>
-                                                            {{ $reservation->itemType->item_type_ar }} -
+                                                            {{--{{ $reservation->itemType->item_type_ar }} -
                                                             {{ $reservation->itemTrademark->item_trademark_ar }} -
-                                                            {{ $reservation->item_specifications }}
+                                                            {{ $reservation->item_specifications }}--}}
+                                                            {{ $reservation->item_description_ar }}
                                                         </td>
                                                         <td>{{ $reservedQuantity->available_quantity }}</td>
                                                         <td>
@@ -148,10 +150,10 @@
                                     <select name="store_item_id" id="store_item_id" class="select2 form-control" >
                                         @forelse($storeItems as $storeItem)
                                             <option value="{{$storeItem->id}}" @if($storeItem->id == old('store_item_id')) selected @endif>
-                                                {{ $storeItem->itemType->item_type_ar }} -
+                                                {{--{{ $storeItem->itemType->item_type_ar }} -
                                                 {{ $storeItem->itemTrademark->item_trademark_ar }} -
-                                                {{ $storeItem->item_specifications }}
-                                                ({{ $storeItem->itemUnit->item_unit_ar }})
+                                                {{ $storeItem->item_specifications }}--}}
+                                                {{ $storeItem->item_description_ar }} - {{ $storeItem->itemUnit->item_unit_ar }}
                                             </option>
                                         @empty
                                         @endforelse
@@ -222,10 +224,10 @@
                                     <select disabled name="store_item_id" id="issue_store_item_id" class="select2 form-control" >
                                         @forelse($storeItems as $storeItem)
                                             <option value="{{$storeItem->id}}" @if($storeItem->id == old('store_item_id')) selected @endif>
-                                                {{ $storeItem->itemType->item_type_ar }} -
+                                                {{--{{ $storeItem->itemType->item_type_ar }} -
                                                 {{ $storeItem->itemTrademark->item_trademark_ar }} -
-                                                {{ $storeItem->item_specifications }}
-                                                ({{ $storeItem->itemUnit->item_unit_ar }})
+                                                {{ $storeItem->item_specifications }}--}}
+                                                {{ $storeItem->item_description_ar }} - {{ $storeItem->itemUnit->item_unit_ar }}
                                             </option>
                                         @empty
                                         @endforelse
