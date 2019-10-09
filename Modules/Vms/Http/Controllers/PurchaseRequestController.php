@@ -98,10 +98,23 @@ class PurchaseRequestController extends Controller
 
     public function approvePurchaseRequest(Request $request,PurchaseRequest $purchaseRequest)
     {
-        if(!Auth::user()->hasPermission('Purchase Requests','Update')){
+        if(!(
+            $purchaseRequest->is_saved && (
+                (($purchaseRequest->is_stores_approved === null)    && Auth::user()->hasPermission('Stores Approval','Update')) ||
+                (($purchaseRequest->is_stores_approved              && $purchaseRequest->is_purchases_approved === null)        && Auth::user()->hasPermission('Purchases Approval','Update')) ||
+                (($purchaseRequest->is_purchases_approved           && $purchaseRequest->is_finance_approved === null           && Auth::user()->hasPermission('Finance Approval','Update'))) ||
+                (($purchaseRequest->is_finance_approved             && $purchaseRequest->is_approved === null)                  && Auth::user()->hasPermission('Management Approval','Update'))
+            ))
+        ){
+
             abort(403);
         }
-        $request->validate([
+
+        /*if(!Auth::user()->hasPermission('Purchase Requests','Update')){
+            abort(403);
+        }*/
+        // approvals levels incomplete
+        /*$request->validate([
             'is_approved' => 'required|boolean'
         ]);
 
@@ -116,7 +129,7 @@ class PurchaseRequestController extends Controller
             return back()->with('success_msg','تمت عملية الموافقة طلب الشراء بنجاح');
         }else{
             return back()->withErrors(['error_msg'=>'فشلت عملية الموافقة طلب الشراء']);
-        }
+        }*/
     }
 
     public function uploadAttachment(Request $request,PurchaseRequest $purchaseRequest)

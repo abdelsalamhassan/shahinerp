@@ -275,22 +275,28 @@
                                                 </button>
                                             </div>
                                         @endif
-                                        @if($purchaseRequest->is_saved && (($purchaseRequest->is_stores_approved===null)||($purchaseRequest->is_stores_approved && $purchaseRequest->is_purchases_approved === null)||($purchaseRequest->is_purchases_approved && $purchaseRequest->is_finance_approved === null)||($purchaseRequest->is_finance_approved && $purchaseRequest->is_approved === null)))
-
+                                        @if(
+                                            $purchaseRequest->is_saved && (
+                                                (($purchaseRequest->is_stores_approved === null)    && Auth::user()->hasPermission('Stores Approval','Update')) ||
+                                                (($purchaseRequest->is_stores_approved              && $purchaseRequest->is_purchases_approved === null)        && Auth::user()->hasPermission('Purchases Approval','Update')) ||
+                                                (($purchaseRequest->is_purchases_approved           && $purchaseRequest->is_finance_approved === null           && Auth::user()->hasPermission('Finance Approval','Update'))) ||
+                                                (($purchaseRequest->is_finance_approved             && $purchaseRequest->is_approved === null)                  && Auth::user()->hasPermission('Management Approval','Update'))
+                                            )
+                                        )
                                             <div class="form-group inline-block">
                                                 <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_owner_id')--}}هل توافق على أمر الشراء ؟</label>
                                                 <div class="radio-list">
                                                     <div class="radio-inline pl-50">
-                                                            <span class="radio radio-primary">
-                                                                <input type="radio" name="is_approved" id="rad_req_rej" value="0" checked>
-                                                                <label for="rad_req_rej">لا</label>
-                                                            </span>
+                                                        <span class="radio radio-primary">
+                                                            <input type="radio" name="is_approved" id="rad_req_rej" value="0" checked>
+                                                            <label for="rad_req_rej">لا</label>
+                                                        </span>
                                                     </div>
                                                     <div class="radio-inline">
-                                                            <span class="radio radio-primary">
-                                                                <input type="radio" name="is_approved" id="rad_req_app" value="1">
-                                                                <label for="rad_req_app">نعم</label>
-                                                            </span>
+                                                        <span class="radio radio-primary">
+                                                            <input type="radio" name="is_approved" id="rad_req_app" value="1">
+                                                            <label for="rad_req_app">نعم</label>
+                                                        </span>
                                                     </div>
                                                 </div>
                                             </div>
