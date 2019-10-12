@@ -153,7 +153,7 @@ class PurchaseRequestController extends Controller
         }
 
         if($purchaseRequest->save()){
-            return back()->with(['success_msg'=>'تمتالموافقة على طلب الشراء']);
+            return back()->with(['success_msg'=>'تم تعديل حالة الموافقة على طلب الشراء']);
         }else{
             return back()->withErrors(['error_msg'=>'فشلت عملية تعديل حالة الموافقة طلب الشراء']);
         }
