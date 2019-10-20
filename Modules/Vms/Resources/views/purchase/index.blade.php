@@ -61,8 +61,20 @@
                                             <td>
                                                 @if(!$purchaseRequest->is_saved)
                                                     <span class="label label-default font-15 bold">تحت الإنشاء</span>
+                                                @elseif($purchaseRequest->is_stores_approved === null)
+                                                    <span class="label label-primary font-15 bold">بإنتظار موافقة المستودع</span>
+                                                @elseif(!$purchaseRequest->is_stores_approved)
+                                                    <span class="label label-danger font-15 bold">مرفوض من قبل المستودع</span>
+                                                @elseif($purchaseRequest->is_purchases_approved === null)
+                                                    <span class="label label-primary font-15 bold">بإنتظار موافقة المشتريات</span>
+                                                @elseif(!$purchaseRequest->is_purchases_approved)
+                                                    <span class="label label-danger font-15 bold">مرفوض من قبل المشتريات</span>
+                                                @elseif($purchaseRequest->is_finance_approved === null)
+                                                    <span class="label label-primary font-15 bold">بإنتظار موافقة المالية</span>
+                                                @elseif(!$purchaseRequest->is_finance_approved)
+                                                    <span class="label label-danger font-15 bold">مرفوض من قبل المالية</span>
                                                 @elseif($purchaseRequest->is_approved===null)
-                                                    <span class="label label-default font-15 bold">تحت الإنتظار</span>
+                                                    <span class="label label-default font-15 bold">بإنتظار موافقة الإدارة العليا</span>
                                                 @elseif($purchaseRequest->is_approved)
                                                     <span class="label label-success font-15 bold">موافق عليه</span>
                                                 @elseif(!$purchaseRequest->is_approved)

@@ -98,24 +98,64 @@ class PurchaseRequestController extends Controller
 
     public function approvePurchaseRequest(Request $request,PurchaseRequest $purchaseRequest)
     {
-        if(!Auth::user()->hasPermission('Purchase Requests','Update')){
+        if(!(
+            $purchaseRequest->is_saved && (
+                (($purchaseRequest->is_stores_approved === null)    && Auth::user()->hasPermission('Stores Approval','Update')) ||
+                (($purchaseRequest->is_stores_approved              && $purchaseRequest->is_purchases_approved === null)        && Auth::user()->hasPermission('Purchases Approval','Update')) ||
+                (($purchaseRequest->is_purchases_approved           && $purchaseRequest->is_finance_approved === null)          && Auth::user()->hasPermission('Finance Approval','Update')) ||
+                (($purchaseRequest->is_finance_approved             && $purchaseRequest->is_approved === null)                  && Auth::user()->hasPermission('Management Approval','Update'))
+            ))
+        ){
+
             abort(403);
         }
+
+        /*if(!Auth::user()->hasPermission('Purchase Requests','Update')){
+            abort(403);
+        }*/
+
         $request->validate([
             'is_approved' => 'required|boolean'
         ]);
 
-        if($purchaseRequest->is_approved){
-            return back()->withErrors(['error_msg'=>'تمت الموافقة على طلب الشراء مسبقا']);
+        if(($purchaseRequest->is_stores_approved === null) && Auth::user()->hasPermission('Stores Approval','Update')){
+            if($purchaseRequest->is_stores_approved){
+                return back()->withErrors(['error_msg'=>'تم تعديل حالة الموافقة على طلب الشراء من قبل المستودعات مسبقا']);
+            }
+            $purchaseRequest->is_stores_approved = $request->is_approved;
+            $purchaseRequest->stores_approved_at = date('Y-m-d H:i:s');
+            $purchaseRequest->stores_approved_by = Auth::user()->id;
+
+        }else if(($purchaseRequest->is_stores_approved && $purchaseRequest->is_purchases_approved === null) && Auth::user()->hasPermission('Purchases Approval','Update')){
+            if($purchaseRequest->is_purchases_approved){
+                return back()->withErrors(['error_msg'=>'تم تعديل حالة الموافقة على طلب الشراء من قبل المشتريات مسبقا']);
+            }
+            $purchaseRequest->is_purchases_approved = $request->is_approved;
+            $purchaseRequest->purchases_approved_at = date('Y-m-d H:i:s');
+            $purchaseRequest->purchases_approved_by = Auth::user()->id;
+
+        }else if(($purchaseRequest->is_purchases_approved && $purchaseRequest->is_finance_approved === null) && Auth::user()->hasPermission('Finance Approval','Update')){
+            if($purchaseRequest->is_finance_approved){
+                return back()->withErrors(['error_msg'=>'تم تعديل حالة الموافقة على طلب الشراء من قبل المالية مسبقا']);
+            }
+            $purchaseRequest->is_finance_approved = $request->is_approved;
+            $purchaseRequest->finance_approved_at = date('Y-m-d H:i:s');
+            $purchaseRequest->finance_approved_by = Auth::user()->id;
+
+        }else if(($purchaseRequest->is_finance_approved && $purchaseRequest->is_approved === null) && Auth::user()->hasPermission('Management Approval','Update')){
+
+            if($purchaseRequest->is_approved){
+                return back()->withErrors(['error_msg'=>'تم تعديل حالة الموافقة على طلب الشراء من قبل الإدارة مسبقا']);
+            }
+            $purchaseRequest->is_approved = $request->is_approved;
+            $purchaseRequest->approved_at = date('Y-m-d H:i:s');
+            $purchaseRequest->approved_by = Auth::user()->id;
         }
-        $purchaseRequest->is_approved = $request->is_approved;
-        $purchaseRequest->approved_at = date('Y-m-d H:i:s');
-        $purchaseRequest->approved_by = Auth::user()->id;
 
         if($purchaseRequest->save()){
-            return back()->with('success_msg','تمت عملية الموافقة طلب الشراء بنجاح');
+            return back()->with(['success_msg'=>'تم تعديل حالة الموافقة على طلب الشراء']);
         }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية الموافقة طلب الشراء']);
+            return back()->withErrors(['error_msg'=>'فشلت عملية تعديل حالة الموافقة طلب الشراء']);
         }
     }
 

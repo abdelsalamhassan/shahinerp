@@ -60,7 +60,7 @@
 								<div class=" weight-500 text-center mt-5">
 									<i class="fa {{$module->module_icon_class}} fa-3x"></i>
 								</div>
-								<span class="uppercase-font block text-center pt-15">@lang($page->module_name){{--{{$module->module_desc}}--}}</span>
+								<span class="uppercase-font block text-center pt-15">@lang($module->module_name){{--{{$module->module_desc}}--}}</span>
 							</div>
 						</a>
 					</div>
