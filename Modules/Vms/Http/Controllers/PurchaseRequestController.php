@@ -189,13 +189,24 @@ class PurchaseRequestController extends Controller
         PDF::writeHTML($html, true, false, true, false, '');
 
         PDF::Output('hello_world.pdf');*/
+$pageTitle = 'PR';
 
-        $html = \Illuminate\Support\Facades\View::make('vms::purchase.print',compact(['pageTitle','purchaseRequest']));
-        $pdf = new PDF();
-        $pdf::SetTitle('Hello World');
-        $pdf::AddPage();
-        $pdf::writeHTML($html, true, false, true, false, '');
-        $pdf::Output('hello_world.pdf');
+        $purchaseRequest->load([
+            'items.storeItem.itemType',
+            'items.storeItem.itemTrademark',
+            'items.storeItem.itemUnit',
+            'items.vehicle',
+            'services.unit',
+            'services.vehicle',
+        ]);
+
+        return view('vms::purchase.print',compact(['pageTitle','purchaseRequest']));
+//        $html = \View::make('vms::purchase.print',compact(['pageTitle','purchaseRequest']));
+//        $pdf = new PDF();
+        PDF::SetTitle('Hello World');
+        PDF::AddPage();
+        PDF::writeHTML($html, true, false, true, false, '');
+        PDF::Output($purchaseRequest->request_number.'.pdf');
 /*        $pageTitle          = 'طلبات الشراء';
         $purchaseRequest->load([
             'items.storeItem.itemType',
