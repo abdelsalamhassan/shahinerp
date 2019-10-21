@@ -22,7 +22,7 @@ return [
     'vehicle_chassis_number' => 'رقم الشاص',
     'vehicle_engine_number' => 'رقم المحرك',
     'vehicle_gear_number' => 'رقم الجير',
-//    'vehicle_license_number' => 'رقم الإستمارة',
+    'vehicle_license_number' => 'رقم الإستمارة',
     'vehicle_weight' => 'وزن المركبة(كجم)',
     'vehicle_license_end_date' => 'تاريخ إنتهاء الإستمارة',
     'vehicle_periodic_inspection_end_date' => 'تاريخ إنتهاء الفحص الدورى',

@@ -14,7 +14,7 @@
                 </div>
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">تعديل حالة مركبة</h6>
+                        <h6 class="panel-title txt-dark">تعديل بيانات المركبة ({{ $vehicle->vehicle_plate_char_ar }} {{ $vehicle->vehicle_plate_no_ar }} - {{ $vehicle->vehicle_plate_char_en }} {{ $vehicle->vehicle_plate_no_en }})</h6>
                     </div>
                     <div class="pull-right">
                         <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -32,6 +32,7 @@
                                 @method('PUT')
                                 <div class="form-body">
                                     <div class="row">
+                                    @if(Auth::user()->hasPermission('Vehicles Data','Update'))
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">نوع المركبة</label>
                                             <select name="vehicle_type_id" id="vehicle_type_id" class="select2" required>
@@ -203,10 +204,13 @@
                                             <label class="control-label mb-10 text-left">وزن المركبة(كجم)</label>
                                             <input name="vehicle_weight" type="number" min="1" step="1" class="form-control input-sm" value="{{ $vehicle->vehicle_weight }}" >
                                         </div>
+                                    @endif
                                         {{--<div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">رقم الإستمارة</label>
                                             <input name="vehicle_license_number" type="text" class="form-control input-sm" value="{{ $vehicle->vehicle_license_number }}" >
                                         </div>--}}
+
+                                    @if(Auth::user()->hasPermission('Vehicles Data','Update') || Auth::user()->hasPermission('Edit Vehicles Dates','Update'))
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">تاريخ إنتهاء الإستمارة</label>
                                             <input name="vehicle_license_end_date" id="vehicle_license_end_date" type="text" class="form-control txt_date_input" value="{{ $vehicle->vehicle_license_end_date }}" >
@@ -223,14 +227,20 @@
                                             <label class="control-label mb-10 text-left">تاريخ إنتهاء كارت الميزان</label>
                                             <input name="vehicle_balance_card_end_date" id="vehicle_balance_card_end_date" type="text" class="form-control txt_date_input" value="{{ $vehicle->vehicle_balance_card_end_date }}" >
                                         </div>
+                                    @endif
+                                    @if(Auth::user()->hasPermission('Vehicles Data','Update'))
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">حالة عمل المركبة</label>
                                             <div>
                                                 <input name="vehicle_working_status" type="checkbox" value="1"@if($vehicle->vehicle_working_status) checked="checked" @endif class="js-switch js-switch-1"  data-color="#76c880" data-secondary-color="#ed6f56" />
                                             </div>
                                         </div>
+                                    @endif
+                                    @if((Auth::user()->hasPermission('Edit Vehicles Dates','Update') && !Auth::user()->hasPermission('Vehicles Data','Update')) || Auth::user()->hasPermission('Vehicles Data','Update'))
                                     </div>
                                     <div class="row">
+                                    @endif
+                                    @if(Auth::user()->hasPermission('Vehicles Data','Update'))
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_current_price')}}</label>
                                             <div>
@@ -251,6 +261,7 @@
                                             <textarea name="vehicle_notes" class="form-control" rows="3" style="resize: none;">{{ $vehicle->vehicle_notes }}</textarea>
                                         </div>
                                     </div>
+                                    @endif
                                 </div>
                                 <div class="form-actions">
                                     <div class="form-group mb-0">
