@@ -1,140 +1,115 @@
-@extends('layouts.main')
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <style>
+        th,td{
+            text-align: center;
+        }
+        th{
+            background-color: #D9D9D9;
+            font-weight: bold;
+            font-size: 15px;
+        }
+        td{
+            font-size: 11px;
+        }
+        div#dv_tbl_cntnt{
+            width:100%px;
+            border: 1px solid black;
+        }
+    </style>
+</head>
+<body>
 
-@section('addStyles')
-    {{--<link href="{{Module::asset('Vms:css/vehicle.css')}}" rel="stylesheet" type="text/css"/>--}}
-<style>
-    button#btn_create_new_request span i{
-        color: #ffffff;
-    }
-    button#btn_create_new_request:hover > span i{
-        color: #d2252b;
-    }
-</style>
-@endsection
+<div id="dv_tbl_cntnt">
 
-@section('pageContent')
-    <!-- Row -->
-    <div class="row">
-        <div class="col-md-12">
-            <div class="panel panel-default card-view">
-                <div class="panel-heading">
-                    <div class="text-center">
-                        <h6 class="panel-title txt-dark">طلب شراء رقم : {{$purchaseRequest->request_number}}</h6>
-                    </div>
-                    <div class="clearfix"></div>
-                </div>
-                <div class="panel-wrapper collapse in">
-                    <div class="panel-body">
-                        <div class="row">
-                            <div class="col-xs-6">
-                                <span class="txt-dark head-font inline-block capitalize-font mb-5">Billed to:</span>
-                                <address class="mb-15">
-                                    <span class="address-head mb-5">Fasbook, Inc.</span>
-                                    795 Folsom Ave, Suite 600 <br>
-                                    San Francisco, CA 94107 <br>
-                                    <abbr title="Phone">P:</abbr>(133) 456-7890
-                                </address>
-                            </div>
-                            <div class="col-xs-6 text-right">
-                                <span class="txt-dark head-font inline-block capitalize-font mb-5">shiped to:</span>
-                                <address class="mb-15">
-                                    <span class="address-head mb-5">Xyz, Inc.</span>
-                                    795 Folsom Ave, Suite 600 <br>
-                                    San Francisco, CA 94107 <br>
-                                    <abbr title="Phone">P:</abbr>(123) 456-7890
-                                </address>
-                            </div>
-                        </div>
+</div>
 
-                        <div class="row">
-                            <div class="col-xs-6">
-                                <address>
-                                    <span class="txt-dark head-font capitalize-font mb-5">Payment Method:</span>
-                                    <br>
-                                    Visa ending **** 4242<br>
-                                    jsmith@email.com
-                                </address>
-                            </div>
-                            <div class="col-xs-6 text-right">
-                                <address>
-                                    <span class="txt-dark head-font capitalize-font mb-5">order date:</span><br>
-                                    March 7, 2018<br><br>
-                                </address>
-                            </div>
-                        </div>
+<table border="1" >
+    <thead class="bg-primary txt-light">
+    <tr>
+        <th>#</th>
+        <th>وصف الصنف أو الخدمة</th>
+        <th>الوحدة</th>
+        <th>الكمية المطلوبة</th>
+        <th>الكمية بالمستودع</th>
+        <th>رقم المركبة</th>
+        <th>ملاحظات</th>
+        {{--<th>أضيف بواسطة</th>
+        <th>أضيف بتاريخ</th>
+        <th>الخيارات</th>--}}
+    </tr>
+    </thead>
 
-                        <div class="seprator-block"></div>
+    <tbody>
+    @forelse($purchaseRequest->items as $item)
+        <tr>
+            <td>{{$loop->iteration}}</td>
+            <td>
+                {{--{{ $item->storeItem->itemType->item_type_ar }} -
+                {{ $item->storeItem->itemTrademark->item_trademark_ar }} -
+                {{ $item->storeItem->item_specifications }}--}}
+                {{ $item->storeItem->item_description_ar }}
+            </td>
+            <td>{{ $item->storeItem->itemUnit->item_unit_ar }}</td>
+            <td>{{ $item->quantity }}</td>
+            <td>{{ $item->stock_quantity }}</td>
+            <td>@if($item->vehicle){{$item->vehicle->vehicle_plate_no_ar.' '.$item->vehicle->vehicle_plate_char_ar }}@else{{'للورشة'}}@endif</td>
+            <td>{{ $item->item_notes }}</td>
+           {{-- <td>{{ $item->user->name }}</td>
+            <td>{{ $item->created_at }}</td>
+            <td>
+                @if(! $purchaseRequest->is_saved)
+                    <form class="inline-block frm_del_vClassification" method="post" action="/vms/PurchaseRequestItem/{{$item->id}}">
+                        @csrf
+                        @method('DELETE')
+                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                    </form>
+                @else
+                    {{'--'}}
+                @endif
+            </td>--}}
+        </tr>
+    @empty
+    @endforelse
 
-                        <div class="invoice-bill-table">
-                            <div class="table-responsive">
-                                <table class="table table-hover">
-                                    <thead>
-                                    <tr>
-                                        <th>Item</th>
-                                        <th>Price</th>
-                                        <th>Quantity</th>
-                                        <th>Totals</th>
-                                    </tr>
-                                    </thead>
-                                    <tbody>
-                                    <tr>
-                                        <td>BS-200</td>
-                                        <td>$10.99</td>
-                                        <td>1</td>
-                                        <td>$10.99</td>
-                                    </tr>
-                                    <tr>
-                                        <td>BS-400</td>
-                                        <td>$20.00</td>
-                                        <td>3</td>
-                                        <td>$60.00</td>
-                                    </tr>
-                                    <tr>
-                                        <td>BS-1000</td>
-                                        <td>$600.00</td>
-                                        <td>1</td>
-                                        <td>$600.00</td>
-                                    </tr>
-                                    <tr class="txt-dark">
-                                        <td></td>
-                                        <td></td>
-                                        <td>Subtotal</td>
-                                        <td>$670.99</td>
-                                    </tr>
-                                    <tr class="txt-dark">
-                                        <td></td>
-                                        <td></td>
-                                        <td>Shipping</td>
-                                        <td>$15</td>
-                                    </tr>
-                                    <tr class="txt-dark">
-                                        <td></td>
-                                        <td></td>
-                                        <td>Total</td>
-                                        <td>$685.99</td>
-                                    </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                            <div class="button-list pull-right">
-                                <button type="button" class="btn btn-primary btn-outline btn-icon left-icon" onclick="javascript:window.print();">
-                                    <i class="fa fa-print"></i><span> Print</span>
-                                </button>
-                            </div>
-                            <div class="clearfix"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- /Row -->
-@endsection
-
-
-@section('addScripts')
-    <script>
-        $(document).ready(function(){
-        });
-    </script>
-@endsection
+    @forelse($purchaseRequest->services as $service)
+        <tr>
+            <td>{{$loop->iteration}}</td>
+            <td>
+                {{ $service->service_description }}
+            </td>
+            <td>{{ $service->unit->item_unit_ar }}</td>
+            <td>{{ $service->quantity }}</td>
+            <td>--</td>
+            <td>@if($service->vehicle){{$service->vehicle->vehicle_plate_no_ar.' '.$service->vehicle->vehicle_plate_char_ar }}@else{{'للورشة'}}@endif</td>
+            <td>{{ $service->service_notes }}</td>
+            {{--<td>{{ $service->user->name }}</td>
+            <td>{{ $service->created_at }}</td>
+            <td>
+                @if(! $purchaseRequest->is_saved)
+                    <form class="inline-block frm_del_vClassification" method="post" action="/vms/PurchaseRequestService/{{$service->id}}">
+                        @csrf
+                        @method('DELETE')
+                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                    </form>
+                @else
+                    {{'--'}}
+                @endif
+            </td>--}}
+        </tr>
+    @empty
+    @endforelse
+    </tbody>
+</table>
+</body>
+</html>
