@@ -12,5 +12,17 @@
 */
 
 Route::prefix('kitcheninventory')->group(function() {
-    Route::get('/', 'KitchenInventoryController@index');
+
+
+    Route::resource('/inventory', 'KitchenInventoryController');
+    Route::resource('/units', 'itemUnitsController');
+    Route::resource('/items', 'KitchenItemsController');
+    Route::resource('/operations', 'KitchenOperationsController');
+
+
+
+
+
+
+
 });
