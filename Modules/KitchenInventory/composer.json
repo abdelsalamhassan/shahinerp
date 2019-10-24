@@ -1,0 +1,25 @@
+{
+    "name": "nwidart/kitcheninventory",
+    "description": "",
+    "authors": [
+        {
+            "name": "Nicolas Widart",
+            "email": "n.widart@gmail.com"
+        }
+    ],
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Modules\\KitchenInventory\\Providers\\KitchenInventoryServiceProvider"
+            ],
+            "aliases": {
+                
+            }
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\KitchenInventory\\": ""
+        }
+    }
+}

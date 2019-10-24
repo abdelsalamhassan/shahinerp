@@ -103,7 +103,8 @@ class PurchaseRequestController extends Controller
                 (($purchaseRequest->is_stores_approved === null)    && Auth::user()->hasPermission('Stores Approval','Update')) ||
                 (($purchaseRequest->is_stores_approved              && $purchaseRequest->is_purchases_approved === null)        && Auth::user()->hasPermission('Purchases Approval','Update')) ||
                 (($purchaseRequest->is_purchases_approved           && $purchaseRequest->is_finance_approved === null)          && Auth::user()->hasPermission('Finance Approval','Update')) ||
-                (($purchaseRequest->is_finance_approved             && $purchaseRequest->is_approved === null)                  && Auth::user()->hasPermission('Management Approval','Update'))
+                (($purchaseRequest->is_finance_approved           && $purchaseRequest->is_cfo_approved === null)          && Auth::user()->hasPermission('CFO Approval','Update')) ||
+                (($purchaseRequest->is_cfo_approved             && $purchaseRequest->is_approved === null)                  && Auth::user()->hasPermission('Management Approval','Update'))
             ))
         ){
 
@@ -142,7 +143,16 @@ class PurchaseRequestController extends Controller
             $purchaseRequest->finance_approved_at = date('Y-m-d H:i:s');
             $purchaseRequest->finance_approved_by = Auth::user()->id;
 
-        }else if(($purchaseRequest->is_finance_approved && $purchaseRequest->is_approved === null) && Auth::user()->hasPermission('Management Approval','Update')){
+        }
+        else if(($purchaseRequest->is_finance_approved && $purchaseRequest->is_cfo_approved === null) && Auth::user()->hasPermission('CFO Approval','Update')){
+            if($purchaseRequest->is_cfo_approved){
+                return back()->withErrors(['error_msg'=>'تم تعديل حالة الموافقة على طلب الشراء من قبل المدير المالي مسبقا']);
+            }
+            $purchaseRequest->is_cfo_approved = $request->is_approved;
+            $purchaseRequest->cfo_approved_at = date('Y-m-d H:i:s');
+            $purchaseRequest->cfo_approved_by = Auth::user()->id;
+
+        }else if(($purchaseRequest->is_cfo_approved && $purchaseRequest->is_approved === null) && Auth::user()->hasPermission('Management Approval','Update')){
 
             if($purchaseRequest->is_approved){
                 return back()->withErrors(['error_msg'=>'تم تعديل حالة الموافقة على طلب الشراء من قبل الإدارة مسبقا']);

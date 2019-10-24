@@ -73,6 +73,10 @@
                                                     <span class="label label-primary font-15 bold">بإنتظار موافقة المالية</span>
                                                 @elseif(!$purchaseRequest->is_finance_approved)
                                                     <span class="label label-danger font-15 bold">مرفوض من قبل المالية</span>
+                                                @elseif($purchaseRequest->is_cfo_approved === null)
+                                                    <span class="label label-primary font-15 bold">بإنتظار موافقة المدير المالي</span>
+                                                @elseif(!$purchaseRequest->is_cfo_approved)
+                                                    <span class="label label-danger font-15 bold">مرفوض من قبل المدير المالي</span>
                                                 @elseif($purchaseRequest->is_approved===null)
                                                     <span class="label label-default font-15 bold">بإنتظار موافقة الإدارة العليا</span>
                                                 @elseif($purchaseRequest->is_approved)
