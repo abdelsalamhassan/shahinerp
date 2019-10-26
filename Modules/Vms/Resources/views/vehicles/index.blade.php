@@ -32,7 +32,7 @@
                         <div  class="pills-struct">
                             <ul role="tablist" class="nav nav-pills nav-pills-rounded" id="vehicles_forms_tabs_menu">
                                 <li class="active" role="presentation"><a aria-expanded="true"  data-toggle="tab" role="tab" id="add_vehicle_form_tab_lnk" href="#add_vehicle_form_tab">{{__('vms::vehicle.add_new_vehicle')}}</a></li>
-                                <li role="presentation" class=""><a  data-toggle="tab" id="add_externalvehicle_form_tab_lnk" role="tab" href="#add_externalvehicle_form_tab" aria-expanded="false">إضافة مركبة خارجية</a></li>
+                                <li role="presentation" class=""><a  data-toggle="tab" id="add_externalvehicle_form_tab_lnk" role="tab" href="#add_externalvehicle_form_tab" aria-expanded="false">{{__('vms::vehicle.add_external_vehicle')}}</a></li>
                             </ul>
                             <div class="tab-content" id="vehicles_forms_tabs">
                                 <div id="add_vehicle_form_tab" class="tab-pane fade active in" role="tabpanel">
