@@ -1,6 +1,7 @@
 <?php
 
 return [
+    ////////////////////vehicle////////////////////////////
     'add_new_vehicle'                       => 'إضافة مركبة',
     'add_external_vehicle'                  => 'إضافة مركبة خارجية',
     'add_new_vehicle_details'               => 'إضافة بيانات المركبة',
@@ -31,5 +32,91 @@ return [
     'vehicle_balance_card_end_date'         => 'تاريخ إنتهاء كارت الميزان',
     'vehicle_current_price'                 => 'القيمة الحالية للمركبة',
     'vehicle_serial_number'                 => 'الرقم التسلسلي',
-    'vehicle_notes'                         => 'الملاحظات على المركبة'
+    'vehicle_notes'                         => 'الملاحظات على المركبة',
+    /////////////////////////////////////////////////////////////////
+    ////////////////////////INVENTORY//////////////////////////////////
+    'enter_material_quantity_for_inventory' => 'إدخال كمية مواد للمستودع',
+    'purchase_requester' => 'جهة الشراء',
+    'store_item_name' => 'إسم الصنف',
+    'request_number' => 'رقم طلب الشراء',
+    'invoice_number' => 'رقم فاتورة الشراء',
+    'using_for' => 'إدخال على',
+    'quantity' => 'الكمية المطلوبة',
+    'attachment' => 'المرفق:',
+    'choose_attachment' => 'إختر المرفق',
+    'add_attachment' => 'إضافة المرفق',
+    'change' => 'تغيير',
+    'delete' => 'حذف',
+    'notes' => 'الملاحظات',
+    'add' => 'إضافة',
+    'inventory_entries' => 'مدخلات المستودع',
+    'supplier' => 'المورد',
+    'piece_price' => 'سعر الحبة',
+    'total_price' => 'إجمالى السعر',
+    'purchase_for' => 'التخصيص',
+    'process_type' => 'نوع الحركة',
+    'added_by' => 'أضيف بواسطة',
+    'added_date' => 'أضيف بتاريخ',
+    'options' => 'الخيارات',
+    'workshop' => 'للورشة',
+    'opening_balance' => 'رصيد إفتتاحى',
+    'material_entry' => 'إدخال مواد',
+    'attachments_material_entry' => 'مرفقات عملية الإدخال',
+    'close' => 'اغلق',
+    'workshop_inventory' => 'مستودع الورشة',
+    'delete_query' => 'هل تريد حقا حذف العنصر ؟',
+    'delete_body' => 'سيتم حذف العنصر نهائيا من النظام',
+    'delete_element' => 'حذف العنصر',
+    'cancel' => 'إلغاء',
+    'issued_for' => 'صرف الي',
+    'failure' => 'خطا',
+    'failure_message' => 'خطا فى بيانات أو كمية الصنف',
+
+    //////////////////////////////////////////////////////////////////
+    ////////////////////////PURCHASE REQUESTS//////////////////////////////////
+    'purchase_requester_ar' => 'جهة الشراء - عربي',
+    'purchase_requester_en' => 'جهة الشراء - إنجليزي',
+    'save' => 'حفظ',
+    'edit_purchase_requester' => 'تعديل جهة شراء',
+    'add_purchase_requester' => 'إضافة جهة شراء',
+    'material_units' => 'وحدات المواد',
+
+    //////////////////////////////////////////////////////////////////
+    ////////////////////////INVOICE//////////////////////////////////
+    'agree' => 'موافقة',
+    'add_invoice_elements' => 'إضافة عناصر الفاتورة',
+    'item_name' => 'إسم الصنف',
+    'required_quantity' => 'الكمية المطلوبة',
+    'item_price' => 'سعر الوحدة',
+    'add_item_to_invoice' => 'إضافة الصنف للفاتورة',
+    'service_description' => 'وصف الخدمة المطلوبة',
+    'item_description' => 'وصف الصنف أو الخدمة',
+    'invoice_date' => 'تاريخ الفاتورة',
+    'add_items' => 'إضافة أصناف',
+    'add_services' => 'إضافة خدمات',
+    'unit' => 'الوحدة',
+    'add_service_to_invoice' => 'إضافة الخدمة للفاتورة',
+    'unit_price' => 'سعر الوحدة',
+    'items_for_invoice_number' => 'عناصر الفاتورة رقم :',
+    'invoice_cost' => 'قيمة الفاتورة',
+    'invoice_status' => 'حالة الفاتورة',
+    'items_invoice_number' => 'عناصر الفاتورة رقم : ',
+    'for_supplier' => 'للمورد :',
+    'invoice_total_price' => 'عناصر الفاتورة رقم :',
+    'sar' => 'ر.س',
+    'save_invoice_data' => 'حفظ بيانات الفاتورة',
+    'edit_invoice_elements' => 'تعديل تصنيف مواد',
+    'choose_file' => 'اختر ملف',
+    'invoice_attachment' => 'مرفق الفاتورة',
+    'invoices' => 'الفواتير',
+    'under_construction' => 'تحت الإنشاء',
+    'saved' => 'تم الحفظ',
+    'delete_permission' => 'سيتم تحويل حالة التفويض إلى لاغى',
+    'delete_permission_query' => 'هل تريد حقا إلغاء التفويض ؟',
+    'data_error' => 'يرجى التأكد من القيم المدخلة!!',
+    'error' => 'خطأ',
+
+    //////////////////////////////////////////////////////////////////
+
+
 ];

@@ -14,7 +14,7 @@
                 </div>
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">إضافة فاتورة مشتريات</h6>
+                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.add_invoice_elements')}}</h6>
                     </div>
                     <div class="pull-right">
                         <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -32,15 +32,15 @@
                                 <div class="form-body">
                                     <div class="row">
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">رقم الفاتورة</label>
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.invoice_number')}}</label>
                                             <input name="invoice_number" id="invoice_number" type="text" class="form-control input-sm" value="{{ old('invoice_number') }}" required>
                                         </div>
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">تاريخ الفاتورة</label>
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.invoice_date')}}</label>
                                             <input name="invoice_date" id="invoice_date" type="text" class="form-control input-sm txt_date_input" value="{{ old('invoice_date') }}" required>
                                         </div>
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}المورد</label>
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.supplier')}}</label>
                                             <select name="supplier_id" id="supplier_id" required class="select2" style="direction: ltr">
                                                 @forelse($suppliers as $supplier)
                                                     <option value="{{$supplier->id}}" @if($supplier->id == old('supplier_id')) selected @endif>{{$supplier->supplier_name_ar}}</option>
@@ -49,25 +49,25 @@
                                             </select>
                                         </div>
                                         <div class="form-group col-md-3">
-                                            <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}مرفق الفاتورة</label>
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.invoice_attachment')}}</label>
                                             <div class="fileinput fileinput-new input-group" data-provides="fileinput">
                                                 <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
-                                                <span class="input-group-addon fileupload btn btn-default btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">إختر الملف</span> <span class="fileinput-exists btn-text">تغيير</span>
+                                                <span class="input-group-addon fileupload btn btn-default btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">{{__('vms::vehicle.choose_file')}}</span> <span class="fileinput-exists btn-text">{{__('vms::vehicle.change')}}</span>
                                                     <input type="file" name="invoice_attachment" id="invoice_attachment" required>
-                                                </span><a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text"> حذف</span></a>
+                                                </span><a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text">{{__('vms::vehicle.delete')}}</span></a>
                                             </div>
                                         </div>
                                     </div>
                                     <div class="row">
                                         <div class="form-group col-md-4">
-                                            <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_notes')--}}ملاحظات</label>
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_notes')}}</label>
 
                                             <textarea name="invoice_notes" id="invoice_notes" class="form-control" rows="3" style="resize: none;">{{ old('invoice_notes') }}</textarea>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="form-group mb-0">
-                                    <button type="submit" class="btn btn-primary btn-icon-anim"><span>إضافة</span> <i class="fa fa-plus"></i> </button>
+                                    <button type="submit" class="btn btn-primary btn-icon-anim"><span>{{__('vms::vehicle.add')}}</span> <i class="fa fa-plus"></i> </button>
                                 </div>
                             </form>
                         </div>
@@ -84,7 +84,7 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">الفواتير</h6>
+                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.invoices')}}</h6>
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -96,15 +96,15 @@
                                     <thead class="bg-primary txt-light">
                                         <tr>
                                             <th>#</th>
-                                            <th>رقم الفاتورة</th>
-                                            <th>إسم المورد</th>
-                                            <th>تاريخ الفاتورة</th>
-                                            <th>قيمة الفاتورة</th>
-                                            <th>حالة الفاتورة</th>
-                                            <th>الملاحظات</th>
-                                            <th>أضيف بواسطة</th>
-                                            <th>أضيف بتاريخ</th>
-                                            <th>الخيارات</th>
+                                            <th>{{__('vms::vehicle.vehicle_driver_id')}}</th>
+                                            <th>{{__('vms::vehicle.supplier')}}</th>
+                                            <th>{{__('vms::vehicle.invoice_date')}}</th>
+                                            <th>{{__('vms::vehicle.invoice_cost')}}</th>
+                                            <th>{{__('vms::vehicle.invoice_status')}}</th>
+                                            <th>{{__('vms::vehicle.notes')}}</th>
+                                            <th>{{__('vms::vehicle.added_by')}}</th>
+                                            <th>{{__('vms::vehicle.added_date')}}</th>
+                                            <th>{{__('vms::vehicle.options')}}</th>
                                         </tr>
                                     </thead>
 
@@ -118,9 +118,9 @@
                                             <td>{{$invoice->total_amount}}</td>
                                             <td>
                                                 @if($invoice->is_saved)
-                                                    <span class="label label-success font-15 bold">تم الحفظ</span>
+                                                    <span class="label label-success font-15 bold">{{__('vms::vehicle.saved')}}</span>
                                                     @else
-                                                    <span class="label label-default font-15 bold">تحت الإنشاء</span>
+                                                    <span class="label label-default font-15 bold">{{__('vms::vehicle.under_construction')}}</span>
                                                 @endif
                                             </td>
                                             <td>{{$invoice->invoice_notes}}</td>
@@ -179,14 +179,14 @@
                 e.preventDefault();
                 var href = $(this).attr('href');
                 swal({
-                    title: "هل تريد حقا إلغاء التفويض ؟",
-                    text: "سيتم تحويل حالة التفويض إلى لاغى",
+                    title: "{{__('vms::vehicle.delete_permission')}}",
+                    text: "{{__('vms::vehicle.delete_permission_query')}}",
                     type: "warning",
                     showCancelButton: true,
                     dangerMode: true,
-                    confirmButtonText: "موافقة",
+                    confirmButtonText: '{{__('vms::vehicle.agree')}}',
                     confirmButtonColor: "red",
-                    cancelButtonText: "إلغاء",
+                    cancelButtonText: '{{__('vms::vehicle.cancel')}}',
                     closeOnConfirm: false
                 }, function(isConfirmed){
                     if(isConfirmed){
@@ -200,13 +200,13 @@
             $('button.frm_del_vClassification_submit').click(function(){
                 var clickedButton = $(this);
                 swal({
-                    title: "هل تريد حقا حذف العنصر ؟",
-                    text: "سيتم حذف العنصر نهائيا من النظام",
+                    title: '{{__('vms::vehicle.delete_query')}}',
+                    text: '{{__('vms::vehicle.delete_body')}}',
                     type: "warning",
                     showCancelButton: true,
                     dangerMode: true,
-                    confirmButtonText: "حذف العنصر",
-                    cancelButtonText: "إلغاء",
+                    confirmButtonText: '{{__('vms::vehicle.delete_element')}}',
+                    cancelButtonText: '{{__('vms::vehicle.cancel')}}',
                     closeOnConfirm: false
                 }, function(isConfirmed){
                     if(isConfirmed){

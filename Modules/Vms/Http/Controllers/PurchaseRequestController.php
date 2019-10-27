@@ -231,15 +231,14 @@ class PurchaseRequestController extends Controller
         if(!Auth::user()->hasPermission('Purchase Requests','Read')){
             abort(403);
         }
-        /*$html = '<h1>طلب شراء</h1>';
 
+        /*$html = '<h1>طلب شراء</h1>';
         PDF::SetTitle('رقم طلب الشراء');
         PDF::SetFont('aealarabiya', '', 18);
         PDF::AddPage();
         PDF::writeHTML($html, true, false, true, false, '');
-
         PDF::Output('hello_world.pdf');*/
-$pageTitle = 'PR';
+        $pageTitle = 'PR';
 
         $purchaseRequest->load([
             'items.storeItem.itemType',
@@ -251,12 +250,15 @@ $pageTitle = 'PR';
         ]);
 
         return view('vms::purchase.print',compact(['pageTitle','purchaseRequest']));
+
 //        $html = \View::make('vms::purchase.print',compact(['pageTitle','purchaseRequest']));
 //        $pdf = new PDF();
+
         PDF::SetTitle('Hello World');
         PDF::AddPage();
         PDF::writeHTML($html, true, false, true, false, '');
         PDF::Output($purchaseRequest->request_number.'.pdf');
+
 /*        $pageTitle          = 'طلبات الشراء';
         $purchaseRequest->load([
             'items.storeItem.itemType',

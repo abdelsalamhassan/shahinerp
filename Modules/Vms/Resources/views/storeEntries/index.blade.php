@@ -10,7 +10,7 @@
                 </div>
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">إدخال كمية مواد للمستودع</h6>
+                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.enter_material_quantity_for_inventory')}}</h6>
                     </div>
                     <div class="pull-right">
                         <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -27,7 +27,7 @@
                                 @csrf
                                 <div class="row">
                                     <div class="form-group col-md-2">
-                                        <label class="control-label mb-10 text-left">إسم الصنف</label>
+                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.store_item_name')}}</label>
                                         <select name="store_item_id" name="store_item_id" class="select2 form-control" >
                                             @forelse($storeItems as $storeItem)
                                                 <option value="{{$storeItem->id}}" @if($storeItem->id == old('store_item_id')) selected @endif>
@@ -41,7 +41,7 @@
                                         </select>
                                     </div>
                                     <div class="form-group col-md-2">
-                                        <label class="control-label mb-10 text-left">جهة الشراء</label>
+                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.purchase_requester')}}</label>
                                         <select name="purchase_requester_id" name="purchase_requester_id" class="select2 form-control" >
                                             @forelse($requesters as $requester)
                                                 <option value="{{$requester->id}}" @if($requester->id == old('purchase_requester_id')) selected @endif>{{$requester->purchase_requester_ar }}</option>
@@ -50,7 +50,7 @@
                                         </select>
                                     </div>
                                     <div class="form-group col-md-2">
-                                        <label class="control-label mb-10 text-left">رقم طلب الشراء</label>
+                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.request_number')}}</label>
                                         <select name="purchase_request_id" name="purchase_request_id" class="select2 form-control" >
                                             @forelse($requests as $request)
                                                 <option value="{{$request->id}}" @if($request->id == old('purchase_request_id')) selected @endif>{{$request->request_number }}</option>
@@ -59,7 +59,7 @@
                                         </select>
                                     </div>
                                     <div class="form-group col-md-2">
-                                        <label class="control-label mb-10 text-left">رقم فاتورة الشراء</label>
+                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.invoice_number')}}</label>
                                         <select name="purchase_invoice_id" name="purchase_invoice_id" class="select2 form-control" >
                                             @forelse($invoices as $invoice)
                                                 <option value="{{$invoice->id}}" @if($invoice->id == old('purchase_invoice_id')) selected @endif>{{$invoice->invoice_number }} - {{$invoice->supplier->supplier_name_ar }}</option>
@@ -70,7 +70,7 @@
                                 </div>
                                 <div class="row">
                                     <div class="form-group col-md-2">
-                                        <label class="control-label mb-10 text-left">إدخال على</label>
+                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.using_for')}}</label>
                                         <select name="vehicle_id" id="vehicle_id" class="form-control" >
                                             <option></option>
                                             @forelse($vehicles as $vehicle)
@@ -80,29 +80,29 @@
                                         </select>
                                     </div>
                                     <div class="form-group col-md-2">
-                                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}الكمية المطلوبة</label>
+                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.quantity')}}</label>
                                         <input name="quantity" id="quantity" type="number" min="1" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
                                     </div>
                                     <div class="form-group col-md-3">
-                                        <label for="attachment_notes" class="control-label mb-10">المرفق:</label>
+                                        <label for="attachment_notes" class="control-label mb-10">{{__('vms::vehicle.attachment')}}</label>
                                         <div class="fileinput fileinput-new input-group" data-provides="fileinput">
                                             <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
-                                            <span class="input-group-addon fileupload btn btn-default btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">إختر المرفق</span> <span class="fileinput-exists btn-text">تغيير</span>
+                                            <span class="input-group-addon fileupload btn btn-default btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">{{__('vms::vehicle.choose_attachment')}}</span> <span class="fileinput-exists btn-text">{{__('vms::vehicle.change')}}</span>
                                                 <input type="file" name="entry_attachment" id="entry_attachment" class="upload" >
                                             </span>
-                                            <a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text"> حذف</span></a>
+                                            <a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text">{{__('vms::vehicle.delete')}} </span></a>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="form-group col-md-4">
-                                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_notes')--}}الملاحظات</label>
+                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.notes')}} </label>
 
                                         <textarea name="entry_notes" id="entry_notes" class="form-control" rows="3" style="resize: none;"></textarea>
                                     </div>
                                 </div>
                                 <div class="form-group pt-30 col-md-2">
-                                    <button type="submit" class="btn btn-primary btn-icon-anim">إضافة</button>
+                                    <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.add')}}</button>
                                 </div>
                             </form>
                         </div>
@@ -119,7 +119,7 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">مدخلات المستودع</h6>
+                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.inventory_entries')}}</h6>
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -131,19 +131,19 @@
                                     <thead class="bg-primary txt-light">
                                         <tr>
                                             <th>#</th>
-                                            <th>إسم الصنف</th>
-                                            <th>الكمية</th>
-                                            <th>رقم طلب الشراء</th>
-                                            <th>رقم الفاتورة</th>
-                                            <th>المورد</th>
-                                            <th>سعر الحبة</th>
-                                            <th>إجمالى السعر</th>
-                                            <th>التخصيص</th>
-                                            <th>جهة الشراء</th>
-                                            <th>نوع الحركة</th>
-                                            <th>أضيف بواسطة</th>
-                                            <th>أضيف بتاريخ</th>
-                                            <th>الخيارات</th>
+                                            <th>{{__('vms::vehicle.store_item_name')}}</th>
+                                            <th>{{__('vms::vehicle.quantity')}}</th>
+                                            <th>{{__('vms::vehicle.request_number')}}</th>
+                                            <th>{{__('vms::vehicle.invoice_number')}}</th>
+                                            <th>{{__('vms::vehicle.supplier')}}</th>
+                                            <th>{{__('vms::vehicle.piece_price')}}</th>
+                                            <th>{{__('vms::vehicle.total_price')}}</th>
+                                            <th>{{__('vms::vehicle.purchase_for')}}</th>
+                                            <th>{{__('vms::vehicle.purchase_requester')}}</th>
+                                            <th>{{__('vms::vehicle.process_type')}}</th>
+                                            <th>{{__('vms::vehicle.added_by')}}</th>
+                                            <th>{{__('vms::vehicle.added_date')}}</th>
+                                            <th>{{__('vms::vehicle.options')}}</th>
                                         </tr>
                                     </thead>
 
@@ -167,15 +167,15 @@
                                                 @if($entry->vehicle)
                                                     {{$entry->vehicle->vehicle_plate_no_ar.' '.$entry->vehicle->vehicle_plate_char_ar }}
                                                 @else
-                                                    {{'للورشة'}}
+                                                    {{__('vms::vehicle.workshop')}}
                                                 @endif
                                             </td>
                                             <td>{{$entry->purchaseRequester->purchase_requester_ar}}</td>
                                             <td>
                                                 @if($entry->is_opening_balance)
-                                                    {{'رصيد إفتتاحى'}}
+                                                 {{__('vms::vehicle.opening_balance')}}
                                                 @else
-                                                    {{'إدخال مواد'}}
+                                                    {{__('vms::vehicle.material_entry')}}
                                                 @endif
                                             </td>
                                             <td>{{$entry->user->name}}</td>
@@ -226,28 +226,28 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                    <h5 class="modal-title">مرفقات عملية الإدخال</h5>
+                    <h5 class="modal-title">{{__('vms::vehicle.attachments_material_entry')}}</h5>
                 </div>
                 <div class="modal-body">
                     <form id="frm_add_entry_attachment" method="post" action="" enctype="multipart/form-data">
                         @csrf
                         <div class="form-group">
-                            <label for="attachment_notes" class="control-label mb-10">المرفق:</label>
+                            <label for="attachment_notes" class="control-label mb-10">{{__('vms::vehicle.attachment')}}</label>
                             <div class="fileinput fileinput-new input-group" data-provides="fileinput">
                                 <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
-                                <span class="input-group-addon fileupload btn btn-info btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">إختر المرفق</span> <span class="fileinput-exists btn-text">تغيير</span>
+                                <span class="input-group-addon fileupload btn btn-info btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">{{__('vms::vehicle.choose_attachment')}}</span> <span class="fileinput-exists btn-text">{{__('vms::vehicle.change')}}</span>
                                 <input type="file" name="add_entry_attachment" id="add_entry_attachment" class="upload" required>
-                            </span><a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text"> حذف</span></a>
+                            </span><a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text">{{__('vms::vehicle.delete')}}</span></a>
                             </div>
                         </div>
                         <div class="form-group">
-                            <button type="submit" class="btn btn-primary btn-icon-anim">إضافة المرفق</button>
+                            <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.add_attachment')}}</button>
                         </div>
                     </form>
                     </table>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">{{__('vms::vehicle.close')}}</button>
                 </div>
             </div>
         </div>
@@ -259,19 +259,19 @@
     <script>
         $(document).ready(function(){
             $('select#vehicle_id').select2({
-                placeholder: 'مستودع الورشة',
+                placeholder: '{{__('vms::vehicle.workshop_inventory')}}',
                 allowClear:true
             }).trigger('change');
             $('button.frm_del_vClassification_submit').click(function(){
                 var clickedButton = $(this);
                 swal({
-                    title: "هل تريد حقا حذف العنصر ؟",
-                    text: "سيتم حذف العنصر نهائيا من النظام",
+                    title: '{{__('vms::vehicle.delete_query')}}',
+                    text: '{{__('vms::vehicle.delete_body')}}',
                     type: "warning",
                     showCancelButton: true,
                     dangerMode: true,
-                    confirmButtonText: "حذف العنصر",
-                    cancelButtonText: "إلغاء",
+                    confirmButtonText: '{{__('vms::vehicle.delete_element')}}',
+                    cancelButtonText: '{{__('vms::vehicle.cancel')}}',
                     closeOnConfirm: false
                 }, function(isConfirmed){
                     if(isConfirmed){

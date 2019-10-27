@@ -10,7 +10,7 @@
                 </div>
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">تعديل جهة شراء</h6>
+                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.edit_purchase_requester')}}</h6>
                     </div>
                     <div class="pull-right">
                         <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -27,17 +27,17 @@
                                 @csrf
                                 @method('PUT')
                                 <div class="form-group">
-                                    <label class="control-label mb-10 text-left">جهة الشراء - عربي</label>
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.purchase_requester_ar')}}</label>
                                     <input name="purchase_requester_ar" type="text" class="form-control input-sm" value="{{ $storePurchaseRequester->purchase_requester_ar }}" required>
                                 </div>
                                 <div class="form-group">
-                                    <label class="control-label mb-10 text-left">جهة الشراء - إنجليزي</label>
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.purchase_requester_en')}}</label>
                                     <input name="purchase_requester_en" type="text" class="form-control input-sm" value="{{ $storePurchaseRequester->purchase_requester_en }}" required>
                                 </div>
                                 <div class="form-group mb-0">
-                                    <button type="submit" class="btn btn-primary btn-icon-anim">حفظ</button>
-                                    <a href="/vms/StorePurchaseRequesters" class="btn btn-default ml-10 btn-icon-anim">
-                                        إلغاء
+                                    <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.save')}}</button>
+                                    <a href="/vms/StorePurchaseRequesters" class="btn btn-default ml-10 btn-icon-anim">{{__('vms::vehicle.cancel')}}
+
                                     </a>
                                 </div>
                             </form>

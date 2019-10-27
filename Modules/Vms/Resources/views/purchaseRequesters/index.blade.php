@@ -10,7 +10,7 @@
                 </div>
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">إضافة جهة شراء</h6>
+                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.add_purchase_requester')}}</h6>
                     </div>
                     <div class="pull-right">
                         <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -26,15 +26,15 @@
                             <form action="/vms/StorePurchaseRequesters" method="post">
                                 @csrf
                                 <div class="form-group">
-                                    <label class="control-label mb-10 text-left">جهة الشراء - عربي</label>
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.purchase_requester_ar')}}</label>
                                     <input name="purchase_requester_ar" type="text" class="form-control input-sm" value="{{ old('purchase_requester_ar') }}" required>
                                 </div>
                                 <div class="form-group">
-                                    <label class="control-label mb-10 text-left">جهة الشراء - إنجليزي</label>
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.purchase_requester_en')}}</label>
                                     <input name="purchase_requester_en" type="text" class="form-control input-sm" value="{{ old('purchase_requester_en') }}" required>
                                 </div>
                                 <div class="form-group mb-0">
-                                    <button type="submit" class="btn btn-primary btn-icon-anim">إضافة</button>
+                                    <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.add')}}</button>
                                 </div>
                             </form>
                         </div>
@@ -51,7 +51,7 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">وحدات المواد</h6>
+                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.material_units')}}</h6>
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -63,11 +63,11 @@
                                     <thead class="bg-primary txt-light">
                                         <tr>
                                             <th>#</th>
-                                            <th>جهة الشراء - عربي</th>
-                                            <th>جهة الشراء - إنجليزي</th>
-                                            <th>أضيف بواسطة</th>
-                                            <th>أضيف بتاريخ</th>
-                                            <th>الخيارات</th>
+                                            <th>{{__('vms::vehicle.purchase_requester_ar')}}</th>
+                                            <th>{{__('vms::vehicle.purchase_requester_en')}}</th>
+                                            <th>{{__('vms::vehicle.added_by')}}</th>
+                                            <th>{{__('vms::vehicle.added_date')}}</th>
+                                            <th>{{__('vms::vehicle.options')}}</th>
                                         </tr>
                                     </thead>
 
@@ -114,13 +114,13 @@
             $('button.frm_del_vClassification_submit').click(function(){
                 var clickedButton = $(this);
                 swal({
-                    title: "هل تريد حقا حذف العنصر ؟",
-                    text: "سيتم حذف العنصر نهائيا من النظام",
+                    title: '{{__('vms::vehicle.delete_query')}}',
+                    text: '{{__('vms::vehicle.delete_body')}}',
                     type: "warning",
                     showCancelButton: true,
                     dangerMode: true,
-                    confirmButtonText: "حذف العنصر",
-                    cancelButtonText: "إلغاء",
+                    confirmButtonText: '{{__('vms::vehicle.delete_element')}}',
+                    cancelButtonText:'{{__('vms::vehicle.cancel')}}',
                     closeOnConfirm: false
                 }, function(isConfirmed){
                     if(isConfirmed){

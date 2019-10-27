@@ -6,7 +6,7 @@
             var item_id     = parseInt($(this).parent().find('input.hid_issue_item_id').val());
             var qty         = parseInt($(this).parent().find('input.hid_issue_qty').val());
             if(isNaN(item_id) || isNaN(issue_id) || isNaN(qty) || item_id < 1 || issue_id <1 || qty <1){
-                showError('خطا','خطا فى بيانات أو كمية الصنف ')
+                showError({{__('vms::vehicle.failure')}},{{__('vms::vehicle.failure_message')}})
             }else{
                 $('select#return_store_item_id').val(item_id).trigger('change');
 
