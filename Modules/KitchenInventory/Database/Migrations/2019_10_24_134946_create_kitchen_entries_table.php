@@ -1,0 +1,53 @@
+<?php
+
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
+
+class CreateKitchenEntriesTable extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('kitchen_entries', function (Blueprint $table) {
+            $table->increments('id');
+
+            $table->integer('item_id')->unsigned();
+            $table->integer('request_id')->unsigned();
+            $table->integer('invoice_id')->unsigned();
+            $table->double('primary_unit_quantity',7,2);
+            $table->double('unit_quantity_coefficient',7,2);
+            $table->double('secondary_unit_quantity',7,2);
+            $table->decimal('primary_unit_price',12,2);
+            $table->decimal('secondary_unit_price',12,2);
+            $table->decimal('total_price',12,2);
+            $table->date('expiry_date')->nullable()->default(null);
+            $table->text('entry_attachment')->nullable()->default(null);
+            $table->text('entry_notes')->nullable()->default(null);
+            $table->boolean('is_opening_balance')->default(false);
+            $table->integer('added_by')->unsigned();
+
+            $table->foreign('item_id')->references('id')->on('kitchen_items');
+            $table->foreign('request_id')->references('id')->on('kitchen_requests');
+            $table->foreign('invoice_id')->references('id')->on('kitchen_invoices');
+            $table->foreign('added_by')->references('id')->on('users');
+
+            $table->timestamps();
+            $table->softDeletes();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('kitchen_operations');
+    }
+}

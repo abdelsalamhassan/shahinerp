@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateKitchenInventoriesTable extends Migration
+class CreateKitchenQuantitiesTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,10 +13,17 @@ class CreateKitchenInventoriesTable extends Migration
      */
     public function up()
     {
-        Schema::create('kitchen_inventories', function (Blueprint $table) {
+        Schema::create('kitchen_quantities', function (Blueprint $table) {
             $table->increments('id');
 
+            $table->integer('entry_id')->unsigned();
+            $table->double('available_primary_quantity',7,2);
+            $table->double('available_secondary_quantity',7,2);
+
+            $table->foreign('entry_id')->references('id')->on('kitchen_entries');
+
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

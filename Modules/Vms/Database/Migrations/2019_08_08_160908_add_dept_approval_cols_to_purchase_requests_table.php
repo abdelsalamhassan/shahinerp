@@ -24,6 +24,9 @@ class AddDeptApprovalColsToPurchaseRequestsTable extends Migration
 			$table->integer('finance_approved_by')->unsigned()->nullable()->default(null)->after('is_finance_approved');
 			$table->timestamp('finance_approved_at')->nullable()->default(null)->after('finance_approved_by');
 
+            $table->foreign('stores_approved_by')->references('id')->on('users');
+            $table->foreign('purchases_approved_by')->references('id')->on('users');
+            $table->foreign('finance_approved_by')->references('id')->on('users');
         });
     }
 

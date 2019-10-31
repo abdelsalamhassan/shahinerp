@@ -17,6 +17,8 @@ class AddColumnsToPurchaseRequestsTable extends Migration
             $table->boolean('is_cfo_approved')->nullable()->default(null)->after('finance_approved_at');
             $table->integer('cfo_approved_by')->unsigned()->nullable()->default(null)->after('is_cfo_approved');
             $table->timestamp('cfo_approved_at')->nullable()->default(null)->after('cfo_approved_by');
+
+            $table->foreign('cfo_approved_by')->references('id')->on('users');
         });
     }
 

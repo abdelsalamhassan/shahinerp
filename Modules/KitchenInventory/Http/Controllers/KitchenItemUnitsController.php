@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 
-class ItemUnitsController extends Controller
+class KitchenItemUnitsController extends Controller
 {
     /**
      * Display a listing of the resource.

@@ -17,6 +17,21 @@ class PurchaseRequest extends Model
         'is_saved',
         'saved_at',
 
+        'is_stores_approved',
+        'stores_approved_by',
+        'stores_approved_at',
+
+        'is_purchases_approved',
+        'purchases_approved_by',
+        'purchases_approved_at',
+
+        'is_finance_approved',
+        'finance_approved_by',
+        'finance_approved_at',
+
+        'is_cfo_approved',
+        'cfo_approved_by',
+        'cfo_approved_at',
 
         'is_approved',
         'approved_by',
