@@ -36,4 +36,13 @@ Route::prefix('kitcheninventory')->middleware(['auth','isActive'])->group(functi
     Route::delete('Units/{unit}','KitchenItemUnitsController@destroy');
     //</editor-fold>
 
+
+    /* Store Items */
+    //<editor-fold>
+    Route::get('Items','KitchenItemsController@index');
+    Route::post('Items','KitchenItemsController@store');
+    Route::get('Items/{storeItem}/edit','KitchenItemsController@edit');
+    Route::put('Items/{storeItem}','KitchenItemsController@update');
+    Route::delete('Items/{storeItem}','KitchenItemsController@destroy');
+    //</editor-fold>
 });
