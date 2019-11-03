@@ -71,7 +71,7 @@ class KitchenRequestsController extends Controller
      * @param int $id
      * @return Response
      */
-    public function show(KitchenRequestItem $kitchenRequestItem)
+    public function show(KitchenRequest $kitchenRequest)
     {
         if(!Auth::user()->hasPermission('Purchase Requests','Read')){
             abort(403);
@@ -80,14 +80,15 @@ class KitchenRequestsController extends Controller
         $storeItems = KitchenItem::with(['itemPrimaryUnit','itemSecondaryUnit'])->get();
         $units      = KitchenItemUnit::all();
 
-        $kitchenRequestItem->load([
-            'kitchenItem.itemPrimaryUnit',
-            'kitchenItem.itemSecondaryUnit'
+        $kitchenRequest->load([
+            'items.itemPrimaryUnit',
+            'items.itemSecondaryUnit'
         ]);
 
-        dd($storeItems,$kitchenRequestItem,$units);
+//        dd($kitchenRequest);
+//        dd($storeItems,$kitchenRequestItem,$units);
 
-        return view('kitcheninventory::requests.show',compact(['pageTitle','kitchenRequestItem','storeItems','units']));
+        return view('kitcheninventory::requests.show',compact(['pageTitle','kitchenRequest','storeItems','units']));
     }
 
     /**
