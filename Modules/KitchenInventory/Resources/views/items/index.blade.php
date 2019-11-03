@@ -40,7 +40,7 @@
                                         </select>
                                     </div>
                                     <div class="form-group col-md-2">
-                                        <label class="control-label mb-10 text-left">الكمية الدنيا</label>
+                                        <label class="control-label mb-10 text-left">الكمية الدنيا للوحدة الفرعية</label>
                                         <input name="minimum_quantity" id="minimum_quantity" type="number" step="1" class="form-control input-sm" value="{{ old('maximum_quantity') }}" >
                                     </div>
                                 </div>
@@ -59,7 +59,7 @@
                                         </select>
                                     </div>
                                     <div class="form-group col-md-2">
-                                        <label class="control-label mb-10 text-left">الكمية القصوى</label>
+                                        <label class="control-label mb-10 text-left">الكمية القصوى للوحدة الفرعية</label>
                                         <input name="maximum_quantity" id="maximum_quantity" type="number" step="1" class="form-control input-sm" value="{{ old('maximum_quantity') }}" >
                                     </div>
                                     <div class="form-group pt-30 col-md-2">
@@ -81,7 +81,7 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">وحدات المواد</h6>
+                        <h6 class="panel-title txt-dark">أصناف المواد</h6>
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -93,16 +93,12 @@
                                     <thead class="bg-primary txt-light">
                                         <tr>
                                             <th>#</th>
-                                            <th>تصنيف المادة</th>
-                                            {{--<th>نوع المادة</th>
-                                            <th>العلامة التجارية</th>
-                                            <th>مواصفات المادة</th>--}}
-                                            <th>وصف المادة</th>
-                                            <th>وحدة التخزين</th>
-                                            <th>الكمية القصوى</th>
-                                            <th>الكمية الكلية</th>
-                                            <th>الكمية الحرة</th>
-                                            <th>الكمية المخصصة</th>
+                                            <th>وصف المادة عربى</th>
+                                            <th>وصف المادة إنجليزى</th>
+                                            <th>وحدة التخزين الرئيسية</th>
+                                            <th>وحدة التخزين الفرعية</th>
+                                            <th>أقصى كمية</th>
+                                            <th>أدنى كمية</th>
                                             <th>أضيف بواسطة</th>
                                             <th>أضيف بتاريخ</th>
                                             <th>الخيارات</th>
@@ -110,43 +106,39 @@
                                     </thead>
 
                                     <tbody>
-                                    {{--@forelse($storeItems as $storeItem)
+                                    @forelse($storeItems as $storeItem)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
-                                            <td>{{$storeItem->itemType->itemClassification->item_classification_ar}}</td>--}}
-                                            {{--<td>{{$storeItem->itemType->item_type_ar}}</td>
-                                            <td>{{$storeItem->itemTrademark->item_trademark_ar}}</td>
-                                            <td>{{$storeItem->item_specifications}}</td>--}}
-                                            {{--<td>{{$storeItem->item_description_ar}}</td>
-                                            <td>{{$storeItem->itemUnit->item_unit_ar}}</td>
-                                            <td>@if(!is_null($storeItem->maximum_quantity)){{$storeItem->maximum_quantity}}@else{{'--'}}@endif</td>
-                                            <td>{{$storeItem->itemTotalQuantity()}}</td>
-                                            <td>{{$storeItem->itemFreeQuantity()}}</td>
-                                            <td>{{$storeItem->itemReservedQuantity()}}</td>
+                                            <td>{{$storeItem->item_description_ar}}</td>
+                                            <td>{{$storeItem->item_description_en}}</td>
+                                            <td>{{$storeItem->itemPrimaryUnit->item_unit_ar}}</td>
+                                            <td>{{$storeItem->itemSecondaryUnit->item_unit_ar}}</td>
+                                            <td>{{$storeItem->maximum_quantity}}</td>
+                                            <td>{{$storeItem->minimum_quantity}}</td>
                                             <td>{{$storeItem->user->name}}</td>
                                             <td>{{$storeItem->created_at}}</td>
-                                            <td>--}}
+                                            <td>
                                                 {{--<a href="/vms/StoreItemQuantities/{{$storeItem->id}}/newEntry" target="_blank" title="إدخال كمية للمستودع">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-plus"></i>
                                                     </button>
                                                 </a>--}}
-                                    {{--<a href="/kitcheninventory/Items/{{$storeItem->id}}/edit">
-										<button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-											<i class="fa fa-pencil"></i>
-										</button>
-									</a>
-									<form class="inline-block frm_del_vClassification" method="post" action="/kitcheninventory/Items/{{$storeItem->id}}">
-										@csrf
-										@method('DELETE')
-										<button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
-											<i class="fa fa-trash"></i>
-										</button>
-									</form>
-								</td>
-							</tr>
-							@empty
-						@endforelse--}}
+                                                <a href="/kitcheninventory/Items/{{$storeItem->id}}/edit">
+                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                                        <i class="fa fa-pencil"></i>
+                                                    </button>
+                                                </a>
+                                                <form class="inline-block frm_del_vClassification" method="post" action="/kitcheninventory/Items/{{$storeItem->id}}">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
+                                                        <i class="fa fa-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                        @empty
+                                    @endforelse
                                     </tbody>
                                 </table>
                             </div>
