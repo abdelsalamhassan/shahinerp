@@ -3,6 +3,7 @@
 namespace Modules\KitchenInventory\Entities;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Management\Entities\User;
 
 class KitchenInvoice extends Model
@@ -18,11 +19,9 @@ class KitchenInvoice extends Model
         'is_saved',
         'saved_by',
         'saved_at',
-
         'is_accounting_approved',
         'accounting_approved_by',
         'accounting_approved_at',
-
         'is_finance_approved',
         'finance_approved_by',
         'finance_approved_at',

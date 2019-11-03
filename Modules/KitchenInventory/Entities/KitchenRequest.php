@@ -4,6 +4,7 @@ namespace Modules\KitchenInventory\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 use Modules\Management\Entities\User;
+use Modules\Vms\Entities\PurchaseRequestItem;
 
 class KitchenRequest extends Model
 {
@@ -22,15 +23,18 @@ class KitchenRequest extends Model
     ];
 
 
-    public function user(){
+    public function user()
+    {
         return $this->belongsTo(User::class,'added_by');
     }
 
-    public function storeKeeper(){
+    public function storeKeeper()
+    {
         return $this->belongsTo(User::class,'saved_by');
     }
 
-    public function financeManager(){
+    public function financeManager()
+    {
         return $this->belongsTo(User::class,'approved_by');
     }
 

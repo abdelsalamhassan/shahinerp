@@ -18,7 +18,8 @@ class KitchenSupplierController extends Controller
      */
     public function index()
     {
-        if(!Auth::user()->hasPermission('Kitchen Suppliers','Read') && !Auth::user()->hasPermission('Kitchen Suppliers','Create')){
+        if(!Auth::user()->hasPermission('Kitchen Suppliers','Read') && !Auth::user()->hasPermission('Kitchen Suppliers','Create'))
+        {
             abort(403);
         }
         $kitchenSuppliers    = KitchenSupplier::with('user')->get();

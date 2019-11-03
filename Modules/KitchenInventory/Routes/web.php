@@ -13,13 +13,10 @@
 
 Route::prefix('kitcheninventory')->middleware(['auth','isActive'])->group(function() {
 
-
     Route::resource('/inventory', 'KitchenInventoryController');
     Route::resource('/units', 'itemUnitsController');
     Route::resource('/items', 'KitchenItemsController');
     Route::resource('/operations', 'KitchenOperationsController');
-
-
 
     /* Store Suppliers */
     //<editor-fold>
@@ -30,7 +27,6 @@ Route::prefix('kitcheninventory')->middleware(['auth','isActive'])->group(functi
     Route::delete('Suppliers/{kitchenSupplier}','KitchenSupplierController@destroy');
     //</editor-fold>
 
-
     /* Store Items Units */
     //<editor-fold>
     Route::get('Units','KitchenItemUnitsController@index');
@@ -39,7 +35,5 @@ Route::prefix('kitcheninventory')->middleware(['auth','isActive'])->group(functi
     Route::put('Units/{unit}','KitchenItemUnitsController@update');
     Route::delete('Units/{unit}','KitchenItemUnitsController@destroy');
     //</editor-fold>
-
-
 
 });
