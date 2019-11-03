@@ -5,9 +5,13 @@ namespace Modules\KitchenInventory\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Modules\Management\Entities\User;
 use Modules\Vms\Entities\PurchaseRequestItem;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
 
 class KitchenRequest extends Model
 {
+    use SoftDeletes;
+
     protected $fillable = [
         'request_number',
         'request_date',

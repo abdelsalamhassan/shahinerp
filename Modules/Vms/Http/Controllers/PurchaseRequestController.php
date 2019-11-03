@@ -171,7 +171,8 @@ class PurchaseRequestController extends Controller
 
     public function uploadAttachment(Request $request,PurchaseRequest $purchaseRequest)
     {
-        if(!Auth::user()->hasPermission('Purchase Requests','Update')){
+        if(!Auth::user()->hasPermission('Purchase Requests','Update'))
+        {
             abort(403);
         }
         $request->validate([

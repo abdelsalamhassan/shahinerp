@@ -13,9 +13,7 @@
 
 Route::prefix('kitcheninventory')->middleware(['auth','isActive'])->group(function() {
 
-    Route::resource('/inventory', 'KitchenInventoryController');
-    Route::resource('/units', 'itemUnitsController');
-    Route::resource('/items', 'KitchenItemsController');
+    Route::resource('/inventory', 'KitchenInventoriesController');
     Route::resource('/operations', 'KitchenOperationsController');
 
     /* Store Suppliers */
@@ -45,4 +43,24 @@ Route::prefix('kitcheninventory')->middleware(['auth','isActive'])->group(functi
     Route::put('Items/{storeItem}','KitchenItemsController@update');
     Route::delete('Items/{storeItem}','KitchenItemsController@destroy');
     //</editor-fold>
+
+
+
+    /* Purchase Request */
+    //<editor-fold>
+    Route::get('kitchen_requests','KitchenRequestsController@index');
+    Route::post('kitchen_requests','KitchenRequestsController@store');
+    Route::post('kitchen_requests/{kitchen_request}/addItem','KitchenRequestsController@addPurchaseRequestItem');
+    Route::post('kitchen_requests/{kitchen_request}/addService','KitchenRequestsController@addPurchaseRequestService');
+    Route::post('kitchen_requests/{kitchen_request}/save','KitchenRequestsController@savePurchaseRequest');
+    Route::post('kitchen_requests/{kitchen_request}/approve','KitchenRequestsController@approvePurchaseRequest');
+    Route::post('kitchen_requests/{kitchen_request}/upload','KitchenRequestsController@uploadAttachment');
+    Route::get('kitchen_requests/{kitchen_request}','KitchenRequestsController@show');
+    Route::get('kitchen_requests/{kitchen_request}/print','KitchenRequestsController@printPurchaseRequest');
+    Route::get('kitchen_requests/{kitchen_request}/download','KitchenRequestsController@downloadRequestAttachment');
+    Route::delete('kitchen_requests/{kitchen_request}','KitchenRequestsController@destroy');
+    Route::delete('PurchaseRequestItem/{kitchen_request_item}','KitchenRequestsController@deleteItem');
+    Route::delete('PurchaseRequestService/{kitchen_request_service}','KitchenRequestsController@deleteService');
+    //</editor-fold>
+
 });
