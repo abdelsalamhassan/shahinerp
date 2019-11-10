@@ -9,7 +9,8 @@ use Modules\Management\Entities\User;
 class KitchenItem extends Model
 {
     use SoftDeletes;
-    protected $fillable = [
+    protected $fillable =
+    [
         'item_primary_unit_id',
         'item_secondary_unit_id',
         'item_description_ar',

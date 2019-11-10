@@ -20,9 +20,9 @@ class KitchenRequestsController extends Controller
      */
     public function index()
     {
-        if(!Auth::user()->hasPermission('Purchase Requests','Read') && !Auth::user()->hasPermission('Purchase Requests','Create')){
-            abort(403);
-        }
+//        if(!Auth::user()->hasPermission('Purchase Requests','Read') && !Auth::user()->hasPermission('Purchase Requests','Create')){
+//            abort(403);
+//        }
         $pageTitle          = 'طلبات المطبخ';
         $kitchenRequests   = KitchenRequest::with(['user'])->get();
         return view('kitcheninventory::requests.index',compact(['pageTitle','kitchenRequests']));
@@ -30,12 +30,22 @@ class KitchenRequestsController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
+     * store request items  form for creating a new resource.
      * @return Response
      */
-    public function create()
+    public function addPurchaseRequestItem(Request $request ,$id)
     {
-        return view('kitcheninventory::create');
+//        dd($request->all(), $id);
+        $items =new KitchenRequestItem();
+        $items->request_id = $id;
+        $items->item_id = $request->store_item_id;
+        $items->quantity = $request->quantity.' '.$request->units;
+        $items->stock_quantity = $request->stock_quantity ?$request->stock_quantity :0 ;
+        $items->item_notes = $request->item_notes;
+        $items->added_by = Auth::user()->id;
+        $items->save();
+        return back();
+
     }
 
     /**
@@ -46,9 +56,9 @@ class KitchenRequestsController extends Controller
     public function store(Request $request)
     {
 
-        if(!Auth::user()->hasPermission('Purchase Requests','Create')){
-            abort(403);
-        }
+//        if(!Auth::user()->hasPermission('Purchase Requests','Create')){
+//            abort(403);
+//        }
         $openRequest = KitchenRequest::where('is_saved',0)->where('added_by',Auth::user()->id)->get();
         if(count($openRequest)){
             return back()->withErrors(['error_msg'=>'لديك أمر شراء تحت الإنشاء']);
@@ -73,22 +83,22 @@ class KitchenRequestsController extends Controller
      */
     public function show(KitchenRequest $kitchenRequest)
     {
-        if(!Auth::user()->hasPermission('Purchase Requests','Read')){
-            abort(403);
-        }
+//        if(!Auth::user()->hasPermission('Purchase Requests','Read')){
+//            abort(403);
+//        }
         $pageTitle  = 'محتويات طلب الشراء';
         $storeItems = KitchenItem::with(['itemPrimaryUnit','itemSecondaryUnit'])->get();
-        $units      = KitchenItemUnit::all();
+//        $units      = KitchenItemUnit::all();
 
         $kitchenRequest->load([
-            'items.itemPrimaryUnit',
-            'items.itemSecondaryUnit'
+            'items.kitchenItem.itemPrimaryUnit',
+            'items.kitchenItem.itemSecondaryUnit'
         ]);
 
 //        dd($kitchenRequest);
 //        dd($storeItems,$kitchenRequestItem,$units);
 
-        return view('kitcheninventory::requests.show',compact(['pageTitle','kitchenRequest','storeItems','units']));
+        return view('kitcheninventory::requests.show',compact(['pageTitle','kitchenRequest','storeItems']));
     }
 
     /**
@@ -96,9 +106,9 @@ class KitchenRequestsController extends Controller
      * @param int $id
      * @return Response
      */
-    public function edit($id)
+    public function savePurchaseRequest(Request $request)
     {
-        return view('kitcheninventory::edit');
+
     }
 
     /**
@@ -120,5 +130,15 @@ class KitchenRequestsController extends Controller
     public function destroy($id)
     {
         //
+    }
+    /**
+     * Ajax Request Get specified resource from Items.
+     * @param Request $request
+     * @return Response
+     */
+    public function getItemDetails(Request $request)
+    {
+        $item = KitchenItem::findorfail($request->item)->load('itemPrimaryUnit:id,item_unit_ar')->load('itemSecondaryUnit:id,item_unit_ar');
+        return response()->json($item);
     }
 }

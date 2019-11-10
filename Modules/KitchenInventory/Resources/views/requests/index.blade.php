@@ -78,21 +78,21 @@
                                             <td>{{$kitchenRequest->user->name}}</td>
                                             <td>{{$kitchenRequest->created_at}}</td>
                                             <td>
-                                                <a href="/vms/PurchaseRequests/{{$kitchenRequest->id}}" target="_blank">
+                                                <a href="/kitcheninventory/kitchen_requests/{{$kitchenRequest->id}}" target="_blank">
                                                     <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-folder-open"></i>
                                                     </button>
                                                 </a>
                                                 @if($kitchenRequest->request_attachment)
 
-                                                    <a href="/vms/PurchaseRequests/{{$kitchenRequest->id}}/download" target="_blank">
+                                                    <a href="/kitcheninventory/kitchen_requests/{{$kitchenRequest->id}}/download" target="_blank">
                                                         <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                                             <i class="fa fa-download"></i>
                                                         </button>
                                                     </a>
                                                 @endif
                                                 @if(!$kitchenRequest->is_saved)
-                                                <form class="inline-block frm_del_vClassification" method="post" action="/vms/PurchaseRequests/{{$kitchenRequest->id}}">
+                                                <form class="inline-block frm_del_vClassification" method="post" action="/kitcheninventory/kitchen_requests/{{$kitchenRequest->id}}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">

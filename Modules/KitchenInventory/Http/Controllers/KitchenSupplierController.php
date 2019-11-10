@@ -18,10 +18,11 @@ class KitchenSupplierController extends Controller
      */
     public function index()
     {
-        if(!Auth::user()->hasPermission('Kitchen Suppliers','Read') && !Auth::user()->hasPermission('Kitchen Suppliers','Create'))
-        {
-            abort(403);
-        }
+
+//        if(!Auth::user()->hasPermission('Kitchen Suppliers','Read') && !Auth::user()->hasPermission('Kitchen Suppliers','Create'))
+//        {
+//            abort(403);
+//        }
         $kitchenSuppliers    = KitchenSupplier::with('user')->get();
         $pageTitle              = 'موردى المواد';
         return view('kitcheninventory::suppliers.index',compact(['pageTitle','kitchenSuppliers']));
@@ -43,9 +44,9 @@ class KitchenSupplierController extends Controller
      */
     public function store(Request $request)
     {
-        if(!Auth::user()->hasPermission('Kitchen Suppliers','Create')){
-            abort(403);
-        }
+//        if(!Auth::user()->hasPermission('Kitchen Suppliers','Create')){
+//            abort(403);
+//        }
         $request->validate([
             'supplier_name_ar'      =>'required|unique:store_suppliers|max:190',
             'supplier_name_en'      =>'required|unique:store_suppliers|max:190',
@@ -85,9 +86,9 @@ class KitchenSupplierController extends Controller
      */
     public function edit(KitchenSupplier $kitchenSupplier)
     {
-        if(!Auth::user()->hasPermission('Kitchen Suppliers','Update')){
-            abort(403);
-        }
+//        if(!Auth::user()->hasPermission('Kitchen Suppliers','Update')){
+//            abort(403);
+//        }
         $pageTitle = 'تعديل مورد مواد';
         return view('kitcheninventory::suppliers.edit',compact(['pageTitle','kitchenSupplier']));
     }
@@ -100,9 +101,9 @@ class KitchenSupplierController extends Controller
      */
     public function update(Request $request, KitchenSupplier $kitchenSupplier)
     {
-        if(!Auth::user()->hasPermission('Kitchen Suppliers','Update')){
-            abort(403);
-        }
+//        if(!Auth::user()->hasPermission('Kitchen Suppliers','Update')){
+//            abort(403);
+//        }
         $request->validate([
             'supplier_name_ar' => [
                 'required',
@@ -137,9 +138,9 @@ class KitchenSupplierController extends Controller
      */
     public function destroy(KitchenSupplier $kitchenSupplier)
     {
-        if(!Auth::user()->hasPermission('Kitchen Suppliers','Delete')){
-            abort(403);
-        }
+//        if(!Auth::user()->hasPermission('Kitchen Suppliers','Delete')){
+//            abort(403);
+//        }
         if($kitchenSupplier->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
         }else{

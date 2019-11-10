@@ -91,7 +91,8 @@ class PurchaseRequestController extends Controller
             }else{
                 return back()->withErrors(['error_msg'=>'فشلت عملية حفظ طلب الشراء']);
             }
-        }else{
+        }
+        else{
             return back()->withErrors(['error_msg'=>'طلب الشراء غير خاص بك']);
         }
     }

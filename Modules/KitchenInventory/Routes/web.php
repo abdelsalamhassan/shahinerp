@@ -63,4 +63,23 @@ Route::prefix('kitcheninventory')->middleware(['auth','isActive'])->group(functi
     Route::delete('PurchaseRequestService/{kitchen_request_service}','KitchenRequestsController@deleteService');
     //</editor-fold>
 
+
+
+
+    /* AJAX RequestS */
+    //<editor-fold>
+
+    Route::post('item_details','KitchenRequestsController@getItemDetails');
+
+
+
+
+
+
+
+
+
+
+
+    //</editor-fold>
 });

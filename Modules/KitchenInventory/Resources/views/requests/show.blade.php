@@ -5,7 +5,7 @@
 @endsection
 
 @section('pageContent')
-    @if(!$kitchenRequest->is_saved)
+    @if(!$kitchenRequest->is_sphpaved)
     <!-- Form Row -->
     <div class="row">
         <div class="col-md-12">
@@ -34,38 +34,41 @@
                             <div class="tab-content">
                                 <div id="tab_add_request_item" class="tab-pane fade @if(!old('service_description')) active in @endif" role="tabpanel">
                                     <div class="form-wrap">
-                                        <form action="/vms/PurchaseRequests/{{$kitchenRequest->id}}/addItem" method="post">
+                                        <form action="/kitcheninventory/kitchen_requests/{{$kitchenRequest->id}}/addItem" method="post">
                                             @csrf
                                             <div class="form-body">
                                                 <div class="row">
                                                     <div class="form-group col-md-2">
                                                         <label class="control-label mb-10 text-left">إسم الصنف</label>
                                                         <select name="store_item_id" id="store_item_id" required class="select2" style="direction: ltr">
+                                                            <option></option>
                                                             @forelse($storeItems as $storeItem)
                                                                 <option value="{{$storeItem->id}}" @if($storeItem->id == old('store_item_id')) selected @endif>
-                                                                    {{--{{ $storeItem->itemType->item_type_ar }} -
-                                                                    {{ $storeItem->itemTrademark->item_trademark_ar }} -
-                                                                    {{ $storeItem->item_specifications }}--}}
-                                                                    {{ $storeItem->item_description_ar }} - {{ $storeItem->itemUnit->item_unit_ar }}
+                                                                    {{ $storeItem->item_description_ar }} - {{ $storeItem->item_unit_ar }}
                                                                 </option>
                                                             @empty
                                                             @endforelse
                                                         </select>
                                                     </div>
+                                                    <div class="form-group col-md-2">
+                                                        <label class="control-label mb-10 text-left">الوحدة</label>
+                                                        <select name="units" id="units" required class="select2" style="direction: ltr">
+
+                                                        </select>
+                                                    </div>
 
                                                     <div class="form-group col-md-2">
                                                         <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}الكمية المطلوبة</label>
-                                                        <input name="quantity" id="quantity" type="number" min="1" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
+                                                        <input name="quantity" id="quantity" type="number" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode >= 48 && event.charCode <= 57" max="" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
                                                     </div>
-                                                    {{--<div class="form-group col-md-2">
-                                                        <label class="control-label mb-10 text-left">--}}{{--__('vms::vehicle.vehicle_driver_id')--}}{{--الكمية بالمستودع</label>
-                                                        <input name="stock_quantity" id="stock_quantity" type="text" readonly class="form-control input-sm" value="{{ old('order_quantity') }}" >
-                                                    </div>--}}
+                                                    <div class="form-group col-md-2">
+                                                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}الكمية بالمستودع</label>
+                                                        <input name="stock_quantity" id="stock_quantity" type="text" readonly class="form-control input-sm"  disabled>
+                                                    </div>
                                                 </div>
                                                 <div class="row">
                                                     <div class="form-group col-md-4">
                                                         <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_notes')--}}الملاحظات</label>
-
                                                         <textarea name="item_notes" id="item_notes" class="form-control" rows="3" style="resize: none;"></textarea>
                                                     </div>
                                                 </div>
@@ -99,7 +102,7 @@
                         <h6 class="panel-title txt-dark">عناصر طلب الشراء رقم : {{$kitchenRequest->request_number}}</h6>
                     </div>
                     <div class="pull-right">
-                        <a href="/vms/PurchaseRequests/{{$kitchenRequest->id}}/print" title="طباعة طلب الشراء" target="_blank">
+                        <a href="/kitcheninventory/kitchen_requests/{{$kitchenRequest->id}}/print" title="طباعة طلب الشراء" target="_blank">
                             <i class="fa fa-print fa-2x"></i>
                         </a>
                     </div>
@@ -113,8 +116,7 @@
                                     <thead class="bg-primary txt-light">
                                     <tr>
                                         <th>#</th>
-                                        <th>وصف الصنف</th>
-                                        <th>الوحدة</th>
+                                        <th>الصنف</th>
                                         <th>الكمية المطلوبة</th>
                                         <th>الكمية بالمستودع</th>
                                         <th>ملاحظات</th>
@@ -128,16 +130,15 @@
                                     @forelse($kitchenRequest->items as $item)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
-                                            <td></td>
+                                            <td>{{ $item->kitchenItem->item_description_ar}}</td>
                                             <td>{{ @$item->quantity }}</td>
-                                            <td></td>
                                             <td>{{ @$item->stock_quantity }}</td>
                                             <td>{{ @$item->item_notes }}</td>
                                             <td>{{ @$item->user->name }}</td>
                                             <td>{{ @$item->created_at }}</td>
                                             <td>
                                                 @if(! $kitchenRequest->is_saved)
-                                                <form class="inline-block frm_del_vClassification" method="post" action="/vms/PurchaseRequestItem/{{@$item->id}}">
+                                                <form class="inline-block frm_del_vClassification" method="post" action="/kitcheninventory/kitchen_requests/{{@$item->id}}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
@@ -163,7 +164,7 @@
                             </div>
                             <div class="col-sm-4 text-center">
                                 @if((!$kitchenRequest->is_saved) || ($kitchenRequest->is_saved && $kitchenRequest->is_approved===null))
-                                    <form class="inline-block" style="width: 75%;" method="post" action="/vms/PurchaseRequests/{{$kitchenRequest->id}}/@if(!$kitchenRequest->is_saved){{'save'}}@elseif($kitchenRequest->is_saved && $kitchenRequest->is_approved===null){{'approve'}}@endif">
+                                    <form class="inline-block" style="width: 75%;" method="post" action="/kitcheninventory/kitchen_requests/{{$kitchenRequest->id}}/@if(!$kitchenRequest->is_saved){{'save'}}@elseif($kitchenRequest->is_saved && $kitchenRequest->is_approved===null){{'approve'}}@endif">
                                         @csrf
                                 @endif
                                         <div class="form-group">
@@ -242,7 +243,7 @@
                     <h5 class="modal-title">مرفقات طلب الشراء</h5>
                 </div>
                 <div class="modal-body">
-                    <form id="frm_add_vehicle_attachment" method="post" action="/vms/PurchaseRequests/{{$kitchenRequest->id}}/upload" enctype="multipart/form-data">
+                    <form id="frm_add_vehicle_attachment" method="post" action="/kitcheninventory/kitchen_requests/{{$kitchenRequest->id}}/upload" enctype="multipart/form-data">
                         @csrf
                         <div class="form-group">
                             <label for="attachment_notes" class="control-label mb-10">المرفق:</label>
@@ -268,6 +269,37 @@
 @endsection
 
 @section('addCustomScripts')
+    {{----------------------  delete department ------------------------------------}}
+
+    <script>
+        $(document).on('change', '#store_item_id', function () {
+            var item = $('#store_item_id').val();
+            console.log(item);
+            $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                url: '/kitcheninventory/item_details/',
+                dataType: 'json',
+                type: 'post',
+                data: {
+                    item: item,
+                },
+                success: function (response) {
+
+                    console.log(response.item_primary_unit)
+                    $("#units").empty();
+                    $('#units').append($("<option />").val(response.item_primary_unit.item_unit_ar).text(response.item_primary_unit.item_unit_ar)),
+                    $('#units').append($("<option />").val(response.item_secondary_unit.item_unit_ar).text(response.item_secondary_unit.item_unit_ar)),
+                    $("#units").select2()
+
+                },
+                error: function (){
+
+                }
+            });
+        });
+    </script>
     <script>
         $(document).ready(function(){
             var sel = $('select.select2optional').select2({
