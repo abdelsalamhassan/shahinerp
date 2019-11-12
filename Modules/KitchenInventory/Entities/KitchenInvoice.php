@@ -3,6 +3,7 @@
 namespace Modules\KitchenInventory\Entities;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Management\Entities\User;
 
 class KitchenInvoice extends Model
@@ -48,4 +49,11 @@ class KitchenInvoice extends Model
     public function supplier(){
         return $this->belongsTo(KitchenSupplier::class,'supplier_id');
     }
+
+    public function items()
+    {
+        return $this->hasMany(KitchenEntry::class,'invoice_id');
+    }
+
+
 }

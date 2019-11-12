@@ -45,14 +45,14 @@ class KitchenItemUnitsController extends Controller
             abort(403);
         }
         $request->validate([
-            'item_unit_ar'      =>'required|unique:store_item_units|max:190',
-            'item_unit_en'      =>'required|unique:store_item_units|max:190'
+            'item_unit_ar'      =>'required|unique:kitchen_item_units|max:190',
+            'item_unit_en'      =>'required|unique:kitchen_item_units|max:190'
         ]);
 
         $itemUnit = new KitchenItemUnit([
-            'item_unit_ar'      =>$request->item_unit_ar,
-            'item_unit_en'      =>$request->item_unit_en,
-            'added_by'                       =>Auth::user()->id
+            'item_unit_ar'  => $request->item_unit_ar,
+            'item_unit_en'  => $request->item_unit_en,
+            'added_by'      => Auth::user()->id
         ]);
 
         if($itemUnit->save()){
@@ -101,12 +101,12 @@ class KitchenItemUnitsController extends Controller
             'item_unit_ar' => [
                 'required',
                 'max:190',
-                Rule::unique('store_item_units')->ignore($unit->id),
+                Rule::unique('kitchen_item_units')->ignore($unit->id),
             ],
             'item_unit_en' => [
                 'required',
                 'max:190',
-                Rule::unique('store_item_units')->ignore($unit->id),
+                Rule::unique('kitchen_item_units')->ignore($unit->id),
             ]
         ]);
         $unit->item_unit_ar = $request->item_unit_ar;

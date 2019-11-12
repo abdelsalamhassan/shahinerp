@@ -50,4 +50,21 @@ Route::prefix('kitcheninventory')->middleware(['auth','isActive'])->group(functi
     Route::delete('Items/{storeItem}','KitchenItemsController@destroy');
     //</editor-fold>
 
+
+
+    /* Purchase Invoices */
+    //<editor-fold>
+    Route::get('Invoices','KitchenInvoicesController@index');
+    Route::post('Invoices','KitchenInvoicesController@store');
+    Route::get('Invoices/{purchaseInvoice}/edit','KitchenInvoicesController@edit');
+    Route::post('Invoices/{purchaseInvoice}/addItem','KitchenInvoicesController@addPurchaseInvoiceItem');
+    Route::post('Invoices/{purchaseInvoice}/save','KitchenInvoicesController@savePurchaseInvoice');
+    Route::get('Invoices/{purchaseInvoice}','KitchenInvoicesController@show');
+    Route::put('Invoices/{purchaseInvoice}','KitchenInvoicesController@update');
+    Route::get('Invoices/{purchaseInvoice}/download','KitchenInvoicesController@downloadInvoiceAttachment');
+    Route::delete('Invoices/{purchaseInvoice}','KitchenInvoicesController@destroy');
+    Route::delete('InvoiceItem/{invoiceItem}','KitchenInvoicesController@deleteItem');
+    Route::post('InvoiceItem/{invoiceItem}/approve','KitchenInvoicesController@approve');
+    //</editor-fold>
+
 });

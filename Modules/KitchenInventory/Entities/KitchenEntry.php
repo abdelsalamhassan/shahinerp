@@ -21,8 +21,9 @@ class KitchenEntry extends Model
         'total_price',
         'expiry_date',
         'entry_notes',
-        'entry_attachment',
+//        'entry_attachment',
         'is_opening_balance',
+        'is_approved',
         'added_by'
     ];
 

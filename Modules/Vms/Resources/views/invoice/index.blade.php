@@ -96,7 +96,7 @@
                                     <thead class="bg-primary txt-light">
                                         <tr>
                                             <th>#</th>
-                                            <th>{{__('vms::vehicle.vehicle_driver_id')}}</th>
+                                            <th>{{__('vms::vehicle.invoice_number')}}</th>
                                             <th>{{__('vms::vehicle.supplier')}}</th>
                                             <th>{{__('vms::vehicle.invoice_date')}}</th>
                                             <th>{{__('vms::vehicle.invoice_cost')}}</th>

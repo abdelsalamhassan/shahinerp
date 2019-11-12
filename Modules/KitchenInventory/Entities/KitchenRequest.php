@@ -36,6 +36,6 @@ class KitchenRequest extends Model
 
     public function items()
     {
-        return $this->hasMany(PurchaseRequestItem::class,'request_id');
+        return $this->hasMany(KitchenRequestItem::class,'request_id');
     }
 }
