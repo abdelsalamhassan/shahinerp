@@ -91,7 +91,8 @@ class PurchaseRequestController extends Controller
             }else{
                 return back()->withErrors(['error_msg'=>'فشلت عملية حفظ طلب الشراء']);
             }
-        }else{
+        }
+        else{
             return back()->withErrors(['error_msg'=>'طلب الشراء غير خاص بك']);
         }
     }
@@ -171,11 +172,12 @@ class PurchaseRequestController extends Controller
 
     public function uploadAttachment(Request $request,PurchaseRequest $purchaseRequest)
     {
-        if(!Auth::user()->hasPermission('Purchase Requests','Update')){
+        if(!Auth::user()->hasPermission('Purchase Requests','Update'))
+        {
             abort(403);
         }
         $request->validate([
-            'request_attachment'    => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
+            'request_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
         ]);
 
         if($purchaseRequest->request_attachment){

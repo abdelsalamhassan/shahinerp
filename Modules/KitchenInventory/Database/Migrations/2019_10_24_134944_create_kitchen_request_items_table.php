@@ -17,7 +17,7 @@ class CreateKitchenRequestItemsTable extends Migration
             $table->increments('id');
             $table->integer('request_id')->unsigned();
             $table->integer('item_id')->unsigned();
-            $table->integer('quantity');
+            $table->text('quantity');
             $table->integer('stock_quantity');
             $table->text('item_notes')->nullable()->default(null);
             $table->integer('added_by')->unsigned();
