@@ -12,6 +12,7 @@ use Modules\KitchenInventory\Entities\KitchenItemUnit;
 use Modules\KitchenInventory\Entities\KitchenRequest;
 use Modules\KitchenInventory\Entities\KitchenRequestItem;
 
+
 class KitchenRequestsController extends Controller
 {
     /**
@@ -26,7 +27,6 @@ class KitchenRequestsController extends Controller
         $pageTitle          = 'طلبات المطبخ';
         $kitchenRequests   = KitchenRequest::with(['user'])->get();
         return view('kitcheninventory::requests.index',compact(['pageTitle','kitchenRequests']));
-
     }
 
     /**
@@ -44,8 +44,7 @@ class KitchenRequestsController extends Controller
         $items->item_notes = $request->item_notes;
         $items->added_by = Auth::user()->id;
         $items->save();
-        return back();
-
+        return back()->with('success_msg','تم إنشاء طلب الشراء بنجاح');
     }
 
     /**
@@ -55,22 +54,22 @@ class KitchenRequestsController extends Controller
      */
     public function store(Request $request)
     {
-
-//        if(!Auth::user()->hasPermission('Purchase Requests','Create')){
-//            abort(403);
-//        }
+        if(!Auth::user()->hasPermission('Purchase Requests','Create'))
+        {
+            abort(403);
+        }
         $openRequest = KitchenRequest::where('is_saved',0)->where('added_by',Auth::user()->id)->get();
         if(count($openRequest)){
             return back()->withErrors(['error_msg'=>'لديك أمر شراء تحت الإنشاء']);
         }
         $requestCode = date('Y').date('m').str_pad(1+KitchenRequest::withTrashed()->where('request_date','like', date('Y-m').'-%')->count(),4,'0',STR_PAD_LEFT);
-        $purchaseRequest = new KitchenRequest([
+        $kitchen_request = new KitchenRequest([
             'request_number'    => $requestCode,
             'request_date'      => date('Y-m-d'),
             'added_by'          => Auth::user()->id
         ]);
-        if($purchaseRequest->save()){
-            return redirect('kitcheninventory/kitchen_requests/'.$purchaseRequest->id)->with('success_msg','تم إنشاء طلب الشراء بنجاح');
+        if($kitchen_request->save()){
+            return redirect('kitcheninventory/kitchen_requests/'.$kitchen_request->id)->with('success_msg','تم إنشاء طلب الشراء بنجاح');
         }else{
             return back()->withErrors(['error_msg'=>'فشلت عملية إنشاء طلب الشراء']);
         }
@@ -106,10 +105,99 @@ class KitchenRequestsController extends Controller
      * @param int $id
      * @return Response
      */
-    public function savePurchaseRequest(Request $request)
+    public function savePurchaseRequest(Request $request,KitchenRequest $kitchen_request)
     {
+//        dd($request->all(),$kitchen_request);
+        if(!Auth::user()->hasPermission('Purchase Requests','Update')){
+            abort(403);
+        }
+        $request->validate([
+            'request_notes' => 'string|nullable'
+        ]);
+        if(count($kitchen_request->items) < 1 && count($kitchen_request->services) < 1){
+            return back()->withErrors(['error_msg'=>'لم تتم إضافة أى أصناف أو خدمات لطلب الشراء']);
+        }
+        if(Auth::user()->id == $kitchen_request->user->id){
+            if($kitchen_request->is_saved){
+                return back()->withErrors(['error_msg'=>'تم حفظ طلب الشراء مسبقا']);
+            }
+            $kitchen_request->is_saved = true;
+            $kitchen_request->saved_at = date('Y-m-d H:i:s');
+            $kitchen_request->saved_by = Auth::user()->id;
+            $kitchen_request->request_notes = $request->request_notes;
 
+            if($kitchen_request->save()){
+                return back()->with('success_msg','تمت عملية حفظ طلب الشراء بنجاح');
+            }else{
+                return back()->withErrors(['error_msg'=>'فشلت عملية حفظ طلب الشراء']);
+            }
+        }
+        else{
+            return back()->withErrors(['error_msg'=>'طلب الشراء غير خاص بك']);
+        }
     }
+
+    public function approvePurchaseRequest(Request $request,KitchenRequest $kitchen_request)
+    {
+        dd($request->all(),$kitchen_request );
+        /*if(!Auth::user()->hasPermission('Purchase Requests','Update')){
+          abort(403);
+      }*/
+        if(!(
+            $kitchen_request->is_saved && (
+                (($kitchen_request->is_approved === null) && Auth::user()->hasPermission('Stores Approval','Update'))))
+        ){
+            abort(403);
+        }
+        $request->validate([
+            'is_approved' => 'required|boolean'
+        ]);
+        if(($kitchen_request->is_approved === null) && Auth::user()->hasPermission('Stores Approval','Update')){
+            if($kitchen_request->is_approved){
+                return back()->withErrors(['error_msg'=>'تم تعديل حالة الموافقة على طلب الشراء من قبل المستودعات مسبقا']);
+            }
+            $kitchen_request->is_approved = $request->is_approved;
+            $kitchen_request->approved_at = date('Y-m-d H:i:s');
+            $kitchen_request->approved_by = Auth::user()->id;
+        }
+        if($kitchen_request->save()){
+            return back()->with(['success_msg'=>'تم تعديل حالة الموافقة على طلب الشراء']);
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية تعديل حالة الموافقة طلب الشراء']);
+        }
+    }
+
+
+    public function uploadAttachment(Request $request,KitchenRequest $kitchen_request)
+    {
+//        if(!Auth::user()->hasPermission('Purchase Requests','Update'))
+//        {
+//            abort(403);
+//        }
+        $request->validate([
+            'request_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
+        ]);
+
+        if($kitchen_request->request_attachment){
+            return back()->withErrors(['error_msg'=>'تمت إضافة المرفق مسبقا']);
+        }
+
+        $filePath = $request->file('request_attachment')->store('public/kitchen_request_attchments');
+        if($filePath){
+
+            $kitchen_request->request_attachment = $filePath;
+
+            if($kitchen_request->save()){
+                return back()->with('success_msg','تمت إضافة المرفق بنجاح');
+            }else{
+                return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المرفق']);
+            }
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية رفع الملف']);
+        }
+    }
+
+
 
     /**
      * Update the specified resource in storage.
