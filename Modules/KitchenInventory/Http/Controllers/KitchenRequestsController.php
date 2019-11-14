@@ -7,6 +7,7 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 
+use Illuminate\Support\Facades\Storage;
 use Modules\KitchenInventory\Entities\KitchenItem;
 use Modules\KitchenInventory\Entities\KitchenItemUnit;
 use Modules\KitchenInventory\Entities\KitchenRequest;
@@ -35,6 +36,23 @@ class KitchenRequestsController extends Controller
      */
     public function addPurchaseRequestItem(Request $request ,$id)
     {
+//        if(!Auth::user()->hasPermission('Kitchen Requests','Update')){
+//            abort(403);
+//        }
+
+        $request->validate([
+            'item_id'   => 'required|string',
+            'quantity'               => 'required|integer|exists:store_item_units,id',
+            'stock_quantity'            => 'integer|nullable|exists:vehicles,id',
+
+        ]);
+
+        $item_exists = KitchenRequestItem::where('item_id',$request->store_item_id)->where('request_id',$id)->first();
+
+        if(count($item_exists)){
+            return back()->withErrors(['error_msg'=>'تمت إضافة الخدمة مسبقا لطلب الشراء'])->withInput($request->input());
+        }
+
 //        dd($request->all(), $id);
         $items =new KitchenRequestItem();
         $items->request_id = $id;
@@ -82,6 +100,7 @@ class KitchenRequestsController extends Controller
      */
     public function show(KitchenRequest $kitchenRequest)
     {
+//        dd($kitchenRequest);
 //        if(!Auth::user()->hasPermission('Purchase Requests','Read')){
 //            abort(403);
 //        }
@@ -139,7 +158,7 @@ class KitchenRequestsController extends Controller
 
     public function approvePurchaseRequest(Request $request,KitchenRequest $kitchen_request)
     {
-        dd($request->all(),$kitchen_request );
+//        dd($request->all(),$kitchen_request);
         /*if(!Auth::user()->hasPermission('Purchase Requests','Update')){
           abort(403);
       }*/
@@ -200,14 +219,17 @@ class KitchenRequestsController extends Controller
 
 
     /**
-     * Update the specified resource in storage.
+     * downloadRequestAttachment the specified resource in storage.
      * @param Request $request
      * @param int $id
      * @return Response
      */
-    public function update(Request $request, $id)
+    public function downloadRequestAttachment(KitchenRequest $kitchen_request)
     {
-        //
+//        if(!Auth::user()->hasPermission('Purchase Requests','Read')){
+//            abort(403);
+//        }
+        return Storage::download($kitchen_request->request_attachment);
     }
 
     /**
