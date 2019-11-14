@@ -48,8 +48,8 @@ class KitchenSupplierController extends Controller
 //            abort(403);
 //        }
         $request->validate([
-            'supplier_name_ar'      =>'required|unique:store_suppliers|max:190',
-            'supplier_name_en'      =>'required|unique:store_suppliers|max:190',
+            'supplier_name_ar'      =>'required|unique:kitchen_suppliers|max:190',
+            'supplier_name_en'      =>'required|unique:kitchen_suppliers|max:190',
             'supplier_address'      =>'nullable|string|max:190',
             'supplier_phone'        =>'nullable|string|max:190'
         ]);
@@ -125,7 +125,7 @@ class KitchenSupplierController extends Controller
 
 
         if($kitchenSupplier->save()){
-            return redirect('kitcheninventory/KitchenSuppliers')->with('success_msg','تمت عملية التعديل بنجاح');
+            return redirect('kitcheninventory/Suppliers')->with('success_msg','تمت عملية التعديل بنجاح');
         }else{
             return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
         }

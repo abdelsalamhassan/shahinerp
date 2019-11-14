@@ -47,4 +47,11 @@ class KitchenInvoice extends Model
     public function supplier(){
         return $this->belongsTo(KitchenSupplier::class,'supplier_id');
     }
+
+    public function items()
+    {
+        return $this->hasMany(KitchenEntry::class,'invoice_id');
+    }
+
+
 }

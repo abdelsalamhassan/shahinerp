@@ -50,9 +50,9 @@ class KitchenItemUnitsController extends Controller
         ]);
 
         $itemUnit = new KitchenItemUnit([
-            'item_unit_ar'      =>$request->item_unit_ar,
-            'item_unit_en'      =>$request->item_unit_en,
-            'added_by'                       =>Auth::user()->id
+            'item_unit_ar'  => $request->item_unit_ar,
+            'item_unit_en'  => $request->item_unit_en,
+            'added_by'      => Auth::user()->id
         ]);
 
         if($itemUnit->save()){
