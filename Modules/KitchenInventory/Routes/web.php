@@ -56,8 +56,8 @@ Route::prefix('kitcheninventory')->middleware(['auth','isActive'])->group(functi
     Route::put('Invoices/{purchaseInvoice}','KitchenInvoicesController@update');
     Route::get('Invoices/{purchaseInvoice}/download','KitchenInvoicesController@downloadInvoiceAttachment');
     Route::delete('Invoices/{purchaseInvoice}','KitchenInvoicesController@destroy');
-    Route::delete('InvoiceItem/{invoiceItem}','KitchenInvoicesController@deleteItem');
-    Route::post('InvoiceItem/{invoiceItem}/approve','KitchenInvoicesController@approve');
+    Route::delete('Invoices/{invoiceItem}/deleteItem','KitchenInvoicesController@deletePurchaseInvoiceItem');
+    Route::post('Invoices/{purchaseInvoice}/approve','KitchenInvoicesController@approveKitchenInvoice');
     //</editor-fold>
 
 

@@ -26,11 +26,11 @@ class CreateKitchenInvoicesTable extends Migration
             $table->integer('saved_by')->unsigned()->nullable()->default(null);
             $table->timestamp('saved_at')->nullable()->default(null);
 
-            $table->boolean('is_accounting_approved')->default(false);
+            $table->boolean('is_accounting_approved')->nullable()->default(null);
             $table->integer('accounting_approved_by')->unsigned()->nullable()->default(null);
             $table->timestamp('accounting_approved_at')->nullable()->default(null);
 
-            $table->boolean('is_finance_approved')->default(false);
+            $table->boolean('is_finance_approved')->nullable()->default(null);
             $table->integer('finance_approved_by')->unsigned()->nullable()->default(null);
             $table->timestamp('finance_approved_at')->nullable()->default(null);
 
@@ -54,6 +54,8 @@ class CreateKitchenInvoicesTable extends Migration
      */
     public function down()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('kitchen_invoices');
+        Schema::enableForeignKeyConstraints();
     }
 }

@@ -33,6 +33,8 @@ class CreateKitchenItemUnitsTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('item_units');
+        Schema::disableForeignKeyConstraints();
+        Schema::dropIfExists('kitchen_item_units');
+        Schema::enableForeignKeyConstraints();
     }
 }

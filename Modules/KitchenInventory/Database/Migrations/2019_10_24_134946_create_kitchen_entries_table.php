@@ -29,6 +29,7 @@ class CreateKitchenEntriesTable extends Migration
             $table->text('entry_attachment')->nullable()->default(null);
             $table->text('entry_notes')->nullable()->default(null);
             $table->boolean('is_opening_balance')->default(false);
+            $table->boolean('is_approved')->default(false);
             $table->integer('added_by')->unsigned();
 
             $table->foreign('item_id')->references('id')->on('kitchen_items');
@@ -48,6 +49,8 @@ class CreateKitchenEntriesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('kitchen_operations');
+        Schema::disableForeignKeyConstraints();
+        Schema::dropIfExists('kitchen_entries');
+        Schema::enableForeignKeyConstraints();
     }
 }

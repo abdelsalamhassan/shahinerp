@@ -34,6 +34,8 @@ class CreateKitchenQuantitiesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('kitchen_inventories');
+        Schema::disableForeignKeyConstraints();
+        Schema::dropIfExists('kitchen_quantities');
+        Schema::enableForeignKeyConstraints();
     }
 }

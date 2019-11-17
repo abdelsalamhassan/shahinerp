@@ -38,6 +38,8 @@ class CreateKitchenRequestItemsTable extends Migration
      */
     public function down()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('kitchen_request_items');
+        Schema::enableForeignKeyConstraints();
     }
 }

@@ -9,10 +9,10 @@ class KitchenQuantity extends Model
     protected $fillable = [
         'entry_id',
         'available_primary_quantity',
-        'available_secondary_quantity',
+        'available_secondary_quantity'
     ];
 
-    public function storeItemEntry(){
+    public function kitchenEntry(){
         return $this->belongsTo(KitchenEntry::class,'entry_id');
     }
 }
