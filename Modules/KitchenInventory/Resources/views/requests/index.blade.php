@@ -39,7 +39,7 @@
                     <div class="panel-body">
                         <div class="table-wrap">
                             <div class="table-responsive">
-                                <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
+                                <table id="datable_1" class="table table-condensed responsive table-hover table-bordered display txt-center" >
                                     <thead class="bg-primary txt-light">
                                         <tr>
                                             <th>#</th>

@@ -5,7 +5,7 @@
 @endsection
 
 @section('pageContent')
-    @if(!$kitchenRequest->is_sphpaved)
+    @if(!$kitchenRequest->is_saved)
     <!-- Form Row -->
     <div class="row">
         <div class="col-md-12">
@@ -181,7 +181,7 @@
                                         @endif
                                         @if(
                                             $kitchenRequest->is_saved && (
-                                                (($kitchenRequest->is_stores_approved === null)    && Auth::user()->hasPermission('Stores Approval','Update'))
+                                                (($kitchenRequest->is_approved === null)    && Auth::user()->hasPermission('Stores Approval','Update'))
                                                //(($kitchenRequestItem->is_stores_approved              && $kitchenRequestItem->is_purchases_approved === null)        && Auth::user()->hasPermission('Purchases Approval','Update'))
                                                // (($kitchenRequestItem->is_purchases_approved           && $kitchenRequestItem->is_finance_approved === null           && Auth::user()->hasPermission('Finance Approval','Update')))
                                                // (($kitchenRequestItem->is_finance_approved           && $kitchenRequestItem->is_cfo_approved === null           && Auth::user()->hasPermission('CFO Approval','Update'))) ||

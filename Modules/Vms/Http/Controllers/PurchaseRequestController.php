@@ -108,7 +108,6 @@ class PurchaseRequestController extends Controller
                 (($purchaseRequest->is_cfo_approved             && $purchaseRequest->is_approved === null)                  && Auth::user()->hasPermission('Management Approval','Update'))
             ))
         ){
-
             abort(403);
         }
 
