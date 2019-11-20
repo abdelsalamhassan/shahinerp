@@ -41,16 +41,15 @@ class KitchenRequestsController extends Controller
 //        }
 
         $request->validate([
-            'item_id'   => 'required|string',
-            'quantity'               => 'required|integer|exists:store_item_units,id',
-            'stock_quantity'            => 'integer|nullable|exists:vehicles,id',
+            'store_item_id'   => 'required|integer',
+            'quantity'               => 'required|integer',
+            'stock_quantity'            => 'integer|nullable',
 
         ]);
 
         $item_exists = KitchenRequestItem::where('item_id',$request->store_item_id)->where('request_id',$id)->first();
-
-        if(count($item_exists)){
-            return back()->withErrors(['error_msg'=>'تمت إضافة الخدمة مسبقا لطلب الشراء'])->withInput($request->input());
+        if($item_exists){
+            return back()->withErrors(['error_msg'=>'تمت إضافة الصنف مسبقا لطلب الشراء'])->withInput($request->input());
         }
 
 //        dd($request->all(), $id);

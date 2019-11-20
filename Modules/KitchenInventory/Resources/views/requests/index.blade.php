@@ -63,13 +63,14 @@
                                                 @if(!$kitchenRequest->is_saved)
                                                     <span class="label label-default font-15 bold">تحت الإنشاء</span>
 
-                                                @elseif(!$kitchenRequest->is_stores_approved)
-                                                    <span class="label label-danger font-15 bold">مرفوض من قبل المستودع</span>
+                                                @elseif($kitchenRequest->is_approved === null)
+                                                    <span class="label label-primary font-15 bold">بإنتظار موافقة المالية</span>
+
+                                                @elseif(!$kitchenRequest->is_approved)
+                                                    <span class="label label-danger font-15 bold">مرفوض من قبل المالية</span>
 
                                                 @elseif($kitchenRequest->is_approved)
                                                     <span class="label label-success font-15 bold">موافق عليه</span>
-                                                @elseif(!$kitchenRequest->is_approved)
-                                                    <span class="label label-danger font-15 bold">مرفوض</span>
                                                 @else
                                                     <span class="label label-warning font-15 bold">غير معرف</span>
                                                 @endif

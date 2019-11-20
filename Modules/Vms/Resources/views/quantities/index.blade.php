@@ -18,7 +18,6 @@
                             <ul role="tablist" class="nav nav-pills nav-pills-rounded" id="store_quantities_tab_menu">
                                 <li class="active" role="presentation"><a aria-expanded="true"  data-toggle="tab" role="tab" id="free_quantities_tab_lnk" href="#free_quantities_table_tab">مواد مستودع الورشة</a></li>
                                 <li role="presentation"><a  data-toggle="tab" id="reserved_quantities_table_lnk" role="tab" href="#reserved_quantities_table_tab" aria-expanded="false">المواد المخصصة للمركبات</a></li>
-
                             </ul>
                             <div class="tab-content" id="store_quantities_tab">
                                 <div id="free_quantities_table_tab" class="tab-pane fade active in" role="tabpanel">
@@ -33,7 +32,6 @@
                                                     <th>الخيارات</th>
                                                 </tr>
                                                 </thead>
-
                                                 <tbody>
                                                 @forelse($itemsFreeQuantities as $freeQuantity)
                                                     <tr>
@@ -82,7 +80,6 @@
                                                     <th>الخيارات</th>
                                                 </tr>
                                                 </thead>
-
                                                 <tbody>
                                                 @forelse($itemsReservations as $reservation)
                                                     @foreach($reservation->itemReservedQuantities as $reservedQuantity)
@@ -128,9 +125,7 @@
     </div>
     <!-- /DataTable Row -->
 
-
     @include('vms::storeIssues.issuesTable')
-
 
     <!-- Issue Free Material Modal -->
     <div id="modal_issue_free_qty" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">

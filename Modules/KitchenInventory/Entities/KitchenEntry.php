@@ -42,4 +42,10 @@ class KitchenEntry extends Model
     public function kitchenInvoice(){
         return $this->belongsTo(KitchenInvoice::class,'invoice_id');
     }
+    public function quantity(){
+        return $this->hasOne(KitchenQuantity::class);
+    }
+
+
+
 }

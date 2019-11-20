@@ -173,7 +173,7 @@
                             </div>
                         </div>
                         <hr class="light-grey-hr" />
-                        <h6>{{__('vms::vehicle.invoice_total_price')}} {{$purchaseInvoice->total_amount}}{{__('vms::vehicle.sar')}}</h6>
+                        <h6>{{__('إجمالى قيمة الفاتورة')}} {{$purchaseInvoice->total_amount}}{{__('vms::vehicle.sar')}}</h6>
                         <hr class="light-grey-hr" />
                         <div class="row">
                             <div class="col-sm-4">

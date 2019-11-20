@@ -1,0 +1,265 @@
+@extends('layouts.main')
+@section('pageContent')
+
+    <!-- DataTable Row -->
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="panel panel-default border-panel card-view">
+                <div class="panel-heading">
+                    <div class="pull-left">
+                        <h6 class="panel-title txt-dark">كميات المواد بالمستودع</h6>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="panel-wrapper collapse in">
+                    <div class="panel-body">
+                        <div  class="pills-struct">
+                            <ul role="tablist" class="nav nav-pills nav-pills-rounded" id="store_quantities_tab_menu">
+                                <li class="active" role="presentation"><a aria-expanded="true"  data-toggle="tab" role="tab" id="free_quantities_tab_lnk" href="#free_quantities_table_tab">مواد المستودع </a></li>
+                            </ul>
+                            <div class="tab-content" id="store_quantities_tab">
+                                <div id="free_quantities_table_tab" class="tab-pane fade active in" role="tabpanel">
+                                    <div class="table-wrap">
+                                        <div class="table-responsive">
+                                            <table class="table table-condensed table-hover table-bordered display txt-center datatables" >
+                                                <thead class="bg-primary txt-light">
+                                                <tr>
+                                                    <th>#</th>
+                                                    <th>إسم الصنف</th>
+                                                    <th> الكمية بالوحدة الفرعية</th>
+                                                    <th> الوحدة الفرعية</th>
+                                                    <th>الخيارات</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody>
+                                                @forelse($itemsFreeQuantities as $freeQuantity)
+                                                    <tr>
+                                                        <td>{{$loop->iteration}}</td>
+                                                        <td>
+                                                            {{--{{ $freeQuantity->itemType->item_type_ar }} -
+                                                            {{ $freeQuantity->itemTrademark->item_trademark_ar }} -
+                                                            {{ $freeQuantity->item_specifications }}--}}
+                                                            {{ $freeQuantity->item_description_ar }}
+                                                        </td>
+                                                        <td>{{ intval($freeQuantity->itemFreeQuantity())}}</td>
+                                                        <td>
+
+                                                            @if( $freeQuantity->itemFreeQuantity() )
+                                                                <form onsubmit="return false" class="inline-block">
+                                                                    <input type="hidden" class="hid_store_item_id" value="{{ $freeQuantity->id }}">
+                                                                    <input type="hidden" class="hid_free_qty" value="{{ intval($freeQuantity->itemFreeQuantity())}}">
+                                                                    <button class="btn btn-danger btn-icon-anim btn-square btn-xsm btn_issue_free_qty">
+                                                                        <i class="fa fa-minus"></i>
+                                                                    </button>
+                                                                </form>
+                                                            @endif
+                                                        </td>
+                                                    </tr>
+                                                @empty
+                                                @endforelse
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /DataTable Row -->
+
+    @include('kitcheninventory::issues.issues_table')
+
+    <!-- Issue Free Material Modal -->
+    {{--<div id="modal_issue_free_qty" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">--}}
+        {{--<div class="modal-dialog modal-lg">--}}
+            {{--<div class="modal-content">--}}
+                {{--<div class="modal-header">--}}
+                    {{--<button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>--}}
+                    {{--<h5 class="modal-title">صرف مواد من المستودع</h5>--}}
+                {{--</div>--}}
+                {{--<div class="modal-body">--}}
+                    {{--<div class="form-wrap">--}}
+                        {{--<form action="/kitcheninventory/StoreItemIssues/IssueFreeMaterial" method="post" enctype="multipart/form-data">--}}
+                            {{--@csrf--}}
+                            {{--<div class="row">--}}
+                                {{--<div class="form-group col-md-6">--}}
+                                    {{--<label class="control-label mb-10 text-left">إسم الصنف</label>--}}
+                                    {{--<select name="store_item_id" id="store_item_id" class="select2 form-control" >--}}
+                                        {{--@forelse($storeItems as $storeItem)--}}
+                                            {{--<option value="{{$storeItem->id}}" @if($storeItem->id == old('store_item_id')) selected @endif>--}}
+                                                {{--{{ $storeItem->itemType->item_type_ar }} ---}}
+                                                {{--{{ $storeItem->itemTrademark->item_trademark_ar }} ---}}
+                                                {{--{{ $storeItem->item_specifications }}--}}
+                                                {{--{{ $storeItem->item_description_ar }} - {{ $storeItem->itemUnit->item_unit_ar }}--}}
+                                            {{--</option>--}}
+                                        {{--@empty--}}
+                                        {{--@endforelse--}}
+                                    {{--</select>--}}
+                                {{--</div>--}}
+                                {{--<div class="form-group col-md-6">--}}
+                                    {{--<label class="control-label mb-10 text-left">صرف إلى</label>--}}
+                                    {{--<select name="vehicle_id" id="vehicle_id" class="form-control select2">--}}
+                                        {{--@forelse($vehicles as $vehicle)--}}
+                                            {{--<option value="{{$vehicle->id}}" @if($vehicle->id == old('vehicle_id')) selected @endif >{{$vehicle->vehicle_plate_no_en.' '.$vehicle->vehicle_plate_char_en }} - {{$vehicle->vehicle_plate_no_ar.' '.$vehicle->vehicle_plate_char_ar }}</option>--}}
+                                        {{--@empty--}}
+                                        {{--@endforelse--}}
+                                    {{--</select>--}}
+                                {{--</div>--}}
+                            {{--</div>--}}
+                            {{--<div class="row">--}}
+                                {{--<div class="form-group col-md-6">--}}
+                                    {{--<label class="control-label mb-10 text-left">--}}{{--__('kitcheninventory::vehicle.vehicle_driver_id')--}}{{--الكمية المطلوبة</label>--}}
+                                    {{--<input name="quantity" id="quantity" type="number" min="1" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >--}}
+                                {{--</div>--}}
+                                {{--<div class="form-group col-md-6">--}}
+                                    {{--<label for="attachment_notes" class="control-label mb-10">المرفق:</label>--}}
+                                    {{--<div class="fileinput fileinput-new input-group" data-provides="fileinput">--}}
+                                        {{--<div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>--}}
+                                        {{--<span class="input-group-addon fileupload btn btn-default btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">إختر المرفق</span> <span class="fileinput-exists btn-text">تغيير</span>--}}
+                                        {{--<input type="file" name="issue_attachment" id="issue_attachment" class="upload" >--}}
+                                    {{--</span>--}}
+                                        {{--<a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text"> حذف</span></a>--}}
+                                    {{--</div>--}}
+                                {{--</div>--}}
+                            {{--</div>--}}
+                            {{--<div class="row">--}}
+                                {{--<div class="form-group col-md-6">--}}
+                                    {{--<label class="control-label mb-10 text-left">الملاحظات</label>--}}
+
+                                    {{--<textarea name="issue_notes" id="issue_notes" class="form-control" rows="3" style="resize: none;"></textarea>--}}
+                                {{--</div>--}}
+                            {{--</div>--}}
+                            {{--<div class="form-group pt-30 col-md-2">--}}
+                                {{--<button type="submit" class="btn btn-primary btn-icon-anim">إضافة</button>--}}
+                            {{--</div>--}}
+                        {{--</form>--}}
+                    {{--</div>--}}
+                {{--</div>--}}
+                {{--<div class="modal-footer">--}}
+                    {{--<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>--}}
+                {{--</div>--}}
+            {{--</div>--}}
+        {{--</div>--}}
+    {{--</div>--}}
+
+    <!-- Issue Reserved Material Modal -->
+    {{--<div id="modal_issue_reserved_qty" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">--}}
+        {{--<div class="modal-dialog modal-lg">--}}
+            {{--<div class="modal-content">--}}
+                {{--<div class="modal-header">--}}
+                    {{--<button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>--}}
+                    {{--<h5 class="modal-title">صرف مواد مخصصة من المستودع</h5>--}}
+                {{--</div>--}}
+                {{--<div class="modal-body">--}}
+                    {{--<div class="form-wrap">--}}
+                        {{--<form action="/kitcheninventory/StoreItemIssues/IssueReservedMaterial" method="post" enctype="multipart/form-data">--}}
+                            {{--@csrf--}}
+                            {{--<input type="hidden" name="quantity_id" id="hid_issue_qty_id" required >--}}
+                            {{--<div class="row">--}}
+                                {{--<div class="form-group col-md-6">--}}
+                                    {{--<label class="control-label mb-10 text-left">إسم الصنف</label>--}}
+                                    {{--<select disabled name="store_item_id" id="issue_store_item_id" class="select2 form-control" >--}}
+                                        {{--@forelse($storeItems as $storeItem)--}}
+                                            {{--<option value="{{$storeItem->id}}" @if($storeItem->id == old('store_item_id')) selected @endif>--}}
+                                                {{--{{ $storeItem->itemType->item_type_ar }} ---}}
+                                                {{--{{ $storeItem->itemTrademark->item_trademark_ar }} ---}}
+                                                {{--{{ $storeItem->item_specifications }}--}}
+                                                {{--{{ $storeItem->item_description_ar }} - {{ $storeItem->itemUnit->item_unit_ar }}--}}
+                                            {{--</option>--}}
+                                        {{--@empty--}}
+                                        {{--@endforelse--}}
+                                    {{--</select>--}}
+                                {{--</div>--}}
+                                {{--<div class="form-group col-md-6">--}}
+                                    {{--<label class="control-label mb-10 text-left">صرف إلى</label>--}}
+                                    {{--<select name="vehicle_id" id="issue_vehicle_id" class="form-control select2">--}}
+                                        {{--@forelse($vehicles as $vehicle)--}}
+                                            {{--<option value="{{$vehicle->id}}" @if($vehicle->id == old('vehicle_id')) selected @endif >{{$vehicle->vehicle_plate_no_en.' '.$vehicle->vehicle_plate_char_en }} - {{$vehicle->vehicle_plate_no_ar.' '.$vehicle->vehicle_plate_char_ar }}</option>--}}
+                                        {{--@empty--}}
+                                        {{--@endforelse--}}
+                                    {{--</select>--}}
+                                {{--</div>--}}
+                            {{--</div>--}}
+                            {{--<div class="row">--}}
+                                {{--<div class="form-group col-md-6">--}}
+                                    {{--<label class="control-label mb-10 text-left">--}}{{--__('kitcheninventory::vehicle.vehicle_driver_id')--}}{{--الكمية المطلوبة</label>--}}
+                                    {{--<input name="quantity" id="quantity" type="number" min="1" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >--}}
+                                {{--</div>--}}
+                                {{--<div class="form-group col-md-6">--}}
+                                    {{--<label for="attachment_notes" class="control-label mb-10">المرفق:</label>--}}
+                                    {{--<div class="fileinput fileinput-new input-group" data-provides="fileinput">--}}
+                                        {{--<div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>--}}
+                                        {{--<span class="input-group-addon fileupload btn btn-default btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">إختر المرفق</span> <span class="fileinput-exists btn-text">تغيير</span>--}}
+                                        {{--<input type="file" name="issue_attachment" id="issue_attachment" class="upload" >--}}
+                                    {{--</span>--}}
+                                        {{--<a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text"> حذف</span></a>--}}
+                                    {{--</div>--}}
+                                {{--</div>--}}
+                            {{--</div>--}}
+                            {{--<div class="row">--}}
+                                {{--<div class="form-group col-md-6">--}}
+                                    {{--<label class="control-label mb-10 text-left">الملاحظات</label>--}}
+
+                                    {{--<textarea name="issue_notes" id="issue_notes" class="form-control" rows="3" style="resize: none;"></textarea>--}}
+                                {{--</div>--}}
+                            {{--</div>--}}
+                            {{--<div class="form-group pt-30 col-md-2">--}}
+                                {{--<button type="submit" class="btn btn-primary btn-icon-anim">إضافة</button>--}}
+                            {{--</div>--}}
+                        {{--</form>--}}
+                    {{--</div>--}}
+                {{--</div>--}}
+                {{--<div class="modal-footer">--}}
+                    {{--<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>--}}
+                {{--</div>--}}
+            {{--</div>--}}
+        {{--</div>--}}
+    {{--</div>--}}
+
+@endsection
+
+@section('addCustomScripts')
+    <script>
+        $(document).ready(function(){
+            $('button.btn_issue_free_qty').click(function () {
+                var item_id = parseInt($(this).parent().find('input.hid_store_item_id').val());
+                var qty     = parseInt($(this).parent().find('input.hid_free_qty').val());
+                if(isNaN(item_id) || isNaN(qty) || item_id < 1 || qty <1){
+                    showError('خطا','خطا فى بيانات أو كمية الصنف ')
+                }else{
+                    $('select#store_item_id option').attr('disabled',true);
+                    $("select#store_item_id option[value='"+item_id+"']").attr('disabled',false);
+                    $('select#store_item_id').val(item_id).select2().trigger('change');
+                    $('input#quantity').attr('max',qty).val(qty);
+                    $('div#modal_issue_free_qty').modal();
+                }
+            });
+
+            $('button.btn_issue_reserved_qty').click(function () {
+                var item_id     = parseInt($(this).parent().find('input.hid_item_id').val());
+                var vehicle_id  = parseInt($(this).parent().find('input.hid_vehicle_id').val());
+                var qty_id      = parseInt($(this).parent().find('input.hid_qty_id').val());
+                var qty         = parseInt($(this).parent().find('input.hid_qty').val());
+                if(isNaN(item_id) || isNaN(vehicle_id) || isNaN(qty_id) || isNaN(qty) || item_id < 1 || vehicle_id <1 || qty_id < 1 || qty <1){
+                    showError('خطا','خطا فى بيانات أو كمية الصنف ')
+                }else{
+                    $('select#issue_store_item_id').val(item_id).trigger('change');
+
+                    $('select#issue_vehicle_id option').attr('disabled',true);
+                    $("select#issue_vehicle_id option[value='"+vehicle_id+"']").attr('disabled',false);
+                    $('select#issue_vehicle_id').val(vehicle_id).select2().trigger('change');
+
+                    $('input#hid_issue_qty_id').val(qty_id);
+                    $('input#quantity').attr('max',qty).val(qty);
+                    $('div#modal_issue_reserved_qty').modal();
+                }
+            });
+        });
+    </script>
+    @include('kitcheninventory::issues.script')
+@endsection
