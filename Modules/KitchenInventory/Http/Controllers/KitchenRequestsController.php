@@ -235,8 +235,8 @@ class KitchenRequestsController extends Controller
             'items.kitchenItem.itemSecondaryUnit'
         ]);
 
-        dd($kitchen_request->items);
-        return view('vms::purchase.print',compact(['pageTitle','kitchen_request']));
+//        dd($kitchen_request->items);
+        return view('kitcheninventory::requests.print',compact(['pageTitle','kitchen_request']));
 
 //        $html = \View::make('vms::purchase.print',compact(['pageTitle','purchaseRequest']));
 //        $pdf = new PDF();
