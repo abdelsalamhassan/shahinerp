@@ -328,7 +328,6 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
 //    Route::delete('StoreItemEntries/{storeItemEntry}','StoreItemEntryController@destroy');
     //</editor-fold>
 
-
     /* Store Items Issues */
     //<editor-fold>
     Route::get('StoreItemIssues','StoreItemIssueController@index');
