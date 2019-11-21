@@ -46,7 +46,10 @@ class KitchenItem extends Model
     }
     public function getQuantityAttribute()
     {
-        return intval($this->itemsEntries()->sum('secondary_unit_quantity'));
+        return intval($this->itemsEntries()
+            ->sum('secondary_unit_quantity')
+        )
+            ;
     }
 
 

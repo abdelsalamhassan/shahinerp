@@ -13,6 +13,6 @@ class KitchenQuantity extends Model
     ];
 
     public function kitchenEntry(){
-        return $this->belongsTo(KitchenEntry::class,'entry_id');
+        return $this->belongsTo(KitchenEntry::class);
     }
 }

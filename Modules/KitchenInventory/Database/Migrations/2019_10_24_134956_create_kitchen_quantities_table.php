@@ -17,6 +17,8 @@ class CreateKitchenQuantitiesTable extends Migration
             $table->increments('id');
 
             $table->integer('entry_id')->unsigned();
+            $table->integer('item_id')->unsigned();
+
             $table->double('available_primary_quantity',7,2);
             $table->double('available_secondary_quantity',7,2);
 
