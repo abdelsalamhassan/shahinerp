@@ -12,7 +12,8 @@ class KitchenItem extends Model
     use SoftDeletes;
 
     protected $appends = [
-        'quantity',
+        'primary_quantity',
+        'secondary_quantity',
         'price'
     ];
 
@@ -44,13 +45,24 @@ class KitchenItem extends Model
     {
         return $this->hasMany(KitchenEntry::class,'item_id');
     }
-    public function getQuantityAttribute()
+    public function itemsQuantity()
     {
-        return intval($this->itemsEntries()
-            ->sum('secondary_unit_quantity')
+        return $this->hasMany(KitchenQuantity::class,'item_id');
+    }
+    public function getSecondaryQuantityAttribute()
+    {
+        return intval($this->itemsQuantity()
+            ->sum('available_secondary_quantity')
         )
             ;
     }
+    public function getPrimaryQuantityAttribute()
+        {
+            return intval($this->itemsQuantity()
+                ->sum('available_primary_quantity')
+            )
+                ;
+        }
 
 
 }

@@ -23,61 +23,27 @@ class KitchenIssuesController extends Controller
 //            abort(403);
 //        }
 
-//        $storeItems          = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit','user'])->latest()->get();
-//        $vehicles            = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
-//        $storeIssues         = StoreItemIssue::with(['storeItem','vehicle','user'])->latest()->get();
-//        dd($storeIssues);
-//        $itemsFreeQuantities = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit'])->get();
-//        $itemsReservations   = StoreItem::whereHas('itemQuantities',function ($query){
-//            $query->whereNotNull('vehicle_id');
-//            $query->where('available_quantity', '>', 0);
-//        })->with(['itemType.itemClassification','itemTrademark','itemUnit','itemReservedQuantities'])->get();
-//        dd($itemsFreeQuantities,$itemsReservations);
 
         $pageTitle      = 'مخرجات المستودع';
 
-        $native = DB::select('select kitchen_items.item_description_ar,kitchen_items.item_description_ar,kitchen_items.item_description_ar  
-                                    from kitchen_quantities,kitchen_entries,kitchen_items,kitchen_item_units
-                                    WHERE kitchen_quantities.entry_id = kitchen_entries.id
-//                                  AND   kitchen_quantities.available_secondary_quantity = course.student_id
-//                                  AND  kitchen_quantities.available_secondary_quantity = course.student_id
-                                    GROUP BY item_id ;
-                                    ');
-
-        dd($native);
-
         $items = KitchenItem::with([
-//            'itemsEntries.quantity' => function($query) {
-//                $query->select('messages.user_id');
-//                $query->groupBy('user_id');
-//            },
-//            'itemPrimaryUnit',
-//            'itemSecondaryUnit',
-            'itemsEntries'
-                => function($query) {
-                    $query->sum('kitchen_quantities.available_secondary_quantity');
-                    $query->groupBy('kitchen_entries.item_id');
-                },
+            'itemsEntries' ,
+            'itemsQuantity',
+            'itemSecondaryUnit'
         ])
         ->get();
-        dd($items);
 
-//        $new = KitchenQuantity::
-//        leftjoin('kitchen_entries','kitchen_entries.id','=','entry_id')
-//       ->leftjoin('kitchen_items','kitchen_items.id','=','kitchen_entries.item_id')
-////       ->leftjoin('kitchen_item_units','kitchen_item_units.id','=','kitchen_items.item_primary_unit_id')
-//       ->leftjoin('kitchen_item_units','kitchen_item_units.id','=','kitchen_items.item_secondary_unit_id')
-//       ->get()->sum('available_secondary_quantity');
-//        dd($new);
+//        dd(
+//            $items[0]->item_description_ar,
+////            $items[0]->itemPrimaryUnit->item_unit_ar,
+//            $items[0]->itemSecondaryUnit->item_unit_ar,
+////            $items[0]->primary_quantity,
+//            $items[0]->secondary_quantity
+//
+//        );
 
-//        $entry = KitchenEntry::get()->groupby('item_id');
-//        dd($entry);
-//        $itemsFreeQuantities  = KitchenItem::with('itemsEntries')
-//        ->get();
-////            ->groupBy('kitchenEntry.item_id')
-//        dd($itemsFreeQuantities[0]->quantity);
         $storeIssues= [] ;
-        return view('kitcheninventory::issues.index',compact(['pageTitle','itemsFreeQuantities','storeIssues']));
+        return view('kitcheninventory::issues.index',compact(['pageTitle','items','storeIssues']));
     }
 
 
