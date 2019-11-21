@@ -7,6 +7,7 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\KitchenInventory\Entities\KitchenEntry;
+use Modules\KitchenInventory\Entities\KitchenIssue;
 use Modules\KitchenInventory\Entities\KitchenItem;
 use Modules\KitchenInventory\Entities\KitchenQuantity;
 use Modules\Vms\Entities\StoreItem;
@@ -33,6 +34,7 @@ class KitchenIssuesController extends Controller
         ])
         ->get();
 
+        $storeIssues = KitchenIssue::with(['issueQuantities'])->get();
 //        dd(
 //            $items[0]->item_description_ar,
 ////            $items[0]->itemPrimaryUnit->item_unit_ar,

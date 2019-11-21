@@ -96,15 +96,7 @@
                                         @endforelse
                                     </select>
                                 </div>
-                                <div class="form-group col-md-6">
-                                    <label class="control-label mb-10 text-left">صرف إلى</label>
-                                    <select name="vehicle_id" id="vehicle_id" class="form-control select2">
-                                        @forelse($vehicles as $vehicle)
-                                            <option value="{{$vehicle->id}}" @if($vehicle->id == old('vehicle_id')) selected @endif >{{$vehicle->vehicle_plate_no_en.' '.$vehicle->vehicle_plate_char_en }} - {{$vehicle->vehicle_plate_no_ar.' '.$vehicle->vehicle_plate_char_ar }}</option>
-                                        @empty
-                                        @endforelse
-                                    </select>
-                                </div>
+
                             </div>
                             <div class="row">
                                 <div class="form-group col-md-6">
