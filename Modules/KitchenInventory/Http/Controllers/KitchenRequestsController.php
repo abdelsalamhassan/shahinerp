@@ -2,6 +2,7 @@
 
 namespace Modules\KitchenInventory\Http\Controllers;
 
+use function dd;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
@@ -215,7 +216,47 @@ class KitchenRequestsController extends Controller
         }
     }
 
+    public function printPurchaseRequest(KitchenRequest $kitchen_request){
 
+        /*if(!Auth::user()->hasPermission('Kitchen Requests','Read')){
+            abort(403);
+        }*/
+
+        /*$html = '<h1>طلب شراء</h1>';
+        PDF::SetTitle('رقم طلب الشراء');
+        PDF::SetFont('aealarabiya', '', 18);
+        PDF::AddPage();
+        PDF::writeHTML($html, true, false, true, false, '');
+        PDF::Output('hello_world.pdf');*/
+        $pageTitle = 'PR';
+
+        $kitchen_request->load([
+            'items.kitchenItem.itemPrimaryUnit',
+            'items.kitchenItem.itemSecondaryUnit'
+        ]);
+
+//        dd($kitchen_request->items);
+        return view('kitcheninventory::requests.print',compact(['pageTitle','kitchen_request']));
+
+//        $html = \View::make('vms::purchase.print',compact(['pageTitle','purchaseRequest']));
+//        $pdf = new PDF();
+
+        PDF::SetTitle('Hello World');
+        PDF::AddPage();
+        PDF::writeHTML($html, true, false, true, false, '');
+        PDF::Output($purchaseRequest->request_number.'.pdf');
+
+        /*        $pageTitle          = 'طلبات الشراء';
+				$purchaseRequest->load([
+					'items.storeItem.itemType',
+					'items.storeItem.itemTrademark',
+					'items.storeItem.itemUnit',
+					'items.vehicle',
+					'services.unit',
+					'services.vehicle',
+				]);
+				return view('vms::purchase.print',compact(['pageTitle','purchaseRequest']));*/
+    }
 
     /**
      * downloadRequestAttachment the specified resource in storage.
