@@ -4,7 +4,7 @@ namespace Modules\KitchenInventory\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 
-class IssueOrder extends Model
+class KitchenIssueOrder extends Model
 {
     protected $fillable = [];
 
