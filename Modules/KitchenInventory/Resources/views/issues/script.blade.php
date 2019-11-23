@@ -1,7 +1,6 @@
 <script>
     $(document).ready(function () {
 
-
         $('button.btn_issue_free_qty').click(function () {
             var item_id = parseInt($(this).parent().find('input.hid_store_item_id').val());
             var qty = parseInt($(this).parent().find('input.hid_free_qty').val());
@@ -36,7 +35,6 @@
             }
         });
 
-
         $('button.btn_return_qty').click(function () {
             var issue_id = parseInt($(this).parent().find('input.hid_issue_id').val());
             var item_id = parseInt($(this).parent().find('input.hid_issue_item_id').val());
@@ -56,9 +54,4 @@
         });
     });
 
-    function uploadAttachment(issue_id) {
-        action_url = '/kitcheninventory/StoreItemIssues/' + issue_id + '/upload';
-        $('form#frm_add_issue_attachment').attr('action', action_url);
-        $('div#issue_attachment_modal').modal();
-    }
 </script>

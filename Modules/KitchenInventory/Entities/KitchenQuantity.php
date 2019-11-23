@@ -8,6 +8,7 @@ class KitchenQuantity extends Model
 {
     protected $fillable = [
         'entry_id',
+        'item_id',
         'available_primary_quantity',
         'available_secondary_quantity'
     ];
@@ -15,7 +16,7 @@ class KitchenQuantity extends Model
 
     public function kitchenEntry()
     {
-        return $this->hasOne(KitchenQuantity::class,'entry_id');
+        return $this->belongsTo(KitchenEntry::class,'entry_id');
     }
     public function KitchenItem()
     {
