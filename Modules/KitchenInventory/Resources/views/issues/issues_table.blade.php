@@ -12,7 +12,8 @@
                 <div class="panel-body">
                     <div class="table-wrap">
                         <div class="table-responsive">
-                            <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
+                            <table id="datable_1"
+                                   class="table table-condensed table-hover table-bordered display txt-center">
                                 <thead class="bg-primary txt-light">
                                 <tr>
                                     <th>#</th>
@@ -47,20 +48,24 @@
                                         <td>{{$issue->created_at}}</td>
                                         <td>
                                             @if($issue->issue_attachment)
-                                                <a href="/kitcheninventory/StoreItemIssues/{{$issue->id}}/download" target="_blank">
+                                                <a href="/kitcheninventory/StoreItemIssues/{{$issue->id}}/download"
+                                                   target="_blank">
                                                     <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-download"></i>
                                                     </button>
                                                 </a>
                                             @else
-                                                <button class="btn btn-default btn-icon-anim btn-square btn-xsm" onclick="uploadAttachment('{{$issue->id}}')">
+                                                <button class="btn btn-default btn-icon-anim btn-square btn-xsm"
+                                                        onclick="uploadAttachment('{{$issue->id}}')">
                                                     <i class="fa fa-upload"></i>
                                                 </button>
                                             @endif
-                                            <form class="inline-block frm_del_vClassification" method="post" action="/kitcheninventory/StoreItemIssues/{{$issue->id}}">
+                                            <form class="inline-block frm_del_vClassification" method="post"
+                                                  action="/kitcheninventory/StoreItemIssues/{{$issue->id}}">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="btn btn-danger btn-icon-anim btn-square btn-xsm">
+                                                <button type="submit"
+                                                        class="btn btn-danger btn-icon-anim btn-square btn-xsm">
                                                     <i class="fa fa-trash"></i>
                                                 </button>
                                             </form>
@@ -80,7 +85,8 @@
 <!-- /DataTable Row -->
 
 <!-- Issue Attachments Modal -->
-<div id="issue_attachment_modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+<div id="issue_attachment_modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+     aria-hidden="true" style="display: none;">
     <div class="modal-dialog bd-example-modal-lg">
         <div class="modal-content">
             <div class="modal-header">
@@ -91,16 +97,26 @@
                 <form id="frm_add_issue_attachment" method="post" action="" enctype="multipart/form-data">
                     @csrf
                     <div class="form-group">
-                        <label for="attachment_notes" class="control-label mb-10">{{__('vms::vehicle.attachment')}}</label>
+                        <label for="attachment_notes"
+                               class="control-label mb-10">{{__('vms::vehicle.attachment')}}</label>
                         <div class="fileinput fileinput-new input-group" data-provides="fileinput">
-                            <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
-                            <span class="input-group-addon fileupload btn btn-info btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">{{__('vms::vehicle.choose_attachment')}}</span> <span class="fileinput-exists btn-text">{{__('vms::vehicle.change')}}</span>
-                                <input type="file" name="add_issue_attachment" id="add_issue_attachment" class="upload" required>
-                            </span><a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text">{{__('vms::vehicle.delete')}}</span></a>
+                            <div class="form-control" data-trigger="fileinput"><i
+                                        class="glyphicon glyphicon-file fileinput-exists"></i> <span
+                                        class="fileinput-filename"></span></div>
+                            <span class="input-group-addon fileupload btn btn-info btn-anim btn-file"><i
+                                        class="fa fa-upload"></i> <span
+                                        class="fileinput-new btn-text">{{__('vms::vehicle.choose_attachment')}}</span> <span
+                                        class="fileinput-exists btn-text">{{__('vms::vehicle.change')}}</span>
+                                <input type="file" name="add_issue_attachment" id="add_issue_attachment" class="upload"
+                                       required>
+                            </span><a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists"
+                                      data-dismiss="fileinput"><i class="fa fa-trash"></i><span
+                                        class="btn-text">{{__('vms::vehicle.delete')}}</span></a>
                         </div>
                     </div>
                     <div class="form-group">
-                        <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.add_attachment')}}</button>
+                        <button type="submit"
+                                class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.add_attachment')}}</button>
                     </div>
                 </form>
                 </table>

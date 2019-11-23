@@ -12,11 +12,13 @@ class KitchenQuantity extends Model
         'available_secondary_quantity'
     ];
 
-    public function kitchenEntry(){
-        return $this->belongsTo(KitchenEntry::class);
-    }
-    public function quantity()
+
+    public function kitchenEntry()
     {
         return $this->hasOne(KitchenQuantity::class,'entry_id');
+    }
+    public function KitchenItem()
+    {
+        return $this->belongsTo(KitchenItem::class,'item_id');
     }
 }
