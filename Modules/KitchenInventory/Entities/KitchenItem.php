@@ -53,8 +53,7 @@ class KitchenItem extends Model
     {
         return intval($this->itemsQuantity()
             ->sum('available_secondary_quantity')
-        )
-            ;
+        );
     }
     public function getPrimaryQuantityAttribute()
         {

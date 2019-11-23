@@ -1,3 +1,6 @@
+@extends('layouts.main')
+@section('pageContent')
+
 <!-- DataTable Row -->
 <div class="row">
     <div class="col-sm-12">
@@ -128,4 +131,10 @@
     </div>
 </div>
 
+@endsection
+
+@section('addCustomScripts')
+
+    @include('kitcheninventory::issues.script')
+@endsection
 
