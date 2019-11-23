@@ -8,6 +8,7 @@ class KitchenIssue extends Model
 {
     protected $fillable = [
         'item_id',
+        'issue_order_id',
         'total_secondary_quantity',
         'total_price',
         'issue_attachment',
@@ -23,4 +24,5 @@ class KitchenIssue extends Model
     {
         return $this->belongsTo(KitchenItem::class,'item_id');
     }
+    
 }
