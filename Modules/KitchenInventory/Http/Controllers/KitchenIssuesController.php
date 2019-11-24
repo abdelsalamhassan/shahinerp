@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Modules\KitchenInventory\Entities\KitchenIssue;
+use Modules\KitchenInventory\Entities\KitchenIssueOrder;
 use Modules\KitchenInventory\Entities\KitchenItem;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -34,7 +35,7 @@ class KitchenIssuesController extends Controller
         return view('kitcheninventory::issues.index',compact(['pageTitle','items','storeIssues']));
     }
 
-    public function issueFreeQuantity(Request $request)
+    public function issueFreeQuantity(Request $request ,$id)
     {
 //        if(!Auth::user()->hasPermission('Store Issues','Create')){
 //            abort(403);
@@ -42,7 +43,6 @@ class KitchenIssuesController extends Controller
 
         $request->validate([
             'store_item_id'         => 'required|integer|exists:kitchen_items,id',
-//            'issue_order_id'            => 'required|integer|exists:kitchen_issue_orders,id',
             'quantity'              => 'required|integer|min:1',
         ]);
 
@@ -58,12 +58,15 @@ class KitchenIssuesController extends Controller
                 return back()->withErrors(['error_msg'=>'فشلت عملية إيجاد كمية الصنف بالمستودع']);
             }
             try{
+                ///////// calculation begin //////////
                 $total_price = 0 ;
                 DB::beginTransaction();
                 foreach ($freeQuantities as $freeQuantity){
                     if($quantity > 0){
                             if($freeQuantity->available_secondary_quantity < $quantity)
                             {
+                                /////////set object of issue_quantities calculation  //////////
+
                                 $issueQuantities[$freeQuantity->id] =
                                 [
                                     'primary_unit_quantity'  => $freeQuantity->available_primary_quantity,
@@ -72,13 +75,17 @@ class KitchenIssuesController extends Controller
                                     'secondary_unit_price'  => $freeQuantity->kitchenEntry->secondary_unit_price,
                                     'total_price'  => $freeQuantity->kitchenEntry->total_price,
                                 ];
+                                /////////quantity free charge and get total price calculation  //////////
+
                                 $quantity-=$freeQuantity->available_secondary_quantity;
-                                $freeQuantity->available_primary_quantity = 0;
-                                $freeQuantity->available_secondary_quantity = 0;
                                 $total_price += $freeQuantity->kitchenEntry->total_price;
+//                                $freeQuantity->available_primary_quantity = 0;
+//                                $freeQuantity->available_secondary_quantity = 0;
                             }
                             else
                             {
+                                /////////set object of issue_quantities calculation  //////////
+
                                 $issueQuantities[$freeQuantity->id] =
                                 [
                                     'primary_unit_quantity'  => $quantity/$freeQuantity->kitchenEntry->unit_quantity_coefficient ,
@@ -88,9 +95,12 @@ class KitchenIssuesController extends Controller
                                     'total_price'  => $quantity*$freeQuantity->kitchenEntry->secondary_unit_price,
 
                                 ];
-                                $freeQuantity->available_secondary_quantity-=$quantity;
-                                $freeQuantity->available_primary_quantity = $freeQuantity->available_secondary_quantity * $freeQuantity->kitchenEntry->unit_quantity_coefficient ;
+                                /////////quantity free charge and get total price calculation  //////////
+//
+                                $total_price += $quantity * $freeQuantity->kitchenEntry->secondary_unit_price ;
                                 $quantity = 0;
+//                                $freeQuantity->available_secondary_quantity-=$quantity;
+//                                $freeQuantity->available_primary_quantity = $freeQuantity->available_secondary_quantity * $freeQuantity->kitchenEntry->unit_quantity_coefficient ;
                             }
                             $freeQuantity->save();
 
@@ -99,14 +109,19 @@ class KitchenIssuesController extends Controller
                     }
                 }
 
+                /////////create issue with total price with issue quantities//////////
+
+
                 $issue = new KitchenIssue([
                     'item_id'           => $request->store_item_id,
-//                    'issue_order_id'    => $id,
+                    'issue_order_id'    => $id,
                     'quantity'          => $request->quantity,
                     'total_price'       => $total_price,
                 ]);
                 $issue->save();
-                $issue->issueQuantities()->attach($issueQuantities);
+//                $issue->issueQuantities()->attach($issueQuantities);
+
+
 
                 DB::commit();
                 return back()->with('success_msg','تمت عملية صرف المواد بنجاح');
@@ -116,6 +131,35 @@ class KitchenIssuesController extends Controller
             }
         }
 
+
+
+    }
+
+    public function issuesSaved(Request $request, KitchenIssueOrder $issueOrder)
+    {
+//        if(!Auth::user()->hasPermission('Store Issues','Create')){
+//            abort(403);
+//        }
+
+            $request->validate([
+                'is_saved'         => 'required|integer',
+            ]);
+
+        /////////set total price for issue order calculation by relation //////////
+        $issue_order->total_price = $issue_order->totalPrice() ; /////relation
+        $issue_order->is_saved = $request->is_saved;
+        $issue_order->saved_by = Auth::id() ;
+        $issue_order->saved_at = $issue_order->totalPrice ;
+        $issue_order->save();
+
+        ////////////////////begin calc of quantity transaction /////////////////////////
+       $quantities =   $issue_order->issues->issueQuantity ;
+
+
+       foreach($quantities as $quantity)
+       {
+        dd(  $quantity->pivot);
+       }
 
 
     }

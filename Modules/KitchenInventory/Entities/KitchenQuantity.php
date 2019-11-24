@@ -22,4 +22,6 @@ class KitchenQuantity extends Model
     {
         return $this->belongsTo(KitchenItem::class,'item_id');
     }
+
+
 }
