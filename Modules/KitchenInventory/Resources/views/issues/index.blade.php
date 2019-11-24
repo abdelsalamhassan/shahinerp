@@ -7,7 +7,7 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">كميات المواد بالمستودع</h6>
+                        <h6 class="panel-title txt-dark">كميات المواد بالمطبخ</h6>
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -18,7 +18,7 @@
                                 <li class="active" role="presentation">
                                     <a aria-expanded="true" data-toggle="tab"
                                        role="tab" id="free_quantities_tab_lnk"
-                                       href="#free_quantities_table_tab">مواد المستودع </a>
+                                       href="#free_quantities_table_tab">مواد المطبخ </a>
                                 </li>
                             </ul>
                             <div class="tab-content" id="store_quantities_tab">
@@ -32,7 +32,8 @@
                                                     <th>إسم الصنف</th>
                                                     <th> الكمية بالوحدة الفرعية</th>
                                                     <th> الوحدة الفرعية</th>
-                                                    <th>الاخراج</th>
+                                                    <th> السعر </th>
+                                                    <th> الاخراج</th>
                                                 </tr>
                                                 </thead>
                                                 <tbody>
@@ -42,6 +43,7 @@
                                                         <td> {{ $item->item_description_ar }}</td>
                                                         <td>{{ $item->itemSecondaryUnit->item_unit_ar}}</td>
                                                         <td>{{ $item->secondary_quantity}}</td>
+                                                        <td>{{ $item->price}}</td>
                                                         <td>
                                                             @if( $item->secondary_quantity)
                                                                 <form onsubmit="return false" class="inline-block">
@@ -73,7 +75,7 @@
     </div>
     <!-- /DataTable Row -->
 
-    {{--@include('kitcheninventory::issues.issues_table')--}}
+    @include('kitcheninventory::issues.issues_table')
 
     <!-- Issue Free Material Modal -->
     <div id="modal_issue_free_qty" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
@@ -110,30 +112,6 @@
                                            value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif">
                                 </div>
 
-                            </div>
-                            <div class="row">
-
-                                <div class="form-group col-md-6">
-                                    <label for="attachment_notes" class="control-label mb-10">المرفق:</label>
-                                    <div class="fileinput fileinput-new input-group" data-provides="fileinput">
-                                        <div class="form-control" data-trigger="fileinput"><i
-                                                    class="glyphicon glyphicon-file fileinput-exists"></i> <span
-                                                    class="fileinput-filename"></span></div>
-                                        <span class="input-group-addon fileupload btn btn-default btn-anim btn-file"><i
-                                                    class="fa fa-upload"></i> <span class="fileinput-new btn-text">إختر المرفق</span> <span
-                                                    class="fileinput-exists btn-text">تغيير</span>
-                                        <input type="file" name="issue_attachment" id="issue_attachment" class="upload">
-                                    </span>
-                                        <a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists"
-                                           data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text"> حذف</span></a>
-                                    </div>
-                                </div>
-
-                                <div class="form-group col-md-6">
-                                    <label class="control-label mb-10 text-left">الملاحظات</label>
-                                    <textarea name="issue_notes" id="issue_notes" class="form-control" rows="3"
-                                              style="resize: none;"></textarea>
-                                </div>
                             </div>
 
                             <div class="form-group pt-30 col-md-2">

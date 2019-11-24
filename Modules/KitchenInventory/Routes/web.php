@@ -91,28 +91,20 @@ Route::prefix('kitcheninventory')->middleware(['auth','isActive'])->group(functi
 
     /* Store Items Quantities */
     //<editor-fold>
-    Route::get('StoreItemQuantities','KitchenIssuesController@index');
+
     //    Route::post('StoreItemEntries','StoreItemEntryController@store');
         Route::get('StoreItemQuantities/{storeItem}/newEntry','KitchenIssuesController@addNewQuantity');
         Route::get('StoreItemQuantities/{storeItem}/newIssue','KitchenIssuesController@issueFreeQuantity');
         Route::get('StoreItemQuantities/{storeItemQuantity}/newReservedIssue','KitchenIssuesController@issueReservedQuantity');
-        //    Route::post('StoreItemEntries/{storeItemEntry}/upload','StoreItemEntryController@uploadEntryAttachment');
-        //    Route::get('StoreItemEntries/{storeItemEntry}/edit','StoreItemEntryController@edit');
-        //    Route::put('StoreItemEntries/{storeItemEntry}','StoreItemEntryController@update');
-        //    Route::delete('StoreItemEntries/{storeItemEntry}','StoreItemEntryController@destroy');
+
         //</editor-fold>
 
         /* Store Items Issues */
         //<editor-fold>
+        Route::get('StoreItemQuantities','KitchenIssuesController@index');
         Route::post('StoreItemIssues/IssueFreeMaterial','KitchenIssuesController@issueFreeQuantity');
         Route::post('StoreItemIssues/IssueReservedMaterial','KitchenIssuesController@issueReservedQuantity');
-        Route::post('StoreItemIssues/{storeItemIssue}/upload','KitchenIssuesController@uploadIssueAttachment');
-        Route::get('StoreItemIssues/{storeItemIssue}/download','KitchenIssuesController@downloadIssueAttachment');
-        //    Route::post('StoreItemIssues/return','KitchenIssuesController@returnIssueQuantity');
-        //    Route::post('StoreItemEntries','StoreItemEntryController@store');
-        //    Route::get('StoreItemEntries/{storeItemEntry}/edit','StoreItemEntryController@edit');
-        //    Route::put('StoreItemEntries/{storeItemEntry}','StoreItemEntryController@update');
-         Route::delete('StoreItemIssues/{storeItemIssue}','KitchenIssuesController@destroy');
+        Route::delete('StoreItemIssues/{storeItemIssue}','KitchenIssuesController@destroy');
     //</editor-fold>
 
     /* AJAX RequestS */
