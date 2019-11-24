@@ -397,6 +397,7 @@ class KitchenInvoicesController extends Controller
                     if($request->is_approved){
                         KitchenQuantity::create([
                             'entry_id'                      => $entry->id,
+                            'item_id'                       => $entry->kitchenItem->id,
                             'available_primary_quantity'    => $entry->primary_unit_quantity,
                             'available_secondary_quantity'  => $entry->secondary_unit_quantity
                         ]);

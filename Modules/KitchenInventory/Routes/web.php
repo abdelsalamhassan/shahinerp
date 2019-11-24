@@ -78,6 +78,17 @@ Route::prefix('kitcheninventory')->middleware(['auth','isActive'])->group(functi
     Route::delete('PurchaseRequestService/{kitchen_request_service}','KitchenRequestsController@deleteService');
     //</editor-fold>
 
+
+    /* Issue Orders */
+    //<editor-fold>
+    Route::get('IssueOrders','KitchenIssueOrdersController@index');
+    Route::post('IssueOrders','KitchenIssueOrdersController@store');
+    Route::get('IssueOrders/{kitchenIssueOrder}','KitchenIssueOrdersController@show');
+    Route::delete('IssueOrders/{kitchenIssueOrder}','KitchenIssueOrdersController@destroy');
+    Route::get('IssueOrders/{kitchenIssueOrder}/download','KitchenIssueOrdersController@downloadOrderAttachment');
+    //</editor-fold>
+
+
     /* Store Items Quantities */
     //<editor-fold>
     Route::get('StoreItemQuantities','KitchenIssuesController@index');

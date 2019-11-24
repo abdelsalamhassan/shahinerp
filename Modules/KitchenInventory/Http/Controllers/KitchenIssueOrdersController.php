@@ -2,9 +2,12 @@
 
 namespace Modules\KitchenInventory\Http\Controllers;
 
+use function dd;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
+use Modules\KitchenInventory\Entities\KitchenIssueOrder;
 
 class KitchenIssueOrdersController extends Controller
 {
@@ -14,17 +17,22 @@ class KitchenIssueOrdersController extends Controller
      */
     public function index()
     {
-        return view('kitcheninventory::index');
+        /*if(!Auth::user()->hasPermission('Issue Orders','Read') && !Auth::user()->hasPermission('Issue Orders','Create')){
+            abort(403);
+        }*/
+        $pageTitle          = 'أوامر الصرف';
+        $issueOrders   = KitchenIssueOrder::with(['user'])->get();
+        return view('kitcheninventory::issues.orders',compact(['pageTitle','issueOrders']));
     }
 
     /**
      * Show the form for creating a new resource.
      * @return Response
      */
-    public function create()
+    /*public function create()
     {
         return view('kitcheninventory::create');
-    }
+    }*/
 
     /**
      * Store a newly created resource in storage.
@@ -33,7 +41,25 @@ class KitchenIssueOrdersController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        /*if(!Auth::user()->hasPermission('Issue Orders','Create')){
+            abort(403);
+        }*/
+        $openOrder = KitchenIssueOrder::where('is_saved',0)->get();
+        if(count($openOrder)){
+            return back()->withErrors(['error_msg'=>'لديك أمر صرف تحت الإنشاء']);
+        }
+        $orderNumber = date('Y').date('m').str_pad(1+KitchenIssueOrder::withTrashed()->where('date','like', date('Y-m').'-%')->count(),4,'0',STR_PAD_LEFT);
+        $issueOrder = new KitchenIssueOrder();
+
+        $issueOrder->number      = $orderNumber;
+        $issueOrder->date        = date('Y-m-d');
+        $issueOrder->total_price = 0.00;
+        $issueOrder->added_by    = Auth::user()->id;
+        if($issueOrder->save()){
+            return redirect('kitcheninventory/IssueOrders/'.$issueOrder->id)->with('success_msg','تم إنشاء أمر الصرف بنجاح');
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية إنشاء أمر الصرف']);
+        }
     }
 
     /**
@@ -41,8 +67,9 @@ class KitchenIssueOrdersController extends Controller
      * @param int $id
      * @return Response
      */
-    public function show($id)
+    public function show(KitchenIssueOrder $kitchenIssueOrder)
     {
+        dd($kitchenIssueOrder);
         return view('kitcheninventory::show');
     }
 
@@ -51,10 +78,10 @@ class KitchenIssueOrdersController extends Controller
      * @param int $id
      * @return Response
      */
-    public function edit($id)
+    /*public function edit($id)
     {
         return view('kitcheninventory::edit');
-    }
+    }*/
 
     /**
      * Update the specified resource in storage.
@@ -62,9 +89,17 @@ class KitchenIssueOrdersController extends Controller
      * @param int $id
      * @return Response
      */
-    public function update(Request $request, $id)
+    /*public function update(Request $request, $id)
     {
         //
+    }*/
+
+    public function downloadOrderAttachment(KitchenIssueOrder $kitchenIssueOrder)
+    {
+        /*if(!Auth::user()->hasPermission('Issue Order','Read')){
+            abort(403);
+        }*/
+        return Storage::download($issueOrder->attachment);
     }
 
     /**
@@ -72,8 +107,20 @@ class KitchenIssueOrdersController extends Controller
      * @param int $id
      * @return Response
      */
-    public function destroy($id)
+    public function destroy(KitchenIssueOrder $kitchenIssueOrder)
     {
+        /*if(!Auth::user()->hasPermission('Issue Order','Delete')){
+            abort(403);
+        }*/
         //
+        if(!$kitchenIssueOrder->is_saved){
+            if($kitchenIssueOrder->delete()){
+                return back()->with('success_msg','تمت عملية الحذف بنجاح');
+            }else{
+                return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+            }
+        }else{
+            return back()->withErrors(['error_msg'=>'لا يمكن حذف أمر الصرف المحفوظ']);
+        }
     }
 }
