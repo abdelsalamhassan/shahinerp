@@ -5,7 +5,7 @@
         <div class="panel panel-default border-panel card-view">
             <div class="panel-heading">
                 <div class="pull-left">
-                    <h6 class="panel-title txt-dark">مخرجات المطبخ</h6>
+                    <h6 class="panel-title txt-dark">تفاصيل مخرجات المطبخ</h6>
                 </div>
                 <div class="clearfix"></div>
             </div>
@@ -37,14 +37,13 @@
                                         <td>{{$issue->pivot->issue_id}}</td>
                                         <td>{{$issue->pivot->quantity_id}}</td>
                                         <td>{{$issues->item->item_description_ar}}</td>
-                                        <td>{{$issue->pivot->primary_unit_quantity}} : {{$issues->item->itemPrimaryUnit->item_unit_ar}} </td>
+                                        <td>{{$issue->pivot->primary_unit_quantity}} : {{$issues->item->itemPrimaryUnit->item_unit_ar}}</td>
                                         <td>{{$issue->pivot->primary_unit_price}}</td>
                                         <td>{{$issue->pivot->secondary_unit_quantity}} : {{$issues->item->itemSecondaryUnit->item_unit_ar}}</td>
                                         <td>{{$issue->pivot->secondary_unit_price}}</td>
                                         <td>{{$issue->pivot->total_price}}</td>
-
                                     </tr>
-                                    @endforeach
+                                @endforeach
                                 @empty
                                 @endforelse
                                 </tbody>

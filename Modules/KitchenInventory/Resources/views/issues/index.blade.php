@@ -141,6 +141,5 @@
 @endsection
 
 @section('addCustomScripts')
-
     @include('kitcheninventory::issues.script')
 @endsection

@@ -78,9 +78,9 @@
         $('button.IssueSaveBtn').click(function(){
             var clickedButton = $(this);
             swal({
-                title: 'اخراج الكميات',
+                title: 'امر اخراج الكميات',
                 text: 'هل متأكد من حفظ امر اخراج الكميات ؟',
-                type: "info",
+                type: "warning",
                 showCancelButton: true,
                 dangerMode: true,
                 confirmButtonText: '{{__('vms::vehicle.save')}}',

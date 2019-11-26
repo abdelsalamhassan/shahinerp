@@ -61,14 +61,16 @@
                 </div>
             </div>
 
+            @include('kitcheninventory::issues.issue_quantities')
+
             <hr class="light-grey-hr" />
             <h6>{{__('إجمالى قيمة امر اخراج الكميات')}}  <strong style="color:red">{{$storeIssues->price}}  {{__('vms::vehicle.sar')}}</strong></h6>
             <hr class="light-grey-hr" />
         <!-- Issue Table -->
 
-    @include('kitcheninventory::issues.save')
+        @include('kitcheninventory::issues.save')
 
-    <!-- /Issue Table -->
+        <!-- /Issue Table -->
         </div>
     </div>
 </div>

@@ -34,6 +34,6 @@
 
     </div>
 </div>
-@include('kitcheninventory::issues.issue_quantities')
+
 
 {{--////////////////////////////////////////////////////////////////////--}}
