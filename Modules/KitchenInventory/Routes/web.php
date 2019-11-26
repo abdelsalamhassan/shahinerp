@@ -101,11 +101,10 @@ Route::prefix('kitcheninventory')->middleware(['auth','isActive'])->group(functi
 
         /* Store Items Issues */
         //<editor-fold>
-        Route::get('StoreItemQuantities','KitchenIssuesController@index');
-        Route::post('StoreItemIssues/IssueFreeMaterial','KitchenIssuesController@issueFreeQuantity');
-        Route::post('StoreItemIssues/IssueReservedMaterial','KitchenIssuesController@issueReservedQuantity');
-        Route::delete('StoreItemIssues/{storeItemIssue}','KitchenIssuesController@destroy');
-    //</editor-fold>
+        Route::post('StoreItemIssues/IssueFreeMaterial/{id}','KitchenIssuesController@issueQuantity');
+        Route::post('IssueOrders/{issueOrder}/save','KitchenIssuesController@issuesSaved');
+        Route::delete('StoreItemIssues/{issue}','KitchenIssuesController@removeIssue');
+        //</editor-fold>
 
     /* AJAX RequestS */
     //<editor-fold>

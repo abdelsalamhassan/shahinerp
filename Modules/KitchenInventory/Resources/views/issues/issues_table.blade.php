@@ -22,31 +22,35 @@
                                     <th>{{__('vms::vehicle.quantity')}}</th>
                                     <th>المخرجات بالوحدة الفرعية</th>
                                     <th>اجمالي السعر</th>
-
+                                    @if(!$storeIssues->is_saved)
                                     <th>{{__('vms::vehicle.options')}}</th>
+                                    @endif
                                 </tr>
                                 </thead>
 
                                 <tbody>
-                                @forelse($storeIssues as $issue)
+                                @forelse($storeIssues->issues as $issue)
                                     <tr>
                                         <td>{{$loop->iteration}}</td>
                                         <td>
                                             {{$issue->item->item_description_ar }}
                                         </td>
-                                        <td>{{$issue->total_secondary_quantity.' '.$issue->item->itemSecondaryUnit->item_unit_ar }}</td>
+                                        <td>{{$issue->total_secondary_quantity }}</td>
+                                        <td>{{$issue->item->itemSecondaryUnit->item_unit_ar}}</td>
                                         <td>{{$issue->total_price}}</td>
+                                        @if(!$storeIssues->is_saved)
                                         <td>
                                             <form class="inline-block frm_del_vClassification" method="post"
                                                   action="/kitcheninventory/StoreItemIssues/{{$issue->id}}">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit"
-                                                        class="btn btn-danger btn-icon-anim btn-square btn-xsm">
+                                                <button type="button"
+                                                        class="btn btn-danger btn-icon-anim btn-square btn-xsm IssueDeleteBtn">
                                                     <i class="fa fa-trash"></i>
                                                 </button>
                                             </form>
                                         </td>
+                                       @endif
                                     </tr>
                                 @empty
                                 @endforelse
@@ -56,10 +60,20 @@
                     </div>
                 </div>
             </div>
+
+            <hr class="light-grey-hr" />
+            <h6>{{__('إجمالى قيمة امر اخراج الكميات')}}  <strong style="color:red">{{$storeIssues->price}}  {{__('vms::vehicle.sar')}}</strong></h6>
+            <hr class="light-grey-hr" />
+        <!-- Issue Table -->
+
+    @include('kitcheninventory::issues.save')
+
+    <!-- /Issue Table -->
         </div>
     </div>
 </div>
 <!-- /DataTable Row -->
+
 
 
 

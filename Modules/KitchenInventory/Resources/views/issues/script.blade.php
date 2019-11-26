@@ -52,6 +52,49 @@
                 $('div#modal_return_qty').modal();
             }
         });
+
+
+        $('button.IssueDeleteBtn').click(function(){
+            var clickedButton = $(this);
+            swal({
+                title: '{{__('vms::vehicle.delete_query')}}',
+                text: '{{__('vms::vehicle.delete_body')}}',
+                type: "warning",
+                showCancelButton: true,
+                dangerMode: true,
+                confirmButtonText: '{{__('vms::vehicle.delete_element')}}',
+                confirmButtonColor: "red",
+                cancelButtonText: '{{__('vms::vehicle.cancel')}}',
+                closeOnConfirm: false
+            }, function(isConfirmed){
+                if(isConfirmed){
+                    clickedButton.closest('form').submit();
+                }else{
+                    return false;
+                }
+            });
+        });
+
+        $('button.IssueSaveBtn').click(function(){
+            var clickedButton = $(this);
+            swal({
+                title: 'اخراج الكميات',
+                text: 'هل متأكد من حفظ امر اخراج الكميات ؟',
+                type: "info",
+                showCancelButton: true,
+                dangerMode: true,
+                confirmButtonText: '{{__('vms::vehicle.save')}}',
+                confirmButtonColor: "primary",
+                cancelButtonText: '{{__('vms::vehicle.cancel')}}',
+                closeOnConfirm: false
+            }, function(isConfirmed){
+                if(isConfirmed){
+                    clickedButton.closest('form').submit();
+                }else{
+                    return false;
+                }
+            });
+        });
     });
 
 </script>

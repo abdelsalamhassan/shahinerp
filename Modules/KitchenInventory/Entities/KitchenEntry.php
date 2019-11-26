@@ -27,15 +27,18 @@ class KitchenEntry extends Model
         'added_by'
     ];
 
-    public function user(){
+    public function user()
+    {
         return $this->belongsTo(User::class,'added_by');
     }
 
-    public function kitchenItem(){
+    public function kitchenItem()
+    {
         return $this->belongsTo(KitchenItem::class,'item_id');
     }
 
-    public function kitchenRequest(){
+    public function kitchenRequest()
+    {
         return $this->belongsTo(KitchenRequest::class,'request_id');
     }
 
@@ -47,9 +50,5 @@ class KitchenEntry extends Model
     {
         return $this->hasOne(KitchenQuantity::class,'entry_id');
     }
-
-
-
-
 
 }

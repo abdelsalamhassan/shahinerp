@@ -2,6 +2,7 @@
 @section('pageContent')
 
     <!-- DataTable Row -->
+    @if(!$storeIssues->is_saved)
     <div class="row">
         <div class="col-sm-12">
             <div class="panel panel-default border-panel card-view">
@@ -41,8 +42,8 @@
                                                     <tr>
                                                         <td>{{$loop->iteration}}</td>
                                                         <td> {{ $item->item_description_ar }}</td>
-                                                        <td>{{ $item->itemSecondaryUnit->item_unit_ar}}</td>
                                                         <td>{{ $item->secondary_quantity}}</td>
+                                                        <td>{{ $item->itemSecondaryUnit->item_unit_ar}}</td>
                                                         <td>{{ $item->price}}</td>
                                                         <td>
                                                             @if( $item->secondary_quantity)
@@ -74,8 +75,15 @@
         </div>
     </div>
     <!-- /DataTable Row -->
+    @endif
+
+
+    <!-- Issue Table -->
 
     @include('kitcheninventory::issues.issues_table')
+
+    <!-- /Issue Table -->
+
 
     <!-- Issue Free Material Modal -->
     <div id="modal_issue_free_qty" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
@@ -88,7 +96,7 @@
                 </div>
                 <div class="modal-body">
                     <div class="form-wrap">
-                        <form action="/kitcheninventory/StoreItemIssues/IssueFreeMaterial" method="post"
+                        <form action="/kitcheninventory/StoreItemIssues/IssueFreeMaterial/{{$storeIssues->id}}" method="post"
                               enctype="multipart/form-data">
                             @csrf
                             <div class="row">
