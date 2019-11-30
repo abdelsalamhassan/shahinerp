@@ -281,9 +281,9 @@
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
-                url: '/kitcheninventory/item_details/',
+                url: '/kitcheninventory/item_details',
                 dataType: 'json',
-                type: 'post',
+                type: 'POST',
                 data: {
                     item: item,
                 },
