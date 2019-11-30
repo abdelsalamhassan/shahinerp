@@ -115,7 +115,7 @@ class KitchenIssuesController extends Controller
 
     public function issuesSaved(KitchenIssueOrder $issueOrder)
     {
-//        if(!Auth::user()->hasPermission('Store Issues','Create')){
+//        if(!Auth::user()->hasPermission('Store Issues','Save')){
 //            abort(403);
 //        }
 
@@ -136,7 +136,7 @@ class KitchenIssuesController extends Controller
 
     public function removeIssue(KitchenIssue $issue)
     {
-//        if(!Auth::user()->hasPermission('Store Issues','Create')){
+//        if(!Auth::user()->hasPermission('Store Issues','Delete')){
 //            abort(403);
 //        }
         $quantities = $issue->issueQuantities()->get();

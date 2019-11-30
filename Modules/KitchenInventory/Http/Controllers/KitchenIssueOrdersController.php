@@ -71,7 +71,7 @@ class KitchenIssueOrdersController extends Controller
      */
     public function show(KitchenIssueOrder $kitchenIssueOrder)
     {
-        //        if(!Auth::user()->hasPermission('Stock Levels','Read') && !Auth::user()->hasPermission('Stock Levels','Create') && !Auth::user()->hasPermission('Store Issues','Read')){
+        //        if(!Auth::user()->hasPermission('Issue Order','Read') && !Auth::user()->hasPermission('Issue Order','Create') && !Auth::user()->hasPermission('Issue Order','Read')){
 //            abort(403);
 //        }
         $pageTitle = ' مستودع المطبخ';
