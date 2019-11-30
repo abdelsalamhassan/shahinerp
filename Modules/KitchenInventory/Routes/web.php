@@ -34,7 +34,6 @@ Route::prefix('kitcheninventory')->middleware(['auth','isActive'])->group(functi
     Route::delete('Units/{unit}','KitchenItemUnitsController@destroy');
     //</editor-fold>
 
-
     /* Store Items */
     //<editor-fold>
     Route::get('Items','KitchenItemsController@index');
@@ -43,7 +42,6 @@ Route::prefix('kitcheninventory')->middleware(['auth','isActive'])->group(functi
     Route::put('Items/{storeItem}','KitchenItemsController@update');
     Route::delete('Items/{storeItem}','KitchenItemsController@destroy');
     //</editor-fold>
-
 
     /* Purchase Invoices */
     //<editor-fold>
@@ -59,7 +57,6 @@ Route::prefix('kitcheninventory')->middleware(['auth','isActive'])->group(functi
     Route::delete('Invoices/{invoiceItem}/deleteItem','KitchenInvoicesController@deletePurchaseInvoiceItem');
     Route::post('Invoices/{purchaseInvoice}/approve','KitchenInvoicesController@approveKitchenInvoice');
     //</editor-fold>
-
 
     /* Purchase Request */
     //<editor-fold>
@@ -78,7 +75,6 @@ Route::prefix('kitcheninventory')->middleware(['auth','isActive'])->group(functi
     Route::delete('PurchaseRequestService/{kitchen_request_service}','KitchenRequestsController@deleteService');
     //</editor-fold>
 
-
     /* Issue Orders */
     //<editor-fold>
     Route::get('IssueOrders','KitchenIssueOrdersController@index');
@@ -88,29 +84,24 @@ Route::prefix('kitcheninventory')->middleware(['auth','isActive'])->group(functi
     Route::get('IssueOrders/{kitchenIssueOrder}/download','KitchenIssueOrdersController@downloadOrderAttachment');
     //</editor-fold>
 
-
     /* Store Items Quantities */
     //<editor-fold>
-
     //    Route::post('StoreItemEntries','StoreItemEntryController@store');
-        Route::get('StoreItemQuantities/{storeItem}/newEntry','KitchenIssuesController@addNewQuantity');
-        Route::get('StoreItemQuantities/{storeItem}/newIssue','KitchenIssuesController@issueFreeQuantity');
-        Route::get('StoreItemQuantities/{storeItemQuantity}/newReservedIssue','KitchenIssuesController@issueReservedQuantity');
+    Route::get('StoreItemQuantities/{storeItem}/newEntry','KitchenIssuesController@addNewQuantity');
+    Route::get('StoreItemQuantities/{storeItem}/newIssue','KitchenIssuesController@issueFreeQuantity');
+    Route::get('StoreItemQuantities/{storeItemQuantity}/newReservedIssue','KitchenIssuesController@issueReservedQuantity');
+    //</editor-fold>
+    /* Store Items Issues */
 
-        //</editor-fold>
-
-        /* Store Items Issues */
-        //<editor-fold>
-        Route::post('StoreItemIssues/IssueFreeMaterial/{id}','KitchenIssuesController@issueQuantity');
-        Route::post('IssueOrders/{issueOrder}/save','KitchenIssuesController@issuesSaved');
-        Route::delete('StoreItemIssues/{issue}','KitchenIssuesController@removeIssue');
-        //</editor-fold>
+    //<editor-fold>
+    Route::post('StoreItemIssues/IssueFreeMaterial/{id}','KitchenIssuesController@issueQuantity');
+    Route::post('IssueOrders/{issueOrder}/save','KitchenIssuesController@issuesSaved');
+    Route::delete('StoreItemIssues/{issue}','KitchenIssuesController@removeIssue');
+    //</editor-fold>
 
     /* AJAX RequestS */
     //<editor-fold>
-
     Route::post('item_details','KitchenRequestsController@getItemDetails');
-
     //</editor-fold>
 
 });

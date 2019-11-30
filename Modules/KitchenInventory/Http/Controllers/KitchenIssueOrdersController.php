@@ -52,11 +52,11 @@ class KitchenIssueOrdersController extends Controller
         }
         $orderNumber = date('Y').date('m').str_pad(1+KitchenIssueOrder::withTrashed()->where('date','like', date('Y-m').'-%')->count(),4,'0',STR_PAD_LEFT);
         $issueOrder = new KitchenIssueOrder();
-
         $issueOrder->number      = $orderNumber;
         $issueOrder->date        = date('Y-m-d');
         $issueOrder->total_price = 0.00;
         $issueOrder->added_by    = Auth::user()->id;
+
         if($issueOrder->save()){
             return redirect('kitcheninventory/IssueOrders/'.$issueOrder->id)->with('success_msg','تم إنشاء أمر الصرف بنجاح');
         }else{
@@ -71,18 +71,16 @@ class KitchenIssueOrdersController extends Controller
      */
     public function show(KitchenIssueOrder $kitchenIssueOrder)
     {
-
         //        if(!Auth::user()->hasPermission('Stock Levels','Read') && !Auth::user()->hasPermission('Stock Levels','Create') && !Auth::user()->hasPermission('Store Issues','Read')){
 //            abort(403);
 //        }
-        $pageTitle      = ' مستودع المطبخ';
+        $pageTitle = ' مستودع المطبخ';
         $items = KitchenItem::all();
 
-//        dd($kitchenIssueOrder->load(['issues']));
+//      dd($kitchenIssueOrder->load(['issues']));
         $storeIssues = $kitchenIssueOrder->load('issues.issueQuantities');
-//        dd($kitchenIssueOrder->issues[0]->issueQuantities[0]->pivot);
-        return view('kitcheninventory::issues.index',compact(['pageTitle','items','storeIssues']));
-
+//      dd($kitchenIssueOrder->issues[0]->issueQuantities[0]->pivot);
+        return view('kitcheninventory::issues.index', compact(['pageTitle', 'items', 'storeIssues']));
 
     }
 
@@ -147,7 +145,6 @@ class KitchenIssueOrdersController extends Controller
                 /////////////Delete Issue //////////////
                 $issue->delete();
             }
-
             if($kitchenIssueOrder->delete()){
                 return back()->with('success_msg','تمت عملية الحذف بنجاح');
             }else{
