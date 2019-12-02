@@ -52,7 +52,7 @@
                                                     </div>
                                                     <div class="form-group col-md-2">
                                                         <label class="control-label mb-10 text-left">الوحدة</label>
-                                                        <select name="units" id="units" required class="select2" style="direction: ltr">
+                                                        <select name="units" id="units" required class="select2" style="direction: ltr" disabled>
 
                                                         </select>
                                                     </div>
@@ -274,21 +274,23 @@
     <script>
         $(document).on('change', '#store_item_id', function () {
             var item = $('#store_item_id').val();
+            $('#units').attr('disabled');
+            $("#units").empty();
             console.log(item);
             $.ajax({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
-                url: '/kitcheninventory/item_details/',
+                url: '/kitcheninventory/item_details',
                 dataType: 'json',
-                type: 'post',
+                type: 'POST',
                 data: {
                     item: item,
                 },
                 success: function (response) {
 
                     console.log(response.item_primary_unit)
-                    $("#units").empty();
+                    $("#units").removeAttr('disabled');
                     $('#units').append($("<option />").val(response.item_primary_unit.item_unit_ar).text(response.item_primary_unit.item_unit_ar)),
                     $('#units').append($("<option />").val(response.item_secondary_unit.item_unit_ar).text(response.item_secondary_unit.item_unit_ar)),
                     $("#units").select2()

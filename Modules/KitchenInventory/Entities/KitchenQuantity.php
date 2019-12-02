@@ -3,9 +3,12 @@
 namespace Modules\KitchenInventory\Entities;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class KitchenQuantity extends Model
 {
+    use SoftDeletes;
+
     protected $fillable = [
         'entry_id',
         'item_id',

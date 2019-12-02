@@ -16,7 +16,6 @@ class KitchenItem extends Model
         'price'
     ];
 
-
     protected $fillable =
         [
             'item_primary_unit_id',
@@ -55,16 +54,12 @@ class KitchenItem extends Model
 
     public function getSecondaryQuantityAttribute()
     {
-        return intval($this->itemsQuantity()
-            ->sum('available_secondary_quantity')
-        );
+        return intval($this->itemsQuantity() ->sum('available_secondary_quantity'));
     }
 
     public function getPriceAttribute()
     {
         return $this->itemsEntries()->sum('total_price') ;
     }
-
-
 
 }

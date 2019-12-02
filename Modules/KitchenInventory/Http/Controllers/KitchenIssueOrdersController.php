@@ -7,7 +7,9 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use Modules\KitchenInventory\Entities\KitchenIssueOrder;
+use Modules\KitchenInventory\Entities\KitchenItem;
 
 class KitchenIssueOrdersController extends Controller
 {
@@ -50,11 +52,11 @@ class KitchenIssueOrdersController extends Controller
         }
         $orderNumber = date('Y').date('m').str_pad(1+KitchenIssueOrder::withTrashed()->where('date','like', date('Y-m').'-%')->count(),4,'0',STR_PAD_LEFT);
         $issueOrder = new KitchenIssueOrder();
-
         $issueOrder->number      = $orderNumber;
         $issueOrder->date        = date('Y-m-d');
         $issueOrder->total_price = 0.00;
         $issueOrder->added_by    = Auth::user()->id;
+
         if($issueOrder->save()){
             return redirect('kitcheninventory/IssueOrders/'.$issueOrder->id)->with('success_msg','تم إنشاء أمر الصرف بنجاح');
         }else{
@@ -69,8 +71,17 @@ class KitchenIssueOrdersController extends Controller
      */
     public function show(KitchenIssueOrder $kitchenIssueOrder)
     {
-        dd($kitchenIssueOrder);
-        return view('kitcheninventory::show');
+        //        if(!Auth::user()->hasPermission('Issue Order','Read') && !Auth::user()->hasPermission('Issue Order','Create') && !Auth::user()->hasPermission('Issue Order','Read')){
+//            abort(403);
+//        }
+        $pageTitle = ' مستودع المطبخ';
+        $items = KitchenItem::all();
+
+//      dd($kitchenIssueOrder->load(['issues']));
+        $storeIssues = $kitchenIssueOrder->load('issues.issueQuantities');
+//      dd($kitchenIssueOrder->issues[0]->issueQuantities[0]->pivot);
+        return view('kitcheninventory::issues.index', compact(['pageTitle', 'items', 'storeIssues']));
+
     }
 
     /**
@@ -99,7 +110,7 @@ class KitchenIssueOrdersController extends Controller
         /*if(!Auth::user()->hasPermission('Issue Order','Read')){
             abort(403);
         }*/
-        return Storage::download($issueOrder->attachment);
+        return Storage::download($kitchenIssueOrder->attachment);
     }
 
     /**
@@ -114,6 +125,26 @@ class KitchenIssueOrdersController extends Controller
         }*/
         //
         if(!$kitchenIssueOrder->is_saved){
+//            dd($kitchenIssueOrder->load(['issues']));
+            $issues = $kitchenIssueOrder->issues;
+//            dd($issues);
+            foreach ($issues as $issue) {
+//                dd($issue);
+                $quantities = $issue->issueQuantities()->get();
+//                dd($quantities);
+                foreach ($quantities as $quantity) {
+//                    dd($quantity,$quantity->pivot);
+                    ///////////////////////////////retrieve quantity////////////////////////////////
+                    $quantity->available_primary_quantity += $quantity->pivot->primary_unit_quantity;
+                    $quantity->available_secondary_quantity += $quantity->pivot->secondary_unit_quantity;
+                    $quantity->save();
+
+                    /////////////Delete Issue  children//////////////
+                    $quantity->pivot->delete();
+                }
+                /////////////Delete Issue //////////////
+                $issue->delete();
+            }
             if($kitchenIssueOrder->delete()){
                 return back()->with('success_msg','تمت عملية الحذف بنجاح');
             }else{

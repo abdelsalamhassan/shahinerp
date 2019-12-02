@@ -46,6 +46,7 @@
                                             <th>رقم أمر الصرف</th>
                                             <th>تاريخ أمر الصرف</th>
                                             <th>حالة طلب المطبخ</th>
+                                            <th>تكلفة طلب المطبخ</th>
                                             <th>الملاحظات</th>
                                             <th>أضيف بواسطة</th>
                                             <th>أضيف بتاريخ</th>
@@ -68,6 +69,14 @@
                                                     <span class="label label-warning font-15 bold">غير معرف</span>
                                                 @endif
                                             </td>
+                                            <td>
+                                                @if($issueOrder->is_saved)
+                                                    {{$issueOrder->total_price}}
+                                                @else
+                                                    <span class="label label-warning font-15 bold">غير معرف يجب حفظ امر الاخراج</span>
+                                               @endif
+                                            </td>
+
                                             <td>{{$issueOrder->notes}}</td>
                                             <td>{{$issueOrder->user->name}}</td>
                                             <td>{{$issueOrder->created_at}}</td>

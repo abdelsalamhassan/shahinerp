@@ -258,9 +258,22 @@ class KitchenRequestsController extends Controller
      * @param int $id
      * @return Response
      */
-    public function destroy($id)
+    public function destroy(KitchenRequest $kitchen_request)
     {
+        /*if(!Auth::user()->hasPermission('Issue Order','Delete')){
+            abort(403);
+        }*/
         //
+        if(!$kitchen_request->is_saved){
+
+            if($kitchen_request->delete()){
+                return back()->with('success_msg','تمت عملية الحذف بنجاح');
+            }else{
+                return back()->withErrors(['error_msg'=>'فشلت عملية حذف أمر الشراء']);
+            }
+        }else{
+            return back()->withErrors(['error_msg'=>'لا يمكن حذف أمر الشراء المحفوظ']);
+        }
     }
     /**
      * Ajax Request Get specified resource from Items.
