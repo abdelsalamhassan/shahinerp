@@ -71,7 +71,7 @@ class KitchenIssueOrdersController extends Controller
      */
     public function show(KitchenIssueOrder $kitchenIssueOrder)
     {
-        if(!Auth::user()->hasPermission('Issue Order','Read')){
+        if(!Auth::user()->hasPermission('Issue Orders','Read')){
             abort(403);
         }
         $pageTitle = ' مستودع المطبخ';
@@ -105,7 +105,7 @@ class KitchenIssueOrdersController extends Controller
 
     public function downloadOrderAttachment(KitchenIssueOrder $kitchenIssueOrder)
     {
-        if(!Auth::user()->hasPermission('Issue Order','Read')){
+        if(!Auth::user()->hasPermission('Issue Orders','Read')){
             abort(403);
         }
         return Storage::download($kitchenIssueOrder->attachment);
@@ -118,7 +118,7 @@ class KitchenIssueOrdersController extends Controller
      */
     public function destroy(KitchenIssueOrder $kitchenIssueOrder)
     {
-        if(!Auth::user()->hasPermission('Issue Order','Delete')){
+        if(!Auth::user()->hasPermission('Issue Orders','Delete')){
             abort(403);
         }
         //
