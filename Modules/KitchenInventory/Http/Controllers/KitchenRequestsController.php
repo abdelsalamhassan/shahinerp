@@ -23,9 +23,9 @@ class KitchenRequestsController extends Controller
      */
     public function index()
     {
-//        if(!Auth::user()->hasPermission('Purchase Requests','Read') && !Auth::user()->hasPermission('Purchase Requests','Create')){
-//            abort(403);
-//        }
+        if(!Auth::user()->hasPermission('Kitchen Requests','Read') && !Auth::user()->hasPermission('Kitchen Requests','Create')){
+            abort(403);
+        }
         $pageTitle          = 'طلبات المطبخ';
         $kitchenRequests   = KitchenRequest::with(['user'])->get();
         return view('kitcheninventory::requests.index',compact(['pageTitle','kitchenRequests']));
@@ -37,9 +37,9 @@ class KitchenRequestsController extends Controller
      */
     public function addPurchaseRequestItem(Request $request ,$id)
     {
-//        if(!Auth::user()->hasPermission('Kitchen Requests','Update')){
-//            abort(403);
-//        }
+        if(!Auth::user()->hasPermission('Kitchen Request Items','Create')){
+            abort(403);
+        }
 
         $request->validate([
             'store_item_id'   => 'required|integer',
@@ -53,7 +53,6 @@ class KitchenRequestsController extends Controller
             return back()->withErrors(['error_msg'=>'تمت إضافة الصنف مسبقا لطلب الشراء'])->withInput($request->input());
         }
 
-//        dd($request->all(), $id);
         $items =new KitchenRequestItem();
         $items->request_id = $id;
         $items->item_id = $request->store_item_id;
@@ -72,7 +71,7 @@ class KitchenRequestsController extends Controller
      */
     public function store(Request $request)
     {
-        if(!Auth::user()->hasPermission('Purchase Requests','Create'))
+        if(!Auth::user()->hasPermission('Kitchen Requests','Create'))
         {
             abort(403);
         }
@@ -100,21 +99,16 @@ class KitchenRequestsController extends Controller
      */
     public function show(KitchenRequest $kitchenRequest)
     {
-//        dd($kitchenRequest);
-//        if(!Auth::user()->hasPermission('Purchase Requests','Read')){
-//            abort(403);
-//        }
+        if(!Auth::user()->hasPermission('Kitchen Requests','Read')){
+            abort(403);
+        }
         $pageTitle  = 'محتويات طلب الشراء';
         $storeItems = KitchenItem::with(['itemPrimaryUnit','itemSecondaryUnit'])->get();
-//        $units      = KitchenItemUnit::all();
 
         $kitchenRequest->load([
             'items.kitchenItem.itemPrimaryUnit',
             'items.kitchenItem.itemSecondaryUnit'
         ]);
-
-//        dd($kitchenRequest);
-//        dd($storeItems,$kitchenRequestItem,$units);
 
         return view('kitcheninventory::requests.show',compact(['pageTitle','kitchenRequest','storeItems']));
     }
@@ -126,8 +120,7 @@ class KitchenRequestsController extends Controller
      */
     public function savePurchaseRequest(Request $request,KitchenRequest $kitchen_request)
     {
-//        dd($request->all(),$kitchen_request);
-        if(!Auth::user()->hasPermission('Purchase Requests','Update')){
+        if(!Auth::user()->hasPermission('Kitchen Requests','Create')){
             abort(403);
         }
         $request->validate([
@@ -158,10 +151,9 @@ class KitchenRequestsController extends Controller
 
     public function approvePurchaseRequest(Request $request,KitchenRequest $kitchen_request)
     {
-//        dd($request->all(),$kitchen_request);
-        /*if(!Auth::user()->hasPermission('Purchase Requests','Update')){
-          abort(403);
-      }*/
+        if(!Auth::user()->hasPermission('Kitchen Requests Approval','Update')){
+            abort(403);
+        }
         if(!(
             $kitchen_request->is_saved && (
                 (($kitchen_request->is_approved === null) && Auth::user()->hasPermission('Stores Approval','Update'))))
@@ -189,10 +181,10 @@ class KitchenRequestsController extends Controller
 
     public function uploadAttachment(Request $request,KitchenRequest $kitchen_request)
     {
-//        if(!Auth::user()->hasPermission('Purchase Requests','Update'))
-//        {
-//            abort(403);
-//        }
+        if(!Auth::user()->hasPermission('Kitchen Requests','Update'))
+        {
+            abort(403);
+        }
         $request->validate([
             'request_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
         ]);
@@ -218,16 +210,10 @@ class KitchenRequestsController extends Controller
 
     public function printPurchaseRequest(KitchenRequest $kitchen_request){
 
-        /*if(!Auth::user()->hasPermission('Kitchen Requests','Read')){
+        if(!Auth::user()->hasPermission('Kitchen Requests','Read')){
             abort(403);
-        }*/
+        }
 
-        /*$html = '<h1>طلب شراء</h1>';
-        PDF::SetTitle('رقم طلب الشراء');
-        PDF::SetFont('aealarabiya', '', 18);
-        PDF::AddPage();
-        PDF::writeHTML($html, true, false, true, false, '');
-        PDF::Output('hello_world.pdf');*/
         $pageTitle = 'طلب الشراء';
 
         $kitchen_request->load([
@@ -247,9 +233,9 @@ class KitchenRequestsController extends Controller
      */
     public function downloadRequestAttachment(KitchenRequest $kitchen_request)
     {
-//        if(!Auth::user()->hasPermission('Purchase Requests','Read')){
-//            abort(403);
-//        }
+        if(!Auth::user()->hasPermission('Kitchen Requests','Read')){
+            abort(403);
+        }
         return Storage::download($kitchen_request->request_attachment);
     }
 
@@ -260,10 +246,9 @@ class KitchenRequestsController extends Controller
      */
     public function destroy(KitchenRequest $kitchen_request)
     {
-        /*if(!Auth::user()->hasPermission('Issue Order','Delete')){
+        if(!Auth::user()->hasPermission('Kitchen Requests','Delete')){
             abort(403);
-        }*/
-        //
+        }
         if(!$kitchen_request->is_saved){
 
             if($kitchen_request->delete()){
@@ -282,6 +267,9 @@ class KitchenRequestsController extends Controller
      */
     public function getItemDetails(Request $request)
     {
+        if(!Auth::user()->hasPermission('Kitchen Requests','Read')){
+            abort(403);
+        }
         $item = KitchenItem::findorfail($request->item)->load('itemPrimaryUnit:id,item_unit_ar')->load('itemSecondaryUnit:id,item_unit_ar');
         return response()->json($item);
     }

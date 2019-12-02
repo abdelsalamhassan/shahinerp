@@ -17,9 +17,9 @@ class KitchenItemUnitsController extends Controller
      */
     public function index()
     {
-//        if(!Auth::user()->hasPermission('Kitchen Items Units','Read') && !Auth::user()->hasPermission('Kitchen Items Units','Create')){
-//            abort(403);
-//        }
+        if(!Auth::user()->hasPermission('Kitchen Units','Read') && !Auth::user()->hasPermission('Kitchen Units','Create')){
+            abort(403);
+        }
         $itemUnits  = KitchenItemUnit::with('user')->get();
         $pageTitle  = 'وحدات المواد';
         return view('kitcheninventory::units.index',compact(['pageTitle','itemUnits']));
@@ -41,9 +41,9 @@ class KitchenItemUnitsController extends Controller
      */
     public function store(Request $request)
     {
-//        if(!Auth::user()->hasPermission('Kitchen Items Units','Create')){
-//            abort(403);
-//        }
+        if(!Auth::user()->hasPermission('Kitchen Units','Create')){
+            abort(403);
+        }
         $request->validate([
             'item_unit_ar'      =>'required|unique:kitchen_item_units|max:190',
             'item_unit_en'      =>'required|unique:kitchen_item_units|max:190'
@@ -79,9 +79,9 @@ class KitchenItemUnitsController extends Controller
      */
     public function edit(KitchenItemUnit $unit)
     {
-//        if(!Auth::user()->hasPermission('Kitchen Items Units','Update')){
-//            abort(403);
-//        }
+        if(!Auth::user()->hasPermission('Kitchen Units','Update')){
+            abort(403);
+        }
         $pageTitle = 'تعديل وحدة مادة';
         return view('kitcheninventory::units.edit',compact(['pageTitle','unit']));
     }
@@ -94,9 +94,9 @@ class KitchenItemUnitsController extends Controller
      */
     public function update(Request $request, KitchenItemUnit $unit)
     {
-//        if(!Auth::user()->hasPermission('Kitchen Items Units','Update')){
-//            abort(403);
-//        }
+        if(!Auth::user()->hasPermission('Kitchen Units','Update')){
+            abort(403);
+        }
         $request->validate([
             'item_unit_ar' => [
                 'required',
@@ -127,9 +127,9 @@ class KitchenItemUnitsController extends Controller
      */
     public function destroy(KitchenItemUnit $unit)
     {
-//        if(!Auth::user()->hasPermission('Kitchen Items Units','Delete')){
-//            abort(403);
-//        }
+        if(!Auth::user()->hasPermission('Kitchen Units','Delete')){
+            abort(403);
+        }
         if($unit->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
         }else{

@@ -19,9 +19,9 @@ class KitchenIssueOrdersController extends Controller
      */
     public function index()
     {
-        /*if(!Auth::user()->hasPermission('Issue Orders','Read') && !Auth::user()->hasPermission('Issue Orders','Create')){
+        if(!Auth::user()->hasPermission('Issue Orders','Read') && !Auth::user()->hasPermission('Issue Orders','Create')){
             abort(403);
-        }*/
+        }
         $pageTitle          = 'أوامر الصرف';
         $issueOrders   = KitchenIssueOrder::with(['user'])->get();
         return view('kitcheninventory::issues.orders',compact(['pageTitle','issueOrders']));
@@ -43,9 +43,9 @@ class KitchenIssueOrdersController extends Controller
      */
     public function store(Request $request)
     {
-        /*if(!Auth::user()->hasPermission('Issue Orders','Create')){
+        if(!Auth::user()->hasPermission('Issue Orders','Create')){
             abort(403);
-        }*/
+        }
         $openOrder = KitchenIssueOrder::where('is_saved',0)->get();
         if(count($openOrder)){
             return back()->withErrors(['error_msg'=>'لديك أمر صرف تحت الإنشاء']);
@@ -71,15 +71,13 @@ class KitchenIssueOrdersController extends Controller
      */
     public function show(KitchenIssueOrder $kitchenIssueOrder)
     {
-        //        if(!Auth::user()->hasPermission('Issue Order','Read') && !Auth::user()->hasPermission('Issue Order','Create') && !Auth::user()->hasPermission('Issue Order','Read')){
-//            abort(403);
-//        }
+        if(!Auth::user()->hasPermission('Issue Order','Read')){
+            abort(403);
+        }
         $pageTitle = ' مستودع المطبخ';
         $items = KitchenItem::all();
 
-//      dd($kitchenIssueOrder->load(['issues']));
         $storeIssues = $kitchenIssueOrder->load('issues.issueQuantities');
-//      dd($kitchenIssueOrder->issues[0]->issueQuantities[0]->pivot);
         return view('kitcheninventory::issues.index', compact(['pageTitle', 'items', 'storeIssues']));
 
     }
@@ -107,9 +105,9 @@ class KitchenIssueOrdersController extends Controller
 
     public function downloadOrderAttachment(KitchenIssueOrder $kitchenIssueOrder)
     {
-        /*if(!Auth::user()->hasPermission('Issue Order','Read')){
+        if(!Auth::user()->hasPermission('Issue Order','Read')){
             abort(403);
-        }*/
+        }
         return Storage::download($kitchenIssueOrder->attachment);
     }
 
@@ -120,20 +118,15 @@ class KitchenIssueOrdersController extends Controller
      */
     public function destroy(KitchenIssueOrder $kitchenIssueOrder)
     {
-        /*if(!Auth::user()->hasPermission('Issue Order','Delete')){
+        if(!Auth::user()->hasPermission('Issue Order','Delete')){
             abort(403);
-        }*/
+        }
         //
         if(!$kitchenIssueOrder->is_saved){
-//            dd($kitchenIssueOrder->load(['issues']));
             $issues = $kitchenIssueOrder->issues;
-//            dd($issues);
             foreach ($issues as $issue) {
-//                dd($issue);
                 $quantities = $issue->issueQuantities()->get();
-//                dd($quantities);
                 foreach ($quantities as $quantity) {
-//                    dd($quantity,$quantity->pivot);
                     ///////////////////////////////retrieve quantity////////////////////////////////
                     $quantity->available_primary_quantity += $quantity->pivot->primary_unit_quantity;
                     $quantity->available_secondary_quantity += $quantity->pivot->secondary_unit_quantity;

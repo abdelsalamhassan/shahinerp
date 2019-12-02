@@ -27,9 +27,9 @@ class KitchenInvoicesController extends Controller
      */
     public function index()
     {
-//        if(!Auth::user()->hasPermission('Kitchen Invoices','Read') && !Auth::user()->hasPermission('Kitchen Invoices','Create')){
-//            abort(403);
-//        }
+        if(!Auth::user()->hasPermission('Kitchen Invoices','Read') && !Auth::user()->hasPermission('Kitchen Invoices','Create')){
+            abort(403);
+        }
         $purchaseInvoices   = KitchenInvoice::with(['supplier','user'])->get();
         $suppliers          = KitchenSupplier::all();
         $pageTitle          = 'فواتير المشتريات';
@@ -52,9 +52,9 @@ class KitchenInvoicesController extends Controller
      */
     public function store(Request $request)
     {
-//        if(!Auth::user()->hasPermission('Kitchen Invoices','Create')){
-//            abort(403);
-//        }
+        if(!Auth::user()->hasPermission('Kitchen Invoices','Create')){
+            abort(403);
+        }
         $request->validate([
             'invoice_number'        => 'required|string',
             'invoice_date'          => 'required|date',
@@ -98,9 +98,9 @@ class KitchenInvoicesController extends Controller
      */
     public function show(KitchenInvoice $purchaseInvoice)
     {
-//        if(!Auth::user()->hasPermission('Kitchen Invoices','Read')){
-//            abort(403);
-//        }
+        if(!Auth::user()->hasPermission('Kitchen Invoices','Read')){
+            abort(403);
+        }
         $pageTitle  = 'محتويات فاتورة المشتريات';
         $storeItems = KitchenItem::with(['itemPrimaryUnit','itemSecondaryUnit'])->get();
         $units      = KitchenItemUnit::all();
@@ -111,9 +111,6 @@ class KitchenInvoicesController extends Controller
             'items.kitchenRequest',
         ]);
 
-//        dd($purchaseRequest->items);
-
-//        dd(compact(['pageTitle','purchaseInvoice','storeItems','units']));
         return view('kitcheninventory::invoice.show',compact(['pageTitle','purchaseInvoice','storeItems','units','requests']));
     }
 
@@ -124,9 +121,9 @@ class KitchenInvoicesController extends Controller
      */
     public function edit(KitchenInvoice $purchaseInvoice)
     {
-//        if(!Auth::user()->hasPermission('Kitchen Invoices','Update')){
-//            abort(403);
-//        }
+        if(!Auth::user()->hasPermission('Kitchen Invoices','Update')){
+            abort(403);
+        }
         $pageTitle  = 'تعديل بيانات فاتورة مشتريات';
         $suppliers  = KitchenSupplier::all();
         return view('kitcheninventory::invoice.edit',compact(['pageTitle','purchaseInvoice','suppliers']));
@@ -140,9 +137,9 @@ class KitchenInvoicesController extends Controller
      */
     public function update(Request $request, KitchenInvoice $purchaseInvoice)
     {
-//        if(!Auth::user()->hasPermission('Kitchen Invoices','Update')){
-//            abort(403);
-//        }
+        if(!Auth::user()->hasPermission('Kitchen Invoices','Update')){
+            abort(403);
+        }
         $request->validate([
             'invoice_number'        => 'required|string',
             'invoice_date'          => 'required|date',
@@ -187,9 +184,9 @@ class KitchenInvoicesController extends Controller
      */
     public function destroy(KitchenInvoice $purchaseInvoice)
     {
-//        if(!Auth::user()->hasPermission('Kitchen Invoices','Delete')){
-//            abort(403);
-//        }
+        if(!Auth::user()->hasPermission('Kitchen Invoices','Delete')){
+            abort(403);
+        }
         if($purchaseInvoice->delete()){
             return back()->with('success_msg','تمت عملية حذف الفاتورة بنجاح');
         }else{
@@ -199,9 +196,9 @@ class KitchenInvoicesController extends Controller
 
     public function downloadInvoiceAttachment(KitchenInvoice $purchaseInvoice)
     {
-//        if(!Auth::user()->hasPermission('Kitchen Invoices','Read')){
-//            abort(403);
-//        }
+        if(!Auth::user()->hasPermission('Kitchen Invoices','Read')){
+            abort(403);
+        }
         return Storage::download($purchaseInvoice->invoice_attachment);
     }
 
@@ -210,9 +207,9 @@ class KitchenInvoicesController extends Controller
      **/
     public function addPurchaseInvoiceItem(Request $request,KitchenInvoice $purchaseInvoice)
     {
-//        if(!Auth::user()->hasPermission('Kitchen Invoices','Update')){
-//            abort(403);
-//        }
+        if(!Auth::user()->hasPermission('Kitchen Invoice Items','Create')){
+            abort(403);
+        }
         $request->validate([
             'item_id'                   => 'required|integer|exists:kitchen_items,id',
             'request_id'                => 'required|integer|exists:kitchen_requests,id',
@@ -303,9 +300,9 @@ class KitchenInvoicesController extends Controller
     }
 
     public function deletePurchaseInvoiceItem(KitchenEntry $purchaseInvoiceItem){
-//        if(!Auth::user()->hasPermission('Kitchen Invoices','Update')){
-//            abort(403);
-//        }
+        if(!Auth::user()->hasPermission('Kitchen Invoice Items','Delete')){
+            abort(403);
+        }
         $purchaseInvoiceItem->kitchenInvoice->total_amount -= $purchaseInvoiceItem->total_price;
 
         try{
@@ -323,9 +320,9 @@ class KitchenInvoicesController extends Controller
 
     public function savePurchaseInvoice(Request $request,KitchenInvoice $purchaseInvoice)
     {
-//        if(!Auth::user()->hasPermission('Kitchen Invoices','Update')){
-//            abort(403);
-//        }
+        if(!Auth::user()->hasPermission('Kitchen Invoices','Create')){
+            abort(403);
+        }
         $request->validate([
             'invoice_notes' => 'string|nullable'
         ]);
@@ -354,8 +351,8 @@ class KitchenInvoicesController extends Controller
     {
         if(!(
                 $purchaseInvoice->is_saved && (
-                (($purchaseInvoice->is_accounting_approved === null)    /*&& Auth::user()->hasPermission('Kitchen Invoice Account Approval','Update')*/) ||
-                (($purchaseInvoice->is_accounting_approved              && $purchaseInvoice->is_finance_approved === null)        /*&& Auth::user()->hasPermission('Kitchen Invoice Finance Approval','Update')*/)
+                (($purchaseInvoice->is_accounting_approved === null)    && Auth::user()->hasPermission('Kitchen Invoice Accountant Approval','Update')) ||
+                (($purchaseInvoice->is_accounting_approved              && $purchaseInvoice->is_finance_approved === null)        && Auth::user()->hasPermission('Kitchen Invoice Finance Approval','Update'))
             )
             )
         ){
@@ -363,28 +360,21 @@ class KitchenInvoicesController extends Controller
             abort(403);
         }
 
-        /*if(!Auth::user()->hasPermission('Purchase Requests','Update')){
-            abort(403);
-        }*/
 
         $request->validate([
             'is_approved' => 'required|boolean'
         ]);
         try{
             DB::beginTransaction();
-            if(($purchaseInvoice->is_accounting_approved === null) /*&& Auth::user()->hasPermission('Kitchen Invoice Account Approval','Update')*/){
-                /*if($purchaseInvoice->is_accounting_approved){
-                    return back()->withErrors(['error_msg'=>'تم تعديل حالة الموافقة على طلب الشراء من قبل محاسب المطبخ مسبقا']);
-                }*/
+            if(($purchaseInvoice->is_accounting_approved === null) && Auth::user()->hasPermission('Kitchen Invoice Accountant Approval','Update')){
+
                 $purchaseInvoice->is_accounting_approved = $request->is_approved;
                 $purchaseInvoice->accounting_approved_at = date('Y-m-d H:i:s');
                 $purchaseInvoice->accounting_approved_by = Auth::user()->id;
                 $purchaseInvoice->save();
 
-            }else if(($purchaseInvoice->is_accounting_approved && $purchaseInvoice->is_finance_approved === null) /*&& Auth::user()->hasPermission('Kitchen Invoice Finance Approval','Update')*/){
-                /*if($purchaseInvoice->is_finance_approved){
-                    return back()->withErrors(['error_msg'=>'تم تعديل حالة الموافقة على طلب الشراء من قبل المالية مسبقا']);
-                }*/
+            }else if(($purchaseInvoice->is_accounting_approved && $purchaseInvoice->is_finance_approved === null) && Auth::user()->hasPermission('Kitchen Invoice Finance Approval','Update')){
+
                 $purchaseInvoice->is_finance_approved = $request->is_approved;
                 $purchaseInvoice->finance_approved_at = date('Y-m-d H:i:s');
                 $purchaseInvoice->finance_approved_by = Auth::user()->id;
@@ -411,12 +401,6 @@ class KitchenInvoicesController extends Controller
             DB::rollBack();
             return back()->withErrors(['error_msg'=>'فشلت عملية تعديل حالة الموافقة فاتورة الشراء'])->withInput($request->input());
         }
-
-        /*if($purchaseInvoice->save()){
-            return back()->with(['success_msg'=>'تم تعديل حالة الموافقة على فاتورة الشراء']);
-        }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية تعديل حالة الموافقة فاتورة الشراء']);
-        }*/
     }
 
 }

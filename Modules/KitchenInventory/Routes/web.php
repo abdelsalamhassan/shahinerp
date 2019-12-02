@@ -13,8 +13,7 @@
 
 Route::prefix('kitcheninventory')->middleware(['auth','isActive'])->group(function() {
 
-    Route::resource('/inventory', 'KitchenInventoriesController');
-    Route::resource('/operations', 'KitchenOperationsController');
+    Route::get('/', 'KitchenInventoryController@index')->name('kitchenHome');
 
     /* Store Suppliers */
     //<editor-fold>
