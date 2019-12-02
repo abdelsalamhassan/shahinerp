@@ -102,7 +102,7 @@
                                             <td>{{$section->page->unit->unit_name}}</td>
                                             <td>{{$section->page->page_name}}</td>
                                             <td>{{$section->section_name}}</td>
-                                            <td>{{$page->created_at}}</td>
+                                            <td>{{$section->created_at}}</td>
                                             <td>
                                                 <a href="/management/sections/{{$section->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
