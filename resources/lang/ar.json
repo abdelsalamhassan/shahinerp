@@ -46,6 +46,13 @@
     "Management" : "إدارة النظام",
     "Vehicles Properties" : "خصائص المركبات",
     "Workshop Inventory" : "مستودع الورشة",
-    "Maintenance" : "صيانة المركبات"
+    "Maintenance" : "صيانة المركبات",
+    "KitchenInventory" : "مستودع المطبخ",
+    "Kitchen Suppliers" : "الموردين",
+    "Kitchen Units" : "وحدات التخزين",
+    "Kitchen Items" : "أصناف المطبخ",
+    "Kitchen Invoices" : "فواتير المشتريات",
+    "Kitchen Requests" : "طلبات الشراء",
+    "Issue Orders" : "أوامر الصرف"
 
 }
