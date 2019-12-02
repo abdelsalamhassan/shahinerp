@@ -14,7 +14,8 @@ class KitchenInventoryController extends Controller
      */
     public function index()
     {
-        return view('kitcheninventory::index');
+        $pageTitle = "مستودع المطبخ";
+        return view('kitcheninventory::index',compact('pageTitle'));
     }
 
     /**

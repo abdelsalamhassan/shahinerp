@@ -1,3 +1,5 @@
+@extends('layouts.main')
+{{--
 @extends('kitcheninventory::layouts.master')
 
 @section('content')
@@ -7,3 +9,4 @@
         This view is loaded from module: {!! config('kitcheninventory.name') !!}
     </p>
 @stop
+--}}
