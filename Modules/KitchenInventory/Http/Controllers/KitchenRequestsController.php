@@ -2,6 +2,7 @@
 
 namespace Modules\KitchenInventory\Http\Controllers;
 
+use function asset;
 use function dd;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -13,7 +14,6 @@ use Modules\KitchenInventory\Entities\KitchenItem;
 use Modules\KitchenInventory\Entities\KitchenItemUnit;
 use Modules\KitchenInventory\Entities\KitchenRequest;
 use Modules\KitchenInventory\Entities\KitchenRequestItem;
-
 
 class KitchenRequestsController extends Controller
 {
@@ -228,34 +228,15 @@ class KitchenRequestsController extends Controller
         PDF::AddPage();
         PDF::writeHTML($html, true, false, true, false, '');
         PDF::Output('hello_world.pdf');*/
-        $pageTitle = 'PR';
+        $pageTitle = 'طلب الشراء';
 
         $kitchen_request->load([
             'items.kitchenItem.itemPrimaryUnit',
             'items.kitchenItem.itemSecondaryUnit'
         ]);
 
-//        dd($kitchen_request->items);
         return view('kitcheninventory::requests.print',compact(['pageTitle','kitchen_request']));
 
-//        $html = \View::make('vms::purchase.print',compact(['pageTitle','purchaseRequest']));
-//        $pdf = new PDF();
-
-        PDF::SetTitle('Hello World');
-        PDF::AddPage();
-        PDF::writeHTML($html, true, false, true, false, '');
-        PDF::Output($purchaseRequest->request_number.'.pdf');
-
-        /*        $pageTitle          = 'طلبات الشراء';
-				$purchaseRequest->load([
-					'items.storeItem.itemType',
-					'items.storeItem.itemTrademark',
-					'items.storeItem.itemUnit',
-					'items.vehicle',
-					'services.unit',
-					'services.vehicle',
-				]);
-				return view('vms::purchase.print',compact(['pageTitle','purchaseRequest']));*/
     }
 
     /**

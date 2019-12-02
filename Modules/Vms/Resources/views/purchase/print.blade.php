@@ -1,115 +1,223 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="ar">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Document</title>
+    <title>Purchase Request</title>
     <style>
-        th,td{
-            text-align: center;
+        @page {
+            size: A4;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            margin-left: 10px;
+            margin-right: 10px;
         }
-        th{
-            background-color: #D9D9D9;
-            font-weight: bold;
-            font-size: 15px;
+        @media print {
+            html, body {
+                width: 210mm;
+                height: 297mm;
+            }
+            #sign_footer{
+                background: url('{{asset("img/reports/vms_request_sign.png")}}') no-repeat;
+                width  : 1024px;
+                height : 150px;
+                background-size : contain;
+                margin:auto;
+                position:absolute;
+                bottom:100px;
+                left:auto;
+            }
+            #footer {
+                background: url('{{asset("img/reports/footer.png")}}') no-repeat;
+                width  : 1024px;
+                height : 60px;
+                background-size : contain;
+                margin:auto;
+                position:absolute;
+                bottom:10px;
+                left:0;
+            }
+            /* ... the rest of the rules ... */
         }
-        td{
-            font-size: 11px;
+        @font-face {
+            font-family: 'droidkufi';
+            src: url("{{asset("fonts/droidkufi-regular.eot")}}");
+            src: url("{{asset("fonts/droidkufi-regular.woff")}}") format('woff'), url("{{asset("fonts/droidkufi-regular.ttf")}}") format('truetype'), url("{{asset("fonts/droidkufi-regular.svg")}}") format('svg');
+            font-weight: normal;
+            font-style: normal;
         }
-        div#dv_tbl_cntnt{
-            width:100%px;
-            border: 1px solid black;
+        #headcontainer {
+            background: url('{{asset("img/reports/vms_request_head.png")}}') no-repeat;
+            width  : 1024px;
+            height : 200px;
+            background-size : contain;
+            margin:auto;
+        }
+        .head_table{
+            background: rgba(196,196,196,0.98);
+            background: -moz-radial-gradient(center, ellipse cover, rgba(196,196,196,0.98) 0%, rgba(191,191,191,0.98) 0%, rgba(181,181,181,0.98) 0%, rgba(222,222,222,1) 100%);
+            background: -webkit-gradient(radial, center center, 0px, center center, 100%, color-stop(0%, rgba(196,196,196,0.98)), color-stop(0%, rgba(191,191,191,0.98)), color-stop(0%, rgba(181,181,181,0.98)), color-stop(100%, rgba(222,222,222,1)));
+            background: -webkit-radial-gradient(center, ellipse cover, rgba(196,196,196,0.98) 0%, rgba(191,191,191,0.98) 0%, rgba(181,181,181,0.98) 0%, rgba(222,222,222,1) 100%);
+            background: -o-radial-gradient(center, ellipse cover, rgba(196,196,196,0.98) 0%, rgba(191,191,191,0.98) 0%, rgba(181,181,181,0.98) 0%, rgba(222,222,222,1) 100%);
+            background: -ms-radial-gradient(center, ellipse cover, rgba(196,196,196,0.98) 0%, rgba(191,191,191,0.98) 0%, rgba(181,181,181,0.98) 0%, rgba(222,222,222,1) 100%);
+            background: radial-gradient(ellipse at center, rgba(196,196,196,0.98) 0%, rgba(191,191,191,0.98) 0%, rgba(181,181,181,0.98) 0%, rgba(222,222,222,1) 100%);
+            filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#c4c4c4', endColorstr='#dedede', GradientType=1 );
+        }
+        .second_head_table{
+            background: rgba(255,255,255,1);
+            background: -moz-radial-gradient(center, ellipse cover, rgba(255,255,255,1) 0%, rgba(246,246,246,1) 47%, rgba(237,237,237,1) 100%);
+            background: -webkit-gradient(radial, center center, 0px, center center, 100%, color-stop(0%, rgba(255,255,255,1)), color-stop(47%, rgba(246,246,246,1)), color-stop(100%, rgba(237,237,237,1)));
+            background: -webkit-radial-gradient(center, ellipse cover, rgba(255,255,255,1) 0%, rgba(246,246,246,1) 47%, rgba(237,237,237,1) 100%);
+            background: -o-radial-gradient(center, ellipse cover, rgba(255,255,255,1) 0%, rgba(246,246,246,1) 47%, rgba(237,237,237,1) 100%);
+            background: -ms-radial-gradient(center, ellipse cover, rgba(255,255,255,1) 0%, rgba(246,246,246,1) 47%, rgba(237,237,237,1) 100%);
+            background: radial-gradient(ellipse at center, rgba(255,255,255,1) 0%, rgba(246,246,246,1) 47%, rgba(237,237,237,1) 100%);
+            filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ffffff', endColorstr='#ededed', GradientType=1 );
+        }
+        #footer {
+            background: url("{{asset('img/reports/footer.png')}}") no-repeat;
+            width  : 100%;
+            height : 60px;
+            background-size : contain;
+            background-position: center;
+            margin:auto;
+            position:absolute;
+            bottom:10px;
+        }
+        #sign_footer{
+            background: url('{{asset("img/reports/vms_request_sign.png")}}') no-repeat;
+            width  : 1024px;
+            height : 150px;
+            background-size : contain;
+            margin:auto;
+            margin-top:150px;
+        }
+        td.tbl_td{
+            border-bottom:1px solid #ccc;
+            height:25px;
+            text-align:center;
+        }
+        body div{
+            direction:ltr !important;
         }
     </style>
 </head>
 <body>
-
-<div id="dv_tbl_cntnt">
-
+<div id="headcontainer">
+    <table style="width:100%;direction: ltr !important;" border="0">
+        <tr>
+            <td style="height:150px;width:830px;"></td>
+            <td style="width:194px;">
+                <table style="width:100%;margin-top:25px;font-family:tahoma;">
+                    <tr><td style="height:24px;text-align:center;font-weight:bold;color:#c61617;" id="quot_code">{{$purchaseRequest->request_number}}</td></tr>
+                    <tr><td style="height:24px;text-align:center;font-weight:bold;" id="date">{{$purchaseRequest->request_date}}</td></tr>
+                </table>
+            </td>
+        </tr>
+    </table>
 </div>
 
-<table border="1" >
-    <thead class="bg-primary txt-light">
-    <tr>
-        <th>#</th>
-        <th>وصف الصنف أو الخدمة</th>
-        <th>الوحدة</th>
-        <th>الكمية المطلوبة</th>
-        <th>الكمية بالمستودع</th>
-        <th>رقم المركبة</th>
-        <th>ملاحظات</th>
-        {{--<th>أضيف بواسطة</th>
-        <th>أضيف بتاريخ</th>
-        <th>الخيارات</th>--}}
-    </tr>
-    </thead>
-
-    <tbody>
-    @forelse($purchaseRequest->items as $item)
+<div style="width:1024px;margin:auto;margin-top:-4px;" id="coil_sale_data">
+    <table style="width:100%;font-family:tahoma;font-size:12px;" cellpadding="0" cellspacing="0" border="0">
+        <thead>
         <tr>
-            <td>{{$loop->iteration}}</td>
-            <td>
-                {{--{{ $item->storeItem->itemType->item_type_ar }} -
-                {{ $item->storeItem->itemTrademark->item_trademark_ar }} -
-                {{ $item->storeItem->item_specifications }}--}}
-                {{ $item->storeItem->item_description_ar }}
-            </td>
-            <td>{{ $item->storeItem->itemUnit->item_unit_ar }}</td>
-            <td>{{ $item->quantity }}</td>
-            <td>{{ $item->stock_quantity }}</td>
-            <td>@if($item->vehicle){{$item->vehicle->vehicle_plate_no_ar.' '.$item->vehicle->vehicle_plate_char_ar }}@else{{'للورشة'}}@endif</td>
-            <td>{{ $item->item_notes }}</td>
-           {{-- <td>{{ $item->user->name }}</td>
-            <td>{{ $item->created_at }}</td>
-            <td>
-                @if(! $purchaseRequest->is_saved)
-                    <form class="inline-block frm_del_vClassification" method="post" action="/vms/PurchaseRequestItem/{{$item->id}}">
-                        @csrf
-                        @method('DELETE')
-                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
-                            <i class="fa fa-trash"></i>
-                        </button>
-                    </form>
-                @else
-                    {{'--'}}
-                @endif
-            </td>--}}
+            <th colspan="5" class="head_table" style="text-align:center;"><p style="font-size:12px;font-family:Droidkufi;">محتويات طلب الشراء</p><p style="font-size:12px;margin-top:-10px;">Purchase Request Content</p></th>
         </tr>
-    @empty
-    @endforelse
+        <tr style="background:#eee;">
+            <th class="second_head_table" style="text-align:center;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">م</p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">S</p>
+            </th>
+            <th class="second_head_table" style="text-align:center;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">وصف الصنف أو الخدمة</p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">Item &frasl; Service Description</p>
+            </th>
+            <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">الوحدة</p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">Unit</p>
+            </th>
+            <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">الكمية المطلوبة</p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">Request Quantity</p>
+            </th>
+            <th class="second_head_table" style="text-align:center;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">الكمية بالمستودع</p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">Stock Quantity</p>
+            </th>
+            <th class="second_head_table" style="text-align:center;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">رقم المركبة</p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">Vehicle No.</p>
+            </th>
+            <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
+                <p style="margin-top:1px;margin-bottom:3px;font-size:11px;font-family:Droidkufi;direction:rtl;">الـمــــــلاحظـــــات</p>
+                <p style="margin-top:1px;margin-bottom:3px;font-size:12px;">Notes</p>
+            </th>
+        </tr>
+        </thead>
+        <tbody>
+        @forelse($purchaseRequest->items as $item)
+            <tr>
+               <td class="tbl_td">{{$loop->iteration}}</td>
+               <td class="tbl_td">{{ $item->storeItem->item_description_ar }}</td>
+               <td class="tbl_td">{{ $item->storeItem->itemUnit->item_unit_ar }}</td>
+               <td class="tbl_td">{{ $item->quantity }}</td>
+               <td class="tbl_td">{{ $item->stock_quantity }}</td>
+               <td class="tbl_td">@if($item->vehicle){{$item->vehicle->vehicle_plate_no_ar.' '.$item->vehicle->vehicle_plate_char_ar }}@else{{'للورشة'}}@endif</td>
+               <td class="tbl_td">{{ $item->item_notes }}</td>
+            </tr>
+        @empty
+        @endforelse
 
-    @forelse($purchaseRequest->services as $service)
+        @forelse($purchaseRequest->services as $service)
+            <tr>
+               <td class="tbl_td">{{$loop->iteration}}</td>
+               <td class="tbl_td">{{ $service->service_description }}</td>
+               <td class="tbl_td">{{ $service->unit->item_unit_ar }}</td>
+               <td class="tbl_td">{{ $service->quantity }}</td>
+               <td class="tbl_td">--</td>
+               <td class="tbl_td">@if($service->vehicle){{$service->vehicle->vehicle_plate_no_ar.' '.$service->vehicle->vehicle_plate_char_ar }}@else{{'للورشة'}}@endif</td>
+               <td class="tbl_td">{{ $service->service_notes }}</td>
+            </tr>
+        @empty
+        @endforelse
+        </tbody>
+    </table>
+</div>
+<div id="sign_footer" style="direction: ltr !important;padding-top: 33px;">
+    <table style="width:100%;font-family:Tahoma;" border="0">
         <tr>
-            <td>{{$loop->iteration}}</td>
-            <td>
-                {{ $service->service_description }}
-            </td>
-            <td>{{ $service->unit->item_unit_ar }}</td>
-            <td>{{ $service->quantity }}</td>
-            <td>--</td>
-            <td>@if($service->vehicle){{$service->vehicle->vehicle_plate_no_ar.' '.$service->vehicle->vehicle_plate_char_ar }}@else{{'للورشة'}}@endif</td>
-            <td>{{ $service->service_notes }}</td>
-            {{--<td>{{ $service->user->name }}</td>
-            <td>{{ $service->created_at }}</td>
-            <td>
-                @if(! $purchaseRequest->is_saved)
-                    <form class="inline-block frm_del_vClassification" method="post" action="/vms/PurchaseRequestService/{{$service->id}}">
-                        @csrf
-                        @method('DELETE')
-                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
-                            <i class="fa fa-trash"></i>
-                        </button>
-                    </form>
-                @else
-                    {{'--'}}
-                @endif
-            </td>--}}
+            <td style="height:24px;text-align:center;width: 27px;"></td>
+            <td style="height:24px;text-align:center;width: 127px;">{{$purchaseRequest->user->name}}</td>
+            <td style="height:24px;text-align:center;width: 27px;"></td>
+            <td style="height:24px;text-align:center;width: 137px;">@if($purchaseRequest->is_stores_approved !== null){{$purchaseRequest->storeManager->name}}@endif</td>
+            <td style="height:24px;text-align:center;width: 27px;"></td>
+            <td style="height:24px;text-align:center;width: 171px;">@if($purchaseRequest->is_purchases_approved !== null){{$purchaseRequest->purchaseManager->name}}@endif</td>
+            <td style="height:24px;text-align:center;width: 27px;"></td>
+            <td style="height:24px;text-align:center;width: 137px;">@if($purchaseRequest->is_finance_approved !== null){{$purchaseRequest->financeManager->name}}@endif</td>
+            <td style="height:24px;text-align:center;width: 27px;"></td>
+            <td style="height:24px;text-align:center;width: 109px;">@if($purchaseRequest->is_cfo_approved !== null){{$purchaseRequest->cfo->name}}@endif</td>
+            <td style="height:24px;text-align:center;width: 27px;"></td>
+            <td style="height:24px;text-align:center;">@if($purchaseRequest->is_approved !== null){{$purchaseRequest->topManagement->name}}@endif</td>
         </tr>
-    @empty
-    @endforelse
-    </tbody>
-</table>
+    </table>
+    <table style="width:100%;font-family:Tahoma;margin-top: 21px;" border="0">
+        <tr>
+            <td style="height:20px;text-align:center;font-size:12px;vertical-align: bottom;width: 163px;">{{$purchaseRequest->created_at}}</td>
+            <td style="height:20px;text-align:center;font-size:12px;vertical-align: bottom;width: 171px;">@if($purchaseRequest->is_stores_approved !== null){{$purchaseRequest->created_at}}@endif</td>
+            <td style="height:20px;text-align:center;font-size:12px;vertical-align: bottom;width: 209px;">@if($purchaseRequest->is_purchases_approved !== null){{$purchaseRequest->created_at}}@endif</td>
+            <td style="height:20px;text-align:center;font-size:12px;vertical-align: bottom;width: 153px;">@if($purchaseRequest->is_finance_approved !== null){{$purchaseRequest->created_at}}@endif</td>
+            <td style="height:20px;text-align:center;font-size:12px;vertical-align: bottom;width: 153px;">@if($purchaseRequest->is_cfo_approved !== null){{$purchaseRequest->created_at}}@endif</td>
+            <td style="height:20px;text-align:center;font-size:12px;vertical-align: bottom;">@if($purchaseRequest->is_approved !== null){{$purchaseRequest->created_at}}@endif</td>
+        </tr>
+        <tr>
+            <td style="height:24px;text-align:center;"></td>
+            <td colspan="5" style="height:24px;text-align:left;padding-left: 25px;text-decoration: underline;">{{$purchaseRequest->request_notes}}</td>
+        </tr>
+    </table>
+</div>
+<div id="footer"></div>
+<script src="{{asset('vendors/bower_components/jquery/dist/jquery.min.js')}}"></script>
+<script>
+    $(document).ready(function () {
+        window.print();
+    });
+</script>
 </body>
 </html>

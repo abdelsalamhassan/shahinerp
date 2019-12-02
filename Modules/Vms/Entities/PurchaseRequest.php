@@ -44,7 +44,19 @@ class PurchaseRequest extends Model
         return $this->belongsTo(User::class,'added_by');
     }
 
-    public function approvedBy(){
+    public function storeManager(){
+        return $this->belongsTo(User::class,'stores_approved_by');
+    }
+    public function purchaseManager(){
+        return $this->belongsTo(User::class,'purchases_approved_by');
+    }
+    public function financeManager(){
+        return $this->belongsTo(User::class,'finance_approved_by');
+    }
+    public function cfo(){
+        return $this->belongsTo(User::class,'cfo_approved_by');
+    }
+    public function topManagement(){
         return $this->belongsTo(User::class,'approved_by');
     }
 

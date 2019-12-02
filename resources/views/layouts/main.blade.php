@@ -18,11 +18,11 @@
     @yield('addStyles')
 
     <!--alerts CSS -->
-    <link href="{{asset("vendors/bower_components/sweetalert/dist/sweetalert.css")}}" rel="stylesheet" type="text/css">
+    <link href="{{asset('vendors/bower_components/sweetalert/dist/sweetalert.css')}}" rel="stylesheet" type="text/css">
     <!-- select2 CSS -->
-    <link href="{{asset("vendors/bower_components/select2/dist/css/select2.min.css")}}" rel="stylesheet" type="text/css"/>
+    <link href="{{asset('vendors/bower_components/select2/dist/css/select2.min.css')}}" rel="stylesheet" type="text/css"/>
     <!-- bootstrap-select CSS -->
-    <link href="{{asset("vendors/bower_components/bootstrap-select/dist/css/bootstrap-select.min.css")}}" rel="stylesheet" type="text/css"/>
+    <link href="{{asset('vendors/bower_components/bootstrap-select/dist/css/bootstrap-select.min.css')}}" rel="stylesheet" type="text/css"/>
 
 	<!-- Data table CSS -->
 	<link href="{{asset('vendors/bower_components/datatables/media/css/jquery.dataTables.min.css')}}" rel="stylesheet" type="text/css"/>
@@ -127,11 +127,11 @@
 <!-- BlockUI JavaScript -->
 <script src="{{asset('vendors/bower_components/blockUI/blockUI.min.js')}}"></script>
 <!-- Sweet-Alert  -->
-<script src="{{asset("vendors/bower_components/sweetalert/dist/sweetalert.min.js")}}"></script>
+<script src="{{asset('vendors/bower_components/sweetalert/dist/sweetalert.min.js')}}"></script>
 <!-- Select2 JavaScript -->
-<script src="{{asset("vendors/bower_components/select2/dist/js/select2.full.min.js")}}"></script>
+<script src="{{asset('vendors/bower_components/select2/dist/js/select2.full.min.js')}}"></script>
 <!-- Bootstrap Select JavaScript -->
-<script src="{{asset("vendors/bower_components/bootstrap-select/dist/js/bootstrap-select.min.js")}}"></script>
+<script src="{{asset('vendors/bower_components/bootstrap-select/dist/js/bootstrap-select.min.js')}}"></script>
 
 <!-- Data table JavaScript -->
 <script src="{{asset('vendors/bower_components/datatables/media/js/jquery.dataTables.min.js')}}"></script>
