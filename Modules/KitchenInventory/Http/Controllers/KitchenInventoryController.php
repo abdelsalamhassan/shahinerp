@@ -5,6 +5,8 @@ namespace Modules\KitchenInventory\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
+use Modules\KitchenInventory\Entities\KitchenItem;
 
 class KitchenInventoryController extends Controller
 {
@@ -15,7 +17,12 @@ class KitchenInventoryController extends Controller
     public function index()
     {
         $pageTitle = "مستودع المطبخ";
-        return view('kitcheninventory::index',compact('pageTitle'));
+        if(!Auth::user()->hasPermission('Kitchen Stock','Read')){
+            $items = [];
+        }else{
+            $items = KitchenItem::all();
+        }
+        return view('kitcheninventory::index',compact(['pageTitle','items']));
     }
 
     /**
