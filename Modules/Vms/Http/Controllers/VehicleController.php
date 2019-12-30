@@ -1698,6 +1698,7 @@ class VehicleController extends Controller
             $view = \View::make('vms::vehicles.pdfReport',compact('heading_data','exported_data', 'reportTitle'));
             $html_content = $view->render();
             PDF::setRTL(true);
+            PDF::SetFont('aealarabiya', '', 18);
             PDF::SetTitle('تقرير المركبات');
             PDF::AddPage('L');
 //            PDF::Write(0, 'هلا والله');
