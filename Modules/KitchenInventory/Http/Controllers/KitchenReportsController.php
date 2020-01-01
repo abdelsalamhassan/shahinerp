@@ -1,0 +1,161 @@
+<?php
+
+namespace Modules\KitchenInventory\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Illuminate\Routing\Controller;
+use Modules\KitchenInventory\Entities\KitchenEntry;
+use Modules\KitchenInventory\Entities\KitchenItem;
+use Modules\KitchenInventory\Entities\KitchenSupplier;
+use Modules\KitchenInventory\Entities\KitchenIssue;
+use Modules\KitchenInventory\Entities\KitchenIssueOrder;
+use Modules\KitchenInventory\Entities\KitchenInvoice;
+use Modules\Management\Entities\User;
+use Auth;
+
+class KitchenReportsController extends Controller
+{
+    /**
+     * Display a listing of the resource.
+     * @return Response
+     */
+    public function index()
+    {
+
+        //00///////////////////Title  already used///////////////////////////////////
+        $pageTitle = 'تقارير المطبخ';
+
+        //11///////////////////Items which already used///////////////////////////////////
+        $entryItems = KitchenEntry::distinct('item_id')->pluck('item_id');
+        $items = KitchenItem::whereIn('id',$entryItems)->get();
+           
+        //22/////////////////store keeper which already make entries///////////////////
+        $entryStores = KitchenEntry::distinct('added_by')->pluck('added_by');    
+        $stores = User::whereIn('id',$entryStores)->get();
+
+        //33///////////////////store keeper which already make issues/////////////////////
+        $issueKeeper = KitchenIssueOrder::distinct('added_by')->pluck('added_by');  
+        $keepers = User::whereIn('id',$issueKeeper)->get();
+
+        //44///////////////////store keeper which already make  //////////////////////////
+        $invoiceSupplier = KitchenInvoice ::distinct('supplier_id')->pluck('supplier_id');
+        $supplier = User::whereIn('id',$invoiceSupplier)->get();
+
+        //55///////////////////accounting approved  which already make aprove for invoice //////////////////////////
+        $accountingApproval = KitchenInvoice ::distinct('accounting_approved_by')->pluck('accounting_approved_by');
+        $accountings = User::whereIn('id',$invoiceSupplier)->get();
+
+        //66///////////////////finance approval which already make aprove for invoice //////////////////////////
+        $financeApproval = KitchenInvoice ::distinct('finance_approved_by')->pluck('finance_approved_by');
+        $finances = User::whereIn('id',$invoiceSupplier)->get();
+        
+        // return response()->json(['items'=>$items]);
+        // return response()->json(['items'=>$items,'supplier'=>$supplier,'keepers'=>$keepers,'stores'=>$stores,'accountings'=>$accountings,'finances'=>$finances]);
+        
+        return view('kitcheninventory::reports.index',compact('pageTitle','items','supplier','keepers','stores','accountings','finances'));
+    }
+   
+    /**
+     * Store a newly created resource in storage.
+     * @param Request $request
+     * @return Response
+     */
+    public function entryReport(Request $request)
+    {
+        $request->validate([
+            'start_date' => 'required|date|after:end_date',
+            'end_date' => 'required|date|before:start_date',
+        ]);
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     * @param Request $request
+     * @return Response
+     */
+    public function issueReport(Request $request)
+    {
+        $request->validate([
+            'start_date' => 'required|date|after:end_date',
+            'end_date' => 'required|date|before:start_date',
+        ]);
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     * @param Request $request
+     * @return Response
+     */
+    public function keeperReport(Request $request)
+    {
+        $request->validate([
+            'start_date' => 'required|date|after:end_date',
+            'end_date' => 'required|date|before:start_date',
+        ]);
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     * @param Request $request
+     * @return Response
+     */
+    public function supplierReport(Request $request)
+    {
+        $request->validate([
+            'start_date' => 'required|date|after:end_date',
+            'end_date' => 'required|date|before:start_date',
+        ]);
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     * @param Request $request
+     * @return Response
+     */
+    public function itemsReport(Request $request)
+    {
+        $request->validate([
+            'start_date' => 'required|date|after:end_date',
+            'end_date' => 'required|date|before:start_date',
+        ]);
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     * @param Request $request
+     * @return Response
+     */
+    public function storeReport(Request $request)
+    {
+        $request->validate([
+            'start_date' => 'required|date|after:end_date',
+            'end_date' => 'required|date|before:start_date',
+        ]);
+    }
+
+     /**
+     * Store a newly created resource in storage.
+     * @param Request $request
+     * @return Response
+     */
+    public function accountingReport(Request $request)
+    {
+        $request->validate([
+            'start_date' => 'required|date|after:end_date',
+            'end_date' => 'required|date|before:start_date',
+        ]);
+    }
+     /**
+     * Store a newly created resource in storage.
+     * @param Request $request
+     * @return Response
+     */
+    public function finantialReport(Request $request)
+    {
+        $request->validate([
+            'start_date' => 'required|date|after:end_date',
+            'end_date' => 'required|date|before:start_date',
+        ]);
+    }
+}
