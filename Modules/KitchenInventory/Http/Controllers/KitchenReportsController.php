@@ -63,10 +63,16 @@ class KitchenReportsController extends Controller
      */
     public function entryReport(Request $request)
     {
-        $request->validate([
-            'start_date' => 'required|date|after:end_date',
-            'end_date' => 'required|date|before:start_date',
+       $request->validate([
+            'start_date' => 'required|date|before:end_date',
+            'end_date' => 'required|date|after:start_date',
         ]);
+        $entries = KitchenEntry::whereBetween('created_at',[$request->start_date,$request->end_date])
+        ->with(['user','kitchenItem','kitchenRequest','kitchenInvoice','kitchenItem.itemPrimaryUnit','kitchenItem.itemSecondaryUnit'])
+        ->get();
+    
+        return response()->json($entries);
+     
     }
 
     /**
@@ -76,10 +82,16 @@ class KitchenReportsController extends Controller
      */
     public function issueReport(Request $request)
     {
-        $request->validate([
-            'start_date' => 'required|date|after:end_date',
-            'end_date' => 'required|date|before:start_date',
+         $request->validate([
+            'start_date' => 'required|date|before:end_date',
+            'end_date' => 'required|date|after:start_date',
         ]);
+ 
+        $issues = KitchenIssueOrder::whereBetween('created_at',[$request->start_date,$request->end_date])
+        ->with(['user','issues','issues.item'])
+        ->get();
+        return response()->json($issues);
+
     }
 
     /**
@@ -90,9 +102,17 @@ class KitchenReportsController extends Controller
     public function keeperReport(Request $request)
     {
         $request->validate([
-            'start_date' => 'required|date|after:end_date',
-            'end_date' => 'required|date|before:start_date',
+            'keeper'=>'required|integer',
+            'type'=>'required|string',
+            'start_date' => 'required_if:type,date|date|before:end_date',
+            'end_date' => 'required_if:type,date|date|after:start_date',
         ]);
+        // dd($request->all());
+
+        $keeper_issues = KitchenIssueOrder::where('added_by',$request->keeper)
+        ->with(['user','issues','issues.item'])
+        ->get();
+         return response()->json($keeper_issues);
     }
 
     /**
@@ -102,10 +122,20 @@ class KitchenReportsController extends Controller
      */
     public function supplierReport(Request $request)
     {
-        $request->validate([
-            'start_date' => 'required|date|after:end_date',
-            'end_date' => 'required|date|before:start_date',
+      $request->validate([
+            'supplier'=>'required|integer',
+            'type'=>'required|string',
+            'start_date' => 'required_if:type,date|date|before:end_date',
+            'end_date' => 'required_if:type,date|date|after:start_date',
         ]);
+
+        $supplier_items = KitchenInvoice::where('supplier_id',$request->supplier)
+        ->with(['supplier','items','items.kitchenItem','items.kitchenItem.itemsEntries','items.kitchenItem.itemPrimaryUnit','items.kitchenItem.itemSecondaryUnit'])
+        ->get();
+
+        return response()->json($supplier_items);
+
+
     }
 
     /**
@@ -116,9 +146,18 @@ class KitchenReportsController extends Controller
     public function itemsReport(Request $request)
     {
         $request->validate([
-            'start_date' => 'required|date|after:end_date',
-            'end_date' => 'required|date|before:start_date',
+            'item'=>'required|integer',
+            'type'=>'required|string',
+            'start_date' => 'required_if:type,date|date|before:end_date',
+            'end_date' => 'required_if:type,date|date|after:start_date',
         ]);
+        $items = KitchenEntry::where('item_id',$request->supplier)
+        ->with(['kitchenItem','kitchenRequest','kitchenInvoice','kitchenItem.itemPrimaryUnit','kitchenItem.itemSecondaryUnit'])
+        ->get();
+
+        return response()->json($items);
+
+
     }
 
     /**
@@ -128,9 +167,11 @@ class KitchenReportsController extends Controller
      */
     public function storeReport(Request $request)
     {
-        $request->validate([
-            'start_date' => 'required|date|after:end_date',
-            'end_date' => 'required|date|before:start_date',
+         $request->validate([
+            'keeper'=>'required|integer',
+            'type'=>'required|string',
+            'start_date' => 'required_if:type,date|date|before:end_date',
+            'end_date' => 'required_if:type,date|date|after:start_date',
         ]);
     }
 
@@ -141,9 +182,11 @@ class KitchenReportsController extends Controller
      */
     public function accountingReport(Request $request)
     {
-        $request->validate([
-            'start_date' => 'required|date|after:end_date',
-            'end_date' => 'required|date|before:start_date',
+         $request->validate([
+            'keeper'=>'required|integer',
+            'type'=>'required|string',
+            'start_date' => 'required_if:type,date|date|before:end_date',
+            'end_date' => 'required_if:type,date|date|after:start_date',
         ]);
     }
      /**
@@ -154,8 +197,10 @@ class KitchenReportsController extends Controller
     public function finantialReport(Request $request)
     {
         $request->validate([
-            'start_date' => 'required|date|after:end_date',
-            'end_date' => 'required|date|before:start_date',
+            'keeper'=>'required|integer',
+            'type'=>'required|string',
+            'start_date' => 'required_if:type,date|date|before:end_date',
+            'end_date' => 'required_if:type,date|date|after:start_date',
         ]);
     }
 }
