@@ -19,13 +19,13 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">طلبات الشراء</h6>
+                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.purchace_request')}}</h6>
                     </div>
                     <div class="pull-right">
                         <form class="form-inline" method="post" action="/vms/PurchaseRequests">
                             @csrf
                             <button id="btn_create_new_request" class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
-                                <span class="btn-text">طلب شراء جديد</span>
+                                <span class="btn-text">{{__('vms::vehicle.purchace_request')}}</span>
                                 <span class="btn-label">
                                     <i class="fa fa-plus"></i>
                                 </span>
@@ -42,13 +42,13 @@
                                     <thead class="bg-primary txt-light">
                                         <tr>
                                             <th>#</th>
-                                            <th>رقم طلب الشراء</th>
-                                            <th>تاريخ طلب الشراء</th>
-                                            <th>حالة طلب الشراء</th>
-                                            <th>الملاحظات</th>
-                                            <th>أضيف بواسطة</th>
-                                            <th>أضيف بتاريخ</th>
-                                            <th>الخيارات</th>
+                                            <th>{{__('vms::vehicle.purchace_request_no')}}</th>
+                                            <th>{{__('vms::vehicle.purchace_requset_date')}}</th>
+                                            <th>{{__('vms::vehicle.purchace_request_statue')}}</th>
+                                            <th>{{__('vms::vehicle.notes')}}</th>
+                                            <th>{{__('vms::vehicle.added_by')}}</th>
+                                            <th>{{__('vms::vehicle.added_date')}}</th>
+                                            <th>{{__('vms::vehicle.options')}}</th>
                                         </tr>
                                     </thead>
 
@@ -60,31 +60,31 @@
                                             <td>{{$purchaseRequest->request_date}}</td>
                                             <td>
                                                 @if(!$purchaseRequest->is_saved)
-                                                    <span class="label label-default font-15 bold">تحت الإنشاء</span>
+                                                    <span class="label label-default font-15 bold">{{__('vms::vehicle.under_construction')}}</span>
                                                 @elseif($purchaseRequest->is_stores_approved === null)
-                                                    <span class="label label-primary font-15 bold">بإنتظار موافقة المستودع</span>
+                                                    <span class="label label-primary font-15 bold">{{__('vms::vehicle.pending_store_approval')}}</span>
                                                 @elseif(!$purchaseRequest->is_stores_approved)
-                                                    <span class="label label-danger font-15 bold">مرفوض من قبل المستودع</span>
+                                                    <span class="label label-danger font-15 bold">{{__('vms::vehicle.options')}}</span>
                                                 @elseif($purchaseRequest->is_purchases_approved === null)
-                                                    <span class="label label-primary font-15 bold">بإنتظار موافقة المشتريات</span>
+                                                    <span class="label label-primary font-15 bold">بإنتظار موافقة المشتريات{{__('vms::vehicle.options')}}</span>
                                                 @elseif(!$purchaseRequest->is_purchases_approved)
-                                                    <span class="label label-danger font-15 bold">مرفوض من قبل المشتريات</span>
+                                                    <span class="label label-danger font-15 bold">مرفوض من قبل المشتريات{{__('vms::vehicle.options')}}</span>
                                                 @elseif($purchaseRequest->is_finance_approved === null)
-                                                    <span class="label label-primary font-15 bold">بإنتظار موافقة المالية</span>
+                                                    <span class="label label-primary font-15 bold">بإنتظار موافقة المالية{{__('vms::vehicle.options')}}</span>
                                                 @elseif(!$purchaseRequest->is_finance_approved)
-                                                    <span class="label label-danger font-15 bold">مرفوض من قبل المالية</span>
+                                                    <span class="label label-danger font-15 bold">مرفوض من قبل المالية{{__('vms::vehicle.options')}}</span>
                                                 @elseif($purchaseRequest->is_cfo_approved === null)
-                                                    <span class="label label-primary font-15 bold">بإنتظار موافقة المدير المالي</span>
+                                                    <span class="label label-primary font-15 bold">بإنتظار موافقة المدير المالي{{__('vms::vehicle.options')}}</span>
                                                 @elseif(!$purchaseRequest->is_cfo_approved)
-                                                    <span class="label label-danger font-15 bold">مرفوض من قبل المدير المالي</span>
+                                                    <span class="label label-danger font-15 bold">مرفوض من قبل المدير المالي{{__('vms::vehicle.options')}}</span>
                                                 @elseif($purchaseRequest->is_approved===null)
-                                                    <span class="label label-default font-15 bold">بإنتظار موافقة الإدارة العليا</span>
+                                                    <span class="label label-default font-15 bold">بإنتظار موافقة الإدارة العليا{{__('vms::vehicle.options')}}</span>
                                                 @elseif($purchaseRequest->is_approved)
-                                                    <span class="label label-success font-15 bold">موافق عليه</span>
+                                                    <span class="label label-success font-15 bold">موافق عليه{{__('vms::vehicle.options')}}</span>
                                                 @elseif(!$purchaseRequest->is_approved)
-                                                    <span class="label label-danger font-15 bold">مرفوض</span>
+                                                    <span class="label label-danger font-15 bold">مرفوض{{__('vms::vehicle.options')}}</span>
                                                 @else
-                                                    <span class="label label-warning font-15 bold">غير معرف</span>
+                                                    <span class="label label-warning font-15 bold">غير معرف{{__('vms::vehicle.options')}}</span>
                                                 @endif
                                             </td>
                                             <td>{{$purchaseRequest->request_notes}}</td>

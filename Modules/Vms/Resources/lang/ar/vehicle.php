@@ -80,6 +80,14 @@ return [
     'edit_purchase_requester' => 'تعديل جهة شراء',
     'add_purchase_requester' => 'إضافة جهة شراء',
     'material_units' => 'وحدات المواد',
+    'purchace_requests'=>'طلبات الشراء',
+    'new_purchace_request'=>'طلب شراء جديد',
+    'purchace_request_no'=>'رقم طلب الشراء',
+    'purchace_requset_date'=>'تاريخ طلب الشراء',
+    'purchace_request_statue'=>'حالة طلب الشراء',
+    'pending_store_approval'=>'بإنتظار موافقة المستودع',
+    ''=>'مرفوض من قبل المستودع',
+
 
     //////////////////////////////////////////////////////////////////
     ////////////////////////INVOICE//////////////////////////////////

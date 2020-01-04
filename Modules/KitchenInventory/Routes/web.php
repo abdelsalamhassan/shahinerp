@@ -10,8 +10,6 @@
 | contains the "web" middleware group. Now create something great!
 |
 */
-//  Route::get('/reports','KitchenReportsController@index');
-   
 
     Route::prefix('kitcheninventory')->middleware(['auth', 'isActive'])->group(function () {
     Route::get('/', 'KitchenInventoryController@index')->name('kitchenHome');
@@ -109,14 +107,15 @@
     //////////landing page to choose report type ///////////////
     Route::get('/reports', 'KitchenReportsController@index');
     //////////////////////Reports Report By Report///////////////////////
-    Route::get('/entry_report', 'KitchenReportsController@entryReport');
-    Route::get('/issue_report', 'KitchenReportsController@issueReport');
-    Route::get('/keeper_report', 'KitchenReportsController@keeperReport');
-    Route::get('/supplier_report', 'KitchenReportsController@supplierReport');
-    Route::get('/items_report', 'KitchenReportsController@itemsReport');
-    Route::get('/store_report', 'KitchenReportsController@storeReport');
-    Route::get('/accounting_report', 'KitchenReportsController@accountingReport');
-    Route::get('/finantial_report', 'KitchenReportsController@finantialReport');
+    Route::post('/entry_report', 'KitchenReportsController@entryReport');
+    Route::post('/issue_report', 'KitchenReportsController@issueReport');
+    Route::post('/keeper_report', 'KitchenReportsController@keeperReport');
+    Route::post('/supplier_report', 'KitchenReportsController@supplierReport');
+    Route::post('/items_report', 'KitchenReportsController@itemsReport');
+    Route::post('/store_report', 'KitchenReportsController@storeReport');
+    Route::post('/salesmen_report', 'KitchenReportsController@salesMenReport');
+    Route::post('/accounting_report', 'KitchenReportsController@accountingReport');
+    Route::post('/finantial_report', 'KitchenReportsController@finantialReport');
     //</editor-fold>
 });
   
