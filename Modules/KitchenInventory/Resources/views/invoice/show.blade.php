@@ -32,17 +32,7 @@
                                 @csrf
                                 <div class="form-body">
                                     <div class="row">
-                                        <div class="form-group col-md-4">
-                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.item_name')}}</label>
-                                            <select name="item_id" id="item_id" required class="select2" style="direction: ltr">
-                                                @forelse($storeItems as $storeItem)
-                                                    <option value="{{$storeItem->id}}" @if($storeItem->id == old('store_item_id')) selected @endif>
-                                                        {{ $storeItem->item_description_ar }} - ({{ $storeItem->itemPrimaryUnit->item_unit_ar }} : {{ $storeItem->itemSecondaryUnit->item_unit_ar }})
-                                                    </option>
-                                                @empty
-                                                @endforelse
-                                            </select>
-                                        </div>
+                                       
                                         <div class="form-group col-md-1">
                                             <label class="control-label mb-10 text-left">{{__('الكمية-وحدة أساسية')}}</label>
                                             <input name="primary_unit_quantity" id="primary_unit_quantity" type="number" step="0.01" required class="form-control input-sm" value="@if(old('primary_unit_quantity')){{ old('primary_unit_quantity') }}@else{{'1'}}@endif" >

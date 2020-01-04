@@ -1,14 +1,15 @@
 @extends('layouts.main')
 
 @section('addStyles')
-    {{--<link href="{{Module::asset('Vms:css/vehicle.css')}}" rel="stylesheet" type="text/css"/>--}}
+{{--<link href="{{Module::asset('Vms:css/vehicle.css')}}" rel="stylesheet" type="text/css"/>--}}
 <style>
-    button#btn_create_new_request span i{
-        color: #ffffff;
-    }
-    button#btn_create_new_request:hover > span i{
-        color: #d2252b;
-    }
+button#btn_create_new_request span i {
+    color: #ffffff;
+}
+
+button#btn_create_new_request:hover>span i {
+    color: #d2252b;
+}
 </style>
 @endsection
 
@@ -16,366 +17,643 @@
 
 
 
-    <div class="row">
-
 <div class="row">
-						<div class="col-md-12">
-							<div class="panel panel-default card-view">
-								<div class="panel-heading">
-									<div class="pull-left">
-										<h6 class="panel-title txt-dark">Date Range Picker</h6>
-									</div>
-									<div class="clearfix"></div>
-								</div>
-								<div class="panel-wrapper collapse in">
-									<div class="panel-body">
-										<div class="form-wrap">
-											<form>
-												<div class="row">
-													<div class="col-lg-4">
-														<div class="form-group mb-0">
-															<label class="control-label mb-10 text-left">Date Range Pick</label>
-															<input class="form-control input-daterange-datepicker" type="text" name="daterange" value="01/01/2016 - 01/31/2016">
-														</div>
-													</div>
-													<div class="col-lg-4">
-														<div class="form-group mb-0">
-															<label class="control-label mb-10 text-left">Date Range With Time</label>
-															<input type="text" class="form-control input-daterange-timepicker" name="daterange" value="01/01/2016 1:30 PM - 01/01/2016 2:00 PM">
-														</div>
-													</div>
-													<div class="col-lg-4">
-														<div class="form-group mb-0">
-															<label class="control-label mb-10 text-left">Limit Selectable Dates</label>
-															<input class="form-control datetimepicker1" type="text" name="daterange" value="06/01/2016 - 06/07/2016">
-														</div>
-													</div>
-												</div>
-											</form>
-										</div>
-									</div>
-								</div>
-							</div>
-						</div>
-					</div>
-
-        <div class="col-md-6">
-            <div class="panel panel-default border-panel card-view">
-                <div class="panel-heading">
-                   <div class="pull-left">
-                        <h6 class="panel-title txt-dark">sssss</h6>
-                    </div>
-                   <div class="pull-right">
-                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
-                            <i class="zmdi zmdi-chevron-down"></i>
-                            <i class="zmdi zmdi-chevron-up"></i>
-                        </a>
-                    </div>
-                    <div class="clearfix">ssss</div>
+    <div class="col-md-6">
+        <div class="panel panel-default border-panel card-view">
+            <div class="panel-heading">
+                <div class="pull-left">
+                    <h6 class="panel-title txt-dark">المدخلات اليومية </h6>
                 </div>
-                <div class="panel-wrapper collapse in" id="collapse_1">
-                    <div class="panel-body">
-                        
-                        <div align="center">
+                <div class="pull-right">
+                    <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1"
+                        aria-expanded="true">
+                        <i class="zmdi zmdi-chevron-down"></i>
+                        <i class="zmdi zmdi-chevron-up"></i>
+                    </a>
+                </div>
+                <div class="clearfix">المدخلات اليوميه</div>
+            </div>
 
-                            <form class="form-inline" method="post" action="/kitcheninventory/kitchen_requests">
-                                @csrf
-                                <button id="btn_create_new_request" class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
-                                    <span class="btn-text">طلب جديد للمطبخ</span>
-                                    <span class="btn-label">
-                                        <i class="fa fa-plus"></i>
-                                    </span>
-                                </button>
-                            </form>
-                        </div>
+            <div class="panel-wrapper collapse in" id="collapse_1">
+                <div class="panel-body">
 
+                    <div align="center">
+
+                        <form class="form-inline" method="post" action="/kitcheninventory/entry_report">
+                            @csrf
+                            <button id="btn_create_new_request"
+                                class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
+                                <span class="btn-text"> طلب تقرير لمدخلات المطبخ اليوميه</span>
+                                <span class="btn-label">
+                                    <i class="fa fa-plus"></i>
+                                </span>
+                            </button><br><br>
+                            <!-----------------                  Pick date                   -------------->
+                            <div class="form-group col-md-6">
+                                <label class="control-label mb-10 text-right">مــــن</label>
+                                <input name="start_date" id="expiry_date" type="text"
+                                    class="form-control input-sm txt_date_input">
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label class="control-label mb-10 text-right">الــى</label>
+                                <input name="end_date" id="expiry_date" type="text"
+                                    class="form-control input-sm txt_date_input">
+                            </div>
+                            <!--------------------------------------------------------------------------------->
+
+                        </form>
                     </div>
+
                 </div>
             </div>
         </div>
-        <div class="col-md-6">
-            <div class="panel panel-default border-panel card-view">
-                <div class="panel-heading">
-                   <div class="pull-left">
-                        <h6 class="panel-title txt-dark">sssss</h6>
-                    </div>
-                   <div class="pull-right">
-                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_2" aria-expanded="true">
-                            <i class="zmdi zmdi-chevron-down"></i>
-                            <i class="zmdi zmdi-chevron-up"></i>
-                        </a>
-                    </div>
-                    <div class="clearfix">ssss</div>
+    </div>
+    <div class="col-md-6">
+        <div class="panel panel-default border-panel card-view">
+            <div class="panel-heading">
+                <div class="pull-left">
+                    <h6 class="panel-title txt-dark">المخرجات اليوميه</h6>
                 </div>
-                <div class="panel-wrapper collapse in" id="collapse_2">
-                    <div class="panel-body">
-                        
-                        <div align="center">
 
-                            <form class="form-inline" method="post" action="/kitcheninventory/kitchen_requests">
-                                @csrf
-                                <button id="btn_create_new_request" class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
-                                    <span class="btn-text">طلب جديد للمطبخ</span>
-                                    <span class="btn-label">
-                                        <i class="fa fa-plus"></i>
-                                    </span>
-                                </button>
-                            </form>
-                        </div>
+                <div class="pull-right">
+                    <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_2"
+                        aria-expanded="true">
+                        <i class="zmdi zmdi-chevron-down"></i>
+                        <i class="zmdi zmdi-chevron-up"></i>
+                    </a>
+                </div>
+                <div class="clearfix">المخرجات اليوميه</div>
+            </div>
 
+            <div class="panel-wrapper collapse in" id="collapse_2">
+                <div class="panel-body">
+
+                    <div align="center">
+
+                        <form class="form-inline" method="post" action="/kitcheninventory/issue_report">
+                            @csrf
+                            <button id="btn_create_new_request"
+                                class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
+                                <span class="btn-text">طلب تقرير للمخرجات اليوميه</span>
+                                <span class="btn-label">
+                                    <i class="fa fa-plus"></i>
+                                </span>
+                            </button><br><br>
+                            <!-----------------  Pick date   -------------->
+                            <div class="form-group col-md-6">
+                                <label class="control-label mb-10 text-right">مــــن</label>
+                                <input name="expiry_date" id="expiry_date" type="text"
+                                    class="form-control input-sm txt_date_input">
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label class="control-label mb-10 text-right">الى</label>
+                                <input name="expiry_date" id="expiry_date" type="text"
+                                    class="form-control input-sm txt_date_input">
+                            </div>
+
+
+                            <!-----------------    -------------->
+                        </form>
                     </div>
+
                 </div>
             </div>
         </div>
+    </div>
 </div>
 
-{{-- <div class="row">
-        <div class="col-md-6">
-            <div class="panel panel-default border-panel card-view">
-                <div class="panel-heading">
-                   <div class="pull-left">
-                        <h6 class="panel-title txt-dark">sssss</h6>
-                    </div>
-                   <div class="pull-right">
-                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
-                            <i class="zmdi zmdi-chevron-down"></i>
-                            <i class="zmdi zmdi-chevron-up"></i>
-                        </a>
-                    </div>
-                    <div class="clearfix">ssss</div>
+<div class="row">
+    <div class="col-md-6">
+        <div class="panel panel-default border-panel card-view">
+            <div class="panel-heading">
+                <div class="pull-left">
+                    <h6 class="panel-title txt-dark">أمين المستودع</h6>
                 </div>
-                <div class="panel-wrapper collapse in">
-                    <div class="panel-body">
-                        
-                        <div align="center">
+                <div class="pull-right">
+                    <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_3"
+                        aria-expanded="true">
+                        <i class="zmdi zmdi-chevron-down"></i>
+                        <i class="zmdi zmdi-chevron-up"></i>
+                    </a>
+                </div>
+                <div class="clearfix">طلب تقرير أمين المستودع</div>
+            </div>
 
-                            <form class="form-inline" method="post" action="/kitcheninventory/kitchen_requests">
-                                @csrf
-                                <button id="btn_create_new_request" class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
-                                    <span class="btn-text">طلب جديد للمطبخ</span>
-                                    <span class="btn-label">
-                                        <i class="fa fa-plus"></i>
-                                    </span>
-                                </button>
-                            </form>
-                        </div>
+            <div class="panel-wrapper collapse in" id="collapse_3">
+                <div class="panel-body">
 
+                    <div align="center">
+
+                        <form class="form-inline" method="post" action="/kitcheninventory/store_report">
+                            @csrf
+
+                            <select name="" id="" class="select2 form-control">
+                                <option value="">أمين المستودع</option>
+                                @foreach($stores as $store)
+                                <option value="{{$store->id}}">{{$store->name}}</option>
+                                @endforeach
+                            </select>
+                            <br><br>
+                            <select class="select2 form-control" id="demo1" name="type">
+                                <option value="">نــــوع التقرير</option>
+                                <option value="all1"> الكـــــــل </option>
+                                <option value="date1"> مــــدة محددة</option>
+
+
+                            </select><br><br>
+
+                            <!-----------------                  Pick date                   -------------->
+
+                            <div class="form-group col-md-6 select_date1">
+                                <label class="control-label mb-10 text-right">مـــن</label>
+                                <input name="expiry_date" id="expiry_date" type="text"
+                                    class="form-control input-sm txt_date_input">
+                            </div>
+                            <div class="form-group col-md-6 select_date1">
+                                <label class="control-label mb-10 text-right">الى</label>
+                                <input name="expiry_date" id="expiry_date" type="text"
+                                    class="form-control input-sm txt_date_input">
+                            </div><br><br>
+                            <!--------------------------------------------------------------------------------->
+
+
+                            <button id="btn_create_new_request"
+                                class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
+                                <span class="btn-text">طلب تقرير أمين المستودع</span>
+                                <span class="btn-label">
+                                    <i class="fa fa-plus"></i>
+                                </span>
+                            </button>
+
+                        </form>
                     </div>
+
                 </div>
             </div>
         </div>
-        <div class="col-md-6">
-            <div class="panel panel-default border-panel card-view">
-                <div class="panel-heading">
-                   <div class="pull-left">
-                        <h6 class="panel-title txt-dark">sssss</h6>
-                    </div>
-                   <div class="pull-right">
-                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
-                            <i class="zmdi zmdi-chevron-down"></i>
-                            <i class="zmdi zmdi-chevron-up"></i>
-                        </a>
-                    </div>
-                    <div class="clearfix">ssss</div>
+    </div>
+    <div class="col-md-6">
+        <div class="panel panel-default border-panel card-view">
+            <div class="panel-heading">
+                <div class="pull-left">
+                    <h6 class="panel-title txt-dark">المــــوردين</h6>
                 </div>
-                <div class="panel-wrapper collapse in">
-                    <div class="panel-body">
-                        
-                        <div align="center">
+                <div class="pull-right">
+                    <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_4"
+                        aria-expanded="true">
+                        <i class="zmdi zmdi-chevron-down"></i>
+                        <i class="zmdi zmdi-chevron-up"></i>
+                    </a>
+                </div>
+                <div class="clearfix">طلب تقرير الموردين</div>
+            </div>
+            <div class="panel-wrapper collapse in" id="collapse_4">
+                <div class="panel-body">
 
-                            <form class="form-inline" method="post" action="/kitcheninventory/kitchen_requests">
-                                @csrf
-                                <button id="btn_create_new_request" class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
-                                    <span class="btn-text">طلب جديد للمطبخ</span>
-                                    <span class="btn-label">
-                                        <i class="fa fa-plus"></i>
-                                    </span>
-                                </button>
-                            </form>
-                        </div>
+                    <div align="center">
 
+                        <form class="form-inline" method="post" action="/kitcheninventory/supplier_report">
+                            @csrf
+                            <select name="" id="" class="select2 form-control">
+                                @foreach($suppliers as $supplier)
+                                <option value="">أسماء الموردين</option>
+                                <option value="{{$supplier->id}}">{{$supplier->supplier_name_ar}}</option>
+                                @endforeach
+                            </select><br><br>
+
+                            <select class="select2 form-control" id="demo2" name="type">
+                           
+                                <option value="">نــــوع التقرير</option>
+                                <option value="all2"> الكـــــــل </option>
+                                <option value="date2"> مــــدة محددة</option>
+
+
+                            </select><br><br>
+
+                            <!-----------------                  Pick date                   -------------->
+
+                            <div class="form-group col-md-6 select_date2">
+                                <label class="control-label mb-10 text-right">مـــن</label>
+                                <input name="expiry_date" id="expiry_date" type="text"
+                                    class="form-control input-sm txt_date_input">
+                            </div>
+                            <div class="form-group col-md-6 select_date2">
+                                <label class="control-label mb-10 text-right">الى</label>
+                                <input name="expiry_date" id="expiry_date" type="text"
+                                    class="form-control input-sm txt_date_input">
+                            </div><br><br>
+
+                            <button id="btn_create_new_request"
+                                class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
+                                <span class="btn-text"> تقرير الموردين </span>
+                                <span class="btn-label">
+                                    <i class="fa fa-plus"></i>
+                                </span>
+                            </button>
+
+                        </form>
                     </div>
+
                 </div>
             </div>
         </div>
-</div> --}}
+    </div>
+</div>
 
-{{-- <div class="row">
-        <div class="col-md-6">
-            <div class="panel panel-default border-panel card-view">
-                <div class="panel-heading">
-                   <div class="pull-left">
-                        <h6 class="panel-title txt-dark">sssss</h6>
-                    </div>
-                   <div class="pull-right">
-                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
-                            <i class="zmdi zmdi-chevron-down"></i>
-                            <i class="zmdi zmdi-chevron-up"></i>
-                        </a>
-                    </div>
-                    <div class="clearfix">ssss</div>
+<div class="row">
+    <div class="col-md-6">
+        <div class="panel panel-default border-panel card-view">
+            <div class="panel-heading">
+                <div class="pull-left">
+                    <h6 class="panel-title txt-dark">الأصناف</h6>
                 </div>
-                <div class="panel-wrapper collapse in">
-                    <div class="panel-body">
-                        
-                        <div align="center">
+                <div class="pull-right">
+                    <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_5"
+                        aria-expanded="true">
+                        <i class="zmdi zmdi-chevron-down"></i>
+                        <i class="zmdi zmdi-chevron-up"></i>
+                    </a>
+                </div>
+                <div class="clearfix">تقرير الأصناف الموجودة فى المطبخ</div>
+            </div>
+            <div class="panel-wrapper collapse in" id="collapse_5">
+                <div class="panel-body">
 
-                            <form class="form-inline" method="post" action="/kitcheninventory/kitchen_requests">
-                                @csrf
-                                <button id="btn_create_new_request" class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
-                                    <span class="btn-text">طلب جديد للمطبخ</span>
-                                    <span class="btn-label">
-                                        <i class="fa fa-plus"></i>
-                                    </span>
-                                </button>
-                            </form>
-                        </div>
+                    <div align="center">
 
+                        <form class="form-inline" method="post" action="/kitcheninventory/items_report">
+                            @csrf
+
+                            <select name="" id="" class="select2 form-control">
+                                <option value="">أختر صنف</option>
+                                @foreach($items as $item)
+                                <option value="{{$item->id}}">{{$item->name}}</option>
+                                @endforeach
+                            </select><br><br>
+
+
+                            <select class="select2 form-control" id="demo3" name="type">
+                                <option value="">نــــوع التقرير</option>
+                                <option value="all3"> الكـــــــل </option>
+                                <option value="date3"> مــــدة محددة</option>
+
+
+                            </select><br><br>
+
+                            <!-----------------                  Pick date                   -------------->
+
+                            <div class="form-group col-md-6 select_date3">
+                                <label class="control-label mb-10 text-right">مــــن</label>
+                                <input name="expiry_date" id="expiry_date" type="text"
+                                    class="form-control input-sm txt_date_input">
+                            </div>
+                            <div class="form-group col-md-6 select_date3">
+                                <label class="control-label mb-10 text-right">الى</label>
+                                <input name="expiry_date" id="expiry_date" type="text"
+                                    class="form-control input-sm txt_date_input">
+                            </div><br><br><br>
+                            <!--------------------------------------------------------------------------------->
+                            <button id="btn_create_new_request"
+                                class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
+                                <span class="btn-text">طلب تقرير أصناف المطبخ</span>
+                                <span class="btn-label">
+                                    <i class="fa fa-plus"></i>
+                                </span>
+                            </button>
+                        </form>
                     </div>
+
                 </div>
             </div>
         </div>
-        <div class="col-md-6">
-            <div class="panel panel-default border-panel card-view">
-                <div class="panel-heading">
-                   <div class="pull-left">
-                        <h6 class="panel-title txt-dark">sssss</h6>
-                    </div>
-                   <div class="pull-right">
-                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
-                            <i class="zmdi zmdi-chevron-down"></i>
-                            <i class="zmdi zmdi-chevron-up"></i>
-                        </a>
-                    </div>
-                    <div class="clearfix">ssss</div>
+    </div>
+    <div class="col-md-6">
+        <div class="panel panel-default border-panel card-view">
+            <div class="panel-heading">
+                <div class="pull-left">
+                    <h6 class="panel-title txt-dark">صاحـب العـهـدة</h6>
                 </div>
-                <div class="panel-wrapper collapse in">
-                    <div class="panel-body">
-                        
-                        <div align="center">
+                <div class="pull-right">
+                    <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_6"
+                        aria-expanded="true">
+                        <i class="zmdi zmdi-chevron-down"></i>
+                        <i class="zmdi zmdi-chevron-up"></i>
+                    </a>
+                </div>
+                <div class="clearfix">تقرير أمناء العهدة</div>
+            </div>
+            <div class="panel-wrapper collapse in" id="collapse_6">
+                <div class="panel-body">
 
-                            <form class="form-inline" method="post" action="/kitcheninventory/kitchen_requests">
-                                @csrf
-                                <button id="btn_create_new_request" class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
-                                    <span class="btn-text">طلب جديد للمطبخ</span>
-                                    <span class="btn-label">
-                                        <i class="fa fa-plus"></i>
-                                    </span>
-                                </button>
-                            </form>
-                        </div>
+                    <div align="center">
 
+                        <form class="form-inline" method="post" action="/kitcheninventory/keeper_report">
+                            @csrf
+
+                            <select name="" id="" class="select2 form-control">
+                                <option value="">أمين العهدة</option>
+                                @foreach($keepers as $keeper)
+                                <option value="{{$keeper->id}}">{{$keeper->name}}</option>
+                                @endforeach
+                            </select><br><br>
+
+                            <select class="select2 form-control" id="demo4" name="type">
+                                <option value="">نــــوع التقرير</option>
+                                <option value="all4"> الكـــــــل </option>
+                                <option value="date4"> مــــدة محددة</option>
+
+
+                            </select><br><br>
+
+                            <!-----------------                  Pick date                   -------------->
+
+                            <div class="form-group col-md-6 select_date4">
+                                <label class="control-label mb-10 text-right">مــــن</label>
+                                <input name="expiry_date" id="expiry_date" type="text"
+                                    class="form-control input-sm txt_date_input">
+                            </div>
+                            <div class="form-group col-md-6 select_date4">
+                                <label class="control-label mb-10 text-right">الى</label>
+                                <input name="expiry_date" id="expiry_date" type="text"
+                                    class="form-control input-sm txt_date_input">
+                            </div><br><br><br>
+                            <!--------------------------------------------------------------------------------->
+                            <button id="btn_create_new_request"
+                                class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
+                                <span class="btn-text"> تقرير صاحب العهدة </span>
+                                <span class="btn-label">
+                                    <i class="fa fa-plus"></i>
+                                </span>
+                            </button>
+                        </form>
                     </div>
+
                 </div>
             </div>
         </div>
-</div> --}}
+    </div>
+</div>
 
-{{-- <div class="row">
-        <div class="col-md-6">
-            <div class="panel panel-default border-panel card-view">
-                <div class="panel-heading">
-                   <div class="pull-left">
-                        <h6 class="panel-title txt-dark">sssss</h6>
-                    </div>
-                   <div class="pull-right">
-                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
-                            <i class="zmdi zmdi-chevron-down"></i>
-                            <i class="zmdi zmdi-chevron-up"></i>
-                        </a>
-                    </div>
-                    <div class="clearfix">ssss</div>
+<div class="row">
+    <div class="col-md-6">
+        <div class="panel panel-default border-panel card-view">
+            <div class="panel-heading">
+                <div class="pull-left">
+                    <h6 class="panel-title txt-dark">المحاســــب</h6>
                 </div>
-                <div class="panel-wrapper collapse in">
-                    <div class="panel-body">
-                        
-                        <div align="center">
+                <div class="pull-right">
+                    <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_7"
+                        aria-expanded="true">
+                        <i class="zmdi zmdi-chevron-down"></i>
+                        <i class="zmdi zmdi-chevron-up"></i>
+                    </a>
+                </div>
+                <div class="clearfix">ssss</div>
+            </div>
+            <div class="panel-wrapper collapse in" id="collapse_7">
+                <div class="panel-body">
 
-                            <form class="form-inline" method="post" action="/kitcheninventory/kitchen_requests">
-                                @csrf
-                                <button id="btn_create_new_request" class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
-                                    <span class="btn-text">طلب جديد للمطبخ</span>
-                                    <span class="btn-label">
-                                        <i class="fa fa-plus"></i>
-                                    </span>
-                                </button>
-                            </form>
-                        </div>
+                    <div align="center">
 
+                        <form class="form-inline" method="post" action="/kitcheninventory/accounting_report">
+                            @csrf
+
+                            <select name="" id="" class="select2 form-control">
+                                <option value="">المحاسبين</option>
+                                @foreach($accountings as $accounting)
+                                <option value="{{$accounting->id}}">{{$accounting->name}}</option>
+                                @endforeach
+                            </select>
+                            <br><br>
+                            <select class="select2 form-control" id="demo5" name="type">
+                                <option value="">نــــوع التقرير</option>
+                                <option value="all5"> الكـــــــل </option>
+                                <option value="date5"> مــــدة محددة</option>
+
+
+                            </select><br><br>
+
+                            <!-----------------                  Pick date                   -------------->
+
+                            <div class="form-group col-md-6 select_date5">
+                                <label class="control-label mb-10 text-right">مــن</label>
+                                <input name="expiry_date" id="expiry_date" type="text"
+                                    class="form-control input-sm txt_date_input">
+                            </div>
+                            <div class="form-group col-md-6 select_date5">
+                                <label class="control-label mb-10 text-right">الى</label>
+                                <input name="expiry_date" id="expiry_date" type="text"
+                                    class="form-control input-sm txt_date_input">
+                            </div><br><br><br>
+                            <!--------------------------------------------------------------------------------->
+                            <button id="btn_create_new_request"
+                                class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
+                                <span class="btn-text"> تقرير المحاسب </span>
+                                <span class="btn-label">
+                                    <i class="fa fa-plus"></i>
+                                </span>
+                            </button>
+                        </form>
                     </div>
+
                 </div>
             </div>
         </div>
-        <div class="col-md-6">
-            <div class="panel panel-default border-panel card-view">
-                <div class="panel-heading">
-                   <div class="pull-left">
-                        <h6 class="panel-title txt-dark">sssss</h6>
-                    </div>
-                   <div class="pull-right">
-                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
-                            <i class="zmdi zmdi-chevron-down"></i>
-                            <i class="zmdi zmdi-chevron-up"></i>
-                        </a>
-                    </div>
-                    <div class="clearfix">ssss</div>
+    </div>
+    <div class="col-md-6">
+        <div class="panel panel-default border-panel card-view">
+            <div class="panel-heading">
+                <div class="pull-left">
+                    <h6 class="panel-title txt-dark">الأدارة</h6>
                 </div>
-                <div class="panel-wrapper collapse in">
-                    <div class="panel-body">
-                        
-                        <div align="center">
+                <div class="pull-right">
+                    <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_8"
+                        aria-expanded="true">
+                        <i class="zmdi zmdi-chevron-down"></i>
+                        <i class="zmdi zmdi-chevron-up"></i>
+                    </a>
+                </div>
+                <div class="clearfix">ssss</div>
+            </div>
+            <div class="panel-wrapper collapse in" id="collapse_8">
+                <div class="panel-body">
 
-                            <form class="form-inline" method="post" action="/kitcheninventory/kitchen_requests">
-                                @csrf
-                                <button id="btn_create_new_request" class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
-                                    <span class="btn-text">طلب جديد للمطبخ</span>
-                                    <span class="btn-label">
-                                        <i class="fa fa-plus"></i>
-                                    </span>
-                                </button>
-                            </form>
-                        </div>
+                    <div align="center">
 
+                        <form class="form-inline" method="post" action="/kitcheninventory/finantial_report">
+                            @csrf
+
+                            <select name="" id="" class="select2 form-control">
+                                <option value="">مدير الماليه</option>
+
+                                @foreach($finances as $finance)
+                                <option value="{{$finance->id}}">{{$finance->name}}</option>
+                                <option value="1">finanace</option>
+                                @endforeach
+                            </select>
+                            <br><br>
+
+                            <select class="select2 form-control" id="demo6" name="type">
+
+                                <option value="">نــــوع التقرير</option>
+                                <option value="all6"> الكـــــــل </option>
+                                <option value="date6"> مــــدة محددة</option>
+
+                            </select><br><br>
+
+                            <!-----------------                  Pick date                      -------------->
+
+                            <div class="form-group col-md-6 select_date6">
+                                <label class="control-label mb-10 text-right">مـــن</label>
+                                <input name="expiry_date" id="expiry_date" type="text"
+                                    class="form-control input-sm txt_date_input">
+                            </div>
+                            <div class="form-group col-md-6 select_date6">
+                                <label class="control-label mb-10 text-right">الى</label>
+                                <input name="expiry_date" id="expiry_date" type="text"
+                                    class="form-control input-sm txt_date_input">
+                            </div><br><br><br>
+                            <!--------------------------------------------------------------------------------->
+                            <button id="btn_create_new_request"
+                                class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
+                                <span class="btn-text">تقرير الأدارة </span>
+                                <span class="btn-label">
+                                    <i class="fa fa-plus"></i>
+                                </span>
+                            </button>
+                        </form>
                     </div>
+
                 </div>
             </div>
         </div>
-</div> --}}
+    </div>
+</div>
 
-        
+
 @endsection
 
 
 @section('addScripts')
-    <script>
-        $(document).ready(function(){
+<script>
+$(document).ready(function() {
 
-            $('input.txt_date_input').datetimepicker({
-                format: 'YYYY-MM-DD'
-            });
+    $('input.txt_date_input').datetimepicker({
+        format: 'YYYY-MM-DD'
+    });
 
-            $('a.btn_canthel_auth').click(function(e){
-                e.preventDefault();
-                var href = $(this).attr('href');
-                swal({
-                    title: "هل تريد حقا إلغاء التفويض ؟",
-                    text: "سيتم تحويل حالة التفويض إلى لاغى",
-                    type: "warning",
-                    showCancelButton: true,
-                    dangerMode: true,
-                    confirmButtonText: "موافقة",
-                    confirmButtonColor: "red",
-                    cancelButtonText: "إلغاء",
-                    closeOnConfirm: false
-                }, function(isConfirmed){
-                    if(isConfirmed){
-                        window.location.href=href;
-                    }else{
-                        return false;
-                    }
-                });
-            });
-            });
- </script>
-          
+    $('a.btn_canthel_auth').click(function(e) {
+        e.preventDefault();
+        var href = $(this).attr('href');
+        swal({
+            title: "هل تريد حقا إلغاء التفويض ؟",
+            text: "سيتم تحويل حالة التفويض إلى لاغى",
+            type: "warning",
+            showCancelButton: true,
+            dangerMode: true,
+            confirmButtonText: "موافقة",
+            confirmButtonColor: "red",
+            cancelButtonText: "إلغاء",
+            closeOnConfirm: false
+        }, function(isConfirmed) {
+            if (isConfirmed) {
+                window.location.href = href;
+            } else {
+                return false;
+            }
+        });
+    });
+});
+</script>
+<script>
+$(document).ready(function() {
+    $('.select_date1').hide();
+    $(document).on('change', '#demo1', function() {
+        var demo1 = $('#demo1').val();
+        //var all = $('#all').val();
+        //$('#btn_create_new_request').show();
+        if (demo1 == 'date1') {
+            $('.select_date1').show();
+        } else {
+            $('.select_date1').hide();
+        }
+    });
+});
+</script>
+<script>
+$(document).ready(function() {
+    $('.select_date2').hide();
+    $(document).on('change', '#demo2', function() {
+        var demo2 = $('#demo2').val();
+        //var all = $('#all').val();
+        //$('#btn_create_new_request').show();
+        if (demo2 == 'date2') {
+            $('.select_date2').show();
+        } else {
+            $('.select_date2').hide();
+        }
+    });
+});
+</script>
+<script>
+$(document).ready(function() {
+    $('.select_date3').hide();
+    $(document).on('change', '#demo3', function() {
+        var demo3 = $('#demo3').val();
+        //var all = $('#all').val();
+        //$('#btn_create_new_request').show();
+        if (demo3 == 'date3') {
+            $('.select_date3').show();
+        } else {
+            $('.select_date3').hide();
+        }
+    });
+});
+</script>
+<script>
+$(document).ready(function() {
+    $('.select_date4').hide();
+    $(document).on('change', '#demo4', function() {
+        var demo4 = $('#demo4').val();
+        //var all = $('#all').val();
+        //$('#btn_create_new_request').show();
+        if (demo4 == 'date4') {
+            $('.select_date4').show();
+        } else {
+            $('.select_date4').hide();
+        }
+    });
+});
+</script>
+<script>
+$(document).ready(function() {
+    $('.select_date5').hide();
+    $(document).on('change', '#demo5', function() {
+        var demo5 = $('#demo5').val();
+        //var all = $('#all').val();
+        //$('#btn_create_new_request').show();
+        if (demo5 == 'date5') {
+            $('.select_date5').show();
+        } else {
+            $('.select_date5').hide();
+        }
+    });
+});
+</script>
+<script>
+$(document).ready(function() {
+    $('.select_date6').hide();
+
+    $(document).on('change', '#demo6', function() {
+        var demo6 = $('#demo6').val();
+        if (demo6 == 'date6') {
+            $('.select_date6').show();
+        } else {
+            $('.select_date6').hide();
+        }
+
+    });
+
+});
+</script>
 @endsection
