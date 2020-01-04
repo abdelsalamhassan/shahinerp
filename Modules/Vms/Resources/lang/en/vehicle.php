@@ -79,6 +79,15 @@ return [
     'edit_purchase_requester' => 'Edit Purchase Requester',
     'add_purchase_requester' => 'Add Purchase Requester',
     'material_units' => 'Materials Units',
+    'purchace_requests'=>'Purchace Requests',
+    'purchace_request_no'=>'Purchace Request Number',
+    'new_purchace_request'=>'New Purchace Request',
+    'purchace_requset_date'=>'Purchace Request Date',
+    'purchace_request_statue'=>'Purchace Request Statue',
+    'pending_store_approval'=>'Pending Store Approval',
+    ''=>'',
+
+
     //////////////////////////////////////////////////////////////////
     ////////////////////////INVOICE//////////////////////////////////
     'agree' => 'Agree',

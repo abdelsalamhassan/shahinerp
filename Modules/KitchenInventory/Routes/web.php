@@ -10,8 +10,8 @@
 | contains the "web" middleware group. Now create something great!
 |
 */
-//  Route::get('/reports','KitchenReportsController@index');
-Route::prefix('kitcheninventory')->middleware(['auth', 'isActive'])->group(function () {
+
+    Route::prefix('kitcheninventory')->middleware(['auth', 'isActive'])->group(function () {
     Route::get('/', 'KitchenInventoryController@index')->name('kitchenHome');
 
     /* Store Suppliers */
@@ -113,7 +113,9 @@ Route::prefix('kitcheninventory')->middleware(['auth', 'isActive'])->group(funct
     Route::post('/supplier_report', 'KitchenReportsController@supplierReport');
     Route::post('/items_report', 'KitchenReportsController@itemsReport');
     Route::post('/store_report', 'KitchenReportsController@storeReport');
+    Route::post('/salesmen_report', 'KitchenReportsController@salesMenReport');
     Route::post('/accounting_report', 'KitchenReportsController@accountingReport');
     Route::post('/finantial_report', 'KitchenReportsController@finantialReport');
     //</editor-fold>
 });
+  

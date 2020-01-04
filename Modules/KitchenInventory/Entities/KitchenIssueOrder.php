@@ -12,7 +12,7 @@ class KitchenIssueOrder extends Model
     protected $fillable = [];
 
     protected $appends = [
-        'price' => 0
+        'price' 
     ];
 
 
@@ -27,7 +27,7 @@ class KitchenIssueOrder extends Model
 
     public function getPriceAttribute()
     {
-        return intval($this->issues()
+        return floatval($this->issues()
             ->sum('total_price')
         );
     }
