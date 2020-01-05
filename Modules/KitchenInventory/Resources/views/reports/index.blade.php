@@ -147,7 +147,7 @@ button#btn_create_new_request:hover>span i {
                         <form class="form-inline" method="post" action="/kitcheninventory/store_report">
                             @csrf
 
-                            <select name="" id="" class="select2 form-control">
+                            <select name="store" id="" class="select2 form-control">
                                 <option value="">أمين المستودع</option>
                                 @foreach($stores as $store)
                                 <option value="{{$store->id}}">{{$store->name}}</option>
@@ -163,8 +163,27 @@ button#btn_create_new_request:hover>span i {
                             </select><br><br>
 
                             <!-----------------                  Pick date                   -------------->
-
-                            <div class="form-group col-md-6 select_date1">
+                            
+                                <div class='input-group date select_date1' >
+                                <label class="control-label mb-12 text-right">مـــن</label>
+                                    <input type='text'  name="start_date" class="form-control" />
+                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                </div>
+                            
+                            
+                                <div class='input-group date select_date1' >
+                                <label class="control-label mb-12 text-right">الى</label>
+                                    <input type='text'  name="end_date" class="form-control" />
+                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                </div>
+                           
+                                <br><br><br>
+                            
+                            <!-- <div class="form-group col-md-6 select_date1">
                                 <label class="control-label mb-10 text-right">مـــن</label>
                                 <input name="start_date" id="expiry_date" type="text"
                                     class="form-control input-sm txt_date_input">
@@ -173,7 +192,7 @@ button#btn_create_new_request:hover>span i {
                                 <label class="control-label mb-10 text-right">الى</label>
                                 <input name="end_date" id="expiry_date" type="text"
                                     class="form-control input-sm txt_date_input">
-                            </div><br><br>
+                            </div><br><br><br> -->
                             <!--------------------------------------------------------------------------------->
 
 
@@ -222,7 +241,7 @@ button#btn_create_new_request:hover>span i {
                             </select><br><br>
 
                             <select class="select2 form-control" id="demo2" name="type">
-                           
+
                                 <option value="">نــــوع التقرير</option>
                                 <option value="all"> الكـــــــل </option>
                                 <option value="date"> مــــدة محددة</option>
@@ -231,8 +250,27 @@ button#btn_create_new_request:hover>span i {
                             </select><br><br>
 
                             <!-----------------                  Pick date                   -------------->
+                            
+                            <div class='input-group date select_date2' >
+                                <label class="control-label mb-12 text-right">مـــن</label>
+                                    <input type='text'  name="start_date" class="form-control" />
+                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                </div>
+                            
+                            
+                                <div class='input-group date select_date2' >
+                                <label class="control-label mb-12 text-right">الى</label>
+                                    <input type='text'  name="end_date" class="form-control" />
+                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                </div>
+                           
+                                <br><br><br>
 
-                            <div class="form-group col-md-6 select_date2">
+                            <!-- <div class="form-group col-md-6 select_date2">
                                 <label class="control-label mb-10 text-right">مـــن</label>
                                 <input name="start_date" id="expiry_date" type="text"
                                     class="form-control input-sm txt_date_input">
@@ -241,7 +279,7 @@ button#btn_create_new_request:hover>span i {
                                 <label class="control-label mb-10 text-right">الى</label>
                                 <input name="end_date" id="expiry_date" type="text"
                                     class="form-control input-sm txt_date_input">
-                            </div><br><br>
+                            </div><br><br> -->
 
                             <button id="btn_create_new_request"
                                 class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
@@ -284,7 +322,7 @@ button#btn_create_new_request:hover>span i {
                         <form class="form-inline" method="post" action="/kitcheninventory/items_report">
                             @csrf
 
-                            <select name="" id="" class="select2 form-control">
+                            <select name="item" id="" class="select2 form-control">
                                 <option value="">أختر صنف</option>
                                 @foreach($items as $item)
                                 <option value="{{$item->id}}">{{$item->name}}</option>
@@ -301,17 +339,36 @@ button#btn_create_new_request:hover>span i {
                             </select><br><br>
 
                             <!-----------------                  Pick date                   -------------->
+                            
+                            <div class='input-group date select_date3' >
+                                <label class="control-label mb-12 text-right">مـــن</label>
+                                    <input type='text'  name="start_date" class="form-control" />
+                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                </div>
+                            
+                            
+                                <div class='input-group date select_date3' >
+                                <label class="control-label mb-12 text-right">الى</label>
+                                    <input type='text'  name="end_date" class="form-control" />
+                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                </div>
+                           
+                                <br><br><br>
 
-                            <div class="form-group col-md-6 select_date3">
+                            <!-- <div class="form-group col-md-6 select_date3">
                                 <label class="control-label mb-10 text-right">مــــن</label>
-                                <input name="expiry_date" id="expiry_date" type="text"
+                                <input name="start_date" id="expiry_date" type="text"
                                     class="form-control input-sm txt_date_input">
                             </div>
                             <div class="form-group col-md-6 select_date3">
                                 <label class="control-label mb-10 text-right">الى</label>
-                                <input name="expiry_date" id="expiry_date" type="text"
+                                <input name="end_date" id="expiry_date" type="text"
                                     class="form-control input-sm txt_date_input">
-                            </div><br><br><br>
+                            </div><br><br><br> -->
                             <!--------------------------------------------------------------------------------->
                             <button id="btn_create_new_request"
                                 class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
@@ -350,7 +407,7 @@ button#btn_create_new_request:hover>span i {
                         <form class="form-inline" method="post" action="/kitcheninventory/keeper_report">
                             @csrf
 
-                            <select name="" id="" class="select2 form-control">
+                            <select name="keeper" id="" class="select2 form-control">
                                 <option value="">أمين العهدة</option>
                                 @foreach($keepers as $keeper)
                                 <option value="{{$keeper->id}}">{{$keeper->name}}</option>
@@ -366,17 +423,36 @@ button#btn_create_new_request:hover>span i {
                             </select><br><br>
 
                             <!-----------------                  Pick date                   -------------->
+                            
+                            <div class='input-group date select_date4' >
+                                <label class="control-label mb-12 text-right">مـــن</label>
+                                    <input type='text'  name="start_date" class="form-control" />
+                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                </div>
+                            
+                            
+                                <div class='input-group date select_date4' >
+                                <label class="control-label mb-12 text-right">الى</label>
+                                    <input type='text'  name="end_date" class="form-control" />
+                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                </div>
+                           
+                                <br><br><br>
 
-                            <div class="form-group col-md-6 select_date4">
+                            <!-- <div class="form-group col-md-6 select_date4">
                                 <label class="control-label mb-10 text-right">مــــن</label>
-                                <input name="expiry_date" id="expiry_date" type="text"
+                                <input name="start_date" id="expiry_date" type="text"
                                     class="form-control input-sm txt_date_input">
                             </div>
                             <div class="form-group col-md-6 select_date4">
                                 <label class="control-label mb-10 text-right">الى</label>
-                                <input name="expiry_date" id="expiry_date" type="text"
+                                <input name="end_date" id="expiry_date" type="text"
                                     class="form-control input-sm txt_date_input">
-                            </div><br><br><br>
+                            </div><br><br><br> -->
                             <!--------------------------------------------------------------------------------->
                             <button id="btn_create_new_request"
                                 class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
@@ -418,7 +494,7 @@ button#btn_create_new_request:hover>span i {
                         <form class="form-inline" method="post" action="/kitcheninventory/accounting_report">
                             @csrf
 
-                            <select name="" id="" class="select2 form-control">
+                            <select name="accountant" id="" class="select2 form-control">
                                 <option value="">المحاسبين</option>
                                 @foreach($accountings as $accounting)
                                 <option value="{{$accounting->id}}">{{$accounting->name}}</option>
@@ -434,17 +510,36 @@ button#btn_create_new_request:hover>span i {
                             </select><br><br>
 
                             <!-----------------                  Pick date                   -------------->
+                            
+                            <div class='input-group date select_date5' >
+                                <label class="control-label mb-12 text-right">مـــن</label>
+                                    <input type='text'  name="start_date" class="form-control" />
+                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                </div>
+                            
+                            
+                                <div class='input-group date select_date5' >
+                                <label class="control-label mb-12 text-right">الى</label>
+                                    <input type='text'  name="end_date" class="form-control" />
+                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                </div>
+                           
+                                <br><br><br>
 
-                            <div class="form-group col-md-6 select_date5">
+                            <!-- <div class="form-group col-md-6 select_date5">
                                 <label class="control-label mb-10 text-right">مــن</label>
-                                <input name="expiry_date" id="expiry_date" type="text"
+                                <input name="start_date" id="expiry_date" type="text"
                                     class="form-control input-sm txt_date_input">
                             </div>
                             <div class="form-group col-md-6 select_date5">
                                 <label class="control-label mb-10 text-right">الى</label>
-                                <input name="expiry_date" id="expiry_date" type="text"
+                                <input name="end_date" id="expiry_date" type="text"
                                     class="form-control input-sm txt_date_input">
-                            </div><br><br><br>
+                            </div><br><br><br> -->
                             <!--------------------------------------------------------------------------------->
                             <button id="btn_create_new_request"
                                 class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
@@ -483,7 +578,7 @@ button#btn_create_new_request:hover>span i {
                         <form class="form-inline" method="post" action="/kitcheninventory/finantial_report">
                             @csrf
 
-                            <select name="" id="" class="select2 form-control">
+                            <select name="finance" id="" class="select2 form-control">
                                 <option value="">مدير الماليه</option>
 
                                 @foreach($finances as $finance)
@@ -502,8 +597,27 @@ button#btn_create_new_request:hover>span i {
                             </select><br><br>
 
                             <!-----------------                  Pick date                      -------------->
+                            
+                            <div class='input-group date select_date6' >
+                                <label class="control-label mb-12 text-right">مـــن</label>
+                                    <input type='text'  name="start_date" class="form-control" />
+                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                </div>
+                            
+                            
+                                <div class='input-group date select_date6' >
+                                <label class="control-label mb-12 text-right">الى</label>
+                                    <input type='text'  name="end_date" class="form-control" />
+                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                </div>
+                           
+                                <br><br><br>
 
-                            <div class="form-group col-md-6 select_date6">
+                            <!-- <div class="form-group col-md-6 select_date6">
                                 <label class="control-label mb-10 text-right">مـــن</label>
                                 <input name="expiry_date" id="expiry_date" type="text"
                                     class="form-control input-sm txt_date_input">
@@ -512,7 +626,7 @@ button#btn_create_new_request:hover>span i {
                                 <label class="control-label mb-10 text-right">الى</label>
                                 <input name="expiry_date" id="expiry_date" type="text"
                                     class="form-control input-sm txt_date_input">
-                            </div><br><br><br>
+                            </div><br><br><br> -->
                             <!--------------------------------------------------------------------------------->
                             <button id="btn_create_new_request"
                                 class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
@@ -574,6 +688,7 @@ $(document).ready(function() {
         //$('#btn_create_new_request').show();
         if (demo1 == 'date') {
             $('.select_date1').show();
+            $('.select_date1').datetimepicker();
         } else {
             $('.select_date1').hide();
         }
@@ -589,6 +704,7 @@ $(document).ready(function() {
         //$('#btn_create_new_request').show();
         if (demo2 == 'date') {
             $('.select_date2').show();
+            $('.select_date2').datetimepicker();
         } else {
             $('.select_date2').hide();
         }
@@ -604,6 +720,7 @@ $(document).ready(function() {
         //$('#btn_create_new_request').show();
         if (demo3 == 'date') {
             $('.select_date3').show();
+            $('.select_date3').datetimepicker();
         } else {
             $('.select_date3').hide();
         }
@@ -619,6 +736,7 @@ $(document).ready(function() {
         //$('#btn_create_new_request').show();
         if (demo4 == 'date') {
             $('.select_date4').show();
+            $('.select_date4').datetimepicker();
         } else {
             $('.select_date4').hide();
         }
@@ -634,6 +752,7 @@ $(document).ready(function() {
         //$('#btn_create_new_request').show();
         if (demo5 == 'date') {
             $('.select_date5').show();
+            $('.select_date5').datetimepicker();
         } else {
             $('.select_date5').hide();
         }
@@ -648,6 +767,7 @@ $(document).ready(function() {
         var demo6 = $('#demo6').val();
         if (demo6 == 'date') {
             $('.select_date6').show();
+            $('.select_date6').datetimepicker();
         } else {
             $('.select_date6').hide();
         }
