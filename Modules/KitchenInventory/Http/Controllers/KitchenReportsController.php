@@ -137,11 +137,12 @@ class KitchenReportsController extends Controller
      */
     public function supplierReport(Request $request)
     {
+       // dd($request->all());
         $request->validate([
             'supplier' => 'required|integer',
             'type' => 'required|string',
-            'start_date' => 'required_if:type,date|date|before:end_date',
-            'end_date' => 'required_if:type,date|date|after:start_date',
+            'start_date' => 'required_if:type,date|date|before:end_date|nullable',
+            'end_date' => 'required_if:type,date|date|after:start_date|nullable',
         ]);
         if ($request->type) {
         $supplier_items = KitchenInvoice::where('supplier_id', $request->supplier)

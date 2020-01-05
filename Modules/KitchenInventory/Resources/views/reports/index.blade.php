@@ -102,12 +102,12 @@ button#btn_create_new_request:hover>span i {
                             <!-----------------  Pick date   -------------->
                             <div class="form-group col-md-6">
                                 <label class="control-label mb-10 text-right">مــــن</label>
-                                <input name="expiry_date" id="expiry_date" type="text"
+                                <input name="start_date" id="expiry_date" type="text"
                                     class="form-control input-sm txt_date_input">
                             </div>
                             <div class="form-group col-md-6">
                                 <label class="control-label mb-10 text-right">الى</label>
-                                <input name="expiry_date" id="expiry_date" type="text"
+                                <input name="end_date" id="expiry_date" type="text"
                                     class="form-control input-sm txt_date_input">
                             </div>
 
@@ -156,8 +156,8 @@ button#btn_create_new_request:hover>span i {
                             <br><br>
                             <select class="select2 form-control" id="demo1" name="type">
                                 <option value="">نــــوع التقرير</option>
-                                <option value="all1"> الكـــــــل </option>
-                                <option value="date1"> مــــدة محددة</option>
+                                <option value="all"> الكـــــــل </option>
+                                <option value="date"> مــــدة محددة</option>
 
 
                             </select><br><br>
@@ -166,12 +166,12 @@ button#btn_create_new_request:hover>span i {
 
                             <div class="form-group col-md-6 select_date1">
                                 <label class="control-label mb-10 text-right">مـــن</label>
-                                <input name="expiry_date" id="expiry_date" type="text"
+                                <input name="start_date" id="expiry_date" type="text"
                                     class="form-control input-sm txt_date_input">
                             </div>
                             <div class="form-group col-md-6 select_date1">
                                 <label class="control-label mb-10 text-right">الى</label>
-                                <input name="expiry_date" id="expiry_date" type="text"
+                                <input name="end_date" id="expiry_date" type="text"
                                     class="form-control input-sm txt_date_input">
                             </div><br><br>
                             <!--------------------------------------------------------------------------------->
@@ -214,7 +214,7 @@ button#btn_create_new_request:hover>span i {
 
                         <form class="form-inline" method="post" action="/kitcheninventory/supplier_report">
                             @csrf
-                            <select name="" id="" class="select2 form-control">
+                            <select name="supplier" id="" class="select2 form-control">
                                 @foreach($suppliers as $supplier)
                                 <option value="">أسماء الموردين</option>
                                 <option value="{{$supplier->id}}">{{$supplier->supplier_name_ar}}</option>
@@ -224,8 +224,8 @@ button#btn_create_new_request:hover>span i {
                             <select class="select2 form-control" id="demo2" name="type">
                            
                                 <option value="">نــــوع التقرير</option>
-                                <option value="all2"> الكـــــــل </option>
-                                <option value="date2"> مــــدة محددة</option>
+                                <option value="all"> الكـــــــل </option>
+                                <option value="date"> مــــدة محددة</option>
 
 
                             </select><br><br>
@@ -234,12 +234,12 @@ button#btn_create_new_request:hover>span i {
 
                             <div class="form-group col-md-6 select_date2">
                                 <label class="control-label mb-10 text-right">مـــن</label>
-                                <input name="expiry_date" id="expiry_date" type="text"
+                                <input name="start_date" id="expiry_date" type="text"
                                     class="form-control input-sm txt_date_input">
                             </div>
                             <div class="form-group col-md-6 select_date2">
                                 <label class="control-label mb-10 text-right">الى</label>
-                                <input name="expiry_date" id="expiry_date" type="text"
+                                <input name="end_date" id="expiry_date" type="text"
                                     class="form-control input-sm txt_date_input">
                             </div><br><br>
 
@@ -294,8 +294,8 @@ button#btn_create_new_request:hover>span i {
 
                             <select class="select2 form-control" id="demo3" name="type">
                                 <option value="">نــــوع التقرير</option>
-                                <option value="all3"> الكـــــــل </option>
-                                <option value="date3"> مــــدة محددة</option>
+                                <option value="all"> الكـــــــل </option>
+                                <option value="date"> مــــدة محددة</option>
 
 
                             </select><br><br>
@@ -359,8 +359,8 @@ button#btn_create_new_request:hover>span i {
 
                             <select class="select2 form-control" id="demo4" name="type">
                                 <option value="">نــــوع التقرير</option>
-                                <option value="all4"> الكـــــــل </option>
-                                <option value="date4"> مــــدة محددة</option>
+                                <option value="all"> الكـــــــل </option>
+                                <option value="date"> مــــدة محددة</option>
 
 
                             </select><br><br>
@@ -427,8 +427,8 @@ button#btn_create_new_request:hover>span i {
                             <br><br>
                             <select class="select2 form-control" id="demo5" name="type">
                                 <option value="">نــــوع التقرير</option>
-                                <option value="all5"> الكـــــــل </option>
-                                <option value="date5"> مــــدة محددة</option>
+                                <option value="all"> الكـــــــل </option>
+                                <option value="date"> مــــدة محددة</option>
 
 
                             </select><br><br>
@@ -496,8 +496,8 @@ button#btn_create_new_request:hover>span i {
                             <select class="select2 form-control" id="demo6" name="type">
 
                                 <option value="">نــــوع التقرير</option>
-                                <option value="all6"> الكـــــــل </option>
-                                <option value="date6"> مــــدة محددة</option>
+                                <option value="all"> الكـــــــل </option>
+                                <option value="date"> مــــدة محددة</option>
 
                             </select><br><br>
 
@@ -572,7 +572,7 @@ $(document).ready(function() {
         var demo1 = $('#demo1').val();
         //var all = $('#all').val();
         //$('#btn_create_new_request').show();
-        if (demo1 == 'date1') {
+        if (demo1 == 'date') {
             $('.select_date1').show();
         } else {
             $('.select_date1').hide();
@@ -587,7 +587,7 @@ $(document).ready(function() {
         var demo2 = $('#demo2').val();
         //var all = $('#all').val();
         //$('#btn_create_new_request').show();
-        if (demo2 == 'date2') {
+        if (demo2 == 'date') {
             $('.select_date2').show();
         } else {
             $('.select_date2').hide();
@@ -602,7 +602,7 @@ $(document).ready(function() {
         var demo3 = $('#demo3').val();
         //var all = $('#all').val();
         //$('#btn_create_new_request').show();
-        if (demo3 == 'date3') {
+        if (demo3 == 'date') {
             $('.select_date3').show();
         } else {
             $('.select_date3').hide();
@@ -617,7 +617,7 @@ $(document).ready(function() {
         var demo4 = $('#demo4').val();
         //var all = $('#all').val();
         //$('#btn_create_new_request').show();
-        if (demo4 == 'date4') {
+        if (demo4 == 'date') {
             $('.select_date4').show();
         } else {
             $('.select_date4').hide();
@@ -632,7 +632,7 @@ $(document).ready(function() {
         var demo5 = $('#demo5').val();
         //var all = $('#all').val();
         //$('#btn_create_new_request').show();
-        if (demo5 == 'date5') {
+        if (demo5 == 'date') {
             $('.select_date5').show();
         } else {
             $('.select_date5').hide();
@@ -646,7 +646,7 @@ $(document).ready(function() {
 
     $(document).on('change', '#demo6', function() {
         var demo6 = $('#demo6').val();
-        if (demo6 == 'date6') {
+        if (demo6 == 'date') {
             $('.select_date6').show();
         } else {
             $('.select_date6').hide();
