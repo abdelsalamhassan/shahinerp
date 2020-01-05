@@ -85,7 +85,13 @@ return [
     'purchace_requset_date'=>'Purchace Request Date',
     'purchace_request_statue'=>'Purchace Request Statue',
     'pending_store_approval'=>'Pending Store Approval',
-    ''=>'',
+    'canceled_from_store'=>'Canceled From Store',
+    'canceled_from_store'=>'',
+    'canceled_from_store'=>'',
+    'canceled_from_store'=>'',
+    'canceled_from_store'=>'',
+    'canceled_from_store'=>'',
+    'canceled_from_store'=>'',
 
 
     //////////////////////////////////////////////////////////////////
