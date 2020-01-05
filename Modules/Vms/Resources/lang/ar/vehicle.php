@@ -86,7 +86,14 @@ return [
     'purchace_requset_date'=>'تاريخ طلب الشراء',
     'purchace_request_statue'=>'حالة طلب الشراء',
     'pending_store_approval'=>'بإنتظار موافقة المستودع',
-    ''=>'مرفوض من قبل المستودع',
+    'canceled_from_store'=>'مرفوض من قبل المستودع',
+    'canceled_from_store'=>'',
+    'canceled_from_store'=>'',
+    'canceled_from_store'=>'',
+    'canceled_from_store'=>'',
+    'canceled_from_store'=>'',
+    'canceled_from_store'=>'',
+   
 
 
     //////////////////////////////////////////////////////////////////

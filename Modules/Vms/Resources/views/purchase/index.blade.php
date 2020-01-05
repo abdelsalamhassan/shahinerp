@@ -64,9 +64,9 @@
                                                 @elseif($purchaseRequest->is_stores_approved === null)
                                                     <span class="label label-primary font-15 bold">{{__('vms::vehicle.pending_store_approval')}}</span>
                                                 @elseif(!$purchaseRequest->is_stores_approved)
-                                                    <span class="label label-danger font-15 bold">{{__('vms::vehicle.options')}}</span>
+                                                    <span class="label label-danger font-15 bold">{{__('vms::vehicle.canceled_from_store')}}</span>
                                                 @elseif($purchaseRequest->is_purchases_approved === null)
-                                                    <span class="label label-primary font-15 bold">بإنتظار موافقة المشتريات{{__('vms::vehicle.options')}}</span>
+                                                    <span class="label label-primary font-15 bold">{{__('vms::vehicle.options')}}</span>
                                                 @elseif(!$purchaseRequest->is_purchases_approved)
                                                     <span class="label label-danger font-15 bold">مرفوض من قبل المشتريات{{__('vms::vehicle.options')}}</span>
                                                 @elseif($purchaseRequest->is_finance_approved === null)

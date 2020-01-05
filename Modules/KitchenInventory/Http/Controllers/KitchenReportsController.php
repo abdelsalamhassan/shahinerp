@@ -107,15 +107,13 @@ class KitchenReportsController extends Controller
      */
     public function keeperReport(Request $request)
     {
-        // dd($request->all(),"امين المستودع");
         $request->validate([
             'keeper' => 'required|integer',
             'type' => 'required|string',
             'start_date' => 'required_if:type,date|date|before:end_date',
             'end_date' => 'required_if:type,date|date|after:start_date',
         ]);
-        // dd($request->all());
-        if ($request->type) {
+        if ($request->type  == "date") {
         $keeper_issues = KitchenIssueOrder::where('added_by', $request->keeper)
         ->whereBetween('created_at', [$request->start_date, $request->end_date])
         ->with(['user', 'issues', 'issues.item', 'issues.issueQuantities'])
@@ -143,7 +141,7 @@ class KitchenReportsController extends Controller
             'start_date' => 'required_if:type,date|date|before:end_date',
             'end_date' => 'required_if:type,date|date|after:start_date',
         ]);
-        if ($request->type) {
+        if ($request->type  == "date") {
         $supplier_items = KitchenInvoice::where('supplier_id', $request->supplier)
         ->whereBetween('created_at', [$request->start_date, $request->end_date])
         ->with(['supplier', 'items', 'items.kitchenItem', 'items.kitchenItem.itemsEntries', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
@@ -172,7 +170,7 @@ class KitchenReportsController extends Controller
             'start_date' => 'required_if:type,date|date|before:end_date',
             'end_date' => 'required_if:type,date|date|after:start_date',
         ]);
-        if ($request->type) {
+        if ($request->type  == "date") {
          $items = KitchenEntry::where('item_id', $request->supplier)
         ->whereBetween('created_at', [$request->start_date, $request->end_date])
         ->with(['kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
@@ -201,7 +199,7 @@ class KitchenReportsController extends Controller
             'start_date' => 'required_if:type,date|date|before:end_date',
             'end_date' => 'required_if:type,date|date|after:start_date',
         ]);
-        if ($request->type) {
+        if ($request->type == "date") {
          $store = KitchenEntry::where('added_by', $request->store)
         ->whereBetween('created_at', [$request->start_date, $request->end_date])
         ->with(['kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
@@ -230,7 +228,7 @@ class KitchenReportsController extends Controller
             'start_date' => 'required_if:type,date|date|before:end_date',
             'end_date' => 'required_if:type,date|date|after:start_date',
         ]);
-        if ($request->type) {
+        if ($request->type  == "date") {
             $salesmen = KitchenInvoice::where('added_by', $request->salesmen)
             ->whereBetween('created_at', [$request->start_date, $request->end_date])
             ->with(['supplier', 'items', 'items.kitchenItem', 'items.kitchenItem.itemsEntries', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
@@ -259,7 +257,7 @@ class KitchenReportsController extends Controller
             'start_date' => 'required_if:type,date|date|before:end_date',
             'end_date' => 'required_if:type,date|date|after:start_date',
         ]);
-        if ($request->type) {
+        if ($request->type  == "date") {
             $accountant = KitchenInvoice::where('accounting_approved_by', $request->accountant)
             ->whereBetween('created_at', [$request->start_date, $request->end_date])
             ->with(['supplier', 'items', 'items.kitchenItem', 'items.kitchenItem.itemsEntries', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
@@ -288,7 +286,7 @@ class KitchenReportsController extends Controller
             'start_date' => 'required_if:type,date|date|before:end_date',
             'end_date' => 'required_if:type,date|date|after:start_date',
         ]);
-        if ($request->type) {
+        if ($request->type  == "date") {
             $finance = KitchenInvoice::where('finance_approved_by', $request->finance)
             ->whereBetween('created_at', [$request->start_date, $request->end_date])
             ->with(['supplier', 'items', 'items.kitchenItem', 'items.kitchenItem.itemsEntries', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
