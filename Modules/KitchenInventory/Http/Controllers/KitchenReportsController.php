@@ -8,255 +8,296 @@ use Illuminate\Routing\Controller;
 use Modules\KitchenInventory\Entities\KitchenEntry;
 use Modules\KitchenInventory\Entities\KitchenItem;
 use Modules\KitchenInventory\Entities\KitchenSupplier;
-use Modules\KitchenInventory\Entities\KitchenIssue;
 use Modules\KitchenInventory\Entities\KitchenIssueOrder;
 use Modules\KitchenInventory\Entities\KitchenInvoice;
 //use Modules\KitchenInventory\Entities\;
 use Modules\Management\Entities\User;
-use Auth;
 
 class KitchenReportsController extends Controller
 {
     /**
      * Display a listing of the resource.
+     *
      * @return Response
      */
     public function index()
     {
-
         //00///////////////////Title  already used///////////////////////////////////
         $pageTitle = 'تقارير المطبخ';
 
         //11///////////////////Items which already used///////////////////////////////////
         $entryItems = KitchenEntry::distinct('item_id')->pluck('item_id');
-        $items = KitchenItem::whereIn('id',$entryItems)->get();
-           
+        $items = KitchenItem::whereIn('id', $entryItems)->get();
+
         //22/////////////////store keeper which already make entries///////////////////
-        $entryStores = KitchenEntry::distinct('added_by')->pluck('added_by');    
-        $stores = User::whereIn('id',$entryStores)->get();
+        $entryStores = KitchenEntry::distinct('added_by')->pluck('added_by');
+        $stores = User::whereIn('id', $entryStores)->get();
 
         //33///////////////////store keeper which already make issues/////////////////////
-        $issueKeeper = KitchenIssueOrder::distinct('added_by')->pluck('added_by');  
-        $keepers = User::whereIn('id',$issueKeeper)->get();
+        $issueKeeper = KitchenIssueOrder::distinct('added_by')->pluck('added_by');
+        $keepers = User::whereIn('id', $issueKeeper)->get();
 
         //44///////////////////store keeper which already make  //////////////////////////
         $invoiceSupplier = KitchenInvoice ::distinct('supplier_id')->pluck('supplier_id');
-        $suppliers = KitchenSupplier::whereIn('id',$invoiceSupplier)->get();
+        $suppliers = KitchenSupplier::whereIn('id', $invoiceSupplier)->get();
         //dd($suppliers);
         //55///////////////////accounting approved  which already make aprove for invoice //////////////////////////
         $accountingApproval = KitchenInvoice ::distinct('accounting_approved_by')->pluck('accounting_approved_by');
-        $accountings = User::whereIn('id',$invoiceSupplier)->get();
+        $accountings = User::whereIn('id', $invoiceSupplier)->get();
 
         //---66--------------finance approval which already make aprove for invoice ------------------------///
         $financeApproval = KitchenInvoice ::distinct('finance_approved_by')->pluck('finance_approved_by');
-        $finances = User::whereIn('id',$invoiceSupplier)->get();
+        $finances = User::whereIn('id', $invoiceSupplier)->get();
 
-        
-       //---77-------------------------------------------------------------------------------------------///
+        //---77-------------------------------------------------------------------------------------------///
         $sales = KitchenInvoice::distinct('saved_by')->pluck('saved_by');
-        $salesmen = User::whereIn('id',$sales)->get();
-        
+        $salesmen = User::whereIn('id', $sales)->get();
+
         // return response()->json(['items'=>$items]);
         // return response()->json(['items'=>$items,'supplier'=>$supplier,'keepers'=>$keepers,'stores'=>$stores,'accountings'=>$accountings,'finances'=>$finances]);
-        
-        return view('kitcheninventory::reports.index',compact('pageTitle','items','suppliers','keepers','stores','accountings','finances','salesmen'));
+
+        return view('kitcheninventory::reports.index', compact('pageTitle', 'items', 'suppliers', 'keepers', 'stores', 'accountings', 'finances', 'salesmen'));
     }
-   
+
     /**
      * Store a newly created resource in storage.
+     *
      * @param Request $request
+     *
      * @return Response
      */
     public function entryReport(Request $request)
     {
-        // $enterit = KitchenItem::all();
-        // return response()->json([
-        //     'enterit'=>$enterit,
-        // ]);
-    //dd($request->all(),"مدخلات");
-        
-       $request->validate([
+     
+        $request->validate([
             'start_date' => 'required|date|before:end_date',
             'end_date' => 'required|date|after:start_date',
         ]);
-        $entries = KitchenEntry::whereBetween('created_at',[$request->start_date,$request->end_date])
-        ->with(['user','kitchenItem','kitchenRequest','kitchenInvoice','kitchenItem.itemPrimaryUnit','kitchenItem.itemSecondaryUnit'])
+        $entries = KitchenEntry::whereBetween('created_at', [$request->start_date, $request->end_date])
+        ->with(['user', 'kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
         ->get();
-    
         return response()->json($entries);
-     
     }
 
     /**
      * Store a newly created resource in storage.
+     *
      * @param Request $request
+     *
      * @return Response
      */
     public function issueReport(Request $request)
     {
-         $request->validate([
+        $request->validate([
             'start_date' => 'required|date|before:end_date',
             'end_date' => 'required|date|after:start_date',
         ]);
- 
-        $issues = KitchenIssueOrder::whereBetween('created_at',[$request->start_date,$request->end_date])
-        ->with(['user','issues','issues.item','issues.issueQuantities'])
+        $issues = KitchenIssueOrder::whereBetween('created_at', [$request->start_date, $request->end_date])
+        ->with(['user', 'issues', 'issues.item', 'issues.issueQuantities'])
         ->get();
         return response()->json($issues);
-
     }
 
     /**
      * Store a newly created resource in storage.
+     *
      * @param Request $request
+     *
      * @return Response
      */
     public function keeperReport(Request $request)
     {
-       // dd($request->all(),"امين المستودع");
+        // dd($request->all(),"امين المستودع");
         $request->validate([
-            'keeper'=>'required|integer',
-            'type'=>'required|string',
+            'keeper' => 'required|integer',
+            'type' => 'required|string',
             'start_date' => 'required_if:type,date|date|before:end_date',
             'end_date' => 'required_if:type,date|date|after:start_date',
         ]);
         // dd($request->all());
-
-        $keeper_issues = KitchenIssueOrder::where('added_by',$request->keeper)
-        ->with(['user','issues','issues.item','issues.issueQuantities'])
+        if ($request->type) {
+        $keeper_issues = KitchenIssueOrder::where('added_by', $request->keeper)
+        ->whereBetween('created_at', [$request->start_date, $request->end_date])
+        ->with(['user', 'issues', 'issues.item', 'issues.issueQuantities'])
         ->get();
-         return response()->json($keeper_issues);
+        } else {
+        $keeper_issues = KitchenIssueOrder::where('added_by', $request->keeper)
+        ->with(['user', 'issues', 'issues.item', 'issues.issueQuantities'])
+        ->get();
+        }
+        return response()->json($keeper_issues);
     }
 
     /**
      * Store a newly created resource in storage.
+     *
      * @param Request $request
+     *
      * @return Response
      */
     public function supplierReport(Request $request)
     {
-      $request->validate([
-            'supplier'=>'required|integer',
-            'type'=>'required|string',
+        $request->validate([
+            'supplier' => 'required|integer',
+            'type' => 'required|string',
             'start_date' => 'required_if:type,date|date|before:end_date',
             'end_date' => 'required_if:type,date|date|after:start_date',
         ]);
-
-        $supplier_items = KitchenInvoice::where('supplier_id',$request->supplier)
-        ->with(['supplier','items','items.kitchenItem','items.kitchenItem.itemsEntries','items.kitchenItem.itemPrimaryUnit','items.kitchenItem.itemSecondaryUnit'])
+        if ($request->type) {
+        $supplier_items = KitchenInvoice::where('supplier_id', $request->supplier)
+        ->whereBetween('created_at', [$request->start_date, $request->end_date])
+        ->with(['supplier', 'items', 'items.kitchenItem', 'items.kitchenItem.itemsEntries', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
         ->get();
+        } else {
+        $supplier_items = KitchenInvoice::where('supplier_id', $request->supplier)
+        ->with(['supplier', 'items', 'items.kitchenItem', 'items.kitchenItem.itemsEntries', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
+        ->get();
+        }
 
         return response()->json($supplier_items);
-
-
     }
 
     /**
      * Store a newly created resource in storage.
+     *
      * @param Request $request
+     *
      * @return Response
      */
     public function itemsReport(Request $request)
     {
-        // $it = KitchenItem::all();
-        // return response()->json([
-        //              'it'=>$it,
-        //      ]);
-        //dd($request->all(),"الاصناف");
         $request->validate([
-            'item'=>'required|integer',
-            'type'=>'required|string',
+            'item' => 'required|integer',
+            'type' => 'required|string',
             'start_date' => 'required_if:type,date|date|before:end_date',
             'end_date' => 'required_if:type,date|date|after:start_date',
         ]);
-        $items = KitchenEntry::where('item_id',$request->supplier)
-        ->with(['kitchenItem','kitchenRequest','kitchenInvoice','kitchenItem.itemPrimaryUnit','kitchenItem.itemSecondaryUnit'])
+        if ($request->type) {
+         $items = KitchenEntry::where('item_id', $request->supplier)
+        ->whereBetween('created_at', [$request->start_date, $request->end_date])
+        ->with(['kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
         ->get();
+        } else {
+        $items = KitchenEntry::where('item_id', $request->supplier)
+        ->with(['kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
+        ->get();
+        }
 
         return response()->json($items);
-
-
     }
 
     /**
      * Store a newly created resource in storage.
+     *
      * @param Request $request
+     *
      * @return Response
      */
     public function storeReport(Request $request)
     {
-         $request->validate([
-            'store'=>'required|integer',
-            'type'=>'required|string',
+        $request->validate([
+            'store' => 'required|integer',
+            'type' => 'required|string',
             'start_date' => 'required_if:type,date|date|before:end_date',
             'end_date' => 'required_if:type,date|date|after:start_date',
         ]);
-
-        $store = KitchenEntry::where('added_by',$request->store)
-        ->with(['kitchenItem','kitchenRequest','kitchenInvoice','kitchenItem.itemPrimaryUnit','kitchenItem.itemSecondaryUnit'])
+        if ($request->type) {
+         $store = KitchenEntry::where('added_by', $request->store)
+        ->whereBetween('created_at', [$request->start_date, $request->end_date])
+        ->with(['kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
         ->get();
+        } else {
+            $store = KitchenEntry::where('added_by', $request->store)
+            ->with(['kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
+            ->get();
+        }
 
         return response()->json($store);
-
     }
 
-     /**
+    /**
      * Store a newly created resource in storage.
+     *
      * @param Request $request
+     *
      * @return Response
      */
     public function salesMenReport(Request $request)
     {
-         $request->validate([
-            'salesmen'=>'required|integer',
-            'type'=>'required|string',
+        $request->validate([
+            'salesmen' => 'required|integer',
+            'type' => 'required|string',
             'start_date' => 'required_if:type,date|date|before:end_date',
             'end_date' => 'required_if:type,date|date|after:start_date',
         ]);
-          $salesmen = KitchenInvoice::where('added_by',$request->salesmen)
-            ->with(['supplier','items','items.kitchenItem','items.kitchenItem.itemsEntries','items.kitchenItem.itemPrimaryUnit','items.kitchenItem.itemSecondaryUnit'])
+        if ($request->type) {
+            $salesmen = KitchenInvoice::where('added_by', $request->salesmen)
+            ->whereBetween('created_at', [$request->start_date, $request->end_date])
+            ->with(['supplier', 'items', 'items.kitchenItem', 'items.kitchenItem.itemsEntries', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
             ->get();
+        } else {
+            $salesmen = KitchenInvoice::where('added_by', $request->salesmen)
+            ->with(['supplier', 'items', 'items.kitchenItem', 'items.kitchenItem.itemsEntries', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
+            ->get();
+        }
 
         return response()->json($salesmen);
     }
-     /**
+
+    /**
      * Store a newly created resource in storage.
+     *
      * @param Request $request
+     *
      * @return Response
      */
     public function accountingReport(Request $request)
     {
-        //dd($request->all(),"المحاسبين");
         $request->validate([
-            'accountant'=>'required|integer',
-            'type'=>'required|string',
+            'accountant' => 'required|integer',
+            'type' => 'required|string',
             'start_date' => 'required_if:type,date|date|before:end_date',
             'end_date' => 'required_if:type,date|date|after:start_date',
         ]);
-        $accountant = KitchenInvoice::where('accounting_approved_by',$request->accountant)
-            ->with(['supplier','items','items.kitchenItem','items.kitchenItem.itemsEntries','items.kitchenItem.itemPrimaryUnit','items.kitchenItem.itemSecondaryUnit'])
+        if ($request->type) {
+            $accountant = KitchenInvoice::where('accounting_approved_by', $request->accountant)
+            ->whereBetween('created_at', [$request->start_date, $request->end_date])
+            ->with(['supplier', 'items', 'items.kitchenItem', 'items.kitchenItem.itemsEntries', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
             ->get();
+        } else {
+            $accountant = KitchenInvoice::where('accounting_approved_by', $request->accountant)
+            ->with(['supplier', 'items', 'items.kitchenItem', 'items.kitchenItem.itemsEntries', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
+            ->get();
+        }
 
         return response()->json($accountant);
     }
 
-     /**
+    /**
      * Store a newly created resource in storage.
+     *
      * @param Request $request
+     *
      * @return Response
      */
     public function finantialReport(Request $request)
     {
-        //dd($request->all(),"ادارة الماليه");
         $request->validate([
-            'finance'=>'required|integer',
-            'type'=>'required|string',
+            'finance' => 'required|integer',
+            'type' => 'required|string',
             'start_date' => 'required_if:type,date|date|before:end_date',
             'end_date' => 'required_if:type,date|date|after:start_date',
         ]);
-        $finance = KitchenInvoice::where('finance_approved_by',$request->finance)
-            ->with(['supplier','items','items.kitchenItem','items.kitchenItem.itemsEntries','items.kitchenItem.itemPrimaryUnit','items.kitchenItem.itemSecondaryUnit'])
+        if ($request->type) {
+            $finance = KitchenInvoice::where('finance_approved_by', $request->finance)
+            ->whereBetween('created_at', [$request->start_date, $request->end_date])
+            ->with(['supplier', 'items', 'items.kitchenItem', 'items.kitchenItem.itemsEntries', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
             ->get();
+        } else {
+            $finance = KitchenInvoice::where('finance_approved_by', $request->finance)
+            ->with(['supplier', 'items', 'items.kitchenItem', 'items.kitchenItem.itemsEntries', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
+            ->get();
+        }
 
         return response()->json($finance);
     }
