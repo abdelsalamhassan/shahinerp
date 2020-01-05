@@ -66,25 +66,25 @@
                                                 @elseif(!$purchaseRequest->is_stores_approved)
                                                     <span class="label label-danger font-15 bold">{{__('vms::vehicle.canceled_from_store')}}</span>
                                                 @elseif($purchaseRequest->is_purchases_approved === null)
-                                                    <span class="label label-primary font-15 bold">{{__('vms::vehicle.options')}}</span>
+                                                    <span class="label label-primary font-15 bold">{{__('vms::vehicle.pending_sales_approval')}}</span>
                                                 @elseif(!$purchaseRequest->is_purchases_approved)
-                                                    <span class="label label-danger font-15 bold">مرفوض من قبل المشتريات{{__('vms::vehicle.options')}}</span>
+                                                    <span class="label label-danger font-15 bold">{{__('vms::vehicle.canceled_from_sales')}}</span>
                                                 @elseif($purchaseRequest->is_finance_approved === null)
-                                                    <span class="label label-primary font-15 bold">بإنتظار موافقة المالية{{__('vms::vehicle.options')}}</span>
+                                                    <span class="label label-primary font-15 bold">{{__('vms::vehicle.pending_finance_approval')}}</span>
                                                 @elseif(!$purchaseRequest->is_finance_approved)
-                                                    <span class="label label-danger font-15 bold">مرفوض من قبل المالية{{__('vms::vehicle.options')}}</span>
+                                                    <span class="label label-danger font-15 bold">{{__('vms::vehicle.canceled_from_finance')}}</span>
                                                 @elseif($purchaseRequest->is_cfo_approved === null)
-                                                    <span class="label label-primary font-15 bold">بإنتظار موافقة المدير المالي{{__('vms::vehicle.options')}}</span>
+                                                    <span class="label label-primary font-15 bold">{{__('vms::vehicle.pending_cfo_finance_approval')}}</span>
                                                 @elseif(!$purchaseRequest->is_cfo_approved)
-                                                    <span class="label label-danger font-15 bold">مرفوض من قبل المدير المالي{{__('vms::vehicle.options')}}</span>
+                                                    <span class="label label-danger font-15 bold">{{__('vms::vehicle.canceled_from_cfo_finance')}}</span>
                                                 @elseif($purchaseRequest->is_approved===null)
-                                                    <span class="label label-default font-15 bold">بإنتظار موافقة الإدارة العليا{{__('vms::vehicle.options')}}</span>
+                                                    <span class="label label-default font-15 bold">{{__('vms::vehicle.pending_ceo_approval')}}</span>
                                                 @elseif($purchaseRequest->is_approved)
-                                                    <span class="label label-success font-15 bold">موافق عليه{{__('vms::vehicle.options')}}</span>
+                                                    <span class="label label-success font-15 bold">{{__('vms::vehicle.ceo_approved')}}</span>
                                                 @elseif(!$purchaseRequest->is_approved)
-                                                    <span class="label label-danger font-15 bold">مرفوض{{__('vms::vehicle.options')}}</span>
+                                                    <span class="label label-danger font-15 bold">{{__('vms::vehicle.canceled_from_ceo')}}</span>
                                                 @else
-                                                    <span class="label label-warning font-15 bold">غير معرف{{__('vms::vehicle.options')}}</span>
+                                                    <span class="label label-warning font-15 bold">{{__('vms::vehicle.not_defined')}}</span>
                                                 @endif
                                             </td>
                                             <td>{{$purchaseRequest->request_notes}}</td>
@@ -142,14 +142,14 @@
                 e.preventDefault();
                 var href = $(this).attr('href');
                 swal({
-                    title: "هل تريد حقا إلغاء التفويض ؟",
-                    text: "سيتم تحويل حالة التفويض إلى لاغى",
+                    title: '{{__('vms::vehicle.delete_permission_query')}}',
+                    text: '{{__('vms::vehicle.delete_permission')}},
                     type: "warning",
                     showCancelButton: true,
                     dangerMode: true,
-                    confirmButtonText: "موافقة",
+                    confirmButtonText: '{{__('vms::vehicle.save')}},
                     confirmButtonColor: "red",
-                    cancelButtonText: "إلغاء",
+                    cancelButtonText: '{{__('vms::vehicle.cancel')}},
                     closeOnConfirm: false
                 }, function(isConfirmed){
                     if(isConfirmed){
@@ -163,13 +163,13 @@
             $('button.frm_del_vClassification_submit').click(function(){
                 var clickedButton = $(this);
                 swal({
-                    title: "هل تريد حقا حذف العنصر ؟",
-                    text: "سيتم حذف العنصر نهائيا من النظام",
+                    title: '{{__('vms::vehicle.delete_query')}}',
+                    text: '{{__('vms::vehicle.delete_body')}}',
                     type: "warning",
                     showCancelButton: true,
                     dangerMode: true,
-                    confirmButtonText: "حذف العنصر",
-                    cancelButtonText: "إلغاء",
+                    confirmButtonText: '{{__('vms::vehicle.delete_element')}}',
+                    cancelButtonText: '{{__('vms::vehicle.cancel')}}',
                     closeOnConfirm: false
                 }, function(isConfirmed){
                     if(isConfirmed){
