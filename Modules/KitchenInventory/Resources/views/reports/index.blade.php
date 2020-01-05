@@ -41,6 +41,7 @@ button#btn_create_new_request:hover>span i {
 
                         <form class="form-inline" method="post" action="/kitcheninventory/entry_report">
                             @csrf
+
                             <button id="btn_create_new_request"
                                 class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
                                 <span class="btn-text"> طلب تقرير لمدخلات المطبخ اليوميه</span>
@@ -49,16 +50,29 @@ button#btn_create_new_request:hover>span i {
                                 </span>
                             </button><br><br>
                             <!-----------------                  Pick date                   -------------->
-                            <div class="form-group col-md-6">
-                                <label class="control-label mb-10 text-right">مــــن</label>
-                                <input name="start_date" id="expiry_date" type="text"
-                                    class="form-control input-sm txt_date_input">
+                            <div class="row">
+                                <div class='col-sm-6'>
+                                    <div class="form-group">
+                                        <div class='input-group date datetimepicker1' id=''>
+                                            <input type='text' name="start_date" class="form-control" placeholder="تاريخ بداية التقرير" />
+                                            <span class="input-group-addon">
+                                                <span class="glyphicon glyphicon-calendar"></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class='col-sm-6'>
+                                    <div class="form-group">
+                                        <div class='input-group date datetimepicker1' id=''>
+                                            <input type='text' name="end_date" class="form-control" placeholder="تاريخ نهاية التقرير" />
+                                            <span class="input-group-addon">
+                                                <span class="glyphicon glyphicon-calendar"></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="form-group col-md-6">
-                                <label class="control-label mb-10 text-right">الــى</label>
-                                <input name="end_date" id="expiry_date" type="text"
-                                    class="form-control input-sm txt_date_input">
-                            </div>
+                            <br>
                             <!--------------------------------------------------------------------------------->
 
                         </form>
@@ -99,20 +113,31 @@ button#btn_create_new_request:hover>span i {
                                     <i class="fa fa-plus"></i>
                                 </span>
                             </button><br><br>
-                            <!-----------------  Pick date   -------------->
-                            <div class="form-group col-md-6">
-                                <label class="control-label mb-10 text-right">مــــن</label>
-                                <input name="start_date" id="expiry_date" type="text"
-                                    class="form-control input-sm txt_date_input">
+                            <!------------------------  Pick date   --------------------------->
+                            <div class="row">
+                                <div class='col-sm-6'>
+                                    <div class="form-group">
+                                        <div class='input-group date datetimepicker2' id=''>
+                                            <input type='text' name="start_date" class="form-control" placeholder="تاريخ بداية التقرير" />
+                                            <span class="input-group-addon">
+                                                <span class="glyphicon glyphicon-calendar"></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class='col-sm-6'>
+                                    <div class="form-group">
+                                        <div class='input-group date datetimepicker2' id=''>
+                                            <input type='text' name="end_date" class="form-control" placeholder="تاريخ نهاية التقرير" />
+                                            <span class="input-group-addon">
+                                                <span class="glyphicon glyphicon-calendar"></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="form-group col-md-6">
-                                <label class="control-label mb-10 text-right">الى</label>
-                                <input name="end_date" id="expiry_date" type="text"
-                                    class="form-control input-sm txt_date_input">
-                            </div>
-
-
-                            <!-----------------    -------------->
+                            <br>
+                            <!-- ------------------------------------------------------->
                         </form>
                     </div>
 
@@ -163,36 +188,25 @@ button#btn_create_new_request:hover>span i {
                             </select><br><br>
 
                             <!-----------------                  Pick date                   -------------->
-                            
-                                <div class='input-group date select_date1' >
-                                <label class="control-label mb-12 text-right">مـــن</label>
-                                    <input type='text'  name="start_date" class="form-control" />
+                            <div class="row ">
+                                <div class='input-group date select_date1'>
+
+                                    <input type='text' name="start_date" class="form-control"
+                                        placeholder="تاريخ بداية التقرير" />
                                     <span class="input-group-addon">
                                         <span class="glyphicon glyphicon-calendar"></span>
                                     </span>
                                 </div>
-                            
-                            
-                                <div class='input-group date select_date1' >
-                                <label class="control-label mb-12 text-right">الى</label>
-                                    <input type='text'  name="end_date" class="form-control" />
+                                <div class='input-group date select_date1'>
+                                    <input type='text' name="end_date" class="form-control"
+                                        placeholder="تاريخ نهاية التقرير" />
                                     <span class="input-group-addon">
                                         <span class="glyphicon glyphicon-calendar"></span>
                                     </span>
                                 </div>
-                           
-                                <br><br><br>
-                            
-                            <!-- <div class="form-group col-md-6 select_date1">
-                                <label class="control-label mb-10 text-right">مـــن</label>
-                                <input name="start_date" id="expiry_date" type="text"
-                                    class="form-control input-sm txt_date_input">
                             </div>
-                            <div class="form-group col-md-6 select_date1">
-                                <label class="control-label mb-10 text-right">الى</label>
-                                <input name="end_date" id="expiry_date" type="text"
-                                    class="form-control input-sm txt_date_input">
-                            </div><br><br><br> -->
+
+                            <br><br><br>
                             <!--------------------------------------------------------------------------------->
 
 
@@ -250,36 +264,25 @@ button#btn_create_new_request:hover>span i {
                             </select><br><br>
 
                             <!-----------------                  Pick date                   -------------->
-                            
-                            <div class='input-group date select_date2' >
-                                <label class="control-label mb-12 text-right">مـــن</label>
-                                    <input type='text'  name="start_date" class="form-control" />
-                                    <span class="input-group-addon">
-                                        <span class="glyphicon glyphicon-calendar"></span>
-                                    </span>
-                                </div>
-                            
-                            
-                                <div class='input-group date select_date2' >
-                                <label class="control-label mb-12 text-right">الى</label>
-                                    <input type='text'  name="end_date" class="form-control" />
-                                    <span class="input-group-addon">
-                                        <span class="glyphicon glyphicon-calendar"></span>
-                                    </span>
-                                </div>
-                           
-                                <br><br><br>
+                            <div class="row ">
+                                <div class='input-group date select_date2'>
 
-                            <!-- <div class="form-group col-md-6 select_date2">
-                                <label class="control-label mb-10 text-right">مـــن</label>
-                                <input name="start_date" id="expiry_date" type="text"
-                                    class="form-control input-sm txt_date_input">
+                                    <input type='text' name="start_date" class="form-control"
+                                        placeholder="تاريخ بداية التقرير" />
+                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                </div>
+                                <div class='input-group date select_date2'>
+                                    <input type='text' name="end_date" class="form-control"
+                                        placeholder="تاريخ نهاية التقرير" />
+                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                </div>
                             </div>
-                            <div class="form-group col-md-6 select_date2">
-                                <label class="control-label mb-10 text-right">الى</label>
-                                <input name="end_date" id="expiry_date" type="text"
-                                    class="form-control input-sm txt_date_input">
-                            </div><br><br> -->
+
+                            <br><br><br>
 
                             <button id="btn_create_new_request"
                                 class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
@@ -339,36 +342,26 @@ button#btn_create_new_request:hover>span i {
                             </select><br><br>
 
                             <!-----------------                  Pick date                   -------------->
-                            
-                            <div class='input-group date select_date3' >
-                                <label class="control-label mb-12 text-right">مـــن</label>
-                                    <input type='text'  name="start_date" class="form-control" />
-                                    <span class="input-group-addon">
-                                        <span class="glyphicon glyphicon-calendar"></span>
-                                    </span>
-                                </div>
-                            
-                            
-                                <div class='input-group date select_date3' >
-                                <label class="control-label mb-12 text-right">الى</label>
-                                    <input type='text'  name="end_date" class="form-control" />
-                                    <span class="input-group-addon">
-                                        <span class="glyphicon glyphicon-calendar"></span>
-                                    </span>
-                                </div>
-                           
-                                <br><br><br>
 
-                            <!-- <div class="form-group col-md-6 select_date3">
-                                <label class="control-label mb-10 text-right">مــــن</label>
-                                <input name="start_date" id="expiry_date" type="text"
-                                    class="form-control input-sm txt_date_input">
+                            <div class="row ">
+                                <div class='input-group date select_date3'>
+
+                                    <input type='text' name="start_date" class="form-control"
+                                        placeholder="تاريخ بداية التقرير" />
+                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                </div>
+                                <div class='input-group date select_date3'>
+                                    <input type='text' name="end_date" class="form-control"
+                                        placeholder="تاريخ نهاية التقرير" />
+                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                </div>
                             </div>
-                            <div class="form-group col-md-6 select_date3">
-                                <label class="control-label mb-10 text-right">الى</label>
-                                <input name="end_date" id="expiry_date" type="text"
-                                    class="form-control input-sm txt_date_input">
-                            </div><br><br><br> -->
+
+                            <br><br><br>
                             <!--------------------------------------------------------------------------------->
                             <button id="btn_create_new_request"
                                 class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
@@ -423,36 +416,24 @@ button#btn_create_new_request:hover>span i {
                             </select><br><br>
 
                             <!-----------------                  Pick date                   -------------->
-                            
-                            <div class='input-group date select_date4' >
-                                <label class="control-label mb-12 text-right">مـــن</label>
-                                    <input type='text'  name="start_date" class="form-control" />
-                                    <span class="input-group-addon">
-                                        <span class="glyphicon glyphicon-calendar"></span>
-                                    </span>
-                                </div>
-                            
-                            
-                                <div class='input-group date select_date4' >
-                                <label class="control-label mb-12 text-right">الى</label>
-                                    <input type='text'  name="end_date" class="form-control" />
-                                    <span class="input-group-addon">
-                                        <span class="glyphicon glyphicon-calendar"></span>
-                                    </span>
-                                </div>
-                           
-                                <br><br><br>
+                            <div class="row ">
+                                <div class='input-group date select_date4'>
 
-                            <!-- <div class="form-group col-md-6 select_date4">
-                                <label class="control-label mb-10 text-right">مــــن</label>
-                                <input name="start_date" id="expiry_date" type="text"
-                                    class="form-control input-sm txt_date_input">
+                                    <input type='text' name="start_date" class="form-control"
+                                        placeholder="تاريخ بداية التقرير" />
+                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                </div>
+                                <div class='input-group date select_date4'>
+                                    <input type='text' name="end_date" class="form-control"
+                                        placeholder="تاريخ نهاية التقرير" />
+                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                </div>
                             </div>
-                            <div class="form-group col-md-6 select_date4">
-                                <label class="control-label mb-10 text-right">الى</label>
-                                <input name="end_date" id="expiry_date" type="text"
-                                    class="form-control input-sm txt_date_input">
-                            </div><br><br><br> -->
+                            <br><br><br>
                             <!--------------------------------------------------------------------------------->
                             <button id="btn_create_new_request"
                                 class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
@@ -510,36 +491,26 @@ button#btn_create_new_request:hover>span i {
                             </select><br><br>
 
                             <!-----------------                  Pick date                   -------------->
-                            
-                            <div class='input-group date select_date5' >
-                                <label class="control-label mb-12 text-right">مـــن</label>
-                                    <input type='text'  name="start_date" class="form-control" />
-                                    <span class="input-group-addon">
-                                        <span class="glyphicon glyphicon-calendar"></span>
-                                    </span>
-                                </div>
-                            
-                            
-                                <div class='input-group date select_date5' >
-                                <label class="control-label mb-12 text-right">الى</label>
-                                    <input type='text'  name="end_date" class="form-control" />
-                                    <span class="input-group-addon">
-                                        <span class="glyphicon glyphicon-calendar"></span>
-                                    </span>
-                                </div>
-                           
-                                <br><br><br>
 
-                            <!-- <div class="form-group col-md-6 select_date5">
-                                <label class="control-label mb-10 text-right">مــن</label>
-                                <input name="start_date" id="expiry_date" type="text"
-                                    class="form-control input-sm txt_date_input">
+                            <div class="row ">
+                                <div class='input-group date select_date5'>
+
+                                    <input type='text' name="start_date" class="form-control"
+                                        placeholder="تاريخ بداية التقرير" />
+                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                </div>
+                                <div class='input-group date select_date5'>
+                                    <input type='text' name="end_date" class="form-control"
+                                        placeholder="تاريخ نهاية التقرير" />
+                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                </div>
                             </div>
-                            <div class="form-group col-md-6 select_date5">
-                                <label class="control-label mb-10 text-right">الى</label>
-                                <input name="end_date" id="expiry_date" type="text"
-                                    class="form-control input-sm txt_date_input">
-                            </div><br><br><br> -->
+
+                            <br><br><br>
                             <!--------------------------------------------------------------------------------->
                             <button id="btn_create_new_request"
                                 class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
@@ -597,36 +568,26 @@ button#btn_create_new_request:hover>span i {
                             </select><br><br>
 
                             <!-----------------                  Pick date                      -------------->
-                            
-                            <div class='input-group date select_date6' >
-                                <label class="control-label mb-12 text-right">مـــن</label>
-                                    <input type='text'  name="start_date" class="form-control" />
-                                    <span class="input-group-addon">
-                                        <span class="glyphicon glyphicon-calendar"></span>
-                                    </span>
-                                </div>
-                            
-                            
-                                <div class='input-group date select_date6' >
-                                <label class="control-label mb-12 text-right">الى</label>
-                                    <input type='text'  name="end_date" class="form-control" />
-                                    <span class="input-group-addon">
-                                        <span class="glyphicon glyphicon-calendar"></span>
-                                    </span>
-                                </div>
-                           
-                                <br><br><br>
 
-                            <!-- <div class="form-group col-md-6 select_date6">
-                                <label class="control-label mb-10 text-right">مـــن</label>
-                                <input name="expiry_date" id="expiry_date" type="text"
-                                    class="form-control input-sm txt_date_input">
+                            <div class="row ">
+                                <div class='input-group date select_date6'>
+
+                                    <input type='text' name="start_date" class="form-control"
+                                        placeholder="تاريخ بداية التقرير" />
+                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                </div>
+                                <div class='input-group date select_date6'>
+                                    <input type='text' name="end_date" class="form-control"
+                                        placeholder="تاريخ نهاية التقرير" />
+                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                </div>
                             </div>
-                            <div class="form-group col-md-6 select_date6">
-                                <label class="control-label mb-10 text-right">الى</label>
-                                <input name="expiry_date" id="expiry_date" type="text"
-                                    class="form-control input-sm txt_date_input">
-                            </div><br><br><br> -->
+
+                            <br><br><br>
                             <!--------------------------------------------------------------------------------->
                             <button id="btn_create_new_request"
                                 class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
@@ -649,6 +610,7 @@ button#btn_create_new_request:hover>span i {
 
 
 @section('addScripts')
+
 <script>
 $(document).ready(function() {
 
@@ -679,6 +641,12 @@ $(document).ready(function() {
     });
 });
 </script>
+<script type="text/javascript">
+$(function() {
+    $('.datetimepicker1').datetimepicker();
+    $('.datetimepicker2').datetimepicker();
+});
+</script>
 <script>
 $(document).ready(function() {
     $('.select_date1').hide();
@@ -706,7 +674,7 @@ $(document).ready(function() {
             $('.select_date2').show();
             $('.select_date2').datetimepicker();
         } else {
-            $('.select_date2').hide();
+            $('.hi').hide();
         }
     });
 });
