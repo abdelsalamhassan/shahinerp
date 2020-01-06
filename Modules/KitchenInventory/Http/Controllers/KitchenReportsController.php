@@ -154,8 +154,8 @@ class KitchenReportsController extends Controller
         ->with(['supplier', 'items', 'items.kitchenItem', 'items.kitchenItem.itemsEntries', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
         ->get();
         }
-
-        return response()->json($supplier_items);
+        return view('kitcheninventory::reports.supplier',compact('supplier_items'));
+        // return response()->json($supplier_items);
     }
 
     /**
