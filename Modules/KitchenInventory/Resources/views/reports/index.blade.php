@@ -3,11 +3,11 @@
 @section('addStyles')
 {{--<link href="{{Module::asset('Vms:css/vehicle.css')}}" rel="stylesheet" type="text/css"/>--}}
 <style>
-button#btn_create_new_request span i {
+button.btn_create_new_request span i {
     color: #ffffff;
 }
 
-button#btn_create_new_request:hover>span i {
+button.btn_create_new_request:hover>span i {
     color: #d2252b;
 }
 </style>
@@ -42,10 +42,10 @@ button#btn_create_new_request:hover>span i {
                         <form class="form-inline" method="post" action="/kitcheninventory/entry_report">
                             @csrf
 
-                            <button id="btn_create_new_request"
-                                class="btn btn-primary  btn-lable-wrap left-label btn-icon-anim">
+                            <button 
+                                class="btn btn-primary  btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
                                 <span class="btn-text"> طلب تقرير لمدخلات المطبخ اليوميه</span>
-                               <span class="fa  fa-file-text">
+                                <span class="fa fa-file-text"></span>
                                 <!-- <span class="btn-label">
                                     <i class="fa fa-plus"></i>
                                 </span> -->
@@ -107,12 +107,10 @@ button#btn_create_new_request:hover>span i {
 
                         <form class="form-inline" method="post" action="/kitcheninventory/issue_report">
                             @csrf
-                            <button id="btn_create_new_request"
-                                class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
+                            <button 
+                                class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
                                 <span class="btn-text">طلب تقرير للمخرجات اليوميه</span>
-                                <!-- <span class="btn-label">
-                                    <i class="fa fa-plus"></i>
-                                </span> -->
+                                <span class="fa fa-file-text"></span>
                             </button><br><br>
                             <!------------------------  Pick date   --------------------------->
                             
@@ -212,9 +210,10 @@ button#btn_create_new_request:hover>span i {
                             <!--------------------------------------------------------------------------------->
 
 
-                            <button id="btn_create_new_request"
-                                class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
+                            <button 
+                                class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
                                 <span class="btn-text">طلب تقرير أمين المستودع</span>
+                                <span class="fa fa-file-text"></span>
                                 <!-- <span class="btn-label">
                                     <i class="fa fa-plus"></i>
                                 </span> -->
@@ -286,9 +285,10 @@ button#btn_create_new_request:hover>span i {
 
                             <br><br><br>
 
-                            <button id="btn_create_new_request"
-                                class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
+                            <button
+                                class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
                                 <span class="btn-text"> تقرير الموردين </span>
+                                <span class="fa fa-file-text"></span>
                                 <!-- <span class="btn-label">
                                     <i class="fa fa-plus"></i>
                                 </span> -->
@@ -365,9 +365,10 @@ button#btn_create_new_request:hover>span i {
 
                             <br><br><br>
                             <!--------------------------------------------------------------------------------->
-                            <button id="btn_create_new_request"
-                                class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
+                            <button 
+                                class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
                                 <span class="btn-text">طلب تقرير أصناف المطبخ</span>
+                                <span class="fa fa-file-text"></span>
                                 <!-- <span class="btn-label">
                                     <i class="fa fa-plus"></i>
                                 </span> -->
@@ -437,9 +438,10 @@ button#btn_create_new_request:hover>span i {
                             </div>
                             <br><br><br>
                             <!--------------------------------------------------------------------------------->
-                            <button id="btn_create_new_request"
-                                class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
+                            <button 
+                                class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
                                 <span class="btn-text"> تقرير صاحب العهدة </span>
+                                <span class="fa fa-file-text"></span>
                                 <!-- <span class="btn-label">
                                     <i class="fa fa-plus"></i>
                                 </span> -->
@@ -514,9 +516,10 @@ button#btn_create_new_request:hover>span i {
 
                             <br><br><br>
                             <!--------------------------------------------------------------------------------->
-                            <button id="btn_create_new_request"
-                                class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
+                            <button
+                                class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
                                 <span class="btn-text"> تقرير المحاسب </span>
+                                <span class="fa fa-file-text"></span>
                                 <!-- <span class="btn-label">
                                     <i class="fa fa-plus"></i>
                                 </span> -->
@@ -591,9 +594,10 @@ button#btn_create_new_request:hover>span i {
 
                             <br><br><br>
                             <!--------------------------------------------------------------------------------->
-                            <button id="btn_create_new_request"
-                                class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
+                            <button
+                                class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
                                 <span class="btn-text">تقرير الأدارة </span>
+                                <span class="fa fa-file-text"></span>
                                 <!-- <span class="btn-label">
                                     <i class="fa fa-plus"></i>
                                 </span> -->
@@ -654,7 +658,11 @@ $(document).ready(function() {
     $('.select_date1').hide();
     $(document).on('change', '#demo1', function() {
         var demo1 = $('#demo1').val();
+<<<<<<< HEAD
        
+=======
+        
+>>>>>>> waleeed
         if (demo1 == 'date') {
             $('.select_date1').show();
             $('.select_date1').datetimepicker();
@@ -669,7 +677,11 @@ $(document).ready(function() {
     $('.select_date2').hide();
     $(document).on('change', '#demo2', function() {
         var demo2 = $('#demo2').val();
+<<<<<<< HEAD
       
+=======
+       
+>>>>>>> waleeed
         if (demo2 == 'date') {
             $('.select_date2').show();
             $('.select_date2').datetimepicker();
@@ -684,7 +696,11 @@ $(document).ready(function() {
     $('.select_date3').hide();
     $(document).on('change', '#demo3', function() {
         var demo3 = $('#demo3').val();
+<<<<<<< HEAD
        
+=======
+        
+>>>>>>> waleeed
         if (demo3 == 'date') {
             $('.select_date3').show();
             $('.select_date3').datetimepicker();
@@ -699,7 +715,11 @@ $(document).ready(function() {
     $('.select_date4').hide();
     $(document).on('change', '#demo4', function() {
         var demo4 = $('#demo4').val();
+<<<<<<< HEAD
       
+=======
+        
+>>>>>>> waleeed
         if (demo4 == 'date') {
             $('.select_date4').show();
             $('.select_date4').datetimepicker();
@@ -714,7 +734,11 @@ $(document).ready(function() {
     $('.select_date5').hide();
     $(document).on('change', '#demo5', function() {
         var demo5 = $('#demo5').val();
+<<<<<<< HEAD
       
+=======
+        
+>>>>>>> waleeed
         if (demo5 == 'date') {
             $('.select_date5').show();
             $('.select_date5').datetimepicker();
