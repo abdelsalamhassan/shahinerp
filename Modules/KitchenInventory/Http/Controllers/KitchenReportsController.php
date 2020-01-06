@@ -124,7 +124,6 @@ class KitchenReportsController extends Controller
         ->with(['user', 'issues', 'issues.item', 'issues.issueQuantities'])
         ->get();
         }
-
         return response()->json($keeper_issues);
     }
 
@@ -154,7 +153,6 @@ class KitchenReportsController extends Controller
         ->with(['supplier', 'items', 'items.kitchenItem', 'items.kitchenItem.itemsEntries', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
         ->get();
         }
-
         return response()->json($supplier_items);
     }
 
