@@ -66,6 +66,11 @@ class KitchenReportsController extends Controller
      *
      * @return Response
      */
+
+     public function test(){
+
+         return view('kitcheninventory::reports.main');
+     }
     public function entryReport(Request $request)
     {
         $request->validate([
@@ -75,8 +80,8 @@ class KitchenReportsController extends Controller
         $entries = KitchenEntry::whereBetween('created_at', [$request->start_date, $request->end_date])
         ->with(['user', 'kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
         ->get();
-
-        return response()->json($entries);
+         return view('kitcheninventory::reports.entry',compact('entries'));
+        // return response()->json($entries);
     }
 
     /**
@@ -154,8 +159,9 @@ class KitchenReportsController extends Controller
         ->with(['supplier', 'items', 'items.kitchenItem', 'items.kitchenItem.itemsEntries', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
         ->get();
         }
-
-        return response()->json($supplier_items);
+        //dd($supplier_items);
+         return view('kitcheninventory::reports.supplier' , compact('supplier_items'));
+        //return response()->json($supplier_items);
     }
 
     /**

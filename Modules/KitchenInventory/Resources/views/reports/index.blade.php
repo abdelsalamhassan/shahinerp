@@ -658,11 +658,7 @@ $(document).ready(function() {
     $('.select_date1').hide();
     $(document).on('change', '#demo1', function() {
         var demo1 = $('#demo1').val();
-<<<<<<< HEAD
        
-=======
-        
->>>>>>> waleeed
         if (demo1 == 'date') {
             $('.select_date1').show();
             $('.select_date1').datetimepicker();
@@ -677,16 +673,12 @@ $(document).ready(function() {
     $('.select_date2').hide();
     $(document).on('change', '#demo2', function() {
         var demo2 = $('#demo2').val();
-<<<<<<< HEAD
       
-=======
-       
->>>>>>> waleeed
         if (demo2 == 'date') {
             $('.select_date2').show();
             $('.select_date2').datetimepicker();
         } else {
-            $('.hi').hide();
+            $('.select_date2').hide();
         }
     });
 });
@@ -696,11 +688,7 @@ $(document).ready(function() {
     $('.select_date3').hide();
     $(document).on('change', '#demo3', function() {
         var demo3 = $('#demo3').val();
-<<<<<<< HEAD
        
-=======
-        
->>>>>>> waleeed
         if (demo3 == 'date') {
             $('.select_date3').show();
             $('.select_date3').datetimepicker();
@@ -715,11 +703,8 @@ $(document).ready(function() {
     $('.select_date4').hide();
     $(document).on('change', '#demo4', function() {
         var demo4 = $('#demo4').val();
-<<<<<<< HEAD
       
-=======
         
->>>>>>> waleeed
         if (demo4 == 'date') {
             $('.select_date4').show();
             $('.select_date4').datetimepicker();
@@ -734,11 +719,7 @@ $(document).ready(function() {
     $('.select_date5').hide();
     $(document).on('change', '#demo5', function() {
         var demo5 = $('#demo5').val();
-<<<<<<< HEAD
       
-=======
-        
->>>>>>> waleeed
         if (demo5 == 'date') {
             $('.select_date5').show();
             $('.select_date5').datetimepicker();
