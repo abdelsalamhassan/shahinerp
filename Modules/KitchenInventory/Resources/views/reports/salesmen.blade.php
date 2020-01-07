@@ -40,17 +40,24 @@
         </thead>
         <tbody>
         @forelse($salesmen as $sale)
-            <tr>
-                <td class="tbl_td">{{$loop->iteration}}</td>
-                <td class="tbl_td">{{ $sale->supplier}}</td>
-                <td class="tbl_td">{{ $sale->kitchenItem}}</td>
-                <td class="tbl_td">{{ $sale-> kitchenRequest}}</td>
-                <td class="tbl_td">{{ $sale->kitchenInvoice}}</td>
-                <td class="tbl_td">{{ $sale->itemPrimaryUnit}}</td>
-                <td class="tbl_td">{{ $sale->itemSecondaryUnit }}</td>
-            </tr>
-        @empty
-        @endforelse
+       
+       @foreach ( $sale as $item )
+          <tr>
+              <td class="tbl_td">{{$loop->iteration}}</td> 
+              <td class="tbl_td"> {{ $item->kitchenItem->item_description_ar}}<br /></td>
+
+              <td class="tbl_td">{{$item->kitchenRequest->request_number}}</td>
+
+              <td class="tbl_td">{{$item->kitchenInvoice->invoice_number}}</td>
+
+              <td class="tbl_td">{{$item->kitchenItem->itemPrimaryUnit->item_unit_ar}}</td>
+              
+              <td class="tbl_td">{{$item->kitchenItem->itemSecondaryUnit->item_unit_ar}}</td>
+
+          </tr>
+      @endforeach
+  @empty
+  @endforelse
         </tbody>
     </table>
 </div>

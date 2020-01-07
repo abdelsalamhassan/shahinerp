@@ -101,8 +101,9 @@ class KitchenReportsController extends Controller
         $issues = KitchenIssueOrder::whereBetween('created_at', [$request->start_date, $request->end_date])
         ->with(['user', 'issues', 'issues.item', 'issues.issueQuantities'])
         ->get();
-
-        return response()->json($issues);
+        //dd($issues);
+          return view('kitcheninventory::reports.issue',compact('issues'));
+       // return response()->json($issues);
     }
 
     /**
@@ -121,6 +122,7 @@ class KitchenReportsController extends Controller
             'end_date' => 'required_if:type,date|date|after:start_date|nullable',
         ]);
         $keeper = User::findOrFail($request->keeper);
+        //dd($keeper);
         if ($request->type == 'date') {
             $keeper_issues = KitchenIssueOrder::where('added_by', $request->keeper)
         ->whereBetween('created_at', [$request->start_date, $request->end_date])
@@ -132,7 +134,10 @@ class KitchenReportsController extends Controller
         ->get();
         }
 
-        return response()->json($keeper_issues, $keeper);
+       // return response()->json($keeper_issues, $keeper);
+        //dd($keeper_issues);
+       return view('kitcheninventory::reports.keeper',compact('keeper_issues','keeper'));
+        //return response()->json($keeper_issues, $keeper);
     }
 
     /**
@@ -196,6 +201,7 @@ class KitchenReportsController extends Controller
         ->get();
         }
 
+         //return view('kitcheninventory::reports.item',compact('item_details','items'));
         return response()->json($items,$item_details);
     }
 

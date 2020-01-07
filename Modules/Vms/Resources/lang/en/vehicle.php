@@ -102,6 +102,7 @@ return [
     'stock_quantity'=>'Stock Quantity',
     'vehicle_no'=>'Vehicle No.',
     'add_purchace_request_items'=>'Add Purchace Request Items',
+<<<<<<< HEAD
     'vehicle_purchase'=>'Vehicle Purchase',
     'add_for_purchace'=>'Add Service For Purchase Request',
     'purchace_request_items'=>'Purchace Request Items',
@@ -114,6 +115,8 @@ return [
     ''=>'',
     ''=>'',
     ''=>'',
+=======
+>>>>>>> waleeed
     ''=>'',
     ''=>'',
     ''=>'',
