@@ -116,6 +116,8 @@
     Route::post('/salesmen_report', 'KitchenReportsController@salesMenReport');
     Route::post('/accounting_report', 'KitchenReportsController@accountingReport');
     Route::post('/finantial_report', 'KitchenReportsController@finantialReport');
+
+    Route::get('/test','KitchenReportsController@test');
     //</editor-fold>
 });
   

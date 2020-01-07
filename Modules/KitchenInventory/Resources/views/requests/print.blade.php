@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="ar">
 <head>
     <title>Purchase Request</title>
@@ -98,8 +98,8 @@
             direction:ltr !important;
         }
     </style>
-</head>
-<body>
+</head> -->
+<!-- <body>
 <div id="headcontainer">
     <table style="width:100%;direction: ltr !important;" border="0">
         <tr>
@@ -112,7 +112,7 @@
             </td>
         </tr>
     </table>
-</div>
+</div> -->
 
 <div style="width:1024px;margin:auto;margin-top:-4px;" id="coil_sale_data">
     <table style="width:100%;font-family:tahoma;font-size:12px;" cellpadding="0" cellspacing="0" border="0">
@@ -157,7 +157,7 @@
         </tbody>
     </table>
 </div>
-<div id="sign_footer" style="direction: ltr !important;padding-top: 33px;">
+<!-- <div id="sign_footer" style="direction: ltr !important;padding-top: 33px;">
     <table style="width:100%;font-family:Tahoma;" >
         <tr><td colspan="7" style="height:24px;text-align:center;"></td></tr>
         <tr>
@@ -183,4 +183,4 @@
     });
 </script>
 </body>
-</html>
+</html> -->
