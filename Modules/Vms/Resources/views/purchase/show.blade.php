@@ -54,7 +54,7 @@
                                                         </select>
                                                     </div>
                                                     <div class="form-group col-md-2">
-                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.purchace_request')}}شراء لمركبة</label>
+                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_purchase')}}</label>
                                                         <select name="vehicle_id" id="vehicle_id" class="form-control select2optional">
                                                             <option></option>
                                                             @forelse($vehicles as $vehicle)
@@ -64,7 +64,7 @@
                                                         </select>
                                                     </div>
                                                     <div class="form-group col-md-2">
-                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_driver_id')}}الكمية المطلوبة</label>
+                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.required_quantity')}}</label>
                                                         <input name="quantity" id="quantity" type="number" min="1" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
                                                     </div>
                                                     {{--<div class="form-group col-md-2">
@@ -74,7 +74,7 @@
                                                 </div>
                                                 <div class="row">
                                                     <div class="form-group col-md-4">
-                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_notes')}}الملاحظات</label>
+                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_notes')}}</label>
 
                                                         <textarea name="item_notes" id="item_notes" class="form-control" rows="3" style="resize: none;"></textarea>
                                                     </div>
@@ -96,11 +96,11 @@
                                             <div class="form-body">
                                                 <div class="row">
                                                     <div class="form-group col-md-2">
-                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.purchace_request')}}وصف الخدمة المطلوبة</label>
+                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.service_description')}}</label>
                                                         <input type="text" name="service_description" id="service_description" required class="form-control input-sm" />
                                                     </div>
                                                     <div class="form-group col-md-2">
-                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.purchace_request')}}الوحدة</label>
+                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.unit')}}</label>
                                                         <select name="unit_id" id="unit_id" required class="select2" style="direction: ltr">
                                                             @forelse($units as $unit)
                                                                 <option value="{{$unit->id}}" @if($unit->id == old('unit_id')) selected @endif>
@@ -111,7 +111,7 @@
                                                         </select>
                                                     </div>
                                                     <div class="form-group col-md-2">
-                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_driver_id')}}</label>
+                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_purchase')}}</label>
                                                         <select name="vehicle_id" id="vehicle_id" class="form-control select2optional">
                                                             <option></option>
                                                             @forelse($vehicles as $vehicle)
@@ -121,13 +121,13 @@
                                                         </select>
                                                     </div>
                                                     <div class="form-group col-md-2">
-                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_driver_id')}}الكمية المطلوبة</label>
+                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.required_quantity')}}</label>
                                                         <input name="quantity" id="quantity" type="number" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
                                                     </div>
                                                 </div>
                                                 <div class="row">
                                                     <div class="form-group col-md-4">
-                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_notes')}}الملاحظات</label>
+                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_notes')}}</label>
 
                                                         <textarea name="service_notes" class="form-control" rows="3" style="resize: none;"></textarea>
                                                     </div>
@@ -135,7 +135,7 @@
                                             </div>
                                             <div class="form-group mb-0">
                                                 <button type="submit" class="btn btn-primary btn-icon btn-icon-anim">
-                                                    <span>{{__('vms::vehicle.purchace_request')}}إضافة الخدمة لطلب الشراء</span>
+                                                    <span>{{__('vms::vehicle.add_for_purchace')}}</span>
                                                     <i class="fa fa-plus"></i>
                                                 </button>
                                             </div>
@@ -158,10 +158,10 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.purchace_request')}}عناصر طلب الشراء رقم : {{$purchaseRequest->request_number}}</h6>
+                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.purchace_request_items')}} : {{$purchaseRequest->request_number}}</h6>
                     </div>
                     <div class="pull-right">
-                        <a href="/vms/PurchaseRequests/{{$purchaseRequest->id}}/print" title={{__('vms::vehicle.purchace_request')}}"طباعة طلب الشراء" target="_blank">
+                        <a href="/vms/PurchaseRequests/{{$purchaseRequest->id}}/print" title={{__('vms::vehicle.print')}} target="_blank">
                             <i class="fa fa-print fa-2x"></i>
                         </a>
                     </div>
@@ -175,15 +175,15 @@
                                     <thead class="bg-primary txt-light">
                                     <tr>
                                         <th>#</th>
-                                        <th>وصف الصنف أو الخدمة{{__('vms::vehicle.purchace_request')}}</th>
-                                        <th>الوحدة{{__('vms::vehicle.purchace_request')}}</th>
-                                        <th>الكمية المطلوبة{{__('vms::vehicle.purchace_request')}}</th>
-                                        <th>الكمية بالمستودع{{__('vms::vehicle.purchace_request')}}</th>
-                                        <th>رقم المركبة{{__('vms::vehicle.purchace_request')}}</th>
-                                        <th>ملاحظات{{__('vms::vehicle.purchace_request')}}</th>
-                                        <th>أضيف بواسطة{{__('vms::vehicle.purchace_request')}}</th>
-                                        <th>أضيف بتاريخ{{__('vms::vehicle.purchace_request')}}</th>
-                                        <th>الخيارات{{__('vms::vehicle.purchace_request')}}</th>
+                                        <th>{{__('vms::vehicle.item_description')}}</th>
+                                        <th>{{__('vms::vehicle.unit')}}</th>
+                                        <th>{{__('vms::vehicle.required_quantity')}}</th>
+                                        <th>{{__('vms::vehicle.stock_quantity')}}</th>
+                                        <th>{{__('vms::vehicle.vehicle_no')}}</th>
+                                        <th>{{__('vms::vehicle.notes')}}</th>
+                                        <th>{{__('vms::vehicle.added_by')}}</th>
+                                        <th>{{__('vms::vehicle.added_date')}}</th>
+                                        <th>{{__('vms::vehicle.options')}}</th>
                                     </tr>
                                     </thead>
 
@@ -268,7 +268,7 @@
                                         @if(!$purchaseRequest->is_saved)
                                             <div class="form-group inline-block">
                                                 <button type="submit" class="btn btn-success btn-icon btn-icon-anim">
-                                                    <span>حفظ طلب الشراء{{__('vms::vehicle.purchace_request')}}</span>
+                                                    <span>{{__('vms::vehicle.save')}}</span>
                                                     <i class="fa fa-save"></i>
                                                 </button>
                                             </div>
@@ -283,24 +283,24 @@
                                             )
                                         )
                                             <div class="form-group inline-block">
-                                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_owner_id')}}هل توافق على أمر الشراء ؟</label>
+                                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.purchace_query')}}</label>
                                                 <div class="radio-list">
                                                     <div class="radio-inline pl-50">
                                                         <span class="radio radio-primary">
                                                             <input type="radio" name="is_approved" id="rad_req_rej" value="0" checked>
-                                                            <label for="rad_req_rej">لا{{__('vms::vehicle.purchace_request')}}</label>
+                                                            <label for="rad_req_rej">{{__('vms::vehicle.no')}}</label>
                                                         </span>
                                                     </div>
                                                     <div class="radio-inline">
                                                         <span class="radio radio-primary">
                                                             <input type="radio" name="is_approved" id="rad_req_app" value="1">
-                                                            <label for="rad_req_app">نعم{{__('vms::vehicle.purchace_request')}}</label>
+                                                            <label for="rad_req_app">{{__('vms::vehicle.yes')}}</label>
                                                         </span>
                                                     </div>
                                                 </div>
                                             </div>
                                             <button type="submit" class="btn btn-primary btn-sm btn-icon btn-icon-anim">
-                                                <span>حفظ{{__('vms::vehicle.purchace_request')}}</span>
+                                                <span>{{__('vms::vehicle.save')}}</span>
                                                 <i class="fa fa-bolt"></i>
                                             </button>
                                         @endif
@@ -308,7 +308,7 @@
                                         @if(!$purchaseRequest->request_attachment)
                                             <div class="form-group inline-block">
                                                 <button type="button" id="btn_purchase_attachment" class="btn btn-primary btn-sm btn-icon btn-icon-anim inline-block">
-                                                    <span>إضافة المرفق{{__('vms::vehicle.purchace_request')}}</span>
+                                                    <span>{{__('vms::vehicle.add_attachment')}}</span>
                                                     <i class="fa fa-paperclip"></i>
                                                 </button>
                                             </div>
@@ -334,13 +334,13 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                    <h5 class="modal-title">مرفقات طلب الشراء{{__('vms::vehicle.purchace_request')}}</h5>
+                    <h5 class="modal-title">{{__('vms::vehicle.purchace_request_attachments')}}</h5>
                 </div>
                 <div class="modal-body">
                     <form id="frm_add_vehicle_attachment" method="post" action="/vms/PurchaseRequests/{{$purchaseRequest->id}}/upload" enctype="multipart/form-data">
                         @csrf
                         <div class="form-group">
-                            <label for="attachment_notes" class="control-label mb-10">المرفق:{{__('vms::vehicle.purchace_request')}}</label>
+                            <label for="attachment_notes" class="control-label mb-10">:{{__('vms::vehicle.attachment')}}</label>
                             <div class="fileinput fileinput-new input-group" data-provides="fileinput">
                                 <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
                                 <span class="input-group-addon fileupload btn btn-info btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">إختر المرفق{{__('vms::vehicle.purchace_request')}}</span> <span class="fileinput-exists btn-text">تغيير{{__('vms::vehicle.purchace_request')}}</span>
@@ -349,7 +349,7 @@
                             </div>
                         </div>
                         <div class="form-group">
-                            <button type="submit" class="btn btn-primary btn-icon-anim">إضافة المرفق{{__('vms::vehicle.purchace_request')}}</button>
+                            <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.add_attachment')}}</button>
                         </div>
                     </form>
                     </table>
@@ -366,7 +366,7 @@
     <script>
         $(document).ready(function(){
             var sel = $('select.select2optional').select2({
-                placeholder: 'بدون مركبة','{{__('vms::vehicle.purchace_request')}}',
+                placeholder: '{{__('vms::vehicle.without_vehicle')}}',
                 allowClear:true
             }).trigger('change');
             $('button#btn_purchase_attachment').click(function () {
