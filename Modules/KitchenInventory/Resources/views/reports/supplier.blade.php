@@ -13,12 +13,20 @@
             </tr>
             <tr style="background:#eee;">
                 <th class="second_head_table" style="text-align:center;">
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">الرقم</p>
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">#</p>
+                </th>
+                {{-- <th class="second_head_table" style="text-align:center;">
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">المورد</p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">supplier</p>
+                </th> --}}
+                <th class="second_head_table" style="text-align:center;">
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> الصنف</p>
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">Item Desc.</p>
                 </th>
                 <th class="second_head_table" style="text-align:center;">
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> الوحدات</p>
-                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">items</p>
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">Units</p>
                 </th>
                 <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> وحدات المطبخ</p>
@@ -39,17 +47,19 @@
             </tr>
         </thead>
         <tbody>
-        
-            @forelse($supplier_items as $sup)
+        {{-- {{$supplier_items->items}} --}}
+            @forelse($supplier_items as $invoice)
+                @foreach ( $invoice->items as $item )
             <tr>
                 <td class="tbl_td">{{$loop->iteration}}</td>
-                <td class="tbl_td">{{ $sup->supplier}}</td>
-                <td class="tbl_td">{{ $sup->items}}</td>
-                <td class="tbl_td">{{ $sup->kitchenItem }}</td>
+                {{-- <td class="tbl_td">{{ $sup->supplier->supplier_name_ar}}</td> --}}
+                <td class="tbl_td">{{ $item->kitchenItem->item_description_ar}}<br />{{ $item->kitchenItem->item_description_en}}</td>
+                <td class="tbl_td">{{ $item->kitchenItem-> }}</td>
                 <td class="tbl_td">{{ $sup->itemsEntries}}</td>
                 <td class="tbl_td">{{ $sup->itemPrimaryUnit}}</td>
                 <td class="tbl_td">{{ $sup->itemSecondaryUnit }}</td>
             </tr>
+                @endforeach
             @empty
             @endforelse
         </tbody>

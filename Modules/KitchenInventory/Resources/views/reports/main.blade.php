@@ -114,9 +114,9 @@
 <div id="footer"></div>
 <script src="{{asset('vendors/bower_components/jquery/dist/jquery.min.js')}}"></script>
 <script>
-    $(document).ready(function () {
-        window.print();
-    });
+    // $(document).ready(function () {
+    //     window.print();
+    // });
 </script>
 </body>
 </html>
