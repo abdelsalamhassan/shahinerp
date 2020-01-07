@@ -11,33 +11,40 @@
             <th colspan="5" class="head_table" style="text-align:center;"><p style="font-size:12px;font-family:Droidkufi;">تقرير مخرجات المطبخ اليوميه</p><p style="font-size:12px;margin-top:-10px;">Daily kitchen input report</p></th>
         </tr>
         <tr style="background:#eee;">
+               <th class="second_head_table" style="text-align:center;">
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">الرقم</p>
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">#</p>
+                </th>
             <th class="second_head_table" style="text-align:center;">
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">اسم المستخدم</p>
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">User</p>
             </th>
-            <th class="second_head_table" style="text-align:center;">
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> الطلب</p>
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">issues</p>
-            </th>
+           
             <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">الوحدات </p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">الصنف </p>
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">item</p>
             </th>
+           
             <th class="second_head_table" style="text-align:center;">
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">الكميه المطلوبه </p>
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">Quantities</p>
             </th>
-           
+            <th class="second_head_table" style="text-align:center;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">  اجمالى السعر  </p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">Total Price</p>
+            </th>
         </tr>
         </thead>
         <tbody>
         @forelse($issues as $issue)
             <tr>
                 <td class="tbl_td">{{$loop->iteration}}</td>
-                <td class="tbl_td">{{ $issue->user}}</td>
-                <td class="tbl_td">{{ $issue->issues}}</td>
-                <td class="tbl_td">{{ $issue->item}}</td>
-                <td class="tbl_td">{{$issue->issueQuantities}}</td>
+                <td class="tbl_td">{{ $issue->user->name}}</td>
+                <td class="tbl_td">{{ $issue->items->item_description_ar}}</td>
+                <td class="tbl_td">{{$issue->issueQuantities->quantity_id}}</td>
+                <td class="tbl_td">{{ $issue->total_price}}</td>
+               
+          
             </tr>
         @empty
         @endforelse

@@ -101,6 +101,10 @@ return [
     'request_quantity'=>'Request Quantity',
     'stock_quantity'=>'Stock Quantity',
     'vehicle_no'=>'Vehicle No.',
+    'add_purchace_request_items'=>'Add Purchace Request Items',
+    ''=>'',
+    ''=>'',
+    ''=>'',
     ''=>'',
     ''=>'',
 

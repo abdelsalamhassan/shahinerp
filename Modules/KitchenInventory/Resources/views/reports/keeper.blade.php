@@ -1,4 +1,4 @@
-@extends('kitcheninventory::layouts.main')
+@extends('kitcheninventory::reports.main')
 
 @section('content')
 
@@ -9,6 +9,10 @@
             <th colspan="5" class="head_table" style="text-align:center;"><p style="font-size:12px;font-family:Droidkufi;">تقرير مدخلات المطبخ اليوميه</p><p style="font-size:12px;margin-top:-10px;">Daily kitchen input report</p></th>
         </tr>
         <tr style="background:#eee;">
+        <th class="second_head_table" style="text-align:center;">
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">الرقم</p>
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">#</p>
+                </th>
             <th class="second_head_table" style="text-align:center;">
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">اسم المستخدم</p>
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">User</p>
@@ -30,14 +34,17 @@
         </thead>
         <tbody>
         @forelse($keeper_issues as $keeper)
+       
+       
             <tr>
                 <td class="tbl_td">{{$loop->iteration}}</td>
-                <td class="tbl_td">{{ $keeper->user}}</td>
-                <td class="tbl_td">{{ $keeper->issues}}</td>
-                <td class="tbl_td">{{ $keeper->item }}</td>
-                <td class="tbl_td">{{ $keeper->issueQuantities}}</td>
+                <td class="tbl_td">{{ $keeper->user->name}}</td>
+                <td class="tbl_td">{{ $keeper->kitchen_issues->total_price }}</td>
+                
+                <td class="tbl_td">{{ $keeper->secondary_unit_price}}</td>
                
             </tr>
+   
         @empty
         @endforelse
         </tbody>

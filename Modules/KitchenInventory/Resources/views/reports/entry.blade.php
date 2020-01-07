@@ -46,7 +46,9 @@
                 <td class="tbl_td">{{ $entry->kitchenItem}}</td>
                 <td class="tbl_td">{{ $entry->kitchenRequest }}</td>
                 <td class="tbl_td">{{ $entry->kitchenInvoice}}</td>
-                <td class="tbl_td">{{ $entry->itemPrimaryUnit}}</td>
+                <td class="tbl_td">{{ $entry->kitchenItem->itemSecondaryUnit->item_unit_ar}}</td>
+
+                <td class="tbl_td">{{ $entry->kitchenItem->itemSecondaryUnit->item_unit_ar}}</td>
                 <td class="tbl_td">{{ $entry->itemSecondaryUnit }}</td>
             </tr>
         @empty

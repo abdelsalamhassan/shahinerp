@@ -252,6 +252,7 @@ button.btn_create_new_request:hover>span i {
                                 @foreach($suppliers as $supplier)
                                 <option value="">أسماء الموردين</option>
                                 <option value="{{$supplier->id}}">{{$supplier->supplier_name_ar}}</option>
+                                
                                 @endforeach
                             </select><br><br>
 
