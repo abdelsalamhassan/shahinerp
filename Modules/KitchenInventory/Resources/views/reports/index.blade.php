@@ -249,8 +249,9 @@ button.btn_create_new_request:hover>span i {
                         <form class="form-inline" method="post" action="/kitcheninventory/supplier_report">
                             @csrf
                             <select name="supplier" id="" class="select2 form-control">
+                            <option value="">أسماء الموردين</option>
                                 @foreach($suppliers as $supplier)
-                                <option value="">أسماء الموردين</option>
+                               
                                 <option value="{{$supplier->id}}">{{$supplier->supplier_name_ar}}</option>
                                 
                                 @endforeach

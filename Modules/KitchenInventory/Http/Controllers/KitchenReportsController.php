@@ -13,6 +13,7 @@ use Modules\KitchenInventory\Entities\KitchenInvoice;
 //use Modules\KitchenInventory\Entities\;
 use Modules\Management\Entities\User;
 
+use Carbon\Carbon;
 class KitchenReportsController extends Controller
 {
     /**
@@ -77,10 +78,14 @@ class KitchenReportsController extends Controller
             'start_date' => 'required|date|before:end_date',
             'end_date' => 'required|date|after:start_date',
         ]);
-        $entries = KitchenEntry::whereBetween('created_at', [$request->start_date, $request->end_date])
+        $star = \Carbon\Carbon::$request->start_date;
+       
+        $end= \Carbon\Carbon::$request->end_date;
+             dd($star);
+        $entries = KitchenEntry::whereBetween('created_at', [$start , $end ])
         ->with(['user', 'kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
         ->get();
-
+            dd($entries);
         return view('kitcheninventory::reports.entry', compact('entries'));
         // return response()->json($entries);
     }
@@ -133,9 +138,8 @@ class KitchenReportsController extends Controller
         ->with(['user', 'issues', 'issues.item', 'issues.issueQuantities'])
         ->get();
         }
-
-       // return response()->json($keeper_issues, $keeper);
-        //dd($keeper_issues);
+       //dd($keeper_issues);
+        //dd($keeper);
        return view('kitcheninventory::reports.keeper',compact('keeper_issues','keeper'));
         //return response()->json($keeper_issues, $keeper);
     }
@@ -168,7 +172,8 @@ class KitchenReportsController extends Controller
         ->with(['items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
         ->get();
         }
-        // dd($supplier_items);
+       // dd($supplier);
+     // dd($supplier_items);
 
         return view('kitcheninventory::reports.supplier', compact('supplier', 'supplier_items'));
         //return response()->json($supplier_items);
@@ -191,18 +196,19 @@ class KitchenReportsController extends Controller
         ]);
         $item_details = KitchenItem::findOrFail($request->item);
         if ($request->type == 'date') {
-            $items = KitchenEntry::where('item_id', $request->supplier)
+         $items = KitchenEntry::where('item_id', $request->item)
         ->whereBetween('created_at', [$request->start_date, $request->end_date])
         ->with(['kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
         ->get();
         } else {
-            $items = KitchenEntry::where('item_id', $request->supplier)
+            $items = KitchenEntry::where('item_id', $request->item)
         ->with(['kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
         ->get();
         }
-
-         //return view('kitcheninventory::reports.item',compact('item_details','items'));
-        return response()->json($items,$item_details);
+        // dd($item_details);
+        // dd($items);
+         return view('kitcheninventory::reports.item',compact('items','item_details'));
+      //  return response()->json($items,$item_details);
     }
 
     /**
@@ -232,8 +238,9 @@ class KitchenReportsController extends Controller
             ->with(['kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
             ->get();
         }
-
-        return response()->json($storeKeeper, $store);
+           //dd($store);
+           return view('kitcheninventory::reports.store',compact('store','storeKeeper'));
+        //  return response()->json($storeKeeper, $store);
     }
 
     /**
@@ -263,7 +270,8 @@ class KitchenReportsController extends Controller
             ->with(['supplier', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
             ->get();
         }
-
+       // dd($salesmen);
+        return view('kitcheninventory::reports.salesmen',compact('salesmen','salesUser'));
         return response()->json($salesmen,$salesUser);
     }
 
@@ -283,19 +291,21 @@ class KitchenReportsController extends Controller
             'end_date' => 'required_if:type,date|date|after:start_date|nullable',
         ]);
         $accountantUser = User::findOrFail($request->accountant);
-
         if ($request->type == 'date') {
             $accountant = KitchenInvoice::where('accounting_approved_by', $request->accountant)
             ->whereBetween('created_at', [$request->start_date, $request->end_date])
-            ->with(['supplier',   'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
+            ->with(['supplier',  'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
             ->get();
         } else {
             $accountant = KitchenInvoice::where('accounting_approved_by', $request->accountant)
-            ->with(['supplier',   'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
+            ->with(['supplier', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
             ->get();
         }
+       // dd($accountantUser);
 
-        return response()->json($accountant,$accountantUser);
+       //dd($accountant);
+        return view('kitcheninventory::reports.accounting',compact('accountantUser','accountant'));
+       // return response()->json($accountant,$accountantUser);
     }
 
     /**
@@ -325,7 +335,8 @@ class KitchenReportsController extends Controller
             ->with(['supplier',   'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
             ->get();
         }
-
+        //dd($finance);
+   return view('kitcheninventory::reports.finantial',compact('finance','financeUser'));
         return response()->json($finance,$financeUser);
     }
 }
