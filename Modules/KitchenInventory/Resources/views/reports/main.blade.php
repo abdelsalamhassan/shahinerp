@@ -102,6 +102,19 @@
 <body>
 
 
+<div id="headcontainer">
+    <table style="width:100%;direction: ltr !important;" border="0">
+        <tr>
+            <td style="height:150px;width:830px;"></td>
+            <td style="width:194px;">
+                <table style="width:100%;margin-top:25px;font-family:tahoma;">
+                    <tr><td style="height:24px;text-align:center;font-weight:bold;color:#c61617;" id="quot_code"></td></tr>
+                    <tr><td style="height:24px;text-align:center;font-weight:bold;" id="date"></td></tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</div> 
 
 
 
@@ -110,13 +123,30 @@
 
 
 
-
+ <div id="sign_footer" style="direction: ltr !important;padding-top: 33px;">
+    <table style="width:100%;font-family:Tahoma;" >
+        <tr><td colspan="7" style="height:24px;text-align:center;"></td></tr>
+        <tr>
+            <td style="width:53px;height:20px;text-align:center;"></td>
+            <td style="width:191px;height:20px;text-align:left;"></td>
+            <td style="width:80px;height:20px;text-align:center;"></td>
+            <td style="width:168px;height:20px;text-align:center;font-size:12px;"> <br /></td>
+            <td style="width:50px;height:20px;text-align:center;"></td>
+            <td style="width:180px;height:20px;text-align:left;padding-top:5px;font-size:12px;"> </td>
+            <td style="height:20px;text-align:center;"></td>
+        </tr>
+        <tr>
+            <td colspan="2" style="height:24px;text-align:center;"></td>
+            <td colspan="5" style="height:24px;text-align:center;"></td>
+        </tr>
+    </table>
+</div>
 <div id="footer"></div>
 <script src="{{asset('vendors/bower_components/jquery/dist/jquery.min.js')}}"></script>
 <script>
-    // $(document).ready(function () {
-    //     window.print();
-    // });
+    $(document).ready(function () {
+        window.print();
+    });
 </script>
 </body>
 </html>

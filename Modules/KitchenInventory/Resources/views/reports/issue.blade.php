@@ -21,33 +21,37 @@
             </th>
            
             <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">الصنف </p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> اسم الصنف   </p>
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">item</p>
             </th>
            
             <th class="second_head_table" style="text-align:center;">
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">الكميه المطلوبه </p>
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">Quantities</p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> اجمالى السعر </p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
             </th>
             <th class="second_head_table" style="text-align:center;">
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">  اجمالى السعر  </p>
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">Total Price</p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> تاريخ الخروج </p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"> </p>
             </th>
         </tr>
         </thead>
         <tbody>
-        @forelse($issues as $issue)
-            <tr>
-                <td class="tbl_td">{{$loop->iteration}}</td>
-                <td class="tbl_td">{{ $issue->user->name}}</td>
-                <td class="tbl_td">{{ $issue->items->item_description_ar}}</td>
-                <td class="tbl_td">{{$issue->issueQuantities->quantity_id}}</td>
-                <td class="tbl_td">{{ $issue->total_price}}</td>
-               
-          
-            </tr>
-        @empty
+
+        @forelse($issues as $singleissue)
+         @foreach($singleissue->issues as $issue)
+          <tr>
+            <td class="tbl_td">{{$loop->iteration}}</td>
+            <td class="tbl_td">{{$singleissue->user->name}}</td>
+            <td class="tbl_td">{{$issue->item->item_description_ar}}</td>
+
+            <td class="tbl_td">{{$singleissue->total_price}}</td>
+            <td class="tbl_td">{{$singleissue->created_at}}</td>
+
+          </tr>
+          @endforeach
+         @empty
         @endforelse
+       
         </tbody>
     </table>
 </div>

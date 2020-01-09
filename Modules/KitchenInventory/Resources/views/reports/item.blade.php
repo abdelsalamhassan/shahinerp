@@ -1,7 +1,7 @@
 @extends('kitcheninventory::reports.main')
 
 @section('content')
-<br>
+
 <div style="width:1024px;margin:auto;margin-top:-4px;" id="coil_sale_data">
     <table style="width:100%;font-family:tahoma;font-size:12px;" cellpadding="0" cellspacing="0" border="0">
         <thead>
