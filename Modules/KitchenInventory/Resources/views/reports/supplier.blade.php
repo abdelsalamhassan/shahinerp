@@ -76,11 +76,7 @@
                         وحدةالمادة الاساسيه </p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">Primary Unit</p>
                 </th>
-                <th class="second_head_table" style="text-align:center;">
-                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">وحدة
-                        المادة الفرعيه </p>
-                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">Secondary Unit</p>
-                </th>
+               
                 <th class="second_head_table" style="text-align:center;">
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">
                         اجمالى السعر </p>
@@ -107,9 +103,7 @@
                 <td class="tbl_td">
                     {{$item->kitchenItem->itemPrimaryUnit->item_unit_ar}}<br />{{$item->kitchenItem->itemPrimaryUnit->item_unit_en}}
                 </td>
-                <td class="tbl_td">
-                    {{$item->kitchenItem->itemSecondaryUnit->item_unit_ar}}<br />{{$item->kitchenItem->itemSecondaryUnit->item_unit_en}}
-                </td>
+               
                 <td class="tbl_td">{{$item->total_price}}</td>
                 <td class="tbl_td">{{$item->kitchenItem->created_at}}</td>
 

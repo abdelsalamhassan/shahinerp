@@ -17,12 +17,6 @@
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">الرقم</p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">#</p>
                 </th>
-                <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
-                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">
-                        رقم الفاتوره  </p>
-                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"> </p>
-                </th>
-                
                 <th class="second_head_table" style="text-align:center;">
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> وحدة الصنف
                         الاساسيه</p>
@@ -30,18 +24,28 @@
                 </th>
                 <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">
-                         رقم الطلب </p>
+                        الكميه  </p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"> </p>
                 </th>
                 <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">
-                        تاريخ الطلب </p>
+                        اجمالى السعر  </p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"> </p>
                 </th>
-               
+                
                 <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">
-                        تاريخ الفاتوره </p>
+                        المورد   </p>
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"> </p>
+                </th>
+                <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">
+                        رقم الفاتوره  </p>
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"> </p>
+                </th>
+                <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">
+                        تاريخ انتهاء الصلاحيه </p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"> </p>
                 </th>
 
@@ -52,10 +56,12 @@
           
             <tr>
                 <td class="tbl_td">{{$loop->iteration}}</td>
-                <td class="tbl_td">{{$item->kitchenInvoice->invoice_number}}</td>
                 <td class="tbl_td">{{$item->kitchenItem->itemPrimaryUnit->item_unit_ar}}</td>
-                <td class="tbl_td">{{$item->kitchenRequest->request_number}}</td>
-                <td class="tbl_td">{{$item->kitchenRequest->request_date}}</td>
+                <td class="tbl_td">{{$item->primary_unit_quantity}}</td>
+                <td class="tbl_td">{{$item->total_price}}</td>
+            
+                <td class="tbl_td">{{$item->kitchenInvoice->supplier->supplier_name_ar}}</td>
+                <td class="tbl_td">{{$item->kitchenInvoice->invoice_number}}</td>
                 <td class="tbl_td">{{$item->expiry_date}}</td>
             </tr>
             @empty

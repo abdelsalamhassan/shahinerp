@@ -141,13 +141,14 @@
         </tr>
     </table>
 </div>
-<div id="footer"></div>
+<div id="footer">
 <script src="{{asset('vendors/bower_components/jquery/dist/jquery.min.js')}}"></script>
 <script>
     $(document).ready(function () {
         window.print();
     });
 </script>
+</div>
 </body>
 </html>
 

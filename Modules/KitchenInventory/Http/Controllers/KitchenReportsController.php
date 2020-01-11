@@ -84,7 +84,7 @@ class KitchenReportsController extends Controller
         ->with(['user', 'kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
         ->get();
         
-           // dd($entries);
+           //dd($entries);
         return view('kitcheninventory::reports.entry', compact('entries'));
         // return response()->json($entries);
     }
@@ -105,7 +105,7 @@ class KitchenReportsController extends Controller
         $issues = KitchenIssueOrder::whereBetween('created_at', [ Carbon::parse($request->start_date) , Carbon::parse($request->end_date)])
         ->with(['user', 'issues', 'issues.item', 'issues.issueQuantities'])
         ->get();
-
+        //dd($issues);
         //dd($issues[0]->issues);
           return view('kitcheninventory::reports.issue',compact('issues'));
        // return response()->json($issues);
@@ -173,7 +173,7 @@ class KitchenReportsController extends Controller
         ->get();
         }
        // dd($supplier);
-     // dd($supplier_items);
+    //  dd($supplier_items);
 
         return view('kitcheninventory::reports.supplier', compact('supplier', 'supplier_items'));
         //return response()->json($supplier_items);
@@ -202,11 +202,11 @@ class KitchenReportsController extends Controller
         ->get();
         } else {
             $items = KitchenEntry::where('item_id', $request->item)
-        ->with(['kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
+        ->with(['kitchenItem', 'kitchenRequest', 'kitchenInvoice.supplier', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
         ->get();
         }
         // dd($item_details);
-        // dd($items);
+       //  dd($items);
          return view('kitcheninventory::reports.item',compact('items','item_details'));
       //  return response()->json($items,$item_details);
     }
@@ -272,7 +272,7 @@ class KitchenReportsController extends Controller
         }
        // dd($salesmen);
         return view('kitcheninventory::reports.salesmen',compact('salesmen','salesUser'));
-        return response()->json($salesmen,$salesUser);
+        //return response()->json($salesmen,$salesUser);
     }
 
     /**
@@ -337,6 +337,6 @@ class KitchenReportsController extends Controller
         }
         //dd($finance);
    return view('kitcheninventory::reports.finantial',compact('finance','financeUser'));
-        return response()->json($finance,$financeUser);
+       // return response()->json($finance,$financeUser);
     }
 }
