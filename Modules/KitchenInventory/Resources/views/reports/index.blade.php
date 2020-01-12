@@ -46,9 +46,6 @@ button.btn_create_new_request:hover>span i {
                                 class="btn btn-primary  btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
                                 <span class="btn-text"> طلب تقرير لمدخلات المطبخ اليوميه</span>
                                 <span class="fa fa-file-text"></span>
-                                <!-- <span class="btn-label">
-                                    <i class="fa fa-plus"></i>
-                                </span> -->
                             </button><br><br>
                             <!-----------------                  Pick date                   -------------->
                             <div class="row">
@@ -214,9 +211,7 @@ button.btn_create_new_request:hover>span i {
                                 class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
                                 <span class="btn-text">طلب تقرير أمين المستودع</span>
                                 <span class="fa fa-file-text"></span>
-                                <!-- <span class="btn-label">
-                                    <i class="fa fa-plus"></i>
-                                </span> -->
+                               
                             </button>
 
                         </form>
@@ -291,9 +286,7 @@ button.btn_create_new_request:hover>span i {
                                 class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
                                 <span class="btn-text"> تقرير الموردين </span>
                                 <span class="fa fa-file-text"></span>
-                                <!-- <span class="btn-label">
-                                    <i class="fa fa-plus"></i>
-                                </span> -->
+                               
                             </button>
 
                         </form>
@@ -371,9 +364,7 @@ button.btn_create_new_request:hover>span i {
                                 class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
                                 <span class="btn-text">طلب تقرير أصناف المطبخ</span>
                                 <span class="fa fa-file-text"></span>
-                                <!-- <span class="btn-label">
-                                    <i class="fa fa-plus"></i>
-                                </span> -->
+                               
                             </button>
                         </form>
                     </div>
@@ -442,11 +433,9 @@ button.btn_create_new_request:hover>span i {
                             <!--------------------------------------------------------------------------------->
                             <button 
                                 class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
-                                <span class="btn-text"> تقرير صاحب العهدة </span>
+                                <span class="btn-text"> تقرير صاحب العهدة</span>
                                 <span class="fa fa-file-text"></span>
-                                <!-- <span class="btn-label">
-                                    <i class="fa fa-plus"></i>
-                                </span> -->
+                              
                             </button>
                         </form>
                     </div>
@@ -522,9 +511,7 @@ button.btn_create_new_request:hover>span i {
                                 class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
                                 <span class="btn-text"> تقرير المحاسب </span>
                                 <span class="fa fa-file-text"></span>
-                                <!-- <span class="btn-label">
-                                    <i class="fa fa-plus"></i>
-                                </span> -->
+                               
                             </button>
                         </form>
                     </div>
@@ -600,9 +587,7 @@ button.btn_create_new_request:hover>span i {
                                 class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
                                 <span class="btn-text">تقرير الأدارة </span>
                                 <span class="fa fa-file-text"></span>
-                                <!-- <span class="btn-label">
-                                    <i class="fa fa-plus"></i>
-                                </span> -->
+                               
                             </button>
                         </form>
                     </div>
