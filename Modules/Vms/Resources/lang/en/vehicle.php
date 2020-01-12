@@ -102,28 +102,13 @@ return [
     'stock_quantity'=>'Stock Quantity',
     'vehicle_no'=>'Vehicle No.',
     'add_purchace_request_items'=>'Add Purchace Request Items',
-<<<<<<< HEAD
     'vehicle_purchase'=>'Vehicle Purchase',
     'add_for_purchace'=>'Add Service For Purchase Request',
     'purchace_request_items'=>'Purchace Request Items',
     'purchace_query'=>'Are You Need To Confirm Purchase Request ?',
     'purchace_request_attachments'=>'Purchace Request Attachments',
     'without_vehicle'=>'Without Vehicle',
-    ''=>'',
-    ''=>'',
-    ''=>'',
-    ''=>'',
-    ''=>'',
-    ''=>'',
-=======
->>>>>>> waleeed
-    ''=>'',
-    ''=>'',
-    ''=>'',
-    ''=>'',
-    ''=>'',
-
-
+    
     //////////////////////////////////////////////////////////////////
     ////////////////////////INVOICE//////////////////////////////////
     'agree' => 'Agree',
@@ -156,6 +141,7 @@ return [
     'delete_permission' => 'your permission will suspended ',
     'delete_permission_query' => 'Are You Sure You Want To Suspend Permission ?',
     'error' => 'Error',
+
 
     //////////////////////////////////////////////////////////////////
 ];

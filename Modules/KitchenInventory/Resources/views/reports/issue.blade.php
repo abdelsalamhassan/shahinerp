@@ -44,8 +44,8 @@
             <td class="tbl_td">{{$singleissue->user->name}}</td>
             <td class="tbl_td">{{$issue->item->item_description_ar}}</td>
 
-            <td class="tbl_td">{{$singleissue->total_price}}</td>
-            <td class="tbl_td">{{$singleissue->created_at}}</td>
+            <td class="tbl_td">{{$issue->total_price}}</td>
+            <td class="tbl_td">{{$issue->created_at}}</td>
 
           </tr>
           @endforeach
