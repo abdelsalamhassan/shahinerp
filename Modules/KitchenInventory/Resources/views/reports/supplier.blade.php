@@ -36,7 +36,6 @@
             </tr>
         </thead>
         <tbody>
-            <!-- {{-- {{$supplier_items->items}} --}} -->
             <tr>
                 <td class="tbl_td">{{ $supplier->supplier_name_ar}}</td>
                 <td class="tbl_td">{{ $supplier->supplier_address}}</td>
@@ -56,27 +55,31 @@
                     <p style="font-size:12px;font-family:Droidkufi;"> تقرير المورد </p>
                     <p style="font-size:12px;margin-top:-10px;">Supplier Report</p>
                 </th>
-                
-
-
             </tr>
             <tr style="background:#eee;">
                 <th class="second_head_table" style="text-align:center;">
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">الرقم</p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">#</p>
                 </th>
-
                 <th class="second_head_table" style="text-align:center;">
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> الصنف</p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">Item Desc.</p>
                 </th>
-
+                <th class="second_head_table" style="text-align:center;">
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">
+                        الكميه    </p>
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"> </p>
+                </th>
                 <th class="second_head_table" style="text-align:center;">
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">
                         وحدةالمادة الاساسيه </p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">Primary Unit</p>
                 </th>
-               
+                <th class="second_head_table" style="text-align:center;">
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">
+                        سعر الوحده الاساسيه    </p>
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"> </p>
+                </th>
                 <th class="second_head_table" style="text-align:center;">
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">
                         اجمالى السعر </p>
@@ -100,10 +103,12 @@
                 <td class="tbl_td">{{$loop->iteration}}</td>
                 <td class="tbl_td">
                     {{ $item->kitchenItem->item_description_ar}}<br />{{ $item->kitchenItem->item_description_en}}</td>
+                
+                <td class="tbl_td">{{$item->primary_unit_quantity}}</td>
                 <td class="tbl_td">
                     {{$item->kitchenItem->itemPrimaryUnit->item_unit_ar}}<br />{{$item->kitchenItem->itemPrimaryUnit->item_unit_en}}
                 </td>
-               
+               <td class="tbl_td">{{$item->primary_unit_price}}</td>
                 <td class="tbl_td">{{$item->total_price}}</td>
                 <td class="tbl_td">{{$item->kitchenItem->created_at}}</td>
 

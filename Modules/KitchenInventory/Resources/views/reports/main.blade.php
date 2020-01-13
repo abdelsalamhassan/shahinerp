@@ -79,7 +79,7 @@
             background-position: center;
             margin:auto;
             position:absolute;
-            bottom:10px;
+            bottom:-100%;
         }
         #sign_footer{
             background: url('{{asset("img/reports/request_sign.png")}}') no-repeat;
