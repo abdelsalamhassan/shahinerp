@@ -105,7 +105,7 @@ class KitchenReportsController extends Controller
         $issues = KitchenIssueOrder::whereBetween('created_at', [ Carbon::parse($request->start_date) , Carbon::parse($request->end_date)])
         ->with(['user', 'issues', 'issues.item', 'issues.issueQuantities'])
         ->get();
-        //dd($issues);
+        dd($issues);
         //dd($issues[0]->issues);
           return view('kitcheninventory::reports.issue',compact('issues'));
        // return response()->json($issues);
@@ -335,7 +335,7 @@ class KitchenReportsController extends Controller
             ->get();
         }
         
-       // dd($finances);
+     //  dd($finances);
    return view('kitcheninventory::reports.finantial',compact('finances','financeUser'));
        // return response()->json($finance,$financeUser);
     }
