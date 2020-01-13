@@ -1,7 +1,6 @@
 <?php
 
 namespace Modules\KitchenInventory\Entities;
-
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Management\Entities\User;
@@ -9,6 +8,8 @@ use Modules\Management\Entities\User;
 class KitchenInvoice extends Model
 {
     use SoftDeletes;
+    protected $appends =['total_price'];
+
     protected $fillable = [
         'invoice_number',
         'invoice_date',
@@ -51,6 +52,12 @@ class KitchenInvoice extends Model
     public function items()
     {
         return $this->hasMany(KitchenEntry::class,'invoice_id');
+       
+    }
+   
+    public function getTotalPrice()
+    {
+        return $this->items()->sum('total_price');
     }
 
 

@@ -131,11 +131,11 @@ class KitchenReportsController extends Controller
         if ($request->type == 'date') {
             $keeper_issues = KitchenIssueOrder::where('added_by', $request->keeper)
         ->whereBetween('created_at', [Carbon::parse($request->start_date) , Carbon::parse($request->end_date) ])
-        ->with(['user', 'issues', 'issues.item', 'issues.issueQuantities'])
+        ->with(['user', 'issues.item.itemPrimaryUnit', 'issues.item', 'issues.issueQuantities'])
         ->get();
         } else {
             $keeper_issues = KitchenIssueOrder::where('added_by', $request->keeper)
-        ->with(['user', 'issues', 'issues.item', 'issues.issueQuantities'])
+        ->with(['user', 'issues.item.itemPrimaryUnit', 'issues.item', 'issues.issueQuantities'])
         ->get();
         }
        //dd($keeper_issues);
@@ -173,7 +173,7 @@ class KitchenReportsController extends Controller
         ->get();
         }
        // dd($supplier);
-    //  dd($supplier_items);
+        //dd($supplier_items);
 
         return view('kitcheninventory::reports.supplier', compact('supplier', 'supplier_items'));
         //return response()->json($supplier_items);
@@ -198,7 +198,7 @@ class KitchenReportsController extends Controller
         if ($request->type == 'date') {
          $items = KitchenEntry::where('item_id', $request->item)
         ->whereBetween('created_at', [Carbon::parse($request->start_date) , Carbon::parse($request->end_date)])
-        ->with(['kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
+        ->with(['kitchenItem', 'kitchenRequest', 'kitchenInvoice.supplier', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
         ->get();
         } else {
             $items = KitchenEntry::where('item_id', $request->item)
@@ -324,19 +324,19 @@ class KitchenReportsController extends Controller
             'end_date' => 'required_if:type,date|date|after:start_date|nullable',
         ]);
         $financeUser = User::findOrFail($request->finance);
-
         if ($request->type == 'date') {
-            $finance = KitchenInvoice::where('finance_approved_by', $request->finance)
+            $finances = KitchenInvoice::where('finance_approved_by', $request->finance)
             ->whereBetween('created_at', [Carbon::parse($request->start_date) , Carbon::parse($request->end_date)])
             ->with(['supplier',   'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
             ->get();
         } else {
-            $finance = KitchenInvoice::where('finance_approved_by', $request->finance)
-            ->with(['supplier',   'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
+            $finances = KitchenInvoice::where('finance_approved_by', $request->finance)
+            ->with(['supplier','items','items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
             ->get();
         }
-        //dd($finance);
-   return view('kitcheninventory::reports.finantial',compact('finance','financeUser'));
+        
+       // dd($finances);
+   return view('kitcheninventory::reports.finantial',compact('finances','financeUser'));
        // return response()->json($finance,$financeUser);
     }
 }

@@ -64,7 +64,138 @@
                 <td class="tbl_td">{{ $entry->kitchenInvoice->invoice_number}}</td>
                 <td class="tbl_td">{{ $entry->created_at }}</td>
                 <td class="tbl_td">{{ $entry->expiry_date}}</td>
-              
+            </tr>
+            <tr>
+                <td class="tbl_td">{{$loop->iteration}}</td>
+                <td class="tbl_td">{{ $entry->user->name}}</td>
+                <td class="tbl_td">{{ $entry->kitchenItem->item_description_ar}}<br />{{ $entry->kitchenItem->item_description_en}}</td>
+                <td class="tbl_td">{{ $entry->kitchenItem->itemPrimaryUnit->item_unit_ar}}</td>
+                <td class="tbl_td">{{$entry->primary_unit_quantity}}</td>
+                <td class="tbl_td">{{ $entry->total_price }}</td>
+                <td class="tbl_td">{{ $entry->kitchenInvoice->invoice_number}}</td>
+                <td class="tbl_td">{{ $entry->created_at }}</td>
+                <td class="tbl_td">{{ $entry->expiry_date}}</td>
+            </tr>
+            <tr>
+                <td class="tbl_td">{{$loop->iteration}}</td>
+                <td class="tbl_td">{{ $entry->user->name}}</td>
+                <td class="tbl_td">{{ $entry->kitchenItem->item_description_ar}}<br />{{ $entry->kitchenItem->item_description_en}}</td>
+                <td class="tbl_td">{{ $entry->kitchenItem->itemPrimaryUnit->item_unit_ar}}</td>
+                <td class="tbl_td">{{$entry->primary_unit_quantity}}</td>
+                <td class="tbl_td">{{ $entry->total_price }}</td>
+                <td class="tbl_td">{{ $entry->kitchenInvoice->invoice_number}}</td>
+                <td class="tbl_td">{{ $entry->created_at }}</td>
+                <td class="tbl_td">{{ $entry->expiry_date}}</td>
+            </tr>
+            <tr>
+                <td class="tbl_td">{{$loop->iteration}}</td>
+                <td class="tbl_td">{{ $entry->user->name}}</td>
+                <td class="tbl_td">{{ $entry->kitchenItem->item_description_ar}}<br />{{ $entry->kitchenItem->item_description_en}}</td>
+                <td class="tbl_td">{{ $entry->kitchenItem->itemPrimaryUnit->item_unit_ar}}</td>
+                <td class="tbl_td">{{$entry->primary_unit_quantity}}</td>
+                <td class="tbl_td">{{ $entry->total_price }}</td>
+                <td class="tbl_td">{{ $entry->kitchenInvoice->invoice_number}}</td>
+                <td class="tbl_td">{{ $entry->created_at }}</td>
+                <td class="tbl_td">{{ $entry->expiry_date}}</td>
+            </tr>
+            <tr>
+                <td class="tbl_td">{{$loop->iteration}}</td>
+                <td class="tbl_td">{{ $entry->user->name}}</td>
+                <td class="tbl_td">{{ $entry->kitchenItem->item_description_ar}}<br />{{ $entry->kitchenItem->item_description_en}}</td>
+                <td class="tbl_td">{{ $entry->kitchenItem->itemPrimaryUnit->item_unit_ar}}</td>
+                <td class="tbl_td">{{$entry->primary_unit_quantity}}</td>
+                <td class="tbl_td">{{ $entry->total_price }}</td>
+                <td class="tbl_td">{{ $entry->kitchenInvoice->invoice_number}}</td>
+                <td class="tbl_td">{{ $entry->created_at }}</td>
+                <td class="tbl_td">{{ $entry->expiry_date}}</td>
+            </tr>
+            <tr>
+                <td class="tbl_td">{{$loop->iteration}}</td>
+                <td class="tbl_td">{{ $entry->user->name}}</td>
+                <td class="tbl_td">{{ $entry->kitchenItem->item_description_ar}}<br />{{ $entry->kitchenItem->item_description_en}}</td>
+                <td class="tbl_td">{{ $entry->kitchenItem->itemPrimaryUnit->item_unit_ar}}</td>
+                <td class="tbl_td">{{$entry->primary_unit_quantity}}</td>
+                <td class="tbl_td">{{ $entry->total_price }}</td>
+                <td class="tbl_td">{{ $entry->kitchenInvoice->invoice_number}}</td>
+                <td class="tbl_td">{{ $entry->created_at }}</td>
+                <td class="tbl_td">{{ $entry->expiry_date}}</td>
+            </tr>
+            <tr>
+                <td class="tbl_td">{{$loop->iteration}}</td>
+                <td class="tbl_td">{{ $entry->user->name}}</td>
+                <td class="tbl_td">{{ $entry->kitchenItem->item_description_ar}}<br />{{ $entry->kitchenItem->item_description_en}}</td>
+                <td class="tbl_td">{{ $entry->kitchenItem->itemPrimaryUnit->item_unit_ar}}</td>
+                <td class="tbl_td">{{$entry->primary_unit_quantity}}</td>
+                <td class="tbl_td">{{ $entry->total_price }}</td>
+                <td class="tbl_td">{{ $entry->kitchenInvoice->invoice_number}}</td>
+                <td class="tbl_td">{{ $entry->created_at }}</td>
+                <td class="tbl_td">{{ $entry->expiry_date}}</td>
+            </tr>
+            <tr>
+                <td class="tbl_td">{{$loop->iteration}}</td>
+                <td class="tbl_td">{{ $entry->user->name}}</td>
+                <td class="tbl_td">{{ $entry->kitchenItem->item_description_ar}}<br />{{ $entry->kitchenItem->item_description_en}}</td>
+                <td class="tbl_td">{{ $entry->kitchenItem->itemPrimaryUnit->item_unit_ar}}</td>
+                <td class="tbl_td">{{$entry->primary_unit_quantity}}</td>
+                <td class="tbl_td">{{ $entry->total_price }}</td>
+                <td class="tbl_td">{{ $entry->kitchenInvoice->invoice_number}}</td>
+                <td class="tbl_td">{{ $entry->created_at }}</td>
+                <td class="tbl_td">{{ $entry->expiry_date}}</td>
+            </tr>
+            <tr>
+                <td class="tbl_td">{{$loop->iteration}}</td>
+                <td class="tbl_td">{{ $entry->user->name}}</td>
+                <td class="tbl_td">{{ $entry->kitchenItem->item_description_ar}}<br />{{ $entry->kitchenItem->item_description_en}}</td>
+                <td class="tbl_td">{{ $entry->kitchenItem->itemPrimaryUnit->item_unit_ar}}</td>
+                <td class="tbl_td">{{$entry->primary_unit_quantity}}</td>
+                <td class="tbl_td">{{ $entry->total_price }}</td>
+                <td class="tbl_td">{{ $entry->kitchenInvoice->invoice_number}}</td>
+                <td class="tbl_td">{{ $entry->created_at }}</td>
+                <td class="tbl_td">{{ $entry->expiry_date}}</td>
+            </tr>
+            <tr>
+                <td class="tbl_td">{{$loop->iteration}}</td>
+                <td class="tbl_td">{{ $entry->user->name}}</td>
+                <td class="tbl_td">{{ $entry->kitchenItem->item_description_ar}}<br />{{ $entry->kitchenItem->item_description_en}}</td>
+                <td class="tbl_td">{{ $entry->kitchenItem->itemPrimaryUnit->item_unit_ar}}</td>
+                <td class="tbl_td">{{$entry->primary_unit_quantity}}</td>
+                <td class="tbl_td">{{ $entry->total_price }}</td>
+                <td class="tbl_td">{{ $entry->kitchenInvoice->invoice_number}}</td>
+                <td class="tbl_td">{{ $entry->created_at }}</td>
+                <td class="tbl_td">{{ $entry->expiry_date}}</td>
+            </tr>
+            <tr>
+                <td class="tbl_td">{{$loop->iteration}}</td>
+                <td class="tbl_td">{{ $entry->user->name}}</td>
+                <td class="tbl_td">{{ $entry->kitchenItem->item_description_ar}}<br />{{ $entry->kitchenItem->item_description_en}}</td>
+                <td class="tbl_td">{{ $entry->kitchenItem->itemPrimaryUnit->item_unit_ar}}</td>
+                <td class="tbl_td">{{$entry->primary_unit_quantity}}</td>
+                <td class="tbl_td">{{ $entry->total_price }}</td>
+                <td class="tbl_td">{{ $entry->kitchenInvoice->invoice_number}}</td>
+                <td class="tbl_td">{{ $entry->created_at }}</td>
+                <td class="tbl_td">{{ $entry->expiry_date}}</td>
+            </tr>
+            <tr>
+                <td class="tbl_td">{{$loop->iteration}}</td>
+                <td class="tbl_td">{{ $entry->user->name}}</td>
+                <td class="tbl_td">{{ $entry->kitchenItem->item_description_ar}}<br />{{ $entry->kitchenItem->item_description_en}}</td>
+                <td class="tbl_td">{{ $entry->kitchenItem->itemPrimaryUnit->item_unit_ar}}</td>
+                <td class="tbl_td">{{$entry->primary_unit_quantity}}</td>
+                <td class="tbl_td">{{ $entry->total_price }}</td>
+                <td class="tbl_td">{{ $entry->kitchenInvoice->invoice_number}}</td>
+                <td class="tbl_td">{{ $entry->created_at }}</td>
+                <td class="tbl_td">{{ $entry->expiry_date}}</td>
+            </tr>
+            <tr>
+                <td class="tbl_td">{{$loop->iteration}}</td>
+                <td class="tbl_td">{{ $entry->user->name}}</td>
+                <td class="tbl_td">{{ $entry->kitchenItem->item_description_ar}}<br />{{ $entry->kitchenItem->item_description_en}}</td>
+                <td class="tbl_td">{{ $entry->kitchenItem->itemPrimaryUnit->item_unit_ar}}</td>
+                <td class="tbl_td">{{$entry->primary_unit_quantity}}</td>
+                <td class="tbl_td">{{ $entry->total_price }}</td>
+                <td class="tbl_td">{{ $entry->kitchenInvoice->invoice_number}}</td>
+                <td class="tbl_td">{{ $entry->created_at }}</td>
+                <td class="tbl_td">{{ $entry->expiry_date}}</td>
             </tr>
         @empty
         @endforelse

@@ -23,6 +23,14 @@
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">items</p>
             </th>
             <th class="second_head_table" style="text-align:center;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> كمية الصنف الفرعيه </p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
+            </th>
+            <th class="second_head_table" style="text-align:center;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> وحدة الصنف الاساسيه </p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"> </p>
+            </th>
+            <th class="second_head_table" style="text-align:center;">
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> اجمالى السعر</p>
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">Total Price</p>
             </th>
@@ -43,7 +51,8 @@
                
                
                 <td class="tbl_td">{{ $keep->item->item_description_ar}}</td>
-
+                <td class="tbl_td">{{$keep->total_secondary_quantity}}</td>
+                <td class="tbl_td">{{$keep->item->itemPrimaryUnit->item_unit_ar}}</td>
                 <td class="tbl_td">{{ $keep->total_price}}</td>
 
                 <td class="tbl_td">{{ $keeper_issue->created_at}}</td>
