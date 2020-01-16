@@ -13,26 +13,23 @@
         <th class="second_head_table" style="text-align:center;">
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"></p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">#</p>
-                </th>
-            
+                </th>   
             <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">رقم الفاتوره   </p>
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">Invoice number </p>
-            </th>
-            <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">تاريخ الفاتوره  </p>
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">Invoice date </p>
+            </th>  
+            <th class="second_head_table" style="text-align:center;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">اجمالى السعر</p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">Total price </p>
             </th>
             <th class="second_head_table" style="text-align:center;">
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">المورد</p>
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">Supplier </p>
             </th>
-            
-            <th class="second_head_table" style="text-align:center;">
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">اجمالى الكميه </p>
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">Total amount </p>
+            <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">تاريخ الفاتوره  </p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">Invoice date </p>
             </th>
-            
            
         </tr>
         </thead>
@@ -41,11 +38,9 @@
             <tr>
                 <td class="tbl_td">{{$loop->iteration}}</td>
                 <td class="tbl_td">{{ $account->invoice_number}}</td>
-                <td class="tbl_td">{{ $account->invoice_date}}</td>
-                <td class="tbl_td">{{ $account->supplier->supplier_name_ar}}</td>
                 <td class="tbl_td">{{ $account->total_amount}}</td>
-
-                
+                <td class="tbl_td">{{ $account->supplier->supplier_name_ar}}</td>
+                <td class="tbl_td">{{ $account->invoice_date}}</td>  
             </tr>
         @empty
         @endforelse
