@@ -41,14 +41,14 @@ class KitchenReportsController extends Controller
         //44///////////////////store keeper which already make  //////////////////////////
         $invoiceSupplier = KitchenInvoice ::distinct('supplier_id')->pluck('supplier_id');
         $suppliers = KitchenSupplier::whereIn('id', $invoiceSupplier)->get();
-        //dd($suppliers);
+        
         //55///////////////////accounting approved  which already make aprove for invoice //////////////////////////
         $accountingApproval = KitchenInvoice ::distinct('accounting_approved_by')->pluck('accounting_approved_by');
-        $accountings = User::whereIn('id', $invoiceSupplier)->get();
+        $accountings = User::whereIn('id', $accountingApproval)->get();
 
         //---66--------------finance approval which already make aprove for invoice ------------------------///
         $financeApproval = KitchenInvoice ::distinct('finance_approved_by')->pluck('finance_approved_by');
-        $finances = User::whereIn('id', $invoiceSupplier)->get();
+        $finances = User::whereIn('id', $financeApproval)->get();
 
         //---77-------------------------------------------------------------------------------------------///
         $sales = KitchenInvoice::distinct('saved_by')->pluck('saved_by');
