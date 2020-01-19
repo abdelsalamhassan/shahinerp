@@ -118,6 +118,12 @@
     Route::post('/finantial_report', 'KitchenReportsController@finantialReport');
 
     Route::get('/test','KitchenReportsController@test');
+
+
+    //route for pdf download
+    Route::get('downloadPDF' , 'KitchenReportsController@reportPDF');
+
+        
     //</editor-fold>
 });
   
