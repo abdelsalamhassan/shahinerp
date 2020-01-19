@@ -2,18 +2,23 @@
 
 namespace Modules\KitchenInventory\Http\Controllers;
 
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Modules\KitchenInventory\Entities\KitchenEntry;
-use Modules\KitchenInventory\Entities\KitchenItem;
-use Modules\KitchenInventory\Entities\KitchenSupplier;
-use Modules\KitchenInventory\Entities\KitchenIssueOrder;
 use Modules\KitchenInventory\Entities\KitchenInvoice;
+use Modules\KitchenInventory\Entities\KitchenIssueOrder;
+use Modules\KitchenInventory\Entities\KitchenItem;
 //use Modules\KitchenInventory\Entities\;
+use Modules\KitchenInventory\Entities\KitchenSupplier;
+//PDF
 use Modules\Management\Entities\User;
 
-use Carbon\Carbon;
+use Elibyy\TCPDF\Facades\TCPDF;
+use PDF;
+   
+
 class KitchenReportsController extends Controller
 {
     /**
@@ -39,16 +44,16 @@ class KitchenReportsController extends Controller
         $keepers = User::whereIn('id', $issueKeeper)->get();
 
         //44///////////////////store keeper which already make  //////////////////////////
-        $invoiceSupplier = KitchenInvoice ::distinct('supplier_id')->pluck('supplier_id');
+        $invoiceSupplier = KitchenInvoice::distinct('supplier_id')->pluck('supplier_id');
         $suppliers = KitchenSupplier::whereIn('id', $invoiceSupplier)->get();
         
         //55///////////////////accounting approved  which already make aprove for invoice //////////////////////////
-        $accountingApproval = KitchenInvoice ::distinct('accounting_approved_by')->pluck('accounting_approved_by');
-        $accountings = User::whereIn('id', $accountingApproval)->get();
+        $accountingApproval = KitchenInvoice::distinct('accounting_approved_by')->pluck('accounting_approved_by');
+        $accountings = User::whereIn('id', $invoiceSupplier)->get();
 
         //---66--------------finance approval which already make aprove for invoice ------------------------///
-        $financeApproval = KitchenInvoice ::distinct('finance_approved_by')->pluck('finance_approved_by');
-        $finances = User::whereIn('id', $financeApproval)->get();
+        $financeApproval = KitchenInvoice::distinct('finance_approved_by')->pluck('finance_approved_by');
+        $finances = User::whereIn('id', $invoiceSupplier)->get();
 
         //---77-------------------------------------------------------------------------------------------///
         $sales = KitchenInvoice::distinct('saved_by')->pluck('saved_by');
@@ -78,15 +83,26 @@ class KitchenReportsController extends Controller
             'start_date' => 'required|date|before:end_date',
             'end_date' => 'required|date|after:start_date',
         ]);
-        
-          
-        $entries = KitchenEntry::whereBetween('created_at', [ Carbon::parse($request->start_date) , Carbon::parse($request->end_date) ])
-        ->with(['user', 'kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
-        ->get();
-        
-           //dd($entries);
-        return view('kitcheninventory::reports.entry', compact('entries'));
-        // return response()->json($entries);
+
+        $entries = KitchenEntry::whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
+            ->with(['user', 'kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
+            ->get();
+
+        //dd($entries);
+       
+        $view = \View::make('kitcheninventory::reports.entry',compact('entries'));
+        $html_content = $view->render();
+    //    echo $html_content;
+    //    die();
+        PDF::setRTL(true);
+        PDF::SetFont('aealarabiya', '', 18);
+        PDF::SetTitle('PDF Report');
+        PDF::AddPage('P');
+        PDF::writeHTML($html_content, true, false, true, false, '');
+        PDF::Output('Report.pdf');
+      //  return view('kitcheninventory::reports.entry', compact('entries'));
+       
+        //return response()->json($entries);
     }
 
     /**
@@ -102,13 +118,13 @@ class KitchenReportsController extends Controller
             'start_date' => 'required|date|before:end_date',
             'end_date' => 'required|date|after:start_date',
         ]);
-        $issues = KitchenIssueOrder::whereBetween('created_at', [ Carbon::parse($request->start_date) , Carbon::parse($request->end_date)])
-        ->with(['user', 'issues', 'issues.item', 'issues.issueQuantities'])
-        ->get();
-        dd($issues);
+        $issues = KitchenIssueOrder::whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
+            ->with(['user', 'issues', 'issues.item', 'issues.issueQuantities'])
+            ->get();
+        // dd($issues);
         //dd($issues[0]->issues);
-          return view('kitcheninventory::reports.issue',compact('issues'));
-       // return response()->json($issues);
+        return view('kitcheninventory::reports.issue', compact('issues'));
+        // return response()->json($issues);
     }
 
     /**
@@ -130,17 +146,17 @@ class KitchenReportsController extends Controller
         //dd($keeper);
         if ($request->type == 'date') {
             $keeper_issues = KitchenIssueOrder::where('added_by', $request->keeper)
-        ->whereBetween('created_at', [Carbon::parse($request->start_date) , Carbon::parse($request->end_date) ])
-        ->with(['user', 'issues.item.itemPrimaryUnit', 'issues.item', 'issues.issueQuantities'])
-        ->get();
+                ->whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
+                ->with(['user', 'issues.item.itemPrimaryUnit', 'issues.item', 'issues.issueQuantities'])
+                ->get();
         } else {
             $keeper_issues = KitchenIssueOrder::where('added_by', $request->keeper)
-        ->with(['user', 'issues.item.itemPrimaryUnit', 'issues.item', 'issues.issueQuantities'])
-        ->get();
+                ->with(['user', 'issues.item.itemPrimaryUnit', 'issues.item', 'issues.issueQuantities'])
+                ->get();
         }
-       //dd($keeper_issues);
+        //dd($keeper_issues);
         //dd($keeper);
-       return view('kitcheninventory::reports.keeper',compact('keeper_issues','keeper'));
+        return view('kitcheninventory::reports.keeper', compact('keeper_issues', 'keeper'));
         //return response()->json($keeper_issues, $keeper);
     }
 
@@ -164,15 +180,15 @@ class KitchenReportsController extends Controller
         $supplier = KitchenSupplier::findOrFail($request->supplier);
         if ($request->type == 'date') {
             $supplier_items = KitchenInvoice::where('supplier_id', $request->supplier)
-        ->whereBetween('created_at', [Carbon::parse($request->start_date) , Carbon::parse($request->end_date) ])
-        ->with(['items.kitchenItem.itemsEntries', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
-        ->get();
+                ->whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
+                ->with(['items.kitchenItem.itemsEntries', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
+                ->get();
         } else {
             $supplier_items = KitchenInvoice::where('supplier_id', $request->supplier)
-        ->with(['items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
-        ->get();
+                ->with(['items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
+                ->get();
         }
-       // dd($supplier);
+        // dd($supplier);
         //dd($supplier_items);
 
         return view('kitcheninventory::reports.supplier', compact('supplier', 'supplier_items'));
@@ -196,19 +212,19 @@ class KitchenReportsController extends Controller
         ]);
         $item_details = KitchenItem::findOrFail($request->item);
         if ($request->type == 'date') {
-         $items = KitchenEntry::where('item_id', $request->item)
-        ->whereBetween('created_at', [Carbon::parse($request->start_date) , Carbon::parse($request->end_date)])
-        ->with(['kitchenItem', 'kitchenRequest', 'kitchenInvoice.supplier', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
-        ->get();
+            $items = KitchenEntry::where('item_id', $request->item)
+                ->whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
+                ->with(['kitchenItem', 'kitchenRequest', 'kitchenInvoice.supplier', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
+                ->get();
         } else {
             $items = KitchenEntry::where('item_id', $request->item)
-        ->with(['kitchenItem', 'kitchenRequest', 'kitchenInvoice.supplier', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
-        ->get();
+                ->with(['kitchenItem', 'kitchenRequest', 'kitchenInvoice.supplier', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
+                ->get();
         }
         // dd($item_details);
-       //  dd($items);
-         return view('kitcheninventory::reports.item',compact('items','item_details'));
-      //  return response()->json($items,$item_details);
+        //  dd($items);
+        return view('kitcheninventory::reports.item', compact('items', 'item_details'));
+        //  return response()->json($items,$item_details);
     }
 
     /**
@@ -230,16 +246,16 @@ class KitchenReportsController extends Controller
 
         if ($request->type == 'date') {
             $store = KitchenEntry::where('added_by', $request->store)
-        ->whereBetween('created_at', [ Carbon::parse($request->start_date) , Carbon::parse($request->end_date)])
-        ->with(['kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
-        ->get();
+                ->whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
+                ->with(['kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
+                ->get();
         } else {
             $store = KitchenEntry::where('added_by', $request->store)
-            ->with(['kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
-            ->get();
+                ->with(['kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
+                ->get();
         }
-           //dd($store);
-           return view('kitcheninventory::reports.store',compact('store','storeKeeper'));
+        //dd($store);
+        return view('kitcheninventory::reports.store', compact('store', 'storeKeeper'));
         //  return response()->json($storeKeeper, $store);
     }
 
@@ -262,16 +278,16 @@ class KitchenReportsController extends Controller
 
         if ($request->type == 'date') {
             $salesmen = KitchenInvoice::where('added_by', $request->salesmen)
-            ->whereBetween('created_at', [Carbon::parse($request->start_date) , Carbon::parse($request->end_date)])
-            ->with(['supplier',   'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
-            ->get();
+                ->whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
+                ->with(['supplier', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
+                ->get();
         } else {
             $salesmen = KitchenInvoice::where('added_by', $request->salesmen)
-            ->with(['supplier', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
-            ->get();
+                ->with(['supplier', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
+                ->get();
         }
-       // dd($salesmen);
-        return view('kitcheninventory::reports.salesmen',compact('salesmen','salesUser'));
+        // dd($salesmen);
+        return view('kitcheninventory::reports.salesmen', compact('salesmen', 'salesUser'));
         //return response()->json($salesmen,$salesUser);
     }
 
@@ -293,19 +309,19 @@ class KitchenReportsController extends Controller
         $accountantUser = User::findOrFail($request->accountant);
         if ($request->type == 'date') {
             $accountant = KitchenInvoice::where('accounting_approved_by', $request->accountant)
-            ->whereBetween('created_at', [Carbon::parse($request->start_date),Carbon::parse($request->end_date)])
-            ->with(['supplier',  'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
-            ->get();
+                ->whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
+                ->with(['supplier', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
+                ->get();
         } else {
             $accountant = KitchenInvoice::where('accounting_approved_by', $request->accountant)
-            ->with(['supplier', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
-            ->get();
+                ->with(['supplier', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
+                ->get();
         }
-       // dd($accountantUser);
+        // dd($accountantUser);
 
-       //dd($accountant);
-        return view('kitcheninventory::reports.accounting',compact('accountantUser','accountant'));
-       // return response()->json($accountant,$accountantUser);
+        //dd($accountant);
+        return view('kitcheninventory::reports.accounting', compact('accountantUser', 'accountant'));
+        // return response()->json($accountant,$accountantUser);
     }
 
     /**
@@ -326,17 +342,41 @@ class KitchenReportsController extends Controller
         $financeUser = User::findOrFail($request->finance);
         if ($request->type == 'date') {
             $finances = KitchenInvoice::where('finance_approved_by', $request->finance)
-            ->whereBetween('created_at', [Carbon::parse($request->start_date) , Carbon::parse($request->end_date)])
-            ->with(['supplier',   'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
-            ->get();
+                ->whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
+                ->with(['supplier', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
+                ->get();
         } else {
             $finances = KitchenInvoice::where('finance_approved_by', $request->finance)
-            ->with(['supplier','items','items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
-            ->get();
+                ->with(['supplier', 'items', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
+                ->get();
         }
+
+        //  dd($finances);
+        return view('kitcheninventory::reports.finantial', compact('finances', 'financeUser'));
+        // return response()->json($finance,$financeUser);
+    }
+    public function reportPDF(Request $request)
+    {
         
-     //  dd($finances);
-   return view('kitcheninventory::reports.finantial',compact('finances','financeUser'));
-       // return response()->json($finance,$financeUser);
+        // $pdf = DOMPDF::loadView('kitcheninventory::reports.entry', compact('entries'));
+        // return $pdf->download('entries.pdf');
+       
+        $entries = KitchenEntry::whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
+            ->with(['user', 'kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
+            ->get();
+            
+        $view = \View('kitcheninventory::reports.entry',compact('entries'));
+       
+    }
+    public function pdf(){
+
+        $html_content = $view->render();
+       
+        PDF::setRTL(true);
+        PDF::SetFont('aealarabiya', '', 18);
+        PDF::SetTitle('PDF Report');
+        PDF::AddPage('L');
+        PDF::writeHTML($html_content, true, false, true, false, '');
+        PDF::Output('Report.pdf');
     }
 }

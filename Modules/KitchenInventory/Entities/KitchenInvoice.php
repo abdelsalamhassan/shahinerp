@@ -8,7 +8,7 @@ use Modules\Management\Entities\User;
 class KitchenInvoice extends Model
 {
     use SoftDeletes;
-    protected $appends =['total'];
+ 
 
     protected $fillable = [
         'invoice_number',
@@ -55,10 +55,7 @@ class KitchenInvoice extends Model
        
     }
    
-    public function getTotalAttribute()
-    {
-        return floatval($this->items()->sum('total_price'));
-    }
+   
 
 
 }
