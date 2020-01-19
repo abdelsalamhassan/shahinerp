@@ -90,17 +90,17 @@ class KitchenReportsController extends Controller
 
         //dd($entries);
        
-        $view = \View::make('kitcheninventory::reports.entry',compact('entries'));
-        $html_content = $view->render();
-    //    echo $html_content;
-    //    die();
-        PDF::setRTL(true);
-        PDF::SetFont('aealarabiya', '', 18);
-        PDF::SetTitle('PDF Report');
-        PDF::AddPage('P');
-        PDF::writeHTML($html_content, true, false, true, false, '');
-        PDF::Output('Report.pdf');
-      //  return view('kitcheninventory::reports.entry', compact('entries'));
+    //     $view = \View::make('kitcheninventory::reports.entry',compact('entries'));
+    //     $html_content = $view->render();
+    // //    echo $html_content;
+    // //    die();
+    //     PDF::setRTL(true);
+    //     PDF::SetFont('aealarabiya', '', 18);
+    //     PDF::SetTitle('PDF Report');
+    //     PDF::AddPage('P');
+    //     PDF::writeHTML($html_content, true, false, true, false, '');
+    //     PDF::Output('Report.pdf');
+        return view('kitcheninventory::reports.entry', compact('entries'));
        
         //return response()->json($entries);
     }
@@ -358,24 +358,25 @@ class KitchenReportsController extends Controller
     public function reportPDF(Request $request)
     {
         
-        // $pdf = DOMPDF::loadView('kitcheninventory::reports.entry', compact('entries'));
-        // return $pdf->download('entries.pdf');
-       
+        $request->validate([
+            'start_date' => 'required|date|before:end_date',
+            'end_date' => 'required|date|after:start_date',
+        ]);
+
         $entries = KitchenEntry::whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
             ->with(['user', 'kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
             ->get();
-            
-        $view = \View('kitcheninventory::reports.entry',compact('entries'));
-       
-    }
-    public function pdf(){
 
-        $html_content = $view->render();
+        //dd($entries);
        
+        $view = \View('kitcheninventory::reports.entryPDF',compact('entries'));
+        $html_content = $view->render();
+    //    echo $html_content;
+    //    die();
         PDF::setRTL(true);
         PDF::SetFont('aealarabiya', '', 18);
         PDF::SetTitle('PDF Report');
-        PDF::AddPage('L');
+        PDF::AddPage('P');
         PDF::writeHTML($html_content, true, false, true, false, '');
         PDF::Output('Report.pdf');
     }
