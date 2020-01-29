@@ -24,6 +24,7 @@ class KitchenItem extends Model
             'item_description_en',
             'minimum_quantity',
             'maximum_quantity',
+            'alpha_code',
             'added_by'
         ];
 
