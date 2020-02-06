@@ -221,7 +221,7 @@ class KitchenInvoicesController extends Controller
         }
         $request->validate([
             'item_id' => 'required|integer|exists:kitchen_items,id',
-            'request_id' => 'required|integer|exists:kitchen_requests,id',
+            'request_id' => 'nullable|integer|exists:kitchen_requests,id',
 //            'invoice_id'                => 'required|integer|exists:kitchen_invoices,id',
             'primary_unit_quantity' => 'required|numeric|min:1',
             'unit_quantity_coefficient' => 'required|numeric|min:1',
@@ -263,14 +263,14 @@ class KitchenInvoicesController extends Controller
             'entry_notes' => 'string|nullable',
         ]);
 
-//        $purchaseRequest = KitchenRequest::findOrFail($request->request_id);
-        $purchase_items = KitchenRequestItem::where([
+        // Below code has been commented to
+        /*$purchase_items = KitchenRequestItem::where([
             'request_id' => $request->request_id,
             'item_id' => $request->item_id,
         ])->get();
         if (!count($purchase_items)) {
             return back()->withErrors(['error_msg' => 'هذا الصنف غير موجود فى طلب الشراء المختار']);
-        }
+        }*/
 
         $item_exists = $purchaseInvoice->items()->where('item_id', '=', $request->item_id)->get();
 
