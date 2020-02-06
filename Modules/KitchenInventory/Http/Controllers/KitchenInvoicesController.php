@@ -8,6 +8,7 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Modules\KitchenInventory\Entities\KitchenEntry;
 use Modules\KitchenInventory\Entities\KitchenInvoice;
 use Modules\KitchenInventory\Entities\KitchenItem;
