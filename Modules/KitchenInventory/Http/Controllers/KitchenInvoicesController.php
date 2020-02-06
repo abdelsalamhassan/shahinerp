@@ -309,17 +309,17 @@ class KitchenInvoicesController extends Controller
         }
     }
 
-    public function deletePurchaseInvoiceItem(KitchenEntry $purchaseInvoiceItem)
+    public function deletePurchaseInvoiceItem(KitchenEntry $invoiceItem)
     {
-        if (!Auth::user()->hasPermission('Kitchen Invoice Items', 'Delete')) {
+        if (!Auth::user()->hasPermission('Kitchen Invoice Items', 'Delete')&& !$invoiceItem->kitchenInvoice->is_saved) {
             abort(403);
         }
-        $purchaseInvoiceItem->kitchenInvoice->total_amount -= $purchaseInvoiceItem->total_price;
+        $invoiceItem->kitchenInvoice->total_amount -= $invoiceItem->total_price;
 
         try {
             DB::beginTransaction();
-            $purchaseInvoiceItem->kitchenInvoice->save();
-            $purchaseInvoiceItem->delete();
+            $invoiceItem->kitchenInvoice->save();
+            $invoiceItem->delete();
             DB::commit();
 
             return back()->with('success_msg', 'تمت عملية الحذف بنجاح');
