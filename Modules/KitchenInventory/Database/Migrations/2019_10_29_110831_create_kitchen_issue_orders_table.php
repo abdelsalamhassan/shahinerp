@@ -22,7 +22,7 @@ class CreateKitchenIssueOrdersTable extends Migration
             $table->boolean('is_saved')->default(false);
             $table->integer('saved_by')->unsigned()->nullable()->default(null);
             $table->timestamp('saved_at')->nullable()->default(null);
-            $table->decimal('total_price',12,2)->default(0.00);
+            $table->decimal('total_price',19,4)->default(0.00);
             $table->integer('added_by')->unsigned();
             $table->foreign('added_by')->references('id')->on('users');
             $table->foreign('saved_by')->references('id')->on('users');

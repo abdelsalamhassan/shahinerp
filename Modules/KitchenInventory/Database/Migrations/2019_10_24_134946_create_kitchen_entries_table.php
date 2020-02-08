@@ -22,9 +22,9 @@ class CreateKitchenEntriesTable extends Migration
             $table->double('primary_unit_quantity',7,2);
             $table->double('unit_quantity_coefficient',7,2);
             $table->double('secondary_unit_quantity',7,2);
-            $table->decimal('primary_unit_price',12,2);
-            $table->decimal('secondary_unit_price',12,2);
-            $table->decimal('total_price',12,2);
+            $table->decimal('primary_unit_price',19,4);
+            $table->decimal('secondary_unit_price',19,4);
+            $table->decimal('total_price',19,4);
             $table->date('expiry_date')->nullable()->default(null);
             $table->text('entry_attachment')->nullable()->default(null);
             $table->text('entry_notes')->nullable()->default(null);
