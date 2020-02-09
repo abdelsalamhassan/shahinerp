@@ -18,7 +18,7 @@ class CreateKitchenInvoicesTable extends Migration
             $table->string('invoice_number');
             $table->date('invoice_date');
             $table->integer('supplier_id')->unsigned();
-            $table->decimal('total_amount',12,2)->default(0);
+            $table->decimal('total_amount',19,4)->default(0);
             $table->text('invoice_attachment')->nullable()->default(null);
             $table->text('invoice_notes')->nullable()->default(null);
 

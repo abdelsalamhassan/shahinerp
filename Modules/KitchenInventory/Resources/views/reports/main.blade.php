@@ -114,7 +114,7 @@
             </td>
         </tr>
     </table>
-</div> 
+</div>
 
 
 
@@ -142,11 +142,6 @@
     </table>
 </div>
 <div id="footer">
-
-
-<script>
-  
-</script>
 </div>
 </body>
 </html>

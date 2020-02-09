@@ -21,7 +21,7 @@ class CreateKitchenIssuesTable extends Migration
             $table->integer('issue_order_id')->unsigned();
             $table->foreign('issue_order_id')->references('id')->on('kitchen_issue_orders');
             $table->double('total_secondary_quantity',7,2);
-            $table->decimal('total_price',12,2);
+            $table->decimal('total_price',19,4);
             $table->text('issue_notes')->nullable()->default(null);
 
             $table->timestamps();

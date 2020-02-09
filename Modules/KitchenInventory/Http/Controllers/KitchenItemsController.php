@@ -133,7 +133,7 @@ class KitchenItemsController extends Controller
         $storeItem->item_primary_unit_id    = $request->item_primary_unit_id;
         $storeItem->item_secondary_unit_id  = $request->item_secondary_unit_id;
         $storeItem->item_description_ar     = $request->item_description_ar;
-        $storeItem->item_description_ar     = $request->item_description_en;
+        $storeItem->item_description_en     = $request->item_description_en;
         $storeItem->minimum_quantity        = $request->minimum_quantity;
         $storeItem->maximum_quantity        = $request->maximum_quantity;
         $storeItem->alpha_code              = $request->alpha_code;

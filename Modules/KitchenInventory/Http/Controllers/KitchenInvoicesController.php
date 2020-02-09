@@ -8,6 +8,7 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Modules\KitchenInventory\Entities\KitchenEntry;
 use Modules\KitchenInventory\Entities\KitchenInvoice;
 use Modules\KitchenInventory\Entities\KitchenItem;
@@ -221,14 +222,14 @@ class KitchenInvoicesController extends Controller
         }
         $request->validate([
             'item_id' => 'required|integer|exists:kitchen_items,id',
-            'request_id' => 'required|integer|exists:kitchen_requests,id',
+            'request_id' => 'nullable|integer|exists:kitchen_requests,id',
 //            'invoice_id'                => 'required|integer|exists:kitchen_invoices,id',
-            'primary_unit_quantity' => 'required|numeric|min:1',
-            'unit_quantity_coefficient' => 'required|numeric|min:1',
+            'primary_unit_quantity' => 'required|numeric|min:0.01',
+            'unit_quantity_coefficient' => 'required|numeric|min:0.01',
             'secondary_unit_quantity' => [
                 'required',
                 'numeric',
-                'min:1',
+                'min:0.01',
                 'required_with:primary_unit_quantity,unit_quantity_coefficient',
                 function ($attribute, $value, $fail) use ($request) {
                     if ($value != ($request->primary_unit_quantity * $request->unit_quantity_coefficient)) {
@@ -236,11 +237,11 @@ class KitchenInvoicesController extends Controller
                     }
                 },
             ],
-            'primary_unit_price' => 'required|numeric|min:1',
+            'primary_unit_price' => 'required|numeric|min:0.0001',
             'secondary_unit_price' => [
                 'required',
                 'numeric',
-                'min:1',
+                'min:0.0001',
                 'required_with:primary_unit_quantity,primary_unit_price,secondary_unit_quantity',
                 function ($attribute, $value, $fail) use ($request) {
                     if ($value != ($request->primary_unit_quantity * $request->primary_unit_price / $request->secondary_unit_quantity)) {
@@ -252,7 +253,7 @@ class KitchenInvoicesController extends Controller
             'total_price' => [
                 'required',
                 'numeric',
-                'min:1',
+                'min:0.0001',
                 'required_with:primary_unit_quantity,primary_unit_price',
                 function ($attribute, $value, $fail) use ($request) {
                     if ($value != ($request->primary_unit_quantity * $request->primary_unit_price)) {
@@ -263,14 +264,14 @@ class KitchenInvoicesController extends Controller
             'entry_notes' => 'string|nullable',
         ]);
 
-//        $purchaseRequest = KitchenRequest::findOrFail($request->request_id);
-        $purchase_items = KitchenRequestItem::where([
+        // Below code has been commented to
+        /*$purchase_items = KitchenRequestItem::where([
             'request_id' => $request->request_id,
             'item_id' => $request->item_id,
         ])->get();
         if (!count($purchase_items)) {
             return back()->withErrors(['error_msg' => 'هذا الصنف غير موجود فى طلب الشراء المختار']);
-        }
+        }*/
 
         $item_exists = $purchaseInvoice->items()->where('item_id', '=', $request->item_id)->get();
 
@@ -309,17 +310,17 @@ class KitchenInvoicesController extends Controller
         }
     }
 
-    public function deletePurchaseInvoiceItem(KitchenEntry $purchaseInvoiceItem)
+    public function deletePurchaseInvoiceItem(KitchenEntry $invoiceItem)
     {
-        if (!Auth::user()->hasPermission('Kitchen Invoice Items', 'Delete')) {
+        if (!Auth::user()->hasPermission('Kitchen Invoice Items', 'Delete')&& !$invoiceItem->kitchenInvoice->is_saved) {
             abort(403);
         }
-        $purchaseInvoiceItem->kitchenInvoice->total_amount -= $purchaseInvoiceItem->total_price;
+        $invoiceItem->kitchenInvoice->total_amount -= $invoiceItem->total_price;
 
         try {
             DB::beginTransaction();
-            $purchaseInvoiceItem->kitchenInvoice->save();
-            $purchaseInvoiceItem->delete();
+            $invoiceItem->kitchenInvoice->save();
+            $invoiceItem->delete();
             DB::commit();
 
             return back()->with('success_msg', 'تمت عملية الحذف بنجاح');

@@ -32,7 +32,17 @@
                                 @csrf
                                 <div class="form-body">
                                     <div class="row">
-                                       
+                                        <div class="form-group col-md-4">
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.item_name')}}</label>
+                                            <select name="item_id" id="item_id" required class="select2" style="direction: ltr">
+                                                @forelse($storeItems as $storeItem)
+                                                    <option value="{{$storeItem->id}}" @if($storeItem->id == old('store_item_id')) selected @endif>
+                                                        {{ $storeItem->item_description_ar }} - ({{ $storeItem->itemPrimaryUnit->item_unit_ar }} : {{ $storeItem->itemSecondaryUnit->item_unit_ar }})
+                                                        </option>
+                                                    @empty
+                                                @endforelse
+                                            </select>
+                                        </div>
                                         <div class="form-group col-md-1">
                                             <label class="control-label mb-10 text-left">{{__('الكمية-وحدة أساسية')}}</label>
                                             <input name="primary_unit_quantity" id="primary_unit_quantity" type="number" step="0.01" required class="form-control input-sm" value="@if(old('primary_unit_quantity')){{ old('primary_unit_quantity') }}@else{{'1'}}@endif" >
@@ -47,7 +57,7 @@
                                         </div>
                                     </div>
                                     <div class="row">
-                                        <div class="form-group col-md-2">
+                                        {{--<div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.request_number')}}</label>
                                             <select name="request_id" name="request_id" class="select2 form-control" required>
                                                 @forelse($requests as $request)
@@ -55,22 +65,22 @@
                                                 @empty
                                                 @endforelse
                                             </select>
-                                        </div>
+                                        </div>--}}
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">{{__('تاريخ إنتهاء الصلاحية')}}</label>
                                             <input name="expiry_date" id="expiry_date" type="text" class="form-control input-sm txt_date_input" value="{{ old('invoice_date') }}">
                                         </div>
                                         <div class="form-group col-md-1">
                                             <label class="control-label mb-10 text-left">{{__('السعر-وحدة أساسية')}}</label>
-                                            <input name="primary_unit_price" id="primary_unit_price" type="number" step="0.01" required class="form-control input-sm" value="@if(old('primary_unit_price')){{ old('primary_unit_price') }}@else{{'1.00'}}@endif" >
+                                            <input name="primary_unit_price" id="primary_unit_price" type="number" step="0.0001" required class="form-control input-sm" value="@if(old('primary_unit_price')){{ old('primary_unit_price') }}@else{{'1.00'}}@endif" >
                                         </div>
                                         <div class="form-group col-md-1">
                                             <label class="control-label mb-10 text-left">{{__('السعر-وحدة فرعية')}}</label>
-                                            <input name="secondary_unit_price" id="secondary_unit_price" type="number" step="0.01" required class="form-control input-sm" value="@if(old('secondary_unit_price')){{ old('secondary_unit_price') }}@else{{'1.00'}}@endif" >
+                                            <input name="secondary_unit_price" id="secondary_unit_price" type="number" step="0.0001" required class="form-control input-sm" value="@if(old('secondary_unit_price')){{ old('secondary_unit_price') }}@else{{'1.00'}}@endif" >
                                         </div>
                                         <div class="form-group col-md-1">
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.total_price')}}</label>
-                                            <input name="total_price" readonly id="total_price" type="number" step="0.01" required class="form-control input-sm" value="@if(old('total_price')){{ old('total_price') }}@else{{'1.00'}}@endif" >
+                                            <input name="total_price" readonly id="total_price" type="number" step="0.0001" required class="form-control input-sm" value="@if(old('total_price')){{ old('total_price') }}@else{{'1.00'}}@endif" >
                                         </div>
                                     </div>
                                     <div class="row">
@@ -133,7 +143,7 @@
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
                                             <td>{{ $item->kitchenItem->item_description_ar }}</td>
-                                            <td>{{ $item->kitchenRequest->request_number }}</td>
+                                            <td>@if($item->kitchenRequest){{ $item->kitchenRequest->request_number }}@endif</td>
                                             <td>{{ $item->primary_unit_quantity }} {{$item->kitchenItem->itemPrimaryUnit->item_unit_ar}}</td>
                                             <td>{{ $item->secondary_unit_quantity }} {{$item->kitchenItem->itemSecondaryUnit->item_unit_ar}}</td>
                                             <td>{{ $item->primary_unit_price }}</td>
