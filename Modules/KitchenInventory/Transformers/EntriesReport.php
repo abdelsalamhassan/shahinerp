@@ -1,0 +1,36 @@
+<?php
+
+namespace Modules\KitchenInventory\Transformers;
+
+use Illuminate\Http\Resources\Json\Resource;
+
+class EntriesReport extends Resource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @param  \Illuminate\Http\Request
+     * @return array
+     */
+    public function toArray($request)
+    {
+        return
+            [
+            'id'=>$this->id,
+            'user_name'=>$this->user->name,
+            'item_name'=>$this->kitchenItem->item_description_ar,
+
+            'primary_quantity'=>$this->primary_unit_quantity,
+            'primary_unit'=>$this->kitchenItem->itemPrimaryUnit->item_unit_ar,
+            'primary_price'=>$this->primary_unit_price,
+
+            'secondary_quantity'=>$this->secondary_unit_quantity,
+            'secondary_unit'=>$this->kitchenItem->itemSecondaryUnit->item_unit_ar,
+            'secondary_price'=>$this->secondary_unit_price,
+
+            'invoice_number'=>$this->kitchenInvoice->invoice_number,
+            'total_price'=>$this->total_price,
+            'expiry_date'=>$this->expiry_date,
+            ];
+    }
+}

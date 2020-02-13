@@ -13,11 +13,14 @@ use Modules\KitchenInventory\Entities\KitchenItem;
 //use Modules\KitchenInventory\Entities\;
 use Modules\KitchenInventory\Entities\KitchenSupplier;
 //PDF
+use Modules\KitchenInventory\Exports\EntriesExport;
+use Maatwebsite\Excel\Facades\Excel;
+use Modules\KitchenInventory\Transformers\EntriesReportCollection;
 use Modules\Management\Entities\User;
 
 use Elibyy\TCPDF\Facades\TCPDF;
 use PDF;
-   
+
 
 class KitchenReportsController extends Controller
 {
@@ -46,7 +49,7 @@ class KitchenReportsController extends Controller
         //44///////////////////store keeper which already make  //////////////////////////
         $invoiceSupplier = KitchenInvoice::distinct('supplier_id')->pluck('supplier_id');
         $suppliers = KitchenSupplier::whereIn('id', $invoiceSupplier)->get();
-        
+
         //55///////////////////accounting approved  which already make aprove for invoice //////////////////////////
         $accountingApproval = KitchenInvoice::distinct('accounting_approved_by')->pluck('accounting_approved_by');
         $accountings = User::whereIn('id', $invoiceSupplier)->get();
@@ -88,20 +91,17 @@ class KitchenReportsController extends Controller
             ->with(['user', 'kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
             ->get();
 
-        //dd($entries);
-       
-    //     $view = \View::make('kitcheninventory::reports.entry',compact('entries'));
-    //     $html_content = $view->render();
-    // //    echo $html_content;
-    // //    die();
-    //     PDF::setRTL(true);
-    //     PDF::SetFont('aealarabiya', '', 18);
-    //     PDF::SetTitle('PDF Report');
-    //     PDF::AddPage('P');
-    //     PDF::writeHTML($html_content, true, false, true, false, '');
-    //     PDF::Output('Report.pdf');
+        if ($request->export_xls) {
+            return (new EntriesReportCollection($entries))
+                ->downloadExcel(
+                    'entries.xlsx',
+                    $writerType = null,
+                    $headings = true
+                );
+
+        }
         return view('kitcheninventory::reports.entry', compact('entries'));
-       
+
         //return response()->json($entries);
     }
 
@@ -121,8 +121,7 @@ class KitchenReportsController extends Controller
         $issues = KitchenIssueOrder::whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
             ->with(['user', 'issues', 'issues.item', 'issues.issueQuantities'])
             ->get();
-        // dd($issues);
-        //dd($issues[0]->issues);
+
         return view('kitcheninventory::reports.issue', compact('issues'));
         // return response()->json($issues);
     }
@@ -154,8 +153,7 @@ class KitchenReportsController extends Controller
                 ->with(['user', 'issues.item.itemPrimaryUnit', 'issues.item', 'issues.issueQuantities'])
                 ->get();
         }
-        //dd($keeper_issues);
-        //dd($keeper);
+
         return view('kitcheninventory::reports.keeper', compact('keeper_issues', 'keeper'));
         //return response()->json($keeper_issues, $keeper);
     }
@@ -188,8 +186,6 @@ class KitchenReportsController extends Controller
                 ->with(['items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
                 ->get();
         }
-        // dd($supplier);
-        //dd($supplier_items);
 
         return view('kitcheninventory::reports.supplier', compact('supplier', 'supplier_items'));
         //return response()->json($supplier_items);
@@ -221,6 +217,15 @@ class KitchenReportsController extends Controller
                 ->with(['kitchenItem', 'kitchenRequest', 'kitchenInvoice.supplier', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
                 ->get();
         }
+//        if($request->export_xls){
+            return (new EntriesReportCollection($items))
+                ->downloadExcel(
+                    'entries.xlsx',
+                    $writerType = null,
+                    $headings = true
+                );
+//        }
+
         // dd($item_details);
         //  dd($items);
         return view('kitcheninventory::reports.item', compact('items', 'item_details'));
@@ -253,6 +258,15 @@ class KitchenReportsController extends Controller
             $store = KitchenEntry::where('added_by', $request->store)
                 ->with(['kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
                 ->get();
+        }
+
+        if($request->export_xls){
+        return (new EntriesReportCollection($store))
+            ->downloadExcel(
+                'entries.xlsx',
+                $writerType = null,
+                $headings = true
+            );
         }
         //dd($store);
         return view('kitcheninventory::reports.store', compact('store', 'storeKeeper'));
@@ -355,9 +369,11 @@ class KitchenReportsController extends Controller
         return view('kitcheninventory::reports.finantial', compact('finances', 'financeUser'));
         // return response()->json($finance,$financeUser);
     }
+
+
     public function reportPDF(Request $request)
     {
-        
+
         $request->validate([
             'start_date' => 'required|date|before:end_date',
             'end_date' => 'required|date|after:start_date',
@@ -368,11 +384,11 @@ class KitchenReportsController extends Controller
             ->get();
 
         //dd($entries);
-       
-        $view = \View('kitcheninventory::reports.entryPDF',compact('entries'));
+
+        $view = \View('kitcheninventory::reports.entryPDF', compact('entries'));
         $html_content = $view->render();
-    //    echo $html_content;
-    //    die();
+        //    echo $html_content;
+        //    die();
         PDF::setRTL(true);
         PDF::SetFont('aealarabiya', '', 18);
         PDF::SetTitle('PDF Report');
