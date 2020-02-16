@@ -1,7 +1,7 @@
 <script>
     $(document).ready(function () {
 
-        $('button.btn_issue_free_qty').click(function () {
+        $('body').on('click','button.btn_issue_free_qty',function () {
             var item_id = parseInt($(this).parent().find('input.hid_store_item_id').val());
             var qty = parseInt($(this).parent().find('input.hid_free_qty').val());
             if (isNaN(item_id) || isNaN(qty) || item_id < 1 || qty < 1) {
@@ -15,27 +15,27 @@
             }
         });
 
-        $('button.btn_issue_reserved_qty').click(function () {
-            var item_id = parseInt($(this).parent().find('input.hid_item_id').val());
-            var vehicle_id = parseInt($(this).parent().find('input.hid_vehicle_id').val());
-            var qty_id = parseInt($(this).parent().find('input.hid_qty_id').val());
-            var qty = parseInt($(this).parent().find('input.hid_qty').val());
-            if (isNaN(item_id) || isNaN(vehicle_id) || isNaN(qty_id) || isNaN(qty) || item_id < 1 || vehicle_id < 1 || qty_id < 1 || qty < 1) {
-                showError('خطا', 'خطا فى بيانات أو كمية الصنف ')
-            } else {
-                $('select#issue_store_item_id').val(item_id).trigger('change');
+        // $('body').on('click','button.btn_issue_reserved_qty',function () {
+        //     var item_id = parseInt($(this).parent().find('input.hid_item_id').val());
+        //     var vehicle_id = parseInt($(this).parent().find('input.hid_vehicle_id').val());
+        //     var qty_id = parseInt($(this).parent().find('input.hid_qty_id').val());
+        //     var qty = parseInt($(this).parent().find('input.hid_qty').val());
+        //     if (isNaN(item_id) || isNaN(vehicle_id) || isNaN(qty_id) || isNaN(qty) || item_id < 1 || vehicle_id < 1 || qty_id < 1 || qty < 1) {
+        //         showError('خطا', 'خطا فى بيانات أو كمية الصنف ')
+        //     } else {
+        //         $('select#issue_store_item_id').val(item_id).trigger('change');
 
-                $('select#issue_vehicle_id option').attr('disabled', true);
-                $("select#issue_vehicle_id option[value='" + vehicle_id + "']").attr('disabled', false);
-                $('select#issue_vehicle_id').val(vehicle_id).select2().trigger('change');
+        //         $('select#issue_vehicle_id option').attr('disabled', true);
+        //         $("select#issue_vehicle_id option[value='" + vehicle_id + "']").attr('disabled', false);
+        //         $('select#issue_vehicle_id').val(vehicle_id).select2().trigger('change');
 
-                $('input#hid_issue_qty_id').val(qty_id);
-                $('input#quantity').attr('max', qty).val(qty);
-                $('div#modal_issue_reserved_qty').modal();
-            }
-        });
+        //         $('input#hid_issue_qty_id').val(qty_id);
+        //         $('input#quantity').attr('max', qty).val(qty);
+        //         $('div#modal_issue_reserved_qty').modal();
+        //     }
+        // });
 
-        $('button.btn_return_qty').click(function () {
+        $('body').on('click','button.btn_return_qty',function () {
             var issue_id = parseInt($(this).parent().find('input.hid_issue_id').val());
             var item_id = parseInt($(this).parent().find('input.hid_issue_item_id').val());
             var qty = parseInt($(this).parent().find('input.hid_issue_qty').val());
@@ -54,7 +54,7 @@
         });
 
 
-        $('button.IssueDeleteBtn').click(function(){
+            $('body').on('click','button.IssueDeleteBtn',function () {
             var clickedButton = $(this);
             swal({
                 title: '{{__('vms::vehicle.delete_query')}}',
@@ -75,7 +75,7 @@
             });
         });
 
-        $('button.IssueSaveBtn').click(function(){
+        $('body').on('click','button.IssueSaveBtn',function () {
             var clickedButton = $(this);
             swal({
                 title: 'امر اخراج الكميات',
