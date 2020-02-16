@@ -43,7 +43,7 @@
 
                                 <div class="form-group col-md-6">
                                     <label class="control-label mb-10 text-left">الكمية المطلوبة</label>
-                                    <input name="quantity" id="quantity" type="number" min="1"
+                                    <input name="quantity" id="quantity" type="number" min="0.0001" step="0.0001"
                                            class="form-control input-sm"
                                            value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif">
                                 </div>

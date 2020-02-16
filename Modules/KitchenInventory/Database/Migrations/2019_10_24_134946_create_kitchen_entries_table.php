@@ -19,9 +19,9 @@ class CreateKitchenEntriesTable extends Migration
             $table->integer('item_id')->unsigned();
             $table->integer('request_id')->unsigned()->nullable()->default(null);
             $table->integer('invoice_id')->unsigned();
-            $table->double('primary_unit_quantity',7,2);
-            $table->double('unit_quantity_coefficient',7,2);
-            $table->double('secondary_unit_quantity',7,2);
+            $table->decimal('primary_unit_quantity',19,4);
+            $table->decimal('unit_quantity_coefficient',19,4);
+            $table->decimal('secondary_unit_quantity',19,4);
             $table->decimal('primary_unit_price',19,4);
             $table->decimal('secondary_unit_price',19,4);
             $table->decimal('total_price',19,4);

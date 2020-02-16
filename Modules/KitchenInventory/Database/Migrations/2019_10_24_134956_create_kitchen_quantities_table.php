@@ -19,8 +19,8 @@ class CreateKitchenQuantitiesTable extends Migration
             $table->integer('entry_id')->unsigned();
             $table->integer('item_id')->unsigned();
 
-            $table->double('available_primary_quantity',7,2);
-            $table->double('available_secondary_quantity',7,2);
+            $table->decimal('available_primary_quantity',19,4);
+            $table->decimal('available_secondary_quantity',19,4);
 
             $table->foreign('entry_id')->references('id')->on('kitchen_entries');
 
