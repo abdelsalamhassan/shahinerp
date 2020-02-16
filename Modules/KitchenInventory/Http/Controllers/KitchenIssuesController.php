@@ -24,7 +24,7 @@ class KitchenIssuesController extends Controller
         }
         $request->validate([
             'store_item_id' => 'required|integer|exists:kitchen_items,id',
-            'quantity' => 'required|integer|min:1',
+            'quantity' => 'required|integer|min:0.0001',
         ]);
 
         $order = KitchenIssueOrder::find($id);

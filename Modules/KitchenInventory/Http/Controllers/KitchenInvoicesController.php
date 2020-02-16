@@ -224,12 +224,12 @@ class KitchenInvoicesController extends Controller
             'item_id' => 'required|integer|exists:kitchen_items,id',
             'request_id' => 'nullable|integer|exists:kitchen_requests,id',
 //            'invoice_id'                => 'required|integer|exists:kitchen_invoices,id',
-            'primary_unit_quantity' => 'required|numeric|min:0.01',
-            'unit_quantity_coefficient' => 'required|numeric|min:0.01',
+            'primary_unit_quantity' => 'required|numeric|min:0.0001',
+            'unit_quantity_coefficient' => 'required|numeric|min:0.0001',
             'secondary_unit_quantity' => [
                 'required',
                 'numeric',
-                'min:0.01',
+                'min:0.0001',
                 'required_with:primary_unit_quantity,unit_quantity_coefficient',
                 function ($attribute, $value, $fail) use ($request) {
                     if ($value != ($request->primary_unit_quantity * $request->unit_quantity_coefficient)) {
