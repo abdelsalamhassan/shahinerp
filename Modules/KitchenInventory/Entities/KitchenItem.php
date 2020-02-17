@@ -2,6 +2,7 @@
 
 namespace Modules\KitchenInventory\Entities;
 
+use function doubleval;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Management\Entities\User;
@@ -55,7 +56,7 @@ class KitchenItem extends Model
 
     public function getSecondaryQuantityAttribute()
     {
-        return intval($this->itemsQuantity() ->sum('available_secondary_quantity'));
+        return doubleval($this->itemsQuantity() ->sum('available_secondary_quantity'));
     }
 
     public function getPriceAttribute()
