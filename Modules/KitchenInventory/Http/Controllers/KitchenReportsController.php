@@ -9,15 +9,20 @@ use Illuminate\Routing\Controller;
 use Modules\KitchenInventory\Entities\KitchenEntry;
 use Modules\KitchenInventory\Entities\KitchenInvoice;
 use Modules\KitchenInventory\Entities\KitchenIssueOrder;
-use Modules\KitchenInventory\Entities\KitchenItem;
 //use Modules\KitchenInventory\Entities\;
-use Modules\KitchenInventory\Entities\KitchenSupplier;
+use Modules\KitchenInventory\Entities\KitchenItem;
 //PDF
+use Modules\KitchenInventory\Entities\KitchenSupplier;
 use Modules\Management\Entities\User;
 
-use Elibyy\TCPDF\Facades\TCPDF;
+// use Elibyy\TCPDF\Facades\TCPDF as PDF;
+
+// use Dompdf\Adapter\CPDF;
 use PDF;
-   
+use DOMPDF ;
+// use Dompdf\Exception;
+// use Barryvdh\DomPDF\Facade as PDF;
+
 
 class KitchenReportsController extends Controller
 {
@@ -88,20 +93,9 @@ class KitchenReportsController extends Controller
             ->with(['user', 'kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
             ->get();
 
-        //dd($entries);
        
-        $view = \View::make('kitcheninventory::reports.entry',compact('entries'));
-        $html_content = $view->render();
-    //    echo $html_content;
-    //    die();
-        PDF::setRTL(true);
-        PDF::SetFont('aealarabiya', '', 18);
-        PDF::SetTitle('PDF Report');
-        PDF::AddPage('P');
-        PDF::writeHTML($html_content, true, false, true, false, '');
-        PDF::Output('Report.pdf');
-      //  return view('kitcheninventory::reports.entry', compact('entries'));
-       
+        return view('kitcheninventory::reports.entry', compact('entries'));
+
         //return response()->json($entries);
     }
 
@@ -357,26 +351,37 @@ class KitchenReportsController extends Controller
     }
     public function reportPDF(Request $request)
     {
-        
-        // $pdf = DOMPDF::loadView('kitcheninventory::reports.entry', compact('entries'));
-        // return $pdf->download('entries.pdf');
-       
-        $entries = KitchenEntry::whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
-            ->with(['user', 'kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
-            ->get();
-            
-        $view = \View('kitcheninventory::reports.entry',compact('entries'));
-       
-    }
-    public function pdf(){
+        $entries = KitchenEntry::with(['user', 'kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
+        ->get();
 
-        $html_content = $view->render();
        
-        PDF::setRTL(true);
-        PDF::SetFont('aealarabiya', '', 18);
-        PDF::SetTitle('PDF Report');
-        PDF::AddPage('L');
-        PDF::writeHTML($html_content, true, false, true, false, '');
-        PDF::Output('Report.pdf');
+     
+        $pdf = DOMPDF::loadView('kitcheninventory::reports.entryPDF',compact('entries'));
+  
+        return $pdf->download('test.pdf');
+        // $view = \View('kitcheninventory::reports.entryPDF',compact('entries'));
+        // $html_content = $view->render();
+       
+        // PDF::setRTL(true);
+        // PDF::setMargins(5,0);
+       // SetMargins($left,$top,$right = -1,$keepmargins = false);
+        // PDF::SetFont('aealarabiya', '', 18);
+        // PDF::SetTitle('PDF Report');
+        // PDF::AddPage('p');
+        // PDF::writeHTML($html_content, true, false, true, false, '');
+        // PDF::Output('Report.pdf');
+      
     }
+
+    // public function pdf(){
+
+    //     $html_content = $view->render();
+
+    //     PDF::setRTL(true);
+    //     PDF::SetFont('aealarabiya', '', 18);
+    //     PDF::SetTitle('PDF Report');
+    //     PDF::AddPage('L');
+    //     PDF::writeHTML($html_content, true, false, true, false, '');
+    //     PDF::Output('Report.pdf');
+    // }
 }

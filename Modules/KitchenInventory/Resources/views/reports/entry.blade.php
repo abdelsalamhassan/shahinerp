@@ -84,9 +84,9 @@
         </tbody>
     </table>
 </div>
-
+<div id="editor"></div>
 <form action="/kitcheninventory/downloadPDF" method="get">
-   <button>Generate PDF</button>
+   <button id = "cmd">Generate PDF</button>
 </form>
 
 
