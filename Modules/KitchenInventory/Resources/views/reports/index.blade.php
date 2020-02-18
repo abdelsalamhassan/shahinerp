@@ -548,7 +548,7 @@ button.btn_create_new_request:hover>span i {
 
                                 @foreach($finances as $finance)
                                 <option value="{{$finance->id}}">{{$finance->name}}</option>
-                                <option value="1">finanace</option>
+                                <!-- <option value="1">finanace</option> -->
                                 @endforeach
                             </select>
                             <br><br>

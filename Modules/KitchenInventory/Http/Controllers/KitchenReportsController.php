@@ -51,7 +51,7 @@ class KitchenReportsController extends Controller
         //44///////////////////store keeper which already make  //////////////////////////
         $invoiceSupplier = KitchenInvoice::distinct('supplier_id')->pluck('supplier_id');
         $suppliers = KitchenSupplier::whereIn('id', $invoiceSupplier)->get();
-        //dd($suppliers);
+        
         //55///////////////////accounting approved  which already make aprove for invoice //////////////////////////
         $accountingApproval = KitchenInvoice::distinct('accounting_approved_by')->pluck('accounting_approved_by');
         $accountings = User::whereIn('id', $invoiceSupplier)->get();
@@ -93,6 +93,22 @@ class KitchenReportsController extends Controller
             ->with(['user', 'kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
             ->get();
 
+<<<<<<< HEAD
+=======
+        //dd($entries);
+       
+    //     $view = \View::make('kitcheninventory::reports.entry',compact('entries'));
+    //     $html_content = $view->render();
+    // //    echo $html_content;
+    // //    die();
+    //     PDF::setRTL(true);
+    //     PDF::SetFont('aealarabiya', '', 18);
+    //     PDF::SetTitle('PDF Report');
+    //     PDF::AddPage('P');
+    //     PDF::writeHTML($html_content, true, false, true, false, '');
+    //     PDF::Output('Report.pdf');
+        return view('kitcheninventory::reports.entry', compact('entries'));
+>>>>>>> master
        
         return view('kitcheninventory::reports.entry', compact('entries'));
 
@@ -351,6 +367,7 @@ class KitchenReportsController extends Controller
     }
     public function reportPDF(Request $request)
     {
+<<<<<<< HEAD
         $entries = KitchenEntry::with(['user', 'kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
         ->get();
 
@@ -384,4 +401,29 @@ class KitchenReportsController extends Controller
     //     PDF::writeHTML($html_content, true, false, true, false, '');
     //     PDF::Output('Report.pdf');
     // }
+=======
+        
+        $request->validate([
+            'start_date' => 'required|date|before:end_date',
+            'end_date' => 'required|date|after:start_date',
+        ]);
+
+        $entries = KitchenEntry::whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
+            ->with(['user', 'kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
+            ->get();
+
+        //dd($entries);
+       
+        $view = \View('kitcheninventory::reports.entryPDF',compact('entries'));
+        $html_content = $view->render();
+    //    echo $html_content;
+    //    die();
+        PDF::setRTL(true);
+        PDF::SetFont('aealarabiya', '', 18);
+        PDF::SetTitle('PDF Report');
+        PDF::AddPage('P');
+        PDF::writeHTML($html_content, true, false, true, false, '');
+        PDF::Output('Report.pdf');
+    }
+>>>>>>> master
 }
