@@ -10,14 +10,13 @@ use Modules\KitchenInventory\Entities\KitchenEntry;
 use Modules\KitchenInventory\Entities\KitchenInvoice;
 use Modules\KitchenInventory\Entities\KitchenIssueOrder;
 use Modules\KitchenInventory\Entities\KitchenItem;
-//use Modules\KitchenInventory\Entities\;
-use Modules\KitchenInventory\Entities\KitchenSupplier;
-//PDF
 use Maatwebsite\Excel\Facades\Excel;
 use Modules\KitchenInventory\Transformers\EntriesReportCollection;
 use Modules\Management\Entities\User;
-
 use Elibyy\TCPDF\Facades\TCPDF;
+use Modules\KitchenInventory\Entities\KitchenSupplier;
+use PDF;
+
 
 
 class KitchenReportsController extends Controller
@@ -100,6 +99,7 @@ class KitchenReportsController extends Controller
 
         }
         return view('kitcheninventory::reports.entry', compact('entries'));
+
 
         //return response()->json($entries);
     }
