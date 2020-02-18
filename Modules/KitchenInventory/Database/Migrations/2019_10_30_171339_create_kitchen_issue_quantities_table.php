@@ -17,8 +17,8 @@ class CreateKitchenIssueQuantitiesTable extends Migration
             $table->increments('id');
             $table->integer('issue_id')->unsigned();
             $table->integer('quantity_id')->unsigned();
-            $table->double('primary_unit_quantity',7,3);
-            $table->double('secondary_unit_quantity',7,3);
+            $table->decimal('primary_unit_quantity',19,4);
+            $table->decimal('secondary_unit_quantity',19,4);
             $table->decimal('primary_unit_price',19,4);
             $table->decimal('secondary_unit_price',19,4);
             $table->decimal('total_price',19,4);
