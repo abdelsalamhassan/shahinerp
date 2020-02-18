@@ -93,10 +93,6 @@ class KitchenReportsController extends Controller
             ->with(['user', 'kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
             ->get();
 
-<<<<<<< HEAD
-=======
-        //dd($entries);
-       
     //     $view = \View::make('kitcheninventory::reports.entry',compact('entries'));
     //     $html_content = $view->render();
     // //    echo $html_content;
@@ -108,10 +104,8 @@ class KitchenReportsController extends Controller
     //     PDF::writeHTML($html_content, true, false, true, false, '');
     //     PDF::Output('Report.pdf');
         return view('kitcheninventory::reports.entry', compact('entries'));
->>>>>>> master
        
         return view('kitcheninventory::reports.entry', compact('entries'));
-
         //return response()->json($entries);
     }
 
@@ -367,41 +361,6 @@ class KitchenReportsController extends Controller
     }
     public function reportPDF(Request $request)
     {
-<<<<<<< HEAD
-        $entries = KitchenEntry::with(['user', 'kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
-        ->get();
-
-       
-     
-        $pdf = DOMPDF::loadView('kitcheninventory::reports.entryPDF',compact('entries'));
-  
-        return $pdf->download('test.pdf');
-        // $view = \View('kitcheninventory::reports.entryPDF',compact('entries'));
-        // $html_content = $view->render();
-       
-        // PDF::setRTL(true);
-        // PDF::setMargins(5,0);
-       // SetMargins($left,$top,$right = -1,$keepmargins = false);
-        // PDF::SetFont('aealarabiya', '', 18);
-        // PDF::SetTitle('PDF Report');
-        // PDF::AddPage('p');
-        // PDF::writeHTML($html_content, true, false, true, false, '');
-        // PDF::Output('Report.pdf');
-      
-    }
-
-    // public function pdf(){
-
-    //     $html_content = $view->render();
-
-    //     PDF::setRTL(true);
-    //     PDF::SetFont('aealarabiya', '', 18);
-    //     PDF::SetTitle('PDF Report');
-    //     PDF::AddPage('L');
-    //     PDF::writeHTML($html_content, true, false, true, false, '');
-    //     PDF::Output('Report.pdf');
-    // }
-=======
         
         $request->validate([
             'start_date' => 'required|date|before:end_date',
@@ -425,5 +384,4 @@ class KitchenReportsController extends Controller
         PDF::writeHTML($html_content, true, false, true, false, '');
         PDF::Output('Report.pdf');
     }
->>>>>>> master
 }

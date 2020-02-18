@@ -63,6 +63,10 @@
                                         <label class="control-label mb-10 text-left">الكمية القصوى للوحدة الفرعية</label>
                                         <input name="maximum_quantity" id="maximum_quantity" type="number" step="1" class="form-control input-sm" value="{{ $storeItem->maximum_quantity }}" >
                                     </div>
+                                    <div class="form-group col-md-2">
+                                        <label class="control-label mb-10 text-left">الفا كود</label>
+                                        <input name="alpha_code" id="alpha_code" type="text" step="1" class="form-control input-sm" value="{{ $storeItem->alpha_code }}" >
+                                    </div>
                                     <div class="form-group pt-30 col-md-2">
                                         <button type="submit" class="btn btn-primary btn-icon-anim">إضافة</button>
                                         <a href="/kitcheninventory/Items" class="btn btn-default ml-10 btn-icon-anim">

@@ -84,10 +84,10 @@
         </tbody>
     </table>
 </div>
-<div id="editor"></div>
+{{--
+
 <form action="/kitcheninventory/downloadPDF" method="get">
    <button id = "cmd">Generate PDF</button>
 </form>
-
-
+--}}
     @endsection
