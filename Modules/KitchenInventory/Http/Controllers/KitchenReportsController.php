@@ -13,13 +13,11 @@ use Modules\KitchenInventory\Entities\KitchenItem;
 //use Modules\KitchenInventory\Entities\;
 use Modules\KitchenInventory\Entities\KitchenSupplier;
 //PDF
-use Modules\KitchenInventory\Exports\EntriesExport;
 use Maatwebsite\Excel\Facades\Excel;
 use Modules\KitchenInventory\Transformers\EntriesReportCollection;
 use Modules\Management\Entities\User;
 
 use Elibyy\TCPDF\Facades\TCPDF;
-use PDF;
 
 
 class KitchenReportsController extends Controller
@@ -68,7 +66,8 @@ class KitchenReportsController extends Controller
         return view('kitcheninventory::reports.index', compact('pageTitle', 'items', 'suppliers', 'keepers', 'stores', 'accountings', 'finances', 'salesmen'));
     }
 
-    /**
+    /*
+     *
      * Store a newly created resource in storage.
      *
      * @param Request $request
@@ -105,7 +104,8 @@ class KitchenReportsController extends Controller
         //return response()->json($entries);
     }
 
-    /**
+    /*
+     *
      * Store a newly created resource in storage.
      *
      * @param Request $request
@@ -121,6 +121,19 @@ class KitchenReportsController extends Controller
         $issues = KitchenIssueOrder::whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
             ->with(['user', 'issues', 'issues.item', 'issues.issueQuantities'])
             ->get();
+
+
+//        if ($request->export_xls) {
+//            return (new IssuesReport($issues))
+//                ->downloadExcel(
+//                    'entries.xlsx',
+//                    $writerType = null,
+//                    $headings = true
+//                );
+//
+//        }
+
+
 
         return view('kitcheninventory::reports.issue', compact('issues'));
         // return response()->json($issues);
@@ -153,6 +166,16 @@ class KitchenReportsController extends Controller
                 ->with(['user', 'issues.item.itemPrimaryUnit', 'issues.item', 'issues.issueQuantities'])
                 ->get();
         }
+
+        //        if ($request->export_xls) {
+//            return (new IssuesReport($issues))
+//                ->downloadExcel(
+//                    'entries.xlsx',
+//                    $writerType = null,
+//                    $headings = true
+//                );
+//
+//        }
 
         return view('kitcheninventory::reports.keeper', compact('keeper_issues', 'keeper'));
         //return response()->json($keeper_issues, $keeper);
@@ -187,6 +210,17 @@ class KitchenReportsController extends Controller
                 ->get();
         }
 
+
+        //        if ($request->export_xls) {
+//            return (new IssuesReport($issues))
+//                ->downloadExcel(
+//                    'entries.xlsx',
+//                    $writerType = null,
+//                    $headings = true
+//                );
+//
+//        }
+
         return view('kitcheninventory::reports.supplier', compact('supplier', 'supplier_items'));
         //return response()->json($supplier_items);
     }
@@ -206,6 +240,7 @@ class KitchenReportsController extends Controller
             'start_date' => 'required_if:type,date|date|before:end_date|nullable',
             'end_date' => 'required_if:type,date|date|after:start_date|nullable',
         ]);
+
         $item_details = KitchenItem::findOrFail($request->item);
         if ($request->type == 'date') {
             $items = KitchenEntry::where('item_id', $request->item)
@@ -217,14 +252,14 @@ class KitchenReportsController extends Controller
                 ->with(['kitchenItem', 'kitchenRequest', 'kitchenInvoice.supplier', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
                 ->get();
         }
-//        if($request->export_xls){
+
+        if($request->export_xls){
             return (new EntriesReportCollection($items))
                 ->downloadExcel(
                     'entries.xlsx',
-                    $writerType = null,
                     $headings = true
                 );
-//        }
+        }
 
         // dd($item_details);
         //  dd($items);
@@ -264,7 +299,6 @@ class KitchenReportsController extends Controller
         return (new EntriesReportCollection($store))
             ->downloadExcel(
                 'entries.xlsx',
-                $writerType = null,
                 $headings = true
             );
         }
@@ -300,6 +334,17 @@ class KitchenReportsController extends Controller
                 ->with(['supplier', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
                 ->get();
         }
+
+        //        if ($request->export_xls) {
+//            return (new IssuesReport($issues))
+//                ->downloadExcel(
+//                    'entries.xlsx',
+//                    $writerType = null,
+//                    $headings = true
+//                );
+//
+//        }
+
         // dd($salesmen);
         return view('kitcheninventory::reports.salesmen', compact('salesmen', 'salesUser'));
         //return response()->json($salesmen,$salesUser);
@@ -331,6 +376,19 @@ class KitchenReportsController extends Controller
                 ->with(['supplier', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
                 ->get();
         }
+
+
+        //        if ($request->export_xls) {
+//            return (new IssuesReport($issues))
+//                ->downloadExcel(
+//                    'entries.xlsx',
+//                    $writerType = null,
+//                    $headings = true
+//                );
+//
+//        }
+
+
         // dd($accountantUser);
 
         //dd($accountant);
@@ -364,6 +422,17 @@ class KitchenReportsController extends Controller
                 ->with(['supplier', 'items', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
                 ->get();
         }
+
+
+        //        if ($request->export_xls) {
+//            return (new IssuesReport($issues))
+//                ->downloadExcel(
+//                    'entries.xlsx',
+//                    $writerType = null,
+//                    $headings = true
+//                );
+//
+//        }
 
         //  dd($finances);
         return view('kitcheninventory::reports.finantial', compact('finances', 'financeUser'));
