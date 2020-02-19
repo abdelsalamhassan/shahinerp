@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateStoragesTable extends Migration
+class CreateMaintenanceUnitsTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,12 +13,10 @@ class CreateStoragesTable extends Migration
      */
     public function up()
     {
-        Schema::create('storages', function (Blueprint $table) {
+        Schema::create('maintenance_units', function (Blueprint $table) {
             $table->increments('id');
-            $table->string('storage_name_ar');
-            $table->string('storage_name_en');
-            $table->string('location');
-
+            $table->string('unit_name_ar');
+            $table->string('unit_name_en');
 
             $table->timestamps();
         });
@@ -31,6 +29,6 @@ class CreateStoragesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('storages');
+        Schema::dropIfExists('maintenance_units');
     }
 }

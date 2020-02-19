@@ -4,7 +4,7 @@ namespace Modules\Maintenance\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Unit extends Model
+class MaintenanceStorage extends Model
 {
     protected $fillable = [];
 }

@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateMachinesTable extends Migration
+class CreateMaintenanceMachinesTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,15 +13,14 @@ class CreateMachinesTable extends Migration
      */
     public function up()
     {
-        Schema::create('machines', function (Blueprint $table) {
+        Schema::create('maintenance_machines', function (Blueprint $table) {
             $table->increments('id');
             $table->string('machine_name_ar');
             $table->string('machine_name_en');
             $table->string('machine_description');
 
-            $table->integer('storage_id')->unsigned();
-            $table->foreign('storage_id')->references('id')->on('storages');
-
+            $table->integer('maintenance_storage_id')->unsigned();
+            $table->foreign('maintenance_storage_id')->references('id')->on('maintenance_storages');
             $table->timestamps();
         });
     }
@@ -33,6 +32,6 @@ class CreateMachinesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('machines');
+        Schema::dropIfExists('maintenance_machines');
     }
 }

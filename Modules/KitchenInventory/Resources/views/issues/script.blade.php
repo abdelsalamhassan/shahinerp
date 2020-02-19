@@ -3,7 +3,7 @@
 
         $('body').on('click','button.btn_issue_free_qty',function () {
             var item_id = parseInt($(this).parent().find('input.hid_store_item_id').val());
-            var qty = parseInt($(this).parent().find('input.hid_free_qty').val());
+            var qty = parseFloat($(this).parent().find('input.hid_free_qty').val());
             if (isNaN(item_id) || isNaN(qty) || item_id < 1 || qty < 1) {
                 showError('خطا', 'خطا فى بيانات أو كمية الصنف ')
             } else {

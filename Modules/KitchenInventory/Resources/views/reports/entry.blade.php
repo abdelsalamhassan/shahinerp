@@ -87,7 +87,9 @@
 {{--
 
 <form action="/kitcheninventory/downloadPDF" method="get">
-   <button id = "cmd">Generate PDF</button>
+   <button>Generate PDF</button>
 </form>
 --}}
+
+
     @endsection

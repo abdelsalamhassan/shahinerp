@@ -10,6 +10,7 @@ use Modules\KitchenInventory\Entities\KitchenEntry;
 use Modules\KitchenInventory\Entities\KitchenInvoice;
 use Modules\KitchenInventory\Entities\KitchenIssueOrder;
 use Modules\KitchenInventory\Entities\KitchenItem;
+<<<<<<< HEAD
 use Maatwebsite\Excel\Facades\Excel;
 use Modules\KitchenInventory\Transformers\EntriesReportCollection;
 use Modules\Management\Entities\User;
@@ -18,6 +19,16 @@ use Modules\KitchenInventory\Entities\KitchenSupplier;
 use PDF;
 
 
+=======
+//use Modules\KitchenInventory\Entities\;
+use Modules\KitchenInventory\Entities\KitchenSupplier;
+//PDF
+use Modules\Management\Entities\User;
+
+use Elibyy\TCPDF\Facades\TCPDF;
+use PDF;
+   
+>>>>>>> master
 
 class KitchenReportsController extends Controller
 {
@@ -89,6 +100,7 @@ class KitchenReportsController extends Controller
             ->with(['user', 'kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
             ->get();
 
+<<<<<<< HEAD
         if ($request->export_xls) {
             return (new EntriesReportCollection($entries))
                 ->downloadExcel(
@@ -101,6 +113,22 @@ class KitchenReportsController extends Controller
         return view('kitcheninventory::reports.entry', compact('entries'));
 
 
+=======
+        //dd($entries);
+       
+    //     $view = \View::make('kitcheninventory::reports.entry',compact('entries'));
+    //     $html_content = $view->render();
+    // //    echo $html_content;
+    // //    die();
+    //     PDF::setRTL(true);
+    //     PDF::SetFont('aealarabiya', '', 18);
+    //     PDF::SetTitle('PDF Report');
+    //     PDF::AddPage('P');
+    //     PDF::writeHTML($html_content, true, false, true, false, '');
+    //     PDF::Output('Report.pdf');
+        return view('kitcheninventory::reports.entry', compact('entries'));
+       
+>>>>>>> master
         //return response()->json($entries);
     }
 

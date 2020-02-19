@@ -123,11 +123,7 @@
     //route for pdf download
     Route::get('downloadPDF' , 'KitchenReportsController@reportPDF');
 
-        // Route:Route::get('/downloadPDF' , function(){
-        //     $pdf = DOMPDF::loadView('kitcheninventory::reports.entryPDF', compact('entries'));
-  
-        // return $pdf->download('test.pdf');
-        // });
+        
     //</editor-fold>
 });
   

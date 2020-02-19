@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateShelvesTable extends Migration
+class CreateMaintenanceTypesTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,13 +13,10 @@ class CreateShelvesTable extends Migration
      */
     public function up()
     {
-        Schema::create('shelves', function (Blueprint $table) {
+        Schema::create('maintenance_types', function (Blueprint $table) {
             $table->increments('id');
-            $table->string('shelve_name_ar');
-            $table->string('shelve_name_en');
-
-            $table->integer('storage_id')->unsigned();
-            $table->foreign('storage_id')->references('id')->on('storages');
+            $table->string('type_name_ar');
+            $table->string('type_name_en');
             $table->timestamps();
         });
     }
@@ -31,6 +28,6 @@ class CreateShelvesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('shelves');
+        Schema::dropIfExists('maintenance_types');
     }
 }
