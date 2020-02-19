@@ -10,25 +10,12 @@ use Modules\KitchenInventory\Entities\KitchenEntry;
 use Modules\KitchenInventory\Entities\KitchenInvoice;
 use Modules\KitchenInventory\Entities\KitchenIssueOrder;
 use Modules\KitchenInventory\Entities\KitchenItem;
-<<<<<<< HEAD
-use Maatwebsite\Excel\Facades\Excel;
 use Modules\KitchenInventory\Transformers\EntriesReportCollection;
+use Modules\KitchenInventory\Transformers\InvoicesReportCollection;
+use Modules\KitchenInventory\Transformers\IssueOrdersReportCollection;
 use Modules\Management\Entities\User;
-use Elibyy\TCPDF\Facades\TCPDF;
 use Modules\KitchenInventory\Entities\KitchenSupplier;
-use PDF;
 
-
-=======
-//use Modules\KitchenInventory\Entities\;
-use Modules\KitchenInventory\Entities\KitchenSupplier;
-//PDF
-use Modules\Management\Entities\User;
-
-use Elibyy\TCPDF\Facades\TCPDF;
-use PDF;
-   
->>>>>>> master
 
 class KitchenReportsController extends Controller
 {
@@ -70,8 +57,6 @@ class KitchenReportsController extends Controller
         $sales = KitchenInvoice::distinct('saved_by')->pluck('saved_by');
         $salesmen = User::whereIn('id', $sales)->get();
 
-        // return response()->json(['items'=>$items]);
-        // return response()->json(['items'=>$items,'supplier'=>$supplier,'keepers'=>$keepers,'stores'=>$stores,'accountings'=>$accountings,'finances'=>$finances]);
 
         return view('kitcheninventory::reports.index', compact('pageTitle', 'items', 'suppliers', 'keepers', 'stores', 'accountings', 'finances', 'salesmen'));
     }
@@ -84,10 +69,6 @@ class KitchenReportsController extends Controller
      *
      * @return Response
      */
-    public function test()
-    {
-        return view('kitcheninventory::reports.main');
-    }
 
     public function entryReport(Request $request)
     {
@@ -100,36 +81,16 @@ class KitchenReportsController extends Controller
             ->with(['user', 'kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
             ->get();
 
-<<<<<<< HEAD
         if ($request->export_xls) {
             return (new EntriesReportCollection($entries))
                 ->downloadExcel(
-                    'entries.xlsx',
+                    'entriesReport.xlsx',
                     $writerType = null,
                     $headings = true
                 );
-
         }
         return view('kitcheninventory::reports.entry', compact('entries'));
 
-
-=======
-        //dd($entries);
-       
-    //     $view = \View::make('kitcheninventory::reports.entry',compact('entries'));
-    //     $html_content = $view->render();
-    // //    echo $html_content;
-    // //    die();
-    //     PDF::setRTL(true);
-    //     PDF::SetFont('aealarabiya', '', 18);
-    //     PDF::SetTitle('PDF Report');
-    //     PDF::AddPage('P');
-    //     PDF::writeHTML($html_content, true, false, true, false, '');
-    //     PDF::Output('Report.pdf');
-        return view('kitcheninventory::reports.entry', compact('entries'));
-       
->>>>>>> master
-        //return response()->json($entries);
     }
 
     /*
@@ -151,20 +112,16 @@ class KitchenReportsController extends Controller
             ->get();
 
 
-//        if ($request->export_xls) {
-//            return (new IssuesReport($issues))
-//                ->downloadExcel(
-//                    'entries.xlsx',
-//                    $writerType = null,
-//                    $headings = true
-//                );
-//
-//        }
-
-
+        if ($request->export_xls) {
+            return (new IssueOrdersReportCollection($issues))
+                ->downloadExcel(
+                    'issuesReport.xlsx',
+                    $writerType = null,
+                    $headings = true
+                );
+        }
 
         return view('kitcheninventory::reports.issue', compact('issues'));
-        // return response()->json($issues);
     }
 
     /**
@@ -183,7 +140,6 @@ class KitchenReportsController extends Controller
             'end_date' => 'required_if:type,date|date|after:start_date|nullable',
         ]);
         $keeper = User::findOrFail($request->keeper);
-        //dd($keeper);
         if ($request->type == 'date') {
             $keeper_issues = KitchenIssueOrder::where('added_by', $request->keeper)
                 ->whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
@@ -194,19 +150,15 @@ class KitchenReportsController extends Controller
                 ->with(['user', 'issues.item.itemPrimaryUnit', 'issues.item', 'issues.issueQuantities'])
                 ->get();
         }
-
-        //        if ($request->export_xls) {
-//            return (new IssuesReport($issues))
-//                ->downloadExcel(
-//                    'entries.xlsx',
-//                    $writerType = null,
-//                    $headings = true
-//                );
-//
-//        }
-
+                if ($request->export_xls) {
+                return (new IssueOrdersReportCollection($keeper_issues))
+                ->downloadExcel(
+                    'StoreReport.xlsx',
+                    $writerType = null,
+                    $headings = true
+                );
+        }
         return view('kitcheninventory::reports.keeper', compact('keeper_issues', 'keeper'));
-        //return response()->json($keeper_issues, $keeper);
     }
 
     /**
@@ -218,7 +170,6 @@ class KitchenReportsController extends Controller
      */
     public function supplierReport(Request $request)
     {
-        // dd($request->all());
         $request->validate([
             'supplier' => 'required|integer',
             'type' => 'required|string',
@@ -237,20 +188,15 @@ class KitchenReportsController extends Controller
                 ->with(['items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
                 ->get();
         }
-
-
-        //        if ($request->export_xls) {
-//            return (new IssuesReport($issues))
-//                ->downloadExcel(
-//                    'entries.xlsx',
-//                    $writerType = null,
-//                    $headings = true
-//                );
-//
-//        }
-
+         if ($request->export_xls) {
+            return (new InvoicesReportCollection($supplier_items))
+            ->downloadExcel(
+                'SuppliersReport.xlsx',
+                $writerType = null,
+                $headings = true
+            );
+        }
         return view('kitcheninventory::reports.supplier', compact('supplier', 'supplier_items'));
-        //return response()->json($supplier_items);
     }
 
     /**
@@ -284,15 +230,12 @@ class KitchenReportsController extends Controller
         if($request->export_xls){
             return (new EntriesReportCollection($items))
                 ->downloadExcel(
-                    'entries.xlsx',
+                    'ItemsReport.xlsx',
+                    $writerType = null,
                     $headings = true
                 );
         }
-
-        // dd($item_details);
-        //  dd($items);
         return view('kitcheninventory::reports.item', compact('items', 'item_details'));
-        //  return response()->json($items,$item_details);
     }
 
     /**
@@ -326,13 +269,12 @@ class KitchenReportsController extends Controller
         if($request->export_xls){
         return (new EntriesReportCollection($store))
             ->downloadExcel(
-                'entries.xlsx',
+                'StoreKeeper.xlsx',
+                $writerType = null,
                 $headings = true
             );
         }
-        //dd($store);
         return view('kitcheninventory::reports.store', compact('store', 'storeKeeper'));
-        //  return response()->json($storeKeeper, $store);
     }
 
     /**
@@ -362,20 +304,15 @@ class KitchenReportsController extends Controller
                 ->with(['supplier', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
                 ->get();
         }
-
-        //        if ($request->export_xls) {
-//            return (new IssuesReport($issues))
-//                ->downloadExcel(
-//                    'entries.xlsx',
-//                    $writerType = null,
-//                    $headings = true
-//                );
-//
-//        }
-
-        // dd($salesmen);
+                if ($request->export_xls) {
+                return (new InvoicesReportCollection($salesmen))
+                ->downloadExcel(
+                    'SalesmenReport.xlsx',
+                    $writerType = null,
+                    $headings = true
+                );
+        }
         return view('kitcheninventory::reports.salesmen', compact('salesmen', 'salesUser'));
-        //return response()->json($salesmen,$salesUser);
     }
 
     /**
@@ -405,23 +342,15 @@ class KitchenReportsController extends Controller
                 ->get();
         }
 
-
-        //        if ($request->export_xls) {
-//            return (new IssuesReport($issues))
-//                ->downloadExcel(
-//                    'entries.xlsx',
-//                    $writerType = null,
-//                    $headings = true
-//                );
-//
-//        }
-
-
-        // dd($accountantUser);
-
-        //dd($accountant);
+        if ($request->export_xls) {
+        return (new InvoicesReportCollection($accountant))
+        ->downloadExcel(
+            'AccountantsReport.xlsx',
+            $writerType = null,
+            $headings = true
+        );
+        }
         return view('kitcheninventory::reports.accounting', compact('accountantUser', 'accountant'));
-        // return response()->json($accountant,$accountantUser);
     }
 
     /**
@@ -451,46 +380,17 @@ class KitchenReportsController extends Controller
                 ->get();
         }
 
+        if ($request->export_xls) {
+        return (new InvoicesReportCollection($finances))
+        ->downloadExcel(
+            'ChefAccountantReport.xlsx',
+            $writerType = null,
+            $headings = true
+        );
+        }
 
-        //        if ($request->export_xls) {
-//            return (new IssuesReport($issues))
-//                ->downloadExcel(
-//                    'entries.xlsx',
-//                    $writerType = null,
-//                    $headings = true
-//                );
-//
-//        }
-
-        //  dd($finances);
         return view('kitcheninventory::reports.finantial', compact('finances', 'financeUser'));
-        // return response()->json($finance,$financeUser);
     }
 
 
-    public function reportPDF(Request $request)
-    {
-
-        $request->validate([
-            'start_date' => 'required|date|before:end_date',
-            'end_date' => 'required|date|after:start_date',
-        ]);
-
-        $entries = KitchenEntry::whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
-            ->with(['user', 'kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
-            ->get();
-
-        //dd($entries);
-
-        $view = \View('kitcheninventory::reports.entryPDF', compact('entries'));
-        $html_content = $view->render();
-        //    echo $html_content;
-        //    die();
-        PDF::setRTL(true);
-        PDF::SetFont('aealarabiya', '', 18);
-        PDF::SetTitle('PDF Report');
-        PDF::AddPage('P');
-        PDF::writeHTML($html_content, true, false, true, false, '');
-        PDF::Output('Report.pdf');
-    }
 }

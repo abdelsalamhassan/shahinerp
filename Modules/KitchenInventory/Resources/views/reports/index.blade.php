@@ -51,8 +51,8 @@ button.btn_create_new_request:hover>span i {
                             <div class="row">
                                 <div class='col-sm-6'>
                                     <div class="form-group">
-                                        <div class='input-group date datetimepicker1' id=''>
-                                            <input type='text' name="start_date" class="form-control" placeholder="تاريخ بداية التقرير" />
+                                        <div class='input-group date datetimepicker1 ' >
+                                            <input type='text' name="start_date" class="form-control" placeholder="تاريخ بداية التقرير" required/>
                                             <span class="input-group-addon">
                                                 <span class="glyphicon glyphicon-calendar"></span>
                                             </span>
@@ -61,8 +61,8 @@ button.btn_create_new_request:hover>span i {
                                 </div>
                                 <div class='col-sm-6'>
                                     <div class="form-group">
-                                        <div class='input-group date datetimepicker1' id=''>
-                                            <input type='text' name="end_date" class="form-control" placeholder="تاريخ نهاية التقرير" />
+                                        <div class='input-group date datetimepicker1' >
+                                            <input type='text' name="end_date" class="form-control" placeholder="تاريخ نهاية التقرير" required/>
                                             <span class="input-group-addon">
                                                 <span class="glyphicon glyphicon-calendar"></span>
                                             </span>
@@ -70,6 +70,17 @@ button.btn_create_new_request:hover>span i {
                                     </div>
                                 </div>
                             </div>
+                            <br>
+                            <div class="form-group">
+                                <div class='col-sm-12'>
+                                    <div class="form-group">
+                                        <div class="checkbox checkbox-danger">
+                                            <input id="checkbox_1" type="checkbox" name="export_xls" value='true'>
+                                            <label for="checkbox_1"><span class="fa fa-file-excel-o"> Excel </span></label>
+                                        </div>
+                                    </div>
+                                </div>
+                                </div>
                             <br>
                             <!--------------------------------------------------------------------------------->
 
@@ -134,6 +145,17 @@ button.btn_create_new_request:hover>span i {
                                 </div>
                             </div>
                             <br>
+                            <div class="form-group">
+                                <div class='col-sm-12'>
+                                    <div class="form-group">
+                                        <div class="checkbox checkbox-danger">
+                                            <input id="checkbox_1" type="checkbox" name="export_xls" value='true'>
+                                            <label for="checkbox_1"><span class="fa fa-file-excel-o"> Excel </span></label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <br>
                             <!-- ------------------------------------------------------->
                         </form>
                     </div>
@@ -158,7 +180,7 @@ button.btn_create_new_request:hover>span i {
                         <i class="zmdi zmdi-chevron-up"></i>
                     </a>
                 </div>
-                <div class="clearfix">طلب تقرير أمين المستودع</div>
+                <div class="clearfix">طلب تقرير أمين ادخال المواد للمستودع</div>
             </div>
 
             <div class="panel-wrapper collapse in" id="collapse_3">
@@ -203,7 +225,19 @@ button.btn_create_new_request:hover>span i {
                                 </div>
                             </div>
 
-                            <br><br><br>
+                            <br>
+                            <div class="form-group">
+                                <div class='col-sm-12'>
+                                    <div class="form-group">
+                                        <div class="checkbox checkbox-danger">
+                                            <input id="checkbox_1" type="checkbox" name="export_xls" value='true'>
+                                            <label for="checkbox_1"><span class="fa fa-file-excel-o"> Excel </span></label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <br>
+                            <br><br>
                             <!--------------------------------------------------------------------------------->
 
 
@@ -280,7 +314,19 @@ button.btn_create_new_request:hover>span i {
                                 </div>
                             </div>
 
-                            <br><br><br>
+                            <br>
+                            <div class="form-group">
+                                <div class='col-sm-12'>
+                                    <div class="form-group">
+                                        <div class="checkbox checkbox-danger">
+                                            <input id="checkbox_1" type="checkbox" name="export_xls" value='true'>
+                                            <label for="checkbox_1"><span class="fa fa-file-excel-o"> Excel </span></label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <br>
+                            <br><br>
 
                             <button
                                 class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
@@ -312,7 +358,7 @@ button.btn_create_new_request:hover>span i {
                         <i class="zmdi zmdi-chevron-up"></i>
                     </a>
                 </div>
-                <div class="clearfix">تقرير الأصناف الموجودة فى المطبخ</div>
+                <div class="clearfix">تقرير الأصناف بالاسعار و الكميات المختلفة</div>
             </div>
             <div class="panel-wrapper collapse in" id="collapse_5">
                 <div class="panel-body">
@@ -358,7 +404,19 @@ button.btn_create_new_request:hover>span i {
                                 </div>
                             </div>
 
-                            <br><br><br>
+                            <br>
+                            <div class="form-group">
+                                <div class='col-sm-12'>
+                                    <div class="form-group">
+                                        <div class="checkbox checkbox-danger">
+                                            <input id="checkbox_1" type="checkbox" name="export_xls" value='true'>
+                                            <label for="checkbox_1"><span class="fa fa-file-excel-o"> Excel </span></label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <br>
+                            <br><br>
                             <!--------------------------------------------------------------------------------->
                             <button 
                                 class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
@@ -429,7 +487,19 @@ button.btn_create_new_request:hover>span i {
                                     </span>
                                 </div>
                             </div>
-                            <br><br><br>
+                            <br>
+                            <div class="form-group">
+                                <div class='col-sm-12'>
+                                    <div class="form-group">
+                                        <div class="checkbox checkbox-danger">
+                                            <input id="checkbox_1" type="checkbox" name="export_xls" value='true'>
+                                            <label for="checkbox_1"><span class="fa fa-file-excel-o"> Excel </span></label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <br>
+                            <br><br>
                             <!--------------------------------------------------------------------------------->
                             <button 
                                 class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
@@ -460,7 +530,7 @@ button.btn_create_new_request:hover>span i {
                         <i class="zmdi zmdi-chevron-up"></i>
                     </a>
                 </div>
-                <div class="clearfix">ssss</div>
+                <div class="clearfix">تقرير المحاسب الموافق على الفاتورة</div>
             </div>
             <div class="panel-wrapper collapse in" id="collapse_7">
                 <div class="panel-body">
@@ -505,7 +575,19 @@ button.btn_create_new_request:hover>span i {
                                 </div>
                             </div>
 
-                            <br><br><br>
+                            <br>
+                            <div class="form-group">
+                                <div class='col-sm-12'>
+                                    <div class="form-group">
+                                        <div class="checkbox checkbox-danger">
+                                            <input id="checkbox_1" type="checkbox" name="export_xls" value='true'>
+                                            <label for="checkbox_1"><span class="fa fa-file-excel-o"> Excel </span></label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <br>
+                            <br><br>
                             <!--------------------------------------------------------------------------------->
                             <button
                                 class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
@@ -533,7 +615,7 @@ button.btn_create_new_request:hover>span i {
                         <i class="zmdi zmdi-chevron-up"></i>
                     </a>
                 </div>
-                <div class="clearfix">ssss</div>
+                <div class="clearfix">تقرير المدير الموافق على الفاتورة</div>
             </div>
             <div class="panel-wrapper collapse in" id="collapse_8">
                 <div class="panel-body">
@@ -581,7 +663,19 @@ button.btn_create_new_request:hover>span i {
                                 </div>
                             </div>
 
-                            <br><br><br>
+                            <br>
+                            <div class="form-group">
+                                <div class='col-sm-12'>
+                                    <div class="form-group">
+                                        <div class="checkbox checkbox-danger">
+                                            <input id="checkbox_1" type="checkbox" name="export_xls" value='true'>
+                                            <label for="checkbox_1"><span class="fa fa-file-excel-o"> Excel </span></label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <br>
+                            <br><br>
                             <!--------------------------------------------------------------------------------->
                             <button
                                 class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
