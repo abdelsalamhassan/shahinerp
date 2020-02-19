@@ -1,0 +1,45 @@
+<?php
+
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
+
+class CreateKitchenRequestItemsTable extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('kitchen_request_items', function (Blueprint $table) {
+            $table->increments('id');
+            $table->integer('request_id')->unsigned();
+            $table->integer('item_id')->unsigned();
+            $table->text('quantity');
+            $table->integer('stock_quantity');
+            $table->text('item_notes')->nullable()->default(null);
+            $table->integer('added_by')->unsigned();
+
+            $table->foreign('request_id')->references('id')->on('kitchen_requests');
+            $table->foreign('item_id')->references('id')->on('kitchen_items');
+            $table->foreign('added_by')->references('id')->on('users');
+
+            $table->timestamps();
+            $table->softDeletes();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::disableForeignKeyConstraints();
+        Schema::dropIfExists('kitchen_request_items');
+        Schema::enableForeignKeyConstraints();
+    }
+}
