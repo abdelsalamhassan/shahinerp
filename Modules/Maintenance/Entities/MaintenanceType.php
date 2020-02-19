@@ -6,5 +6,10 @@ use Illuminate\Database\Eloquent\Model;
 
 class MaintenanceType extends Model
 {
-    protected $fillable = [];
+    protected $guarded = [];
+
+    public function items()
+    {
+        return $this->hasMany(MaintenanceType::class);
+    }
 }
