@@ -1,15 +1,117 @@
 @extends('layouts.main')
 
 @section('pageContent')
-    <form>
-        <div class="form-group">
-            <label class="control-label mb-10 text-left">اسم المخزن بالعربى </label>
-            <input type="text" class="form-control">
-        </div>
-        <div class="form-group">
-            <label class="control-label mb-10 text-left">اسم المخزن بالانجليزيه </label>
-            <input type="text" class="form-control" placeholder="">
+
+        <div class="col-md-12">
+            <div class="panel panel-default card-view border-panel">
+                <div class="refresh-container">
+                    <div class="la-anim-1"></div>
+                </div>
+                <div class="panel-heading">
+                    <div class="pull-left">
+                        <h6 class="panel-title txt-dark">إضافة مخزن جديد</h6>
+                    </div>
+                    <div class="pull-right">
+                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
+                            <i class="zmdi zmdi-chevron-down"></i>
+                            <i class="zmdi zmdi-chevron-up"></i>
+                        </a>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                <div  id="collapse_1" class="panel-wrapper collapse in">
+                    <div  class="panel-body">
+                        <div class="form-wrap">
+
+                            <form action="/maintenance/storages" method="POST" >
+                                @csrf
+                                @method('POST')
+
+                                <div class="form-group">
+                                    <label for="">اسم المخزن بالعربى</label>
+                                    <input type="text" name="storage_name_ar" class="form-control input-sm" value="{{old('storage_name_ar')}}" >
+                                </div>
+                                <div class="form-group">
+                                    <label for="">اسم المخزن انجليزى</label>
+                                    <input type="text" name="storage_name_en"  class="form-control input-sm" value="{{old('storage_name_en')}}">
+                                </div>
+                                <div class="form-gro">
+                                    <label for="">موقع المخزن</label>
+                                    <input type="text" class="form-control input-sm" name="location" value="{{old('location')}}">
+                                </div>
+
+                                <div class="form-group pt-30 col-md-2">
+                                    <button type="submit" class="glyphicon glyphicon-plus btn btn-primary "> اضافة</button>
+                                </div>
+
+                            </form>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
         </div>
 
-    </form>
-@endsection
+              {{--End Of Create --}}
+    <div class="col-sm-12">
+        <div class="panel panel-default border-panel card-view">
+            <div class="panel-heading">
+                <div class="pull-left">
+                    <h6 class="panel-title txt-dark">أصناف المواد</h6>
+                </div>
+                <div class="clearfix"></div>
+            </div><br>
+            {{--<div>--}}
+                {{--<button class="btn btn-primary "><a href="storages/create">Add new Storage</a></button>--}}
+            {{--</div>--}}
+            <div class="panel-wrapper collapse in">
+                <div class="panel-body">
+                    <div class="table-wrap">
+                        <div class="table-responsive">
+                            <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
+                                <thead class="bg-primary txt-light">
+                                <tr>
+                                    <th>#</th>
+                                    <th>arabic name</th>
+                                    <th>english name</th>
+                                    <th>location</th>
+                                    <th>options</th>
+                                </tr>
+                                </thead>
+
+                                <tbody>
+                                @forelse($storages as $storage)
+                                    <tr>
+                                           <td>{{$loop->iteration}}</td>
+                                            <td>{{$storage->storage_name_ar}}</td>
+                                            <td>{{$storage->storage_name_en}}</td>
+                                            <td>{{$storage->location}}</td>
+                                        <td>
+
+                                            <a href="/maintenance/storages/{{$storage->id}}/edit">
+                                                <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                                    <i class="fa fa-pencil"></i>
+                                                </button>
+                                            </a>
+                                            <form class="inline-block frm_del_vClassification" method="post" action="/maintenance/storages/{{$storage->id}}">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                @empty
+                                @endforelse
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    @endsection

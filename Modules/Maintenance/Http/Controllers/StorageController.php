@@ -2,9 +2,15 @@
 
 namespace Modules\Maintenance\Http\Controllers;
 
+//use function GuzzleHttp\Promise\all;
+use foo\bar;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+//use Illuminate\Support\Facades\Validator;
+use Modules\Maintenance\Entities\MaintenanceItem;
+use Modules\Maintenance\Entities\MaintenanceStorage;
+use function Sodium\compare;
 
 class StorageController extends Controller
 {
@@ -14,7 +20,13 @@ class StorageController extends Controller
      */
     public function index()
     {
-        return view('maintenance::storages.index');
+
+        $pageTitle="Maintenance";
+        $storages=MaintenanceStorage::all();
+
+        return view('maintenance::storages.index',compact(['pageTitle','storages']));
+
+
     }
 
     /**
@@ -23,7 +35,9 @@ class StorageController extends Controller
      */
     public function create()
     {
-        return view('maintenance::create');
+//        $pageTitle = "اضافة مخزن جديد";
+//
+//        return view('maintenance::storages.create',compact('pageTitle'));
     }
 
     /**
@@ -33,7 +47,30 @@ class StorageController extends Controller
      */
     public function store(Request $request)
     {
-        //
+
+
+
+        $request->validate([
+                'storage_name_ar'=>'required|string',
+                'storage_name_en'=>'required|string',
+                'location'=>'required'
+            ]);
+
+//           $storages= new  MaintenanceStorage([
+//               'storage_name_ar' => $request->storage_name_ar,
+//               'storage_name_en' => $request->storage_name_en,
+//               'location' => $request->location,
+//           ]);
+        $storages = new  MaintenanceStorage($request->all());
+        //dd($storages);
+        if($storages->save()){
+//            return redirect()->route('storages.index')->with('success_msg','تمت عملية الإضافة بنجاح');
+          return back()->with('success_msg','تمت عملية الإضافة بنجاح');
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
+        }
+
+
     }
 
     /**
@@ -51,9 +88,12 @@ class StorageController extends Controller
      * @param int $id
      * @return Response
      */
-    public function edit($id)
+    public function edit(MaintenanceStorage $storage)
     {
-        return view('maintenance::edit');
+        $pageTitle = 'تعديل مادة';
+
+//
+        return view('maintenance::storages.edit',compact(['pageTitle','storage']));
     }
 
     /**
@@ -62,9 +102,28 @@ class StorageController extends Controller
      * @param int $id
      * @return Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, MaintenanceStorage $storage)
     {
-        //
+
+        $request->validate([
+            'storage_name_ar'=>'required|string',
+            'storage_name_en' =>'required|string',
+            'location'=>'required',
+        ]);
+
+              //MaintenanceStorage::update($storage);
+        $storage->storage_name_ar = $request->storage_name_ar;
+        $storage->storage_name_en = $request->storage_name_en;
+        $storage->location = $request->location;
+
+        if($storage->save())
+        {
+            return redirect('maintenance/storages')->with('success_msg','تمت عملية التعديل بنجاح');
+        }
+        else
+        {
+            return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
+        }
     }
 
     /**
@@ -72,8 +131,12 @@ class StorageController extends Controller
      * @param int $id
      * @return Response
      */
-    public function destroy($id)
+    public function destroy(MaintenanceStorage $storage )
     {
-        //
+        if($storage->delete()){
+            return back()->with('success_msg','تمت عملية الحذف بنجاح');
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+        }
     }
 }

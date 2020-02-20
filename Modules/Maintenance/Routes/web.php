@@ -13,6 +13,16 @@
 
 Route::prefix('maintenance')->group(function() {
     Route::get('/', 'MaintenanceController@index');
-    Route::get('/check','StorageController@index');
 
+    Route::get('/storages','StorageController@index');
+    Route::post('/storages','StorageController@store');
+   // Route::get('/storages/create','StorageController@create');
+    Route::get('/storages/{storage}/edit','StorageController@edit');
+    Route::put('storages/{storage}','StorageController@update');
+    Route::delete('storages/{storage}','StorageController@destroy');
+
+  //Route::resource('/storages','StorageController');
+
+
+    Route::resource('units','UnitController');
 });
