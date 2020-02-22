@@ -54,8 +54,6 @@
                 <td class="tbl_td">{{ $finance->total_amount}}</td>
                 <td class="tbl_td">{{ $finance->supplier->supplier_name_ar}}</td>
                 <td class="tbl_td">{{ $finance->invoice_date}}</td>
-              
-               
             </tr>
           
             @empty

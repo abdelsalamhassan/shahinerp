@@ -47,11 +47,11 @@ class KitchenReportsController extends Controller
 
         //55///////////////////accounting approved  which already make aprove for invoice //////////////////////////
         $accountingApproval = KitchenInvoice::distinct('accounting_approved_by')->pluck('accounting_approved_by');
-        $accountings = User::whereIn('id', $invoiceSupplier)->get();
+        $accountings = User::whereIn('id', $accountingApproval)->get();
 
         //---66--------------finance approval which already make aprove for invoice ------------------------///
         $financeApproval = KitchenInvoice::distinct('finance_approved_by')->pluck('finance_approved_by');
-        $finances = User::whereIn('id', $invoiceSupplier)->get();
+        $finances = User::whereIn('id', $financeApproval)->get();
 
         //---77-------------------------------------------------------------------------------------------///
         $sales = KitchenInvoice::distinct('saved_by')->pluck('saved_by');
@@ -341,8 +341,9 @@ class KitchenReportsController extends Controller
                 ->with(['supplier', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
                 ->get();
         }
-
+        dd($accountant);
         if ($request->export_xls) {
+            dd($accountant);
         return (new InvoicesReportCollection($accountant))
         ->downloadExcel(
             'AccountantsReport.xlsx',

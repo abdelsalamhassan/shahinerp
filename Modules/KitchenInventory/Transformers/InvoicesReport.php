@@ -17,17 +17,11 @@ class InvoicesReport extends Resource
         return [
 
             'id'=>$this->id,
-            'user_name'=>$this->user->name,
-            'item_name'=>$this->kitchenItem->item_description_ar,
-            'primary_quantity'=>$this->primary_unit_quantity,
-            'primary_unit'=>$this->kitchenItem->itemPrimaryUnit->item_unit_ar,
-            'primary_price'=>$this->primary_unit_price,
-            'secondary_quantity'=>$this->secondary_unit_quantity,
-            'secondary_unit'=>$this->kitchenItem->itemSecondaryUnit->item_unit_ar,
-            'secondary_price'=>$this->secondary_unit_price,
-            'invoice_number'=>$this->kitchenInvoice->invoice_number,
-            'total_price'=>$this->total_price,
-            'expiry_date'=>$this->expiry_date,
+            'Invoice Number'=>$this->invoice_number,
+            'Total Price'=>$this->total_amount,
+            'Supplier Name'=>$this->supplier->supplier_name_ar,
+            'Invoice Date'=>$this->invoice_date,
+            'Created By'=>$this->user->name,
 
         ];
     }

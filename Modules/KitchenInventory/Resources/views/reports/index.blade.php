@@ -25,8 +25,8 @@ button.btn_create_new_request:hover>span i {
                     <h6 class="panel-title txt-dark">المدخلات اليومية </h6>
                 </div>
                 <div class="pull-right">
-                    <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1"
-                        aria-expanded="true">
+                    <a class="pull-left inline-block mr-15 collapsed" data-toggle="collapse" href="#collapse_1"
+                        aria-expanded="false">
                         <i class="zmdi zmdi-chevron-down"></i>
                         <i class="zmdi zmdi-chevron-up"></i>
                     </a>
@@ -99,8 +99,8 @@ button.btn_create_new_request:hover>span i {
                 </div>
 
                 <div class="pull-right">
-                    <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_2"
-                        aria-expanded="true">
+                    <a class="pull-left inline-block mr-15 collapsed" data-toggle="collapse" href="#collapse_2"
+                        aria-expanded="false">
                         <i class="zmdi zmdi-chevron-down"></i>
                         <i class="zmdi zmdi-chevron-up"></i>
                     </a>
