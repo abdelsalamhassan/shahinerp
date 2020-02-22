@@ -1,0 +1,109 @@
+<?php
+
+namespace Modules\Maintenance\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Illuminate\Routing\Controller;
+use Illuminate\Validation\Rule;
+use Modules\Maintenance\Entities\MaintenanceShelve;
+use Modules\Maintenance\Entities\MaintenanceStorage;
+
+class ShelveController extends Controller
+{
+
+    public function index()
+    {
+        $pageTitle = 'الأرفف';
+        $shelves = MaintenanceShelve::all();
+        $storages = MaintenanceStorage::all();
+        return view('maintenance::shelves.index',compact(['pageTitle','shelves','storages']));
+
+    }//end of index function
+
+
+    public function create()
+    {
+        return view('maintenance::create');
+    }
+
+
+    public function store(Request $request , MaintenanceShelve $shelve)
+    {
+
+      $request->validate([
+            'shelve_name_ar' => 'required|unique:maintenance_shelves',
+            'shelve_name_en' => 'required|unique:maintenance_shelves',
+          'maintenance_storage_id' => 'required|integer|exists:maintenance_storages,id',
+        ]);
+
+//        $shelve->shelve_name_ar = $request->shelve_name_ar;
+//        $shelve->shelve_name_en = $request->shelve_name_en;
+//        $shelve->maintenance_storage_id = $request->maintenance_storage_id;
+        $shelve = new MaintenanceShelve($request->all());
+
+        if ($shelve->save())
+        {
+            return back()->with('success_msg','تمت عملية الأضافه بنجاح');
+        }
+        else
+        {
+            return back()->withErrors('error_msg','فشلت عملية الاضافه')->withInput($request->input());
+        }
+
+    }//end of store function
+
+
+    public function show($id)
+    {
+        return view('maintenance::show');
+    }
+
+
+    public function edit(MaintenanceShelve $shelve )
+    {
+        $pageTitle = 'تعديل الارفف';
+        $storages = MaintenanceStorage::all();
+        return view('maintenance::shelves.edit',compact(['shelve','storages']));
+    }//end of edit function
+
+
+    public function update(Request $request, MaintenanceShelve $shelve)
+    {
+              $request->validate([
+            'shelve_name_ar' => [
+                'required',
+                Rule::unique('maintenance_shelves')->ignore($shelve->id),
+            ],
+            'shelve_name_en' => [
+                'required',
+                Rule::unique('maintenance_shelves')->ignore($shelve->id),
+            ],
+                  'maintenance_storage_id' => 'required|integer|exists:maintenance_storages,id',
+        ]);
+
+        $shelve->shelve_name_ar = $request->shelve_name_ar;
+        $shelve->shelve_name_en = $request->shelve_name_en;
+        $shelve->maintenance_storage_id = $request->maintenance_storage_id;
+
+        if ($shelve->save())
+        {
+            return redirect('maintenance/shelves')->with('success','تمت عملية التعديل بنجاح');
+        }
+        else
+        {
+            return back()->withErrors('error_msg','فشلت عملية التعديل');
+        }
+    }//end of update function
+
+
+    public function destroy(MaintenanceShelve $shelve)
+    {
+        if ($shelve->delete()) {
+            return back()->with('success_msg', 'تمت عملية الحذف بنجاح');
+        } else
+        {
+            return back()->withErrors('error_msg','فشلت عملية الحذف');
+        }
+    }//end of delete function
+}

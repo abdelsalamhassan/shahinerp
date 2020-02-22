@@ -10,6 +10,8 @@ use Illuminate\Routing\Controller;
 //use Illuminate\Support\Facades\Validator;
 use Modules\Maintenance\Entities\MaintenanceItem;
 use Modules\Maintenance\Entities\MaintenanceStorage;
+//use Sabberworm\CSS\Rule\Rule;
+use Illuminate\Validation\Rule;
 use function Sodium\compare;
 
 class StorageController extends Controller
@@ -51,8 +53,8 @@ class StorageController extends Controller
 
 
         $request->validate([
-                'storage_name_ar'=>'required|string',
-                'storage_name_en'=>'required|string',
+                'storage_name_ar'=>'required|string|unique:maintenance_storages',
+                'storage_name_en'=>'required|string|unique:maintenance_storages',
                 'location'=>'required'
             ]);
 
@@ -106,8 +108,16 @@ class StorageController extends Controller
     {
 
         $request->validate([
-            'storage_name_ar'=>'required|string',
-            'storage_name_en' =>'required|string',
+            'storage_name_ar'=>[
+                'required',
+                'string',
+                Rule::unique('maintenance_storages')->ignore($storage->id),
+                ],
+            'storage_name_en' => array(
+                'required',
+                 'string',
+                Rule::unique('maintenance_storages')->ignore($storage->id),
+            ),
             'location'=>'required',
         ]);
 

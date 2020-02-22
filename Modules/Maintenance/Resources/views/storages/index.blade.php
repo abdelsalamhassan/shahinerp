@@ -2,6 +2,8 @@
 
 @section('pageContent')
 
+                                         {{--Create New Storage--}}
+
         <div class="col-md-12">
             <div class="panel panel-default card-view border-panel">
                 <div class="refresh-container">
@@ -52,7 +54,10 @@
             </div>
         </div>
 
-              {{--End Of Create --}}
+              {{--End Of Storage Create --}}
+
+
+                                         {{--Start Storage Index --}}
     <div class="col-sm-12">
         <div class="panel panel-default border-panel card-view">
             <div class="panel-heading">
@@ -96,7 +101,7 @@
                                             <form class="inline-block frm_del_vClassification" method="post" action="/maintenance/storages/{{$storage->id}}">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
+                                                <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm result">
                                                     <i class="fa fa-trash"></i>
                                                 </button>
                                             </form>
@@ -112,6 +117,32 @@
             </div>
         </div>
     </div>
-
+ {{--End Of Storage Index--}}
 
     @endsection
+
+@section('addScripts')
+    <script>
+        $(document).ready(function(){
+            $('button.result').click(function(){
+                var clickedButton = $(this);
+                swal({
+                    title: "هل تريد حقا حذف العنصر ؟",
+                    text: "سيتم حذف العنصر نهائيا من النظام",
+                    type: "warning",
+                    showCancelButton: true,
+                    dangerMode: true,
+                    confirmButtonText: "حذف العنصر",
+                    cancelButtonText: "إلغاء",
+                    closeOnConfirm: false
+                }, function(isConfirmed){
+                    if(isConfirmed){
+                        clickedButton.closest('form').submit();
+                    }else{
+                        return false;
+                    }
+                });
+            });
+        });
+    </script>
+@endsection

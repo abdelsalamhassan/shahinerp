@@ -2,46 +2,52 @@
 
 namespace Modules\Maintenance\Http\Controllers;
 
+use function GuzzleHttp\Promise\all;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Modules\Maintenance\Entities\MaintenanceUnit;
+//use Sabberworm\CSS\Rule\Rule;
+use Illuminate\Validation\Rule;
 
 class UnitController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     * @return Response
-     */
-    public function index()
+
+    public function index(Request $request)
     {
-        $pageTitle = 'Units';
-        return view('maintenance::units.index',compact('pageTitle'));
+
+        $pageTitle = 'الوحدات';
+        $units = MaintenanceUnit::all();
+
+        return view('maintenance::units.index',compact(['pageTitle','units']));
+
     }
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
+
     public function create()
     {
-        return view('maintenance::create');
+        return view('maintenance::units.index');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Response
-     */
+
     public function store(Request $request)
     {
-        //
+        $request->validate([
+           'unit_name_ar'=>'required|unique:maintenance_units',
+           'unit_name_en'=>'required|unique:maintenance_units',
+        ]);
+
+        $units = new MaintenanceUnit($request->all());
+        if ($units->save())
+        {
+            return back()->with('success_msg','تمت عملية الأضافه بنجاح');
+        }else
+        {
+            return back()->withErrors('error_msg','فشلت عملية اضافة العنصر')->withInput($request->input());
+        }
     }
 
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Response
-     */
+
     public function show($id)
     {
         return view('maintenance::show');
@@ -52,29 +58,52 @@ class UnitController extends Controller
      * @param int $id
      * @return Response
      */
-    public function edit($id)
+    public function edit(MaintenanceUnit $unit)
     {
-        return view('maintenance::edit');
+        $pageTitle = 'تعديل الوحده';
+
+        return view('maintenance::units.edit',compact(['pageTitle','unit']));
     }
 
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Response
-     */
-    public function update(Request $request, $id)
+
+    public function update(Request $request, MaintenanceUnit $unit)
     {
-        //
+        $request->validate([
+            'unit_name_ar' => [
+                'required',
+                'max:190',
+                Rule::unique('maintenance_units')->ignore($unit->id),
+            ],
+            'unit_name_en' => [
+                'required',
+                'max:190',
+                Rule::unique('maintenance_units')->ignore($unit->id),
+            ]
+        ]);
+
+        $unit->unit_name_ar = $request->unit_name_ar;
+        $unit->unit_name_en = $request->unit_name_en;
+//        dd($request->all());
+
+        if($unit->save())
+        {
+            return redirect('maintenance/units')->with('success_msg','تمت عملية التعديل بنجاح');
+        }
+        else
+        {
+            return back()->withErrors('error_msg','فشلت عملية التعديل')->withInput($request->input());
+        }
+
     }
 
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Response
-     */
-    public function destroy($id)
+
+    public function destroy(MaintenanceUnit $unit )
     {
-        //
+
+        if($unit->delete()){
+            return back()->with('success_msg','تمت عملية الحذف بنجاح');
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+        }
     }
 }

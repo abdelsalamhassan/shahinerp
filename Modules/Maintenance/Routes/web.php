@@ -14,15 +14,37 @@
 Route::prefix('maintenance')->group(function() {
     Route::get('/', 'MaintenanceController@index');
 
+    //Storage Route
     Route::get('/storages','StorageController@index');
     Route::post('/storages','StorageController@store');
-   // Route::get('/storages/create','StorageController@create');
     Route::get('/storages/{storage}/edit','StorageController@edit');
     Route::put('storages/{storage}','StorageController@update');
     Route::delete('storages/{storage}','StorageController@destroy');
 
-  //Route::resource('/storages','StorageController');
+
+    //Unit Route
+    Route::get('/units','UnitController@index');
+    Route::post('/units','UnitController@store');
+    Route::get('/units/{unit}/edit','UnitController@edit');
+    Route::put('/units/{unit}','UnitController@update');
+    Route::delete('/units/{unit}','UnitController@destroy');
 
 
-    Route::resource('units','UnitController');
+    //Type Route
+    Route::get('/types','TypeController@index');
+    Route::post('/types','TypeController@store');
+    Route::get('/types/{type}/edit','TypeController@edit');
+    Route::put('/types/{type}','TypeController@update');
+    Route::delete('/types/{type}','TypeController@destroy');
+
+//Shelve Route
+    Route::get('/shelves','ShelveController@index');
+    Route::post('/shelves','ShelveController@store');
+    Route::get('/shelves/{shelve}/edit','ShelveController@edit');
+    Route::put('/shelves/{shelve}','ShelveController@update');
+    Route::delete('/shelves/{shelve}','ShelveController@destroy');
+  //  Route::resource('/shelves','ShelveController');
+
+
+
 });
