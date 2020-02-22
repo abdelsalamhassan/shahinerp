@@ -103,6 +103,7 @@
 			@auth
                 @include('partials.breadCrumb')
                 @include('partials.notifications')
+
             @endauth
 
 			@yield('pageContent')

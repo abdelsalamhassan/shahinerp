@@ -11,8 +11,8 @@ class MaintenanceMachine extends Model
     {
         return $this->hasMany(MaintenanceItem::class);
     }
-    public function storage()
-    {
-        return $this->hasMany(MaintenanceStorage::class);
-    }
+//    public function storage()
+//    {
+//        return $this->hasMany(MaintenanceStorage::class);
+//    }
 }
