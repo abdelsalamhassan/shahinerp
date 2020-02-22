@@ -39,9 +39,8 @@
         </tr>
         </thead>
         <tbody>
-        @forelse($salesmen as $sale)
+        @forelse($salesmen as $item)
        
-       @foreach ( $sale as $item )
           <tr>
               <td class="tbl_td">{{$loop->iteration}}</td> 
               <td class="tbl_td"> {{ $item->kitchenItem->item_description_ar}}<br /></td>
@@ -55,7 +54,7 @@
               <td class="tbl_td">{{$item->kitchenItem->itemSecondaryUnit->item_unit_ar}}</td>
 
           </tr>
-      @endforeach
+
   @empty
   @endforelse
         </tbody>

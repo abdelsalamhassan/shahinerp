@@ -96,8 +96,7 @@
         </thead>
         <tbody>
 
-            @forelse($supplier_items as $invoice)
-            @foreach ( $invoice->items as $item )
+            @forelse($supplier_items as $item)
 
             <tr>
                 <td class="tbl_td">{{$loop->iteration}}</td>
@@ -114,7 +113,6 @@
 
 
             </tr>
-            @endforeach
             @empty
             @endforelse
         </tbody>

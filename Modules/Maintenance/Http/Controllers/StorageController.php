@@ -131,7 +131,7 @@ class StorageController extends Controller
      * @param int $id
      * @return Response
      */
-    public function destroy(MaintenanceStorage $storage )
+    public function destroy(MaintenanceStorage $storage)
     {
         if($storage->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');

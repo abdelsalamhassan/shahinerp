@@ -4,7 +4,7 @@ namespace Modules\KitchenInventory\Transformers;
 
 use Illuminate\Http\Resources\Json\ResourceCollection;
 
-class IssueOrdersReportCollection extends ResourceCollection
+class IssuesReportCollection extends ResourceCollection
 {
     /**
      * Transform the resource collection into an array.

@@ -14,15 +14,14 @@ class InvoicesReport extends Resource
      */
     public function toArray($request)
     {
-        return [
 
+        return [
             'id'=>$this->id,
             'Invoice Number'=>$this->invoice_number,
             'Total Price'=>$this->total_amount,
             'Supplier Name'=>$this->supplier->supplier_name_ar,
             'Invoice Date'=>$this->invoice_date,
             'Created By'=>$this->user->name,
-
         ];
     }
 }

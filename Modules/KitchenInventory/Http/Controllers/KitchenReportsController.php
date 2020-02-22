@@ -8,11 +8,13 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Modules\KitchenInventory\Entities\KitchenEntry;
 use Modules\KitchenInventory\Entities\KitchenInvoice;
+use Modules\KitchenInventory\Entities\KitchenIssue;
 use Modules\KitchenInventory\Entities\KitchenIssueOrder;
 use Modules\KitchenInventory\Entities\KitchenItem;
 use Modules\KitchenInventory\Transformers\EntriesReportCollection;
 use Modules\KitchenInventory\Transformers\InvoicesReportCollection;
 use Modules\KitchenInventory\Transformers\IssueOrdersReportCollection;
+use Modules\KitchenInventory\Transformers\IssuesReportCollection;
 use Modules\Management\Entities\User;
 use Modules\KitchenInventory\Entities\KitchenSupplier;
 
@@ -61,7 +63,7 @@ class KitchenReportsController extends Controller
         return view('kitcheninventory::reports.index', compact('pageTitle', 'items', 'suppliers', 'keepers', 'stores', 'accountings', 'finances', 'salesmen'));
     }
 
-    /*
+    /*1
      *
      * Store a newly created resource in storage.
      *
@@ -93,7 +95,7 @@ class KitchenReportsController extends Controller
 
     }
 
-    /*
+    /*2
      *
      * Store a newly created resource in storage.
      *
@@ -107,13 +109,12 @@ class KitchenReportsController extends Controller
             'start_date' => 'required|date|before:end_date',
             'end_date' => 'required|date|after:start_date',
         ]);
-        $issues = KitchenIssueOrder::whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
-            ->with(['user', 'issues', 'issues.item', 'issues.issueQuantities'])
+        $issues = KitchenIssue::whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
+            ->with(['issueOrder', 'item', 'issueQuantities'])
             ->get();
 
-
         if ($request->export_xls) {
-            return (new IssueOrdersReportCollection($issues))
+            return (new IssuesReportCollection($issues))
                 ->downloadExcel(
                     'issuesReport.xlsx',
                     $writerType = null,
@@ -124,7 +125,7 @@ class KitchenReportsController extends Controller
         return view('kitcheninventory::reports.issue', compact('issues'));
     }
 
-    /**
+    /**3
      * Store a newly created resource in storage.
      *
      * @param Request $request
@@ -139,29 +140,35 @@ class KitchenReportsController extends Controller
             'start_date' => 'required_if:type,date|date|before:end_date|nullable',
             'end_date' => 'required_if:type,date|date|after:start_date|nullable',
         ]);
+
         $keeper = User::findOrFail($request->keeper);
+        $orders = KitchenIssueOrder::where('added_by', $request->keeper)->pluck('id');
+
         if ($request->type == 'date') {
-            $keeper_issues = KitchenIssueOrder::where('added_by', $request->keeper)
+            $keeper_issues = KitchenIssue::wherein('issue_order_id',$orders)
                 ->whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
-                ->with(['user', 'issues.item.itemPrimaryUnit', 'issues.item', 'issues.issueQuantities'])
+                ->with(['issueOrder', 'item', 'issueQuantities'])
                 ->get();
         } else {
-            $keeper_issues = KitchenIssueOrder::where('added_by', $request->keeper)
-                ->with(['user', 'issues.item.itemPrimaryUnit', 'issues.item', 'issues.issueQuantities'])
+            $keeper_issues = KitchenIssue::wherein('issue_order_id',$orders)
+                ->with(['issueOrder', 'item', 'issueQuantities'])
                 ->get();
         }
-                if ($request->export_xls) {
-                return (new IssueOrdersReportCollection($keeper_issues))
+        if ($request->export_xls) {
+            return (new IssuesReportCollection($keeper_issues))
                 ->downloadExcel(
-                    'StoreReport.xlsx',
+                    'StorekeeperReport.xlsx',
                     $writerType = null,
                     $headings = true
                 );
         }
+
+
+
         return view('kitcheninventory::reports.keeper', compact('keeper_issues', 'keeper'));
     }
 
-    /**
+    /**4
      * Store a newly created resource in storage.
      *
      * @param Request $request
@@ -178,28 +185,30 @@ class KitchenReportsController extends Controller
         ]);
 
         $supplier = KitchenSupplier::findOrFail($request->supplier);
+
         if ($request->type == 'date') {
-            $supplier_items = KitchenInvoice::where('supplier_id', $request->supplier)
+            $salesMenInvoices = KitchenInvoice::where('supplier_id', $request->supplier)
                 ->whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
-                ->with(['items.kitchenItem.itemsEntries', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
-                ->get();
+                ->pluck('id');
         } else {
-            $supplier_items = KitchenInvoice::where('supplier_id', $request->supplier)
-                ->with(['items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
-                ->get();
+            $salesMenInvoices = KitchenInvoice::where('supplier_id', $request->supplier)
+                ->pluck('id');
         }
-         if ($request->export_xls) {
-            return (new InvoicesReportCollection($supplier_items))
-            ->downloadExcel(
-                'SuppliersReport.xlsx',
-                $writerType = null,
-                $headings = true
-            );
+        $supplier_items = KitchenEntry::wherein('invoice_id', $salesMenInvoices)
+            ->with(['kitchenItem', 'kitchenRequest', 'kitchenInvoice.supplier', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
+            ->get();
+        if ($request->export_xls) {
+            return (new EntriesReportCollection($supplier_items))
+                ->downloadExcel(
+                    'SuppliersReport.xlsx',
+                    $writerType = null,
+                    $headings = true
+                );
         }
         return view('kitcheninventory::reports.supplier', compact('supplier', 'supplier_items'));
     }
 
-    /**
+    /**5
      * Store a newly created resource in storage.
      *
      * @param Request $request
@@ -227,7 +236,7 @@ class KitchenReportsController extends Controller
                 ->get();
         }
 
-        if($request->export_xls){
+        if ($request->export_xls) {
             return (new EntriesReportCollection($items))
                 ->downloadExcel(
                     'ItemsReport.xlsx',
@@ -238,7 +247,7 @@ class KitchenReportsController extends Controller
         return view('kitcheninventory::reports.item', compact('items', 'item_details'));
     }
 
-    /**
+    /*6
      * Store a newly created resource in storage.
      *
      * @param Request $request
@@ -266,18 +275,18 @@ class KitchenReportsController extends Controller
                 ->get();
         }
 
-        if($request->export_xls){
-        return (new EntriesReportCollection($store))
-            ->downloadExcel(
-                'StoreKeeper.xlsx',
-                $writerType = null,
-                $headings = true
-            );
+        if ($request->export_xls) {
+            return (new EntriesReportCollection($store))
+                ->downloadExcel(
+                    'StoreKeeper.xlsx',
+                    $writerType = null,
+                    $headings = true
+                );
         }
         return view('kitcheninventory::reports.store', compact('store', 'storeKeeper'));
     }
 
-    /**
+    /*7
      * Store a newly created resource in storage.
      *
      * @param Request $request
@@ -294,18 +303,21 @@ class KitchenReportsController extends Controller
         ]);
         $salesUser = User::findOrFail($request->salesmen);
 
+
         if ($request->type == 'date') {
-            $salesmen = KitchenInvoice::where('added_by', $request->salesmen)
+            $salesMenInvoices = KitchenInvoice::where('added_by', $request->salesmen)
                 ->whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
-                ->with(['supplier', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
-                ->get();
+                ->pluck('id');
         } else {
-            $salesmen = KitchenInvoice::where('added_by', $request->salesmen)
-                ->with(['supplier', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
-                ->get();
+            $salesMenInvoices = KitchenInvoice::where('added_by', $request->salesmen)
+                ->pluck('id');
         }
-                if ($request->export_xls) {
-                return (new InvoicesReportCollection($salesmen))
+        $salesmen = KitchenEntry::wherein('invoice_id', $salesMenInvoices)
+            ->with(['kitchenItem', 'kitchenRequest', 'kitchenInvoice.supplier', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
+            ->get();
+
+        if ($request->export_xls) {
+            return (new EntriesReportCollection($salesmen))
                 ->downloadExcel(
                     'SalesmenReport.xlsx',
                     $writerType = null,
@@ -315,7 +327,7 @@ class KitchenReportsController extends Controller
         return view('kitcheninventory::reports.salesmen', compact('salesmen', 'salesUser'));
     }
 
-    /**
+    /**8
      * Store a newly created resource in storage.
      *
      * @param Request $request
@@ -341,20 +353,19 @@ class KitchenReportsController extends Controller
                 ->with(['supplier', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
                 ->get();
         }
-        dd($accountant);
         if ($request->export_xls) {
             dd($accountant);
-        return (new InvoicesReportCollection($accountant))
-        ->downloadExcel(
-            'AccountantsReport.xlsx',
-            $writerType = null,
-            $headings = true
-        );
+            return (new InvoicesReportCollection($accountant))
+                ->downloadExcel(
+                    'AccountantsReport.xlsx',
+                    $writerType = null,
+                    $headings = true
+                );
         }
         return view('kitcheninventory::reports.accounting', compact('accountantUser', 'accountant'));
     }
 
-    /**
+    /*9
      * Store a newly created resource in storage.
      *
      * @param Request $request
@@ -382,16 +393,17 @@ class KitchenReportsController extends Controller
         }
 
         if ($request->export_xls) {
-        return (new InvoicesReportCollection($finances))
-        ->downloadExcel(
-            'ChefAccountantReport.xlsx',
-            $writerType = null,
-            $headings = true
-        );
+            return (new InvoicesReportCollection($finances))
+                ->downloadExcel(
+                    'ChefAccountantReport.xlsx',
+                    $writerType = null,
+                    $headings = true
+                );
         }
 
         return view('kitcheninventory::reports.finantial', compact('finances', 'financeUser'));
     }
+
 
 
 }
