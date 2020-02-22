@@ -273,6 +273,12 @@ class KitchenInvoicesController extends Controller
             return back()->withErrors(['error_msg' => 'هذا الصنف غير موجود فى طلب الشراء المختار']);
         }*/
 
+        $item = KitchenItem::find($request->item_id);
+        if($item->item_primary_unit_id != $item->item_secondary_unit_id && $request->unit_quantity_coefficient <= 1){
+            return back()->withErrors(['error_msg' => 'معامل التحويل يجب أن يكون أكبر من 1 لأن وحدات التخزين مختلفة']);
+        }else if($item->item_primary_unit_id == $item->item_secondary_unit_id && $request->unit_quantity_coefficient != 1){
+            return back()->withErrors(['error_msg' => 'معامل التحويل يجب أن تساوى 1 لأن وحدات التخزين متطابقة']);
+        }
         $item_exists = $purchaseInvoice->items()->where('item_id', '=', $request->item_id)->get();
 
         if (count($item_exists)) {

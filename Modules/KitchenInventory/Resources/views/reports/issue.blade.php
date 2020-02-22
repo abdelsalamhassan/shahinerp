@@ -38,18 +38,16 @@
         </thead>
         <tbody>
 
-        @forelse($issues as $singleissue)
-         @foreach($singleissue->issues as $issue)
+        @forelse($issues as $issue)
           <tr>
             <td class="tbl_td">{{$loop->iteration}}</td>
-            <td class="tbl_td">{{$singleissue->user->name}}</td>
+            <td class="tbl_td">{{$issue->issueOrder->user->name}}</td>
             <td class="tbl_td">{{$issue->item->item_description_ar}}</td>
          
             <td class="tbl_td">{{$issue->total_price}}</td>
             <td class="tbl_td">{{$issue->created_at}}</td>
 
           </tr>
-          @endforeach
          @empty
         @endforelse
        

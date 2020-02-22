@@ -45,15 +45,15 @@
                                         </div>
                                         <div class="form-group col-md-1">
                                             <label class="control-label mb-10 text-left">{{__('الكمية-وحدة أساسية')}}</label>
-                                            <input name="primary_unit_quantity" id="primary_unit_quantity" type="number"step="0.0001" required class="form-control input-sm" value="@if(old('primary_unit_quantity')){{ old('primary_unit_quantity') }}@else{{'1'}}@endif" >
+                                            <input name="primary_unit_quantity" id="primary_unit_quantity" type="text" step="0.0001" required class="form-control input-sm" value="@if(old('primary_unit_quantity')){{ old('primary_unit_quantity') }}@else{{'1'}}@endif" >
                                         </div>
                                         <div class="form-group col-md-1">
                                             <label class="control-label mb-10 text-left">{{__('معامل التحويل')}}</label>
-                                            <input name="unit_quantity_coefficient" id="unit_quantity_coefficient" type="number"step="0.0001" required class="form-control input-sm" value="@if(old('unit_quantity_coefficient')){{ old('unit_quantity_coefficient') }}@else{{'1'}}@endif" >
+                                            <input name="unit_quantity_coefficient" id="unit_quantity_coefficient" type="text" step="0.0001" required class="form-control input-sm" value="@if(old('unit_quantity_coefficient')){{ old('unit_quantity_coefficient') }}@else{{'1'}}@endif" >
                                         </div>
                                         <div class="form-group col-md-1">
                                             <label class="control-label mb-10 text-left">{{__('الكمية-وحدة فرعية')}}</label>
-                                            <input name="secondary_unit_quantity" id="secondary_unit_quantity" type="number"step="0.0001" required class="form-control input-sm" value="@if(old('secondary_unit_quantity')){{ old('secondary_unit_quantity') }}@else{{'1'}}@endif" >
+                                            <input name="secondary_unit_quantity" id="secondary_unit_quantity" type="text" step="0.0001" required class="form-control input-sm" value="@if(old('secondary_unit_quantity')){{ old('secondary_unit_quantity') }}@else{{'1'}}@endif" >
                                         </div>
                                     </div>
                                     <div class="row">
@@ -72,15 +72,15 @@
                                         </div>
                                         <div class="form-group col-md-1">
                                             <label class="control-label mb-10 text-left">{{__('السعر-وحدة أساسية')}}</label>
-                                            <input name="primary_unit_price" id="primary_unit_price" type="number" step="0.0001" required class="form-control input-sm" value="@if(old('primary_unit_price')){{ old('primary_unit_price') }}@else{{'1.00'}}@endif" >
+                                            <input name="primary_unit_price" id="primary_unit_price" type="text" step="0.0001" required class="form-control input-sm" value="@if(old('primary_unit_price')){{ old('primary_unit_price') }}@else{{'1.00'}}@endif" >
                                         </div>
                                         <div class="form-group col-md-1">
                                             <label class="control-label mb-10 text-left">{{__('السعر-وحدة فرعية')}}</label>
-                                            <input name="secondary_unit_price" id="secondary_unit_price" type="number" step="0.0001" required class="form-control input-sm" value="@if(old('secondary_unit_price')){{ old('secondary_unit_price') }}@else{{'1.00'}}@endif" >
+                                            <input name="secondary_unit_price" id="secondary_unit_price" type="text" step="0.0001" required class="form-control input-sm" value="@if(old('secondary_unit_price')){{ old('secondary_unit_price') }}@else{{'1.00'}}@endif" >
                                         </div>
                                         <div class="form-group col-md-1">
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.total_price')}}</label>
-                                            <input name="total_price" readonly id="total_price" type="number" step="0.0001" required class="form-control input-sm" value="@if(old('total_price')){{ old('total_price') }}@else{{'1.00'}}@endif" >
+                                            <input name="total_price" readonly id="total_price" type="text" step="0.0001" required class="form-control input-sm" value="@if(old('total_price')){{ old('total_price') }}@else{{'1.00'}}@endif" >
                                         </div>
                                     </div>
                                     <div class="row">

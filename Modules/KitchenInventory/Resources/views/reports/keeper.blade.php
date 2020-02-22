@@ -44,21 +44,17 @@
         <tbody>
        
 
-        @forelse($keeper_issues as $keeper_issue)
-           @foreach($keeper_issue->issues as $keep)
+        @forelse($keeper_issues as $keep)
             <tr>
                 <td class="tbl_td">{{$loop->iteration}}</td>
-               
-               
                 <td class="tbl_td">{{ $keep->item->item_description_ar}}</td>
                 <td class="tbl_td">{{$keep->total_secondary_quantity}}</td>
                 <td class="tbl_td">{{$keep->item->itemPrimaryUnit->item_unit_ar}}</td>
                 <td class="tbl_td">{{ $keep->total_price}}</td>
-
-                <td class="tbl_td">{{ $keeper_issue->created_at}}</td>
+                <td class="tbl_td">{{ $keep->created_at}}</td>
                
             </tr>
-   @endforeach
+
         @empty
         @endforelse
  
