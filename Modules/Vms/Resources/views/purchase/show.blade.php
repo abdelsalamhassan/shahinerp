@@ -192,13 +192,13 @@
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
                                             <td>
-                                               
+
                                                 {{ $item->storeItem->item_description_ar }}
                                             </td>
                                             <td>{{ $item->storeItem->itemUnit->item_unit_ar }}</td>
                                             <td>{{ $item->quantity }}</td>
                                             <td>{{ $item->stock_quantity }}</td>
-                                            <td>@if($item->vehicle){{$item->vehicle->vehicle_plate_no_ar.' '.$item->vehicle->vehicle_plate_char_ar }}@else{{__('vms::vehicle.purchace_request')}}@endif</td>
+                                            <td>@if($item->vehicle){{$item->vehicle->vehicle_plate_no_ar.' '.$item->vehicle->vehicle_plate_char_ar }}@else{{__('vms::vehicle.workshop_inventory')}}@endif</td>
                                             <td>{{ $item->item_notes }}</td>
                                             <td>{{ $item->user->name }}</td>
                                             <td>{{ $item->created_at }}</td>
@@ -228,7 +228,7 @@
                                             <td>{{ $service->unit->item_unit_ar }}</td>
                                             <td>{{ $service->quantity }}</td>
                                             <td>--</td>
-                                            <td>@if($service->vehicle){{$service->vehicle->vehicle_plate_no_ar.' '.$service->vehicle->vehicle_plate_char_ar }}@else{{__('vms::vehicle.purchace_request')}}@endif</td>
+                                            <td>@if($service->vehicle){{$service->vehicle->vehicle_plate_no_ar.' '.$service->vehicle->vehicle_plate_char_ar }}@else{{__('vms::vehicle.workshop_inventory')}}@endif</td>
                                             <td>{{ $service->service_notes }}</td>
                                             <td>{{ $service->user->name }}</td>
                                             <td>{{ $service->created_at }}</td>
@@ -384,7 +384,7 @@
                     dangerMode: true,
                     confirmButtonText: '{{__('vms::vehicle.delete_element')}}',
                     cancelButtonText: '{{__('vms::vehicle.cancel')}}',
-                confirmButtonColor: "red",       
+                confirmButtonColor: "red",
                 closeOnConfirm: false
             }, function(isConfirmed){
                 if(isConfirmed){
