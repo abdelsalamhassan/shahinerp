@@ -1,7 +1,7 @@
 @extends('layouts.main')
 
 @section('pageContent')
-
+    @include('maintenance::layouts._error')
     {{--Create New type --}}
     <div class="col-md-12">
         <div class="panel panel-default card-view border-panel">
@@ -33,7 +33,7 @@
                             </div>
                             <div class="form-group">
                                 <label for="">اسم النوع انجليزى</label>
-                                <input type="text" name="type_name_en"  class="form-control input-sm" value="{{old('type_name_en')}}"required>
+                                <input type="text" name="type_name_en"  class="form-control input-sm" value="{{old('type_name_en')}}" required>
                             </div>
 
 

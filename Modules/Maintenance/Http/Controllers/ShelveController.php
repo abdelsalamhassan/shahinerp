@@ -12,11 +12,13 @@ use Modules\Maintenance\Entities\MaintenanceStorage;
 class ShelveController extends Controller
 {
 
-    public function index()
+    public function index(Request $request)
     {
         $pageTitle = 'الأرفف';
         $shelves = MaintenanceShelve::all();
+
         $storages = MaintenanceStorage::all();
+
         return view('maintenance::shelves.index',compact(['pageTitle','shelves','storages']));
 
     }//end of index function
@@ -44,7 +46,7 @@ class ShelveController extends Controller
 
         if ($shelve->save())
         {
-            return back()->with('success_msg','تمت عملية الأضافه بنجاح');
+            return back()->with('success_msg','تمت عملية الإضافة بنجاح');
         }
         else
         {
@@ -88,7 +90,8 @@ class ShelveController extends Controller
 
         if ($shelve->save())
         {
-            return redirect('maintenance/shelves')->with('success','تمت عملية التعديل بنجاح');
+            return redirect('maintenance/shelves')->with('success_msg','تمت عملية التعديل بنجاح');
+
         }
         else
         {

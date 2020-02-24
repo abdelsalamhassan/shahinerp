@@ -22,9 +22,6 @@ class CreateMaintenanceItemsTable extends Migration
                 $table->string('description');
                 $table->string('image');
 
-                $table->integer('added_by')->unsigned();
-                $table->foreign('added_by')->references('id')->on('users');//users foreign key
-
                 $table->integer('maintenance_unit_id')->unsigned();
                 $table->foreign('maintenance_unit_id')->references('id')->on('maintenance_units');//units foreign key
 
@@ -37,6 +34,8 @@ class CreateMaintenanceItemsTable extends Migration
                 $table->integer('maintenance_type_id')->unsigned();
                 $table->foreign('maintenance_type_id')->references('id')->on('maintenance_types');//type foreign key
 
+                $table->integer('added_by')->unsigned();
+                $table->foreign('added_by')->references('id')->on('users');//users foreign key
                 $table->timestamps();
         });
     }

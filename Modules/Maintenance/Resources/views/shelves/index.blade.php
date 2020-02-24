@@ -2,6 +2,8 @@
 
 @section('pageContent')
 
+    @include('maintenance::layouts._error')
+
     {{--Create New shelve --}}
     <div class="col-md-12">
         <div class="panel panel-default card-view border-panel">
@@ -29,26 +31,23 @@
 
                             <div class="form-group">
                                 <label for="">اسم الرف بالعربى</label>
-                                <input shelve="text" name="shelve_name_ar" class="form-control input-sm" value="{{old('shelve_name_ar')}}" required>
+                                <input type="text" name="shelve_name_ar" class="form-control input-sm" value="{{old('shelve_name_ar')}}" >
                             </div>
                             <div class="form-group">
                                 <label for="">اسم الرف انجليزى</label>
-                                <input shelve="text" name="shelve_name_en"  class="form-control input-sm" value="{{old('shelve_name_en')}}" required>
+                                <input type="text" name="shelve_name_en"  class="form-control input-sm" value="{{old('shelve_name_en')}}" >
                             </div>
                             <div class="form-group col-md-2">
-                                <label class="control-label mb-10 text-left">اسم المخزن </label>
+                            <label class="control-label mb-10 text-left">اسم المخزن </label>
                                 <select name="maintenance_storage_id" id="maintenance_storage_id" required class="select2" style="direction: ltr">
-                                    <option>اختر مخزن </option>
-                                    @forelse($storages as $storage)
-                                        <option value="{{$storage->id}}" @if($storage->id == old('maintenance_storage_id')) selected @endif>{{$storage->storage_name_ar}}</option>
-                                    @empty
-                                    @endforelse
+                                    <option value="">Picke One</option>
+                                    @foreach ($storages as $storage)
+                                        <option value="{{ $storage->id }}" {{ old('maintenance_storage_id') == $storage->id ? 'selected' : '' }}>{{ $storage->storage_name_ar }}</option>
+                                    @endforeach
                                 </select>
                             </div>
-
-
                             <div class="form-group pt-30 col-md-2">
-                                <button shelve="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button"> اضافة</button>
+                                <button type="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button"> اضافة</button>
                             </div>
 
                         </form>
@@ -90,7 +89,7 @@
                                         <td>{{$loop->iteration}}</td>
                                         <td>{{$shelve->shelve_name_ar}}</td>
                                         <td>{{$shelve->shelve_name_en}}</td>
-                                        <td>{{$storage->storage_name_ar}}</td>
+                                        <td>{{$shelve->storages->storage_name_ar}}</td>
                                         <td>
 
                                             <a href="/maintenance/shelves/{{$shelve->id}}/edit">
@@ -101,7 +100,7 @@
                                             <form class="inline-block frm_del_vClassification" method="post" action="/maintenance/shelves/{{$shelve->id}}">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button shelve="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm result">
+                                                <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm result">
                                                     <i class="fa fa-trash"></i>
                                                 </button>
                                             </form>
@@ -117,8 +116,7 @@
             </div>
         </div>
     </div>
-    {{--End Of shelve Index--}}
-
+    {{--End Of unit Index--}}
 
 @endsection
 
@@ -130,7 +128,7 @@
                 swal({
                     title: "هل تريد حقا حذف العنصر ؟",
                     text: "سيتم حذف العنصر نهائيا من النظام",
-                    shelve: "warning",
+                    type: "warning",
                     showCancelButton: true,
                     dangerMode: true,
                     confirmButtonText: "حذف العنصر",
@@ -147,3 +145,21 @@
         });
     </script>
 @endsection
+
+
+
+
+
+
+
+
+{{--<div class="form-group col-md-2">--}}
+    {{--<label class="control-label mb-10 text-left">اسم المخزن </label>--}}
+    {{--<select name="maintenance_storage_id" id="maintenance_storage_id" required class="select2" style="direction: ltr">--}}
+        {{--<option>اختر مخزن </option>--}}
+        {{--@forelse($storages as $storage)--}}
+            {{--<option value="{{$storage->id}}" @if($storage->id == old('maintenance_storage_id')) selected @endif>{{$storage->storage_name_ar}}</option>--}}
+        {{--@empty--}}
+        {{--@endforelse--}}
+    {{--</select>--}}
+{{--</div>--}}

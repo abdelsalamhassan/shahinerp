@@ -25,10 +25,10 @@ Route::prefix('maintenance')->group(function() {
     //Unit Route
     Route::get('/units','UnitController@index');
     Route::post('/units','UnitController@store');
-    Route::get('/units/{unit}/edit','UnitController@edit');
-    Route::put('/units/{unit}','UnitController@update');
-    Route::delete('/units/{unit}','UnitController@destroy');
-
+   Route::get('/units/{unit}/edit','UnitController@edit');
+   Route::put('/units/{unit}','UnitController@update');
+   Route::delete('/units/{unit}','UnitController@destroy');
+//Route::resource('/units','UnitController');
 
     //Type Route
     Route::get('/types','TypeController@index');
@@ -45,6 +45,19 @@ Route::prefix('maintenance')->group(function() {
     Route::delete('/shelves/{shelve}','ShelveController@destroy');
   //  Route::resource('/shelves','ShelveController');
 
+    //Machine Controller
+    Route::get('/machines','MachineController@index');
+    Route::post('/machines','MachineController@store');
+    Route::get('/machines/{machine}/{edit}','MachineController@edit');
+    Route::put('/machines/{machine}','MachineController@update');
+    Route::delete('/machines/{machine}','MachineController@destroy');
+
+    //Item Route
+    Route::get('/items','ItemController@index');
+    Route::post('/items','ItemController@store');
+    Route::get('/items/{item}/edit','ItemController@edit');
+    Route::put('/items/{item}','ItemController@update');
+    Route::delete('/items/{item}','ItemController@destroy');
 
 
 });

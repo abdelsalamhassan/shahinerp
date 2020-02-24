@@ -2,6 +2,7 @@
 
 @section('pageContent')
 
+   @include('maintenance::layouts._error')
     {{--Create New Unit --}}
     <div class="col-md-12">
         <div class="panel panel-default card-view border-panel">
@@ -29,11 +30,11 @@
 
                             <div class="form-group">
                                 <label for="">اسم الوحده بالعربى</label>
-                                <input type="text" name="unit_name_ar" class="form-control input-sm" value="{{old('unit_name_ar')}}" required>
+                                <input type="text" name="unit_name_ar" class="form-control input-sm" value="{{old('unit_name_ar')}}" >
                             </div>
                             <div class="form-group">
                                 <label for="">اسم الوحده انجليزى</label>
-                                <input type="text" name="unit_name_en"  class="form-control input-sm" value="{{old('unit_name_en')}}" required>
+                                <input type="text" name="unit_name_en"  class="form-control input-sm" value="{{old('unit_name_en')}}" >
                             </div>
 
 

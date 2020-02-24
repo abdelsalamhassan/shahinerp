@@ -1,6 +1,7 @@
 @extends('layouts.main')
 
 @section('pageContent')
+       @include('maintenance::layouts._error')
        <div class="col-md-12">
               <div class="panel panel-default card-view border-panel">
                      <div class="refresh-container">
@@ -28,11 +29,11 @@
 
                                                  <div class="form-group">
                                                         <label for="">اسم الوحده بالعربى</label>
-                                                        <input shelve="text" name="shelve_name_ar" class="form-control input-sm" value="{{$shelve->shelve_name_ar}}" >
+                                                        <input type="text" name="shelve_name_ar" class="form-control input-sm" value="{{$shelve->shelve_name_ar}}" >
                                                  </div>
                                                  <div class="form-group">
                                                         <label for="">اسم الوحده انجليزى</label>
-                                                        <input shelve="text" name="shelve_name_en"  class="form-control input-sm" value="{{$shelve->shelve_name_en}}">
+                                                        <input type="text" name="shelve_name_en"  class="form-control input-sm" value="{{$shelve->shelve_name_en}}">
                                                  </div>
                                                  <div class="form-group col-md-2">
                                                         <label class="control-label mb-10 text-left">اسم المخزن </label>
@@ -45,7 +46,7 @@
                                                         </select>
                                                  </div>
                                                  <div class="form-group pt-30 col-md-2">
-                                                        <button shelve="submit" class="glyphicon glyphicon-plus btn btn-primary "> تعديل</button>
+                                                        <button type="submit" class="glyphicon glyphicon-plus btn btn-primary "> تعديل</button>
                                                  </div>
 
                                           </form>

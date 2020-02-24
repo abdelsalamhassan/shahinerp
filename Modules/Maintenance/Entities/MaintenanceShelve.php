@@ -14,6 +14,6 @@ class MaintenanceShelve extends Model
     }
     public function storages()
     {
-        return $this->belongsTo(MaintenanceStorage::class);
+        return $this->belongsTo(MaintenanceStorage::class,'maintenance_storage_id');
     }
 }

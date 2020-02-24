@@ -9,6 +9,7 @@ use Illuminate\Routing\Controller;
 use Modules\Maintenance\Entities\MaintenanceUnit;
 //use Sabberworm\CSS\Rule\Rule;
 use Illuminate\Validation\Rule;
+use Illuminate\Foundation\Http\FormRequest;
 
 class UnitController extends Controller
 {
@@ -30,11 +31,16 @@ class UnitController extends Controller
     }
 
 
+    /**
+     * @param Request $request
+     * @return \Illuminate\Http\RedirectResponse
+     */
     public function store(Request $request)
     {
+
         $request->validate([
-           'unit_name_ar'=>'required|unique:maintenance_units',
-           'unit_name_en'=>'required|unique:maintenance_units',
+           'unit_name_ar'=>'required',
+           'unit_name_en'=>'required',
         ]);
 
         $units = new MaintenanceUnit($request->all());
