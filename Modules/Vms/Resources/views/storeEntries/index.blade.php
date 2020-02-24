@@ -170,7 +170,7 @@
                                                     {{__('vms::vehicle.workshop')}}
                                                 @endif
                                             </td>
-                                            <td>{{$entry->purchaseRequester->purchase_requester_ar}}</td>
+                                            <td>@if($entry->purchaseRequester){{$entry->purchaseRequester->purchase_requester_ar}}@else{{__('--')}}@endif</td>
                                             <td>
                                                 @if($entry->is_opening_balance)
                                                  {{__('vms::vehicle.opening_balance')}}
