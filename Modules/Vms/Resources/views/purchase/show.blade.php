@@ -29,8 +29,8 @@
                     <div  class="panel-body">
                         <div  class="pills-struct">
                             <ul role="tablist" class="nav nav-pills nav-pills-rounded">
-                                <li @if(!old('service_description')) class="active" @endif role="presentation"><a aria-expanded="true"  data-toggle="tab" role="tab" id="tab_add_request_item_lnk" href="#tab_add_request_item">{{__('vms::vehicle.purchace_request')}}إضافة أصناف</a></li>
-                                <li role="presentation" @if(old('service_description')) class="active" @endif><a  data-toggle="tab" id="tab_add_request_service_lnk" role="tab" href="#tab_add_request_service" aria-expanded="false">إضافة خدمات{{__('vms::vehicle.purchace_request')}}</a></li>
+                                <li @if(!old('service_description')) class="active" @endif role="presentation"><a aria-expanded="true"  data-toggle="tab" role="tab" id="tab_add_request_item_lnk" href="#tab_add_request_item">{{__('vms::vehicle.add_items')}}</a></li>
+                                <li role="presentation" @if(old('service_description')) class="active" @endif><a  data-toggle="tab" id="tab_add_request_service_lnk" role="tab" href="#tab_add_request_service" aria-expanded="false">{{__('vms::vehicle.add_services')}}</a></li>
                             </ul>
                             <div class="tab-content">
                                 <div id="tab_add_request_item" class="tab-pane fade @if(!old('service_description')) active in @endif" role="tabpanel">
@@ -192,13 +192,13 @@
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
                                             <td>
-                                               
+
                                                 {{ $item->storeItem->item_description_ar }}
                                             </td>
                                             <td>{{ $item->storeItem->itemUnit->item_unit_ar }}</td>
                                             <td>{{ $item->quantity }}</td>
                                             <td>{{ $item->stock_quantity }}</td>
-                                            <td>@if($item->vehicle){{$item->vehicle->vehicle_plate_no_ar.' '.$item->vehicle->vehicle_plate_char_ar }}@else{{__('vms::vehicle.purchace_request')}}@endif</td>
+                                            <td>@if($item->vehicle){{$item->vehicle->vehicle_plate_no_ar.' '.$item->vehicle->vehicle_plate_char_ar }}@else{{__('vms::vehicle.workshop_inventory')}}@endif</td>
                                             <td>{{ $item->item_notes }}</td>
                                             <td>{{ $item->user->name }}</td>
                                             <td>{{ $item->created_at }}</td>
@@ -228,7 +228,7 @@
                                             <td>{{ $service->unit->item_unit_ar }}</td>
                                             <td>{{ $service->quantity }}</td>
                                             <td>--</td>
-                                            <td>@if($service->vehicle){{$service->vehicle->vehicle_plate_no_ar.' '.$service->vehicle->vehicle_plate_char_ar }}@else{{__('vms::vehicle.purchace_request')}}@endif</td>
+                                            <td>@if($service->vehicle){{$service->vehicle->vehicle_plate_no_ar.' '.$service->vehicle->vehicle_plate_char_ar }}@else{{__('vms::vehicle.workshop_inventory')}}@endif</td>
                                             <td>{{ $service->service_notes }}</td>
                                             <td>{{ $service->user->name }}</td>
                                             <td>{{ $service->created_at }}</td>
@@ -258,11 +258,11 @@
                             </div>
                             <div class="col-sm-4 text-center">
                                 @if((!$purchaseRequest->is_saved) || ($purchaseRequest->is_saved && $purchaseRequest->is_approved===null))
-                                    <form class="inline-block" style="width: 75%;" method="post" action="/vms/PurchaseRequests/{{$purchaseRequest->id}}/@if(!$purchaseRequest->is_saved){{'save'}}@elseif($purchaseRequest->is_saved && $purchaseRequest->is_approved===null){{__('vms::vehicle.purchace_request')}}@endif">
+                                    <form class="inline-block" style="width: 75%;" method="post" action="/vms/PurchaseRequests/{{$purchaseRequest->id}}/@if(!$purchaseRequest->is_saved){{'save'}}@elseif($purchaseRequest->is_saved && $purchaseRequest->is_approved===null){{'approve'}}@endif">
                                         @csrf
                                 @endif
                                         <div class="form-group">
-                                            <textarea name="request_notes" class="form-control" rows="5" style="resize: none;" placeholder={{__('vms::vehicle.purchace_request')}} @if($purchaseRequest->is_saved){{'disabled'}}@endif>{{$purchaseRequest->request_notes}}</textarea>
+                                            <textarea name="request_notes" class="form-control" rows="5" style="resize: none;" placeholder={{__('vms::vehicle.notes')}} @if($purchaseRequest->is_saved){{'disabled'}}@endif>{{$purchaseRequest->request_notes}}</textarea>
                                         </div>
 
                                         @if(!$purchaseRequest->is_saved)
@@ -343,9 +343,9 @@
                             <label for="attachment_notes" class="control-label mb-10">:{{__('vms::vehicle.attachment')}}</label>
                             <div class="fileinput fileinput-new input-group" data-provides="fileinput">
                                 <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
-                                <span class="input-group-addon fileupload btn btn-info btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">إختر المرفق{{__('vms::vehicle.purchace_request')}}</span> <span class="fileinput-exists btn-text">تغيير{{__('vms::vehicle.purchace_request')}}</span>
+                                <span class="input-group-addon fileupload btn btn-info btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">{{__('vms::vehicle.choose_attachment')}}</span> <span class="fileinput-exists btn-text">{{__('vms::vehicle.change')}}</span>
                                 <input type="file" name="request_attachment" id="request_attachment" class="upload" required>
-                            </span><a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text"> حذف{{__('vms::vehicle.purchace_request')}}</span></a>
+                            </span><a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text">{{__('vms::vehicle.delete')}}</span></a>
                             </div>
                         </div>
                         <div class="form-group">
@@ -384,7 +384,7 @@
                     dangerMode: true,
                     confirmButtonText: '{{__('vms::vehicle.delete_element')}}',
                     cancelButtonText: '{{__('vms::vehicle.cancel')}}',
-                confirmButtonColor: "red",       
+                confirmButtonColor: "red",
                 closeOnConfirm: false
             }, function(isConfirmed){
                 if(isConfirmed){

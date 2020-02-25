@@ -20,20 +20,22 @@
                 width  : 1024px;
                 height : 150px;
                 background-size : contain;
+                background-position: center;
                 margin:auto;
-                position:absolute;
+                /*position:absolute;
                 bottom:100px;
-                left:auto;
+                left:auto;*/
             }
             #footer {
                 background: url('{{asset("img/reports/footer.png")}}') no-repeat;
                 width  : 1024px;
                 height : 60px;
                 background-size : contain;
+                background-position: center;
                 margin:auto;
-                position:absolute;
+                /*position:absolute;
                 bottom:10px;
-                left:0;
+                left:0;*/
             }
             /* ... the rest of the rules ... */
         }
@@ -45,7 +47,7 @@
             font-style: normal;
         }
         #headcontainer {
-            background: url('{{asset("img/reports/request_head.png")}}') no-repeat;
+            background: url('{{asset("img/reports/kitchen_report_head.png")}}') no-repeat;
             width  : 1024px;
             height : 200px;
             background-size : contain;
@@ -78,14 +80,15 @@
             background-size : contain;
             background-position: center;
             margin:auto;
-            position:absolute;
-            bottom:-100%;
+            /*position:absolute;
+            bottom:-100%;*/
         }
         #sign_footer{
             background: url('{{asset("img/reports/request_sign.png")}}') no-repeat;
             width  : 1024px;
             height : 150px;
             background-size : contain;
+            background-position: center;
             margin:auto;
             margin-top:150px;
         }
@@ -123,7 +126,7 @@
 
 
 
- <div id="sign_footer" style="direction: ltr !important;padding-top: 33px;">
+{{-- <div id="sign_footer" style="direction: ltr !important;padding-top: 33px;">
     <table style="width:100%;font-family:Tahoma;" >
         <tr><td colspan="7" style="height:24px;text-align:center;"></td></tr>
         <tr>
@@ -140,7 +143,7 @@
             <td colspan="5" style="height:24px;text-align:center;"></td>
         </tr>
     </table>
-</div>
+</div>--}}
 <div id="footer">
 </div>
 </body>

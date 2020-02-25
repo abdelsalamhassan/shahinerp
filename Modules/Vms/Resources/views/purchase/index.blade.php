@@ -19,13 +19,13 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.purchace_request')}}</h6>
+                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.purchace_requests')}}</h6>
                     </div>
                     <div class="pull-right">
                         <form class="form-inline" method="post" action="/vms/PurchaseRequests">
                             @csrf
                             <button id="btn_create_new_request" class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
-                                <span class="btn-text">{{__('vms::vehicle.purchace_request')}}</span>
+                                <span class="btn-text">{{__('vms::vehicle.new_purchace_request')}}</span>
                                 <span class="btn-label">
                                     <i class="fa fa-plus"></i>
                                 </span>
