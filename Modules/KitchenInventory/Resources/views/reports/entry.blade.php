@@ -65,7 +65,7 @@
             @forelse($entries as $entry)
             <tr>
                 <td class="tbl_td">{{$loop->iteration}}</td>
-                <td class="tbl_td">{{ $entry->user_name}}</td>
+                <td class="tbl_td">{{ $entry->user->name}}</td>
                 <td class="tbl_td">
                     {{ $entry->kitchenItem->item_description_ar}}<br />{{ $entry->kitchenItem->item_description_en}}
                 </td>
