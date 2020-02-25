@@ -21,19 +21,20 @@
                 height : 150px;
                 background-size : contain;
                 margin:auto;
-                position:absolute;
+                /*position:absolute;
                 bottom:100px;
-                left:auto;
+                left:auto;*/
             }
             #footer {
                 background: url('{{asset("img/reports/footer.png")}}') no-repeat;
                 width  : 1024px;
                 height : 60px;
                 background-size : contain;
+                background-position: center;
                 margin:auto;
-                position:absolute;
+                /*position:absolute;
                 bottom:10px;
-                left:0;
+                left:0;*/
             }
             /* ... the rest of the rules ... */
         }
@@ -78,8 +79,8 @@
             background-size : contain;
             background-position: center;
             margin:auto;
-            position:absolute;
-            bottom:10px;
+            /*position:absolute;
+            bottom:10px;*/
         }
         #sign_footer{
             background: url('{{asset("img/reports/request_sign.png")}}') no-repeat;
@@ -87,7 +88,7 @@
             height : 150px;
             background-size : contain;
             margin:auto;
-            margin-top:150px;
+            /*margin-top:150px;*/
         }
         td.tbl_td{
             border-bottom:1px solid #ccc;
@@ -162,12 +163,12 @@
         <tr><td colspan="7" style="height:24px;text-align:center;"></td></tr>
         <tr>
             <td style="width:53px;height:20px;text-align:center;"></td>
-            <td style="width:191px;height:20px;text-align:left;">{{$kitchen_request->user->name}}</td>
+            <td style="width:191px;height:20px;text-align:center;">{{$kitchen_request->user->name}}</td>
             <td style="width:80px;height:20px;text-align:center;"></td>
             <td style="width:168px;height:20px;text-align:center;font-size:12px;">{{$kitchen_request->created_at}}@if($kitchen_request->is_saved) <br /> {{$kitchen_request->saved_at}}@endif</td>
             <td style="width:50px;height:20px;text-align:center;"></td>
-            <td style="width:180px;height:20px;text-align:left;padding-top:5px;font-size:12px;">@if($kitchen_request->is_approved) {{$kitchen_request->financeManager->name}}@endif</td>
-            <td style="height:20px;text-align:center;">@if($kitchen_request->is_approved) {{$kitchen_request->approved_at}}@endif</td>
+            <td style="width:180px;height:20px;text-align:center;padding-top:5px;">@if($kitchen_request->is_approved) {{$kitchen_request->financeManager->name}}@endif</td>
+            <td style="height:20px;text-align:center;padding-left: 50px;font-size:12px;">@if($kitchen_request->is_approved) {{$kitchen_request->approved_at}}@endif</td>
         </tr>
         <tr>
             <td colspan="2" style="height:24px;text-align:center;"></td>
