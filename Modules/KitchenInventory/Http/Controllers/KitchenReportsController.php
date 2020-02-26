@@ -354,7 +354,7 @@ class KitchenReportsController extends Controller
                 ->get();
         }
         if ($request->export_xls) {
-            dd($accountant);
+
             return (new InvoicesReportCollection($accountant))
                 ->downloadExcel(
                     'AccountantsReport.xlsx',
