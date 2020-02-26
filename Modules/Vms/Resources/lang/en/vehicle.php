@@ -108,7 +108,9 @@ return [
     'purchace_query'=>'Are You Need To Confirm Purchase Request ?',
     'purchace_request_attachments'=>'Purchace Request Attachments',
     'without_vehicle'=>'Without Vehicle',
-    
+    'yes' => 'Yes',
+    'no' => 'No',
+
     //////////////////////////////////////////////////////////////////
     ////////////////////////INVOICE//////////////////////////////////
     'agree' => 'Agree',
