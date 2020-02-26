@@ -3,7 +3,7 @@
 @section('pageContent')
     @include('maintenance::layouts._error')
 
-    {{--Create New machine --}}
+    {{--Create New Item --}}
     <div class="col-md-12">
         <div class="panel panel-default card-view border-panel">
             <div class="refresh-container">
@@ -30,22 +30,26 @@
 
                             <div class="form-group">
                                 <label for="">اسم الصنف بالعربى</label>
-                                <input type="text" name="" class="form-control input-sm" " >
+                                <input type="text" name="item_name_ar" class="form-control input-sm" value="{{old('item_name_ar')}}">
                             </div>
                             <div class="form-group">
                                 <label for="">اسم الصنف انجليزى</label>
-                                <input type="text" name=""  class="form-control input-sm"  >
+                                <input type="text" name="item_name_en"  class="form-control input-sm" value="{{old('item_name_en')}}" >
                             </div>
                             <div class="form-group">
                                 <label for="">وصف الصنف</label>
-                                <input type="text" name=""  class="form-control input-sm" >
+                                <input type="text" name="description"  class="form-control input-sm" value="{{old('description')}}" >
+                            </div>
+
+                            <div class="form-group">
+                                <input id="file-5" name="image" class="file" type="file" multiple data-preview-file-type="any" data-upload-url="#" value="{{old('image')}}">
                             </div>
                             <div class="form-group col-md-4">
                                 <label class="control-label mb-10 text-left"> وحده الصنف </label>
                                 <select name="maintenance_unit_id" id="maintenance_unit_id" required class="select2" style="direction: ltr" >
                                     <option> Pick One  </option>
                                     @forelse($units as $unit)
-                                        <option value="{{$unit->id}}" @if($unit->id == old('maintenance_unit_id')) selected @endif>{{$unit->unit_name_ar}}</option>
+                                        <option value="{{$unit->id}}" @if($unit->id == old('maintenance_unit_id')) selected @endif >{{$unit->unit_name_ar}}</option>
                                     @empty
                                     @endforelse
                                 </select>
@@ -84,27 +88,27 @@
                                 </select>
                             </div>
                             {{--           End of Item Type       --}}
-                            <div class="form-group col-md-4">
-                                <label class="control-label mb-10 text-left">اسم المستخدم  </label>
-                                <select name="user_id" id="user_id" required class="select2" style="direction: ltr" >
-                                    <option> Pick One  </option>
-                                    @forelse($users as $user)
-                                        <option value="{{$user->id}}" @if($user->id == old('user_id')) selected @endif>{{$user->name}}</option>
-                                    @empty
-                                    @endforelse
-                                </select>
-                            </div>
+                            {{--<div class="form-group col-md-4">--}}
+                                {{--<label class="control-label mb-10 text-left">اسم المستخدم  </label>--}}
+                                {{--<select name="user_id" id="user_id" required class="select2" style="direction: ltr" >--}}
+                                    {{--<option> Pick One  </option>--}}
+                                    {{--@forelse($users as $user)--}}
+                                        {{--<option value="{{$user->id}}" @if($user->id == old('user_id')) selected @endif>{{$user->name}}</option>--}}
+                                    {{--@empty--}}
+                                    {{--@endforelse--}}
+                                {{--</select>--}}
+                            {{--</div>--}}
                             {{--           End of User Add Item       --}}
-                            <div class="form-group col-md-4">
-                                <label class="control-label mb-10 text-left">اسم المخزن </label>
-                                <select name="maintenance_storage_id" id="maintenance_storage_id" required class="select2" style="direction: ltr" >
-                                    <option> Pick One  </option>
-                                    @forelse($storages as $storage)
-                                        <option value="{{$storage->id}}" @if($storage->id == old('maintenance_storage_id')) selected @endif>{{$storage->storage_name_ar}}</option>
-                                    @empty
-                                    @endforelse
-                                </select>
-                            </div>
+                            {{--<div class="form-group col-md-4">--}}
+                                {{--<label class="control-label mb-10 text-left">اسم المخزن </label>--}}
+                                {{--<select name="maintenance_storage_id" id="maintenance_storage_id" required class="select2" style="direction: ltr" >--}}
+                                    {{--<option> Pick One  </option>--}}
+                                    {{--@forelse($storages as $storage)--}}
+                                        {{--<option value="{{$storage->id}}" @if($storage->id == old('maintenance_storage_id')) selected @endif>{{$storage->storage_name_ar}}</option>--}}
+                                    {{--@empty--}}
+                                    {{--@endforelse--}}
+                                {{--</select>--}}
+                            {{--</div>--}}
                             {{--                End of Item  Storage            --}}
 
                             <div class="form-group pt-30 col-md-2">
@@ -117,8 +121,102 @@
             </div>
         </div>
     </div>
+         {{--        End of create item          --}}
 
+    {{--Start Item  Index --}}
+    <div class="col-sm-12">
+        <div class="panel panel-default border-panel card-view">
+            <div class="panel-heading">
+                <div class="pull-left">
+                    <h6 class="panel-title txt-dark"> الأصناف </h6>
+                </div>
+                <div class="clearfix"></div>
+            </div><br>
+            <div class="panel-wrapper collapse in">
+                <div class="panel-body">
+                    <div class="table-wrap">
+                        <div class="table-responsive">
+                            <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
+                                <thead class="bg-primary txt-light">
+                                <tr>
+                                    <th>#</th>
+                                    <th>arabic name</th>
+                                    <th>english name</th>
+                                    <th>description</th>
+                                    <th>image</th>
+                                    <th>item unit</th>
+                                    <th>item machine</th>
+                                    <th>item shelve</th>
+                                    <th>item type</th>
+                                    <th>Added by</th>
+                                    <th>options</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                @forelse($items as $item)
+                                    <tr>
+                                        <td>{{$loop->iteration}}</td>
+                                        <td>{{$item->item_name_ar}}</td>
+                                        <td>{{$item->item_name_en}}</td>
+                                        <td>{{$item->description}}</td>
+                                        <td>{{$item->image}}</td>
+                                        <td>{{$item->units->unit_name_ar}}</td>
+                                        <td>{{$item->machines->machine_name_ar}}</td>
+                                        <td>{{$item->shelves->shelve_name_ar}}</td>
+                                        <td>{{$item->users->name}}</td>
+                                        <td>
 
+                                            <a href="/maintenance/items/{{$item->id}}/edit">
+                                                <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                                    <i class="fa fa-pencil"></i>
+                                                </button>
+                                            </a>
+                                            <form class="inline-block frm_del_vClassification" method="post" action="/maintenance/items/{{$item->id}}">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm result">
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                @empty
+                                @endforelse
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {{--End Of unit Index--}}
 
+@endsection
 
-    @endsection
+@section('addScripts')
+    <script>
+        $(document).ready(function(){
+            $('button.result').click(function(){
+                var clickedButton = $(this);
+                swal({
+                    title: "هل تريد حقا حذف العنصر ؟",
+                    text: "سيتم حذف العنصر نهائيا من النظام",
+                    type: "warning",
+                    showCancelButton: true,
+                    dangerMode: true,
+                    confirmButtonText: "حذف العنصر",
+                    cancelButtonText: "إلغاء",
+                    closeOnConfirm: false
+                }, function(isConfirmed){
+                    if(isConfirmed){
+                        clickedButton.closest('form').submit();
+                    }else{
+                        return false;
+                    }
+                });
+            });
+        });
+    </script>
+@endsection
+

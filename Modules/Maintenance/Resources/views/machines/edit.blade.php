@@ -62,7 +62,7 @@
 
 
                                                  <div class="form-group pt-30 col-md-2">
-                                                        <button machine="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button"> اضافة</button>
+                                                        <button machine="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button"> تعديل</button>
                                                  </div>
 
                                           </form>

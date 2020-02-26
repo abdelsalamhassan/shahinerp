@@ -34,15 +34,15 @@ class MachineController extends Controller
            'machine_name_ar'=>'required',
            'machine_name_en'=>'required',
            'machine_equipment_no' =>'required',
-            'machine_photo' => 'required|file|jpeg,jpg,png,bmp|max:1024',
+            'machine_photo' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
             'machine_ami' =>'required',
             'machine_description'=>'required|unique:maintenance_machines',
             'maintenance_storage_id'=>'required|integer|exists:maintenance_storages,id',
         ]);
 
-        $machines = MaintenanceMachine::create([
+        $machines = new MaintenanceMachine([
             'machine_name_ar'=>$request->machine_name_ar,
-            'machine_name_en'=>$request->machine_name_ar,
+            'machine_name_en'=>$request->machine_name_en,
             'machine_equipment_no' =>$request->machine_equipment_no,
             'machine_ami' =>$request->machine_ami,
             'machine_description'=>$request->machine_description,
@@ -50,7 +50,7 @@ class MachineController extends Controller
         ]);
 
         if ($request->hasFile('machine_photo')) {
-            $filePath = $request->file('machine_photo')->store('maintenance/uploads/images');
+            $filePath = $request->file('machine_photo')->store('uploads');
             if ($filePath) {
                 $machines->machine_photo = $filePath;
             } else {
@@ -94,7 +94,7 @@ class MachineController extends Controller
                 Rule::unique('maintenance_machines')->ignore($machine->id)
             ],
             'machine_photo' => [
-                'sometimes|required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
+                'required',
                 Rule::unique('maintenance_machines')->ignore($machine->id),
             ],
             'machine_ami' =>[

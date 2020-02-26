@@ -10,23 +10,24 @@ class MaintenanceItem extends Model
 
     public function shelves()
     {
-        return $this->belongsTo(MaintenanceShelve::class);//item can be in many shelve
+        return $this->belongsTo(MaintenanceShelve::class,'maintenance_shelve_id');//item can be in many shelve
     }
     public function machines()
     {
-        return $this->belongsTo(MaintenanceMachine::class);//item belongs to many machine
+        return $this->belongsTo(MaintenanceMachine::class,'maintenance_machine_id');//item belongs to many machine
     }
     public function users()
     {
-        return $this->belongsToMany(User::class);//item belongs to many user
+        return $this->belongsToMany(User::class,'added_by');//item belongs to many user
     }
+
      public function types()
      {
-         return $this->belongsTo(MaintenanceType::class);//item can be in many type
+         return $this->belongsTo(MaintenanceType::class,'maintenance_type_id');//item can be in many type
      }//
     public function units()
     {
-        return $this->belongsTo(MaintenanceUnit::class);//item has many unit
+        return $this->belongsTo(MaintenanceUnit::class,'maintenance_unit_id');//item has many unit
     }
 
 }

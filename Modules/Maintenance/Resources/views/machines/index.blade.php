@@ -113,7 +113,7 @@
                                         <td>{{$machine->machine_name_ar}}</td>
                                         <td>{{$machine->machine_name_en}}</td>
                                         <td>{{$machine->machine_equipment_no}}</td>
-                                        <td><img src="{{ $machine->machine_photo }}" alt="" class="img-thumbnail" style="width: 80px;"></td>
+                                        <td><img src="{{ $machine->filePath}}" alt="" class="img-thumbnail" style="width: 80px;"></td>
                                         <td>{{$machine->machine_ami}}</td>
                                         <td>{{$machine->machine_description}}</td>
                                         <td>{{$machine->storages->storage_name_ar}}</td>
