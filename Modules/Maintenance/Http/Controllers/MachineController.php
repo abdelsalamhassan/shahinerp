@@ -34,7 +34,7 @@ class MachineController extends Controller
            'machine_name_ar'=>'required',
            'machine_name_en'=>'required',
            'machine_equipment_no' =>'required',
-            'machine_photo' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
+            'machine_photo' => 'required|file|mimes:jpeg,jpg,png,bmp|max:1024',
             'machine_ami' =>'required',
             'machine_description'=>'required|unique:maintenance_machines',
             'maintenance_storage_id'=>'required|integer|exists:maintenance_storages,id',

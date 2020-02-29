@@ -66,7 +66,7 @@ class ShelveController extends Controller
     {
         $pageTitle = 'تعديل الارفف';
         $storages = MaintenanceStorage::all();
-        return view('maintenance::shelves.edit',compact(['shelve','storages']));
+        return view('maintenance::shelves.edit',compact(['shelve','storages','pageTitle']));
     }//end of edit function
 
 
