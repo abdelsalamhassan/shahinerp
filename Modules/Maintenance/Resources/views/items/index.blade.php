@@ -11,7 +11,7 @@
             </div>
             <div class="panel-heading">
                 <div class="pull-left">
-                    <h6 class="panel-title txt-dark">إضافة صنف جديد </h6>
+                    <h6 class="panel-title txt-dark">إضافة صنف جديد</h6>
                 </div>
                 <div class="pull-right">
                     <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -159,11 +159,20 @@
                                         <td>{{$item->item_name_ar}}</td>
                                         <td>{{$item->item_name_en}}</td>
                                         <td>{{$item->description}}</td>
-                                        <td>{{$item->image}}</td>
+                                        <td>
+                                            <div class="col-md-6 offset-md-3 book-desc">
+                                                <div class="card">
+
+                                                    <img class="card-img-top" src="{{ Storage::url($item->item_image) }}" class="img-thumbnail" style="width: 80px;">
+
+                                                </div>
+                                            </div>
+                                        </td>
+
                                         <td>{{$item->units->unit_name_ar}}</td>
                                         <td>{{$item->machines->machine_name_ar}}</td>
                                         <td>{{$item->shelves->shelve_name_ar}}</td>
-                                        <td>{{$item->users->name}}</td>
+                                        {{--<td>{{$item->users->added_by}}</td>--}}
                                         <td>
 
                                             <a href="/maintenance/items/{{$item->id}}/edit">

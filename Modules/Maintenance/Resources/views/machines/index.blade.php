@@ -42,8 +42,10 @@
                                 <input type="text" name="machine_equipment_no"  class="form-control input-sm" value="{{old('machine_equipment_no')}}" >
                             </div>
                             <div class="form-group">
-                                <input id="file-5" name="machine_photo" class="file" type="file" multiple data-preview-file-type="any" data-upload-url="#" value="{{old('machine_photo')}}">
-                            </div>
+
+                                <label class="control-label mb-10 text-left">صوره</label>
+                                <input type="file" class="file" name="machine_photo" id="machine_photo" required>
+                                </div>
 
                             <div class="form-group">
                                 <label for="">AMI</label>
@@ -63,8 +65,6 @@
                                     @endforelse
                                 </select>
                             </div>
-
-
                             <div class="form-group pt-30 col-md-2">
                                 <button machine="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button"> اضافة</button>
                             </div>
@@ -105,7 +105,6 @@
                                     <th>options</th>
                                 </tr>
                                 </thead>
-
                                 <tbody>
                                 @forelse($machines as $machine)
                                     <tr>
@@ -113,12 +112,17 @@
                                         <td>{{$machine->machine_name_ar}}</td>
                                         <td>{{$machine->machine_name_en}}</td>
                                         <td>{{$machine->machine_equipment_no}}</td>
-                                        <td><img src="{{ $machine->filePath}}" alt="" class="img-thumbnail" style="width: 80px;"></td>
+                                        <td>
+                                            <div class="col-md-6 offset-md-3 book-desc">
+                                                <div class="card">
+                                                    <img class="card-img-top" src="{{ Storage::url($machine->machine_photo) }}" class="img-thumbnail" style="width: 80px;">
+                                                </div>
+                                            </div>
+                                        </td>
                                         <td>{{$machine->machine_ami}}</td>
                                         <td>{{$machine->machine_description}}</td>
                                         <td>{{$machine->storages->storage_name_ar}}</td>
                                         <td>
-
                                             <a href="/maintenance/machines/{{$machine->id}}/edit">
                                                 <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                     <i class="fa fa-pencil"></i>
