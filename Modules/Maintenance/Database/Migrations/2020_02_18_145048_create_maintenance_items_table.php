@@ -20,7 +20,7 @@ class CreateMaintenanceItemsTable extends Migration
                 $table->string('item_name_ar');
                 $table->string('item_name_en');
                 $table->string('description');
-                $table->string('image');
+                $table->string('item_image')->nullable()->default(null);
 
                 $table->integer('maintenance_unit_id')->unsigned()->nullable();
                 $table->foreign('maintenance_unit_id')->references('id')->on('maintenance_units')->onDelete('set null');//units foreign key

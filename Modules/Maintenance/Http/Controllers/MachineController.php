@@ -49,14 +49,18 @@ class MachineController extends Controller
             'maintenance_storage_id'=>$request->maintenance_storage_id,
         ]);
 
+
         if ($request->hasFile('machine_photo')) {
-            $filePath = $request->file('machine_photo')->store('uploads');
+            $filePath = $request->file('machine_photo')->store('maintenance_machines');
+
             if ($filePath) {
                 $machines->machine_photo = $filePath;
             } else {
                 return back()->withErrors(['error_msg' => 'فشلت عملية إضافة المرفق']);
             }
         }
+
+
         if ($machines->save())
         {
             return back()->with('success_msg','تمت عملية الاضافه بنجاح');

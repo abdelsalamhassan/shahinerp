@@ -6,5 +6,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class MaintenanceSupplier extends Model
 {
-    protected $fillable = [];
+//    protected $fillable = [];
+    protected $guarded =[];
 }

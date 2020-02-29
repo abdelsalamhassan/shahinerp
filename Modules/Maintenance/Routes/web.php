@@ -59,5 +59,12 @@ Route::prefix('maintenance')->group(function() {
     Route::put('/items/{item}','ItemController@update');
     Route::delete('/items/{item}','ItemController@destroy');
 
+    //Supplier Controller
+    Route::get('/suppliers','SupplierController@index');
+    Route::post('/suppliers','SupplierController@store');
+    Route::get('/suppliers/{supplier}/edit','SupplierController@edit');
+   Route::put('/suppliers/{supplier}','SupplierController@update');
+    Route::delete('/suppliers/{supplier}','SupplierController@destroy');
+
 
 });
