@@ -82,7 +82,7 @@
                                             </div>
                                             <div class="form-group mb-0">
                                                 <button type="submit" class="btn btn-primary btn-icon btn-icon-anim">
-                                                    <span>إضافة الصنف لطلب الشراء</span>
+                                                    <span>{{__('vms::vehicle.add_for_purchace')}}</span>
                                                     <i class="fa fa-plus"></i>
                                                 </button>
                                             </div>
