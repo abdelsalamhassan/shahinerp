@@ -2,7 +2,7 @@
 
 @section('pageContent')
 
-       @include('maintenance::layouts._error')
+       {{--@include('maintenance::layouts._error')--}}
        <div class="col-md-12">
               <div class="panel panel-default card-view border-panel">
                      <div class="refresh-container">

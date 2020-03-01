@@ -46,18 +46,18 @@ class ItemController extends Controller
     }//End Of Create Function
 
 
-    public function store(Request $request)
+    public function store(Request $request , MaintenanceItem $item)
     {
+
         $request->validate([
-           'item_name_ar'=>'required',
-           'item_name_en'=>'required',
-           'description' =>'required',
+           'item_name_ar'=>'required|unique:maintenance_items,item_name_ar'.$item->id,
+           'item_name_en'=>'required|unique:maintenance_items,item_name_en'.$item->id,
+           'description' =>'required|unique:maintenance_items,item_name_en'.$item->id,
             'item_image' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
             'maintenance_unit_id'=>'required|exists:maintenance_units,id',
             'maintenance_machine_id'=>'required|exists:maintenance_machines,id',
             'maintenance_shelve_id'=>'required|exists:maintenance_shelves,id',
             'maintenance_type_id' =>'required|exists:maintenance_types,id',
-            'added_by' =>'sometimes|required|exists:users,id',
         ]);
 
         $items = new MaintenanceItem([
@@ -69,20 +69,18 @@ class ItemController extends Controller
             'maintenance_machine_id'=>$request->maintenance_machine_id,
             'maintenance_shelve_id'=>$request->maintenance_shelve_id,
             'maintenance_type_id' =>$request->maintenance_type_id,
-            'added_by'=>$request->added_by,
+            'added_by'=>Auth::id(),
         ]);
         if ($request->hasFile('item_image')) {
-            $filePath = $request->file('item_image')->store('items_image');
+            $filePath = $request->file('item_image')->store('public/items_image');
 
             if ($filePath) {
-                $items->image = $filePath;
+                $items->item_image = $filePath;
             } else {
                 return back()->withErrors(['error_msg' => 'فشلت عملية إضافة المرفق']);
             }
         }
 
-//            $items->added_by = $request->user_id;
-//        dd($request->all());
         if ($items->save())
         {
             return back()->with('success_msg','تمت عملية الاضافه بنجاح');

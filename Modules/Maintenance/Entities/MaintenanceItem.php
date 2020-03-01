@@ -18,7 +18,8 @@ class MaintenanceItem extends Model
         return $this->belongsTo(MaintenanceMachine::class,'maintenance_machine_id');//item belongs to many machine
     }
     public function users(){
-        return $this->belongsToMany(User::class,'added_by');
+
+        return $this->belongsTo(User::class,'added_by');
     }
 
      public function types()

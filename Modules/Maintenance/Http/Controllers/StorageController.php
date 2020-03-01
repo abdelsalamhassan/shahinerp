@@ -47,14 +47,14 @@ class StorageController extends Controller
      * @param Request $request
      * @return Response
      */
-    public function store(Request $request)
+    public function store(Request $request , MaintenanceStorage $storage)
     {
 
 
 
         $request->validate([
-                'storage_name_ar'=>'required|string|unique:maintenance_storages',
-                'storage_name_en'=>'required|string|unique:maintenance_storages',
+                'storage_name_ar'=>'required|string|unique:maintenance_storages,storage_name_ar'.$storage->id,
+                'storage_name_en'=>'required|string|unique:maintenance_storages,storage_name_en'.$storage->id,
                 'location'=>'required'
             ]);
 
@@ -108,16 +108,8 @@ class StorageController extends Controller
     {
 
         $request->validate([
-            'storage_name_ar'=>[
-                'required',
-                'string',
-                Rule::unique('maintenance_storages')->ignore($storage->id),
-                ],
-            'storage_name_en' => array(
-                'required',
-                 'string',
-                Rule::unique('maintenance_storages')->ignore($storage->id),
-            ),
+            'storage_name_ar'=> 'required|unique:maintenance_storages,storage_name_ar'.$storage->id,
+            'storage_name_en' => 'required|unique:maintenance_storages,storage_name_en'.$storage->id,
             'location'=>'required',
         ]);
 
