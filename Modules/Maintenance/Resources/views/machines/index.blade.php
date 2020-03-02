@@ -35,7 +35,7 @@
                             </div>
                             <div class="form-group">
                                 <label for="">اسم الماكينه انجليزى</label>
-                                <input type="text" name="machine_name_en" id="machine_name_en" class="form-control input-sm first" value="{{old('machine_name_en')}}" >
+                                <input type="text" name="machine_name_en" id="machine_name_en" class="form-control input-sm machine_name_en" value="{{old('machine_name_en')}}" >
                             </div>
                             {{--<div class="form-group">--}}
                                 {{--<label for="">Equipment No</label>--}}
@@ -49,11 +49,11 @@
 
                             <div class="form-group">
                                 <label for="">AMI</label>
-                                <input type="text" name="machine_ami"  class="form-control input-sm second" value="{{old('machine_ami')}}" >
+                                <input type="text" name="machine_ami"  class="form-control input-sm machine_ami" value="{{old('machine_ami')}}" >
                             </div>
                             <div class="form-group">
                                 <label for=""> وصف الماكينه </label>
-                                <input type="text" id="machine_description" name="machine_description" class="form-control input-sm third" value="{{old('machine_description')}}" >
+                                <input type="text" id="machine_description" name="machine_description" class="form-control input-sm machine_description" value="{{old('machine_description')}}" >
                             </div>
                             <div class="form-group col-md-2">
                                 <label class="control-label mb-10 text-left">اسم المخزن </label>
@@ -174,15 +174,19 @@
     </script>
     <script !src="">
         // $(document).ready(function(){
-        //     $(".first").keyup(function(){
-        //    var x =  $(".third").val($(".first").val());
+        //     $(".machine_name_en").keyup(function(){
+        //    var x =  $(".machine_description").val($(".machine_name_en").val());
         //     });
-        //     $(".second").keyup(function(){
-        //       var y =  $(".third").val($(".second").val());
+        //     $(".machine_ami").keyup(function(){
+        //       var y =  $(".machine_description").val($(".machine_ami").val());
         //     });
         // });
-        $(".first, .second").on("keyup", function() {
-            $(".third").val($(".second").val() + "_" + $(".first").val());//description of machine done by add ami and english machine name
+        $(".machine_name_en, .machine_ami").on("keyup", function() {
+            $(".machine_description").val(
+
+                $(".machine_ami").val() +  "_"  +  $(".machine_name_en").val()
+
+            );//description of machine done by add ami and english machine name
         });
 
     </script>

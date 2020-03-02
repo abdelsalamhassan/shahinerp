@@ -52,10 +52,10 @@ class ItemController extends Controller
         $request->validate([
            'item_name_ar'=>'required|unique:maintenance_items,item_name_ar'.$item->id,
            'item_name_en'=>'required|unique:maintenance_items,item_name_en'.$item->id,
-           'description' =>'required|unique:maintenance_items,item_name_en'.$item->id,
+           'item_description' =>'required|unique:maintenance_items,item_name_en'.$item->id,
             'item_image' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
             'maintenance_unit_id'=>'required|exists:maintenance_units,id',
-            'maintenance_machine_id'=>'required|exists:maintenance_machines,id',
+            //'maintenance_machine_id'=>'required|exists:maintenance_machines,id',
             'maintenance_shelve_id'=>'required|exists:maintenance_shelves,id',
             'maintenance_type_id' =>'required|exists:maintenance_types,id',
         ]);
@@ -63,10 +63,10 @@ class ItemController extends Controller
         $items = new MaintenanceItem([
             'item_name_ar'=>$request->item_name_ar,
             'item_name_en'=>$request->item_name_en,
-            'description' =>$request->description,
+            'item_description' =>$request->item_description,
 
             'maintenance_unit_id'=>$request->maintenance_unit_id,
-            'maintenance_machine_id'=>$request->maintenance_machine_id,
+            //'maintenance_machine_id'=>$request->maintenance_machine_id,
             'maintenance_shelve_id'=>$request->maintenance_shelve_id,
             'maintenance_type_id' =>$request->maintenance_type_id,
             'added_by'=>Auth::id(),
@@ -102,14 +102,19 @@ class ItemController extends Controller
 
     public function edit($id)
     {
-        return view('maintenance::edit');
+        $pageTitle = 'تعديل الصنف';
+        return view('maintenance::items.edit');
     }
 
     //End Of edit Function
 
-    public function update(Request $request, $id)
+    public function update(Request $request, MaintenanceItem $item, $id)
     {
-        //
+//        $request->validate([
+//           'item_name_ar'=>'required|unique:maintenance_items,item_name_ar'.$item->id,
+//            'item_name_en'=>'required|unique:maintenance_items,item_name_en'.$item->id,
+//            'item_description' =>'required|uique:maintenance'
+//        ]);
     }//End Of update Function
 
 

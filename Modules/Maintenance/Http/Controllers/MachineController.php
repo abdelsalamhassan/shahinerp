@@ -2,10 +2,12 @@
 
 namespace Modules\Maintenance\Http\Controllers;
 
+use FontLib\EOT\File;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Modules\Maintenance\Entities\MaintenanceMachine;
 use Modules\Maintenance\Entities\MaintenanceStorage;
@@ -131,10 +133,15 @@ class MachineController extends Controller
 
     }//end of update function
 
-    public function destroy(MaintenanceMachine $machine)
+    public function destroy(MaintenanceMachine $machine , Request $request)
     {
+        //Storage::delete( public_path('/public/maintenance_machines/' .$machine->machine_photo));
+//       h
+
         if ($machine->delete())
         {
+           //$filePath = ('public/maintenance_machines');
+//            Storage::disk('public')->delete($filePath);
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
         }
         else

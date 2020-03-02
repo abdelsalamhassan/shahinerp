@@ -38,7 +38,7 @@
                             </div>
                             <div class="form-group">
                                 <label for="">وصف الصنف</label>
-                                <input type="text" name="description"  class="form-control input-sm" value="{{old('description')}}" >
+                                <input type="text" name="item_description"  class="form-control input-sm" value="{{old('item_description')}}" >
                             </div>
 
                             {{--<div class="form-group">--}}
@@ -65,16 +65,16 @@
                                 </select>
                             </div>
                             {{--           End of Item Unit        --}}
-                            <div class="form-group col-md-5">
-                                <label class="control-label mb-10 text-left"> الماكينه  </label>
-                                <select name="maintenance_machine_id" id="maintenance_machine_id" required class="select2" style="direction: ltr" >
-                                    <option> Pick One  </option>
-                                    @forelse($machines as $machine)
-                                        <option value="{{$machine->id}}" @if($machine->id == old('maintenance_machine_id')) selected @endif>{{$machine->machine_name_ar}}</option>
-                                    @empty
-                                    @endforelse
-                                </select>
-                            </div>
+                            {{--<div class="form-group col-md-5">--}}
+                                {{--<label class="control-label mb-10 text-left"> الماكينه  </label>--}}
+                                {{--<select name="maintenance_machine_id" id="maintenance_machine_id" required class="select2" style="direction: ltr" >--}}
+                                    {{--<option> Pick One  </option>--}}
+                                    {{--@forelse($machines as $machine)--}}
+                                        {{--<option value="{{$machine->id}}" @if($machine->id == old('maintenance_machine_id')) selected @endif>{{$machine->machine_name_ar}}</option>--}}
+                                    {{--@empty--}}
+                                    {{--@endforelse--}}
+                                {{--</select>--}}
+                            {{--</div>--}}
 
                             {{--         End Of Item Machine       --}}
                             <div class="form-group col-md-5">
@@ -130,10 +130,10 @@
                                     <th>#</th>
                                     <th>arabic name</th>
                                     <th>english name</th>
-                                    <th>description</th>
+                                    <th>item_description</th>
                                     <th>image</th>
                                     <th>item unit</th>
-                                    <th>item machine</th>
+                                    {{--<th>item machine</th>--}}
                                     <th>item shelve</th>
                                     <th>item type</th>
                                     <th>Added by</th>
@@ -146,7 +146,7 @@
                                         <td>{{$loop->iteration}}</td>
                                         <td>{{$item->item_name_ar}}</td>
                                         <td>{{$item->item_name_en}}</td>
-                                        <td>{{$item->description}}</td>
+                                        <td>{{$item->item_description}}</td>
                                         <td>
                                             <div class="col-md-6 offset-md-3 book-desc">
                                                 <div class="card">
@@ -157,7 +157,7 @@
                                         </td>
 
                                         <td>{{$item->units->unit_name_ar}}</td>
-                                        <td>{{$item->machines->machine_name_ar}}</td>
+                                        {{--<td>{{$item->machines->machine_name_ar}}</td>--}}
                                          <td>{{$item->shelves->shelve_name_ar}}</td>
                                         <td>{{$item->types->type_name_ar}}</td>
                                         <td>{{@$item->users->name}}</td>
