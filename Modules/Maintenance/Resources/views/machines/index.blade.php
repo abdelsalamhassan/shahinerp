@@ -47,6 +47,7 @@
                                 <input type="file" class="file" name="machine_photo" id="machine_photo" required>
                                 </div>
 
+
                             <div class="form-group">
                                 <label for="">AMI</label>
                                 <input type="text" name="machine_ami"  class="form-control input-sm machine_ami" value="{{old('machine_ami')}}" >
@@ -75,6 +76,7 @@
             </div>
         </div>
     </div>
+
                                  {{--Start machine Index --}}
     <div class="col-sm-12">
         <div class="panel panel-default border-panel card-view">

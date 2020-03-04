@@ -74,11 +74,12 @@ class ShelveController extends Controller
     {
               $request->validate([
             'shelve_name_ar' => [
-                'required|unique:shelves,shelve_name_ar'.$shelve->id,
-//                Rule::unique('maintenance_shelves')->ignore($shelve->id),
+                'required',
+              Rule::unique('maintenance_shelves')->ignore($shelve->id),
             ],
             'shelve_name_en' => [
-                'required|unique:maintenance_shelves,shelve_name_en'.$shelve->id,
+                'required',
+                Rule::unique('maintenance_shelves')->ignore($shelve->id),
             ],
                   'maintenance_storage_id' => 'required|integer|exists:maintenance_storages,id',
         ]);

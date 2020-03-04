@@ -91,7 +91,6 @@ class KitchenReportsController extends Controller
                     $headings = true
                 );
         }
-
         return view('kitcheninventory::reports.entry', compact('entries'));
 
     }

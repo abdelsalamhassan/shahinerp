@@ -6,21 +6,20 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\Rule;
 use Modules\Management\Entities\User;
 use Modules\Maintenance\Entities\MaintenanceItem;
 use Modules\Maintenance\Entities\MaintenanceType;
 use Modules\Maintenance\Entities\MaintenanceUnit;
 use Modules\Maintenance\Entities\MaintenanceShelve;
 use Modules\Maintenance\Entities\MaintenanceMachine;
-
+//use Sabberworm\CSS\Rule\Rule;
 
 
 class ItemController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     * @return Response
-     */
+
     public function index(Request $request)
     {
 
@@ -31,7 +30,6 @@ class ItemController extends Controller
         $shelves = MaintenanceShelve::all();
         $types = MaintenanceType::all();
         $users = User::all();
-      //  $items = MaintenanceItem::with('users','units','machines','shelves','types');
        //dd($items);
       //    $items = MaintenanceItem::with(['units','machines','shelves','types','users'])->get();
 
@@ -49,12 +47,14 @@ class ItemController extends Controller
     public function store(Request $request , MaintenanceItem $item)
     {
 
+
         $request->validate([
            'item_name_ar'=>'required|unique:maintenance_items,item_name_ar'.$item->id,
            'item_name_en'=>'required|unique:maintenance_items,item_name_en'.$item->id,
            'item_description' =>'required|unique:maintenance_items,item_name_en'.$item->id,
             'item_image' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
-            'maintenance_unit_id'=>'required|exists:maintenance_units,id',
+//            'maintenance_unit_id'=>'required|integer|exists:maintenance_units,id',
+            'maintenance_unit_id'=>'required|integer|exists:maintenance_units,id',
             //'maintenance_machine_id'=>'required|exists:maintenance_machines,id',
             'maintenance_shelve_id'=>'required|exists:maintenance_shelves,id',
             'maintenance_type_id' =>'required|exists:maintenance_types,id',
@@ -71,6 +71,7 @@ class ItemController extends Controller
             'maintenance_type_id' =>$request->maintenance_type_id,
             'added_by'=>Auth::id(),
         ]);
+
         if ($request->hasFile('item_image')) {
             $filePath = $request->file('item_image')->store('public/items_image');
 
@@ -100,21 +101,71 @@ class ItemController extends Controller
     }//End Of Show function
 
 
-    public function edit($id)
+    public function edit( MaintenanceItem $item )
     {
         $pageTitle = 'تعديل الصنف';
-        return view('maintenance::items.edit');
+     //   $item = MaintenanceItem::all();
+        $units = MaintenanceUnit::all();
+        $shelves = MaintenanceShelve::all();
+        $types = MaintenanceType::all();
+        return view('maintenance::items.edit',compact('pageTitle','item','units','shelves','types'));
+
     }
 
     //End Of edit Function
 
-    public function update(Request $request, MaintenanceItem $item, $id)
+    public function update(Request $request, MaintenanceItem $item)
     {
-//        $request->validate([
-//           'item_name_ar'=>'required|unique:maintenance_items,item_name_ar'.$item->id,
-//            'item_name_en'=>'required|unique:maintenance_items,item_name_en'.$item->id,
-//            'item_description' =>'required|uique:maintenance'
-//        ]);
+        $request->validate([
+           'item_name_ar'=>[
+               'required',
+               Rule::unique('maintenance_items')->ignore($item->id),
+               ],
+            'item_name_en'=>[
+                'required',
+                Rule::unique('maintenance_items')->ignore($item->id),
+            ],
+            'item_description' =>[
+                'required',
+                 Rule::unique('maintenance_items')->ignore($item->id),
+            ],
+            'item_image' => 'required|file|mimes:pdf,jpeg,jpg,png,bmp|max:2048',
+            'maintenance_unit_id'=>'required|exists:maintenance_units,id',
+            'maintenance_shelve_id'=>'required|exists:maintenance_shelves,id',
+            'maintenance_type_id' =>'required|exists:maintenance_types,id',
+        ]);
+        if ($request->hasFile('item_image')) {
+
+            Storage::delete($item->item_image);
+            $filePath = $request->file('item_image')->store('public/items_image');
+
+            if ($filePath) {
+                $item->item_image = $filePath;
+            } else {
+                return back()->withErrors(['error_msg' => 'فشلت عملية إضافة المرفق']);
+            }
+        }
+
+        $item->item_name_ar = $request->item_name_ar;
+        $item->item_name_en = $request->item_name_en;
+        $item->item_description = $request->item_description;
+        $item->maintenance_unit_id = $request->maintenance_unit_id;
+        $item->maintenance_shelve_id = $request->maintenance_shelve_id;
+        $item->maintenance_type_id = $request->maintenance_type_id;
+
+
+        if ($item->save())
+        {
+            return redirect('maintenance/items')->with('success_msg','تمت عملية التعديل بنجاح ');
+
+        }
+        else
+        {
+            return back()->withErrors('error_msg','فشلت عملية التعديل');
+        }
+
+
+
     }//End Of update Function
 
 
@@ -122,7 +173,8 @@ class ItemController extends Controller
     {
         if ($item->delete())
         {
-            return back()->with('success_msg','تمت عملية الحذف بنجاح');
+            Storage::delete($item->item_image);
+            return back()->with('success_msg','تمت عملية الحذف بنجاح ');
         }
         else
         {

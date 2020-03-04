@@ -11,6 +11,7 @@ class MaintenanceUnit extends Model
 
     public function items()
     {
-        return $this->hasMany(MaintenanceItem::class);
+//        return $this->hasMany(MaintenanceItem::class,'maintenance_item_id');
+        return $this->belongsTo(MaintenanceStorage::class,'maintenance_item_id');
     }
 }

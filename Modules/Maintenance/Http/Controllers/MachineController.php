@@ -54,14 +54,14 @@ class MachineController extends Controller
 
 
         if ($request->hasFile('machine_photo')) {
-            $filePath = $request->file('machine_photo')->store('public/maintenance_machines');
+        $filePath = $request->file('machine_photo')->store('public/maintenance_machines');
 
-            if ($filePath) {
-                $machines->machine_photo = $filePath;
-            } else {
-                return back()->withErrors(['error_msg' => 'فشلت عملية إضافة المرفق']);
-            }
+        if ($filePath) {
+            $machines->machine_photo = $filePath;
+        } else {
+            return back()->withErrors(['error_msg' => 'فشلت عملية إضافة المرفق']);
         }
+    }
 
 
         if ($machines->save())
@@ -78,12 +78,15 @@ class MachineController extends Controller
     {
         return view('maintenance::show');
     }
+
+
     public function edit(MaintenanceMachine $machine )
     {
         $pageTitle = 'تعديل الماكينات';
         $storages =  MaintenanceStorage::all();
         return view('maintenance::machines.edit',compact(['pageTitle','machine','storages']));
     }//end of edit function
+
 
     public function update(Request $request, MaintenanceMachine $machine)
     {
@@ -96,9 +99,7 @@ class MachineController extends Controller
                 'required',
                 Rule::unique('maintenance_machines')->ignore($machine->id)
             ],
-
             //'machine_equipment_no' =>['required', Rule::unique('maintenance_machines')->ignore($machine->id)],
-
             'machine_photo' => [
                 'required',
                 //Rule::unique('maintenance_machines')->ignore($machine->id),
@@ -113,10 +114,21 @@ class MachineController extends Controller
             ],
             'maintenance_storage_id'=>'required|integer|exists:maintenance_storages,id',
         ]);
+        if ($request->hasFile('machine_photo')) {
+            Storage::delete($machine->machine_photo);
+            $filePath = $request->file('machine_photo')->store('public/maintenance_machines');
+
+            if ($filePath) {
+                $machine->machine_photo = $filePath;
+            } else {
+                return back()->withErrors(['error_msg' => 'فشلت عملية إضافة المرفق']);
+            }
+        }
+
         $machine->machine_name_ar = $request->machine_name_ar;
         $machine->machine_name_en = $request->machine_name_en;
        // $machine->machine_equipment_no = $request->machine_equipment_no;
-        $machine->machine_photo = $request->machine_photo;
+       // $machine->machine_photo = $request->machine_photo;
         $machine->machine_ami = $request->machine_ami;
         $machine->machine_description = $request->machine_description;
         $machine->maintenance_storage_id = $request->maintenance_storage_id;
@@ -133,15 +145,22 @@ class MachineController extends Controller
 
     }//end of update function
 
+    /**
+     * @param MaintenanceMachine $machine
+     * @param Request $request
+     * @return $this|\Illuminate\Http\RedirectResponse
+     * @throws \Exception
+     */
     public function destroy(MaintenanceMachine $machine , Request $request)
     {
         //Storage::delete( public_path('/public/maintenance_machines/' .$machine->machine_photo));
-//       h
+
+        //Storage::disk('public')->delete('/maintenance_machines/'.$machine->machine_photo);
+
 
         if ($machine->delete())
         {
-           //$filePath = ('public/maintenance_machines');
-//            Storage::disk('public')->delete($filePath);
+            Storage::delete($machine->machine_photo);
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
         }
         else
