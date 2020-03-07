@@ -73,7 +73,7 @@
                 <td class="tbl_td">{{$entry->primary_unit_quantity}}</td>
                 <td class="tbl_td">{{ $entry->total_price }}</td>
                 <td class="tbl_td">{{ $entry->kitchenInvoice->invoice_number}}</td>
-                <td class="tbl_td">{{ $entry->created_at }}</td>
+                <td class="tbl_td">{{$entry->kitchenInvoice->invoice_date}}{{-- $entry->created_at --}}</td>
                 <td class="tbl_td">{{ $entry->expiry_date}}</td>
             </tr>
 

@@ -21,19 +21,21 @@
                 height : 150px;
                 background-size : contain;
                 margin:auto;
-                position:absolute;
+                margin-top: 35px;
+                /*position:absolute;
                 bottom:100px;
-                left:auto;
+                left:auto;*/
             }
             #footer {
                 background: url('{{asset("img/reports/footer.png")}}') no-repeat;
                 width  : 1024px;
                 height : 60px;
                 background-size : contain;
+                background-position: center;
                 margin:auto;
-                position:absolute;
+                /*position:absolute;
                 bottom:10px;
-                left:0;
+                left:0;*/
             }
             /* ... the rest of the rules ... */
         }
@@ -78,8 +80,8 @@
             background-size : contain;
             background-position: center;
             margin:auto;
-            position:absolute;
-            bottom:10px;
+            /*position:absolute;
+            bottom:10px;*/
         }
         #sign_footer{
             background: url('{{asset("img/reports/vms_request_sign.png")}}') no-repeat;
@@ -87,7 +89,7 @@
             height : 150px;
             background-size : contain;
             margin:auto;
-            margin-top:150px;
+            margin-top:35px;
         }
         td.tbl_td{
             border-bottom:1px solid #ccc;
@@ -118,7 +120,7 @@
     <table style="width:100%;font-family:tahoma;font-size:12px;" cellpadding="0" cellspacing="0" border="0">
         <thead>
         <tr>
-            <th colspan="5" class="head_table" style="text-align:center;"><p style="font-size:12px;font-family:Droidkufi;">{{__('vms::vehicle.purchace_request_items')}}</p><p style="font-size:12px;margin-top:-10px;">Purchase Request Content</p></th>
+            <th colspan="7" class="head_table" style="text-align:center;"><p style="font-size:12px;font-family:Droidkufi;">{{__('vms::vehicle.purchace_request_items',[],'ar')}}</p><p style="font-size:12px;margin-top:-10px;">{{__('vms::vehicle.purchace_request_items',[],'en')}}</p></th>
         </tr>
         <tr style="background:#eee;">
             <th class="second_head_table" style="text-align:center;">
@@ -126,28 +128,28 @@
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">S</p>
             </th>
             <th class="second_head_table" style="text-align:center;">
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">{{__('vms::vehicle.item_frasl_service_description')}}</p>
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">{{__('vms::vehicle.item_frasl_service_description')}}</p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">{{__('vms::vehicle.item_frasl_service_description',[],'ar')}}</p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">{{__('vms::vehicle.item_frasl_service_description',[],'en')}}</p>
             </th>
             <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">{{__('vms::vehicle.unit')}}</p>
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">{{__('vms::vehicle.unit')}}</p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">{{__('vms::vehicle.unit',[],'ar')}}</p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">{{__('vms::vehicle.unit',[],'en')}}</p>
             </th>
             <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">{{__('vms::vehicle.purchace_request')}}</p>
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">{{__('vms::vehicle.purchace_request')}}</p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">{{__('vms::vehicle.order_qty',[],'ar')}}</p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">{{__('vms::vehicle.order_qty',[],'en')}}</p>
             </th>
             <th class="second_head_table" style="text-align:center;">
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">{{__('vms::vehicle.stock_quantity')}}</p>
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">{{__('vms::vehicle.stock_quantity')}}</p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">{{__('vms::vehicle.stock_quantity',[],'ar')}}</p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">{{__('vms::vehicle.stock_quantity',[],'en')}}</p>
             </th>
             <th class="second_head_table" style="text-align:center;">
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">{{__('vms::vehicle.vehicle_no')}}</p>
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">{{__('vms::vehicle.vehicle_no')}}</p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">{{__('vms::vehicle.vehicle_no',[],'ar')}}</p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">{{__('vms::vehicle.vehicle_no',[],'en')}}</p>
             </th>
             <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
-                <p style="margin-top:1px;margin-bottom:3px;font-size:11px;font-family:Droidkufi;direction:rtl;">{{__('vms::vehicle.notes')}}</p>
-                <p style="margin-top:1px;margin-bottom:3px;font-size:12px;">{{__('vms::vehicle.notes')}}</p>
+                <p style="margin-top:1px;margin-bottom:3px;font-size:11px;font-family:Droidkufi;direction:rtl;">{{__('vms::vehicle.notes',[],'ar')}}</p>
+                <p style="margin-top:1px;margin-bottom:3px;font-size:12px;">{{__('vms::vehicle.notes',[],'en')}}</p>
             </th>
         </tr>
         </thead>
@@ -155,7 +157,7 @@
         @forelse($purchaseRequest->items as $item)
             <tr>
                <td class="tbl_td">{{$loop->iteration}}</td>
-               <td class="tbl_td">{{ $item->storeItem->item_description_ar }}</td>
+               <td class="tbl_td">{{ $item->storeItem->item_description_ar }}<br />{{ $item->storeItem->item_description_en }}</td>
                <td class="tbl_td">{{ $item->storeItem->itemUnit->item_unit_ar }}</td>
                <td class="tbl_td">{{ $item->quantity }}</td>
                <td class="tbl_td">{{ $item->stock_quantity }}</td>
