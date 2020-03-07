@@ -79,9 +79,14 @@ class KitchenReportsController extends Controller
             'end_date' => 'required|date|after:start_date',
         ]);
 
-        $entries = KitchenEntry::whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
-            ->with(['user', 'kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
-            ->get();
+        $entries = KitchenEntry::with(['user', 'kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])->whereHas('kitchenInvoice',function ($query) use ($request){
+            $query->whereBetween('invoice_date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
+        })->get();
+
+        /*
+         * whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
+            ->
+         * */
 
         if ($request->export_xls) {
             return (new EntriesReportCollection($entries))

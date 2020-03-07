@@ -1,7 +1,7 @@
 @extends('layouts.main')
 
 @section('pageContent')
-    @include('maintenance::layouts._error')
+    {{--@include('maintenance::layouts._error')--}}
                                          {{--Create New Storage--}}
 
         <div class="col-md-12">

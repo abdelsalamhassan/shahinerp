@@ -2,7 +2,7 @@
 
 @section('pageContent')
 
-    @include('maintenance::layouts._error')
+    {{--@include('maintenance::layouts._error')--}}
 
     {{--Create New shelve --}}
     <div class="col-md-12">

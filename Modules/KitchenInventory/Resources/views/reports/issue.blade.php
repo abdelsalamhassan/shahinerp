@@ -55,7 +55,24 @@
     </table>
 </div>
 
-
+<br>
+<div style="width:1024px;margin:auto;margin-top:-4px; border: 1px solid darkred;">
+    <table style="width:100%;font-family:tahoma;font-size:12px;" cellpadding="0" cellspacing="0" border="2">
+        <thead>
+        <tr>
+            <th colspan="4" class="head_table" style="text-align:right;">
+                <p style="color: #9e1847;   font-size: 16px; text-align: center" > اجمالى السعر ---
+                    @php($total = 0)
+                    @foreach($issues as $issue)
+                        @php($total += $issue->total_price)
+                    @endforeach
+                    {{$total}}
+                </p>
+            </th>
+        </tr>
+        </thead>
+    </table>
+</div>
 
 
 @endsection

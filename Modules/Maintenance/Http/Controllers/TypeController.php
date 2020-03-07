@@ -34,11 +34,11 @@ class TypeController extends Controller
      * @param Request $request
      * @return Response
      */
-    public function store(Request $request)
+    public function store(Request $request , MaintenanceType $type)
     {
         $request->validate([
-            'type_name_ar'=>'required',
-            'type_name_en'=>'required'
+            'type_name_ar'=>'required|unique:maintenance_types,type_name_ar'.$type->id,
+            'type_name_en'=>'required|unique:maintenance_types,type_name_en'.$type->id,
         ]);
 
         $type = MaintenanceType::create($request->all());
@@ -84,8 +84,8 @@ class TypeController extends Controller
     public function update(Request $request, MaintenanceType $type)
     {
         $request->validate([
-           'type_name_ar'=>'required' ,
-            'type_name_en'=>'required',
+           'type_name_ar'=>'required|unique:maintenance_types,type_name_ar'.$type->id,
+            'type_name_en'=>'required|unique:maintenance_types,type_name_en'.$type->id,
         ]);
         $type->type_name_ar = $request->type_name_ar;
         $type->type_name_en = $request->type_name_en;

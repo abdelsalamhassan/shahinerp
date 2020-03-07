@@ -11,7 +11,7 @@
 |
 */
 
-Route::prefix('maintenance')->group(function() {
+Route::prefix('maintenance')->middleware(['auth','isActive'])->group(function() {
     Route::get('/', 'MaintenanceController@index');
 
     //Storage Route

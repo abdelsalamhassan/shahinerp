@@ -73,16 +73,37 @@
                 <td class="tbl_td">{{$entry->primary_unit_quantity}}</td>
                 <td class="tbl_td">{{ $entry->total_price }}</td>
                 <td class="tbl_td">{{ $entry->kitchenInvoice->invoice_number}}</td>
-                <td class="tbl_td">{{ $entry->created_at }}</td>
+                <td class="tbl_td">{{$entry->kitchenInvoice->invoice_date}}{{-- $entry->created_at --}}</td>
                 <td class="tbl_td">{{ $entry->expiry_date}}</td>
-                <td></td>
             </tr>
-
 
             @empty
             @endforelse
         </tbody>
+
     </table>
+<br><br>
+    <div style="width:1024px;margin:auto;margin-top:-4px; border: 1px solid darkred;">
+        <table style="width:100%;font-family:tahoma;font-size:12px;" cellpadding="0" cellspacing="0" border="2">
+            <thead>
+            <tr>
+                <th colspan="4" class="head_table" style="text-align:right;">
+                    <p style="color: #9e1847;   font-size: 16px; text-align: center" > اجمالى السعر ---
+                    @php($total = 0)
+                    @foreach($entries as $entry)
+                        @php($total += $entry->total_price)
+                    @endforeach
+                    {{$total}}
+                    </p>
+                </th>
+            </tr>
+            </thead>
+        </table>
+    </div>
+
+
+
+
 </div>
 {{--
 

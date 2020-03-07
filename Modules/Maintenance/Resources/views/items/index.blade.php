@@ -1,7 +1,7 @@
 @extends('layouts.main')
 
 @section('pageContent')
-    @include('maintenance::layouts._error')
+    {{--@include('maintenance::layouts._error')--}}
 
     {{--Create New Item --}}
     <div class="col-md-12">
@@ -34,39 +34,37 @@
                             </div>
                             <div class="form-group">
                                 <label for="">اسم الصنف انجليزى</label>
-                                <input type="text" name="item_name_en"  class="form-control input-sm" value="{{old('item_name_en')}}" >
+                                <input type="text" name="item_name_en"  class="form-control input-sm item_name_en" value="{{old('item_name_en')}}" >
                             </div>
                             <div class="form-group">
                                 <label for="">وصف الصنف</label>
-                                <input type="text" name="description"  class="form-control input-sm" value="{{old('description')}}" >
+                                <input type="text" name="item_description"  class="form-control input-sm item_description" value="{{old('item_description')}}" >
                             </div>
 
-                            <div class="form-group">
-                                <input id="file-5" name="image" class="file" type="file" multiple data-preview-file-type="any" data-upload-url="#" value="{{old('image')}}">
+                            {{--<div class="form-group">--}}
+                                {{--<input id="file-5" name="item_image" class="file" type="file" multiple data-preview-file-type="any" data-upload-url="#" value="{{old('item_image')}}">--}}
+                            {{--</div>--}}
+                            <div class="form-group col-md-12">
+                                <label class="control-label mb-10ext-right"> اختر صوره</label>
+                                <div class="fileinput fileinput-new input-group" data-provides="fileinput">
+                                    <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
+                                    <span class="input-group-addon fileupload btn btn-info btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">Choose Photo </span>
+                                        <input type="file" name="item_image" value="{{old('item_image')}}" >
+                                    </span> <a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text"> Remove</span></a>
+                                </div>
                             </div>
-                            <div class="form-group col-md-4">
+
+                      <div class="form-group col-md-5">
                                 <label class="control-label mb-10 text-left"> وحده الصنف </label>
-                                <select name="maintenance_unit_id" id="maintenance_unit_id" required class="select2" style="direction: ltr" >
+                                <select name="maintenance_unit_id" id="maintenance_unit_id" required class="select2 maintenance_unit_id" style="direction: ltr" >
                                     <option> Pick One  </option>
                                     @forelse($units as $unit)
                                         <option value="{{$unit->id}}" @if($unit->id == old('maintenance_unit_id')) selected @endif >{{$unit->unit_name_ar}}</option>
                                     @empty
                                     @endforelse
                                 </select>
-                            </div>
-                            {{--           End of Item Unit        --}}
-                            <div class="form-group col-md-4">
-                                <label class="control-label mb-10 text-left"> الماكينه  </label>
-                                <select name="maintenance_machine_id" id="maintenance_machine_id" required class="select2" style="direction: ltr" >
-                                    <option> Pick One  </option>
-                                    @forelse($machines as $machine)
-                                        <option value="{{$machine->id}}" @if($machine->id == old('maintenance_machine_id')) selected @endif>{{$machine->machine_name_ar}}</option>
-                                    @empty
-                                    @endforelse
-                                </select>
-                            </div>
-                            {{--         End Of Item Machine       --}}
-                            <div class="form-group col-md-4">
+                      </div>
+                            <div class="form-group col-md-5">
                                 <label class="control-label mb-10 text-left"> الرف  </label>
                                 <select name="maintenance_shelve_id" id="maintenance_shelve_id" required class="select2" style="direction: ltr" >
                                     <option> Pick One  </option>
@@ -77,42 +75,19 @@
                                 </select>
                             </div>
                             {{--           End of Item Shelve       --}}
-                            <div class="form-group col-md-4">
+                            <div class="form-group col-md-5">
                                 <label class="control-label mb-10 text-left">  نوع الصنف </label>
-                                <select name="maintenance_type_id" id="maintenance_type_id" required class="select2" style="direction: ltr" >
+                                <select name="maintenance_type_id" id="maintenance_type_id" required class="select2 maintenance_type_id" style="direction: ltr" >
                                     <option> Pick One  </option>
                                     @forelse($types as $type)
-                                        <option value="{{$type->id}}" @if($type->id == old('maintenance_type_id')) selected @endif>{{$type->type_name_ar}}</option>
+                                        <option value="{{$type->id}}" @if($type->id == old('maintenance_type_id')) selected @endif>{{$type->type_name_en}}</option>
                                     @empty
                                     @endforelse
                                 </select>
                             </div>
-                            {{--           End of Item Type       --}}
-                            {{--<div class="form-group col-md-4">--}}
-                                {{--<label class="control-label mb-10 text-left">اسم المستخدم  </label>--}}
-                                {{--<select name="user_id" id="user_id" required class="select2" style="direction: ltr" >--}}
-                                    {{--<option> Pick One  </option>--}}
-                                    {{--@forelse($users as $user)--}}
-                                        {{--<option value="{{$user->id}}" @if($user->id == old('user_id')) selected @endif>{{$user->name}}</option>--}}
-                                    {{--@empty--}}
-                                    {{--@endforelse--}}
-                                {{--</select>--}}
-                            {{--</div>--}}
-                            {{--           End of User Add Item       --}}
-                            {{--<div class="form-group col-md-4">--}}
-                                {{--<label class="control-label mb-10 text-left">اسم المخزن </label>--}}
-                                {{--<select name="maintenance_storage_id" id="maintenance_storage_id" required class="select2" style="direction: ltr" >--}}
-                                    {{--<option> Pick One  </option>--}}
-                                    {{--@forelse($storages as $storage)--}}
-                                        {{--<option value="{{$storage->id}}" @if($storage->id == old('maintenance_storage_id')) selected @endif>{{$storage->storage_name_ar}}</option>--}}
-                                    {{--@empty--}}
-                                    {{--@endforelse--}}
-                                {{--</select>--}}
-                            {{--</div>--}}
-                            {{--                End of Item  Storage            --}}
-
-                            <div class="form-group pt-30 col-md-2">
-                                <button machine="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button"> اضافة</button>
+                                       {{--End of Item Type--}}
+                            <div class="form-group pt-30 col-md-3">
+                                <button item="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button"> اضافة </button>
                             </div>
 
                         </form>
@@ -128,7 +103,7 @@
         <div class="panel panel-default border-panel card-view">
             <div class="panel-heading">
                 <div class="pull-left">
-                    <h6 class="panel-title txt-dark"> الأصناف </h6>
+                    <h6 class="panel-title txt-dark"> الأرفف </h6>
                 </div>
                 <div class="clearfix"></div>
             </div><br>
@@ -142,13 +117,11 @@
                                     <th>#</th>
                                     <th>arabic name</th>
                                     <th>english name</th>
-                                    <th>description</th>
-                                    <th>image</th>
-                                    <th>item unit</th>
-                                    <th>item machine</th>
-                                    <th>item shelve</th>
-                                    <th>item type</th>
-                                    <th>Added by</th>
+                                    <th>Description</th>
+                                    <th>photo</th>
+                                    <th>Item Unit</th>
+                                    <th>Item Shelve</th>
+                                    <th>Item Type</th>
                                     <th>options</th>
                                 </tr>
                                 </thead>
@@ -158,23 +131,19 @@
                                         <td>{{$loop->iteration}}</td>
                                         <td>{{$item->item_name_ar}}</td>
                                         <td>{{$item->item_name_en}}</td>
-                                        <td>{{$item->description}}</td>
+                                        <td>{{$item->item_description}}</td>
                                         <td>
                                             <div class="col-md-6 offset-md-3 book-desc">
-                                                <div class="card">
-
+                                                <div class="card" style="transform: scale(1.2);">
                                                     <img class="card-img-top" src="{{ Storage::url($item->item_image) }}" class="img-thumbnail" style="width: 80px;">
-
                                                 </div>
                                             </div>
                                         </td>
-
                                         <td>{{$item->units->unit_name_ar}}</td>
-                                        <td>{{$item->machines->machine_name_ar}}</td>
                                         <td>{{$item->shelves->shelve_name_ar}}</td>
-                                        {{--<td>{{$item->users->added_by}}</td>--}}
-                                        <td>
+                                        <td>{{$item->types->type_name_ar}}</td>
 
+                                        <td>
                                             <a href="/maintenance/items/{{$item->id}}/edit">
                                                 <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                     <i class="fa fa-pencil"></i>
@@ -205,6 +174,32 @@
 
 @section('addScripts')
     <script>
+        //var x = document.getElementsByClassName('.maintenance_type_id')
+      //  var sel = document.getElementsByClassName(".maintenance_type_id").options[select.selectedIndex].maintenance_type_id;
+
+        $(".item_name_en , .maintenance_type_id").on("keyup", function() {
+            $(".item_description").val(
+
+                $(".item_name_en").val() + '_' +  $(".maintenance_type_id option:selected").text()
+
+            );
+        });
+
+        // $(document).ready(function(){
+        //         $('img').hover(function() {
+        //             $(this).css("cursor", "pointer");
+        //             $(this).toggle({
+        //                 effect: "scale",
+        //                 percent: "10%"
+        //             },500);
+        //         }, function() {
+        //             $(this).toggle({
+        //                 effect: "scale",
+        //                 percent: "10%"
+        //             },200);
+        //         });
+        // });
+
         $(document).ready(function(){
             $('button.result').click(function(){
                 var clickedButton = $(this);
@@ -224,7 +219,7 @@
                         return false;
                     }
                 });
-            });
+            });//end of swal notification
         });
     </script>
 @endsection

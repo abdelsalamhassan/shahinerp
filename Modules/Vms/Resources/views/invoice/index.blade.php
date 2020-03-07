@@ -49,7 +49,7 @@
                                             </select>
                                         </div>
                                         <div class="form-group col-md-3">
-                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.invoice_attachment')}}</label>
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.attachment')}}</label>
                                             <div class="fileinput fileinput-new input-group" data-provides="fileinput">
                                                 <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
                                                 <span class="input-group-addon fileupload btn btn-default btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">{{__('vms::vehicle.choose_file')}}</span> <span class="fileinput-exists btn-text">{{__('vms::vehicle.change')}}</span>

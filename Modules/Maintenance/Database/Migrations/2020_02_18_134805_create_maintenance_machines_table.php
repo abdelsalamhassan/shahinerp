@@ -17,7 +17,7 @@ class CreateMaintenanceMachinesTable extends Migration
             $table->increments('id');
             $table->string('machine_name_ar');
             $table->string('machine_name_en');
-            $table->string('machine_equipment_no');
+//            $table->string('machine_equipment_no');
             $table->string('machine_photo')->nullable()->default(null);
             $table->string('machine_ami');
             $table->string('machine_description');

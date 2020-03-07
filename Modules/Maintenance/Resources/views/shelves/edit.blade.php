@@ -1,7 +1,7 @@
 @extends('layouts.main')
 
 @section('pageContent')
-       @include('maintenance::layouts._error')
+       {{--@include('maintenance::layouts._error')--}}
        <div class="col-md-12">
               <div class="panel panel-default card-view border-panel">
                      <div class="refresh-container">
@@ -40,7 +40,7 @@
                                                         <select name="maintenance_storage_id" id="maintenance_storage_id" required class="select2" style="direction: ltr">
                                                                <option>اختر مخزن </option>
                                                                @forelse($storages as $storage)
-                                                                      <option value="{{$storage->id}}" @if($storage->id == $storage->maintenance_storage_id) selected @endif>{{$storage->storage_name_ar}}</option>
+                                                                      <option value="{{$storage->id}}" {{$storage->id == $shelve->maintenance_storage_id ?'selected':''}}>{{$storage->storage_name_ar}}</option>
                                                                @empty
                                                                @endforelse
                                                         </select>

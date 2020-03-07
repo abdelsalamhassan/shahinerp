@@ -31,6 +31,7 @@ class SupplierController extends Controller
     public function store(Request $request)
     {
 
+
         $request->validate([
            'supplier_name_ar' => 'required',
            'supplier_name_en' => 'required',
@@ -80,8 +81,8 @@ class SupplierController extends Controller
     {
 
        $request->validate([
-           'supplier_name_ar' => 'required',
-           'supplier_name_en' => 'required',
+           'supplier_name_ar' => 'required|unique:maintenance_suppliers,supplier_name_ar'.$supplier->id,
+           'supplier_name_en' => 'required|unique:maintenance_supplier_name_en'.$supplier->id,
            'supplier_address'=> 'required',
            'supplier_website'=> 'required',
         ]);

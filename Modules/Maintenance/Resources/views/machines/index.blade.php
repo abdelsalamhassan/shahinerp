@@ -2,7 +2,7 @@
 
 @section('pageContent')
 
-    @include('maintenance::layouts._error')
+    {{--@include('maintenance::layouts._error')--}}
 
     {{--Create New machine --}}
     <div class="col-md-12">
@@ -31,29 +31,30 @@
 
                             <div class="form-group">
                                 <label for="">اسم الماكينه بالعربى</label>
-                                <input type="text" name="machine_name_ar" class="form-control input-sm" value="{{old('machine_name_ar')}}" >
+                                <input type="text" name="machine_name_ar"  class="form-control input-sm" value="{{old('machine_name_ar')}}" >
                             </div>
                             <div class="form-group">
                                 <label for="">اسم الماكينه انجليزى</label>
-                                <input type="text" name="machine_name_en"  class="form-control input-sm" value="{{old('machine_name_en')}}" >
+                                <input type="text" name="machine_name_en" id="machine_name_en" class="form-control input-sm machine_name_en" value="{{old('machine_name_en')}}" >
                             </div>
-                            <div class="form-group">
-                                <label for="">Equipment No</label>
-                                <input type="text" name="machine_equipment_no"  class="form-control input-sm" value="{{old('machine_equipment_no')}}" >
-                            </div>
+                            {{--<div class="form-group">--}}
+                                {{--<label for="">Equipment No</label>--}}
+                                {{--<input type="text" name="machine_equipment_no"  class="form-control input-sm" value="{{old('machine_equipment_no')}}" >--}}
+                            {{--</div>--}}
                             <div class="form-group">
 
                                 <label class="control-label mb-10 text-left">صوره</label>
                                 <input type="file" class="file" name="machine_photo" id="machine_photo" required>
                                 </div>
 
+
                             <div class="form-group">
                                 <label for="">AMI</label>
-                                <input type="text" name="machine_ami"  class="form-control input-sm" value="{{old('machine_ami')}}" >
+                                <input type="text" name="machine_ami"  class="form-control input-sm machine_ami" value="{{old('machine_ami')}}" >
                             </div>
                             <div class="form-group">
                                 <label for=""> وصف الماكينه </label>
-                                <input type="text" name="machine_description"  class="form-control input-sm" value="{{old('machine_description')}}" >
+                                <input type="text" id="machine_description" name="machine_description" class="form-control input-sm machine_description" value="{{old('machine_description')}}" >
                             </div>
                             <div class="form-group col-md-2">
                                 <label class="control-label mb-10 text-left">اسم المخزن </label>
@@ -75,6 +76,7 @@
             </div>
         </div>
     </div>
+
                                  {{--Start machine Index --}}
     <div class="col-sm-12">
         <div class="panel panel-default border-panel card-view">
@@ -84,9 +86,6 @@
                 </div>
                 <div class="clearfix"></div>
             </div><br>
-            {{--<div>--}}
-            {{--<button class="btn btn-primary "><a href="machines/create">Add new machine</a></button>--}}
-            {{--</div>--}}
             <div class="panel-wrapper collapse in">
                 <div class="panel-body">
                     <div class="table-wrap">
@@ -97,7 +96,7 @@
                                     <th>#</th>
                                     <th>arabic name</th>
                                     <th>english name</th>
-                                    <th>Equipment Number</th>
+                                    {{--<th>Equipment Number</th>--}}
                                     <th>photo</th>
                                     <th>AMI</th>
                                     <th>Description</th>
@@ -111,7 +110,7 @@
                                         <td>{{$loop->iteration}}</td>
                                         <td>{{$machine->machine_name_ar}}</td>
                                         <td>{{$machine->machine_name_en}}</td>
-                                        <td>{{$machine->machine_equipment_no}}</td>
+                                        {{--<td>{{$machine->machine_equipment_no}}</td>--}}
                                         <td>
                                             <div class="col-md-6 offset-md-3 book-desc">
                                                 <div class="card">
@@ -174,5 +173,23 @@
                 });
             });
         });
+    </script>
+    <script !src="">
+        // $(document).ready(function(){
+        //     $(".machine_name_en").keyup(function(){
+        //    var x =  $(".machine_description").val($(".machine_name_en").val());
+        //     });
+        //     $(".machine_ami").keyup(function(){
+        //       var y =  $(".machine_description").val($(".machine_ami").val());
+        //     });
+        // });
+        $(".machine_name_en, .machine_ami").on("keyup", function() {
+            $(".machine_description").val(
+
+                $(".machine_ami").val() +  "_"  +  $(".machine_name_en").val()
+
+            );//description of machine done by add ami and english machine name
+        });
+
     </script>
 @endsection

@@ -1,7 +1,7 @@
 @extends('layouts.main')
 
 @section('pageContent')
-    @include('maintenance::layouts._error')
+    {{--@include('maintenance::layouts._error')--}}
     {{--Create New type --}}
     <div class="col-md-12">
         <div class="panel panel-default card-view border-panel">
