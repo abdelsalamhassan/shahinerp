@@ -104,14 +104,15 @@ return [
     'vehicle_no' => 'رقم المركبة',
     'add_purchace_request_items' => 'إضافة عناصر طلب الشراء',
     'vehicle_purchase' => 'شراء المركبة',
-    'add_for_purchace' => 'إضافة الخدمة لطلب الشراء',
+    'add_for_purchace' => 'إضافة العنصر لطلب الشراء',
+    'add_srv_for_purchace' => 'إضافة الخدمة لطلب الشراء',
     'purchace_request_items' => 'عناصر طلب الشراء',
     'purchace_query' => 'هل توافق على أمر الشراء ؟',
     'purchace_request_attachments' => 'مرفقات طلب الشراء',
     'without_vehicle' => 'بدون مركبة',
     'yes' => 'نعم',
     'no' => 'لا',
-    '' => '',
+    'order_qty' => 'الكمية المطلوبة',
     '' => '',
     '' => '',
     '' => '',
@@ -160,4 +161,5 @@ return [
     'error' => 'خطأ',
 
     //////////////////////////////////////////////////////////////////
+    'lbl_'
 ];

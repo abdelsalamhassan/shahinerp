@@ -4,7 +4,7 @@
         $('body').on('click','button.btn_issue_free_qty',function () {
             var item_id = parseInt($(this).parent().find('input.hid_store_item_id').val());
             var qty = parseFloat($(this).parent().find('input.hid_free_qty').val());
-            if (isNaN(item_id) || isNaN(qty) || item_id < 1 || qty < 1) {
+            if (isNaN(item_id) || isNaN(qty) || item_id < 0.0001 || qty < 0.0001) {
                 showError('خطا', 'خطا فى بيانات أو كمية الصنف ')
             } else {
                 $('select#store_item_id option').attr('disabled', true);
