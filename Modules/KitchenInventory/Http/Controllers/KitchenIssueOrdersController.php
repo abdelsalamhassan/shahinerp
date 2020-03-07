@@ -46,14 +46,17 @@ class KitchenIssueOrdersController extends Controller
         if(!Auth::user()->hasPermission('Issue Orders','Create')){
             abort(403);
         }
+        $request->validate([
+            'orderDate' => 'required|date|before:tomorrow',
+        ]);
         $openOrder = KitchenIssueOrder::where('is_saved',0)->get();
         if(count($openOrder)){
             return back()->withErrors(['error_msg'=>'لديك أمر صرف تحت الإنشاء']);
         }
-        $orderNumber = date('Y').date('m').str_pad(1+KitchenIssueOrder::withTrashed()->where('date','like', date('Y-m').'-%')->count(),4,'0',STR_PAD_LEFT);
+        $orderNumber = date('Y').date('m').str_pad(1+KitchenIssueOrder::withTrashed()->where('created_at','like', date('Y-m').'-%')->count(),4,'0',STR_PAD_LEFT);
         $issueOrder = new KitchenIssueOrder();
         $issueOrder->number      = $orderNumber;
-        $issueOrder->date        = date('Y-m-d');
+        $issueOrder->date        = $request->orderDate;
         $issueOrder->total_price = 0.00;
         $issueOrder->added_by    = Auth::user()->id;
 

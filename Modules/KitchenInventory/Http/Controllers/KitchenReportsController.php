@@ -404,6 +404,36 @@ class KitchenReportsController extends Controller
         return view('kitcheninventory::reports.finantial', compact('finances', 'financeUser'));
     }
 
+    /*10
+     * Store a newly created resource in storage.
+     *
+     * @param Request $request
+     *
+     * @return Response
+     */
+    public function quantityDateReport(Request $request)
+    {
+        $request->validate([
+            'reportDate' => 'required_if:type,date|date|after:start_date|nullable',
+        ]);
+
+            $finances = KitchenInvoice::where('finance_approved_by', $request->finance)
+                ->with(['supplier', 'items', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
+                ->get();
+
+
+        if ($request->export_xls) {
+            return (new InvoicesReportCollection($finances))
+                ->downloadExcel(
+                    'ChefAccountantReport.xlsx',
+                    $writerType = null,
+                    $headings = true
+                );
+        }
+
+        return view('kitcheninventory::reports.quantityDateReport', compact('finances', 'financeUser'));
+    }
+
 
 
 }

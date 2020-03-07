@@ -57,12 +57,18 @@ class KitchenIssuesController extends Controller
                                         'secondary_unit_quantity' => $freeQuantity->available_secondary_quantity,
                                         'primary_unit_price' => $freeQuantity->kitchenEntry->primary_unit_price,
                                         'secondary_unit_price' => $freeQuantity->kitchenEntry->secondary_unit_price,
-                                        'total_price' => $freeQuantity->kitchenEntry->total_price,
+                                        'total_price' => $freeQuantity->available_secondary_quantity * $freeQuantity->kitchenEntry->secondary_unit_price,
                                     ];
+
+//                                'primary_unit_quantity' => $freeQuantity->available_primary_quantity,
+//                                        'secondary_unit_quantity' => $freeQuantity->available_secondary_quantity,
+//                                        'primary_unit_price' => $freeQuantity->kitchenEntry->primary_unit_price,
+//                                        'secondary_unit_price' => $freeQuantity->kitchenEntry->secondary_unit_price,
+//                                        'total_price' => $freeQuantity->available_secondary_quantity * $freeQuantity->kitchenEntry->secondary_unit_price,
                                 /////////quantity free charge and get total price calculation  //////////
-                                ///
+
                                 $quantity -= $freeQuantity->available_secondary_quantity;
-                                $total_price += $freeQuantity->kitchenEntry->total_price;
+                                $total_price += $freeQuantity->available_secondary_quantity * $freeQuantity->kitchenEntry->secondary_unit_price;
                                 $freeQuantity->available_primary_quantity = 0;
                                 $freeQuantity->available_secondary_quantity = 0;
                             } else {

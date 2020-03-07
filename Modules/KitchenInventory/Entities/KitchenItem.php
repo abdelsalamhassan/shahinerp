@@ -6,6 +6,8 @@ use function doubleval;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Management\Entities\User;
+use DB;
+use Modules\KitchenInventory\Entities\KitchenQuantity;
 
 
 class KitchenItem extends Model
@@ -56,12 +58,17 @@ class KitchenItem extends Model
 
     public function getSecondaryQuantityAttribute()
     {
-        return doubleval($this->itemsQuantity() ->sum('available_secondary_quantity'));
+        return doubleval($this->itemsQuantity()->sum('available_secondary_quantity'));
     }
 
     public function getPriceAttribute()
     {
-        return $this->itemsEntries()->sum('total_price') ;
+        $items = $this->itemsQuantity()
+                ->join('kitchen_entries', 'kitchen_entries.id', '=', 'kitchen_quantities.entry_id')
+                ->selectRaw('SUM(available_secondary_quantity * secondary_unit_price) as available_price')
+                ->get();
+
+        return $items[0]->available_price;
     }
 
 }
