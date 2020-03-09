@@ -424,8 +424,7 @@ class KitchenReportsController extends Controller
 
             $date =$request->reportDate;
             $data = [];
-            $items =  KitchenItem::all();
-
+            $items =  KitchenItem::with(['itemsIssues','itemsEntries','itemSecondaryUnit'])->get();
             foreach ($items as $item) {
             array_push($data,(object)([
                     'item'           =>     $item->item_description_ar ."/".$item->item_description_en,
@@ -438,16 +437,21 @@ class KitchenReportsController extends Controller
             );
             }
 
+
+        $data = collect($data);
             if ($request->export_xls) {
-                return (collect($data))
+                return ($data)
                     ->downloadExcel(
                         'QuantityDateReport.xlsx',
                         $writerType = null,
                         $headings = true
                     );
             }
+        $totalIssue = $data->sum(['issuePrice']);
+        $totalEntry = $data->sum(['entryPrice']);
+        $totalPrice = $totalEntry - $totalIssue;
 
-        return view('kitcheninventory::reports.quantityDateReport', compact('data', 'date'));
+        return view('kitcheninventory::reports.quantityDateReport', compact('data', 'date','totalEntry','totalIssue','totalPrice'));
     }
 
 

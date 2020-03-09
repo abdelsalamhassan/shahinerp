@@ -39,16 +39,9 @@ class SupplierController extends Controller
            'supplier_website' => 'required',
         ]);
 
-//        $suppliers = new MaintenanceSupplier([
-//           'supplier_name_ar' => $request->supplier_name_ar,
-//           'supplier_name_en' => $request->supplier_name_en,
-//           'supplier_address' => $request->supplier_address,
-//           'supplier_website' => $request->supplier_website,
-//        ]);
 
         if (MaintenanceSupplier::create($request->all())->save())
         {
-//            dd($request->all());
             return back()->with('success_msg','تمت عملية الاضافه بنجاح');
         }
         else
@@ -70,8 +63,6 @@ class SupplierController extends Controller
     {
 
         $pageTitle = 'تعديل المورد';
-       // $supplier = MaintenanceSupplier::all();
-       // dd('hi');
         return view('maintenance::suppliers.edit',compact(['pageTitle','supplier']));
 
     }//End Of Edit Function
@@ -87,8 +78,6 @@ class SupplierController extends Controller
            'supplier_website'=> 'required',
         ]);
 
-
-//        MaintenanceSupplier::whereId($id)->update($supplier);
 
         $supplier->update($request->all());
 
@@ -115,4 +104,6 @@ class SupplierController extends Controller
             return back()->withErrors('error_msg','فشلت عملية الحذف');
         }
     }//End Of destroy function
+
+
 }

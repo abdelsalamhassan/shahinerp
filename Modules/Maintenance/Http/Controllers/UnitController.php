@@ -89,7 +89,6 @@ class UnitController extends Controller
 
         $unit->unit_name_ar = $request->unit_name_ar;
         $unit->unit_name_en = $request->unit_name_en;
-//        dd($request->all());
 
         if($unit->save())
         {
