@@ -60,28 +60,24 @@ class KitchenIssuesController extends Controller
                                         'total_price' => $freeQuantity->available_secondary_quantity * $freeQuantity->kitchenEntry->secondary_unit_price,
                                     ];
 
-//                                'primary_unit_quantity' => $freeQuantity->available_primary_quantity,
-//                                        'secondary_unit_quantity' => $freeQuantity->available_secondary_quantity,
-//                                        'primary_unit_price' => $freeQuantity->kitchenEntry->primary_unit_price,
-//                                        'secondary_unit_price' => $freeQuantity->kitchenEntry->secondary_unit_price,
-//                                        'total_price' => $freeQuantity->available_secondary_quantity * $freeQuantity->kitchenEntry->secondary_unit_price,
                                 /////////quantity free charge and get total price calculation  //////////
 
                                 $quantity -= $freeQuantity->available_secondary_quantity;
                                 $total_price += $freeQuantity->available_secondary_quantity * $freeQuantity->kitchenEntry->secondary_unit_price;
                                 $freeQuantity->available_primary_quantity = 0;
                                 $freeQuantity->available_secondary_quantity = 0;
+
                             } else {
                                 /////////set object of issue_quantities calculation  //////////
                                 $issueQuantities[$freeQuantity->id] =
-                                    [
-                                        'primary_unit_quantity' => $quantity / $freeQuantity->kitchenEntry->unit_quantity_coefficient,
-                                        'secondary_unit_quantity' => $quantity,
-                                        'primary_unit_price' => $freeQuantity->kitchenEntry->primary_unit_price,
-                                        'secondary_unit_price' => $freeQuantity->kitchenEntry->secondary_unit_price,
-                                        'total_price' => $quantity * $freeQuantity->kitchenEntry->secondary_unit_price,
+                                [
+                                    'primary_unit_quantity' => $quantity / $freeQuantity->kitchenEntry->unit_quantity_coefficient,
+                                    'secondary_unit_quantity' => $quantity,
+                                    'primary_unit_price' => $freeQuantity->kitchenEntry->primary_unit_price,
+                                    'secondary_unit_price' => $freeQuantity->kitchenEntry->secondary_unit_price,
+                                    'total_price' => $quantity * $freeQuantity->kitchenEntry->secondary_unit_price,
 
-                                    ];
+                                ];
                                 /////////quantity free charge and get total price calculation  //////////
                                 $total_price += $quantity * $freeQuantity->kitchenEntry->secondary_unit_price;
                                 $freeQuantity->available_secondary_quantity -= $quantity;

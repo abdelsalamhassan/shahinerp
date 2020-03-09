@@ -214,7 +214,7 @@
 
                                 <!-----------------                  Pick date                   -------------->
                                 <div class="row ">
-                                    <div class='input-group date select_date1'>
+                                    <div class='input-group date select_date1 datetimepicker1'>
                                         <input type='text' name="start_date" class="form-control"
                                                placeholder="تاريخ بداية التقرير"/>
                                         <span class="input-group-addon">
@@ -222,7 +222,7 @@
                                     </span>
                                     </div>
 
-                                    <div class='input-group date select_date1'>
+                                    <div class='input-group date select_date1 datetimepicker1'>
                                         <input type='text' name="end_date" class="form-control"
                                                placeholder="تاريخ نهاية التقرير"/>
                                         <span class="input-group-addon">
@@ -303,7 +303,7 @@
 
                                 <!-----------------                  Pick date                   -------------->
                                 <div class="row ">
-                                    <div class='input-group date select_date2'>
+                                    <div class='input-group date select_date2 datetimepicker1'>
                                         <input type='text' name="start_date" class="form-control"
                                                placeholder="تاريخ بداية التقرير"/>
                                         <span class="input-group-addon">
@@ -311,7 +311,7 @@
                                     </span>
                                     </div>
 
-                                    <div class='input-group date select_date2'>
+                                    <div class='input-group date select_date2 datetimepicker1'>
                                         <input type='text' name="end_date" class="form-control"
                                                placeholder="تاريخ نهاية التقرير"/>
                                         <span class="input-group-addon">
@@ -393,7 +393,7 @@
                                 <!-----------------                  Pick date                   -------------->
 
                                 <div class="row ">
-                                    <div class='input-group date select_date3'>
+                                    <div class='input-group date select_date3 datetimepicker1'>
 
                                         <input type='text' name="start_date" class="form-control"
                                                placeholder="تاريخ بداية التقرير"/>
@@ -401,7 +401,7 @@
                                         <span class="glyphicon glyphicon-calendar"></span>
                                     </span>
                                     </div>
-                                    <div class='input-group date select_date3'>
+                                    <div class='input-group date select_date3 datetimepicker1'>
                                         <input type='text' name="end_date" class="form-control"
                                                placeholder="تاريخ نهاية التقرير"/>
                                         <span class="input-group-addon">
@@ -477,7 +477,7 @@
 
                                 <!-----------------                  Pick date                   -------------->
                                 <div class="row ">
-                                    <div class='input-group date select_date4'>
+                                    <div class='input-group date select_date4 datetimepicker1'>
 
                                         <input type='text' name="start_date" class="form-control"
                                                placeholder="تاريخ بداية التقرير"/>
@@ -485,7 +485,7 @@
                                         <span class="glyphicon glyphicon-calendar"></span>
                                     </span>
                                     </div>
-                                    <div class='input-group date select_date4'>
+                                    <div class='input-group date select_date4 datetimepicker1'>
                                         <input type='text' name="end_date" class="form-control"
                                                placeholder="تاريخ نهاية التقرير"/>
                                         <span class="input-group-addon">
@@ -564,7 +564,7 @@
                                 <!-----------------                  Pick date                   -------------->
 
                                 <div class="row ">
-                                    <div class='input-group date select_date5'>
+                                    <div class='input-group date select_date5 datetimepicker1'>
 
                                         <input type='text' name="start_date" class="form-control"
                                                placeholder="تاريخ بداية التقرير"/>
@@ -572,7 +572,7 @@
                                         <span class="glyphicon glyphicon-calendar"></span>
                                     </span>
                                     </div>
-                                    <div class='input-group date select_date5'>
+                                    <div class='input-group date select_date5 datetimepicker1'>
                                         <input type='text' name="end_date" class="form-control"
                                                placeholder="تاريخ نهاية التقرير"/>
                                         <span class="input-group-addon">
@@ -652,7 +652,7 @@
                                 <!-----------------                  Pick date                      -------------->
 
                                 <div class="row ">
-                                    <div class='input-group date select_date6'>
+                                    <div class='input-group date select_date6 datetimepicker1'>
 
                                         <input type='text' name="start_date" class="form-control"
                                                placeholder="تاريخ بداية التقرير"/>
@@ -660,7 +660,7 @@
                                         <span class="glyphicon glyphicon-calendar"></span>
                                     </span>
                                     </div>
-                                    <div class='input-group date select_date6'>
+                                    <div class='input-group date select_date6 datetimepicker1'>
                                         <input type='text' name="end_date" class="form-control"
                                                placeholder="تاريخ نهاية التقرير"/>
                                         <span class="input-group-addon">
@@ -738,14 +738,14 @@
 
                                 <!-----------------                  Pick date                   -------------->
                                 <div class="row">
-                                    <div class='input-group date select_date7'>
+                                    <div class='input-group date select_date7 datetimepicker1'>
                                         <input type='text' name="start_date" class="form-control"
                                                placeholder="تاريخ بداية التقرير"/>
                                         <span class="input-group-addon">
                                         <span class="glyphicon glyphicon-calendar"></span>
                                     </span>
                                     </div>
-                                    <div class='input-group date select_date7'>
+                                    <div class='input-group date select_date7 datetimepicker1'>
                                         <input type='text' name="end_date" class="form-control"
                                                placeholder="تاريخ نهاية التقرير"/>
                                         <span class="input-group-addon">
@@ -801,33 +801,17 @@
 
                         <div align="center">
 
-                            <form class="form-inline" method="post" action="/kitcheninventory/finantial_report">
+                            <form class="form-inline" method="post" action="/kitcheninventory/quantity_report">
                                 @csrf
-
-
-                                <div class='input-group  select_date8 col-md-6'>
-                                    <input type='text' name="date" class="form-control"
-                                           placeholder="تاريخ بداية التقرير"/>
+                                <br><br>
+                                <div class='input-group  col-md-6 datetimepickerDate'>
+                                    <input type='text' name="reportDate" class="form-control"
+                                           placeholder="تاريخ التقرير"/>
                                     <span class="input-group-addon">
                                         <span class="glyphicon glyphicon-calendar"></span>
                                     </span>
                                 </div>
-                                <div class='col-md-6'>
-                                    <select class="select2 form-control" id="" name="type">
-                                        <option value="">نــــوع التقرير</option>
-                                        <option value="all"> الكـــــــل</option>
-                                        <option value="item"> صنــف محدد</option>
-                                    </select>
-                                </div>
-                                <br><br>
-                                <div class='col-md-12'>
-                                    <select name="item" class="select2 form-control">
-                                        <option value="null">اختر صنف</option>
-                                        @foreach($items as $item)
-                                            <option value="{{$item->id}}">{{$item->item_description_ar}}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
+
                                 <br><br><br>
 
                                 <!-----------------                  Pick date                      -------------->
@@ -868,7 +852,17 @@
 @section('addScripts')
 
     <script>
-        $('.datetimepicker1').datetimepicker();
+
+        var today  = new Date();
+        today.setDate(today.getDate());
+
+        $('.datetimepicker1').datetimepicker({
+            maxDate: today
+        });
+        $('.datetimepickerDate').datetimepicker({
+            format: 'YYYY-MM-DD',
+            maxDate: today
+        });
 
         $(document).ready(function () {
 

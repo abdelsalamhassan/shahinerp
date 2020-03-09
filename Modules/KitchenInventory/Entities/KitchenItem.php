@@ -16,7 +16,9 @@ class KitchenItem extends Model
 
     protected $appends = [
         'secondary_quantity',
-        'price'
+        'price',
+        'total_issue_price',
+        'total_entry_price'
     ];
 
     protected $fillable =
@@ -51,6 +53,11 @@ class KitchenItem extends Model
         return $this->hasMany(KitchenEntry::class, 'item_id');
     }
 
+    public function itemsIssues()
+    {
+        return $this->hasMany(KitchenIssue::class, 'item_id');
+    }
+
     public function itemsQuantity()
     {
         return $this->hasMany(KitchenQuantity::class, 'item_id');
@@ -69,6 +76,18 @@ class KitchenItem extends Model
                 ->get();
 
         return $items[0]->available_price;
+    }
+
+
+    public function getTotalIssuePriceAttribute()
+    {
+        return doubleval($this->itemsIssues()->sum('total_price'));
+
+    }
+    public function getTotalEntryPriceAttribute()
+    {
+        return doubleval($this->itemsEntries()->sum('total_price'));
+
     }
 
 }

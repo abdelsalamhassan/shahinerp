@@ -9,7 +9,7 @@
                 <th colspan="8" class="head_table" style="text-align:center;">
                     <p style="font-size:12px;font-family:Droidkufi;"> Item Report تقرير الأصناف</p>
                     <p style="font-size:12px;margin-top:-10px;">
-                        ( {{$date}} ) تاريخ الاستعلام : </p>
+                        ( {{$date}} ) تـاريـخ الاسـتــعلام عـن حـركــات الاصنـاف حـتـى تاريـخ: </p>
                 </th>
             </tr>
             <tr style="background:#eee;">
@@ -22,20 +22,37 @@
                         الاساسيه</p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"> </p>
                 </th>
-                <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
-                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">
-                        الكمية بالوحدة الفرعية  </p>
-                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"> </p>
-                </th>
-                <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
-                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">
-                        الوحدة الفرعية  </p>
+
+                <th class="second_head_table" style="text-align:center;">
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">
+                        الوحدة الفرعية للصنف</p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"> </p>
                 </th>
 
                 <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">
-                        المورد   </p>
+                        اجمالي وزن الادخالات</p>
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"> </p>
+                </th>
+                <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">
+                        سعر الادخالات</p>
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"> </p>
+                </th>
+                <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">
+                        اجمالي وزن الاخراجات</p>
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"> </p>
+                </th>
+
+                <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">
+                         سعر الاخراجات</p>
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"> </p>
+                </th>
+                <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">
+                        المتبقي بالوحدة الفرعية  </p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"> </p>
                 </th>
                 <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
@@ -48,15 +65,17 @@
             </tr>
             </thead>
             <tbody>
-            @forelse($items as $item)
-
+            @forelse($data as $item)
                 <tr>
                     <td class="tbl_td">{{$loop->iteration}}</td>
-                    <td class="tbl_td">{{$item->item_description_ar}}</td>
-                    <td class="tbl_td">{{$item->secondary_quantity}}</td>
-                    <td class="tbl_td">{{$item->itemSecondaryUnit->item_unit_ar}}</td>
-                    <td class="tbl_td">{{$item->price}}</td>
-
+                    <td class="tbl_td">{{$item->item}}</td>
+                    <td class="tbl_td">{{$item->itemUnit}}</td>
+                    <td class="tbl_td">{{$item->entryQuantity }}</td>
+                    <td class="tbl_td">{{$item->entryPrice }}</td>
+                    <td class="tbl_td">{{$item->issueQuantity }}</td>
+                    <td class="tbl_td">{{$item->issuePrice }}</td>
+                    <td class="tbl_td">{{$item->entryQuantity - $item->issueQuantity }}</td>
+                    <td class="tbl_td">{{$item->entryPrice - $item->issuePrice }}</td>
                 </tr>
             @empty
             @endforelse

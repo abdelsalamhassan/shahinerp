@@ -13,7 +13,6 @@ use Modules\KitchenInventory\Entities\KitchenIssueOrder;
 use Modules\KitchenInventory\Entities\KitchenItem;
 use Modules\KitchenInventory\Transformers\EntriesReportCollection;
 use Modules\KitchenInventory\Transformers\InvoicesReportCollection;
-use Modules\KitchenInventory\Transformers\IssueOrdersReportCollection;
 use Modules\KitchenInventory\Transformers\IssuesReportCollection;
 use Modules\Management\Entities\User;
 use Modules\KitchenInventory\Entities\KitchenSupplier;
@@ -79,9 +78,10 @@ class KitchenReportsController extends Controller
             'end_date' => 'required|date|after:start_date',
         ]);
 
-        $entries = KitchenEntry::with(['user', 'kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])->whereHas('kitchenInvoice',function ($query) use ($request){
-            $query->whereBetween('invoice_date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
-        })->get();
+        $entries = KitchenEntry::with(['user', 'kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
+                ->whereHas('kitchenInvoice',function ($query) use ($request){
+                $query->whereBetween('invoice_date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
+                })->get();
 
         /*
          * whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
@@ -419,24 +419,35 @@ class KitchenReportsController extends Controller
     public function quantityDateReport(Request $request)
     {
         $request->validate([
-            'reportDate' => 'required_if:type,date|date|after:start_date|nullable',
+            'reportDate' => 'required:date|date|before:tomorrow',
         ]);
 
-            $finances = KitchenInvoice::where('finance_approved_by', $request->finance)
-                ->with(['supplier', 'items', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
-                ->get();
+            $date =$request->reportDate;
+            $data = [];
+            $items =  KitchenItem::all();
 
+            foreach ($items as $item) {
+            array_push($data,(object)([
+                    'item'           =>     $item->item_description_ar ."/".$item->item_description_en,
+                    'itemUnit'       =>     $item->itemSecondaryUnit->item_unit_ar."/".$item->itemSecondaryUnit->item_unit_en,
+                    'issuePrice'     =>     $item->itemsIssues->where('order_date', '<=', $date)->sum('total_price'),
+                    'issueQuantity'  =>     $item->itemsIssues->where('order_date', '<=', $date)->sum('total_secondary_quantity'),
+                    'entryPrice'     =>     $item->itemsEntries->where('invoice_date', '<=', $date)->sum('total_price'),
+                    'entryQuantity'  =>     $item->itemsEntries->where('invoice_date', '<=', $date)->sum('secondary_unit_quantity'),
+                ])
+            );
+            }
 
-        if ($request->export_xls) {
-            return (new InvoicesReportCollection($finances))
-                ->downloadExcel(
-                    'ChefAccountantReport.xlsx',
-                    $writerType = null,
-                    $headings = true
-                );
-        }
+            if ($request->export_xls) {
+                return (collect($data))
+                    ->downloadExcel(
+                        'QuantityDateReport.xlsx',
+                        $writerType = null,
+                        $headings = true
+                    );
+            }
 
-        return view('kitcheninventory::reports.quantityDateReport', compact('finances', 'financeUser'));
+        return view('kitcheninventory::reports.quantityDateReport', compact('data', 'date'));
     }
 
 
