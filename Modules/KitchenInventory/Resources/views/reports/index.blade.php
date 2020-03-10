@@ -93,6 +93,7 @@
                 </div>
             </div>
         </div>
+
         <div class="col-md-6">
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
@@ -258,6 +259,7 @@
                 </div>
             </div>
         </div>
+
         <div class="col-md-6">
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
@@ -432,6 +434,7 @@
                 </div>
             </div>
         </div>
+
         <div class="col-md-6">
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
@@ -601,6 +604,7 @@
                 </div>
             </div>
         </div>
+
         <div class="col-md-6">
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
@@ -712,7 +716,7 @@
                             <form class="form-inline" method="post" action="/kitcheninventory/salesmen_report">
                                 @csrf
 
-                                <select name="accountant" class="select2 form-control">
+                                <select name="salesmen" class="select2 form-control">
                                     <option value="">اختر مشتري</option>
                                     @foreach($salesmen as $man)
                                         <option value="{{$man->id}}">{{$man->name}}</option>
@@ -771,6 +775,7 @@
                 </div>
             </div>
         </div>
+
         <div class="col-md-6">
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">

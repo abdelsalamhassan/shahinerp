@@ -45,7 +45,7 @@
               <td class="tbl_td">{{$loop->iteration}}</td> 
               <td class="tbl_td"> {{ $item->kitchenItem->item_description_ar}}<br /></td>
 
-              <td class="tbl_td">{{$item->kitchenRequest->request_number}}</td>
+              <td class="tbl_td">{{@$item->kitchenRequest->request_number}}</td>
 
               <td class="tbl_td">{{$item->kitchenInvoice->invoice_number}}</td>
 
