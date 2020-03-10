@@ -15,9 +15,8 @@
 
 @section('pageContent')
 
-
-
     <div class="row">
+
         <div class="col-md-6">
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
@@ -25,8 +24,8 @@
                         <h6 class="panel-title txt-dark">المدخلات اليومية </h6>
                     </div>
                     <div class="pull-right">
-                        <a class="pull-left inline-block mr-15 collapsed" data-toggle="collapse" href="#collapse_1"
-                           aria-expanded="false">
+                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1"
+                           aria-expanded="true">
                             <i class="zmdi zmdi-chevron-down"></i>
                             <i class="zmdi zmdi-chevron-up"></i>
                         </a>
@@ -34,7 +33,7 @@
                     <div class="clearfix">المدخلات اليوميه</div>
                 </div>
 
-                <div class="panel-wrapper collapse in" id="collapse_1">
+                <div class="panel-wrapper collapse" id="collapse_1">
                     <div class="panel-body">
 
                         <div align="center">
@@ -102,8 +101,8 @@
                     </div>
 
                     <div class="pull-right">
-                        <a class="pull-left inline-block mr-15 collapsed" data-toggle="collapse" href="#collapse_2"
-                           aria-expanded="false">
+                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_2"
+                           aria-expanded="true">
                             <i class="zmdi zmdi-chevron-down"></i>
                             <i class="zmdi zmdi-chevron-up"></i>
                         </a>
@@ -111,7 +110,7 @@
                     <div class="clearfix">المخرجات اليوميه</div>
                 </div>
 
-                <div class="panel-wrapper collapse in" id="collapse_2">
+                <div class="panel-wrapper collapse" id="collapse_2">
                     <div class="panel-body">
 
                         <div align="center">
@@ -170,9 +169,7 @@
                 </div>
             </div>
         </div>
-    </div>
 
-    <div class="row">
         <div class="col-md-6">
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
@@ -189,7 +186,7 @@
                     <div class="clearfix">طلب تقرير أمين ادخال المواد للمستودع</div>
                 </div>
 
-                <div class="panel-wrapper collapse in" id="collapse_3">
+                <div class="panel-wrapper collapse" id="collapse_3">
                     <div class="panel-body">
 
                         <div align="center">
@@ -276,7 +273,7 @@
                     </div>
                     <div class="clearfix">طلب تقرير الموردين</div>
                 </div>
-                <div class="panel-wrapper collapse in" id="collapse_4">
+                <div class="panel-wrapper collapse" id="collapse_4">
                     <div class="panel-body">
 
                         <div align="center">
@@ -348,9 +345,7 @@
                 </div>
             </div>
         </div>
-    </div>
 
-    <div class="row">
         <div class="col-md-6">
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
@@ -366,7 +361,7 @@
                     </div>
                     <div class="clearfix">تقرير الأصناف بالاسعار و الكميات المختلفة</div>
                 </div>
-                <div class="panel-wrapper collapse in" id="collapse_5">
+                <div class="panel-wrapper collapse" id="collapse_5">
                     <div class="panel-body">
 
                         <div align="center">
@@ -452,7 +447,7 @@
                     </div>
                     <div class="clearfix">تقرير أمناء العهدة</div>
                 </div>
-                <div class="panel-wrapper collapse in" id="collapse_6">
+                <div class="panel-wrapper collapse" id="collapse_6">
                     <div class="panel-body">
 
                         <div align="center">
@@ -520,9 +515,7 @@
                 </div>
             </div>
         </div>
-    </div>
 
-    <div class="row">
         <div class="col-md-6">
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
@@ -538,7 +531,7 @@
                     </div>
                     <div class="clearfix">تقرير المحاسب الموافق على الفاتورة</div>
                 </div>
-                <div class="panel-wrapper collapse in" id="collapse_7">
+                <div class="panel-wrapper collapse" id="collapse_7">
                     <div class="panel-body">
 
                         <div align="center">
@@ -623,7 +616,7 @@
                     </div>
                     <div class="clearfix">تقرير المدير الموافق على الفاتورة</div>
                 </div>
-                <div class="panel-wrapper collapse in" id="collapse_8">
+                <div class="panel-wrapper collapse" id="collapse_8">
                     <div class="panel-body">
 
                         <div align="center">
@@ -636,7 +629,6 @@
 
                                     @foreach($finances as $finance)
                                         <option value="{{$finance->id}}">{{$finance->name}}</option>
-                                        <!-- <option value="1">finanace</option> -->
                                     @endforeach
                                 </select>
                                 <br><br>
@@ -696,9 +688,7 @@
                 </div>
             </div>
         </div>
-    </div>
 
-    <div class="row">
         <div class="col-md-6">
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
@@ -714,7 +704,7 @@
                     </div>
                     <div class="clearfix">تقرير المشـــتري</div>
                 </div>
-                <div class="panel-wrapper collapse in" id="collapse_9">
+                <div class="panel-wrapper collapse" id="collapse_9">
                     <div class="panel-body">
 
                         <div align="center">
@@ -796,7 +786,7 @@
                     </div>
                     <div class="clearfix">تقرير جرد الفعلي بالتاريخ</div>
                 </div>
-                <div class="panel-wrapper collapse in" id="collapse_10">
+                <div class="panel-wrapper collapse" id="collapse_10">
                     <div class="panel-body">
 
                         <div align="center">
@@ -843,6 +833,7 @@
                 </div>
             </div>
         </div>
+
     </div>
 
 
