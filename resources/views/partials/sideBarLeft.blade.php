@@ -62,8 +62,8 @@
             </li>
 --}}
             <li>
-                <a href="javascript:void(0);" data-toggle="collapse" data-target="#dashboard_{{$modules_item->module_name}}"><div class="pull-left"><i class="fa {{$modules_item->module_icon_class}} mr-20"></i><span class="right-nav-text">@lang($modules_item->module_name){{--{{$modules_item->module_name}}--}}</span></div><div class="pull-right"><i class="zmdi zmdi-caret-down"></i></div><div class="clearfix"></div></a>
-                <ul id="dashboard_{{$modules_item->module_name}}" class="collapse collapse-level-1">
+                <a href="javascript:void(0);" data-toggle="collapse" data-target="#dashboard_{{$modules_item->module_name}}" @if(strtolower(request()->segment(1)) == strtolower($modules_item->module_name)) class="active" aria-expanded="true" @endif><div class="pull-left"><i class="fa {{$modules_item->module_icon_class}} mr-20"></i><span class="right-nav-text">@lang($modules_item->module_name){{--{{$modules_item->module_name}}--}}</span></div><div class="pull-right"><i class="zmdi zmdi-caret-down"></i></div><div class="clearfix"></div></a>
+                <ul id="dashboard_{{$modules_item->module_name}}" class="collapse collapse-level-1 @if(strtolower(request()->segment(1)) == strtolower($modules_item->module_name)) {{'in'}} @endif" @if(strtolower(request()->segment(1)) == strtolower($modules_item->module_name)) aria-expanded="true" @endif>
                     <li>
                         <a href="{{url('/'.strtolower($modules_item->module_name))}}">@lang('Home'){{--{{$modules_item->module_name}} Home--}}</a>
                     </li>

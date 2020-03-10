@@ -128,7 +128,7 @@
     @include('vms::storeIssues.issuesTable')
 
     <!-- Issue Free Material Modal -->
-    <div id="modal_issue_free_qty" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+    <div id="modal_issue_free_qty" class="modal fade" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
@@ -201,7 +201,7 @@
     </div>
 
     <!-- Issue Reserved Material Modal -->
-    <div id="modal_issue_reserved_qty" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+    <div id="modal_issue_reserved_qty" class="modal fade" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
@@ -279,11 +279,11 @@
 @section('addCustomScripts')
     <script>
         $(document).ready(function(){
-            $('button.btn_issue_free_qty').click(function () {
+            $('body').on('click','button.btn_issue_free_qty',function () {
                 var item_id = parseInt($(this).parent().find('input.hid_store_item_id').val());
                 var qty     = parseInt($(this).parent().find('input.hid_free_qty').val());
                 if(isNaN(item_id) || isNaN(qty) || item_id < 1 || qty <1){
-                    showError('خطا','خطا فى بيانات أو كمية الصنف ')
+                    showError('خطا','خطا فى بيانات أو كمية الصنف ');
                 }else{
                     $('select#store_item_id option').attr('disabled',true);
                     $("select#store_item_id option[value='"+item_id+"']").attr('disabled',false);
@@ -293,13 +293,13 @@
                 }
             });
 
-            $('button.btn_issue_reserved_qty').click(function () {
+            $('body').on('click','button.btn_issue_reserved_qty',function () {
                 var item_id     = parseInt($(this).parent().find('input.hid_item_id').val());
                 var vehicle_id  = parseInt($(this).parent().find('input.hid_vehicle_id').val());
                 var qty_id      = parseInt($(this).parent().find('input.hid_qty_id').val());
                 var qty         = parseInt($(this).parent().find('input.hid_qty').val());
                 if(isNaN(item_id) || isNaN(vehicle_id) || isNaN(qty_id) || isNaN(qty) || item_id < 1 || vehicle_id <1 || qty_id < 1 || qty <1){
-                    showError('خطا','خطا فى بيانات أو كمية الصنف ')
+                    showError('خطا','خطا فى بيانات أو كمية الصنف ');
                 }else{
                     $('select#issue_store_item_id').val(item_id).trigger('change');
 

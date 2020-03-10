@@ -39,7 +39,7 @@
                                             @csrf
                                             <div class="form-body">
                                                 <div class="row">
-                                                    <div class="form-group col-md-2">
+                                                    <div class="form-group col-md-4">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.item_name')}}</label>
                                                         <select name="store_item_id" id="store_item_id" required class="select2" style="direction: ltr">
                                                             @forelse($storeItems as $storeItem)
@@ -95,7 +95,7 @@
                                             @csrf
                                             <div class="form-body">
                                                 <div class="row">
-                                                    <div class="form-group col-md-2">
+                                                    <div class="form-group col-md-4">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.service_description')}}</label>
                                                         <input type="text" name="service_description" id="service_description" required class="form-control input-sm" />
                                                     </div>
