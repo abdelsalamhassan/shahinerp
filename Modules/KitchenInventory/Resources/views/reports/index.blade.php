@@ -706,7 +706,7 @@
                         <h6 class="panel-title txt-dark">المشـــتري</h6>
                     </div>
                     <div class="pull-right">
-                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_7"
+                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_9"
                            aria-expanded="true">
                             <i class="zmdi zmdi-chevron-down"></i>
                             <i class="zmdi zmdi-chevron-up"></i>
@@ -714,7 +714,7 @@
                     </div>
                     <div class="clearfix">تقرير المشـــتري</div>
                 </div>
-                <div class="panel-wrapper collapse in" id="collapse_7">
+                <div class="panel-wrapper collapse in" id="collapse_9">
                     <div class="panel-body">
 
                         <div align="center">
@@ -788,7 +788,7 @@
                         <h6 class="panel-title txt-dark">الجــرد الفعلــي </h6>
                     </div>
                     <div class="pull-right">
-                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_8"
+                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_10"
                            aria-expanded="true">
                             <i class="zmdi zmdi-chevron-down"></i>
                             <i class="zmdi zmdi-chevron-up"></i>
@@ -796,7 +796,7 @@
                     </div>
                     <div class="clearfix">تقرير جرد الفعلي بالتاريخ</div>
                 </div>
-                <div class="panel-wrapper collapse in" id="collapse_8">
+                <div class="panel-wrapper collapse in" id="collapse_10">
                     <div class="panel-body">
 
                         <div align="center">

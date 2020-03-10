@@ -79,8 +79,8 @@
                     <td class="tbl_td">{{$item->entryPrice }}</td>
                     <td class="tbl_td">{{$item->issueQuantity }}</td>
                     <td class="tbl_td">{{$item->issuePrice }}</td>
-                    <td class="tbl_td">{{$item->entryQuantity - $item->issueQuantity }}</td>
-                    <td class="tbl_td">{{$item->entryPrice - $item->issuePrice }}</td>
+                    <td class="tbl_td">{{round($item->entryQuantity - $item->issueQuantity,4)}}</td>
+                    <td class="tbl_td">{{round($item->entryPrice - $item->issuePrice,4) }}</td>
                 </tr>
             @empty
             @endforelse
