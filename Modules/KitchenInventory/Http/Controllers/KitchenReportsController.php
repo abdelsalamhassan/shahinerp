@@ -310,19 +310,18 @@ class KitchenReportsController extends Controller
 
 
         if ($request->type == 'date') {
-            $salesMenInvoices = KitchenInvoice::where('added_by', $request->salesmen)
+            $salesmen = KitchenInvoice::where('saved_by', $request->salesmen)
                 ->whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
-                ->pluck('id');
+                ->with(['supplier', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
+                ->get();
         } else {
-            $salesMenInvoices = KitchenInvoice::where('added_by', $request->salesmen)
-                ->pluck('id');
+            $salesmen = KitchenInvoice::where('saved_by', $request->salesmen)
+                ->with(['supplier', 'items.kitchenItem.itemPrimaryUnit', 'items.kitchenItem.itemSecondaryUnit'])
+                ->get();
         }
-        $salesmen = KitchenEntry::wherein('invoice_id', $salesMenInvoices)
-            ->with(['kitchenItem', 'kitchenRequest', 'kitchenInvoice.supplier', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
-            ->get();
 
         if ($request->export_xls) {
-            return (new EntriesReportCollection($salesmen))
+            return (new InvoicesReportCollection($salesmen))
                 ->downloadExcel(
                     'SalesmenReport.xlsx',
                     $writerType = null,
@@ -359,7 +358,6 @@ class KitchenReportsController extends Controller
                 ->get();
         }
         if ($request->export_xls) {
-
             return (new InvoicesReportCollection($accountant))
                 ->downloadExcel(
                     'AccountantsReport.xlsx',
