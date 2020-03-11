@@ -28,7 +28,6 @@ Route::prefix('maintenance')->middleware(['auth','isActive'])->group(function() 
    Route::get('/units/{unit}/edit','UnitController@edit');
    Route::put('/units/{unit}','UnitController@update');
    Route::delete('/units/{unit}','UnitController@destroy');
-//Route::resource('/units','UnitController');
 
     //Type Route
     Route::get('/types','TypeController@index');
@@ -43,7 +42,6 @@ Route::prefix('maintenance')->middleware(['auth','isActive'])->group(function() 
     Route::get('/shelves/{shelve}/edit','ShelveController@edit');
     Route::put('/shelves/{shelve}','ShelveController@update');
     Route::delete('/shelves/{shelve}','ShelveController@destroy');
-  //  Route::resource('/shelves','ShelveController');
 
     //Machine Controller
     Route::get('/machines','MachineController@index');
