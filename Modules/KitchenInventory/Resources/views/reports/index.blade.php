@@ -841,17 +841,14 @@
 
     </div>
 
-
 @endsection
 
 
 @section('addScripts')
 
     <script>
-
-        var today  = new Date();
+        var today = new Date();
         today.setDate(today.getDate());
-
         $('.datetimepicker1').datetimepicker({
             maxDate: today
         });
@@ -859,11 +856,8 @@
             format: 'YYYY-MM-DD',
             maxDate: today
         });
-
         $(document).ready(function () {
-
             $('div.date').closest('div.row').hide();
-
             $('select.demoselect').change(function () {
                 var demo = $(this).val();
                 if (demo == 'date') {
@@ -872,7 +866,6 @@
                     $(this).siblings("div.row").hide();
                 }
             });
-
         });
     </script>
 

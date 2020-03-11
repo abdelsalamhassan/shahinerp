@@ -91,7 +91,7 @@
 
 <body>
 @include('partials.preloader')
-<div class="wrapper theme-1-active pimary-color-yellow"{{-- slide-nav-toggle--}}>
+<div class="wrapper theme-6-active pimary-color-red"{{-- slide-nav-toggle--}}>
 	@auth
 		@include('partials.navBar')
 		@include('partials.sideBarLeft')
