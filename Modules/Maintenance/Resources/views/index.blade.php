@@ -75,7 +75,7 @@
                             <div class="sm-data-box">
                                 <div class="container-fluid">
                                     <div class="row">
-                                        <a href="http://al-shahin.lo/maintenance/Units"></a>
+                                        <a href="http://al-shahin.lo/maintenance/Units">
                                         <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
                                             <span class="txt-light block counter"><span
                                                         class=""></span></span>
@@ -84,6 +84,7 @@
                                         <div class="col-xs-6 text-center  pl-0 pr-0 data-wrap-right">
                                             <i class="icon-options-vertical data-right-rep-icon txt-light"></i>
                                         </div>
+                                        </a>
                                     </div>
                                 </div>
                             </div>
