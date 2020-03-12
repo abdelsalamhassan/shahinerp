@@ -24,25 +24,7 @@
             <div  id="collapse_1" class="panel-wrapper collapse in">
                 <div  class="panel-body">
                     <div class="form-wrap">
-                        {{--<form action="/maintenance/suppliers/{{$supplier->id}}" method="POST" >--}}
-                            {{--@csrf--}}
-                            {{--@method('PUT')--}}
 
-                            {{--<div class="form-group">--}}
-                                {{--<label for="">اسم المخزن بالعربى</label>--}}
-                                {{--<input type="text" name="supplier_name_ar" class="form-control input-sm" value="{{$supplier->supplier_name_ar}}" >--}}
-                            {{--</div>--}}
-                            {{--<div class="form-group">--}}
-                                {{--<label for="">اسم المخزن انجليزى</label>--}}
-                                {{--<input type="text" name="supplier_name_en"  class="form-control input-sm" value="{{$supplier->supplier_name_en}}">--}}
-                            {{--</div>--}}
-
-
-                            {{--<div class="form-group pt-30 col-md-2">--}}
-                                {{--<button type="submit" class="glyphicon glyphicon-plus btn btn-primary "> تعديل</button>--}}
-                            {{--</div>--}}
-
-                        {{--</form>--}}
                         <form action="/maintenance/suppliers/{{$supplier->id}}" method="POST" >
                         @csrf
                         @method('PUT')
@@ -64,7 +46,7 @@
                             </div>
                             <div class="form-group">
                                 <label for="">   Website </label>
-                                <input type="text" name="supplier_website"  class="form-control input-sm" value="{{$supplier->supplier_website}}" >
+                                <input type="text" name="supplier_website"  class="form-control input-sm" value="{{$supplier->supplier_website}}" placeholder="http://example.com" >
                             </div>
 
 

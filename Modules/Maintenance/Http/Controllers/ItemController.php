@@ -49,8 +49,8 @@ class ItemController extends Controller
 
 
         $request->validate([
-           'item_name_ar'=>'required|unique:maintenance_items,item_name_ar'.$item->id,
-           'item_name_en'=>'required|unique:maintenance_items,item_name_en'.$item->id,
+           'item_name_ar'=>'required|string|unique:maintenance_items,item_name_ar'.$item->id,
+           'item_name_en'=>'required|string|unique:maintenance_items,item_name_en'.$item->id,
            'item_description' =>'required|unique:maintenance_items,item_name_en'.$item->id,
             'item_image' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
 //            'maintenance_unit_id'=>'required|integer|exists:maintenance_units,id',
@@ -119,10 +119,14 @@ class ItemController extends Controller
         $request->validate([
            'item_name_ar'=>[
                'required',
+               'string',
+               'min:2',
                Rule::unique('maintenance_items')->ignore($item->id),
                ],
             'item_name_en'=>[
                 'required',
+                'string',
+                'min:2',
                 Rule::unique('maintenance_items')->ignore($item->id),
             ],
             'item_description' =>[

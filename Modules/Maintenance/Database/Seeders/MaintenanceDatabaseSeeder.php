@@ -14,8 +14,8 @@ class MaintenanceDatabaseSeeder extends Seeder
      */
     public function run()
     {
-        Model::unguard();
-
-        // $this->call("OthersTableSeeder");
+       // Model::unguard();
+       $this->call(SupplierTableSeeder::class);
+      //  $this->call("OthersTableSeeder");
     }
 }

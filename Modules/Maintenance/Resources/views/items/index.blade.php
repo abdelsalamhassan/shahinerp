@@ -30,7 +30,7 @@
 
                             <div class="form-group">
                                 <label for="">اسم الصنف بالعربى</label>
-                                <input type="text" name="item_name_ar" class="form-control input-sm" value="{{old('item_name_ar')}}">
+                                <input type="text" name="item_name_ar" class="form-control input-sm " value="{{old('item_name_ar')}}">
                             </div>
                             <div class="form-group">
                                 <label for="">اسم الصنف انجليزى</label>
@@ -223,4 +223,5 @@
         });
     </script>
 @endsection
+
 

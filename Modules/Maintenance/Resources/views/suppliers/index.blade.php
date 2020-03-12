@@ -46,7 +46,7 @@
                             </div>
                             <div class="form-group">
                                 <label for="">   Website </label>
-                                <input type="text" name="supplier_website"  class="form-control input-sm" value="{{old('supplier_website')}}" >
+                                <input type="text" name="supplier_website"  class="form-control input-sm" value="{{old('supplier_website')}}"  placeholder="http://example.com">
                             </div>
 
 

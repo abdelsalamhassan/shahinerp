@@ -39,8 +39,8 @@ class UnitController extends Controller
     {
 
         $request->validate([
-           'unit_name_ar'=>'required',
-           'unit_name_en'=>'required',
+           'unit_name_ar'=>'required|string|min:2',
+           'unit_name_en'=>'required|string:min:2',
         ]);
 
         $units = new MaintenanceUnit($request->all());
@@ -77,11 +77,13 @@ class UnitController extends Controller
         $request->validate([
             'unit_name_ar' => [
                 'required',
+                'string',
                 'max:190',
                 Rule::unique('maintenance_units')->ignore($unit->id),
             ],
             'unit_name_en' => [
                 'required',
+                'string',
                 'max:190',
                 Rule::unique('maintenance_units')->ignore($unit->id),
             ]

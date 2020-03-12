@@ -53,8 +53,8 @@ class StorageController extends Controller
 
 
         $request->validate([
-                'storage_name_ar'=>'required|string|unique:maintenance_storages,storage_name_ar'.$storage->id,
-                'storage_name_en'=>'required|string|unique:maintenance_storages,storage_name_en'.$storage->id,
+                'storage_name_ar'=>'required|string|min:2|unique:maintenance_storages,storage_name_ar'.$storage->id,
+                'storage_name_en'=>'required|string|min:2|unique:maintenance_storages,storage_name_en'.$storage->id,
                 'location'=>'required'
             ]);
 
@@ -98,20 +98,29 @@ class StorageController extends Controller
         return view('maintenance::storages.edit',compact(['pageTitle','storage']));
     }
 
+    /**
+     * Update the specified resource in storage.
+     * @param Request $request
+     * @param int $id
+     * @return Response
+     */
     public function update(Request $request, MaintenanceStorage $storage)
     {
 
         $request->validate([
-            'storage_name_ar'=> [
+            'storage_name_ar'=>[
                 'required',
+                'string',
+                'min:2',
                 Rule::unique('maintenance_storages')->ignore($storage->id),
             ],
-
             'storage_name_en' => [
                 'required',
+                'string',
+                'min:2',
                 Rule::unique('maintenance_storages')->ignore($storage->id),
             ],
-            'location'=>'required',
+            'location'=>'required|string|min:2',
         ]);
 
               //MaintenanceStorage::update($storage);
@@ -129,7 +138,11 @@ class StorageController extends Controller
         }
     }
 
-
+    /**
+     * Remove the specified resource from storage.
+     * @param int $id
+     * @return Response
+     */
     public function destroy(MaintenanceStorage $storage)
     {
         if($storage->delete()){

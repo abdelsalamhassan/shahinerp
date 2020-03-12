@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Modules\Maintenance\Entities\MaintenanceSupplier;
+//use Sabberworm\CSS\Rule\Rule;
+use Illuminate\Validation\Rule;
 
 class SupplierController extends Controller
 {
@@ -30,13 +32,12 @@ class SupplierController extends Controller
 
     public function store(Request $request)
     {
-
-
         $request->validate([
-           'supplier_name_ar' => 'required',
-           'supplier_name_en' => 'required',
-           'supplier_address' => 'required',
-           'supplier_website' => 'required',
+           'supplier_name_ar' => 'required|string|min:2',
+           'supplier_name_en' => 'required|string|min:2',
+           'supplier_phone'=>'required|numeric|min:9',
+           'supplier_address' => 'required|string|min:2',
+           'supplier_website' => ['required', 'url', 'regex:/((http:|https:)\/\/)[^\/]+/']
         ]);
 
 //        $suppliers = new MaintenanceSupplier([
@@ -71,7 +72,6 @@ class SupplierController extends Controller
 
         $pageTitle = 'تعديل المورد';
        // $supplier = MaintenanceSupplier::all();
-       // dd('hi');
         return view('maintenance::suppliers.edit',compact(['pageTitle','supplier']));
 
     }//End Of Edit Function
@@ -80,11 +80,19 @@ class SupplierController extends Controller
     public function update(Request $request , MaintenanceSupplier $supplier)
     {
 
+
        $request->validate([
-           'supplier_name_ar' => 'required|unique:maintenance_suppliers,supplier_name_ar'.$supplier->id,
-           'supplier_name_en' => 'required|unique:maintenance_supplier_name_en'.$supplier->id,
+           'supplier_name_ar' => [
+               'required',
+           Rule::unique('maintenance_suppliers')->ignore($supplier->id),
+           ],
+
+           'supplier_name_en' => [
+               'required',
+          Rule::unique('maintenance_suppliers')->ignore($supplier->id),
+           ],
            'supplier_address'=> 'required',
-           'supplier_website'=> 'required',
+           'supplier_website'=>['required', 'url', 'regex:/((http:|https:)\/\/)[^\/]+/'],
         ]);
 
 

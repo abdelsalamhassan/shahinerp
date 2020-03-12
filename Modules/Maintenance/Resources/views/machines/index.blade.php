@@ -38,14 +38,20 @@
                                 <input type="text" name="machine_name_en" id="machine_name_en" class="form-control input-sm machine_name_en" value="{{old('machine_name_en')}}" >
                             </div>
                             {{--<div class="form-group">--}}
-                                {{--<label for="">Equipment No</label>--}}
-                                {{--<input type="text" name="machine_equipment_no"  class="form-control input-sm" value="{{old('machine_equipment_no')}}" >--}}
+                                {{--<label class="control-label mb-10 text-left">صوره</label>--}}
+                                {{--<input type="file" class="file" name="machine_photo" id="machine_photo" required>--}}
                             {{--</div>--}}
-                            <div class="form-group">
 
-                                <label class="control-label mb-10 text-left">صوره</label>
-                                <input type="file" class="file" name="machine_photo" id="machine_photo" required>
+                            <div class="form-group col-md-12">
+                                <label class="control-label mb-10ext-right"> اختر صوره</label>
+                                <div class="fileinput fileinput-new input-group" data-provides="fileinput">
+                                    <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
+                                    <span class="input-group-addon fileupload btn btn-info btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">Choose Photo </span>
+                                        <input type="file" name="machine_photo" value="{{old('machine_photo')}}" >
+                                    </span> <a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text"> Remove</span></a>
                                 </div>
+                            </div>
+
 
 
                             <div class="form-group">
