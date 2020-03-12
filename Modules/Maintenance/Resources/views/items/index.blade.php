@@ -172,14 +172,11 @@
 
 @section('addScripts')
     <script>
-        //var x = document.getElementsByClassName('.maintenance_type_id')
-      //  var sel = document.getElementsByClassName(".maintenance_type_id").options[select.selectedIndex].maintenance_type_id;
 
         $(".item_name_en").on("keyup", function() {
             $(".item_description").val(
 
                 $(".item_name_en").val() + '_' +  $(".maintenance_type_id option:selected").text()
-
             );
         });
 
@@ -190,7 +187,6 @@
             )
 
         });
-
 
         $(document).ready(function(){
             $('button.result').click(function(){
@@ -215,6 +211,7 @@
 
         });
     </script>
+
 @endsection
 
 
