@@ -9,6 +9,11 @@ use Modules\Management\Entities\User;
 class KitchenEntry extends Model
 {
     use SoftDeletes;
+
+    protected $appends = [
+        'invoice_date',
+    ];
+
     protected $fillable = [
         'item_id',
         'request_id',
@@ -49,6 +54,11 @@ class KitchenEntry extends Model
     public function KitchenQuantity()
     {
         return $this->hasOne(KitchenQuantity::class,'entry_id');
+    }
+    public function getInvoiceDateAttribute()
+    {
+        return date($this->kitchenInvoice()->first()->invoice_date);
+
     }
 
 }

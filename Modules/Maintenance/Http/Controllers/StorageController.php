@@ -2,15 +2,12 @@
 
 namespace Modules\Maintenance\Http\Controllers;
 
-//use function GuzzleHttp\Promise\all;
 use foo\bar;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
-//use Illuminate\Support\Facades\Validator;
 use Modules\Maintenance\Entities\MaintenanceItem;
 use Modules\Maintenance\Entities\MaintenanceStorage;
-//use Sabberworm\CSS\Rule\Rule;
 use Illuminate\Validation\Rule;
 use function Sodium\compare;
 
@@ -37,8 +34,7 @@ class StorageController extends Controller
      */
     public function create()
     {
-//        $pageTitle = "اضافة مخزن جديد";
-//
+
 //        return view('maintenance::storages.create',compact('pageTitle'));
     }
 
@@ -58,15 +54,9 @@ class StorageController extends Controller
                 'location'=>'required'
             ]);
 
-//           $storages= new  MaintenanceStorage([
-//               'storage_name_ar' => $request->storage_name_ar,
-//               'storage_name_en' => $request->storage_name_en,
-//               'location' => $request->location,
-//           ]);
+
         $storages = new  MaintenanceStorage($request->all());
-        //dd($storages);
         if($storages->save()){
-//            return redirect()->route('storages.index')->with('success_msg','تمت عملية الإضافة بنجاح');
           return back()->with('success_msg','تمت عملية الإضافة بنجاح');
         }else{
             return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة'])->withInput($request->input());
@@ -98,12 +88,6 @@ class StorageController extends Controller
         return view('maintenance::storages.edit',compact(['pageTitle','storage']));
     }
 
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Response
-     */
     public function update(Request $request, MaintenanceStorage $storage)
     {
 

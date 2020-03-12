@@ -10,49 +10,43 @@
         </tr>
         <tr style="background:#eee;">
             <th class="second_head_table" style="text-align:center;">
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">المورد</p>
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"> supplier</p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"></p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">#</p>
             </th>
             <th class="second_head_table" style="text-align:center;">
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> الوحدات</p>
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"> items</p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">رقم الفاتوره</p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"> </p>
             </th>
             <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">الفاتوره </p>
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"> kitchen Item</p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">
+                    اجمالى السعر </p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
             </th>
+
             <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">الفاتوره </p>
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">  Entries</p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">
+                    المورد</p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"> </p>
             </th>
             <th class="second_head_table" style="text-align:center;">
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">وحدة المادة الرئيسيه  </p>
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">Primary Unit</p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> تاريخ الفاتوره
+                </p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"> </p>
             </th>
-            
-            <th class="second_head_table" style="text-align:center;">
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">وحدة المادة الفرعيه </p>
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">Secondary Unit</p>
-            </th>
-            
-           
+
+
+
         </tr>
         </thead>
         <tbody>
         @forelse($salesmen as $item)
        
           <tr>
-              <td class="tbl_td">{{$loop->iteration}}</td> 
-              <td class="tbl_td"> {{ $item->kitchenItem->item_description_ar}}<br /></td>
-
-              <td class="tbl_td">{{$item->kitchenRequest->request_number}}</td>
-
-              <td class="tbl_td">{{$item->kitchenInvoice->invoice_number}}</td>
-
-              <td class="tbl_td">{{$item->kitchenItem->itemPrimaryUnit->item_unit_ar}}</td>
-              
-              <td class="tbl_td">{{$item->kitchenItem->itemSecondaryUnit->item_unit_ar}}</td>
-
+              <td class="tbl_td">{{$loop->iteration}}</td>
+              <td class="tbl_td">{{ $item->invoice_number}}</td>
+              <td class="tbl_td">{{ $item->total_amount}}</td>
+              <td class="tbl_td">{{ $item->supplier->supplier_name_ar}}</td>
+              <td class="tbl_td">{{ $item->invoice_date}}</td>
           </tr>
 
   @empty

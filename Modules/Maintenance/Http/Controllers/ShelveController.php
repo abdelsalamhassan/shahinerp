@@ -39,9 +39,7 @@ class ShelveController extends Controller
           'maintenance_storage_id' => 'required|integer|exists:maintenance_storages,id',
         ]);
 
-//        $shelve->shelve_name_ar = $request->shelve_name_ar;
-//        $shelve->shelve_name_en = $request->shelve_name_en;
-//        $shelve->maintenance_storage_id = $request->maintenance_storage_id;
+
         $shelve = new MaintenanceShelve($request->all());
 
         if ($shelve->save())

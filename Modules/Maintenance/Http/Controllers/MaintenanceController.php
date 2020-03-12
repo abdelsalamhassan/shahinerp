@@ -14,7 +14,8 @@ class MaintenanceController extends Controller
      */
     public function index()
     {
-        return view('maintenance::index');
+        $pageTitle = "Maintenance" ;
+        return view('maintenance::index',compact('pageTitle'));
     }
 
     /**

@@ -9,6 +9,10 @@ class KitchenIssue extends Model
 {
     use SoftDeletes;
 
+    protected $appends = [
+        'order_date',
+    ];
+
     protected $fillable = [
         'item_id',
         'issue_order_id',
@@ -32,6 +36,11 @@ class KitchenIssue extends Model
     public function issueOrder()
     {
         return $this->belongsTo(KitchenIssueOrder::class,'issue_order_id');
+    }
+    public function getOrderDateAttribute()
+    {
+        return date($this->issueOrder()->first()->date);
+
     }
     
 }

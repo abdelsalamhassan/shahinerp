@@ -13,13 +13,12 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Modules\KitchenInventory\Entities\KitchenQuantity;
 
-
 class KitchenIssuesController extends Controller
 {
 
     public function issueQuantity(Request $request, $id)
     {
-        if(!Auth::user()->hasPermission('Kitchen Issues','Create')){
+        if (!Auth::user()->hasPermission('Kitchen Issues', 'Create')) {
             abort(403);
         }
         $request->validate([
@@ -28,9 +27,9 @@ class KitchenIssuesController extends Controller
         ]);
 
         $order = KitchenIssueOrder::find($id);
-        $replicate = KitchenIssue::where('item_id',$request->store_item_id)->where('issue_order_id',$id)->get();
-        if(count($replicate)){
-            return back()->withErrors(['error_msg'=>'تم بالفعل اختيار هذا المنتج من قبل !!!']);
+        $replicate = KitchenIssue::where('item_id', $request->store_item_id)->where('issue_order_id', $id)->get();
+        if (count($replicate)) {
+            return back()->withErrors(['error_msg' => 'تم بالفعل اختيار هذا المنتج من قبل !!!']);
         }
 
         $item = KitchenItem::findOrFail($request->store_item_id);
@@ -57,14 +56,16 @@ class KitchenIssuesController extends Controller
                                         'secondary_unit_quantity' => $freeQuantity->available_secondary_quantity,
                                         'primary_unit_price' => $freeQuantity->kitchenEntry->primary_unit_price,
                                         'secondary_unit_price' => $freeQuantity->kitchenEntry->secondary_unit_price,
-                                        'total_price' => $freeQuantity->kitchenEntry->total_price,
+                                        'total_price' => $freeQuantity->available_secondary_quantity * $freeQuantity->kitchenEntry->secondary_unit_price,
                                     ];
+
                                 /////////quantity free charge and get total price calculation  //////////
-                                ///
+
                                 $quantity -= $freeQuantity->available_secondary_quantity;
-                                $total_price += $freeQuantity->kitchenEntry->total_price;
+                                $total_price += $freeQuantity->available_secondary_quantity * $freeQuantity->kitchenEntry->secondary_unit_price;
                                 $freeQuantity->available_primary_quantity = 0;
                                 $freeQuantity->available_secondary_quantity = 0;
+
                             } else {
                                 /////////set object of issue_quantities calculation  //////////
                                 $issueQuantities[$freeQuantity->id] =
@@ -110,31 +111,38 @@ class KitchenIssuesController extends Controller
 
     }
 
+
+
+
     public function issuesSaved(KitchenIssueOrder $issueOrder)
     {
-        if(!Auth::user()->hasPermission('Issue Orders','Create')){
+        if (!Auth::user()->hasPermission('Issue Orders', 'Create')) {
             abort(403);
         }
 
-        if($issueOrder->is_saved) {
+        if ($issueOrder->is_saved) {
             return back()->withErrors(['error_msg' => 'فشلت حفظ المخرجات بنجاح']);
-        }else{
+        } else {
             /////////////set total price for issue order calculation by relation//////////////
             $issueOrder->total_price = $issueOrder->price; /////////////////relation
             $issueOrder->is_saved = 1;
             $issueOrder->saved_by = Auth::id();
             $issueOrder->saved_at = Carbon::now();
         }
-        if($issueOrder->save()){
+        if ($issueOrder->save()) {
             return back()->with('success_msg', 'تمت عملية حفظ المخرجات بنجاح');
-        }else{
+        } else {
             return back()->withErrors(['error_msg' => 'فشلت عملية حفظ المخرجات']);
         }
     }
 
+
+
+
+
     public function removeIssue(KitchenIssue $issue)
     {
-        if(!Auth::user()->hasPermission('Kitchen Issues','Delete')){
+        if (!Auth::user()->hasPermission('Kitchen Issues', 'Delete')) {
             abort(403);
         }
 
@@ -155,7 +163,7 @@ class KitchenIssuesController extends Controller
             $issue->delete();
 
             DB::commit();
-            return back()->with('success_msg','تم حذف العملية بنجاح');
+            return back()->with('success_msg', 'تم حذف العملية بنجاح');
         } catch (Exception $e) {
             DB::rollBack();
             return back()->withErrors(['error_msg' => 'فشلت عملية الحذف']);

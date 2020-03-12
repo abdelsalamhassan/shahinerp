@@ -83,12 +83,15 @@
         .fixed-sidebar-left .side-nav > li > a.active {
             color: #d2252b;
         }
+        .wrapper.theme-1-active.pimary-color-blue .fixed-sidebar-left .side-nav > li > a.active, .wrapper.theme-2-active.pimary-color-blue .fixed-sidebar-left .side-nav > li > a.active, .wrapper.theme-3-active.pimary-color-blue .fixed-sidebar-left .side-nav > li > a.active, .wrapper.theme-4-active.pimary-color-blue .fixed-sidebar-left .side-nav > li > a.active, .wrapper.theme-5-active.pimary-color-blue .fixed-sidebar-left .side-nav > li > a.active, .wrapper.theme-6-active.pimary-color-blue .fixed-sidebar-left .side-nav > li > a.active {
+            color: #3490dc !important;
+        }
 	</style>
 </head>
 
 <body>
 @include('partials.preloader')
-<div class="wrapper theme-1-active pimary-color-pink slide-nav-toggle">
+<div class="wrapper theme-6-active pimary-color-red"{{-- slide-nav-toggle--}}>
 	@auth
 		@include('partials.navBar')
 		@include('partials.sideBarLeft')
