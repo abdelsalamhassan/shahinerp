@@ -2,10 +2,10 @@
 
 use Faker\Generator as Faker;
 
-$factory->define(storage::class, function (Faker $faker) {
+$factory->define(\Modules\Maintenance\Entities\MaintenanceStorage::class, function (Faker $faker) {
     return [
-        'storage_name_ar'=>$faker->amPm,
-        'storage_name_en'=>$faker->amPm,
-        'storage'=>$faker->slug,
+        'storage_name_ar'=>$faker->sentence,
+        'storage_name_en'=>$faker->sentence,
+        'location'=>$faker->slug,
     ];
 });

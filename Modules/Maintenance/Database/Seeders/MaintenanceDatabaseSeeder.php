@@ -16,6 +16,13 @@ class MaintenanceDatabaseSeeder extends Seeder
     {
        // Model::unguard();
        $this->call(SupplierTableSeeder::class);
-      //  $this->call("OthersTableSeeder");
+        $this->call(StorageTableSeeder::class);
+        $this->call(ShelveTableSeeder::class);
+        $this->call(UnitTableSeeder::class);
+        $this->call(TypeTableSeeder::class);
+        $this->call(ItemTableSeeder::class);
+
+
+        //  $this->call("OthersTableSeeder");
     }
 }
