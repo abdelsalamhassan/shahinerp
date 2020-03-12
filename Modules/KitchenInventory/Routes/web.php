@@ -78,8 +78,8 @@
     Route::get('IssueOrders', 'KitchenIssueOrdersController@index');
     Route::post('IssueOrders', 'KitchenIssueOrdersController@store');
     Route::get('IssueOrders/{kitchenIssueOrder}', 'KitchenIssueOrdersController@show');
-    Route::delete('IssueOrders/{kitchenIssueOrder}', 'KitchenIssueOrdersController@destroy');
     Route::get('IssueOrders/{kitchenIssueOrder}/download', 'KitchenIssueOrdersController@downloadOrderAttachment');
+    Route::delete('IssueOrders/{kitchenIssueOrder}', 'KitchenIssueOrdersController@destroy');
     //</editor-fold>
 
     /* Store Items Quantities */
