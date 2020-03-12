@@ -175,12 +175,20 @@
         //var x = document.getElementsByClassName('.maintenance_type_id')
       //  var sel = document.getElementsByClassName(".maintenance_type_id").options[select.selectedIndex].maintenance_type_id;
 
-        $(".item_name_en , .maintenance_type_id").on("keyup", function() {
+        $(".item_name_en").on("keyup", function() {
             $(".item_description").val(
 
                 $(".item_name_en").val() + '_' +  $(".maintenance_type_id option:selected").text()
 
             );
+        });
+
+        $('#maintenance_type_id').on('change',function () {
+
+            $(".item_description").val(
+                $(".item_name_en").val() + '_' + $(this).find('option:selected').text()
+            )
+
         });
 
 
