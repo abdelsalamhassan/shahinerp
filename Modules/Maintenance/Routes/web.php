@@ -61,7 +61,57 @@ Route::prefix('maintenance')->middleware(['auth','isActive'])->group(function() 
     Route::get('/suppliers','SupplierController@index');
     Route::post('/suppliers','SupplierController@store');
     Route::get('/suppliers/{supplier}/edit','SupplierController@edit');
-   Route::put('/suppliers/{supplier}','SupplierController@update');
+    Route::put('/suppliers/{supplier}','SupplierController@update');
+    Route::delete('/suppliers/{supplier}','SupplierController@destroy');
+
+
+    //Supplier Controller
+    Route::get('/suppliers','SupplierController@index');
+    Route::post('/suppliers','SupplierController@store');
+    Route::get('/suppliers/{supplier}/edit','SupplierController@edit');
+    Route::put('/suppliers/{supplier}','SupplierController@update');
+    Route::delete('/suppliers/{supplier}','SupplierController@destroy');
+
+    //Supplier Controller
+    Route::get('/suppliers','SupplierController@index');
+    Route::post('/suppliers','SupplierController@store');
+    Route::get('/suppliers/{supplier}/edit','SupplierController@edit');
+    Route::put('/suppliers/{supplier}','SupplierController@update');
+    Route::delete('/suppliers/{supplier}','SupplierController@destroy');
+
+    //Supplier Controller
+    Route::get('/suppliers','SupplierController@index');
+    Route::post('/suppliers','SupplierController@store');
+    Route::get('/suppliers/{supplier}/edit','SupplierController@edit');
+    Route::put('/suppliers/{supplier}','SupplierController@update');
+    Route::delete('/suppliers/{supplier}','SupplierController@destroy');
+
+    //Supplier Controller
+    Route::get('/suppliers','SupplierController@index');
+    Route::post('/suppliers','SupplierController@store');
+    Route::get('/suppliers/{supplier}/edit','SupplierController@edit');
+    Route::put('/suppliers/{supplier}','SupplierController@update');
+    Route::delete('/suppliers/{supplier}','SupplierController@destroy');
+
+    //Supplier Controller
+    Route::get('/suppliers','SupplierController@index');
+    Route::post('/suppliers','SupplierController@store');
+    Route::get('/suppliers/{supplier}/edit','SupplierController@edit');
+    Route::put('/suppliers/{supplier}','SupplierController@update');
+    Route::delete('/suppliers/{supplier}','SupplierController@destroy');
+
+    //Supplier Controller
+    Route::get('/suppliers','SupplierController@index');
+    Route::post('/suppliers','SupplierController@store');
+    Route::get('/suppliers/{supplier}/edit','SupplierController@edit');
+    Route::put('/suppliers/{supplier}','SupplierController@update');
+    Route::delete('/suppliers/{supplier}','SupplierController@destroy');
+
+    //Supplier Controller
+    Route::get('/suppliers','SupplierController@index');
+    Route::post('/suppliers','SupplierController@store');
+    Route::get('/suppliers/{supplier}/edit','SupplierController@edit');
+    Route::put('/suppliers/{supplier}','SupplierController@update');
     Route::delete('/suppliers/{supplier}','SupplierController@destroy');
 
 

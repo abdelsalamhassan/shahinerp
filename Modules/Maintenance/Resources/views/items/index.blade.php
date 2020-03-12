@@ -41,9 +41,7 @@
                                 <input type="text" name="item_description"  class="form-control input-sm item_description" value="{{old('item_description')}}" >
                             </div>
 
-                            {{--<div class="form-group">--}}
-                                {{--<input id="file-5" name="item_image" class="file" type="file" multiple data-preview-file-type="any" data-upload-url="#" value="{{old('item_image')}}">--}}
-                            {{--</div>--}}
+
                             <div class="form-group col-md-12">
                                 <label class="control-label mb-10ext-right"> اختر صوره</label>
                                 <div class="fileinput fileinput-new input-group" data-provides="fileinput">
@@ -214,6 +212,7 @@
                     }
                 });
             });//end of swal notification
+
         });
     </script>
 @endsection
