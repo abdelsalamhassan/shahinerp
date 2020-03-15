@@ -8,7 +8,7 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">كميات المواد بالمستودع</h6>
+                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.StoreItemQuantities')}}</h6>
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -16,8 +16,8 @@
                     <div class="panel-body">
                         <div  class="pills-struct">
                             <ul role="tablist" class="nav nav-pills nav-pills-rounded" id="store_quantities_tab_menu">
-                                <li class="active" role="presentation"><a aria-expanded="true"  data-toggle="tab" role="tab" id="free_quantities_tab_lnk" href="#free_quantities_table_tab">مواد مستودع الورشة</a></li>
-                                <li role="presentation"><a  data-toggle="tab" id="reserved_quantities_table_lnk" role="tab" href="#reserved_quantities_table_tab" aria-expanded="false">المواد المخصصة للمركبات</a></li>
+                                <li class="active" role="presentation"><a aria-expanded="true"  data-toggle="tab" role="tab" id="free_quantities_tab_lnk" href="#free_quantities_table_tab">{{__('vms::vehicle.StoreQuantities')}}</a></li>
+                                <li role="presentation"><a  data-toggle="tab" id="reserved_quantities_table_lnk" role="tab" href="#reserved_quantities_table_tab" aria-expanded="false">{{__('vms::vehicle.VehicleItems')}}</a></li>
                             </ul>
                             <div class="tab-content" id="store_quantities_tab">
                                 <div id="free_quantities_table_tab" class="tab-pane fade active in" role="tabpanel">
@@ -27,9 +27,9 @@
                                                 <thead class="bg-primary txt-light">
                                                 <tr>
                                                     <th>#</th>
-                                                    <th>إسم الصنف</th>
-                                                    <th>الكمية</th>
-                                                    <th>الخيارات</th>
+                                                    <th>{{__('vms::vehicle.item_name')}}</th>
+                                                    <th>{{__('vms::vehicle.quantity')}}</th>
+                                                    <th>{{__('vms::vehicle.options')}}</th>
                                                 </tr>
                                                 </thead>
                                                 <tbody>
@@ -37,14 +37,11 @@
                                                     <tr>
                                                         <td>{{$loop->iteration}}</td>
                                                         <td>
-                                                            {{--{{ $freeQuantity->itemType->item_type_ar }} -
-                                                            {{ $freeQuantity->itemTrademark->item_trademark_ar }} -
-                                                            {{ $freeQuantity->item_specifications }}--}}
                                                             {{ $freeQuantity->item_description_ar }}
                                                         </td>
                                                         <td>{{ intval($freeQuantity->itemFreeQuantity())}}</td>
                                                         <td>
-                                                            <a href="/vms/StoreItemQuantities/{{$freeQuantity->id}}/newEntry" target="_blank" title="إدخال كمية للمستودع">
+                                                            <a href="/vms/StoreItemQuantities/{{$freeQuantity->id}}/newEntry" target="_blank" title="{{__('vms::vehicle.add_quantity')}}">
                                                                 <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                                     <i class="fa fa-plus"></i>
                                                                 </button>
@@ -74,10 +71,10 @@
                                                 <thead class="bg-primary txt-light">
                                                 <tr>
                                                     <th>#</th>
-                                                    <th>إسم الصنف</th>
-                                                    <th>الكمية</th>
-                                                    <th>مخصصة إلى</th>
-                                                    <th>الخيارات</th>
+                                                    <th>{{__('vms::vehicle.item_name')}}</th>
+                                                    <th>{{__('vms::vehicle.quantity')}}</th>
+                                                    <th>{{__('vms::vehicle.StoreItemQuantities')}}</th>
+                                                    <th>{{__('vms::vehicle.options')}}</th>
                                                 </tr>
                                                 </thead>
                                                 <tbody>
@@ -86,9 +83,7 @@
                                                     <tr>
                                                         <td>{{$loop->iteration}}</td>
                                                         <td>
-                                                            {{--{{ $reservation->itemType->item_type_ar }} -
-                                                            {{ $reservation->itemTrademark->item_trademark_ar }} -
-                                                            {{ $reservation->item_specifications }}--}}
+
                                                             {{ $reservation->item_description_ar }}
                                                         </td>
                                                         <td>{{ $reservedQuantity->available_quantity }}</td>
@@ -133,7 +128,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                    <h5 class="modal-title">صرف مواد من المستودع</h5>
+                    <h5 class="modal-title">{{__('vms::vehicle.issueStoreItems')}}</h5>
                 </div>
                 <div class="modal-body">
                     <div class="form-wrap">
@@ -141,13 +136,11 @@
                             @csrf
                             <div class="row">
                                 <div class="form-group col-md-6">
-                                    <label class="control-label mb-10 text-left">إسم الصنف</label>
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.item_name')}}</label>
                                     <select name="store_item_id" id="store_item_id" class="select2 form-control" >
                                         @forelse($storeItems as $storeItem)
                                             <option value="{{$storeItem->id}}" @if($storeItem->id == old('store_item_id')) selected @endif>
-                                                {{--{{ $storeItem->itemType->item_type_ar }} -
-                                                {{ $storeItem->itemTrademark->item_trademark_ar }} -
-                                                {{ $storeItem->item_specifications }}--}}
+
                                                 {{ $storeItem->item_description_ar }} - {{ $storeItem->itemUnit->item_unit_ar }}
                                             </option>
                                         @empty
@@ -155,7 +148,7 @@
                                     </select>
                                 </div>
                                 <div class="form-group col-md-6">
-                                    <label class="control-label mb-10 text-left">صرف إلى</label>
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.issueFor')}}</label>
                                     <select name="vehicle_id" id="vehicle_id" class="form-control select2">
                                         @forelse($vehicles as $vehicle)
                                             <option value="{{$vehicle->id}}" @if($vehicle->id == old('vehicle_id')) selected @endif >{{$vehicle->vehicle_plate_no_en.' '.$vehicle->vehicle_plate_char_en }} - {{$vehicle->vehicle_plate_no_ar.' '.$vehicle->vehicle_plate_char_ar }}</option>
@@ -166,35 +159,35 @@
                             </div>
                             <div class="row">
                                 <div class="form-group col-md-6">
-                                    <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}الكمية المطلوبة</label>
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.required_quantity')}}</label>
                                     <input name="quantity" id="quantity" type="number" min="1" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
                                 </div>
                                 <div class="form-group col-md-6">
-                                    <label for="attachment_notes" class="control-label mb-10">المرفق:</label>
+                                    <label for="attachment_notes" class="control-label mb-10">{{__('vms::vehicle.attachment')}}</label>
                                     <div class="fileinput fileinput-new input-group" data-provides="fileinput">
                                         <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
-                                        <span class="input-group-addon fileupload btn btn-default btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">إختر المرفق</span> <span class="fileinput-exists btn-text">تغيير</span>
+                                        <span class="input-group-addon fileupload btn btn-default btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">{{__('vms::vehicle.choose_attachment')}}</span> <span class="fileinput-exists btn-text">{{__('vms::vehicle.change')}}</span>
                                         <input type="file" name="issue_attachment" id="issue_attachment" class="upload" >
                                     </span>
-                                        <a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text"> حذف</span></a>
+                                        <a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text">{{__('vms::vehicle.delete')}} </span></a>
                                     </div>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="form-group col-md-6">
-                                    <label class="control-label mb-10 text-left">الملاحظات</label>
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.notes')}}</label>
 
                                     <textarea name="issue_notes" id="issue_notes" class="form-control" rows="3" style="resize: none;"></textarea>
                                 </div>
                             </div>
                             <div class="form-group pt-30 col-md-2">
-                                <button type="submit" class="btn btn-primary btn-icon-anim">إضافة</button>
+                                <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.add')}}</button>
                             </div>
                         </form>
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">{{__('vms::vehicle.close')}}</button>
                 </div>
             </div>
         </div>
@@ -206,7 +199,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                    <h5 class="modal-title">صرف مواد مخصصة من المستودع</h5>
+                    <h5 class="modal-title">{{__('vms::vehicle.issueStoreItems')}}</h5>
                 </div>
                 <div class="modal-body">
                     <div class="form-wrap">
@@ -215,13 +208,10 @@
                             <input type="hidden" name="quantity_id" id="hid_issue_qty_id" required >
                             <div class="row">
                                 <div class="form-group col-md-6">
-                                    <label class="control-label mb-10 text-left">إسم الصنف</label>
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.item_name')}}</label>
                                     <select disabled name="store_item_id" id="issue_store_item_id" class="select2 form-control" >
                                         @forelse($storeItems as $storeItem)
                                             <option value="{{$storeItem->id}}" @if($storeItem->id == old('store_item_id')) selected @endif>
-                                                {{--{{ $storeItem->itemType->item_type_ar }} -
-                                                {{ $storeItem->itemTrademark->item_trademark_ar }} -
-                                                {{ $storeItem->item_specifications }}--}}
                                                 {{ $storeItem->item_description_ar }} - {{ $storeItem->itemUnit->item_unit_ar }}
                                             </option>
                                         @empty
@@ -229,7 +219,7 @@
                                     </select>
                                 </div>
                                 <div class="form-group col-md-6">
-                                    <label class="control-label mb-10 text-left">صرف إلى</label>
+                                    <label class="control-label mb-10 text-left">{{trans('issueFor')}}</label>
                                     <select name="vehicle_id" id="issue_vehicle_id" class="form-control select2">
                                         @forelse($vehicles as $vehicle)
                                             <option value="{{$vehicle->id}}" @if($vehicle->id == old('vehicle_id')) selected @endif >{{$vehicle->vehicle_plate_no_en.' '.$vehicle->vehicle_plate_char_en }} - {{$vehicle->vehicle_plate_no_ar.' '.$vehicle->vehicle_plate_char_ar }}</option>
@@ -240,35 +230,35 @@
                             </div>
                             <div class="row">
                                 <div class="form-group col-md-6">
-                                    <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}الكمية المطلوبة</label>
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.request_quantity')}}</label>
                                     <input name="quantity" id="quantity" type="number" min="1" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
                                 </div>
                                 <div class="form-group col-md-6">
-                                    <label for="attachment_notes" class="control-label mb-10">المرفق:</label>
+                                    <label for="attachment_notes" class="control-label mb-10">{{__('vms::vehicle.attachment')}}</label>
                                     <div class="fileinput fileinput-new input-group" data-provides="fileinput">
                                         <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
-                                        <span class="input-group-addon fileupload btn btn-default btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">إختر المرفق</span> <span class="fileinput-exists btn-text">تغيير</span>
+                                        <span class="input-group-addon fileupload btn btn-default btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">{{__('vms::vehicle.choose_attachment')}}</span> <span class="fileinput-exists btn-text">{{__('vms::vehicle.change')}}</span>
                                         <input type="file" name="issue_attachment" id="issue_attachment" class="upload" >
                                     </span>
-                                        <a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text"> حذف</span></a>
+                                        <a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text"> {{__('vms::vehicle.delete')}}</span></a>
                                     </div>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="form-group col-md-6">
-                                    <label class="control-label mb-10 text-left">الملاحظات</label>
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.notes')}}</label>
 
                                     <textarea name="issue_notes" id="issue_notes" class="form-control" rows="3" style="resize: none;"></textarea>
                                 </div>
                             </div>
                             <div class="form-group pt-30 col-md-2">
-                                <button type="submit" class="btn btn-primary btn-icon-anim">إضافة</button>
+                                <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.add')}}</button>
                             </div>
                         </form>
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close{{__('vms::vehicle.close')}}</button>
                 </div>
             </div>
         </div>
@@ -283,7 +273,8 @@
                 var item_id = parseInt($(this).parent().find('input.hid_store_item_id').val());
                 var qty     = parseInt($(this).parent().find('input.hid_free_qty').val());
                 if(isNaN(item_id) || isNaN(qty) || item_id < 1 || qty <1){
-                    showError('خطا','خطا فى بيانات أو كمية الصنف ');
+                    showError('{{__('vms::vehicle.wrong')}}','{{__('vms::vehicle.failure_message')}}');
+
                 }else{
                     $('select#store_item_id option').attr('disabled',true);
                     $("select#store_item_id option[value='"+item_id+"']").attr('disabled',false);
@@ -299,7 +290,8 @@
                 var qty_id      = parseInt($(this).parent().find('input.hid_qty_id').val());
                 var qty         = parseInt($(this).parent().find('input.hid_qty').val());
                 if(isNaN(item_id) || isNaN(vehicle_id) || isNaN(qty_id) || isNaN(qty) || item_id < 1 || vehicle_id <1 || qty_id < 1 || qty <1){
-                    showError('خطا','خطا فى بيانات أو كمية الصنف ');
+                    showError('{{__('vms::vehicle.wrong')}}','{{__('vms::vehicle.failure_message')}}');
+
                 }else{
                     $('select#issue_store_item_id').val(item_id).trigger('change');
 

@@ -112,6 +112,7 @@ return [
     'yes' => 'Yes',
     'no' => 'No',
     'order_qty' => 'Order Quantity',
+    'issue_for' => 'Order Quantity',
 
     //////////////////////////////////////////////////////////////////
     ////////////////////////INVOICE//////////////////////////////////
@@ -146,6 +147,34 @@ return [
     'delete_permission_query' => 'Are You Sure You Want To Suspend Permission ?',
     'error' => 'Error',
 
+////////////////////////////////////////////////////////////////////////////////
+
+
+///////////////////////////StoreItemQuantities//////////////////////////////////
+    'StoreItemQuantities' => 'Store Items Quantities',
+    'StoreQuantities' => 'Store Quantities',
+    'VehicleItems' => 'Vehicle Items',
+    'add_quantity' => 'Add Quantity To Store',
+    'itemFor' => 'Item For',
+    'issueStoreItems' => 'Issue Store Items',
+    'issueFor' => 'Issue For',
+    ////////////////////////////////////////////////////////////////////////////////
+
+//////////////////////////StoreItemQuantities//////////////////////////////////
+    'edit_element' => 'Edit Item',
+    'item_type' => 'Item Type',
+    'item_descriptions' => 'Item Descriptions',
+    'item_unit' => 'Item Unit',
+    'maxQuantity' => 'Max Quantity',
+    'add_item_type' => 'Add Item Type',
+    'item_classification' => 'Item Classification',
+    'maxQuant' => 'Max Quantity',
+    'allQuantity' => 'All Quantity',
+    'freeQuantity' => 'Free Quantity',
+    'allocatedQuantity' => 'Allocated Quantity',
+
+
+    ////////////////////////////////////////////////////////////////////////////////
 
     //////////////////////////////////////////////////////////////////
     ///
@@ -172,13 +201,12 @@ return [
     'material_description' => 'Material description',
     'material_storage_unit' => 'Material storage unit',
     'maximum_quantity' => 'Maximum quantity',
-    'material_storage_unit' => 'Material storage unit',
 
     'material_classification' => 'Material classification',
     'total_amount' => 'Total amount',
     'free_amount' => 'Free amount',
     'assigned_amount' => 'Assigned amount',
     'edit_material_type' => 'Edit material type',
-    '' => '',
-    '' => '',
+
+
 ];
