@@ -6,6 +6,6 @@ $factory->define(\Modules\Maintenance\Entities\MaintenanceShelve::class, functio
     return [
         'shelve_name_ar' =>$faker->sentence,
         'shelve_name_en' =>$faker->sentence,
-        'maintenance_storage_id'=>$faker->numberBetween($min = 61, $max = 84),
+        'maintenance_storage_id'=>$faker->numberBetween($min = 1, $max = 25),
     ];
 });

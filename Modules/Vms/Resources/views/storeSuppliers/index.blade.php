@@ -10,7 +10,7 @@
                 </div>
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">إضافة مورد مواد</h6>
+                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.add_resource_supplier')}}</h6>
                     </div>
                     <div class="pull-right">
                         <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -26,23 +26,23 @@
                             <form action="/vms/StoreSuppliers" method="post">
                                 @csrf
                                 <div class="form-group">
-                                    <label class="control-label mb-10 text-left">إسم المورد - عربي</label>
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.arabic_supplier_name')}}</label>
                                     <input name="supplier_name_ar" type="text" class="form-control input-sm" value="{{ old('supplier_name_ar') }}" required>
                                 </div>
                                 <div class="form-group">
-                                    <label class="control-label mb-10 text-left">إسم المورد - إنجليزي</label>
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.english_supplier_name')}} </label>
                                     <input name="supplier_name_en" type="text" class="form-control input-sm" value="{{ old('supplier_name_en') }}" required>
                                 </div>
                                 <div class="form-group">
-                                    <label class="control-label mb-10 text-left">عنوان المورد</label>
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.supplier_address')}}</label>
                                     <input name="supplier_address" type="text" class="form-control input-sm" value="{{ old('supplier_address') }}" >
                                 </div>
                                 <div class="form-group">
-                                    <label class="control-label mb-10 text-left">رقم تليفون المورد</label>
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.supplier_phone_number')}}</label>
                                     <input name="supplier_phone" type="text" class="form-control input-sm" value="{{ old('supplier_phone') }}" >
                                 </div>
                                 <div class="form-group mb-0">
-                                    <button type="submit" class="btn btn-primary btn-icon-anim">إضافة</button>
+                                    <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.add')}}</button>
                                 </div>
                             </form>
                         </div>
@@ -59,7 +59,7 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">وحدات المواد</h6>
+                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.material_units')}}</h6>
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -71,13 +71,13 @@
                                     <thead class="bg-primary txt-light">
                                         <tr>
                                             <th>#</th>
-                                            <th>إسم المورد - عربي</th>
-                                            <th>إسم المورد - إنجليزي</th>
-                                            <th>عنوان المورد</th>
-                                            <th>رقم تليفون المورد</th>
-                                            <th>أضيف بواسطة</th>
-                                            <th>أضيف بتاريخ</th>
-                                            <th>الخيارات</th>
+                                            <th>{{__('vms::vehicle.arabic_supplier_name')}}</th>
+                                            <th>{{__('vms::vehicle.english_supplier_name')}}</th>
+                                            <th>{{__('vms::vehicle.supplier_address')}}</th>
+                                            <th>{{__('vms::vehicle.supplier_phone_number')}}</th>
+                                            <th>{{__('vms::vehicle.added_by')}}</th>
+                                            <th>{{__('vms::vehicle.added_date')}}</th>
+                                            <th>{{__('vms::vehicle.options')}}</th>
                                         </tr>
                                     </thead>
 

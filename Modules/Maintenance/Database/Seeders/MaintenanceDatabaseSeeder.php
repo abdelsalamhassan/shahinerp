@@ -20,6 +20,7 @@ class MaintenanceDatabaseSeeder extends Seeder
         $this->call(ShelveTableSeeder::class);
         $this->call(UnitTableSeeder::class);
         $this->call(TypeTableSeeder::class);
+       $this->call(MachineTableSeeder::class);
         $this->call(ItemTableSeeder::class);
 
 

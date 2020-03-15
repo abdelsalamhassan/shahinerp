@@ -114,5 +114,8 @@ Route::prefix('maintenance')->middleware(['auth','isActive'])->group(function() 
     Route::put('/suppliers/{supplier}','SupplierController@update');
     Route::delete('/suppliers/{supplier}','SupplierController@destroy');
 
+    //Maintenance request
+    Route::get('/requests','MaintenanceRequestController@index');
+    Route::post('/requests','MaintenanceRequestController@store');
 
 });

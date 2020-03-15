@@ -113,10 +113,53 @@ return [
     'yes' => 'نعم',
     'no' => 'لا',
     'order_qty' => 'الكمية المطلوبة',
-    '' => '',
-    '' => '',
-    '' => '',
-    '' => '',
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    // waleeeeed
+    'add_material_brands' => 'إضافة علامات تجارية للمواد',
+    'trade_mark_arabic'=>'العلامة التجارية - عربي',
+    'trade_mark_english' => 'العلامة التجارية - إنجليزي',
+    'material units' => 'وحدات المواد',
+    'material_type_arabic' => 'نوع المادة - عربي',
+    'material_type_english' => 'نوع المادة - إنجليزي',
+    'Do you really want to delete the item?' => 'هل تريد حقا حذف العنصر ؟',
+    'The_item_will_be_permanently_deleted_from_the_system' => '"سيتم حذف العنصر نهائيا من النظام',
+    'edit_material_brand' => 'تعديل العلامة التجارية للمواد',
+    'add_resource_supplier' => 'إضافة مورد مواد',
+    'arabic_supplier_name' => 'اسم المورد عربى ',
+    'english_supplier_name' => 'اسم المورد انجليزي ',
+    'supplier_address' => 'عنوان المورد',
+    'supplier_phone_number' => 'رقم تليفون المورد',
+    'edit_material_supplier' => 'تعديل مورد المواد',
     '' => '',
     '' => '',
     '' => '',

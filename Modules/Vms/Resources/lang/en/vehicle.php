@@ -148,4 +148,25 @@ return [
 
 
     //////////////////////////////////////////////////////////////////
+    ///
+    'add_material_brands'    => 'Add Material Brands',
+    'trade_mark_arabic'      => 'Trade Mark Arabic',
+    'trade_mark_english'     => 'Trade Mark English',
+    'material units'         => 'Material Units',
+    'material_type_arabic'   => 'Material Type Arabic',
+    'material_type_english'  => 'Material Type English',
+    'Do_you_really_want_to_delete_the_item?' => 'Do you really want to delete the item?',
+    'The_item_will_be_permanently_deleted_from_the_system' => 'The item will be permanently deleted from the system',
+    'edit_material_brand' => 'Edit Material Brand',
+    'add_resource_supplier' => 'Add resource supplier',
+    'arabic_supplier_name'  => 'Arabic supplier name',
+    'english_supplier_name' => 'English supplier name',
+    'supplier_address' => 'Supplier address',
+    'supplier_phone' => 'Supplier phone',
+    'supplier_phone_number' => 'Supplier phone number',
+    'edit_material_supplier' => 'Edit material supplier',
+    '' => '',
+    '' => '',
+    '' => '',
+    '' => '',
 ];

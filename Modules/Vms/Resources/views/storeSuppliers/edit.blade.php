@@ -10,7 +10,7 @@
                 </div>
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">تعديل مورد مواد</h6>
+                        <h6 class="panel-title txt-dark"> {{__('vms::vehicle.edit_material_supplier')}} </h6>
                     </div>
                     <div class="pull-right">
                         <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -27,25 +27,25 @@
                                 @csrf
                                 @method('PUT')
                                 <div class="form-group">
-                                    <label class="control-label mb-10 text-left">إسم المورد - عربي</label>
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.arabic_supplier_name')}}</label>
                                     <input name="supplier_name_ar" type="text" class="form-control input-sm" value="{{ $storeSupplier->supplier_name_ar }}" required>
                                 </div>
                                 <div class="form-group">
-                                    <label class="control-label mb-10 text-left">إسم المورد - إنجليزي</label>
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.english_supplier_name')}}</label>
                                     <input name="supplier_name_en" type="text" class="form-control input-sm" value="{{ $storeSupplier->supplier_name_en }}" required>
                                 </div>
                                 <div class="form-group">
-                                    <label class="control-label mb-10 text-left">عنوان المورد</label>
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.supplier_address')}}</label>
                                     <input name="supplier_address" type="text" class="form-control input-sm" value="{{ $storeSupplier->supplier_address }}" >
                                 </div>
                                 <div class="form-group">
-                                    <label class="control-label mb-10 text-left">رقم تليفون المورد</label>
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.supplier_phone_number')}}</label>
                                     <input name="supplier_phone" type="text" class="form-control input-sm" value="{{ $storeSupplier->supplier_phone }}" >
                                 </div>
                                 <div class="form-group mb-0">
-                                    <button type="submit" class="btn btn-primary btn-icon-anim">حفظ</button>
+                                    <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.save')}}</button>
                                     <a href="/vms/StoreSuppliers" class="btn btn-default ml-10 btn-icon-anim">
-                                        إلغاء
+                                        {{__('vms::vehicle.cancel')}}
                                     </a>
                                 </div>
                             </form>
