@@ -10,7 +10,7 @@
                 </div>
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">إضافة نوع مواد</h6>
+                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.add_item_type')}}</h6>
                     </div>
                     <div class="pull-right">
                         <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -27,7 +27,7 @@
                                 @csrf
                                 <div class="row">
                                     <div class="form-group col-md-2">
-                                        <label class="control-label mb-10 text-left">نوع المادة</label>
+                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.item_type')}}</label>
                                         <select name="item_type_id" id="item_type_id" class="select2 form-control" >
                                             @forelse($itemTypes as $itemType)
                                                 <option value="{{$itemType->id}}" @if($itemType->id == old('item_type_id')) selected @endif>{{$itemType->item_type_ar }}</option>
@@ -36,7 +36,7 @@
                                         </select>
                                     </div>
                                     <div class="form-group col-md-2">
-                                        <label class="control-label mb-10 text-left">العلامة التجارية</label>
+                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_trademark_id')}}</label>
                                         <select name="item_trademark_id" id="item_trademark_id" class="select2 form-control" >
                                             @forelse($itemTrademarks as $itemTrademark)
                                                 <option value="{{$itemTrademark->id}}" @if($itemTrademark->id == old('item_trademark_id')) selected @endif>{{$itemTrademark->item_trademark_ar }}</option>
@@ -45,17 +45,17 @@
                                         </select>
                                     </div>
                                     <div class="form-group col-md-2">
-                                        <label class="control-label mb-10 text-left">مواصفات المادة</label>
+                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.item_descriptions')}}</label>
                                         <input name="item_specifications" id="item_specifications" type="text" class="form-control input-sm" value="{{ old('item_specifications') }}" required>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="form-group col-md-2">
-                                        <label class="control-label mb-10 text-left">وصف المادة</label>
+                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.item_description')}}</label>
                                         <input name="item_desc" id="item_desc" type="text" class="form-control input-sm" value="{{ old('item_desc') }}" readonly required >
                                     </div>
                                     <div class="form-group col-md-2">
-                                        <label class="control-label mb-10 text-left">وحدة تخزين المادة</label>
+                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.item_unit')}}</label>
                                         <select name="item_unit_id" name="item_unit_id" class="select2 form-control" >
                                             @forelse($itemUnits as $itemUnit)
                                                 <option value="{{$itemUnit->id}}" @if($itemUnit->id == old('item_unit_id')) selected @endif>{{$itemUnit->item_unit_ar }}</option>
@@ -64,11 +64,11 @@
                                         </select>
                                     </div>
                                     <div class="form-group col-md-2">
-                                        <label class="control-label mb-10 text-left">الكمية القصوى</label>
+                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.maxQuantity')}}</label>
                                         <input name="maximum_quantity" type="number" step="1" class="form-control input-sm" value="{{ old('maximum_quantity') }}" >
                                     </div>
                                     <div class="form-group pt-30 col-md-2">
-                                        <button type="submit" class="btn btn-primary btn-icon-anim">إضافة</button>
+                                        <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.add')}}</button>
                                     </div>
                                 </div>
                             </form>
@@ -86,7 +86,7 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">وحدات المواد</h6>
+                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.item_unit')}}</h6>
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -98,19 +98,19 @@
                                     <thead class="bg-primary txt-light">
                                         <tr>
                                             <th>#</th>
-                                            <th>تصنيف المادة</th>
+                                            <th>{{__('vms::vehicle.add_item_type')}}</th>
                                             {{--<th>نوع المادة</th>
                                             <th>العلامة التجارية</th>
                                             <th>مواصفات المادة</th>--}}
-                                            <th>وصف المادة</th>
-                                            <th>وحدة التخزين</th>
-                                            <th>الكمية القصوى</th>
-                                            <th>الكمية الكلية</th>
-                                            <th>الكمية الحرة</th>
-                                            <th>الكمية المخصصة</th>
-                                            <th>أضيف بواسطة</th>
-                                            <th>أضيف بتاريخ</th>
-                                            <th>الخيارات</th>
+                                            <th>{{__('vms::vehicle.item_classification')}}</th>
+                                            <th>{{__('vms::vehicle.item_unit')}}</th>
+                                            <th>{{__('vms::vehicle.maxQuant')}}</th>
+                                            <th>{{__('vms::vehicle.allQuantity')}}</th>
+                                            <th>{{__('vms::vehicle.freeQuantity')}}</th>
+                                            <th>{{__('vms::vehicle.add_item_type')}}</th>
+                                            <th>{{__('vms::vehicle.added_by')}}</th>
+                                            <th>{{__('vms::vehicle.added_date')}}</th>
+                                            <th>{{__('vms::vehicle.options')}}</th>
                                         </tr>
                                     </thead>
 
@@ -131,7 +131,7 @@
                                             <td>{{$storeItem->user->name}}</td>
                                             <td>{{$storeItem->created_at}}</td>
                                             <td>
-                                                <a href="/vms/StoreItemQuantities/{{$storeItem->id}}/newEntry" target="_blank" title="إدخال كمية للمستودع">
+                                                <a href="/vms/StoreItemQuantities/{{$storeItem->id}}/newEntry" target="_blank" title="{{__('vms::vehicle.add_quantity')}}">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-plus"></i>
                                                     </button>

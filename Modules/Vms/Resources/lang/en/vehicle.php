@@ -158,8 +158,23 @@ return [
     'itemFor' => 'Item For',
     'issueStoreItems' => 'Issue Store Items',
     'issueFor' => 'Issue For',
+    ////////////////////////////////////////////////////////////////////////////////
+
+//////////////////////////StoreItemQuantities//////////////////////////////////
+    'edit_element' => 'Edit Item',
+    'item_type' => 'Item Type',
+    'item_descriptions' => 'Item Descriptions',
+    'item_unit' => 'Item Unit',
+    'maxQuantity' => 'Max Quantity',
+    'add_item_type' => 'Add Item Type',
+    'item_classification' => 'Item Classification',
+    'maxQuant' => 'Max Quantity',
+    'allQuantity' => 'All Quantity',
+    'freeQuantity' => 'Free Quantity',
+    'allocatedQuantity' => 'Allocated Quantity',
 
 
+    ////////////////////////////////////////////////////////////////////////////////
 
 
 
