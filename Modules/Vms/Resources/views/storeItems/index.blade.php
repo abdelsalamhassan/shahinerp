@@ -1,7 +1,7 @@
 @extends('layouts.main')
 
 @section('pageContent')
-    <!-- Form Row -->
+    <!-- Form Row  -->
     <div class="row">
         <div class="col-md-12">
             <div class="panel panel-default card-view border-panel">
@@ -10,7 +10,7 @@
                 </div>
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">إضافة نوع مواد</h6>
+                    <h6 class="panel-title txt-dark">{{__('vms::vehicle.add_material_type')}}</h6>
                     </div>
                     <div class="pull-right">
                         <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -27,7 +27,7 @@
                                 @csrf
                                 <div class="row">
                                     <div class="form-group col-md-2">
-                                        <label class="control-label mb-10 text-left">نوع المادة</label>
+                                    <label class="control-label mb-10 text-left"> {{__('vms::vehicle.material_type')}}</label>
                                         <select name="item_type_id" id="item_type_id" class="select2 form-control" >
                                             @forelse($itemTypes as $itemType)
                                                 <option value="{{$itemType->id}}" @if($itemType->id == old('item_type_id')) selected @endif>{{$itemType->item_type_ar }}</option>
@@ -36,7 +36,7 @@
                                         </select>
                                     </div>
                                     <div class="form-group col-md-2">
-                                        <label class="control-label mb-10 text-left">العلامة التجارية</label>
+                                        <label class="control-label mb-10 text-left"> {{__('vms::vehicle.trade_mark')}}</label>
                                         <select name="item_trademark_id" id="item_trademark_id" class="select2 form-control" >
                                             @forelse($itemTrademarks as $itemTrademark)
                                                 <option value="{{$itemTrademark->id}}" @if($itemTrademark->id == old('item_trademark_id')) selected @endif>{{$itemTrademark->item_trademark_ar }}</option>
@@ -45,17 +45,17 @@
                                         </select>
                                     </div>
                                     <div class="form-group col-md-2">
-                                        <label class="control-label mb-10 text-left">مواصفات المادة</label>
+                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.material_specifications')}} </label>
                                         <input name="item_specifications" id="item_specifications" type="text" class="form-control input-sm" value="{{ old('item_specifications') }}" required>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="form-group col-md-2">
-                                        <label class="control-label mb-10 text-left">وصف المادة</label>
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.material_description')}}</label>
                                         <input name="item_desc" id="item_desc" type="text" class="form-control input-sm" value="{{ old('item_desc') }}" readonly required >
                                     </div>
                                     <div class="form-group col-md-2">
-                                        <label class="control-label mb-10 text-left">وحدة تخزين المادة</label>
+                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.material_storage_unit')}}</label>
                                         <select name="item_unit_id" name="item_unit_id" class="select2 form-control" >
                                             @forelse($itemUnits as $itemUnit)
                                                 <option value="{{$itemUnit->id}}" @if($itemUnit->id == old('item_unit_id')) selected @endif>{{$itemUnit->item_unit_ar }}</option>
@@ -64,11 +64,11 @@
                                         </select>
                                     </div>
                                     <div class="form-group col-md-2">
-                                        <label class="control-label mb-10 text-left">الكمية القصوى</label>
+                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.maximum_quantity')}}</label>
                                         <input name="maximum_quantity" type="number" step="1" class="form-control input-sm" value="{{ old('maximum_quantity') }}" >
                                     </div>
                                     <div class="form-group pt-30 col-md-2">
-                                        <button type="submit" class="btn btn-primary btn-icon-anim">إضافة</button>
+                                        <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.add')}}</button>
                                     </div>
                                 </div>
                             </form>
@@ -86,7 +86,7 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">وحدات المواد</h6>
+                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.material_units')}}</h6>
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -98,19 +98,19 @@
                                     <thead class="bg-primary txt-light">
                                         <tr>
                                             <th>#</th>
-                                            <th>تصنيف المادة</th>
+                                            <th>{{__('vms::vehicle.material_classification')}} </th>
                                             {{--<th>نوع المادة</th>
                                             <th>العلامة التجارية</th>
                                             <th>مواصفات المادة</th>--}}
-                                            <th>وصف المادة</th>
-                                            <th>وحدة التخزين</th>
-                                            <th>الكمية القصوى</th>
-                                            <th>الكمية الكلية</th>
-                                            <th>الكمية الحرة</th>
-                                            <th>الكمية المخصصة</th>
-                                            <th>أضيف بواسطة</th>
-                                            <th>أضيف بتاريخ</th>
-                                            <th>الخيارات</th>
+                                            <th>{{__('vms::vehicle.material_description')}}</th>
+                                            <th>{{__('vms::vehicle.material_storage_unit')}}</th>
+                                            <th>{{__('vms::vehicle.maximum_quantity')}} </th>
+                                            <th>{{__('vms::vehicle.total_amount')}} </th>
+                                            <th>{{__('vms::vehicle.free_amount')}} </th>
+                                            <th>{{__('vms::vehicle.assigned_amount')}} </th>
+                                            <th>{{__('vms::vehicle.added_by')}} </th>
+                                            <th>{{__('vms::vehicle.added_date')}} </th>
+                                            <th>{{__('vms::vehicle.options')}}</th>
                                         </tr>
                                     </thead>
 

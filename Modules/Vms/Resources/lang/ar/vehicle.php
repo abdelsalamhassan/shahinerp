@@ -160,13 +160,24 @@ return [
     'supplier_address' => 'عنوان المورد',
     'supplier_phone_number' => 'رقم تليفون المورد',
     'edit_material_supplier' => 'تعديل مورد المواد',
+    'add_material_type' => 'إضافة نوع مواد',
+    'material_type' => 'نوع المادة',
+    'trade_mark' => 'العلامة التجارية',
+    'material_specifications' => 'مواصفات المادة',
+    'material_description' => 'وصف المادة',
+     'material_classification' => 'تصنيف المادة',
+    'material_storage_unit' => 'وحدة تخزين المادة',
+    'maximum_quantity' => 'الكمية القصوى',
+    'material_storage_unit' => 'وحدة التخزين',
+    'free_amount' => ' الكميه الحره ',
+    'total_amount' => 'الكميه الكليه',
+    'assigned_amount' => 'الكميه المخصصه',
+    'material_units' => 'وحدات المواد',
+    'edit_material_type' => 'تعديل نوع المواد',
     '' => '',
     '' => '',
-    '' => '',
-    '' => '',
-    '' => '',
-    '' => '',
-    '' => '',
+
+
 
     //////////////////////////////////////////////////////////////////
     ////////////////////////INVOICE//////////////////////////////////
