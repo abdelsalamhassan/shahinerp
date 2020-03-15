@@ -112,6 +112,7 @@ return [
     'yes' => 'Yes',
     'no' => 'No',
     'order_qty' => 'Order Quantity',
+    'issue_for' => 'Order Quantity',
 
     //////////////////////////////////////////////////////////////////
     ////////////////////////INVOICE//////////////////////////////////
@@ -146,6 +147,21 @@ return [
     'delete_permission_query' => 'Are You Sure You Want To Suspend Permission ?',
     'error' => 'Error',
 
+////////////////////////////////////////////////////////////////////////////////
 
-    //////////////////////////////////////////////////////////////////
+
+///////////////////////////StoreItemQuantities//////////////////////////////////
+    'StoreItemQuantities' => 'Store Items Quantities',
+    'StoreQuantities' => 'Store Quantities',
+    'VehicleItems' => 'Vehicle Items',
+    'add_quantity' => 'Add Quantity To Store',
+    'itemFor' => 'Item For',
+    'issueStoreItems' => 'Issue Store Items',
+    'issueFor' => 'Issue For',
+
+
+
+
+
+
 ];
