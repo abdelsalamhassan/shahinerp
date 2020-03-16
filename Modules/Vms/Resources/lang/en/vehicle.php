@@ -173,11 +173,6 @@ return [
     'freeQuantity' => 'Free Quantity',
     'allocatedQuantity' => 'Allocated Quantity',
 
-
-    ////////////////////////////////////////////////////////////////////////////////
-
-    //////////////////////////////////////////////////////////////////
-    ///
     'add_material_brands'    => 'Add Material Brands',
     'trade_mark_arabic'      => 'Trade Mark Arabic',
     'trade_mark_english'     => 'Trade Mark English',
@@ -207,6 +202,28 @@ return [
     'free_amount' => 'Free amount',
     'assigned_amount' => 'Assigned amount',
     'edit_material_type' => 'Edit material type',
+
+//////////////////////////////////StoreItemClassifications//////////////////////////////////
+    'ItemClassificationEN' => 'Item Classification EN',
+    'ItemClassificationAR' => 'Item Classification AR',
+    'editItemClassification' => 'Edit Item Classification',
+    'ItemsClassification' => 'Items Classification',
+    'addItemClassification' => 'Add Item Classification',
+
+
+
+/////////////////////////////////////////////////////////////////////////////////
+
+//////////////////////////////////StoreItemTypes//////////////////////////////////
+    'editItemType' => 'Edit Item Type',
+    'addItemType' => 'Add Item Type',
+    'ItemTypes' => 'Item Types',
+    'ItemTypeAR' => 'Item Type AR',
+    'ItemTypeEN' => 'Item Type EN',
+
+
+
+/////////////////////////////////////////////////////////////////////////////////
 
 
 ];
