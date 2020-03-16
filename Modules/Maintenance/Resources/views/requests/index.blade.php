@@ -31,7 +31,11 @@
                                 <input type="number" name="request_number" class="form-control input-sm " value="{{old('request_number')}}">
                             </div>
                             <div class="form-group">
-                                <label for="">رقم مقدم الطلب  </label>
+                                <label for="">#</label>
+                                <input type="text" name="problem_histroy"  class="form-control input-sm" value="{{old('problem_histroy')}}" >
+                            </div>
+                            <div class="form-group">
+                                <label for="">رقم مقدم الطلب </label>
                                 <input type="number" name="client_punch_number" class="form-control input-sm " value="{{old('client_punch_number')}}">
                             </div>
                             <div class="form-group">

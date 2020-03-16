@@ -10,7 +10,7 @@
                 </div>
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">تعديل وحدة مواد</h6>
+                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.edit_material_unit')}}</h6>
                     </div>
                     <div class="pull-right">
                         <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -27,17 +27,17 @@
                                 @csrf
                                 @method('PUT')
                                 <div class="form-group">
-                                    <label class="control-label mb-10 text-left">وحدة المادة - عربي</label>
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.arabic_material_unit')}}</label>
                                     <input name="item_unit_ar" type="text" class="form-control input-sm" value="{{ $storeItemUnit->item_unit_ar }}" required>
                                 </div>
                                 <div class="form-group">
-                                    <label class="control-label mb-10 text-left">وحدة المادة - إنجليزي</label>
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.english_material_unit')}}</label>
                                     <input name="item_unit_en" type="text" class="form-control input-sm" value="{{ $storeItemUnit->item_unit_en }}" required>
                                 </div>
                                 <div class="form-group mb-0">
-                                    <button type="submit" class="btn btn-primary btn-icon-anim">حفظ</button>
+                                    <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.save')}}</button>
                                     <a href="/vms/StoreItemUnits" class="btn btn-default ml-10 btn-icon-anim">
-                                        إلغاء
+                                      {{__('vms::vehicle.cancel')}}
                                     </a>
                                 </div>
                             </form>

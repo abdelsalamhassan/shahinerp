@@ -1,22 +1,22 @@
 <?php
 
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
 class CreateMaintenanceRequestsTable extends Migration
 {
-    /**
-     * Run the migrations.
-     *
-     * @return void
-     */
+
     public function up()
     {
-        Schema::create('maintenance_requests', function (Blueprint $table) {
+        Schema::create('maintenance_requests', function (Blueprint $table)  {
             $table->increments('id');
             $table->integer('request_number');
-            $table->enum('request_status',['under_review','is_approved','refuse'])->default('under_review');
+            $table->text('problem_histroy')->default(null);
+
+            //$table->enum('request_status',['under_review','is_approved','refuse'])->default('under_review');
+
             $table->longText('request_note');
             $table->integer('client_punch_number');
             $table->text('request_attachment')->nullable()->default(null);
@@ -30,15 +30,14 @@ class CreateMaintenanceRequestsTable extends Migration
 
             $table->timestamps();
         });
+   //   DB::statement("ALTER TABLE ".$this->set_schema_table." CHANGE COLUMN request_status ENUM('PROGRESS', 'STOPPED', 'COMPLETED','PASSED') NOT NULL DEFAULT 'PROGRESS'");
     }
 
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
+
     public function down()
     {
+
         Schema::dropIfExists('maintenance_requests');
+
     }
 }

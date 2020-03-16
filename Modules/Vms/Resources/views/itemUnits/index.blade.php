@@ -10,7 +10,7 @@
                 </div>
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">إضافة وحدة مواد</h6>
+                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.add_material_unit')}}</h6>
                     </div>
                     <div class="pull-right">
                         <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -26,15 +26,15 @@
                             <form action="/vms/StoreItemUnits" method="post">
                                 @csrf
                                 <div class="form-group">
-                                    <label class="control-label mb-10 text-left">وحدة المادة - عربي</label>
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.arabic_material_unit')}}</label>
                                     <input name="item_unit_ar" type="text" class="form-control input-sm" value="{{ old('item_unit_ar') }}" required>
                                 </div>
                                 <div class="form-group">
-                                    <label class="control-label mb-10 text-left">وحدة المادة - إنجليزي</label>
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.english_material_unit')}}</label>
                                     <input name="item_unit_en" type="text" class="form-control input-sm" value="{{ old('item_unit_en') }}" required>
                                 </div>
                                 <div class="form-group mb-0">
-                                    <button type="submit" class="btn btn-primary btn-icon-anim">إضافة</button>
+                                    <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.add')}}</button>
                                 </div>
                             </form>
                         </div>
@@ -51,7 +51,7 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">وحدات المواد</h6>
+                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.material_units')}}</h6>
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -63,11 +63,11 @@
                                     <thead class="bg-primary txt-light">
                                         <tr>
                                             <th>#</th>
-                                            <th>وحدة المادة - عربي</th>
-                                            <th>وحدة المادة - إنجليزي</th>
-                                            <th>أضيف بواسطة</th>
-                                            <th>أضيف بتاريخ</th>
-                                            <th>الخيارات</th>
+                                            <th>{{__('vms::vehicle.arabic_material_unit')}}</th>
+                                            <th>{{__('vms::vehicle.arabic_material_unit')}}</th>
+                                            <th>{{__('vms::vehicle.added_by')}}</th>
+                                            <th>{{__('vms::vehicle.added_date')}}</th>
+                                            <th>{{__('vms::vehicle.options')}}</th>
                                         </tr>
                                     </thead>
 

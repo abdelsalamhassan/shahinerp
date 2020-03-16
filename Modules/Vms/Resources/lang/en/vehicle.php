@@ -209,4 +209,9 @@ return [
     'edit_material_type' => 'Edit material type',
 
 
+    'add_material_unit' => 'Add material unit',
+    'arabic_material_unit' => 'Arabic material unit',
+    'english_material_unit' => 'english material unit',
+    'edit_material_unit'  => 'edit material unit',
+
 ];
