@@ -10,7 +10,7 @@
                 </div>
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">إضافة نوع مواد</h6>
+                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.addItemType')}}</h6>
                     </div>
                     <div class="pull-right">
                         <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -26,7 +26,7 @@
                             <form action="/vms/StoreItemTypes" method="post">
                                 @csrf
                                 <div class="form-group">
-                                    <label class="control-label mb-10 text-left">تصنيف المادة</label>
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.item_classification')}}</label>
                                     <select name="item_classification_id" name="item_classification_id" class="select2 form-control" >
                                     @forelse($itemClassifications as $itemClassification)
                                         <option value="{{$itemClassification->id}}" @if($itemClassification->id == old('item_classification_id')) selected @endif>{{$itemClassification->item_classification_ar }}</option>
@@ -35,15 +35,15 @@
                                     </select>
                                 </div>
                                 <div class="form-group">
-                                    <label class="control-label mb-10 text-left">نوع المادة - عربي</label>
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.ItemTypeAR')}}</label>
                                     <input name="item_type_ar" type="text" class="form-control input-sm" value="{{ old('item_type_ar') }}" required>
                                 </div>
                                 <div class="form-group">
-                                    <label class="control-label mb-10 text-left">نوع المادة - إنجليزي</label>
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.ItemTypeEN')}}</label>
                                     <input name="item_type_en" type="text" class="form-control input-sm" value="{{ old('item_type_en') }}" required>
                                 </div>
                                 <div class="form-group mb-0">
-                                    <button type="submit" class="btn btn-primary btn-icon-anim">إضافة</button>
+                                    <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.save')}}</button>
                                 </div>
                             </form>
                         </div>
@@ -60,7 +60,7 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">وحدات المواد</h6>
+                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.ItemTypes')}}</h6>
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -72,12 +72,12 @@
                                     <thead class="bg-primary txt-light">
                                         <tr>
                                             <th>#</th>
-                                            <th>تصنيف المادة</th>
-                                            <th>نوع المادة - عربي</th>
-                                            <th>نوع المادة - إنجليزي</th>
-                                            <th>أضيف بواسطة</th>
-                                            <th>أضيف بتاريخ</th>
-                                            <th>الخيارات</th>
+                                            <th>{{__('vms::vehicle.item_classification')}}</th>
+                                            <th>{{__('vms::vehicle.ItemTypeAR')}}</th>
+                                            <th>{{__('vms::vehicle.ItemTypeEN')}}</th>
+                                            <th>{{__('vms::vehicle.added_by')}}</th>
+                                            <th>{{__('vms::vehicle.added_date')}}</th>
+                                            <th>{{__('vms::vehicle.options')}}</th>
                                         </tr>
                                     </thead>
 
@@ -125,13 +125,13 @@
             $('button.frm_del_vClassification_submit').click(function(){
                 var clickedButton = $(this);
                 swal({
-                    title: "هل تريد حقا حذف العنصر ؟",
-                    text: "سيتم حذف العنصر نهائيا من النظام",
+                    title: "{{__('vms::vehicle.delete_query')}}",
+                    text: "{{__('vms::vehicle.delete_body')}}",
                     type: "warning",
                     showCancelButton: true,
                     dangerMode: true,
-                    confirmButtonText: "حذف العنصر",
-                    cancelButtonText: "إلغاء",
+                    confirmButtonText: "{{__('vms::vehicle.delete_element')}}",
+                    cancelButtonText: "{{__('vms::vehicle.cancel')}}",
                     closeOnConfirm: false
                 }, function(isConfirmed){
                     if(isConfirmed){

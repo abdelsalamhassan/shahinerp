@@ -10,7 +10,7 @@
                 </div>
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">تعديل نوع مواد</h6>
+                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.editItemType')}}</h6>
                     </div>
                     <div class="pull-right">
                         <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -27,7 +27,7 @@
                                 @csrf
                                 @method('PUT')
                                 <div class="form-group">
-                                    <label class="control-label mb-10 text-left">تصنيف المادة</label>
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.item_classification')}}</label>
                                     <select name="item_classification_id" name="item_classification_id" class="select2 form-control" >
                                         @forelse($itemClassifications as $itemClassification)
                                             <option value="{{$itemClassification->id}}" @if($itemClassification->id == $storeItemType->item_classification_id) selected @endif>{{$itemClassification->item_classification_ar }}</option>
@@ -36,17 +36,17 @@
                                     </select>
                                 </div>
                                 <div class="form-group">
-                                    <label class="control-label mb-10 text-left">نوع المادة - عربي</label>
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.ItemTypeAR')}}</label>
                                     <input name="item_type_ar" type="text" class="form-control input-sm" value="{{ $storeItemType->item_type_ar }}" required>
                                 </div>
                                 <div class="form-group">
-                                    <label class="control-label mb-10 text-left">نوع المادة - إنجليزي</label>
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.ItemTypeEN')}}</label>
                                     <input name="item_type_en" type="text" class="form-control input-sm" value="{{ $storeItemType->item_type_en }}" required>
                                 </div>
                                 <div class="form-group mb-0">
-                                    <button type="submit" class="btn btn-primary btn-icon-anim">حفظ</button>
+                                    <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.save')}}</button>
                                     <a href="/vms/StoreItemTypes" class="btn btn-default ml-10 btn-icon-anim">
-                                        إلغاء
+                                        {{__('vms::vehicle.cancel')}}
                                     </a>
                                 </div>
                             </form>
