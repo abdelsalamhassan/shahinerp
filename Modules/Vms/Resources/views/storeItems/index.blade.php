@@ -34,18 +34,18 @@
 
                                         <select name="item_type_id" id="item_type_id" class="select2 form-control" >
                                             @forelse($itemTypes as $itemType)
-                                                <option value="{{$itemType->id}}" @if($itemType->id == old('item_type_id')) selected @endif>{{$itemType->item_type_ar }}</option>
+                                                <option value="{{$itemType->id}}" @if($itemType->id == old('item_type_id')) selected @endif>{{$itemType->item_type_name }}</option>
                                             @empty
                                             @endforelse
                                         </select>
                                     </div>
                                     <div class="form-group col-md-2">
 
-                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_trademark_id')}}</label>
+                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.trade_mark')}}</label>
 
                                         <select name="item_trademark_id" id="item_trademark_id" class="select2 form-control" >
                                             @forelse($itemTrademarks as $itemTrademark)
-                                                <option value="{{$itemTrademark->id}}" @if($itemTrademark->id == old('item_trademark_id')) selected @endif>{{$itemTrademark->item_trademark_ar }}</option>
+                                                <option value="{{$itemTrademark->id}}" @if($itemTrademark->id == old('item_trademark_id')) selected @endif>{{$itemTrademark->trademark_name }}</option>
                                             @empty
                                             @endforelse
                                         </select>
@@ -68,7 +68,7 @@
 
                                         <select name="item_unit_id" name="item_unit_id" class="select2 form-control" >
                                             @forelse($itemUnits as $itemUnit)
-                                                <option value="{{$itemUnit->id}}" @if($itemUnit->id == old('item_unit_id')) selected @endif>{{$itemUnit->item_unit_ar }}</option>
+                                                <option value="{{$itemUnit->id}}" @if($itemUnit->id == old('item_unit_id')) selected @endif>{{$itemUnit->item_unit_name }}</option>
                                             @empty
                                             @endforelse
                                         </select>
@@ -134,12 +134,12 @@
                                     @forelse($storeItems as $storeItem)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
-                                            <td>{{$storeItem->itemType->itemClassification->item_classification_ar}}</td>
+                                            <td>{{$storeItem->itemType->itemClassification->item_class_name}}</td>
                                             {{--<td>{{$storeItem->itemType->item_type_ar}}</td>
                                             <td>{{$storeItem->itemTrademark->item_trademark_ar}}</td>
                                             <td>{{$storeItem->item_specifications}}</td>--}}
-                                            <td>{{$storeItem->item_description_ar}}</td>
-                                            <td>{{$storeItem->itemUnit->item_unit_ar}}</td>
+                                            <td>{{$storeItem->item_description }}</td>
+                                            <td>{{$storeItem->itemUnit->item_unit_name }}</td>
                                             <td>@if(!is_null($storeItem->maximum_quantity)){{$storeItem->maximum_quantity}}@else{{'--'}}@endif</td>
                                             <td>{{$storeItem->itemTotalQuantity()}}</td>
                                             <td>{{$storeItem->itemFreeQuantity()}}</td>

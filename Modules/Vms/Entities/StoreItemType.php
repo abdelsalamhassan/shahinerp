@@ -18,4 +18,14 @@ class StoreItemType extends Model
     public function itemClassification(){
         return $this->belongsTo(StoreItemClassification::class,'item_classification_id');
     }
+
+    /* Defineing accessors */
+    public function getItemTypeNameAttribute(){
+        if(app()->getLocale() == 'en'){
+            return $this->item_type_en;
+        }else{
+            return $this->item_type_ar;
+        }
+    }
+    /* End Of Defineing accessors */
 }

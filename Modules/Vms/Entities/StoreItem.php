@@ -72,6 +72,16 @@ class StoreItem extends Model
         return intval($this->itemQuantities()->whereNotNull('vehicle_id')->sum('available_quantity'));
     }
 
+    /* Defineing accessors */
+    public function getItemDescriptionAttribute(){
+        if(app()->getLocale() == 'en'){
+            return $this->item_description_en;
+        }else{
+            return $this->item_description_ar;
+        }
+    }
+    /* End Of Defineing accessors */
+
 //    public function itemFreeQuantity(){
 //
 //        return $this->hasMany(StoreItemQuantity::class,'store_item_id')

@@ -17,6 +17,7 @@
                                 <tr>
                                     <th>#</th>
                                     <th>{{__('vms::vehicle.store_item_name')}}</th>
+                                    <th>{{__('vms::vehicle.unit')}}</th>
                                     <th>{{__('vms::vehicle.quantity')}}</th>
                                     <th>{{__('vms::vehicle.issued_for')}}</th>
                                     <th>{{__('vms::vehicle.piece_price')}}</th>
@@ -35,12 +36,13 @@
                                             {{--{{ $issue->storeItem->itemType->item_type_ar }} -
                                             {{ $issue->storeItem->itemTrademark->item_trademark_ar }} -
                                             {{ $issue->storeItem->item_specifications }}--}}
-                                            {{ $issue->storeItem->item_description_ar }}
+                                            {{ $issue->storeItem->item_description }}
                                         </td>
+                                        <td>{{ $issue->storeItem->itemUnit->item_unit_name }}</td>
                                         <td>{{$issue->quantity}}</td>
                                         <td>
                                             @if($issue->vehicle)
-                                                {{$issue->vehicle->vehicle_plate_no_ar.' '.$issue->vehicle->vehicle_plate_char_ar }}
+                                                {{$issue->vehicle->plate_number }}
                                             @else
                                                 {{__('vms::vehicle.workshop')}}
                                             @endif

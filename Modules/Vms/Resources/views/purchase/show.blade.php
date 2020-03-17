@@ -47,7 +47,7 @@
                                                                     {{--{{ $storeItem->itemType->item_type_ar }} -
                                                                     {{ $storeItem->itemTrademark->item_trademark_ar }} -
                                                                     {{ $storeItem->item_specifications }}--}}
-                                                                    {{ $storeItem->item_description_ar }} - {{ $storeItem->itemUnit->item_unit_ar }}
+                                                                    {{ $storeItem->item_description }} - {{ $storeItem->itemUnit->item_unit_name }}
                                                                 </option>
                                                             @empty
                                                             @endforelse
@@ -58,7 +58,7 @@
                                                         <select name="vehicle_id" id="vehicle_id" class="form-control select2optional">
                                                             <option></option>
                                                             @forelse($vehicles as $vehicle)
-                                                                <option value="{{$vehicle->id}}" @if($vehicle->id == old('vehicle_id')) selected @endif >{{$vehicle->vehicle_plate_no_en.' '.$vehicle->vehicle_plate_char_en }} - {{$vehicle->vehicle_plate_no_ar.' '.$vehicle->vehicle_plate_char_ar }}</option>
+                                                                <option value="{{$vehicle->id}}" @if($vehicle->id == old('vehicle_id')) selected @endif >{{ $vehicle->plate_number }}</option>
                                                             @empty
                                                             @endforelse
                                                         </select>
@@ -104,7 +104,7 @@
                                                         <select name="unit_id" id="unit_id" required class="select2" style="direction: ltr">
                                                             @forelse($units as $unit)
                                                                 <option value="{{$unit->id}}" @if($unit->id == old('unit_id')) selected @endif>
-                                                                    {{ $unit->item_unit_ar }}
+                                                                    {{ $unit->item_unit_name }}
                                                                 </option>
                                                             @empty
                                                             @endforelse
@@ -193,12 +193,12 @@
                                             <td>{{$loop->iteration}}</td>
                                             <td>
 
-                                                {{ $item->storeItem->item_description_ar }}
+                                                {{ $item->storeItem->item_description }}
                                             </td>
-                                            <td>{{ $item->storeItem->itemUnit->item_unit_ar }}</td>
+                                            <td>{{ $item->storeItem->itemUnit->item_unit_name }}</td>
                                             <td>{{ $item->quantity }}</td>
                                             <td>{{ $item->stock_quantity }}</td>
-                                            <td>@if($item->vehicle){{$item->vehicle->vehicle_plate_no_ar.' '.$item->vehicle->vehicle_plate_char_ar }}@else{{__('vms::vehicle.workshop_inventory')}}@endif</td>
+                                            <td>@if($item->vehicle){{$item->vehicle->plate_number }}@else{{__('vms::vehicle.workshop_inventory')}}@endif</td>
                                             <td>{{ $item->item_notes }}</td>
                                             <td>{{ $item->user->name }}</td>
                                             <td>{{ $item->created_at }}</td>
@@ -228,7 +228,7 @@
                                             <td>{{ $service->unit->item_unit_ar }}</td>
                                             <td>{{ $service->quantity }}</td>
                                             <td>--</td>
-                                            <td>@if($service->vehicle){{$service->vehicle->vehicle_plate_no_ar.' '.$service->vehicle->vehicle_plate_char_ar }}@else{{__('vms::vehicle.workshop_inventory')}}@endif</td>
+                                            <td>@if($service->vehicle){{$service->vehicle->plate_number }}@else{{__('vms::vehicle.workshop_inventory')}}@endif</td>
                                             <td>{{ $service->service_notes }}</td>
                                             <td>{{ $service->user->name }}</td>
                                             <td>{{ $service->created_at }}</td>

@@ -14,4 +14,14 @@ class StoreItemUnit extends Model
     public function user(){
         return $this->belongsTo(User::class,'added_by');
     }
+
+    /* Defineing accessors */
+    public function getItemUnitNameAttribute(){
+        if(app()->getLocale() == 'en'){
+            return $this->item_unit_en;
+        }else{
+            return $this->item_unit_ar;
+        }
+    }
+    /* End Of Defineing accessors */
 }

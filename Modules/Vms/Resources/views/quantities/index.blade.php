@@ -28,6 +28,7 @@
                                                 <tr>
                                                     <th>#</th>
                                                     <th>{{__('vms::vehicle.item_name')}}</th>
+                                                    <th>{{__('vms::vehicle.unit')}}</th>
                                                     <th>{{__('vms::vehicle.quantity')}}</th>
                                                     <th>{{__('vms::vehicle.options')}}</th>
                                                 </tr>
@@ -36,9 +37,8 @@
                                                 @forelse($itemsFreeQuantities as $freeQuantity)
                                                     <tr>
                                                         <td>{{$loop->iteration}}</td>
-                                                        <td>
-                                                            {{ $freeQuantity->item_description_ar }}
-                                                        </td>
+                                                        <td>{{ $freeQuantity->item_description }}</td>
+                                                        <td>{{ $freeQuantity->itemUnit->item_unit_name }}</td>
                                                         <td>{{ intval($freeQuantity->itemFreeQuantity())}}</td>
                                                         <td>
                                                             <a href="/vms/StoreItemQuantities/{{$freeQuantity->id}}/newEntry" target="_blank" title="{{__('vms::vehicle.add_quantity')}}">
@@ -72,6 +72,7 @@
                                                 <tr>
                                                     <th>#</th>
                                                     <th>{{__('vms::vehicle.item_name')}}</th>
+                                                    <th>{{__('vms::vehicle.unit')}}</th>
                                                     <th>{{__('vms::vehicle.quantity')}}</th>
                                                     <th>{{__('vms::vehicle.StoreItemQuantities')}}</th>
                                                     <th>{{__('vms::vehicle.options')}}</th>
@@ -82,13 +83,11 @@
                                                     @foreach($reservation->itemReservedQuantities as $reservedQuantity)
                                                     <tr>
                                                         <td>{{$loop->iteration}}</td>
-                                                        <td>
-
-                                                            {{ $reservation->item_description_ar }}
-                                                        </td>
+                                                        <td>{{ $reservation->item_description }}</td>
+                                                        <td>{{ $reservation->itemUnit->item_unit_name }}</td>
                                                         <td>{{ $reservedQuantity->available_quantity }}</td>
                                                         <td>
-                                                            {{ $reservedQuantity->vehicle->vehicle_plate_no_ar.' '.$reservedQuantity->vehicle->vehicle_plate_char_ar }}</td>
+                                                            {{ $reservedQuantity->vehicle->plate_number }}</td>
                                                         <td>
                                                             @if( $reservedQuantity->available_quantity )
                                                                 <form onsubmit="return false" class="inline-block">
@@ -141,7 +140,7 @@
                                         @forelse($storeItems as $storeItem)
                                             <option value="{{$storeItem->id}}" @if($storeItem->id == old('store_item_id')) selected @endif>
 
-                                                {{ $storeItem->item_description_ar }} - {{ $storeItem->itemUnit->item_unit_ar }}
+                                                {{ $storeItem->item_description }} - {{ $storeItem->itemUnit->item_unit_name }}
                                             </option>
                                         @empty
                                         @endforelse
@@ -151,7 +150,7 @@
                                     <label class="control-label mb-10 text-left">{{__('vms::vehicle.issueFor')}}</label>
                                     <select name="vehicle_id" id="vehicle_id" class="form-control select2">
                                         @forelse($vehicles as $vehicle)
-                                            <option value="{{$vehicle->id}}" @if($vehicle->id == old('vehicle_id')) selected @endif >{{$vehicle->vehicle_plate_no_en.' '.$vehicle->vehicle_plate_char_en }} - {{$vehicle->vehicle_plate_no_ar.' '.$vehicle->vehicle_plate_char_ar }}</option>
+                                            <option value="{{$vehicle->id}}" @if($vehicle->id == old('vehicle_id')) selected @endif >{{ $vehicle->plate_number }}</option>
                                         @empty
                                         @endforelse
                                     </select>
@@ -212,7 +211,7 @@
                                     <select disabled name="store_item_id" id="issue_store_item_id" class="select2 form-control" >
                                         @forelse($storeItems as $storeItem)
                                             <option value="{{$storeItem->id}}" @if($storeItem->id == old('store_item_id')) selected @endif>
-                                                {{ $storeItem->item_description_ar }} - {{ $storeItem->itemUnit->item_unit_ar }}
+                                                {{ $storeItem->item_description }} - {{ $storeItem->itemUnit->item_unit_name }}
                                             </option>
                                         @empty
                                         @endforelse
@@ -222,7 +221,7 @@
                                     <label class="control-label mb-10 text-left">{{trans('issueFor')}}</label>
                                     <select name="vehicle_id" id="issue_vehicle_id" class="form-control select2">
                                         @forelse($vehicles as $vehicle)
-                                            <option value="{{$vehicle->id}}" @if($vehicle->id == old('vehicle_id')) selected @endif >{{$vehicle->vehicle_plate_no_en.' '.$vehicle->vehicle_plate_char_en }} - {{$vehicle->vehicle_plate_no_ar.' '.$vehicle->vehicle_plate_char_ar }}</option>
+                                            <option value="{{$vehicle->id}}" @if($vehicle->id == old('vehicle_id')) selected @endif >{{ $vehicle->plate_number }}</option>
                                         @empty
                                         @endforelse
                                     </select>

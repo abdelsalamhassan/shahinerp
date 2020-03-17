@@ -23,6 +23,7 @@ use function redirect;
 use function str_pad;
 use const STR_PAD_LEFT;
 use Elibyy\TCPDF\Facades\TCPDF as PDF;
+use function strtotime;
 
 class PurchaseRequestController extends Controller
 {
@@ -50,14 +51,17 @@ class PurchaseRequestController extends Controller
         if(!Auth::user()->hasPermission('Purchase Requests','Create')){
             abort(403);
         }
+        $request->validate([
+            'request_date' => 'required|date|date_format:Y-m-d|before_or_equal:today'
+        ]);
         $openRequest = PurchaseRequest::where('is_saved',0)->where('added_by',Auth::user()->id)->get();
         if(count($openRequest)){
             return back()->withErrors(['error_msg'=>'لديك أمر شراء تحت الإنشاء']);
         }
-        $requestCode = date('Y').date('m').str_pad(1+PurchaseRequest::withTrashed()->where('request_date','like', date('Y-m').'-%')->count(),4,'0',STR_PAD_LEFT);
+        $requestCode = date('Y',strtotime($request->request_date)).date('m',strtotime($request->request_date)).str_pad(1+PurchaseRequest::withTrashed()->where('request_date','like', date('Y-m',strtotime($request->request_date)).'-%')->count(),4,'0',STR_PAD_LEFT);
         $purchaseRequest = new PurchaseRequest([
             'request_number'    => $requestCode,
-            'request_date'      => date('Y-m-d'),
+            'request_date'      => $request->request_date,
             'added_by'          => Auth::user()->id
         ]);
         if($purchaseRequest->save()){

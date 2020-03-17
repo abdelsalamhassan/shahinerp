@@ -35,18 +35,18 @@
 
                                         <select name="item_type_id" id="item_type_id" class="select2 form-control" >
                                             @forelse($itemTypes as $itemType)
-                                                <option value="{{$itemType->id}}" @if($itemType->id == $storeItem->item_type_id)) selected @endif>{{$itemType->item_type_ar }}</option>
+                                                <option value="{{$itemType->id}}" @if($itemType->id == $storeItem->item_type_id)) selected @endif>{{$itemType->item_type_name }}</option>
                                             @empty
                                             @endforelse
                                         </select>
                                     </div>
                                     <div class="form-group col-md-2">
 
-                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_trademark_id')}}</label>
+                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.trade_mark')}}</label>
 
                                         <select name="item_trademark_id" id="item_trademark_id" class="select2 form-control" >
                                             @forelse($itemTrademarks as $itemTrademark)
-                                                <option value="{{$itemTrademark->id}}" @if($itemTrademark->id == $storeItem->item_trademark_id) selected @endif>{{$itemTrademark->item_trademark_ar }}</option>
+                                                <option value="{{$itemTrademark->id}}" @if($itemTrademark->id == $storeItem->item_trademark_id) selected @endif>{{$itemTrademark->trademark_name }}</option>
                                             @empty
                                             @endforelse
                                         </select>
@@ -62,14 +62,14 @@
                                     <div class="form-group col-md-2">
 
                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.item_description')}}</label>
-                                        <input name="item_desc" id="item_desc" type="text" class="form-control input-sm" value="@if(app()->getLocale() == 'en') {{ $storeItem->item_description_en }} @else {{ $storeItem->item_description_ar }} @endif" readonly required >
+                                        <input name="item_desc" id="item_desc" type="text" class="form-control input-sm" value="{{ $storeItem->item_description }}" readonly required >
                                     </div>
                                     <div class="form-group col-md-2">
                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.item_unit')}}</label>
 
                                         <select name="item_unit_id" name="item_unit_id" class="select2 form-control" >
                                             @forelse($itemUnits as $itemUnit)
-                                                <option value="{{$itemUnit->id}}" @if($itemUnit->id == $storeItem->item_unit_id) selected @endif>{{$itemUnit->item_unit_ar }}</option>
+                                                <option value="{{$itemUnit->id}}" @if($itemUnit->id == $storeItem->item_unit_id) selected @endif>{{$itemUnit->item_unit_name }}</option>
                                             @empty
                                             @endforelse
                                         </select>
