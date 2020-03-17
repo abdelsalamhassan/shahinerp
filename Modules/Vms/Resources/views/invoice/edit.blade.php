@@ -40,7 +40,7 @@
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.supplier')}}</label>
                                             <select name="supplier_id" id="supplier_id" required class="select2" style="direction: ltr">
                                                 @forelse($suppliers as $supplier)
-                                                    <option value="{{$supplier->id}}" @if($supplier->id == $purchaseInvoice->supplier_id) selected @endif>{{$supplier->supplier_name_ar}}</option>
+                                                    <option value="{{$supplier->id}}" @if($supplier->id == $purchaseInvoice->supplier_id) selected @endif>{{$supplier->supplier_name}}</option>
                                                 @empty
                                                 @endforelse
                                             </select>

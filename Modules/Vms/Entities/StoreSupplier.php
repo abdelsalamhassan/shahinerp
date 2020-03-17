@@ -14,4 +14,14 @@ class StoreSupplier extends Model
     public function user(){
         return $this->belongsTo(User::class,'added_by');
     }
+
+    /* Defineing accessors */
+    public function getSupplierNameAttribute(){
+        if(app()->getLocale() == 'en'){
+            return $this->supplier_name_en;
+        }else{
+            return $this->supplier_name_ar;
+        }
+    }
+    /* End Of Defineing accessors */
 }

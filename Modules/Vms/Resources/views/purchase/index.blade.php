@@ -22,15 +22,12 @@
                         <h6 class="panel-title txt-dark">{{__('vms::vehicle.purchace_requests')}}</h6>
                     </div>
                     <div class="pull-right">
-                        <form class="form-inline" method="post" action="/vms/PurchaseRequests">
-                            @csrf
-                            <button id="btn_create_new_request" class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
-                                <span class="btn-text">{{__('vms::vehicle.new_purchace_request')}}</span>
-                                <span class="btn-label">
-                                    <i class="fa fa-plus"></i>
-                                </span>
-                            </button>
-                        </form>
+                        <button id="btn_create_new_request" class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
+                            <span class="btn-text">{{__('vms::vehicle.new_purchace_request')}}</span>
+                            <span class="btn-label">
+                                <i class="fa fa-plus"></i>
+                            </span>
+                        </button>
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -127,6 +124,46 @@
         </div>
     </div>
     <!-- /DataTable Row -->
+
+    <!-- Issue Free Material Modal -->
+    <div id="modal_purchase" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+         aria-hidden="true" style="display: none;">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                    <h5 class="modal-title">اختر تاريخ طلب الشراء</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="form-wrap">
+
+                        <form class="form-inline" method="post" action="/vms/PurchaseRequests">
+                            @csrf
+                            <div class="row">
+                                <div class="form-group col-md-6">
+                                    <label class="control-label mb-10 text-left">تاريخ امر الشراء</label>
+                                    <div class="input-group date">
+                                        <input name="request_date" id="request_date" type="text" class="form-control txt_date_input" required>
+                                        <span class="input-group-addon">
+                                            <span class="fa fa-calendar"></span>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group pt-30 col-md-2">
+                                <button type="submit" class="btn btn-primary btn-icon-anim">إضافة</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
 @endsection
 
 
@@ -143,13 +180,13 @@
                 var href = $(this).attr('href');
                 swal({
                     title: '{{__('vms::vehicle.delete_permission_query')}}',
-                    text: '{{__('vms::vehicle.delete_permission')}},
+                    text: '{{__('vms::vehicle.delete_permission')}}',
                     type: "warning",
                     showCancelButton: true,
                     dangerMode: true,
-                    confirmButtonText: '{{__('vms::vehicle.save')}},
+                    confirmButtonText: '{{__('vms::vehicle.save')}}',
                     confirmButtonColor: "red",
-                    cancelButtonText: '{{__('vms::vehicle.cancel')}},
+                    cancelButtonText: '{{__('vms::vehicle.cancel')}}',
                     closeOnConfirm: false
                 }, function(isConfirmed){
                     if(isConfirmed){
@@ -178,6 +215,10 @@
                         return false;
                     }
                 });
+            });
+
+            $('button#btn_create_new_request').click(function(){
+                $('div#modal_purchase').modal();
             });
         });
     </script>

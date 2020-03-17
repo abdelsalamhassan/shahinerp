@@ -47,7 +47,7 @@
                                                                     {{--{{ $storeItem->itemType->item_type_ar }} -
                                                                     {{ $storeItem->itemTrademark->item_trademark_ar }} -
                                                                     {{ $storeItem->item_specifications }}--}}
-                                                                    {{ $storeItem->item_description_ar }} - {{ $storeItem->itemUnit->item_unit_ar }}
+                                                                    {{ $storeItem->item_description }} - {{ $storeItem->itemUnit->item_unit_name }}
                                                                 </option>
                                                             @empty
                                                             @endforelse
@@ -97,7 +97,7 @@
                                                         <select name="unit_id" id="unit_id" required class="select2" style="direction: ltr">
                                                             @forelse($units as $unit)
                                                                 <option value="{{$unit->id}}" @if($unit->id == old('unit_id')) selected @endif>
-                                                                    {{ $unit->item_unit_ar }}
+                                                                    {{ $unit->item_unit_name }}
                                                                 </option>
                                                             @empty
                                                             @endforelse
@@ -149,7 +149,7 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.items_invoice_number')}}{{$purchaseInvoice->invoice_number}} {{__('vms::vehicle.for_supplier')}}{{$purchaseInvoice->supplier->supplier_name_ar}}</h6>
+                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.items_invoice_number')}} {{$purchaseInvoice->invoice_number}}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{__('vms::vehicle.for_supplier')}} {{$purchaseInvoice->supplier->supplier_name }}</h6>
                     </div>
                     {{--<div class="pull-right">
                         <a href="/vms/PurchaseInvoices/{{$purchaseInvoice->id}}/print" title="طباعة طلب الشراء" target="_blank">
@@ -186,9 +186,9 @@
                                                 {{--{{ $item->storeItem->itemType->item_type_ar }} -
                                                 {{ $item->storeItem->itemTrademark->item_trademark_ar }} -
                                                 {{ $item->storeItem->item_specifications }}--}}
-                                                {{ $item->storeItem->item_description_ar }}
+                                                {{ $item->storeItem->item_description }}
                                             </td>
-                                            <td>{{ $item->storeItem->itemUnit->item_unit_ar }}</td>
+                                            <td>{{ $item->storeItem->itemUnit->item_unit_name }}</td>
                                             <td>{{ $item->quantity }}</td>
                                             <td>{{ $item->unit_price }}</td>
                                             <td>{{ $item->total_price }}</td>
@@ -218,7 +218,7 @@
                                             <td>
                                                 {{ $service->service_description }}
                                             </td>
-                                            <td>{{ $service->unit->item_unit_ar }}</td>
+                                            <td>{{ $service->unit->item_unit_name }}</td>
                                             <td>{{ $service->quantity }}</td>
                                             <td>{{ $service->unit_price }}</td>
                                             <td>{{ $service->total_price }}</td>

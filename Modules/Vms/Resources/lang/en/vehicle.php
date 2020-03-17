@@ -5,7 +5,7 @@ return [
     'add_external_vehicle'                  => 'Add external vehicle',
     'add_new_vehicle_details'               => 'Add new vehicle details',
     'vehicle_type_id'                       => 'Vehicle type',
-    'vehicle_trademark_id'                  => 'Vehicle type',
+    'vehicle_trademark_id'                  => 'Vehicle Trademark',
     'vehicle_model_id'                      => 'Vehicle model',
     'vehicle_color_id'                      => 'Vehicle color',
     'vehicle_manufacturing_year'            => 'Vehicle manufacturing year',

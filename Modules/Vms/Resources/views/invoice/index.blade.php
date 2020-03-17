@@ -43,7 +43,7 @@
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.supplier')}}</label>
                                             <select name="supplier_id" id="supplier_id" required class="select2" style="direction: ltr">
                                                 @forelse($suppliers as $supplier)
-                                                    <option value="{{$supplier->id}}" @if($supplier->id == old('supplier_id')) selected @endif>{{$supplier->supplier_name_ar}}</option>
+                                                    <option value="{{$supplier->id}}" @if($supplier->id == old('supplier_id')) selected @endif>{{$supplier->supplier_name}}</option>
                                                 @empty
                                                 @endforelse
                                             </select>
@@ -113,7 +113,7 @@
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
                                             <td>{{$invoice->invoice_number}} </td>
-                                            <td>{{$invoice->supplier->supplier_name_ar}}</td>
+                                            <td>{{$invoice->supplier->supplier_name}}</td>
                                             <td>{{$invoice->invoice_date}}</td>
                                             <td>{{$invoice->total_amount}}</td>
                                             <td>

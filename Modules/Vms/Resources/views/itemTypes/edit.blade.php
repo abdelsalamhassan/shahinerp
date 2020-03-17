@@ -30,7 +30,7 @@
                                     <label class="control-label mb-10 text-left">{{__('vms::vehicle.item_classification')}}</label>
                                     <select name="item_classification_id" name="item_classification_id" class="select2 form-control" >
                                         @forelse($itemClassifications as $itemClassification)
-                                            <option value="{{$itemClassification->id}}" @if($itemClassification->id == $storeItemType->item_classification_id) selected @endif>{{$itemClassification->item_classification_ar }}</option>
+                                            <option value="{{$itemClassification->id}}" @if($itemClassification->id == $storeItemType->item_classification_id) selected @endif>{{$itemClassification->item_class_name }}</option>
                                         @empty
                                         @endforelse
                                     </select>
