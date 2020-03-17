@@ -363,4 +363,21 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
 //    Route::put('ExternalMaintenance/{maintenanceService}','VehicleMaintenanceServiceController@update');
     Route::delete('ExternalMaintenance/{maintenanceService}','VehicleMaintenanceServiceController@destroy');
     //</editor-fold>
+
+
+    /* Purchase Invoices */
+    //<editor-fold>
+    Route::get('MaintenanceCards','VehicleMaintenanceCardController@index');
+//    Route::post('PurchaseInvoices','PurchaseInvoiceController@store');
+//    Route::get('PurchaseInvoices/{purchaseInvoice}/edit','PurchaseInvoiceController@edit');
+//    Route::post('PurchaseInvoices/{purchaseInvoice}/addItem','PurchaseInvoiceController@addPurchaseInvoiceItem');
+//    Route::post('PurchaseInvoices/{purchaseInvoice}/addService','PurchaseInvoiceController@addPurchaseInvoiceService');
+//    Route::post('PurchaseInvoices/{purchaseInvoice}/save','PurchaseInvoiceController@savePurchaseInvoice');
+//    Route::get('PurchaseInvoices/{purchaseInvoice}','PurchaseInvoiceController@show');
+//    Route::put('PurchaseInvoices/{purchaseInvoice}','PurchaseInvoiceController@update');
+//    Route::get('PurchaseInvoices/{purchaseInvoice}/download','PurchaseInvoiceController@downloadInvoiceAttachment');
+//    Route::delete('PurchaseInvoices/{purchaseInvoice}','PurchaseInvoiceController@destroy');
+//    Route::delete('PurchaseInvoiceItem/{purchaseInvoiceItem}','PurchaseInvoiceController@deleteItem');
+//    Route::delete('PurchaseInvoiceService/{purchaseInvoiceService}','PurchaseInvoiceController@deleteService');
+    //</editor-fold>
 });
