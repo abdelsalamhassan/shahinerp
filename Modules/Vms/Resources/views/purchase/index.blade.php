@@ -132,7 +132,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                    <h5 class="modal-title">اختر تاريخ طلب الشراء</h5>
+                    <h5 class="modal-title">{{__('vms::vehicle.purchace_requset_date')}}</h5>
                 </div>
                 <div class="modal-body">
                     <div class="form-wrap">
@@ -141,7 +141,7 @@
                             @csrf
                             <div class="row">
                                 <div class="form-group col-md-6">
-                                    <label class="control-label mb-10 text-left">تاريخ امر الشراء</label>
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.purchace_requset_date')}}</label>
                                     <div class="input-group date">
                                         <input name="request_date" id="request_date" type="text" class="form-control txt_date_input" required>
                                         <span class="input-group-addon">
@@ -151,13 +151,13 @@
                                 </div>
                             </div>
                             <div class="form-group pt-30 col-md-2">
-                                <button type="submit" class="btn btn-primary btn-icon-anim">إضافة</button>
+                                <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.add')}}</button>
                             </div>
                         </form>
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">{{__('vms::vehicle.close')}}</button>
                 </div>
             </div>
         </div>
