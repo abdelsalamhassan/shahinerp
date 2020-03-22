@@ -115,7 +115,22 @@ Route::prefix('maintenance')->middleware(['auth','isActive'])->group(function() 
     Route::delete('/suppliers/{supplier}','SupplierController@destroy');
 
     //Maintenance request
+//    Route::resource('/requests','MaintenanceRequestController');
     Route::get('/requests','MaintenanceRequestController@index');
     Route::post('/requests','MaintenanceRequestController@store');
+    Route::get('/requests/{order}/edit','MaintenanceRequestController@edit');
+
+    Route::delete('/requests/{order}','MaintenanceRequestController@destroy');
+
+
+    // user machines route
+
+  //  Route::resource('/user_machines' , 'UserMachineController');
+    Route::get('/user_machines','UserMachineController@index');
+    Route::post('/user_machines','UserMachineController@store');
+    Route::get('/user_machines/{user_machine}/edit','UserMachineController@edit');
+    Route::put('/user_machines/{user_machine}','UserMachineController@update');
+    Route::delete('/user_machines/{user_machine}','UserMachineController@destroy');
+
 
 });

@@ -31,23 +31,30 @@
                                 <input type="number" name="request_number" class="form-control input-sm " value="{{old('request_number')}}">
                             </div>
                             <div class="form-group">
-                                <label for="">#</label>
-                                <input type="text" name="problem_histroy"  class="form-control input-sm" value="{{old('problem_histroy')}}" >
-                            </div>
-                            <div class="form-group">
-                                <label for="">رقم مقدم الطلب </label>
-                                <input type="number" name="client_punch_number" class="form-control input-sm " value="{{old('client_punch_number')}}">
-                            </div>
-                            <div class="form-group">
                                 <label for="">اسم الماكينه </label>
-                                <input type="text" name="machine_request_description"  class="form-control input-sm" value="{{old('machine_name_description')}}" >
+                                <select name="maintenance_machine_id" id="maintenance_machine_id" class="select2" style="direction: ltr">
+                                    <option value="">Choose machine that have a problem</option>
+                                    @foreach($user_machines as $machine)
+                                        <option value="{{$machine->id}}">{{$machine->machines->machine_description}}</option>
+                                    @endforeach
+                                </select>
+                                {{--<input type="text" name="machine_request_description"  class="form-control input-sm" value="{{old('machine_name_description')}}" >--}}
                             </div>
-
-
-
+                            @php
+                               $problem_history = array('new' , 'old')
+                            @endphp
+                            <div class="form-group">
+                                <label for="">
+                                @foreach ($problem_history as $type)
+                                    <label>
+                                        <input type="checkbox" name="problem_history" value="{{$type}}">
+                                        {{$type}}
+                                    </label>
+                                @endforeach
+                            </div>
                             <div class="form-group">
                                 <label for="">وصف المشكله  </label>
-                                <textarea type="text" name="request_note"  class="form-control input-sm" value="{{old('request_note')}}" ></textarea>
+                                <textarea type="text" name="machine_request_description"  class="form-control input-lg" value="{{old('machine_request_description')}}" style="resize: none"></textarea>
                             </div>
 
 
@@ -61,18 +68,6 @@
                                 </div>
                             </div>
 
-
-                            {{--<div class="form-group col-md-5">--}}
-                                {{--<label class="control-label mb-10 text-left">  اسم المكاينه  </label>--}}
-                                {{--<select name="maintenance_machine_id" id="maintenance_machine_id" required class="select2 maintenance_machine_id" style="direction: ltr" >--}}
-                                    {{--<option> Pick One  </option>--}}
-                                    {{--@forelse($machines as $machine)--}}
-                                        {{--<option value="{{$machine->id}}" @if($machine->id == old('maintenance_type_id')) selected @endif>{{$machine->machine_description}}</option>--}}
-                                    {{--@empty--}}
-                                    {{--@endforelse--}}
-                                {{--</select>--}}
-                            {{--</div>--}}
-                            {{--End of request Type--}}
                             <div class="form-group pt-30 col-md-3">
                                 <button request="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button"> طلب </button>
                             </div>
@@ -84,4 +79,111 @@
         </div>
     </div>
     {{--        End of create request         --}}
+
+
+    {{--      *******************************************         --}}
+    <div class="col-sm-12">
+        <div class="panel panel-default border-panel card-view">
+            <div class="panel-heading">
+                <div class="pull-left">
+                    <h6 class="panel-title txt-dark"> الطلبات </h6>
+                </div>
+                <div class="clearfix"></div>
+            </div><br>
+            <div class="panel-wrapper collapse in">
+                <div class="panel-body">
+                    <div class="table-wrap">
+                        <div class="table-responsive">
+                            <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
+                                <thead class="bg-primary txt-light">
+                                <tr>
+                                    <th>#</th>
+                                    <th>رقم الطلب</th>
+                                    <th>رقم الطلب</th>
+                                    <th>اضيف بواسطة </th>
+                                    <th>رقم الطلب</th>
+                                    <th>رقم الطلب</th>
+                                    <th>رقم الطلب</th>
+
+                                </tr>
+                                </thead>
+                                <tbody>
+                                @forelse( $orders as $order )
+                                    <tr>
+                                        <td>{{$loop->iteration}}</td>
+                                        <td>{{$order->request_number}}</td>
+                                        <td>{{$order->machines->machine_description}}</td>
+                                        <td>{{$order->users->name}}</td>
+                                        <td>{{$order->problem_history}}</td>
+
+                                        {{--<td>--}}
+                                            {{--<select name="" id="" class="select2" ">--}}
+                                                {{--<option value="">Under review</option>--}}
+                                                {{--<option value="">Accepted</option>--}}
+                                            {{--</select>--}}
+
+                                        {{--</td>--}}
+
+                                        <td>
+                                            <div class="col-md-6 offset-md-3 book-desc">
+                                                <div class="card">
+                                                    <img class="card-img-top" src="{{ Storage::url($order->request_attachment) }}" class="img-thumbnail" style="width: 80px;">
+                                                </div>
+                                            </div>
+                                        </td>
+
+                                        <td>
+                                            <a href="/maintenance/requests/{{$order->id}}/edit">
+                                                <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                                    <i class="fa fa-pencil"></i>
+                                                </button>
+                                            </a>
+                                            <form class="inline-block frm_del_vClassification" method="post" action="/maintenance/requests/{{$order->id}}/">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm result">
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                @empty
+                                @endforelse
+                                </tbody>
+                            </table>
+
+                            <button type="submit" style="text-align: center" class="btn btn-success">Accept</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
+
+@section('addScripts')
+    <script>
+        $(document).ready(function(){
+            $('button.result').click(function(){
+                var clickedButton = $(this);
+                swal({
+                    title: "هل تريد حقا حذف العنصر ؟",
+                    text: "سيتم حذف العنصر نهائيا من النظام",
+                    type: "warning",
+                    showCancelButton: true,
+                    dangerMode: true,
+                    confirmButtonText: "حذف العنصر",
+                    cancelButtonText: "إلغاء",
+                    closeOnConfirm: false
+                }, function(isConfirmed){
+                    if(isConfirmed){
+                        clickedButton.closest('form').submit();
+                    }else{
+                        return false;
+                    }
+                });
+            });//end of swal notification
+
+        });
+    </script>
 @endsection

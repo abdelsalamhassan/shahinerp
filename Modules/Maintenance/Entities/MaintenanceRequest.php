@@ -12,10 +12,10 @@ class MaintenanceRequest extends Model
 
     protected function users()
     {
-        return $this->hasOne(User::class , 'added_by');
+        return $this->belongsTo(User::class , 'added_by');
     }
     protected function machines()
     {
-        $this->hasMany(MaintenanceMachine::class , 'maintenance_machine_id');
+       return $this->belongsTo(MaintenanceMachine::class , 'maintenance_machine_id' );
     }
 }

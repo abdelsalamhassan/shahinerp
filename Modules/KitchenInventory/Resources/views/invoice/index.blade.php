@@ -56,7 +56,7 @@
                                                     <input type="file" name="invoice_attachment" id="invoice_attachment" required>
                                                 </span><a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text">{{__('vms::vehicle.delete')}}</span></a>
                                             </div>
-                                        </div>
+                                        </div> 
                                     </div>
                                     <div class="row">
                                         <div class="form-group col-md-4">
