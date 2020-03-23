@@ -274,9 +274,9 @@ class KitchenInvoicesController extends Controller
         }*/
 
         $item = KitchenItem::find($request->item_id);
-        if($item->item_primary_unit_id != $item->item_secondary_unit_id && $request->unit_quantity_coefficient <= 1){
+        if ($item->item_primary_unit_id != $item->item_secondary_unit_id && $request->unit_quantity_coefficient <= 1) {
             return back()->withErrors(['error_msg' => 'معامل التحويل يجب أن يكون أكبر من 1 لأن وحدات التخزين مختلفة']);
-        }else if($item->item_primary_unit_id == $item->item_secondary_unit_id && $request->unit_quantity_coefficient != 1){
+        } elseif ($item->item_primary_unit_id == $item->item_secondary_unit_id && $request->unit_quantity_coefficient != 1) {
             return back()->withErrors(['error_msg' => 'معامل التحويل يجب أن تساوى 1 لأن وحدات التخزين متطابقة']);
         }
         $item_exists = $purchaseInvoice->items()->where('item_id', '=', $request->item_id)->get();
@@ -318,7 +318,7 @@ class KitchenInvoicesController extends Controller
 
     public function deletePurchaseInvoiceItem(KitchenEntry $invoiceItem)
     {
-        if (!Auth::user()->hasPermission('Kitchen Invoice Items', 'Delete')&& !$invoiceItem->kitchenInvoice->is_saved) {
+        if (!Auth::user()->hasPermission('Kitchen Invoice Items', 'Delete') && !$invoiceItem->kitchenInvoice->is_saved) {
             abort(403);
         }
         $invoiceItem->kitchenInvoice->total_amount -= $invoiceItem->total_price;

@@ -10,18 +10,20 @@ class CreateMaintenanceRequestsTable extends Migration
 
     public function up()
     {
-        Schema::create('maintenance_requests', function (Blueprint $table)  {
+        Schema::create(/**
+         * @param Blueprint $table
+         */
+            'maintenance_requests', function (Blueprint $table)  {
             $table->increments('id');
             $table->integer('request_number');
-            $table->text('problem_histroy')->default(null);
+            $table->string('problem_history')->default('new');
 
-            //$table->enum('request_status',['under_review','is_approved','refuse'])->default('under_review');
-
-            $table->longText('request_note');
-            $table->integer('client_punch_number');
+         // $table->enum('problem_history' , array('new', 'old'))->default('new');
+        //    $table->longText('request_note')->default(null);
             $table->text('request_attachment')->nullable()->default(null);
-            $table->text('machine_request_description');
+            $table->longText('machine_request_description');
 
+            $table->tinyInteger('is_accept')->default(0);
            $table->integer('maintenance_machine_id')->unsigned()->nullable();
            $table->foreign('maintenance_machine_id')->references('id')->on('maintenance_machines')->onDelete('set null');//machines foreign key
 
@@ -38,6 +40,5 @@ class CreateMaintenanceRequestsTable extends Migration
     {
 
         Schema::dropIfExists('maintenance_requests');
-
     }
 }

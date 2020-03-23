@@ -5,10 +5,13 @@ namespace Modules\Maintenance\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Modules\Maintenance\Entities\MaintenanceItem;
 use Modules\Maintenance\Entities\MaintenanceMachine;
 use Modules\Maintenance\Entities\MaintenanceRequest;
+use Modules\Maintenance\Entities\MaintenanceUserMachine;
+use Modules\Management\Entities\User;
 
 class MaintenancerequestController extends Controller
 {
@@ -16,13 +19,16 @@ class MaintenancerequestController extends Controller
      * Display a listing of the resource.
      * @return Response
      */
-    public function index()
+    public function index(Request $request )
     {
-        $pageTitle = 'طلب صيانه';
-        $machines = MaintenanceMachine::all();
-        $requests = MaintenanceRequest::all();
 
-        return view('maintenance::requests.index',compact('pageTitle','machines','requests'));
+        $pageTitle = 'طلب صيانه';
+
+        $user_machines = MaintenanceUserMachine::with(['users' , 'machines'])->where('added_by' , Auth::id())->get();
+       // dd($user_machines);
+        $orders = MaintenanceRequest::all();
+//dd($orders)
+        return view('maintenance::requests.index',compact('pageTitle','orders','user_machines'));
     }//end of index function
 
 
@@ -32,53 +38,49 @@ class MaintenancerequestController extends Controller
 //    }//end of create function
 
 
-    public function store(Request $request , MaintenanceRequest $order)
+    public function store(Request $request , MaintenanceRequest $maintenance_requests )
     {
-           $request->validate([
-              'request_number' => 'required',
-              //'request_status' => 'required',
-              'request_note' => 'required',
-              'client_punch_number' => 'required',
-              'request_attachment' => 'required',
-               'machine_request_description'=>'required'
-           ]);
 
+     //   $order = MaintenanceRequest::all();
+        $request->validate([
+                'request_number' => 'required|unique:maintenance_requests',
+               'problem_history' => 'required',
+               //'request_attachment' => 'required',
+               'machine_request_description'=>'required',
+             // 'request_note' => 'required',
+              'maintenance_machine_id' => 'required|exists:maintenance_machines,id',
+           ]);//end validation
 
-//       $is_exist = $request->machine_request_description;
-//           if($is_exist)
-//           {
-//               return back()->withErrors('error_msg' , 'الماكينة دخلت الصيانه من قبل');
-//           }
+            $maintenance_requests = new MaintenanceRequest([
+                'request_number' => $request->request_number,
+                'problem_history' =>$request->get('problem_history'),
+               'machine_request_description' => $request->machine_request_description,
+                'maintenance_machine_id' => $request->maintenance_machine_id,
+                'added_by' => Auth::id(),
+            ]);
         if ($request->hasFile('request_attachment')) {
-
-            Storage::delete($order->request_attachment);
-            $filePath = $request->file('request_attachment')->store('public/maintenance_request');
-
+            // Storage::delete($order->request_attachment);
+            $filePath = $request->file('request_attachment')->store('public/maintenance_requests');
             if ($filePath) {
-                $order->request_attachment = $filePath;
+                $maintenance_requests->request_attachment = $filePath;
             } else {
                 return back()->withErrors(['error_msg' => 'فشلت عملية إضافة المرفق']);
             }
         }
+         //    dd($maintenance_requests);
+      //  $maintenance_requests = MaintenanceRequest::create($request->all());
 
-           $maintenance_requests = new MaintenanceRequest([
-              'request_number' => $request->request_number,
-              //'request_status' => $request->request_status,
+            if ( $maintenance_requests->save())
+            {
+                return back()->with('success_msg','تمت اضافة الطلب بنجاح');
+            }
+            else
+            {
+                return back()->withErrors('error_msg','فشلت عملية اضافة الطلب ');
+            }//end if
 
-               'request_note' => $request->request_note,
-               'client_punch_number' => $request->client_punch_number,
-            //   'request_attachment' => $request->request_attachment,
-               'machine_request_description' => $request->machine_request_description,
-           ]);
-       // dd($request->all());
-           if ( $maintenance_requests ->save())
-           {
-               return back()->with('success_msg','تمت اضافة الطلب بنجاح');
-           }
-           else
-           {
-               return back()->withErrors('error_msg','فشلت عملية اضافة الطلب ');
-           }
+
+
 
     }//end of store function
 
@@ -101,8 +103,22 @@ class MaintenancerequestController extends Controller
     }//end of update function
 
 
-    public function destroy($id)
+    public function destroy(MaintenanceRequest $order)
     {
-        //
+
+        if ($order->delete())
+        {
+            Storage::delete($order->request_attachment);
+            //      dd($order);
+            return back()->with('success','deleted_successfully');
+        }
+        else
+        {
+            return back()->withErrors('error_msg' , 'failed delete');
+        }
     }//end of destroy function
 }
+
+
+
+
