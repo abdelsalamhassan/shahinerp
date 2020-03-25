@@ -67,7 +67,6 @@ class MaintenancerequestController extends Controller
                 return back()->withErrors(['error_msg' => 'فشلت عملية إضافة المرفق']);
             }
         }
-         //    dd($maintenance_requests);
       //  $maintenance_requests = MaintenanceRequest::create($request->all());
 
             if ( $maintenance_requests->save())
@@ -80,9 +79,23 @@ class MaintenancerequestController extends Controller
             }//end if
 
 
-
-
     }//end of store function
+
+
+    public function changeStatus(Request $request , MaintenanceRequest $order)
+    {
+        dd('hi');
+//        $order->status = 1;
+//        $order->update();
+
+//        $order = MaintenanceRequest::find($request->maintenance_request_id);
+//        $order->status = $request->status;
+//        $order->save();
+//
+
+//      return response()->json(['success'=>'Status change successfully.']);
+    }
+
 
 
     public function show($id)
@@ -106,15 +119,15 @@ class MaintenancerequestController extends Controller
     public function destroy(MaintenanceRequest $order)
     {
 
+
         if ($order->delete())
         {
             Storage::delete($order->request_attachment);
-            //      dd($order);
             return back()->with('success','deleted_successfully');
         }
         else
         {
-            return back()->withErrors('error_msg' , 'failed delete');
+            return back()->withErrors('error_msg' , ' delete failed');
         }
     }//end of destroy function
 }

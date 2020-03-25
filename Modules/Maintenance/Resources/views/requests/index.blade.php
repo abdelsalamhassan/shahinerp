@@ -1,5 +1,11 @@
 @extends('layouts.main')
-
+<head>
+    <meta name="csrf-token" content="{{csrf_token()}}">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js" ></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap.min.css"  />
+    <link href="https://gitcdn.github.io/bootstrap-toggle/2.2.2/css/bootstrap-toggle.min.css" rel="stylesheet">
+    <script src="https://gitcdn.github.io/bootstrap-toggle/2.2.2/js/bootstrap-toggle.min.js"></script>
+</head>
 @section('pageContent')
 
     <div class="col-md-12">
@@ -102,6 +108,8 @@
                                     <th>رقم الطلب</th>
                                     <th>اضيف بواسطة </th>
                                     <th>رقم الطلب</th>
+                                    <th> حالة الطلب</th>
+                                    <th> حالة الطلب</th>
                                     <th>رقم الطلب</th>
                                     <th>رقم الطلب</th>
 
@@ -115,14 +123,18 @@
                                         <td>{{$order->machines->machine_description}}</td>
                                         <td>{{$order->users->name}}</td>
                                         <td>{{$order->problem_history}}</td>
-
                                         {{--<td>--}}
-                                            {{--<select name="" id="" class="select2" ">--}}
-                                                {{--<option value="">Under review</option>--}}
-                                                {{--<option value="">Accepted</option>--}}
-                                            {{--</select>--}}
-
+                                            {{--<input data-id="{{$order->id}}" class="toggle-class" type="checkbox" data-onstyle="success" data-offstyle="danger" data-toggle="toggle" data-on="Active" data-off="InActive" {{ $order->status ? 'checked' : '' }}>--}}
                                         {{--</td>--}}
+                                        <td>{{$order->status}}</td>
+                                        <td class="">
+                                            @if($order->status == 0)
+                                            <span class="label label-default font-15 bold status" >Under Review</span>
+                                                @elseif($order->status == 1 )
+                                                <span class="label label-success font-15 bold status" >Accepted</span>
+                                                @endif
+                                            {{--<input type="checkbox" data-id="{{ $order->id }}" name="is_accept" class="js-switch" {{ $order->is_accept == 1 ? 'checked' : '' }}>--}}
+                                        </td>
 
                                         <td>
                                             <div class="col-md-6 offset-md-3 book-desc">
@@ -152,7 +164,25 @@
                                 </tbody>
                             </table>
 
-                            <button type="submit" style="text-align: center" class="btn btn-success">Accept</button>
+                            <form class="btn-group" method="post" action="maintenance/requests/{{$order->id}}" >
+                                {{ method_field('PUT') }}
+                                {{ csrf_field() }}
+                                <div class="btn-group-sm">
+                                    <button type="submit" class="btn btn-danger">NO</button>
+                                </div>
+                            </form>
+                            {{--<button type="button" id="approved" class="btn btn-success response">--}}
+                                {{--<i class="fa fa-check"></i>Approve--}}
+                            {{--</button>--}}
+
+                            {{--<button type="button" id="declined" class="btn btn-danger response">--}}
+                                {{--<i class="fa fa-times"></i>Decline--}}
+                            {{--</button>--}}
+                            {{--<button type="button" style="text-align: center" class="btn btn-success test" >Accept</button>--}}
+
+
+
+
                         </div>
                     </div>
                 </div>
@@ -181,9 +211,27 @@
                     }else{
                         return false;
                     }
-                });
-            });//end of swal notification
+                });//end of swal notification
+            });
+        });
 
+       $(document).ready(function () {
+
+            $('button.test').click(function () {
+                // if (valueOf('td.status') == 0 );
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    type: "POST",
+                    dataType: "json",
+                    url: '/requests/{order}',
+                    data: {'status': 1},
+                    success: function(data){
+                        console.log(data.success)
+                    }
+                });
+            });
         });
     </script>
 @endsection

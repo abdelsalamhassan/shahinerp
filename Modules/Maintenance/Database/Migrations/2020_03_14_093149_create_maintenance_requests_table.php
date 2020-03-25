@@ -23,6 +23,8 @@ class CreateMaintenanceRequestsTable extends Migration
             $table->text('request_attachment')->nullable()->default(null);
             $table->longText('machine_request_description');
 
+            $table->boolean('status')->default(0);
+
             $table->tinyInteger('is_accept')->default(0);
            $table->integer('maintenance_machine_id')->unsigned()->nullable();
            $table->foreign('maintenance_machine_id')->references('id')->on('maintenance_machines')->onDelete('set null');//machines foreign key
