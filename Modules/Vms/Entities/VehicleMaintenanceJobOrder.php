@@ -6,10 +6,18 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Management\Entities\User;
 
-class VehicleMaintenanceCard extends Model
+class VehicleMaintenanceJobOrder extends Model
 {
     use SoftDeletes;
-    protected $fillable = [];
+    protected $fillable = [
+        'job_order_number',
+        'job_order_date',
+        'vehicle_id',
+        'km_reading',
+        'driver_id',
+        'job_order_notes',
+        'added_by'
+    ];
 
 
     public function user(){
@@ -30,11 +38,11 @@ class VehicleMaintenanceCard extends Model
 
     public function issues()
     {
-        return $this->hasMany(StoreItemIssue::class,'maintenance_card_id');
+        return $this->hasMany(StoreItemIssue::class,'job_order_id');
     }
 
     public function services()
     {
-        return $this->hasMany(VehicleMaintenanceService::class,'maintenance_card_id');
+        return $this->hasMany(VehicleMaintenanceService::class,'job_order_id');
     }
 }

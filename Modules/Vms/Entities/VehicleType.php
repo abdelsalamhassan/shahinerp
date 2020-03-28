@@ -19,4 +19,14 @@ class VehicleType extends Model
     public function vehicleClassification(){
         return $this->belongsTo(VehicleClassification::class);
     }
+
+    /* Defineing accessors */
+    public function getTypeNameAttribute(){
+        if(app()->getLocale() == 'en'){
+            return $this->vehicle_type_en;
+        }else{
+            return $this->vehicle_type_ar;
+        }
+    }
+    /* End Of Defineing accessors */
 }

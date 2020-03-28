@@ -107,6 +107,7 @@ return [
     'add_for_purchace' => 'إضافة العنصر لطلب الشراء',
     'add_srv_for_purchace' => 'إضافة الخدمة لطلب الشراء',
     'purchace_request_items' => 'عناصر طلب الشراء',
+    'purchace_request_services' => 'خدمات طلب الشراء',
     'purchace_query' => 'هل توافق على أمر الشراء ؟',
     'purchace_request_attachments' => 'مرفقات طلب الشراء',
     'without_vehicle' => 'بدون مركبة',
@@ -158,6 +159,8 @@ return [
     'invoice_date' => 'تاريخ الفاتورة',
     'add_items' => 'إضافة أصناف',
     'add_services' => 'إضافة خدمات',
+    'invoice_items' => 'أصناف الفاتورة',
+    'invoice_services' => 'خدمات الفاتورة',
     'unit' => 'الوحدة',
     'add_service_to_invoice' => 'إضافة الخدمة للفاتورة',
     'unit_price' => 'سعر الوحدة',
@@ -205,6 +208,7 @@ return [
     'allQuantity' => 'الكمية الكلية',
     'freeQuantity' => 'الكمية الحرة',
     'allocatedQuantity' => 'الكمية المخصصة',
+    'part_number' => 'رقم المادة',
 
 
 
@@ -238,7 +242,23 @@ return [
     'edit_material_unit' => 'تعديل وحدة مواد',
 
 
-
+////////////////////////////////////////////////////////////////////////////////////////
+////////////////////////// Vehicle Maintenance Job Orders //////////////////////////////
+'plate_number'  => 'رقم لوحة السيارة',
+'driver_name'   => 'إسم السائق',
+'vjob_number'   => 'رقم أمر العمل',
+'vjob_date'     => 'تاريخ أمر العمل',
+'vjob_status'   => 'حالة أمر العمل',
+'vjob_km_read'  => 'قراءة عداد الكيلومترات',
+'vjob_open'     => 'مفتوح',
+'vjob_closed'   => 'مغلق',
+'driver_id'     => 'الرقم الوظيفى',
+'job_order_problem'     => 'المشكلة المبلغ عنها',
+'inspection_before_work'     => 'نتيجة الفحص والمعاينة',
+'work_performed'     => 'العمل المنجز',
+'inspection_after_work'     => 'الفحص والمعاينة النهائية',
+'driver_id'     => 'الرقم الوظيفى',
+//////////////////////////////////////////////////////////////////////////////////////////
 
 
 ];

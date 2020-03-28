@@ -131,7 +131,10 @@
                                     <thead class="bg-primary txt-light">
                                         <tr>
                                             <th>#</th>
-                                            <th>{{__('vms::vehicle.store_item_name')}}</th>
+                                            {{--<th>{{__('vms::vehicle.store_item_name')}}</th>--}}
+                                            <th>{{__('vms::vehicle.item_type')}}</th>
+                                            <th>{{__('vms::vehicle.part_number')}}</th>
+                                            <th>{{__('vms::vehicle.trade_mark')}}</th>
                                             <th>{{__('vms::vehicle.quantity')}}</th>
                                             <th>{{__('vms::vehicle.request_number')}}</th>
                                             <th>{{__('vms::vehicle.invoice_number')}}</th>
@@ -150,13 +153,11 @@
                                     <tbody>
                                     @forelse($storeEntries as $entry)
                                         <tr>
-                                            <td>{{$loop->iteration}}</td>
-                                            <td>
-                                                {{--{{ $entry->storeItem->itemType->item_type_ar }} -
-                                                {{ $entry->storeItem->itemTrademark->item_trademark_ar }} -
-                                                {{ $entry->storeItem->item_specifications }}--}}
-                                                {{ $entry->storeItem->item_description_ar }}
-                                            </td>
+                                            <td>{{ $loop->iteration }}</td>
+                                            <td>{{ $entry->storeItem->itemType->item_type_name }}</td>
+                                            <td>{{ $entry->storeItem->item_specifications }}</td>
+                                            <td>{{ $entry->storeItem->itemTrademark->trademark_name }}</td>
+                                            {{--<td>{{ $entry->storeItem->item_description_ar }}</td>--}}
                                             <td>{{$entry->quantity}}</td>
                                             <td>{{$entry->purchaseRequest->request_number}}</td>
                                             <td>{{$entry->purchaseInvoice->invoice_number}}</td>

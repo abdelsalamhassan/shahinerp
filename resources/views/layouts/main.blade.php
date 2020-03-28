@@ -247,6 +247,8 @@
             e.preventDefault();
             confirm($(this), 'Are you sure you want to delete the record ?', 'The record will be permanently deleted from system.')
         });
+
+        $('table.dataTable').dataTable();
     })
 </script>
 

@@ -23,6 +23,16 @@ class VehicleDriver extends Model
         return $this->belongsTo(User::class,'added_by');
     }
 
+    /* Defineing accessors */
+    public function getEmployeeNameAttribute(){
+        if(app()->getLocale() == 'en'){
+            return $this->employee_name_en;
+        }else{
+            return $this->employee_name_ar;
+        }
+    }
+    /* End Of Defineing accessors */
+
    /* public function getEmployeeIdAttribute($value)
     {
         return str_pad($value,10,"0",STR_PAD_LEFT);
