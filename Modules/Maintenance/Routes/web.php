@@ -25,9 +25,9 @@ Route::prefix('maintenance')->middleware(['auth','isActive'])->group(function() 
     //Unit Route
     Route::get('/units','UnitController@index');
     Route::post('/units','UnitController@store');
-   Route::get('/units/{unit}/edit','UnitController@edit');
-   Route::put('/units/{unit}','UnitController@update');
-   Route::delete('/units/{unit}','UnitController@destroy');
+    Route::get('/units/{unit}/edit','UnitController@edit');
+    Route::put('/units/{unit}','UnitController@update');
+    Route::delete('/units/{unit}','UnitController@destroy');
 
     //Type Route
     Route::get('/types','TypeController@index');
@@ -74,7 +74,7 @@ Route::prefix('maintenance')->middleware(['auth','isActive'])->group(function() 
     Route::delete('/requests/{order}','MaintenanceRequestController@destroy');
 
    // Route::get('/requests/changeStatus', 'UserController@changeStatus');
-    Route::get('/requests/{order}', 'UserController@changeStatus');
+    Route::put('/requests/{order}', 'MaintenanceRequestController@changeStatus');
 
     // user machines route
 

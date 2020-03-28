@@ -19,15 +19,15 @@ class MaintenancerequestController extends Controller
      * Display a listing of the resource.
      * @return Response
      */
-    public function index(Request $request )
+    public function index(Request $request)
     {
 
         $pageTitle = 'طلب صيانه';
 
         $user_machines = MaintenanceUserMachine::with(['users' , 'machines'])->where('added_by' , Auth::id())->get();
-       // dd($user_machines);
+        // dd($user_machines);
         $orders = MaintenanceRequest::all();
-//dd($orders)
+        //dd($orders)
         return view('maintenance::requests.index',compact('pageTitle','orders','user_machines'));
     }//end of index function
 
@@ -84,16 +84,14 @@ class MaintenancerequestController extends Controller
 
     public function changeStatus(Request $request , MaintenanceRequest $order)
     {
-        dd('hi');
-//        $order->status = 1;
-//        $order->update();
-
+//        dd('hi');
+          $order->status = 1;
+          $order->save();
 //        $order = MaintenanceRequest::find($request->maintenance_request_id);
 //        $order->status = $request->status;
 //        $order->save();
-//
 
-//      return response()->json(['success'=>'Status change successfully.']);
+      return back();
     }
 
 
