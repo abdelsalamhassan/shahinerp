@@ -112,28 +112,33 @@
                                     <th> حالة الطلب</th>
                                     <th>رقم الطلب</th>
                                     <th>رقم الطلب</th>
+                                    <th> حالة الطلب</th>
+                                    <th>رقم الطلب</th>
+
 
                                 </tr>
                                 </thead>
                                 <tbody>
+
                                 @forelse( $orders as $order )
                                     <tr>
                                         <td>{{$loop->iteration}}</td>
+
                                         <td>{{$order->request_number}}</td>
                                         <td>{{$order->machines->machine_description}}</td>
                                         <td>{{$order->users->name}}</td>
                                         <td>{{$order->problem_history}}</td>
-                                        {{--<td>--}}
-                                            {{--<input data-id="{{$order->id}}" class="toggle-class" type="checkbox" data-onstyle="success" data-offstyle="danger" data-toggle="toggle" data-on="Active" data-off="InActive" {{ $order->status ? 'checked' : '' }}>--}}
-                                        {{--</td>--}}
-                                        <td>{{$order->status}}</td>
+
                                         <td class="">
-                                            @if($order->status == 0)
+                                            @if($order->status == 0 && $order->is_accept == 0)
                                             <span class="label label-default font-15 bold status" >Under Review</span>
-                                                @elseif($order->status == 1 )
+                                                @elseif($order->status == 1 && $order->is_accept == 0)
                                                 <span class="label label-success font-15 bold status" >Accepted</span>
+                                                @elseif($order->status == 1 && $order->is_accept == 1)
+                                                <span class="label label-info font-15 bold status">Finished</span>
+                                                @elseif ($order->status == 0 && $order->is_accept == 1)
+                                                <span class="label label-danger font-15 bold status">Rejected</span>
                                                 @endif
-                                            {{--<input type="checkbox" data-id="{{ $order->id }}" name="is_accept" class="js-switch" {{ $order->is_accept == 1 ? 'checked' : '' }}>--}}
                                         </td>
 
                                         <td>
@@ -158,28 +163,54 @@
                                                 </button>
                                             </form>
                                         </td>
+                                        <td>
+
+
+
+                                            <form class="btn-group" method="post" action="/maintenance/requests/manager_approve/{{$order->id}}" >
+                                                    {{ method_field('PUT') }}
+                                                    {{ csrf_field() }}
+                                                    <div class="btn-group-sm">
+                                                        <button type="submit" class="btn btn-danger"><i class="fa fa-check">هل توافق على طلب الصيانه</i></button>
+                                                    </div>
+                                                </form><br><br>
+
+                                                <form class="btn-group" method="post" action="/maintenance/requests/manager_reject/{{$order->id}}" >
+                                                    {{ method_field('PUT') }}
+                                                    {{ csrf_field() }}
+                                                    <div class="btn-group-sm">
+                                                        <button type="submit" class="btn btn-danger"><i class="fa fa-check">رفض طلب الصيانه</i></button>
+                                                    </div>
+                                                </form>
+
+
+
+                                        </td>
+                                        <td>
+
+                                            <form class="btn-group" method="post"   action="/maintenance/requests/request_status/{{$order->id}}" >
+                                                {{ method_field('PUT') }}
+                                                {{ csrf_field() }}
+                                                <div class="btn-group-sm">
+                                                    <button type="submit" class="btn btn-danger">تم تصليح الماكينه</button>
+                                                </div>
+                                            </form>
+                                        </td>
+                                        <td>
+
+                                            <form class="btn-group" method="post"   action="/maintenance/requests/reopen/{{$order->id}}" >
+                                                {{ method_field('PUT') }}
+                                                {{ csrf_field() }}
+                                                <div class="btn-group-sm">
+                                                    <button type="submit" class="btn btn-danger">اعادة فتح طلب الصيانه</button>
+                                                </div>
+                                            </form>
+                                        </td>
                                     </tr>
                                 @empty
                                 @endforelse
                                 </tbody>
                             </table>
-
-                            <form class="btn-group" method="post" action="maintenance/requests/{{$order->id}}" >
-                                {{ method_field('PUT') }}
-                                {{ csrf_field() }}
-                                <div class="btn-group-sm">
-                                    <button type="submit" class="btn btn-danger">NO</button>
-                                </div>
-                            </form>
-                            {{--<button type="button" id="approved" class="btn btn-success response">--}}
-                                {{--<i class="fa fa-check"></i>Approve--}}
-                            {{--</button>--}}
-
-                            {{--<button type="button" id="declined" class="btn btn-danger response">--}}
-                                {{--<i class="fa fa-times"></i>Decline--}}
-                            {{--</button>--}}
-                            {{--<button type="button" style="text-align: center" class="btn btn-success test" >Accept</button>--}}
-
 
 
 
@@ -215,23 +246,6 @@
             });
         });
 
-       $(document).ready(function () {
-
-            $('button.test').click(function () {
-                // if (valueOf('td.status') == 0 );
-                $.ajax({
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    },
-                    type: "POST",
-                    dataType: "json",
-                    url: '/requests/{order}',
-                    data: {'status': 1},
-                    success: function(data){
-                        console.log(data.success)
-                    }
-                });
-            });
-        });
     </script>
+
 @endsection

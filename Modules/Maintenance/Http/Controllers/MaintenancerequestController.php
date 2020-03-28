@@ -82,20 +82,70 @@ class MaintenancerequestController extends Controller
     }//end of store function
 
 
-    public function changeStatus(Request $request , MaintenanceRequest $order)
+    public function manager_approve(Request $request , MaintenanceRequest $order)
     {
-        dd('hi');
-//        $order->status = 1;
-//        $order->update();
+       if ($order->status == 0 && $order->is_accept == 1 )
+       {
+           return back()->withErrors(['error_msg'=>'تم رفض الطلب من قبل']);
+       }
+       else {
+           if ($order->status == 0) {
+               $order->status = 1;
+               $order->save();
+               return back()->with('success_msg', 'تمت الموافقه على طلب الصيانه');
+           } else {
+               return back()->withErrors(['error_msg' => 'تمت الموافقه على طلب الصيانه من قبل']);
+           }
+       }
+    }//end changeStatus method if manager accept maintenance request .
 
-//        $order = MaintenanceRequest::find($request->maintenance_request_id);
-//        $order->status = $request->status;
-//        $order->save();
-//
 
-//      return response()->json(['success'=>'Status change successfully.']);
-    }
+    public function manager_reject(Request $request , MaintenanceRequest $order)
+    {
+        if (!($order->status == 0 && $order->is_accept == 1)) {
+            $order->status = 0;
+            $order->is_accept = 1;
+            $order->save();
+            return back()->with('success_msg', 'تمت رفض طلب الصيانه');
+        }
+        else
+        {
+            return back()->withErrors(['error_msg'=>'تم رفض الطلب من قبل']);
+        }
+    }//end of request reject
 
+    //changeStatus
+    public function request_status(Request $request , MaintenanceRequest $order)
+    {
+        if ($order->status == 0 && $order->is_accept == 1 )
+        {
+            return back()->withErrors(['error_msg'=>'تم رفض الطلب من قبل']);
+        }
+        else {
+            if ($order->status == 1 && $order->is_accept == 0) {
+                $order->is_accept = 1;
+                $order->save();
+                return back()->with('success_msg', 'تم الانتهاء من صيانة الماكينه ');
+            } elseif ($order->status == 1 && $order->is_accept == 1) {
+                return back()->withErrors(['error_msg' => 'تم الانتهاء من صيانة الماكينه']);
+            } else {
+                return back()->withErrors(['error_msg' => 'يجب الموافقه على طلب الصيانه اولا']);
+            }
+        }
+    }//end of request_status if maintenance is finished
+
+    public function reopen(Request $request , MaintenanceRequest $order)
+    {
+
+        if ($order->status == 1 && $order->is_accept == 1 || $order->status == 0 && $order->is_accept == 1) {
+            $order->status = 0;
+            $order->is_accept = 0;
+            $order->save();
+            return back()->with('success_msg', 'تمت اعادة فتح طلب الصيانه');
+        } else {
+            return back()->withErrors(['error_msg' => 'لا يمكنك الغاء اعادة فتح الطلب']);
+        }
+    }//end of reopen method if request is mark is finished but machine does not maintenance
 
 
     public function show($id)
@@ -104,9 +154,11 @@ class MaintenancerequestController extends Controller
     }//end of show function
 
 
-    public function edit($id)
+    public function edit(MaintenanceRequest $order)
     {
-        return view('maintenance::edit');
+        $pageTitle = 'تعديل الطلب';
+        $user_machines = MaintenanceUserMachine::all();
+        return view('maintenance::requests.edit' , compact('pageTitle','order','user_machines'));
     }//end of edit function
 
 
