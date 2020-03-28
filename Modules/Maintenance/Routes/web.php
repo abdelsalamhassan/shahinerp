@@ -72,9 +72,15 @@ Route::prefix('maintenance')->middleware(['auth','isActive'])->group(function() 
     Route::get('/requests/{order}/edit','MaintenanceRequestController@edit');
 
     Route::delete('/requests/{order}','MaintenanceRequestController@destroy');
+    Route::get('/requests/{order}/edit' , 'MaintenanceRequestController@edit');
 
    // Route::get('/requests/changeStatus', 'UserController@changeStatus');
-    Route::put('/requests/{order}', 'MaintenanceRequestController@changeStatus');
+
+    Route::put('/requests/manager_approve/{order}', 'MaintenanceRequestController@manager_approve');
+    Route::put('/requests/manager_reject/{order}', 'MaintenanceRequestController@manager_reject');
+    Route::put('/requests/request_status/{order}', 'MaintenanceRequestController@request_status');
+    Route::put('/requests/reopen/{order}', 'MaintenanceRequestController@reopen');
+
 
     // user machines route
 
