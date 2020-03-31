@@ -38,6 +38,9 @@ class CreateKitchenIssueOrdersTable extends Migration
      */
     public function down()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('kitchen_issue_orders');
+        Schema::enableForeignKeyConstraints();
+
     }
 }

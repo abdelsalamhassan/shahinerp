@@ -23,6 +23,7 @@ class CreateKitchenQuantitiesTable extends Migration
             $table->decimal('available_secondary_quantity',19,4);
 
             $table->foreign('entry_id')->references('id')->on('kitchen_entries');
+            $table->foreign('item_id')->references('id')->on('kitchen_items');
 
             $table->timestamps();
             $table->softDeletes();

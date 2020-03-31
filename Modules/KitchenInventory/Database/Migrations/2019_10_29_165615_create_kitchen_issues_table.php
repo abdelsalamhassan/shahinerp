@@ -17,13 +17,13 @@ class CreateKitchenIssuesTable extends Migration
             $table->increments('id');
 
             $table->integer('item_id')->unsigned();
-            $table->foreign('item_id')->references('id')->on('kitchen_items');
             $table->integer('issue_order_id')->unsigned();
-            $table->foreign('issue_order_id')->references('id')->on('kitchen_issue_orders');
             $table->decimal('total_secondary_quantity',19,4);
             $table->decimal('total_price',19,4);
             $table->text('issue_notes')->nullable()->default(null);
 
+            $table->foreign('item_id')->references('id')->on('kitchen_items');
+            $table->foreign('issue_order_id')->references('id')->on('kitchen_issue_orders');
             $table->timestamps();
             $table->softDeletes();
         });
