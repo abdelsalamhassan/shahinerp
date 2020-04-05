@@ -68,7 +68,7 @@ class StoreItemEntryController extends Controller
             'purchase_invoice_id'   => 'required|integer|exists:purchase_invoices,id',
             'vehicle_id'            => 'nullable|integer|exists:vehicles,id',
 //            'supplier_id'           => 'required|integer|exists:store_suppliers,id',
-            'quantity'              => 'required|integer|min:1',
+            'quantity'              => 'required|numeric|min:1',
             'entry_attachment'      => 'sometimes|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
             'entry_notes'           => 'string|nullable'
         ]);

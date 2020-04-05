@@ -107,7 +107,7 @@
                                             <th>{{__('vms::vehicle.driver_name')}}</th>
                                             <th>{{__('vms::vehicle.vjob_date')}}</th>
                                             <th>{{__('vms::vehicle.vjob_status')}}</th>
-                                            <th>{{__('vms::vehicle.notes')}}</th>
+                                            {{--<th>{{__('vms::vehicle.notes')}}</th>--}}
                                             <th>{{__('vms::vehicle.added_by')}}</th>
                                             <th>{{__('vms::vehicle.added_date')}}</th>
                                             <th>{{__('vms::vehicle.options')}}</th>
@@ -118,11 +118,11 @@
                                     @forelse($cards as $card)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
-                                            <td>{{$card->card_number}} </td>
+                                            <td>{{$card->job_order_number }} </td>
                                             <td>{{$card->vehicle->plate_number}}</td>
                                             <td>{{$card->km_reading}}</td>
                                             <td>{{$card->driver->employee_name}}</td>
-                                            <td>{{$card->card_date}}</td>
+                                            <td>{{$card->job_order_date}}</td>
                                             <td>
                                                 @if($card->is_closed)
                                                     <span class="label label-danger font-15 bold">{{__('vms::vehicle.vjob_closed')}}</span>
@@ -130,7 +130,7 @@
                                                     <span class="label label-success font-15 bold">{{__('vms::vehicle.vjob_open')}}</span>
                                                 @endif
                                             </td>
-                                            <td>{{$card->card_notes}}</td>
+                                            {{--<td>{{$card->card_notes}}</td>--}}
                                             <td>{{$card->user->name}}</td>
                                             <td>{{$card->created_at}}</td>
                                             <td>

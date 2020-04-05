@@ -18,7 +18,7 @@ class CreateStoreItemIssuesTable extends Migration
 
             $table->integer('store_item_id')->unsigned();
             $table->integer('vehicle_id')->unsigned()->nullable();
-            $table->integer('quantity');
+            $table->decimal('quantity',12,2);
             $table->decimal('unit_price',12,2);
             $table->decimal('total_price',12,2);
             $table->text('issue_attachment')->nullable()->default(null);

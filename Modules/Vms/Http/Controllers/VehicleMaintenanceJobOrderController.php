@@ -113,7 +113,7 @@ class VehicleMaintenanceJobOrderController extends Controller
         $pageTitle = 'تعديل أمر العمل';
         $vehicles   = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
         $drivers    = VehicleDriver::all();
-        $card->load(['vehicle.vehicleType','vehicle.vehicleModel','vehicle.serviceLocation','driver','user']);
+        $card->load(['vehicle.vehicleType','vehicle.vehicleModel','vehicle.serviceLocation','driver','user','issues.storeItem.itemUnit','services']);
         return view('vms::JobOrders.edit', compact(['pageTitle', 'card', 'vehicles', 'drivers']));
     }
 

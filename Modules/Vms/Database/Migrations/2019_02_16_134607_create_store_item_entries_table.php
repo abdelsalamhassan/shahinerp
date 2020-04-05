@@ -22,7 +22,7 @@ class CreateStoreItemEntriesTable extends Migration
             $table->integer('purchase_invoice_id')->unsigned()->nullable();
 //            $table->integer('supplier_id')->unsigned()->nullable();
             $table->integer('vehicle_id')->unsigned()->nullable();
-            $table->integer('quantity');
+            $table->decimal('quantity',12,2);
             $table->decimal('unit_price',12,2);
             $table->decimal('total_price',12,2);
             $table->text('entry_attachment')->nullable()->default(null);

@@ -89,8 +89,8 @@ class PurchaseInvoiceController extends Controller
         }
         $request->validate([
             'store_item_id' => 'required|integer|exists:store_items,id',
-            'quantity'      => 'required|integer|min:1',
-            'quantity'      => 'required|integer|min:1',
+            'quantity'      => 'required|numeric|min:1',
+//            'quantity'      => 'required|integer|min:1',
             'unit_price'    => 'required|numeric|min:1',
             'total_price'   => [
                 'required',

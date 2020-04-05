@@ -43,7 +43,7 @@ class StoreItemIssueController extends Controller
         $request->validate([
             'store_item_id'         => 'required|integer|exists:store_items,id',
             'vehicle_id'            => 'nullable|integer|exists:vehicles,id',
-            'quantity'              => 'required|integer|min:1',
+            'quantity'              => 'required|numeric|min:1',
             'issue_attachment'      => 'sometimes|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
             'issue_notes'           => 'string|nullable'
         ]);
@@ -137,7 +137,7 @@ class StoreItemIssueController extends Controller
 //            'store_item_id'   => 'required|integer|exists:store_items,id',
             'quantity_id'       => 'required|integer|exists:store_item_quantities,id',
             'vehicle_id'        => 'nullable|integer|exists:vehicles,id',
-            'quantity'          => 'required|integer|min:1',
+            'quantity'          => 'required|numeric|min:1',
             'issue_attachment'  => 'sometimes|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
             'issue_notes'       => 'string|nullable'
         ]);

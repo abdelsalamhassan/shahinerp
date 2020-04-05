@@ -18,7 +18,7 @@ class CreatePurchaseInvoiceItemsTable extends Migration
 
             $table->integer('invoice_id')->unsigned();
             $table->integer('store_item_id')->unsigned();
-            $table->integer('quantity');
+            $table->decimal( 'quantity', 12, 2);
             $table->decimal('unit_price',12,2);
             $table->decimal('total_price',12,2);
             $table->text('item_notes')->nullable()->default(null);

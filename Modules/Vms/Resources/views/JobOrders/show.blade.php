@@ -29,7 +29,7 @@
                     <div  class="panel-body">
                         <div class="table-wrap">
                             <div class="table-responsive">
-                                <table class="table table-condensed table-hover table-bordered display txt-center" style="width: 75%;" >
+                                <table class="table table-condensed table-hover table-bordered display txt-center" >
                                     {{--<thead class="bg-primary txt-light">
                                     <tr>
                                         <th>#</th>
@@ -89,6 +89,55 @@
                                         <div class="form-group col-md-4">
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.inspection_before_work')}}</label>
                                             <textarea name="inspection_before_work" id="inspection_before_work" class="form-control" rows="3" style="resize: none;"></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="form-group col-md-4">
+                                            <div class="table-wrap">
+                                                <div class="table-responsive">
+                                                    <table class="table table-condensed table-hover table-bordered display txt-center dataTable" >
+                                                        <thead class="bg-primary txt-light">
+                                                        <tr>
+                                                            <th>#</th>
+                                                            <th>{{__('vms::vehicle.item_description')}}</th>
+                                                            <th>{{__('vms::vehicle.item_unit')}}</th>
+                                                            <th>{{__('vms::vehicle.quantity')}}</th>
+                                                            <th>{{__('vms::vehicle.piece_price')}} </th>
+                                                            <th>{{__('vms::vehicle.total_price')}}</th>
+                                                            <th>{{__('vms::vehicle.notes')}}</th>
+                                                        </tr>
+                                                        </thead>
+
+                                                        <tbody>
+                                                        @forelse($card->issues as $issue)
+                                                            <tr>
+                                                                <td>{{$loop->iteration}}</td>
+                                                                <td>{{ $issue->storeItem->itemType->item_description }}</td>
+                                                                <td>{{ $issue->storeItem->itemUnit->item_unit_name }}</td>
+                                                                <td>{{ $issue->quantity }}</td>
+                                                                <td>{{ $issue->unit_price }}</td>
+                                                                <td>{{ $issue->total_price }}</td>
+                                                                <td>{{ $issue->item_notes }}</td>
+                                                            </tr>
+                                                        @empty
+                                                        @endforelse
+
+                                                        @forelse($card->services as $service)
+                                                            <tr>
+                                                                <td>{{$loop->iteration}}</td>
+                                                                <td>{{ $service->service_description }}</td>
+                                                                <td>{{ $service->unit->item_unit_name }}</td>
+                                                                <td>{{ $service->quantity }}</td>
+                                                                <td>{{ $service->unit_price }}</td>
+                                                                <td>{{ $service->total_price }}</td>
+                                                                <td>{{ $service->service_notes }}</td>
+                                                            </tr>
+                                                        @empty
+                                                        @endforelse
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
                                     <div class="row">

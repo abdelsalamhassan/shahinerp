@@ -58,7 +58,7 @@ class PurchaseRequestController extends Controller
         if(count($openRequest)){
             return back()->withErrors(['error_msg'=>'لديك أمر شراء تحت الإنشاء']);
         }
-        $requestCode = date('Y',strtotime($request->request_date)).date('m',strtotime($request->request_date)).str_pad(1+PurchaseRequest::withTrashed()->where('request_date','like', date('Y-m',strtotime($request->request_date)).'-%')->count(),4,'0',STR_PAD_LEFT);
+        $requestCode = 'WPR-'.str_pad(1+PurchaseRequest::withTrashed()->where('request_date','like', date('Y-m',strtotime($request->request_date)).'-%')->count(),4,'0',STR_PAD_LEFT).'-'.date('m',strtotime($request->request_date)).'-'.date('Y',strtotime($request->request_date));
         $purchaseRequest = new PurchaseRequest([
             'request_number'    => $requestCode,
             'request_date'      => $request->request_date,
@@ -293,7 +293,7 @@ class PurchaseRequestController extends Controller
         $request->validate([
             'store_item_id' => 'required|integer|exists:store_items,id',
             'vehicle_id'    => 'integer|nullable|exists:vehicles,id',
-            'quantity'      => 'required|integer|min:1',
+            'quantity'      => 'required|numeric|min:1',
             'item_notes'    => 'string|nullable'
         ]);
 

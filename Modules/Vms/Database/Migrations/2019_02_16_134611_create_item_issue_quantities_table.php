@@ -18,7 +18,7 @@ class CreateItemIssueQuantitiesTable extends Migration
 
             $table->integer('item_issue_id')->unsigned();
             $table->integer('quantity_id')->unsigned();
-            $table->integer('issue_quantity');
+            $table->decimal('issue_quantity',12,2);
             $table->decimal('issue_unit_price',12,2);
             $table->integer('added_by')->unsigned();
 

@@ -55,7 +55,7 @@
                                                     </div>
                                                     <div class="form-group col-md-2">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.required_quantity')}}</label>
-                                                        <input name="quantity" id="item_quantity" type="number" min="1" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
+                                                        <input name="quantity" id="item_quantity" type="number" min="1" step="0.01" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
                                                     </div>
                                                     <div class="form-group col-md-2">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.unit_price')}}</label>
@@ -325,7 +325,7 @@
     <script>
         $(document).ready(function(){
             $('#item_quantity,#item_unit_price').change(function(){
-                var quantity    = parseInt($('#item_quantity').val());
+                var quantity    = parseFloat($('#item_quantity').val());
                 var unitPrice   = parseFloat($('#item_unit_price').val());//($(this).val()).toFixed(2)
                 if(!isNaN(quantity) && !isNaN(unitPrice) && quantity > 0 && unitPrice > 0){
                     $('#item_unit_price').val(unitPrice.toFixed(2));
