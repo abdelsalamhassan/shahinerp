@@ -111,10 +111,13 @@ class KitchenReportsController extends Controller
     public function issueReport(Request $request)
     {
         $request->validate([
-            'start_date' => 'required|date|before:end_date',
-            'end_date' => 'required|date|after:start_date',
+            'start_date'    => 'required|date|before_or_equal:end_date',
+            'end_date'      => 'required|date|after_or_equal:start_date',
         ]);
-        $issues = KitchenIssue::whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
+        $issues = KitchenIssue::whereHas('issueOrder',function ($query) use ($request){
+            $query->whereBetween('date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
+        })
+//whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
             ->with(['issueOrder', 'item', 'issueQuantities'])
             ->get();
 
