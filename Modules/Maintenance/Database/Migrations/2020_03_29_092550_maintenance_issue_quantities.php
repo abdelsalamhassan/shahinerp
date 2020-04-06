@@ -13,7 +13,18 @@ class MaintenanceIssueQuantities extends Migration
      */
     public function up()
     {
-        //
+            $table->increments('id');
+            $table->integer('issue_id')->unsigned();
+            $table->integer('quantity_id')->unsigned();
+            $table->decimal('primary_unit_quantity',19,4);
+            $table->decimal('secondary_unit_quantity',19,4);
+            $table->decimal('primary_unit_price',19,4);
+            $table->decimal('secondary_unit_price',19,4);
+            $table->decimal('total_price',19,4);
+            $table->foreign('issue_id')->references('id')->on('maintenance_issues');
+            $table->foreign('quantity_id')->references('id')->on('maintenance_quantities');
+            $table->timestamps();
+            $table->softDeletes();
     }
 
     /**
@@ -23,6 +34,8 @@ class MaintenanceIssueQuantities extends Migration
      */
     public function down()
     {
-        //
+        Schema::disableForeignKeyConstraints();
+        Schema::dropIfExists('maintenance_issue_quantities');
+        Schema::enableForeignKeyConstraints();
     }
 }
