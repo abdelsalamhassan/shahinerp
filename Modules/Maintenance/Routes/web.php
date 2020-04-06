@@ -70,10 +70,10 @@ Route::prefix('maintenance')->middleware(['auth','isActive'])->group(function() 
     Route::get('/requests','MaintenanceRequestController@index');
     Route::post('/requests','MaintenanceRequestController@store');
     Route::get('/requests/{order}/edit','MaintenanceRequestController@edit');
+    Route::put('/requests/{order}','MaintenanceRequestController@update');
 
     Route::delete('/requests/{order}','MaintenanceRequestController@destroy');
     Route::get('/requests/{order}/edit' , 'MaintenanceRequestController@edit');
-
    // Route::get('/requests/changeStatus', 'UserController@changeStatus');
     Route::put('/requests/manager_approve/{order}', 'MaintenanceRequestController@manager_approve');
     Route::put('/requests/manager_reject/{order}', 'MaintenanceRequestController@manager_reject');
