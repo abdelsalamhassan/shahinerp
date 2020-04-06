@@ -1,4 +1,5 @@
 @extends('layouts.main')
+
 @section('pageContent')
 
     <div class="col-md-12">
@@ -154,6 +155,7 @@
                                                 <i>Old</i>
                                             @endif
                                         </td>
+
 
                                         <td class="">
                                             @if($order->status == 0 && $order->is_accept == 0)

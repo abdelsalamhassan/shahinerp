@@ -33,7 +33,7 @@ class MaintenancerequestController extends Controller
         $pageTitle = 'طلب صيانه';
 
         $user_machines = MaintenanceUserMachine::with(['users' , 'machines'])->where('added_by' , Auth::id())->get();
-       // dd($user_machines);
+        // dd($user_machines);
         $orders = MaintenanceRequest::all();
 //dd($orders)
         return view('maintenance::requests.index',compact('pageTitle','orders','user_machines','maintenance_requests'));
@@ -103,6 +103,7 @@ class MaintenancerequestController extends Controller
 
     public function manager_approve(Request $request , MaintenanceRequest $order)
     {
+
        if ($order->status == 0 && $order->is_accept == 1 )
        {
            return back()->withErrors(['error_msg'=>'تم رفض الطلب من قبل']);
