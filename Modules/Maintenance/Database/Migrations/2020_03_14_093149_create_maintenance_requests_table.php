@@ -10,16 +10,13 @@ class CreateMaintenanceRequestsTable extends Migration
 
     public function up()
     {
-        Schema::create(/**
-         * @param Blueprint $table
-         */
-            'maintenance_requests', function (Blueprint $table)  {
+        Schema::create('maintenance_requests', function (Blueprint $table)  {
             $table->increments('id');
             $table->integer('request_number');
-            $table->string('problem_history')->default('new');
+            $table->boolean('problem_history')->default(true);
+            $table->date('request_date');
 
-         // $table->enum('problem_history' , array('new', 'old'))->default('new');
-        //    $table->longText('request_note')->default(null);
+          //  $table->longText('request_note')->default(null);
             $table->text('request_attachment')->nullable()->default(null);
             $table->longText('machine_request_description');
 
@@ -33,8 +30,8 @@ class CreateMaintenanceRequestsTable extends Migration
             $table->foreign('added_by')->references('id')->on('users')->onDelete('set null');
 
             $table->timestamps();
+            $table->softDeletes();
         });
-   //   DB::statement("ALTER TABLE ".$this->set_schema_table." CHANGE COLUMN request_status ENUM('PROGRESS', 'STOPPED', 'COMPLETED','PASSED') NOT NULL DEFAULT 'PROGRESS'");
     }
 
 

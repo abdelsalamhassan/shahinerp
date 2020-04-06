@@ -1,11 +1,5 @@
 @extends('layouts.main')
-<head>
-    <meta name="csrf-token" content="{{csrf_token()}}">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/twitter-bootstrap/3.3.7/css/bootstrap.min.css"/>
-    <link href="https://gitcdn.github.io/bootstrap-toggle/2.2.2/css/bootstrap-toggle.min.css" rel="stylesheet">
-    <script src="https://gitcdn.github.io/bootstrap-toggle/2.2.2/js/bootstrap-toggle.min.js"></script>
-</head>
+
 @section('pageContent')
 
     <div class="col-md-12">
@@ -34,38 +28,54 @@
                             @method('POST')
 
                             <div class="form-group">
-                                <label for="">رقم الطلب </label>
-                                <input type="number" name="request_number" class="form-control input-sm "
-                                       value="{{old('request_number')}}">
-                            </div>
-                            <div class="form-group">
                                 <label for="">اسم الماكينه </label>
                                 <select name="maintenance_machine_id" id="maintenance_machine_id" class="select2"
                                         style="direction: ltr">
                                     <option value="">Choose machine that have a problem</option>
                                     @foreach($user_machines as $machine)
-                                        <option value="{{$machine->id}}">{{$machine->machines->machine_description}}</option>
+                                        <option value="{{$machine->id}}"
+                                                @if($machine->id == old('maintenance_machine_id')) selected @endif > {{$machine->machines->machine_description}}</option>
+
                                     @endforeach
                                 </select>
                                 {{--<input type="text" name="machine_request_description"  class="form-control input-sm" value="{{old('machine_name_description')}}" >--}}
                             </div>
-                            @php
-                                $problem_history = array('new' , 'old')
-                            @endphp
-                            <div class="form-group">
-                                <label for="">
-                                    @foreach ($problem_history as $type)
-                                        <label>
-                                            <input type="checkbox" name="problem_history" value="{{$type}}">
-                                            {{$type}}
-                                        </label>
-                                    @endforeach
+                            {{--@php--}}
+                            {{--$problem_history = array('new' , 'old')--}}
+                            {{--@endphp--}}
+                            {{--<div class="form-group">--}}
+                            {{--<label for="">--}}
+                            {{--@foreach ($problem_history as $type)--}}
+                            {{--<label>--}}
+                            {{--<input type="checkbox" name="problem_history" value="{{old($type)}}">--}}
+                            {{--{{$type}}--}}
+                            {{--</label>--}}
+                            {{--@endforeach--}}
+
+                            {{--<label for="problem_history">بعد</label>--}}
+                            {{--<input type="checkbox" checked=""--}}
+                            {{--name="problem_history"--}}
+                            {{--class="js-switch js-switch-1"--}}
+                            {{--data-color="#f1a1c7"--}}
+                            {{--data-switchery="true"--}}
+                            {{--style="display: none;">--}}
+                            {{--<span class="switchery switchery-default" style="background-color: rgb(78, 157, 230);--}}
+                            {{--border-color: rgb(78, 157, 230); box-shadow: rgb(78, 157, 230) 0px 0px 0px 16px inset;--}}
+                            {{--transition: border 0.4s ease 0s, box-shadow 0.4s ease 0s, background-color 1.2s ease 0s;">--}}
+                            {{--<small style="left: 20px; background-color: rgb(255, 255, 255); transition: background-color 0.4s ease 0s, left 0.2s ease 0s;"></small></span><label>بعد</label>--}}
+                            {{--</div>--}}
+
+                            <div class="mt-25 form-group">
+                                <label for="problem_history">New</label>
+                                <input name="problem_history" type="checkbox" value="1" class="js-switch js-switch-1"  data-color="#76c880" data-secondary-color="#ed6f56"{{ (old('problem_history')) ? 'checked' : ''}}/>
+                                <label for="problem_history"> Old </label>
                             </div>
+
+
+
                             <div class="form-group">
-                                <label for="">وصف المشكله </label>
-                                <textarea type="text" name="machine_request_description" class="form-control input-lg"
-                                          value="{{old('machine_request_description')}}"
-                                          style="resize: none"></textarea>
+                                <label for="machine_request_description">وصف المشكله </label>
+                                <textarea type="text" name="machine_request_description" class="form-control input-lg" value="" style="resize: none">{{old('machine_request_description')}}</textarea>
                             </div>
 
 
@@ -121,18 +131,13 @@
                                 <tr>
                                     <th>#</th>
                                     <th>رقم الطلب</th>
-                                    <th>رقم الطلب</th>
+                                    <th>اسم الماكينه</th>
                                     <th>اضيف بواسطة</th>
-                                    <th>رقم الطلب</th>
+                                    <th> حالة المشكله</th>
                                     <th> حالة الطلب</th>
-                                    <th> حالة الطلب</th>
-                                    <th>رقم الطلب</th>
-                                    <th>رقم الطلب</th>
-
-                                    <th> حالة الطلب</th>
-                                    <th>رقم الطلب</th>
-
-
+                                    <th> صورة الماكينه</th>
+                                    <th> لم يتم التصليح</th>
+                                    <th>الخيارات</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -140,23 +145,28 @@
                                 @forelse( $orders as $order )
                                     <tr>
                                         <td>{{$loop->iteration}}</td>
-
                                         <td>{{$order->request_number}}</td>
                                         <td>{{$order->machines->machine_description}}</td>
                                         <td>{{$order->users->name}}</td>
-                                        <td>{{$order->problem_history}}</td>
+                                        <td>
+                                            @if($order->problem_history == 1 )
+                                                <i>New</i>
+                                            @else
+                                                <i>Old</i>
+                                            @endif
+                                        </td>
 
 
                                         <td class="">
                                             @if($order->status == 0 && $order->is_accept == 0)
-                                            <span class="label label-default font-15 bold status" >Under Review</span>
-                                                @elseif($order->status == 1 && $order->is_accept == 0)
-                                                <span class="label label-success font-15 bold status" >Accepted</span>
-                                                @elseif($order->status == 1 && $order->is_accept == 1)
+                                                <span class="label label-default font-15 bold status">Under Review</span>
+                                            @elseif($order->status == 1 && $order->is_accept == 0)
+                                                <span class="label label-success font-15 bold status">Accepted</span>
+                                            @elseif($order->status == 1 && $order->is_accept == 1)
                                                 <span class="label label-info font-15 bold status">Finished</span>
-                                                @elseif ($order->status == 0 && $order->is_accept == 1)
+                                            @elseif ($order->status == 0 && $order->is_accept == 1)
                                                 <span class="label label-danger font-15 bold status">Rejected</span>
-                                                @endif
+                                            @endif
                                         </td>
 
                                         <td>
@@ -169,6 +179,21 @@
                                             </div>
                                         </td>
 
+                                        <td>
+                                            <form class="btn-group" method="post" action="/maintenance/requests/reopen/{{$order->id}}">
+                                                {{ method_field('PUT') }}
+                                                {{ csrf_field() }}
+                                                <div class="btn-group-sm">
+                                                    <button type="submit"
+                                                            @if(( ($order->status == 0) && ($order->is_accept == 0) ) || ($order->status == 1)&& ($order->is_accept == 0))
+                                                               class="btn btn-danger hide"
+                                                            @else
+                                                            class="btn btn-danger"
+                                                            @endif >اعادة فتح طلب الصيانه
+                                                    </button>
+                                                    </div>
+                                            </form>
+                                        </td>
                                         <td>
                                             <a href="/maintenance/requests/{{$order->id}}/edit">
                                                 <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
@@ -185,55 +210,12 @@
                                                 </button>
                                             </form>
                                         </td>
-                                        <td>
 
-
-
-                                            <form class="btn-group" method="post" action="/maintenance/requests/manager_approve/{{$order->id}}" >
-                                                    {{ method_field('PUT') }}
-                                                    {{ csrf_field() }}
-                                                    <div class="btn-group-sm">
-                                                        <button type="submit" class="btn btn-danger"><i class="fa fa-check">هل توافق على طلب الصيانه</i></button>
-                                                    </div>
-                                                </form><br><br>
-
-                                                <form class="btn-group" method="post" action="/maintenance/requests/manager_reject/{{$order->id}}" >
-                                                    {{ method_field('PUT') }}
-                                                    {{ csrf_field() }}
-                                                    <div class="btn-group-sm">
-                                                        <button type="submit" class="btn btn-danger"><i class="fa fa-check">رفض طلب الصيانه</i></button>
-                                                    </div>
-                                                </form>
-
-
-
-                                        </td>
-                                        <td>
-
-                                            <form class="btn-group" method="post"   action="/maintenance/requests/request_status/{{$order->id}}" >
-                                                {{ method_field('PUT') }}
-                                                {{ csrf_field() }}
-                                                <div class="btn-group-sm">
-                                                    <button type="submit" class="btn btn-danger">تم تصليح الماكينه</button>
-                                                </div>
-                                            </form>
-                                        </td>
-                                        <td>
-
-                                            <form class="btn-group" method="post"   action="/maintenance/requests/reopen/{{$order->id}}" >
-                                                {{ method_field('PUT') }}
-                                                {{ csrf_field() }}
-                                                <div class="btn-group-sm">
-                                                    <button type="submit" class="btn btn-danger">اعادة فتح طلب الصيانه</button>
-                                                </div>
-                                            </form>
-                                        </td>
                                     </tr>
                                 @empty
                                 @endforelse
                                 </tbody>
                             </table>
-
 
                         </div>
                     </div>
@@ -265,7 +247,13 @@
                     }
                 });//end of swal notification
             });
+
+            $('.js-switch-1').each(function() {
+                new Switchery($(this)[0], $(this).data());
+            });
+
         });
+
 
     </script>
 
