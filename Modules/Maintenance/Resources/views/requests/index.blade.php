@@ -40,39 +40,6 @@
                                 </select>
                                 {{--<input type="text" name="machine_request_description"  class="form-control input-sm" value="{{old('machine_name_description')}}" >--}}
                             </div>
-                            {{--@php--}}
-                            {{--$problem_history = array('new' , 'old')--}}
-                            {{--@endphp--}}
-                            {{--<div class="form-group">--}}
-                            {{--<label for="">--}}
-                            {{--@foreach ($problem_history as $type)--}}
-                            {{--<label>--}}
-                            {{--<input type="checkbox" name="problem_history" value="{{old($type)}}">--}}
-                            {{--{{$type}}--}}
-                            {{--</label>--}}
-                            {{--@endforeach--}}
-
-                            {{--<label for="problem_history">بعد</label>--}}
-                            {{--<input type="checkbox" checked=""--}}
-                            {{--name="problem_history"--}}
-                            {{--class="js-switch js-switch-1"--}}
-                            {{--data-color="#f1a1c7"--}}
-                            {{--data-switchery="true"--}}
-                            {{--style="display: none;">--}}
-                            {{--<span class="switchery switchery-default" style="background-color: rgb(78, 157, 230);--}}
-                            {{--border-color: rgb(78, 157, 230); box-shadow: rgb(78, 157, 230) 0px 0px 0px 16px inset;--}}
-                            {{--transition: border 0.4s ease 0s, box-shadow 0.4s ease 0s, background-color 1.2s ease 0s;">--}}
-                            {{--<small style="left: 20px; background-color: rgb(255, 255, 255); transition: background-color 0.4s ease 0s, left 0.2s ease 0s;"></small></span><label>بعد</label>--}}
-                            {{--</div>--}}
-
-                            <div class="mt-25 form-group">
-                                <label for="problem_history">New</label>
-                                <input name="problem_history" type="checkbox" value="1" class="js-switch js-switch-1"  data-color="#76c880" data-secondary-color="#ed6f56"{{ (old('problem_history')) ? 'checked' : ''}}/>
-                                <label for="problem_history"> Old </label>
-                            </div>
-
-
-
                             <div class="form-group">
                                 <label for="machine_request_description">وصف المشكله </label>
                                 <textarea type="text" name="machine_request_description" class="form-control input-lg" value="" style="resize: none">{{old('machine_request_description')}}</textarea>
@@ -95,8 +62,13 @@
                                                 class="btn-text"> Remove</span></a>
                                 </div>
                             </div>
-
-                            <div class="form-group pt-30 col-md-3">
+                            <div class="mt-25 form-group">
+                                <label for="problem_history">New</label>
+                                <input name="problem_history" type="checkbox" value="1" class="js-switch js-switch-1"  data-color="#76c880" data-secondary-color="#ed6f56"{{ (old('problem_history')) ? 'checked' : ''}}/>
+                                <label for="problem_history"> Old </label>
+                            </div>
+                            <div class="form-group pt-60 col-md-6">
+                                <textarea type="text" name="request_note"  class="form-control input-lg" value="" style="resize: none" placeholder="الملاحظات"></textarea><br>
                                 <button request="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button">
                                     طلب
                                 </button>
@@ -134,6 +106,7 @@
                                     <th>اسم الماكينه</th>
                                     <th>اضيف بواسطة</th>
                                     <th> حالة المشكله</th>
+                                    <th>الملاحظات</th>
                                     <th> حالة الطلب</th>
                                     <th> صورة الماكينه</th>
                                     <th> لم يتم التصليح</th>
@@ -155,8 +128,7 @@
                                                 <i>Old</i>
                                             @endif
                                         </td>
-
-
+                                        <td>{{$order->request_note}}</td>
                                         <td class="">
                                             @if($order->status == 0 && $order->is_accept == 0)
                                                 <span class="label label-default font-15 bold status">Under Review</span>
@@ -191,7 +163,7 @@
                                                             class="btn btn-danger"
                                                             @endif >اعادة فتح طلب الصيانه
                                                     </button>
-                                                    </div>
+                                                </div>
                                             </form>
                                         </td>
                                         <td>
