@@ -14,6 +14,7 @@ class MaintenanceIssueOrdersController extends Controller
 {
     /**
      * Display a listing of the resource.
+     *
      * @return Response
      */
     public function index()
@@ -21,23 +22,27 @@ class MaintenanceIssueOrdersController extends Controller
         // if(!Auth::user()->hasPermission('Issue Orders','Read') && !Auth::user()->hasPermission('Issue Orders','Create')){
         //     abort(403);
         // }
-        $pageTitle          = 'أوامر الصرف';
-        $issueOrders   = MaintenanceIssueOrder::with(['user'])->get();
-        return view('Maintenance::issues.orders',compact(['pageTitle','issueOrders']));
+        $pageTitle = 'أوامر الصرف';
+        $issueOrders = MaintenanceIssueOrder::with(['user'])->get();
+
+        return view('maintenance::issues.orders', compact(['pageTitle', 'issueOrders']));
     }
 
     /**
      * Show the form for creating a new resource.
+     *
      * @return Response
      */
     /*public function create()
     {
-        return view('Maintenance::create');
+        return view('maintenance::create');
     }*/
 
     /**
      * Store a newly created resource in storage.
+     *
      * @param Request $request
+     *
      * @return Response
      */
     public function store(Request $request)
@@ -48,27 +53,29 @@ class MaintenanceIssueOrdersController extends Controller
         $request->validate([
             'orderDate' => 'required|date|before:tomorrow',
         ]);
-        $openOrder = MaintenanceIssueOrder::where('is_saved',0)->get();
-        if(count($openOrder)){
-            return back()->withErrors(['error_msg'=>'لديك أمر صرف تحت الإنشاء']);
+        $openOrder = MaintenanceIssueOrder::where('is_saved', 0)->get();
+        if (count($openOrder)) {
+            return back()->withErrors(['error_msg' => 'لديك أمر صرف تحت الإنشاء']);
         }
-        $orderNumber = date('Y').date('m').str_pad(1+MaintenanceIssueOrder::withTrashed()->where('created_at','like', date('Y-m').'-%')->count(),4,'0',STR_PAD_LEFT);
+        $orderNumber = date('Y').date('m').str_pad(1 + MaintenanceIssueOrder::withTrashed()->where('created_at', 'like', date('Y-m').'-%')->count(), 4, '0', STR_PAD_LEFT);
         $issueOrder = new MaintenanceIssueOrder();
-        $issueOrder->number      = $orderNumber;
-        $issueOrder->date        = $request->orderDate;
+        $issueOrder->number = $orderNumber;
+        $issueOrder->date = $request->orderDate;
         $issueOrder->total_price = 0.00;
-        $issueOrder->added_by    = Auth::user()->id;
+        $issueOrder->added_by = Auth::user()->id;
 
-        if($issueOrder->save()){
-            return redirect('Maintenance/IssueOrders/'.$issueOrder->id)->with('success_msg','تم إنشاء أمر الصرف بنجاح');
-        }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية إنشاء أمر الصرف']);
+        if ($issueOrder->save()) {
+            return redirect('maintenance/IssueOrders/'.$issueOrder->id)->with('success_msg', 'تم إنشاء أمر الصرف بنجاح');
+        } else {
+            return back()->withErrors(['error_msg' => 'فشلت عملية إنشاء أمر الصرف']);
         }
     }
 
     /**
      * Show the specified resource.
+     *
      * @param int $id
+     *
      * @return Response
      */
     public function show(MaintenanceIssueOrder $maintenanceIssueOrder)
@@ -79,25 +86,29 @@ class MaintenanceIssueOrdersController extends Controller
         $pageTitle = ' مستودع المطبخ';
         $items = MaintenanceItem::all();
 
-        $storeIssues = $maintenanceIssueOrder->load('issues.issueQuantities');
-        return view('Maintenance::issues.index', compact(['pageTitle', 'items', 'storeIssues']));
+        $storeIssues = $maintenanceIssueOrder->load('issues.transactions');
 
+        return view('maintenance::issues.index', compact(['pageTitle', 'items', 'storeIssues']));
     }
 
     /**
      * Show the form for editing the specified resource.
+     *
      * @param int $id
+     *
      * @return Response
      */
     /*public function edit($id)
     {
-        return view('Maintenance::edit');
+        return view('maintenance::edit');
     }*/
 
     /**
      * Update the specified resource in storage.
+     *
      * @param Request $request
-     * @param int $id
+     * @param int     $id
+     *
      * @return Response
      */
     /*public function update(Request $request, $id)
@@ -115,7 +126,9 @@ class MaintenanceIssueOrdersController extends Controller
 
     /**
      * Remove the specified resource from storage.
+     *
      * @param int $id
+     *
      * @return Response
      */
     public function destroy(MaintenanceIssueOrder $maintenanceIssueOrder)
@@ -124,29 +137,28 @@ class MaintenanceIssueOrdersController extends Controller
         //     abort(403);
         // }
         //
-        if(!$maintenanceIssueOrder->is_saved){
+        if (!$maintenanceIssueOrder->is_saved) {
             $issues = $maintenanceIssueOrder->issues;
             foreach ($issues as $issue) {
-                $quantities = $issue->issueQuantities()->get();
+                $quantities = $issue->issueTransactions()->get();
                 foreach ($quantities as $quantity) {
                     ///////////////////////////////retrieve quantity////////////////////////////////
-                    $quantity->available_primary_quantity += $quantity->pivot->primary_unit_quantity;
-                    $quantity->available_secondary_quantity += $quantity->pivot->secondary_unit_quantity;
+                    $quantity->available_primary_quantity += $quantity->transactions->primary_unit_quantity;
+                    $quantity->available_secondary_quantity += $quantity->transactions->secondary_unit_quantity;
                     $quantity->save();
-
-                    /////////////Delete Issue  children//////////////
-                    $quantity->pivot->delete();
+                    /////////////Delete Issue Children//////////////
+                    $quantity->transactions->delete();
                 }
-                /////////////Delete Issue //////////////
+                /////////////Delete Issue//////////////
                 $issue->delete();
             }
-            if($maintenanceIssueOrder->delete()){
-                return back()->with('success_msg','تمت عملية الحذف بنجاح');
-            }else{
-                return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+            if ($maintenanceIssueOrder->delete()) {
+                return back()->with('success_msg', 'تمت عملية الحذف بنجاح');
+            } else {
+                return back()->withErrors(['error_msg' => 'فشلت عملية حذف العنصر']);
             }
-        }else{
-            return back()->withErrors(['error_msg'=>'لا يمكن حذف أمر الصرف المحفوظ']);
+        } else {
+            return back()->withErrors(['error_msg' => 'لا يمكن حذف أمر الصرف المحفوظ']);
         }
     }
 }

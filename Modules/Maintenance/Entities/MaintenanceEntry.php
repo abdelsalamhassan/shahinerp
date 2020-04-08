@@ -50,9 +50,17 @@ class MaintenanceEntry extends Model
         return $this->belongsTo(MaintenanceInvoice::class,'invoice_id');
     }
 
-    public function MaintenanceQuantity()
+
+     public function EntryTransactions()
     {
-        return $this->hasOne(MaintenanceQuantity::class,'entry_id');
+        return $this->belongsToMany(MaintenanceIssue::class,'maintenance_issue_quantities','entry_id','issue_id')
+        ->with(['transactions']);
+
+    }
+
+    public function transactions()
+    {
+        return $this->hasMany(MaintenanceIssueQuantities::class);
     }
 
     public function getInvoiceDateAttribute()

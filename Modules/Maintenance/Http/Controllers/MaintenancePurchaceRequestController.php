@@ -6,12 +6,12 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
-
+use Modules\Management\Entities\User;
 use Illuminate\Support\Facades\Storage;
 use Modules\Maintenance\Entities\MaintenanceItem;
 use Modules\Maintenance\Entities\MaintenanceItemUnit;
-use Modules\Maintenance\Entities\MaintenanceRequest;
-use Modules\Maintenance\Entities\MaintenanceRequestItem;
+use Modules\Maintenance\Entities\MaintenancePurchaceRequest;
+use Modules\Maintenance\Entities\MaintenancePurchaceRequestItem;
 
 class MaintenancePurchaceRequestController extends Controller
 {
@@ -24,9 +24,9 @@ class MaintenancePurchaceRequestController extends Controller
         // if(!Auth::user()->hasPermission('Maintenance Requests','Read') && !Auth::user()->hasPermission('Maintenance Requests','Create')){
         //     abort(403);
         // }
-        $pageTitle          = 'طلبات المطبخ';
-        $maintenanceRequests   = MaintenanceRequest::with(['user'])->get();
-        return view('Maintenance::purchaseRequests.index',compact(['pageTitle','maintenanceRequests']));
+        $pageTitle          = 'طلبات الصيانة';
+        $maintenanceRequests   = MaintenancePurchaceRequest::with(['user'])->get();
+        return view('maintenance::purchaseRequests.index',compact(['pageTitle','maintenanceRequests']));
     }
 
    
@@ -41,18 +41,18 @@ class MaintenancePurchaceRequestController extends Controller
         // {
         //     abort(403);
         // }
-        $openRequest = MaintenanceRequest::where('is_saved',0)->where('added_by',Auth::user()->id)->get();
+        $openRequest = MaintenancePurchaceRequest::where('is_saved',0)->where('added_by',Auth::user()->id)->get();
         if(count($openRequest)){
             return back()->withErrors(['error_msg'=>'لديك أمر شراء تحت الإنشاء']);
         }
-        $requestCode = date('Y').date('m').str_pad(1+MaintenanceRequest::withTrashed()->where('request_date','like', date('Y-m').'-%')->count(),4,'0',STR_PAD_LEFT);
-        $maintenance_request = new MaintenanceRequest([
+        $requestCode = date('Y').date('m').str_pad(1+MaintenancePurchaceRequest::withTrashed()->where('request_date','like', date('Y-m').'-%')->count(),4,'0',STR_PAD_LEFT);
+        $maintenance_request = new MaintenancePurchaceRequest([
             'request_number'    => $requestCode,
             'request_date'      => date('Y-m-d'),
             'added_by'          => Auth::user()->id
         ]);
         if($maintenance_request->save()){
-            return redirect('Maintenance/maintenance_requests/'.$maintenance_request->id)->with('success_msg','تم إنشاء طلب الشراء بنجاح');
+            return redirect('Maintenance/purchase_requests/'.$maintenance_request->id)->with('success_msg','تم إنشاء طلب الشراء بنجاح');
         }else{
             return back()->withErrors(['error_msg'=>'فشلت عملية إنشاء طلب الشراء']);
         }
@@ -63,7 +63,7 @@ class MaintenancePurchaceRequestController extends Controller
      * @param int $id
      * @return Response
      */
-    public function show(MaintenanceRequest $maintenanceRequest)
+    public function show(MaintenancePurchaceRequest $maintenanceRequest)
     {
         // if(!Auth::user()->hasPermission('Maintenance Requests','Read')){
         //     abort(403);
@@ -76,7 +76,7 @@ class MaintenancePurchaceRequestController extends Controller
             'items.maintenanceItem.itemSecondaryUnit'
         ]);
 
-        return view('Maintenance::purchaseRequests.show',compact(['pageTitle','maintenanceRequest','storeItems']));
+        return view('maintenance::purchaseRequests.show',compact(['pageTitle','maintenanceRequest','storeItems']));
     }
 
     /**
@@ -84,7 +84,7 @@ class MaintenancePurchaceRequestController extends Controller
      * @param int $id
      * @return Response
      */
-    public function savePurchaseRequest(Request $request,MaintenanceRequest $maintenance_request)
+    public function savePurchaseRequest(Request $request,MaintenancePurchaceRequest $maintenance_request)
     {
         // if(!Auth::user()->hasPermission('Maintenance Requests','Create')){
         //     abort(403);
@@ -115,7 +115,7 @@ class MaintenancePurchaceRequestController extends Controller
         }
     }
 
-    public function approvePurchaseRequest(Request $request,MaintenanceRequest $maintenance_request)
+    public function approvePurchaseRequest(Request $request,MaintenancePurchaceRequest $maintenance_request)
     {
         // if(!Auth::user()->hasPermission('Maintenance Requests Approval','Update')){
         //     abort(403);
@@ -145,7 +145,7 @@ class MaintenancePurchaceRequestController extends Controller
     }
 
 
-    public function uploadAttachment(Request $request,MaintenanceRequest $maintenance_request)
+    public function uploadAttachment(Request $request,MaintenancePurchaceRequest $maintenance_request)
     {
         // if(!Auth::user()->hasPermission('Maintenance Requests','Update'))
         // {
@@ -174,7 +174,7 @@ class MaintenancePurchaceRequestController extends Controller
         }
     }
 
-    public function printPurchaseRequest(MaintenanceRequest $maintenance_request){
+    public function printPurchaseRequest(MaintenancePurchaceRequest $maintenance_request){
 
         // if(!Auth::user()->hasPermission('Maintenance Requests','Read')){
         //     abort(403);
@@ -187,7 +187,7 @@ class MaintenancePurchaceRequestController extends Controller
             'items.maintenanceItem.itemSecondaryUnit'
         ]);
 
-        return view('Maintenance::purchaseRequests.print',compact(['pageTitle','maintenance_request']));
+        return view('maintenance::purchaseRequests.print',compact(['pageTitle','maintenance_request']));
 
     }
 
@@ -197,7 +197,7 @@ class MaintenancePurchaceRequestController extends Controller
      * @param int $id
      * @return Response
      */
-    public function downloadRequestAttachment(MaintenanceRequest $maintenance_request)
+    public function downloadRequestAttachment(MaintenancePurchaceRequest $maintenance_request)
     {
         // if(!Auth::user()->hasPermission('Maintenance Requests','Read')){
         //     abort(403);
@@ -210,7 +210,7 @@ class MaintenancePurchaceRequestController extends Controller
      * @param int $id
      * @return Response
      */
-    public function destroy(MaintenanceRequest $maintenance_request)
+    public function destroy(MaintenancePurchaceRequest $maintenance_request)
     {
         // if(!Auth::user()->hasPermission('Maintenance Requests','Delete')){
         //     abort(403);

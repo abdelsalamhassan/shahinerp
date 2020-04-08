@@ -2,13 +2,13 @@
 @section('pageContent')
 
     @if(!$storeIssues->is_saved)
-        @include('kitcheninventory::issues.quantities')
+        @include('Maintenance::issues.quantities')
     @endif
 
 
     <!-- Issue Table -->
 
-    @include('kitcheninventory::issues.issues_table')
+    @include('Maintenance::issues.issues_table')
 
     <!-- /Issue Table -->
 
@@ -20,11 +20,11 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                    <h5 class="modal-title">صرف مواد من المطبخ</h5>
+                    <h5 class="modal-title">صرف مواد من المستودعات</h5>
                 </div>
                 <div class="modal-body">
                     <div class="form-wrap">
-                        <form action="/kitcheninventory/StoreItemIssues/IssueFreeMaterial/{{$storeIssues->id}}" method="post"
+                        <form action="/maintenance/StoreItemIssues/IssueFreeMaterial/{{$storeIssues->id}}" method="post"
                               enctype="multipart/form-data">
                             @csrf
                             <div class="row">
@@ -69,5 +69,5 @@
 @endsection
 
 @section('addCustomScripts')
-    @include('kitcheninventory::issues.script')
+    @include('Maintenance::issues.script')
 @endsection

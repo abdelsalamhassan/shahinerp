@@ -20,7 +20,7 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">طلبات المطبخ</h6>
+                        <h6 class="panel-title txt-dark">طلبات المستودع</h6>
                     </div>
                     <div class="pull-right">
 
@@ -45,8 +45,8 @@
                                         <th>#</th>
                                         <th>رقم أمر الصرف</th>
                                         <th>تاريخ أمر الصرف</th>
-                                        <th>حالة طلب المطبخ</th>
-                                        <th>تكلفة طلب المطبخ</th>
+                                        <th>حالة طلب المستودع</th>
+                                        <th>تكلفة طلب المستودع</th>
                                         <th>الملاحظات</th>
                                         <th>أضيف بواسطة</th>
                                         <th>أضيف بتاريخ</th>
@@ -81,7 +81,7 @@
                                             <td>{{$issueOrder->user->name}}</td>
                                             <td>{{$issueOrder->created_at}}</td>
                                             <td>
-                                                <a href="/kitcheninventory/IssueOrders/{{$issueOrder->id}}"
+                                                <a href="/maintenance/IssueOrders/{{$issueOrder->id}}"
                                                    target="_blank">
                                                     <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-folder-open"></i>
@@ -89,7 +89,7 @@
                                                 </a>
                                                 @if($issueOrder->attachment)
 
-                                                    <a href="/kitcheninventory/IssueOrders/{{$issueOrder->id}}/download"
+                                                    <a href="/maintenance/IssueOrders/{{$issueOrder->id}}/download"
                                                        target="_blank">
                                                         <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                                             <i class="fa fa-download"></i>
@@ -98,7 +98,7 @@
                                                 @endif
                                                 @if(!$issueOrder->is_saved)
                                                     <form class="inline-block frm_del_vClassification" method="post"
-                                                          action="/kitcheninventory/IssueOrders/{{$issueOrder->id}}">
+                                                          action="/maintenance/IssueOrders/{{$issueOrder->id}}">
                                                         @csrf
                                                         @method('DELETE')
                                                         <button type="button"
@@ -133,7 +133,7 @@
                 </div>
                 <div class="modal-body">
                     <div class="form-wrap">
-                        <form method="post" action="/kitcheninventory/IssueOrders">
+                        <form method="post" action="/maintenance/IssueOrders">
                             @csrf
                             <div class="row">
 

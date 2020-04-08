@@ -5,7 +5,7 @@
 @endsection
 
 @section('pageContent')
-    @if(!$kitchenRequest->is_saved)
+    @if(!$maintenanceRequest->is_saved)
     <!-- Form Row -->
     <div class="row">
         <div class="col-md-12">
@@ -34,7 +34,7 @@
                             <div class="tab-content">
                                 <div id="tab_add_request_item" class="tab-pane fade @if(!old('service_description')) active in @endif" role="tabpanel">
                                     <div class="form-wrap">
-                                        <form action="/kitcheninventory/kitchen_requests/{{$kitchenRequest->id}}/addItem" method="post">
+                                        <form action="/maintenance/purchase_requests/{{$maintenanceRequest->id}}/addItem" method="post">
                                             @csrf
                                             <div class="form-body">
                                                 <div class="row">
@@ -99,10 +99,10 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">عناصر طلب الشراء رقم : {{$kitchenRequest->request_number}}</h6>
+                        <h6 class="panel-title txt-dark">عناصر طلب الشراء رقم : {{$maintenanceRequest->request_number}}</h6>
                     </div>
                     <div class="pull-right">
-                        <a href="/kitcheninventory/kitchen_requests/{{$kitchenRequest->id}}/print" title="طباعة طلب الشراء" target="_blank">
+                        <a href="/maintenance/purchase_requests/{{$maintenanceRequest->id}}/print" title="طباعة طلب الشراء" target="_blank">
                             <i class="fa fa-print fa-2x"></i>
                         </a>
                     </div>
@@ -127,7 +127,7 @@
                                     </thead>
 
                                     <tbody>
-                                    @forelse($kitchenRequest->items as $item)
+                                    @forelse($maintenanceRequest->items as $item)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
                                             <td>{{ $item->kitchenItem->item_description_ar}}</td>
@@ -137,8 +137,8 @@
                                             <td>{{ @$item->user->name }}</td>
                                             <td>{{ @$item->created_at }}</td>
                                             <td>
-                                                @if(! $kitchenRequest->is_saved)
-                                                <form class="inline-block frm_del_vClassification" method="post" action="/kitcheninventory/kitchen_requests/{{@$item->id}}">
+                                                @if(! $maintenanceRequest->is_saved)
+                                                <form class="inline-block frm_del_vClassification" method="post" action="/maintenance/purchase_requests/{{@$item->id}}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
@@ -163,15 +163,15 @@
                             <div class="col-sm-4">
                             </div>
                             <div class="col-sm-4 text-center">
-                                @if((!$kitchenRequest->is_saved) || ($kitchenRequest->is_saved && $kitchenRequest->is_approved===null))
-                                    <form class="inline-block" style="width: 75%;" method="post" action="/kitcheninventory/kitchen_requests/{{$kitchenRequest->id}}/@if(!$kitchenRequest->is_saved){{'save'}}@elseif($kitchenRequest->is_saved && $kitchenRequest->is_approved===null){{'approve'}}@endif">
+                                @if((!$maintenanceRequest->is_saved) || ($maintenanceRequest->is_saved && $maintenanceRequest->is_approved===null))
+                                    <form class="inline-block" style="width: 75%;" method="post" action="/maintenance/purchase_requests/{{$maintenanceRequest->id}}/@if(!$maintenanceRequest->is_saved){{'save'}}@elseif($maintenanceRequest->is_saved && $maintenanceRequest->is_approved===null){{'approve'}}@endif">
                                         @csrf
                                 @endif
                                         <div class="form-group">
-                                            <textarea name="request_notes" class="form-control" rows="5" style="resize: none;" placeholder="الملاحظات..." @if($kitchenRequest->is_saved){{'disabled'}}@endif>{{$kitchenRequest->request_notes}}</textarea>
+                                            <textarea name="request_notes" class="form-control" rows="5" style="resize: none;" placeholder="الملاحظات..." @if($maintenanceRequest->is_saved){{'disabled'}}@endif>{{$maintenanceRequest->request_notes}}</textarea>
                                         </div>
 
-                                        @if(!$kitchenRequest->is_saved)
+                                        @if(!$maintenanceRequest->is_saved)
                                             <div class="form-group inline-block">
                                                 <button type="submit" class="btn btn-success btn-icon btn-icon-anim">
                                                     <span>حفظ طلب الشراء</span>
@@ -180,12 +180,12 @@
                                             </div>
                                         @endif
                                         @if(
-                                            $kitchenRequest->is_saved && (
-                                                (($kitchenRequest->is_approved === null)    && Auth::user()->hasPermission('Stores Approval','Update'))
-                                               //(($kitchenRequestItem->is_stores_approved              && $kitchenRequestItem->is_purchases_approved === null)        && Auth::user()->hasPermission('Purchases Approval','Update'))
-                                               // (($kitchenRequestItem->is_purchases_approved           && $kitchenRequestItem->is_finance_approved === null           && Auth::user()->hasPermission('Finance Approval','Update')))
-                                               // (($kitchenRequestItem->is_finance_approved           && $kitchenRequestItem->is_cfo_approved === null           && Auth::user()->hasPermission('CFO Approval','Update'))) ||
-                                               // (($kitchenRequestItem->is_cfo_approved             && $kitchenRequestItem->is_approved === null)                  && Auth::user()->hasPermission('Management Approval','Update'))
+                                            $maintenanceRequest->is_saved && (
+                                                (($maintenanceRequest->is_approved === null)    && Auth::user()->hasPermission('Stores Approval','Update'))
+                                               //(($maintenanceRequest->is_stores_approved              && $maintenanceRequest->is_purchases_approved === null)        && Auth::user()->hasPermission('Purchases Approval','Update'))
+                                               // (($maintenanceRequest->is_purchases_approved           && $maintenanceRequest->is_finance_approved === null           && Auth::user()->hasPermission('Finance Approval','Update')))
+                                               // (($maintenanceRequest->is_finance_approved           && $maintenanceRequest->is_cfo_approved === null           && Auth::user()->hasPermission('CFO Approval','Update'))) ||
+                                               // (($maintenanceRequest->is_cfo_approved             && $maintenanceRequest->is_approved === null)                  && Auth::user()->hasPermission('Management Approval','Update'))
                                             )
                                         )
                                             <div class="form-group inline-block">
@@ -211,7 +211,7 @@
                                             </button>
                                         @endif
 
-                                        @if(!$kitchenRequest->request_attachment)
+                                        @if(!$maintenanceRequest->request_attachment)
                                             <div class="form-group inline-block">
                                                 <button type="button" id="btn_purchase_attachment" class="btn btn-primary btn-sm btn-icon btn-icon-anim inline-block">
                                                     <span>إضافة المرفق</span>
@@ -220,7 +220,7 @@
                                             </div>
                                         @endif
 
-                                @if((!$kitchenRequest->is_saved) || ($kitchenRequest->is_saved && $kitchenRequest->is_approved===null))
+                                @if((!$maintenanceRequest->is_saved) || ($maintenanceRequest->is_saved && $maintenanceRequest->is_approved===null))
                                     </form>
                                 @endif
 
@@ -243,7 +243,7 @@
                     <h5 class="modal-title">مرفقات طلب الشراء</h5>
                 </div>
                 <div class="modal-body">
-                    <form id="frm_add_vehicle_attachment" method="post" action="/kitcheninventory/kitchen_requests/{{$kitchenRequest->id}}/upload" enctype="multipart/form-data">
+                    <form id="frm_add_vehicle_attachment" method="post" action="/maintenance/purchase_requests/{{$maintenanceRequest->id}}/upload" enctype="multipart/form-data">
                         @csrf
                         <div class="form-group">
                             <label for="attachment_notes" class="control-label mb-10">المرفق:</label>
@@ -281,7 +281,7 @@
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
-                url: '/kitcheninventory/item_details',
+                url: '/maintenance/item_details',
                 dataType: 'json',
                 type: 'POST',
                 data: {

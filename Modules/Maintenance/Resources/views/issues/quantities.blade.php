@@ -5,7 +5,7 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">كميات المواد بالمطبخ</h6>
+                        <h6 class="panel-title txt-dark">كميات المواد بالمستودع</h6>
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -16,7 +16,7 @@
                                 <li class="active" role="presentation">
                                     <a aria-expanded="true" data-toggle="tab"
                                        role="tab" id="free_quantities_tab_lnk"
-                                       href="#free_quantities_table_tab">مواد المطبخ </a>
+                                       href="#free_quantities_table_tab">مواد المستودع </a>
                                 </li>
                             </ul>
                             <div class="tab-content" id="store_quantities_tab">

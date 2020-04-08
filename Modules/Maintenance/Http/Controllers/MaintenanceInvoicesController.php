@@ -8,18 +8,15 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
-use Modules\Maintenance\Entities\MaintenanceEntry;
 use Modules\Maintenance\Entities\MaintenanceInvoice;
 use Modules\Maintenance\Entities\MaintenanceItem;
-use Modules\Maintenance\Entities\MaintenanceItemUnit;
-use Modules\Maintenance\Entities\MaintenanceQuantity;
-use Modules\Maintenance\Entities\MaintenanceRequest;
-use Modules\Maintenance\Entities\MaintenanceRequestItem;
+use Modules\Maintenance\Entities\MaintenanceUnit;
+use Modules\Maintenance\Entities\MaintenancePurchaceRequest;
 use Modules\Maintenance\Entities\MaintenanceSupplier;
 
 class MaintenanceInvoicesController extends Controller
 {
-   /**
+    /**
      * Display a listing of the resource.
      *
      * @return Response
@@ -33,7 +30,7 @@ class MaintenanceInvoicesController extends Controller
         $suppliers = MaintenanceSupplier::all();
         $pageTitle = 'فواتير المشتريات';
 
-        return view('Maintenance::invoice.index', compact(['pageTitle', 'purchaseInvoices', 'suppliers']));
+        return view('maintenance::invoice.index', compact(['pageTitle', 'purchaseInvoices', 'suppliers']));
     }
 
     /**
@@ -43,7 +40,7 @@ class MaintenanceInvoicesController extends Controller
      */
     /*public function create()
     {
-        return view('Maintenance::create');
+        return view('maintenance::create');
     }*/
 
     /**
@@ -85,7 +82,7 @@ class MaintenanceInvoicesController extends Controller
             ]);
 
             if ($purchaseInvoice->save()) {
-                return redirect('Maintenance/Invoices/'.$purchaseInvoice->id)->with('success_msg', 'تمت عملية إضافة الفاتورة بنجاح');
+                return redirect('maintenance/Invoices/'.$purchaseInvoice->id)->with('success_msg', 'تمت عملية إضافة الفاتورة بنجاح');
             } else {
                 return back()->withErrors(['error_msg' => 'فشلت عملية إضافة الفاتورة']);
             }
@@ -108,15 +105,15 @@ class MaintenanceInvoicesController extends Controller
         // }
         $pageTitle = 'محتويات فاتورة المشتريات';
         $storeItems = MaintenanceItem::with(['itemPrimaryUnit', 'itemSecondaryUnit'])->get();
-        $units = MaintenanceItemUnit::all();
-        $requests = MaintenanceRequest::where('is_approved', '=', '1')->latest()->get();
+        $units = MaintenanceUnit::all();
+        $requests = MaintenancePurchaceRequest::where('is_approved', '=', '1')->latest()->get();
         $purchaseInvoice->load([
             'items.maintenanceItem.itemPrimaryUnit',
             'items.maintenanceItem.itemSecondaryUnit',
             'items.maintenanceRequest',
         ]);
 
-        return view('Maintenance::invoice.show', compact(['pageTitle', 'purchaseInvoice', 'storeItems', 'units', 'requests']));
+        return view('maintenance::invoice.show', compact(['pageTitle', 'purchaseInvoice', 'storeItems', 'units', 'requests']));
     }
 
     /**
@@ -134,7 +131,7 @@ class MaintenanceInvoicesController extends Controller
         $pageTitle = 'تعديل بيانات فاتورة مشتريات';
         $suppliers = MaintenanceSupplier::all();
 
-        return view('Maintenance::invoice.edit', compact(['pageTitle', 'purchaseInvoice', 'suppliers']));
+        return view('maintenance::invoice.edit', compact(['pageTitle', 'purchaseInvoice', 'suppliers']));
     }
 
     /**
@@ -214,8 +211,6 @@ class MaintenanceInvoicesController extends Controller
         return Storage::download($purchaseInvoice->invoice_attachment);
     }
 
-    
-
     public function savePurchaseInvoice(Request $request, MaintenanceInvoice $purchaseInvoice)
     {
         // if (!Auth::user()->hasPermission('Maintenance Invoices', 'Create')) {
@@ -274,19 +269,15 @@ class MaintenanceInvoicesController extends Controller
                 $purchaseInvoice->finance_approved_by = Auth::user()->id;
                 $purchaseInvoice->save();
 
-                $entries = $purchaseInvoice->items;
+                $entries = $purchaseInvoice->entryItems;
                 foreach ($entries as $entry) {
                     $entry->is_approved = $request->is_approved;
-                    $entry->save();
+
                     if ($request->is_approved) {
-                        MaintenanceQuantity::create([
-                            'entry_id' => $entry->id,
-                            'item_id' => $entry->maintenanceItem->id,
-                            'available_primary_quantity' => $entry->primary_unit_quantity,
-                            'available_secondary_quantity' => $entry->secondary_unit_quantity,
-                            'available_price' => $entry->total_price,
-                        ]);
+                        $entry->available_primary_quantity = $entry->primary_unit_quantity;
+                        $entry->available_secondary_quantity = $entry->secondary_unit_quantity;
                     }
+                    $entry->save();
                 }
             }
             DB::commit();

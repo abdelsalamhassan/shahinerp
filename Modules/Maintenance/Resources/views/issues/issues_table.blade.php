@@ -5,7 +5,7 @@
         <div class="panel panel-default border-panel card-view">
             <div class="panel-heading">
                 <div class="pull-left">
-                    <h6 class="panel-title txt-dark">مخرجات المطبخ</h6>
+                    <h6 class="panel-title txt-dark">مخرجات المستودع</h6>
                 </div>
                 <div class="clearfix"></div>
             </div>

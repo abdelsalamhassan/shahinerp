@@ -24,9 +24,15 @@ class MaintenanceIssue extends Model
         'added_by'
     ];
 
-    public function issueQuantities()
+    public function issueTransactions()
     {
-        return $this->belongsToMany(MaintenanceQuantity::class,'Maintenance_issue_quantities','issue_id','quantity_id')->withPivot(['id','primary_unit_quantity','secondary_unit_quantity','primary_unit_price','secondary_unit_price','total_price'])->withTimestamps();
+        return $this->belongsToMany(MaintenanceEntry::class,'maintenance_issue_quantities','issue_id','entry_id')
+        ->with(['entryTransactions']);
+
+    }
+    public function transactions()
+    {
+        return $this->hasMany(MaintenanceIssueQuantities::class);
     }
 
     public function item()
@@ -42,4 +48,5 @@ class MaintenanceIssue extends Model
     {
         return date($this->issueOrder()->first()->date);
 
-    }}
+    }
+}

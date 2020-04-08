@@ -12,97 +12,89 @@ use DB;
 
 class MaintenanceIssuesController extends Controller
 {
-    public function issueQuantity(Request $request, $id)
+    public function issueTransactions(Request $request, MaintenanceIssueOrder $issueOrder)
     {
-        // if (!Auth::user()->hasPermission('Maintenance Issues', 'Create')) {
-        //     abort(403);
+        // // if (!Auth::user()->hasPermission('Maintenance Issues', 'Create')) {
+        // //     abort(403);
+        // // }
+        // $request->validate([
+        //     'store_item_id' => 'required|integer|exists:maintenance_items,id',
+        //     'quantity' => 'required|numeric|min:0.0001',
+        // ]);
+
+        // $item = MaintenanceItem::findOrFail($request->store_item_id);
+        // if ($request->quantity > $item->secondary_quantity) {
+        //     return back()->withErrors(['error_msg' => 'الكمية المصروفة أكبر من الكمية بالمستودع']);
+        // } else {
+        //     $quantity = $request->quantity;
+        //     $freeQuantities = $item->itemsQuantity()->where('available_secondary_quantity', '!=', 0)->oldest()->get();
+        //     if (!count($freeQuantities)) {
+        //         return back()->withErrors(['error_msg' => 'فشلت عملية إيجاد كمية الصنف بالمستودع']);
+        //     }
+        //     if (!$issueOrder->is_saved) {
+        //         try {
+        //             ///////// calculation begin //////////
+        //             $total_price = 0;
+        //             DB::beginTransaction();
+        //             // foreach ($freeQuantities as $freeQuantity) {
+        //                     if ($freeQuantity->available_secondary_quantity >= $quantity) {
+        //                          $issueQuantities[$freeQuantity->id] =
+        //                             [
+        //                                 'primary_unit_quantity' => $quantity / $freeQuantity->unit_quantity_coefficient,
+        //                                 'secondary_unit_quantity' => $quantity,
+        //                                 'primary_unit_price' => $freeQuantity->primary_unit_price,
+        //                                 'secondary_unit_price' => $freeQuantity->secondary_unit_price,
+        //                                 'total_price' => $quantity * $freeQuantity->secondary_unit_price,
+        //                             ];
+        //                         /////////quantity free charge and get total price calculation  //////////
+        //                         $total_price += $quantity * $freeQuantity->secondary_unit_price;
+        //                         $freeQuantity->available_secondary_quantity -= $quantity;
+        //                         $freeQuantity->available_primary_quantity = $freeQuantity->available_secondary_quantity / $freeQuantity->unit_quantity_coefficient;
+        //                         $quantity = 0;
+        //                         } else {
+        //                         /////////set object of issue_quantities calculation  //////////
+        //                         $issueQuantities[$freeQuantity->id] =
+        //                             [
+        //                                 'primary_unit_quantity' => $freeQuantity->available_primary_quantity,
+        //                                 'secondary_unit_quantity' => $freeQuantity->available_secondary_quantity,
+        //                                 'primary_unit_price' => $freeQuantity->primary_unit_price,
+        //                                 'secondary_unit_price' => $freeQuantity->secondary_unit_price,
+        //                                 'total_price' => $freeQuantity->available_secondary_quantity * $freeQuantity->secondary_unit_price,
+        //                             ];
+
+        //                     //     /////////quantity free charge and get total price calculation  //////////
+
+        //                         $quantity -= $freeQuantity->available_secondary_quantity;
+        //                         $total_price += $freeQuantity->available_secondary_quantity * $freeQuantity->secondary_unit_price;
+        //                         $freeQuantity->available_primary_quantity = 0;
+        //                         $freeQuantity->available_secondary_quantity = 0;
+        //                         /////////set object of issue_quantities calculation  //////////
+
+        //                     }
+        //                     $freeQuantity->save();
+
+        //             // }
+        //             /////////create issue with total price with issue quantities//////////
+
+        //             $issue = new MaintenanceIssue([
+        //                 'item_id' => $request->store_item_id,
+        //                 'issue_order_id' => $id,
+        //                 'total_secondary_quantity' => $request->quantity,
+        //                 'total_price' => $total_price,
+        //             ]);
+        //             $issue->save();
+        //             $issue->issueTransactions()->attach($issueQuantities);
+
+        //             DB::commit();
+
+        //             return back()->with('success_msg', 'تمت عملية صرف المواد بنجاح');
+        //         } catch (Exception $e) {
+        //             DB::rollBack();
+
+        //             return back()->withErrors(['error_msg' => 'فشلت عملية صرف المواد']);
+        //         }
+        //     }
         // }
-        $request->validate([
-            'store_item_id' => 'required|integer|exists:maintenance_items,id',
-            'quantity' => 'required|numeric|min:0.0001',
-        ]);
-
-        $order = MaintenanceIssueOrder::find($id);
-        $replicate = MaintenanceIssue::where('item_id', $request->store_item_id)->where('issue_order_id', $id)->get();
-        if (count($replicate)) {
-            return back()->withErrors(['error_msg' => 'تم بالفعل اختيار هذا المنتج من قبل !!!']);
-        }
-
-        $item = MaintenanceItem::findOrFail($request->store_item_id);
-        if ($request->quantity > $item->secondary_quantity) {
-            return back()->withErrors(['error_msg' => 'الكمية المصروفة أكبر من الكمية بالمستودع']);
-        } else {
-            $quantity = $request->quantity;
-            $freeQuantities = $item->itemsQuantity()->where('available_secondary_quantity', '!=', 0)->oldest()->get();
-            if (!count($freeQuantities)) {
-                return back()->withErrors(['error_msg' => 'فشلت عملية إيجاد كمية الصنف بالمستودع']);
-            }
-            if (!$order->is_saved) {
-                try {
-                    ///////// calculation begin //////////
-                    $total_price = 0;
-                    DB::beginTransaction();
-                    foreach ($freeQuantities as $freeQuantity) {
-                        if ($quantity > 0) {
-                            if ($freeQuantity->available_secondary_quantity < $quantity) {
-                                /////////set object of issue_quantities calculation  //////////
-                                $issueQuantities[$freeQuantity->id] =
-                                    [
-                                        'primary_unit_quantity' => $freeQuantity->available_primary_quantity,
-                                        'secondary_unit_quantity' => $freeQuantity->available_secondary_quantity,
-                                        'primary_unit_price' => $freeQuantity->maintenanceEntry->primary_unit_price,
-                                        'secondary_unit_price' => $freeQuantity->maintenanceEntry->secondary_unit_price,
-                                        'total_price' => $freeQuantity->available_secondary_quantity * $freeQuantity->maintenanceEntry->secondary_unit_price,
-                                    ];
-
-                                /////////quantity free charge and get total price calculation  //////////
-
-                                $quantity -= $freeQuantity->available_secondary_quantity;
-                                $total_price += $freeQuantity->available_secondary_quantity * $freeQuantity->maintenanceEntry->secondary_unit_price;
-                                $freeQuantity->available_primary_quantity = 0;
-                                $freeQuantity->available_secondary_quantity = 0;
-                            } else {
-                                /////////set object of issue_quantities calculation  //////////
-                                $issueQuantities[$freeQuantity->id] =
-                                    [
-                                        'primary_unit_quantity' => $quantity / $freeQuantity->maintenanceEntry->unit_quantity_coefficient,
-                                        'secondary_unit_quantity' => $quantity,
-                                        'primary_unit_price' => $freeQuantity->maintenanceEntry->primary_unit_price,
-                                        'secondary_unit_price' => $freeQuantity->maintenanceEntry->secondary_unit_price,
-                                        'total_price' => $quantity * $freeQuantity->maintenanceEntry->secondary_unit_price,
-                                    ];
-                                /////////quantity free charge and get total price calculation  //////////
-                                $total_price += $quantity * $freeQuantity->maintenanceEntry->secondary_unit_price;
-                                $freeQuantity->available_secondary_quantity -= $quantity;
-                                $freeQuantity->available_primary_quantity = $freeQuantity->available_secondary_quantity / $freeQuantity->maintenanceEntry->unit_quantity_coefficient;
-                                $quantity = 0;
-                            }
-                            $freeQuantity->save();
-                        } else {
-                            break;
-                        }
-                    }
-                    /////////create issue with total price with issue quantities//////////
-
-                    $issue = new MaintenanceIssue([
-                        'item_id' => $request->store_item_id,
-                        'issue_order_id' => $id,
-                        'total_secondary_quantity' => $request->quantity,
-                        'total_price' => $total_price,
-                    ]);
-                    $issue->save();
-                    $issue->issueQuantities()->attach($issueQuantities);
-
-                    DB::commit();
-
-                    return back()->with('success_msg', 'تمت عملية صرف المواد بنجاح');
-                } catch (Exception $e) {
-                    DB::rollBack();
-
-                    return back()->withErrors(['error_msg' => 'فشلت عملية صرف المواد']);
-                }
-            }
-        }
     }
 
     public function issuesSaved(MaintenanceIssueOrder $issueOrder)
@@ -135,15 +127,15 @@ class MaintenanceIssuesController extends Controller
 
         try {
             DB::beginTransaction();
-            $quantities = $issue->issueQuantities()->get();
+            $quantities = $issue->issueTransactions()->get();
             foreach ($quantities as $quantity) {
                 ///////////////////////////////retrieve quantity////////////////////////////////
-                $quantity->available_primary_quantity += $quantity->pivot->primary_unit_quantity;
-                $quantity->available_secondary_quantity += $quantity->pivot->secondary_unit_quantity;
+                $quantity->available_primary_quantity += $quantity->transactions->primary_unit_quantity;
+                $quantity->available_secondary_quantity += $quantity->transactions->secondary_unit_quantity;
                 $quantity->save();
 
                 /////////////Delete Issue children//////////////
-                $quantity->pivot->delete();
+                $quantity->transactions->delete();
             }
             /////////////Delete Issue//////////////
             $issue->delete();
