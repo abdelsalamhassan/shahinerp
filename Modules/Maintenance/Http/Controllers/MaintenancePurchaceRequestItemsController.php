@@ -5,75 +5,58 @@ namespace Modules\Maintenance\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Modules\Maintenance\Entities\MaintenancePurchaceRequestItem;
+use Auth;
 
 class MaintenancePurchaceRequestItemsController extends Controller
 {
     /**
-     * Display a listing of the resource.
+     * store request items  form for creating a new resource.
+     *
      * @return Response
      */
-    public function index()
+    public function addPurchaseRequestItem(Request $request, $id)
     {
-        return view('maintenance::index');
+        // if(!Auth::user()->hasPermission('Maintenance Request Items','Create')){
+        //     abort(403);
+        // }
+
+        $request->validate([
+            'store_item_id' => 'required|integer',
+            'quantity' => 'required|integer',
+            'stock_quantity' => 'integer|nullable',
+        ]);
+
+        $item_exists = MaintenancePurchaceRequestItem::where('item_id', $request->store_item_id)->where('request_id', $id)->first();
+        if ($item_exists) {
+            return back()->withErrors(['error_msg' => 'تمت إضافة الصنف مسبقا لطلب الشراء'])->withInput($request->input());
+        }
+
+        $items = new MaintenancePurchaceRequestItem();
+        $items->request_id = $id;
+        $items->item_id = $request->store_item_id;
+        $items->quantity = $request->quantity.' '.$request->units;
+        $items->stock_quantity = $request->stock_quantity ? $request->stock_quantity : 0;
+        $items->item_notes = $request->item_notes;
+        $items->added_by = Auth::user()->id;
+        $items->save();
+
+        return back()->with('success_msg', 'تم إنشاء طلب الشراء بنجاح');
     }
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
-    public function create()
+    public function deleteItem(MaintenancePurchaceRequestItem $maintenance_request_item)
     {
-        return view('maintenance::create');
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Response
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Response
-     */
-    public function show($id)
-    {
-        return view('maintenance::show');
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Response
-     */
-    public function edit($id)
-    {
-        return view('maintenance::edit');
-    }
-
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Response
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Response
-     */
-    public function destroy($id)
-    {
-        //
+        // if(!Auth::user()->hasPermission('Kitchen Requests','Delete')){
+        //     abort(403);
+        // }
+        if (!$Maintenance_request_item->kitchenRequest->is_saved) {
+            if ($Maintenance_request_item->delete()) {
+                return back()->with('success_msg', 'تمت عملية الحذف بنجاح');
+            } else {
+                return back()->withErrors(['error_msg' => 'فشلت عملية حذف عنصر أمر الشراء']);
+            }
+        } else {
+            return back()->withErrors(['error_msg' => 'لا يمكن حذف أمر عنصر الشراء المحفوظ']);
+        }
     }
 }

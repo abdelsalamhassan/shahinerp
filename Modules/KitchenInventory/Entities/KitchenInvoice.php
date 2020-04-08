@@ -8,7 +8,6 @@ use Modules\Management\Entities\User;
 class KitchenInvoice extends Model
 {
     use SoftDeletes;
- 
 
     protected $fillable = [
         'invoice_number',
@@ -49,13 +48,8 @@ class KitchenInvoice extends Model
         return $this->belongsTo(KitchenSupplier::class,'supplier_id');
     }
 
-    public function items()
-    {
+    public function items(){
         return $this->hasMany(KitchenEntry::class,'invoice_id');
-       
     }
-   
-   
-
 
 }

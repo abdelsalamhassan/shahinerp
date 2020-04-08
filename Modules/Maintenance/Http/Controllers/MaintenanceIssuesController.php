@@ -3,77 +3,158 @@
 namespace Modules\Maintenance\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Modules\Maintenance\Entities\MaintenanceIssue;
+use Modules\Maintenance\Entities\MaintenanceIssueOrder;
+use Modules\Maintenance\Entities\MaintenanceItem;
+use Auth;
+use DB;
 
 class MaintenanceIssuesController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     * @return Response
-     */
-    public function index()
+    public function issueQuantity(Request $request, $id)
     {
-        return view('maintenance::index');
+        // if (!Auth::user()->hasPermission('Maintenance Issues', 'Create')) {
+        //     abort(403);
+        // }
+        $request->validate([
+            'store_item_id' => 'required|integer|exists:maintenance_items,id',
+            'quantity' => 'required|numeric|min:0.0001',
+        ]);
+
+        $order = MaintenanceIssueOrder::find($id);
+        $replicate = MaintenanceIssue::where('item_id', $request->store_item_id)->where('issue_order_id', $id)->get();
+        if (count($replicate)) {
+            return back()->withErrors(['error_msg' => 'تم بالفعل اختيار هذا المنتج من قبل !!!']);
+        }
+
+        $item = MaintenanceItem::findOrFail($request->store_item_id);
+        if ($request->quantity > $item->secondary_quantity) {
+            return back()->withErrors(['error_msg' => 'الكمية المصروفة أكبر من الكمية بالمستودع']);
+        } else {
+            $quantity = $request->quantity;
+            $freeQuantities = $item->itemsQuantity()->where('available_secondary_quantity', '!=', 0)->oldest()->get();
+            if (!count($freeQuantities)) {
+                return back()->withErrors(['error_msg' => 'فشلت عملية إيجاد كمية الصنف بالمستودع']);
+            }
+            if (!$order->is_saved) {
+                try {
+                    ///////// calculation begin //////////
+                    $total_price = 0;
+                    DB::beginTransaction();
+                    foreach ($freeQuantities as $freeQuantity) {
+                        if ($quantity > 0) {
+                            if ($freeQuantity->available_secondary_quantity < $quantity) {
+                                /////////set object of issue_quantities calculation  //////////
+                                $issueQuantities[$freeQuantity->id] =
+                                    [
+                                        'primary_unit_quantity' => $freeQuantity->available_primary_quantity,
+                                        'secondary_unit_quantity' => $freeQuantity->available_secondary_quantity,
+                                        'primary_unit_price' => $freeQuantity->maintenanceEntry->primary_unit_price,
+                                        'secondary_unit_price' => $freeQuantity->maintenanceEntry->secondary_unit_price,
+                                        'total_price' => $freeQuantity->available_secondary_quantity * $freeQuantity->maintenanceEntry->secondary_unit_price,
+                                    ];
+
+                                /////////quantity free charge and get total price calculation  //////////
+
+                                $quantity -= $freeQuantity->available_secondary_quantity;
+                                $total_price += $freeQuantity->available_secondary_quantity * $freeQuantity->maintenanceEntry->secondary_unit_price;
+                                $freeQuantity->available_primary_quantity = 0;
+                                $freeQuantity->available_secondary_quantity = 0;
+                            } else {
+                                /////////set object of issue_quantities calculation  //////////
+                                $issueQuantities[$freeQuantity->id] =
+                                    [
+                                        'primary_unit_quantity' => $quantity / $freeQuantity->maintenanceEntry->unit_quantity_coefficient,
+                                        'secondary_unit_quantity' => $quantity,
+                                        'primary_unit_price' => $freeQuantity->maintenanceEntry->primary_unit_price,
+                                        'secondary_unit_price' => $freeQuantity->maintenanceEntry->secondary_unit_price,
+                                        'total_price' => $quantity * $freeQuantity->maintenanceEntry->secondary_unit_price,
+                                    ];
+                                /////////quantity free charge and get total price calculation  //////////
+                                $total_price += $quantity * $freeQuantity->maintenanceEntry->secondary_unit_price;
+                                $freeQuantity->available_secondary_quantity -= $quantity;
+                                $freeQuantity->available_primary_quantity = $freeQuantity->available_secondary_quantity / $freeQuantity->maintenanceEntry->unit_quantity_coefficient;
+                                $quantity = 0;
+                            }
+                            $freeQuantity->save();
+                        } else {
+                            break;
+                        }
+                    }
+                    /////////create issue with total price with issue quantities//////////
+
+                    $issue = new MaintenanceIssue([
+                        'item_id' => $request->store_item_id,
+                        'issue_order_id' => $id,
+                        'total_secondary_quantity' => $request->quantity,
+                        'total_price' => $total_price,
+                    ]);
+                    $issue->save();
+                    $issue->issueQuantities()->attach($issueQuantities);
+
+                    DB::commit();
+
+                    return back()->with('success_msg', 'تمت عملية صرف المواد بنجاح');
+                } catch (Exception $e) {
+                    DB::rollBack();
+
+                    return back()->withErrors(['error_msg' => 'فشلت عملية صرف المواد']);
+                }
+            }
+        }
     }
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
-    public function create()
+    public function issuesSaved(MaintenanceIssueOrder $issueOrder)
     {
-        return view('maintenance::create');
+        // if (!Auth::user()->hasPermission('Issue Orders', 'Create')) {
+        //     abort(403);
+        // }
+
+        if ($issueOrder->is_saved) {
+            return back()->withErrors(['error_msg' => 'فشلت حفظ المخرجات بنجاح']);
+        } else {
+            /////////////set total price for issue order calculation by relation//////////////
+            $issueOrder->total_price = $issueOrder->price; /////////////////relation
+            $issueOrder->is_saved = 1;
+            $issueOrder->saved_by = Auth::id();
+            $issueOrder->saved_at = Carbon::now();
+        }
+        if ($issueOrder->save()) {
+            return back()->with('success_msg', 'تمت عملية حفظ المخرجات بنجاح');
+        } else {
+            return back()->withErrors(['error_msg' => 'فشلت عملية حفظ المخرجات']);
+        }
     }
 
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Response
-     */
-    public function store(Request $request)
+    public function removeIssue(MaintenanceIssue $issue)
     {
-        //
-    }
+        // if (!Auth::user()->hasPermission('Maintenance Issues', 'Delete')) {
+        //     abort(403);
+        // }
 
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Response
-     */
-    public function show($id)
-    {
-        return view('maintenance::show');
-    }
+        try {
+            DB::beginTransaction();
+            $quantities = $issue->issueQuantities()->get();
+            foreach ($quantities as $quantity) {
+                ///////////////////////////////retrieve quantity////////////////////////////////
+                $quantity->available_primary_quantity += $quantity->pivot->primary_unit_quantity;
+                $quantity->available_secondary_quantity += $quantity->pivot->secondary_unit_quantity;
+                $quantity->save();
 
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Response
-     */
-    public function edit($id)
-    {
-        return view('maintenance::edit');
-    }
+                /////////////Delete Issue children//////////////
+                $quantity->pivot->delete();
+            }
+            /////////////Delete Issue//////////////
+            $issue->delete();
 
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Response
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
+            DB::commit();
 
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Response
-     */
-    public function destroy($id)
-    {
-        //
+            return back()->with('success_msg', 'تم حذف العملية بنجاح');
+        } catch (Exception $e) {
+            DB::rollBack();
+
+            return back()->withErrors(['error_msg' => 'فشلت عملية الحذف']);
+        }
     }
 }

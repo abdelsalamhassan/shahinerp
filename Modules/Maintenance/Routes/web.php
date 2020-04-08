@@ -70,7 +70,7 @@ Route::prefix('maintenance')->middleware(['auth','isActive'])->group(function() 
     Route::get('/requests','MaintenanceRequestController@index');
     Route::post('/requests','MaintenanceRequestController@store');
     Route::get('/requests/{order}/edit','MaintenanceRequestController@edit');
-    Route::put('/requests/{maintenance_requests}','MaintenanceRequestController@update');
+    Route::put('/requests/{purchace_requests}','MaintenanceRequestController@update');
 
     Route::delete('/requests/{order}','MaintenanceRequestController@destroy');
     Route::get('/requests/{order}/edit' , 'MaintenanceRequestController@edit');
@@ -90,6 +90,85 @@ Route::prefix('maintenance')->middleware(['auth','isActive'])->group(function() 
     Route::get('/user_machines/{user_machine}/edit','UserMachineController@edit');
     Route::put('/user_machines/{user_machine}','UserMachineController@update');
     Route::delete('/user_machines/{user_machine}','UserMachineController@destroy');
+
+
+
+  ////////////////////////////////////////Storage Begain///////////////////////////////////////
+
+
+    /* Purchase Request */
+    //<editor-fold>
+    Route::get('purchace_requests', 'MaintenancePurchaceRequestController@index');
+    Route::post('purchace_requests', 'MaintenancePurchaceRequestController@store');
+    Route::post('purchace_requests/{maintenance_request}/addService', 'MaintenancePurchaceRequestController@addPurchaseRequestService');
+    Route::post('purchace_requests/{maintenance_request}/save', 'MaintenancePurchaceRequestController@savePurchaseRequest');
+    Route::post('purchace_requests/{maintenance_request}/approve', 'MaintenancePurchaceRequestController@approvePurchaseRequest');
+    Route::post('purchace_requests/{maintenance_request}/upload', 'MaintenancePurchaceRequestController@uploadAttachment');
+    Route::get('purchace_requests/{maintenance_request}', 'MaintenancePurchaceRequestController@show');
+    Route::get('purchace_requests/{maintenance_request}/print', 'MaintenancePurchaceRequestController@printPurchaseRequest');
+    Route::get('purchace_requests/{maintenance_request}/download', 'MaintenancePurchaceRequestController@downloadRequestAttachment');
+    Route::delete('purchace_requests/{maintenance_request}', 'MaintenancePurchaceRequestController@destroy');
+    //</editor-fold>
+
+    /* Purchase Request */
+    //<editor-fold>
+    Route::post('purchace_requests/{maintenance_request}/addItem', 'MaintenancePurchaceRequestItemsController@addPurchaseRequestItem');
+    Route::delete('PurchaseRequestItem/{Maintenance_request_item}', 'MaintenancePurchaceRequestItemsController@deleteItem');
+    //</editor-fold>
+
+    /* Purchase Invoices */
+    //<editor-fold>
+    Route::get('Invoices', 'MaintenanceInvoicesController@index');
+    Route::post('Invoices', 'MaintenanceInvoicesController@store');
+    Route::get('Invoices/{purchaseInvoice}/edit', 'MaintenanceInvoicesController@edit');
+    Route::post('Invoices/{purchaseInvoice}/save', 'MaintenanceInvoicesController@savePurchaseInvoice');
+    Route::get('Invoices/{purchaseInvoice}', 'MaintenanceInvoicesController@show');
+    Route::put('Invoices/{purchaseInvoice}', 'MaintenanceInvoicesController@update');
+    Route::get('Invoices/{purchaseInvoice}/download', 'MaintenanceInvoicesController@downloadInvoiceAttachment');
+    Route::delete('Invoices/{purchaseInvoice}', 'MaintenanceInvoicesController@destroy');
+    Route::post('Invoices/{purchaseInvoice}/approve', 'MaintenanceInvoicesController@approveMaintenanceInvoice');
+    //</editor-fold>
+
+    /* Purchase Invoices */
+    //<editor-fold>
+    Route::post('Invoices/{purchaseInvoice}/addItem', 'MaintenanceEntriesController@addInvoiceItem');
+    Route::delete('Invoices/{invoiceItem}/deleteItem', 'MaintenanceEntriesController@deleteeInvoiceItem');
+    //</editor-fold>
+
+
+    /* Issue Orders */
+    //<editor-fold>
+    Route::get('IssueOrders', 'MaintenanceIssueOrdersController@index');
+    Route::post('IssueOrders', 'MaintenanceIssueOrdersController@store');
+    Route::get('IssueOrders/{MaintenanceIssueOrder}', 'MaintenanceIssueOrdersController@show');
+    Route::get('IssueOrders/{MaintenanceIssueOrder}/download', 'MaintenanceIssueOrdersController@downloadOrderAttachment');
+    Route::delete('IssueOrders/{MaintenanceIssueOrder}', 'MaintenanceIssueOrdersController@destroy');
+    //</editor-fold>
+
+    /* Store Items Quantities */
+    //<editor-fold>
+    //    Route::post('StoreItemEntries','StoreItemEntryController@store');
+    Route::get('StoreItemQuantities/{storeItem}/newEntry', 'MaintenanceIssuesController@addNewQuantity');
+    Route::get('StoreItemQuantities/{storeItem}/newIssue', 'MaintenanceIssuesController@issueFreeQuantity');
+    Route::get('StoreItemQuantities/{storeItemQuantity}/newReservedIssue', 'MaintenanceIssuesController@issueReservedQuantity');
+    //</editor-fold>
+    /* Store Items Issues */
+
+    //<editor-fold>
+    Route::post('StoreItemIssues/IssueFreeMaterial/{id}', 'MaintenanceIssuesController@issueQuantity');
+    Route::post('IssueOrders/{issueOrder}/save', 'MaintenanceIssuesController@issuesSaved');
+    Route::delete('StoreItemIssues/{issue}', 'MaintenanceIssuesController@removeIssue');
+    //</editor-fold>
+
+    /* AJAX Requests */
+    //<editor-fold>
+    Route::post('item_details', 'MaintenanceRequestsController@getItemDetails');
+    //</editor-fold>
+
+    /* Reports Requests */
+    //<editor-fold>
+    //////////landing page to choose report type ///////////////
+    Route::get('/reports', 'MaintenanceReportsController@index');
 
 
 

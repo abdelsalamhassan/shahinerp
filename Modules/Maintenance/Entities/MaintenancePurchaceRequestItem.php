@@ -3,8 +3,33 @@
 namespace Modules\Maintenance\Entities;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Modules\Management\Entities\User;
 
 class MaintenancePurchaceRequestItem extends Model
 {
-    protected $fillable = [];
+    use SoftDeletes;
+    protected $fillable = [
+        'request_id',
+        'item_id',
+        'quantity',
+        'stock_quantity',
+        'item_notes',
+        'added_by',
+    ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class,'added_by');
+    }
+
+    public function MaintenanceItem()
+    {
+        return $this->belongsTo(MaintenanceItem::class,'item_id');
+    }
+
+    public function kitchenRequest()
+    {
+       return $this->belongsTo(MaintenancePurchaceRequest::class,'request_id');
+    }
 }
