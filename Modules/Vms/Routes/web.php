@@ -363,4 +363,21 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
 //    Route::put('ExternalMaintenance/{maintenanceService}','VehicleMaintenanceServiceController@update');
     Route::delete('ExternalMaintenance/{maintenanceService}','VehicleMaintenanceServiceController@destroy');
     //</editor-fold>
+
+
+    /* Purchase Invoices */
+    //<editor-fold>
+    Route::get('JobOrders','VehicleMaintenanceJobOrderController@index');
+    Route::post('JobOrders','VehicleMaintenanceJobOrderController@store');
+    Route::get('JobOrders/{card}','VehicleMaintenanceJobOrderController@show');
+    Route::get('JobOrders/{card}/edit','VehicleMaintenanceJobOrderController@edit');
+//    Route::post('JobOrders/{card}/addItem','VehicleMaintenanceJobOrderController@addPurchaseInvoiceItem');
+//    Route::post('JobOrders/{card}/addService','VehicleMaintenanceJobOrderController@addPurchaseInvoiceService');
+//    Route::post('JobOrders/{card}/save','VehicleMaintenanceJobOrderController@savePurchaseInvoice');
+    Route::put('JobOrders/{card}','VehicleMaintenanceJobOrderController@update');
+//    Route::get('JobOrders/{card}/download','VehicleMaintenanceJobOrderController@downloadInvoiceAttachment');
+//    Route::delete('JobOrders/{card}','VehicleMaintenanceJobOrderController@destroy');
+//    Route::delete('JobOrders/{card}','VehicleMaintenanceJobOrderController@deleteItem');
+//    Route::delete('JobOrders/{card}','VehicleMaintenanceJobOrderController@deleteService');
+    //</editor-fold>
 });

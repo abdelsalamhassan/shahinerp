@@ -55,7 +55,7 @@
                                                     </div>
                                                     <div class="form-group col-md-2">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.required_quantity')}}</label>
-                                                        <input name="quantity" id="item_quantity" type="number" min="1" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
+                                                        <input name="quantity" id="item_quantity" type="number" min="1" step="0.01" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
                                                     </div>
                                                     <div class="form-group col-md-2">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.unit_price')}}</label>
@@ -160,14 +160,24 @@
                 </div>
                 <div class="panel-wrapper collapse in">
                     <div class="panel-body">
+
+                        <div class="pull-left">
+                            <h6 class="panel-title txt-dark">{{__('vms::vehicle.invoice_items')}}</h6>
+                        </div>
+
+                        <div class="clearfix"></div>
+
                         <div class="table-wrap">
                             <div class="table-responsive">
-                                <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
+                                <table class="table table-condensed table-hover table-bordered display txt-center dataTable" >
                                     <thead class="bg-primary txt-light">
                                     <tr>
                                         <th>#</th>
-                                        <th>{{__('vms::vehicle.item_description')}}</th>
-                                        <th>{{__('vms::vehicle.item')}}</th>
+                                        <th>{{__('vms::vehicle.item_type')}}</th>
+                                        <th>{{__('vms::vehicle.part_number')}}</th>
+                                        <th>{{__('vms::vehicle.trade_mark')}}</th>
+                                        {{--<th>{{__('vms::vehicle.item_description')}}</th>--}}
+                                        <th>{{__('vms::vehicle.item_unit')}}</th>
                                         <th>{{__('vms::vehicle.quantity')}}</th>
                                         <th>{{__('vms::vehicle.piece_price')}} </th>
                                         <th>{{__('vms::vehicle.total_price')}}</th>
@@ -182,12 +192,10 @@
                                     @forelse($purchaseInvoice->items as $item)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
-                                            <td>
-                                                {{--{{ $item->storeItem->itemType->item_type_ar }} -
-                                                {{ $item->storeItem->itemTrademark->item_trademark_ar }} -
-                                                {{ $item->storeItem->item_specifications }}--}}
-                                                {{ $item->storeItem->item_description }}
-                                            </td>
+                                            <td>{{ $item->storeItem->itemType->item_type_name }}</td>
+                                            <td>{{ $item->storeItem->item_specifications }}</td>
+                                            <td>{{ $item->storeItem->itemTrademark->trademark_name }}</td>
+                                            {{--<td>{{ $item->storeItem->item_description }}</td>--}}
                                             <td>{{ $item->storeItem->itemUnit->item_unit_name }}</td>
                                             <td>{{ $item->quantity }}</td>
                                             <td>{{ $item->unit_price }}</td>
@@ -211,13 +219,43 @@
                                         </tr>
                                     @empty
                                     @endforelse
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
 
+                        <hr class="light-grey-hr" />
+
+
+                        <div class="pull-left">
+                            <h6 class="panel-title txt-dark">{{__('vms::vehicle.invoice_services')}}</h6>
+                        </div>
+
+                        <div class="clearfix"></div>
+
+                        <div class="table-wrap">
+                            <div class="table-responsive">
+                                <table class="table table-condensed table-hover table-bordered display txt-center dataTable" >
+                                    <thead class="bg-primary txt-light">
+                                    <tr>
+                                        <th>#</th>
+                                        <th>{{__('vms::vehicle.item_description')}}</th>
+                                        <th>{{__('vms::vehicle.item_unit')}}</th>
+                                        <th>{{__('vms::vehicle.quantity')}}</th>
+                                        <th>{{__('vms::vehicle.piece_price')}} </th>
+                                        <th>{{__('vms::vehicle.total_price')}}</th>
+                                        <th>{{__('vms::vehicle.notes')}}</th>
+                                        <th>{{__('vms::vehicle.added_by')}}</th>
+                                        <th>{{__('vms::vehicle.added_date')}}</th>
+                                        <th>{{__('vms::vehicle.options')}}</th>
+                                    </tr>
+                                    </thead>
+
+                                    <tbody>
                                     @forelse($purchaseInvoice->services as $service)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
-                                            <td>
-                                                {{ $service->service_description }}
-                                            </td>
+                                            <td>{{ $service->service_description }}</td>
                                             <td>{{ $service->unit->item_unit_name }}</td>
                                             <td>{{ $service->quantity }}</td>
                                             <td>{{ $service->unit_price }}</td>
@@ -287,7 +325,7 @@
     <script>
         $(document).ready(function(){
             $('#item_quantity,#item_unit_price').change(function(){
-                var quantity    = parseInt($('#item_quantity').val());
+                var quantity    = parseFloat($('#item_quantity').val());
                 var unitPrice   = parseFloat($('#item_unit_price').val());//($(this).val()).toFixed(2)
                 if(!isNaN(quantity) && !isNaN(unitPrice) && quantity > 0 && unitPrice > 0){
                     $('#item_unit_price').val(unitPrice.toFixed(2));

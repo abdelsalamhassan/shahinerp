@@ -28,4 +28,9 @@ class KitchenRequestItem extends Model
     {
         return $this->belongsTo(KitchenItem::class,'item_id');
     }
+
+    public function kitchenRequest()
+    {
+        return $this->belongsTo(kitchenRequest::class,'request_id');
+    }
 }

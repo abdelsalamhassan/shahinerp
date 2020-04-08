@@ -27,7 +27,10 @@
                                                 <thead class="bg-primary txt-light">
                                                 <tr>
                                                     <th>#</th>
-                                                    <th>{{__('vms::vehicle.item_name')}}</th>
+                                                    <th>{{__('vms::vehicle.item_type')}}</th>
+                                                    <th>{{__('vms::vehicle.part_number')}}</th>
+                                                    <th>{{__('vms::vehicle.trade_mark')}}</th>
+                                                    {{--<th>{{__('vms::vehicle.item_name')}}</th>--}}
                                                     <th>{{__('vms::vehicle.unit')}}</th>
                                                     <th>{{__('vms::vehicle.quantity')}}</th>
                                                     <th>{{__('vms::vehicle.options')}}</th>
@@ -37,7 +40,10 @@
                                                 @forelse($itemsFreeQuantities as $freeQuantity)
                                                     <tr>
                                                         <td>{{$loop->iteration}}</td>
-                                                        <td>{{ $freeQuantity->item_description }}</td>
+                                                        <td>{{ $freeQuantity->itemType->item_type_name }}</td>
+                                                        <td>{{ $freeQuantity->item_specifications }}</td>
+                                                        <td>{{ $freeQuantity->itemTrademark->trademark_name }}</td>
+                                                        {{--<td>{{ $freeQuantity->item_description }}</td>--}}
                                                         <td>{{ $freeQuantity->itemUnit->item_unit_name }}</td>
                                                         <td>{{ intval($freeQuantity->itemFreeQuantity())}}</td>
                                                         <td>
@@ -71,10 +77,13 @@
                                                 <thead class="bg-primary txt-light">
                                                 <tr>
                                                     <th>#</th>
-                                                    <th>{{__('vms::vehicle.item_name')}}</th>
+                                                    <th>{{__('vms::vehicle.item_type')}}</th>
+                                                    <th>{{__('vms::vehicle.part_number')}}</th>
+                                                    <th>{{__('vms::vehicle.trade_mark')}}</th>
+                                                    {{--<th>{{__('vms::vehicle.item_name')}}</th>--}}
                                                     <th>{{__('vms::vehicle.unit')}}</th>
                                                     <th>{{__('vms::vehicle.quantity')}}</th>
-                                                    <th>{{__('vms::vehicle.StoreItemQuantities')}}</th>
+                                                    <th>{{__('vms::vehicle.itemFor')}}</th>
                                                     <th>{{__('vms::vehicle.options')}}</th>
                                                 </tr>
                                                 </thead>
@@ -83,7 +92,10 @@
                                                     @foreach($reservation->itemReservedQuantities as $reservedQuantity)
                                                     <tr>
                                                         <td>{{$loop->iteration}}</td>
-                                                        <td>{{ $reservation->item_description }}</td>
+                                                        <td>{{ $reservation->itemType->item_type_name }}</td>
+                                                        <td>{{ $reservation->item_specifications }}</td>
+                                                        <td>{{ $reservation->itemTrademark->trademark_name }}</td>
+                                                        {{--<td>{{ $reservation->item_description }}</td>--}}
                                                         <td>{{ $reservation->itemUnit->item_unit_name }}</td>
                                                         <td>{{ $reservedQuantity->available_quantity }}</td>
                                                         <td>

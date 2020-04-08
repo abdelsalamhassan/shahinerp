@@ -273,4 +273,21 @@ class KitchenRequestsController extends Controller
         $item = KitchenItem::findorfail($request->item)->load('itemPrimaryUnit:id,item_unit_ar')->load('itemSecondaryUnit:id,item_unit_ar');
         return response()->json($item);
     }
+
+    public function deleteItem(KitchenRequestItem $kitchen_request_item)
+    {
+        if(!Auth::user()->hasPermission('Kitchen Request Items','Delete')){
+            abort(403);
+        }
+        if(!$kitchen_request_item->kitchenRequest->is_saved){
+
+            if($kitchen_request_item->delete()){
+                return back()->with('success_msg','تمت عملية الحذف بنجاح');
+            }else{
+                return back()->withErrors(['error_msg'=>'فشلت عملية حذف عنصر أمر الشراء']);
+            }
+        }else{
+            return back()->withErrors(['error_msg'=>'لا يمكن حذف أمر عنصر الشراء المحفوظ']);
+        }
+    }
 }

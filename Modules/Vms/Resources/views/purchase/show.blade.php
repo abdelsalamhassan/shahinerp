@@ -169,13 +169,23 @@
                 </div>
                 <div class="panel-wrapper collapse in">
                     <div class="panel-body">
+
+                        <div class="pull-left">
+                            <h6 class="panel-title txt-dark">{{__('vms::vehicle.purchace_request_items')}}</h6>
+                        </div>
+
+                        <div class="clearfix"></div>
+
                         <div class="table-wrap">
                             <div class="table-responsive">
-                                <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
+                                <table class="table table-condensed table-hover table-bordered display txt-center dataTable" >
                                     <thead class="bg-primary txt-light">
                                     <tr>
                                         <th>#</th>
-                                        <th>{{__('vms::vehicle.item_description')}}</th>
+                                        <th>{{__('vms::vehicle.item_type')}}</th>
+                                        <th>{{__('vms::vehicle.part_number')}}</th>
+                                        <th>{{__('vms::vehicle.trade_mark')}}</th>
+                                        {{--<th>{{__('vms::vehicle.item_description')}}</th>--}}
                                         <th>{{__('vms::vehicle.unit')}}</th>
                                         <th>{{__('vms::vehicle.required_quantity')}}</th>
                                         <th>{{__('vms::vehicle.stock_quantity')}}</th>
@@ -191,10 +201,10 @@
                                     @forelse($purchaseRequest->items as $item)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
-                                            <td>
-
-                                                {{ $item->storeItem->item_description }}
-                                            </td>
+                                            <td>{{ $item->storeItem->itemType->item_type_name }}</td>
+                                            <td>{{ $item->storeItem->item_specifications }}</td>
+                                            <td>{{ $item->storeItem->itemTrademark->trademark_name }}</td>
+                                            {{--<td>{{ $item->storeItem->item_description }}</td>--}}
                                             <td>{{ $item->storeItem->itemUnit->item_unit_name }}</td>
                                             <td>{{ $item->quantity }}</td>
                                             <td>{{ $item->stock_quantity }}</td>
@@ -218,7 +228,39 @@
                                         </tr>
                                     @empty
                                     @endforelse
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
 
+                        <hr class="light-grey-hr" />
+
+
+                        <div class="pull-left">
+                            <h6 class="panel-title txt-dark">{{__('vms::vehicle.purchace_request_services')}}</h6>
+                        </div>
+
+                        <div class="clearfix"></div>
+
+                        <div class="table-wrap">
+                            <div class="table-responsive">
+                                <table class="table table-condensed table-hover table-bordered display txt-center dataTable" >
+                                    <thead class="bg-primary txt-light">
+                                    <tr>
+                                        <th>#</th>
+                                        <th>{{__('vms::vehicle.item_description')}}</th>
+                                        <th>{{__('vms::vehicle.unit')}}</th>
+                                        <th>{{__('vms::vehicle.required_quantity')}}</th>
+                                        <th>{{__('vms::vehicle.stock_quantity')}}</th>
+                                        <th>{{__('vms::vehicle.vehicle_no')}}</th>
+                                        <th>{{__('vms::vehicle.notes')}}</th>
+                                        <th>{{__('vms::vehicle.added_by')}}</th>
+                                        <th>{{__('vms::vehicle.added_date')}}</th>
+                                        <th>{{__('vms::vehicle.options')}}</th>
+                                    </tr>
+                                    </thead>
+
+                                    <tbody>
                                     @forelse($purchaseRequest->services as $service)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
@@ -252,7 +294,9 @@
                                 </table>
                             </div>
                         </div>
+
                         <hr class="light-grey-hr" />
+
                         <div class="row">
                             <div class="col-sm-4">
                             </div>

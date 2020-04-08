@@ -19,8 +19,8 @@ class CreatePurchaseRequestItemsTable extends Migration
             $table->integer('request_id')->unsigned();
             $table->integer('store_item_id')->unsigned();
             $table->integer('vehicle_id')->unsigned()->nullable()->default(null);
-            $table->integer('quantity');
-            $table->integer('stock_quantity');
+            $table->decimal('quantity',12,2);
+            $table->decimal('stock_quantity',12,2);
             $table->text('item_notes')->nullable()->default(null);
             $table->integer('added_by')->unsigned();
 

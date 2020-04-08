@@ -16,7 +16,10 @@
                                 <thead class="bg-primary txt-light">
                                 <tr>
                                     <th>#</th>
-                                    <th>{{__('vms::vehicle.store_item_name')}}</th>
+                                    <th>{{__('vms::vehicle.item_type')}}</th>
+                                    <th>{{__('vms::vehicle.part_number')}}</th>
+                                    <th>{{__('vms::vehicle.trade_mark')}}</th>
+                                    {{--<th>{{__('vms::vehicle.store_item_name')}}</th>--}}
                                     <th>{{__('vms::vehicle.unit')}}</th>
                                     <th>{{__('vms::vehicle.quantity')}}</th>
                                     <th>{{__('vms::vehicle.issued_for')}}</th>
@@ -32,12 +35,10 @@
                                 @forelse($storeIssues as $issue)
                                     <tr>
                                         <td>{{$loop->iteration}}</td>
-                                        <td>
-                                            {{--{{ $issue->storeItem->itemType->item_type_ar }} -
-                                            {{ $issue->storeItem->itemTrademark->item_trademark_ar }} -
-                                            {{ $issue->storeItem->item_specifications }}--}}
-                                            {{ $issue->storeItem->item_description }}
-                                        </td>
+                                        <td>{{ $issue->storeItem->itemType->item_type_name }}</td>
+                                        <td>{{ $issue->storeItem->item_specifications }}</td>
+                                        <td>{{ $issue->storeItem->itemTrademark->trademark_name }}</td>
+                                        {{--<td>{{ $issue->storeItem->item_description }}</td>--}}
                                         <td>{{ $issue->storeItem->itemUnit->item_unit_name }}</td>
                                         <td>{{$issue->quantity}}</td>
                                         <td>

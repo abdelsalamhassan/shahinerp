@@ -19,4 +19,14 @@ class VehicleModel extends Model
     public function tradeMark(){
         return $this->belongsTo(VehicleTrademark::class,'vehicle_trademark_id');
     }
+
+    /* Defineing accessors */
+    public function getModelNameAttribute(){
+        if(app()->getLocale() == 'en'){
+            return $this->vehicle_model_en;
+        }else{
+            return $this->vehicle_model_ar;
+        }
+    }
+    /* End Of Defineing accessors */
 }

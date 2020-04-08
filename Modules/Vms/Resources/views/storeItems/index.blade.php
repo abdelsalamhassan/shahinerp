@@ -113,16 +113,16 @@
                                         <tr>
                                             <th>#</th>
 
-                                            <th>{{__('vms::vehicle.add_item_type')}}</th>
-                                            {{--<th>نوع المادة</th>
-                                            <th>العلامة التجارية</th>
-                                            <th>مواصفات المادة</th>--}}
                                             <th>{{__('vms::vehicle.item_classification')}}</th>
+                                            <th>{{__('vms::vehicle.item_type')}}</th>
+                                            <th>{{__('vms::vehicle.part_number')}}</th>
+                                            <th>{{__('vms::vehicle.trade_mark')}}</th>
+                                            {{--<th>{{__('vms::vehicle.item_classification')}}</th>--}}
                                             <th>{{__('vms::vehicle.item_unit')}}</th>
                                             <th>{{__('vms::vehicle.maxQuant')}}</th>
                                             <th>{{__('vms::vehicle.allQuantity')}}</th>
                                             <th>{{__('vms::vehicle.freeQuantity')}}</th>
-                                            <th>{{__('vms::vehicle.add_item_type')}}</th>
+                                            <th>{{__('vms::vehicle.allocatedQuantity')}}</th>
                                             <th>{{__('vms::vehicle.added_by')}}</th>
                                             <th>{{__('vms::vehicle.added_date')}}</th>
 
@@ -135,10 +135,10 @@
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
                                             <td>{{$storeItem->itemType->itemClassification->item_class_name}}</td>
-                                            {{--<td>{{$storeItem->itemType->item_type_ar}}</td>
-                                            <td>{{$storeItem->itemTrademark->item_trademark_ar}}</td>
-                                            <td>{{$storeItem->item_specifications}}</td>--}}
-                                            <td>{{$storeItem->item_description }}</td>
+                                            <td>{{$storeItem->itemType->item_type_name}}</td>
+                                            <td>{{$storeItem->item_specifications}}</td>
+                                            <td>{{$storeItem->itemTrademark->trademark_name}}</td>
+                                            {{--<td>{{$storeItem->item_description }}</td>--}}
                                             <td>{{$storeItem->itemUnit->item_unit_name }}</td>
                                             <td>@if(!is_null($storeItem->maximum_quantity)){{$storeItem->maximum_quantity}}@else{{'--'}}@endif</td>
                                             <td>{{$storeItem->itemTotalQuantity()}}</td>

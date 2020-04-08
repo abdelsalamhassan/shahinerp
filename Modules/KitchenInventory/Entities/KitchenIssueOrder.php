@@ -9,7 +9,6 @@ use Modules\Management\Entities\User;
 class KitchenIssueOrder extends Model
 {
     use SoftDeletes;
-    protected $fillable = [];
 
     protected $appends = [
         'price' 
