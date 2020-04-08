@@ -51,15 +51,25 @@
                                                       </div>
 
                                               <div class="form-group"> <div class="form-group col-md-5">
-                                                      <label class="control-label mb-10 text-left"> وحده الصنف </label>
-                                                      <select name="maintenance_unit_id" id="maintenance_unit_id" required class="select2" style="direction: ltr" >
+                                                      <label class="control-label mb-10 text-left"> وحده الصنف الرئيسيه </label>
+                                                      <select name="item_primary_unit_id" id="item_primary_unit_id" required class="select2" style="direction: ltr" >
                                                           <option>Pick One</option>
                                                           @forelse($units as $unit)
-                                                              <option value="{{$unit->id}}" {{$unit->id == $item->maintenance_unit_id ? 'selected' :''}}>{{$unit->unit_name_ar}}</option>
+                                                              <option value="{{$unit->id}}" {{$unit->id == $item->item_primary_unit_id ? 'selected' :''}}>{{$unit->unit_name_en}}</option>
                                                           @empty
                                                           @endforelse
                                                       </select>
                                                   </div>
+                                                  <div class="form-group"> <div class="form-group col-md-5">
+                                                          <label class="control-label mb-10 text-left"> وحده الصنف الفرعيه </label>
+                                                          <select name="item_secondary_unit_id" id="maintenance_item_secondary_unit_id" required class="select2" style="direction: ltr" >
+                                                              <option>Pick One</option>
+                                                              @forelse($units as $unit)
+                                                                  <option value="{{$unit->id}}" {{$unit->id == $item->item_secondary_unit_id ? 'selected' :''}}>{{$unit->unit_name_en}}</option>
+                                                              @empty
+                                                              @endforelse
+                                                          </select>
+                                                      </div>
                                               </div>
                                                  <div class="form-group col-md-5">
                                                         <label class="control-label mb-10 text-left"> رف الصنف </label>

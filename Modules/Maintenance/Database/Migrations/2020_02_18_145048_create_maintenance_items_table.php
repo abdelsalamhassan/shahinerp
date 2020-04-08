@@ -22,8 +22,8 @@ class CreateMaintenanceItemsTable extends Migration
                 $table->string('item_description');
                 $table->string('item_image')->nullable()->default(null);
 
-                $table->integer('maintenance_unit_id')->unsigned()->nullable();
-                $table->foreign('maintenance_unit_id')->references('id')->on('maintenance_units')->onDelete('set null');//units foreign key
+//                $table->integer('maintenance_unit_id')->unsigned()->nullable();
+//                $table->foreign('maintenance_unit_id')->references('id')->on('maintenance_units')->onDelete('set null');//units foreign key
 
                 $table->integer('maintenance_machine_id')->unsigned()->nullable();
                 $table->foreign('maintenance_machine_id')->references('id')->on('maintenance_machines')->onDelete('set null');//machines foreign key
@@ -33,6 +33,12 @@ class CreateMaintenanceItemsTable extends Migration
 
                 $table->integer('maintenance_type_id')->unsigned()->nullable();
                 $table->foreign('maintenance_type_id')->references('id')->on('maintenance_types')->onDelete('set null');//type foreign key
+
+            $table->integer('item_primary_unit_id')->unsigned();
+            $table->foreign('item_primary_unit_id')->references('id')->on('maintenance_units');
+
+            $table->integer('item_secondary_unit_id')->unsigned()->nullable()->default(null);
+            $table->foreign('item_secondary_unit_id')->references('id')->on('maintenance_units');
 
                 $table->integer('added_by')->unsigned()->nullable();
                 $table->foreign('added_by')->references('id')->on('users')->onDelete('set null');//users foreign key
