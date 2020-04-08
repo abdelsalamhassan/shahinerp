@@ -11,7 +11,7 @@ use Illuminate\Http\Request;
 | is assigned the "api" middleware group. Enjoy building your API!
 |
 */
-
+// DecryptPluralSightVideos /F "C:\Users\alisamy\AppData\Local\Pluralsight\courses" /DB "C:\Users\alisamy\AppData\Local\Pluralsight\pluralsight.db" /TRANS  /OUT "C:\Course"
 // Route::middleware('auth:api')->get('/user', function (Request $request) {
 //     return $request->user();
 // });

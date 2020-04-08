@@ -3,9 +3,6 @@
 @section('pageContent')
 
 
-
-
-
     <ul id="dashboard_maintenance" class="collapse-level-1 collapse in" aria-expanded="true" style="">
 
         {{--/////////////////////////////////////1st//////////////////////////////////////////////////--}}
@@ -180,7 +177,38 @@
 
         {{--/////////////////////////////////////1st//////////////////////////////////////////////////--}}
 
+      
+
+
         <li>
+            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+                <div class="panel panel-default card-view pa-0 bg-gradient3">
+                    <div class="panel-wrapper collapse in">
+                        <div class="panel-body pa-0">
+                            <div class="sm-data-box">
+                                <div class="container-fluid">
+                                    <div class="row">
+                                        <a href="http://al-shahin.lo/maintenance/requests">
+                                            <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
+                                                <span class="txt-light block counter"><span class=""></span></span>
+                                                <span class="weight-500 uppercase-font block txt-light">Request maintenance</span>
+                                            </div>
+                                            <div class="col-xs-6 text-center  pl-0 pr-0 data-wrap-right">
+                                                <i class="icon-envelope-letter data-right-rep-icon txt-light"></i>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </li>
+
+        {{--/////////////////////////////////////1st//////////////////////////////////////////////////--}}
+        
+          <li>
             <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
                 <div class="panel panel-default card-view pa-0 bg-gradient2">
                     <div class="panel-wrapper collapse in">
@@ -208,11 +236,35 @@
 
         {{--/////////////////////////////////////1st//////////////////////////////////////////////////--}}
 
+        <li>
+            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+                <div class="panel panel-default card-view pa-0 bg-gradient">
+                    <div class="panel-wrapper collapse in">
+                        <div class="panel-body pa-0">
+                            <div class="sm-data-box">
+                                <div class="container-fluid">
+                                    <div class="row">
+                                        <a href="http://al-shahin.lo/maintenance/user_machines">
+                                            <div class="col-xs-6 text-center pl-0 pr-0 txt-light data-wrap-left">
+                                                <span class="block counter"><span class=""></span></span>
+                                                <span class="weight-500 uppercase-font block">Machine Formers</span>
+                                            </div>
+                                            <div class="col-xs-6 text-center  pl-0 pr-0 txt-light data-wrap-right">
+                                                <i class="icon-mustache  data-right-rep-icon txt-light"></i>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </li>
+
+        {{--/////////////////////////////////////1st//////////////////////////////////////////////////--}}
 
     </ul>
-
-
-
 
 
 @stop
