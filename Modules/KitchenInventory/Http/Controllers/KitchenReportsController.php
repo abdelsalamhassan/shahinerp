@@ -3,9 +3,11 @@
 namespace Modules\KitchenInventory\Http\Controllers;
 
 use Carbon\Carbon;
+use function dd;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Collection;
 use Modules\KitchenInventory\Entities\KitchenEntry;
 use Modules\KitchenInventory\Entities\KitchenInvoice;
 use Modules\KitchenInventory\Entities\KitchenIssue;
@@ -77,26 +79,54 @@ class KitchenReportsController extends Controller
             'start_date' => 'required|date|before:end_date',
             'end_date' => 'required|date|after:start_date',
         ]);
-
-        $entries = KitchenEntry::with(['user', 'kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
+        $is_totals_report = $request->chck_total_entries;
+        if($is_totals_report){
+            $entries = KitchenEntry::with([ 'kitchenItem', 'kitchenItem.itemSecondaryUnit'])
                 ->whereHas('kitchenInvoice',function ($query) use ($request){
-                $query->whereBetween('invoice_date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
+                    $query->whereBetween('invoice_date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
+                })->groupBy(['item_id'])->selectRaw('item_id,sum(secondary_unit_quantity) as tot_quantity,sum(total_price) as tot_price')->get();
+        }else{
+            $entries = KitchenEntry::with(['user', 'kitchenItem', 'kitchenRequest', 'kitchenInvoice', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
+                ->whereHas('kitchenInvoice',function ($query) use ($request){
+                    $query->whereBetween('invoice_date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
                 })->get();
-
+        }
         /*
          * whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
             ->
          * */
 
         if ($request->export_xls) {
-            return (new EntriesReportCollection($entries))
-                ->downloadExcel(
-                    'entriesReport.xlsx',
-                    $writerType = null,
-                    $headings = true
-                );
+            if(!$is_totals_report){
+                return (new EntriesReportCollection($entries))
+                    ->downloadExcel(
+                        'entriesReport.xlsx',
+                        $writerType = null,
+                        $headings = true
+                    );
+            }else{
+                $exported_data = [[
+                    'م',
+                    'اسم الصنف',
+                    'وحدة الصنف',
+                    'الكميه',
+                    'السعر'
+                ]];
+
+                $counter = 0;
+                foreach ($entries as $entry){
+                    $exported_data[]=[
+                        ++$counter,
+                        $entry->kitchenItem->item_description_ar,
+                        $entry->kitchenItem->itemSecondaryUnit->item_unit_ar,
+                        $entry->tot_quantity,
+                        $entry->tot_price
+                    ];
+                }
+                return (Collection::make($exported_data))->downloadExcel('entriesReport.xlsx');
+            }
         }
-        return view('kitcheninventory::reports.entry', compact('entries'));
+        return view('kitcheninventory::reports.entry', compact(['entries','is_totals_report']));
 
     }
 
@@ -111,23 +141,62 @@ class KitchenReportsController extends Controller
     public function issueReport(Request $request)
     {
         $request->validate([
-            'start_date' => 'required|date|before:end_date',
-            'end_date' => 'required|date|after:start_date',
+            'start_date'    => 'required|date|before_or_equal:end_date',
+            'end_date'      => 'required|date|after_or_equal:start_date',
         ]);
-        $issues = KitchenIssue::whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
-            ->with(['issueOrder', 'item', 'issueQuantities'])
-            ->get();
+        $is_totals_report = $request->chck_total_issues;
 
-        if ($request->export_xls) {
-            return (new IssuesReportCollection($issues))
-                ->downloadExcel(
-                    'issuesReport.xlsx',
-                    $writerType = null,
-                    $headings = true
-                );
+
+        if($is_totals_report){
+            $issues = KitchenIssue::whereHas('issueOrder',function ($query) use ($request){
+                $query->whereBetween('date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
+            })
+                ->with(['issueOrder', 'item.itemSecondaryUnit'])
+                ->groupBy(['item_id'])
+                ->selectRaw('item_id,sum(total_secondary_quantity) as tot_quantity,sum(total_price) as tot_price')
+                ->get();
+        }else{
+
+            $issues = KitchenIssue::whereHas('issueOrder',function ($query) use ($request){
+                $query->whereBetween('date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
+            })
+//whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
+                ->with(['issueOrder', 'item', 'issueQuantities'])
+                ->get();
         }
 
-        return view('kitcheninventory::reports.issue', compact('issues'));
+        if ($request->export_xls) {
+            if(!$is_totals_report){
+                return (new IssuesReportCollection($issues))
+                    ->downloadExcel(
+                        'issuesReport.xlsx',
+                        $writerType = null,
+                        $headings = true
+                    );
+            }else{
+                $exported_data = [[
+                    'م',
+                    'اسم الصنف',
+                    'وحدة الصنف',
+                    'الكميه',
+                    'السعر'
+                ]];
+
+                $counter = 0;
+                foreach ($issues as $issue){
+                    $exported_data[]=[
+                        ++$counter,
+                        $issue->item->item_description_ar,
+                        $issue->item->itemSecondaryUnit->item_unit_ar,
+                        $issue->tot_quantity,
+                        $issue->tot_price
+                    ];
+                }
+                return (Collection::make($exported_data))->downloadExcel('issuesReport.xlsx');
+            }
+        }
+
+        return view('kitcheninventory::reports.issue', compact(['issues','is_totals_report']));
     }
 
     /**3

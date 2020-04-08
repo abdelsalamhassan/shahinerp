@@ -23,8 +23,8 @@ class CreateStoreItemEntryQuantityLogsTable extends Migration
             $table->integer('store_item_id')->unsigned();
             $table->integer('store_item_entry_id')->unsigned()->nullable();
             $table->integer('vehicle_id')->unsigned()->nullable();
-            $table->integer('entry_quantity');
-            $table->integer('available_quantity');
+            $table->decimal('entry_quantity',12,2);
+            $table->decimal('available_quantity',12,2);
             $table->decimal('entry_unit_price',12,2);
             $table->decimal('avg_unit_price',12,2);
             $table->integer('parent_quantity_id')->unsigned()->nullable();

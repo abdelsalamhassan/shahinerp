@@ -72,13 +72,19 @@
                                         </div>
                                     </div>
                                 </div>
-                                <br>
-                                <div class="form-group">
+                                <br />
+                                <div class="row">
                                     <div class='col-sm-12'>
                                         <div class="form-group">
                                             <div class="checkbox checkbox-danger">
                                                 <input type="checkbox" name="export_xls" value='true'>
                                                 <label for="checkbox_1"><span class="fa fa-file-excel-o"> Excel </span></label>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <div class="checkbox checkbox-danger">
+                                                <input type="checkbox" id="chck_total_entries" name="chck_total_entries" value="1">
+                                                <label for="chck_total_entries"> تقرير إجمالى </label>
                                             </div>
                                         </div>
                                     </div>
@@ -157,6 +163,12 @@
                                             <div class="checkbox checkbox-danger">
                                                 <input type="checkbox" name="export_xls" value='true'>
                                                 <label for="checkbox_1"><span class="fa fa-file-excel-o"> Excel </span></label>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <div class="checkbox checkbox-danger">
+                                                <input type="checkbox" id="chck_total_issues" name="chck_total_issues" value="1">
+                                                <label for="chck_total_entries"> تقرير إجمالى </label>
                                             </div>
                                         </div>
                                     </div>
@@ -849,10 +861,14 @@
     <script>
         var today = new Date();
         today.setDate(today.getDate());
-        $('.datetimepicker1').datetimepicker({
+        /*$('.datetimepicker1').datetimepicker({
             maxDate: today
         });
         $('.datetimepickerDate').datetimepicker({
+            format: 'YYYY-MM-DD',
+            maxDate: today
+        });*/
+        $('div.datetimepicker1 input,div.datetimepickerDate input').datetimepicker({
             format: 'YYYY-MM-DD',
             maxDate: today
         });
