@@ -12,11 +12,11 @@ class CreateMaintenanceRequestsTable extends Migration
     {
         Schema::create('maintenance_requests', function (Blueprint $table)  {
             $table->increments('id');
-            $table->integer('request_number');
+            $table->integer('request_number')->unique();
             $table->boolean('problem_history')->default(true);
             $table->date('request_date');
 
-          //  $table->longText('request_note')->default(null);
+            $table->text('request_note')->default(null);
             $table->text('request_attachment')->nullable()->default(null);
             $table->longText('machine_request_description');
 

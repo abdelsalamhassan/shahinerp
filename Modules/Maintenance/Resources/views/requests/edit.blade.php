@@ -28,7 +28,7 @@
 
                             <div class="form-group">
                                 <label for="">رقم الطلب  </label>
-                                <input type="number" name="request_number" class="form-control input-sm " value="{{$order->request_number}}" disabled="">
+                                <input type="number" name="request_number" class="form-control input-sm " value="{{$order->request_number}}" disabled>
                             </div>
                             <div class="form-group">
                                 <label for="">اسم الماكينه </label>
@@ -57,7 +57,7 @@
                                 <div class="fileinput fileinput-new input-group" data-provides="fileinput">
                                     <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
                                     <span class="input-group-addon fileupload btn btn-info btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">Choose Photo </span>
-                                        <input type="file" name="request_attachment" value="{{$order->requet_attachment}}" >
+                                        <input type="file" name="request_attachment" value="{{$order->request_attachment}}" >
 
                                     </span> <a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text"> Remove</span></a>
                                 </div>
@@ -67,11 +67,13 @@
                                     </div>
                                 </div>
                             </div>
+                            {{--<div class="row">--}}
+                            <div class="form-group pt-30 col-lg-4">
+                                <textarea type="text" name="request_note"  class="form-control input-lg" value="" style="resize: none" placeholder="الملاحظات">{{$order->request_note}}</textarea><br>
 
-                            <div class="form-group pt-30 col-md-3">
-                                <button request="submit" class="glyphicon glyphicon-edit btn btn-primary submit_button"> تعديل </button><br>
-                            </div>
-
+                                <button request="submit" class="glyphicon glyphicon-edit btn btn-primary submit_button" > تعديل </button><br>
+                             </div>
+                            {{--</div>--}}
                         </form>
                     </div>
                     {{--<div class="form-group">--}}

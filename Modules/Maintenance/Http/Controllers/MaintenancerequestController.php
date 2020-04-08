@@ -27,7 +27,7 @@ class MaintenancerequestController extends Controller
      * Display a listing of the resource.
      * @return Response
      */
-    public function index(Request $request , MaintenanceRequest $maintenance_requests)
+    public function index(Request $request , MaintenanceRequest $maintenance_request)
     {
 
         $pageTitle = 'طلب صيانه';
@@ -35,8 +35,8 @@ class MaintenancerequestController extends Controller
         $user_machines = MaintenanceUserMachine::with(['users' , 'machines'])->where('added_by' , Auth::id())->get();
         // dd($user_machines);
         $orders = MaintenanceRequest::all();
-//dd($orders)
-        return view('maintenance::requests.index',compact('pageTitle','orders','user_machines','maintenance_requests'));
+//        $old_requests = MaintenanceRequest::where($request->maintenance_machine_id , 'maintenance_machine_id')->get();
+        return view('maintenance::requests.index',compact('pageTitle','orders','user_machines','maintenance_request'));
     }//end of index function
 
 
@@ -62,7 +62,7 @@ class MaintenancerequestController extends Controller
           //  'problem_history' => 'required',
             'request_attachment'=>'required',
                'machine_request_description'=>'required',
-             // 'request_note' => 'required',
+               'request_note' => 'required',
               'maintenance_machine_id' => 'required|exists:maintenance_machines,id',
            ]);//end validation
 
@@ -72,10 +72,11 @@ class MaintenancerequestController extends Controller
                  'request_date'      => date('Y-m-d'),
                // 'request_number' => $request->request_number,
                'problem_history' =>($request->problem_history)?true:false,
+               'request_note' =>$request->request_note,
 
                'machine_request_description' => $request->machine_request_description,
                 'maintenance_machine_id' => $request->maintenance_machine_id,
-                'added_by' => Auth::id(),
+                'added_by' => Auth::user()->id
             ]);
         if ($request->hasFile('request_attachment')) {
             // Storage::delete($order->request_attachment);
@@ -204,14 +205,9 @@ class MaintenancerequestController extends Controller
     }//end of edit function
 
 
-    /**
-     * @param Request $request
-     * @param MaintenanceRequest $maintenance_requests
-     * @return $this|\Illuminate\Http\RedirectResponse
-     */
-    public function update(Request $request, MaintenanceRequest $maintenance_requests)
+    public function update(Request $request, MaintenanceRequest $maintenance_requests )
     {
-        dd($request->all());
+//        dd($maintenance_requests);
         $request->validate([
             'machine_request_description'=>'required',
             'maintenance_machine_id' => 'required|exists:maintenance_machines,id',
@@ -226,12 +222,11 @@ class MaintenancerequestController extends Controller
                 return back()->withErrors(['error_msg' => 'فشلت عملية إضافة المرفق']);
             }
         }//end if to save attachment
-        dd($maintenance_requests);
-//        $maintenance_requests->request_date = false;
-        $maintenance_requests->request_number = Input::get('request_number');
-//        $maintenance_requests->problem_history = Input::get('problem_history') ;
+
         $maintenance_requests->machine_request_description = $request->machine_request_description;
         $maintenance_requests->maintenance_machine_id = $request->maintenance_machine_id;
+        $maintenance_requests->problem_history = ($request->problem_history)?true:false;
+        $maintenance_requests->request_note = $request->request_note;
 
 
         if ($maintenance_requests->save())
@@ -255,7 +250,7 @@ class MaintenancerequestController extends Controller
         if ($order->delete())
         {
             Storage::delete($order->request_attachment);
-            return back()->with('success','deleted_successfully');
+            return back()->with('success_msg','deleted_successfully');
         }
         else
         {
