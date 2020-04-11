@@ -13,10 +13,16 @@ use Modules\Maintenance\Entities\MaintenanceQuantity;
 use Modules\Maintenance\Entities\MaintenanceRequest;
 use Modules\Maintenance\Entities\MaintenanceRequestItem;
 use Modules\Maintenance\Entities\MaintenanceSupplier;
-use Auth ; 
+use Auth ;
+use Illuminate\Support\Facades\DB;
 
 class MaintenanceEntriesController extends Controller
 {
+    /**
+     * @param Request $request
+     * @param MaintenanceInvoice $purchaseInvoice
+     * @return $this|\Illuminate\Http\RedirectResponse
+     */
     public function addInvoiceItem(Request $request, MaintenanceInvoice $purchaseInvoice)
     {
         // if (!Auth::user()->hasPermission('Maintenance Invoice Items', 'Create')) {
@@ -81,7 +87,7 @@ class MaintenanceEntriesController extends Controller
         } elseif ($item->item_primary_unit_id == $item->item_secondary_unit_id && $request->unit_quantity_coefficient != 1) {
             return back()->withErrors(['error_msg' => 'معامل التحويل يجب أن تساوى 1 لأن وحدات التخزين متطابقة']);
         }
-        $item_exists = $purchaseInvoice->items()->where('item_id', '=', $request->item_id)->get();
+        $item_exists = $purchaseInvoice->entryItems()->where('item_id', '=', $request->item_id)->get();
 
         if (count($item_exists)) {
             return back()->withErrors(['error_msg' => 'تمت إضافة الصنف مسبقا للفاتورة'])->withInput($request->input());

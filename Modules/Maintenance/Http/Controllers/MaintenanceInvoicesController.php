@@ -107,11 +107,13 @@ class MaintenanceInvoicesController extends Controller
         $storeItems = MaintenanceItem::with(['itemPrimaryUnit', 'itemSecondaryUnit'])->get();
         $units = MaintenanceUnit::all();
         $requests = MaintenancePurchaceRequest::where('is_approved', '=', '1')->latest()->get();
+
         $purchaseInvoice->load([
-            'items.maintenanceItem.itemPrimaryUnit',
-            'items.maintenanceItem.itemSecondaryUnit',
-            'items.maintenanceRequest',
+            'entryItems.MaintenanceItem.itemPrimaryUnit',
+            'entryItems.MaintenanceItem.itemSecondaryUnit',
+            'entryItems.PurchaceRequest',
         ]);
+//        dd($purchaseInvoice);
 
         return view('maintenance::invoice.show', compact(['pageTitle', 'purchaseInvoice', 'storeItems', 'units', 'requests']));
     }
@@ -219,7 +221,7 @@ class MaintenanceInvoicesController extends Controller
         $request->validate([
             'invoice_notes' => 'string|nullable',
         ]);
-        if (count($purchaseInvoice->items) < 1) {
+        if (count($purchaseInvoice->entryItems) < 1) {
             return back()->withErrors(['error_msg' => 'لم تتم إضافة أى أصناف للفاتورة']);
         }
         if (Auth::user()->id == $purchaseInvoice->user->id) {
@@ -232,10 +234,10 @@ class MaintenanceInvoicesController extends Controller
             $purchaseInvoice->invoice_notes = $request->invoice_notes;
 
             if ($purchaseInvoice->save()) {
-                return back()->with('success_msg', 'تمت عملية حفظ الفاتورة بنجاح');
+                return redirect('/maintenance/Invoices/')->with('success_msg', 'تمت عملية حفظ الفاتورة بنجاح');
             } else {
-                return back()->withErrors(['error_msg' => 'فشلت عملية حفظ الفاتورة']);
-            }
+                return redirect('/maintenance/Invoices/')->withErrors(['error_msg' => 'فشلت عملية حفظ الفاتورة']);
+        }
         } else {
             return back()->withErrors(['error_msg' => 'الفاتورة غير خاصة بك']);
         }
@@ -282,11 +284,11 @@ class MaintenanceInvoicesController extends Controller
             }
             DB::commit();
 
-            return back()->with('success_msg', 'تم تعديل حالة الموافقة على فاتورة الشراء');
+            return redirect('/maintenance/Invoices/')->with('success_msg', 'تم تعديل حالة الموافقة على فاتورة الشراء');
         } catch (Exception $e) {
             DB::rollBack();
 
-            return back()->withErrors(['error_msg' => 'فشلت عملية تعديل حالة الموافقة فاتورة الشراء'])->withInput($request->input());
+            return redirect('/maintenance/Invoices/')->withErrors(['error_msg' => 'فشلت عملية تعديل حالة الموافقة فاتورة الشراء'])->withInput($request->input());
         }
     }
 }

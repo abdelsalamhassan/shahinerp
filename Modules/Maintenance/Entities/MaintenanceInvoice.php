@@ -56,4 +56,9 @@ class MaintenanceInvoice extends Model
        
     }
 
+//    public function items()
+//    {
+//        return $this->hasMany(MaintenanceItem::class , 'maintenance_item_id');
+//    }
+
 }

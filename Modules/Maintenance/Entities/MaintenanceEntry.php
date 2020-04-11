@@ -40,9 +40,9 @@ class MaintenanceEntry extends Model
         return $this->belongsTo(MaintenanceItem::class,'item_id');
     }
 
-    public function MaintenanceRequest()
+    public function PurchaceRequest()
     {
-        return $this->belongsTo(MaintenanceRequest::class,'request_id');
+        return $this->belongsTo(MaintenancePurchaceRequest::class,'request_id');
     }
 
     public function MaintenanceInvoice()

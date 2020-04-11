@@ -45,7 +45,9 @@ class MaintenancePurchaceRequestController extends Controller
         if(count($openRequest)){
             return back()->withErrors(['error_msg'=>'لديك أمر شراء تحت الإنشاء']);
         }
+
         $requestCode = date('Y').date('m').str_pad(1+MaintenancePurchaceRequest::withTrashed()->where('request_date','like', date('Y-m').'-%')->count(),4,'0',STR_PAD_LEFT);
+
         $maintenance_request = new MaintenancePurchaceRequest([
             'request_number'    => $requestCode,
             'request_date'      => date('Y-m-d'),
@@ -107,7 +109,7 @@ class MaintenancePurchaceRequestController extends Controller
             $maintenance_request->request_notes = $request->request_notes;
 
             if($maintenance_request->save()){
-                return back()->with('success_msg','تمت عملية حفظ طلب الشراء بنجاح');
+                return redirect('/maintenance/purchase_requests')->with('success_msg','تمت عملية حفظ طلب الشراء بنجاح');
             }else{
                 return back()->withErrors(['error_msg'=>'فشلت عملية حفظ طلب الشراء']);
             }
@@ -140,7 +142,7 @@ class MaintenancePurchaceRequestController extends Controller
             $maintenance_request->approved_by = Auth::user()->id;
         }
         if($maintenance_request->save()){
-            return back()->with(['success_msg'=>'تم تعديل حالة الموافقة على طلب الشراء']);
+            return redirect('/maintenance/purchase_requests')->with(['success_msg'=>'تم تعديل حالة الموافقة على طلب الشراء']);
         }else{
             return back()->withErrors(['error_msg'=>'فشلت عملية تعديل حالة الموافقة طلب الشراء']);
         }
@@ -217,8 +219,8 @@ class MaintenancePurchaceRequestController extends Controller
         // if(!Auth::user()->hasPermission('Maintenance Requests','Delete')){
         //     abort(403);
         // }
-        dd($maintenance_request);
         if(!($maintenance_request->is_saved)){
+            $maintenance_request->items()->delete();
 
             if($maintenance_request->delete()){
                 return back()->with('success_msg','تمت عملية الحذف بنجاح');

@@ -30,8 +30,8 @@ class CreateMaintenanceEntriesTable extends Migration
             $table->boolean('is_opening_balance')->default(false);
             $table->boolean('is_approved')->default(false);
             $table->integer('added_by')->unsigned();
-            $table->decimal('available_primary_quantity', 19, 4);
-            $table->decimal('available_secondary_quantity', 19, 4);
+            $table->decimal('available_primary_quantity', 19, 4)->nullable();
+            $table->decimal('available_secondary_quantity', 19, 4)->nullable();
             $table->foreign('item_id')->references('id')->on('maintenance_items');
             $table->foreign('request_id')->references('id')->on('maintenance_requests');
             $table->foreign('invoice_id')->references('id')->on('maintenance_invoices');

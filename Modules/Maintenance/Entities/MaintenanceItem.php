@@ -39,5 +39,9 @@ class MaintenanceItem extends Model
     {
         return $this->belongsTo(MaintenanceUnit::class,'item_secondary_unit_id');
     }
+    public function entries()
+    {
+        return $this->hasMany(MaintenanceEntry::class,'item_id');
+    }
 
 }

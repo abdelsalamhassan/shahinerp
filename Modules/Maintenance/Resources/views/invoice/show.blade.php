@@ -37,7 +37,7 @@
                                             <select name="item_id" id="item_id" required class="select2" style="direction: ltr">
                                                 @forelse($storeItems as $storeItem)
                                                     <option value="{{$storeItem->id}}" @if($storeItem->id == old('store_item_id')) selected @endif>
-                                                        {{ $storeItem->item_description_ar }} - ({{ $storeItem->itemPrimaryUnit->item_unit_ar }} : {{ $storeItem->itemSecondaryUnit->item_unit_ar }})
+                                                        {{ $storeItem->item_description }} - ({{ $storeItem->itemPrimaryUnit->unit_name_ar }} : {{ $storeItem->itemSecondaryUnit->unit_name_ar }})
                                                         </option>
                                                     @empty
                                                 @endforelse
@@ -139,13 +139,13 @@
                                     </thead>
 
                                     <tbody>
-                                    @forelse($purchaseInvoice->items as $item)
+                                    @forelse($purchaseInvoice->entryItems as $item)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
-                                            <td>{{ $item->kitchenItem->item_description_ar }}</td>
-                                            <td>@if($item->kitchenRequest){{ $item->kitchenRequest->request_number }}@endif</td>
-                                            <td>{{ $item->primary_unit_quantity }} {{$item->kitchenItem->itemPrimaryUnit->item_unit_ar}}</td>
-                                            <td>{{ $item->secondary_unit_quantity }} {{$item->kitchenItem->itemSecondaryUnit->item_unit_ar}}</td>
+                                            <td>{{ $item->MaintenanceItem->item_description }}</td>
+                                            <td>@if($item->PurchaceRequest){{ $item->PurchaceRequest->request_number }}@endif</td>
+                                            <td>{{ $item->primary_unit_quantity }} {{$item->MaintenanceItem->itemPrimaryUnit->unit_name_ar}}</td>
+                                            <td>{{ $item->secondary_unit_quantity }} {{$item->MaintenanceItem->itemSecondaryUnit->unit_name_ar}}</td>
                                             <td>{{ $item->primary_unit_price }}</td>
                                             <td>{{ $item->secondary_unit_price }}</td>
                                             <td>{{ $item->total_price }}</td>
