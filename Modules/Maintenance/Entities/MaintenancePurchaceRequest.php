@@ -43,6 +43,6 @@ class MaintenancePurchaceRequest extends Model
 
     public function items()
     {
-        return $this->hasMany(MaintenanceRequestItem::class,'request_id');
+        return $this->hasMany(MaintenancePurchaceRequestItem::class,'request_id');
     }
 }

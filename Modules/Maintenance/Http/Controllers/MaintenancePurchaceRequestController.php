@@ -52,7 +52,7 @@ class MaintenancePurchaceRequestController extends Controller
             'added_by'          => Auth::user()->id
         ]);
         if($maintenance_request->save()){
-            return redirect('Maintenance/purchase_requests/'.$maintenance_request->id)->with('success_msg','تم إنشاء طلب الشراء بنجاح');
+            return redirect('maintenance/purchase_requests/'.$maintenance_request->id)->with('success_msg','تم إنشاء طلب الشراء بنجاح');
         }else{
             return back()->withErrors(['error_msg'=>'فشلت عملية إنشاء طلب الشراء']);
         }
@@ -69,7 +69,9 @@ class MaintenancePurchaceRequestController extends Controller
         //     abort(403);
         // }
         $pageTitle  = 'محتويات طلب الشراء';
+
         $storeItems = MaintenanceItem::with(['itemPrimaryUnit','itemSecondaryUnit'])->get();
+//        dd($storeItems);
 
         $maintenanceRequest->load([
             'items.maintenanceItem.itemPrimaryUnit',

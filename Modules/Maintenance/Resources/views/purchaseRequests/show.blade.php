@@ -44,7 +44,7 @@
                                                             <option></option>
                                                             @forelse($storeItems as $storeItem)
                                                                 <option value="{{$storeItem->id}}" @if($storeItem->id == old('store_item_id')) selected @endif>
-                                                                    {{ $storeItem->item_description_ar }} - {{ $storeItem->item_unit_ar }}
+                                                                    {{ $storeItem->item_description }} - {{ $storeItem->item_name_ar }}
                                                                 </option>
                                                             @empty
                                                             @endforelse

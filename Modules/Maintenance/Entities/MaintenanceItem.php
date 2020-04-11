@@ -31,11 +31,11 @@ class MaintenanceItem extends Model
         return $this->belongsTo(MaintenanceUnit::class,'maintenance_unit_id');//item has many unit
     }
 
-    public function item_primary_unit()
+    public function itemPrimaryUnit()
     {
         return $this->belongsTo(MaintenanceUnit::class,'item_primary_unit_id');
     }
-    public function item_secondary_unit()
+    public function itemSecondaryUnit()
     {
         return $this->belongsTo(MaintenanceUnit::class,'item_secondary_unit_id');
     }

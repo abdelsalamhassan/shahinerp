@@ -148,8 +148,8 @@
                                                 </div>
                                             </div>
                                         </td>
-                                        <td>{{$item->item_primary_unit->unit_name_en}}</td>
-                                        <td>{{$item->item_secondary_unit->unit_name_en}}</td>
+                                        <td>{{$item->itemPrimaryUnit->unit_name_en}}</td>
+                                        <td>{{$item->itemSecondaryUnit->unit_name_en}}</td>
                                         <td>{{$item->shelves->shelve_name_ar}}</td>
                                         <td>{{$item->types->type_name_ar}}</td>
 
