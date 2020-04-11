@@ -59,7 +59,7 @@
                                                     </div>
                                                     <div class="form-group col-md-2">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.unit_price')}}</label>
-                                                        <input name="unit_price" id="item_unit_price" type="number" min="1.00" step="0.01" class="form-control input-sm" value="@if(old('unit_price')){{ old('unit_price') }}@else{{'1.00'}}@endif" >
+                                                        <input name="unit_price" id="item_unit_price" type="number" min="0.01" step="0.01" class="form-control input-sm" value="@if(old('unit_price')){{ old('unit_price') }}@else{{'1.00'}}@endif" >
                                                     </div>
                                                     <div class="form-group col-md-2">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.total_price')}}</label>
@@ -109,11 +109,11 @@
                                                     </div>
                                                     <div class="form-group col-md-2">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.unit_price')}}</label>
-                                                        <input name="unit_price" id="service_unit_price" type="number" min="1" step="0.01" class="form-control input-sm" value="@if(old('unit_price')){{ old('unit_price') }}@else{{'1'}}@endif" >
+                                                        <input name="unit_price" id="service_unit_price" type="number" min="0.01" step="0.01" class="form-control input-sm" value="@if(old('unit_price')){{ old('unit_price') }}@else{{'1'}}@endif" >
                                                     </div>
                                                     <div class="form-group col-md-2">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.total_price')}}</label>
-                                                        <input name="total_price" id="service_total_price" readonly type="number" min="1" step="0.01" class="form-control input-sm" value="@if(old('total_price')){{ old('total_price') }}@else{{'1'}}@endif" >
+                                                        <input name="total_price" id="service_total_price" readonly type="number" min="0.01" step="0.01" class="form-control input-sm" value="@if(old('total_price')){{ old('total_price') }}@else{{'1'}}@endif" >
                                                     </div>
                                                 </div>
                                                 <div class="row">
