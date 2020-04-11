@@ -130,17 +130,17 @@
                                     @forelse($maintenanceRequest->items as $item)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
-                                            <td>{{ $item->kitchenItem->item_description_ar}}</td>
+                                            <td>{{ $item->MaintenanceItem->item_description}}</td>
                                             <td>{{ @$item->quantity }}</td>
                                             <td>{{ @$item->stock_quantity }}</td>
                                             <td>{{ @$item->item_notes }}</td>
                                             <td>{{ @$item->user->name }}</td>
                                             <td>{{ @$item->created_at }}</td>
                                             <td>
-                                                @if(! $maintenanceRequest->is_saved)
-                                                <form class="inline-block frm_del_vClassification" method="post" action="/maintenance/purchase_requests/{{@$item->id}}">
+                                                @if( !($maintenanceRequest->is_saved))
+                                                <form class="inline-block frm_del_vClassification" method="post" action="/maintenance/PurchaseRequestItem/{{ @$item->id }}">
                                                     @csrf
-                                                    @method('DELETE')
+                                                    @method('delete')
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
                                                         <i class="fa fa-trash"></i>
                                                     </button>
@@ -291,8 +291,8 @@
 
                     console.log(response.item_primary_unit)
                     $("#units").removeAttr('disabled');
-                    $('#units').append($("<option />").val(response.item_primary_unit.item_unit_ar).text(response.item_primary_unit.item_unit_ar)),
-                    $('#units').append($("<option />").val(response.item_secondary_unit.item_unit_ar).text(response.item_secondary_unit.item_unit_ar)),
+                    $('#units').append($("<option />").val(response.item_primary_unit.unit_name_ar).text(response.item_primary_unit.unit_name_ar)),
+                    $('#units').append($("<option />").val(response.item_secondary_unit.unit_name_ar).text(response.item_secondary_unit.unit_name_ar)),
                     $("#units").select2()
 
                 },

@@ -113,7 +113,7 @@ Route::prefix('maintenance')->middleware(['auth','isActive'])->group(function() 
     /* Purchase Request Items */
     //<editor-fold>
     Route::post('purchase_requests/{maintenance_request}/addItem', 'MaintenancePurchaceRequestItemsController@addPurchaseRequestItem');
-    Route::delete('PurchaseRequestItem/{Maintenance_request_item}', 'MaintenancePurchaceRequestItemsController@deleteItem');
+    Route::delete('PurchaseRequestItem/{maintenance_request_item}', 'MaintenancePurchaceRequestItemsController@deleteItem');
     //</editor-fold>
 
     /* Purchase Invoices */

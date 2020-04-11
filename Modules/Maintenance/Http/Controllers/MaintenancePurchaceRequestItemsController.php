@@ -48,9 +48,11 @@ class MaintenancePurchaceRequestItemsController extends Controller
     {
         // if(!Auth::user()->hasPermission('Kitchen Requests','Delete')){
         //     abort(403);
+
+//        dd($maintenance_request_item->purchaseRequest);
         // }
-        if (!$Maintenance_request_item->kitchenRequest->is_saved) {
-            if ($Maintenance_request_item->delete()) {
+        if (!$maintenance_request_item->purchaseRequest->is_saved) {
+            if ($maintenance_request_item->delete()) {
                 return back()->with('success_msg', 'تمت عملية الحذف بنجاح');
             } else {
                 return back()->withErrors(['error_msg' => 'فشلت عملية حذف عنصر أمر الشراء']);

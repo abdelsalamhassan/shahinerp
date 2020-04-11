@@ -28,7 +28,7 @@ class MaintenancePurchaceRequestItem extends Model
         return $this->belongsTo(MaintenanceItem::class,'item_id');
     }
 
-    public function kitchenRequest()
+    public function purchaseRequest()
     {
        return $this->belongsTo(MaintenancePurchaceRequest::class,'request_id');
     }

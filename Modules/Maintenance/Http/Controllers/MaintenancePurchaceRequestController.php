@@ -77,7 +77,7 @@ class MaintenancePurchaceRequestController extends Controller
             'items.maintenanceItem.itemPrimaryUnit',
             'items.maintenanceItem.itemSecondaryUnit'
         ]);
-
+//    dd($storeItems);
         return view('maintenance::purchaseRequests.show',compact(['pageTitle','maintenanceRequest','storeItems']));
     }
 
@@ -217,7 +217,8 @@ class MaintenancePurchaceRequestController extends Controller
         // if(!Auth::user()->hasPermission('Maintenance Requests','Delete')){
         //     abort(403);
         // }
-        if(!$maintenance_request->is_saved){
+        dd($maintenance_request);
+        if(!($maintenance_request->is_saved)){
 
             if($maintenance_request->delete()){
                 return back()->with('success_msg','تمت عملية الحذف بنجاح');
@@ -238,7 +239,7 @@ class MaintenancePurchaceRequestController extends Controller
         // if(!Auth::user()->hasPermission('Maintenance Requests','Read')){
         //     abort(403);
         // }
-        $item = MaintenanceItem::findorfail($request->item)->load('itemPrimaryUnit:id,item_unit_ar')->load('itemSecondaryUnit:id,item_unit_ar');
+        $item = MaintenanceItem::findorfail($request->item)->load('itemPrimaryUnit:id,unit_name_ar')->load('itemSecondaryUnit:id,unit_name_ar');
         return response()->json($item);
     }
 }
