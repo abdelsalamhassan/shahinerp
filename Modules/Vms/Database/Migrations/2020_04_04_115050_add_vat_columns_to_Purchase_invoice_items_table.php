@@ -14,10 +14,20 @@ class AddVatColumnsToPurchaseInvoiceItemsTable extends Migration
     public function up()
     {
         Schema::table('purchase_invoice_items', function (Blueprint $table) {
+
+            $table->integer('purchase_requester_id')->unsigned()->nullable()->after('store_item_id');
+            $table->integer('purchase_request_id')->unsigned()->nullable()->after('purchase_requester_id');
+            $table->integer('vehicle_id')->unsigned()->nullable()->after('purchase_request_id');
+
             $table->decimal('unit_price_without_vat',12,2)->after('quantity');
             $table->decimal('vat_percentage',12,2)->after('unit_price_without_vat');
             $table->decimal('unit_price_vat_amount',12,2)->after('vat_percentage');
             $table->decimal('total_price_without_vat',12,2)->after('unit_price');
+
+
+            $table->foreign('purchase_requester_id')->references('id')->on('store_purchase_requesters');
+            $table->foreign('purchase_request_id')->references('id')->on('purchase_requests');
+            $table->foreign('vehicle_id')->references('id')->on('vehicles');
 
         });
     }

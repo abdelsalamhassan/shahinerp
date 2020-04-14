@@ -75,12 +75,12 @@
                     <td class="tbl_td">{{$loop->iteration}}</td>
                     <td class="tbl_td">{{$item->item}}</td>
                     <td class="tbl_td">{{$item->itemUnit}}</td>
-                    <td class="tbl_td">{{$item->entryQuantity }}</td>
-                    <td class="tbl_td">{{$item->entryPrice }}</td>
-                    <td class="tbl_td">{{$item->issueQuantity }}</td>
-                    <td class="tbl_td">{{$item->issuePrice }}</td>
-                    <td class="tbl_td">{{round($item->entryQuantity - $item->issueQuantity,4)}}</td>
-                    <td class="tbl_td">{{round($item->entryPrice - $item->issuePrice,4) }}</td>
+                    <td class="tbl_td">{{round($item->entryQuantity,4) }}</td>
+                    <td class="tbl_td">{{round($item->entryPrice,4) }}</td>
+                    <td class="tbl_td">{{round($item->issueQuantity,4) }}</td>
+                    <td class="tbl_td">{{round($item->issuePrice,4) }}</td>
+                    <td class="tbl_td">{{round($item->entryQuantity,4) - round($item->issueQuantity,4)}}</td>
+                    <td class="tbl_td">{{round($item->entryPrice,4) - round($item->issuePrice,4) }}</td>
                 </tr>
             @empty
             @endforelse

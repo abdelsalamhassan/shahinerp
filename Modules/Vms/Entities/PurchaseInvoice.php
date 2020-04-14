@@ -38,4 +38,16 @@ class PurchaseInvoice extends Model
     {
         return $this->hasMany(PurchaseInvoiceService::class,'invoice_id');
     }
+
+    public function storeKeeper(){
+        return $this->belongsTo(User::class,'saved_by');
+    }
+
+    public function Accountant(){
+        return $this->belongsTo(User::class,'accounting_approved_by');
+    }
+
+    public function financeManager(){
+        return $this->belongsTo(User::class,'finance_approved_by');
+    }
 }
