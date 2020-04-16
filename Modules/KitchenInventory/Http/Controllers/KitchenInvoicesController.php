@@ -30,7 +30,7 @@ class KitchenInvoicesController extends Controller
         if (!Auth::user()->hasPermission('Kitchen Invoices', 'Read') && !Auth::user()->hasPermission('Kitchen Invoices', 'Create')) {
             abort(403);
         }
-        $purchaseInvoices = KitchenInvoice::with(['supplier', 'user'])->get();
+        $purchaseInvoices = KitchenInvoice::with(['supplier', 'user'])->latest()->get();
         $suppliers = KitchenSupplier::all();
         $pageTitle = 'فواتير المشتريات';
 
@@ -353,6 +353,7 @@ class KitchenInvoicesController extends Controller
                 return back()->withErrors(['error_msg' => 'تم حفظ الفاتورة مسبقا']);
             }
             $purchaseInvoice->is_saved = true;
+            $purchaseInvoice->is_accounting_approved = null;
             $purchaseInvoice->saved_by = Auth::user()->id;
             $purchaseInvoice->saved_at = date('Y-m-d H:i:s');
             $purchaseInvoice->invoice_notes = $request->invoice_notes;
@@ -388,6 +389,9 @@ class KitchenInvoicesController extends Controller
                 $purchaseInvoice->is_accounting_approved = $request->is_approved;
                 $purchaseInvoice->accounting_approved_at = date('Y-m-d H:i:s');
                 $purchaseInvoice->accounting_approved_by = Auth::user()->id;
+                if (!$request->is_approved){
+                    $purchaseInvoice->is_saved = false;
+                }
                 $purchaseInvoice->save();
             } elseif (($purchaseInvoice->is_accounting_approved && $purchaseInvoice->is_finance_approved === null) && Auth::user()->hasPermission('Kitchen Invoice Finance Approval', 'Update')) {
                 $purchaseInvoice->is_finance_approved = $request->is_approved;

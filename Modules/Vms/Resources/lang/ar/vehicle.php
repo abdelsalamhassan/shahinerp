@@ -164,6 +164,8 @@ return [
     'unit' => 'الوحدة',
     'add_service_to_invoice' => 'إضافة الخدمة للفاتورة',
     'unit_price' => 'سعر الوحدة',
+    'unit_price_with_vat' => 'سعر الوحدة بالضريبة',
+    'unit_price_vat_amount' => 'ضريبة القيمة المضافة',
     'items_for_invoice_number' => 'عناصر الفاتورة رقم :',
     'invoice_cost' => 'قيمة الفاتورة',
     'invoice_status' => 'حالة الفاتورة',

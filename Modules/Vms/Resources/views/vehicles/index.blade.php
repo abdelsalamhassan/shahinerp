@@ -526,6 +526,7 @@
                             <ul role="tablist" class="nav nav-pills nav-pills-rounded" id="vehicles_tables_tab_menu">
                                 <li class="active" role="presentation"><a aria-expanded="true"  data-toggle="tab" role="tab" id="vehicles_table_tab_lnk" href="#vehicles_table_tab">بيانات المركبات</a></li>
                                 <li role="presentation"><a  data-toggle="tab" id="sold_vehicles_table_lnk" role="tab" href="#sold_vehicles_table_tab" aria-expanded="false">بيانات المركبات المباعة</a></li>
+                                <li role="presentation"><a  data-toggle="tab" id="stolen_vehicles_table_lnk" role="tab" href="#stolen_vehicles_table_tab" aria-expanded="false">بيانات المركبات المسروقة</a></li>
                                 <li role="presentation"><a  data-toggle="tab" id="external_vehicles_table_lnk" role="tab" href="#external_vehicles_table_tab" aria-expanded="false">بيانات المركبات خارجية</a></li>
                             </ul>
                             <div class="tab-content" id="vehicles_tables_tab">
@@ -711,6 +712,140 @@
 
                                                 <tbody>
                                                 @forelse($soldVehicles as $vehicle)
+                                                    <tr>
+                                                        <td></td>
+                                                        <td>{{$loop->iteration}}</td>
+                                                        <td>{{$vehicle->vehicleType->vehicleClassification->vehicle_classification_ar}}</td>
+                                                        <td>{{$vehicle->vehicleType->vehicle_type_ar}}</td>
+                                                        <td>@if(!is_null($vehicle->vehicleType->vehicle_profile_pic))<img src="{{Storage::url($vehicle->vehicleType->vehicle_profile_pic)}}" class="preview-xs" alt="Vehicle Profile" />@endif </td>
+                                                        <td>{{$vehicle->vehicleTrademark->vehicle_trademark_ar}}</td>
+                                                        <td>{{$vehicle->vehicleModel->vehicle_model_ar}}</td>
+                                                        <td><div class="div_vehicle_color_preview" style="background-color: {{$vehicle->vehicleColor->vehicle_color_hex}};"></div> {{$vehicle->vehicleColor->vehicle_color_ar}}</td>
+                                                        <td style="padding: 0 !important;">
+                                                            <table class="table_vehicle_plate">
+                                                                <tr>
+                                                                    <td rowspan="2"></td>
+                                                                    <td>{{$vehicle->vehicle_plate_char_ar}}</td>
+                                                                    <td>{{$vehicle->vehicle_plate_no_ar}}</td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td>{{$vehicle->vehicle_plate_char_en}}</td>
+                                                                    <td>{{$vehicle->vehicle_plate_no_en}}</td>
+                                                                </tr>
+                                                            </table>
+                                                        </td>
+                                                        <td>{{$vehicle->vehicle_manufacturing_year}}</td>
+                                                        {{--<td>{{$vehicle->vehicle_license_number}}</td><!--vehicle_GPS_serial-->--}}
+                                                        <td>{{$vehicle->vehicle_weight}}</td>
+                                                        <td>{{$vehicle->vehicle_license_end_date}}</td>
+                                                        <td>{{$vehicle->vehicle_periodic_inspection_end_date}}</td>
+                                                        <td>@if($vehicle->vehicleDriver){{$vehicle->vehicleDriver->employee_name_ar}}@endif</td>
+                                                        <td>{{$vehicle->vehicleOwner->vehicle_owner_name_ar}}</td>
+                                                        <td>{{$vehicle->serviceLocation->vehicle_service_location_ar}}</td>
+                                                        <td><i class="fa fa-power-off fa-lg" style="color:@if($vehicle->vehicle_working_status) green @else red @endif;"></i></td>
+                                                        <td>{{$vehicle->vehicle_GPS_serial}}</td>
+                                                        <td>@if($vehicle->insurancePolicy){{ $vehicle->insurancePolicy->insuranceCompany->vehicle_insurance_company_ar.' - '.$vehicle->insurancePolicy->expiry_date }}@endif</td>
+                                                        <td>{{$vehicle->vehicleStatus->vehicle_status_ar}}</td>
+                                                        <td>{{$vehicle->vehicleOwnershipStatus->vehicle_ownership_status_ar}}</td>
+                                                        <td>{{$vehicle->vehicle_chassis_number}}</td>
+                                                        <td>{{$vehicle->vehicle_engine_number}}</td>
+                                                        <td>{{$vehicle->vehicle_gear_number}}</td>
+                                                        <td>{{$vehicle->vehicle_balance_card_start_date}}</td>
+                                                        <td>{{$vehicle->vehicle_balance_card_end_date}}</td>
+                                                        <td>{{$vehicle->insuranceType->vehicle_insurance_type_ar}}</td>
+                                                        <td>{{$vehicle->vehicle_current_price}}</td>
+                                                        <td>{{$vehicle->vehicle_serial_number}}</td>
+                                                        <td>{{$vehicle->vehicle_notes}}</td>
+                                                        <td>{{$vehicle->user->name}}</td>
+                                                        <td>{{$vehicle->created_at}}</td>
+                                                        <td>
+                                                            <button class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_options_popover">
+                                                                <i class="ti-more"></i>
+                                                            </button>
+                                                            <div class="tbl_options_div hidden">
+                                                                <input type="hidden" class="hid_vehicle_id_inpt" value="{{$vehicle->id}}" />
+                                                                <a href="/vms/Vehicles/{{$vehicle->id}}/edit">
+                                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="تعديل بيانات المركبة">
+                                                                        <i class="fa fa-pencil"></i>
+                                                                    </button>
+                                                                </a>
+
+                                                                @if(Auth::user()->id != 5)
+                                                                    <button class="btn_vehicle_attachments btn btn-default btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="مرفقات المركبة" >
+                                                                        <i class="fa fa-folder"></i>
+                                                                    </button>
+                                                                    <button class="btn_vehicle_accessories btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="ملحقات المركبة">
+                                                                        <i class="fa fa-wrench"></i>
+                                                                    </button>
+                                                                    <button class="btn_vehicle_keys btn btn-default btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="مفاتيح المركبة">
+                                                                        <i class="fa fa-key"></i>
+                                                                    </button>
+                                                                    {{--<button class="btn_vehicle_history btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="سجل التعديلات">
+																		<i class="fa fa-history"></i>
+																	</button>--}}
+                                                                    <form class="inline-block frm_del_vtype" method="post" action="/vms/Vehicles/{{$vehicle->id}}">
+                                                                        @csrf
+                                                                        @method('DELETE')
+                                                                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit" data-toggle="tooltip" title="حذف بيانات المركبة">
+                                                                            <i class="fa fa-trash"></i>
+                                                                        </button>
+                                                                    </form>
+                                                                @endif
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                @empty
+                                                @endforelse
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div  id="stolen_vehicles_table_tab" class="tab-pane fade" role="tabpanel">
+                                    <div class="table-wrap">
+                                        <div class="table-responsive">
+                                            <table id="stolen_vehicles_table" class="table striped table-hover table-bordered display txt-center vehicles_data_table" >
+                                                <thead class="bg-primary txt-light">
+                                                <tr>
+                                                    <th></th>
+                                                    <th>م</th>
+                                                    <th>التصنيف</th>
+                                                    <th>النوع</th>
+                                                    <th>بروفايل</th>
+                                                    <th>العلامة التجارية</th>
+                                                    <th>الطراز</th>
+                                                    <th>اللون</th>
+                                                    <th>رقم اللوحة</th>
+                                                    <th>سنة الصنع</th>
+                                                    {{--<th>رقم الإستمارة</th>--}}
+                                                    <th>وزن المركبة(كجم)</th>
+                                                    <th>إنتهاء الإستمارة</th>
+                                                    <th>إنتهاء الفحص</th>
+                                                    <th>السائق الحالى</th>
+                                                    <th>المالك</th>
+                                                    <th>مكان الخدمة</th>
+                                                    <th>الحالة</th>
+                                                    <th>سيريال جهاز التعقب</th>
+                                                    <th>بوليصة التأمين</th>
+                                                    <th>حالة المركبة</th>
+                                                    <th>حالة الملكية</th>
+                                                    <th>رقم الشاص</th>
+                                                    <th>رقم المحرك</th>
+                                                    <th>رقم الجير</th>
+                                                    <th>تاريخ بداية كارت الميزان</th>
+                                                    <th>تاريخ إنتهاء كارت الميزان</th>
+                                                    <th>نوع التأمين</th>
+                                                    <th>قيمة السيارة</th>
+                                                    <th>الرقم التسلسلي</th>
+                                                    <th>الملاحظات</th>
+                                                    <th>أضيف بواسطة</th>
+                                                    <th>أضيف بتاريخ</th>
+                                                    <th>الخيارات</th>
+                                                </tr>
+                                                </thead>
+
+                                                <tbody>
+                                                @forelse($stolenVehicles as $vehicle)
                                                     <tr>
                                                         <td></td>
                                                         <td>{{$loop->iteration}}</td>
