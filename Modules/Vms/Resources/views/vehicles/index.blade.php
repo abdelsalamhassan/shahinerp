@@ -667,7 +667,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div  id="sold_vehicles_table_tab" class="tab-pane fade" role="tabpanel">
+                                <div id="sold_vehicles_table_tab" class="tab-pane fade" role="tabpanel">
                                     <div class="table-wrap">
                                         <div class="table-responsive">
                                             <table id="sold_vehicles_table" class="table striped table-hover table-bordered display txt-center vehicles_data_table" >
@@ -801,7 +801,7 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div  id="stolen_vehicles_table_tab" class="tab-pane fade" role="tabpanel">
+                                <div id="stolen_vehicles_table_tab" class="tab-pane fade" role="tabpanel">
                                     <div class="table-wrap">
                                         <div class="table-responsive">
                                             <table id="stolen_vehicles_table" class="table striped table-hover table-bordered display txt-center vehicles_data_table" >
@@ -935,11 +935,11 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div  id="external_vehicles_table_tab" class="tab-pane fade" role="tabpanel">
+                                <div id="external_vehicles_table_tab" class="tab-pane fade" role="tabpanel">
 
                                     <div class="table-wrap">
                                         <div class="table-responsive">
-                                            <table id="sold_vehicles_table" class="table striped table-hover table-bordered display txt-center vehicles_data_table" >
+                                            <table id="external_vehicles_table" class="table striped table-hover table-bordered display txt-center vehicles_data_table" >
                                                 <thead class="bg-primary txt-light">
                                                 <tr>
                                                     <th></th>
