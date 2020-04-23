@@ -5,6 +5,7 @@ namespace Modules\Urgent\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
 
 use Maatwebsite\Excel\Facades\Excel;
@@ -81,59 +82,80 @@ class CoronaVacationController extends Controller
     }
 
 
+    public function hrAproval(CoronaVacation $viruse)
+    {
 
+        if ($viruse->hr_approve == 0 )
+        {
+            $viruse->hr_approve = 1 ;
+            $viruse->save();
+            return back()->with('success_msg' , 'تمت الموافقه');
+        }
+        else
+        {
+            return back()->withErrors(['error_msg'=> 'تمت الموافقه من قبل']);
+        }
+
+    }
     public function reportExcel()
     {
-        //$viruses =
-        return CoronaVacation::all()->downloadExcel('viruses.xlsx');
+
+       $employees = CoronaVacation::where('hr_approve' , '1')->with('employee')->get();
+             $all = [];
+       foreach($employees as $employee)
+        {
+
+
+                    $all[]=[
+                        $employee->employee->employee_id,
+                     $employee->employee->employee_name_ar,
+                    ];
+
+        }
+      //  dd($all);
+        return  Collection::make($all)->downloadExcel('viruses.xlsx');
 
     }
 
-    public function downloadAttachement(CoronaVacation $attachement)
-    {
-        //$viruses =
-        return Storage::download($attachement->sick_leave , $attachement->annual_vacation );
+//    public function downloadAttachement(CoronaVacation $attachement)
+//    {
+//        //$viruses =
+//        return Storage::download($attachement->sick_leave , $attachement->annual_vacation );
+//
+//    }
 
-    }
 
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Response
-     */
+
     public function show($id)
     {
         return view('urgent::show');
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Response
-     */
+
     public function edit($id)
     {
         return view('urgent::edit');
     }
 
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Response
-     */
+
     public function update(Request $request, $id)
     {
         //
     }
 
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Response
-     */
-    public function destroy($id)
+
+    public function destroy(CoronaVacation $corona)
     {
-        //
+        //dd($corona);
+
+        if ($corona->delete())
+        {
+            return back()->with('success_msg', 'deleted successfully');
+        }
+
+        else
+        {
+            return back()->withErrors(['error_msg'=>'failed delete']);
+        }
     }
 }

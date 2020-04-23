@@ -130,9 +130,10 @@
                                 <tr>
                                     <th>#</th>
                                     <th>رقم الموظف</th>
+                                    <th>اسم الموظف </th>
                                     <th>الأجازه المرضيه</th>
                                     <th>الأجازه السنويه </th>
-                                    <th>الأجازه السنويه </th>
+                                    <th>الخيارات</th>
 
                                 </tr>
                                 </thead>
@@ -146,24 +147,41 @@
                                         <td>
 
 
-                                            <div class="col-md-6 offset-md-3 book-desc" >
+                                            <div class="col-md-4 offset-md-3 book-desc" >
 
-                                                    <div class="row">
-                                                        <div class="card">
-                                                            <a href="{{ Storage::url($viruse->sick_leave) }}" download="" >
-                                                                    <img class="card-img-top" src="{{ Storage::url($viruse->sick_leave) }}" class="img-thumbnail" style="width: 80px;" dwonload>
-                                                                </a>
-                                                        </div>
-                                                    </div>
+                                                {{--<img class="card-img-top" src="{{ Storage::url($viruse->sick_leave) }}" class="img-thumbnail" style="width: 80px;" dwonload>--}}
+                                                <a  class="btn btn-default btn-square btn-sm btn-icon-anim" href="{{ Storage::url($viruse->sick_leave) }}" download="" title="تحميل الاجازه المرضيه" ><i class="fa fa-download"></i></a>
 
+                                            </div>
                                         </td>
                                         <td>
-                                            <div class="col-md-6 offset-md-3 book-desc">
-                                                <div class="card">
-                                                    <a href="{{ Storage::url($viruse->annual_vacation) }}" download="" >
-                                                    <img class="card-img-top" src="{{ Storage::url($viruse->annual_vacation) }}" class="img-thumbnail" style="width: 80px;">
-                                                    </a>
-                                                </div>
+                                            <div class="col-md-4 offset-md-3 book-desc">
+                                                {{--<div class="card">--}}
+
+                                                    {{--<img class="card-img-top" src="{{ Storage::url($viruse->annual_vacation) }}" class="img-thumbnail" style="width: 80px;">--}}
+                                                    {{--</a>--}}
+                                                    <a class="btn btn-default btn-square btn-sm btn-icon-anim" href="{{ Storage::url($viruse->annual_vacation) }}" download="" title="تحميل الأجازه السنويه" ><i class="fa fa-download"></i></a>
+                                                {{--</div>--}}
+                                            </div>
+                                        </td>
+
+                                        <td>
+                                            <div>
+                                            <form class="inline-block frm_del_vClassification" method="post" action="/urgent/corona/hrAproval/{{$viruse->id}}">
+                                                @csrf
+                                                @method('PUT')
+                                                <button type="submit" class="btn btn-success btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
+                                                    <i class="fa fa-check"></i>
+                                                </button>
+                                            </form>
+
+                                            <form class="inline-block frm_del_vClassification" method="post" action="/urgent/corona/{{$viruse->id}}">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
+                                            </form>
                                             </div>
                                         </td>
                                     </tr>

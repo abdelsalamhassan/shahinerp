@@ -168,7 +168,7 @@ Route::prefix('maintenance')->middleware(['auth','isActive'])->group(function() 
     /* Reports Requests */
     //<editor-fold>
     //////////landing page to choose report type ///////////////
-    Route::get('/reports', 'MaintenanceReportsController@index');
+    //Route::get('/reports', 'MaintenanceReportsController@index');
 
 
 

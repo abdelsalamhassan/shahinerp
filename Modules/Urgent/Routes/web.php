@@ -15,8 +15,10 @@ Route::prefix('urgent')->group(function() {
 
     //-------------   Urgent   ----------------//
     Route::resource('/corona','CoronaVacationController');
+    Route::put('/corona/hrAproval/{viruse}','CoronaVacationController@hrAproval');
+
 
     Route::get('downloadExcel' , 'CoronaVacationController@reportExcel');
-    Route::get('downloadAttachement' , 'CoronaVacationController@downloadAttachement');
+   // Route::get('downloadAttachement' , 'CoronaVacationController@downloadAttachement');
 
 });

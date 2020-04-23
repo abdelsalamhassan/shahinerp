@@ -23,7 +23,7 @@ class CreateCoronaVacationsTable extends Migration
 
             $table->string('sick_leave');
             $table->string('annual_vacation');
-            $table->tinyInteger('hr_approve')->nullable();
+            $table->tinyInteger('hr_approve')->default(0);
             $table->integer('approve_by')->nullable();
             $table->string('note')->nullable();
             $table->timestamps();
