@@ -89,6 +89,13 @@ class CoronaVacationController extends Controller
 
     }
 
+    public function downloadAttachement(CoronaVacation $attachement)
+    {
+        //$viruses =
+        return Storage::download($attachement->sick_leave , $attachement->annual_vacation );
+
+    }
+
     /**
      * Show the specified resource.
      * @param int $id

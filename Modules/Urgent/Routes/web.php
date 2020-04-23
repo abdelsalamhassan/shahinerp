@@ -17,4 +17,6 @@ Route::prefix('urgent')->group(function() {
     Route::resource('/corona','CoronaVacationController');
 
     Route::get('downloadExcel' , 'CoronaVacationController@reportExcel');
+    Route::get('downloadAttachement' , 'CoronaVacationController@downloadAttachement');
+
 });

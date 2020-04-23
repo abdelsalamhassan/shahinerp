@@ -1,5 +1,37 @@
 @extends('layouts.main')
+<style>
+    /* Container needed to position the button. Adjust the width as needed */
+    .container {
+        position: relative;
+        width: 50%;
+    }
 
+    /* Make the image responsive */
+    .container img {
+        width: 100%;
+        height: auto;
+    }
+
+    /* Style the button and place it in the middle of the container/image */
+    .container .btn {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        -ms-transform: translate(-50%, -50%);
+        background-color: #555;
+        color: white;
+        font-size: 16px;
+        padding: 12px 24px;
+        border: none;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+
+    .container .btn:hover {
+        background-color: black;
+    }
+</style>
 @section('pageContent')
 
     <div class="col-md-12">
@@ -80,7 +112,7 @@
                     </div>
                 </form>
             </div>
-            
+
             <div class="panel-heading">
 
                 <div class="pull-left">
@@ -112,16 +144,25 @@
                                         <td>{{$viruse->employee->employee_id}}</td>
                                         <td>{{$viruse->employee->employee_name_ar}}</td>
                                         <td>
-                                            <div class="col-md-6 offset-md-3 book-desc">
-                                                <div class="card">
-                                                    <img class="card-img-top" src="{{ Storage::url($viruse->sick_leave) }}" class="img-thumbnail" style="width: 80px;">
-                                                </div>
-                                            </div>
+
+
+                                            <div class="col-md-6 offset-md-3 book-desc" >
+
+                                                    <div class="row">
+                                                        <div class="card">
+                                                            <a href="{{ Storage::url($viruse->sick_leave) }}" download="" >
+                                                                    <img class="card-img-top" src="{{ Storage::url($viruse->sick_leave) }}" class="img-thumbnail" style="width: 80px;" dwonload>
+                                                                </a>
+                                                        </div>
+                                                    </div>
+
                                         </td>
                                         <td>
                                             <div class="col-md-6 offset-md-3 book-desc">
                                                 <div class="card">
+                                                    <a href="{{ Storage::url($viruse->annual_vacation) }}" download="" >
                                                     <img class="card-img-top" src="{{ Storage::url($viruse->annual_vacation) }}" class="img-thumbnail" style="width: 80px;">
+                                                    </a>
                                                 </div>
                                             </div>
                                         </td>
