@@ -1,14 +1,14 @@
 @extends('layouts.main')
 @section('pageContent')
-
+   
     @if(!$storeIssues->is_saved)
-        @include('Maintenance::issues.quantities')
+        @include('maintenance::issues.quantities')
     @endif
 
 
     <!-- Issue Table -->
 
-    @include('Maintenance::issues.issues_table')
+    @include('maintenance::issues.issues_table')
 
     <!-- /Issue Table -->
 
@@ -33,8 +33,8 @@
                                     <select name="store_item_id" id="store_item_id" class="select2 form-control">
                                         @forelse($items as $item)
                                             <option value="{{$item->id}}" @if($item->id == old('id')) selected @endif>
-                                                {{ $item->item_description_ar }}
-                                                - {{ $item->itemSecondaryUnit->item_unit_ar }}
+                                                {{ $item->item_description }}
+                                                - {{ $item->itemSecondaryUnit->unit_name_ar }}
                                             </option>
                                         @empty
                                         @endforelse
@@ -69,5 +69,5 @@
 @endsection
 
 @section('addCustomScripts')
-    @include('Maintenance::issues.script')
+    @include('maintenance::issues.script')
 @endsection

@@ -83,7 +83,9 @@ class MaintenanceIssueOrdersController extends Controller
         // if(!Auth::user()->hasPermission('Issue Orders','Read')){
         //     abort(403);
         // }
-        $pageTitle = ' مستودع المطبخ';
+
+
+        $pageTitle = ' مستودع الصيانه';
         $items = MaintenanceItem::all();
 
         $storeIssues = $maintenanceIssueOrder->load('issues.transactions');
@@ -137,6 +139,7 @@ class MaintenanceIssueOrdersController extends Controller
         //     abort(403);
         // }
         //
+
         if (!$maintenanceIssueOrder->is_saved) {
             $issues = $maintenanceIssueOrder->issues;
             foreach ($issues as $issue) {

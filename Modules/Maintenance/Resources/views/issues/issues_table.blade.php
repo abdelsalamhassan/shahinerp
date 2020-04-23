@@ -1,6 +1,7 @@
 
 <!-- DataTable Row -->
 <div class="row">
+
     <div class="col-sm-12">
         <div class="panel panel-default border-panel card-view">
             <div class="panel-heading">
@@ -33,15 +34,15 @@
                                     <tr>
                                         <td>{{$loop->iteration}}</td>
                                         <td>
-                                            {{$issue->item->item_description_ar }}
+                                            {{$issue->item->item_description }}
                                         </td>
                                         <td>{{$issue->total_secondary_quantity }}</td>
-                                        <td>{{$issue->item->itemSecondaryUnit->item_unit_ar}}</td>
+                                        <td>{{$issue->item->itemSecondaryUnit->unit_name_ar}}</td>
                                         <td>{{$issue->total_price}}</td>
                                         @if(!$storeIssues->is_saved)
                                         <td>
                                             <form class="inline-block frm_del_vClassification" method="post"
-                                                  action="/kitcheninventory/StoreItemIssues/{{$issue->id}}">
+                                                  action="/maintenance/StoreItemIssues/{{$issue->id}}">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="button"

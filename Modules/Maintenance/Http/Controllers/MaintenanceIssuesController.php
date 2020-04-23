@@ -119,6 +119,11 @@ class MaintenanceIssuesController extends Controller
         }
     }
 
+    /**
+     * @param MaintenanceIssue $issue
+     * @return $this|\Illuminate\Http\RedirectResponse
+     * @throws \Exception
+     */
     public function removeIssue(MaintenanceIssue $issue)
     {
         // if (!Auth::user()->hasPermission('Maintenance Issues', 'Delete')) {

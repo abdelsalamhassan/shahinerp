@@ -288,7 +288,7 @@ class MaintenanceInvoicesController extends Controller
         } catch (Exception $e) {
             DB::rollBack();
 
-            return redirect('/maintenance/Invoices/')->withErrors(['error_msg' => 'فشلت عملية تعديل حالة الموافقة فاتورة الشراء'])->withInput($request->input());
+            return redirect('/maintenance/Invoices/')-> withErrors(['error_msg' => 'فشلت عملية تعديل حالة الموافقة فاتورة الشراء'])->withInput($request->input());
         }
     }
 }

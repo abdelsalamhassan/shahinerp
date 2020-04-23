@@ -36,10 +36,10 @@
                                         <td>{{$issue->pivot->id}}</td>
                                         <td>{{$issue->pivot->issue_id}}</td>
                                         <td>{{$issue->pivot->quantity_id}}</td>
-                                        <td>{{$issues->item->item_description_ar}}</td>
-                                        <td>{{$issue->pivot->primary_unit_quantity}} : {{$issues->item->itemPrimaryUnit->item_unit_ar}}</td>
+                                        <td>{{$issues->item->item_description}}</td>
+                                        <td>{{$issue->pivot->primary_unit_quantity}} : {{$issues->item->itemPrimaryUnit->unit_name_ar}}</td>
                                         <td>{{$issue->pivot->primary_unit_price}}</td>
-                                        <td>{{$issue->pivot->secondary_unit_quantity}} : {{$issues->item->itemSecondaryUnit->item_unit_ar}}</td>
+                                        <td>{{$issue->pivot->secondary_unit_quantity}} : {{$issues->item->itemSecondaryUnit->unit_name_ar}}</td>
                                         <td>{{$issue->pivot->secondary_unit_price}}</td>
                                         <td>{{$issue->pivot->total_price}}</td>
                                     </tr>
