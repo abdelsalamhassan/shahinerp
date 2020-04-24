@@ -2,6 +2,7 @@
 
 namespace Modules\Urgent\Http\Controllers;
 
+use function dd;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
@@ -20,24 +21,14 @@ class CoronaVacationController extends Controller
      */
     public function index()
     {
-      //  dd('hi');
-        $pageTitle = '#';
-        $viruses = CoronaVacation::all();
+        $pageTitle = '';
+        $viruses = CoronaVacation::latest()->get();
 
         return view('urgent::coronavirus.index',compact('pageTitle','viruses'));
     }
 
-
-    public function create()
-    {
-
-        return view('urgent::create');
-    }
-
-
     public function store(Request $request)
     {
-
         $request->validate([
         'employee_id' => 'required',
        // 'aqama_number' => 'required',
@@ -46,12 +37,16 @@ class CoronaVacationController extends Controller
         ]);
         $employee = VehicleDriver::where('employee_id' , '=', $request->employee_id)->first();
 
-        if ( !$employee)
+        if (!$employee)
         {
-            return back()->withErrors(['error_msg'=>'هذا الموظف غير مسجل لدينا']);
+            return back()->withErrors(['error_msg'=>'هذا الموظف غير مسجل لدينا يرجى التواصل مع إدارة الموارد البشرية'])->withInput($request->input());
         }
 
-
+        $files_exist = CoronaVacation::where('employee_id','=',$employee->id)->first();
+        if ($files_exist)
+        {
+            return back()->withErrors(['error_msg'=>'تم رفع مرفقات الموظف, يرجى التواصل مع إدارة الموارد البشرية حال وجود خطأ فى المرفقات'])->withInput($request->input());
+        }
 
         $viruses = new CoronaVacation();
         $viruses -> employee_id = $employee->id;
@@ -72,19 +67,17 @@ class CoronaVacationController extends Controller
 
         if ($viruses->save())
         {
-            return back()->with('success_msg' , 'added successfully');
+            return back()->with('success_msg' , 'تم رفع المرفقات بنجاح');
         }
         else
         {
-            return back()->withErrors(['error_msg'=>'failed']);
+            return back()->withErrors(['error_msg'=>'فشلت عملة رفع المرفقات'])->withInput($request->input());
         }
 
     }
 
-
     public function hrAproval(CoronaVacation $viruse)
     {
-
         if ($viruse->hr_approve == 0 )
         {
             $viruse->hr_approve = 1 ;
@@ -97,18 +90,24 @@ class CoronaVacationController extends Controller
         }
 
     }
+
     public function reportExcel()
     {
-
        $employees = CoronaVacation::where('hr_approve' , '1')->with('employee')->get();
              $all = [];
+             $all[] = [
+                 'الرقم الوظيفى',
+                 'الإسم بالعربية',
+                 'الإسم بالإنجليزية'
+             ];
        foreach($employees as $employee)
         {
 
 
                     $all[]=[
                         $employee->employee->employee_id,
-                     $employee->employee->employee_name_ar,
+                        $employee->employee->employee_name_ar,
+                        $employee->employee->employee_name_en,
                     ];
 
         }
@@ -124,38 +123,15 @@ class CoronaVacationController extends Controller
 //
 //    }
 
-
-
-    public function show($id)
-    {
-        return view('urgent::show');
-    }
-
-
-    public function edit($id)
-    {
-        return view('urgent::edit');
-    }
-
-
-    public function update(Request $request, $id)
-    {
-        //
-    }
-
-
     public function destroy(CoronaVacation $corona)
     {
-        //dd($corona);
-
         if ($corona->delete())
         {
-            return back()->with('success_msg', 'deleted successfully');
+            return back()->with('success_msg', 'تم حذف المرفق بنجاح');
         }
-
         else
         {
-            return back()->withErrors(['error_msg'=>'failed delete']);
+            return back()->withErrors(['error_msg'=>'فشلت عملية حذف المرفق']);
         }
     }
 }
