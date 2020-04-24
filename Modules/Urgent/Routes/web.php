@@ -14,6 +14,7 @@
 Route::prefix('urgent')->group(function() {
 
     //-------------   Urgent   ----------------//
+    Route::get('/', 'CoronaVacationController@index')->name('urgentHome')->middleware(['auth','isActive']);
     Route::resource('/corona','CoronaVacationController');
     Route::put('/corona/hrAproval/{viruse}','CoronaVacationController@hrAproval');
 
