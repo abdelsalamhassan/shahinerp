@@ -61,7 +61,7 @@ class PurchaseRequestController extends Controller
         $requestCode = 'WPR-'.str_pad(1+PurchaseRequest::withTrashed()->where('request_date','like', date('Y-m',strtotime($request->request_date)).'-%')->count(),4,'0',STR_PAD_LEFT).'-'.date('m',strtotime($request->request_date)).'-'.date('Y',strtotime($request->request_date));
         $purchaseRequest = new PurchaseRequest([
             'request_number'    => $requestCode,
-            'request_date'      => $request->request_date,
+            'request_date'      => $request->request_date,  
             'added_by'          => Auth::user()->id
         ]);
         if($purchaseRequest->save()){

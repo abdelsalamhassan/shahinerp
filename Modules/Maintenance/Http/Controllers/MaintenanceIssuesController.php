@@ -1,0 +1,157 @@
+<?php
+
+namespace Modules\Maintenance\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Modules\Maintenance\Entities\MaintenanceIssue;
+use Modules\Maintenance\Entities\MaintenanceIssueOrder;
+use Modules\Maintenance\Entities\MaintenanceItem;
+use Auth;
+use DB;
+
+class MaintenanceIssuesController extends Controller
+{
+    public function issueTransactions(Request $request, MaintenanceIssueOrder $issueOrder)
+    {
+        // // if (!Auth::user()->hasPermission('Maintenance Issues', 'Create')) {
+        // //     abort(403);
+        // // }
+        // $request->validate([
+        //     'store_item_id' => 'required|integer|exists:maintenance_items,id',
+        //     'quantity' => 'required|numeric|min:0.0001',
+        // ]);
+
+        // $item = MaintenanceItem::findOrFail($request->store_item_id);
+        // if ($request->quantity > $item->secondary_quantity) {
+        //     return back()->withErrors(['error_msg' => 'الكمية المصروفة أكبر من الكمية بالمستودع']);
+        // } else {
+        //     $quantity = $request->quantity;
+        //     $freeQuantities = $item->itemsQuantity()->where('available_secondary_quantity', '!=', 0)->oldest()->get();
+        //     if (!count($freeQuantities)) {
+        //         return back()->withErrors(['error_msg' => 'فشلت عملية إيجاد كمية الصنف بالمستودع']);
+        //     }
+        //     if (!$issueOrder->is_saved) {
+        //         try {
+        //             ///////// calculation begin //////////
+        //             $total_price = 0;
+        //             DB::beginTransaction();
+        //             // foreach ($freeQuantities as $freeQuantity) {
+        //                     if ($freeQuantity->available_secondary_quantity >= $quantity) {
+        //                          $issueQuantities[$freeQuantity->id] =
+        //                             [
+        //                                 'primary_unit_quantity' => $quantity / $freeQuantity->unit_quantity_coefficient,
+        //                                 'secondary_unit_quantity' => $quantity,
+        //                                 'primary_unit_price' => $freeQuantity->primary_unit_price,
+        //                                 'secondary_unit_price' => $freeQuantity->secondary_unit_price,
+        //                                 'total_price' => $quantity * $freeQuantity->secondary_unit_price,
+        //                             ];
+        //                         /////////quantity free charge and get total price calculation  //////////
+        //                         $total_price += $quantity * $freeQuantity->secondary_unit_price;
+        //                         $freeQuantity->available_secondary_quantity -= $quantity;
+        //                         $freeQuantity->available_primary_quantity = $freeQuantity->available_secondary_quantity / $freeQuantity->unit_quantity_coefficient;
+        //                         $quantity = 0;
+        //                         } else {
+        //                         /////////set object of issue_quantities calculation  //////////
+        //                         $issueQuantities[$freeQuantity->id] =
+        //                             [
+        //                                 'primary_unit_quantity' => $freeQuantity->available_primary_quantity,
+        //                                 'secondary_unit_quantity' => $freeQuantity->available_secondary_quantity,
+        //                                 'primary_unit_price' => $freeQuantity->primary_unit_price,
+        //                                 'secondary_unit_price' => $freeQuantity->secondary_unit_price,
+        //                                 'total_price' => $freeQuantity->available_secondary_quantity * $freeQuantity->secondary_unit_price,
+        //                             ];
+
+        //                     //     /////////quantity free charge and get total price calculation  //////////
+
+        //                         $quantity -= $freeQuantity->available_secondary_quantity;
+        //                         $total_price += $freeQuantity->available_secondary_quantity * $freeQuantity->secondary_unit_price;
+        //                         $freeQuantity->available_primary_quantity = 0;
+        //                         $freeQuantity->available_secondary_quantity = 0;
+        //                         /////////set object of issue_quantities calculation  //////////
+
+        //                     }
+        //                     $freeQuantity->save();
+
+        //             // }
+        //             /////////create issue with total price with issue quantities//////////
+
+        //             $issue = new MaintenanceIssue([
+        //                 'item_id' => $request->store_item_id,
+        //                 'issue_order_id' => $id,
+        //                 'total_secondary_quantity' => $request->quantity,
+        //                 'total_price' => $total_price,
+        //             ]);
+        //             $issue->save();
+        //             $issue->issueTransactions()->attach($issueQuantities);
+
+        //             DB::commit();
+
+        //             return back()->with('success_msg', 'تمت عملية صرف المواد بنجاح');
+        //         } catch (Exception $e) {
+        //             DB::rollBack();
+
+        //             return back()->withErrors(['error_msg' => 'فشلت عملية صرف المواد']);
+        //         }
+        //     }
+        // }
+    }
+
+    public function issuesSaved(MaintenanceIssueOrder $issueOrder)
+    {
+        // if (!Auth::user()->hasPermission('Issue Orders', 'Create')) {
+        //     abort(403);
+        // }
+
+        if ($issueOrder->is_saved) {
+            return back()->withErrors(['error_msg' => 'فشلت حفظ المخرجات بنجاح']);
+        } else {
+            /////////////set total price for issue order calculation by relation//////////////
+            $issueOrder->total_price = $issueOrder->price; /////////////////relation
+            $issueOrder->is_saved = 1;
+            $issueOrder->saved_by = Auth::id();
+            $issueOrder->saved_at = Carbon::now();
+        }
+        if ($issueOrder->save()) {
+            return back()->with('success_msg', 'تمت عملية حفظ المخرجات بنجاح');
+        } else {
+            return back()->withErrors(['error_msg' => 'فشلت عملية حفظ المخرجات']);
+        }
+    }
+
+    /**
+     * @param MaintenanceIssue $issue
+     * @return $this|\Illuminate\Http\RedirectResponse
+     * @throws \Exception
+     */
+    public function removeIssue(MaintenanceIssue $issue)
+    {
+        // if (!Auth::user()->hasPermission('Maintenance Issues', 'Delete')) {
+        //     abort(403);
+        // }
+
+        try {
+            DB::beginTransaction();
+            $quantities = $issue->issueTransactions()->get();
+            foreach ($quantities as $quantity) {
+                ///////////////////////////////retrieve quantity////////////////////////////////
+                $quantity->available_primary_quantity += $quantity->transactions->primary_unit_quantity;
+                $quantity->available_secondary_quantity += $quantity->transactions->secondary_unit_quantity;
+                $quantity->save();
+
+                /////////////Delete Issue children//////////////
+                $quantity->transactions->delete();
+            }
+            /////////////Delete Issue//////////////
+            $issue->delete();
+
+            DB::commit();
+
+            return back()->with('success_msg', 'تم حذف العملية بنجاح');
+        } catch (Exception $e) {
+            DB::rollBack();
+
+            return back()->withErrors(['error_msg' => 'فشلت عملية الحذف']);
+        }
+    }
+}

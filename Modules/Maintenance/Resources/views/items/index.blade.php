@@ -53,15 +53,25 @@
                             </div>
 
                       <div class="form-group col-md-5">
-                                <label class="control-label mb-10 text-left"> وحده الصنف </label>
-                                <select name="maintenance_unit_id" id="maintenance_unit_id" required class="select2 maintenance_unit_id" style="direction: ltr" >
+                                <label class="control-label mb-10 text-left"> وحده الصنف الرئيسيه </label>
+                                <select name="item_primary_unit_id" id="item_primary_unit_id" required class="select2 item_primary_unit_id" style="direction: ltr" >
                                     <option> Pick One  </option>
                                     @forelse($units as $unit)
-                                        <option value="{{$unit->id}}" @if($unit->id == old('maintenance_unit_id')) selected @endif >{{$unit->unit_name_ar}}</option>
+                                        <option value="{{$unit->id}}" @if($unit->id == old('item_primary_unit_id')) selected @endif >{{$unit->unit_name_ar}}</option>
                                     @empty
                                     @endforelse
                                 </select>
                       </div>
+                            <div class="form-group col-md-5">
+                                <label class="control-label mb-10 text-left"> وحده الصنف الفرعيه </label>
+                                <select name="item_secondary_unit_id" id="item_secondary_unit_id" required class="select2 item_secondary_unit_id" style="direction: ltr" >
+                                    <option> Pick One  </option>
+                                    @forelse($units as $unit)
+                                        <option value="{{$unit->id}}" @if($unit->id == old('item_secondary_unit_id')) selected @endif >{{$unit->unit_name_ar}}</option>
+                                    @empty
+                                    @endforelse
+                                </select>
+                            </div>
                             <div class="form-group col-md-5">
                                 <label class="control-label mb-10 text-left"> الرف  </label>
                                 <select name="maintenance_shelve_id" id="maintenance_shelve_id" required class="select2" style="direction: ltr" >
@@ -117,7 +127,8 @@
                                     <th>english name</th>
                                     <th>Description</th>
                                     <th>photo</th>
-                                    <th>Item Unit</th>
+                                    <th>Item Primary Unit</th>
+                                    <th>Item Secondary Unit</th>
                                     <th>Item Shelve</th>
                                     <th>Item Type</th>
                                     <th>options</th>
@@ -137,7 +148,8 @@
                                                 </div>
                                             </div>
                                         </td>
-                                        <td>{{$item->units->unit_name_ar}}</td>
+                                        <td>{{$item->itemPrimaryUnit->unit_name_en}}</td>
+                                        <td>{{$item->itemSecondaryUnit->unit_name_en}}</td>
                                         <td>{{$item->shelves->shelve_name_ar}}</td>
                                         <td>{{$item->types->type_name_ar}}</td>
 

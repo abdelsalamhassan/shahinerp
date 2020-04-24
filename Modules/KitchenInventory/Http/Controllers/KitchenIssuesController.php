@@ -11,7 +11,6 @@ use Modules\KitchenInventory\Entities\KitchenIssueOrder;
 use Modules\KitchenInventory\Entities\KitchenItem;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Modules\KitchenInventory\Entities\KitchenQuantity;
 
 class KitchenIssuesController extends Controller
 {

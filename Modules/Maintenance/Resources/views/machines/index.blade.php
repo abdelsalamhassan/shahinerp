@@ -5,7 +5,7 @@
     {{--@include('maintenance::layouts._error')--}}
 
     {{--Create New machine --}}
-    <div class="col-md-12">
+
         <div class="panel panel-default card-view border-panel">
             <div class="refresh-container">
                 <div class="la-anim-1"></div>

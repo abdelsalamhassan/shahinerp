@@ -12,16 +12,17 @@ class CreateMaintenanceRequestsTable extends Migration
     {
         Schema::create('maintenance_requests', function (Blueprint $table)  {
             $table->increments('id');
-            $table->integer('request_number');
-            $table->text('problem_histroy')->default(null);
+            $table->integer('request_number')->unique();
+            $table->boolean('problem_history')->default(true);
+            $table->date('request_date');
 
-            //$table->enum('request_status',['under_review','is_approved','refuse'])->default('under_review');
-
-            $table->longText('request_note');
-            $table->integer('client_punch_number');
+            $table->text('request_note')->default(null);
             $table->text('request_attachment')->nullable()->default(null);
-            $table->text('machine_request_description');
+            $table->longText('machine_request_description');
 
+            $table->boolean('status')->default(0);
+
+            $table->tinyInteger('is_accept')->default(0);
            $table->integer('maintenance_machine_id')->unsigned()->nullable();
            $table->foreign('maintenance_machine_id')->references('id')->on('maintenance_machines')->onDelete('set null');//machines foreign key
 
@@ -29,8 +30,8 @@ class CreateMaintenanceRequestsTable extends Migration
             $table->foreign('added_by')->references('id')->on('users')->onDelete('set null');
 
             $table->timestamps();
+            $table->softDeletes();
         });
-   //   DB::statement("ALTER TABLE ".$this->set_schema_table." CHANGE COLUMN request_status ENUM('PROGRESS', 'STOPPED', 'COMPLETED','PASSED') NOT NULL DEFAULT 'PROGRESS'");
     }
 
 
@@ -38,6 +39,5 @@ class CreateMaintenanceRequestsTable extends Migration
     {
 
         Schema::dropIfExists('maintenance_requests');
-
     }
 }
