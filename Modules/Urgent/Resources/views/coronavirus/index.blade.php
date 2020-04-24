@@ -91,29 +91,30 @@
 
                         <div class="sooncontent">
 
-                            <div class="countdown" align="center">
-                                <div class="countdown__days">
+                            <div class="countdown">
+
+                                <div class="countdown__days" style="padding-right: 20px;">
                                     <div class="number"></div>
                                     <span class>Days</span>
                                 </div>
                                 <br>
-                                <div class="countdown__hours">
+                                <div class="countdown__hours" style="padding-right: 20px;">
                                     <div class="number"></div>
                                     <span class>Hours</span>
                                 </div>
                                 <br>
-                                <div class="countdown__minutes">
+                                <div class="countdown__minutes" style="padding-right: 20px;">
                                     <div class="number"></div>
                                     <span class>Minutes</span>
                                 </div>
                                 <br>
-                                <div class="countdown__seconds">
+                                <div class="countdown__seconds" style="padding-right: 20px;">
                                     <div class="number"></div>
                                     <span class>Seconds</span>
                                 </div>
                             </div>
 
-                            <p>***<br/>**</p>
+                            <p>يرجـــى تقديم الاوراق اللازمة قبل انتهاء الوقت<br/>Kindly Uploads Attachments Before Time End</p>
                         </div>
                     </div>
                 </div>
