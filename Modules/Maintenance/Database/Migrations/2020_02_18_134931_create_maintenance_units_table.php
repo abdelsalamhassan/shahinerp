@@ -17,7 +17,6 @@ class CreateMaintenanceUnitsTable extends Migration
             $table->increments('id');
             $table->string('unit_name_ar');
             $table->string('unit_name_en');
-
             $table->timestamps();
         });
     }

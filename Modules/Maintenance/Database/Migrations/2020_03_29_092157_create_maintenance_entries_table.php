@@ -18,12 +18,12 @@ class CreateMaintenanceEntriesTable extends Migration
             $table->integer('item_id')->unsigned();
             $table->integer('request_id')->unsigned()->nullable()->default(null);
             $table->integer('invoice_id')->unsigned();
-            $table->decimal('primary_unit_quantity',19,4);
-            $table->decimal('unit_quantity_coefficient',19,4);
-            $table->decimal('secondary_unit_quantity',19,4);
-            $table->decimal('primary_unit_price',19,4);
-            $table->decimal('secondary_unit_price',19,4);
-            $table->decimal('total_price',19,4);
+            $table->decimal('primary_unit_quantity', 19, 4);
+            $table->decimal('unit_quantity_coefficient', 19, 4);
+            $table->decimal('secondary_unit_quantity', 19, 4);
+            $table->decimal('primary_unit_price', 19, 4);
+            $table->decimal('secondary_unit_price', 19, 4);
+            $table->decimal('total_price', 19, 4);
             $table->date('expiry_date')->nullable()->default(null);
             $table->text('entry_attachment')->nullable()->default(null);
             $table->text('entry_notes')->nullable()->default(null);

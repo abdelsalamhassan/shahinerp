@@ -37,7 +37,7 @@ Route::get('test', function () {
     //               info@tecnick.com
     //============================================================+
 
-    /**
+    /*
      * Creates an example PDF TEST document using TCPDF.
      *
      * @abstract TCPDF - Example: Default Header and Footer
@@ -50,39 +50,39 @@ Route::get('test', function () {
     // Include the main TCPDF library (search for installation path).
 
     // create new PDF document
-    $pdf = new TCPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8', false);
+    // $pdf = new TCPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8', false);
 
-    $pdf->SetPrintHeader(false);
-    $pdf->SetPrintFooter(false);
-    $pdf->SetMargins(0, 0);
-    $pdf->AddPage();
+    // $pdf->SetPrintHeader(false);
+    // $pdf->SetPrintFooter(false);
+    // $pdf->SetMargins(0, 0);
+    // $pdf->AddPage();
 
-    $supplier = KitchenSupplier::findOrFail(1);
+    // $supplier = KitchenSupplier::findOrFail(1);
 
-    $salesMenInvoices = KitchenInvoice::where('supplier_id', 1)
-                    ->pluck('id');
+    // $salesMenInvoices = KitchenInvoice::where('supplier_id', 1)
+    //                 ->pluck('id');
 
-    $supplier_items = KitchenEntry::wherein('invoice_id', $salesMenInvoices)
-                ->with(['kitchenItem', 'kitchenRequest', 'kitchenInvoice.supplier', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
-                ->get();
+    // $supplier_items = KitchenEntry::wherein('invoice_id', $salesMenInvoices)
+    //             ->with(['kitchenItem', 'kitchenRequest', 'kitchenInvoice.supplier', 'kitchenItem.itemPrimaryUnit', 'kitchenItem.itemSecondaryUnit'])
+    //             ->get();
 
-    $html = \Illuminate\Support\Facades\View::make('kitcheninventory::reports.supplier', compact(['supplier', 'salesMenInvoices', 'supplier_items']));
-    $pdf->writeHTMLCell(0, 50, 0, 5, $html, 1, 0, false, true, '', true); // return view();
-    //    $pdf->writeHTML($html);// return view();
-    //    die();
-    $filename = storage_path().'/forms_pdf/10006/26/4718326/ali.pdf';
-    // ---------------------------------------------------------
+    // $html = \Illuminate\Support\Facades\View::make('kitcheninventory::reports.supplier', compact(['supplier', 'salesMenInvoices', 'supplier_items']));
+    // $pdf->writeHTMLCell(0, 50, 0, 5, $html, 1, 0, false, true, '', true); // return view();
+    // //    $pdf->writeHTML($html);// return view();
+    // //    die();
+    // $filename = storage_path().'/forms_pdf/10006/26/4718326/ali.pdf';
+    // // ---------------------------------------------------------
 
-    // Close and output PDF document
-    // This method has several options, check the source code documentation for more information.
-    $pdf->Output($filename, 'I');
+    // // Close and output PDF document
+    // // This method has several options, check the source code documentation for more information.
+    // $pdf->Output($filename, 'I');
 
     //============================================================+
-        // END OF FILE
-        //============================================================+
+    // END OF FILE
+    //============================================================+
 
-        //    DNS2D::getBarcodeHTML("waleed ali", "QRCODE",33,33,"red ", true)->store('public/codes');
-        //
+    return DNS2D::getBarcodeHTML('Samy Ali', 'QRCODE', 33, 33, 'red ', true);
+    //
         //    return DNS2D::getBarcodeHTML("waleed ali", "QRCODE",33,33,"red ", true);
         //    echo '<img src="' . DNS1D::getBarcodePNG("4", "C39+",3,33,array(1,1,1), true) . '" alt="barcode"   />';
 
