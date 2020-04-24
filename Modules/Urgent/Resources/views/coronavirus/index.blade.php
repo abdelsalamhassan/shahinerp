@@ -34,9 +34,9 @@
 
     .Soon {
         position: relative;
-        /*
-                background: url(https://source.unsplash.com/vZlTg_McCDo/1920x1080) no-repeat center center / cover;
-        */
+
+                background: url('/img/vac2.jpg') no-repeat center  / cover;
+
 
     }
 
