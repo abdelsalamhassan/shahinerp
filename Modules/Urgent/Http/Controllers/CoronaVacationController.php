@@ -78,6 +78,9 @@ class CoronaVacationController extends Controller
 
     public function hrAproval(CoronaVacation $viruse)
     {
+        if(!Auth::user()->hasPermission('Corona','Read')){
+            abort(403);
+        }
         if ($viruse->hr_approve == 0 )
         {
             $viruse->hr_approve = 1 ;
@@ -93,6 +96,9 @@ class CoronaVacationController extends Controller
 
     public function reportExcel()
     {
+        if(!Auth::user()->hasPermission('Corona','Read')){
+            abort(403);
+        }
        $employees = CoronaVacation::where('hr_approve' , '1')->with('employee')->get();
              $all = [];
              $all[] = [
@@ -125,6 +131,9 @@ class CoronaVacationController extends Controller
 
     public function destroy(CoronaVacation $corona)
     {
+        if(!Auth::user()->hasPermission('Corona','Read')){
+            abort(403);
+        }
         if ($corona->delete())
         {
             return back()->with('success_msg', 'تم حذف المرفق بنجاح');
