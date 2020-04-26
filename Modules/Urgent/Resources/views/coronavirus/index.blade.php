@@ -290,7 +290,7 @@
 
 
         @auth()
-                @if(auth()->user()->hasPermission('Corona','Read')){
+                @if(auth()->user()->hasPermission('Corona','Read'))
             {{--Start Index --}}
             <div class="col-sm-12">
 
