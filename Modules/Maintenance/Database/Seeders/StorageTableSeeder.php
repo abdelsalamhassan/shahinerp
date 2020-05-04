@@ -3,7 +3,6 @@
 namespace Modules\Maintenance\Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use Illuminate\Database\Eloquent\Model;
 use Modules\Maintenance\Entities\MaintenanceStorage;
 
 class StorageTableSeeder extends Seeder
@@ -15,9 +14,7 @@ class StorageTableSeeder extends Seeder
      */
     public function run()
     {
-        //Model::unguard();
         $count = 50;
         factory(MaintenanceStorage::class, $count)->create();
-        // $this->call("OthersTableSeeder");
     }
 }

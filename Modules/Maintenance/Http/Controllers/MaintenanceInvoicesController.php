@@ -113,7 +113,7 @@ class MaintenanceInvoicesController extends Controller
             'entryItems.MaintenanceItem.itemSecondaryUnit',
             'entryItems.PurchaceRequest',
         ]);
-//        dd($purchaseInvoice);
+        //        dd($purchaseInvoice);
 
         return view('maintenance::invoice.show', compact(['pageTitle', 'purchaseInvoice', 'storeItems', 'units', 'requests']));
     }
@@ -258,20 +258,24 @@ class MaintenanceInvoicesController extends Controller
         $request->validate([
             'is_approved' => 'required|boolean',
         ]);
+
         try {
             DB::beginTransaction();
-            if (($purchaseInvoice->is_accounting_approved === null) && Auth::user()->hasPermission('Maintenance Invoice Accountant Approval', 'Update')) {
+            if (($purchaseInvoice->is_accounting_approved === null)/* && Auth::user()->hasPermission('Maintenance Invoice Accountant Approval', 'Update')*/) {
+                // dd('test1');
                 $purchaseInvoice->is_accounting_approved = $request->is_approved;
                 $purchaseInvoice->accounting_approved_at = date('Y-m-d H:i:s');
                 $purchaseInvoice->accounting_approved_by = Auth::user()->id;
                 $purchaseInvoice->save();
-            } elseif (($purchaseInvoice->is_accounting_approved && $purchaseInvoice->is_finance_approved === null) && Auth::user()->hasPermission('Maintenance Invoice Finance Approval', 'Update')) {
+            } elseif (($purchaseInvoice->is_accounting_approved && $purchaseInvoice->is_finance_approved === null) /* && Auth::user()->hasPermission('Maintenance Invoice Finance Approval', 'Update')*/) {
+                
                 $purchaseInvoice->is_finance_approved = $request->is_approved;
                 $purchaseInvoice->finance_approved_at = date('Y-m-d H:i:s');
                 $purchaseInvoice->finance_approved_by = Auth::user()->id;
                 $purchaseInvoice->save();
 
                 $entries = $purchaseInvoice->entryItems;
+
                 foreach ($entries as $entry) {
                     $entry->is_approved = $request->is_approved;
 

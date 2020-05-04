@@ -15,8 +15,10 @@ class CreateMaintenanceEntriesTable extends Migration
     {
         Schema::create('maintenance_entries', function (Blueprint $table) {
             $table->increments('id');
+            $table->string('entry_code',150)->unique();
             $table->integer('item_id')->unsigned();
             $table->integer('request_id')->unsigned()->nullable()->default(null);
+            $table->integer('purchase_id')->unsigned()->nullable()->default(null);
             $table->integer('invoice_id')->unsigned();
             $table->decimal('primary_unit_quantity', 19, 4);
             $table->decimal('unit_quantity_coefficient', 19, 4);
@@ -33,7 +35,7 @@ class CreateMaintenanceEntriesTable extends Migration
             $table->decimal('available_primary_quantity', 19, 4)->nullable();
             $table->decimal('available_secondary_quantity', 19, 4)->nullable();
             $table->foreign('item_id')->references('id')->on('maintenance_items');
-            $table->foreign('request_id')->references('id')->on('maintenance_requests');
+            $table->foreign('request_id')->references('id')->on('maintenance_purchace_requests');
             $table->foreign('invoice_id')->references('id')->on('maintenance_invoices');
             $table->foreign('added_by')->references('id')->on('users');
             $table->timestamps();

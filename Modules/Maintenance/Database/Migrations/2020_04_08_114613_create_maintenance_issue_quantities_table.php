@@ -32,6 +32,8 @@ class CreateMaintenanceIssueQuantitiesTable extends Migration
      */
     public function down()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('maintenance_issue_quantities');
+        Schema::disableForeignKeyConstraints();
     }
 }

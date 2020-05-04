@@ -31,7 +31,6 @@ class CreateMaintenancePurchaceRequestsTable extends Migration
             $table->integer('added_by')->unsigned();
             $table->integer('maintenance_request_id')->unsigned()->nullable()->default(null);
 
-
             $table->foreign('added_by')->references('id')->on('users');
             $table->foreign('saved_by')->references('id')->on('users');
             $table->foreign('approved_by')->references('id')->on('users');

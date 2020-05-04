@@ -353,5 +353,7 @@
 
     </ul>
 
+        {{-- @include('maintenance::indexAnalysies') --}}
+
 
 @stop

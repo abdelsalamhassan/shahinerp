@@ -38,9 +38,8 @@ class CreateMaintenancePurchaceRequestItemsTable extends Migration
      */
     public function down()
     {
-        Schema::disableForeignKeyConstraints(); 
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('maintenance_purchace_request_items');
         Schema::enableForeignKeyConstraints();
-
     }
 }

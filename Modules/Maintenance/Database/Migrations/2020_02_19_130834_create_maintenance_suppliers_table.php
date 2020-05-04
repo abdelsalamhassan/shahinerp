@@ -21,6 +21,8 @@ class CreateMaintenanceSuppliersTable extends Migration
             $table->string('supplier_phone');
             $table->string('supplier_website');
             $table->timestamps();
+            $table->softDeletes();
+
         });
     }
 

@@ -3,7 +3,6 @@
 namespace Modules\Maintenance\Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use Illuminate\Database\Eloquent\Model;
 use Modules\Maintenance\Entities\MaintenanceSupplier;
 
 class SupplierTableSeeder extends Seeder
@@ -15,9 +14,6 @@ class SupplierTableSeeder extends Seeder
      */
     public function run()
     {
-       // Model::unguard();
-
-        //  $this->call("OthersTableSeeder");
         $count = 50;
         factory(MaintenanceSupplier::class, $count)->create();
     }

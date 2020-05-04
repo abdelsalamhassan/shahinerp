@@ -31,7 +31,7 @@ class MaintenanceEntriesController extends Controller
         $request->validate([
             'item_id' => 'required|integer|exists:maintenance_items,id',
             'request_id' => 'nullable|integer|exists:maintenance_requests,id',
-//            'invoice_id'                => 'required|integer|exists:maintenance_invoices,id',
+            //            'invoice_id'                => 'required|integer|exists:maintenance_invoices,id',
             'primary_unit_quantity' => 'required|numeric|min:0.0001',
             'unit_quantity_coefficient' => 'required|numeric|min:0.0001',
             'secondary_unit_quantity' => [

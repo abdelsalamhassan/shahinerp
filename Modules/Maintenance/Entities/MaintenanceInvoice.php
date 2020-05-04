@@ -8,9 +8,8 @@ use Modules\Management\Entities\User;
 
 class MaintenanceInvoice extends Model
 {
-  
     use SoftDeletes;
- 
+
     protected $fillable = [
         'invoice_number',
         'invoice_date',
@@ -30,35 +29,33 @@ class MaintenanceInvoice extends Model
         'added_by',
     ];
 
-    public function user(){
-        return $this->belongsTo(User::class,'added_by');
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'added_by');
     }
 
-    public function storeKeeper(){
-        return $this->belongsTo(User::class,'saved_by');
+    public function storeKeeper()
+    {
+        return $this->belongsTo(User::class, 'saved_by');
     }
 
-    public function Accountant(){
-        return $this->belongsTo(User::class,'accounting_approved_by');
+    public function Accountant()
+    {
+        return $this->belongsTo(User::class, 'accounting_approved_by');
     }
 
-    public function financeManager(){
-        return $this->belongsTo(User::class,'finance_approved_by');
+    public function financeManager()
+    {
+        return $this->belongsTo(User::class, 'finance_approved_by');
     }
 
-    public function supplier(){
-        return $this->belongsTo(MaintenanceSupplier::class,'supplier_id');
+    public function supplier()
+    {
+        return $this->belongsTo(MaintenanceSupplier::class, 'supplier_id');
     }
 
     public function entryItems()
     {
-        return $this->hasMany(MaintenanceEntry::class,'invoice_id');
-       
+        return $this->hasMany(MaintenanceEntry::class, 'invoice_id');
     }
-
-//    public function items()
-//    {
-//        return $this->hasMany(MaintenanceItem::class , 'maintenance_item_id');
-//    }
-
 }
