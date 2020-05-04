@@ -134,8 +134,8 @@ return [
     'add_service_to_invoice' => 'Add Service To Invoice',
     'unit_price' => 'Unit Price',
     'unit_price_with_vat' => 'Unit Price With VAT',
-    'unit_price_vat_amount' => 'VAT Amount',
-    'vat_percentage' => 'VAT Percentage',
+    'vat_amount' => 'VAT Amount',
+    'vat_percentage' => 'VAT %',
     'invoice_cost' => 'Invoice Cost',
     'invoice_status' => 'Invoice Status',
     'items_invoice_number' => 'Items Invoice Number :',
@@ -152,6 +152,8 @@ return [
     'delete_permission' => 'your permission will suspended ',
     'delete_permission_query' => 'Are You Sure You Want To Suspend Permission ?',
     'error' => 'Error',
+    'total_no_vat' => 'Total Without VAT',
+    'total_with_vat' => 'Total With VAT',
 
 ////////////////////////////////////////////////////////////////////////////////
 

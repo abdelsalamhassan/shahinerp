@@ -14,7 +14,8 @@ class AddVatColumnsToPurchaseInvoiceServicesTable extends Migration
     public function up()
     {
         Schema::table('purchase_invoice_services', function (Blueprint $table) {
-
+//            $table->renameColumn('service_description', 'service_description_ar');
+//            $table->string('service_description_en');
             $table->integer('purchase_requester_id')->unsigned()->nullable()->default(null)->after('invoice_id');
             $table->integer('purchase_request_id')->unsigned()->nullable()->default(null)->after('purchase_requester_id');
             $table->integer('vehicle_id')->unsigned()->nullable()->default(null)->after('purchase_request_id');
