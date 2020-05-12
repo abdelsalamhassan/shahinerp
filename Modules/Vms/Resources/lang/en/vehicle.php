@@ -229,7 +229,7 @@ return [
     'ItemTypes' => 'Item Types',
     'ItemTypeAR' => 'Item Type AR',
     'ItemTypeEN' => 'Item Type EN',
-
+    'ext_maintenance' => 'External Maintenance',
 
 
 /////////////////////////////////////////////////////////////////////////////////

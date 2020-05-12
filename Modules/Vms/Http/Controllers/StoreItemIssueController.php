@@ -17,6 +17,7 @@ use Modules\Vms\Entities\StoreItemEntry;
 use Modules\Vms\Entities\StoreItemIssue;
 use Modules\Vms\Entities\StoreItemQuantity;
 use Modules\Vms\Entities\Vehicle;
+use function round;
 
 class StoreItemIssueController extends Controller
 {
@@ -57,6 +58,10 @@ class StoreItemIssueController extends Controller
             $issueQuantities = [];
             $unit_price      = 0.00;
 
+            $issue_unit_price   = 0.00;
+            $issue_total_qty    = 0.00;
+            $issue_total_price  = 0.00;
+
 
             $freeQuantities = $storeItem->itemFreeQuantities()->oldest()->get();
             if(!count($freeQuantities)){
@@ -75,7 +80,7 @@ class StoreItemIssueController extends Controller
                 DB::beginTransaction();
                 foreach ($freeQuantities as $freeQuantity){
                     if($issueQuantity > 0){
-                        if($unit_price == $freeQuantity->avg_unit_price){
+//                        if($unit_price == $freeQuantity->avg_unit_price){
                             if($freeQuantity->available_quantity < $issueQuantity){
                                 $issueQuantities[$freeQuantity->id] = [
                                     'issue_quantity'    => $freeQuantity->available_quantity,
@@ -83,7 +88,12 @@ class StoreItemIssueController extends Controller
                                     'added_by'          => Auth::user()->id
                                 ];
                                 $issueQuantity-=$freeQuantity->available_quantity;
+
+                                $issue_total_qty    += $freeQuantity->available_quantity;
+                                $issue_total_price  += $freeQuantity->avg_unit_price*$freeQuantity->available_quantity;
+
                                 $freeQuantity->available_quantity = 0;
+
                             }else{
                                 $issueQuantities[$freeQuantity->id] = [
                                     'issue_quantity'    => $issueQuantity,
@@ -91,24 +101,31 @@ class StoreItemIssueController extends Controller
                                     'added_by'          => Auth::user()->id
                                 ];
                                 $freeQuantity->available_quantity-=$issueQuantity;
+
+                                $issue_total_qty    += $issueQuantity;
+                                $issue_total_price  += $freeQuantity->avg_unit_price*$issueQuantity;
+
                                 $issueQuantity = 0;
                             }
                             $freeQuantity->save();
-                        }else{
-                            DB::rollBack();
-                            return back()->withErrors(['error_msg'=>'خطأ فى أسعار المواد الموجودة بالمستودع']);
-                        }
+//                        }else{
+//                            DB::rollBack();
+//                            return back()->withErrors(['error_msg'=>'خطأ فى أسعار المواد الموجودة بالمستودع']);
+//                        }
                     }else{
                         break;
                     }
                 }
-
+                $issue_unit_price = round($issue_total_price / $issue_total_qty,4);
                 $issue = new StoreItemIssue([
                     'store_item_id'     => $request->store_item_id,
                     'vehicle_id'        => $request->vehicle_id,
                     'quantity'          => $request->quantity,
+                    'unit_price'        => $issue_unit_price,
+                    'total_price'       => $issue_total_price,/*
+                    'quantity'          => $request->quantity,
                     'unit_price'        => $unit_price,
-                    'total_price'       => $request->quantity*$unit_price,
+                    'total_price'       => $request->quantity*$unit_price,*/
                     'issue_notes'       => $request->issue_notes,
                     'issue_attachment'  => $filePath,
                     'added_by'          => Auth::user()->id

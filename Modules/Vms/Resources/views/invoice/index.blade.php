@@ -60,7 +60,7 @@
                                     </div>
                                     <div class="row">
                                         <div class="form-group col-md-4">
-                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_notes')}}</label>
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.notes')}}</label>
 
                                             <textarea name="invoice_notes" id="invoice_notes" class="form-control" rows="3" style="resize: none;">{{ old('invoice_notes') }}</textarea>
                                         </div>

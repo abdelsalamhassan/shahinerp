@@ -18,8 +18,8 @@ class CreateItemIssueQuantitiesTable extends Migration
 
             $table->integer('item_issue_id')->unsigned();
             $table->integer('quantity_id')->unsigned();
-            $table->decimal('issue_quantity',12,2);
-            $table->decimal('issue_unit_price',12,2);
+            $table->decimal('issue_quantity',19,4);
+            $table->decimal('issue_unit_price',19,4);
             $table->integer('added_by')->unsigned();
 
             $table->foreign('item_issue_id')->references('id')->on('store_item_issues');

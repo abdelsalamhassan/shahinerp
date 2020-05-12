@@ -59,19 +59,19 @@
                                                     </div>
                                                     <div class="form-group col-md-1">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.unit_price')}}</label>
-                                                        <input name="unit_price_without_vat" id="item_unit_price_without_vat" type="number" min="0.01" step="0.01" class="form-control input-sm" value="@if(old('unit_price_without_vat')){{ old('unit_price_without_vat') }}@else{{'0.01'}}@endif" >
+                                                        <input name="unit_price_without_vat" id="item_unit_price_without_vat" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('unit_price_without_vat')){{ old('unit_price_without_vat') }}@else{{'0.01'}}@endif" >
                                                     </div>
                                                     <div class="form-group col-md-1">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.vat_percentage')}}</label>
-                                                        <input name="vat_percentage" id="item_vat_percentage" type="number" min="0.01" step="0.01" class="form-control input-sm" value="@if(old('vat_percentage')){{ old('vat_percentage') }}@else{{config('vat.percentage')}}@endif" >
+                                                        <input name="vat_percentage" id="item_vat_percentage" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('vat_percentage')){{ old('vat_percentage') }}@else{{config('vat.percentage')}}@endif" >
                                                     </div>
                                                     <div class="form-group col-md-1">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.vat_amount')}}</label>
-                                                        <input name="unit_price_vat_amount" readonly id="item_unit_price_vat_amount" type="number" min="0.01" step="0.01" class="form-control input-sm" value="@if(old('unit_price_vat_amount')){{ old('unit_price_vat_amount') }}@else{{'0.01'}}@endif" >
+                                                        <input name="unit_price_vat_amount" readonly id="item_unit_price_vat_amount" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('unit_price_vat_amount')){{ old('unit_price_vat_amount') }}@else{{'0.01'}}@endif" >
                                                     </div>
                                                     <div class="form-group col-md-1">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.unit_price_with_vat')}}</label>
-                                                        <input name="unit_price" readonly id="item_unit_price" type="number" min="0.01" step="0.01" class="form-control input-sm" value="@if(old('unit_price')){{ old('unit_price') }}@else{{'1.00'}}@endif" >
+                                                        <input name="unit_price" readonly id="item_unit_price" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('unit_price')){{ old('unit_price') }}@else{{'1.00'}}@endif" >
                                                     </div>
                                                 </div>
                                                 <div class="row">
@@ -107,11 +107,11 @@
                                                     </div>
                                                     <div class="form-group col-md-1">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.total_no_vat')}}</label>
-                                                        <input name="total_price_without_vat" readonly id="item_total_price_without_vat" type="number" min="1.00" step="0.01" class="form-control input-sm" value="@if(old('total_price_without_vat')){{ old('total_price_without_vat') }}@else{{'1.00'}}@endif" >
+                                                        <input name="total_price_without_vat" readonly id="item_total_price_without_vat" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('total_price_without_vat')){{ old('total_price_without_vat') }}@else{{'1.00'}}@endif" >
                                                     </div>
                                                     <div class="form-group col-md-1">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.total_with_vat')}}</label>
-                                                        <input name="total_price" readonly id="item_total_price" type="number" min="1.00" step="0.01" class="form-control input-sm" value="@if(old('total_price')){{ old('total_price') }}@else{{'1.00'}}@endif" >
+                                                        <input name="total_price" readonly id="item_total_price" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('total_price')){{ old('total_price') }}@else{{'1.00'}}@endif" >
                                                     </div>
                                                 </div>
                                                 <div class="row">
@@ -157,15 +157,15 @@
                                                     </div>
                                                     <div class="form-group col-md-1">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.unit_price')}}</label>
-                                                        <input name="unit_price_without_vat" id="service_unit_price_without_vat" type="number" min="0.01" step="0.01" class="form-control input-sm" value="@if(old('unit_price_without_vat')){{ old('unit_price_without_vat') }}@else{{'0.01'}}@endif" >
+                                                        <input name="unit_price_without_vat" id="service_unit_price_without_vat" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('unit_price_without_vat')){{ old('unit_price_without_vat') }}@else{{'0.01'}}@endif" >
                                                     </div>
                                                     <div class="form-group col-md-1">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.vat_percentage')}}</label>
-                                                        <input name="vat_percentage" id="service_vat_percentage" type="number" min="0.01" step="0.01" class="form-control input-sm" value="@if(old('vat_percentage')){{ old('vat_percentage') }}@else{{config('vat.percentage')}}@endif" >
+                                                        <input name="vat_percentage" id="service_vat_percentage" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('vat_percentage')){{ old('vat_percentage') }}@else{{config('vat.percentage')}}@endif" >
                                                     </div>
                                                     <div class="form-group col-md-1">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.vat_amount')}}</label>
-                                                        <input name="unit_price_vat_amount" readonly id="service_unit_price_vat_amount" type="number" min="0.01" step="0.01" class="form-control input-sm" value="@if(old('unit_price_vat_amount')){{ old('unit_price_vat_amount') }}@else{{'0.01'}}@endif" >
+                                                        <input name="unit_price_vat_amount" readonly id="service_unit_price_vat_amount" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('unit_price_vat_amount')){{ old('unit_price_vat_amount') }}@else{{'0.01'}}@endif" >
                                                     </div>
                                                 </div>
                                                 <div class="row">
@@ -201,15 +201,15 @@
                                                     </div>
                                                     <div class="form-group col-md-1">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.unit_price_with_vat')}}</label>
-                                                        <input name="unit_price" readonly id="service_unit_price" type="number" min="0.01" step="0.01" class="form-control input-sm" value="@if(old('unit_price')){{ old('unit_price') }}@else{{'1'}}@endif" >
+                                                        <input name="unit_price" readonly id="service_unit_price" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('unit_price')){{ old('unit_price') }}@else{{'1'}}@endif" >
                                                     </div>
                                                     <div class="form-group col-md-1">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.total_no_vat')}}</label>
-                                                        <input name="total_price_without_vat" id="service_total_price_without_vat" readonly type="number" min="0.01" step="0.01" class="form-control input-sm" value="@if(old('total_price_without_vat')){{ old('total_price_without_vat') }}@else{{'1'}}@endif" >
+                                                        <input name="total_price_without_vat" id="service_total_price_without_vat" readonly type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('total_price_without_vat')){{ old('total_price_without_vat') }}@else{{'1'}}@endif" >
                                                     </div>
                                                     <div class="form-group col-md-1">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.total_with_vat')}}</label>
-                                                        <input name="total_price" id="service_total_price" readonly type="number" min="0.01" step="0.01" class="form-control input-sm" value="@if(old('total_price')){{ old('total_price') }}@else{{'1'}}@endif" >
+                                                        <input name="total_price" id="service_total_price" readonly type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('total_price')){{ old('total_price') }}@else{{'1'}}@endif" >
                                                     </div>
                                                 </div>
                                                 <div class="row">
@@ -299,13 +299,13 @@
                                             <td>{{ $item->storeItem->itemTrademark->trademark_name }}</td>
                                             {{--<td>{{ $item->storeItem->item_description }}</td>--}}
                                             <td>{{ $item->storeItem->itemUnit->item_unit_name }}</td>
-                                            <td>{{ $item->quantity }}</td>
-                                            <td>{{ $item->unit_price_without_vat }}</td>
-                                            <td>{{ $item->vat_percentage }}</td>
-                                            <td>{{ $item->unit_price_vat_amount }}</td>
-                                            <td>{{ $item->unit_price }}</td>
-                                            <td>{{ $item->total_price_without_vat }}</td>
-                                            <td>{{ $item->total_price }}</td>
+                                            <td>{{ floatval($item->quantity) }}</td>
+                                            <td>{{ floatval($item->unit_price_without_vat) }}</td>
+                                            <td>{{ floatval($item->vat_percentage) }}</td>
+                                            <td>{{ floatval($item->unit_price_vat_amount) }}</td>
+                                            <td>{{ floatval($item->unit_price) }}</td>
+                                            <td>{{ floatval($item->total_price_without_vat) }}</td>
+                                            <td>{{ floatval($item->total_price) }}</td>
                                             <td>
                                                 @if($item->purchaseRequest)
                                                     {{ $item->purchaseRequest->request_number }}
@@ -383,13 +383,13 @@
                                             <td>{{$loop->iteration}}</td>
                                             <td>{{ $service->service_description }}</td>
                                             <td>{{ $service->unit->item_unit_name }}</td>
-                                            <td>{{ $service->quantity }}</td>
-                                            <td>{{ $service->unit_price_without_vat }}</td>
-                                            <td>{{ $service->vat_percentage }}</td>
-                                            <td>{{ $service->unit_price_vat_amount }}</td>
-                                            <td>{{ $service->unit_price }}</td>
-                                            <td>{{ $service->total_price_without_vat }}</td>
-                                            <td>{{ $service->total_price }}</td>
+                                            <td>{{ floatval($service->quantity) }}</td>
+                                            <td>{{ floatval($service->unit_price_without_vat) }}</td>
+                                            <td>{{ floatval($service->vat_percentage) }}</td>
+                                            <td>{{ floatval($service->unit_price_vat_amount) }}</td>
+                                            <td>{{ floatval($service->unit_price) }}</td>
+                                            <td>{{ floatval($service->total_price_without_vat) }}</td>
+                                            <td>{{ floatval($service->total_price) }}</td>
                                             <td>
                                                 @if($service->purchaseRequest)
                                                     {{ $service->purchaseRequest->request_number }}
@@ -431,22 +431,22 @@
                         <table class="table table-condensed table-bordered align-center" style="width: 30%;">
                             <tr>
                                 <td style="width: 40%">{{__('vms::vehicle.total_no_vat')}}</td>
-                                <td style="width: 35%" class="text-center">{{$purchaseInvoice->total_amount_without_vat}}</td>
+                                <td style="width: 35%" class="text-center">{{floatval($purchaseInvoice->total_amount_without_vat)}}</td>
                                 <td>{{__('vms::vehicle.sar')}}</td>
                             </tr>
                             <tr>
                                 <td>{{__('vms::vehicle.vat_percentage')}}</td>
-                                <td class="text-center">{{$purchaseInvoice->vat_percentage}}</td>
+                                <td class="text-center">{{floatval($purchaseInvoice->vat_percentage)}}</td>
                                 <td>{{__('vms::vehicle.sar')}}</td>
                             </tr>
                             <tr>
                                 <td>{{__('vms::vehicle.vat_amount')}}</td>
-                                <td class="text-center">{{$purchaseInvoice->vat_amount}}</td>
+                                <td class="text-center">{{floatval($purchaseInvoice->vat_amount)}}</td>
                                 <td>{{__('vms::vehicle.sar')}}</td>
                             </tr>
                             <tr>
                                 <td>{{__('vms::vehicle.total_with_vat')}}</td>
-                                <td class="text-center">{{$purchaseInvoice->total_amount}}</td>
+                                <td class="text-center">{{floatval($purchaseInvoice->total_amount)}}</td>
                                 <td>{{__('vms::vehicle.sar')}}</td>
                             </tr>
                         </table>
@@ -528,16 +528,16 @@
                 var unitPriceNoVat  = parseFloat($('#item_unit_price_without_vat').val());//($(this).val()).toFixed(2)
                 var vatPercent      = parseFloat($('#item_vat_percentage').val());//($(this).val()).toFixed(2)
                 if(!isNaN(quantity) && !isNaN(unitPriceNoVat) && !isNaN(vatPercent) && quantity > 0 && unitPriceNoVat > 0 && vatPercent >= 0){
-                    $('#item_quantity').val(quantity.toFixed(2));
-                    $('#item_unit_price_without_vat').val(unitPriceNoVat.toFixed(2));
-                    $('#item_vat_percentage').val(vatPercent.toFixed(2));
-                    unit_price_vat_amount   = parseFloat(unitPriceNoVat*vatPercent/100.00).toFixed(2);
+                    $('#item_quantity').val(quantity.toFixed(4));
+                    $('#item_unit_price_without_vat').val(unitPriceNoVat.toFixed(4));
+                    $('#item_vat_percentage').val(vatPercent.toFixed(4));
+                    unit_price_vat_amount   = parseFloat(unitPriceNoVat*vatPercent/100.00).toFixed(4);
                     $('#item_unit_price_vat_amount').val(unit_price_vat_amount);
-                    item_unit_price         = parseFloat(unitPriceNoVat+parseFloat(unit_price_vat_amount)).toFixed(2);
+                    item_unit_price         = parseFloat(unitPriceNoVat+parseFloat(unit_price_vat_amount)).toFixed(4);
                     $('#item_unit_price').val(item_unit_price);
-                    var totalNoVat  = parseFloat(quantity*unitPriceNoVat).toFixed(2);
+                    var totalNoVat  = parseFloat(quantity*unitPriceNoVat).toFixed(4);
                     $('#item_total_price_without_vat').val(totalNoVat);
-                    var totalPrice  = parseFloat(quantity*parseFloat(item_unit_price)).toFixed(2);
+                    var totalPrice  = parseFloat(quantity*parseFloat(item_unit_price)).toFixed(4);
                     $('#item_total_price').val(totalPrice);
                 }else{
                     showError('{{__('vms::vehicle.error')}}','{{__('vms::vehicle.data_error')}}')
@@ -549,15 +549,15 @@
                 var vatPercent      = parseFloat($('#service_vat_percentage').val());//($(this).val()).toFixed(2)
                 if(!isNaN(quantity) && !isNaN(unitPriceNoVat) && !isNaN(vatPercent) && quantity > 0 && unitPriceNoVat > 0 && vatPercent >= 0){
                     $('#service_quantity').val(quantity);
-                    $('#service_unit_price_without_vat').val(unitPriceNoVat.toFixed(2));
-                    $('#service_vat_percentage').val(vatPercent.toFixed(2));
-                    unit_price_vat_amount   = parseFloat(unitPriceNoVat*vatPercent/100.00).toFixed(2);
+                    $('#service_unit_price_without_vat').val(unitPriceNoVat.toFixed(4));
+                    $('#service_vat_percentage').val(vatPercent.toFixed(4));
+                    unit_price_vat_amount   = parseFloat(unitPriceNoVat*vatPercent/100.00).toFixed(4);
                     $('#service_unit_price_vat_amount').val(unit_price_vat_amount);
-                    item_unit_price         = parseFloat(unitPriceNoVat+parseFloat(unit_price_vat_amount)).toFixed(2);
+                    item_unit_price         = parseFloat(unitPriceNoVat+parseFloat(unit_price_vat_amount)).toFixed(4);
                     $('#service_unit_price').val(item_unit_price);
-                    var totalNoVat  = parseFloat(quantity*parseFloat(unitPriceNoVat)).toFixed(2);
+                    var totalNoVat  = parseFloat(quantity*parseFloat(unitPriceNoVat)).toFixed(4);
                     $('#service_total_price_without_vat').val(totalNoVat);
-                    var totalPrice  = parseFloat(quantity*parseFloat(item_unit_price)).toFixed(2);
+                    var totalPrice  = parseFloat(quantity*parseFloat(item_unit_price)).toFixed(4);
                     $('#service_total_price').val(totalPrice);
                 }else{
                     showError('{{__('vms::vehicle.error')}}','{{__('vms::vehicle.data_error')}}')

@@ -45,13 +45,13 @@
                                                         <td>{{ $freeQuantity->itemTrademark->trademark_name }}</td>
                                                         {{--<td>{{ $freeQuantity->item_description }}</td>--}}
                                                         <td>{{ $freeQuantity->itemUnit->item_unit_name }}</td>
-                                                        <td>{{ intval($freeQuantity->itemFreeQuantity())}}</td>
+                                                        <td>{{ floatval($freeQuantity->itemFreeQuantity())}}</td>
                                                         <td>
-                                                            <a href="/vms/StoreItemQuantities/{{$freeQuantity->id}}/newEntry" target="_blank" title="{{__('vms::vehicle.add_quantity')}}">
+                                                            {{--<a href="/vms/StoreItemQuantities/{{$freeQuantity->id}}/newEntry" target="_blank" title="{{__('vms::vehicle.add_quantity')}}">
                                                                 <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                                     <i class="fa fa-plus"></i>
                                                                 </button>
-                                                            </a>
+                                                            </a>--}}
                                                             @if( $freeQuantity->itemFreeQuantity() )
                                                                 <form onsubmit="return false" class="inline-block">
                                                                     <input type="hidden" class="hid_store_item_id" value="{{ $freeQuantity->id }}">
@@ -60,6 +60,8 @@
                                                                         <i class="fa fa-minus"></i>
                                                                     </button>
                                                                 </form>
+                                                                @else
+                                                                {{'--'}}
                                                             @endif
                                                         </td>
                                                     </tr>
@@ -97,7 +99,7 @@
                                                         <td>{{ $reservation->itemTrademark->trademark_name }}</td>
                                                         {{--<td>{{ $reservation->item_description }}</td>--}}
                                                         <td>{{ $reservation->itemUnit->item_unit_name }}</td>
-                                                        <td>{{ $reservedQuantity->available_quantity }}</td>
+                                                        <td>{{ floatval($reservedQuantity->available_quantity) }}</td>
                                                         <td>
                                                             {{ $reservedQuantity->vehicle->plate_number }}</td>
                                                         <td>

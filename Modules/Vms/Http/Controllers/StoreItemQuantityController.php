@@ -39,11 +39,11 @@ class StoreItemQuantityController extends Controller
         return view('vms::quantities.index',compact(['pageTitle','itemsFreeQuantities','itemsReservations','storeItems','vehicles','storeIssues']));
     }
 
-    public function addNewQuantity(StoreItem $storeItem)
+    /*public function addNewQuantity(StoreItem $storeItem)
     {
         if(!Auth::user()->hasPermission('Store Entries','Create')){
             abort(403);
         }
         return redirect('/vms/StoreItemEntries')->withInput(['store_item_id'=>$storeItem->id]);
-    }
+    }*/
 }

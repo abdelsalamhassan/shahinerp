@@ -4,6 +4,7 @@ namespace Modules\Vms\Http\Controllers;
 
 use function back;
 use function count;
+use function doubleval;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
@@ -18,10 +19,13 @@ use Modules\Vms\Entities\PurchaseRequest;
 use Modules\Vms\Entities\PurchaseRequestItem;
 use Modules\Vms\Entities\PurchaseRequestService;
 use Modules\Vms\Entities\StoreItem;
+use Modules\Vms\Entities\StoreItemEntry;
+use Modules\Vms\Entities\StoreItemQuantity;
 use Modules\Vms\Entities\StoreItemUnit;
 use Modules\Vms\Entities\StorePurchaseRequester;
 use Modules\Vms\Entities\StoreSupplier;
 use Modules\Vms\Entities\Vehicle;
+use Modules\Vms\Entities\VehicleMaintenanceService;
 use function redirect;
 use function round;
 
@@ -106,7 +110,7 @@ class PurchaseInvoiceController extends Controller
                 'numeric',
                 'required_with:vat_percentage,unit_price_without_vat',
                 function ($attribute, $value, $fail) use ($request) {
-                    if ($value != round($request->unit_price_without_vat*$request->vat_percentage/100.00,2)) {
+                    if ($value != round($request->unit_price_without_vat*$request->vat_percentage/100.00,4)) {
                         $fail($attribute.' is not correct');
                     }
                 }
@@ -117,7 +121,7 @@ class PurchaseInvoiceController extends Controller
                 'min:0.01',
                 'required_with:unit_price_without_vat,unit_price_vat_amount',
                 function ($attribute, $value, $fail) use ($request) {
-                    if ($value != round($request->unit_price_without_vat+$request->unit_price_vat_amount,2)) {
+                    if ($value != round($request->unit_price_without_vat+$request->unit_price_vat_amount,4)) {
                         $fail($attribute.' is not correct');
                     }
                 }
@@ -127,7 +131,7 @@ class PurchaseInvoiceController extends Controller
                 'numeric',
                 'required_with:quantity,unit_price_without_vat',
                 function ($attribute, $value, $fail) use ($request) {
-                    if ($value != round($request->quantity*$request->unit_price_without_vat,2)) {
+                    if ($value != round($request->quantity*$request->unit_price_without_vat,4)) {
                         $fail($attribute.' is not correct');
                     }
                 }
@@ -137,7 +141,7 @@ class PurchaseInvoiceController extends Controller
                 'numeric',
                 'required_with:quantity,unit_price',
                 function ($attribute, $value, $fail) use ($request) {
-                    if ($value != round($request->quantity*$request->unit_price,2)) {
+                    if ($value != round($request->quantity*$request->unit_price,4)) {
                         $fail($attribute.' is not correct');
                     }
                 }
@@ -181,7 +185,7 @@ class PurchaseInvoiceController extends Controller
         $purchaseInvoice->total_amount_without_vat  =  $purchaseInvoice->total_amount_without_vat + $request->total_price_without_vat;
         $purchaseInvoice->total_amount              =  $purchaseInvoice->total_amount + $request->total_price;
         $purchaseInvoice->vat_amount                =  $purchaseInvoice->total_amount - $purchaseInvoice->total_amount_without_vat;
-        $purchaseInvoice->vat_percentage            =  ($purchaseInvoice->total_amount_without_vat > 0 )?round($purchaseInvoice->vat_amount / $purchaseInvoice->total_amount_without_vat * 100.00,2):0;
+        $purchaseInvoice->vat_percentage            =  ($purchaseInvoice->total_amount_without_vat > 0 )?round($purchaseInvoice->vat_amount / $purchaseInvoice->total_amount_without_vat * 100.00,4):0;
 
         try{
             DB::beginTransaction();
@@ -215,7 +219,7 @@ class PurchaseInvoiceController extends Controller
                 'numeric',
                 'required_with:vat_percentage,unit_price_without_vat',
                 function ($attribute, $value, $fail) use ($request) {
-                    if ($value != round($request->unit_price_without_vat*$request->vat_percentage/100.00,2)) {
+                    if ($value != round($request->unit_price_without_vat*$request->vat_percentage/100.00,4)) {
                         $fail($attribute.' is not correct');
                     }
                 }
@@ -226,7 +230,7 @@ class PurchaseInvoiceController extends Controller
                 'min:0.01',
                 'required_with:unit_price_without_vat,unit_price_vat_amount',
                 function ($attribute, $value, $fail) use ($request) {
-                    if ($value != round($request->unit_price_without_vat+$request->unit_price_vat_amount,2)) {
+                    if ($value != round($request->unit_price_without_vat+$request->unit_price_vat_amount,4)) {
                         $fail($attribute.' is not correct');
                     }
                 }
@@ -236,7 +240,7 @@ class PurchaseInvoiceController extends Controller
                 'numeric',
                 'required_with:quantity,unit_price_without_vat',
                 function ($attribute, $value, $fail) use ($request) {
-                    if ($value != round($request->quantity*$request->unit_price_without_vat,2)) {
+                    if ($value != round($request->quantity*$request->unit_price_without_vat,4)) {
                         $fail($attribute.' is not correct');
                     }
                 }
@@ -246,7 +250,7 @@ class PurchaseInvoiceController extends Controller
                 'numeric',
                 'required_with:quantity,unit_price',
                 function ($attribute, $value, $fail) use ($request) {
-                    if ($value != round($request->quantity*$request->unit_price,2)) {
+                    if ($value != round($request->quantity*$request->unit_price,4)) {
                         $fail($attribute.' is not correct');
                     }
                 }
@@ -290,7 +294,7 @@ class PurchaseInvoiceController extends Controller
         $purchaseInvoice->total_amount_without_vat  =  $purchaseInvoice->total_amount_without_vat + $request->total_price_without_vat;
         $purchaseInvoice->total_amount              =  $purchaseInvoice->total_amount + $request->total_price;
         $purchaseInvoice->vat_amount                =  $purchaseInvoice->total_amount - $purchaseInvoice->total_amount_without_vat;
-        $purchaseInvoice->vat_percentage            =  ($purchaseInvoice->total_amount_without_vat > 0 )?round($purchaseInvoice->vat_amount / $purchaseInvoice->total_amount_without_vat * 100.00,2):0;
+        $purchaseInvoice->vat_percentage            =  ($purchaseInvoice->total_amount_without_vat > 0 )?round($purchaseInvoice->vat_amount / $purchaseInvoice->total_amount_without_vat * 100.00,4):0;
 
         try{
             DB::beginTransaction();
@@ -469,7 +473,7 @@ class PurchaseInvoiceController extends Controller
             $purchaseInvoiceItem->invoice->total_amount_without_vat  =  $purchaseInvoiceItem->invoice->total_amount_without_vat - $purchaseInvoiceItem->total_price_without_vat;
             $purchaseInvoiceItem->invoice->total_amount              =  $purchaseInvoiceItem->invoice->total_amount - $purchaseInvoiceItem->total_price;
             $purchaseInvoiceItem->invoice->vat_amount                =  $purchaseInvoiceItem->invoice->total_amount - $purchaseInvoiceItem->invoice->total_amount_without_vat;
-            $purchaseInvoiceItem->invoice->vat_percentage            = ($purchaseInvoiceItem->invoice->total_amount_without_vat > 0 )?round($purchaseInvoiceItem->invoice->vat_amount / $purchaseInvoiceItem->invoice->total_amount_without_vat * 100.00,2):0;
+            $purchaseInvoiceItem->invoice->vat_percentage            = ($purchaseInvoiceItem->invoice->total_amount_without_vat > 0 )?round($purchaseInvoiceItem->invoice->vat_amount / $purchaseInvoiceItem->invoice->total_amount_without_vat * 100.00,4):0;
             try{
                 DB::beginTransaction();
                 $purchaseInvoiceItem->invoice->save();
@@ -495,7 +499,7 @@ class PurchaseInvoiceController extends Controller
             $purchaseInvoiceService->invoice->total_amount_without_vat  =  $purchaseInvoiceService->invoice->total_amount_without_vat - $purchaseInvoiceService->total_price_without_vat;
             $purchaseInvoiceService->invoice->total_amount              =  $purchaseInvoiceService->invoice->total_amount - $purchaseInvoiceService->total_price;
             $purchaseInvoiceService->invoice->vat_amount                =  $purchaseInvoiceService->invoice->total_amount - $purchaseInvoiceService->invoice->total_amount_without_vat;
-            $purchaseInvoiceService->invoice->vat_percentage            =  ($purchaseInvoiceService->invoice->total_amount_without_vat > 0 )?round($purchaseInvoiceService->invoice->vat_amount / $purchaseInvoiceService->invoice->total_amount_without_vat * 100.00,2):0;
+            $purchaseInvoiceService->invoice->vat_percentage            =  ($purchaseInvoiceService->invoice->total_amount_without_vat > 0 )?round($purchaseInvoiceService->invoice->vat_amount / $purchaseInvoiceService->invoice->total_amount_without_vat * 100.00,4):0;
 
             try{
                 DB::beginTransaction();
@@ -513,7 +517,7 @@ class PurchaseInvoiceController extends Controller
         }
     }
 
-    public function approveInvoice(Request $request, PurchaseInvoice $purchaseInvoice)
+    public function approvePurchaseInvoice(Request $request, PurchaseInvoice $purchaseInvoice)
     {
         if (!(
             $purchaseInvoice->is_saved && (
@@ -544,19 +548,51 @@ class PurchaseInvoiceController extends Controller
                 $purchaseInvoice->finance_approved_by = Auth::user()->id;
                 $purchaseInvoice->save();
 
-               /* $entries = $purchaseInvoice->items;
-                foreach ($entries as $entry) {
-                    $entry->is_approved = $request->is_approved;
-                    $entry->save();
-                    if ($request->is_approved) {
-                        KitchenQuantity::create([
-                            'entry_id' => $entry->id,
-                            'item_id' => $entry->kitchenItem->id,
-                            'available_primary_quantity' => $entry->primary_unit_quantity,
-                            'available_secondary_quantity' => $entry->secondary_unit_quantity,
+                if ($request->is_approved) {
+                    $items = $purchaseInvoice->items;
+                    foreach ($items as $item){
+                        $itemEntry = new StoreItemEntry([
+                            'store_item_id'         => $item->store_item_id,
+                            'purchase_requester_id' => $item->purchase_requester_id,
+                            'purchase_request_id'   => $item->purchase_request_id,
+                            'purchase_invoice_id'   => $item->invoice_id,
+                            'vehicle_id'            => $item->vehicle_id,
+                            'quantity'              => $item->quantity,
+                            'unit_price'            => $item->unit_price,
+                            'total_price'           => $item->total_price,
+    //                        'entry_attachment'      => $filePath,
+    //                        'entry_notes'           => $request->entry_notes,
+                            'added_by'              => Auth::user()->id
                         ]);
+                        $itemEntry->save();
+                        $quantity = new StoreItemQuantity([
+                            'store_item_id'         => $item->store_item_id,
+                            'vehicle_id'            => $item->vehicle_id,
+                            'entry_quantity'        => $item->quantity,
+                            'available_quantity'    => $item->quantity,
+                            'entry_unit_price'      => $item->unit_price,
+                            'avg_unit_price'        => $item->unit_price,
+                            'added_by'              => Auth::user()->id
+                        ]);
+                        $itemEntry->storeQuantity()->save($quantity);
                     }
-                }*/
+
+                    $services = $purchaseInvoice->services;
+                    foreach ($services as $service){
+                        $maintenanceService = new VehicleMaintenanceService([
+                            'purchase_request_id'   => $service->purchase_request_id,
+                            'invoice_service_id'    => $service->id,
+                            'vehicle_id'            => $service->vehicle_id,
+                            'quantity'              => $service->quantity,
+                            'unit_price'            => $service->unit_price,
+                            'total_price'           => $service->total_price,
+    //                        'service_attachment'    => $filePath,
+    //                        'service_notes'         => $request->service_notes,
+                            'added_by'              => Auth::user()->id
+                        ]);
+                        $maintenanceService->save();
+                    }
+                }
             }
             DB::commit();
 

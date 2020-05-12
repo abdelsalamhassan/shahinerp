@@ -19,6 +19,10 @@ class PurchaseInvoice extends Model
         'is_saved',
         'saved_at',
         'added_by',
+        'unit_price_without_vat',
+        'vat_percentage',
+        'unit_price_vat_amount',
+        'total_price_without_vat'
     ];
 
     public function user(){
