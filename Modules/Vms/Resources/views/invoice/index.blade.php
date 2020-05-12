@@ -60,7 +60,7 @@
                                     </div>
                                     <div class="row">
                                         <div class="form-group col-md-4">
-                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_notes')}}</label>
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.notes')}}</label>
 
                                             <textarea name="invoice_notes" id="invoice_notes" class="form-control" rows="3" style="resize: none;">{{ old('invoice_notes') }}</textarea>
                                         </div>
@@ -99,7 +99,10 @@
                                             <th>{{__('vms::vehicle.invoice_number')}}</th>
                                             <th>{{__('vms::vehicle.supplier')}}</th>
                                             <th>{{__('vms::vehicle.invoice_date')}}</th>
-                                            <th>{{__('vms::vehicle.invoice_cost')}}</th>
+                                            <th>{{__('vms::vehicle.total_no_vat')}}</th>
+                                            <th>{{__('vms::vehicle.vat_percentage')}}</th>
+                                            <th>{{__('vms::vehicle.vat_amount')}}</th>
+                                            <th>{{__('vms::vehicle.total_with_vat')}}</th>
                                             <th>{{__('vms::vehicle.invoice_status')}}</th>
                                             <th>{{__('vms::vehicle.notes')}}</th>
                                             <th>{{__('vms::vehicle.added_by')}}</th>
@@ -115,14 +118,32 @@
                                             <td>{{$invoice->invoice_number}} </td>
                                             <td>{{$invoice->supplier->supplier_name}}</td>
                                             <td>{{$invoice->invoice_date}}</td>
+                                            <td>{{$invoice->total_amount_without_vat}}</td>
+                                            <td>{{$invoice->vat_percentage}}</td>
+                                            <td>{{$invoice->vat_amount}}</td>
                                             <td>{{$invoice->total_amount}}</td>
                                             <td>
+                                                @if(!$invoice->is_saved)
+                                                    <span class="label label-default font-15 bold">{{__('vms::vehicle.under_construction')}}</span>
+                                                @elseif($invoice->is_saved && $invoice->is_accounting_approved === null)
+                                                    <span class="label label-primary font-15 bold">{{__('بإنتظار تأكيد محاسب الورشة')}}</span>
+                                                @elseif(!$invoice->is_accounting_approved)
+                                                    <span class="label label-danger font-15 bold">{{__('رفضت من محاسب الورشة')}}</span>
+                                                @elseif($invoice->is_accounting_approved && $invoice->is_finance_approved === null)
+                                                    <span class="label label-primary font-15 bold">{{__('بإنتظار موافقة الإدارة المالية')}}</span>
+                                                @elseif(!$invoice->is_finance_approved)
+                                                    <span class="label label-danger font-15 bold">{{__('رفضت من قبل الإدارة المالية')}}</span>
+                                                @elseif($invoice->is_finance_approved)
+                                                    <span class="label label-success font-15 bold">{{__('تمت موافقة الإدارة المالية')}}</span>
+                                                @endif
+                                            </td>
+                                            {{--<td>
                                                 @if($invoice->is_saved)
                                                     <span class="label label-success font-15 bold">{{__('vms::vehicle.saved')}}</span>
                                                     @else
                                                     <span class="label label-default font-15 bold">{{__('vms::vehicle.under_construction')}}</span>
                                                 @endif
-                                            </td>
+                                            </td>--}}
                                             <td>{{$invoice->invoice_notes}}</td>
                                             <td>{{$invoice->user->name}}</td>
                                             <td>{{$invoice->created_at}}</td>

@@ -4,6 +4,7 @@ namespace Modules\Vms\Http\Controllers;
 
 use function back;
 use function count;
+use function doubleval;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
@@ -14,10 +15,19 @@ use Illuminate\Support\Facades\Storage;
 use Modules\Vms\Entities\PurchaseInvoice;
 use Modules\Vms\Entities\PurchaseInvoiceItem;
 use Modules\Vms\Entities\PurchaseInvoiceService;
+use Modules\Vms\Entities\PurchaseRequest;
+use Modules\Vms\Entities\PurchaseRequestItem;
+use Modules\Vms\Entities\PurchaseRequestService;
 use Modules\Vms\Entities\StoreItem;
+use Modules\Vms\Entities\StoreItemEntry;
+use Modules\Vms\Entities\StoreItemQuantity;
 use Modules\Vms\Entities\StoreItemUnit;
+use Modules\Vms\Entities\StorePurchaseRequester;
 use Modules\Vms\Entities\StoreSupplier;
+use Modules\Vms\Entities\Vehicle;
+use Modules\Vms\Entities\VehicleMaintenanceService;
 use function redirect;
+use function round;
 
 class PurchaseInvoiceController extends Controller
 {
@@ -88,41 +98,94 @@ class PurchaseInvoiceController extends Controller
             abort(403);
         }
         $request->validate([
-            'store_item_id' => 'required|integer|exists:store_items,id',
-            'quantity'      => 'required|numeric|min:0.01',
-//            'quantity'      => 'required|integer|min:1',
-            'unit_price'    => 'required|numeric|min:0.01',
-            'total_price'   => [
+            'store_item_id'             => 'required|integer|exists:store_items,id',
+            'purchase_requester_id'     => 'nullable|integer|exists:store_purchase_requesters,id',
+            'purchase_request_id'       => 'nullable|integer|exists:purchase_requests,id',
+            'vehicle_id'                => 'nullable|integer|exists:vehicles,id',
+            'quantity'                  => 'required|numeric|min:0.01',
+            'unit_price_without_vat'    => 'required|numeric|min:0.01',
+            'vat_percentage'            => 'required|numeric|min:0',
+            'unit_price_vat_amount'     => [
                 'required',
                 'numeric',
-                'required_with:quantity,unit_price',
+                'required_with:vat_percentage,unit_price_without_vat',
                 function ($attribute, $value, $fail) use ($request) {
-                    if ($value != ($request->quantity*$request->unit_price)) {
+                    if ($value != round($request->unit_price_without_vat*$request->vat_percentage/100.00,4)) {
                         $fail($attribute.' is not correct');
                     }
                 }
             ],
-            'item_notes'    => 'string|nullable'
+            'unit_price'                => [
+                'required',
+                'numeric',
+                'min:0.01',
+                'required_with:unit_price_without_vat,unit_price_vat_amount',
+                function ($attribute, $value, $fail) use ($request) {
+                    if ($value != round($request->unit_price_without_vat+$request->unit_price_vat_amount,4)) {
+                        $fail($attribute.' is not correct');
+                    }
+                }
+            ],
+            'total_price_without_vat'   => [
+                'required',
+                'numeric',
+                'required_with:quantity,unit_price_without_vat',
+                function ($attribute, $value, $fail) use ($request) {
+                    if ($value != round($request->quantity*$request->unit_price_without_vat,4)) {
+                        $fail($attribute.' is not correct');
+                    }
+                }
+            ],
+            'total_price'               => [
+                'required',
+                'numeric',
+                'required_with:quantity,unit_price',
+                function ($attribute, $value, $fail) use ($request) {
+                    if ($value != round($request->quantity*$request->unit_price,4)) {
+                        $fail($attribute.' is not correct');
+                    }
+                }
+            ],
+            'item_notes'                => 'string|nullable'
         ]);
 
-        $item_exists = $purchaseInvoice->items()->where('store_item_id','=',$request->store_item_id)->get();
+        if($request->purchase_request_id){
+            $purchaseItemExists = PurchaseRequestItem::where('store_item_id','=',$request->store_item_id)->get();
+            if(!count($purchaseItemExists)){
+                return back()->withErrors(['error_msg'=>'الصنف غير موجود بطلب الشراء المختار'])->withInput($request->input());
+            }
+        }
+        $item_exists = $purchaseInvoice->items()
+            ->where('store_item_id','=',$request->store_item_id)
+            ->where('vehicle_id','=',$request->vehicle_id)
+            ->get();
 
         if(count($item_exists)){
             return back()->withErrors(['error_msg'=>'تمت إضافة الصنف مسبقا للفاتورة'])->withInput($request->input());
         }
 
-        $item_store_quantity = intval(StoreItem::find($request->store_item_id)->itemQuantities()->sum('available_quantity'));
+//        $item_store_quantity = intval(StoreItem::find($request->store_item_id)->itemQuantities()->sum('available_quantity'));
         $item = new PurchaseInvoiceItem([
-            'invoice_id'    =>  $purchaseInvoice->id,
-            'store_item_id' =>  $request->store_item_id,
-            'quantity'      =>  $request->quantity,
-            'unit_price'    =>  $request->unit_price,
-            'total_price'   =>  $request->quantity*$request->unit_price,
-            'item_notes'        =>  $request->item_notes,
-            'added_by'          => Auth::user()->id
+            'invoice_id'                => $purchaseInvoice->id,
+            'store_item_id'             => $request->store_item_id,
+            'purchase_requester_id'     => $request->purchase_requester_id,
+            'purchase_request_id'       => $request->purchase_request_id,
+            'vehicle_id'                => $request->vehicle_id,
+            'quantity'                  => $request->quantity,
+            'unit_price_without_vat'    => $request->unit_price_without_vat,
+            'vat_percentage'            => $request->vat_percentage,
+            'unit_price_vat_amount'     => $request->unit_price_vat_amount,
+            'unit_price'                => $request->unit_price,
+            'total_price_without_vat'   => $request->total_price_without_vat,
+            'total_price'               => $request->total_price,
+            'item_notes'                => $request->item_notes,
+            'added_by'                  => Auth::user()->id
         ]);
 
-        $purchaseInvoice->total_amount =  $purchaseInvoice->total_amount + ($request->quantity * $request->unit_price);
+        $purchaseInvoice->total_amount_without_vat  =  $purchaseInvoice->total_amount_without_vat + $request->total_price_without_vat;
+        $purchaseInvoice->total_amount              =  $purchaseInvoice->total_amount + $request->total_price;
+        $purchaseInvoice->vat_amount                =  $purchaseInvoice->total_amount - $purchaseInvoice->total_amount_without_vat;
+        $purchaseInvoice->vat_percentage            =  ($purchaseInvoice->total_amount_without_vat > 0 )?round($purchaseInvoice->vat_amount / $purchaseInvoice->total_amount_without_vat * 100.00,4):0;
 
         try{
             DB::beginTransaction();
@@ -143,42 +206,95 @@ class PurchaseInvoiceController extends Controller
             abort(403);
         }
         $request->validate([
-            'service_description'   => 'required|string',
-            'unit_id'               => 'required|integer|exists:store_item_units,id',
-            'quantity'              => 'required|integer|min:1',
-            'unit_price'            => 'required|numeric|min:0.01',
-            'total_price'           => [
+            'service_description'       => 'required|string',
+            'unit_id'                   => 'required|integer|exists:store_item_units,id',
+            'purchase_requester_id'     => 'nullable|integer|exists:store_purchase_requesters,id',
+            'purchase_request_id'       => 'nullable|integer|exists:purchase_requests,id',
+            'vehicle_id'                => 'nullable|integer|exists:vehicles,id',
+            'quantity'                  => 'required|integer|min:1',
+            'unit_price_without_vat'    => 'required|numeric|min:0.01',
+            'vat_percentage'            => 'required|numeric|min:0',
+            'unit_price_vat_amount'     => [
                 'required',
                 'numeric',
-                'required_with:quantity,unit_price',
+                'required_with:vat_percentage,unit_price_without_vat',
                 function ($attribute, $value, $fail) use ($request) {
-                    if ($value != ($request->quantity*$request->unit_price)) {
+                    if ($value != round($request->unit_price_without_vat*$request->vat_percentage/100.00,4)) {
                         $fail($attribute.' is not correct');
                     }
                 }
             ],
-            'service_notes'         => 'string|nullable'
+            'unit_price'                => [
+                'required',
+                'numeric',
+                'min:0.01',
+                'required_with:unit_price_without_vat,unit_price_vat_amount',
+                function ($attribute, $value, $fail) use ($request) {
+                    if ($value != round($request->unit_price_without_vat+$request->unit_price_vat_amount,4)) {
+                        $fail($attribute.' is not correct');
+                    }
+                }
+            ],
+            'total_price_without_vat'   => [
+                'required',
+                'numeric',
+                'required_with:quantity,unit_price_without_vat',
+                function ($attribute, $value, $fail) use ($request) {
+                    if ($value != round($request->quantity*$request->unit_price_without_vat,4)) {
+                        $fail($attribute.' is not correct');
+                    }
+                }
+            ],
+            'total_price'               => [
+                'required',
+                'numeric',
+                'required_with:quantity,unit_price',
+                function ($attribute, $value, $fail) use ($request) {
+                    if ($value != round($request->quantity*$request->unit_price,4)) {
+                        $fail($attribute.' is not correct');
+                    }
+                }
+            ],
+            'service_notes'             => 'string|nullable'
         ]);
 
-        $item_exists = $purchaseInvoice->services()->where('service_description','=',$request->service_description)->get();
+        if($request->purchase_request_id){
+            $purchaseServiceExists = PurchaseRequestService::where('service_description','=',$request->service_description)->get();
+            if(!count($purchaseServiceExists)){
+                return back()->withErrors(['error_msg'=>'الصنف غير موجود بطلب الشراء المختار'])->withInput($request->input());
+            }
+        }
+        $item_exists = $purchaseInvoice->services()
+            ->where('service_description','=',$request->service_description)
+            ->where('vehicle_id','=',$request->vehicle_id)
+            ->get();
 
         if(count($item_exists)){
             return back()->withErrors(['error_msg'=>'تمت إضافة الخدمة مسبقا للفاتورة'])->withInput($request->input());
         }
 
         $service = new PurchaseInvoiceService([
-            'invoice_id'            =>  $purchaseInvoice->id,
-            'service_description'   =>  $request->service_description,
-            'unit_id'               =>  $request->unit_id,
-            'vehicle_id'            =>  $request->vehicle_id,
-            'quantity'              =>  $request->quantity,
-            'unit_price'            =>  $request->unit_price,
-            'total_price'           =>  $request->quantity*$request->unit_price,
-            'service_notes'         =>  $request->service_notes,
-            'added_by'              => Auth::user()->id
+            'invoice_id'                => $purchaseInvoice->id,
+            'purchase_requester_id'     => $request->purchase_requester_id,
+            'purchase_request_id'       => $request->purchase_request_id,
+            'vehicle_id'                => $request->vehicle_id,
+            'service_description'       => $request->service_description,
+            'unit_id'                   => $request->unit_id,
+            'quantity'                  => $request->quantity,
+            'unit_price_without_vat'    => $request->unit_price_without_vat,
+            'vat_percentage'            => $request->vat_percentage,
+            'unit_price_vat_amount'     => $request->unit_price_vat_amount,
+            'unit_price'                => $request->unit_price,
+            'total_price_without_vat'   => $request->total_price_without_vat,
+            'total_price'               => $request->total_price,
+            'service_notes'             => $request->service_notes,
+            'added_by'                  => Auth::user()->id
         ]);
 
-        $purchaseInvoice->total_amount =  $purchaseInvoice->total_amount + ($request->quantity * $request->unit_price);
+        $purchaseInvoice->total_amount_without_vat  =  $purchaseInvoice->total_amount_without_vat + $request->total_price_without_vat;
+        $purchaseInvoice->total_amount              =  $purchaseInvoice->total_amount + $request->total_price;
+        $purchaseInvoice->vat_amount                =  $purchaseInvoice->total_amount - $purchaseInvoice->total_amount_without_vat;
+        $purchaseInvoice->vat_percentage            =  ($purchaseInvoice->total_amount_without_vat > 0 )?round($purchaseInvoice->vat_amount / $purchaseInvoice->total_amount_without_vat * 100.00,4):0;
 
         try{
             DB::beginTransaction();
@@ -232,21 +348,27 @@ class PurchaseInvoiceController extends Controller
         if(!Auth::user()->hasPermission('Purchase Invoices','Read')){
             abort(403);
         }
-        $pageTitle  = 'محتويات فاتورة المشتريات';
-        $storeItems = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit'])->get();
-//        $vehicles   = Vehicle::where('vehicle_ownership_status_id','!=',3)->latest()->get();
-        $units      = StoreItemUnit::all();
+        $pageTitle      = 'محتويات فاتورة المشتريات';
+        $storeItems     = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit'])->get();
+        $requesters     = StorePurchaseRequester::latest()->get();
+        $requests       = PurchaseRequest::where('is_approved','=','1')->latest()->get();
+        $vehicles       = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
+        $units          = StoreItemUnit::all();
         $purchaseInvoice->load([
             'items.storeItem.itemType',
             'items.storeItem.itemTrademark',
             'items.storeItem.itemUnit',
-            'services.unit'
+            'items.purchaseRequest',
+            'items.vehicle',
+            'services.unit',
+            'services.purchaseRequest',
+            'services.vehicle'
         ]);
 
 //        dd($purchaseRequest->items);
 
 //        dd($purchaseRequest);
-        return view('vms::invoice.show',compact(['pageTitle','purchaseInvoice','storeItems'/*,'vehicles'*/,'units']));
+        return view('vms::invoice.show',compact(['pageTitle','purchaseInvoice','storeItems','vehicles','requesters','requests','units']));
     }
 
     public function downloadInvoiceAttachment(PurchaseInvoice $purchaseInvoice)
@@ -331,10 +453,14 @@ class PurchaseInvoiceController extends Controller
         if(!Auth::user()->hasPermission('Purchase Invoices','Delete')){
             abort(403);
         }
-        if($purchaseInvoice->delete()){
-            return back()->with('success_msg','تمت عملية حذف الفاتورة بنجاح');
+        if (!$purchaseInvoice->is_saved){
+            if($purchaseInvoice->delete()){
+                return back()->with('success_msg','تمت عملية حذف الفاتورة بنجاح');
+            }else{
+                return back()->withErrors(['error_msg'=>'فشلت عملية حذف الفاتورة']);
+            }
         }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية حذف الفاتورة']);
+            return back()->withErrors(['error_msg'=>'لا يمكن حذف الفاتورة']);
         }
     }
 
@@ -342,38 +468,139 @@ class PurchaseInvoiceController extends Controller
         if(!Auth::user()->hasPermission('Purchase Invoices','Update')){
             abort(403);
         }
-        $purchaseInvoiceItem->invoice->total_amount -= $purchaseInvoiceItem->total_price;
+        if (!$purchaseInvoiceItem->invoice->is_saved){
+//        $purchaseInvoiceItem->invoice->total_amount -= $purchaseInvoiceItem->total_price;
+            $purchaseInvoiceItem->invoice->total_amount_without_vat  =  $purchaseInvoiceItem->invoice->total_amount_without_vat - $purchaseInvoiceItem->total_price_without_vat;
+            $purchaseInvoiceItem->invoice->total_amount              =  $purchaseInvoiceItem->invoice->total_amount - $purchaseInvoiceItem->total_price;
+            $purchaseInvoiceItem->invoice->vat_amount                =  $purchaseInvoiceItem->invoice->total_amount - $purchaseInvoiceItem->invoice->total_amount_without_vat;
+            $purchaseInvoiceItem->invoice->vat_percentage            = ($purchaseInvoiceItem->invoice->total_amount_without_vat > 0 )?round($purchaseInvoiceItem->invoice->vat_amount / $purchaseInvoiceItem->invoice->total_amount_without_vat * 100.00,4):0;
+            try{
+                DB::beginTransaction();
+                $purchaseInvoiceItem->invoice->save();
+                $purchaseInvoiceItem->delete();
+                DB::commit();
 
-        try{
-            DB::beginTransaction();
-            $purchaseInvoiceItem->invoice->save();
-            $purchaseInvoiceItem->delete();
-            DB::commit();
-
-            return back()->with('success_msg','تمت عملية الحذف بنجاح');
-        }catch (Exception $e){
-            DB::rollBack();
-            return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+                return back()->with('success_msg','تمت عملية الحذف بنجاح');
+            }catch (Exception $e){
+                DB::rollBack();
+                return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+            }
+        }else{
+            return back()->withErrors(['error_msg'=>'لا يمكن حذف العنصر']);
         }
     }
 
     public function deleteService(PurchaseInvoiceService $purchaseInvoiceService){
-
         if(!Auth::user()->hasPermission('Purchase Invoices','Update')){
             abort(403);
         }
-        $purchaseInvoiceService->invoice->total_amount -=  $purchaseInvoiceService->total_price;
+        if (!$purchaseInvoiceService->invoice->is_saved){
+//        $purchaseInvoiceService->invoice->total_amount -=  $purchaseInvoiceService->total_price;
+            $purchaseInvoiceService->invoice->total_amount_without_vat  =  $purchaseInvoiceService->invoice->total_amount_without_vat - $purchaseInvoiceService->total_price_without_vat;
+            $purchaseInvoiceService->invoice->total_amount              =  $purchaseInvoiceService->invoice->total_amount - $purchaseInvoiceService->total_price;
+            $purchaseInvoiceService->invoice->vat_amount                =  $purchaseInvoiceService->invoice->total_amount - $purchaseInvoiceService->invoice->total_amount_without_vat;
+            $purchaseInvoiceService->invoice->vat_percentage            =  ($purchaseInvoiceService->invoice->total_amount_without_vat > 0 )?round($purchaseInvoiceService->invoice->vat_amount / $purchaseInvoiceService->invoice->total_amount_without_vat * 100.00,4):0;
 
-        try{
+            try{
+                DB::beginTransaction();
+                $purchaseInvoiceService->invoice->save();
+                $purchaseInvoiceService->delete();
+                DB::commit();
+
+                return back()->with('success_msg','تمت عملية الحذف بنجاح');
+            }catch (Exception $e){
+                DB::rollBack();
+                return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+            }
+        }else{
+            return back()->withErrors(['error_msg'=>'لا يمكن حذف العنصر']);
+        }
+    }
+
+    public function approvePurchaseInvoice(Request $request, PurchaseInvoice $purchaseInvoice)
+    {
+        if (!(
+            $purchaseInvoice->is_saved && (
+                (($purchaseInvoice->is_accounting_approved === null) && Auth::user()->hasPermission('Purchase Invoices Accountant Approval', 'Update')) ||
+                (($purchaseInvoice->is_accounting_approved && $purchaseInvoice->is_finance_approved === null) && Auth::user()->hasPermission('Purchase Invoices Finance Approval', 'Update'))
+            )
+        )
+        ) {
+            abort(403);
+        }
+
+        $request->validate([
+            'is_approved' => 'required|boolean',
+        ]);
+        try {
             DB::beginTransaction();
-            $purchaseInvoiceService->invoice->save();
-            $purchaseInvoiceService->delete();
+            if (($purchaseInvoice->is_accounting_approved === null) && Auth::user()->hasPermission('Purchase Invoices Accountant Approval', 'Update')) {
+                $purchaseInvoice->is_accounting_approved = $request->is_approved;
+                $purchaseInvoice->accounting_approved_at = date('Y-m-d H:i:s');
+                $purchaseInvoice->accounting_approved_by = Auth::user()->id;
+                if (!$request->is_approved){
+                    $purchaseInvoice->is_saved = false;
+                }
+                $purchaseInvoice->save();
+            } elseif (($purchaseInvoice->is_accounting_approved && $purchaseInvoice->is_finance_approved === null) && Auth::user()->hasPermission('Purchase Invoices Finance Approval', 'Update')) {
+                $purchaseInvoice->is_finance_approved = $request->is_approved;
+                $purchaseInvoice->finance_approved_at = date('Y-m-d H:i:s');
+                $purchaseInvoice->finance_approved_by = Auth::user()->id;
+                $purchaseInvoice->save();
+
+                if ($request->is_approved) {
+                    $items = $purchaseInvoice->items;
+                    foreach ($items as $item){
+                        $itemEntry = new StoreItemEntry([
+                            'store_item_id'         => $item->store_item_id,
+                            'purchase_requester_id' => $item->purchase_requester_id,
+                            'purchase_request_id'   => $item->purchase_request_id,
+                            'purchase_invoice_id'   => $item->invoice_id,
+                            'vehicle_id'            => $item->vehicle_id,
+                            'quantity'              => $item->quantity,
+                            'unit_price'            => $item->unit_price,
+                            'total_price'           => $item->total_price,
+    //                        'entry_attachment'      => $filePath,
+    //                        'entry_notes'           => $request->entry_notes,
+                            'added_by'              => Auth::user()->id
+                        ]);
+                        $itemEntry->save();
+                        $quantity = new StoreItemQuantity([
+                            'store_item_id'         => $item->store_item_id,
+                            'vehicle_id'            => $item->vehicle_id,
+                            'entry_quantity'        => $item->quantity,
+                            'available_quantity'    => $item->quantity,
+                            'entry_unit_price'      => $item->unit_price,
+                            'avg_unit_price'        => $item->unit_price,
+                            'added_by'              => Auth::user()->id
+                        ]);
+                        $itemEntry->storeQuantity()->save($quantity);
+                    }
+
+                    $services = $purchaseInvoice->services;
+                    foreach ($services as $service){
+                        $maintenanceService = new VehicleMaintenanceService([
+                            'purchase_request_id'   => $service->purchase_request_id,
+                            'invoice_service_id'    => $service->id,
+                            'vehicle_id'            => $service->vehicle_id,
+                            'quantity'              => $service->quantity,
+                            'unit_price'            => $service->unit_price,
+                            'total_price'           => $service->total_price,
+    //                        'service_attachment'    => $filePath,
+    //                        'service_notes'         => $request->service_notes,
+                            'added_by'              => Auth::user()->id
+                        ]);
+                        $maintenanceService->save();
+                    }
+                }
+            }
             DB::commit();
 
-            return back()->with('success_msg','تمت عملية الحذف بنجاح');
-        }catch (Exception $e){
+            return back()->with('success_msg', 'تم تعديل حالة الموافقة على فاتورة الشراء');
+        } catch (Exception $e) {
             DB::rollBack();
-            return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+
+            return back()->withErrors(['error_msg' => 'فشلت عملية تعديل حالة الموافقة على فاتورة الشراء'])->withInput($request->input());
         }
     }
 }

@@ -36,7 +36,7 @@ class VehicleMaintenanceServiceController extends Controller
         return view('vms::vMaintenance.index',compact(['pageTitle','requests','invoices','vehicles','maintenanceServices']));
     }
 
-    public function getPurchaseInvoiceServices(Request $request)
+    /*public function getPurchaseInvoiceServices(Request $request)
     {
         if(!Auth::user()->hasPermission('External Maintenance','Read')){
             abort(403);
@@ -66,14 +66,14 @@ class VehicleMaintenanceServiceController extends Controller
             $message = 'Data has not been found';
         }
         return response()->json(compact(['status','message','serviceItems']));
-    }
+    }*/
 
     /**
      * Store a newly created resource in storage.
      * @param Request $request
      * @return Response
      */
-    public function store(Request $request)
+    /*public function store(Request $request)
     {
         if(!Auth::user()->hasPermission('External Maintenance','Create')){
             abort(403);
@@ -135,7 +135,7 @@ class VehicleMaintenanceServiceController extends Controller
             return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة']);
         }
 
-    }
+    }*/
 
 
     public function downloadMaintenanceServiceAttachment(VehicleMaintenanceService $maintenanceService)
@@ -176,7 +176,7 @@ class VehicleMaintenanceServiceController extends Controller
      * @param int $id
      * @return Response
      */
-    public function destroy(VehicleMaintenanceService $maintenanceService)
+    /*public function destroy(VehicleMaintenanceService $maintenanceService)
     {
         if(!Auth::user()->hasPermission('External Maintenance','Delete')){
             abort(403);
@@ -186,5 +186,5 @@ class VehicleMaintenanceServiceController extends Controller
         }else{
             return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
         }
-    }
+    }*/
 }

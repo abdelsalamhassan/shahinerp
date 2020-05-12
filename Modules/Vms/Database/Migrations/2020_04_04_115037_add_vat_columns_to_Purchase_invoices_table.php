@@ -15,9 +15,9 @@ class AddVatColumnsToPurchaseInvoicesTable extends Migration
     {
         Schema::table('purchase_invoices', function (Blueprint $table) {
 
-            $table->decimal('total_amount_without_vat',12,2)->after('supplier_id');
-            $table->decimal('vat_percentage',12,2)->after('total_amount_without_vat');
-            $table->decimal('vat_amount',12,2)->after('vat_percentage');
+            $table->decimal('total_amount_without_vat',19,4)->after('supplier_id')->default(0.00);
+            $table->decimal('vat_percentage',19,4)->after('total_amount_without_vat')->default(0.00);
+            $table->decimal('vat_amount',19,4)->after('vat_percentage')->default(0.00);
 
 
 
@@ -49,6 +49,19 @@ class AddVatColumnsToPurchaseInvoicesTable extends Migration
             $table->dropColumn('total_amount_without_vat');
             $table->dropColumn('vat_percentage');
             $table->dropColumn('vat_amount');
+
+
+            $table->dropForeign(['saved_by']);
+            $table->dropForeign(['accounting_approved_by']);
+            $table->dropForeign(['finance_approved_by']);
+
+            $table->dropColumn('saved_by');
+            $table->dropColumn('is_accounting_approved');
+            $table->dropColumn('accounting_approved_by');
+            $table->dropColumn('accounting_approved_at');
+            $table->dropColumn('is_finance_approved');
+            $table->dropColumn('finance_approved_by');
+            $table->dropColumn('finance_approved_at');
         });
     }
 }
