@@ -46,10 +46,9 @@
                                 '<div class="form-group col-md-6">'+
                                     '<label class="control-label mb-10 text-left"> أمر الصيانة </label>'+
                                     '<select name="maintenance_requset" id="maintenance_requset" class="select2 form-control">'+
-                                        '@forelse($maintenance_requests as $request)'
-                                            '<option value="{{$request->id}}">'
-                                                '{{ $request->machine->machine_description }}- {{ $request->request_number }}'+
-                                            '</option>'+
+                                        '@forelse($maintenance_requests as $request)'+
+                                        '<option value=""></option>'+
+                                            '<option value="{{$request->id}}">{{ $request->request_number }}</option>'+
                                         '@empty'+
                                         '@endforelse'+
                                     '</select>'+

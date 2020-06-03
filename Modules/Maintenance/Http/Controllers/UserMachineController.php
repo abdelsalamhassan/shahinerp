@@ -24,7 +24,6 @@ class UserMachineController extends Controller
         $machines = MaintenanceMachine::all();
         $users = User::all();
         $user_machines = MaintenanceUserMachine::all();
-       // dd($user_machines);
         return view('maintenance::user_machine.index',compact('pageTitle','machines','users','user_machines'));
 
     }
@@ -43,10 +42,13 @@ class UserMachineController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-        'maintenance_machine_id'=>'required|exists:maintenance_machines,id',
+           'maintenance_machine_id'=>'required|exists:maintenance_machines,id',
             'added_by' => 'required|exists:users,id',
-    ]);
-
+        ]);
+        if (count(MaintenanceUserMachine::where('maintenance_machine_id',$request->maintenance_machine_id)->where('added_by',$request->added_by)->get()))
+        {
+         return back()->withErrors(['error_msg' => 'تمت اضافة الماكينة من قبل مع نفس المستخدم']);
+        }
 
         $user_machines = new MaintenanceUserMachine([
             'maintenance_machine_id' => $request->maintenance_machine_id,
