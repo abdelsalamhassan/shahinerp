@@ -5,75 +5,159 @@ namespace Modules\Maintenance\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Modules\Maintenance\Entities\MaintenanceEntry;
+use Modules\Maintenance\Entities\MaintenanceAllocation;
+use Modules\Maintenance\Entities\MaintenanceAllocationTransaction;
+use Auth;
+use DB;
 
 class MaintenanceAllocationsController extends Controller
 {
     /**
      * Display a listing of the resource.
+     *
      * @return Response
      */
     public function index()
     {
-        return view('maintenance::index');
-    }
+        $pageTitle = 'Maintenance Allocations';
+        $allocations = MaintenanceAllocation::with(['entry.item.itemPrimaryUnit', 'entry.item.itemSecondaryUnit', 'user', 'maintenanceRequest', 'transactions'])->get();
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
-    public function create()
-    {
-        return view('maintenance::create');
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Response
-     */
-    public function store(Request $request)
-    {
-        //
+        return view('maintenance::allocation.index', compact('pageTitle', 'allocations'));
     }
 
     /**
      * Show the specified resource.
+     *
      * @param int $id
+     *
      * @return Response
      */
-    public function show($id)
+    public function show(MaintenanceAllocation $allocation)
     {
-        return view('maintenance::show');
+        $pageTitle = 'Maintenance Allocation Transactions';
+        $allocation = $allocation->load(['entry.item.itemPrimaryUnit', 'entry.item.itemSecondaryUnit', 'user', 'maintenanceRequest', 'transactions']);
+
+        return view('maintenance::allocation.transactions', compact('pageTitle', 'allocation'));
     }
 
     /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Response
+     * @param MaintenanceIssue $issue
+     *
+     * @return $this|\Illuminate\Http\RedirectResponse
+     *
+     * @throws \Exception
      */
-    public function edit($id)
+    public function allocationTransactions(Request $request, MaintenanceEntry $entry)
     {
-        return view('maintenance::edit');
+//        if (!Auth::user()->hasPermission('Maintenance Issues', 'Create')) {
+//            abort(403);
+//        }
+
+        $request->validate([
+            'allocated_quantity' => 'required|numeric|min:0.01|max:'.$entry->available_secondary_quantity,
+            'maintenance_requset' => 'required|integer|exist:maintenance_requests,id',
+        ]);
+
+        try {
+            ///////// calculation begin //////////
+            DB::beginTransaction();
+            /////////quantity free charge and get total price calculation  //////////
+            $entry->available_secondary_quantity -= $request->allocated_quantity;
+            $entry->available_primary_quantity -= $request->allocated_quantity / $entry->unit_quantity_coefficient;
+            $entry->save();
+
+            /////////create issue with total price //////////
+            MaintenanceAllocation::Create([
+                    'entry_id' => $entry->id,
+                    'available_primary_quantity' => $request->allocated_quantity / $entry->unit_quantity_coefficient,
+                    'available_secondary_quantity' => $request->allocated_quantity,
+                    'allocated_by' => Auth::id(),
+                    'request_id' => $request->maintenance_requset,
+                ]);
+
+            DB::commit();
+
+            return back()->with('success_msg', 'تمت عملية تخصيص المواد بنجاح');
+        } catch (Exception $e) {
+            DB::rollBack();
+
+            return back()->withErrors(['error_msg' => 'فشلت عملية تخصيص المواد']);
+        }
     }
 
     /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Response
+     * @param MaintenanceIssue $issue
+     *
+     * @return $this|\Illuminate\Http\RedirectResponse
+     *
+     * @throws \Exception
      */
-    public function update(Request $request, $id)
+    public function deAllocationTransactions(Request $request, MaintenanceAllocation $allocation)
     {
-        //
+        // if (!Auth::user()->hasPermission('Maintenance Issues', 'Delete')) {
+        //     abort(403);
+        // }
+        $request->validate([
+            'quantity' => 'required|numeric|min:0.01|max:'.$allocation->available_secondary_quantity,
+        ]);
+        try {
+            DB::beginTransaction();
+            ///////////////////////////////////////Retrive Quantity/////////////////////////////////
+            $allocation->entry->available_primary_quantity += $request->quantity / $allocation->entry->unit_quantity_coefficient;
+            $allocation->entry->available_secondary_quantity += $request->quantity;
+            $allocation->entry->save();
+            ////////////////////////////////Add Allocations Transactions///////////////////////////
+            MaintenanceAllocationTransaction::create([
+                'allocation_id' => $allocation->id,
+                'deallocate_by' => Auth::id(),
+                'available_secondary_quantity' => $request->quantity / $allocation->entry->unit_quantity_coefficient,
+                'available_primary_quantity' => $request->quantity,
+                ]);
+            //////////////////////////////////////Edit Allocations/////////////////////////////////
+            $allocation->available_primary_quantity -= $request->quantity / $allocation->entry->unit_quantity_coefficient;
+            $allocation->available_secondary_quantity -= $request->quantity;
+            $allocation->save();
+            DB::commit();
+
+            return back()->with('success_msg', 'تمت عملية الغاء تخصيص المواد بنجاح');
+        } catch (Exception $e) {
+            DB::rollBack();
+
+            return back()->withErrors(['error_msg' => 'فشلت عملية الغاء تخصيص المواد المحجوزة']);
+        }
     }
 
     /**
      * Remove the specified resource from storage.
+     *
      * @param int $id
+     *
      * @return Response
      */
-    public function destroy($id)
+    public function removeAllocation(MaintenanceAllocation $allocation)
     {
-        //
+        // if (!Auth::user()->hasPermission('Maintenance Invoice Items', 'Delete') && !$invoiceItem->maintenanceInvoice->is_saved) {
+        //     abort(403);
+        // }
+        if (count($allocation->transactions)) {
+            return back()->withErrors(['error_msg' => 'فشلت عملية الحذف لوجود عمليات تمت على العنصر']);
+          
+        } else {
+              try {
+                DB::beginTransaction();
+                $allocation->entry->available_primary_quantity += $allocation->available_primary_quantity;
+                $allocation->entry->available_secondary_quantity += $allocation->available_secondary_quantity;
+                $allocation->entry->save();
+                $allocation->delete();
+                DB::commit();
+
+                return back()->with('success_msg', 'تمت عملية الحذف بنجاح');
+            } catch (Exception $e) {
+                DB::rollBack();
+
+                return back()->withErrors(['error_msg' => 'فشلت عملية حذف العنصر']);
+            }
+        }
     }
 }

@@ -16,7 +16,7 @@ class CreateMaintenanceAllocationsTable extends Migration
         Schema::create('maintenance_allocations', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('entry_id')->unsigned();
-            $table->integer('request_id')->unsigned()->nullable()->default(null);
+            $table->integer('request_id')->unsigned()->nullable();
             $table->decimal('available_secondary_quantity', 19, 4)->nullable();
             $table->decimal('available_primary_quantity', 19, 4)->nullable();
             $table->integer('allocated_by')->unsigned();

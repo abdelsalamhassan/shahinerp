@@ -163,6 +163,9 @@
 <script src="{{asset('vendors/bower_components/bootstrap-daterangepicker/daterangepicker.js')}}"></script>
 
 <script src="{{asset('vendors/bower_components/jasny-bootstrap/dist/js/jasny-bootstrap.min.js')}}"></script>
+<script src="{{asset('vendors/bower_components/barCode/JsBarcode.all.min.js')}}"></script>
+
+
 
 <!-- add additional JS files -->
 @yield('addScripts')

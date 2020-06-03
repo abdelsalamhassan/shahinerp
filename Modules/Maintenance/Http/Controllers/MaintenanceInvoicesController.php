@@ -111,7 +111,7 @@ class MaintenanceInvoicesController extends Controller
         $purchaseInvoice->load([
             'entryItems.MaintenanceItem.itemPrimaryUnit',
             'entryItems.MaintenanceItem.itemSecondaryUnit',
-            'entryItems.PurchaceRequest',
+            'entryItems.PurchaseRequest',
         ]);
         //        dd($purchaseInvoice);
 
@@ -275,13 +275,13 @@ class MaintenanceInvoicesController extends Controller
                 $purchaseInvoice->save();
 
                 $entries = $purchaseInvoice->entryItems;
-
                 foreach ($entries as $entry) {
                     $entry->is_approved = $request->is_approved;
 
                     if ($request->is_approved) {
                         $entry->available_primary_quantity = $entry->primary_unit_quantity;
                         $entry->available_secondary_quantity = $entry->secondary_unit_quantity;
+                        $entry->entry_code = $entry->code_item;
                     }
                     $entry->save();
                 }

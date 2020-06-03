@@ -142,10 +142,10 @@
                                     @forelse($purchaseInvoice->entryItems as $item)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
-                                            <td>{{ $item->MaintenanceItem->item_description }}</td>
+                                            <td>{{ $item->item->item_description }}</td>
                                             <td>@if($item->PurchaceRequest){{ $item->PurchaceRequest->request_number }}@endif</td>
-                                            <td>{{ $item->primary_unit_quantity }} {{$item->MaintenanceItem->itemPrimaryUnit->unit_name_ar}}</td>
-                                            <td>{{ $item->secondary_unit_quantity }} {{$item->MaintenanceItem->itemSecondaryUnit->unit_name_ar}}</td>
+                                            <td>{{ $item->primary_unit_quantity }} {{$item->item->itemPrimaryUnit->unit_name_ar}}</td>
+                                            <td>{{ $item->secondary_unit_quantity }} {{$item->item->itemSecondaryUnit->unit_name_ar}}</td>
                                             <td>{{ $item->primary_unit_price }}</td>
                                             <td>{{ $item->secondary_unit_price }}</td>
                                             <td>{{ $item->total_price }}</td>

@@ -246,7 +246,6 @@ class MaintenancerequestController extends Controller
     public function destroy(MaintenanceRequest $order)
     {
 
-
         if ($order->delete())
         {
             Storage::delete($order->request_attachment);

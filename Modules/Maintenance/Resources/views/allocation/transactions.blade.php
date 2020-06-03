@@ -1,11 +1,12 @@
-
+@extends('layouts.main')
+@section('pageContent')
 <!-- DataTable Row -->
 <div class="row">
     <div class="col-sm-12">
         <div class="panel panel-default border-panel card-view">
             <div class="panel-heading">
                 <div class="pull-left">
-                    <h6 class="panel-title txt-dark">تفاصيل مخرجات المستودعات</h6>
+                    <h6 class="panel-title txt-dark">تفاصيل الغاء التخصيص للمواد</h6>
                 </div>
                 <div class="clearfix"></div>
             </div>
@@ -18,32 +19,28 @@
                                 <thead class="bg-primary txt-light">
                                 <tr>
                                     <th>#</th>
-                                    <th>رقم امر الاخراج</th>
-                                    <th>رقم الكمية</th>
+                                    <th>رقم الحجز</th>
                                     <th>{{__('vms::vehicle.store_item_name')}}</th>
-                                    <th>المخرجات بالوحدة الرئيسية</th>
-                                    <th>سعر الوحدة الرئيسية</th>
                                     <th>المخرجات بالوحدة الفرعية</th>
                                     <th>سعر الوحدة الفرعية</th>
-                                    <th>اجمالي سعر</th>
+                                    <th>اجمالي السعر</th>
+                                    <th>المستخدم</th>
+                                    <th>التاريخ</th>
                                 </tr>
                                 </thead>
 
                                 <tbody>
-                                @forelse($storeIssues->issues as $issues)
-                                    @foreach($issues->issueQuantities as $issue)
+                                @forelse($allocation->transactions as $transaction)
                                     <tr>
-                                        <td>{{$issue->pivot->id}}</td>
-                                        <td>{{$issue->pivot->issue_id}}</td>
-                                        <td>{{$issue->pivot->quantity_id}}</td>
-                                        <td>{{$issues->item->item_description}}</td>
-                                        <td>{{$issue->pivot->primary_unit_quantity}} : {{$issues->item->itemPrimaryUnit->unit_name_ar}}</td>
-                                        <td>{{$issue->pivot->primary_unit_price}}</td>
-                                        <td>{{$issue->pivot->secondary_unit_quantity}} : {{$issues->item->itemSecondaryUnit->unit_name_ar}}</td>
-                                        <td>{{$issue->pivot->secondary_unit_price}}</td>
-                                        <td>{{$issue->pivot->total_price}}</td>
+                                        <td>{{$transaction->id}}</td>
+                                        <td>{{$transaction->allocation_id}}</td>
+                                        <td>{{$allocation->entry->item->item_name_ar}}</td>
+                                        <td>{{$transaction->available_secondary_quantity}} : {{$allocation->entry->item->itemSecondaryUnit->unit_name_ar}}</td>
+                                        <td>{{$allocation->entry->secondary_unit_price}}</td>
+                                        <td>{{$allocation->entry->secondary_unit_price*$transaction->available_secondary_quantity}}</td>
+                                        <td>{{$allocation->user->name}}</td>
+                                        <td>{{$allocation->created_at}}</td>
                                     </tr>
-                                @endforeach
                                 @empty
                                 @endforelse
                                 </tbody>
@@ -59,8 +56,12 @@
     </div>
 </div>
 <!-- /DataTable Row -->
+@endsection
 
+@section('addCustomScripts')
 
+@endsection
+   
 
 
 

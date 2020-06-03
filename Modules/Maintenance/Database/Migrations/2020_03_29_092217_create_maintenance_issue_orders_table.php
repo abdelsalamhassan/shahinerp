@@ -17,11 +17,11 @@ class CreateMaintenanceIssueOrdersTable extends Migration
             $table->increments('id');
             $table->string('number')->unique();
             $table->date('date');
-            $table->text('notes')->nullable()->default(null);
-            $table->text('attachment')->nullable()->default(null);
+            $table->text('notes')->nullable();
+            $table->text('attachment')->nullable();
             $table->boolean('is_saved')->default(false);
-            $table->integer('saved_by')->unsigned()->nullable()->default(null);
-            $table->timestamp('saved_at')->nullable()->default(null);
+            $table->integer('saved_by')->unsigned()->nullable();
+            $table->timestamp('saved_at')->nullable();
             $table->decimal('total_price', 19, 4)->default(0.00);
             $table->integer('added_by')->unsigned();
             $table->foreign('added_by')->references('id')->on('users');

@@ -8,20 +8,48 @@ use Illuminate\Routing\Controller;
 use Modules\Maintenance\Entities\MaintenanceEntry;
 use Modules\Maintenance\Entities\MaintenanceInvoice;
 use Modules\Maintenance\Entities\MaintenanceItem;
-use Modules\Maintenance\Entities\MaintenanceItemUnit;
-use Modules\Maintenance\Entities\MaintenanceQuantity;
 use Modules\Maintenance\Entities\MaintenanceRequest;
 use Modules\Maintenance\Entities\MaintenanceRequestItem;
-use Modules\Maintenance\Entities\MaintenanceSupplier;
-use Auth ;
+use Auth;
 use Illuminate\Support\Facades\DB;
 
 class MaintenanceEntriesController extends Controller
 {
     /**
+     * Display a listing of the resource.
+     *
+     * @return Response
+     */
+    public function index()
+    {
+        $pageTitle = 'Maintenance Entries';
+        $entries = MaintenanceEntry::with(['item', 'PurchaseRequest', 'MaintenanceInvoice'])->get();
+        $maintenance_requests = MaintenanceRequest::with(['machine'])->get();
+        return view('maintenance::entries.index', compact('pageTitle', 'entries','maintenance_requests'));
+    }
+
+    /**
+     * Show the specified resource.
+     *
+     * @param int $id
+     *
+     * @return Response
+     */
+    public function show(MaintenanceEntry $entry)
+    {
+        // dd($entry);
+        $pageTitle = 'Entry Transactions';
+        $entry = $entry->load(['issues', 'allocations']);
+
+        return view('maintenance::entries.details', compact('pageTitle', 'entry'));
+    }
+
+    /**
+     * Store a newly created resource in storage.
+     *
      * @param Request $request
-     * @param MaintenanceInvoice $purchaseInvoice
-     * @return $this|\Illuminate\Http\RedirectResponse
+     *
+     * @return Response
      */
     public function addInvoiceItem(Request $request, MaintenanceInvoice $purchaseInvoice)
     {
@@ -124,6 +152,13 @@ class MaintenanceEntriesController extends Controller
         }
     }
 
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param int $id
+     *
+     * @return Response
+     */
     public function deleteInvoiceItem(MaintenanceEntry $invoiceItem)
     {
         // if (!Auth::user()->hasPermission('Maintenance Invoice Items', 'Delete') && !$invoiceItem->maintenanceInvoice->is_saved) {

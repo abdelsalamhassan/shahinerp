@@ -19,7 +19,7 @@ class CreateMaintenancePurchaceRequestItemsTable extends Migration
             $table->integer('item_id')->unsigned();
             $table->text('quantity');
             $table->integer('stock_quantity');
-            $table->text('item_notes')->nullable()->default(null);
+            $table->text('item_notes')->nullable();
             $table->integer('added_by')->unsigned();
 
             $table->foreign('request_id')->references('id')->on('maintenance_purchace_requests');

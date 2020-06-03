@@ -1,0 +1,219 @@
+
+ <!-- DataTable Row -->
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="panel panel-default border-panel card-view">
+                <div class="panel-heading">
+                    <div class="pull-left">
+                        <h6 class="panel-title txt-dark">كميات المواد بالمستودع</h6>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="panel-wrapper collapse in">
+                    <div class="panel-body">
+                        <div class="pills-struct">
+                            <ul role="tablist" class="nav nav-pills nav-pills-rounded" id="store_quantities_tab_menu">
+                                <li class="active" role="presentation">
+                                    <a aria-expanded="true" data-toggle="tab"
+                                       role="tab" id="free_quantities_tab_lnk"
+                                       href="#free_quantities_table_tab">مواد المستودع </a>
+                                </li>
+                            </ul>
+                            <div class="tab-content" id="store_quantities_tab">
+                                <div id="free_quantities_table_tab" class="tab-pane fade active in" role="tabpanel">
+                                    <div class="table-wrap">
+                                        <div class="table-responsive">
+                                            <table class="table table-condensed table-hover table-bordered display txt-center datatables">
+                                                <thead class="bg-primary txt-light">
+                                                <tr>
+                                                    <th>#</th>
+                                                    <th>كود الادخال</th>
+                                                    <th>إسم الصنف</th>
+                                                    <th> الكمية بالوحدة الفرعية</th>
+                                                    <th> الوحدة الفرعية</th>
+                                                    <th> السعر </th>
+                                                    <th> الاخراج</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody>
+                                                @forelse($entries as $entry)
+                                                    <tr>
+                                                        <td>{{$loop->iteration}}</td>
+                                                        <td> {{$entry->entry_code}}</td>
+                                                        <td> {{$entry->item->item_name_ar}}</td>
+                                                        <td>{{ $entry->available_secondary_quantity}}</td>
+                                                        <td>{{ $entry->item->itemSecondaryUnit->unit_name_ar.'/'.$entry->item->itemSecondaryUnit->unit_name_en}}</td>
+                                                        <td>{{ $entry->available_primary_quantity * $entry->primary_unit_price }}</td>
+                                                        <td>
+                                                      
+                                                            @if( count($entry->issues) || count($entry->allocations) )
+                                                            <form class="inline-block frm_del_vClassification" method="post" action="/maintenance/entries/details/{{$entry->id}}">
+                                                                    @csrf
+                                                                    @method('post')
+                                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                                                            <i class="fa-spin fa fa-info-circle "></i>
+                                                                    </button>
+                                                            </form>
+                                                            @endif
+
+                                                            @if( $entry->available_secondary_quantity  > 0.01 && $entry->entry_code )
+                                                                <form onsubmit="return false" class="inline-block">
+                                                                    <input type="hidden" class="entry_id" value="{{ $entry->id }}">
+                                                                    <input type="hidden" class="entry_code" value="{{$entry->entry_code}}">
+
+                                                                    <button class="btn btn-warning btn-icon-anim btn-square btn-xsm print" >
+                                                                        <i class="fa fa-print"></i>
+                                                                    </button>
+                                                                </form>
+                                                             @endif
+
+                                                             @if( $entry->available_secondary_quantity > 0.01 && count($maintenance_requests))
+                                                                <form onsubmit="return false" class="inline-block">
+                                                                    <input type="hidden" class="entry_allocated"
+                                                                           value="{{ $entry->id }}">
+                                                                    <input type="hidden" class="allocated_qty"
+                                                                           value="{{$entry->available_secondary_quantity}}">
+                                                                    <button class="btn btn-default btn-icon-anim btn-square btn-xsm btn_allocate">
+                                                                        <i class="fa fa-lock"></i>
+                                                                    </button>
+                                                                </form>
+                                                            @endif
+
+                                                            @if( $entry->available_secondary_quantity && @$storeIssues)
+                                                                <form onsubmit="return false" class="inline-block">
+                                                                    <input type="hidden" class="hid_entry_id"
+                                                                           value="{{ $entry->id }}">
+                                                                    <input type="hidden" class="hid_free_qty"
+                                                                           value="{{$entry->available_secondary_quantity}}">
+                                                                    <button class="btn btn-danger btn-icon-anim btn-square btn-xsm btn_issue_free_qty">
+                                                                        <i class="fa fa-minus"></i>
+                                                                    </button>
+                                                                </form>
+                                                            @endif
+
+                                                        </td>
+                                                    </tr>
+                                                @empty
+                                                @endforelse
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Print Material Modal -->
+    <div id="modal_bar_code" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+         aria-hidden="true" style="display: none;">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                    <h5 class="modal-title">طباعة الباركود</h5>
+                </div>
+                <div class="modal-body">
+                     
+                    <div class="form-wrap">
+                        
+                            <div class="row" align="center" id="barPrint">
+                                  <div  align="center" id="title" style="font-family:fantasy;font-option:italic;font-size:20px; color:#DB3139">AL SHAHIN METAL INDUSTRIAL</div>   
+                                    <div  align="center">
+                                          <svg id="barCode"></svg>
+                                     </div>
+                                    <br>
+                            </div>
+                            <div class="form-group pt-30 col-md-2">
+                                <button type="button" class="btn btn-primary btn-icon-anim" id="print">طباعة</button>
+                            </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /Print Material Modal-->
+    
+   @if(@$storeIssues)
+     <!-- Issue Free Material Modal -->
+    <div id="modal_issue_free_qty" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+         aria-hidden="true" style="display: none;">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                    <h5 class="modal-title">صرف مواد من المستودعات</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="form-wrap">
+                        <form action="/maintenance/issueFreeMaterial/{{@$storeIssues->id}}" method="post"
+                              enctype="multipart/form-data">
+                            @csrf
+                            <div class="row">
+                                <div class="form-group col-md-6">
+                                    <label class="control-label mb-10 text-left">إسم الصنف</label>
+                                    <select name="entry_id" id="entry_id" class="select2 form-control">
+                                        @forelse($entries as $entry)
+                                            <option value="{{$entry->id}}" @if($entry->id == old('id')) selected @endif>
+                                                {{ $entry->item->item_description }}
+                                                - {{ $entry->item->itemSecondaryUnit->unit_name_ar }}
+                                            </option>
+                                        @empty
+                                        @endforelse
+                                    </select>
+                                </div>
+
+                                <div class="form-group col-md-6">
+                                    <label class="control-label mb-10 text-left">الكمية المطلوبة</label>
+                                    <input name="quantity" id="quantity" type="number" min="0.0001" step="0.0001"
+                                           class="form-control input-sm"
+                                           value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif">
+                                </div>
+
+                            </div>
+
+                            <div class="form-group pt-30 col-md-2">
+                                <button type="submit" class="btn btn-primary btn-icon-anim">إضافة</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /Issue Free Material Modal -->
+   @endif
+
+
+     <!-- Allocating Material Modal -->
+    <div id="modal_allocate" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+         aria-hidden="true" style="display: none;">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                    <h5 class="modal-title">حجز مواد من المستودع على امر صيانة</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="form-wrap" id="allocate">
+                        
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /Allocating Material Modal -->

@@ -16,23 +16,19 @@ class MaintenanceIssue extends Model
 
     protected $fillable = [
         'item_id',
+        'entry_id',
         'issue_order_id',
-        'total_secondary_quantity',
+        'primary_quantity',
+        'secondary_quantity',
         'total_price',
         'issue_attachment',
         'issue_notes',
         'added_by'
     ];
 
-    public function issueTransactions()
+    public function entry()
     {
-        return $this->belongsToMany(MaintenanceEntry::class,'maintenance_issue_quantities','issue_id','entry_id')
-        ->with(['entryTransactions']);
-
-    }
-    public function transactions()
-    {
-        return $this->hasMany(MaintenanceIssueQuantities::class);
+        return $this->belongsTo(MaintenanceEntry::class);
     }
 
     public function item()

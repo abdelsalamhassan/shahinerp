@@ -81,42 +81,42 @@ Route::get('test', function () {
     // END OF FILE
     //============================================================+
 
-    return DNS2D::getBarcodeHTML('Samy Ali', 'QRCODE', 33, 33, 'red ', true);
+    echo DNS2D::getBarcodeHTML('Samy Ali', 'QRCODE', 10, 10, 'red ', true);
     //
         //    return DNS2D::getBarcodeHTML("waleed ali", "QRCODE",33,33,"red ", true);
         //    echo '<img src="' . DNS1D::getBarcodePNG("4", "C39+",3,33,array(1,1,1), true) . '" alt="barcode"   />';
 
         //    return DNS2D::getBarcodePNGPath("4445645656", "PDF417");
-        //    echo DNS2D::getBarcodeSVG("4445645656", "DATAMATRIX");
-        //    echo DNS1D::getBarcodeHTML("4445645656", "C39");
-        //    echo DNS1D::getBarcodeHTML("4445645656", "C39+");
-        //    echo DNS1D::getBarcodeHTML("4445645656", "C39E");
-        //    echo DNS1D::getBarcodeHTML("4445645656", "C39E+");
-        //    echo DNS1D::getBarcodeHTML("4445645656", "C93");
-        //    echo DNS1D::getBarcodeHTML("4445645656", "S25");
-        //    echo DNS1D::getBarcodeHTML("4445645656", "S25+");
-        //    echo DNS1D::getBarcodeHTML("4445645656", "I25");
-        //    echo DNS1D::getBarcodeHTML("4445645656", "I25+");
-        //    echo DNS1D::getBarcodeHTML("4445645656", "C128");
-        //    echo DNS1D::getBarcodeHTML("4445645656", "C128A");
-        //    echo DNS1D::getBarcodeHTML("4445645656", "C128B");
-        //    echo DNS1D::getBarcodeHTML("4445645656", "C128C");
-        //    echo DNS1D::getBarcodeHTML("44455656", "EAN2");
-        //    echo DNS1D::getBarcodeHTML("4445656", "EAN5");
-        //    echo DNS1D::getBarcodeHTML("4445", "EAN8");
-        //    echo DNS1D::getBarcodeHTML("4445", "EAN13");
-        //    echo DNS1D::getBarcodeHTML("4445645656", "UPCA");
-        //    echo DNS1D::getBarcodeHTML("4445645656", "UPCE");
-        //    echo DNS1D::getBarcodeHTML("4445645656", "MSI");
-        //    echo DNS1D::getBarcodeHTML("4445645656", "MSI+");
-        //    echo DNS1D::getBarcodeHTML("4445645656", "POSTNET");
-        //    echo DNS1D::getBarcodeHTML("4445645656", "PLANET");
-        //    echo DNS1D::getBarcodeHTML("4445645656", "RMS4CC");
-        //    echo DNS1D::getBarcodeHTML("4445645656", "KIX");
-        //    echo DNS1D::getBarcodeHTML("4445645656", "IMB");
-        //    echo DNS1D::getBarcodeHTML("4445645656", "CODABAR");
-        //    echo DNS1D::getBarcodeHTML("4445645656", "CODE11");
-        //    echo DNS1D::getBarcodeHTML("4445645656", "PHARMA");
-        //    echo DNS1D::getBarcodeHTML("4445645656", "PHARMA2T");
+           echo DNS2D::getBarcodeSVG("4445645656", "DATAMATRIX");
+           echo DNS1D::getBarcodeHTML("4445645656", "C39");
+           echo DNS1D::getBarcodeHTML("4445645656", "C39+");
+           echo DNS1D::getBarcodeHTML("4445645656", "C39E");
+           echo DNS1D::getBarcodeHTML("4445645656", "C39E+");
+           echo DNS1D::getBarcodeHTML("4445645656", "C93");
+           echo DNS1D::getBarcodeHTML("4445645656", "S25");
+           echo DNS1D::getBarcodeHTML("4445645656", "S25+");
+           echo DNS1D::getBarcodeHTML("4445645656", "I25");
+           echo DNS1D::getBarcodeHTML("4445645656", "I25+");
+           echo DNS1D::getBarcodeHTML("4445645656", "C128");
+           echo DNS1D::getBarcodeHTML("4445645656", "C128A");
+           echo DNS1D::getBarcodeHTML("4445645656", "C128B");
+           echo DNS1D::getBarcodeHTML("4445645656", "C128C");
+           echo DNS1D::getBarcodeHTML("44455656", "EAN2");
+           echo DNS1D::getBarcodeHTML("4445656", "EAN5");
+           echo DNS1D::getBarcodeHTML("4445", "EAN8");
+           echo DNS1D::getBarcodeHTML("4445", "EAN13");
+           echo DNS1D::getBarcodeHTML("4445645656", "UPCA");
+           echo DNS1D::getBarcodeHTML("4445645656", "UPCE");
+           echo DNS1D::getBarcodeHTML("4445645656", "MSI");
+           echo DNS1D::getBarcodeHTML("4445645656", "MSI+");
+           echo DNS1D::getBarcodeHTML("4445645656", "POSTNET");
+           echo DNS1D::getBarcodeHTML("4445645656", "PLANET");
+           echo DNS1D::getBarcodeHTML("4445645656", "RMS4CC");
+           echo DNS1D::getBarcodeHTML("4445645656", "KIX");
+           echo DNS1D::getBarcodeHTML("4445645656", "IMB");
+           echo DNS1D::getBarcodeHTML("4445645656", "CODABAR");
+           echo DNS1D::getBarcodeHTML("4445645656", "CODE11");
+           echo DNS1D::getBarcodeHTML("4445645656", "PHARMA");
+           echo DNS1D::getBarcodeHTML("4445645656", "PHARMA2T");
 }
 );

@@ -1,0 +1,115 @@
+<!-- DataTable Row -->
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="panel panel-default border-panel card-view">
+                <div class="panel-heading">
+                    <div class="pull-left">
+                        <h6 class="panel-title txt-dark">كميات المواد المحجوزة بالمستودع</h6>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="panel-wrapper collapse in">
+                    <div class="panel-body">
+                        <div class="pills-struct">
+                            <ul role="tablist" class="nav nav-pills nav-pills-rounded" id="store_quantities_tab_menu">
+                                <li class="active" role="presentation">
+                                    <a aria-expanded="true" data-toggle="tab"
+                                       role="tab" id="free_quantities_tab_lnk"
+                                       href="#free_quantities_table_tab">مواد الحجز بالمستودع </a>
+                                </li>
+                            </ul>
+                            <div class="tab-content" id="store_quantities_tab">
+                                <div id="free_quantities_table_tab" class="tab-pane fade active in" role="tabpanel">
+                                    <div class="table-wrap">
+                                        <div class="table-responsive">
+                                            <table class="table table-condensed table-hover table-bordered display txt-center datatables">
+                                                <thead class="bg-primary txt-light">
+                                                <tr>
+                                                    <th>#</th>
+                                                    <th>كود الادخال</th>
+                                                    <th>إسم الصنف</th>
+                                                    <th> الكمية بالوحدة الرئيسية</th>
+                                                    <th> الكمية بالوحدة الفرعية</th>
+                                                    <th> السعر </th>
+                                                    <th> تحرير المواد</th>
+                                                </tr>
+                                                </thead>
+                                                <tbody>
+                                                @forelse($allocations as $allocation)
+                                                    <tr>
+                                                        <td> {{ $loop->iteration }}</td>
+                                                        <td> {{ $allocation->entry->entry_code }}</td>
+                                                        <td> {{ $allocation->entry->item->item_name_ar }}</td>
+                                                        <td> {{ $allocation->available_primary_quantity ."  ".$allocation->entry->item->itemPrimaryUnit->unit_name_ar.'/'.$allocation->entry->item->itemPrimaryUnit->unit_name_en }}</td>
+                                                        <td> {{ $allocation->available_secondary_quantity ."  ".$allocation->entry->item->itemSecondaryUnit->unit_name_ar.'/'.$allocation->entry->item->itemSecondaryUnit->unit_name_en}}</td>
+                                                        <td> {{ $allocation->available_primary_quantity * $allocation->entry->primary_unit_price }}</td>
+                                                        <td>
+                                                            @if( $allocation->available_secondary_quantity > .01)
+                                                                <form onsubmit="return false" class="inline-block">
+                                                                    <input type="hidden" class="allocation_id"
+                                                                           value="{{ $allocation->id }}">
+                                                                    <input type="hidden" class="deallocate_qty"
+                                                                           value="{{$allocation->available_secondary_quantity}}">
+                                                                    <button class="btn btn-default btn-icon-anim btn-square btn-xsm btn_deallocate">
+                                                                        <i class="fa fa-unlock"></i>
+                                                                    </button>
+                                                                </form>
+                                                            @endif
+                                                            @if(count($allocation->transactions))
+                                                                <form class="inline-block frm_del_vClassification" method="post" action="/maintenance/allocation/transactions/{{$allocation->id}}">
+                                                                    @csrf
+                                                                    @method('post')
+                                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                                                            <i class="fa fa-info-circle "></i>
+                                                                    </button>
+                                                                </form>
+                                                            @else
+                                                            <form class="inline-block frm_del_vClassification" method="post"
+                                                                    action="/maintenance/delete/allocation/{{$allocation->id}}">
+                                                                    @csrf
+                                                                    @method('DELETE')
+                                                                    <button type="button"
+                                                                            class="btn btn-danger btn-icon-anim btn-square btn-xsm IssueDeleteBtn">
+                                                                        <i class="fa fa-trash"></i>
+                                                                    </button>
+                                                                </form>
+                                                            @endif
+                                                        </td>
+                                                    </tr>
+                                                @empty
+                                                @endforelse
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Issue Free Material Modal -->
+    <div id="modal_issue_free_qty" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+         aria-hidden="true" style="display: none;">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                    <h5 class="modal-title">الغاء تخصيص مواد من المستودعات</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="form-wrap" id="deallocation">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /DataTable Row -->
+    

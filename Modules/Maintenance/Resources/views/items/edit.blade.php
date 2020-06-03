@@ -105,10 +105,4 @@
        </div>
 
        @endsection
-{{--@section('addScripts')--}}
-    {{--<script !src="">--}}
-        {{--$(document).ready(function () {--}}
-            {{----}}
-        {{--})--}}
-    {{--</script>--}}
-{{--@endsection--}}
+

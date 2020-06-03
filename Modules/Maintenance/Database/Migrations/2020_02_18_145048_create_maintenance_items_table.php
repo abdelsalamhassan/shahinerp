@@ -19,7 +19,7 @@ class CreateMaintenanceItemsTable extends Migration
             $table->string('item_name_ar');
             $table->string('item_name_en');
             $table->string('item_description');
-            $table->string('item_image')->nullable()->default(null);
+            $table->string('item_image')->nullable();
             $table->string('alpha_code')->nullable();
             $table->integer('maintenance_machine_id')->unsigned()->nullable();
             $table->foreign('maintenance_machine_id')->references('id')->on('maintenance_machines')->onDelete('set null'); //machines foreign key
@@ -33,7 +33,7 @@ class CreateMaintenanceItemsTable extends Migration
             $table->integer('item_primary_unit_id')->unsigned();
             $table->foreign('item_primary_unit_id')->references('id')->on('maintenance_units');
 
-            $table->integer('item_secondary_unit_id')->unsigned()->nullable()->default(null);
+            $table->integer('item_secondary_unit_id')->unsigned()->nullable();
             $table->foreign('item_secondary_unit_id')->references('id')->on('maintenance_units');
 
             $table->integer('added_by')->unsigned()->nullable();

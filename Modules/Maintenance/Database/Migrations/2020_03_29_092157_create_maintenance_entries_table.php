@@ -17,8 +17,7 @@ class CreateMaintenanceEntriesTable extends Migration
             $table->increments('id');
             $table->string('entry_code',150)->unique();
             $table->integer('item_id')->unsigned();
-            $table->integer('request_id')->unsigned()->nullable()->default(null);
-            $table->integer('purchase_id')->unsigned()->nullable()->default(null);
+            $table->integer('request_id')->unsigned()->nullable();
             $table->integer('invoice_id')->unsigned();
             $table->decimal('primary_unit_quantity', 19, 4);
             $table->decimal('unit_quantity_coefficient', 19, 4);
@@ -26,9 +25,9 @@ class CreateMaintenanceEntriesTable extends Migration
             $table->decimal('primary_unit_price', 19, 4);
             $table->decimal('secondary_unit_price', 19, 4);
             $table->decimal('total_price', 19, 4);
-            $table->date('expiry_date')->nullable()->default(null);
-            $table->text('entry_attachment')->nullable()->default(null);
-            $table->text('entry_notes')->nullable()->default(null);
+            $table->date('expiry_date')->nullable();
+            $table->text('entry_attachment')->nullable();
+            $table->text('entry_notes')->nullable();
             $table->boolean('is_opening_balance')->default(false);
             $table->boolean('is_approved')->default(false);
             $table->integer('added_by')->unsigned();

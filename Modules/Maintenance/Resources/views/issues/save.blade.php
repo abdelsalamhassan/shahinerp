@@ -1,6 +1,8 @@
 
 
 {{--////////////////////////////////////////////////////////////////////--}}
+
+
 <div class="row">
 
 <div class="col-md-4">
@@ -8,7 +10,7 @@
     <div class="col-sm-4 text-center">
         @if((!$storeIssues->is_saved) )
             <form class="inline-block" style="width: 75%;" method="post"
-                  action="/maintenance/IssueOrders/{{$storeIssues->id}}/@if(!$storeIssues->is_saved){{'save'}}@endif">
+                  action="/maintenance/issueOrders/{{$storeIssues->id}}/@if(!$storeIssues->is_saved){{'save'}}@endif">
                 @csrf
                 @endif
                 <div class="form-group">
@@ -20,7 +22,7 @@
                     <div class="form-group">
                         <button type="button" class="btn btn-success btn-icon btn-icon-anim IssueSaveBtn">
                         <span> هل توافق على
-                    امر اخراج الكميات المدخلة ؟</span>
+                    امر اخراج الكميات  ؟</span>
                             <i class="fa fa-save"></i>
                         </button>
                     </div>

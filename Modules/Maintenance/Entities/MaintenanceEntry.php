@@ -12,6 +12,7 @@ class MaintenanceEntry extends Model
 
     protected $appends = [
         'invoice_date',
+        'code_item'
     ];
 
     protected $fillable = [
@@ -36,12 +37,12 @@ class MaintenanceEntry extends Model
         return $this->belongsTo(User::class, 'added_by');
     }
 
-    public function MaintenanceItem()
+    public function item()
     {
         return $this->belongsTo(MaintenanceItem::class, 'item_id');
     }
 
-    public function PurchaceRequest()
+    public function PurchaseRequest()
     {
         return $this->belongsTo(MaintenancePurchaceRequest::class, 'request_id');
     }
@@ -51,19 +52,29 @@ class MaintenanceEntry extends Model
         return $this->belongsTo(MaintenanceInvoice::class, 'invoice_id');
     }
 
-    public function EntryTransactions()
+    public function issues()
     {
-        return $this->belongsToMany(MaintenanceIssue::class, 'maintenance_issue_quantities', 'entry_id', 'issue_id')
-        ->with(['transactions']);
+        return $this->hasMany(MaintenanceIssue::class,'entry_id');
     }
 
-    public function transactions()
+    public function allocations()
     {
-        return $this->hasMany(MaintenanceIssueQuantities::class);
+        return $this->hasMany(MaintenanceAllocation::class,'entry_id');
     }
 
     public function getInvoiceDateAttribute()
     {
         return date($this->MaintenanceInvoice()->first()->invoice_date);
     }
+
+    //  public function getCodeItemAttribute()
+    //  {
+
+    //      return strval($this->item()->first()->item_description)
+    //          .' '
+    //          . date('Y').date('m')
+    //          .str_pad(1 + MaintenanceEntry::withTrashed()
+    //                  ->where('created_at', 'like', date('Y-m').'-%')->count()
+    //              , 4, '0', STR_PAD_LEFT);
+    //  }
 }
