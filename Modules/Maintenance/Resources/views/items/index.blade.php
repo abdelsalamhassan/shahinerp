@@ -119,7 +119,7 @@
                 <div class="panel-body">
                     <div class="table-wrap">
                         <div class="table-responsive">
-                            <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
+                            <table  class="table example table-hover  pb-30 table-condensed table-hover table-bordered display txt-center" >
                                 <thead class="bg-primary txt-light">
                                 <tr>
                                     <th>#</th>
@@ -179,7 +179,7 @@
         </div>
     </div>
     {{--End Of unit Index--}}
-
+   
 @endsection
 
 @section('addScripts')
@@ -225,5 +225,3 @@
     </script>
 
 @endsection
-
-

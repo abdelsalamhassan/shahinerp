@@ -22,7 +22,7 @@
                                 <div id="free_quantities_table_tab" class="tab-pane fade active in" role="tabpanel">
                                     <div class="table-wrap">
                                         <div class="table-responsive">
-                                            <table class="table table-condensed table-hover table-bordered display txt-center datatables">
+                                            <table class="table example table-condensed table-hover table-bordered display txt-center">
                                                 <thead class="bg-primary txt-light">
                                                 <tr>
                                                     <th>#</th>
