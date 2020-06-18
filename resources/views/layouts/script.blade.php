@@ -186,23 +186,14 @@
                             // },
                             //PRINT Table
                             {
-                                extend: 'print',
-                               autoPrint: false,
-                                messageTop: 'This ',
-                                text: '<i class="fa fa-print"></i>',
+                               extend: 'print',
+                               text: '<i class="fa fa-print"></i>',
                                 exportOptions: {
                                     columns: ':visible'
                                 },
                                 customize: function ( win ) {
                                     $(win.document.body)
-                                        .css( 'font-size', '10pt' )
-                                        .prepend(
-                                            '<img src="http://al-shahin.lo/img/logo.png" style="position:absolute; top:0; left:0;" />'
-                                        );
-                
-                                    $(win.document.body).find( 'table' )
-                                        .addClass( 'compact' )
-                                        .css( 'font-size', 'inherit' );
+                                        .css( 'font-size', '10pt' )                                        
                                 }
                             },
                             //JSON Collection
