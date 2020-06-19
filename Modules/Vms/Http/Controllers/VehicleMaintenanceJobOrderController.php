@@ -7,7 +7,10 @@ use function dd;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Auth;
+use Modules\Vms\Entities\PurchaseInvoice;
+use Modules\Vms\Entities\StoreItem;
 use Modules\Vms\Entities\Vehicle;
 use Modules\Vms\Entities\VehicleDriver;
 use Modules\Vms\Entities\VehicleMaintenanceJobOrder;
@@ -98,9 +101,22 @@ class VehicleMaintenanceJobOrderController extends Controller
     public function show(VehicleMaintenanceJobOrder $card)
     {
         $pageTitle = 'تفاصيل أمر العمل';
+        $storeItems          = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit','user'])->latest()->get();
+        $itemsFreeQuantities = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit'])->get();
+        $vehicles            = Collection::make([$card->vehicle]);
+        $invoices            = PurchaseInvoice::whereHas('services',function($query) use ($card){
+            $query->where('vehicle_id','=',$card->vehicle_id);
+        })->with('supplier')->where('is_finance_approved','=',1)->latest()->get();
+        $issued_for_type     = 'JobOrder';
+        $storeIssues         = $card->issues()->with(['storeItem','issued_for','user'])->latest()->get();
+        $itemsReservations   = StoreItem::whereHas('itemQuantities',function ($query) use ($card){
+            $query->where('vehicle_id', '=', $card->vehicle_id);
+            $query->where('available_quantity', '>', 0);
+        })->with(['itemType.itemClassification','itemTrademark','itemUnit','itemReservedQuantities'])->get();
         $card->load(['vehicle.vehicleType','vehicle.vehicleModel','vehicle.serviceLocation','driver','user']);
-//        dd($card);
-        return view('vms::JobOrders.show', compact(['pageTitle','card']));
+        $maintenanceServices = $card->externalMaintenanceServices()->with(['purchaseInvoiceService.invoice.supplier','purchaseInvoiceService.unit','is_for','user'])->latest()->get();
+//        dd(compact(['pageTitle','card','itemsFreeQuantities','itemsReservations','storeItems','vehicles','issued_for_type','storeIssues','invoices']));
+        return view('vms::JobOrders.show', compact(['pageTitle','card','itemsFreeQuantities','itemsReservations','storeItems','vehicles','issued_for_type','storeIssues','invoices','maintenanceServices']));
     }
 
     /**
@@ -113,7 +129,7 @@ class VehicleMaintenanceJobOrderController extends Controller
         $pageTitle = 'تعديل أمر العمل';
         $vehicles   = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
         $drivers    = VehicleDriver::all();
-        $card->load(['vehicle.vehicleType','vehicle.vehicleModel','vehicle.serviceLocation','driver','user','issues.storeItem.itemUnit','services']);
+        $card->load(['vehicle.vehicleType','vehicle.vehicleModel','vehicle.serviceLocation','driver','user']);
         return view('vms::JobOrders.edit', compact(['pageTitle', 'card', 'vehicles', 'drivers']));
     }
 
@@ -123,7 +139,7 @@ class VehicleMaintenanceJobOrderController extends Controller
      * @param int $id
      * @return Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, VehicleMaintenanceJobOrder $card)
     {
         //
     }

@@ -126,15 +126,15 @@
                                                 @if(!$invoice->is_saved)
                                                     <span class="label label-default font-15 bold">{{__('vms::vehicle.under_construction')}}</span>
                                                 @elseif($invoice->is_saved && $invoice->is_accounting_approved === null)
-                                                    <span class="label label-primary font-15 bold">{{__('بإنتظار تأكيد محاسب الورشة')}}</span>
+                                                    <span class="label label-primary font-15 bold">{{__('vms::vehicle.inv_wait_acc')}}</span>
                                                 @elseif(!$invoice->is_accounting_approved)
-                                                    <span class="label label-danger font-15 bold">{{__('رفضت من محاسب الورشة')}}</span>
+                                                    <span class="label label-danger font-15 bold">{{__('vms::vehicle.inv_acc_rej')}}</span>
                                                 @elseif($invoice->is_accounting_approved && $invoice->is_finance_approved === null)
-                                                    <span class="label label-primary font-15 bold">{{__('بإنتظار موافقة الإدارة المالية')}}</span>
+                                                    <span class="label label-primary font-15 bold">{{__('vms::vehicle.inv_wait_fin_mng')}}</span>
                                                 @elseif(!$invoice->is_finance_approved)
-                                                    <span class="label label-danger font-15 bold">{{__('رفضت من قبل الإدارة المالية')}}</span>
+                                                    <span class="label label-danger font-15 bold">{{__('vms::vehicle.inv_fin_mng_rej')}}</span>
                                                 @elseif($invoice->is_finance_approved)
-                                                    <span class="label label-success font-15 bold">{{__('تمت موافقة الإدارة المالية')}}</span>
+                                                    <span class="label label-success font-15 bold">{{__('vms::vehicle.inv_fin_mng_aprv')}}</span>
                                                 @endif
                                             </td>
                                             {{--<td>

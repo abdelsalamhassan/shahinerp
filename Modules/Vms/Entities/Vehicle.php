@@ -125,5 +125,13 @@ class Vehicle extends Model
     }
     /* End Of Defineing accessors */
 
+    public function issues()
+    {
+        return $this->morphMany('Modules\Vms\Entities\StoreItemIssue', 'issued_for');
+    }
 
+    public function externalMaintenanceServices()
+    {
+        return $this->morphMany('Modules\Vms\Entities\VehicleMaintenanceService', 'is_for');
+    }
 }

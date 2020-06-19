@@ -356,12 +356,12 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     /*Traffic Violations*/
     //<editor-fold>
     Route::get('ExternalMaintenance','VehicleMaintenanceServiceController@index');
-    /*Route::post('ExternalMaintenance','VehicleMaintenanceServiceController@store');
-    Route::post('ExternalMaintenance/GetServiceItems','VehicleMaintenanceServiceController@getPurchaseInvoiceServices');*///These Routes Is Disabled Permanently
+    /*Route::post('ExternalMaintenance','VehicleMaintenanceServiceController@store');*///These Routes Is Disabled Permanently
+    Route::post('ExternalMaintenance/GetServiceItems','VehicleMaintenanceServiceController@getPurchaseInvoiceServices');
     Route::get('ExternalMaintenance/{maintenanceService}/download','VehicleMaintenanceServiceController@downloadMaintenanceServiceAttachment');
     Route::post('ExternalMaintenance/{maintenanceService}/upload','VehicleMaintenanceServiceController@uploadMaintenanceServiceAttachment');
 //    Route::get('ExternalMaintenance/{maintenanceService}/edit','VehicleMaintenanceServiceController@edit');
-//    Route::put('ExternalMaintenance/{maintenanceService}','VehicleMaintenanceServiceController@update');
+    Route::put('ExternalMaintenance','VehicleMaintenanceServiceController@update');
     /*Route::delete('ExternalMaintenance/{maintenanceService}','VehicleMaintenanceServiceController@destroy');*///This Route Is Disabled Permanently
     //</editor-fold>
 

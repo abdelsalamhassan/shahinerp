@@ -191,8 +191,7 @@
                                                     </div>
                                                     <div class="form-group col-md-2">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_no')}}</label>
-                                                        <select name="vehicle_id" id="service_vehicle_id" class="select2optional form-control" >
-                                                            <option></option>
+                                                        <select name="vehicle_id" id="service_vehicle_id" class="select2 form-control" >
                                                             @forelse($vehicles as $vehicle)
                                                                 <option value="{{$vehicle->id}}" @if($vehicle->id == old('vehicle_id')) selected @endif >{{$vehicle->vehicle_plate_no_en.' '.$vehicle->vehicle_plate_char_en }} - {{$vehicle->vehicle_plate_no_ar.' '.$vehicle->vehicle_plate_char_ar }}</option>
                                                             @empty

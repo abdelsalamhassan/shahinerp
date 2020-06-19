@@ -40,7 +40,7 @@ class PurchaseInvoiceController extends Controller
         if(!Auth::user()->hasPermission('Purchase Invoices','Read') && !Auth::user()->hasPermission('Purchase Invoices','Create')){
             abort(403);
         }
-        $purchaseInvoices   = PurchaseInvoice::with(['supplier','user'])->get();
+        $purchaseInvoices   = PurchaseInvoice::with(['supplier','user'])->orderByDesc('invoice_date')->get();
         $suppliers          = StoreSupplier::all();
         $pageTitle          = 'فواتير المشتريات';
         return view('vms::invoice.index',compact(['pageTitle','purchaseInvoices','suppliers']));
@@ -150,7 +150,7 @@ class PurchaseInvoiceController extends Controller
         ]);
 
         if($request->purchase_request_id){
-            $purchaseItemExists = PurchaseRequestItem::where('store_item_id','=',$request->store_item_id)->get();
+            $purchaseItemExists = PurchaseRequestItem::where('store_item_id','=',$request->store_item_id)->where('vehicle_id','=',$request->vehicle_id)->get();
             if(!count($purchaseItemExists)){
                 return back()->withErrors(['error_msg'=>'الصنف غير موجود بطلب الشراء المختار'])->withInput($request->input());
             }
@@ -259,7 +259,7 @@ class PurchaseInvoiceController extends Controller
         ]);
 
         if($request->purchase_request_id){
-            $purchaseServiceExists = PurchaseRequestService::where('service_description','=',$request->service_description)->get();
+            $purchaseServiceExists = PurchaseRequestService::where('service_description','=',$request->service_description)->where('vehicle_id','=',$request->vehicle_id)->get();
             if(!count($purchaseServiceExists)){
                 return back()->withErrors(['error_msg'=>'الصنف غير موجود بطلب الشراء المختار'])->withInput($request->input());
             }
@@ -582,7 +582,9 @@ class PurchaseInvoiceController extends Controller
                         $maintenanceService = new VehicleMaintenanceService([
                             'purchase_request_id'   => $service->purchase_request_id,
                             'invoice_service_id'    => $service->id,
-                            'vehicle_id'            => $service->vehicle_id,
+                            'is_for_id'             => $service->vehicle_id,
+                            'is_for_type'           => 'Vehicle',
+//                            'vehicle_id'            => $service->vehicle_id,
                             'quantity'              => $service->quantity,
                             'unit_price'            => $service->unit_price,
                             'total_price'           => $service->total_price,

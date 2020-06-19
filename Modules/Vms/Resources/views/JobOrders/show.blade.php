@@ -10,7 +10,7 @@
     <div class="row">
         <div class="col-md-12">
             <div class="panel panel-default card-view border-panel">
-                <div class="refresh-container">
+                {{--<div class="refresh-container">
                     <div class="la-anim-1"></div>
                 </div>
                 <div class="panel-heading">
@@ -24,148 +24,211 @@
                         </a>
                     </div>
                     <div class="clearfix"></div>
-                </div>
+                </div>--}}
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
-                        <div class="table-wrap">
-                            <div class="table-responsive">
-                                <table class="table table-condensed table-hover table-bordered display txt-center" >
-                                    {{--<thead class="bg-primary txt-light">
-                                    <tr>
-                                        <th>#</th>
-                                        <th>{{__('vms::vehicle.invoice_number')}}</th>
-                                        <th>{{__('vms::vehicle.supplier')}}</th>
-                                        <th>{{__('vms::vehicle.invoice_date')}}</th>
-                                        <th>{{__('vms::vehicle.invoice_cost')}}</th>
-                                        <th>{{__('vms::vehicle.invoice_status')}}</th>
-                                        <th>{{__('vms::vehicle.notes')}}</th>
-                                        <th>{{__('vms::vehicle.added_by')}}</th>
-                                        <th>{{__('vms::vehicle.added_date')}}</th>
-                                        <th>{{__('vms::vehicle.options')}}</th>
-                                    </tr>
-                                    </thead>--}}
-
-                                    <tbody>
-                                        <tr>
-                                            <th style="width:11%;" class="bg-primary txt-light">{{__('vms::vehicle.vjob_number')}}</th>
-                                            <td style="width:22%;">{{ $card->job_order_number }}</td>
-                                            <th style="width:11%;"  class="bg-primary txt-light">{{__('vms::vehicle.plate_number')}}</th>
-                                            <td style="width:22%;direction: ltr !important;" >{{ $card->vehicle->plate_number }}</td>
-                                            <th style="width:11%;"  class="bg-primary txt-light">{{__('vms::vehicle.vehicle_type_id')}}</th>
-                                            <td>{{ $card->vehicle->vehicleType->type_name }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th style="width:11%;"  class="bg-primary txt-light">{{__('vms::vehicle.vehicle_model_id')}}</th>
-                                            <td style="width:22%;">{{ $card->vehicle->vehicleModel->model_name }}</td>
-                                            <th style="width:11%;" class="bg-primary txt-light">{{__('vms::vehicle.vehicle_manufacturing_year')}}</th>
-                                            <td style="width:22%;">{{ $card->vehicle->vehicle_manufacturing_year }}</td>
-                                            <th style="width:11%;"  class="bg-primary txt-light">{{__('vms::vehicle.vehicle_service_location_id')}}</th>
-                                            <td>{{ $card->vehicle->serviceLocation->location_name }}</td>
-                                        </tr>
-                                        <tr>
-                                            <th style="width:11%;"  class="bg-primary txt-light">{{__('vms::vehicle.vjob_km_read')}}</th>
-                                            <td>{{ $card->km_reading }}</td>
-                                            <th style="width:11%;"  class="bg-primary txt-light">{{__('vms::vehicle.driver_name')}}</th>
-                                            <td>{{ $card->driver->employee_name }}</td>
-                                            <th style="width:11%;"  class="bg-primary txt-light">{{__('vms::vehicle.driver_id')}}</th>
-                                            <td>{{ $card->driver->employee_id }}</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
+                        <div class="col-md-8">
+                            <div class="form-group">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_data')}}</label>
                             </div>
-                        </div>
-
-                        <div class="form-wrap">
-                            <form action="/vms/JobOrders/{{$card->id}}/save" method="post">
-                                @csrf
-                                <div class="form-body">
-                                    <div class="row">
-                                        <div class="form-group col-md-4">
-                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.job_order_problem')}}</label>
-                                            <textarea name="job_order_problem" id="job_order_problem" class="form-control" rows="3" style="resize: none;"></textarea>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="form-group col-md-4">
-                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.inspection_before_work')}}</label>
-                                            <textarea name="inspection_before_work" id="inspection_before_work" class="form-control" rows="3" style="resize: none;"></textarea>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="form-group col-md-4">
-                                            <div class="table-wrap">
-                                                <div class="table-responsive">
-                                                    <table class="table table-condensed table-hover table-bordered display txt-center dataTable" >
-                                                        <thead class="bg-primary txt-light">
-                                                        <tr>
-                                                            <th>#</th>
-                                                            <th>{{__('vms::vehicle.item_description')}}</th>
-                                                            <th>{{__('vms::vehicle.item_unit')}}</th>
-                                                            <th>{{__('vms::vehicle.quantity')}}</th>
-                                                            <th>{{__('vms::vehicle.piece_price')}} </th>
-                                                            <th>{{__('vms::vehicle.total_price')}}</th>
-                                                            <th>{{__('vms::vehicle.notes')}}</th>
-                                                        </tr>
-                                                        </thead>
-
-                                                        <tbody>
-                                                        @forelse($card->issues as $issue)
-                                                            <tr>
-                                                                <td>{{$loop->iteration}}</td>
-                                                                <td>{{ $issue->storeItem->itemType->item_description }}</td>
-                                                                <td>{{ $issue->storeItem->itemUnit->item_unit_name }}</td>
-                                                                <td>{{ $issue->quantity }}</td>
-                                                                <td>{{ $issue->unit_price }}</td>
-                                                                <td>{{ $issue->total_price }}</td>
-                                                                <td>{{ $issue->item_notes }}</td>
-                                                            </tr>
-                                                        @empty
-                                                        @endforelse
-
-                                                        @forelse($card->services as $service)
-                                                            <tr>
-                                                                <td>{{$loop->iteration}}</td>
-                                                                <td>{{ $service->service_description }}</td>
-                                                                <td>{{ $service->unit->item_unit_name }}</td>
-                                                                <td>{{ $service->quantity }}</td>
-                                                                <td>{{ $service->unit_price }}</td>
-                                                                <td>{{ $service->total_price }}</td>
-                                                                <td>{{ $service->service_notes }}</td>
-                                                            </tr>
-                                                        @empty
-                                                        @endforelse
-                                                        </tbody>
-                                                    </table>
-                                                </div>
+                            <div class="table-wrap">
+                                <div class="table-responsive">
+                                    <table class="table table-condensed table-hover table-bordered display txt-center" >
+                                        <tbody style="font-size: smaller;">
+                                            <tr>
+                                                <th style="width:11%;" class="bg-primary txt-light">{{__('vms::vehicle.vjob_number')}}</th>
+                                                <td style="width:22%;">{{ $card->job_order_number }}</td>
+                                                <th style="width:11%;"  class="bg-primary txt-light">{{__('vms::vehicle.plate_number')}}</th>
+                                                <td style="width:22%;direction: ltr !important;" >{{ $card->vehicle->plate_number }}</td>
+                                                <th style="width:11%;"  class="bg-primary txt-light">{{__('vms::vehicle.vehicle_type_id')}}</th>
+                                                <td>{{ $card->vehicle->vehicleType->type_name }}</td>
+                                            </tr>
+                                            <tr>
+                                                <th style="width:11%;"  class="bg-primary txt-light">{{__('vms::vehicle.vehicle_model_id')}}</th>
+                                                <td style="width:22%;">{{ $card->vehicle->vehicleModel->model_name }}</td>
+                                                <th style="width:11%;" class="bg-primary txt-light">{{__('vms::vehicle.vehicle_manufacturing_year')}}</th>
+                                                <td style="width:22%;">{{ $card->vehicle->vehicle_manufacturing_year }}</td>
+                                                <th style="width:11%;"  class="bg-primary txt-light">{{__('vms::vehicle.vehicle_service_location_id')}}</th>
+                                                <td>{{ $card->vehicle->serviceLocation->location_name }}</td>
+                                            </tr>
+                                            <tr>
+                                                <th style="width:11%;"  class="bg-primary txt-light">{{__('vms::vehicle.vjob_km_read')}}</th>
+                                                <td>{{ $card->km_reading }}</td>
+                                                <th style="width:11%;"  class="bg-primary txt-light">{{__('vms::vehicle.driver_name')}}</th>
+                                                <td>{{ $card->driver->employee_name }}</td>
+                                                <th style="width:11%;"  class="bg-primary txt-light">{{__('vms::vehicle.driver_id')}}</th>
+                                                <td>{{ $card->driver->employee_id }}</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                            <div class="seprator-block"></div>
+                            <div class="form-wrap">
+                                <form action="/vms/JobOrders/{{$card->id}}/save" method="post">
+                                    @csrf
+                                    <div class="form-body">
+                                        <div class="row">
+                                            <div class="form-group col-md-6">
+                                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.job_order_problem')}}</label>
+                                                <textarea name="job_order_problem" id="job_order_problem" class="form-control" rows="5" style="resize: none;"></textarea>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.inspection_before_work')}}</label>
+                                                <textarea name="inspection_before_work" id="inspection_before_work" class="form-control" rows="5" style="resize: none;"></textarea>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="row">
-                                        <div class="form-group col-md-4">
-                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.work_performed')}}</label>
-                                            <textarea name="work_performed" id="work_performed" class="form-control" rows="3" style="resize: none;"></textarea>
+                                    <div class="form-group mb-0">
+                                        <button type="submit" class="btn btn-primary btn-icon btn-icon-anim">
+                                            <span>{{__('vms::vehicle.save')}}</span>
+                                            <i class="fa fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="seprator-block"></div>
+                            <h6>{{__('إضافة قطع الغيار والخدمات')}}</h6>
+                            <hr class="light-grey-hr" />
+                            <div  class="pills-struct">
+                                <ul role="tablist" class="nav nav-pills nav-pills-rounded" id="job_order_add_work_menu">
+                                    <li class="active" role="presentation"><a aria-expanded="true"  data-toggle="tab" role="tab" id="issue_quantities_tab_lnk" href="#issue_quantities_table_tab">{{__('صرف المواد و قطع الغيار')}}{{--'vms::vehicle.StoreQuantities'--}}</a></li>
+                                    @if(count($invoices))<li role="presentation"><a  data-toggle="tab" id="add_external_maintenance_table_lnk" role="tab" href="#add_external_maintenance_table_tab" aria-expanded="false">{{__('صيانة خارجية لقطع الغيار')}}</a></li>@endif
+                                </ul>
+                                <div class="tab-content" id="job_order_add_work_tab">
+                                    <div id="issue_quantities_table_tab" class="tab-pane fade active in" role="tabpanel">
+                                        @include('vms::quantities.quantities')
+                                    </div>
+                                    @if(count($invoices))
+                                    <div id="add_external_maintenance_table_tab" class="tab-pane fade" role="tabpanel">
+                                        <div class="form-wrap">
+                                            <form action="/vms/ExternalMaintenance" method="post" enctype="multipart/form-data">
+                                                @csrf
+                                                @method('PUT')
+                                                <input type="hidden" name="job_order_id" value="{{$card->id}}">
+                                                <div class="row">
+                                                    <div class="form-group col-md-2">
+                                                        <label class="control-label mb-10 text-left">رقم فاتورة الشراء</label>
+                                                        <select name="purchase_invoice_id" id="purchase_invoice_id" class="form-control" >
+                                                            <option></option>
+                                                            @forelse($invoices as $invoice)
+                                                                <option value="{{$invoice->id}}" {{--@if($invoice->id == old('purchase_invoice_id')) selected @endif--}}>{{$invoice->invoice_number }} - {{$invoice->supplier->supplier_name_ar }}</option>
+                                                            @empty
+                                                            @endforelse
+                                                        </select>
+                                                    </div>
+                                                    <div class="form-group col-md-2">
+                                                        <label class="control-label mb-10 text-left">رقم المركبة</label>
+                                                        <select name="vehicle_id" readonly id="vehicle_id" class="form-control select2" >
+                                                            @forelse($vehicles as $vehicle)
+                                                                <option value="{{$vehicle->id}}" {{--@if($vehicle->id == old('vehicle_id')) selected @endif --}}>{{$vehicle->vehicle_plate_no_en.' '.$vehicle->vehicle_plate_char_en }} - {{$vehicle->vehicle_plate_no_ar.' '.$vehicle->vehicle_plate_char_ar }}</option>
+                                                            @empty
+                                                            @endforelse
+                                                        </select>
+                                                    </div>
+                                                    <div class="form-group col-md-4">
+                                                        <label class="control-label mb-10 text-left">عنصر الصيانة</label>
+                                                        <select name="invoice_service_id" id="invoice_service_id" class="select2 form-control" >
+                                                        </select>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="form-group col-md-2">
+                                                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}الكمية</label>
+                                                        <input name="quantity" id="service_quantity" readonly type="number" min="1" class="form-control input-sm" >
+                                                    </div>
+                                                    <div class="form-group col-md-1">
+                                                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}الوحدة</label>
+                                                        <input name="service_unit" id="service_unit" type="text" class="form-control input-sm" readonly >
+                                                    </div>
+                                                    <div class="form-group col-md-1">
+                                                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}سعر الوحدة</label>
+                                                        <input name="unit_price" id="service_unit_price" type="text" class="form-control input-sm" readonly >
+                                                    </div>
+                                                    <div class="form-group col-md-1">
+                                                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}الإجمالى</label>
+                                                        <input name="total_price" id="service_total_price" type="text" class="form-control input-sm" readonly >
+                                                    </div>
+                                                    <div class="form-group col-md-3">
+                                                        <label for="attachment_notes" class="control-label mb-10">المرفق:</label>
+                                                        <div class="fileinput fileinput-new input-group" data-provides="fileinput">
+                                                            <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
+                                                            <span class="input-group-addon fileupload btn btn-default btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">إختر المرفق</span> <span class="fileinput-exists btn-text">تغيير</span>
+                                                                <input type="file" name="service_attachment" id="service_attachment" class="upload" required >
+                                                            </span>
+                                                            <a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text"> حذف</span></a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="form-group col-md-4">
+                                                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_notes')--}}الملاحظات</label>
+
+                                                        <textarea name="service_notes" id="service_notes" class="form-control" rows="3" style="resize: none;"></textarea>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group pt-30 col-md-2">
+                                                    <button type="submit" class="btn btn-primary btn-icon-anim">إضافة</button>
+                                                </div>
+                                            </form>
                                         </div>
                                     </div>
-                                    <div class="row">
-                                        <div class="form-group col-md-4">
-                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.inspection_after_work')}}</label>
-                                            <textarea name="inspection_after_work" id="inspection_after_work" class="form-control" rows="3" style="resize: none;"></textarea>
+                                    @endif
+                                </div>
+                            </div>
+                            <div class="clearfix"></div>
+                            <div class="seprator-block"></div>
+                            <h6>{{__('قطع الغيار والخدمات')}}</h6>
+                            <hr class="light-grey-hr" />
+                            <div  class="pills-struct">
+                                <ul role="tablist" class="nav nav-pills nav-pills-rounded" id="job_order_work_menu">
+                                    <li class="active" role="presentation"><a aria-expanded="true"  data-toggle="tab" role="tab" id="issued_quantities_tab_lnk" href="#issued_quantities_table_tab">{{__('vms::vehicle.StoreQuantities')}}</a></li>
+                                    <li role="presentation"><a  data-toggle="tab" id="external_maintenance_table_lnk" role="tab" href="#external_maintenance_table_tab" aria-expanded="false">{{__('vms::vehicle.VehicleItems')}}</a></li>
+                                </ul>
+                                <div class="tab-content" id="job_order_work_tab">
+                                    <div id="issued_quantities_table_tab" class="tab-pane fade active in" role="tabpanel">
+                                        @include('vms::storeIssues.issuesTable')
+                                    </div>
+                                    <div id="external_maintenance_table_tab" class="tab-pane fade" role="tabpanel">
+                                        @include('vms::vMaintenance.servicesTable')
+                                    </div>
+                                </div>
+                            </div>
+{{--                            <div  class="pills-struct">
+                                <ul role="tablist" class="nav nav-pills nav-pills-rounded" id="job_order_work_menu">
+                                    <li class="active" role="presentation"><a aria-expanded="true"  data-toggle="tab" role="tab" id="issue_quantities_tab_lnk" href="#issue_quantities_table_tab">{{__('vms::vehicle.StoreQuantities')}}</a></li>
+                                    <li role="presentation"><a  data-toggle="tab" id="external_maintenance_table_lnk" role="tab" href="#external_maintenance_table_tab" aria-expanded="false">{{__('vms::vehicle.VehicleItems')}}</a></li>
+                                </ul>
+                                <div class="tab-content" id="job_order_work_tab">
+                                    <div id="issue_quantities_table_tab" class="tab-pane fade active in" role="tabpanel">
+                                    </div>
+                                    <div id="external_maintenance_table_tab" class="tab-pane fade" role="tabpanel">
+                                    </div>
+                                </div>
+                            </div>--}}
+                            <div class="form-wrap">
+                                <form action="/vms/JobOrders/{{$card->id}}/save" method="post">
+                                    @csrf
+                                    <div class="form-body">
+                                        <div class="row">
+                                            <div class="form-group col-md-6">
+                                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.work_performed')}}</label>
+                                                <textarea name="work_performed" id="work_performed" class="form-control" rows="5" style="resize: none;"></textarea>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.inspection_after_work')}}</label>
+                                                <textarea name="inspection_after_work" id="inspection_after_work" class="form-control" rows="5" style="resize: none;"></textarea>
+                                            </div>
                                         </div>
                                     </div>
-                                    {{--<div class="row">
-                                        <div class="form-group col-md-4">
-                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.الملاحظات')}}</label>
-                                            <textarea name="job_order_notes" id="job_order_notes" class="form-control" rows="3" style="resize: none;"></textarea>
-                                        </div>
-                                    </div>--}}
-                                </div>
-                                <div class="form-group mb-0">
-                                    <button type="submit" class="btn btn-primary btn-icon btn-icon-anim">
-                                        <span>{{__('vms::vehicle.save')}}</span>
-                                        <i class="fa fa-plus"></i>
-                                    </button>
-                                </div>
-                            </form>
+                                    <div class="form-group mb-0">
+                                        <button type="submit" class="btn btn-primary btn-icon btn-icon-anim">
+                                            <span>{{__('vms::vehicle.save')}}</span>
+                                            <i class="fa fa-plus"></i>
+                                        </button>
+                                    </div>
+                                </form>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -173,10 +236,13 @@
         </div>
     </div>
     <!-- /Form Row -->
+    @include('vms::storeIssues.issueFreeModal')
+    @include('vms::storeIssues.issueReservedModal')
     @endif
 @endsection
 
 @section('addCustomScripts')
+    @include('vms::quantities.jscript')
     <script>
         $(document).ready(function(){
             $('#item_quantity,#item_unit_price').change(function(){
@@ -201,6 +267,91 @@
                     showError('{{__('vms::vehicle.error')}}','{{__('vms::vehicle.data_error')}}')
                 }
             });
+
+
+
+            $('select#purchase_invoice_id').select2({
+                placeholder: 'إختر الفاتورة',
+                allowClear:true
+            });
+
+            $('select#purchase_invoice_id').change(function(){
+                var invoiceID   = $(this).val();
+                var vehicleId   = $('#vehicle_id').val();
+                var csrf        = $('meta[name="csrf-token"]').attr('content');
+                // var quantity    = parseInt($('input#quantity').val());
+                $('select#invoice_service_id').empty();
+                $('input#service_unit').val('');
+                $('input#service_unit_price').val('');
+                $('input#service_total_price').val('');
+                invoiceItems = null;
+                if(invoiceID.length>0){
+                    $.ajax({
+                        url : '/vms/ExternalMaintenance/GetServiceItems',
+                        type: 'POST',
+                        dataType: 'json',
+                        data: {
+                            _token      : csrf,
+                            invoice_id  : invoiceID,
+                            vehicle_id  : vehicleId
+                        },
+                        beforeSend: function() {
+                            blockElement($('div#collapse_1'));
+                        },
+                        success: function(result){
+                            if(result.status){
+                                invoiceItems = result.serviceItems;
+                                console.log(invoiceItems);
+                                for(idx in result.serviceItems){
+                                    $('select#invoice_service_id').append('<option value="'+result.serviceItems[idx].id+'">'+result.serviceItems[idx].service_description+'</option>');
+                                    if(idx == 0){
+                                        $('input#service_unit').val(result.serviceItems[idx].unit.item_unit_ar);
+                                        $('input#service_unit_price').val(parseFloat(result.serviceItems[idx].unit_price));
+                                        $('input#service_quantity').val(parseFloat(result.serviceItems[idx].quantity));
+                                        $('input#service_total_price').val(parseFloat(result.serviceItems[idx].total_price));
+                                        // if(!isNaN(quantity)){
+                                        //     $('input#total_price').val(quantity * parseFloat(result.serviceItems[idx].unit_price));
+                                        // }
+                                    }
+                                }
+                            }else{
+                                showError('Error',result.message);
+                            }
+                        },
+                        error:function(reqObject,errStatus,errThrown){
+                            showError('Unexpected Error','Code('+errStatus+') : '+errThrown+', Please Contact System Admin.');
+                        },
+                        complete:function(){
+                            $('div#collapse_1').unblock();
+                        }
+                    });
+                }
+            });
+
+            $('select#invoice_service_id').change(function(){
+                var serviceIndex = $(this).find('option:selected').index();
+                // var quantity     = parseInt($('input#service_quantity').val());
+                console.log(serviceIndex);
+                console.log(invoiceItems[serviceIndex]);
+                if(invoiceItems != null){
+                    $('input#service_unit').val(invoiceItems[serviceIndex].unit.item_unit_ar);
+                    $('input#service_unit_price').val(parseFloat(invoiceItems[serviceIndex].unit_price));
+                    $('input#service_quantity').val(parseFloat(invoiceItems[serviceIndex].quantity));
+                    $('input#service_total_price').val(parseFloat(invoiceItems[serviceIndex].total_price));
+                    /*if(!isNaN(quantity)){
+                        $('input#total_price').val(quantity * parseFloat(invoiceItems[serviceIndex].unit_price));
+                    }*/
+                }
+            });
+
+            /*$('input#quantity').change(function () {
+                var quantity    = parseInt($(this).val());
+                var unitPrice   = parseFloat($('input#unit_price').val());
+                if(!isNaN(quantity) && !isNaN(unitPrice)){
+                    var totalPrice = unitPrice*quantity;
+                    $('input#total_price').val(totalPrice);
+                }
+            });*/
         });
 
         $('button.frm_del_vClassification_submit').click(function(){
