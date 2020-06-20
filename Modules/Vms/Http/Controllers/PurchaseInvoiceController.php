@@ -40,7 +40,7 @@ class PurchaseInvoiceController extends Controller
         if(!Auth::user()->hasPermission('Purchase Invoices','Read') && !Auth::user()->hasPermission('Purchase Invoices','Create')){
             abort(403);
         }
-        $purchaseInvoices   = PurchaseInvoice::with(['supplier','user'])->get();
+        $purchaseInvoices   = PurchaseInvoice::with(['supplier','user'])->orderByDesc('invoice_date')->get();
         $suppliers          = StoreSupplier::all();
         $pageTitle          = 'فواتير المشتريات';
         return view('vms::invoice.index',compact(['pageTitle','purchaseInvoices','suppliers']));
@@ -150,7 +150,7 @@ class PurchaseInvoiceController extends Controller
         ]);
 
         if($request->purchase_request_id){
-            $purchaseItemExists = PurchaseRequestItem::where('store_item_id','=',$request->store_item_id)->get();
+            $purchaseItemExists = PurchaseRequestItem::where('store_item_id','=',$request->store_item_id)->where('vehicle_id','=',$request->vehicle_id)->get();
             if(!count($purchaseItemExists)){
                 return back()->withErrors(['error_msg'=>'الصنف غير موجود بطلب الشراء المختار'])->withInput($request->input());
             }
@@ -163,7 +163,9 @@ class PurchaseInvoiceController extends Controller
         if(count($item_exists)){
             return back()->withErrors(['error_msg'=>'تمت إضافة الصنف مسبقا للفاتورة'])->withInput($request->input());
         }
-
+        if($purchaseInvoice->total_discount > 0){
+            return back()->withErrors(['error_msg'=>'فضلا إزالة الخصم قبل إضافة الصنف'])->withInput($request->input());
+        }
 //        $item_store_quantity = intval(StoreItem::find($request->store_item_id)->itemQuantities()->sum('available_quantity'));
         $item = new PurchaseInvoiceItem([
             'invoice_id'                => $purchaseInvoice->id,
@@ -259,7 +261,7 @@ class PurchaseInvoiceController extends Controller
         ]);
 
         if($request->purchase_request_id){
-            $purchaseServiceExists = PurchaseRequestService::where('service_description','=',$request->service_description)->get();
+            $purchaseServiceExists = PurchaseRequestService::where('service_description','=',$request->service_description)->where('vehicle_id','=',$request->vehicle_id)->get();
             if(!count($purchaseServiceExists)){
                 return back()->withErrors(['error_msg'=>'الصنف غير موجود بطلب الشراء المختار'])->withInput($request->input());
             }
@@ -271,6 +273,10 @@ class PurchaseInvoiceController extends Controller
 
         if(count($item_exists)){
             return back()->withErrors(['error_msg'=>'تمت إضافة الخدمة مسبقا للفاتورة'])->withInput($request->input());
+        }
+
+        if($purchaseInvoice->total_discount > 0){
+            return back()->withErrors(['error_msg'=>'فضلا إزالة الخصم قبل إضافة الخدمة'])->withInput($request->input());
         }
 
         $service = new PurchaseInvoiceService([
@@ -469,6 +475,11 @@ class PurchaseInvoiceController extends Controller
             abort(403);
         }
         if (!$purchaseInvoiceItem->invoice->is_saved){
+
+            if($purchaseInvoiceItem->invoice->total_discount > 0){
+                return back()->withErrors(['error_msg'=>'فضلا إزالة الخصم قبل حذف الخدمة']);
+            }
+
 //        $purchaseInvoiceItem->invoice->total_amount -= $purchaseInvoiceItem->total_price;
             $purchaseInvoiceItem->invoice->total_amount_without_vat  =  $purchaseInvoiceItem->invoice->total_amount_without_vat - $purchaseInvoiceItem->total_price_without_vat;
             $purchaseInvoiceItem->invoice->total_amount              =  $purchaseInvoiceItem->invoice->total_amount - $purchaseInvoiceItem->total_price;
@@ -495,6 +506,11 @@ class PurchaseInvoiceController extends Controller
             abort(403);
         }
         if (!$purchaseInvoiceService->invoice->is_saved){
+
+            if($purchaseInvoiceService->invoice->total_discount > 0){
+                return back()->withErrors(['error_msg'=>'فضلا إزالة الخصم قبل حذف الخدمة']);
+            }
+
 //        $purchaseInvoiceService->invoice->total_amount -=  $purchaseInvoiceService->total_price;
             $purchaseInvoiceService->invoice->total_amount_without_vat  =  $purchaseInvoiceService->invoice->total_amount_without_vat - $purchaseInvoiceService->total_price_without_vat;
             $purchaseInvoiceService->invoice->total_amount              =  $purchaseInvoiceService->invoice->total_amount - $purchaseInvoiceService->total_price;
@@ -582,7 +598,9 @@ class PurchaseInvoiceController extends Controller
                         $maintenanceService = new VehicleMaintenanceService([
                             'purchase_request_id'   => $service->purchase_request_id,
                             'invoice_service_id'    => $service->id,
-                            'vehicle_id'            => $service->vehicle_id,
+                            'is_for_id'             => $service->vehicle_id,
+                            'is_for_type'           => 'Vehicle',
+//                            'vehicle_id'            => $service->vehicle_id,
                             'quantity'              => $service->quantity,
                             'unit_price'            => $service->unit_price,
                             'total_price'           => $service->total_price,
@@ -601,6 +619,134 @@ class PurchaseInvoiceController extends Controller
             DB::rollBack();
 
             return back()->withErrors(['error_msg' => 'فشلت عملية تعديل حالة الموافقة على فاتورة الشراء'])->withInput($request->input());
+        }
+    }
+
+    public function addInvoiceDiscount(Request $request, PurchaseInvoice $purchaseInvoice)
+    {
+        if ($purchaseInvoice->is_saved && !Auth::user()->hasPermission('Purchase Invoices','Update') ) {
+            abort(403);
+        }
+
+        $request->validate([
+            'total_discount' => 'required|numeric|min:0.01'
+        ]);
+        $items      = $purchaseInvoice->items;
+        $services   = $purchaseInvoice->services;
+        if(count($items) || count($services)){
+            if($purchaseInvoice->total_discount > 0){
+                return back()->withErrors(['error_msg' => 'يرجى حذف الخصم الموجود أولا'])->withInput($request->input());
+            }
+            try {
+                DB::beginTransaction();
+
+                $total = $purchaseInvoice->total_amount_without_vat;
+
+                foreach ($items as $item){
+                    $invoice_percent                    = round($item->total_price_without_vat / $total,2);
+                    $item_total_discount                = round($invoice_percent*$request->total_discount, 2);
+                    $item->unit_price_discount          = round($item_total_discount / $item->quantity,2);
+                    $item->total_price_without_vat      = round($item->total_price_without_vat - $item_total_discount,2);
+
+                    $item->unit_price_before_discount   = $item->unit_price_without_vat;
+                    $item->unit_price_without_vat       = round($item->total_price_without_vat / $item->quantity,2);
+
+                    $item->unit_price_vat_amount        = round($item->unit_price_without_vat * $item->vat_percentage / 100.00,2);
+                    $item->unit_price                   = round($item->unit_price_without_vat + $item->unit_price_vat_amount,2);
+                    $item->total_price                  = round($item->unit_price * $item->quantity,2);
+
+
+                    $item->save();
+                }
+
+                foreach ($services as $service){
+                    $invoice_percent                        = round($service->total_price_without_vat / $total,2);
+                    $service_total_discount                 = round($invoice_percent*$request->total_discount, 2);
+                    $service->unit_price_discount           = round($service_total_discount / $service->quantity,2);
+                    $service->total_price_without_vat       = round($service->total_price_without_vat - $service_total_discount,2);
+
+                    $service->unit_price_before_discount    = $item->unit_price_without_vat;
+                    $service->unit_price_without_vat        = round($service->total_price_without_vat / $service->quantity,2);
+
+                    $service->unit_price_vat_amount         = round($service->unit_price_without_vat * $service->vat_percentage / 100.00,2);
+                    $service->unit_price                    = round($service->unit_price_without_vat + $service->unit_price_vat_amount,2);
+                    $service->total_price                   = round($service->unit_price * $service->quantity,2);
+                    $service->save();
+                }
+
+                $purchaseInvoice->total_amount_before_discount  = $purchaseInvoice->total_amount_without_vat;
+                $purchaseInvoice->total_discount                = $request->total_discount;
+
+                $purchaseInvoice->total_amount_without_vat  = round($purchaseInvoice->total_amount_without_vat - $request->total_discount,2);
+                $purchaseInvoice->vat_amount                = round($purchaseInvoice->total_amount_without_vat* $purchaseInvoice->vat_percentage / 100.00,2);
+                $purchaseInvoice->total_amount              = round($purchaseInvoice->total_amount_without_vat + $purchaseInvoice->vat_amount,2);
+                $purchaseInvoice->save();
+
+                DB::commit();
+
+                return back()->with('success_msg', 'تمت إضافة الخصم على فاتورة الشراء');
+            } catch (Exception $e) {
+                DB::rollBack();
+
+                return back()->withErrors(['error_msg' => 'فشلت عملية إضافة الخصم على فاتورة الشراء'])->withInput($request->input());
+            }
+        }else{
+            return back()->withErrors(['error_msg' => 'لا يمكن إضافة خصم على فاتورة بدون محتوى'])->withInput($request->input());
+        }
+    }
+
+    public function removeInvoiceDiscount(Request $request, PurchaseInvoice $purchaseInvoice)
+    {
+        if ($purchaseInvoice->is_saved && !Auth::user()->hasPermission('Purchase Invoices','Update') ) {
+            abort(403);
+        }
+        if($purchaseInvoice->total_discount > 0){
+            $items      = $purchaseInvoice->items;
+            $services   = $purchaseInvoice->services;
+            if(count($items) || count($services)){
+                try {
+                    DB::beginTransaction();
+
+                    $total = $purchaseInvoice->total_amount_without_vat;
+
+                    foreach ($items as $item){
+                        $item->unit_price_without_vat   = $item->unit_price_before_discount;
+                        $item->total_price_without_vat  = round($item->unit_price_without_vat * $item->quantity,4);
+                        $item->unit_price_vat_amount    = round($item->unit_price_without_vat * $item->vat_percentage / 100.00,4);
+                        $item->unit_price               = round($item->unit_price_without_vat + $item->unit_price_vat_amount,4);
+                        $item->total_price              = round($item->unit_price * $item->quantity,4);
+                        $item->save();
+                    }
+
+                    foreach ($services as $service){
+
+                        $service->unit_price_without_vat   = $service->unit_price_before_discount;
+                        $service->total_price_without_vat  = round($service->unit_price_without_vat * $service->quantity,4);
+                        $service->unit_price_vat_amount    = round($service->unit_price_without_vat * $service->vat_percentage / 100.00,4);
+                        $service->unit_price               = round($service->unit_price_without_vat + $service->unit_price_vat_amount,4);
+                        $service->total_price              = round($service->unit_price * $service->quantity,4);
+                        $service->save();
+                    }
+
+                    $purchaseInvoice->total_discount            = 0.00;
+                    $purchaseInvoice->total_amount_without_vat  = $purchaseInvoice->total_amount_before_discount;
+                    $purchaseInvoice->vat_amount                = round($purchaseInvoice->total_amount_without_vat* $purchaseInvoice->vat_percentage / 100.00,4);
+                    $purchaseInvoice->total_amount              = round($purchaseInvoice->total_amount_without_vat + $purchaseInvoice->vat_amount,4);
+                    $purchaseInvoice->save();
+
+                    DB::commit();
+
+                    return back()->with('success_msg', 'تم إلغاء الخصم على فاتورة الشراء');
+                } catch (Exception $e) {
+                    DB::rollBack();
+
+                    return back()->withErrors(['error_msg' => 'فشلت عملية إلغاء الخصم على فاتورة الشراء'])->withInput($request->input());
+                }
+            }else{
+                return back()->withErrors(['error_msg' => 'لا يمكن إضافة خصم على فاتورة بدون محتوى'])->withInput($request->input());
+            }
+        }else{
+            return back()->withErrors(['error_msg' => 'لا يوجد خصم على الفاتورة'])->withInput($request->input());
         }
     }
 }

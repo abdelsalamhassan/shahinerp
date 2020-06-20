@@ -111,9 +111,9 @@ class MaintenanceInvoicesController extends Controller
         $purchaseInvoice->load([
             'entryItems.MaintenanceItem.itemPrimaryUnit',
             'entryItems.MaintenanceItem.itemSecondaryUnit',
-            'entryItems.PurchaceRequest',
+            'entryItems.PurchaseRequest',
         ]);
-//        dd($purchaseInvoice);
+        //        dd($purchaseInvoice);
 
         return view('maintenance::invoice.show', compact(['pageTitle', 'purchaseInvoice', 'storeItems', 'units', 'requests']));
     }
@@ -258,14 +258,17 @@ class MaintenanceInvoicesController extends Controller
         $request->validate([
             'is_approved' => 'required|boolean',
         ]);
+
         try {
             DB::beginTransaction();
-            if (($purchaseInvoice->is_accounting_approved === null) && Auth::user()->hasPermission('Maintenance Invoice Accountant Approval', 'Update')) {
+            if (($purchaseInvoice->is_accounting_approved === null)/* && Auth::user()->hasPermission('Maintenance Invoice Accountant Approval', 'Update')*/) {
+                // dd('test1');
                 $purchaseInvoice->is_accounting_approved = $request->is_approved;
                 $purchaseInvoice->accounting_approved_at = date('Y-m-d H:i:s');
                 $purchaseInvoice->accounting_approved_by = Auth::user()->id;
                 $purchaseInvoice->save();
-            } elseif (($purchaseInvoice->is_accounting_approved && $purchaseInvoice->is_finance_approved === null) && Auth::user()->hasPermission('Maintenance Invoice Finance Approval', 'Update')) {
+            } elseif (($purchaseInvoice->is_accounting_approved && $purchaseInvoice->is_finance_approved === null) /* && Auth::user()->hasPermission('Maintenance Invoice Finance Approval', 'Update')*/) {
+                
                 $purchaseInvoice->is_finance_approved = $request->is_approved;
                 $purchaseInvoice->finance_approved_at = date('Y-m-d H:i:s');
                 $purchaseInvoice->finance_approved_by = Auth::user()->id;
@@ -278,6 +281,7 @@ class MaintenanceInvoicesController extends Controller
                     if ($request->is_approved) {
                         $entry->available_primary_quantity = $entry->primary_unit_quantity;
                         $entry->available_secondary_quantity = $entry->secondary_unit_quantity;
+                        $entry->entry_code = $entry->code_item;
                     }
                     $entry->save();
                 }

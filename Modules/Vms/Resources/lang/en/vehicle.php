@@ -154,7 +154,15 @@ return [
     'error' => 'Error',
     'total_no_vat' => 'Total Without VAT',
     'total_with_vat' => 'Total With VAT',
-
+    'inv_wait_acc' => 'Waiting For Accountant Review',
+    'inv_acc_rej' => 'Rejected By Accountant',
+    'inv_wait_fin_mng' => 'Waiting For Finance Management Approval',
+    'inv_fin_mng_rej' => 'Rejected By Finance Management',
+    'inv_fin_mng_aprv' => 'Approved By Finance Management',
+    'discount_val' => 'Discount Value',
+    'add_discount_val' => 'Add Discount',
+    'rmv_discount_val' => 'Remove Discount',
+    'rmv_discount_conf' => 'Are you sure to delete discount?',
 ////////////////////////////////////////////////////////////////////////////////
 
 

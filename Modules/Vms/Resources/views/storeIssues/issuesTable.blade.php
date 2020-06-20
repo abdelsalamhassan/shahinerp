@@ -42,8 +42,12 @@
                                         <td>{{ $issue->storeItem->itemUnit->item_unit_name }}</td>
                                         <td>{{$issue->quantity}}</td>
                                         <td>
-                                            @if($issue->vehicle)
-                                                {{$issue->vehicle->plate_number }}
+                                            @if($issue->issued_for)
+                                                @if($issue->issued_for->plate_number)
+                                                {{ $issue->issued_for->plate_number }}
+                                                @elseif($issue->issued_for->job_order_number)
+                                                    {{ $issue->issued_for->vehicle->plate_number }}<br />{{ $issue->issued_for->job_order_number }}
+                                                @endif
                                             @else
                                                 {{__('vms::vehicle.workshop')}}
                                             @endif

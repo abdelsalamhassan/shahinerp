@@ -36,13 +36,13 @@
                                         <td>
                                             {{$issue->item->item_description }}
                                         </td>
-                                        <td>{{$issue->total_secondary_quantity }}</td>
+                                        <td>{{$issue->secondary_quantity }}</td>
                                         <td>{{$issue->item->itemSecondaryUnit->unit_name_ar}}</td>
                                         <td>{{$issue->total_price}}</td>
                                         @if(!$storeIssues->is_saved)
                                         <td>
                                             <form class="inline-block frm_del_vClassification" method="post"
-                                                  action="/maintenance/StoreItemIssues/{{$issue->id}}">
+                                                  action="/maintenance/issueFreeMaterial/{{$issue->id}}">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="button"
@@ -62,14 +62,13 @@
                 </div>
             </div>
 
-            @include('kitcheninventory::issues.issue_quantities')
 
             <hr class="light-grey-hr" />
             <h6>{{__('إجمالى قيمة امر اخراج الكميات')}}  <strong style="color:red">{{$storeIssues->price}}  {{__('vms::vehicle.sar')}}</strong></h6>
             <hr class="light-grey-hr" />
         <!-- Issue Table -->
 
-        @include('kitcheninventory::issues.save')
+        @include('maintenance::issues.save')
 
         <!-- /Issue Table -->
         </div>

@@ -2,6 +2,7 @@
 
 namespace Modules\Vms\Http\Controllers;
 
+use function dd;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
@@ -31,12 +32,12 @@ class VehicleMaintenanceServiceController extends Controller
         $invoices            = PurchaseInvoice::has('services')->with('supplier')->where('is_saved','=',1)->latest()->get();
         $requests            = PurchaseRequest::where('is_approved','=','1')->latest()->get();
         $vehicles            = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
-        $maintenanceServices = VehicleMaintenanceService::with(['purchaseInvoiceService.invoice.supplier','purchaseInvoiceService.unit','vehicle','user'])->latest()->get();
+        $maintenanceServices = VehicleMaintenanceService::with(['purchaseInvoiceService.invoice.supplier','purchaseInvoiceService.unit','is_for','user'])->latest()->get();
         $pageTitle           = 'عمليات الصيانة الخارجية';
         return view('vms::vMaintenance.index',compact(['pageTitle','requests','invoices','vehicles','maintenanceServices']));
     }
 
-    /*public function getPurchaseInvoiceServices(Request $request)
+    public function getPurchaseInvoiceServices(Request $request)
     {
         if(!Auth::user()->hasPermission('External Maintenance','Read')){
             abort(403);
@@ -49,7 +50,8 @@ class VehicleMaintenanceServiceController extends Controller
         $message    = '';
 
         $validator = Validator::make($request->all(), [
-            'invoice_id' => 'required|integer|exists:purchase_invoices,id'
+            'invoice_id' => 'required|integer|exists:purchase_invoices,id',
+            'vehicle_id' => 'required|integer|exists:vehicles,id'
         ]);
         if($validator->fails()){
             $message    = 'Invalid Input Data';
@@ -58,7 +60,7 @@ class VehicleMaintenanceServiceController extends Controller
         }
 
         $purchaseInvoice = PurchaseInvoice::findOrFail($request->invoice_id);
-        $serviceItems    = $purchaseInvoice->services()->with('unit')->get();
+        $serviceItems    = $purchaseInvoice->services()->/*where('vehicle_id','=',$request->vehicle_id)->*/with('unit')->get();
         if(count($serviceItems)){
             $status  = 1;
             $message = 'Data has been retrieved successfully';
@@ -66,7 +68,7 @@ class VehicleMaintenanceServiceController extends Controller
             $message = 'Data has not been found';
         }
         return response()->json(compact(['status','message','serviceItems']));
-    }*/
+    }
 
     /**
      * Store a newly created resource in storage.
@@ -137,6 +139,51 @@ class VehicleMaintenanceServiceController extends Controller
 
     }*/
 
+
+    public function update(Request $request)
+    {
+        if(!Auth::user()->hasPermission('External Maintenance','Update')){
+            abort(403);
+        }
+        $request->validate([
+            'purchase_invoice_id'   => 'required|integer|exists:purchase_invoices,id',
+            'invoice_service_id'    => 'required|integer|exists:purchase_invoice_services,id',
+            'job_order_id'          => 'required|integer|exists:vehicle_maintenance_job_orders,id',
+            'vehicle_id'            => 'integer|exists:vehicles,id',
+            'service_attachment'    => 'sometimes|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
+            'service_notes'         => 'string|nullable'
+        ]);
+
+
+        $serviceItems    = VehicleMaintenanceService::whereHas('purchaseInvoiceService',function($query) use ($request){
+            $query->where('invoice_id'  , '=' , $request->purchase_invoice_id)
+            ->where('id' , '=' , $request->invoice_service_id)
+            ->where('vehicle_id' , '=' , $request->vehicle_id);
+        })->where('is_for_id' , '=' , $request->vehicle_id)->where('is_for_type','=','Vehicle')->get();
+//        dd($serviceItems);
+        if(count($serviceItems) != 1){
+            return back()->withErrors(['error_msg'=>'لا يمكن إيجاد خدمة الصيانة الخارجية']);
+        }
+
+        $serviceItem = $serviceItems[0];
+        if($request->hasFile('service_attachment')){
+            $filePath = $request->file('service_attachment')->store('public/maintenance_services_attchments');
+            if($filePath){
+                $serviceItem->service_attachment = $filePath;
+            }else{
+                return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المرفق']);
+            }
+        }
+        $serviceItem->is_for_id     = $request->job_order_id;
+        $serviceItem->is_for_type   = 'JobOrder';
+        $serviceItem->service_notes = $request->service_notes;
+
+        if($serviceItem->save()){
+            return back()->with('success_msg','تمت عملية تعديل الخدمة بنجاح');
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية تعديل الخدمة']);
+        }
+    }
 
     public function downloadMaintenanceServiceAttachment(VehicleMaintenanceService $maintenanceService)
     {

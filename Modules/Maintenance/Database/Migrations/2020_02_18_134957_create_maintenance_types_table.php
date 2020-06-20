@@ -18,6 +18,8 @@ class CreateMaintenanceTypesTable extends Migration
             $table->string('type_name_ar');
             $table->string('type_name_en');
             $table->timestamps();
+            $table->softDeletes();
+
         });
     }
 

@@ -34,7 +34,7 @@
                                     <option value="">Choose machine that have a problem</option>
                                     @foreach($user_machines as $machine)
                                         <option value="{{$machine->id}}"
-                                                @if($machine->id == old('maintenance_machine_id')) selected @endif > {{$machine->machines->machine_description}}</option>
+                                                @if($machine->id == old('maintenance_machine_id')) selected @endif > {{$machine->machine->machine_description}}</option>
 
                                     @endforeach
                                 </select>
@@ -119,7 +119,7 @@
                                     <tr>
                                         <td>{{$loop->iteration}}</td>
                                         <td>{{$order->request_number}}</td>
-                                        <td>{{$order->machines->machine_description}}</td>
+                                        <td>{{$order->machine->machine_description}}</td>
                                         <td>{{$order->users->name}}</td>
                                         <td>
                                             @if($order->problem_history == 1 )

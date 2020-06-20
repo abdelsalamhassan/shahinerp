@@ -18,6 +18,8 @@ class CreateMaintenanceUnitsTable extends Migration
             $table->string('unit_name_ar');
             $table->string('unit_name_en');
             $table->timestamps();
+            $table->softDeletes();
+
         });
     }
 

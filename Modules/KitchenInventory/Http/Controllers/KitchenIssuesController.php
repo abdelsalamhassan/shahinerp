@@ -36,7 +36,9 @@ class KitchenIssuesController extends Controller
             return back()->withErrors(['error_msg' => 'الكمية المصروفة أكبر من الكمية بالمستودع']);
         } else {
             $quantity = $request->quantity;
-            $freeQuantities = $item->itemsQuantity()->where('available_secondary_quantity', '!=', 0)->oldest()->get();
+//            $freeQuantities = $item->itemsQuantity()->where('available_secondary_quantity', '!=', 0)->oldest()->get();
+            $freeQuantities = $item->itemsQuantity()->with('kitchenEntry.kitchenInvoice')->where('available_secondary_quantity', '!=', 0)->oldest()->get()->sortBy('kitchenEntry.kitchenInvoice.invoice_date');
+//            dd($freeQuantities);
             if (!count($freeQuantities)) {
                 return back()->withErrors(['error_msg' => 'فشلت عملية إيجاد كمية الصنف بالمستودع']);
             }

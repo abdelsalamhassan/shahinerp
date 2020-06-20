@@ -303,6 +303,8 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     Route::delete('PurchaseInvoiceItem/{purchaseInvoiceItem}','PurchaseInvoiceController@deleteItem');
     Route::delete('PurchaseInvoiceService/{purchaseInvoiceService}','PurchaseInvoiceController@deleteService');
     Route::post('PurchaseInvoices/{purchaseInvoice}/approve', 'PurchaseInvoiceController@approvePurchaseInvoice');
+    Route::post('PurchaseInvoices/{purchaseInvoice}/addDiscount', 'PurchaseInvoiceController@addInvoiceDiscount');
+    Route::get('PurchaseInvoices/{purchaseInvoice}/removeDiscount', 'PurchaseInvoiceController@removeInvoiceDiscount');
     //</editor-fold>
 
     /* Store Items Entries */
@@ -356,12 +358,12 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     /*Traffic Violations*/
     //<editor-fold>
     Route::get('ExternalMaintenance','VehicleMaintenanceServiceController@index');
-    /*Route::post('ExternalMaintenance','VehicleMaintenanceServiceController@store');
-    Route::post('ExternalMaintenance/GetServiceItems','VehicleMaintenanceServiceController@getPurchaseInvoiceServices');*///These Routes Is Disabled Permanently
+    /*Route::post('ExternalMaintenance','VehicleMaintenanceServiceController@store');*///These Routes Is Disabled Permanently
+    Route::post('ExternalMaintenance/GetServiceItems','VehicleMaintenanceServiceController@getPurchaseInvoiceServices');
     Route::get('ExternalMaintenance/{maintenanceService}/download','VehicleMaintenanceServiceController@downloadMaintenanceServiceAttachment');
     Route::post('ExternalMaintenance/{maintenanceService}/upload','VehicleMaintenanceServiceController@uploadMaintenanceServiceAttachment');
 //    Route::get('ExternalMaintenance/{maintenanceService}/edit','VehicleMaintenanceServiceController@edit');
-//    Route::put('ExternalMaintenance/{maintenanceService}','VehicleMaintenanceServiceController@update');
+    Route::put('ExternalMaintenance','VehicleMaintenanceServiceController@update');
     /*Route::delete('ExternalMaintenance/{maintenanceService}','VehicleMaintenanceServiceController@destroy');*///This Route Is Disabled Permanently
     //</editor-fold>
 

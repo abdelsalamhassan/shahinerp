@@ -17,6 +17,7 @@ use Modules\Vms\Entities\StoreItemEntry;
 use Modules\Vms\Entities\StoreItemIssue;
 use Modules\Vms\Entities\StoreItemQuantity;
 use Modules\Vms\Entities\Vehicle;
+use Modules\Vms\Entities\VehicleMaintenanceJobOrder;
 use function round;
 
 class StoreItemIssueController extends Controller
@@ -43,12 +44,25 @@ class StoreItemIssueController extends Controller
         }
         $request->validate([
             'store_item_id'         => 'required|integer|exists:store_items,id',
-            'vehicle_id'            => 'nullable|integer|exists:vehicles,id',
+//            'vehicle_id'            => 'nullable|integer|exists:vehicles,id',
+            'issued_for_id'         => 'required|integer',
+            'issued_for_type'       => 'required|in:Vehicle,JobOrder',
             'quantity'              => 'required|numeric|min:1',
             'issue_attachment'      => 'sometimes|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
             'issue_notes'           => 'string|nullable'
         ]);
         $storeItem      = StoreItem::findOrFail($request->store_item_id);
+        switch ($request->issued_for_type){
+            case 'Vehicle':
+                    $vehicle = Vehicle::findOrFail($request->issued_for_id);
+                break;
+            case 'JobOrder':
+                    $jobOrder = VehicleMaintenanceJobOrder::findOrFail($request->issued_for_id);
+                break;
+            default:
+                    return back()->withErrors(['error_msg'=>'Error With Issue Reference']);
+                break;
+        }
         $totalFreeQuantity   = $storeItem->itemFreeQuantity();
         if($request->quantity > $totalFreeQuantity){
             return back()->withErrors(['error_msg'=>'الكمية المصروفة أكبر من الكمية بالمستودع']);
@@ -63,7 +77,8 @@ class StoreItemIssueController extends Controller
             $issue_total_price  = 0.00;
 
 
-            $freeQuantities = $storeItem->itemFreeQuantities()->oldest()->get();
+            $freeQuantities = $storeItem->itemFreeQuantities()->with('storeItemEntry.purchaseInvoice')->oldest()->get()->sortBy('storeItemEntry.purchaseInvoice.invoice_date');
+
             if(!count($freeQuantities)){
                 return back()->withErrors(['error_msg'=>'فشلت عملية إيجاد كمية الصنف بالمستودع']);
             }
@@ -119,7 +134,7 @@ class StoreItemIssueController extends Controller
                 $issue_unit_price = round($issue_total_price / $issue_total_qty,4);
                 $issue = new StoreItemIssue([
                     'store_item_id'     => $request->store_item_id,
-                    'vehicle_id'        => $request->vehicle_id,
+//                    'vehicle_id'        => $request->vehicle_id,
                     'quantity'          => $request->quantity,
                     'unit_price'        => $issue_unit_price,
                     'total_price'       => $issue_total_price,/*
@@ -131,7 +146,20 @@ class StoreItemIssueController extends Controller
                     'added_by'          => Auth::user()->id
                 ]);
 
-                $issue->save();
+//                $vehicle = Vehicle::findOrFail($request->vehicle_id);
+                switch ($request->issued_for_type){
+                    case 'Vehicle':
+                        $vehicle->issues()->save($issue);
+                        break;
+                    case 'JobOrder':
+                        $jobOrder->issues()->save($issue);
+                        break;
+                    default:
+                        return back()->withErrors(['error_msg'=>'Error With Issue Reference']);
+                        break;
+                }
+
+//                $issue->save();
 
                 $issue->issueQuantities()->attach($issueQuantities);
 

@@ -85,7 +85,7 @@
                                     <tr>
                                             <td>{{$loop->iteration}}</td>
                                             <td>{{$user_machine->users->name}}</td>
-                                            <td>{{$user_machine->machines->machine_description}}</td>
+                                            <td>{{$user_machine->machine->machine_description}}</td>
                                         <td>
                                             <a href="/maintenance/user_machines/{{$user_machine->id}}/edit">
                                                 <button class="btn btn-success btn-icon-anim btn-square btn-xsm">

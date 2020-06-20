@@ -3,7 +3,6 @@
 namespace Modules\Maintenance\Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use Illuminate\Database\Eloquent\Model;
 use Modules\Maintenance\Entities\MaintenanceShelve;
 
 class ShelveTableSeeder extends Seeder
@@ -15,10 +14,7 @@ class ShelveTableSeeder extends Seeder
      */
     public function run()
     {
-       // Model::unguard();
-        $count = 50 ;
-
+        $count = 50;
         factory(MaintenanceShelve::class, $count)->create();
-        // $this->call("OthersTableSeeder");
     }
 }

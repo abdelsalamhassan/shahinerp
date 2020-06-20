@@ -120,9 +120,9 @@
                                                 @if(!$invoice->is_saved)
                                                     <span class="label label-default font-15 bold">{{__('vms::vehicle.under_construction')}}</span>
                                                 @elseif($invoice->is_saved && $invoice->is_accounting_approved === null)
-                                                    <span class="label label-primary font-15 bold">{{__('بإنتظار تأكيد محاسب المطبخ')}}</span>
+                                                    <span class="label label-primary font-15 bold">{{__('بإنتظار تأكيد محاسب الصيانة')}}</span>
                                                 @elseif(!$invoice->is_accounting_approved)
-                                                    <span class="label label-danger font-15 bold">{{__('رفضت من محاسب المطبخ')}}</span>
+                                                    <span class="label label-danger font-15 bold">{{__('رفضت من محاسب الصيانة')}}</span>
                                                 @elseif($invoice->is_accounting_approved && $invoice->is_finance_approved === null)
                                                     <span class="label label-primary font-15 bold">{{__('بإنتظار موافقة الإدارة المالية')}}</span>
                                                 @elseif(!$invoice->is_finance_approved)

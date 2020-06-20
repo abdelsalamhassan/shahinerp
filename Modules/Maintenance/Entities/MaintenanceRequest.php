@@ -10,18 +10,13 @@ class MaintenanceRequest extends Model
 {
     use SoftDeletes;
 
-//    protected $fillable = [];
     protected $guarded = [];
 
-    public static function withTrashed()
-    {
-    }
-
-    protected function users()
+    public function users()
     {
         return $this->belongsTo(User::class , 'added_by');
     }
-    protected function machines()
+    public function machine()
     {
        return $this->belongsTo(MaintenanceMachine::class , 'maintenance_machine_id' );
     }

@@ -29,13 +29,9 @@ class MaintenancerequestController extends Controller
      */
     public function index(Request $request , MaintenanceRequest $maintenance_request)
     {
-
         $pageTitle = 'طلب صيانه';
-
-        $user_machines = MaintenanceUserMachine::with(['users' , 'machines'])->where('added_by' , Auth::id())->get();
-        // dd($user_machines);
+        $user_machines = MaintenanceUserMachine::with(['users' , 'machine'])->where('added_by' , Auth::id())->get();
         $orders = MaintenanceRequest::all();
-//        $old_requests = MaintenanceRequest::where($request->maintenance_machine_id , 'maintenance_machine_id')->get();
         return view('maintenance::requests.index',compact('pageTitle','orders','user_machines','maintenance_request'));
     }//end of index function
 
@@ -87,7 +83,6 @@ class MaintenancerequestController extends Controller
                 return back()->withErrors(['error_msg' => 'فشلت عملية إضافة المرفق']);
             }
         }
-      //  $maintenance_requests = MaintenanceRequest::create($request->all());
 
             if ( $maintenance_requests->save())
             {
@@ -198,7 +193,7 @@ class MaintenancerequestController extends Controller
 
             $pageTitle = 'تعديل الطلب';
             $user_machines = MaintenanceUserMachine::all();
-            $user_machines = MaintenanceUserMachine::with(['users' , 'machines'])->where('added_by' , Auth::id())->get();
+            $user_machines = MaintenanceUserMachine::with(['users' , 'machine'])->where('added_by' , Auth::id())->get();
             return view('maintenance::requests.edit', compact('pageTitle', 'order', 'user_machines'));
 
         }
@@ -245,7 +240,6 @@ class MaintenancerequestController extends Controller
 
     public function destroy(MaintenanceRequest $order)
     {
-
 
         if ($order->delete())
         {

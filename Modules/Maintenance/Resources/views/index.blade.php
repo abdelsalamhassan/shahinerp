@@ -21,7 +21,7 @@
                                                 <span class="weight-500 uppercase-font block font-13 txt-light">storages</span>
                                             </div>
                                             <div class="col-xs-6 text-center  pl-0 pr-0 data-wrap-right">
-                                                <i class="icon-social-dropbox data-right-rep-icon txt-light"></i>
+                                                <i class="fa-spin icon-social-dropbox data-right-rep-icon txt-light"></i>
                                             </div>
                                         </a>
                                     </div>
@@ -33,7 +33,7 @@
             </div>
         </li>
 
-        {{--/////////////////////////////////////1st//////////////////////////////////////////////////--}}
+        {{--/////////////////////////////////////2nd//////////////////////////////////////////////////--}}
 
         <li>
             <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
@@ -50,7 +50,7 @@
                                                 <span class="weight-500 uppercase-font block txt-light">Shelves</span>
                                             </div>
                                             <div class="col-xs-6 text-center  pl-0 pr-0 data-wrap-right">
-                                                <i class="icon-layers  data-right-rep-icon txt-light"></i>
+                                                <i class="fa-spin  icon-layers  data-right-rep-icon txt-light"></i>
                                             </div>
                                         </a>
                                     </div>
@@ -62,7 +62,7 @@
             </div>
         </li>
 
-        {{--/////////////////////////////////////1st//////////////////////////////////////////////////--}}
+        {{--/////////////////////////////////////3rd//////////////////////////////////////////////////--}}
 
         <li>
             <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
@@ -79,7 +79,7 @@
                                             <span class="weight-500 uppercase-font block txt-light">Item Units</span>
                                         </div>
                                         <div class="col-xs-6 text-center  pl-0 pr-0 data-wrap-right">
-                                            <i class="icon-options-vertical data-right-rep-icon txt-light"></i>
+                                            <i class="fa-spin  icon-options-vertical data-right-rep-icon txt-light"></i>
                                         </div>
                                         </a>
                                     </div>
@@ -91,7 +91,7 @@
             </div>
         </li>
 
-        {{--/////////////////////////////////////1st//////////////////////////////////////////////////--}}
+        {{--/////////////////////////////////////4th//////////////////////////////////////////////////--}}
 
         <li>
             <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
@@ -107,7 +107,7 @@
                                                 <span class="weight-500 uppercase-font block txt-light">Machines</span>
                                             </div>
                                             <div class="col-xs-6 text-center  pl-0 pr-0 data-wrap-right">
-                                                <i class=" icon-settings  data-right-rep-icon txt-light"></i>
+                                                <i class="fa-spin  fa fa-gear  data-right-rep-icon txt-light"></i>
                                             </div>
                                         </a>
                                     </div>
@@ -135,7 +135,7 @@
                                                 <span class="weight-500 uppercase-font block font-13 txt-light">Items Type</span>
                                             </div>
                                             <div class="col-xs-6 text-center  pl-0 pr-0 data-wrap-right">
-                                                <i class="icon-options  data-right-rep-icon txt-light"></i>
+                                                <i class=" fa-spin icon-options  data-right-rep-icon txt-light"></i>
                                             </div>
                                         </a>
                                     </div>
@@ -147,7 +147,7 @@
             </div>
         </li>
 
-        {{--/////////////////////////////////////1st//////////////////////////////////////////////////--}}
+        {{--/////////////////////////////////////2nd//////////////////////////////////////////////////--}}
 
         <li>
             <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
@@ -163,7 +163,7 @@
                                                 <span class="weight-500 uppercase-font block txt-light">Items</span>
                                             </div>
                                             <div class="col-xs-6 text-center  pl-0 pr-0 data-wrap-right">
-                                                <i class="icon-grid data-right-rep-icon txt-light"></i>
+                                                <i class="fa-spin icon-grid data-right-rep-icon txt-light"></i>
                                             </div>
                                         </a>
                                     </div>
@@ -175,7 +175,7 @@
             </div>
         </li>
 
-        {{--/////////////////////////////////////1st//////////////////////////////////////////////////--}}
+        {{--/////////////////////////////////////3th//////////////////////////////////////////////////--}}
 
       
 
@@ -194,7 +194,7 @@
                                                 <span class="weight-500 uppercase-font block txt-light">Request maintenance</span>
                                             </div>
                                             <div class="col-xs-6 text-center  pl-0 pr-0 data-wrap-right">
-                                                <i class="icon-envelope-letter data-right-rep-icon txt-light"></i>
+                                                <i class="fa-spin fa fa-wrench data-right-rep-icon txt-light"></i>
                                             </div>
                                         </a>
                                     </div>
@@ -206,7 +206,7 @@
             </div>
         </li>
 
-        {{--/////////////////////////////////////1st//////////////////////////////////////////////////--}}
+        {{--/////////////////////////////////////4th//////////////////////////////////////////////////--}}
         
           <li>
             <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
@@ -222,7 +222,7 @@
                                                 <span class="weight-500 uppercase-font block">Suppliers</span>
                                             </div>
                                             <div class="col-xs-6 text-center  pl-0 pr-0 txt-light data-wrap-right">
-                                                <i class="icon-people data-right-rep-icon"></i>
+                                                <i class="fa-spin icon-people data-right-rep-icon"></i>
                                             </div>
                                         </a>
                                     </div>
@@ -250,7 +250,7 @@
                                                 <span class="weight-500 uppercase-font block">Machine Formers</span>
                                             </div>
                                             <div class="col-xs-6 text-center  pl-0 pr-0 txt-light data-wrap-right">
-                                                <i class="icon-mustache  data-right-rep-icon txt-light"></i>
+                                                <i class="fa-spin icon-mustache  data-right-rep-icon txt-light"></i>
                                             </div>
                                         </a>
                                     </div>
@@ -262,7 +262,7 @@
             </div>
         </li>
 
-        {{--/////////////////////////////////////1st//////////////////////////////////////////////////--}}
+        {{--/////////////////////////////////////2nd//////////////////////////////////////////////////--}}
 
         <li>
             <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
@@ -278,7 +278,7 @@
                                                 <span class="weight-500 uppercase-font block txt-light">Purchase Requests</span>
                                             </div>
                                             <div class="col-xs-6 text-center  pl-0 pr-0 data-wrap-right">
-                                                <i class="icon-grid data-right-rep-icon txt-light"></i>
+                                                <i class="fa-spin icon-basket data-right-rep-icon txt-light"></i>
                                             </div>
                                         </a>
                                     </div>
@@ -290,11 +290,127 @@
             </div>
         </li>
 
-        {{--/////////////////////////////////////1st//////////////////////////////////////////////////--}}
+        {{--/////////////////////////////////////3rd//////////////////////////////////////////////////--}}
 
 
 
 
+        <li>
+            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+                <div class="panel panel-default card-view pa-0 bg-gradient3">
+                    <div class="panel-wrapper collapse in">
+                        <div class="panel-body pa-0">
+                            <div class="sm-data-box">
+                                <div class="container-fluid">
+                                    <div class="row">
+                                        <a href="http://al-shahin.lo/maintenance/Invoices">
+                                            <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
+                                                <span class="txt-light block counter"><span class=""></span></span>
+                                                <span class="weight-500 uppercase-font block txt-light">Invoices</span>
+                                            </div>
+                                            <div class="col-xs-6 text-center  pl-0 pr-0 data-wrap-right">
+                                                <i class="fa-spin fa fa-file-text-o data-right-rep-icon txt-light"></i>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </li>
+
+        {{--/////////////////////////////////////4th//////////////////////////////////////////////////--}}
+
+        <li>
+            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+                <div class="panel panel-default card-view pa-0 bg-gradient2">
+                    <div class="panel-wrapper collapse in">
+                        <div class="panel-body pa-0">
+                            <div class="sm-data-box">
+                                <div class="container-fluid">
+                                    <div class="row">
+                                        <a href="http://al-shahin.lo/maintenance/IssueOrders">
+                                            <div class="col-xs-6 text-center pl-0 pr-0 txt-light data-wrap-left">
+                                                <span class="block counter"><span class=""></span></span>
+                                                <span class="weight-500 uppercase-font block">Issue Orders</span>
+                                            </div>
+                                            <div class="col-xs-6 text-center  pl-0 pr-0 txt-light data-wrap-right">
+                                                <i class="fa-spin fa fa-exchange data-right-rep-icon"></i>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </li>
+
+
+         {{--/////////////////////////////////////1st//////////////////////////////////////////////////--}}
+
+        <li>
+            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+                <div class="panel panel-default card-view pa-0 bg-gradient">
+                    <div class="panel-wrapper collapse in">
+                        <div class="panel-body pa-0">
+                            <div class="sm-data-box">
+                                <div class="container-fluid">
+                                    <div class="row">
+                                        <a href="http://al-shahin.lo/maintenance/entries">
+                                            <div class="col-xs-6 text-center pl-0 pr-0 txt-light data-wrap-left">
+                                                <span class="block counter"><span class=""></span></span>
+                                                <span class="weight-500 uppercase-font block">Entries</span>
+                                            </div>
+                                            <div class="col-xs-6 text-center  pl-0 pr-0 txt-light data-wrap-right">
+                                                <i class="fa-spin icon-basket-loaded  data-right-rep-icon txt-light"></i>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </li>
+
+        {{--/////////////////////////////////////2nd//////////////////////////////////////////////////--}}
+
+        <li>
+            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+                <div class="panel panel-default card-view pa-0 bg-gradient1">
+                    <div class="panel-wrapper collapse in">
+                        <div class="panel-body pa-0">
+                            <div class="sm-data-box">
+                                <div class="container-fluid">
+                                    <div class="row">
+                                        <a href="http://al-shahin.lo/maintenance/allocations">
+                                            <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
+                                                <span class="txt-light block counter"><span class=""></span></span>
+                                                <span class="weight-500 uppercase-font block txt-light">Allocations</span>
+                                            </div>
+                                            <div class="col-xs-6 text-center  pl-0 pr-0 data-wrap-right">
+                                                <i class="fa-spin icon-lock data-right-rep-icon txt-light"></i>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </li>
+
+        {{--/////////////////////////////////////3rd//////////////////////////////////////////////////--}}
+
+
+
+{{-- 
         <li>
             <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
                 <div class="panel panel-default card-view pa-0 bg-gradient3">
@@ -319,11 +435,11 @@
                     </div>
                 </div>
             </div>
-        </li>
+        </li> --}}
 
-        {{--/////////////////////////////////////1st//////////////////////////////////////////////////--}}
+        {{--/////////////////////////////////////4th//////////////////////////////////////////////////--}}
 
-        <li>
+        {{-- <li>
             <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
                 <div class="panel panel-default card-view pa-0 bg-gradient2">
                     <div class="panel-wrapper collapse in">
@@ -347,11 +463,11 @@
                     </div>
                 </div>
             </div>
-        </li>
-
-        {{--/////////////////////////////////////1st//////////////////////////////////////////////////--}}
+        </li> --}}
 
     </ul>
+
+        {{-- @include('maintenance::indexAnalysies') --}}
 
 
 @stop
