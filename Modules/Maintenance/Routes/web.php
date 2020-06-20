@@ -13,6 +13,9 @@
 
 Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function () {
     Route::get('/', 'MaintenanceController@index');
+    Route::get('/test', function(){
+        return view('maintenance::tesr');
+    });
 
     //Storage Route
     Route::get('/storages', 'StorageController@index');
