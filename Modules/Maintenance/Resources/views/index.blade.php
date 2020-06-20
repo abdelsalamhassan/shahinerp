@@ -467,10 +467,11 @@
 
     </ul>
 
-        @include('maintenance::indexAnalysies')
+        @include('maintenance::DashboardAnalysies')
 
 
 @endsection
+
 @section('addScripts')
 
 	<!-- Counter Animation JavaScript -->
@@ -493,12 +494,13 @@
 
         <!-- Toast JavaScript -->
     <script src="{{asset('vendors/bower_components/jquery-toast-plugin/dist/jquery.toast.min.js')}}"></script>
+
+    {{-- //////////////// --}}
+    <!-- Counter Animation JavaScript -->
+	<script src="{{asset('vendors/bower_components/waypoints/lib/jquery.waypoints.min.js')}}"></script>
+	<script src="{{asset('vendors/bower_components/jquery.counterup/jquery.counterup.min.js')}}"></script>
 	
-@endsection
-@section('addCustomScripts')
-    <script>
-        $(document).ready(function(){
-            
-        });
-    </script>
+	
+	
+
 @endsection

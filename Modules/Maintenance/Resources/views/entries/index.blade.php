@@ -3,6 +3,4 @@
           @include('maintenance::entries.entries')
 @endsection
 
-@section('addCustomScripts')
-    @include('maintenance::entries.script')
-@endsection
+
