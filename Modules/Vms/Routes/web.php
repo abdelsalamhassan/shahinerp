@@ -303,6 +303,8 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     Route::delete('PurchaseInvoiceItem/{purchaseInvoiceItem}','PurchaseInvoiceController@deleteItem');
     Route::delete('PurchaseInvoiceService/{purchaseInvoiceService}','PurchaseInvoiceController@deleteService');
     Route::post('PurchaseInvoices/{purchaseInvoice}/approve', 'PurchaseInvoiceController@approvePurchaseInvoice');
+    Route::post('PurchaseInvoices/{purchaseInvoice}/addDiscount', 'PurchaseInvoiceController@addInvoiceDiscount');
+    Route::get('PurchaseInvoices/{purchaseInvoice}/removeDiscount', 'PurchaseInvoiceController@removeInvoiceDiscount');
     //</editor-fold>
 
     /* Store Items Entries */

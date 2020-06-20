@@ -428,6 +428,30 @@
                         </div>
                         <hr class="light-grey-hr" />
                         <table class="table table-condensed table-bordered align-center" style="width: 30%;">
+                            @if($purchaseInvoice->total_discount > 0)
+                                <tr>
+                                    <td style="width: 40%">{{__('vms::vehicle.total_amount')}}</td>
+                                    <td style="width: 35%" class="text-center">{{floatval($purchaseInvoice->total_amount_before_discount)}}</td>
+                                    <td>{{__('vms::vehicle.sar')}}</td>
+                                </tr>
+                                <tr>
+                                    <td>{{__('vms::vehicle.discount_val')}}</td>
+                                    <td class="text-center">{{floatval($purchaseInvoice->total_discount)}}</td>
+                                    <td>{{__('vms::vehicle.sar')}}</td>
+                                </tr>
+                                @else
+                                <tr>
+                                    <td style="width: 40%">{{__('vms::vehicle.total_amount')}}</td>
+                                    <td style="width: 35%" class="text-center">{{floatval($purchaseInvoice->total_amount_without_vat)}}</td>
+                                    <td>{{__('vms::vehicle.sar')}}</td>
+                                </tr>
+                                <tr>
+                                    <td>{{__('vms::vehicle.discount_val')}}</td>
+                                    <td class="text-center">{{floatval($purchaseInvoice->total_discount)}}</td>
+                                    <td>{{__('vms::vehicle.sar')}}</td>
+                                </tr>
+
+                            @endif
                             <tr>
                                 <td style="width: 40%">{{__('vms::vehicle.total_no_vat')}}</td>
                                 <td style="width: 35%" class="text-center">{{floatval($purchaseInvoice->total_amount_without_vat)}}</td>
@@ -468,10 +492,21 @@
 
                                         @if(!$purchaseInvoice->is_saved)
                                             <div class="form-group">
-                                                <button type="submit" class="btn btn-success btn-icon btn-icon-anim">
+                                                <button type="submit" class="btn btn-success btn-icon btn-icon-anim txt-dark">
                                                     <span>{{__('vms::vehicle.save_invoice_data')}}</span>
                                                     <i class="fa fa-save"></i>
                                                 </button>
+                                                @if($purchaseInvoice->total_discount > 0)
+                                                    <a href="/vms/PurchaseInvoices/{{$purchaseInvoice->id}}/removeDiscount" id="del_discount_lnk" class="btn btn-warning btn-icon btn-icon-anim txt-dark">
+                                                        <span>{{__('vms::vehicle.rmv_discount_val')}}</span>
+                                                        <i class="fa fa-times"></i>
+                                                    </a>
+                                                @else
+                                                <button type="button" id="btn_add_discount" class="btn btn-primary btn-icon btn-icon-anim">
+                                                    <span>{{__('vms::vehicle.add_discount_val')}}</span>
+                                                    <i class="fa fa-scissors"></i>
+                                                </button>
+                                                @endif
                                             </div>
                                         @endif
                                         @if(
@@ -516,6 +551,39 @@
         </div>
     </div>
     <!-- /DataTable Row -->
+
+    <!-- Add Discount Modal -->
+    <div id="modal_add_discount" class="modal fade" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                    <h5 class="modal-title">{{__('vms::vehicle.add_discount_val')}}</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="form-wrap form-inline">
+                        <form action="/vms/PurchaseInvoices/{{$purchaseInvoice->id}}/addDiscount" method="post">
+                            @csrf
+                            <div class="row">
+                                <div class="form-group col-md-6">
+                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.discount_val')}}</label>
+                                    <input name="total_discount" id="total_discount" type="number" min="0.01" step="0.01" class="form-control input-sm" required >
+                                </div>
+                            </div>
+                            <div class="form-group pt-30 col-md-2">
+                                <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.add')}}</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">{{__('vms::vehicle.close')}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
 @endsection
 
 @section('addCustomScripts')
@@ -561,6 +629,30 @@
                 }else{
                     showError('{{__('vms::vehicle.error')}}','{{__('vms::vehicle.data_error')}}')
                 }
+            });
+            $('button#btn_add_discount').click(function(){
+                $('div#modal_add_discount').modal();
+            });
+            $('a#del_discount_lnk').click(function(event){
+                event.preventDefault();
+                var del_discount_lnk=$(this).attr('href');
+                swal({
+                    title: '{{__('vms::vehicle.rmv_discount_conf')}}',
+                    text: '{{__('')}}',
+                    type: "warning",
+                    showCancelButton: true,
+                    dangerMode: true,
+                    confirmButtonText: '{{__('vms::vehicle.yes')}}',
+                    confirmButtonColor: "red",
+                    cancelButtonText: '{{__('vms::vehicle.cancel')}}',
+                    closeOnConfirm: false
+                }, function(isConfirmed){
+                    if(isConfirmed){
+                       window.location.href=del_discount_lnk;
+                    }else{
+                        return false;
+                    }
+                });
             });
         });
 
