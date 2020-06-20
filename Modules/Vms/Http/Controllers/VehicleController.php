@@ -72,12 +72,15 @@ class VehicleController extends Controller
         if(!Auth::user()->hasPermission('Vehicles Data','Read') && !Auth::user()->hasPermission('Vehicles Data','Create')){
             abort(403);
         }
-        $vehicles                   = Vehicle::with(['vehicleType.vehicleClassification','vehicleTrademark','vehicleModel','vehicleColor','vehicleDriver','serviceLocation','insurancePolicy','vehicleStatus','vehicleOwner','vehicleOwnershipStatus','user'])
-            ->where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();//->leftJoin('vehicle_drivers', 'vehicles.vehicle_driver_id', '=', 'vehicle_drivers.id')->select('*','vehicles.created_at','vehicles.id')
-        $soldVehicles                   = Vehicle::with(['vehicleType.vehicleClassification','vehicleTrademark','vehicleModel','vehicleColor','vehicleDriver','serviceLocation','insurancePolicy','vehicleStatus','vehicleOwner','vehicleOwnershipStatus','user'])
-            ->where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','=',3)->latest()->get();//->leftJoin('vehicle_drivers', 'vehicles.vehicle_driver_id', '=', 'vehicle_drivers.id')->select('*','vehicles.created_at','vehicles.id')
-        $externalVehicles                   = Vehicle::with(['vehicleType.vehicleClassification','vehicleTrademark','vehicleModel','vehicleColor','vehicleDriver','serviceLocation','insurancePolicy','vehicleStatus','vehicleOwner','vehicleOwnershipStatus','user'])
+        $vehicles           = Vehicle::with(['vehicleType.vehicleClassification','vehicleTrademark','vehicleModel','vehicleColor','vehicleDriver','serviceLocation','insurancePolicy','vehicleStatus','vehicleOwner','vehicleOwnershipStatus','user'])
+            ->where('is_external_vehicle','=',false)->where('vehicle_status_id','!=',5)->where('vehicle_ownership_status_id','!=',3)->latest()->get();//->leftJoin('vehicle_drivers', 'vehicles.vehicle_driver_id', '=', 'vehicle_drivers.id')->select('*','vehicles.created_at','vehicles.id')
+        $soldVehicles       = Vehicle::with(['vehicleType.vehicleClassification','vehicleTrademark','vehicleModel','vehicleColor','vehicleDriver','serviceLocation','insurancePolicy','vehicleStatus','vehicleOwner','vehicleOwnershipStatus','user'])
+            ->where('is_external_vehicle','=',false)->where('vehicle_status_id','!=',5)->where('vehicle_ownership_status_id','=',3)->latest()->get();//->leftJoin('vehicle_drivers', 'vehicles.vehicle_driver_id', '=', 'vehicle_drivers.id')->select('*','vehicles.created_at','vehicles.id')
+        $externalVehicles   = Vehicle::with(['vehicleType.vehicleClassification','vehicleTrademark','vehicleModel','vehicleColor','vehicleDriver','serviceLocation','insurancePolicy','vehicleStatus','vehicleOwner','vehicleOwnershipStatus','user'])
             ->where('is_external_vehicle','=',true)->latest()->get();//->leftJoin('vehicle_drivers', 'vehicles.vehicle_driver_id', '=', 'vehicle_drivers.id')->select('*','vehicles.created_at','vehicles.id')
+
+        $stolenVehicles     = Vehicle::with(['vehicleType.vehicleClassification','vehicleTrademark','vehicleModel','vehicleColor','vehicleDriver','serviceLocation','insurancePolicy','vehicleStatus','vehicleOwner','vehicleOwnershipStatus','user'])
+            ->where('is_external_vehicle','=',false)->where('vehicle_status_id','=',5)->latest()->get();//->leftJoin('vehicle_drivers', 'vehicles.vehicle_driver_id', '=', 'vehicle_drivers.id')->select('*','vehicles.created_at','vehicles.id')
         /*$vehicles->load(['vehicleDriver'=>function($query){
             $query->whereNotNull('vehicle_driver_id');
         }]);*/
@@ -111,7 +114,7 @@ class VehicleController extends Controller
         return view('vms::vehicles.index',compact([
             'pageTitle','vehicles','soldVehicles','externalVehicles','vehicleClassifications','vehicleTypes','vehicleTrademarks','vehicleModels','vehicleColors','vehicleDrivers','vehicleOwners',
             'vehicleInsurancePolicies','vehicleInsuranceTypes','vehicleStatuses','vehicleServiceLocations','vehicleAttachmentTypes','vehicleKeyTypes','vehicleAccessoryTypes',
-            'vehicleOwnershipStatuses'
+            'vehicleOwnershipStatuses','stolenVehicles'
         ]));
     }
 

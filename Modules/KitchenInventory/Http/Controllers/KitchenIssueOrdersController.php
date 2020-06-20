@@ -23,7 +23,7 @@ class KitchenIssueOrdersController extends Controller
             abort(403);
         }
         $pageTitle          = 'أوامر الصرف';
-        $issueOrders   = KitchenIssueOrder::with(['user'])->get();
+        $issueOrders   = KitchenIssueOrder::with(['user'])->latest()->get();
         return view('kitcheninventory::issues.orders',compact(['pageTitle','issueOrders']));
     }
 

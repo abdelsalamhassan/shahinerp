@@ -19,6 +19,10 @@ class PurchaseInvoice extends Model
         'is_saved',
         'saved_at',
         'added_by',
+        'unit_price_without_vat',
+        'vat_percentage',
+        'unit_price_vat_amount',
+        'total_price_without_vat'
     ];
 
     public function user(){
@@ -37,5 +41,17 @@ class PurchaseInvoice extends Model
     public function services()
     {
         return $this->hasMany(PurchaseInvoiceService::class,'invoice_id');
+    }
+
+    public function storeKeeper(){
+        return $this->belongsTo(User::class,'saved_by');
+    }
+
+    public function Accountant(){
+        return $this->belongsTo(User::class,'accounting_approved_by');
+    }
+
+    public function financeManager(){
+        return $this->belongsTo(User::class,'finance_approved_by');
     }
 }

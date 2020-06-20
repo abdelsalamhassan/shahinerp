@@ -17,6 +17,13 @@ class PurchaseInvoiceItem extends Model
         'total_price',
         'item_notes',
         'added_by',
+        'purchase_requester_id',
+        'purchase_request_id',
+        'vehicle_id',
+        'unit_price_without_vat',
+        'vat_percentage',
+        'unit_price_vat_amount',
+        'total_price_without_vat'
     ];
 
     public function invoice(){
@@ -30,4 +37,18 @@ class PurchaseInvoiceItem extends Model
     public function user(){
         return $this->belongsTo(User::class,'added_by');
     }
+
+    public function purchaseRequest(){
+        return $this->belongsTo(PurchaseRequest::class,'purchase_request_id');
+    }
+
+    public function purchaseRequester(){
+        return $this->belongsTo(StorePurchaseRequester::class,'purchase_requester_id');
+    }
+
+    public function vehicle(){
+        return $this->belongsTo(Vehicle::class,'vehicle_id');
+    }
+
+
 }
