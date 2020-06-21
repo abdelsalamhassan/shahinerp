@@ -297,7 +297,9 @@ class PurchaseRequestController extends Controller
             'item_notes'    => 'string|nullable'
         ]);
 
-        $item_exists = $purchaseRequest->items()->where('store_item_id','=',$request->store_item_id)->get();
+        $item_exists = $purchaseRequest->items()
+            ->where('store_item_id','=',$request->store_item_id)
+            ->where('vehicle_id','=',$request->vehicle_id)->get();
 
         if(count($item_exists)){
             return back()->withErrors(['error_msg'=>'تمت إضافة الصنف مسبقا لطلب الشراء'])->withInput($request->input());
@@ -333,7 +335,10 @@ class PurchaseRequestController extends Controller
             'service_notes'         => 'string|nullable'
         ]);
 
-        $item_exists = $purchaseRequest->services()->where('service_description','=',$request->service_description)->get();
+        $item_exists = $purchaseRequest->services()
+            ->where('service_description','=',$request->service_description)
+            ->where('vehicle_id','=',$request->vehicle_id)
+            ->get();
 
         if(count($item_exists)){
             return back()->withErrors(['error_msg'=>'تمت إضافة الخدمة مسبقا لطلب الشراء'])->withInput($request->input());

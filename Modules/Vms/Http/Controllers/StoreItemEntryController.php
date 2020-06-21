@@ -56,7 +56,7 @@ class StoreItemEntryController extends Controller
      * @param  Request $request
      * @return Response
      */
-    public function store(Request $request)
+    /*public function store(Request $request)
     {
         if(!Auth::user()->hasPermission('Store Entries','Create')){
             abort(403);
@@ -182,13 +182,7 @@ class StoreItemEntryController extends Controller
             DB::rollBack();
             return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المواد']);
         }
-
-        /*dd([
-            'qty'       => $quantityLog,
-            'request'   => $purchaseRequestItem,
-            'invoice'   => $purchaseInvoiceItem
-        ]);*/
-    }
+    }*/
 
     public function downloadEntryAttachment(StoreItemEntry $storeItemEntry)
     {
@@ -245,7 +239,7 @@ class StoreItemEntryController extends Controller
      * Remove the specified resource from storage.
      * @return Response
      */
-    public function destroy(StoreItemEntry $storeItemEntry)
+    /*public function destroy(StoreItemEntry $storeItemEntry)
     {
         if(!Auth::user()->hasPermission('Store Entries','Delete')){
             abort(403);
@@ -297,5 +291,5 @@ class StoreItemEntryController extends Controller
                 }
             }
         }
-    }
+    }*/
 }

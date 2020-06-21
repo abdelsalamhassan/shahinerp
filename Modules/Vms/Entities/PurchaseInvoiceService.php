@@ -18,6 +18,13 @@ class PurchaseInvoiceService extends Model
         'total_price',
         'service_notes',
         'added_by',
+        'purchase_requester_id',
+        'purchase_request_id',
+        'vehicle_id',
+        'unit_price_without_vat',
+        'vat_percentage',
+        'unit_price_vat_amount',
+        'total_price_without_vat'
     ];
 
     public function invoice(){
@@ -30,5 +37,17 @@ class PurchaseInvoiceService extends Model
 
     public function unit(){
         return $this->belongsTo(StoreItemUnit::class,'unit_id');
+    }
+
+    public function purchaseRequest(){
+        return $this->belongsTo(PurchaseRequest::class,'purchase_request_id');
+    }
+
+    public function purchaseRequester(){
+        return $this->belongsTo(StorePurchaseRequester::class,'purchase_requester_id');
+    }
+
+    public function vehicle(){
+        return $this->belongsTo(Vehicle::class,'vehicle_id');
     }
 }

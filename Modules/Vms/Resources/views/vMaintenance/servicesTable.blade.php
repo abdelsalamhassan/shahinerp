@@ -1,0 +1,94 @@
+<div class="table-wrap">
+    <div class="table-responsive">
+        <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
+            <thead class="bg-primary txt-light">
+            <tr>
+                <th>#</th>
+                <th>وصف الخدمة</th>
+                <th>الكمية</th>
+                <th>رقم طلب الشراء</th>
+                <th>رقم الفاتورة</th>
+                <th>المورد</th>
+                <th>سعر الحبة</th>
+                <th>إجمالى السعر</th>
+                <th>المركبة</th>
+                {{--<th>جهة الشراء</th>
+				<th>نوع الحركة</th>--}}
+                <th>أضيف بواسطة</th>
+                <th>أضيف بتاريخ</th>
+                <th>الخيارات</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            @forelse($maintenanceServices as $service)
+                <tr>
+                    <td>{{$loop->iteration}}</td>
+                    <td>
+                        {{ $service->purchaseInvoiceService->service_description }}
+                    </td>
+                    <td>{{$service->quantity}}</td>
+                    <td>@if($service->purchaseRequest){{$service->purchaseRequest->request_number}}@endif</td>
+                    <td>{{$service->purchaseInvoiceService->invoice->invoice_number}}</td>
+                    <td>{{$service->purchaseInvoiceService->invoice->supplier->supplier_name_ar}}</td>
+                    <td>{{$service->unit_price}}</td>
+                    <td>{{$service->total_price}}</td>
+                    <td>
+                        {{--@if($service->vehicle)
+							{{$service->vehicle->vehicle_plate_no_ar.' '.$service->vehicle->vehicle_plate_char_ar }}
+						@else
+							{{'للورشة'}}
+						@endif--}}
+
+                        @if($service->is_for)
+                            @if($service->is_for->plate_number)
+                                {{ $service->is_for->plate_number }}
+                            @elseif($service->is_for->job_order_number)
+                                {{ $service->is_for->vehicle->plate_number }}<br />{{ $service->is_for->job_order_number }}
+                            @endif
+                        @else
+                            {{__('vms::vehicle.workshop')}}
+                        @endif
+                    </td>
+                    {{--<td>{{$entry->purchaseRequester->purchase_requester_ar}}</td>
+					<td>
+						@if($entry->is_opening_balance)
+							{{'رصيد إفتتاحى'}}
+						@else
+							{{'إدخال مواد'}}
+						@endif
+					</td>--}}
+                    <td>{{$service->user->name}}</td>
+                    <td>{{$service->created_at}}</td>
+                    <td>
+                        @if($service->service_attachment)
+                            <a href="/vms/ExternalMaintenance/{{$service->id}}/download" target="_blank">
+                                <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
+                                    <i class="fa fa-download"></i>
+                                </button>
+                            </a>
+                        @else
+                            <button class="btn btn-default btn-icon-anim btn-square btn-xsm" onclick="uploadAttachment('{{$service->id}}')">
+                                <i class="fa fa-upload"></i>
+                            </button>
+                        @endif
+                        {{--<a href="/vms/StoreItems/{{$storeItem->id}}/edit">
+							<button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+								<i class="fa fa-pencil"></i>
+							</button>
+						</a>--}}
+                        {{--<form class="inline-block frm_del_vClassification" method="post" action="/vms/ExternalMaintenance/{{$service->id}}">
+                            @csrf
+                            @method('DELETE')
+                            <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </form>--}}
+                    </td>
+                </tr>
+            @empty
+            @endforelse
+            </tbody>
+        </table>
+    </div>
+</div>
