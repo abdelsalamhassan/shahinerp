@@ -15,10 +15,11 @@ class CreateMaintenanceEntriesTable extends Migration
     {
         Schema::create('maintenance_entries', function (Blueprint $table) {
             $table->increments('id');
-            $table->string('entry_code',150)->unique();
+            $table->bigInteger('code')->unique();
             $table->integer('item_id')->unsigned();
             $table->integer('request_id')->unsigned()->nullable();
             $table->integer('invoice_id')->unsigned();
+            $table->string('entry_code', 150)->unique();
             $table->decimal('primary_unit_quantity', 19, 4);
             $table->decimal('unit_quantity_coefficient', 19, 4);
             $table->decimal('secondary_unit_quantity', 19, 4);
