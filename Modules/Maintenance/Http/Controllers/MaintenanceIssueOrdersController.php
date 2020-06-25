@@ -76,7 +76,11 @@ class MaintenanceIssueOrdersController extends Controller
         // }
 
         $pageTitle = ' مستودع الصيانه';
-        $entries = MaintenanceEntry::with(['item.itemSecondaryUnit'])->get();
+        $entries = MaintenanceEntry::whereHas(
+            'MaintenanceInvoice',function($query){
+                $query->where('is_accounting_approved', 1)->where('is_finance_approved', 1);
+            }
+        )->with(['item.itemSecondaryUnit'])->get();
         $maintenance_requests = MaintenanceRequest::with(['machine'])->get();
         $storeIssues = $issueOrder->load('issues');
 

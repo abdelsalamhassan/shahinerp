@@ -109,8 +109,8 @@ class MaintenanceInvoicesController extends Controller
         $requests = MaintenancePurchaceRequest::where('is_approved', '=', '1')->latest()->get();
 
         $purchaseInvoice->load([
-            'entryItems.MaintenanceItem.itemPrimaryUnit',
-            'entryItems.MaintenanceItem.itemSecondaryUnit',
+            'entryItems.item.itemPrimaryUnit',
+            'entryItems.item.itemSecondaryUnit',
             'entryItems.PurchaseRequest',
         ]);
         //        dd($purchaseInvoice);
@@ -237,7 +237,7 @@ class MaintenanceInvoicesController extends Controller
                 return redirect('/maintenance/Invoices/')->with('success_msg', 'تمت عملية حفظ الفاتورة بنجاح');
             } else {
                 return redirect('/maintenance/Invoices/')->withErrors(['error_msg' => 'فشلت عملية حفظ الفاتورة']);
-        }
+            }
         } else {
             return back()->withErrors(['error_msg' => 'الفاتورة غير خاصة بك']);
         }
@@ -268,7 +268,6 @@ class MaintenanceInvoicesController extends Controller
                 $purchaseInvoice->accounting_approved_by = Auth::user()->id;
                 $purchaseInvoice->save();
             } elseif (($purchaseInvoice->is_accounting_approved && $purchaseInvoice->is_finance_approved === null) /* && Auth::user()->hasPermission('Maintenance Invoice Finance Approval', 'Update')*/) {
-                
                 $purchaseInvoice->is_finance_approved = $request->is_approved;
                 $purchaseInvoice->finance_approved_at = date('Y-m-d H:i:s');
                 $purchaseInvoice->finance_approved_by = Auth::user()->id;
@@ -281,7 +280,6 @@ class MaintenanceInvoicesController extends Controller
                     if ($request->is_approved) {
                         $entry->available_primary_quantity = $entry->primary_unit_quantity;
                         $entry->available_secondary_quantity = $entry->secondary_unit_quantity;
-                        $entry->entry_code = $entry->code_item;
                     }
                     $entry->save();
                 }
@@ -292,7 +290,7 @@ class MaintenanceInvoicesController extends Controller
         } catch (Exception $e) {
             DB::rollBack();
 
-            return redirect('/maintenance/Invoices/')-> withErrors(['error_msg' => 'فشلت عملية تعديل حالة الموافقة فاتورة الشراء'])->withInput($request->input());
+            return redirect('/maintenance/Invoices/')->withErrors(['error_msg' => 'فشلت عملية تعديل حالة الموافقة فاتورة الشراء'])->withInput($request->input());
         }
     }
 }

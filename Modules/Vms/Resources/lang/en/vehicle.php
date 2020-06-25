@@ -133,6 +133,9 @@ return [
     'unit' => 'Unit',
     'add_service_to_invoice' => 'Add Service To Invoice',
     'unit_price' => 'Unit Price',
+    'unit_price_with_vat' => 'Unit Price With VAT',
+    'vat_amount' => 'VAT Amount',
+    'vat_percentage' => 'VAT %',
     'invoice_cost' => 'Invoice Cost',
     'invoice_status' => 'Invoice Status',
     'items_invoice_number' => 'Items Invoice Number :',
@@ -149,7 +152,17 @@ return [
     'delete_permission' => 'your permission will suspended ',
     'delete_permission_query' => 'Are You Sure You Want To Suspend Permission ?',
     'error' => 'Error',
-
+    'total_no_vat' => 'Total Without VAT',
+    'total_with_vat' => 'Total With VAT',
+    'inv_wait_acc' => 'Waiting For Accountant Review',
+    'inv_acc_rej' => 'Rejected By Accountant',
+    'inv_wait_fin_mng' => 'Waiting For Finance Management Approval',
+    'inv_fin_mng_rej' => 'Rejected By Finance Management',
+    'inv_fin_mng_aprv' => 'Approved By Finance Management',
+    'discount_val' => 'Discount Value',
+    'add_discount_val' => 'Add Discount',
+    'rmv_discount_val' => 'Remove Discount',
+    'rmv_discount_conf' => 'Are you sure to delete discount?',
 ////////////////////////////////////////////////////////////////////////////////
 
 
@@ -224,7 +237,7 @@ return [
     'ItemTypes' => 'Item Types',
     'ItemTypeAR' => 'Item Type AR',
     'ItemTypeEN' => 'Item Type EN',
-
+    'ext_maintenance' => 'External Maintenance',
 
 
 /////////////////////////////////////////////////////////////////////////////////

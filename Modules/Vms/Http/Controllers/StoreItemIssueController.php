@@ -17,6 +17,8 @@ use Modules\Vms\Entities\StoreItemEntry;
 use Modules\Vms\Entities\StoreItemIssue;
 use Modules\Vms\Entities\StoreItemQuantity;
 use Modules\Vms\Entities\Vehicle;
+use Modules\Vms\Entities\VehicleMaintenanceJobOrder;
+use function round;
 
 class StoreItemIssueController extends Controller
 {
@@ -42,12 +44,25 @@ class StoreItemIssueController extends Controller
         }
         $request->validate([
             'store_item_id'         => 'required|integer|exists:store_items,id',
-            'vehicle_id'            => 'nullable|integer|exists:vehicles,id',
+//            'vehicle_id'            => 'nullable|integer|exists:vehicles,id',
+            'issued_for_id'         => 'required|integer',
+            'issued_for_type'       => 'required|in:Vehicle,JobOrder',
             'quantity'              => 'required|numeric|min:1',
             'issue_attachment'      => 'sometimes|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
             'issue_notes'           => 'string|nullable'
         ]);
         $storeItem      = StoreItem::findOrFail($request->store_item_id);
+        switch ($request->issued_for_type){
+            case 'Vehicle':
+                    $vehicle = Vehicle::findOrFail($request->issued_for_id);
+                break;
+            case 'JobOrder':
+                    $jobOrder = VehicleMaintenanceJobOrder::findOrFail($request->issued_for_id);
+                break;
+            default:
+                    return back()->withErrors(['error_msg'=>'Error With Issue Reference']);
+                break;
+        }
         $totalFreeQuantity   = $storeItem->itemFreeQuantity();
         if($request->quantity > $totalFreeQuantity){
             return back()->withErrors(['error_msg'=>'الكمية المصروفة أكبر من الكمية بالمستودع']);
@@ -57,8 +72,13 @@ class StoreItemIssueController extends Controller
             $issueQuantities = [];
             $unit_price      = 0.00;
 
+            $issue_unit_price   = 0.00;
+            $issue_total_qty    = 0.00;
+            $issue_total_price  = 0.00;
 
-            $freeQuantities = $storeItem->itemFreeQuantities()->oldest()->get();
+
+            $freeQuantities = $storeItem->itemFreeQuantities()->with('storeItemEntry.purchaseInvoice')->oldest()->get()->sortBy('storeItemEntry.purchaseInvoice.invoice_date');
+
             if(!count($freeQuantities)){
                 return back()->withErrors(['error_msg'=>'فشلت عملية إيجاد كمية الصنف بالمستودع']);
             }
@@ -75,7 +95,7 @@ class StoreItemIssueController extends Controller
                 DB::beginTransaction();
                 foreach ($freeQuantities as $freeQuantity){
                     if($issueQuantity > 0){
-                        if($unit_price == $freeQuantity->avg_unit_price){
+//                        if($unit_price == $freeQuantity->avg_unit_price){
                             if($freeQuantity->available_quantity < $issueQuantity){
                                 $issueQuantities[$freeQuantity->id] = [
                                     'issue_quantity'    => $freeQuantity->available_quantity,
@@ -83,7 +103,12 @@ class StoreItemIssueController extends Controller
                                     'added_by'          => Auth::user()->id
                                 ];
                                 $issueQuantity-=$freeQuantity->available_quantity;
+
+                                $issue_total_qty    += $freeQuantity->available_quantity;
+                                $issue_total_price  += $freeQuantity->avg_unit_price*$freeQuantity->available_quantity;
+
                                 $freeQuantity->available_quantity = 0;
+
                             }else{
                                 $issueQuantities[$freeQuantity->id] = [
                                     'issue_quantity'    => $issueQuantity,
@@ -91,30 +116,50 @@ class StoreItemIssueController extends Controller
                                     'added_by'          => Auth::user()->id
                                 ];
                                 $freeQuantity->available_quantity-=$issueQuantity;
+
+                                $issue_total_qty    += $issueQuantity;
+                                $issue_total_price  += $freeQuantity->avg_unit_price*$issueQuantity;
+
                                 $issueQuantity = 0;
                             }
                             $freeQuantity->save();
-                        }else{
-                            DB::rollBack();
-                            return back()->withErrors(['error_msg'=>'خطأ فى أسعار المواد الموجودة بالمستودع']);
-                        }
+//                        }else{
+//                            DB::rollBack();
+//                            return back()->withErrors(['error_msg'=>'خطأ فى أسعار المواد الموجودة بالمستودع']);
+//                        }
                     }else{
                         break;
                     }
                 }
-
+                $issue_unit_price = round($issue_total_price / $issue_total_qty,4);
                 $issue = new StoreItemIssue([
                     'store_item_id'     => $request->store_item_id,
-                    'vehicle_id'        => $request->vehicle_id,
+//                    'vehicle_id'        => $request->vehicle_id,
+                    'quantity'          => $request->quantity,
+                    'unit_price'        => $issue_unit_price,
+                    'total_price'       => $issue_total_price,/*
                     'quantity'          => $request->quantity,
                     'unit_price'        => $unit_price,
-                    'total_price'       => $request->quantity*$unit_price,
+                    'total_price'       => $request->quantity*$unit_price,*/
                     'issue_notes'       => $request->issue_notes,
                     'issue_attachment'  => $filePath,
                     'added_by'          => Auth::user()->id
                 ]);
 
-                $issue->save();
+//                $vehicle = Vehicle::findOrFail($request->vehicle_id);
+                switch ($request->issued_for_type){
+                    case 'Vehicle':
+                        $vehicle->issues()->save($issue);
+                        break;
+                    case 'JobOrder':
+                        $jobOrder->issues()->save($issue);
+                        break;
+                    default:
+                        return back()->withErrors(['error_msg'=>'Error With Issue Reference']);
+                        break;
+                }
+
+//                $issue->save();
 
                 $issue->issueQuantities()->attach($issueQuantities);
 

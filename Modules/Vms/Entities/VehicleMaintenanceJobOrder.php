@@ -38,11 +38,14 @@ class VehicleMaintenanceJobOrder extends Model
 
     public function issues()
     {
-        return $this->hasMany(StoreItemIssue::class,'job_order_id');
+//        return $this->hasMany(StoreItemIssue::class,'job_order_id');
+
+        return $this->morphMany('Modules\Vms\Entities\StoreItemIssue', 'issued_for');
     }
 
-    public function services()
+    public function externalMaintenanceServices()
     {
-        return $this->hasMany(VehicleMaintenanceService::class,'job_order_id');
+//        return $this->hasMany(VehicleMaintenanceService::class,'job_order_id');
+        return $this->morphMany('Modules\Vms\Entities\VehicleMaintenanceService', 'is_for');
     }
 }

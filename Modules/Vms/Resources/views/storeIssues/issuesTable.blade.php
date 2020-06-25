@@ -23,7 +23,7 @@
                                     <th>{{__('vms::vehicle.unit')}}</th>
                                     <th>{{__('vms::vehicle.quantity')}}</th>
                                     <th>{{__('vms::vehicle.issued_for')}}</th>
-                                    <th>{{__('vms::vehicle.piece_price')}}</th>
+                                    {{--<th>{{__('vms::vehicle.piece_price')}}</th>--}}
                                     <th>{{__('vms::vehicle.total_price')}}</th>
                                     <th>{{__('vms::vehicle.added_by')}}</th>
                                     <th>{{__('vms::vehicle.added_date')}}</th>
@@ -42,13 +42,17 @@
                                         <td>{{ $issue->storeItem->itemUnit->item_unit_name }}</td>
                                         <td>{{$issue->quantity}}</td>
                                         <td>
-                                            @if($issue->vehicle)
-                                                {{$issue->vehicle->plate_number }}
+                                            @if($issue->issued_for)
+                                                @if($issue->issued_for->plate_number)
+                                                {{ $issue->issued_for->plate_number }}
+                                                @elseif($issue->issued_for->job_order_number)
+                                                    {{ $issue->issued_for->vehicle->plate_number }}<br />{{ $issue->issued_for->job_order_number }}
+                                                @endif
                                             @else
                                                 {{__('vms::vehicle.workshop')}}
                                             @endif
                                         </td>
-                                        <td>{{$issue->unit_price}}</td>
+                                        {{--<td>{{$issue->unit_price}}</td>--}}
                                         <td>{{$issue->total_price}}</td>
                                         <td>{{$issue->user->name}}</td>
                                         <td>{{$issue->created_at}}</td>

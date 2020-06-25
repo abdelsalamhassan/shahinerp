@@ -1,6 +1,23 @@
 <script>
     $(document).ready(function () {
 
+
+        // Initialize with options
+        onScan.attachTo(document, {
+                // suffixKeyCodes: [13], // enter-key expected at the end of a scan
+                reactToPaste: true, // Compatibility to built-in scanners in paste-mode (as opposed to keyboard-mode)
+            onScan: function(sCode, iQty)
+            { 
+                // Alternative to document.addEventListener('scan') 
+                //  $('#DataTables_Table_0').prev().find('input[type=search]').val(sCode).focus();
+                 $('#DataTables_Table_0 td:contains('+sCode+')').siblings().find('button.btn_issue_free_qty').click();
+                 $('#DataTables_Table_0 td:contains('+sCode+')').parent().css('color','red').css('background-color','gray');
+                 console.log($('#DataTables_Table_0 td:contains('+sCode+')'))
+            },
+        
+        });
+
+      
         $('body').on('click','button.btn_issue_free_qty',function () {
             var item_id = parseInt($(this).parent().find('input.hid_entry_id').val());
             var qty = parseFloat($(this).parent().find('input.hid_free_qty').val());
@@ -14,7 +31,6 @@
                 $('div#modal_issue_free_qty').modal();
             }
         });
-
 
 
         $('body').on('click','button.btn_return_qty',function () {
@@ -36,7 +52,7 @@
         });
 
 
-            $('body').on('click','button.IssueDeleteBtn',function () {
+        $('body').on('click','button.IssueDeleteBtn',function () {
             var clickedButton = $(this);
             swal({
                 title: '{{__('vms::vehicle.delete_query')}}',

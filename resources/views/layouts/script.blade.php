@@ -56,7 +56,6 @@
 <script src="{{asset('vendors/bower_components/bootstrap-daterangepicker/daterangepicker.js')}}"></script>
 
 <script src="{{asset('vendors/bower_components/jasny-bootstrap/dist/js/jasny-bootstrap.min.js')}}"></script>
-<script src="{{asset('vendors/bower_components/barCode/JsBarcode.all.min.js')}}"></script>
 
 
 
@@ -146,8 +145,8 @@
 
         // $('table.dataTable').dataTable();
 
-        $('.example, .dataTable').DataTable( {
-                
+        $('.example, table.dataTable, table.datatables, #datable_1').dataTable( {
+
                 dom: 'Bfrtip',
                 buttons: [
                             //Copy Table
@@ -193,7 +192,7 @@
                                 },
                                 customize: function ( win ) {
                                     $(win.document.body)
-                                        .css( 'font-size', '10pt' )                                        
+                                        .css( 'font-size', '10pt' )
                                 }
                             },
                             //JSON Collection
@@ -202,7 +201,7 @@
                                 titleAttr: 'JSON Collection',
                                 action: function ( e, dt, button, config ) {
                                     var data = dt.buttons.exportData();
-                
+
                                     $.fn.dataTable.fileSave(
                                         new Blob( [ JSON.stringify( data ) ] ),
                                         'Export.json'
@@ -219,10 +218,10 @@
                                 text:      '<i class="fa fa-spin fa-eye-slash"></i>',
                                 titleAttr: 'Column visibility'
                             },
-             
+
                 ],
             stateSave: true,
-        }); 
+        });
     })
 </script>
 

@@ -12,10 +12,11 @@ class MaintenanceEntry extends Model
 
     protected $appends = [
         'invoice_date',
-        'code_item'
     ];
 
     protected $fillable = [
+        'code',
+        'entry_code',
         'item_id',
         'request_id',
         'invoice_id',
@@ -54,12 +55,12 @@ class MaintenanceEntry extends Model
 
     public function issues()
     {
-        return $this->hasMany(MaintenanceIssue::class,'entry_id');
+        return $this->hasMany(MaintenanceIssue::class, 'entry_id');
     }
 
     public function allocations()
     {
-        return $this->hasMany(MaintenanceAllocation::class,'entry_id');
+        return $this->hasMany(MaintenanceAllocation::class, 'entry_id');
     }
 
     public function getInvoiceDateAttribute()
@@ -67,14 +68,5 @@ class MaintenanceEntry extends Model
         return date($this->MaintenanceInvoice()->first()->invoice_date);
     }
 
-    //  public function getCodeItemAttribute()
-    //  {
-
-    //      return strval($this->item()->first()->item_description)
-    //          .' '
-    //          . date('Y').date('m')
-    //          .str_pad(1 + MaintenanceEntry::withTrashed()
-    //                  ->where('created_at', 'like', date('Y-m').'-%')->count()
-    //              , 4, '0', STR_PAD_LEFT);
-    //  }
+ 
 }

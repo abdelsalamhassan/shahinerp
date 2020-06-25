@@ -1,0 +1,75 @@
+<!-- Issue Free Material Modal -->
+<div id="modal_issue_free_qty" class="modal fade" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                <h5 class="modal-title">{{__('vms::vehicle.issueStoreItems')}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="form-wrap">
+                    <form action="/vms/StoreItemIssues/IssueFreeMaterial" method="post" enctype="multipart/form-data">
+                        @csrf
+                        <input type="hidden" name="issued_for_type" value="{{$issued_for_type}}" />
+                        <div class="row">
+                            <div class="form-group col-md-6">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.item_name')}}</label>
+                                <select name="store_item_id" id="store_item_id" class="select2 form-control" >
+                                    @forelse($storeItems as $storeItem)
+                                        <option value="{{$storeItem->id}}" @if($storeItem->id == old('store_item_id')) selected @endif>
+
+                                            {{ $storeItem->item_description }} - {{ $storeItem->itemUnit->item_unit_name }}
+                                        </option>
+                                    @empty
+                                    @endforelse
+                                </select>
+                            </div>
+                            @if($issued_for_type == 'Vehicle')
+                            <div class="form-group col-md-6">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.issueFor')}}</label>
+                                <select name="issued_for_id" id="vehicle_id" class="form-control select2">
+                                    @forelse($vehicles as $vehicle)
+                                        <option value="{{$vehicle->id}}" @if($vehicle->id == old('vehicle_id')) selected @endif >{{ $vehicle->plate_number }}</option>
+                                    @empty
+                                    @endforelse
+                                </select>
+                            </div>
+                                @elseif($issued_for_type == 'JobOrder')
+                                <input type="hidden" name="issued_for_id" value="{{$card->id}}" />
+                            @endif
+                        {{--</div>
+                        <div class="row">--}}
+                            <div class="form-group col-md-6">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.required_quantity')}}</label>
+                                <input name="quantity" id="quantity" type="number" min="1" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="attachment_notes" class="control-label mb-10">{{__('vms::vehicle.attachment')}}</label>
+                                <div class="fileinput fileinput-new input-group" data-provides="fileinput">
+                                    <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
+                                    <span class="input-group-addon fileupload btn btn-default btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">{{__('vms::vehicle.choose_attachment')}}</span> <span class="fileinput-exists btn-text">{{__('vms::vehicle.change')}}</span>
+                                        <input type="file" name="issue_attachment" id="issue_attachment" class="upload" >
+                                    </span>
+                                    <a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text">{{__('vms::vehicle.delete')}} </span></a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-6">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.notes')}}</label>
+
+                                <textarea name="issue_notes" id="issue_notes" class="form-control" rows="3" style="resize: none;"></textarea>
+                            </div>
+                        </div>
+                        <div class="form-group pt-30 col-md-2">
+                            <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.add')}}</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">{{__('vms::vehicle.close')}}</button>
+            </div>
+        </div>
+    </div>
+</div>
