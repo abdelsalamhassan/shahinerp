@@ -9,7 +9,7 @@
             </div>
             <div class="panel-heading">
                 <div class="pull-left">
-                    <h6 class="panel-title txt-dark">إضافة صنف جديد</h6>
+                    <h6 class="panel-title txt-dark">{{__('maintenance::maintenance.add_new_request')}}</h6>
                 </div>
                 <div class="pull-right">
                     <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1"
@@ -28,10 +28,10 @@
                             @method('POST')
 
                             <div class="form-group">
-                                <label for="">اسم الماكينه </label>
+                                <label for="">{{__('maintenance::maintenance.machine_name')}} </label>
                                 <select name="maintenance_machine_id" id="maintenance_machine_id" class="select2"
                                         style="direction: ltr">
-                                    <option value="">Choose machine that have a problem</option>
+                                    <option value="">{{__('maintenance::maintenance.machine_has_problem')}} </option>
                                     @foreach($user_machines as $machine)
                                         <option value="{{$machine->id}}"
                                                 @if($machine->id == old('maintenance_machine_id')) selected @endif > {{$machine->machine->machine_description}}</option>
@@ -41,36 +41,37 @@
                                 {{--<input type="text" name="machine_request_description"  class="form-control input-sm" value="{{old('machine_name_description')}}" >--}}
                             </div>
                             <div class="form-group">
-                                <label for="machine_request_description">وصف المشكله </label>
+                                <label for="machine_request_description">{{__('maintenance::maintenance.problem_description')}}  </label>
                                 <textarea type="text" name="machine_request_description" class="form-control input-lg" value="" style="resize: none">{{old('machine_request_description')}}</textarea>
                             </div>
 
 
                             <div class="form-group col-md-12">
-                                <label class="control-label mb-10ext-right"> المرفقات </label>
+                                <label class="control-label mb-10ext-right"> {{__('maintenance::maintenance.attachment')}}  </label>
                                 <div class="fileinput fileinput-new input-group" data-provides="fileinput">
                                     <div class="form-control" data-trigger="fileinput"><i
                                                 class="glyphicon glyphicon-file fileinput-exists"></i> <span
                                                 class="fileinput-filename"></span></div>
                                     <span class="input-group-addon fileupload btn btn-info btn-anim btn-file"><i
-                                                class="fa fa-upload"></i> <span class="fileinput-new btn-text">Choose Photo </span>
+                                                class="fa fa-upload"></i> <span class="fileinput-new btn-text">{{__('maintenance::maintenance.choose')}} </span>
                                         <input type="file" name="request_attachment"
                                                value="{{old('requet_attachment')}}">
                                     </span> <a href="#"
                                                class="input-group-addon btn btn-danger btn-anim fileinput-exists"
                                                data-dismiss="fileinput"><i class="fa fa-trash"></i><span
-                                                class="btn-text"> Remove</span></a>
+                                                class="btn-text"> {{__('maintenance::maintenance.remove')}} </span></a>
                                 </div>
                             </div>
+                            <label> {{__('maintenance::maintenance.problem_condition')}}</label>
                             <div class="mt-25 form-group">
-                                <label for="problem_history">New</label>
+                                <label for="problem_history">{{__('maintenance::maintenance.new')}} </label>
                                 <input name="problem_history" type="checkbox" value="1" class="js-switch js-switch-1"  data-color="#76c880" data-secondary-color="#ed6f56"{{ (old('problem_history')) ? 'checked' : ''}}/>
-                                <label for="problem_history"> Old </label>
+                                <label for="problem_history"> {{__('maintenance::maintenance.old')}}  </label>
                             </div>
                             <div class="form-group pt-60 col-md-6">
-                                <textarea type="text" name="request_note"  class="form-control input-lg" value="" style="resize: none" placeholder="الملاحظات"></textarea><br>
+                                <textarea type="text" name="request_note"  class="form-control input-lg" value="" style="resize: none" placeholder="{{__('maintenance::maintenance.notes')}} "></textarea><br>
                                 <button request="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button">
-                                    طلب
+                                    {{__('maintenance::maintenance.add_request')}}
                                 </button>
                             </div>
 
@@ -88,7 +89,7 @@
         <div class="panel panel-default border-panel card-view">
             <div class="panel-heading">
                 <div class="pull-left">
-                    <h6 class="panel-title txt-dark"> الطلبات </h6>
+                    <h6 class="panel-title txt-dark"> {{__('maintenance::maintenance.requests')}}  </h6>
                 </div>
                 <div class="clearfix"></div>
             </div>
@@ -102,15 +103,15 @@
                                 <thead class="bg-primary txt-light">
                                 <tr>
                                     <th>#</th>
-                                    <th>رقم الطلب</th>
-                                    <th>اسم الماكينه</th>
-                                    <th>اضيف بواسطة</th>
-                                    <th> حالة المشكله</th>
-                                    <th>الملاحظات</th>
-                                    <th> حالة الطلب</th>
-                                    <th> صورة الماكينه</th>
-                                    <th> لم يتم التصليح</th>
-                                    <th>الخيارات</th>
+                                    <th>{{__('maintenance::maintenance.request_number')}} </th>
+                                    <th>{{__('maintenance::maintenance.machine_name')}} </th>
+                                    <th>{{__('maintenance::maintenance.added_by')}} </th>
+                                    <th>{{__('maintenance::maintenance.problem_condition')}} </th>
+                                    <th>{{__('maintenance::maintenance.notes')}} </th>
+                                    <th> {{__('maintenance::maintenance.request_condition')}} </th>
+                                    <th>{{__('maintenance::maintenance.machine_photo')}} </th>
+                                    <th> {{__('maintenance::maintenance.is_fixed')}} </th>
+                                    <th>{{__('maintenance::maintenance.options')}} </th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -131,13 +132,13 @@
                                         <td>{{$order->request_note}}</td>
                                         <td class="">
                                             @if($order->status == 0 && $order->is_accept == 0)
-                                                <span class="label label-default font-15 bold status">Under Review</span>
+                                                <span class="label label-default font-15 bold status">  {{__('maintenance::maintenance.under_review')}} </span>
                                             @elseif($order->status == 1 && $order->is_accept == 0)
-                                                <span class="label label-success font-15 bold status">Accepted</span>
+                                                <span class="label label-success font-15 bold status">{{__('maintenance::maintenance.accepted')}} </span>
                                             @elseif($order->status == 1 && $order->is_accept == 1)
-                                                <span class="label label-info font-15 bold status">Finished</span>
+                                                <span class="label label-info font-15 bold status"> {{__('maintenance::maintenance.finished')}} </span>
                                             @elseif ($order->status == 0 && $order->is_accept == 1)
-                                                <span class="label label-danger font-15 bold status">Rejected</span>
+                                                <span class="label label-danger font-15 bold status"> {{__('maintenance::maintenance.rejected')}} </span>
                                             @endif
                                         </td>
 
@@ -161,7 +162,7 @@
                                                                class="btn btn-danger hide"
                                                             @else
                                                             class="btn btn-danger"
-                                                            @endif >اعادة فتح طلب الصيانه
+                                                            @endif >{{__('maintenance::maintenance.reopen')}}
                                                     </button>
                                                 </div>
                                             </form>

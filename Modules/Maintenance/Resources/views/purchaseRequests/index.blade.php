@@ -19,14 +19,14 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">طلبات المستودع</h6>
+                        <h6 class="panel-title txt-dark">{{__('maintenance::maintenance.warehouse_requests')}}</h6>
                     </div>
                     <div class="pull-right">
 
                         <form class="form-inline" method="post" action="/maintenance/purchase_requests">
                             @csrf
                             <button id="btn_create_new_request" class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
-                                <span class="btn-text">طلب جديد للمستودع</span>
+                                <span class="btn-text">{{__('maintenance::maintenance.new_request')}} </span>
                                 <span class="btn-label">
                                     <i class="fa fa-plus"></i>
                                 </span>
@@ -43,13 +43,13 @@
                                     <thead class="bg-primary txt-light">
                                         <tr>
                                             <th>#</th>
-                                            <th>رقم طلب المطبخ</th>
-                                            <th>تاريخ طلب المطبخ</th>
-                                            <th>حالة طلب المطبخ</th>
-                                            <th>الملاحظات</th>
-                                            <th>أضيف بواسطة</th>
-                                            <th>أضيف بتاريخ</th>
-                                            <th>الخيارات</th>
+                                            <th>{{__('maintenance::maintenance.request_number')}}</th>
+                                            <th>{{__('maintenance::maintenance.request_date')}}</th>
+                                            <th> {{__('maintenance::maintenance.request_status')}}</th>
+                                            <th> {{__('maintenance::maintenance.notes')}}</th>
+                                            <th> {{__('maintenance::maintenance.added_by')}}</th>
+                                            <th> {{__('maintenance::maintenance.added_at')}} </th>
+                                            <th>{{__('maintenance::maintenance.options')}}</th>
                                         </tr>
                                     </thead>
 
@@ -61,18 +61,18 @@
                                             <td>{{$request->request_date}}</td>
                                             <td>
                                                 @if(!$request->is_saved)
-                                                    <span class="label label-default font-15 bold">تحت الإنشاء</span>
+                                                    <span class="label label-default font-15 bold">تحت الإنشاء {{__('maintenance::maintenance.under_creation')}}</span>
 
                                                 @elseif($request->is_approved === null)
-                                                    <span class="label label-primary font-15 bold">بإنتظار موافقة المالية</span>
+                                                    <span class="label label-primary font-15 bold">بإنتظار موافقة المالية  {{__('maintenance::maintenance.finance_agree')}}</span>
 
                                                 @elseif(!$request->is_approved)
-                                                    <span class="label label-danger font-15 bold">مرفوض من قبل المالية</span>
+                                                    <span class="label label-danger font-15 bold"> {{__('maintenance::maintenance.finance_reject')}}</span>
 
                                                 @elseif($request->is_approved)
-                                                    <span class="label label-success font-15 bold">موافق عليه</span>
+                                                    <span class="label label-success font-15 bold"> {{__('maintenance::maintenance.accepted')}}</span>
                                                 @else
-                                                    <span class="label label-warning font-15 bold">غير معرف</span>
+                                                    <span class="label label-warning font-15 bold">{{__('maintenance::maintenance.unknown')}}</span>
                                                 @endif
                                             </td>
                                             <td>{{$request->request_notes}}</td>

@@ -11,7 +11,7 @@
             </div>
             <div class="panel-heading">
                 <div class="pull-left">
-                    <h6 class="panel-title txt-dark">إضافة وحده جديده </h6>
+                    <h6 class="panel-title txt-dark"> {{__('maintenance::maintenance.add_new_unit')}}</h6>
                 </div>
                 <div class="pull-right">
                     <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -29,17 +29,17 @@
                             @method('POST')
 
                             <div class="form-group">
-                                <label for="">اسم الوحده بالعربى</label>
+                                <label for="">{{__('maintenance::maintenance.arabic_unit_name')}}</label>
                                 <input type="text" name="unit_name_ar" class="form-control input-sm" value="{{old('unit_name_ar')}}" >
                             </div>
                             <div class="form-group">
-                                <label for="">اسم الوحده انجليزى</label>
+                                <label for="">{{__('maintenance::maintenance.english_unit_name')}}</label>
                                 <input type="text" name="unit_name_en"  class="form-control input-sm" value="{{old('unit_name_en')}}" >
                             </div>
 
 
                             <div class="form-group pt-30 col-md-2">
-                                <button type="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button"> اضافة</button>
+                                <button type="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button"> {{__('maintenance::maintenance.add')}}</button>
                             </div>
 
                         </form>
@@ -53,7 +53,7 @@
         <div class="panel panel-default border-panel card-view">
             <div class="panel-heading">
                 <div class="pull-left">
-                    <h6 class="panel-title txt-dark">أصناف المواد</h6>
+                    <h6 class="panel-title txt-dark">{{__('maintenance::maintenance.units')}}</h6>
                 </div>
                 <div class="clearfix"></div>
             </div><br>
@@ -68,9 +68,9 @@
                                 <thead class="bg-primary txt-light">
                                 <tr>
                                     <th>#</th>
-                                    <th>arabic name</th>
-                                    <th>english name</th>
-                                    <th>options</th>
+                                    <th>{{__('maintenance::maintenance.arabic_unit_name')}}</th>
+                                    <th>{{__('maintenance::maintenance.english_unit_name')}}</th>
+                                    <th>{{__('maintenance::maintenance.options')}}</th>
                                 </tr>
                                 </thead>
 

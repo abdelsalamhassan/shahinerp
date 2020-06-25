@@ -10,7 +10,7 @@
                      </div>
                      <div class="panel-heading">
                             <div class="pull-left">
-                                   <h6 class="panel-title txt-dark">إضافة ماكينة </h6>
+                                   <h6 class="panel-title txt-dark">إ{{__('maintenance::maintenance.edit')}} </h6>
                             </div>
                             <div class="pull-right">
                                    <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -27,11 +27,11 @@
                                                  @csrf
                                                  @method('PUT')
                                                  <div class="form-group">
-                                                        <label for="">اسم الماكينه بالعربى</label>
+                                                        <label for="">{{__('maintenance::maintenance.arabic_machine_name')}}</label>
                                                         <input type="text" name="machine_name_ar" class="form-control input-sm" value="{{$machine->machine_name_ar}}" >
                                                  </div>
                                                  <div class="form-group">
-                                                        <label for="">اسم الماكينه انجليزى</label>
+                                                        <label for="">{{__('maintenance::maintenance.english_machine_name')}}</label>
                                                         <input type="text" name="machine_name_en"  class="form-control input-sm" value="{{$machine->machine_name_en}}" >
                                                  </div>
                                                  {{--<div class="form-group">--}}
@@ -46,11 +46,11 @@
                                                         <input type="text" name="machine_ami"  class="form-control input-sm" value="{{$machine->machine_ami}}" >
                                                  </div>
                                                  <div class="form-group">
-                                                        <label for=""> وصف الماكينه </label>
+                                                        <label for=""> {{__('maintenance::maintenance.machine_decription')}} </label>
                                                         <input type="text" name="machine_description"  class="form-control input-sm" value="{{$machine->machine_description}}" >
                                                  </div>
                                                  <div class="form-group col-md-2">
-                                                        <label class="control-label mb-10 text-left">اسم المخزن </label>
+                                                        <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.store_name')}}</label>
                                                         <select name="maintenance_storage_id" id="maintenance_storage_id" required class="select2 form-control" style="direction: ltr" >
 
                                                                @forelse($storages as $storage)
@@ -62,7 +62,7 @@
 
 
                                                  <div class="form-group pt-30 col-md-2">
-                                                        <button machine="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button"> تعديل</button>
+                                                        <button machine="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button"> {{__('maintenance::maintenance.edit')}}</button>
                                                  </div>
 
                                           </form>

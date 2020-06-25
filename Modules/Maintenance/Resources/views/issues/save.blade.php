@@ -21,8 +21,7 @@
                 @if(!$storeIssues->is_saved)
                     <div class="form-group">
                         <button type="button" class="btn btn-success btn-icon btn-icon-anim IssueSaveBtn">
-                        <span> هل توافق على
-                    امر اخراج الكميات  ؟</span>
+                        <span>  {{__('maintenance::maintenance.agree_issue_order')}} </span>
                             <i class="fa fa-save"></i>
                         </button>
                     </div>

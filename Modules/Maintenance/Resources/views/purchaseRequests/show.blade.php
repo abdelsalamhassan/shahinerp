@@ -15,7 +15,7 @@
                 </div>
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">إضافة عناصر طلب الشراء</h6>
+                        <h6 class="panel-title txt-dark"> {{__('maintenance::maintenance.add_purchase_item')}}</h6>
                     </div>
                     <div class="pull-right">
                         <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -29,7 +29,7 @@
                     <div  class="panel-body">
                         <div  class="pills-struct">
                             <ul role="tablist" class="nav nav-pills nav-pills-rounded">
-                                <li @if(!old('service_description')) class="active" @endif role="presentation"><a aria-expanded="true"  data-toggle="tab" role="tab" id="tab_add_request_item_lnk" href="#tab_add_request_item">إضافة أصناف</a></li>
+                                <li @if(!old('service_description')) class="active" @endif role="presentation"><a aria-expanded="true"  data-toggle="tab" role="tab" id="tab_add_request_item_lnk" href="#tab_add_request_item">{{__('maintenance::maintenance.add_items')}} </a></li>
                             </ul>
                             <div class="tab-content">
                                 <div id="tab_add_request_item" class="tab-pane fade @if(!old('service_description')) active in @endif" role="tabpanel">
@@ -39,7 +39,7 @@
                                             <div class="form-body">
                                                 <div class="row">
                                                     <div class="form-group col-md-2">
-                                                        <label class="control-label mb-10 text-left">إسم الصنف</label>
+                                                        <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.item_name')}}</label>
                                                         <select name="store_item_id" id="store_item_id" required class="select2" style="direction: ltr">
                                                             <option></option>
                                                             @forelse($storeItems as $storeItem)
@@ -51,31 +51,31 @@
                                                         </select>
                                                     </div>
                                                     <div class="form-group col-md-2">
-                                                        <label class="control-label mb-10 text-left">الوحدة</label>
+                                                        <label class="control-label mb-10 text-left"> {{__('maintenance::maintenance.unit')}}</label>
                                                         <select name="units" id="units" required class="select2" style="direction: ltr" disabled>
 
                                                         </select>
                                                     </div>
 
                                                     <div class="form-group col-md-2">
-                                                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}الكمية المطلوبة</label>
+                                                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}{{__('maintenance::maintenance.quantity')}} </label>
                                                         <input name="quantity" id="quantity" type="number" min="1" onkeypress="return (event.charCode == 8 || event.charCode == 0 || event.charCode == 13) ? null : event.charCode >= 48 && event.charCode <= 57" max="" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
                                                     </div>
                                                     <div class="form-group col-md-2">
-                                                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}الكمية بالمستودع</label>
+                                                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}  {{__('maintenance::maintenance.stock_quantity')}}</label>
                                                         <input name="stock_quantity" id="stock_quantity" type="text" readonly class="form-control input-sm"  disabled>
                                                     </div>
                                                 </div>
                                                 <div class="row">
                                                     <div class="form-group col-md-4">
-                                                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_notes')--}}الملاحظات</label>
+                                                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_notes')--}}{{__('maintenance::maintenance.notes')}}</label>
                                                         <textarea name="item_notes" id="item_notes" class="form-control" rows="3" style="resize: none;"></textarea>
                                                     </div>
                                                 </div>
                                             </div>
                                             <div class="form-group mb-0">
                                                 <button type="submit" class="btn btn-primary btn-icon btn-icon-anim">
-                                                    <span>إضافة الصنف لطلب الشراء</span>
+                                                    <span> {{__('maintenance::maintenance.add_purchase_item')}}</span>
                                                     <i class="fa fa-plus"></i>
                                                 </button>
                                             </div>
@@ -102,7 +102,7 @@
                         <h6 class="panel-title txt-dark">عناصر طلب الشراء رقم : {{$maintenanceRequest->request_number}}</h6>
                     </div>
                     <div class="pull-right">
-                        <a href="/maintenance/purchase_requests/{{$maintenanceRequest->id}}/print" title="طباعة طلب الشراء" target="_blank">
+                            <a href="/maintenance/purchase_requests/{{$maintenanceRequest->id}}/print" title="{{__('maintenance::maintenance.print')}}" target="_blank">
                             <i class="fa fa-print fa-2x"></i>
                         </a>
                     </div>
@@ -116,13 +116,13 @@
                                     <thead class="bg-primary txt-light">
                                     <tr>
                                         <th>#</th>
-                                        <th>الصنف</th>
-                                        <th>الكمية المطلوبة</th>
-                                        <th>الكمية بالمستودع</th>
-                                        <th>ملاحظات</th>
-                                        <th>أضيف بواسطة</th>
-                                        <th>أضيف بتاريخ</th>
-                                        <th>الخيارات</th>
+                                        <th>{{__('maintenance::maintenance.item')}}</th>
+                                        <th>{{__('maintenance::maintenance.quantity')}}</th>
+                                        <th>{{__('maintenance::maintenance.stock_quantity')}}</th>
+                                        <th>{{__('maintenance::maintenance.notes')}}</th>
+                                        <th> {{__('maintenance::maintenance.added_by')}}</th>
+                                        <th>{{__('maintenance::maintenance.added_at')}} </th>
+                                        <th>{{__('maintenance::maintenance.options')}}</th>
                                     </tr>
                                     </thead>
 
@@ -174,7 +174,7 @@
                                         @if(!$maintenanceRequest->is_saved)
                                             <div class="form-group inline-block">
                                                 <button type="submit" class="btn btn-success btn-icon btn-icon-anim">
-                                                    <span>حفظ طلب الشراء</span>
+                                                    <span>{{__('maintenance::maintenance.save')}}</span>
                                                     <i class="fa fa-save"></i>
                                                 </button>
                                             </div>
@@ -189,18 +189,18 @@
                                             )
                                         )
                                             <div class="form-group inline-block">
-                                                <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_owner_id')--}}هل توافق على أمر الشراء ؟</label>
+                                                <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_owner_id')--}}{{__('maintenance::maintenance.request_agree')}}</label>
                                                 <div class="radio-list">
                                                     <div class="radio-inline pl-50">
                                                         <span class="radio radio-primary">
                                                             <input type="radio" name="is_approved" id="rad_req_rej" value="0" checked>
-                                                            <label for="rad_req_rej">لا</label>
+                                                            <label for="rad_req_rej">{{__('maintenance::maintenance.no')}}</label>
                                                         </span>
                                                     </div>
                                                     <div class="radio-inline">
                                                         <span class="radio radio-primary">
                                                             <input type="radio" name="is_approved" id="rad_req_app" value="1">
-                                                            <label for="rad_req_app">نعم</label>
+                                                            <label for="rad_req_app">{{__('maintenance::maintenance.yes')}}</label>
                                                         </span>
                                                     </div>
                                                 </div>
@@ -240,7 +240,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                    <h5 class="modal-title">مرفقات طلب الشراء</h5>
+                    <h5 class="modal-title"> {{__('maintenance::maintenance.attachment')}}</h5>
                 </div>
                 <div class="modal-body">
                     <form id="frm_add_vehicle_attachment" method="post" action="/maintenance/purchase_requests/{{$maintenanceRequest->id}}/upload" enctype="multipart/form-data">
@@ -249,19 +249,19 @@
                             <label for="attachment_notes" class="control-label mb-10">المرفق:</label>
                             <div class="fileinput fileinput-new input-group" data-provides="fileinput">
                                 <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
-                                <span class="input-group-addon fileupload btn btn-info btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">إختر المرفق</span> <span class="fileinput-exists btn-text">تغيير</span>
+                                <span class="input-group-addon fileupload btn btn-info btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">{{__('maintenance::maintenance.choose')}}</span> <span class="fileinput-exists btn-text">تغيير</span>
                                 <input type="file" name="request_attachment" id="request_attachment" class="upload" required>
-                            </span><a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text"> حذف</span></a>
+                            </span><a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text"> {{__('maintenance::maintenance.remove')}}</span></a>
                             </div>
                         </div>
                         <div class="form-group">
-                            <button type="submit" class="btn btn-primary btn-icon-anim">إضافة المرفق</button>
+                            <button type="submit" class="btn btn-primary btn-icon-anim">{{__('maintenance::maintenance.add')}}</button>
                         </div>
                     </form>
                     </table>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">{{__('maintenance::maintenance.close')}}</button>
                 </div>
             </div>
         </div>
@@ -316,14 +316,14 @@
         $('button.frm_del_vClassification_submit').click(function(){
             var clickedButton = $(this);
             swal({
-                title: "هل تريد حقا حذف العنصر ؟",
-                text: "سيتم حذف العنصر نهائيا من النظام",
+                title: "{{__('maintenance::maintenance.delete_element')}} ",
+                text: " {{__('maintenance::maintenance.remove_element')}}",
                 type: "warning",
                 showCancelButton: true,
                 dangerMode: true,
-                confirmButtonText: "حذف العنصر",
+                confirmButtonText: " {{__('maintenance::maintenance.remove')}} ",
                 confirmButtonColor: "red",
-                cancelButtonText: "إلغاء",
+                cancelButtonText: "{{__('maintenance::maintenance.close')}}",
                 closeOnConfirm: false
             }, function(isConfirmed){
                 if(isConfirmed){

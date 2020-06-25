@@ -5,7 +5,7 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">كميات المواد بالمستودع</h6>
+                        <h6 class="panel-title txt-dark"> {{__('maintenance::maintenance.stock_quantity')}}</h6>
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -27,12 +27,12 @@
                                                 <thead class="bg-primary txt-light">
                                                 <tr>
                                                     <th>#</th>
-                                                    <th>كود الادخال</th>
-                                                    <th>إسم الصنف</th>
-                                                    <th> الكمية بالوحدة الفرعية</th>
-                                                    <th> الوحدة الفرعية</th>
-                                                    <th> السعر </th>
-                                                    <th> الاخراج</th>
+                                                    <th>  {{__('maintenance::maintenance.entry_code')}} </th>
+                                                    <th>  {{__('maintenance::maintenance.item_name')}} </th>
+                                                    <th>   {{__('maintenance::maintenance.secondary_unit')}}  </th>
+                                                    <th>    {{__('maintenance::maintenance.primary_unit')}}</th>
+                                                    <th>   {{__('maintenance::maintenance.price')}} </th>
+                                                    <th>   {{__('maintenance::maintenance.output')}}</th>
                                                 </tr>
                                                 </thead>
                                                 <tbody>
@@ -116,7 +116,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                    <h5 class="modal-title">طباعة الباركود</h5>
+                    <h5 class="modal-title">  {{__('maintenance::maintenance.print_barcode')}} </h5>
                 </div>
                 <div class="modal-body">
                      
@@ -130,12 +130,12 @@
                                     <br>
                             </div>
                             <div class="form-group pt-30 col-md-2">
-                                <button type="button" class="btn btn-primary btn-icon-anim" id="print">طباعة</button>
+                                <button type="button" class="btn btn-primary btn-icon-anim" id="print">  {{__('maintenance::maintenance.print')}}</button>
                             </div>
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">  {{__('maintenance::maintenance.close')}}</button>
                 </div>
             </div>
         </div>
@@ -150,7 +150,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                    <h5 class="modal-title">صرف مواد من المستودعات</h5>
+                    <h5 class="modal-title">{{__('maintenance::maintenance.material_output')}}</h5>
                 </div>
                 <div class="modal-body">
                     <div class="form-wrap">
@@ -159,7 +159,7 @@
                             @csrf
                             <div class="row">
                                 <div class="form-group col-md-6">
-                                    <label class="control-label mb-10 text-left">إسم الصنف</label>
+                                    <label class="control-label mb-10 text-left">  {{__('maintenance::maintenance.item_name')}} </label>
                                     <select name="entry_id" id="entry_id" class="select2 form-control">
                                         @forelse($entries as $entry)
                                             <option value="{{$entry->id}}" @if($entry->id == old('id')) selected @endif>
@@ -172,7 +172,7 @@
                                 </div>
 
                                 <div class="form-group col-md-6">
-                                    <label class="control-label mb-10 text-left">الكمية المطلوبة</label>
+                                    <label class="control-label mb-10 text-left">   {{__('maintenance::maintenance.quantity_needed')}} </label>
                                     <input name="quantity" id="quantity" type="number" min="0.0001" step="0.0001"
                                            class="form-control input-sm"
                                            value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif">
@@ -181,13 +181,13 @@
                             </div>
 
                             <div class="form-group pt-30 col-md-2">
-                                <button type="submit" class="btn btn-primary btn-icon-anim">إضافة</button>
+                                <button type="submit" class="btn btn-primary btn-icon-anim">  {{__('maintenance::maintenance.add')}}</button>
                             </div>
                         </form>
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">  {{__('maintenance::maintenance.close')}}</button>
                 </div>
             </div>
         </div>
@@ -203,7 +203,7 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                    <h5 class="modal-title">حجز مواد من المستودع على امر صيانة</h5>
+                    <h5 class="modal-title">   {{__('maintenance::maintenance.reserve_material_to_maintenance_order')}} </h5>
                 </div>
                 <div class="modal-body">
                     <div class="form-wrap" id="allocate">
@@ -211,7 +211,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">  {{__('maintenance::maintenance.close')}}</button>
                 </div>
             </div>
         </div>
