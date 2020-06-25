@@ -22,6 +22,9 @@ class MaintenanceEntriesController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Maintenance Store Entries','Read')){
+            abort(403);
+        }
         $pageTitle = 'Maintenance Entries';
         $entries = MaintenanceEntry::with(['item', 'PurchaseRequest', 'MaintenanceInvoice'])->get();
         $maintenance_requests = MaintenanceRequest::with(['machine'])->get();
@@ -37,7 +40,9 @@ class MaintenanceEntriesController extends Controller
      */
     public function show(MaintenanceEntry $entry)
     {
-        // dd($entry);
+        if(!Auth::user()->hasPermission('Maintenance Store Entries','Read')){
+            abort(403);
+        }
         $pageTitle = 'Entry Transactions';
         $entry = $entry->load(['issues', 'allocations']);
 
@@ -53,9 +58,9 @@ class MaintenanceEntriesController extends Controller
      */
     public function addInvoiceItem(Request $request, MaintenanceInvoice $purchaseInvoice)
     {
-        // if (!Auth::user()->hasPermission('Maintenance Invoice Items', 'Create')) {
-        //     abort(403);
-        // }
+         if (!Auth::user()->hasPermission('Maintenance Invoice Items', 'Create')) {
+             abort(403);
+         }
         $request->validate([
             'item_id' => 'required|integer|exists:maintenance_items,id',
             'request_id' => 'nullable|integer|exists:maintenance_requests,id',
@@ -161,9 +166,9 @@ class MaintenanceEntriesController extends Controller
      */
     public function deleteInvoiceItem(MaintenanceEntry $invoiceItem)
     {
-        // if (!Auth::user()->hasPermission('Maintenance Invoice Items', 'Delete') && !$invoiceItem->maintenanceInvoice->is_saved) {
-        //     abort(403);
-        // }
+         if (!(Auth::user()->hasPermission('Maintenance Invoice Items', 'Delete') && $invoiceItem->maintenanceInvoice->is_saved)) {
+             abort(403);
+         }
         $invoiceItem->maintenanceInvoice->total_amount -= $invoiceItem->total_price;
 
         try {

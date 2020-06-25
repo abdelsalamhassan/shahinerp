@@ -23,9 +23,9 @@ class MaintenanceInvoicesController extends Controller
      */
     public function index()
     {
-        // if (!Auth::user()->hasPermission('Maintenance Invoices', 'Read') && !Auth::user()->hasPermission('Maintenance Invoices', 'Create')) {
-        //     abort(403);
-        // }
+         if (!Auth::user()->hasPermission('Maintenance Invoices', 'Read') && !Auth::user()->hasPermission('Maintenance Invoices', 'Create')) {
+             abort(403);
+         }
         $purchaseInvoices = MaintenanceInvoice::with(['supplier', 'user'])->get();
         $suppliers = MaintenanceSupplier::all();
         $pageTitle = 'فواتير المشتريات';
@@ -52,9 +52,9 @@ class MaintenanceInvoicesController extends Controller
      */
     public function store(Request $request)
     {
-        // if (!Auth::user()->hasPermission('Maintenance Invoices', 'Create')) {
-        //     abort(403);
-        // }
+         if (!Auth::user()->hasPermission('Maintenance Invoices', 'Create')) {
+             abort(403);
+         }
         $request->validate([
             'invoice_number' => 'required|string',
             'invoice_date' => 'required|date',
@@ -100,9 +100,9 @@ class MaintenanceInvoicesController extends Controller
      */
     public function show(MaintenanceInvoice $purchaseInvoice)
     {
-        // if (!Auth::user()->hasPermission('Maintenance Invoices', 'Read')) {
-        //     abort(403);
-        // }
+         if (!Auth::user()->hasPermission('Maintenance Invoices', 'Read')) {
+             abort(403);
+         }
         $pageTitle = 'محتويات فاتورة المشتريات';
         $storeItems = MaintenanceItem::with(['itemPrimaryUnit', 'itemSecondaryUnit'])->get();
         $units = MaintenanceUnit::all();
@@ -127,9 +127,9 @@ class MaintenanceInvoicesController extends Controller
      */
     public function edit(MaintenanceInvoice $purchaseInvoice)
     {
-        // if (!Auth::user()->hasPermission('Maintenance Invoices', 'Update')) {
-        //     abort(403);
-        // }
+         if (!Auth::user()->hasPermission('Maintenance Invoices', 'Update')) {
+             abort(403);
+         }
         $pageTitle = 'تعديل بيانات فاتورة مشتريات';
         $suppliers = MaintenanceSupplier::all();
 
@@ -146,9 +146,9 @@ class MaintenanceInvoicesController extends Controller
      */
     public function update(Request $request, MaintenanceInvoice $purchaseInvoice)
     {
-        // if (!Auth::user()->hasPermission('Maintenance Invoices', 'Update')) {
-        //     abort(403);
-        // }
+         if (!Auth::user()->hasPermission('Maintenance Invoices', 'Update')) {
+             abort(403);
+         }
         $request->validate([
             'invoice_number' => 'required|string',
             'invoice_date' => 'required|date',
@@ -194,9 +194,9 @@ class MaintenanceInvoicesController extends Controller
      */
     public function destroy(MaintenanceInvoice $purchaseInvoice)
     {
-        // if (!Auth::user()->hasPermission('Maintenance Invoices', 'Delete')) {
-        //     abort(403);
-        // }
+         if (!Auth::user()->hasPermission('Maintenance Invoices', 'Delete')) {
+             abort(403);
+         }
         if ($purchaseInvoice->delete()) {
             return back()->with('success_msg', 'تمت عملية حذف الفاتورة بنجاح');
         } else {
@@ -206,18 +206,18 @@ class MaintenanceInvoicesController extends Controller
 
     public function downloadInvoiceAttachment(MaintenanceInvoice $purchaseInvoice)
     {
-        // if (!Auth::user()->hasPermission('Maintenance Invoices', 'Read')) {
-        //     abort(403);
-        // }
+         if (!Auth::user()->hasPermission('Maintenance Invoices', 'Read')) {
+             abort(403);
+         }
 
         return Storage::download($purchaseInvoice->invoice_attachment);
     }
 
     public function savePurchaseInvoice(Request $request, MaintenanceInvoice $purchaseInvoice)
     {
-        // if (!Auth::user()->hasPermission('Maintenance Invoices', 'Create')) {
-        //     abort(403);
-        // }
+         if (!Auth::user()->hasPermission('Maintenance Invoices', 'Create')) {
+             abort(403);
+         }
         $request->validate([
             'invoice_notes' => 'string|nullable',
         ]);
@@ -245,15 +245,15 @@ class MaintenanceInvoicesController extends Controller
 
     public function approveMaintenanceInvoice(Request $request, MaintenanceInvoice $purchaseInvoice)
     {
-        // if (!(
-        //         $purchaseInvoice->is_saved && (
-        //         (($purchaseInvoice->is_accounting_approved === null) && Auth::user()->hasPermission('Maintenance Invoice Accountant Approval', 'Update')) ||
-        //         (($purchaseInvoice->is_accounting_approved && $purchaseInvoice->is_finance_approved === null) && Auth::user()->hasPermission('Maintenance Invoice Finance Approval', 'Update'))
-        //     )
-        //     )
-        // ) {
-        //     abort(403);
-        // }
+         if (!(
+                 $purchaseInvoice->is_saved && (
+                 (($purchaseInvoice->is_accounting_approved === null) && Auth::user()->hasPermission('Maintenance Invoice Accountant Approval', 'Update')) ||
+                 (($purchaseInvoice->is_accounting_approved && $purchaseInvoice->is_finance_approved === null) && Auth::user()->hasPermission('Maintenance Invoice Finance Approval', 'Update'))
+             )
+             )
+         ) {
+             abort(403);
+         }
 
         $request->validate([
             'is_approved' => 'required|boolean',
@@ -268,7 +268,7 @@ class MaintenanceInvoicesController extends Controller
                 $purchaseInvoice->accounting_approved_by = Auth::user()->id;
                 $purchaseInvoice->save();
             } elseif (($purchaseInvoice->is_accounting_approved && $purchaseInvoice->is_finance_approved === null) /* && Auth::user()->hasPermission('Maintenance Invoice Finance Approval', 'Update')*/) {
-                
+
                 $purchaseInvoice->is_finance_approved = $request->is_approved;
                 $purchaseInvoice->finance_approved_at = date('Y-m-d H:i:s');
                 $purchaseInvoice->finance_approved_by = Auth::user()->id;

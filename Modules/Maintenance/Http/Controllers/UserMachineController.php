@@ -19,6 +19,9 @@ class UserMachineController extends Controller
     public function index(Request $request)
     {
 
+        if(!Auth::user()->hasPermission('Maintenance Machine users','Read') && !Auth::user()->hasPermission('Maintenance Machine users','Create')){
+            abort(403);
+        }
         $pageTitle = 'user have access machine';
 
         $machines = MaintenanceMachine::all();
@@ -29,10 +32,10 @@ class UserMachineController extends Controller
     }
 
 
-    public function create()
+    /*public function create()
     {
         return view('maintenance::create');
-    }
+    }*/
 
 
     /**
@@ -41,6 +44,9 @@ class UserMachineController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Maintenance Machine users','Create')){
+            abort(403);
+        }
         $request->validate([
            'maintenance_machine_id'=>'required|exists:maintenance_machines,id',
             'added_by' => 'required|exists:users,id',
@@ -66,14 +72,17 @@ class UserMachineController extends Controller
     }
 
 
-    public function show($id)
+    /*public function show($id)
     {
         return view('maintenance::show');
-    }
+    }*/
 
 
     public function edit( MaintenanceUserMachine $user_machine)
     {
+        if(!Auth::user()->hasPermission('Maintenance Machine users','Update')){
+            abort(403);
+        }
         $pageTitle = 'edit';
         $machines = MaintenanceMachine::all();
         $users = User::all();
@@ -83,6 +92,9 @@ class UserMachineController extends Controller
 
     public function update(Request $request, MaintenanceUserMachine $user_machine)
     {
+        if(!Auth::user()->hasPermission('Maintenance Machine users','Update')){
+            abort(403);
+        }
         $request->validate([
             'maintenance_machine_id'=>'required|exists:maintenance_machines,id',
             'added_by' => 'required|exists:users,id',
@@ -104,6 +116,9 @@ class UserMachineController extends Controller
 
     public function destroy(MaintenanceUserMachine $user_machine)
     {
+        if(!Auth::user()->hasPermission('Maintenance Machine users','Delete')){
+            abort(403);
+        }
         if ($user_machine->delete())
         {
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
