@@ -38,11 +38,11 @@
                                                 <tbody>
                                                 @forelse($entries as $entry)
                                                     <tr>
-                                                        <td>{{$loop->iteration}}</td>
-                                                        <td> {{$entry->entry_code}}</td>
-                                                        <td> {{$entry->item->item_name_ar}}</td>
-                                                        <td>{{ $entry->available_secondary_quantity}}</td>
-                                                        <td>{{ $entry->item->itemSecondaryUnit->unit_name_ar.'/'.$entry->item->itemSecondaryUnit->unit_name_en}}</td>
+                                                        <td>{{ $loop->iteration }}</td>
+                                                        <td>{{ $entry->code }}</td>
+                                                        <td>{{ $entry->item->item_name_ar }}</td>
+                                                        <td>{{ $entry->available_secondary_quantity }}</td>
+                                                        <td>{{ $entry->item->itemSecondaryUnit->unit_name_ar.'/'.$entry->item->itemSecondaryUnit->unit_name_en }}</td>
                                                         <td>{{ $entry->available_primary_quantity * $entry->primary_unit_price }}</td>
                                                         <td>
                                                       
@@ -60,6 +60,7 @@
                                                                 <form onsubmit="return false" class="inline-block">
                                                                     <input type="hidden" class="entry_id" value="{{ $entry->id }}">
                                                                     <input type="hidden" class="entry_code" value="{{$entry->entry_code}}">
+                                                                    <input type="hidden" class="code" value="{{$entry->code}}">
 
                                                                     <button class="btn btn-warning btn-icon-anim btn-square btn-xsm print" >
                                                                         <i class="fa fa-print"></i>
@@ -119,14 +120,13 @@
                     <h5 class="modal-title">طباعة الباركود</h5>
                 </div>
                 <div class="modal-body">
-                     
                     <div class="form-wrap">
-                        
                             <div class="row" align="center" id="barPrint">
-                                  <div  align="center" id="title" style="font-family:fantasy;font-option:italic;font-size:20px; color:#DB3139">AL SHAHIN METAL INDUSTRIAL</div>   
+                                  <div  align="center" id="title" style="font-family:fantasy;font-option:italic;font-size:16px;color:#000">AL SHAHIN METAL INDUSTRIAL</div>   
                                     <div  align="center">
                                           <svg id="barCode"></svg>
                                      </div>
+                                    <div  align="center" id="code" style="font-family:fantasy;font-option:italic;font-size:16px;color:#000"></div>   
                                     <br>
                             </div>
                             <div class="form-group pt-30 col-md-2">

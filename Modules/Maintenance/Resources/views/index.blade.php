@@ -14,7 +14,7 @@
                             <div class="sm-data-box">
                                 <div class="container-fluid">
                                     <div class="row">
-                                        <a href="http://al-shahin.lo/maintenance/storages">
+                                        <a href="/maintenance/storages">
 
                                             <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
                                                 <span class="txt-light block counter"><span class=""></span></span>
@@ -43,7 +43,7 @@
                             <div class="sm-data-box">
                                 <div class="container-fluid">
                                     <div class="row">
-                                        <a href="http://al-shahin.lo/maintenance/shelves">
+                                        <a href="/maintenance/shelves">
 
                                             <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
                                                 <span class="txt-light block counter"><span class=""></span></span>
@@ -72,7 +72,7 @@
                             <div class="sm-data-box">
                                 <div class="container-fluid">
                                     <div class="row">
-                                        <a href="http://al-shahin.lo/maintenance/units">
+                                        <a href="/maintenance/units">
                                         <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
                                             <span class="txt-light block counter"><span
                                                         class=""></span></span>
@@ -101,7 +101,7 @@
                             <div class="sm-data-box">
                                 <div class="container-fluid">
                                     <div class="row">
-                                        <a href="http://al-shahin.lo/maintenance/machines">
+                                        <a href="/maintenance/machines">
                                             <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
                                                 <span class="txt-light block counter"><span class=""></span></span>
                                                 <span class="weight-500 uppercase-font block txt-light">Machines</span>
@@ -129,7 +129,7 @@
                             <div class="sm-data-box">
                                 <div class="container-fluid">
                                     <div class="row">
-                                        <a href="http://al-shahin.lo/maintenance/types">
+                                        <a href="/maintenance/types">
                                             <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
                                                 <span class="txt-light block counter"><span class=""></span></span>
                                                 <span class="weight-500 uppercase-font block font-13 txt-light">Items Type</span>
@@ -157,7 +157,7 @@
                             <div class="sm-data-box">
                                 <div class="container-fluid">
                                     <div class="row">
-                                        <a href="http://al-shahin.lo/maintenance/items">
+                                        <a href="/maintenance/items">
                                             <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
                                                 <span class="txt-light block counter"><span class=""></span></span>
                                                 <span class="weight-500 uppercase-font block txt-light">Items</span>
@@ -188,7 +188,7 @@
                             <div class="sm-data-box">
                                 <div class="container-fluid">
                                     <div class="row">
-                                        <a href="http://al-shahin.lo/maintenance/requests">
+                                        <a href="/maintenance/requests">
                                             <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
                                                 <span class="txt-light block counter"><span class=""></span></span>
                                                 <span class="weight-500 uppercase-font block txt-light">Request maintenance</span>
@@ -216,7 +216,7 @@
                             <div class="sm-data-box">
                                 <div class="container-fluid">
                                     <div class="row">
-                                        <a href="http://al-shahin.lo/maintenance/suppliers">
+                                        <a href="/maintenance/suppliers">
                                             <div class="col-xs-6 text-center pl-0 pr-0 txt-light data-wrap-left">
                                                 <span class="block counter"><span class=""></span></span>
                                                 <span class="weight-500 uppercase-font block">Suppliers</span>
@@ -244,7 +244,7 @@
                             <div class="sm-data-box">
                                 <div class="container-fluid">
                                     <div class="row">
-                                        <a href="http://al-shahin.lo/maintenance/user_machines">
+                                        <a href="/maintenance/user_machines">
                                             <div class="col-xs-6 text-center pl-0 pr-0 txt-light data-wrap-left">
                                                 <span class="block counter"><span class=""></span></span>
                                                 <span class="weight-500 uppercase-font block">Machine Formers</span>
@@ -272,7 +272,7 @@
                             <div class="sm-data-box">
                                 <div class="container-fluid">
                                     <div class="row">
-                                        <a href="http://al-shahin.lo/maintenance/purchase_requests">
+                                        <a href="/maintenance/purchase_requests">
                                             <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
                                                 <span class="txt-light block counter"><span class=""></span></span>
                                                 <span class="weight-500 uppercase-font block txt-light">Purchase Requests</span>
@@ -303,7 +303,7 @@
                             <div class="sm-data-box">
                                 <div class="container-fluid">
                                     <div class="row">
-                                        <a href="http://al-shahin.lo/maintenance/Invoices">
+                                        <a href="/maintenance/Invoices">
                                             <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
                                                 <span class="txt-light block counter"><span class=""></span></span>
                                                 <span class="weight-500 uppercase-font block txt-light">Invoices</span>
@@ -331,7 +331,7 @@
                             <div class="sm-data-box">
                                 <div class="container-fluid">
                                     <div class="row">
-                                        <a href="http://al-shahin.lo/maintenance/IssueOrders">
+                                        <a href="/maintenance/IssueOrders">
                                             <div class="col-xs-6 text-center pl-0 pr-0 txt-light data-wrap-left">
                                                 <span class="block counter"><span class=""></span></span>
                                                 <span class="weight-500 uppercase-font block">Issue Orders</span>
@@ -360,7 +360,7 @@
                             <div class="sm-data-box">
                                 <div class="container-fluid">
                                     <div class="row">
-                                        <a href="http://al-shahin.lo/maintenance/entries">
+                                        <a href="/maintenance/entries">
                                             <div class="col-xs-6 text-center pl-0 pr-0 txt-light data-wrap-left">
                                                 <span class="block counter"><span class=""></span></span>
                                                 <span class="weight-500 uppercase-font block">Entries</span>
@@ -388,7 +388,7 @@
                             <div class="sm-data-box">
                                 <div class="container-fluid">
                                     <div class="row">
-                                        <a href="http://al-shahin.lo/maintenance/allocations">
+                                        <a href="/maintenance/allocations">
                                             <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
                                                 <span class="txt-light block counter"><span class=""></span></span>
                                                 <span class="weight-500 uppercase-font block txt-light">Allocations</span>
@@ -410,7 +410,7 @@
 
 
 
-{{-- 
+
         <li>
             <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
                 <div class="panel panel-default card-view pa-0 bg-gradient3">
@@ -419,7 +419,7 @@
                             <div class="sm-data-box">
                                 <div class="container-fluid">
                                     <div class="row">
-                                        <a href="http://al-shahin.lo/maintenance/Invoices">
+                                        <a href="/maintenance/Invoices">
                                             <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
                                                 <span class="txt-light block counter"><span class=""></span></span>
                                                 <span class="weight-500 uppercase-font block txt-light">Invoices</span>
@@ -435,11 +435,11 @@
                     </div>
                 </div>
             </div>
-        </li> --}}
+        </li> 
 
         {{--/////////////////////////////////////4th//////////////////////////////////////////////////--}}
 
-        {{-- <li>
+     <li>
             <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
                 <div class="panel panel-default card-view pa-0 bg-gradient2">
                     <div class="panel-wrapper collapse in">
@@ -447,7 +447,7 @@
                             <div class="sm-data-box">
                                 <div class="container-fluid">
                                     <div class="row">
-                                        <a href="http://al-shahin.lo/maintenance/IssueOrders">
+                                        <a href="/maintenance/IssueOrders">
                                             <div class="col-xs-6 text-center pl-0 pr-0 txt-light data-wrap-left">
                                                 <span class="block counter"><span class=""></span></span>
                                                 <span class="weight-500 uppercase-font block">Issue Orders</span>
@@ -463,11 +463,44 @@
                     </div>
                 </div>
             </div>
-        </li> --}}
+        </li>
 
     </ul>
 
-        {{-- @include('maintenance::indexAnalysies') --}}
+        @include('maintenance::DashboardAnalysies')
 
 
-@stop
+@endsection
+
+@section('addScripts')
+
+	<!-- Counter Animation JavaScript -->
+	<script src="{{asset('vendors/bower_components/waypoints/lib/jquery.waypoints.min.js')}}"></script>
+	<script src="{{asset('vendors/bower_components/jquery.counterup/jquery.counterup.min.js')}}"></script>
+	
+	<!-- Owl JavaScript -->
+	<script src="{{asset('vendors/bower_components/owl.carousel/dist/owl.carousel.min.js')}}"></script>
+	
+	<!-- Switchery JavaScript -->
+	<script src="{{asset('vendors/bower_components/switchery/dist/switchery.min.js')}}"></script>
+	
+	<!-- Sparkline JavaScript -->
+	<script src="{{asset('vendors/jquery.sparkline/dist/jquery.sparkline.min.js')}}"></script>
+	
+
+	<!-- EChartJS JavaScript -->
+    <script src="{{asset('vendors/bower_components/echarts/dist/echarts-en.min.js')}}"></script>
+    <script src="{{asset('vendors/echarts-liquidfill.min.js')}}"></script>
+
+        <!-- Toast JavaScript -->
+    <script src="{{asset('vendors/bower_components/jquery-toast-plugin/dist/jquery.toast.min.js')}}"></script>
+
+    {{-- //////////////// --}}
+    <!-- Counter Animation JavaScript -->
+	<script src="{{asset('vendors/bower_components/waypoints/lib/jquery.waypoints.min.js')}}"></script>
+	<script src="{{asset('vendors/bower_components/jquery.counterup/jquery.counterup.min.js')}}"></script>
+	
+	
+	
+
+@endsection

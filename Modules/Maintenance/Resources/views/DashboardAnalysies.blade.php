@@ -112,7 +112,7 @@
 								<div class="panel-body row pa-0">
 									<div class="table-wrap">
 										<div class="table-responsive">
-										  <table class="table table-hover mb-0">
+										  <table class="table table-hover mb-0 example">
 											<thead>
 											  <tr>
 												<th>Task</th>
@@ -337,7 +337,7 @@
 								<div class="panel-body row pa-0">
 									<div class="table-wrap">
 										<div class="table-responsive">
-											<div id="support_table_wrapper" class="dataTables_wrapper no-footer"><table class="table display product-overview border-none dataTable no-footer" id="support_table" role="grid">
+											<div id="support_table_wrapper" class="dataTables_wrapper no-footer"><table class="table display product-overview border-none example no-footer" id="" role="grid">
 												<thead>
 													<tr role="row"><th class="sorting_asc" tabindex="0" aria-controls="support_table" rowspan="1" colspan="1" aria-sort="ascending" aria-label="ticket ID: activate to sort column descending" style="width: 324px;">ticket ID</th><th class="sorting" tabindex="0" aria-controls="support_table" rowspan="1" colspan="1" aria-label="Customer: activate to sort column ascending" style="width: 398px;">Customer</th><th class="sorting" tabindex="0" aria-controls="support_table" rowspan="1" colspan="1" aria-label="issue: activate to sort column ascending" style="width: 411px;">issue</th><th class="sorting" tabindex="0" aria-controls="support_table" rowspan="1" colspan="1" aria-label="Date: activate to sort column ascending" style="width: 224px;">Date</th><th class="sorting" tabindex="0" aria-controls="support_table" rowspan="1" colspan="1" aria-label="Status: activate to sort column ascending" style="width: 263px;">Status</th><th class="sorting" tabindex="0" aria-controls="support_table" rowspan="1" colspan="1" aria-label="Actions: activate to sort column ascending" style="width: 269px;">Actions</th></tr>
 												</thead>
@@ -426,3 +426,6 @@
 					</div>
 				</div>
 				<!-- /Row -->
+@section('addCustomScripts')
+    @include('maintenance::DashboardScript')
+@endsection

@@ -29,6 +29,9 @@ class MaintenancerequestController extends Controller
      */
     public function index(Request $request , MaintenanceRequest $maintenance_request)
     {
+        if(!Auth::user()->hasPermission('Maintenance Request','Read') && !Auth::user()->hasPermission('Maintenance Request','Create')){
+            abort(403);
+        }
         $pageTitle = 'طلب صيانه';
         $user_machines = MaintenanceUserMachine::with(['users' , 'machine'])->where('added_by' , Auth::id())->get();
         $orders = MaintenanceRequest::all();
@@ -50,7 +53,9 @@ class MaintenancerequestController extends Controller
     public function store(Request $request , MaintenanceRequest $maintenance_requests )
     {
 
-
+        if(!Auth::user()->hasPermission('Maintenance Request','Create')){
+            abort(403);
+        }
      //   $order = MaintenanceRequest::all();
         $request->validate([
                // 'request_number' => 'required|unique:maintenance_requests',
@@ -100,6 +105,9 @@ class MaintenancerequestController extends Controller
     public function manager_approve(Request $request , MaintenanceRequest $order)
     {
 
+        if(!Auth::user()->hasPermission('Maintenance Request Approval','Update')){
+            abort(403);
+        }
        if ($order->status == 0 && $order->is_accept == 1 )
        {
            return back()->withErrors(['error_msg'=>'تم رفض الطلب من قبل']);
@@ -118,6 +126,9 @@ class MaintenancerequestController extends Controller
 
     public function manager_reject(Request $request , MaintenanceRequest $order)
     {
+        if(!Auth::user()->hasPermission('Maintenance Request Approval','Update')){
+            abort(403);
+        }
         if ($order->status == 1 && $order->is_accept == 0 )
         {
             return redirect('maintenance/requests')->withErrors(['error_msg'=>' لا يمكن رفض الطلب تمت الموافقه عليه من قبل']);
@@ -138,6 +149,9 @@ class MaintenancerequestController extends Controller
     //changeStatus
     public function request_status(Request $request , MaintenanceRequest $order)
     {
+        if(!Auth::user()->hasPermission('Maintenance Request','Update')){
+            abort(403);
+        }
 //        //if maintenance manager rejected request
 //        if ($order->status == 0 && $order->is_accept == 1 )
 //        {
@@ -164,6 +178,9 @@ class MaintenancerequestController extends Controller
 
     public function reopen(Request $request , MaintenanceRequest $order)
     {
+        if(!Auth::user()->hasPermission('Maintenance Request','Update')){
+            abort(403);
+        }
           //if request is finish or rejected you can reopen request
         if ($order->status == 1 && $order->is_accept == 1 || $order->status == 0 && $order->is_accept == 1) {
             $order->status = 0;
@@ -176,15 +193,18 @@ class MaintenancerequestController extends Controller
     }//end of reopen method if request is mark is finished but machine does not maintenance
 
 
-    public function show($id)
+    /*public function show($id)
     {
         return view('maintenance::show');
-    }//end of show function
+    }//end of show function*/
 
 
     public function edit(MaintenanceRequest $order)
     {
 
+        if(!Auth::user()->hasPermission('Maintenance Request','Update')){
+            abort(403);
+        }
         if ($order->status == 0 && $order->is_accept == 1 || $order->status == 1 && $order->is_accept == 1)
         {
             return back()->withErrors(['error_msg'=>'لا يمكن تعديل الطلب']);
@@ -202,6 +222,9 @@ class MaintenancerequestController extends Controller
 
     public function update(Request $request, MaintenanceRequest $maintenance_requests )
     {
+        if(!Auth::user()->hasPermission('Maintenance Request','Update')){
+            abort(403);
+        }
 //        dd($maintenance_requests);
         $request->validate([
             'machine_request_description'=>'required',
@@ -241,6 +264,9 @@ class MaintenancerequestController extends Controller
     public function destroy(MaintenanceRequest $order)
     {
 
+        if(!Auth::user()->hasPermission('Maintenance Request','Delete')){
+            abort(403);
+        }
         if ($order->delete())
         {
             Storage::delete($order->request_attachment);
