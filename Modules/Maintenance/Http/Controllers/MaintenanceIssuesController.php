@@ -21,9 +21,9 @@ class MaintenanceIssuesController extends Controller
      */
     public function issueTransactions(Request $request, MaintenanceIssueOrder $issueOrder)
     {
-//        if (!Auth::user()->hasPermission('Maintenance Issues', 'Create')) {
-//            abort(403);
-//        }
+        if (!Auth::user()->hasPermission('Maintenance Issues', 'Create')) {
+            abort(403);
+        }
 //        dd($request->all());
         $request->validate([
             'entry_id' => 'required|integer|exists:maintenance_entries,id',
@@ -73,9 +73,9 @@ class MaintenanceIssuesController extends Controller
      */
     public function issuesSaved(MaintenanceIssueOrder $issueOrder)
     {
-        // if (!Auth::user()->hasPermission('Issue Orders', 'Create')) {
-        //     abort(403);
-        // }
+         if (!Auth::user()->hasPermission('Maintenance Issue Orders', 'Create')) {
+             abort(403);
+         }
 
         if ($issueOrder->is_saved) {
             return back()->withErrors(['error_msg' => 'فشلت حفظ المخرجات بنجاح']);
@@ -102,9 +102,9 @@ class MaintenanceIssuesController extends Controller
      */
     public function removeIssue(MaintenanceIssue $issue)
     {
-        // if (!Auth::user()->hasPermission('Maintenance Issues', 'Delete')) {
-        //     abort(403);
-        // }
+         if (!Auth::user()->hasPermission('Maintenance Issues', 'Delete')) {
+             abort(403);
+         }
 
         try {
             DB::beginTransaction();

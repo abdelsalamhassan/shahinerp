@@ -17,9 +17,9 @@ class MaintenancePurchaceRequestItemsController extends Controller
      */
     public function addPurchaseRequestItem(Request $request, $id)
     {
-        // if(!Auth::user()->hasPermission('Maintenance Request Items','Create')){
-        //     abort(403);
-        // }
+         if(!Auth::user()->hasPermission('Maintenance Purchase Request Items','Create')){
+             abort(403);
+         }
 
         $request->validate([
             'store_item_id' => 'required|integer',
@@ -46,11 +46,9 @@ class MaintenancePurchaceRequestItemsController extends Controller
 
     public function deleteItem(MaintenancePurchaceRequestItem $maintenance_request_item)
     {
-        // if(!Auth::user()->hasPermission('Kitchen Requests','Delete')){
-        //     abort(403);
-
-//        dd($maintenance_request_item->purchaseRequest);
-        // }
+         if(!Auth::user()->hasPermission('Maintenance Purchase Request Items','Delete')){
+             abort(403);
+         }
         if (!$maintenance_request_item->purchaseRequest->is_saved) {
             if ($maintenance_request_item->delete()) {
                 return back()->with('success_msg', 'تمت عملية الحذف بنجاح');

@@ -11,7 +11,12 @@
 
 @endsection
 
+@section('addScripts')
+<script src="{{asset('vendors/bower_components/barCode/JsBarcode.all.min.js')}}"></script>
+<script src="{{asset('vendors/bower_components/onScan/onscan.min.js')}}"></script>
+@endsection
+
 @section('addCustomScripts')
-    @include('maintenance::issues.script')
     @include('maintenance::entries.script')
+    @include('maintenance::issues.script')
 @endsection

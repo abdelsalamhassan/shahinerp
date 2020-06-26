@@ -20,19 +20,26 @@ class MachineController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Maintenance Machines','Read') && !Auth::user()->hasPermission('Maintenance Machines','Create')){
+            abort(403);
+        }
         $pageTitle = 'الماكينات';
         $machines = MaintenanceMachine::all();
         $storages = MaintenanceStorage::all();
         return view('maintenance::machines.index',compact(['pageTitle','machines','storages']));
     }//end of index function
 
-    public function create()
+    /*public function create()
     {
         return view('maintenance::create');
     }
-//end of create function
+//end of create function*/
+
     public function store(Request $request , MaintenanceMachine $machine)
     {
+        if(!Auth::user()->hasPermission('Maintenance Machines','Create')){
+            abort(403);
+        }
         $request->validate([
            'machine_name_ar'=>'required|string|min:2|unique:maintenance_machines,machine_name_ar'.$machine->id,
            'machine_name_en'=>'required|string|min:2unique:maintenance_machines,machine_name_en'.$machine->id,
@@ -75,14 +82,17 @@ class MachineController extends Controller
         }
     }//end of store function
 
-    public function show($id)
+    /*public function show($id)
     {
         return view('maintenance::show');
-    }
+    }*/
 
 
     public function edit(MaintenanceMachine $machine )
     {
+        if(!Auth::user()->hasPermission('Maintenance Machines','Update')){
+            abort(403);
+        }
         $pageTitle = 'تعديل الماكينات';
         $storages =  MaintenanceStorage::all();
         return view('maintenance::machines.edit',compact(['pageTitle','machine','storages']));
@@ -91,6 +101,9 @@ class MachineController extends Controller
 
     public function update(Request $request, MaintenanceMachine $machine)
     {
+        if(!Auth::user()->hasPermission('Maintenance Machines','Update')){
+            abort(403);
+        }
         $request->validate([
             'machine_name_ar'=>[
                 'required',
@@ -158,6 +171,9 @@ class MachineController extends Controller
      */
     public function destroy(MaintenanceMachine $machine , Request $request)
     {
+        if(!Auth::user()->hasPermission('Maintenance Machines','Delete')){
+            abort(403);
+        }
         //Storage::delete( public_path('/public/maintenance_machines/' .$machine->machine_photo));
 
         //Storage::disk('public')->delete('/maintenance_machines/'.$machine->machine_photo);

@@ -22,10 +22,18 @@ class MaintenanceEntriesController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Maintenance Store Entries','Read')){
+            abort(403);
+        }
         $pageTitle = 'Maintenance Entries';
-        $entries = MaintenanceEntry::with(['item', 'PurchaseRequest', 'MaintenanceInvoice'])->get();
+        $entries = MaintenanceEntry::whereHas(
+            'MaintenanceInvoice', function ($query) {
+                $query->where('is_accounting_approved', 1)->where('is_finance_approved', 1);
+            }
+        )->with(['item', 'PurchaseRequest', 'MaintenanceInvoice'])->get();
         $maintenance_requests = MaintenanceRequest::with(['machine'])->get();
-        return view('maintenance::entries.index', compact('pageTitle', 'entries','maintenance_requests'));
+
+        return view('maintenance::entries.index', compact('pageTitle', 'entries', 'maintenance_requests'));
     }
 
     /**
@@ -37,7 +45,9 @@ class MaintenanceEntriesController extends Controller
      */
     public function show(MaintenanceEntry $entry)
     {
-        // dd($entry);
+        if(!Auth::user()->hasPermission('Maintenance Store Entries','Read')){
+            abort(403);
+        }
         $pageTitle = 'Entry Transactions';
         $entry = $entry->load(['issues', 'allocations']);
 
@@ -53,13 +63,12 @@ class MaintenanceEntriesController extends Controller
      */
     public function addInvoiceItem(Request $request, MaintenanceInvoice $purchaseInvoice)
     {
-        // if (!Auth::user()->hasPermission('Maintenance Invoice Items', 'Create')) {
-        //     abort(403);
-        // }
+         if (!Auth::user()->hasPermission('Maintenance Invoice Items', 'Create')) {
+             abort(403);
+         }
         $request->validate([
             'item_id' => 'required|integer|exists:maintenance_items,id',
             'request_id' => 'nullable|integer|exists:maintenance_requests,id',
-            //            'invoice_id'                => 'required|integer|exists:maintenance_invoices,id',
             'primary_unit_quantity' => 'required|numeric|min:0.0001',
             'unit_quantity_coefficient' => 'required|numeric|min:0.0001',
             'secondary_unit_quantity' => [
@@ -100,6 +109,8 @@ class MaintenanceEntriesController extends Controller
             'entry_notes' => 'string|nullable',
         ]);
 
+        //////////////////////////////// Forcing Items to Purchase Request /////////////////////
+
         // Below code has been commented to
         /*$purchase_items = MaintenanceRequestItem::where([
             'request_id' => $request->request_id,
@@ -109,19 +120,26 @@ class MaintenanceEntriesController extends Controller
             return back()->withErrors(['error_msg' => 'هذا الصنف غير موجود فى طلب الشراء المختار']);
         }*/
 
+        ////////////////////////////////  item Convertion Rate for Units  /////////////////////
+
         $item = MaintenanceItem::find($request->item_id);
         if ($item->item_primary_unit_id != $item->item_secondary_unit_id && $request->unit_quantity_coefficient <= 1) {
             return back()->withErrors(['error_msg' => 'معامل التحويل يجب أن يكون أكبر من 1 لأن وحدات التخزين مختلفة']);
         } elseif ($item->item_primary_unit_id == $item->item_secondary_unit_id && $request->unit_quantity_coefficient != 1) {
             return back()->withErrors(['error_msg' => 'معامل التحويل يجب أن تساوى 1 لأن وحدات التخزين متطابقة']);
         }
-        $item_exists = $purchaseInvoice->entryItems()->where('item_id', '=', $request->item_id)->get();
 
+        //////////////////////////////// Dublicate item in Invoice /////////////////////
+        $item_exists = $purchaseInvoice->entryItems()->where('item_id', '=', $request->item_id)->get();
         if (count($item_exists)) {
             return back()->withErrors(['error_msg' => 'تمت إضافة الصنف مسبقا للفاتورة'])->withInput($request->input());
         }
+        $code = date('Y').date('m').str_pad(1 + MaintenanceEntry::withTrashed()->where('created_at', 'like', date('Y-m').'-%')->count(), 5, '0', STR_PAD_LEFT);
+        $item_description = MaintenanceItem::find($request->item_id)->item_description;
 
-        $item = new MaintenanceEntry([
+        $entry = new MaintenanceEntry([
+            'code' => $code,
+            'entry_code' => $item_description.' '.$code,
             'item_id' => $request->item_id,
             'request_id' => $request->request_id,
             'invoice_id' => $purchaseInvoice->id,
@@ -140,7 +158,7 @@ class MaintenanceEntriesController extends Controller
 
         try {
             DB::beginTransaction();
-            $item->save();
+            $entry->save();
             $purchaseInvoice->save();
             DB::commit();
 
@@ -161,9 +179,9 @@ class MaintenanceEntriesController extends Controller
      */
     public function deleteInvoiceItem(MaintenanceEntry $invoiceItem)
     {
-        // if (!Auth::user()->hasPermission('Maintenance Invoice Items', 'Delete') && !$invoiceItem->maintenanceInvoice->is_saved) {
-        //     abort(403);
-        // }
+         if (!(Auth::user()->hasPermission('Maintenance Invoice Items', 'Delete') && $invoiceItem->maintenanceInvoice->is_saved)) {
+             abort(403);
+         }
         $invoiceItem->maintenanceInvoice->total_amount -= $invoiceItem->total_price;
 
         try {

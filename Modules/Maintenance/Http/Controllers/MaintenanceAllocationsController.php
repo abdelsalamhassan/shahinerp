@@ -20,6 +20,9 @@ class MaintenanceAllocationsController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Maintenance Allocations','Read')){// && !Auth::user()->hasPermission('Maintenance Allocations','Create')
+            abort(403);
+        }
         $pageTitle = 'Maintenance Allocations';
         $allocations = MaintenanceAllocation::with(['entry.item.itemPrimaryUnit', 'entry.item.itemSecondaryUnit', 'user', 'maintenanceRequest', 'transactions'])->get();
 
@@ -35,6 +38,9 @@ class MaintenanceAllocationsController extends Controller
      */
     public function show(MaintenanceAllocation $allocation)
     {
+        if(!Auth::user()->hasPermission('Maintenance Allocations','Read')){
+            abort(403);
+        }
         $pageTitle = 'Maintenance Allocation Transactions';
         $allocation = $allocation->load(['entry.item.itemPrimaryUnit', 'entry.item.itemSecondaryUnit', 'user', 'maintenanceRequest', 'transactions']);
 
@@ -50,9 +56,10 @@ class MaintenanceAllocationsController extends Controller
      */
     public function allocationTransactions(Request $request, MaintenanceEntry $entry)
     {
-//        if (!Auth::user()->hasPermission('Maintenance Issues', 'Create')) {
-//            abort(403);
-//        }
+
+        if(!Auth::user()->hasPermission('Maintenance Allocations','Create')){
+            abort(403);
+        }
 
         $request->validate([
             'allocated_quantity' => 'required|numeric|min:0.01|max:'.$entry->available_secondary_quantity,
@@ -95,9 +102,9 @@ class MaintenanceAllocationsController extends Controller
      */
     public function deAllocationTransactions(Request $request, MaintenanceAllocation $allocation)
     {
-        // if (!Auth::user()->hasPermission('Maintenance Issues', 'Delete')) {
-        //     abort(403);
-        // }
+        if(!Auth::user()->hasPermission('Maintenance Allocations','Update')){
+            abort(403);
+        }
         $request->validate([
             'quantity' => 'required|numeric|min:0.01|max:'.$allocation->available_secondary_quantity,
         ]);
@@ -137,12 +144,15 @@ class MaintenanceAllocationsController extends Controller
      */
     public function removeAllocation(MaintenanceAllocation $allocation)
     {
+        if(!Auth::user()->hasPermission('Maintenance Allocations','Delete')){
+            abort(403);
+        }
         // if (!Auth::user()->hasPermission('Maintenance Invoice Items', 'Delete') && !$invoiceItem->maintenanceInvoice->is_saved) {
         //     abort(403);
         // }
         if (count($allocation->transactions)) {
             return back()->withErrors(['error_msg' => 'فشلت عملية الحذف لوجود عمليات تمت على العنصر']);
-          
+
         } else {
               try {
                 DB::beginTransaction();
