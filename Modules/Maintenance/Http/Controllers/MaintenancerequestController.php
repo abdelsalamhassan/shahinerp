@@ -29,7 +29,7 @@ class MaintenancerequestController extends Controller
      */
     public function index(Request $request , MaintenanceRequest $maintenance_request)
     {
-        if(!Auth::user()->hasPermission('Maintenance Request','Read') && !Auth::user()->hasPermission('Maintenance Request','Create')){
+        if(!Auth::user()->hasPermission('Maintenance Requests','Read') && !Auth::user()->hasPermission('Maintenance Requests','Create')){
             abort(403);
         }
         $pageTitle = 'طلب صيانه';
@@ -53,7 +53,7 @@ class MaintenancerequestController extends Controller
     public function store(Request $request , MaintenanceRequest $maintenance_requests )
     {
 
-        if(!Auth::user()->hasPermission('Maintenance Request','Create')){
+        if(!Auth::user()->hasPermission('Maintenance Requests','Create')){
             abort(403);
         }
      //   $order = MaintenanceRequest::all();
@@ -149,7 +149,7 @@ class MaintenancerequestController extends Controller
     //changeStatus
     public function request_status(Request $request , MaintenanceRequest $order)
     {
-        if(!Auth::user()->hasPermission('Maintenance Request','Update')){
+        if(!Auth::user()->hasPermission('Maintenance Requests','Update')){
             abort(403);
         }
 //        //if maintenance manager rejected request
@@ -178,7 +178,7 @@ class MaintenancerequestController extends Controller
 
     public function reopen(Request $request , MaintenanceRequest $order)
     {
-        if(!Auth::user()->hasPermission('Maintenance Request','Update')){
+        if(!Auth::user()->hasPermission('Maintenance Requests','Update')){
             abort(403);
         }
           //if request is finish or rejected you can reopen request
@@ -202,7 +202,7 @@ class MaintenancerequestController extends Controller
     public function edit(MaintenanceRequest $order)
     {
 
-        if(!Auth::user()->hasPermission('Maintenance Request','Update')){
+        if(!Auth::user()->hasPermission('Maintenance Requests','Update')){
             abort(403);
         }
         if ($order->status == 0 && $order->is_accept == 1 || $order->status == 1 && $order->is_accept == 1)
@@ -222,7 +222,7 @@ class MaintenancerequestController extends Controller
 
     public function update(Request $request, MaintenanceRequest $maintenance_requests )
     {
-        if(!Auth::user()->hasPermission('Maintenance Request','Update')){
+        if(!Auth::user()->hasPermission('Maintenance Requests','Update')){
             abort(403);
         }
 //        dd($maintenance_requests);
@@ -264,7 +264,7 @@ class MaintenancerequestController extends Controller
     public function destroy(MaintenanceRequest $order)
     {
 
-        if(!Auth::user()->hasPermission('Maintenance Request','Delete')){
+        if(!Auth::user()->hasPermission('Maintenance Requests','Delete')){
             abort(403);
         }
         if ($order->delete())
