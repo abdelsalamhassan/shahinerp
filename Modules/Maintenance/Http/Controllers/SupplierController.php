@@ -5,6 +5,7 @@ namespace Modules\Maintenance\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Modules\Maintenance\Entities\MaintenanceSupplier;
 //use Sabberworm\CSS\Rule\Rule;
 use Illuminate\Validation\Rule;
