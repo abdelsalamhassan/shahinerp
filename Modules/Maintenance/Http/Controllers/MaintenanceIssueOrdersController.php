@@ -5,10 +5,9 @@ namespace Modules\Maintenance\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
-use Auth;
+use Illuminate\Support\Facades\Auth;
 use Modules\Maintenance\Entities\MaintenanceEntry;
 use Modules\Maintenance\Entities\MaintenanceRequest;
-use Storage;
 use Modules\Maintenance\Entities\MaintenanceIssueOrder;
 
 class MaintenanceIssueOrdersController extends Controller

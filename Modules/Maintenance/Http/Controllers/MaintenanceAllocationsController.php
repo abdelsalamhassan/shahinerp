@@ -5,11 +5,12 @@ namespace Modules\Maintenance\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Modules\Maintenance\Entities\MaintenanceEntry;
 use Modules\Maintenance\Entities\MaintenanceAllocation;
 use Modules\Maintenance\Entities\MaintenanceAllocationTransaction;
-use Auth;
-use DB;
+
 
 class MaintenanceAllocationsController extends Controller
 {
