@@ -21,7 +21,7 @@ class MaintenanceAllocationsController extends Controller
      */
     public function index()
     {
-        if(!Auth::user()->hasPermission('Maintenance Allocations','Read')){// && !Auth::user()->hasPermission('Maintenance Allocations','Create')
+        if(!Auth::user()->hasPermission('Maintenance Store Allocations','Read')){// && !Auth::user()->hasPermission('Maintenance Store Allocations','Create')
             abort(403);
         }
         $pageTitle = 'Maintenance Allocations';
@@ -39,7 +39,7 @@ class MaintenanceAllocationsController extends Controller
      */
     public function show(MaintenanceAllocation $allocation)
     {
-        if(!Auth::user()->hasPermission('Maintenance Allocations','Read')){
+        if(!Auth::user()->hasPermission('Maintenance Store Allocations','Read')){
             abort(403);
         }
         $pageTitle = 'Maintenance Allocation Transactions';
@@ -58,7 +58,7 @@ class MaintenanceAllocationsController extends Controller
     public function allocationTransactions(Request $request, MaintenanceEntry $entry)
     {
 
-        if(!Auth::user()->hasPermission('Maintenance Allocations','Create')){
+        if(!Auth::user()->hasPermission('Maintenance Store Allocations','Create')){
             abort(403);
         }
 
@@ -103,7 +103,7 @@ class MaintenanceAllocationsController extends Controller
      */
     public function deAllocationTransactions(Request $request, MaintenanceAllocation $allocation)
     {
-        if(!Auth::user()->hasPermission('Maintenance Allocations','Update')){
+        if(!Auth::user()->hasPermission('Maintenance Store Allocations','Update')){
             abort(403);
         }
         $request->validate([
@@ -145,7 +145,7 @@ class MaintenanceAllocationsController extends Controller
      */
     public function removeAllocation(MaintenanceAllocation $allocation)
     {
-        if(!Auth::user()->hasPermission('Maintenance Allocations','Delete')){
+        if(!Auth::user()->hasPermission('Maintenance Store Allocations','Delete')){
             abort(403);
         }
         // if (!Auth::user()->hasPermission('Maintenance Invoice Items', 'Delete') && !$invoiceItem->maintenanceInvoice->is_saved) {
