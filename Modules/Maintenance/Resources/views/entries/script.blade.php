@@ -1,34 +1,37 @@
 <script>
     $(document).ready(function () {
 
-         $('.print').on('click',function () {
+        $('.print').on('click',function () {
             var entry = parseInt($(this).siblings('input.entry_id').val());
-            var code = $(this).siblings('input.entry_code').val();
+            var fullCode = $(this).siblings('input.entry_code').val();
+            var code = $(this).siblings('input.code').val();
             JsBarcode("#barCode", code, {
-                  format: "CODE128",
-                  width: 1,
-                  height:50,
-                  lineColor: "#DB3139",
-                  fontOptions:"italic",
-                  font:"fantasy",
-                  fontSize:16
-                  });
+                format: "CODE128",
+                width: 1,
+                height:50,
+                lineColor: "#000",
+                fontOptions:"normal",
+                font:"arial",
+                fontSize:16
+            });
+            $('#code').text(fullCode);      
             $('div#modal_bar_code').modal(); 
         }); 
 
-            $('#print').on('click', function() {
-                  var divContents =  $('#barPrint').html(); 
-                  var a = window.open();
-                  a.document.write('<html>'); 
-                  a.document.write('<body>'); 
-                  a.document.write('<div style="padding-top: 50%;;padding-bottom:50%">'); 
-                  a.document.write(divContents); 
-                  a.document.write('</div></body></html>'); 
-                  a.document.close(); 
-                  a.print(); 
-            });
+        $('#print').on('click', function() {
+            var divContents =  $('#barPrint').html();
+            var code = 'AL SHAHIN METAL INDUSTRIAL'
+            var a = window.open();
+            a.document.write('<html>'); 
+            a.document.write('<body>'); 
+            a.document.write('<div>'); 
+            a.document.write(divContents); 
+            a.document.write('</div></body></html>'); 
+            a.document.close(); 
+            a.print(); 
+        });
 
-            $('body').on('click','button.btn_allocate',function () {
+        $('body').on('click','button.btn_allocate',function () {
             var entry_id = parseInt($(this).parent().find('input.entry_allocated').val());
             var allocated_qty = parseFloat($(this).parent().find('input.allocated_qty').val());
             if (isNaN(entry_id) || isNaN(allocated_qty) || entry_id < 1 || allocated_qty < 0.0001) {
@@ -62,8 +65,6 @@
                 $('select#maintenance_requset').select2().trigger('change');
                 $('div#modal_allocate').modal();
             }
-        });
-           
+        });   
     });
-
 </script>
