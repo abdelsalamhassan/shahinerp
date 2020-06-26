@@ -5,12 +5,12 @@ namespace Modules\Maintenance\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Modules\Maintenance\Entities\MaintenanceEntry;
 use Modules\Maintenance\Entities\MaintenanceInvoice;
 use Modules\Maintenance\Entities\MaintenanceItem;
 use Modules\Maintenance\Entities\MaintenanceRequest;
 use Modules\Maintenance\Entities\MaintenanceRequestItem;
-use Auth;
 use Illuminate\Support\Facades\DB;
 
 class MaintenanceEntriesController extends Controller
