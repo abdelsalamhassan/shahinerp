@@ -156,14 +156,14 @@ class KitchenRequestsController extends Controller
         }
         if(!(
             $kitchen_request->is_saved && (
-                (($kitchen_request->is_approved === null) && Auth::user()->hasPermission('Stores Approval','Update'))))
+                (($kitchen_request->is_approved === null) && Auth::user()->hasPermission('Kitchen Requests Approval','Update'))))
         ){
             abort(403);
         }
         $request->validate([
             'is_approved' => 'required|boolean'
         ]);
-        if(($kitchen_request->is_approved === null) && Auth::user()->hasPermission('Stores Approval','Update')){
+        if(($kitchen_request->is_approved === null) && Auth::user()->hasPermission('Kitchen Requests Approval','Update')){
             if($kitchen_request->is_approved){
                 return back()->withErrors(['error_msg'=>'تم تعديل حالة الموافقة على طلب الشراء من قبل المستودعات مسبقا']);
             }

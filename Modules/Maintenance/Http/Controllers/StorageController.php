@@ -6,6 +6,7 @@ use foo\bar;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Modules\Maintenance\Entities\MaintenanceItem;
 use Modules\Maintenance\Entities\MaintenanceStorage;
 use Illuminate\Validation\Rule;
@@ -19,7 +20,9 @@ class StorageController extends Controller
      */
     public function index()
     {
-
+        if(!Auth::user()->hasPermission('Maintenance Stores','Read') && !Auth::user()->hasPermission('Maintenance Stores','Create')){
+            abort(403);
+        }
         $pageTitle="Maintenance";
         $storages=MaintenanceStorage::all();
 
@@ -32,11 +35,11 @@ class StorageController extends Controller
      * Show the form for creating a new resource.
      * @return Response
      */
-    public function create()
+  /*  public function create()
     {
 
 //        return view('maintenance::storages.create',compact('pageTitle'));
-    }
+    }*/
 
     /**
      * Store a newly created resource in storage.
@@ -46,14 +49,14 @@ class StorageController extends Controller
     public function store(Request $request , MaintenanceStorage $storage)
     {
 
-
-
+        if(!Auth::user()->hasPermission('Maintenance Stores','Create')){
+            abort(403);
+        }
         $request->validate([
                 'storage_name_ar'=>'required|string|min:2|unique:maintenance_storages,storage_name_ar'.$storage->id,
                 'storage_name_en'=>'required|string|min:2|unique:maintenance_storages,storage_name_en'.$storage->id,
                 'location'=>'required'
             ]);
-
 
         $storages = new  MaintenanceStorage($request->all());
         if($storages->save()){
@@ -70,10 +73,10 @@ class StorageController extends Controller
      * @param int $id
      * @return Response
      */
-    public function show($id)
+   /* public function show($id)
     {
         return view('maintenance::show');
-    }
+    }*/
 
     /**
      * Show the form for editing the specified resource.
@@ -82,6 +85,9 @@ class StorageController extends Controller
      */
     public function edit(MaintenanceStorage $storage)
     {
+        if(!Auth::user()->hasPermission('Maintenance Stores','Update')){
+            abort(403);
+        }
         $pageTitle = 'تعديل مادة';
 
 //
@@ -91,6 +97,9 @@ class StorageController extends Controller
     public function update(Request $request, MaintenanceStorage $storage)
     {
 
+        if(!Auth::user()->hasPermission('Maintenance Stores','Update')){
+            abort(403);
+        }
         $request->validate([
             'storage_name_ar'=>[
                 'required',
@@ -129,6 +138,9 @@ class StorageController extends Controller
      */
     public function destroy(MaintenanceStorage $storage)
     {
+        if(!Auth::user()->hasPermission('Maintenance Stores','Delete')){
+            abort(403);
+        }
         if($storage->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
         }else{

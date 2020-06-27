@@ -5,6 +5,7 @@ namespace Modules\Maintenance\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Modules\Maintenance\Entities\MaintenanceSupplier;
 //use Sabberworm\CSS\Rule\Rule;
 use Illuminate\Validation\Rule;
@@ -17,6 +18,9 @@ class SupplierController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Maintenance Suppliers','Read') && !Auth::user()->hasPermission('Maintenance Suppliers','Create')){
+            abort(403);
+        }
         $pageTitle = 'الموردين';
         $suppliers = MaintenanceSupplier::all();
         return view('maintenance::suppliers.index',compact('pageTitle','suppliers'));
@@ -24,14 +28,17 @@ class SupplierController extends Controller
     }//End Of Index Function
 
 
-    public function create()
+    /*public function create()
     {
         return view('maintenance::create');
-    }
+    }*/
 
 
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Maintenance Suppliers','Create')){
+            abort(403);
+        }
         $request->validate([
            'supplier_name_ar' => 'required|string|min:2',
            'supplier_name_en' => 'required|string|min:2',
@@ -54,15 +61,18 @@ class SupplierController extends Controller
     }//End Of Store Function
 
 
-    public function show($id)
+    /*public function show($id)
     {
         return view('maintenance::show');
-    }
+    }*/
 
 
     public function edit(MaintenanceSupplier $supplier )
     {
 
+        if(!Auth::user()->hasPermission('Maintenance Suppliers','Update')){
+            abort(403);
+        }
         $pageTitle = 'تعديل المورد';
         return view('maintenance::suppliers.edit',compact(['pageTitle','supplier']));
 
@@ -72,6 +82,9 @@ class SupplierController extends Controller
     public function update(Request $request , MaintenanceSupplier $supplier)
     {
 
+        if(!Auth::user()->hasPermission('Maintenance Suppliers','Update')){
+            abort(403);
+        }
 
        $request->validate([
            'supplier_name_ar' => [
@@ -104,6 +117,9 @@ class SupplierController extends Controller
 
     public function destroy(MaintenanceSupplier $supplier)
     {
+        if(!Auth::user()->hasPermission('Maintenance Suppliers','Delete')){
+            abort(403);
+        }
         if ($supplier->delete())
         {
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
