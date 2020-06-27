@@ -21,8 +21,8 @@
     <!-- bootstrap-select CSS -->
     <link href="{{asset('vendors/bower_components/bootstrap-select/dist/css/bootstrap-select.min.css')}}" rel="stylesheet" type="text/css"/>
 
-   
-
+     <!-- Toast CSS -->
+     <link href="{{asset('vendors/bower_components/jquery-toast-plugin/dist/jquery.toast.min.css')}}" rel="stylesheet" type="text/css">
      <!-- Data table CSS -->
       <link href="{{asset('vendors/bower_components/datatables/media/css/jquery.dataTables.min.css')}}" rel="stylesheet" type="text/css"/>
       <link href="{{asset('vendors/bower_components/datatables/media/css/buttons.dataTable.min.css')}}" rel="stylesheet" type="text/css"/>

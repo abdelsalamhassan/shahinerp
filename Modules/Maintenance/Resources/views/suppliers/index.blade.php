@@ -11,7 +11,7 @@
             </div>
             <div class="panel-heading">
                 <div class="pull-left">
-                    <h6 class="panel-title txt-dark">إضافة مورد جديد </h6>
+                    <h6 class="panel-title txt-dark"> {{__('maintenance::maintenance.add_new_supplier')}}  </h6>
                 </div>
                 <div class="pull-right">
                     <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -29,29 +29,29 @@
                             @method('POST')
 
                             <div class="form-group">
-                                <label for="">اسم المورد بالعربى</label>
+                                <label for=""> {{__('maintenance::maintenance.arabic_supplier_name')}}  </label>
                                 <input type="text" name="supplier_name_ar" class="form-control input-sm" value="{{old('supplier_name_ar')}}" >
                             </div>
                             <div class="form-group">
-                                <label for="">اسم المورد انجليزى</label>
+                                <label for="">{{__('maintenance::maintenance.english_supplier_name')}} </label>
                                 <input type="text" name="supplier_name_en"  class="form-control input-sm" value="{{old('supplier_name_en')}}" >
                             </div>
                             <div class="form-group">
-                                <label for="">عنوان المورد </label>
+                                <label for=""> {{__('maintenance::maintenance.supplier_address')}} </label>
                                 <input type="text" name="supplier_address"  class="form-control input-sm" value="{{old('supplier_address')}}" >
                             </div>
                             <div class="form-group">
-                                <label for="">تليفون  المورد </label>
+                                <label for="">  {{__('maintenance::maintenance.supplier_mobile')}} </label>
                                 <input type="text" name="supplier_phone"  class="form-control input-sm" value="{{old('supplier_phone')}}" >
                             </div>
                             <div class="form-group">
-                                <label for="">   Website </label>
+                                <label for="">   {{__('maintenance::maintenance.supplier_website')}} </label>
                                 <input type="text" name="supplier_website"  class="form-control input-sm" value="{{old('supplier_website')}}"  placeholder="http://example.com">
                             </div>
 
 
                             <div class="form-group pt-30 col-md-2">
-                                <button type="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button"> اضافة</button>
+                                <button type="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button"> {{__('maintenance::maintenance.options')}}</button>
                             </div>
 
                         </form>
@@ -65,7 +65,7 @@
         <div class="panel panel-default border-panel card-view">
             <div class="panel-heading">
                 <div class="pull-left">
-                    <h6 class="panel-title txt-dark"> الموردين</h6>
+                    <h6 class="panel-title txt-dark"> {{__('maintenance::maintenance.suppliers')}}</h6>
                 </div>
                 <div class="clearfix"></div>
             </div><br>
@@ -80,12 +80,12 @@
                                 <thead class="bg-primary txt-light">
                                 <tr>
                                     <th>#</th>
-                                    <th>arabic name</th>
-                                    <th>english name</th>
-                                    <th>Address</th>
-                                    <th>Phone</th>
-                                    <th>Website</th>
-                                    <th>options</th>
+                                    <th>{{__('maintenance::maintenance.arabic_supplier_name')}}</th>
+                                    <th>{{__('maintenance::maintenance.english_supplier_name')}}</th>
+                                    <th>{{__('maintenance::maintenance.supplier_address')}}</th>
+                                    <th>{{__('maintenance::maintenance.supplier_mobile')}}</th>
+                                    <th>{{__('maintenance::maintenance.supplier_website')}}</th>
+                                    <th>{{__('maintenance::maintenance.options')}}</th>
                                 </tr>
                                 </thead>
 

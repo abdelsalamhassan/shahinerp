@@ -9,7 +9,7 @@
                      </div>
                      <div class="panel-heading">
                             <div class="pull-left">
-                                   <h6 class="panel-title txt-dark">إضافة مخزن جديد</h6>
+                                   <h6 class="panel-title txt-dark">{{__('maintenance::maintenance.edit_unit')}}</h6>
                             </div>
                             <div class="pull-right">
                                    <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -28,17 +28,17 @@
                                                  @method('PUT')
 
                                                  <div class="form-group">
-                                                        <label for="">اسم المخزن بالعربى</label>
+                                                        <label for="">{{__('maintenance::maintenance.arabic_unit_name')}}  </label>
                                                         <input type="text" name="unit_name_ar" class="form-control input-sm" value="{{$unit->unit_name_ar}}" >
                                                  </div>
                                                  <div class="form-group">
-                                                        <label for="">اسم المخزن انجليزى</label>
+                                                        <label for="">{{__('maintenance::maintenance.english_unit_name')}}</label>
                                                         <input type="text" name="unit_name_en"  class="form-control input-sm" value="{{$unit->unit_name_en}}">
                                                  </div>
 
 
                                                  <div class="form-group pt-30 col-md-2">
-                                                        <button type="submit" class="glyphicon glyphicon-plus btn btn-primary "> تعديل</button>
+                                                        <button type="submit" class="glyphicon glyphicon-plus btn btn-primary "> {{__('maintenance::maintenance.edit')}}</button>
                                                  </div>
 
                                           </form>

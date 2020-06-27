@@ -6,7 +6,7 @@
         <div class="panel panel-default border-panel card-view">
             <div class="panel-heading">
                 <div class="pull-left">
-                    <h6 class="panel-title txt-dark">مخرجات المستودع</h6>
+                    <h6 class="panel-title txt-dark">{{__('maintenance::maintenance.warehouse_outputs')}}</h6>
                 </div>
                 <div class="clearfix"></div>
             </div>
@@ -21,8 +21,8 @@
                                     <th>#</th>
                                     <th>{{__('vms::vehicle.store_item_name')}}</th>
                                     <th>{{__('vms::vehicle.quantity')}}</th>
-                                    <th>المخرجات بالوحدة الفرعية</th>
-                                    <th>اجمالي السعر</th>
+                                    <th>{{__('maintenance::maintenance.secondary_unit')}}</th>
+                                    <th>{{__('maintenance::maintenance.total_price')}} </th>
                                     @if(!$storeIssues->is_saved)
                                     <th>{{__('vms::vehicle.options')}}</th>
                                     @endif

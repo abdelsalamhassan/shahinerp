@@ -12,7 +12,7 @@
             </div>
             <div class="panel-heading">
                 <div class="pull-left">
-                    <h6 class="panel-title txt-dark">إضافة ماكينة </h6>
+                    <h6 class="panel-title txt-dark">{{__('maintenance::maintenance.add_machine')}} </h6>
                 </div>
                 <div class="pull-right">
                     <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -30,11 +30,11 @@
                             @method('POST')
 
                             <div class="form-group">
-                                <label for="">اسم الماكينه بالعربى</label>
+                                <label for="">{{__('maintenance::maintenance.arabic_machine_name')}}</label>
                                 <input type="text" name="machine_name_ar"  class="form-control input-sm" value="{{old('machine_name_ar')}}" >
                             </div>
                             <div class="form-group">
-                                <label for="">اسم الماكينه انجليزى</label>
+                                <label for="">{{__('maintenance::maintenance.english_machine_name')}}ى</label>
                                 <input type="text" name="machine_name_en" id="machine_name_en" class="form-control input-sm machine_name_en" value="{{old('machine_name_en')}}" >
                             </div>
                             {{--<div class="form-group">--}}
@@ -43,12 +43,12 @@
                             {{--</div>--}}
 
                             <div class="form-group col-md-12">
-                                <label class="control-label mb-10ext-right"> اختر صوره</label>
+                                <label class="control-label mb-10ext-right"> {{__('maintenance::maintenance.choose')}}</label>
                                 <div class="fileinput fileinput-new input-group" data-provides="fileinput">
                                     <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
-                                    <span class="input-group-addon fileupload btn btn-info btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">Choose Photo </span>
+                                    <span class="input-group-addon fileupload btn btn-info btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">{{__('maintenance::maintenance.choose')}} </span>
                                         <input type="file" name="machine_photo" value="{{old('machine_photo')}}" >
-                                    </span> <a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text"> Remove</span></a>
+                                    </span> <a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text"> {{__('maintenance::maintenance.remove')}}</span></a>
                                 </div>
                             </div>
 
@@ -59,13 +59,13 @@
                                 <input type="text" name="machine_ami"  class="form-control input-sm machine_ami" value="{{old('machine_ami')}}" >
                             </div>
                             <div class="form-group">
-                                <label for=""> وصف الماكينه </label>
+                                <label for=""> {{__('maintenance::maintenance.machine_description')}} </label>
                                 <input type="text" id="machine_description" name="machine_description" class="form-control input-sm machine_description" value="{{old('machine_description')}}" >
                             </div>
                             <div class="form-group col-md-2">
-                                <label class="control-label mb-10 text-left">اسم المخزن </label>
+                                <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.store_name')}} </label>
                                 <select name="maintenance_storage_id" id="maintenance_storage_id" required class="select2" style="direction: ltr" >
-                                    <option> موقع الماكينه </option>
+                                    <option> {{__('maintenance::maintenance.machine_location')}} </option>
                                     @forelse($storages as $storage)
                                         <option value="{{$storage->id}}" @if($storage->id == old('maintenance_storage_id')) selected @endif>{{$storage->storage_name_ar}}</option>
                                     @empty
@@ -73,7 +73,7 @@
                                 </select>
                             </div>
                             <div class="form-group pt-30 col-md-2">
-                                <button machine="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button"> اضافة</button>
+                                <button machine="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button"> {{__('maintenance::maintenance.add')}}</button>
                             </div>
 
                         </form>
@@ -88,7 +88,7 @@
         <div class="panel panel-default border-panel card-view">
             <div class="panel-heading">
                 <div class="pull-left">
-                    <h6 class="panel-title txt-dark"> الأرفف </h6>
+                    <h6 class="panel-title txt-dark"> {{__('maintenance::maintenance.machines')}} </h6>
                 </div>
                 <div class="clearfix"></div>
             </div><br>
@@ -100,14 +100,14 @@
                                 <thead class="bg-primary txt-light">
                                 <tr>
                                     <th>#</th>
-                                    <th>arabic name</th>
-                                    <th>english name</th>
+                                    <th>{{__('maintenance::maintenance.arabic_machine_name')}}</th>
+                                    <th>{{__('maintenance::maintenance.english_machine_name')}}</th>
                                     {{--<th>Equipment Number</th>--}}
-                                    <th>photo</th>
+                                    <th>{{__('maintenance::maintenance.photo')}}</th>
                                     <th>AMI</th>
-                                    <th>Description</th>
-                                    <th>storage</th>
-                                    <th>options</th>
+                                    <th>{{__('maintenance::maintenance.machine_description')}}</th>
+                                    <th>{{__('maintenance::maintenance.store_name')}}</th>
+                                    <th>{{__('maintenance::maintenance.options')}}</th>
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -162,13 +162,13 @@
             $('button.result').click(function(){
                 var clickedButton = $(this);
                 swal({
-                    title: "هل تريد حقا حذف العنصر ؟",
-                    text: "سيتم حذف العنصر نهائيا من النظام",
+                    title: "{{__('maintenance::maintenance.delete_element')}}",
+                    text: "{{__('maintenance::maintenance.remove_element')}}",
                     type: "warning",
                     showCancelButton: true,
                     dangerMode: true,
-                    confirmButtonText: "حذف العنصر",
-                    cancelButtonText: "إلغاء",
+                    confirmButtonText: "{{__('maintenance::maintenance.remove')}}",
+                    cancelButtonText: "{{__('maintenance::maintenance.close')}}",
                     closeOnConfirm: false
                 }, function(isConfirmed){
                     if(isConfirmed){
