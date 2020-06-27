@@ -25,6 +25,9 @@ class ItemController extends Controller
     public function index(Request $request)
     {
 
+        if(!Auth::user()->hasPermission('Maintenance Store Items','Read') && !Auth::user()->hasPermission('Maintenance Store Items','Create')){
+            abort(403);
+        }
         $pageTitle = 'الأصناف';
         $items = MaintenanceItem::all();
         $units = MaintenanceUnit::all();
@@ -39,16 +42,19 @@ class ItemController extends Controller
     }
     //End Of index function
 
-    public function create()
+    /*public function create()
     {
         return view('maintenance::create');
 
-    }//End Of Create Function
+    }//End Of Create Function*/
 
 
     public function store(StoreItemRequest $request , MaintenanceItem $item)
     {
 
+        if(!Auth::user()->hasPermission('Maintenance Store Items','Create')){
+            abort(403);
+        }
         $items = new MaintenanceItem([
             'item_name_ar'=>$request->item_name_ar,
             'item_name_en'=>$request->item_name_en,
@@ -80,19 +86,23 @@ class ItemController extends Controller
         {
             return back()->withErrors('error_msg','فشلت عملية الاضافه')->withInput($request->input());
         }
-        
+
     }
   //End Of Store function
 
-    public function show($id)
+    /*public function show($id)
     {
         return view('maintenance::show');
 
-    }//End Of Show function
+    }//End Of Show function*/
 
 
     public function edit( MaintenanceItem $item )
     {
+
+        if(!Auth::user()->hasPermission('Maintenance Store Items','Update')){
+            abort(403);
+        }
         $pageTitle = 'تعديل الصنف';
      //   $item = MaintenanceItem::all();
         $units = MaintenanceUnit::all();
@@ -107,6 +117,9 @@ class ItemController extends Controller
     public function update(UpdateItemRequest $request, MaintenanceItem $item)
     {
 
+        if(!Auth::user()->hasPermission('Maintenance Store Items','Update')){
+            abort(403);
+        }
         if ($request->hasFile('item_image')) {
 
             Storage::delete($item->item_image);
@@ -145,6 +158,9 @@ class ItemController extends Controller
 
     public function destroy(MaintenanceItem $item)
     {
+        if(!Auth::user()->hasPermission('Maintenance Store Items','Delete')){
+            abort(403);
+        }
         if ($item->delete())
         {
             Storage::delete($item->item_image);

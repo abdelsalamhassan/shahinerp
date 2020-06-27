@@ -46,7 +46,7 @@
     "Management" : "إدارة النظام",
     "Vehicles Properties" : "خصائص المركبات",
     "Workshop Inventory" : "مستودع الورشة",
-    "Maintenance" : "صيانة المركبات",
+    "Maintenance" : "الصيانة",
     "KitchenInventory" : "مستودع المطبخ",
     "Kitchen Suppliers" : "الموردين",
     "Kitchen Units" : "وحدات التخزين",
@@ -55,6 +55,21 @@
     "Kitchen Requests" : "طلبات الشراء",
     "Kitchen Stock" : "مستوي المخزون",
     "Issue Orders" : "أوامر الصرف",
-    "Kitchen Reports" : "تقارير المطبخ"
+    "Kitchen Reports" : "تقارير المطبخ",
+
+    "Maintenance Stores":"مستودعات الصيانة",
+    "Maintenance Store Shelves":"أرفف المستودعات",
+    "Maintenance Suppliers":"الموردين",
+    "Maintenance Store Item Types":"أنواع المواد",
+    "Maintenance Store Item Units":"وحدات التخزين",
+    "Maintenance Store Items":"مواد المستودع",
+    "Maintenance Store Entries":"مدخلات المستودع",
+    "Maintenance Store Allocations":"حجوزات المواد",
+    "Maintenance Purchase Requests":"طلبات الشراء",
+    "Maintenance Invoices":"فواتير الشراء",
+    "Maintenance Issue Orders":"أوامر الصرف",
+    "Maintenance Requests":"أوامر الصيانة",
+    "Maintenance Machines":"الماكينات",
+    "Maintenance Machine users":"مسؤولى الماكينات"
 
 }

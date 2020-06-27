@@ -4,6 +4,7 @@ namespace Modules\Maintenance\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Modules\Maintenance\Entities\MaintenanceType;
 
 class TypeController extends Controller
@@ -14,6 +15,9 @@ class TypeController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Maintenance Store Item Types','Read') && !Auth::user()->hasPermission('Maintenance Store Item Types','Create')){
+            abort(403);
+        }
         $pageTitle = 'الأنواع';
         $types = MaintenanceType::all();
         return view('maintenance::types.index',compact(['pageTitle','types']));
@@ -23,10 +27,10 @@ class TypeController extends Controller
      * Show the form for creating a new resource.
      * @return Response
      */
-    public function create()
+    /*public function create()
     {
         return view('maintenance::types.create');
-    }
+    }*/
 
     /**
      * Store a newly created resource in storage.
@@ -35,6 +39,9 @@ class TypeController extends Controller
      */
     public function store(Request $request , MaintenanceType $type)
     {
+        if(!Auth::user()->hasPermission('Maintenance Store Item Types','Create')){
+            abort(403);
+        }
         $request->validate([
             'type_name_ar'=>'required|string|min:2|unique:maintenance_types,type_name_ar'.$type->id,
             'type_name_en'=>'required|string|min:2|unique:maintenance_types,type_name_en'.$type->id,
@@ -57,10 +64,10 @@ class TypeController extends Controller
      * @param int $id
      * @return Response
      */
-    public function show($id)
+    /*public function show($id)
     {
         return view('maintenance::show');
-    }
+    }*/
 
     /**
      * Show the form for editing the specified resource.
@@ -69,6 +76,9 @@ class TypeController extends Controller
      */
     public function edit(MaintenanceType $type)
     {
+        if(!Auth::user()->hasPermission('Maintenance Store Item Types','Update')){
+            abort(403);
+        }
         $pageTitle = 'تعديل ';
 
         return view('maintenance::types.edit',compact(['pageTitle','type']));
@@ -82,6 +92,9 @@ class TypeController extends Controller
      */
     public function update(Request $request, MaintenanceType $type)
     {
+        if(!Auth::user()->hasPermission('Maintenance Store Item Types','Update')){
+            abort(403);
+        }
         $request->validate([
            'type_name_ar'=>'required|string|min:2|unique:maintenance_types,type_name_ar'.$type->id,
             'type_name_en'=>'required|string|min:2|unique:maintenance_types,type_name_en'.$type->id,
@@ -105,6 +118,9 @@ class TypeController extends Controller
      */
     public function destroy(MaintenanceType $type)
     {
+        if(!Auth::user()->hasPermission('Maintenance Store Item Types','Delete')){
+            abort(403);
+        }
 
         if($type->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
