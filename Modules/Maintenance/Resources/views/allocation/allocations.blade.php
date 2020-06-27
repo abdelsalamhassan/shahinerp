@@ -4,7 +4,8 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">كميات المواد المحجوزة بالمستودع</h6>
+                        <h6 class="panel-title txt-dark">{{__('maintenance::maintenance. reserve_material_quantity')}}
+                        </h6>
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -15,7 +16,8 @@
                                 <li class="active" role="presentation">
                                     <a aria-expanded="true" data-toggle="tab"
                                        role="tab" id="free_quantities_tab_lnk"
-                                       href="#free_quantities_table_tab">مواد الحجز بالمستودع </a>
+                                       href="#free_quantities_table_tab"> {{__('maintenance::maintenance.reserved_material')}}
+                                    </a>
                                 </li>
                             </ul>
                             <div class="tab-content" id="store_quantities_tab">
@@ -26,12 +28,12 @@
                                                 <thead class="bg-primary txt-light">
                                                 <tr>
                                                     <th>#</th>
-                                                    <th>كود الادخال</th>
-                                                    <th>إسم الصنف</th>
-                                                    <th> الكمية بالوحدة الرئيسية</th>
-                                                    <th> الكمية بالوحدة الفرعية</th>
-                                                    <th> السعر </th>
-                                                    <th> تحرير المواد</th>
+                                                    <th>{{__('maintenance::maintenance.entry_code')}}</th>
+                                                    <th>{{__('maintenance::maintenance.item_name')}} </th>
+                                                    <th> {{__('maintenance::maintenance.primary_unit')}}</th>
+                                                    <th>{{__('maintenance::maintenance.secondary_unit')}}</th>
+                                                    <th> {{__('maintenance::maintenance.price')}} </th>
+                                                    <th>{{__('maintenance::maintenance.allocate_material')}}</th>
                                                 </tr>
                                                 </thead>
                                                 <tbody>
@@ -99,14 +101,14 @@
             <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                    <h5 class="modal-title">الغاء تخصيص مواد من المستودعات</h5>
+                    <h5 class="modal-title">{{__('maintenance::maintenance.deallocate_material')}}</h5>
                 </div>
                 <div class="modal-body">
                     <div class="form-wrap" id="deallocation">
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">{{__('maintenance::maintenance.close')}}</button>
                 </div>
             </div>
         </div>

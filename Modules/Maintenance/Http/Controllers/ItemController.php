@@ -67,6 +67,7 @@ class ItemController extends Controller
             'added_by'=>Auth::id(),
         ]);
 
+        
         if ($request->hasFile('item_image')) {
             $filePath = $request->file('item_image')->store('public/items_image');
 

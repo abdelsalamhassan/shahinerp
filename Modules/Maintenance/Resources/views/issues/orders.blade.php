@@ -20,13 +20,13 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">طلبات المستودع</h6>
+                        <h6 class="panel-title txt-dark">{{__('maintenance::maintenance.orders')}} </h6>
                     </div>
                     <div class="pull-right">
 
                         <button id="createOrder"
                                 class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
-                            <span class="btn-text">أمر صرف جديد</span>
+                            <span class="btn-text">{{__('maintenance::maintenance.new_issue')}}</span>
                             <span class="btn-label">
                                     <i class="fa fa-plus"></i>
                                 </span>
@@ -43,14 +43,14 @@
                                     <thead class="bg-primary txt-light">
                                     <tr>
                                         <th>#</th>
-                                        <th>رقم أمر الصرف</th>
-                                        <th>تاريخ أمر الصرف</th>
-                                        <th>حالة طلب المستودع</th>
-                                        <th>تكلفة طلب المستودع</th>
-                                        <th>الملاحظات</th>
-                                        <th>أضيف بواسطة</th>
-                                        <th>أضيف بتاريخ</th>
-                                        <th>الخيارات</th>
+                                        <th> {{__('maintenance::maintenance.issue_order_number')}}</th>
+                                        <th> {{__('maintenance::maintenance.issue_order_date')}}</th>
+                                        <th> {{__('maintenance::maintenance.request_status')}}</th>
+                                        <th> {{__('maintenance::maintenance.order_cost')}}</th>
+                                        <th> {{__('maintenance::maintenance.notes')}} </th>
+                                        <th> {{__('maintenance::maintenance.added_by')}}</th>
+                                        <th> {{__('maintenance::maintenance.added_at')}}</th>
+                                        <th>{{__('maintenance::maintenance.options')}}</th>
                                     </tr>
                                     </thead>
 
@@ -62,18 +62,18 @@
                                             <td>{{$issueOrder->date}}</td>
                                             <td>
                                                 @if(!$issueOrder->is_saved)
-                                                    <span class="label label-default font-15 bold">تحت الإنشاء</span>
+                                                    <span class="label label-default font-15 bold">{{__('maintenance::maintenance.under_creation')}}</span>
                                                 @elseif($issueOrder->is_saved)
-                                                    <span class="label label-success font-15 bold">تم حفظ أمر الصرف</span>
+                                                    <span class="label label-success font-15 bold"> {{__('maintenance::maintenance.order_saved')}}</span>
                                                 @else
-                                                    <span class="label label-warning font-15 bold">غير معرف</span>
+                                                    <span class="label label-warning font-15 bold"> {{__('maintenance::maintenance.unknown')}}</span>
                                                 @endif
                                             </td>
                                             <td>
                                                 @if($issueOrder->is_saved)
                                                     {{$issueOrder->total_price}}
                                                 @else
-                                                    <span class="label label-warning font-15 bold">غير معرف يجب حفظ امر الاخراج</span>
+                                                    <span class="label label-warning font-15 bold"> {{__('maintenance::maintenance.issue_order_must_saved')}}  </span>
                                                 @endif
                                             </td>
 

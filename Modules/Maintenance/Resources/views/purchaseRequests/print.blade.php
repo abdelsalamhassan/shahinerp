@@ -119,7 +119,7 @@
     <table style="width:100%;font-family:tahoma;font-size:12px;" cellpadding="0" cellspacing="0" border="0">
         <thead>
         <tr>
-            <th colspan="5" class="head_table" style="text-align:center;"><p style="font-size:12px;font-family:Droidkufi;">محتويات طلب الشراء</p><p style="font-size:12px;margin-top:-10px;">Purchase Request Content</p></th>
+            <th colspan="5" class="head_table" style="text-align:center;"><p style="font-size:12px;font-family:Droidkufi;"> {{__('maintenance::maintenance.purchase_content')}}</p><p style="font-size:12px;margin-top:-10px;">{{__('maintenance::maintenance.purchase_content')}}</p></th>
         </tr>
         <tr style="background:#eee;">
             <th class="second_head_table" style="text-align:center;">
@@ -127,20 +127,20 @@
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">S</p>
             </th>
             <th class="second_head_table" style="text-align:center;">
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">إســــــــم الصنـــــف</p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> {{__('maintenance::maintenance.item_name')}} </p>
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">Item Description</p>
             </th>
             <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">الكمية المطلوبة</p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> {{__('maintenance::maintenance.quantity')}}</p>
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">Request Quantity</p>
             </th>
             <th class="second_head_table" style="text-align:center;">
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">الكمية بالمستودع</p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> {{__('maintenance::maintenance.stock_quantity')}}</p>
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">Stock Quantity</p>
             </th>
             <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
-                <p style="margin-top:1px;margin-bottom:3px;font-size:11px;font-family:Droidkufi;direction:rtl;">الـمــــــلاحظـــــات</p>
-                <p style="margin-top:1px;margin-bottom:3px;font-size:12px;">Notes</p>
+                <p style="margin-top:1px;margin-bottom:3px;font-size:11px;font-family:Droidkufi;direction:rtl;"> {{__('maintenance::maintenance.notes')}}</p>
+                <p style="margin-top:1px;margin-bottom:3px;font-size:12px;">{{__('maintenance::maintenance.notes')}}</p>
             </th>
         </tr>
         </thead>

@@ -6,7 +6,7 @@
         <div class="panel panel-default border-panel card-view">
             <div class="panel-heading">
                 <div class="pull-left">
-                    <h6 class="panel-title txt-dark">تفاصيل الغاء التخصيص للمواد</h6>
+                    <h6 class="panel-title txt-dark">{{__('maintenance::maintenance.delallocate_details')}}</h6>
                 </div>
                 <div class="clearfix"></div>
             </div>
@@ -21,11 +21,11 @@
                                     <th>#</th>
                                     <th>رقم الحجز</th>
                                     <th>{{__('vms::vehicle.store_item_name')}}</th>
-                                    <th>المخرجات بالوحدة الفرعية</th>
-                                    <th>سعر الوحدة الفرعية</th>
-                                    <th>اجمالي السعر</th>
-                                    <th>المستخدم</th>
-                                    <th>التاريخ</th>
+                                    <th>{{__('maintenance::maintenance.secondary_unit')}}/th>
+                                    <th>{{__('maintenance::maintenance.secondary_unit_price')}}</th>
+                                    <th>{{__('maintenance::maintenance.total_price')}} </th>
+                                    <th>{{__('maintenance::maintenance.user')}}</th>
+                                    <th>{{__('maintenance::maintenance.date')}}</th>
                                 </tr>
                                 </thead>
 
