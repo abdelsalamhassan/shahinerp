@@ -18,16 +18,15 @@ $(document).ready(function () {
 $(window).on("load", function () {
     window.setTimeout(function () {
         $.toast({
-            heading: "Welcome to Grandin",
-            text:
-                "Use the predefined ones, or specify a custom position object.",
+            heading: "Welcome to Maintenance",
+            text:"Maintenance Analytics",
             position: "top-left",
-            icon: "",
+            icon: "info",
             loaderBg: "#e3c94b",
             hideAfter: 3500,
             stack: 6,
         });
-    }, 3000);
+    }, 1500);
 });
 /*****Load function* end*****/
 
