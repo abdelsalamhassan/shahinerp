@@ -5,6 +5,7 @@ namespace Modules\Maintenance\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 use Modules\Maintenance\Entities\MaintenanceShelve;
 use Modules\Maintenance\Entities\MaintenanceStorage;
@@ -14,6 +15,9 @@ class ShelveController extends Controller
 
     public function index(Request $request)
     {
+        if(!Auth::user()->hasPermission('Maintenance Store Shelves','Read') && !Auth::user()->hasPermission('Maintenance Store Shelves','Create')){
+            abort(403);
+        }
         $pageTitle = 'الأرفف';
         $shelves = MaintenanceShelve::all();
 
@@ -24,15 +28,18 @@ class ShelveController extends Controller
     }//end of index function
 
 
-    public function create()
+    /*public function create()
     {
         return view('maintenance::create');
-    }
+    }*/
 
 
     public function store(Request $request , MaintenanceShelve $shelve)
     {
 
+        if(!Auth::user()->hasPermission('Maintenance Store Shelves','Create')){
+            abort(403);
+        }
       $request->validate([
             'shelve_name_ar' => 'required|string|min:2|unique:maintenance_shelves,shelve_name_ar'.$shelve->id,
             'shelve_name_en' => 'required|string|min:2|unique:maintenance_shelves,shelve_name_en'.$shelve->id,
@@ -54,14 +61,17 @@ class ShelveController extends Controller
     }//end of store function
 
 
-    public function show($id)
+    /*public function show($id)
     {
         return view('maintenance::show');
-    }
+    }*/
 
 
     public function edit(MaintenanceShelve $shelve )
     {
+        if(!Auth::user()->hasPermission('Maintenance Store Shelves','Update')){
+            abort(403);
+        }
         $pageTitle = 'تعديل الارفف';
         $storages = MaintenanceStorage::all();
         return view('maintenance::shelves.edit',compact(['shelve','storages','pageTitle']));
@@ -70,6 +80,9 @@ class ShelveController extends Controller
 
     public function update(Request $request, MaintenanceShelve $shelve)
     {
+        if(!Auth::user()->hasPermission('Maintenance Store Shelves','Update')){
+            abort(403);
+        }
               $request->validate([
             'shelve_name_ar' => [
                 'required',
@@ -104,6 +117,9 @@ class ShelveController extends Controller
 
     public function destroy(MaintenanceShelve $shelve)
     {
+        if(!Auth::user()->hasPermission('Maintenance Store Shelves','Delete')){
+            abort(403);
+        }
         if ($shelve->delete()) {
             return back()->with('success_msg', 'تمت عملية الحذف بنجاح');
         } else

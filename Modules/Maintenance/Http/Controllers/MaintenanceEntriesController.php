@@ -5,12 +5,12 @@ namespace Modules\Maintenance\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Modules\Maintenance\Entities\MaintenanceEntry;
 use Modules\Maintenance\Entities\MaintenanceInvoice;
 use Modules\Maintenance\Entities\MaintenanceItem;
 use Modules\Maintenance\Entities\MaintenanceRequest;
 use Modules\Maintenance\Entities\MaintenanceRequestItem;
-use Auth;
 use Illuminate\Support\Facades\DB;
 
 class MaintenanceEntriesController extends Controller
@@ -22,6 +22,9 @@ class MaintenanceEntriesController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Maintenance Store Entries','Read')){
+            abort(403);
+        }
         $pageTitle = 'Maintenance Entries';
         $entries = MaintenanceEntry::whereHas(
             'MaintenanceInvoice', function ($query) {
@@ -42,7 +45,9 @@ class MaintenanceEntriesController extends Controller
      */
     public function show(MaintenanceEntry $entry)
     {
-        // dd($entry);
+        if(!Auth::user()->hasPermission('Maintenance Store Entries','Read')){
+            abort(403);
+        }
         $pageTitle = 'Entry Transactions';
         $entry = $entry->load(['issues', 'allocations']);
 
@@ -58,9 +63,9 @@ class MaintenanceEntriesController extends Controller
      */
     public function addInvoiceItem(Request $request, MaintenanceInvoice $purchaseInvoice)
     {
-        // if (!Auth::user()->hasPermission('Maintenance Invoice Items', 'Create')) {
-        //     abort(403);
-        // }
+         if (!Auth::user()->hasPermission('Maintenance Invoice Items', 'Create')) {
+             abort(403);
+         }
         $request->validate([
             'item_id' => 'required|integer|exists:maintenance_items,id',
             'request_id' => 'nullable|integer|exists:maintenance_requests,id',
@@ -174,9 +179,9 @@ class MaintenanceEntriesController extends Controller
      */
     public function deleteInvoiceItem(MaintenanceEntry $invoiceItem)
     {
-        // if (!Auth::user()->hasPermission('Maintenance Invoice Items', 'Delete') && !$invoiceItem->maintenanceInvoice->is_saved) {
-        //     abort(403);
-        // }
+         if (!(Auth::user()->hasPermission('Maintenance Invoice Items', 'Delete') && $invoiceItem->maintenanceInvoice->is_saved)) {
+             abort(403);
+         }
         $invoiceItem->maintenanceInvoice->total_amount -= $invoiceItem->total_price;
 
         try {
