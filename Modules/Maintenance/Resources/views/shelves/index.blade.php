@@ -34,7 +34,7 @@
                                 <input type="text" name="shelve_name_ar" class="form-control input-sm" value="{{old('shelve_name_ar')}}" >
                             </div>
                             <div class="form-group">
-                                <label for="">{{__('maintenance::maintenance.english_shelve_name')}}ى</label>
+                                <label for="">{{__('maintenance::maintenance.english_shelve_name')}}</label>
                                 <input type="text" name="shelve_name_en"  class="form-control input-sm" value="{{old('shelve_name_en')}}" >
                             </div>
                             <div class="form-group col-md-2">

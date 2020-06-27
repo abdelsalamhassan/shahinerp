@@ -52,7 +52,7 @@ return [
     //Storage
     'add_new_storage' => 'Add New Storage',
     'arabic_storage_name' => 'Arabic Storage Name',
-    'english_storage_name' => 'Englisg Storage Name',
+    'english_storage_name' => 'English Storage Name',
     'storage_location' => 'Storage Location',
     'storages'=> 'Storages',
     'edit_storage'=> 'Edit Storage',
