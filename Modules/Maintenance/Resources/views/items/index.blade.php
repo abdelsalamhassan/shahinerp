@@ -37,7 +37,7 @@
                                 <input type="text" name="item_name_en"  class="form-control input-sm item_name_en" value="{{old('item_name_en')}}" >
                             </div>
                             <div class="form-group">
-                                <label for="">    {{__('maintenance::maintenance.item_description')}}</label>
+                                <label for=""> {{__('maintenance::maintenance.item_description')}}</label>
                                 <input type="text" name="item_description"  class="form-control input-sm item_description" value="{{old('item_description')}}" >
                             </div>
 
@@ -52,7 +52,7 @@
                                 </div>
                             </div>
 
-                      <div class="form-group col-md-5">
+                      <div class="form-group col-md-6">
                                 <label class="control-label mb-10 text-left">     {{__('maintenance::maintenance.primary_unit')}}  </label>
                                 <select name="item_primary_unit_id" id="item_primary_unit_id" required class="select2 item_primary_unit_id" style="direction: ltr" >
                                     <option>     {{__('maintenance::maintenance.choose')}} </option>
@@ -62,7 +62,7 @@
                                     @endforelse
                                 </select>
                       </div>
-                            <div class="form-group col-md-5">
+                            <div class="form-group col-md-6">
                                 <label class="control-label mb-10 text-left">     {{__('maintenance::maintenance.secondary_unit')}} </label>
                                 <select name="item_secondary_unit_id" id="item_secondary_unit_id" required class="select2 item_secondary_unit_id" style="direction: ltr" >
                                     <option> Pick One  </option>
@@ -72,7 +72,7 @@
                                     @endforelse
                                 </select>
                             </div>
-                            <div class="form-group col-md-5">
+                            <div class="form-group col-md-6">
                                 <label class="control-label mb-10 text-left">     {{__('maintenance::maintenance.shelve')}}  </label>
                                 <select name="maintenance_shelve_id" id="maintenance_shelve_id" required class="select2" style="direction: ltr" >
                                     <option>     {{__('maintenance::maintenance.choose')}}  </option>
@@ -83,7 +83,7 @@
                                 </select>
                             </div>
                             {{--           End of Item Shelve       --}}
-                            <div class="form-group col-md-5">
+                            <div class="form-group col-md-6">
                                 <label class="control-label mb-10 text-left">     {{__('maintenance::maintenance.item_type')}} </label>
                                 <select name="maintenance_type_id" id="maintenance_type_id" required class="select2 maintenance_type_id" style="direction: ltr" >
                                     <option>    {{__('maintenance::maintenance.choose')}} </option>
@@ -184,18 +184,18 @@
 
 @section('addScripts')
     <script>
-
+        $ami = 'AMI_';
         $(".item_name_en").on("keyup", function() {
             $(".item_description").val(
 
-                $(".item_name_en").val() + '_' +  $(".maintenance_type_id option:selected").text()
+           $(".item_name_en").val() + '_' +  $(".maintenance_type_id option:selected").text()
             );
         });
 
         $('#maintenance_type_id').on('change',function () {
 
             $(".item_description").val(
-                $(".item_name_en").val() + '_' + $(this).find('option:selected').text()
+                $ami +  $(".item_name_en").val() + '_' + $(this).find('option:selected').text()
             )
 
         });
