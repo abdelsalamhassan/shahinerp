@@ -60,7 +60,7 @@ class MaintenanceEntry extends Model
 
     public function allocations()
     {
-        return $this->hasMany(MaintenanceAllocation::class, 'entry_id');
+        return $this->hasMany(MaintenanceAllocation::class, 'entry_id')->where('available_secondary_quantity','<>','0');
     }
 
     public function getInvoiceDateAttribute()

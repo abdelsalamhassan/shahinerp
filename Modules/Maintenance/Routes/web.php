@@ -63,6 +63,13 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     Route::put('/suppliers/{supplier}', 'SupplierController@update');
     Route::delete('/suppliers/{supplier}', 'SupplierController@destroy');
 
+    //Manufacturer Route
+    Route::get('/manufacturers', 'ManufacturersController@index');
+    Route::post('/manufacturers', 'ManufacturersController@store');
+    Route::get('/manufacturer/{manufacturer}/edit', 'ManufacturersController@edit');
+    Route::put('/manufacturer/{manufacturer}', 'ManufacturersController@update');
+    Route::delete('/manufacturer/{manufacturer}', 'ManufacturersController@destroy');
+
     //Maintenance request
 //    Route::resource('/requests','MaintenanceRequestController');
     Route::get('/requests', 'MaintenanceRequestController@index');

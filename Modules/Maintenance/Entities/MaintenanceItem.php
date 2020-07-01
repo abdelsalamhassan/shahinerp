@@ -57,7 +57,7 @@ class MaintenanceItem extends Model
 
     public function issues()
     {
-        return $this->hasMany(KitchenIssue::class, 'item_id');
+        return $this->hasMany(MaintenanceIssue::class, 'item_id');
     }
 
     public function getSecondaryQuantityAttribute()

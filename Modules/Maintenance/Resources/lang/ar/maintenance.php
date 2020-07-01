@@ -1,7 +1,6 @@
 <?php
 
 return [
-
     //General
        'add' => 'اضافه',
        'options' => 'الخيارات',
@@ -15,15 +14,13 @@ return [
        'print' => 'طباعه',
       'save' => 'حفظ',
       'no' => 'لا',
-      'yes' =>'نعم',
-      'close'=> 'اغلاق',
-      'delete_element'=> 'هل تريد حقا حذف العنصر ؟',
+      'yes' => 'نعم',
+      'close' => 'اغلاق',
+      'delete_element' => 'هل تريد حقا حذف العنصر ؟',
       'remove_element' => 'سيتم حذف العنصر نهائيا ؟',
       'photo' => 'الصورة',
       'user' => 'المستخدم',
-      'date' => 'التاريخ ' ,
-
-
+      'date' => 'التاريخ ',
 
     //Units
        'add_new_unit' => 'إضافة وحده جديده',
@@ -35,7 +32,7 @@ return [
     //Types
     'add_new_type' => 'اضافة نوع جديد',
     'arabic_type_name' => 'اسم النوع بالعربيه',
-    'english_type_name'=> ' اسم النوع بالانجليزيه',
+    'english_type_name' => ' اسم النوع بالانجليزيه',
      'types' => 'الانواع',
     'edit_type' => 'تعديل النوع',
 
@@ -46,36 +43,36 @@ return [
     'supplier_address' => 'عنوان المورد',
     'supplier_mobile' => 'تليفون المورد',
     'supplier_website' => 'موقع المورد',
-    'suppliers'=> 'الموردين',
-    'edit_supplier'=> 'تعديل مورد',
+    'suppliers' => 'الموردين',
+    'edit_supplier' => 'تعديل مورد',
 
     //Storage
     'add_new_storage' => 'اضافة مخزن جديد ',
     'arabic_storage_name' => 'اسم المخزن بالعربيه',
     'english_storage_name' => 'اسم المخزن بالانجليزيه',
     'storage_location' => 'موقع المخزن',
-    'storages'=> 'المخازن',
-    'edit_storage'=> 'تعديل مخزن',
+    'storages' => 'المخازن',
+    'edit_storage' => 'تعديل مخزن',
 
     //Shelves
     'add_new_shelve' => 'اضافة رف جديد',
     'arabic_shelve_name' => 'اسم الرف بالعربيه',
     'english_shelve_name' => 'اسم الرف بالانجليزيه',
     'storage_name' => 'اسم المخزن',
-    'shelves'=> 'الأرفف',
-    'edit_shelve'=> 'تعديل رف',
+    'shelves' => 'الأرفف',
+    'edit_shelve' => 'تعديل رف',
 
     //Request
     'add_new_request' => 'طلب جديد',
-    'machine_name' => 'اسم الماكينه ' ,
+    'machine_name' => 'اسم الماكينه ',
     'machine_has_problem' => 'اختر ماكينه',
-    'problem_description' => 'وصف المشكله' ,
-    'new' => 'جديده' ,
-    'old' => 'قديمه',
+    'problem_description' => 'وصف المشكله',
+    'new' => 'مشكلة جديدة',
+    'old' => 'مشكلة متكررة',
     'add_request' => 'طلب',
-    'requests'=> 'الطلبات' ,
+    'requests' => 'الطلبات',
     'request_number' => 'رقم الطلب',
-    'problem_condition' => 'حالة المشكله' ,
+    'problem_condition' => 'حالة المشكله',
     'request_condition' => 'حالة الطلب',
     'machine_photo' => 'صورة الماكينه',
     'is_fixed' => 'تم التصليح',
@@ -95,10 +92,10 @@ return [
     'request_date' => 'تاريخ الطلب ',
     'request_status' => ' حالة الطلب',
     'under_creation' => ' تحت الأنشاء',
-    'finance_agree' => ' بانتظار موفقه الماليخ ',
+    'finance_agree' => ' بانتظار موفقه الماليه ',
     'finance_reject' => 'تم رفض الطلب من قبل الماليه ',
     'unknown' => 'غير معرف',
-    'purchase_content' => '  محتويات طلب الشؤاء',
+    'purchase_content' => '  محتويات طلب الشراء',
     'item_name' => ' اســـم الصــــنف',
     'quantity' => 'الكميه المطلوبه',
     'stock_quantity' => ' الكميه بالمخزن',
@@ -109,21 +106,21 @@ return [
     'request_agree' => 'هل توافق على طلب الشراء ؟',
 
     //Machines
-    'add_machine' => 'اٍضافة ماكينه' ,
+    'add_machine' => 'اٍضافة ماكينه',
     'arabic_machine_name' => 'اسم الماكينه بالعربيه',
-    'english_machine_name' => 'اسم الماكينه بالانجليزيه' ,
+    'english_machine_name' => 'اسم الماكينه بالانجليزيه',
     'machine_description' => 'وصف الماكينه',
     'store_name' => 'اسم المخزن',
     'machine_location' => 'موقع الماكينه',
-    'machines' => 'الماكينات' ,
+    'machines' => 'الماكينات',
 
     //Items
     'add_new_item' => 'اٍضافة صنف جديد',
     'arabic_item_name' => 'اٍسم الصنف بالعربيه',
     'english_item_name' => 'اسم الصنف بالانجليزيه',
-    'item_description' => 'وصف الصنف ' ,
+    'item_description' => 'وصف الصنف ',
     'primary_unit' => 'وحدة الصنف الرئيسيه',
-    'secondary_unit' => 'وحدة الصنف الفرعيه' ,
+    'secondary_unit' => 'وحدة الصنف الفرعيه',
     'shelve' => 'الرف',
     'item_type' => ' نوع الصنف',
     'items' => 'الأصناف',
@@ -140,7 +137,6 @@ return [
     'issue_order_must_saved' => 'غير معرف يجب حفظ امر الصرف',
     'agree_issue_order' => ' هل توافق على امر اخراج الكميات ؟',
 
-
     //Invoices
 
     //Entries
@@ -149,25 +145,14 @@ return [
     'output' => 'المخرجات',
     'print_barcode' => 'طباعة الباركود',
     'material_output' => 'اخراج مواد من المستودع',
-    'quantity_needed' => 'الكميه المطلوبه' ,
+    'quantity_needed' => 'الكميه المطلوبه',
     'reserve_material_to_maintenance_order' => 'حجز مواد من المستودع على امر صيانه',
 
     //Allocation
     'reserve_material_quantity' => 'كميات المواد المحجوزه من المستودع',
     'reserved_material' => 'المواد المحجوزه',
-    'allocate_material' => ' تخصيص مواد' ,
+    'allocate_material' => ' تخصيص مواد',
     'deallocate_material' => 'الغاء تخصيص مواد',
     'deallocate_details' => 'تفاصيل الغاء تخصيص مواد',
     'secondary_unit_price' => 'سعر الوحده الفرعيه',
-
-
-
-
-
-
-
 ];
-
-
-
-
