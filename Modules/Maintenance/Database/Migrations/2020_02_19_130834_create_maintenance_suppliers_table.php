@@ -15,14 +15,13 @@ class CreateMaintenanceSuppliersTable extends Migration
     {
         Schema::create('maintenance_suppliers', function (Blueprint $table) {
             $table->increments('id');
-            $table->string('supplier_name_ar');
+            $table->string('supplier_name_ar')->nullable();
             $table->string('supplier_name_en');
-            $table->string('supplier_address');
-            $table->string('supplier_phone');
-            $table->string('supplier_website');
+            $table->string('supplier_address')->nullable();
+            $table->string('supplier_phone')->nullable();
+            $table->string('supplier_website')->nullable();
             $table->timestamps();
             $table->softDeletes();
-
         });
     }
 

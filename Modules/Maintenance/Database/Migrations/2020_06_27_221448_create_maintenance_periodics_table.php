@@ -15,7 +15,12 @@ class CreateMaintenancePeriodicsTable extends Migration
     {
         Schema::create('maintenance_periodics', function (Blueprint $table) {
             $table->increments('id');
-
+            $table->integer('maintenance_machine_id')->unsigned()->nullable();
+            $table->text('maintenance_plan')->nullable();
+            $table->integer('added_by')->unsigned()->nullable();
+            $table->timestamp('date');
+            $table->foreign('added_by')->references('id')->on('users')->onDelete('set null');
+            $table->foreign('maintenance_machine_id')->references('id')->on('maintenance_machines')->onDelete('set null');
             $table->timestamps();
         });
     }
@@ -27,6 +32,8 @@ class CreateMaintenancePeriodicsTable extends Migration
      */
     public function down()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('maintenance_periodics');
+        Schema::enableForeignKeyConstraints();
     }
 }
