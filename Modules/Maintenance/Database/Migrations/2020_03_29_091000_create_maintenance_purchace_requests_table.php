@@ -19,7 +19,7 @@ class CreateMaintenancePurchaceRequestsTable extends Migration
             $table->date('request_date');
             $table->text('request_notes')->nullable();
             $table->text('request_attachment')->nullable();
-            $table->integer('type_id');
+            $table->integer('type_id')->nullable();
             $table->enum('type', ['maintenanceRequest', 'maintenancejobOrder'])->nullable();
             $table->boolean('is_saved')->default(false);
             $table->integer('saved_by')->unsigned()->nullable();

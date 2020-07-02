@@ -10,6 +10,8 @@ use Modules\Management\Entities\User;
 use Illuminate\Support\Facades\Storage;
 use Modules\Maintenance\Entities\MaintenanceItem;
 use Modules\Maintenance\Entities\MaintenancePurchaceRequest;
+use Modules\Maintenance\Entities\maintenanceJobOrder;
+use Modules\Maintenance\Entities\MaintenanceRequest;
 
 class MaintenancePurchaceRequestController extends Controller
 {
@@ -24,9 +26,11 @@ class MaintenancePurchaceRequestController extends Controller
             abort(403);
         }
         $pageTitle = 'طلبات الصيانة';
-        $maintenanceRequests = MaintenancePurchaceRequest::with(['user'])->get();
+        $purhacseRequests = MaintenancePurchaceRequest::with(['user'])->get();
+        $jobOrders = maintenanceJobOrder::all();
+        $maintenanceRequests = MaintenanceRequest::all();
 
-        return view('maintenance::purchaseRequests.index', compact(['pageTitle', 'maintenanceRequests']));
+        return view('maintenance::purchaseRequests.index', compact(['pageTitle', 'purhacseRequests', 'jobOrders', 'maintenanceRequests']));
     }
 
     /**
@@ -38,6 +42,7 @@ class MaintenancePurchaceRequestController extends Controller
      */
     public function store(Request $request)
     {
+        // dd($request->all());
         if (!Auth::user()->hasPermission('Maintenance Purchase Requests', 'Create')) {
             abort(403);
         }
@@ -50,6 +55,8 @@ class MaintenancePurchaceRequestController extends Controller
 
         $maintenance_request = new MaintenancePurchaceRequest([
             'request_number' => $requestCode,
+            'type_id' => $request->type,
+            'type' => $request->PRType,
             'request_date' => date('Y-m-d'),
             'added_by' => Auth::user()->id,
         ]);
@@ -249,6 +256,7 @@ class MaintenancePurchaceRequestController extends Controller
             abort(403);
         }
         $item = MaintenanceItem::findorfail($request->item)->load(['itemPrimaryUnit', 'itemSecondaryUnit']);
+
         return response()->json($item);
     }
 }

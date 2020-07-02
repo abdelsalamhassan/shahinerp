@@ -23,6 +23,8 @@ class MaintenancePurchaceRequest extends Model
         'approved_by',
         'approved_at',
         'added_by',
+        'type',
+        'type_id'
     ];
 
 
