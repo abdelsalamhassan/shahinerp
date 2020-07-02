@@ -51,7 +51,7 @@
 
 
                             <div class="form-group pt-30 col-md-2">
-                                <button type="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button"> {{__('maintenance::maintenance.options')}}</button>
+                                <button type="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button"> {{__('maintenance::maintenance.save')}}</button>
                             </div>
 
                         </form>

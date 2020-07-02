@@ -45,7 +45,7 @@ class MachineController extends Controller
            'machine_name_en'=>'required|string|min:2unique:maintenance_machines,machine_name_en'.$machine->id,
 //           'machine_equipment_no' =>'required|unique:maintenance_machines,machine_equipment_no'.$machine->id,
             'machine_photo' => 'required|file|mimes:jpeg,jpg,png,bmp|max:1024',
-            'machine_ami' =>'required|string|min:2|unique:maintenance_machines,machine_ami'.$machine->id,
+           // 'machine_ami' =>'required|string|min:2|unique:maintenance_machines,machine_ami'.$machine->id,
             'machine_description'=>'required|string|unique:maintenance_machines,machine_description'.$machine->id,
             'maintenance_storage_id'=>'required|integer|exists:maintenance_storages,id',
         ]);
@@ -53,9 +53,7 @@ class MachineController extends Controller
         $machines = new MaintenanceMachine([
             'machine_name_ar'=>$request->machine_name_ar,
             'machine_name_en'=>$request->machine_name_en,
-//            'machine_equipment_no' =>$request->machine_equipment_no,
-            'machine_ami' =>$request->machine_ami,
-           // 'machine_description'=>$request->machine_description,
+         //   'machine_ami' =>$request->machine_ami,
             'machine_description' => trim($request->input('machine_description')),
             'maintenance_storage_id'=>$request->maintenance_storage_id,
         ]);
@@ -119,13 +117,13 @@ class MachineController extends Controller
             ],
             //'machine_equipment_no' =>['required', Rule::unique('maintenance_machines')->ignore($machine->id)],
             'machine_photo' => [
-                'required',
+                'nullable',
                 //Rule::unique('maintenance_machines')->ignore($machine->id),
             ],
-            'machine_ami' =>[
-                'required',
-                //Rule::unique('maintenance_machines')->ignore($machine->id)
-            ],
+//            'machine_ami' =>[
+//                'required',
+//                //Rule::unique('maintenance_machines')->ignore($machine->id)
+//            ],
             'machine_description'=>[
                 'required',
                 Rule::unique('maintenance_machines')->ignore($machine->id)
@@ -147,7 +145,7 @@ class MachineController extends Controller
         $machine->machine_name_en = $request->machine_name_en;
        // $machine->machine_equipment_no = $request->machine_equipment_no;
        // $machine->machine_photo = $request->machine_photo;
-        $machine->machine_ami = $request->machine_ami;
+      //  $machine->machine_ami = $request->machine_ami;
         $machine->machine_description = $request->machine_description;
         $machine->maintenance_storage_id = $request->maintenance_storage_id;
 

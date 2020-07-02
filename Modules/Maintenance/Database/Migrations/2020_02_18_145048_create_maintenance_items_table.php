@@ -27,6 +27,9 @@ class CreateMaintenanceItemsTable extends Migration
             $table->integer('maintenance_shelve_id')->unsigned()->nullable();
             $table->foreign('maintenance_shelve_id')->references('id')->on('maintenance_shelves')->onDelete('set null'); //shelve foreign key
 
+            $table->integer('maintenance_storage_id')->unsigned()->nullable();
+            $table->foreign('maintenance_storage_id')->references('id')->on('maintenance_storages')->onDelete('set null'); //shelve foreign key
+
             $table->integer('maintenance_type_id')->unsigned()->nullable();
             $table->foreign('maintenance_type_id')->references('id')->on('maintenance_types')->onDelete('set null'); //type foreign key
 

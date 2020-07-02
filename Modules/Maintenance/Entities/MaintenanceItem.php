@@ -19,10 +19,14 @@ class MaintenanceItem extends Model
     {
         return $this->belongsTo(MaintenanceShelve::class, 'maintenance_shelve_id'); //item can be in many shelve
     }
+    public function storages()
+    {
+        return $this->belongsTo(MaintenanceStorage::class , 'maintenance_storage_id');
+    }
 
     public function machines()
     {
-        return $this->belongsTo(MaintenanceMachine::class, 'maintenance_machine_id'); //item belongs to many machine
+        return $this->belongsTo(MaintenanceMachine::class , 'maintenance_machine_id'); //item belongs to many machine
     }
 
     public function users()

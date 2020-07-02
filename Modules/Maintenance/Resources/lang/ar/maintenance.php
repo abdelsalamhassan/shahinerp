@@ -22,6 +22,7 @@ return [
       'photo' => 'الصورة',
       'user' => 'المستخدم',
       'date' => 'التاريخ ' ,
+      'price' => 'السعر',
 
 
 
@@ -56,6 +57,7 @@ return [
     'storage_location' => 'موقع المخزن',
     'storages'=> 'المخازن',
     'edit_storage'=> 'تعديل مخزن',
+    'storage' => 'المخزن',
 
     //Shelves
     'add_new_shelve' => 'اضافة رف جديد',
@@ -116,6 +118,12 @@ return [
     'store_name' => 'اسم المخزن',
     'machine_location' => 'موقع الماكينه',
     'machines' => 'الماكينات' ,
+    'machine' => 'الماكينه',
+    'supervisors' => 'المشرفين',
+    'add_new_supervisor' => 'اٍضافة مشرف ماكينه',
+    'machine_supervisor' => 'مشرف الماكينه',
+    'edit_supervisor' => 'تعديل مشرف',
+
 
     //Items
     'add_new_item' => 'اٍضافة صنف جديد',
@@ -127,6 +135,9 @@ return [
     'shelve' => 'الرف',
     'item_type' => ' نوع الصنف',
     'items' => 'الأصناف',
+    'Item Belong To Machine' => 'هذا الصنف خاص بماكينه معينه',
+    'General' => 'عــام',
+    'belong_to' => 'خاص بماكينه',
 
     //Issues
     'warehouse_outputs' => 'مخرجات المستودع',

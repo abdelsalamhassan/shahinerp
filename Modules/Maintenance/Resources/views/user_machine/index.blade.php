@@ -8,7 +8,7 @@
             </div>
             <div class="panel-heading">
                 <div class="pull-left">
-                    <h6 class="panel-title txt-dark">إضافة مشرف جديد</h6>
+                    <h6 class="panel-title txt-dark">{{__('maintenance::maintenance.add_new_supervisor')}}</h6>
                 </div>
                 <div class="pull-right">
                     <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -26,18 +26,18 @@
                             @method('POST')
 
                             <div class="form-group">
-                                <label for="">  Machine description   </label>
+                                <label for=""> {{__('maintenance::maintenance.machine_description')}}</label>
                                 <select name="maintenance_machine_id" id="maintenance_machine_id" class="select2" style="direction: ltr" required>
-                                    <option value="">Pick One</option>
+                                    <option value="">{{__('maintenance::maintenance.choose')}}</option>
                                     @foreach($machines as $machine)
                                         <option value="{{$machine->id}}" @if ( $machine->id == old('maintenance_machine_id') ) selected  @endif>{{$machine->machine_description}}</option>
                                         @endforeach
                                 </select>
                             </div>
                             <div class="form-group">
-                                <label for="">  Users    </label>
+                                <label for=""> {{__('maintenance::maintenance.supervisors')}} </label>
                                 <select name="added_by" id="added_by" class="select2" style="direction: ltr"  >
-                                    <option value="">Choose User</option>
+                                    <option value="">{{__('maintenance::maintenance.choose')}}</option>
                                     @foreach($users as $user)
                                         <option value="{{$user->id}}" @if ($user->id == old('user_id')) selected @endif>{{$user->name}}</option>
                                     @endforeach
@@ -45,7 +45,7 @@
                             </div>
 
                             <div class="form-group pt-30 col-md-3">
-                                <button request="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button"> اضافة مشرف ماكينه </button>
+                                <button request="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button"> {{__('maintenance::maintenance.add_new_supervisor')}} </button>
                             </div>
 
                         </form>
@@ -74,9 +74,9 @@
                                 <thead class="bg-primary txt-light">
                                 <tr>
                                     <th>#</th>
-                                    <th>اسم المشرف </th>
-                                    <th>الماكينه  </th>
-                                    <th> options  </th>
+                                    <th>{{__('maintenance::maintenance.machine_supervisor')}}</th>
+                                    <th>{{__('maintenance::maintenance.machine')}}  </th>
+                                    <th> {{__('maintenance::maintenance.options')}}  </th>
 
                                 </tr>
                                 </thead>

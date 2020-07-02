@@ -40,11 +40,11 @@ class SupplierController extends Controller
             abort(403);
         }
         $request->validate([
-           'supplier_name_ar' => 'required|string|min:2',
-           'supplier_name_en' => 'required|string|min:2',
-           'supplier_phone'=>'required|numeric|min:9',
+           'supplier_name_ar' => 'required|unique:maintenance_suppliers|string|min:2',
+           'supplier_name_en' => 'required|unique:maintenance_suppliers|string|min:2',
+           'supplier_phone'=>'required|unique:maintenance_suppliers|numeric|min:9',
            'supplier_address' => 'required|string|min:2',
-           'supplier_website' => ['required', 'url', 'regex:/((http:|https:)\/\/)[^\/]+/']
+           'supplier_website' => [ 'unique:maintenance_suppliers','required', 'url', 'regex:/((http:|https:)\/\/)[^\/]+/']
         ]);
 
 

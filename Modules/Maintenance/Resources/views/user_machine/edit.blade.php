@@ -8,7 +8,7 @@
             </div>
             <div class="panel-heading">
                 <div class="pull-left">
-                    <h6 class="panel-title txt-dark">تعديل مشرف جديد</h6>
+                    <h6 class="panel-title txt-dark">{{__('maintenance::maintenance.edit_supervisor')}}</h6>
                 </div>
                 <div class="pull-right">
                     <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -26,7 +26,7 @@
                             @method('PUT')
 
                             <div class="form-group">
-                                <label for="">  Machine description   </label>
+                                <label for=""> {{__('maintenance::maintenance.machine_description')}}</label>
                                 <select name="maintenance_machine_id" id="maintenance_machine_id" class="select2" style="direction: ltr" required>
                                     <option value="">Pick One</option>
                                     @forelse($machines as $machine)
@@ -36,9 +36,9 @@
                                 </select>
                             </div>
                             <div class="form-group">
-                                <label for="">  Users    </label>
+                                <label for=""> {{__('maintenance::maintenance.supervisors')}}  </label>
                                 <select name="added_by" id="added_by" class="select2" style="direction: ltr"  >
-                                    <option value="">Choose User</option>
+                                    <option value="">{{__('maintenance::maintenance.choose')}}</option>
                                     @foreach($users as $user)
                                         <option value="{{$user->id}}" @if ($user->id == $user_machine->added_by) selected @endif>{{$user->name}}</option>
                                     @endforeach
@@ -46,7 +46,7 @@
                             </div>
 
                             <div class="form-group pt-30 col-md-3">
-                                <button request="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button"> تعديل مشرف ماكينه </button>
+                                <button request="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button">{{__('maintenance::maintenance.edit')}} </button>
                             </div>
 
                         </form>

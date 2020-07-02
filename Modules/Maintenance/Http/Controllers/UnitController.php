@@ -46,8 +46,8 @@ class UnitController extends Controller
             abort(403);
         }
         $request->validate([
-           'unit_name_ar'=>'required|string|min:2',
-           'unit_name_en'=>'required|string:min:2',
+           'unit_name_ar'=>'required|unique:maintenance_units|string|min:2',
+           'unit_name_en'=>'required|unique:maintenance_units|string:min:2',
         ]);
 
         $units = new MaintenanceUnit($request->all());

@@ -22,6 +22,8 @@ return [
     'photo' => 'Photo' ,
     'user' => 'User',
     'date' => 'Date',
+    'price' => 'Price',
+    
 
 
 
@@ -56,6 +58,7 @@ return [
     'storage_location' => 'Storage Location',
     'storages'=> 'Storages',
     'edit_storage'=> 'Edit Storage',
+    'storage' => 'Storage',
 
     //Shelves
     'add_new_shelve' => 'Add New Shelve',
@@ -113,9 +116,14 @@ return [
     'arabic_machine_name' => 'Arabic Machine Name',
     'english_machine_name' => 'English Machine Name' ,
     'machine_description' => 'Machine Description',
-    'store_name' => 'Sore Name',
+    'store_name' => 'Store Name',
     'machine_location' => 'Machine Location',
     'machines' => 'Machines' ,
+    'machine' => 'Machine',
+    'supervisors' => 'Supervisors',
+    'add_new_supervisor' => 'Add Machine Supervisor',
+    'machine_supervisor' => 'Machine Supervisor',
+    'edit_supervisor' => 'Edit Supervisor',
 
     //Items
     'add_new_item' => 'Add New Item',
@@ -127,6 +135,9 @@ return [
     'shelve' => 'Shelve',
     'item_type' => 'Item Type',
     'items' => 'Items',
+    'Item Belong To Machine' => 'Item Belong To Machine',
+    'General' => 'General' ,
+    'belong_to' => 'Belongs To Machine',
     
     //Issues
     'warehouse_outputs' => 'WareHouse Outputs',

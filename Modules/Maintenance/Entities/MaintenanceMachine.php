@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 class MaintenanceMachine extends Model
 {
     protected $guarded = [];
+
     public function items()
     {
         return $this->hasMany(MaintenanceItem::class);
