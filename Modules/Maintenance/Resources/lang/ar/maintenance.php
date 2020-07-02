@@ -155,4 +155,15 @@ return [
     'deallocate_material' => 'الغاء تخصيص مواد',
     'deallocate_details' => 'تفاصيل الغاء تخصيص مواد',
     'secondary_unit_price' => 'سعر الوحده الفرعيه',
+   
+    //manufactures
+    'ar_name' => 'الاسم بالعربية',
+    'en_name' => 'الاسم بالانجليزية ',
+    'address' => 'العنوان',
+    'phone' => 'رقم الهاتف',
+    'website' => 'الموقع الالكتروني',
+    'option' => 'الخيارات',
+    'country' => 'الدولة',
+    'add_new_manufacturer' => 'اضافة مورد ماكينات',
+    'edit_manufacturer' => 'تعديل مورد الماكينات',
 ];

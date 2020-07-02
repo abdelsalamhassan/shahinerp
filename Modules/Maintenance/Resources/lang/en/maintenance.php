@@ -160,6 +160,17 @@ return [
     'deallocate_details' => 'Deallocate Details',
     'secondary_unit_price' => 'Secondary Unit Price',
 
+    //manufactures
+    'ar_name' => 'Arabic Name',
+    'en_name' => 'English Name',
+    'address' => 'Address',
+    'phone' => 'Phone',
+    'website' => 'Website',
+    'option' => 'Option',
+    'country' => 'Country',
+    'add_new_manufacturer'=>'ADD New Manufacturer',
+    'edit_manufacturer'=>'Edit Manufacturer'
+
 
 
 

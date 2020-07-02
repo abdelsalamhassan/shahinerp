@@ -18,7 +18,7 @@ class CreateMachineManufacturersTable extends Migration
             $table->string('address')->nullable();
             $table->string('phone');
             $table->string('website');
-            $table->integer('country_id')->unsigned();
+            $table->integer('country_id')->unsigned()->nullable();
             $table->foreign('country_id')->references('id')->on('countries')->onDelete('set null');
             $table->timestamps();
             $table->softDeletes();

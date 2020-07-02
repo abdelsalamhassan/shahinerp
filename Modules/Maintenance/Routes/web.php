@@ -51,6 +51,8 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
 
     //Item Route
     Route::get('/items', 'ItemController@index');
+    // Route::get('/items/inventory', 'ItemController@inventory');
+    // Route::get('/item/{machine}', 'ItemController@show');
     Route::post('/items', 'ItemController@store');
     Route::get('/items/{item}/edit', 'ItemController@edit');
     Route::put('/items/{item}', 'ItemController@update');
@@ -64,11 +66,11 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     Route::delete('/suppliers/{supplier}', 'SupplierController@destroy');
 
     //Manufacturer Route
-    Route::get('/manufacturers', 'ManufacturersController@index');
-    Route::post('/manufacturers', 'ManufacturersController@store');
-    Route::get('/manufacturer/{manufacturer}/edit', 'ManufacturersController@edit');
-    Route::put('/manufacturer/{manufacturer}', 'ManufacturersController@update');
-    Route::delete('/manufacturer/{manufacturer}', 'ManufacturersController@destroy');
+    Route::get('/manufacturers', 'MachineManufacturersController@index');
+    Route::post('/manufacturer', 'MachineManufacturersController@store');
+    Route::get('/manufacturer/{manufacturer}/edit', 'MachineManufacturersController@edit');
+    Route::put('/manufacturer/{manufacturer}', 'MachineManufacturersController@update');
+    Route::delete('/manufacturer/{manufacturer}', 'MachineManufacturersController@destroy');
 
     //Maintenance request
 //    Route::resource('/requests','MaintenanceRequestController');
