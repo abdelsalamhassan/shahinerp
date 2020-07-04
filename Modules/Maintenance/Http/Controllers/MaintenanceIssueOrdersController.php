@@ -47,6 +47,8 @@ class MaintenanceIssueOrdersController extends Controller
         }
         $request->validate([
             'orderDate' => 'required|date|before:tomorrow',
+            'type_id' => 'required|integer',
+            'type' => 'required|string|',
         ]);
         $openOrder = MaintenanceIssueOrder::where('is_saved', 0)->get();
         if (count($openOrder)) {

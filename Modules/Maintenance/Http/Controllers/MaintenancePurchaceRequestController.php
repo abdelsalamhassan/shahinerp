@@ -46,6 +46,12 @@ class MaintenancePurchaceRequestController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Purchase Requests', 'Create')) {
             abort(403);
         }
+
+        $request->validate([
+            'type_id' => 'required|integer',
+            'type' => 'required|string|',
+        ]);
+
         $openRequest = MaintenancePurchaceRequest::where('is_saved', 0)->where('added_by', Auth::user()->id)->get();
         if (count($openRequest)) {
             return back()->withErrors(['error_msg' => 'لديك أمر شراء تحت الإنشاء']);
