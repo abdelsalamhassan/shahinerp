@@ -1,12 +1,11 @@
 @extends('layouts.main')
 
 @section('addStyles')
-    {{--<link href="{{Module::asset('Vms:css/vehicle.css')}}" rel="stylesheet" type="text/css"/>--}}
 <style>
-    button#btn_create_new_request span i{
+    button#createPR span i{
         color: #ffffff;
     }
-    button#btn_create_new_request:hover > span i{
+    button#createPR:hover > span i{
         color: #d2252b;
     }
 </style>
@@ -22,16 +21,12 @@
                         <h6 class="panel-title txt-dark">{{__('maintenance::maintenance.warehouse_requests')}}</h6>
                     </div>
                     <div class="pull-right">
-
-                        <form class="form-inline" method="post" action="/maintenance/purchase_requests">
-                            @csrf
-                            <button id="btn_create_new_request" class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
+                            <button id="createPR" type="button" class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
                                 <span class="btn-text">{{__('maintenance::maintenance.new_request')}} </span>
                                 <span class="btn-label">
                                     <i class="fa fa-plus"></i>
                                 </span>
                             </button>
-                        </form>
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -54,25 +49,38 @@
                                     </thead>
 
                                     <tbody>
-                                    @forelse($maintenanceRequests as $request)
+                                    @forelse($purhacseRequests as $request)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
                                             <td class="font-weight-bold">{{$request->request_number}}</td>
                                             <td>{{$request->request_date}}</td>
                                             <td>
                                                 @if(!$request->is_saved)
-                                                    <span class="label label-default font-15 bold">تحت الإنشاء {{__('maintenance::maintenance.under_creation')}}</span>
-
-                                                @elseif($request->is_approved === null)
-                                                    <span class="label label-primary font-15 bold">بإنتظار موافقة المالية  {{__('maintenance::maintenance.finance_agree')}}</span>
-
-                                                @elseif(!$request->is_approved)
-                                                    <span class="label label-danger font-15 bold"> {{__('maintenance::maintenance.finance_reject')}}</span>
-
+                                                    <span class="label label-default font-15 bold">{{__('vms::vehicle.under_construction')}}</span>
+                                                @elseif($request->is_stores_approved === null)
+                                                    <span class="label label-primary font-15 bold">{{__('vms::vehicle.pending_store_approval')}}</span>
+                                                @elseif(!$request->is_stores_approved)
+                                                    <span class="label label-danger font-15 bold">{{__('vms::vehicle.canceled_from_store')}}</span>
+                                                @elseif($request->is_purchases_approved === null)
+                                                    <span class="label label-primary font-15 bold">{{__('vms::vehicle.pending_sales_approval')}}</span>
+                                                @elseif(!$request->is_purchases_approved)
+                                                    <span class="label label-danger font-15 bold">{{__('vms::vehicle.canceled_from_sales')}}</span>
+                                                @elseif($request->is_finance_approved === null)
+                                                    <span class="label label-primary font-15 bold">{{__('vms::vehicle.pending_finance_approval')}}</span>
+                                                @elseif(!$request->is_finance_approved)
+                                                    <span class="label label-danger font-15 bold">{{__('vms::vehicle.canceled_from_finance')}}</span>
+                                                @elseif($request->is_cfo_approved === null)
+                                                    <span class="label label-primary font-15 bold">{{__('vms::vehicle.pending_cfo_finance_approval')}}</span>
+                                                @elseif(!$request->is_cfo_approved)
+                                                    <span class="label label-danger font-15 bold">{{__('vms::vehicle.canceled_from_cfo_finance')}}</span>
+                                                @elseif($request->is_approved===null)
+                                                    <span class="label label-default font-15 bold">{{__('vms::vehicle.pending_ceo_approval')}}</span>
                                                 @elseif($request->is_approved)
-                                                    <span class="label label-success font-15 bold"> {{__('maintenance::maintenance.accepted')}}</span>
+                                                    <span class="label label-success font-15 bold">{{__('vms::vehicle.ceo_approved')}}</span>
+                                                @elseif(!$request->is_approved)
+                                                    <span class="label label-danger font-15 bold">{{__('vms::vehicle.canceled_from_ceo')}}</span>
                                                 @else
-                                                    <span class="label label-warning font-15 bold">{{__('maintenance::maintenance.unknown')}}</span>
+                                                    <span class="label label-warning font-15 bold">{{__('vms::vehicle.not_defined')}}</span>
                                                 @endif
                                             </td>
                                             <td>{{$request->request_notes}}</td>
@@ -115,38 +123,105 @@
         </div>
     </div>
     <!-- /DataTable Row -->
+
+
+      <!-- Purchase Request Material Modal -->
+    <div id="modal_issue_order" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+         aria-hidden="true" style="display: none;">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                    <h5 class="modal-title">Choose Purchase Request Type</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="form-wrap">
+                        <form class="form-inline" method="post" action="/maintenance/purchase_requests">
+                            @csrf
+                            <div class="row">
+                                    <div class="form-group col-md-6">
+                                        <label class="control-label mb-10 text-left">  {{__('maintenance::maintenance.request_type')}} </label>
+                                        <select name="PRType" id="PRType" class="select2 form-control">
+                                        <option value="">Choose Request For:</option>
+                                        <option value="maintenancejobOrder">Job Order</option>
+                                        <option value="maintenanceRequest">Maintenance Request</option> 
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group col-md-6" id="TypeSelect"> 
+                                    </div>
+                            </div>
+
+                            <div class="form-group pt-30 col-md-2">
+                                <button type="submit" class="btn btn-primary btn-icon-anim">إضافة</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
 @endsection
 
 
-@section('addScripts')
+@section('addCustomScripts')
     <script>
         $(document).ready(function(){
 
-            $('input.txt_date_input').datetimepicker({
-                format: 'YYYY-MM-DD'
+           
+            $('#createPR').click(function () {
+                $('div#modal_issue_order').modal();
             });
 
-            $('a.btn_canthel_auth').click(function(e){
-                e.preventDefault();
-                var href = $(this).attr('href');
-                swal({
-                    title: "هل تريد حقا إلغاء التفويض ؟",
-                    text: "سيتم تحويل حالة التفويض إلى لاغى",
-                    type: "warning",
-                    showCancelButton: true,
-                    dangerMode: true,
-                    confirmButtonText: "موافقة",
-                    confirmButtonColor: "red",
-                    cancelButtonText: "إلغاء",
-                    closeOnConfirm: false
-                }, function(isConfirmed){
-                    if(isConfirmed){
-                        window.location.href=href;
-                    }else{
-                        return false;
-                    }
-                });
+        // Select Issue Order Type 
+
+            $('#PRType').on('change',function(){
+
+                if($(this).val()=="maintenancejobOrder")
+                {
+                    $('#TypeSelect').empty();
+                    $('#TypeSelect').append(
+                                                '<label class="control-label mb-10 text-left">  {{__('maintenance::maintenance.JobNumber')}} </label>'+
+                                                '<select name="type" id="JobNumber" class="select2 form-control">'+
+                                                '<option value="">Choose Job Order</option>'+
+                                                '@forelse($jobOrders as $job)'+
+                                                '<option value="{{$job->id}}">{{ $job->number }}</option>'+
+                                                '@empty'+
+                                                '@endforelse'+
+                                                '</select>'
+                                            )
+                    $('#JobNumber').select2();
+
+                }
+                else if($(this).val()=="maintenanceRequest")
+                {
+                    $('#TypeSelect').empty();
+                    $('#TypeSelect').append(
+                                                '<label class="control-label mb-10 text-left">  {{__('maintenance::maintenance.RequestNumber')}} </label>'+
+                                                '<select name="type" id="RequestNumber" class="select2 form-control">'+
+                                                '<option value="">Choose Maintenance Requests</option>'+
+                                                '@forelse($maintenanceRequests as $request)'+
+                                                '<option value="{{$request->id}}">{{ $request->request_number }}</option>'+
+                                                '@empty'+
+                                                '@endforelse'+
+                                                '</select>'
+                                            )
+                    $('#RequestNumber').select2();
+                }else
+                {
+                    $('#TypeSelect').empty();
+                }
+                
             });
+
+        // END Select Issue Order Type 
+
+           
 
             $('button.frm_del_vClassification_submit').click(function(){
                 var clickedButton = $(this);

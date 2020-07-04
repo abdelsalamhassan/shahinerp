@@ -95,11 +95,15 @@ class ItemController extends Controller
     }
   //End Of Store function
 
-    /*public function show($id)
-    {
-        return view('maintenance::show');
-
-    }//End Of Show function*/
+    public function show(MaintenanceItem $item)
+    {    
+        // if(!Auth::user()->hasPermission('Maintenance Store Items','Read') && !Auth::user()->hasPermission('Maintenance Store Items','Create')){
+        //     abort(403);
+        // }
+        $pageTitle = 'تفاصيل المادة';
+        $item = $item->load(['units','machines','shelves','types','users','issues','entries']);
+        return view('maintenance::items.show',compact(['pageTitle','items']));
+    }
 
 
     public function edit( MaintenanceItem $item )
@@ -155,17 +159,25 @@ class ItemController extends Controller
         if ($item->save())
         {
             return redirect('maintenance/items')->with('success_msg','تمت عملية التعديل بنجاح ');
-
         }
         else
         {
             return back()->withErrors('error_msg','فشلت عملية التعديل');
         }
 
-
-
     }//End Of update Function
 
+
+    public function inventory()
+    {
+        // if(!Auth::user()->hasPermission('Maintenance Store Items','Read') && !Auth::user()->hasPermission('Maintenance Store Items','Create')){
+        //     abort(403);
+        // }
+
+        $pageTitle = 'حصر المواد'; 
+        $items = MaintenanceItem::with(['units','machines','shelves','types','users','issues','entries'])->get();
+        return view('maintenance::items.inventory',compact(['pageTitle','items']));
+    }
 
     public function destroy(MaintenanceItem $item)
     {

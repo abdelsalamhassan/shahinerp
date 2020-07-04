@@ -25,7 +25,7 @@ class MaintenanceAllocationsController extends Controller
             abort(403);
         }
         $pageTitle = 'Maintenance Allocations';
-        $allocations = MaintenanceAllocation::with(['entry.item.itemPrimaryUnit', 'entry.item.itemSecondaryUnit', 'user', 'maintenanceRequest', 'transactions'])->get();
+        $allocations = MaintenanceAllocation::where('available_secondary_quantity','<>','0')->with(['entry.item.itemPrimaryUnit', 'entry.item.itemSecondaryUnit', 'user', 'maintenanceRequest', 'transactions'])->get();
 
         return view('maintenance::allocation.index', compact('pageTitle', 'allocations'));
     }
@@ -61,12 +61,12 @@ class MaintenanceAllocationsController extends Controller
         if(!Auth::user()->hasPermission('Maintenance Store Allocations','Create')){
             abort(403);
         }
+               
 
         $request->validate([
             'allocated_quantity' => 'required|numeric|min:0.01|max:'.$entry->available_secondary_quantity,
-            'maintenance_requset' => 'required|integer|exist:maintenance_requests,id',
+            'maintenance_requset' => 'required|integer|exists:maintenance_requests,id',
         ]);
-
         try {
             ///////// calculation begin //////////
             DB::beginTransaction();

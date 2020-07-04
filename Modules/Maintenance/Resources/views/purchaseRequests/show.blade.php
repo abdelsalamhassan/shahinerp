@@ -182,10 +182,10 @@
                                         @if(
                                             $maintenanceRequest->is_saved && (
                                                 (($maintenanceRequest->is_approved === null)    && Auth::user()->hasPermission('Stores Approval','Update'))
-                                               //(($maintenanceRequest->is_stores_approved              && $maintenanceRequest->is_purchases_approved === null)        && Auth::user()->hasPermission('Purchases Approval','Update'))
-                                               // (($maintenanceRequest->is_purchases_approved           && $maintenanceRequest->is_finance_approved === null           && Auth::user()->hasPermission('Finance Approval','Update')))
-                                               // (($maintenanceRequest->is_finance_approved           && $maintenanceRequest->is_cfo_approved === null           && Auth::user()->hasPermission('CFO Approval','Update'))) ||
-                                               // (($maintenanceRequest->is_cfo_approved             && $maintenanceRequest->is_approved === null)                  && Auth::user()->hasPermission('Management Approval','Update'))
+                                               (($maintenanceRequest->is_stores_approved              && $maintenanceRequest->is_purchases_approved === null)        && Auth::user()->hasPermission('Purchases Approval','Update'))
+                                               (($maintenanceRequest->is_purchases_approved           && $maintenanceRequest->is_finance_approved === null           && Auth::user()->hasPermission('Finance Approval','Update')))
+                                               (($maintenanceRequest->is_finance_approved           && $maintenanceRequest->is_cfo_approved === null           && Auth::user()->hasPermission('CFO Approval','Update'))) ||
+                                               (($maintenanceRequest->is_cfo_approved             && $maintenanceRequest->is_approved === null)                  && Auth::user()->hasPermission('Management Approval','Update'))
                                             )
                                         )
                                             <div class="form-group inline-block">
@@ -276,7 +276,6 @@
             var item = $('#store_item_id').val();
             $('#units').attr('disabled');
             $("#units").empty();
-            console.log(item);
             $.ajax({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -288,11 +287,10 @@
                     item: item,
                 },
                 success: function (response) {
-
-                    console.log(response.item_primary_unit)
+                    $("#stock_quantity").val(response.secondary_quantity +' '+ response.item_primary_unit.unit_name_en),
                     $("#units").removeAttr('disabled');
-                    $('#units').append($("<option />").val(response.item_primary_unit.unit_name_ar).text(response.item_primary_unit.unit_name_ar)),
-                    $('#units').append($("<option />").val(response.item_secondary_unit.unit_name_ar).text(response.item_secondary_unit.unit_name_ar)),
+                    $('#units').append($("<option />").val(response.item_primary_unit.unit_name_en).text(response.item_primary_unit.unit_name_en)),
+                    $('#units').append($("<option />").val(response.item_secondary_unit.unit_name_en).text(response.item_secondary_unit.unit_name_en)),
                     $("#units").select2()
 
                 },

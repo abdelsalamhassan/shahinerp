@@ -148,7 +148,7 @@
         @forelse($maintenance_request->items as $item)
             <tr>
                 <td class="tbl_td">{{$loop->iteration}}</td>
-                <td class="tbl_td">{{ $item->kitchenItem->item_description_ar}}</td>
+                <td class="tbl_td">{{ $item->maintenanceItem->item_name_en}}</td>
                 <td class="tbl_td">{{ $item->quantity }}</td>
                 <td class="tbl_td">{{ $item->stock_quantity }}</td>
                 <td class="tbl_td">{{ $item->item_notes }}</td>
