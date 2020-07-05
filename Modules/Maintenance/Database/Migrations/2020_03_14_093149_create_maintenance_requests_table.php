@@ -17,9 +17,9 @@ class CreateMaintenanceRequestsTable extends Migration
             $table->text('request_attachment')->nullable();
             $table->longText('work_performed')->nullable();
 
-            // $table->boolean('status')->default(0);
+            $table->boolean('status')->default(0);
 
-            // $table->tinyInteger('is_accept')->default(0);
+            $table->tinyInteger('is_accept')->default(0);
             $table->integer('maintenance_machine_id')->unsigned()->nullable();
 
             $table->boolean('problem_history');

@@ -176,4 +176,6 @@ return [
     'country' => 'الدولة',
     'add_new_manufacturer' => 'اضافة مورد ماكينات',
     'edit_manufacturer' => 'تعديل مورد الماكينات',
+    'manufacturer' => 'صانع الماكينة',
+    'manufacturers' => 'صناع المكينات',
 ];

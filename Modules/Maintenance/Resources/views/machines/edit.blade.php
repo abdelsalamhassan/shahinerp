@@ -27,7 +27,7 @@
                                                  @csrf
                                                  @method('PUT')
 
-                                                 <div class="form-group col-md-12">
+                                                 <div class="form-group col-md-6">
                                                         <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.store_name')}}</label>
                                                         <select name="maintenance_storage_id" id="maintenance_storage_id" required class="select2 form-control" style="direction: ltr" >
 
@@ -37,11 +37,21 @@
                                                                @endforelse
                                                         </select>
                                                  </div>
-                                                 <div class="form-group">
+                                                 <div class="form-group col-md-6">
+                                                        <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.manufacturer')}} </label>
+                                                        <select name="manufacturer" id="manufacturer" required class="select2" style="direction: ltr" >
+                                                               <option> {{__('maintenance::maintenance.manufacturer')}} </option>
+                                                               @forelse($manufacturers as $manufacturer)
+                                                               <option value="{{$manufacturer->id}}" @if($manufacturer->id == $machine->manufacturer_id) selected @endif>{{$manufacturer->en_name}}</option>
+                                                               @empty
+                                                               @endforelse
+                                                        </select>
+                                                 </div>
+                                                 <div class="form-group col-md-12">
                                                         <label for="">{{__('maintenance::maintenance.arabic_machine_name')}}</label>
                                                         <input type="text" name="machine_name_ar" class="form-control input-sm" value="{{$machine->machine_name_ar}}" >
                                                  </div>
-                                                 <div class="form-group">
+                                                 <div class="form-group col-md-12">
                                                         <label for="">{{__('maintenance::maintenance.english_machine_name')}}</label>
                                                         <input type="text" name="machine_name_en"  class="form-control input-sm" value="{{$machine->machine_name_en}}" >
                                                  </div>
@@ -60,11 +70,8 @@
                                                                <img class="card-img-top" src="{{ Storage::url($machine->machine_photo) }}" class="img-thumbnail" style="width: 90px;">
                                                         </div>
                                                  </div>
-                                                 {{--<div class="form-group">--}}
-                                                        {{--<label for="">AMI</label>--}}
-                                                        {{--<input type="text" name="machine_ami"  class="form-control input-sm" value="{{$machine->machine_ami}}" >--}}
-                                                 {{--</div>--}}
-                                                 <div class="form-group">
+                                               
+                                                 <div class="form-group col-md-12">
                                                         <label for=""> {{__('maintenance::maintenance.machine_description')}} </label>
                                                         <input type="text" name="machine_description"  class="form-control input-sm" value="{{$machine->machine_description}}" >
                                                  </div>

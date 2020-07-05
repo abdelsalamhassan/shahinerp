@@ -16,4 +16,9 @@ class MachineManufacturer extends Model
     {
         return $this->belongsTo(Country::class, 'country_id');
     }
+
+    public function machine()
+    {
+        return $this->belongsTo(MaintenanceMachine::class, 'manufacturer_id');
+    }
 }

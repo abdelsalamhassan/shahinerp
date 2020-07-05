@@ -180,7 +180,10 @@ return [
     'option' => 'Option',
     'country' => 'Country',
     'add_new_manufacturer'=>'ADD New Manufacturer',
-    'edit_manufacturer'=>'Edit Manufacturer'
+    'edit_manufacturer'=>'Edit Manufacturer',
+    'manufacturer'=>'Manufacturer',
+    'manufacturers'=>'Manufacturers'
+
 
 
 
