@@ -116,7 +116,7 @@ class MaintenancerequestController extends Controller
            if ($order->status == 0) {
                $order->status = 1;
                $order->save();
-               return redirect(config('url').'/maintenance/requests')->with('success_msg', 'تمت الموافقه على طلب الصيانه');
+               return redirect(config('app.url').'/maintenance/requests')->with('success_msg', 'تمت الموافقه على طلب الصيانه');
            } else {
                return back()->withErrors(['error_msg' => 'تمت الموافقه على طلب الصيانه من قبل']);
            }
@@ -131,13 +131,13 @@ class MaintenancerequestController extends Controller
         }
         if ($order->status == 1 && $order->is_accept == 0 )
         {
-            return redirect(config('url').'/maintenance/requests')->withErrors(['error_msg'=>' لا يمكن رفض الطلب تمت الموافقه عليه من قبل']);
+            return redirect(config('app.url').'/maintenance/requests')->withErrors(['error_msg'=>' لا يمكن رفض الطلب تمت الموافقه عليه من قبل']);
         }
     elseif (!($order->status == 0 && $order->is_accept == 1)) {
             $order->status = 0;
             $order->is_accept = 1;
             $order->save();
-            return redirect(config('url').'/maintenance/requests')->with('success_msg', 'تم رفض طلب الصيانه');
+            return redirect(config('app.url').'/maintenance/requests')->with('success_msg', 'تم رفض طلب الصيانه');
         }
 
         else
@@ -163,14 +163,14 @@ class MaintenancerequestController extends Controller
             if ($order->status == 1 && $order->is_accept == 0) {
                 $order->is_accept = 1;
                 $order->save();
-                return redirect(config('url').'/maintenance/requests')->with('success_msg', 'تم الانتهاء من صيانة الماكينه ');
+                return redirect(config('app.url').'/maintenance/requests')->with('success_msg', 'تم الانتهاء من صيانة الماكينه ');
             }
 //            elseif ($order->status == 1 && $order->is_accept == 1) {
 //
-//                return redirect(config('url').'/maintenance/requests')->with('success_msg' , 'تم الانتهاء من تصليح الماكينه');
+//                return redirect(config('app.url').'/maintenance/requests')->with('success_msg' , 'تم الانتهاء من تصليح الماكينه');
 //            }
 //            else {
-//                return redirect(config('url').'/maintenance/requests')->withErrors(['error_msg' => 'يجب الموافقه على طلب الصيانه اولا']);
+//                return redirect(config('app.url').'/maintenance/requests')->withErrors(['error_msg' => 'يجب الموافقه على طلب الصيانه اولا']);
 //            }
       //  }//end of outer else
 
@@ -249,11 +249,11 @@ class MaintenancerequestController extends Controller
 
         if ($maintenance_requests->save())
         {
-            return redirect(config('url').'/maintenance/requests')->with('success_msg','تم التعديل بنجاح');
+            return redirect(config('app.url').'/maintenance/requests')->with('success_msg','تم التعديل بنجاح');
         }
         else
         {
-            return redirect(config('url').'/maintenance/requests')->withErrors(['error_msg'=>'فشلت عملية التعديل']);
+            return redirect(config('app.url').'/maintenance/requests')->withErrors(['error_msg'=>'فشلت عملية التعديل']);
         }
 
 

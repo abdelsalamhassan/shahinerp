@@ -105,7 +105,7 @@ class SupplierController extends Controller
 
         if ($supplier->save())
         {
-            return redirect(config('url').'/maintenance/suppliers')->with('success_msg','تمت عملية التعديل بنجاح');
+            return redirect(config('app.url').'/maintenance/suppliers')->with('success_msg','تمت عملية التعديل بنجاح');
         }
         else
         {

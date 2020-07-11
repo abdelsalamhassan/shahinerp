@@ -92,7 +92,7 @@ class StoreItemUnitController extends Controller
 
 
         if($storeItemUnit->save()){
-            return redirect(config('url').'/vms/StoreItemUnits')->with('success_msg','تمت عملية التعديل بنجاح');
+            return redirect(config('app.url').'/vms/StoreItemUnits')->with('success_msg','تمت عملية التعديل بنجاح');
         }else{
             return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
         }
