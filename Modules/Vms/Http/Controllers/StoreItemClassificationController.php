@@ -92,7 +92,7 @@ class StoreItemClassificationController extends Controller
 
 
         if($storeItemClassification->save()){
-            return redirect('vms/StoreItemClassifications')->with('success_msg','تمت عملية التعديل بنجاح');
+            return redirect(config('url').'/vms/StoreItemClassifications')->with('success_msg','تمت عملية التعديل بنجاح');
         }else{
             return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
         }

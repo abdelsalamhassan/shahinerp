@@ -107,7 +107,7 @@ class UnitController extends Controller
 
         if($unit->save())
         {
-            return redirect('maintenance/units')->with('success_msg','تمت عملية التعديل بنجاح');
+            return redirect(config('url').'/maintenance/units')->with('success_msg','تمت عملية التعديل بنجاح');
         }
         else
         {

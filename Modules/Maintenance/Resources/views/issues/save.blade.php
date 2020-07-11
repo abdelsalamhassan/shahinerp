@@ -10,7 +10,7 @@
     <div class="col-sm-4 text-center">
         @if((!$storeIssues->is_saved) )
             <form class="inline-block" style="width: 75%;" method="post"
-                  action="/maintenance/issueOrders/{{$storeIssues->id}}/@if(!$storeIssues->is_saved){{'save'}}@endif">
+                  action="{{url('/maintenance')}}/issueOrders/{{$storeIssues->id}}/@if(!$storeIssues->is_saved){{'save'}}@endif">
                 @csrf
                 @endif
                 <div class="form-group">

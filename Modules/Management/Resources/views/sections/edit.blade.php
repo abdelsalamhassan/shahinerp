@@ -23,7 +23,7 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form action="/management/sections/{{$section->id}}" method="post">
+                            <form action="{{url('/management')}}/sections/{{$section->id}}" method="post">
                                 @csrf
                                 @method('PUT')
                                 <div class="form-group">
@@ -58,7 +58,7 @@
                                 </div>
                                 <div class="form-group mb-0">
                                     <button type="submit" class="btn btn-primary btn-icon-anim">Save Data</button>
-                                    <a href="/management/sections" class="btn btn-default ml-10 btn-icon-anim">
+                                    <a href="{{url('/management')}}/sections" class="btn btn-default ml-10 btn-icon-anim">
                                         Cancel
                                     </a>
                                 </div>
@@ -82,7 +82,7 @@
                 $('select#unit_id').empty();
                 $('select#page_id').empty();
                 $.ajax({
-                    url : '/management/units/moduleUnits',
+                    url : sys_base_url+'/management/units/moduleUnits',
                     type: 'POST',
                     dataType: 'json',
                     data: {
@@ -116,7 +116,7 @@
                 var csrf    = $('meta[name="csrf-token"]').attr('content');
                 $('select#page_id').empty();
                 $.ajax({
-                    url : '/management/pages/unitPages',
+                    url : sys_base_url+'/management/pages/unitPages',
                     type: 'POST',
                     dataType: 'json',
                     data: {

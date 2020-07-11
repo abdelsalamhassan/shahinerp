@@ -25,7 +25,7 @@
             <div  id="collapse_1" class="panel-wrapper collapse in">
                 <div  class="panel-body">
                     <div class="form-wrap">
-                        <form action="/maintenance/shelves" method="POST" >
+                        <form action="{{url('/maintenance')}}/shelves" method="POST" >
                             @csrf
                             @method('POST')
 
@@ -92,12 +92,12 @@
                                         <td>{{$shelve->storages->storage_name_ar}}</td>
                                         <td>
 
-                                            <a href="/maintenance/shelves/{{$shelve->id}}/edit">
+                                            <a href="{{url('/maintenance')}}/shelves/{{$shelve->id}}/edit">
                                                 <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                     <i class="fa fa-pencil"></i>
                                                 </button>
                                             </a>
-                                            <form class="inline-block frm_del_vClassification" method="post" action="/maintenance/shelves/{{$shelve->id}}">
+                                            <form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/shelves/{{$shelve->id}}">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm result">

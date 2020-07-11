@@ -58,7 +58,7 @@
                                                                 </form>
                                                             @endif
                                                             @if(count($allocation->transactions))
-                                                                <form class="inline-block frm_del_vClassification" method="post" action="/maintenance/allocation/transactions/{{$allocation->id}}">
+                                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/allocation/transactions/{{$allocation->id}}">
                                                                     @csrf
                                                                     @method('post')
                                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
@@ -67,7 +67,7 @@
                                                                 </form>
                                                             @else
                                                             <form class="inline-block frm_del_vClassification" method="post"
-                                                                    action="/maintenance/delete/allocation/{{$allocation->id}}">
+                                                                    action="{{url('/maintenance')}}/delete/allocation/{{$allocation->id}}">
                                                                     @csrf
                                                                     @method('DELETE')
                                                                     <button type="button"

@@ -83,7 +83,7 @@ class PurchaseInvoiceController extends Controller
             ]);
 
             if($purchaseInvoice->save()){
-                return redirect('vms/PurchaseInvoices/'.$purchaseInvoice->id)->with('success_msg','تمت عملية إضافة الفاتورة بنجاح');
+                return redirect(config('url').'/vms/PurchaseInvoices/'.$purchaseInvoice->id)->with('success_msg','تمت عملية إضافة الفاتورة بنجاح');
             }else{
                 return back()->withErrors(['error_msg'=>'فشلت عملية إضافة الفاتورة']);
             }
@@ -443,7 +443,7 @@ class PurchaseInvoiceController extends Controller
         $purchaseInvoice->invoice_notes     =  $request->invoice_notes;
 
         if($purchaseInvoice->save()){
-            return redirect('vms/PurchaseInvoices')->with('success_msg','تمت عملية تعديل الفاتورة بنجاح');
+            return redirect(config('url').'/vms/PurchaseInvoices')->with('success_msg','تمت عملية تعديل الفاتورة بنجاح');
         }else{
             return back()->withErrors(['error_msg'=>'فشلت عملية إضافة الفاتورة']);
         }

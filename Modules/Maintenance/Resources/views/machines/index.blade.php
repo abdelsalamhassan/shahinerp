@@ -25,7 +25,7 @@
             <div  id="collapse_1" class="panel-wrapper collapse in">
                 <div  class="panel-body">
                     <div class="form-wrap">
-                        <form action="/maintenance/machines" method="POST" enctype="multipart/form-data">
+                        <form action="{{url('/maintenance')}}/machines" method="POST" enctype="multipart/form-data">
                             @csrf
                             @method('POST')
 
@@ -128,12 +128,12 @@
                                         <td>{{$machine->machine_description}}</td>
                                         <td>{{$machine->storages->storage_name_ar}}</td>
                                         <td>
-                                            <a href="/maintenance/machines/{{$machine->id}}/edit">
+                                            <a href="{{url('/maintenance')}}/machines/{{$machine->id}}/edit">
                                                 <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                     <i class="fa fa-pencil"></i>
                                                 </button>
                                             </a>
-                                            <form class="inline-block frm_del_vClassification" method="post" action="/maintenance/machines/{{$machine->id}}">
+                                            <form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/machines/{{$machine->id}}">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm result">

@@ -54,7 +54,7 @@ class MaintenancePurchaceRequestController extends Controller
             'added_by'          => Auth::user()->id
         ]);
         if($maintenance_request->save()){
-            return redirect('maintenance/purchase_requests/'.$maintenance_request->id)->with('success_msg','تم إنشاء طلب الشراء بنجاح');
+            return redirect(config('url').'/maintenance/purchase_requests/'.$maintenance_request->id)->with('success_msg','تم إنشاء طلب الشراء بنجاح');
         }else{
             return back()->withErrors(['error_msg'=>'فشلت عملية إنشاء طلب الشراء']);
         }
@@ -109,7 +109,7 @@ class MaintenancePurchaceRequestController extends Controller
             $maintenance_request->request_notes = $request->request_notes;
 
             if($maintenance_request->save()){
-                return redirect('/maintenance/purchase_requests')->with('success_msg','تمت عملية حفظ طلب الشراء بنجاح');
+                return redirect(config('url').'/maintenance/purchase_requests')->with('success_msg','تمت عملية حفظ طلب الشراء بنجاح');
             }else{
                 return back()->withErrors(['error_msg'=>'فشلت عملية حفظ طلب الشراء']);
             }
@@ -142,7 +142,7 @@ class MaintenancePurchaceRequestController extends Controller
             $maintenance_request->approved_by = Auth::user()->id;
         }
         if($maintenance_request->save()){
-            return redirect('/maintenance/purchase_requests')->with(['success_msg'=>'تم تعديل حالة الموافقة على طلب الشراء']);
+            return redirect(config('url').'/maintenance/purchase_requests')->with(['success_msg'=>'تم تعديل حالة الموافقة على طلب الشراء']);
         }else{
             return back()->withErrors(['error_msg'=>'فشلت عملية تعديل حالة الموافقة طلب الشراء']);
         }

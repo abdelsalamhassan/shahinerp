@@ -34,7 +34,7 @@
                             <div class="tab-content">
                                 <div id="tab_add_request_item" class="tab-pane fade @if(!old('service_description')) active in @endif" role="tabpanel">
                                     <div class="form-wrap">
-                                        <form action="/maintenance/purchase_requests/{{$maintenanceRequest->id}}/addItem" method="post">
+                                        <form action="{{url('/maintenance')}}/purchase_requests/{{$maintenanceRequest->id}}/addItem" method="post">
                                             @csrf
                                             <div class="form-body">
                                                 <div class="row">
@@ -102,7 +102,7 @@
                         <h6 class="panel-title txt-dark">عناصر طلب الشراء رقم : {{$maintenanceRequest->request_number}}</h6>
                     </div>
                     <div class="pull-right">
-                            <a href="/maintenance/purchase_requests/{{$maintenanceRequest->id}}/print" title="{{__('maintenance::maintenance.print')}}" target="_blank">
+                            <a href="{{url('/maintenance')}}/purchase_requests/{{$maintenanceRequest->id}}/print" title="{{__('maintenance::maintenance.print')}}" target="_blank">
                             <i class="fa fa-print fa-2x"></i>
                         </a>
                     </div>
@@ -138,7 +138,7 @@
                                             <td>{{ @$item->created_at }}</td>
                                             <td>
                                                 @if( !($maintenanceRequest->is_saved))
-                                                <form class="inline-block frm_del_vClassification" method="post" action="/maintenance/PurchaseRequestItem/{{ @$item->id }}">
+                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/PurchaseRequestItem/{{ @$item->id }}">
                                                     @csrf
                                                     @method('delete')
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
@@ -164,7 +164,7 @@
                             </div>
                             <div class="col-sm-4 text-center">
                                 @if((!$maintenanceRequest->is_saved) || ($maintenanceRequest->is_saved && $maintenanceRequest->is_approved===null))
-                                    <form class="inline-block" style="width: 75%;" method="post" action="/maintenance/purchase_requests/{{$maintenanceRequest->id}}/@if(!$maintenanceRequest->is_saved){{'save'}}@elseif($maintenanceRequest->is_saved && $maintenanceRequest->is_approved===null){{'approve'}}@endif">
+                                    <form class="inline-block" style="width: 75%;" method="post" action="{{url('/maintenance')}}/purchase_requests/{{$maintenanceRequest->id}}/@if(!$maintenanceRequest->is_saved){{'save'}}@elseif($maintenanceRequest->is_saved && $maintenanceRequest->is_approved===null){{'approve'}}@endif">
                                         @csrf
                                 @endif
                                         <div class="form-group">
@@ -243,7 +243,7 @@
                     <h5 class="modal-title"> {{__('maintenance::maintenance.attachment')}}</h5>
                 </div>
                 <div class="modal-body">
-                    <form id="frm_add_vehicle_attachment" method="post" action="/maintenance/purchase_requests/{{$maintenanceRequest->id}}/upload" enctype="multipart/form-data">
+                    <form id="frm_add_vehicle_attachment" method="post" action="{{url('/maintenance')}}/purchase_requests/{{$maintenanceRequest->id}}/upload" enctype="multipart/form-data">
                         @csrf
                         <div class="form-group">
                             <label for="attachment_notes" class="control-label mb-10">المرفق:</label>
@@ -281,7 +281,7 @@
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
-                url: '/maintenance/item_details',
+                url: sys_base_url+'/maintenance/item_details',
                 dataType: 'json',
                 type: 'POST',
                 data: {

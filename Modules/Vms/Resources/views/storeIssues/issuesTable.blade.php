@@ -58,7 +58,7 @@
                                         <td>{{$issue->created_at}}</td>
                                         <td>
                                             @if($issue->issue_attachment)
-                                                <a href="/vms/StoreItemIssues/{{$issue->id}}/download" target="_blank">
+                                                <a href="{{url('/vms')}}/StoreItemIssues/{{$issue->id}}/download" target="_blank">
                                                     <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-download"></i>
                                                     </button>
@@ -68,7 +68,7 @@
                                                     <i class="fa fa-upload"></i>
                                                 </button>
                                             @endif
-                                            <form class="inline-block frm_del_vClassification" method="post" action="/vms/StoreItemIssues/{{$issue->id}}">
+                                            <form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/StoreItemIssues/{{$issue->id}}">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="submit" class="btn btn-danger btn-icon-anim btn-square btn-xsm">
@@ -136,7 +136,7 @@
             </div>
             <div class="modal-body">
                 <div class="form-wrap">
-                    <form action="/vms/StoreItemIssues/return" method="post" enctype="multipart/form-data">
+                    <form action="{{url('/vms')}}/StoreItemIssues/return" method="post" enctype="multipart/form-data">
                         @csrf
                         <input type="hidden" name="item_issue_id" id="item_issue_id" required >
                         <div class="row">

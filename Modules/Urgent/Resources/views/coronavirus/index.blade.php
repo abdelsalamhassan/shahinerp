@@ -229,7 +229,7 @@
                 <div id="collapse_1" class="panel-wrapper collapse in">
                     <div class="panel-body">
                         <div class="form-wrap">
-                            <form action="/urgent/corona" method="POST" enctype="multipart/form-data">
+                            <form action="{{url('/urgent')}}/corona" method="POST" enctype="multipart/form-data">
                                 @csrf
                                 @method('POST')
 
@@ -296,7 +296,7 @@
 
                 <div class="panel panel-default border-panel card-view">
                     <div class="pull-right">
-                        <form class="btn-group" method="get" action="/urgent/downloadExcel/">
+                        <form class="btn-group" method="get" action="{{url('/urgent')}}/downloadExcel/">
                             {{ method_field('GET') }}
                             {{ csrf_field() }}
                             <div class="btn-group-sm">
@@ -369,7 +369,7 @@
                                                     <div>
                                                         @if(!$viruse->hr_approve)
                                                         <form class="inline-block frm_del_vClassification" method="post"
-                                                              action="/urgent/corona/hrAproval/{{$viruse->id}}">
+                                                              action="{{url('/urgent')}}/corona/hrAproval/{{$viruse->id}}">
                                                             @csrf
                                                             @method('PUT')
                                                             <button type="submit"
@@ -379,7 +379,7 @@
                                                         </form>
 
                                                         <form class="inline-block frm_del_vClassification" method="post"
-                                                              action="/urgent/corona/{{$viruse->id}}">
+                                                              action="{{url('/urgent')}}/corona/{{$viruse->id}}">
                                                             @csrf
                                                             @method('DELETE')
                                                             <button type="submit"

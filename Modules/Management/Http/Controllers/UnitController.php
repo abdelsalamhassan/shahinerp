@@ -82,9 +82,9 @@ class UnitController extends Controller
         $unit->unit_name = $request->unit_name;
 
         if($unit->save()){
-            return redirect('/management/units')->with('success_msg','Data has been saved successfully');
+            return redirect(config('url').'/management/units')->with('success_msg','Data has been saved successfully');
         }else{
-            return redirect('/management/units')->withErrors(['error_msg'=>'Failed to save data'])->withInput($request->input());
+            return redirect(config('url').'/management/units')->withErrors(['error_msg'=>'Failed to save data'])->withInput($request->input());
         }
     }
 
@@ -125,7 +125,7 @@ class UnitController extends Controller
         $unit->unit_name = $request->unit_name;
 
         if($unit->save()){
-            return redirect('/management/units')->with('success_msg','Data has been Updated successfully');
+            return redirect(config('url').'/management/units')->with('success_msg','Data has been Updated successfully');
         }else{
             return back()->withErrors(['error_msg'=>'Failed to update data'])->withInput($request->input());
         }

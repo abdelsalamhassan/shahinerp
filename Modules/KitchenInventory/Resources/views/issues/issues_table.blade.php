@@ -41,7 +41,7 @@
                                         @if(!$storeIssues->is_saved)
                                         <td>
                                             <form class="inline-block frm_del_vClassification" method="post"
-                                                  action="/kitcheninventory/StoreItemIssues/{{$issue->id}}">
+                                                  action="{{url('/kitcheninventory')}}/StoreItemIssues/{{$issue->id}}">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="button"

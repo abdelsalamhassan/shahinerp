@@ -39,7 +39,7 @@
             } else {
                 $('#allocate').empty();
                 $('#allocate').append(
-                        '<form action="/maintenance/allocate/'+entry_id+'" method="post" enctype="multipart/form-data">'+
+                        '<form action="{{url('/maintenance')}}/allocate/'+entry_id+'" method="post" enctype="multipart/form-data">'+
                             '@csrf'+
                             '<div class="row">'+
                                 '<div class="form-group col-md-6">'+

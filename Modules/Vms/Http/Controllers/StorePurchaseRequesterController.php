@@ -92,7 +92,7 @@ class StorePurchaseRequesterController extends Controller
 
 
         if($storePurchaseRequester->save()){
-            return redirect('vms/StorePurchaseRequesters')->with('success_msg','تمت عملية التعديل بنجاح');
+            return redirect(config('url').'/vms/StorePurchaseRequesters')->with('success_msg','تمت عملية التعديل بنجاح');
         }else{
             return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
         }

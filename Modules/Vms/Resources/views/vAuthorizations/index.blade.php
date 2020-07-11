@@ -27,7 +27,7 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form action="/vms/Authorizations" method="post">
+                            <form action="{{url('/vms')}}/Authorizations" method="post">
                                 @csrf
                                 <div class="form-body">
                                     <div class="row">
@@ -166,20 +166,20 @@
                                             <td>{{$authorization->user->name}}</td>
                                             <td>{{$authorization->created_at}}</td>
                                             <td>
-                                                <a href="/vms/Authorizations/{{$authorization->id}}/edit">
+                                                <a href="{{url('/vms')}}/Authorizations/{{$authorization->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
 
                                                 @if(date('Y-m-d') <= $authorization->end_date && !$authorization->is_cancelled)
-                                                    <a href="/vms/Authorizations/{{$authorization->id}}/cancel" class="btn_canthel_auth">
+                                                    <a href="{{url('/vms')}}/Authorizations/{{$authorization->id}}/cancel" class="btn_canthel_auth">
                                                         <button class="btn btn-primary btn-icon-anim btn-square btn-xsm">
                                                             <i class="fa fa-ban"></i>
                                                         </button>
                                                     </a>
                                                 @endif
-                                                <form class="inline-block frm_del_vClassification" method="post" action="/vms/Authorizations/{{$authorization->id}}">
+                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/Authorizations/{{$authorization->id}}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">

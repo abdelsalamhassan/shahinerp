@@ -31,7 +31,7 @@
                                 <td>{{ $freeQuantity->itemUnit->item_unit_name }}</td>
                                 <td>{{ floatval($freeQuantity->itemFreeQuantity())}}</td>
                                 <td>
-                                    {{--<a href="/vms/StoreItemQuantities/{{$freeQuantity->id}}/newEntry" target="_blank" title="{{__('vms::vehicle.add_quantity')}}">
+                                    {{--<a href="{{url('/vms')}}/StoreItemQuantities/{{$freeQuantity->id}}/newEntry" target="_blank" title="{{__('vms::vehicle.add_quantity')}}">
 										<button class="btn btn-success btn-icon-anim btn-square btn-xsm">
 											<i class="fa fa-plus"></i>
 										</button>

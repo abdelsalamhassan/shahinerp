@@ -8,7 +8,7 @@
             </div>
             <div class="modal-body">
                 <div class="form-wrap">
-                    <form action="/vms/StoreItemIssues/IssueFreeMaterial" method="post" enctype="multipart/form-data">
+                    <form action="{{url('/vms')}}/StoreItemIssues/IssueFreeMaterial" method="post" enctype="multipart/form-data">
                         @csrf
                         <input type="hidden" name="issued_for_type" value="{{$issued_for_type}}" />
                         <div class="row">

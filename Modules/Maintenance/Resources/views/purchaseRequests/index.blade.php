@@ -23,7 +23,7 @@
                     </div>
                     <div class="pull-right">
 
-                        <form class="form-inline" method="post" action="/maintenance/purchase_requests">
+                        <form class="form-inline" method="post" action="{{url('/maintenance')}}/purchase_requests">
                             @csrf
                             <button id="btn_create_new_request" class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
                                 <span class="btn-text">{{__('maintenance::maintenance.new_request')}} </span>
@@ -79,21 +79,21 @@
                                             <td>{{$request->user->name}}</td>
                                             <td>{{$request->created_at}}</td>
                                             <td>
-                                                <a href="/maintenance/purchase_requests/{{$request->id}}" target="_blank">
+                                                <a href="{{url('/maintenance')}}/purchase_requests/{{$request->id}}" target="_blank">
                                                     <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-folder-open"></i>
                                                     </button>
                                                 </a>
                                                 @if($request->request_attachment)
 
-                                                    <a href="/maintenance/purchase_requests/{{$request->id}}/download" target="_blank">
+                                                    <a href="{{url('/maintenance')}}/purchase_requests/{{$request->id}}/download" target="_blank">
                                                         <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                                             <i class="fa fa-download"></i>
                                                         </button>
                                                     </a>
                                                 @endif
                                                 @if(!$request->is_saved)
-                                                <form class="inline-block frm_del_vClassification" method="post" action="/maintenance/purchase_requests/{{$request->id}}">
+                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/purchase_requests/{{$request->id}}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">

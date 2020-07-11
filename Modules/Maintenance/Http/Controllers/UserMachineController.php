@@ -104,7 +104,7 @@ class UserMachineController extends Controller
 
         if ($user_machine->save())
         {
-            return redirect('maintenance/user_machines')->with('success_msg' , 'updated successfully');
+            return redirect(config('url').'/maintenance/user_machines')->with('success_msg' , 'updated successfully');
         }
         else
         {

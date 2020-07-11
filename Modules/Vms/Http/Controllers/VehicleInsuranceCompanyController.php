@@ -92,7 +92,7 @@ class VehicleInsuranceCompanyController extends Controller
 
 
         if($vehicleInsuranceCompany->save()){
-            return redirect('vms/VehicleInsuranceCompanies')->with('success_msg','تمت عملية التعديل بنجاح');
+            return redirect(config('url').'/vms/VehicleInsuranceCompanies')->with('success_msg','تمت عملية التعديل بنجاح');
         }else{
             return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
         }

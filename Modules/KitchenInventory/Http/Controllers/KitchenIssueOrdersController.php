@@ -61,7 +61,7 @@ class KitchenIssueOrdersController extends Controller
         $issueOrder->added_by    = Auth::user()->id;
 
         if($issueOrder->save()){
-            return redirect('kitcheninventory/IssueOrders/'.$issueOrder->id)->with('success_msg','تم إنشاء أمر الصرف بنجاح');
+            return redirect(config('url').'/kitcheninventory/IssueOrders/'.$issueOrder->id)->with('success_msg','تم إنشاء أمر الصرف بنجاح');
         }else{
             return back()->withErrors(['error_msg'=>'فشلت عملية إنشاء أمر الصرف']);
         }

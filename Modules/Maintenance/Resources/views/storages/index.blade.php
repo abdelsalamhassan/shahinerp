@@ -25,7 +25,7 @@
                     <div  class="panel-body">
                         <div class="form-wrap">
 
-                            <form action="/maintenance/storages" method="POST" >
+                            <form action="{{url('/maintenance')}}/storages" method="POST" >
                                 @csrf
                                 @method('POST')
 
@@ -93,12 +93,12 @@
                                             <td>{{$storage->location}}</td>
                                         <td>
 
-                                            <a href="/maintenance/storages/{{$storage->id}}/edit">
+                                            <a href="{{url('/maintenance')}}/storages/{{$storage->id}}/edit">
                                                 <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                     <i class="fa fa-pencil"></i>
                                                 </button>
                                             </a>
-                                            <form class="inline-block frm_del_vClassification" method="post" action="/maintenance/storages/{{$storage->id}}">
+                                            <form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/storages/{{$storage->id}}">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm result">

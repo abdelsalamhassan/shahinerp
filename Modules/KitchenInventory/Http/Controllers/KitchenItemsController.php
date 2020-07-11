@@ -140,7 +140,7 @@ class KitchenItemsController extends Controller
 
 
         if($storeItem->save()){
-            return redirect('kitcheninventory/Items')->with('success_msg','تمت عملية التعديل بنجاح');
+            return redirect(config('url').'/kitcheninventory/Items')->with('success_msg','تمت عملية التعديل بنجاح');
         }else{
             return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
         }
