@@ -23,7 +23,7 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form action="/vms/VehicleModels/{{$vehicleModel->id}}" method="post">
+                            <form action="{{url('/vms')}}/VehicleModels/{{$vehicleModel->id}}" method="post">
                                 @csrf
                                 @method('PUT')
                                 <div class="form-group">
@@ -45,7 +45,7 @@
                                 </div>
                                 <div class="form-group mb-0">
                                     <button type="submit" class="btn btn-primary btn-icon-anim">حفظ</button>
-                                    <a href="/vms/VehicleModels" class="btn btn-default ml-10 btn-icon-anim">
+                                    <a href="{{url('/vms')}}/VehicleModels" class="btn btn-default ml-10 btn-icon-anim">
                                         إلغاء
                                     </a>
                                 </div>

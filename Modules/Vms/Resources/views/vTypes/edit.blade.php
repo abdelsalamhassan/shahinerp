@@ -28,7 +28,7 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form action="/vms/VehicleTypes/{{$vehicleType->id}}" method="post" enctype="multipart/form-data">
+                            <form action="{{url('/vms')}}/VehicleTypes/{{$vehicleType->id}}" method="post" enctype="multipart/form-data">
                                 @csrf
                                 @method('PUT')
                                 <select name="vehicle_classification_id" id="vehicle_classification_id" class="select2" required>
@@ -60,7 +60,7 @@
                                 </div>
                                 <div class="form-group mb-0">
                                     <button type="submit" class="btn btn-primary btn-icon-anim">حفظ</button>
-                                    <a href="/vms/VehicleTypes" class="btn btn-default ml-10 btn-icon-anim">
+                                    <a href="{{url('/vms')}}/VehicleTypes" class="btn btn-default ml-10 btn-icon-anim">
                                         إلغاء
                                     </a>
                                 </div>

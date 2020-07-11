@@ -23,7 +23,7 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form action="/vms/VehicleDrivers" method="post">
+                            <form action="{{url('/vms')}}/VehicleDrivers" method="post">
                                 @csrf
                                 <div class="form-group">
                                     <label class="control-label mb-10 text-left">الرقم الوظيفى</label>
@@ -98,12 +98,12 @@
                                             <td>{{$vDriver->user->name}}</td>
                                             <td>{{$vDriver->created_at}}</td>
                                             <td>
-                                                <a href="/vms/VehicleDrivers/{{$vDriver->id}}/edit">
+                                                <a href="{{url('/vms')}}/VehicleDrivers/{{$vDriver->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
-                                                <form class="inline-block frm_del_vDriver" method="post" action="/vms/VehicleDrivers/{{$vDriver->id}}">
+                                                <form class="inline-block frm_del_vDriver" method="post" action="{{url('/vms')}}/VehicleDrivers/{{$vDriver->id}}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">

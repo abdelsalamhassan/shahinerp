@@ -114,7 +114,7 @@ class KitchenItemUnitsController extends Controller
 
 
         if($unit->save()){
-            return redirect('kitcheninventory/Units')->with('success_msg','تمت عملية التعديل بنجاح');
+            return redirect(config('url').'/kitcheninventory/Units')->with('success_msg','تمت عملية التعديل بنجاح');
         }else{
             return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
         }

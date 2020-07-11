@@ -35,7 +35,7 @@
                     <div  class="panel-body">
                         <div id="add_vehicle_form_tab" class="tab-pane fade active in" role="tabpanel">
                             <div class="form-wrap">
-                                <form action="/vms/VehiclesReport" method="post" target="_blank">
+                                <form action="{{url('/vms')}}/VehiclesReport" method="post" target="_blank">
                                     @csrf
                                     <div class="form-body">
                                         <div class="row">

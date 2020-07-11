@@ -24,7 +24,7 @@
             <div  id="collapse_1" class="panel-wrapper collapse in">
                 <div  class="panel-body">
                     <div class="form-wrap">
-                        <form action="/maintenance/items" method="POST" enctype="multipart/form-data">
+                        <form action="{{url('/maintenance')}}/items" method="POST" enctype="multipart/form-data">
                             @csrf
                             @method('POST')
 
@@ -154,12 +154,12 @@
                                         <td>{{$item->types->type_name_ar}}</td>
 
                                         <td>
-                                            <a href="/maintenance/items/{{$item->id}}/edit">
+                                            <a href="{{url('/maintenance')}}/items/{{$item->id}}/edit">
                                                 <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                     <i class="fa fa-pencil"></i>
                                                 </button>
                                             </a>
-                                            <form class="inline-block frm_del_vClassification" method="post" action="/maintenance/items/{{$item->id}}">
+                                            <form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/items/{{$item->id}}">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm result">

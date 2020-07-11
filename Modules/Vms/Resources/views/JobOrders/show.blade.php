@@ -65,7 +65,7 @@
                             </div>
                             <div class="seprator-block"></div>
                             <div class="form-wrap">
-                                <form action="/vms/JobOrders/{{$card->id}}/save" method="post">
+                                <form action="{{url('/vms')}}/JobOrders/{{$card->id}}/save" method="post">
                                     @csrf
                                     <div class="form-body">
                                         <div class="row">
@@ -102,7 +102,7 @@
                                     @if(count($invoices))
                                     <div id="add_external_maintenance_table_tab" class="tab-pane fade" role="tabpanel">
                                         <div class="form-wrap">
-                                            <form action="/vms/ExternalMaintenance" method="post" enctype="multipart/form-data">
+                                            <form action="{{url('/vms')}}/ExternalMaintenance" method="post" enctype="multipart/form-data">
                                                 @csrf
                                                 @method('PUT')
                                                 <input type="hidden" name="job_order_id" value="{{$card->id}}">
@@ -207,7 +207,7 @@
                                 </div>
                             </div>--}}
                             <div class="form-wrap">
-                                <form action="/vms/JobOrders/{{$card->id}}/save" method="post">
+                                <form action="{{url('/vms')}}/JobOrders/{{$card->id}}/save" method="post">
                                     @csrf
                                     <div class="form-body">
                                         <div class="row">
@@ -287,7 +287,7 @@
                 invoiceItems = null;
                 if(invoiceID.length>0){
                     $.ajax({
-                        url : '/vms/ExternalMaintenance/GetServiceItems',
+                        url : sys_base_url+'/vms/ExternalMaintenance/GetServiceItems',
                         type: 'POST',
                         dataType: 'json',
                         data: {

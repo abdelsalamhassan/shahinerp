@@ -25,7 +25,7 @@
                 <div  class="panel-body">
                     <div class="form-wrap">
 
-                        <form action="/maintenance/suppliers/{{$supplier->id}}" method="POST" >
+                        <form action="{{url('/maintenance')}}/suppliers/{{$supplier->id}}" method="POST" >
                         @csrf
                         @method('PUT')
                             <div class="form-group">

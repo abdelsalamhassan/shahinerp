@@ -23,7 +23,7 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form action="/vms/VehicleAccessoryTypes" method="post">
+                            <form action="{{url('/vms')}}/VehicleAccessoryTypes" method="post">
                                 @csrf
                                 <div class="form-group">
                                     <label class="control-label mb-10 text-left">نوع الملحق - عربي</label>
@@ -80,12 +80,12 @@
                                             <td>{{$vehicleAccessoryType->user->name}}</td>
                                             <td>{{$vehicleAccessoryType->created_at}}</td>
                                             <td>
-                                                <a href="/vms/VehicleAccessoryTypes/{{$vehicleAccessoryType->id}}/edit">
+                                                <a href="{{url('/vms')}}/VehicleAccessoryTypes/{{$vehicleAccessoryType->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
-                                                <form class="inline-block frm_del_vehicleAccessoryType" method="post" action="/vms/VehicleAccessoryTypes/{{$vehicleAccessoryType->id}}">
+                                                <form class="inline-block frm_del_vehicleAccessoryType" method="post" action="{{url('/vms')}}/VehicleAccessoryTypes/{{$vehicleAccessoryType->id}}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vehicleAccessoryType_submit">

@@ -23,7 +23,7 @@
                      <div  id="collapse_1" class="panel-wrapper collapse in">
                             <div  class="panel-body">
                                    <div class="form-wrap">
-                                          <form action="/maintenance/machines/{{$machine->id}}" method="POST" enctype="multipart/form-data">
+                                          <form action="{{url('/maintenance')}}/machines/{{$machine->id}}" method="POST" enctype="multipart/form-data">
                                                  @csrf
                                                  @method('PUT')
                                                  <div class="form-group">

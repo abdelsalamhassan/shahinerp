@@ -23,7 +23,7 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form action="/kitcheninventory/Suppliers" method="post">
+                            <form action="{{url('/kitcheninventory')}}/Suppliers" method="post">
                                 @csrf
                                 <div class="form-group">
                                     <label class="control-label mb-10 text-left">إسم المورد - عربي</label>
@@ -92,12 +92,12 @@
                                             <td>{{$kitchenSupplier->user->name}}</td>
                                             <td>{{$kitchenSupplier->created_at}}</td>
                                             <td>
-                                                <a href="/kitcheninventory/Suppliers/{{$kitchenSupplier->id}}/edit">
+                                                <a href="{{url('/kitcheninventory')}}/Suppliers/{{$kitchenSupplier->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
-                                                <form class="inline-block frm_del_vClassification" method="post" action="/kitcheninventory/Suppliers/{{$kitchenSupplier->id}}">
+                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/kitcheninventory')}}/Suppliers/{{$kitchenSupplier->id}}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">

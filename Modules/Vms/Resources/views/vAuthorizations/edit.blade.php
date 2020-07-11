@@ -23,7 +23,7 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form action="/vms/Authorizations/{{$authorization->id}}" method="post">
+                            <form action="{{url('/vms')}}/Authorizations/{{$authorization->id}}" method="post">
                                 @csrf
                                 @method('PUT')
                                 <div class="form-body">
@@ -82,7 +82,7 @@
                                 </div>
                                 <div class="form-group mb-0">
                                     <button type="submit" class="btn btn-primary btn-icon-anim">حفظ</button>
-                                    <a href="/vms/Authorizations" class="btn btn-default ml-10 btn-icon-anim">
+                                    <a href="{{url('/vms')}}/Authorizations" class="btn btn-default ml-10 btn-icon-anim">
                                         إلغاء
                                     </a>
                                 </div>

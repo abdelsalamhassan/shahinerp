@@ -111,7 +111,7 @@ class VehicleDriverController extends Controller
 
 
         if($vehicleDriver->save()){
-            return redirect('vms/VehicleDrivers')->with('success_msg','تمت عملية التعديل بنجاح');
+            return redirect(config('url').'/vms/VehicleDrivers')->with('success_msg','تمت عملية التعديل بنجاح');
         }else{
             return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
         }

@@ -99,7 +99,7 @@ class StoreItemTypeController extends Controller
 
 
         if($storeItemType->save()){
-            return redirect('vms/StoreItemTypes')->with('success_msg','تمت عملية التعديل بنجاح');
+            return redirect(config('url').'/vms/StoreItemTypes')->with('success_msg','تمت عملية التعديل بنجاح');
         }else{
             return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
         }

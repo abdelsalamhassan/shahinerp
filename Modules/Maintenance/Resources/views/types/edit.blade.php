@@ -23,7 +23,7 @@
                             <div  class="panel-body">
                                    <div class="form-wrap">
 
-                                          <form action="/maintenance/types/{{$type->id}}" method="POST" >
+                                          <form action="{{url('/maintenance')}}/types/{{$type->id}}" method="POST" >
                                                  @csrf
                                                  @method('PUT')
 

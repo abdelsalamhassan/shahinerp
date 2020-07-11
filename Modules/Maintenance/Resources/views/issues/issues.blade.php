@@ -42,7 +42,7 @@
                                         @if(!$storeIssues->is_saved)
                                         <td>
                                             <form class="inline-block frm_del_vClassification" method="post"
-                                                  action="/maintenance/issueFreeMaterial/{{$issue->id}}">
+                                                  action="{{url('/maintenance')}}/issueFreeMaterial/{{$issue->id}}">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="button"

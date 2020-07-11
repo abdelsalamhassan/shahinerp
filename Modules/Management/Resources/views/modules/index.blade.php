@@ -39,20 +39,20 @@
                                             <td><span class="bold @if($module->module_status) txt-success @else txt-danger @endif">@if($module->module_status) Enabled @else Disabled @endif</span></td>
                                             <td>{{$module->created_at}}</td>
                                             <td>
-                                                <a href="/management/modules/{{$module->id}}/edit" title="Edit">
+                                                <a href="{{url('/management')}}/modules/{{$module->id}}/edit" title="Edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
                                                 @if($module->module_name != 'Management')
                                                     @if($module->module_status)
-                                                        <a href="/management/modules/{{$module->id}}/disable" title="Disable">
+                                                        <a href="{{url('/management')}}/modules/{{$module->id}}/disable" title="Disable">
                                                             <button class="btn btn-danger btn-icon-anim btn-square btn-xsm btn-disable-module">
                                                                 <i class="fa fa-times-circle"></i>
                                                             </button>
                                                         </a>
                                                     @else
-                                                        <a href="/management/modules/{{$module->id}}/enable" title="Enable">
+                                                        <a href="{{url('/management')}}/modules/{{$module->id}}/enable" title="Enable">
                                                             <button class="btn btn-success btn-icon-anim btn-square btn-xsm btn-enable-module">
                                                                 <i class="fa fa-check-square"></i>
                                                             </button>

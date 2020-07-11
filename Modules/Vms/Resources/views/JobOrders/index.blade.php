@@ -27,7 +27,7 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form action="/vms/JobOrders" method="post" enctype="multipart/form-data">
+                            <form action="{{url('/vms')}}/JobOrders" method="post" enctype="multipart/form-data">
                                 @csrf
                                 <div class="form-body">
                                     <div class="row">
@@ -134,22 +134,22 @@
                                             <td>{{$card->user->name}}</td>
                                             <td>{{$card->created_at}}</td>
                                             <td>
-                                                <a href="/vms/JobOrders/{{$card->id}}" target="_blank">
+                                                <a href="{{url('/vms')}}/JobOrders/{{$card->id}}" target="_blank">
                                                     <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-folder-open"></i>
                                                     </button>
                                                 </a>
-                                                <a href="/vms/JobOrders/{{$card->id}}/edit">
+                                                <a href="{{url('/vms')}}/JobOrders/{{$card->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
-                                                <a href="/vms/JobOrders/{{$card->id}}/download" target="_blank">
+                                                <a href="{{url('/vms')}}/JobOrders/{{$card->id}}/download" target="_blank">
                                                     <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-download"></i>
                                                     </button>
                                                 </a>
-                                                <form class="inline-block frm_del_vClassification" method="post" action="/vms/JobOrders/{{$card->id}}">
+                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/JobOrders/{{$card->id}}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">

@@ -25,7 +25,7 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form action="/vms/StoreItems/{{$storeItem->id}}" method="post">
+                            <form action="{{url('/vms')}}/StoreItems/{{$storeItem->id}}" method="post">
                                 @csrf
                                 @method('PUT')
                                 <div class="row">
@@ -82,7 +82,7 @@
                                     </div>
                                     <div class="form-group pt-30 col-md-2">
                                         <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.save')}}</button>
-                                        <a href="/vms/StoreItems" class="btn btn-default ml-10 btn-icon-anim">
+                                        <a href="{{url('/vms')}}/StoreItems" class="btn btn-default ml-10 btn-icon-anim">
                                             {{__('vms::vehicle.cancel')}}
                                         </a>
                                     </div>

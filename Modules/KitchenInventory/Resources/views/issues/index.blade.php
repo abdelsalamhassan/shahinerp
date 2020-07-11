@@ -24,7 +24,7 @@
                 </div>
                 <div class="modal-body">
                     <div class="form-wrap">
-                        <form action="/kitcheninventory/StoreItemIssues/IssueFreeMaterial/{{$storeIssues->id}}" method="post"
+                        <form action="{{url('/kitcheninventory')}}/StoreItemIssues/IssueFreeMaterial/{{$storeIssues->id}}" method="post"
                               enctype="multipart/form-data">
                             @csrf
                             <div class="row">

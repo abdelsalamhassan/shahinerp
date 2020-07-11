@@ -23,7 +23,7 @@
                 <div class="panel-wrapper collapse in">
                     <div class="panel-body  pa-0">
                         <div class="profile-box">
-                            <form enctype="multipart/form-data" method="post" action="/management/changePicture">
+                            <form enctype="multipart/form-data" method="post" action="{{url('/management')}}/changePicture">
                                 @csrf
                                 <div class="profile-cover-pic social-infoc">
                                     <div></div>
@@ -67,7 +67,7 @@
                                                     <div class="panel-body pa-0">
                                                         <div class="col-sm-12 col-xs-12">
                                                             <div class="form-wrap">
-                                                                <form action="/management/changePassword" method="post">
+                                                                <form action="{{url('/management')}}/changePassword" method="post">
                                                                     @csrf
                                                                     <div class="form-body overflow-hide">
                                                                         <div class="form-group">

@@ -14,7 +14,7 @@
                             <div class="sm-data-box">
                                 <div class="container-fluid">
                                     <div class="row">
-                                        <a href="/maintenance/storages">
+                                        <a href="{{url('/maintenance')}}/storages">
 
                                             <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
                                                 <span class="txt-light block counter"><span class=""></span></span>
@@ -43,7 +43,7 @@
                             <div class="sm-data-box">
                                 <div class="container-fluid">
                                     <div class="row">
-                                        <a href="/maintenance/shelves">
+                                        <a href="{{url('/maintenance')}}/shelves">
 
                                             <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
                                                 <span class="txt-light block counter"><span class=""></span></span>
@@ -72,7 +72,7 @@
                             <div class="sm-data-box">
                                 <div class="container-fluid">
                                     <div class="row">
-                                        <a href="/maintenance/units">
+                                        <a href="{{url('/maintenance')}}/units">
                                         <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
                                             <span class="txt-light block counter"><span
                                                         class=""></span></span>
@@ -101,7 +101,7 @@
                             <div class="sm-data-box">
                                 <div class="container-fluid">
                                     <div class="row">
-                                        <a href="/maintenance/machines">
+                                        <a href="{{url('/maintenance')}}/machines">
                                             <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
                                                 <span class="txt-light block counter"><span class=""></span></span>
                                                 <span class="weight-500 uppercase-font block txt-light">Machines</span>
@@ -129,7 +129,7 @@
                             <div class="sm-data-box">
                                 <div class="container-fluid">
                                     <div class="row">
-                                        <a href="/maintenance/types">
+                                        <a href="{{url('/maintenance')}}/types">
                                             <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
                                                 <span class="txt-light block counter"><span class=""></span></span>
                                                 <span class="weight-500 uppercase-font block font-13 txt-light">Items Type</span>
@@ -157,7 +157,7 @@
                             <div class="sm-data-box">
                                 <div class="container-fluid">
                                     <div class="row">
-                                        <a href="/maintenance/items">
+                                        <a href="{{url('/maintenance')}}/items">
                                             <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
                                                 <span class="txt-light block counter"><span class=""></span></span>
                                                 <span class="weight-500 uppercase-font block txt-light">Items</span>
@@ -188,7 +188,7 @@
                             <div class="sm-data-box">
                                 <div class="container-fluid">
                                     <div class="row">
-                                        <a href="/maintenance/requests">
+                                        <a href="{{url('/maintenance')}}/requests">
                                             <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
                                                 <span class="txt-light block counter"><span class=""></span></span>
                                                 <span class="weight-500 uppercase-font block txt-light">Request maintenance</span>
@@ -216,7 +216,7 @@
                             <div class="sm-data-box">
                                 <div class="container-fluid">
                                     <div class="row">
-                                        <a href="/maintenance/suppliers">
+                                        <a href="{{url('/maintenance')}}/suppliers">
                                             <div class="col-xs-6 text-center pl-0 pr-0 txt-light data-wrap-left">
                                                 <span class="block counter"><span class=""></span></span>
                                                 <span class="weight-500 uppercase-font block">Suppliers</span>
@@ -244,7 +244,7 @@
                             <div class="sm-data-box">
                                 <div class="container-fluid">
                                     <div class="row">
-                                        <a href="/maintenance/user_machines">
+                                        <a href="{{url('/maintenance')}}/user_machines">
                                             <div class="col-xs-6 text-center pl-0 pr-0 txt-light data-wrap-left">
                                                 <span class="block counter"><span class=""></span></span>
                                                 <span class="weight-500 uppercase-font block">Machine Formers</span>
@@ -272,7 +272,7 @@
                             <div class="sm-data-box">
                                 <div class="container-fluid">
                                     <div class="row">
-                                        <a href="/maintenance/purchase_requests">
+                                        <a href="{{url('/maintenance')}}/purchase_requests">
                                             <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
                                                 <span class="txt-light block counter"><span class=""></span></span>
                                                 <span class="weight-500 uppercase-font block txt-light">Purchase Requests</span>
@@ -303,7 +303,7 @@
                             <div class="sm-data-box">
                                 <div class="container-fluid">
                                     <div class="row">
-                                        <a href="/maintenance/Invoices">
+                                        <a href="{{url('/maintenance')}}/Invoices">
                                             <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
                                                 <span class="txt-light block counter"><span class=""></span></span>
                                                 <span class="weight-500 uppercase-font block txt-light">Invoices</span>
@@ -331,7 +331,7 @@
                             <div class="sm-data-box">
                                 <div class="container-fluid">
                                     <div class="row">
-                                        <a href="/maintenance/IssueOrders">
+                                        <a href="{{url('/maintenance')}}/IssueOrders">
                                             <div class="col-xs-6 text-center pl-0 pr-0 txt-light data-wrap-left">
                                                 <span class="block counter"><span class=""></span></span>
                                                 <span class="weight-500 uppercase-font block">Issue Orders</span>
@@ -360,7 +360,7 @@
                             <div class="sm-data-box">
                                 <div class="container-fluid">
                                     <div class="row">
-                                        <a href="/maintenance/entries">
+                                        <a href="{{url('/maintenance')}}/entries">
                                             <div class="col-xs-6 text-center pl-0 pr-0 txt-light data-wrap-left">
                                                 <span class="block counter"><span class=""></span></span>
                                                 <span class="weight-500 uppercase-font block">Entries</span>
@@ -388,7 +388,7 @@
                             <div class="sm-data-box">
                                 <div class="container-fluid">
                                     <div class="row">
-                                        <a href="/maintenance/allocations">
+                                        <a href="{{url('/maintenance')}}/allocations">
                                             <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
                                                 <span class="txt-light block counter"><span class=""></span></span>
                                                 <span class="weight-500 uppercase-font block txt-light">Allocations</span>

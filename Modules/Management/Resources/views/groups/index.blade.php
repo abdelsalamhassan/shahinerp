@@ -23,7 +23,7 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form action="/management/groups" method="post">
+                            <form action="{{url('/management')}}/groups" method="post">
                                 @csrf
                                 <div class="form-group">
                                     <label class="control-label mb-10 text-left">Group Name</label>
@@ -78,12 +78,12 @@
                                             <td>{{$group->group_desc}}</td>
                                             <td>{{$group->created_at}}</td>
                                             <td>
-                                                <a href="/management/groups/{{$group->id}}/edit">
+                                                <a href="{{url('/management')}}/groups/{{$group->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
-                                                <form class="inline-block" method="post" action="/management/groups/{{$group->id}}">
+                                                <form class="inline-block" method="post" action="{{url('/management')}}/groups/{{$group->id}}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="btn btn-danger btn-icon-anim btn-square btn-xsm btn-delete-item">

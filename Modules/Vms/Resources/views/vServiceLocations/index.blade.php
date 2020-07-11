@@ -23,7 +23,7 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div class="panel-body">
                         <div class="form-wrap">
-                            <form action="/vms/VehicleServiceLocations" method="post">
+                            <form action="{{url('/vms')}}/VehicleServiceLocations" method="post">
                                 @csrf
                                 <div class="form-group">
                                     <label class="control-label mb-10 text-left">مكان الخدمة - عربي</label>
@@ -80,12 +80,12 @@
                                             <td>{{$vServiceLocation->user->name}}</td>
                                             <td>{{$vServiceLocation->created_at}}</td>
                                             <td>
-                                                <a href="/vms/VehicleServiceLocations/{{$vServiceLocation->id}}/edit">
+                                                <a href="{{url('/vms')}}/VehicleServiceLocations/{{$vServiceLocation->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
-                                                <form class="inline-block frm_del_vServiceLocation" method="post" action="/vms/VehicleServiceLocations/{{$vServiceLocation->id}}">
+                                                <form class="inline-block frm_del_vServiceLocation" method="post" action="{{url('/vms')}}/VehicleServiceLocations/{{$vServiceLocation->id}}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vServiceLocation_submit">
