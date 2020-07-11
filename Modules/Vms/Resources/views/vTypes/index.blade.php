@@ -103,7 +103,7 @@
                                             <td>{{$vType->vehicleClassification->vehicle_classification_ar.' - '.$vType->vehicleClassification->vehicle_classification_en}}</td>
                                             <td>{{$vType->vehicle_type_ar}}</td>
                                             <td>{{$vType->vehicle_type_en}}</td>
-                                            <td>@if(!is_null($vType->vehicle_profile_pic))<img src="{{Storage::url($vType->vehicle_profile_pic)}}" class="preview-xs" alt="Vehicle Profile" />@else{{'--'}}@endif </td>
+                                            <td>@if(!is_null($vType->vehicle_profile_pic))<img src="{{config('app.url').Storage::url($vType->vehicle_profile_pic)}}" class="preview-xs" alt="Vehicle Profile" />@else{{'--'}}@endif </td>
                                             <td>{{$vType->user->name}}</td>
                                             <td>{{$vType->created_at}}</td>
                                             <td>

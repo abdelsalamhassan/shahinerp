@@ -120,7 +120,7 @@
                                         <td>
                                             <div class="col-md-6 offset-md-3 book-desc">
                                                 <div class="card">
-                                                    <img class="card-img-top" src="{{ Storage::url($machine->machine_photo) }}" class="img-thumbnail" style="width: 80px;">
+                                                    <img class="card-img-top" src="{{ config('app.url').Storage::url($machine->machine_photo) }}" class="img-thumbnail" style="width: 80px;">
                                                 </div>
                                             </div>
                                         </td>

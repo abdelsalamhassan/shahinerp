@@ -125,7 +125,7 @@ class KitchenSupplierController extends Controller
 
 
         if($kitchenSupplier->save()){
-            return redirect(config('url').'/kitcheninventory/Suppliers')->with('success_msg','تمت عملية التعديل بنجاح');
+            return redirect(config('app.url').'/kitcheninventory/Suppliers')->with('success_msg','تمت عملية التعديل بنجاح');
         }else{
             return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
         }

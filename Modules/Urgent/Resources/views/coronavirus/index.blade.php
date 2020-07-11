@@ -345,9 +345,9 @@
 
                                                     <div class="col-md-4 offset-md-3 book-desc">
 
-                                                        {{--<img class="card-img-top" src="{{ Storage::url($viruse->sick_leave) }}" class="img-thumbnail" style="width: 80px;" dwonload>--}}
+                                                        {{--<img class="card-img-top" src="{{ config('app.url').Storage::url($viruse->sick_leave) }}" class="img-thumbnail" style="width: 80px;" dwonload>--}}
                                                         <a class="btn btn-default btn-square btn-sm btn-icon-anim"
-                                                           href="{{ Storage::url($viruse->sick_leave) }}" download=""
+                                                           href="{{ config('app.url').Storage::url($viruse->sick_leave) }}" download=""
                                                            title="تحميل الاجازه المرضيه"><i class="fa fa-download"></i></a>
 
                                                     </div>
@@ -356,10 +356,10 @@
                                                     <div class="col-md-4 offset-md-3 book-desc">
                                                         {{--<div class="card">--}}
 
-                                                        {{--<img class="card-img-top" src="{{ Storage::url($viruse->annual_vacation) }}" class="img-thumbnail" style="width: 80px;">--}}
+                                                        {{--<img class="card-img-top" src="{{ config('app.url').Storage::url($viruse->annual_vacation) }}" class="img-thumbnail" style="width: 80px;">--}}
                                                         {{--</a>--}}
                                                         <a class="btn btn-default btn-square btn-sm btn-icon-anim"
-                                                           href="{{ Storage::url($viruse->annual_vacation) }}" download=""
+                                                           href="{{ config('app.url').Storage::url($viruse->annual_vacation) }}" download=""
                                                            title="تحميل الأجازه السنويه"><i class="fa fa-download"></i></a>
                                                         {{--</div>--}}
                                                     </div>

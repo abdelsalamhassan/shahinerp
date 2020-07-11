@@ -45,6 +45,6 @@ class StoreItemQuantityController extends Controller
         if(!Auth::user()->hasPermission('Store Entries','Create')){
             abort(403);
         }
-        return redirect(config('url').'/vms/StoreItemEntries')->withInput(['store_item_id'=>$storeItem->id]);
+        return redirect(config('app.url').'/vms/StoreItemEntries')->withInput(['store_item_id'=>$storeItem->id]);
     }*/
 }

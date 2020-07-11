@@ -56,7 +56,7 @@
                                 </div>
                                 <div class="form-group">
                                     <label class="control-label mb-10 text-left">عرض صورة البروفايل</label>
-                                    <img src="@if(!is_null($vehicleType->vehicle_profile_pic)){{Storage::url($vehicleType->vehicle_profile_pic)}}@else {{asset('img/user.png')}} @endif" class="img-thumbnail preview-md block" id="img_vehicle_profile_preview" />
+                                    <img src="@if(!is_null($vehicleType->vehicle_profile_pic)){{config('app.url').Storage::url($vehicleType->vehicle_profile_pic)}}@else {{asset('img/user.png')}} @endif" class="img-thumbnail preview-md block" id="img_vehicle_profile_preview" />
                                 </div>
                                 <div class="form-group mb-0">
                                     <button type="submit" class="btn btn-primary btn-icon-anim">حفظ</button>
@@ -102,7 +102,7 @@
                 previewImage(e.target,'img_vehicle_profile_preview');
             });
             $('a.fileinput-exists').on('click',function () {
-                $('img#img_vehicle_profile_preview').attr('src','{{Storage::url($vehicleType->vehicle_profile_pic)}}');
+                $('img#img_vehicle_profile_preview').attr('src','{{config('app.url').Storage::url($vehicleType->vehicle_profile_pic)}}');
             })
         });
     </script>
