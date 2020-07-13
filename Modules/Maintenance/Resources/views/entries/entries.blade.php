@@ -47,7 +47,7 @@
                                                         <td>
                                                       
                                                             @if( count($entry->issues) || count($entry->allocations) )
-                                                            <form class="inline-block frm_del_vClassification" method="post" action="/maintenance/entries/details/{{$entry->id}}">
+                                                            <form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/entries/details/{{$entry->id}}">
                                                                     @csrf
                                                                     @method('post')
                                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
@@ -154,7 +154,7 @@
                 </div>
                 <div class="modal-body">
                     <div class="form-wrap">
-                        <form action="/maintenance/issueFreeMaterial/{{@$storeIssues->id}}" method="post"
+                        <form action="{{url('/maintenance')}}/issueFreeMaterial/{{@$storeIssues->id}}" method="post"
                               enctype="multipart/form-data">
                             @csrf
                             <div class="row">

@@ -25,7 +25,7 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form action="/vms/StoreItems" method="post">
+                            <form action="{{url('/vms')}}/StoreItems" method="post">
                                 @csrf
                                 <div class="row">
                                     <div class="form-group col-md-2">
@@ -147,17 +147,17 @@
                                             <td>{{$storeItem->user->name}}</td>
                                             <td>{{$storeItem->created_at}}</td>
                                             <td>
-                                                <a href="/vms/StoreItemQuantities/{{$storeItem->id}}/newEntry" target="_blank" title="{{__('vms::vehicle.add_quantity')}}">
+                                                <a href="{{url('/vms')}}/StoreItemQuantities/{{$storeItem->id}}/newEntry" target="_blank" title="{{__('vms::vehicle.add_quantity')}}">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-plus"></i>
                                                     </button>
                                                 </a>
-                                                <a href="/vms/StoreItems/{{$storeItem->id}}/edit">
+                                                <a href="{{url('/vms')}}/StoreItems/{{$storeItem->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
-                                                <form class="inline-block frm_del_vClassification" method="post" action="/vms/StoreItems/{{$storeItem->id}}">
+                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/StoreItems/{{$storeItem->id}}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">

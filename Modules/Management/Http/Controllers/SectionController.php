@@ -107,7 +107,7 @@ class SectionController extends Controller
         $section->page_id       = $request->page_id;
         $section->section_name  = $request->section_name;
         if($section->save()){
-            return redirect('management/sections')->with('success_msg','Data has been saved successfully');
+            return redirect(config('app.url').'/management/sections')->with('success_msg','Data has been saved successfully');
         }else{
             return back()->withErrors(['error_msg'=>'Failed to save data'])->withInput($request->input());
         }

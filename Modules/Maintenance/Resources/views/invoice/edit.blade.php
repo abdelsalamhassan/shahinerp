@@ -23,7 +23,7 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form action="/maintenance/Invoices/{{$purchaseInvoice->id}}" method="post" enctype="multipart/form-data">
+                            <form action="{{url('/maintenance')}}/Invoices/{{$purchaseInvoice->id}}" method="post" enctype="multipart/form-data">
                                 @csrf
                                 @method('PUT')
                                 <div class="form-body">
@@ -65,7 +65,7 @@
                                 </div>
                                 <div class="form-group mb-0">
                                     <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.save')}}</button>
-                                    <a href="/maintenance/Invoices" class="btn btn-default ml-10 btn-icon-anim">
+                                    <a href="{{url('/maintenance')}}/Invoices" class="btn btn-default ml-10 btn-icon-anim">
                                         {{__('vms::vehicle.cancel')}}
                                     </a>
                                 </div>

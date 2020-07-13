@@ -23,7 +23,7 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form action="/vms/VehicleInsuranceCompanies" method="post">
+                            <form action="{{url('/vms')}}/VehicleInsuranceCompanies" method="post">
                                 @csrf
                                 <div class="form-group">
                                     <label class="control-label mb-10 text-left">إسم الشركة - عربي</label>
@@ -80,12 +80,12 @@
                                             <td>{{$vInsuranceCompany->user->name}}</td>
                                             <td>{{$vInsuranceCompany->created_at}}</td>
                                             <td>
-                                                <a href="/vms/VehicleInsuranceCompanies/{{$vInsuranceCompany->id}}/edit">
+                                                <a href="{{url('/vms')}}/VehicleInsuranceCompanies/{{$vInsuranceCompany->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
-                                                <form class="inline-block frm_del_vcolor" method="post" action="/vms/VehicleInsuranceCompanies/{{$vInsuranceCompany->id}}">
+                                                <form class="inline-block frm_del_vcolor" method="post" action="{{url('/vms')}}/VehicleInsuranceCompanies/{{$vInsuranceCompany->id}}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vcolor_submit">

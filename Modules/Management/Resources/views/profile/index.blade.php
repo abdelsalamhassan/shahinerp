@@ -23,7 +23,7 @@
                 <div class="panel-wrapper collapse in">
                     <div class="panel-body  pa-0">
                         <div class="profile-box">
-                            <form enctype="multipart/form-data" method="post" action="/management/changePicture">
+                            <form enctype="multipart/form-data" method="post" action="{{url('/management')}}/changePicture">
                                 @csrf
                                 <div class="profile-cover-pic social-infoc">
                                     <div></div>
@@ -31,7 +31,7 @@
                                 </div>
                                 <div class="profile-info text-center">
                                     <div class="profile-img-wrap">
-                                        <img class="inline-block mb-10" src="{{(Auth::user()->profile_pic)?Storage::url(Auth::user()->profile_pic):asset('img/profile.jpg')}}{{--'../img/mock1.jpg'--}}" id="user_profile_img_preview" alt="user"/>
+                                        <img class="inline-block mb-10" src="{{(Auth::user()->profile_pic)?config('app.url').Storage::url(Auth::user()->profile_pic):asset('img/profile.jpg')}}{{--'../img/mock1.jpg'--}}" id="user_profile_img_preview" alt="user"/>
                                         <div class="fileupload btn btn-default">
                                             <span class="btn-text">edit</span>
                                             <input class="upload" type="file" id="input_profile_pic" name="profile_pic">
@@ -67,7 +67,7 @@
                                                     <div class="panel-body pa-0">
                                                         <div class="col-sm-12 col-xs-12">
                                                             <div class="form-wrap">
-                                                                <form action="/management/changePassword" method="post">
+                                                                <form action="{{url('/management')}}/changePassword" method="post">
                                                                     @csrf
                                                                     <div class="form-body overflow-hide">
                                                                         <div class="form-group">

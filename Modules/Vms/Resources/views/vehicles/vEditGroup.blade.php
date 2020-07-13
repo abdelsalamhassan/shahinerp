@@ -35,7 +35,7 @@
                     <div  class="panel-body">
                         <div id="add_vehicle_form_tab" class="tab-pane fade active in" role="tabpanel">
                             <div class="form-wrap">
-                                <form action="/vms/UploadVehiclesDataFile" method="post" enctype="multipart/form-data">
+                                <form action="{{url('/vms')}}/UploadVehiclesDataFile" method="post" enctype="multipart/form-data">
                                     @csrf
                                     <div class="form-body">
                                         <div class="row">
@@ -157,18 +157,18 @@
                                             <td>{{$file->user->name}}</td>
                                             <td>{{$file->created_at}}</td>
                                             <td>
-                                                <a href="/vms/DownloadVehiclesDataFile/{{$file->id}}" target="_blank">
+                                                <a href="{{url('/vms')}}/DownloadVehiclesDataFile/{{$file->id}}" target="_blank">
                                                     <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-download"></i>
                                                     </button>
                                                 </a>
                                                 @if(!$file->is_processed)
-                                                    <a href="/vms/ProcessVehiclesDataFile/{{$file->id}}">
+                                                    <a href="{{url('/vms')}}/ProcessVehiclesDataFile/{{$file->id}}">
                                                         <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                             <i class="fa fa-save"></i>
                                                         </button>
                                                     </a>
-                                                    <form action="/vms/DeleteVehiclesDataFile/{{$file->id}}" class="inline-block frm_del_vClassification" method="post">
+                                                    <form action="{{url('/vms')}}/DeleteVehiclesDataFile/{{$file->id}}" class="inline-block frm_del_vClassification" method="post">
                                                         @csrf
                                                         @method('DELETE')
                                                         <button type="submit" class="btn btn-danger btn-icon-anim btn-square btn-xsm">

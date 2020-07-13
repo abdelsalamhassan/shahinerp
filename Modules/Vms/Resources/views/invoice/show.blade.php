@@ -35,7 +35,7 @@
                             <div class="tab-content">
                                 <div id="tab_add_request_item" class="tab-pane fade @if(!old('service_description')) active in @endif" role="tabpanel">
                                     <div class="form-wrap">
-                                        <form action="/vms/PurchaseInvoices/{{$purchaseInvoice->id}}/addItem" method="post">
+                                        <form action="{{url('/vms')}}/PurchaseInvoices/{{$purchaseInvoice->id}}/addItem" method="post">
                                             @csrf
                                             <div class="form-body">
                                                 <div class="row">
@@ -132,7 +132,7 @@
                                 </div>
                                 <div id="tab_add_request_service" class="tab-pane fade @if(old('service_description')) active in @endif" role="tabpanel">
                                     <div class="form-wrap">
-                                        <form action="/vms/PurchaseInvoices/{{$purchaseInvoice->id}}/addService" method="post">
+                                        <form action="{{url('/vms')}}/PurchaseInvoices/{{$purchaseInvoice->id}}/addService" method="post">
                                             @csrf
                                             <div class="form-body">
                                                 <div class="row">
@@ -247,7 +247,7 @@
                         <h6 class="panel-title txt-dark">{{__('vms::vehicle.items_invoice_number')}} {{$purchaseInvoice->invoice_number}}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{__('vms::vehicle.for_supplier')}} {{$purchaseInvoice->supplier->supplier_name }}</h6>
                     </div>
                     {{--<div class="pull-right">
-                        <a href="/vms/PurchaseInvoices/{{$purchaseInvoice->id}}/print" title="طباعة طلب الشراء" target="_blank">
+                        <a href="{{url('/vms')}}/PurchaseInvoices/{{$purchaseInvoice->id}}/print" title="طباعة طلب الشراء" target="_blank">
                             <i class="fa fa-print fa-2x"></i>
                         </a>
                     </div>--}}
@@ -324,7 +324,7 @@
                                             {{--<td>{{ $item->created_at }}</td>--}}
                                             <td>
                                                 @if(! $purchaseInvoice->is_saved)
-                                                <form class="inline-block frm_del_vClassification" method="post" action="/vms/PurchaseInvoiceItem/{{$item->id}}">
+                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/PurchaseInvoiceItem/{{$item->id}}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
@@ -408,7 +408,7 @@
                                             {{--<td>{{ $service->created_at }}</td>--}}
                                             <td>
                                                 @if(! $purchaseInvoice->is_saved)
-                                                <form class="inline-block frm_del_vClassification" method="post" action="/vms/PurchaseInvoiceService/{{$service->id}}">
+                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/PurchaseInvoiceService/{{$service->id}}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
@@ -479,11 +479,11 @@
                             </div>
                             <div class="col-sm-4 text-center">
                                 {{--@if(!$purchaseInvoice->is_saved)
-                                    <form class="inline-block" style="width: 75%;" method="post" action="/vms/PurchaseInvoices/{{$purchaseInvoice->id}}/save">
+                                    <form class="inline-block" style="width: 75%;" method="post" action="{{url('/vms')}}/PurchaseInvoices/{{$purchaseInvoice->id}}/save">
                                         @csrf
                                 @endif--}}
                                 @if((!$purchaseInvoice->is_saved) || ($purchaseInvoice->is_saved && $purchaseInvoice->is_finance_approved===null))
-                                    <form class="inline-block" style="width: 75%;" method="post" action="/vms/PurchaseInvoices/{{$purchaseInvoice->id}}/@if(!$purchaseInvoice->is_saved){{'save'}}@elseif($purchaseInvoice->is_saved && $purchaseInvoice->is_finance_approved===null){{'approve'}}@endif">
+                                    <form class="inline-block" style="width: 75%;" method="post" action="{{url('/vms')}}/PurchaseInvoices/{{$purchaseInvoice->id}}/@if(!$purchaseInvoice->is_saved){{'save'}}@elseif($purchaseInvoice->is_saved && $purchaseInvoice->is_finance_approved===null){{'approve'}}@endif">
                                         @csrf
                                 @endif
                                         <div class="form-group">
@@ -497,7 +497,7 @@
                                                     <i class="fa fa-save"></i>
                                                 </button>
                                                 @if($purchaseInvoice->total_discount > 0)
-                                                    <a href="/vms/PurchaseInvoices/{{$purchaseInvoice->id}}/removeDiscount" id="del_discount_lnk" class="btn btn-warning btn-icon btn-icon-anim txt-dark">
+                                                    <a href="{{url('/vms')}}/PurchaseInvoices/{{$purchaseInvoice->id}}/removeDiscount" id="del_discount_lnk" class="btn btn-warning btn-icon btn-icon-anim txt-dark">
                                                         <span>{{__('vms::vehicle.rmv_discount_val')}}</span>
                                                         <i class="fa fa-times"></i>
                                                     </a>
@@ -562,7 +562,7 @@
                 </div>
                 <div class="modal-body">
                     <div class="form-wrap form-inline">
-                        <form action="/vms/PurchaseInvoices/{{$purchaseInvoice->id}}/addDiscount" method="post">
+                        <form action="{{url('/vms')}}/PurchaseInvoices/{{$purchaseInvoice->id}}/addDiscount" method="post">
                             @csrf
                             <div class="row">
                                 <div class="form-group col-md-6">

@@ -64,7 +64,7 @@ class MaintenanceIssueOrdersController extends Controller
         $issueOrder->added_by = Auth::user()->id;
 
         if ($issueOrder->save()) {
-            return redirect('maintenance/IssueOrders/'.$issueOrder->id)->with('success_msg', 'تم إنشاء أمر الصرف بنجاح');
+            return redirect(config('app.url').'/maintenance/IssueOrders/'.$issueOrder->id)->with('success_msg', 'تم إنشاء أمر الصرف بنجاح');
         } else {
             return back()->withErrors(['error_msg' => 'فشلت عملية إنشاء أمر الصرف']);
         }

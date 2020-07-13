@@ -23,7 +23,7 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form action="/management/sections" method="post">
+                            <form action="{{url('/management')}}/sections" method="post">
                                 @csrf
                                 <div class="form-group">
                                     <label class="control-label mb-10 text-left">Model Name</label>
@@ -104,12 +104,12 @@
                                             <td>{{$section->section_name}}</td>
                                             <td>{{$section->created_at}}</td>
                                             <td>
-                                                <a href="/management/sections/{{$section->id}}/edit">
+                                                <a href="{{url('/management')}}/sections/{{$section->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
-                                                <form class="inline-block" method="post" action="/management/sections/{{$section->id}}">
+                                                <form class="inline-block" method="post" action="{{url('/management')}}/sections/{{$section->id}}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="btn btn-danger btn-icon-anim btn-square btn-xsm btn-delete-item">
@@ -142,7 +142,7 @@
                 $('select#unit_id').empty();
                 $('select#page_id').empty();
                 $.ajax({
-                    url : '/management/units/moduleUnits',
+                    url : sys_base_url+'/management/units/moduleUnits',
                     type: 'POST',
                     dataType: 'json',
                     data: {
@@ -176,7 +176,7 @@
                 var csrf    = $('meta[name="csrf-token"]').attr('content');
                 $('select#page_id').empty();
                 $.ajax({
-                    url : '/management/pages/unitPages',
+                    url : sys_base_url+'/management/pages/unitPages',
                     type: 'POST',
                     dataType: 'json',
                     data: {

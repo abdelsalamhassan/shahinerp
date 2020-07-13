@@ -134,7 +134,7 @@ class ShelveController extends Controller
 
         if ($shelve->save())
         {
-            return redirect('maintenance/shelves')->with('success_msg','تمت عملية التعديل بنجاح');
+            return redirect(config('app.url').'/maintenance/shelves')->with('success_msg','تمت عملية التعديل بنجاح');
 
         }
         else

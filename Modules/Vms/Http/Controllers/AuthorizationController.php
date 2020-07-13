@@ -129,7 +129,7 @@ class AuthorizationController extends Controller
         $authorization->notes               = $request->notes;
 
         if($authorization->save()){
-            return redirect('vms/Authorizations')->with('success_msg','تمت عملية تعديل التفويض بنجاح');
+            return redirect(config('app.url').'/vms/Authorizations')->with('success_msg','تمت عملية تعديل التفويض بنجاح');
         }else{
             return back()->withErrors(['error_msg'=>'فشلت عملية تعديل التفويض'])->withInput($request->input());
         }
@@ -145,7 +145,7 @@ class AuthorizationController extends Controller
         $authorization->cancelled_at    = date('Y-m-d H:i:s');
 
         if($authorization->save()){
-            return redirect('vms/Authorizations')->with('success_msg','تمت عملية إلغاء التفويض بنجاح');
+            return redirect(config('app.url').'/vms/Authorizations')->with('success_msg','تمت عملية إلغاء التفويض بنجاح');
         }else{
             return back()->withErrors(['error_msg'=>'فشلت عملية إلغاء التفويض'])->withInput($request->input());
         }

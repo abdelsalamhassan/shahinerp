@@ -88,21 +88,21 @@
                                             <td>{{$purchaseRequest->user->name}}</td>
                                             <td>{{$purchaseRequest->created_at}}</td>
                                             <td>
-                                                <a href="/vms/PurchaseRequests/{{$purchaseRequest->id}}" target="_blank">
+                                                <a href="{{url('/vms')}}/PurchaseRequests/{{$purchaseRequest->id}}" target="_blank">
                                                     <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-folder-open"></i>
                                                     </button>
                                                 </a>
                                                 @if($purchaseRequest->request_attachment)
 
-                                                    <a href="/vms/PurchaseRequests/{{$purchaseRequest->id}}/download" target="_blank">
+                                                    <a href="{{url('/vms')}}/PurchaseRequests/{{$purchaseRequest->id}}/download" target="_blank">
                                                         <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                                             <i class="fa fa-download"></i>
                                                         </button>
                                                     </a>
                                                 @endif
                                                 @if(!$purchaseRequest->is_saved)
-                                                <form class="inline-block frm_del_vClassification" method="post" action="/vms/PurchaseRequests/{{$purchaseRequest->id}}">
+                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/PurchaseRequests/{{$purchaseRequest->id}}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
@@ -137,7 +137,7 @@
                 <div class="modal-body">
                     <div class="form-wrap">
 
-                        <form class="form-inline" method="post" action="/vms/PurchaseRequests">
+                        <form class="form-inline" method="post" action="{{url('/vms')}}/PurchaseRequests">
                             @csrf
                             <div class="row">
                                 <div class="form-group col-md-6">

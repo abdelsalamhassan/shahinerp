@@ -22,7 +22,7 @@
             <div  id="collapse_1" class="panel-wrapper collapse in">
                 <div  class="panel-body">
                     <div class="form-wrap">
-                        <form action="/maintenance/requests/{{$order->id}}" method="POST" enctype="multipart/form-data">
+                        <form action="{{url('/maintenance')}}/requests/{{$order->id}}" method="POST" enctype="multipart/form-data">
                             @csrf
                             @method('PUT')
 
@@ -63,7 +63,7 @@
                                 </div>
                                 <div class="col-md-6 offset-md-3 book-desc">
                                     <div class="card">
-                                        <img class="card-img-top" src="{{ Storage::url($order->request_attachment) }}" class="img-thumbnail image-preview" style="width: 100px;">
+                                        <img class="card-img-top" src="{{ config('app.url').Storage::url($order->request_attachment) }}" class="img-thumbnail image-preview" style="width: 100px;">
                                     </div>
                                 </div>
                             </div>
@@ -83,7 +83,7 @@
                 </div>
                 <div> {{--Check if request accepted only fixed machine button appear --}}
                     @if( ( $order->status == 1 ) && ( $order->is_accept == 0 ))
-                        <form class="btn-group" method="post"   action="/maintenance/requests/request_status/{{$order->id}}" >
+                        <form class="btn-group" method="post"   action="{{url('/maintenance')}}/requests/request_status/{{$order->id}}" >
                             {{ method_field('PUT') }}
                             {{ csrf_field() }}
                             <div class="btn-group-sm">
@@ -95,7 +95,7 @@
                         </form>
 
                     @else
-                        <form class="btn-group" method="post" action="/maintenance/requests/manager_approve/{{$order->id}}" >
+                        <form class="btn-group" method="post" action="{{url('/maintenance')}}/requests/manager_approve/{{$order->id}}" >
                             {{ method_field('PUT') }}
                             {{ csrf_field() }}
                             <div class="btn-group-sm">
@@ -105,7 +105,7 @@
                                 </button>
                             </div>
                         </form>
-                        <form class="btn-group" method="post" action="/maintenance/requests/manager_reject/{{$order->id}}" >
+                        <form class="btn-group" method="post" action="{{url('/maintenance')}}/requests/manager_reject/{{$order->id}}" >
                             {{ method_field('PUT') }}
                             {{ csrf_field() }}
                             <div class="btn-group-sm">
@@ -170,7 +170,7 @@
             {{--<div id="collapse_1" class="panel-wrapper collapse in">--}}
                 {{--<div class="panel-body">--}}
                     {{--<div class="form-wrap">--}}
-                        {{--<form action="/maintenance/requests" method="POST" enctype="multipart/form-data">--}}
+                        {{--<form action="{{url('/maintenance')}}/requests" method="POST" enctype="multipart/form-data">--}}
                             {{--@csrf--}}
                             {{--@method('POST')--}}
 
@@ -319,7 +319,7 @@
                                             {{--<div class="col-md-6 offset-md-3 book-desc">--}}
                                                 {{--<div class="card">--}}
                                                     {{--<img class="card-img-top"--}}
-                                                         {{--src="{{ Storage::url($order->request_attachment) }}"--}}
+                                                         {{--src="{{ config('app.url').Storage::url($order->request_attachment) }}"--}}
                                                          {{--class="img-thumbnail" style="width: 80px;">--}}
                                                 {{--</div>--}}
                                             {{--</div>--}}
@@ -328,7 +328,7 @@
                                         {{--<td>--}}
 
                                             {{--<form class="btn-group" method="post"--}}
-                                                  {{--action="/maintenance/requests/reopen/{{$order->id}}">--}}
+                                                  {{--action="{{url('/maintenance')}}/requests/reopen/{{$order->id}}">--}}
                                                 {{--{{ method_field('PUT') }}--}}
                                                 {{--{{ csrf_field() }}--}}
                                                 {{--<div class="btn-group-sm">--}}
@@ -339,13 +339,13 @@
                                         {{--</td>--}}
 
                                         {{--<td>--}}
-                                            {{--<a href="/maintenance/requests/{{$order->id}}/edit">--}}
+                                            {{--<a href="{{url('/maintenance')}}/requests/{{$order->id}}/edit">--}}
                                                 {{--<button class="btn btn-success btn-icon-anim btn-square btn-xsm">--}}
                                                     {{--<i class="fa fa-pencil"></i>--}}
                                                 {{--</button>--}}
                                             {{--</a>--}}
                                             {{--<form class="inline-block frm_del_vClassification" method="post"--}}
-                                                  {{--action="/maintenance/requests/{{$order->id}}/">--}}
+                                                  {{--action="{{url('/maintenance')}}/requests/{{$order->id}}/">--}}
                                                 {{--@csrf--}}
                                                 {{--@method('DELETE')--}}
                                                 {{--<button type="button"--}}
@@ -355,14 +355,14 @@
                                             {{--</form>--}}
                                         {{--</td>--}}
                                         {{--<td>--}}
-                                        {{--<form class="btn-group" method="post" action="/maintenance/requests/manager_approve/{{$order->id}}" >--}}
+                                        {{--<form class="btn-group" method="post" action="{{url('/maintenance')}}/requests/manager_approve/{{$order->id}}" >--}}
                                         {{--{{ method_field('PUT') }}--}}
                                         {{--{{ csrf_field() }}--}}
                                         {{--<div class="btn-group-sm">--}}
                                         {{--<button type="submit" class="btn btn-danger"><i class="fa fa-check">هل توافق على طلب الصيانه</i></button>--}}
                                         {{--</div>--}}
                                         {{--</form><br><br>--}}
-                                        {{--<form class="btn-group" method="post" action="/maintenance/requests/manager_reject/{{$order->id}}" >--}}
+                                        {{--<form class="btn-group" method="post" action="{{url('/maintenance')}}/requests/manager_reject/{{$order->id}}" >--}}
                                         {{--{{ method_field('PUT') }}--}}
                                         {{--{{ csrf_field() }}--}}
                                         {{--<div class="btn-group-sm">--}}
@@ -371,7 +371,7 @@
                                         {{--</form>--}}
                                         {{--</td>--}}
                                         {{--<td>--}}
-                                        {{--<form class="btn-group" method="post"   action="/maintenance/requests/request_status/{{$order->id}}" >--}}
+                                        {{--<form class="btn-group" method="post"   action="{{url('/maintenance')}}/requests/request_status/{{$order->id}}" >--}}
                                         {{--{{ method_field('PUT') }}--}}
                                         {{--{{ csrf_field() }}--}}
                                         {{--<div class="btn-group-sm">--}}

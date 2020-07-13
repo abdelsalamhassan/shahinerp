@@ -23,7 +23,7 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form action="/vms/VehicleTrademarks" method="post">
+                            <form action="{{url('/vms')}}/VehicleTrademarks" method="post">
                                 @csrf
                                 <div class="form-group">
                                     <label class="control-label mb-10 text-left">العلامة التجارية - عربى</label>
@@ -80,12 +80,12 @@
                                             <td>{{$vTrademark->user->name}}</td>
                                             <td>{{$vTrademark->created_at}}</td>
                                             <td>
-                                                <a href="/vms/VehicleTrademarks/{{$vTrademark->id}}/edit">
+                                                <a href="{{url('/vms')}}/VehicleTrademarks/{{$vTrademark->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
-                                                <form class="inline-block frm_del_vtype" method="post" action="/vms/VehicleTrademarks/{{$vTrademark->id}}">
+                                                <form class="inline-block frm_del_vtype" method="post" action="{{url('/vms')}}/VehicleTrademarks/{{$vTrademark->id}}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">

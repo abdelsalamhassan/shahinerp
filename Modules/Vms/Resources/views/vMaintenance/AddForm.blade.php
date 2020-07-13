@@ -20,7 +20,7 @@
             <div  id="collapse_1" class="panel-wrapper collapse in">
                 <div  class="panel-body">
                     <div class="form-wrap">
-                        <form action="/vms/ExternalMaintenance" method="post" enctype="multipart/form-data">
+                        <form action="{{url('/vms')}}/ExternalMaintenance" method="post" enctype="multipart/form-data">
                             @csrf
                             <div class="row">
                                 {{--<div class="form-group col-md-2">

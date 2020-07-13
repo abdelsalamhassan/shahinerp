@@ -37,7 +37,7 @@
                             <div class="tab-content" id="vehicles_forms_tabs">
                                 <div id="add_vehicle_form_tab" class="tab-pane fade active in" role="tabpanel">
                                     <div class="form-wrap">
-                                        <form action="/vms/Vehicles" method="post">
+                                        <form action="{{url('/vms')}}/Vehicles" method="post">
                                             @csrf
                                             <div class="form-body">
                                                 <div class="row">
@@ -271,7 +271,7 @@
                                 </div>
                                 <div  id="add_externalvehicle_form_tab" class="tab-pane fade" role="tabpanel">
                                     <div class="form-wrap">
-                                        <form action="/vms/ExternalVehicles" method="post">
+                                        <form action="{{url('/vms')}}/ExternalVehicles" method="post">
                                             @csrf
                                             <div class="form-body">
                                                 <div class="row">
@@ -580,7 +580,7 @@
                                                         <td>{{$loop->iteration}}</td>
                                                         <td>{{$vehicle->vehicleType->vehicleClassification->vehicle_classification_ar}}</td>
                                                         <td>{{$vehicle->vehicleType->vehicle_type_ar}}</td>
-                                                        <td>@if(!is_null($vehicle->vehicleType->vehicle_profile_pic))<img src="{{Storage::url($vehicle->vehicleType->vehicle_profile_pic)}}" class="preview-xs" alt="Vehicle Profile" />@endif </td>
+                                                        <td>@if(!is_null($vehicle->vehicleType->vehicle_profile_pic))<img src="{{config('app.url').Storage::url($vehicle->vehicleType->vehicle_profile_pic)}}" class="preview-xs" alt="Vehicle Profile" />@endif </td>
                                                         <td>{{$vehicle->vehicleTrademark->vehicle_trademark_ar}}</td>
                                                         <td>{{$vehicle->vehicleModel->vehicle_model_ar}}</td>
                                                         <td><div class="div_vehicle_color_preview" style="background-color: {{$vehicle->vehicleColor->vehicle_color_hex}};"></div> {{$vehicle->vehicleColor->vehicle_color_ar}}</td>
@@ -627,7 +627,7 @@
                                                             </button>
                                                             <div class="tbl_options_div hidden">
                                                                 <input type="hidden" class="hid_vehicle_id_inpt" value="{{$vehicle->id}}" />
-                                                                <a href="/vms/Vehicles/{{$vehicle->id}}/edit">
+                                                                <a href="{{url('/vms')}}/Vehicles/{{$vehicle->id}}/edit">
                                                                     <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="تعديل بيانات المركبة">
                                                                         <i class="fa fa-pencil"></i>
                                                                     </button>
@@ -649,7 +649,7 @@
                                                                     {{--<button class="btn_vehicle_history btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="سجل التعديلات">
 																		<i class="fa fa-history"></i>
 																	</button>--}}
-                                                                    <form class="inline-block frm_del_vtype" method="post" action="/vms/Vehicles/{{$vehicle->id}}">
+                                                                    <form class="inline-block frm_del_vtype" method="post" action="{{url('/vms')}}/Vehicles/{{$vehicle->id}}">
                                                                         @csrf
                                                                         @method('DELETE')
                                                                         <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm frm_del_vtype_submit" data-toggle="tooltip" title="حذف بيانات المركبة">
@@ -717,7 +717,7 @@
                                                         <td>{{$loop->iteration}}</td>
                                                         <td>{{$vehicle->vehicleType->vehicleClassification->vehicle_classification_ar}}</td>
                                                         <td>{{$vehicle->vehicleType->vehicle_type_ar}}</td>
-                                                        <td>@if(!is_null($vehicle->vehicleType->vehicle_profile_pic))<img src="{{Storage::url($vehicle->vehicleType->vehicle_profile_pic)}}" class="preview-xs" alt="Vehicle Profile" />@endif </td>
+                                                        <td>@if(!is_null($vehicle->vehicleType->vehicle_profile_pic))<img src="{{config('app.url').Storage::url($vehicle->vehicleType->vehicle_profile_pic)}}" class="preview-xs" alt="Vehicle Profile" />@endif </td>
                                                         <td>{{$vehicle->vehicleTrademark->vehicle_trademark_ar}}</td>
                                                         <td>{{$vehicle->vehicleModel->vehicle_model_ar}}</td>
                                                         <td><div class="div_vehicle_color_preview" style="background-color: {{$vehicle->vehicleColor->vehicle_color_hex}};"></div> {{$vehicle->vehicleColor->vehicle_color_ar}}</td>
@@ -764,7 +764,7 @@
                                                             </button>
                                                             <div class="tbl_options_div hidden">
                                                                 <input type="hidden" class="hid_vehicle_id_inpt" value="{{$vehicle->id}}" />
-                                                                <a href="/vms/Vehicles/{{$vehicle->id}}/edit">
+                                                                <a href="{{url('/vms')}}/Vehicles/{{$vehicle->id}}/edit">
                                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="تعديل بيانات المركبة">
                                                                         <i class="fa fa-pencil"></i>
                                                                     </button>
@@ -783,7 +783,7 @@
                                                                     {{--<button class="btn_vehicle_history btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="سجل التعديلات">
 																		<i class="fa fa-history"></i>
 																	</button>--}}
-                                                                    <form class="inline-block frm_del_vtype" method="post" action="/vms/Vehicles/{{$vehicle->id}}">
+                                                                    <form class="inline-block frm_del_vtype" method="post" action="{{url('/vms')}}/Vehicles/{{$vehicle->id}}">
                                                                         @csrf
                                                                         @method('DELETE')
                                                                         <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit" data-toggle="tooltip" title="حذف بيانات المركبة">
@@ -851,7 +851,7 @@
                                                         <td>{{$loop->iteration}}</td>
                                                         <td>{{$vehicle->vehicleType->vehicleClassification->vehicle_classification_ar}}</td>
                                                         <td>{{$vehicle->vehicleType->vehicle_type_ar}}</td>
-                                                        <td>@if(!is_null($vehicle->vehicleType->vehicle_profile_pic))<img src="{{Storage::url($vehicle->vehicleType->vehicle_profile_pic)}}" class="preview-xs" alt="Vehicle Profile" />@endif </td>
+                                                        <td>@if(!is_null($vehicle->vehicleType->vehicle_profile_pic))<img src="{{config('app.url').Storage::url($vehicle->vehicleType->vehicle_profile_pic)}}" class="preview-xs" alt="Vehicle Profile" />@endif </td>
                                                         <td>{{$vehicle->vehicleTrademark->vehicle_trademark_ar}}</td>
                                                         <td>{{$vehicle->vehicleModel->vehicle_model_ar}}</td>
                                                         <td><div class="div_vehicle_color_preview" style="background-color: {{$vehicle->vehicleColor->vehicle_color_hex}};"></div> {{$vehicle->vehicleColor->vehicle_color_ar}}</td>
@@ -898,7 +898,7 @@
                                                             </button>
                                                             <div class="tbl_options_div hidden">
                                                                 <input type="hidden" class="hid_vehicle_id_inpt" value="{{$vehicle->id}}" />
-                                                                <a href="/vms/Vehicles/{{$vehicle->id}}/edit">
+                                                                <a href="{{url('/vms')}}/Vehicles/{{$vehicle->id}}/edit">
                                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="تعديل بيانات المركبة">
                                                                         <i class="fa fa-pencil"></i>
                                                                     </button>
@@ -917,7 +917,7 @@
                                                                     {{--<button class="btn_vehicle_history btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="سجل التعديلات">
 																		<i class="fa fa-history"></i>
 																	</button>--}}
-                                                                    <form class="inline-block frm_del_vtype" method="post" action="/vms/Vehicles/{{$vehicle->id}}">
+                                                                    <form class="inline-block frm_del_vtype" method="post" action="{{url('/vms')}}/Vehicles/{{$vehicle->id}}">
                                                                         @csrf
                                                                         @method('DELETE')
                                                                         <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit" data-toggle="tooltip" title="حذف بيانات المركبة">
@@ -986,7 +986,7 @@
                                                         <td>{{$loop->iteration}}</td>
                                                         <td>{{$vehicle->vehicleType->vehicleClassification->vehicle_classification_ar}}</td>
                                                         <td>{{$vehicle->vehicleType->vehicle_type_ar}}</td>
-                                                        <td>@if(!is_null($vehicle->vehicleType->vehicle_profile_pic))<img src="{{Storage::url($vehicle->vehicleType->vehicle_profile_pic)}}" class="preview-xs" alt="Vehicle Profile" />@endif </td>
+                                                        <td>@if(!is_null($vehicle->vehicleType->vehicle_profile_pic))<img src="{{config('app.url').Storage::url($vehicle->vehicleType->vehicle_profile_pic)}}" class="preview-xs" alt="Vehicle Profile" />@endif </td>
                                                         <td>{{$vehicle->vehicleTrademark->vehicle_trademark_ar}}</td>
                                                         <td>{{$vehicle->vehicleModel->vehicle_model_ar}}</td>
                                                         <td><div class="div_vehicle_color_preview" style="background-color: {{$vehicle->vehicleColor->vehicle_color_hex}};"></div> {{$vehicle->vehicleColor->vehicle_color_ar}}</td>
@@ -1033,7 +1033,7 @@
                                                             </button>
                                                             <div class="tbl_options_div hidden">
                                                                 <input type="hidden" class="hid_vehicle_id_inpt" value="{{$vehicle->id}}" />
-                                                                <a href="/vms/Vehicles/{{$vehicle->id}}/editExternal">
+                                                                <a href="{{url('/vms')}}/Vehicles/{{$vehicle->id}}/editExternal">
                                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="تعديل بيانات المركبة">
                                                                         <i class="fa fa-pencil"></i>
                                                                     </button>
@@ -1052,7 +1052,7 @@
                                                                     {{--<button class="btn_vehicle_history btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="سجل التعديلات">
 																		<i class="fa fa-history"></i>
 																	</button>--}}
-                                                                    <form class="inline-block frm_del_vtype" method="post" action="/vms/Vehicles/{{$vehicle->id}}">
+                                                                    <form class="inline-block frm_del_vtype" method="post" action="{{url('/vms')}}/Vehicles/{{$vehicle->id}}">
                                                                         @csrf
                                                                         @method('DELETE')
                                                                         <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit" data-toggle="tooltip" title="حذف بيانات المركبة">

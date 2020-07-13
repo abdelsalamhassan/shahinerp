@@ -117,7 +117,7 @@ class TypeController extends Controller
         $type->type_name_en = $request->type_name_en;
         if ($type->save())
         {
-            return redirect('maintenance/types')->with('success_msg','تمت عملية التعديل بنجاح');
+            return redirect(config('app.url').'/maintenance/types')->with('success_msg','تمت عملية التعديل بنجاح');
         }
         else
         {

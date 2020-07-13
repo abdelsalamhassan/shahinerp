@@ -62,7 +62,7 @@
                     <td>{{$service->created_at}}</td>
                     <td>
                         @if($service->service_attachment)
-                            <a href="/vms/ExternalMaintenance/{{$service->id}}/download" target="_blank">
+                            <a href="{{url('/vms')}}/ExternalMaintenance/{{$service->id}}/download" target="_blank">
                                 <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                     <i class="fa fa-download"></i>
                                 </button>
@@ -72,12 +72,12 @@
                                 <i class="fa fa-upload"></i>
                             </button>
                         @endif
-                        {{--<a href="/vms/StoreItems/{{$storeItem->id}}/edit">
+                        {{--<a href="{{url('/vms')}}/StoreItems/{{$storeItem->id}}/edit">
 							<button class="btn btn-success btn-icon-anim btn-square btn-xsm">
 								<i class="fa fa-pencil"></i>
 							</button>
 						</a>--}}
-                        {{--<form class="inline-block frm_del_vClassification" method="post" action="/vms/ExternalMaintenance/{{$service->id}}">
+                        {{--<form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/ExternalMaintenance/{{$service->id}}">
                             @csrf
                             @method('DELETE')
                             <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">

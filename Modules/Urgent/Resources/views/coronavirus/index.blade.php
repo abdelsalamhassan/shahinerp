@@ -229,7 +229,7 @@
                 <div id="collapse_1" class="panel-wrapper collapse in">
                     <div class="panel-body">
                         <div class="form-wrap">
-                            <form action="/urgent/corona" method="POST" enctype="multipart/form-data">
+                            <form action="{{url('/urgent')}}/corona" method="POST" enctype="multipart/form-data">
                                 @csrf
                                 @method('POST')
 
@@ -296,7 +296,7 @@
 
                 <div class="panel panel-default border-panel card-view">
                     <div class="pull-right">
-                        <form class="btn-group" method="get" action="/urgent/downloadExcel/">
+                        <form class="btn-group" method="get" action="{{url('/urgent')}}/downloadExcel/">
                             {{ method_field('GET') }}
                             {{ csrf_field() }}
                             <div class="btn-group-sm">
@@ -345,9 +345,9 @@
 
                                                     <div class="col-md-4 offset-md-3 book-desc">
 
-                                                        {{--<img class="card-img-top" src="{{ Storage::url($viruse->sick_leave) }}" class="img-thumbnail" style="width: 80px;" dwonload>--}}
+                                                        {{--<img class="card-img-top" src="{{ config('app.url').Storage::url($viruse->sick_leave) }}" class="img-thumbnail" style="width: 80px;" dwonload>--}}
                                                         <a class="btn btn-default btn-square btn-sm btn-icon-anim"
-                                                           href="{{ Storage::url($viruse->sick_leave) }}" download=""
+                                                           href="{{ config('app.url').Storage::url($viruse->sick_leave) }}" download=""
                                                            title="تحميل الاجازه المرضيه"><i class="fa fa-download"></i></a>
 
                                                     </div>
@@ -356,10 +356,10 @@
                                                     <div class="col-md-4 offset-md-3 book-desc">
                                                         {{--<div class="card">--}}
 
-                                                        {{--<img class="card-img-top" src="{{ Storage::url($viruse->annual_vacation) }}" class="img-thumbnail" style="width: 80px;">--}}
+                                                        {{--<img class="card-img-top" src="{{ config('app.url').Storage::url($viruse->annual_vacation) }}" class="img-thumbnail" style="width: 80px;">--}}
                                                         {{--</a>--}}
                                                         <a class="btn btn-default btn-square btn-sm btn-icon-anim"
-                                                           href="{{ Storage::url($viruse->annual_vacation) }}" download=""
+                                                           href="{{ config('app.url').Storage::url($viruse->annual_vacation) }}" download=""
                                                            title="تحميل الأجازه السنويه"><i class="fa fa-download"></i></a>
                                                         {{--</div>--}}
                                                     </div>
@@ -369,7 +369,7 @@
                                                     <div>
                                                         @if(!$viruse->hr_approve)
                                                         <form class="inline-block frm_del_vClassification" method="post"
-                                                              action="/urgent/corona/hrAproval/{{$viruse->id}}">
+                                                              action="{{url('/urgent')}}/corona/hrAproval/{{$viruse->id}}">
                                                             @csrf
                                                             @method('PUT')
                                                             <button type="submit"
@@ -379,7 +379,7 @@
                                                         </form>
 
                                                         <form class="inline-block frm_del_vClassification" method="post"
-                                                              action="/urgent/corona/{{$viruse->id}}">
+                                                              action="{{url('/urgent')}}/corona/{{$viruse->id}}">
                                                             @csrf
                                                             @method('DELETE')
                                                             <button type="submit"

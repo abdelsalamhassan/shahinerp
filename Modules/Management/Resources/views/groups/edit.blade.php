@@ -23,7 +23,7 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form action="/management/groups/{{$group->id}}" method="post">
+                            <form action="{{url('/management')}}/groups/{{$group->id}}" method="post">
                                 @csrf
                                 @method('PUT')
                                 <div class="form-group">
@@ -36,7 +36,7 @@
                                 </div>
                                 <div class="form-group mb-0">
                                     <button type="submit" class="btn btn-primary btn-icon-anim">Save Data</button>
-                                    <a href="/management/groups" class="btn btn-default ml-10 btn-icon-anim">
+                                    <a href="{{url('/management')}}/groups" class="btn btn-default ml-10 btn-icon-anim">
                                         Cancel
                                     </a>
                                 </div>

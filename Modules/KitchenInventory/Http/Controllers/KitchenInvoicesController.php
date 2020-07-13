@@ -86,7 +86,7 @@ class KitchenInvoicesController extends Controller
             ]);
 
             if ($purchaseInvoice->save()) {
-                return redirect('kitcheninventory/Invoices/'.$purchaseInvoice->id)->with('success_msg', 'تمت عملية إضافة الفاتورة بنجاح');
+                return redirect(config('app.url').'/kitcheninventory/Invoices/'.$purchaseInvoice->id)->with('success_msg', 'تمت عملية إضافة الفاتورة بنجاح');
             } else {
                 return back()->withErrors(['error_msg' => 'فشلت عملية إضافة الفاتورة']);
             }
@@ -181,7 +181,7 @@ class KitchenInvoicesController extends Controller
         $purchaseInvoice->invoice_notes = $request->invoice_notes;
 
         if ($purchaseInvoice->save()) {
-            return redirect('kitcheninventory/Invoices')->with('success_msg', 'تمت عملية تعديل الفاتورة بنجاح');
+            return redirect(config('app.url').'/kitcheninventory/Invoices')->with('success_msg', 'تمت عملية تعديل الفاتورة بنجاح');
         } else {
             return back()->withErrors(['error_msg' => 'فشلت عملية إضافة الفاتورة']);
         }

@@ -131,10 +131,13 @@ class MachineController extends Controller
         $machine->machine_description = $request->machine_description;
         $machine->maintenance_storage_id = $request->maintenance_storage_id;
 
-        if ($machine->save()) {
-            return redirect('maintenance/machines')->with('success_msg', 'تمت عملية التعديل بنجاح');
-        } else {
-            return back()->withErrors('error_msg', 'فشلت عملية التعديل');
+        if ($machine->save())
+        {
+            return redirect(config('app.url').'/maintenance/machines')->with('success_msg','تمت عملية التعديل بنجاح');
+        }
+        else
+        {
+            return back()->withErrors('error_msg','فشلت عملية التعديل');
         }
     }
 

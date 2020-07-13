@@ -127,7 +127,7 @@ class PageController extends Controller
         $page->page_url     = $request->page_url;
 
         if($page->save()){
-            return redirect('management/pages')->with('success_msg','Data has been saved successfully');
+            return redirect(config('app.url').'/management/pages')->with('success_msg','Data has been saved successfully');
         }else{
             return back()->withErrors(['error_msg'=>'Failed to save data'])->withInput($request->input());
         }

@@ -8,7 +8,7 @@
     <div class="col-sm-4 text-center">
         @if((!$storeIssues->is_saved) )
             <form class="inline-block" style="width: 75%;" method="post"
-                  action="/kitcheninventory/IssueOrders/{{$storeIssues->id}}/@if(!$storeIssues->is_saved){{'save'}}@endif">
+                  action="{{url('/kitcheninventory')}}/IssueOrders/{{$storeIssues->id}}/@if(!$storeIssues->is_saved){{'save'}}@endif">
                 @csrf
                 @endif
                 <div class="form-group">

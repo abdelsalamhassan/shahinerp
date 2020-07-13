@@ -93,7 +93,7 @@ class VehicleOwnershipStatusController extends Controller
 
 
         if($vehicleOwnershipStatus->save()){
-            return redirect('vms/VehicleOwnershipStatuses')->with('success_msg','تمت عملية التعديل بنجاح');
+            return redirect(config('app.url').'/vms/VehicleOwnershipStatuses')->with('success_msg','تمت عملية التعديل بنجاح');
         }else{
             return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
         }
