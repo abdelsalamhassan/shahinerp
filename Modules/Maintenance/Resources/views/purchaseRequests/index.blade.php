@@ -61,10 +61,10 @@
                                             <td>{{$request->request_date}}</td>
                                             <td>
                                                 @if(!$request->is_saved)
-                                                    <span class="label label-default font-15 bold">تحت الإنشاء {{__('maintenance::maintenance.under_creation')}}</span>
+                                                    <span class="label label-default font-15 bold"> {{__('maintenance::maintenance.under_creation')}}</span>
 
                                                 @elseif($request->is_approved === null)
-                                                    <span class="label label-primary font-15 bold">بإنتظار موافقة المالية  {{__('maintenance::maintenance.finance_agree')}}</span>
+                                                    <span class="label label-primary font-15 bold">{{__('maintenance::maintenance.finance_agree')}}</span>
 
                                                 @elseif(!$request->is_approved)
                                                     <span class="label label-danger font-15 bold"> {{__('maintenance::maintenance.finance_reject')}}</span>
