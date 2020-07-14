@@ -33,7 +33,7 @@ class CreateMaintenanceItemsTable extends Migration
             $table->integer('maintenance_type_id')->unsigned()->nullable();
             $table->foreign('maintenance_type_id')->references('id')->on('maintenance_types')->onDelete('set null'); //type foreign key
 
-            $table->integer('item_primary_unit_id')->unsigned();
+            $table->integer('item_primary_unit_id')->unsigned()->nullable();;
             $table->foreign('item_primary_unit_id')->references('id')->on('maintenance_units');
 
             $table->integer('item_secondary_unit_id')->unsigned()->nullable();
@@ -54,6 +54,8 @@ class CreateMaintenanceItemsTable extends Migration
      */
     public function down()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('maintenance_items');
+        Schema::disableForeignKeyConstraints();
     }
 }

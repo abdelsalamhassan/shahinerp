@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\DB;
 use Modules\Maintenance\Entities\MaintenanceEntry;
 use Modules\Maintenance\Entities\MaintenanceIssue;
 use Modules\Maintenance\Entities\MaintenanceIssueOrder;
+use Carbon\Carbon;
 
 class MaintenanceIssuesController extends Controller
 {
@@ -25,7 +26,7 @@ class MaintenanceIssuesController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Issues', 'Create')) {
             abort(403);
         }
-//        dd($request->all());
+        
         $request->validate([
             'entry_id' => 'required|integer|exists:maintenance_entries,id',
             'quantity' => 'required|numeric|min:0.0001|max:'.MaintenanceEntry::find($request->entry_id)->available_secondary_quantity,

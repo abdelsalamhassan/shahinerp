@@ -36,7 +36,7 @@ class MaintenanceAllocation extends Model
 
     public function transactions()
     {
-        return $this->hasMany(MaintenanceAllocationTransaction::Class,'allocation_id');
+        return $this->hasMany(MaintenanceAllocationTransaction::class,'allocation_id');
     }
 }
 

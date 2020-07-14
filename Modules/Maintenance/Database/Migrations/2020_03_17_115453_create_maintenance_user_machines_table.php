@@ -24,7 +24,6 @@ class CreateMaintenanceUserMachinesTable extends Migration
 
             $table->timestamps();
             $table->softDeletes();
-
         });
     }
 
@@ -35,6 +34,8 @@ class CreateMaintenanceUserMachinesTable extends Migration
      */
     public function down()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('maintenance_user_machines');
+        Schema::enableForeignKeyConstraints();
     }
 }
