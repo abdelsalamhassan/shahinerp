@@ -23,7 +23,7 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form action="/kitcheninventory/Units" method="post">
+                            <form action="{{url('/kitcheninventory')}}/Units" method="post">
                                 @csrf
                                 <div class="form-group">
                                     <label class="control-label mb-10 text-left">وحدة المادة - عربي</label>
@@ -80,12 +80,12 @@
                                             <td>{{$itemUnit->user->name}}</td>
                                             <td>{{$itemUnit->created_at}}</td>
                                             <td>
-                                                <a href="/kitcheninventory/Units/{{$itemUnit->id}}/edit">
+                                                <a href="{{url('/kitcheninventory')}}/Units/{{$itemUnit->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
-                                                <form class="inline-block frm_del_vClassification" method="post" action="/kitcheninventory/Units/{{$itemUnit->id}}">
+                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/kitcheninventory')}}/Units/{{$itemUnit->id}}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">

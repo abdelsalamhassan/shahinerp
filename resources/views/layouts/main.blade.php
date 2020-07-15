@@ -4,7 +4,9 @@
 <!-- StyleCSS -->
     @include('layouts.style')
 <!-- /StyleCSS -->
-    
+    <script>
+        var sys_base_url = '{{config('app.url')}}';
+    </script>
 </head>
 
 <body>

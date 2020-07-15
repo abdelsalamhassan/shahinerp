@@ -23,7 +23,7 @@
                             <div  class="panel-body">
                                    <div class="form-wrap">
 
-                                          <form action="/maintenance/storages/{{$storage->id}}" method="POST" >
+                                          <form action="{{url('/maintenance')}}/storages/{{$storage->id}}" method="POST" >
                                                  @csrf
                                                  @method('PUT')
 

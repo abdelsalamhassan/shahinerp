@@ -28,7 +28,7 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form action="/vms/VehicleColors" method="post">
+                            <form action="{{url('/vms')}}/VehicleColors" method="post">
                                 @csrf
                                 <div class="form-group">
                                     <label class="control-label mb-10 text-left">لون المركبة - عربى</label>
@@ -94,12 +94,12 @@
                                             <td>{{$vColor->user->name}}</td>
                                             <td>{{$vColor->created_at}}</td>
                                             <td>
-                                                <a href="/vms/VehicleColors/{{$vColor->id}}/edit">
+                                                <a href="{{url('/vms')}}/VehicleColors/{{$vColor->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
-                                                <form class="inline-block frm_del_vcolor" method="post" action="/vms/VehicleColors/{{$vColor->id}}">
+                                                <form class="inline-block frm_del_vcolor" method="post" action="{{url('/vms')}}/VehicleColors/{{$vColor->id}}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vcolor_submit">

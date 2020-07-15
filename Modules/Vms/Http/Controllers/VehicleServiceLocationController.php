@@ -93,7 +93,7 @@ class VehicleServiceLocationController extends Controller
 
 
         if($vehicleServiceLocation->save()){
-            return redirect('vms/VehicleServiceLocations')->with('success_msg','تمت عملية التعديل بنجاح');
+            return redirect(config('app.url').'/vms/VehicleServiceLocations')->with('success_msg','تمت عملية التعديل بنجاح');
         }else{
             return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
         }

@@ -80,7 +80,7 @@
                                             <td>{{$issueOrder->user->name}}</td>
                                             <td>{{$issueOrder->created_at}}</td>
                                             <td>
-                                                <a href="/maintenance/IssueOrders/{{$issueOrder->id}}"
+                                                <a href="{{url('/maintenance')}}/IssueOrders/{{$issueOrder->id}}"
                                                    target="_blank">
                                                     <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-folder-open"></i>
@@ -88,7 +88,7 @@
                                                 </a>
                                                 @if($issueOrder->attachment)
 
-                                                    <a href="/maintenance/IssueOrders/{{$issueOrder->id}}/download"
+                                                    <a href="{{url('/maintenance')}}/IssueOrders/{{$issueOrder->id}}/download"
                                                        target="_blank">
                                                         <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                                             <i class="fa fa-download"></i>
@@ -97,7 +97,7 @@
                                                 @endif
                                                 @if(!$issueOrder->is_saved)
                                                     <form class="inline-block frm_del_vClassification" method="post"
-                                                          action="/maintenance/IssueOrders/{{$issueOrder->id}}">
+                                                          action="{{url('/maintenance')}}/IssueOrders/{{$issueOrder->id}}">
                                                         @csrf
                                                         @method('DELETE')
                                                         <button type="button"
@@ -132,7 +132,7 @@
                 </div>
                 <div class="modal-body">
                     <div class="form-wrap">
-                        <form method="post" action="/maintenance/IssueOrders">
+                        <form method="post" action="{{url('/maintenance')}}/IssueOrders">
                             @csrf
                             <div class="row">
 

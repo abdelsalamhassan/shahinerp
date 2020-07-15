@@ -2,7 +2,6 @@
 
 @section('pageContent')
 
-    {{--@include('maintenance::layouts._error')--}}
 
     {{--Create New machine --}}
 
@@ -25,11 +24,11 @@
             <div  id="collapse_1" class="panel-wrapper collapse in">
                 <div  class="panel-body">
                     <div class="form-wrap">
-                        <form action="/maintenance/machines" method="POST" enctype="multipart/form-data">
+                        <form action="{{url('/maintenance')}}/machines" method="POST" enctype="multipart/form-data">
                             @csrf
                             @method('POST')
 
-                            <div class="form-group col-md-12">
+                            <div class="form-group col-md-6">
                                 <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.store_name')}} </label>
                                 <select name="maintenance_storage_id" id="maintenance_storage_id" required class="select2" style="direction: ltr" >
                                     <option> {{__('maintenance::maintenance.machine_location')}} </option>
@@ -39,19 +38,27 @@
                                     @endforelse
                                 </select>
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-md-6">
+                                <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.manufacturer')}} </label>
+                                <select name="manufacturer" id="manufacturer" required class="select2" style="direction: ltr" >
+                                    <option> {{__('maintenance::maintenance.manufacturer')}} </option>
+                                    @forelse($manufacturers as $manufacturer)
+                                        <option value="{{$manufacturer->id}}" @if($manufacturer->id == old('manufacturer')) selected @endif>{{$manufacturer->en_name}}</option>
+                                    @empty
+                                    @endforelse
+                                </select>
+                            </div>
+                            
+                            <div class="form-group col-md-12">
                                 <label for="">{{__('maintenance::maintenance.arabic_machine_name')}}</label>
                                 <input type="text" name="machine_name_ar"  class="form-control input-sm" value="{{old('machine_name_ar')}}" >
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-md-12">
                                 <label for="">{{__('maintenance::maintenance.english_machine_name')}}</label>
                                 <input type="text" name="machine_name_en" id="machine_name_en" class="form-control input-sm machine_name_en" value="{{old('machine_name_en')}}" >
                             </div>
-                            {{--<div class="form-group">--}}
-                                {{--<label for="">AMI</label>--}}
-                                {{--<input type="text" name="machine_ami"  class="form-control input-sm machine_ami" value="{{old('machine_ami')}}" >--}}
-                            {{--</div>--}}
-                            <div class="form-group">
+                           
+                            <div class="form-group col-md-12">
                                 <label for=""> {{__('maintenance::maintenance.machine_description')}} </label>
                                 <input type="text" id="machine_description" name="machine_description" class="form-control input-sm machine_description" value="{{old('machine_description')}}" >
                             </div>
@@ -73,7 +80,6 @@
                 </div>
             </div>
         </div>
-    </div>
 
                                  {{--Start machine Index --}}
     <div class="col-sm-12">
@@ -96,7 +102,6 @@
                                     <th>{{__('maintenance::maintenance.english_machine_name')}}</th>
                                     {{--<th>Equipment Number</th>--}}
                                     <th>{{__('maintenance::maintenance.photo')}}</th>
-                                    <th>AMI</th>
                                     <th>{{__('maintenance::maintenance.machine_description')}}</th>
                                     <th>{{__('maintenance::maintenance.store_name')}}</th>
                                     <th>{{__('maintenance::maintenance.options')}}</th>
@@ -112,20 +117,19 @@
                                         <td>
                                             <div class="col-md-6 offset-md-3 book-desc">
                                                 <div class="card">
-                                                    <img class="card-img-top" src="{{ Storage::url($machine->machine_photo) }}" class="img-thumbnail" style="width: 80px;">
+                                                    <img class="card-img-top" src="{{ config('app.url').Storage::url($machine->machine_photo) }}" class="img-thumbnail" style="width: 80px;">
                                                 </div>
                                             </div>
                                         </td>
-                                        <td>{{$machine->machine_ami}}</td>
                                         <td>{{$machine->machine_description}}</td>
                                         <td>{{$machine->storages->storage_name_ar}}</td>
                                         <td>
-                                            <a href="/maintenance/machines/{{$machine->id}}/edit">
+                                            <a href="{{url('/maintenance')}}/machines/{{$machine->id}}/edit">
                                                 <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                     <i class="fa fa-pencil"></i>
                                                 </button>
                                             </a>
-                                            <form class="inline-block frm_del_vClassification" method="post" action="/maintenance/machines/{{$machine->id}}">
+                                            <form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/machines/{{$machine->id}}">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm result">

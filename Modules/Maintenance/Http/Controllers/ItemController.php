@@ -158,7 +158,8 @@ class ItemController extends Controller
 
         if ($item->save())
         {
-            return redirect('maintenance/items')->with('success_msg','تمت عملية التعديل بنجاح ');
+            return redirect(config('app.url').'/maintenance/items')->with('success_msg','تمت عملية التعديل بنجاح ');
+
         }
         else
         {

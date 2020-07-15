@@ -34,9 +34,21 @@
                             <div class="tab-content">
                                 <div id="tab_add_request_item" class="tab-pane fade @if(!old('service_description')) active in @endif" role="tabpanel">
                                     <div class="form-wrap">
-                                        <form action="/maintenance/purchase_requests/{{$maintenanceRequest->id}}/addItem" method="post">
+                                        <form action="{{url('/maintenance')}}/purchase_requests/{{$maintenanceRequest->id}}/addItem" method="post">
                                             @csrf
                                             <div class="form-body">
+                                                 <div class="row">
+                                                    <div class="form-group col-md-6">
+                                                        <label class="control-label mb-10 text-left">  {{__('maintenance::maintenance.request_type')}} </label>
+                                                        <select name="PRType" id="PRType" class="select2 form-control" required>
+                                                        <option value=""> {{__('maintenance::maintenance.ChooseRequestFor')}} </option>
+                                                        <option value="stock"> {{__('maintenance::maintenance.stock')}} </option>
+                                                        <option value="maintenancejobOrder"> {{__('maintenance::maintenance.JobOrder')}}</option>
+                                                        <option value="maintenanceRequest"> {{__('maintenance::maintenance.MaintenanceRequest')}}</option> 
+                                                        </select>
+                                                    </div>
+                                                    <div class="form-group col-md-6" id="TypeSelect"> </div>
+                                            </div>
                                                 <div class="row">
                                                     <div class="form-group col-md-2">
                                                         <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.item_name')}}</label>
@@ -102,7 +114,7 @@
                         <h6 class="panel-title txt-dark">عناصر طلب الشراء رقم : {{$maintenanceRequest->request_number}}</h6>
                     </div>
                     <div class="pull-right">
-                            <a href="/maintenance/purchase_requests/{{$maintenanceRequest->id}}/print" title="{{__('maintenance::maintenance.print')}}" target="_blank">
+                            <a href="{{url('/maintenance')}}/purchase_requests/{{$maintenanceRequest->id}}/print" title="{{__('maintenance::maintenance.print')}}" target="_blank">
                             <i class="fa fa-print fa-2x"></i>
                         </a>
                     </div>
@@ -119,9 +131,9 @@
                                         <th>{{__('maintenance::maintenance.item')}}</th>
                                         <th>{{__('maintenance::maintenance.quantity')}}</th>
                                         <th>{{__('maintenance::maintenance.stock_quantity')}}</th>
-                                        <th>{{__('maintenance::maintenance.notes')}}</th>
-                                        <th> {{__('maintenance::maintenance.added_by')}}</th>
+                                        <th>{{__('maintenance::maintenance.added_by')}}</th>
                                         <th>{{__('maintenance::maintenance.added_at')}} </th>
+                                        <th>{{__('maintenance::maintenance.notes')}}</th>
                                         <th>{{__('maintenance::maintenance.options')}}</th>
                                     </tr>
                                     </thead>
@@ -133,12 +145,13 @@
                                             <td>{{ $item->MaintenanceItem->item_description}}</td>
                                             <td>{{ @$item->quantity }}</td>
                                             <td>{{ @$item->stock_quantity }}</td>
-                                            <td>{{ @$item->item_notes }}</td>
                                             <td>{{ @$item->user->name }}</td>
                                             <td>{{ @$item->created_at }}</td>
+                                            <td>{{ @$item->item_notes }}</td>
+
                                             <td>
                                                 @if( !($maintenanceRequest->is_saved))
-                                                <form class="inline-block frm_del_vClassification" method="post" action="/maintenance/PurchaseRequestItem/{{ @$item->id }}">
+                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/PurchaseRequestItem/{{ @$item->id }}">
                                                     @csrf
                                                     @method('delete')
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
@@ -164,7 +177,7 @@
                             </div>
                             <div class="col-sm-4 text-center">
                                 @if((!$maintenanceRequest->is_saved) || ($maintenanceRequest->is_saved && $maintenanceRequest->is_approved===null))
-                                    <form class="inline-block" style="width: 75%;" method="post" action="/maintenance/purchase_requests/{{$maintenanceRequest->id}}/@if(!$maintenanceRequest->is_saved){{'save'}}@elseif($maintenanceRequest->is_saved && $maintenanceRequest->is_approved===null){{'approve'}}@endif">
+                                    <form class="inline-block" style="width: 75%;" method="post" action="{{url('/maintenance')}}/purchase_requests/{{$maintenanceRequest->id}}/@if(!$maintenanceRequest->is_saved){{'save'}}@elseif($maintenanceRequest->is_saved && $maintenanceRequest->is_approved===null){{'approve'}}@endif">
                                         @csrf
                                 @endif
                                         <div class="form-group">
@@ -180,12 +193,13 @@
                                             </div>
                                         @endif
                                         @if(
-                                            $maintenanceRequest->is_saved && (
-                                                (($maintenanceRequest->is_approved === null)    && Auth::user()->hasPermission('Stores Approval','Update'))
-                                               (($maintenanceRequest->is_stores_approved              && $maintenanceRequest->is_purchases_approved === null)        && Auth::user()->hasPermission('Purchases Approval','Update'))
-                                               (($maintenanceRequest->is_purchases_approved           && $maintenanceRequest->is_finance_approved === null           && Auth::user()->hasPermission('Finance Approval','Update')))
-                                               (($maintenanceRequest->is_finance_approved           && $maintenanceRequest->is_cfo_approved === null           && Auth::user()->hasPermission('CFO Approval','Update'))) ||
-                                               (($maintenanceRequest->is_cfo_approved             && $maintenanceRequest->is_approved === null)                  && Auth::user()->hasPermission('Management Approval','Update'))
+                                            $maintenanceRequest->is_saved 
+                                            && (
+                                               (($maintenanceRequest->is_approved === null)    && Auth::user()->hasPermission('Stores Approval','Update'))||
+                                               (($maintenanceRequest->is_stores_approved       && $maintenanceRequest->is_purchases_approved === null)        && Auth::user()->hasPermission('Purchases Approval','Update'))||
+                                               (($maintenanceRequest->is_purchases_approved    && $maintenanceRequest->is_finance_approved === null           && Auth::user()->hasPermission('Finance Approval','Update')))||
+                                               (($maintenanceRequest->is_finance_approved      && $maintenanceRequest->is_cfo_approved === null               && Auth::user()->hasPermission('CFO Approval','Update'))) ||
+                                               (($maintenanceRequest->is_cfo_approved          && $maintenanceRequest->is_approved === null)                  && Auth::user()->hasPermission('Management Approval','Update'))
                                             )
                                         )
                                             <div class="form-group inline-block">
@@ -243,7 +257,7 @@
                     <h5 class="modal-title"> {{__('maintenance::maintenance.attachment')}}</h5>
                 </div>
                 <div class="modal-body">
-                    <form id="frm_add_vehicle_attachment" method="post" action="/maintenance/purchase_requests/{{$maintenanceRequest->id}}/upload" enctype="multipart/form-data">
+                    <form id="frm_add_vehicle_attachment" method="post" action="{{url('/maintenance')}}/purchase_requests/{{$maintenanceRequest->id}}/upload" enctype="multipart/form-data">
                         @csrf
                         <div class="form-group">
                             <label for="attachment_notes" class="control-label mb-10">المرفق:</label>
@@ -270,7 +284,52 @@
 
 @section('addCustomScripts')
     {{----------------------  delete department ------------------------------------}}
+ <script>
+        $(document).ready(function(){
+            // Select PR Item Type 
 
+            $('#PRType').on('change',function(){
+
+                if($(this).val()=="maintenancejobOrder")
+                {
+                    $('#TypeSelect').empty();
+                    $('#TypeSelect').append(
+                                                '<label class="control-label mb-10 text-left">  {{__('maintenance::maintenance.JobNumber')}} </label>'+
+                                                '<select name="jobNumber" id="jobNumber" class="select2 form-control">'+
+                                                '<option value="">{{__('maintenance::maintenance.ChooseJobOrder')}}</option>'+
+                                                '@forelse($jobOrders as $job)'+
+                                                '<option value="{{$job->id}}">{{ $job->number }}</option>'+
+                                                '@empty'+
+                                                '@endforelse'+
+                                                '</select>'
+                                            )
+                    $('#jobNumber').select2();
+
+                }
+                else if($(this).val()=="maintenanceRequest")
+                {
+                    $('#TypeSelect').empty();
+                    $('#TypeSelect').append(
+                                                '<label class="control-label mb-10 text-left">  {{__('maintenance::maintenance.RequestNumber')}} </label>'+
+                                                '<select name="requestNumber" id="requestNumber" class="select2 form-control">'+
+                                                '<option value="">{{__('maintenance::maintenance.ChooseMaintenanceRequests')}}</option>'+
+                                                '@forelse($maintenanceRequests as $request)'+
+                                                '<option value="{{$request->id}}">{{ $request->request_number }}</option>'+
+                                                '@empty'+
+                                                '@endforelse'+
+                                                '</select>'
+                                            )
+                    $('#requestNumber').select2();
+                }else
+                {
+                    $('#TypeSelect').empty();
+                }
+                
+            });
+
+        // END Select  PR Item Type 
+    });
+    </script>
     <script>
         $(document).on('change', '#store_item_id', function () {
             var item = $('#store_item_id').val();
@@ -280,7 +339,7 @@
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
-                url: '/maintenance/item_details',
+                url: sys_base_url+'/maintenance/item_details',
                 dataType: 'json',
                 type: 'POST',
                 data: {

@@ -98,7 +98,7 @@ class ModuleController extends Controller
         $module->module_icon_class  = $request->module_icon_class;
 
         if($module->save()){
-            return redirect('/management/modules')->with('success_msg','Data has updated successfully');
+            return redirect(config('app.url').'/management/modules')->with('success_msg','Data has updated successfully');
         }else{
             return back()->withErrors(['error_msg'=>'Failed to update data'])->withInput($request->input());
         }

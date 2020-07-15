@@ -28,7 +28,7 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form action="/maintenance/Invoices/{{$purchaseInvoice->id}}/addItem" method="post">
+                            <form action="{{url('/maintenance')}}/Invoices/{{$purchaseInvoice->id}}/addItem" method="post">
                                 @csrf
                                 <div class="form-body">
                                     <div class="row">
@@ -154,7 +154,7 @@
                                             <td>{{ $item->created_at }}</td>
                                             <td>
                                                 @if(! $purchaseInvoice->is_saved)
-                                                <form class="inline-block frm_del_vClassification" method="post" action="/maintenance/Invoices/{{$item->id}}/deleteItem">
+                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/Invoices/{{$item->id}}/deleteItem">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
@@ -180,7 +180,7 @@
                             </div>
                             <div class="col-sm-4 text-center">
                                 @if((!$purchaseInvoice->is_saved) || ($purchaseInvoice->is_saved && $purchaseInvoice->is_finance_approved===null))
-                                    <form class="inline-block" style="width: 75%;" method="post" action="/maintenance/Invoices/{{$purchaseInvoice->id}}/@if(!$purchaseInvoice->is_saved){{'save'}}@elseif($purchaseInvoice->is_saved && $purchaseInvoice->is_finance_approved===null){{'approve'}}@endif">
+                                    <form class="inline-block" style="width: 75%;" method="post" action="{{url('/maintenance')}}/Invoices/{{$purchaseInvoice->id}}/@if(!$purchaseInvoice->is_saved){{'save'}}@elseif($purchaseInvoice->is_saved && $purchaseInvoice->is_finance_approved===null){{'approve'}}@endif">
                                         @csrf
                                 @endif
                                         <div class="form-group">

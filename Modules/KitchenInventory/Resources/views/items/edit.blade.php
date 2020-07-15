@@ -23,7 +23,7 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form action="/kitcheninventory/Items/{{$storeItem->id}}" method="post">
+                            <form action="{{url('/kitcheninventory')}}/Items/{{$storeItem->id}}" method="post">
                                 @csrf
                                 @method('PUT')
                                 <div class="row">
@@ -69,7 +69,7 @@
                                     </div>
                                     <div class="form-group pt-30 col-md-2">
                                         <button type="submit" class="btn btn-primary btn-icon-anim">إضافة</button>
-                                        <a href="/kitcheninventory/Items" class="btn btn-default ml-10 btn-icon-anim">
+                                        <a href="{{url('/kitcheninventory')}}/Items" class="btn btn-default ml-10 btn-icon-anim">
                                             إلغاء
                                         </a>
                                     </div>

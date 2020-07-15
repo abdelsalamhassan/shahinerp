@@ -87,7 +87,7 @@ class VehicleMaintenanceJobOrderController extends Controller
             }
         }
         if($card->save()){
-            return redirect('vms/JobOrders/'.$card->id)->with('success_msg','تم إنشاء أمر العمل بنجاح');
+            return redirect(config('app.url').'/vms/JobOrders/'.$card->id)->with('success_msg','تم إنشاء أمر العمل بنجاح');
         }else{
             return back()->withErrors(['error_msg'=>'فشلت عملية إنشاء أمر العمل']);
         }

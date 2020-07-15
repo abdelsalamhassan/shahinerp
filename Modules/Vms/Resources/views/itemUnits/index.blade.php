@@ -23,7 +23,7 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form action="/vms/StoreItemUnits" method="post">
+                            <form action="{{url('/vms')}}/StoreItemUnits" method="post">
                                 @csrf
                                 <div class="form-group">
                                     <label class="control-label mb-10 text-left">{{__('vms::vehicle.arabic_material_unit')}}</label>
@@ -80,12 +80,12 @@
                                             <td>{{$itemUnit->user->name}}</td>
                                             <td>{{$itemUnit->created_at}}</td>
                                             <td>
-                                                <a href="/vms/StoreItemUnits/{{$itemUnit->id}}/edit">
+                                                <a href="{{url('/vms')}}/StoreItemUnits/{{$itemUnit->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
-                                                <form class="inline-block frm_del_vClassification" method="post" action="/vms/StoreItemUnits/{{$itemUnit->id}}">
+                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/StoreItemUnits/{{$itemUnit->id}}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">

@@ -32,7 +32,7 @@
                 <div  id="collapse_1" class="panel-wrapper collapse">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form method="POST" action="/management/users">
+                            <form method="POST" action="{{url('/management')}}/users">
                                 @csrf
                                 <div class="form-group">
                                     <label for="name" class="control-label mb-10 text-left">{{ __('Name') }}</label>
@@ -128,24 +128,24 @@
                                                     @endif
                                                 @endforeach
                                             </td>
-                                            {{--<td><img src="{{($user->profile_pic)?Storage::url($user->profile_pic):asset('img/profile.jpg')}}" alt="user_profile_pic" class="img-thumbnail user-img-preview"/></td>--}}
+                                            {{--<td><img src="{{($user->profile_pic)?config('app.url').Storage::url($user->profile_pic):asset('img/profile.jpg')}}" alt="user_profile_pic" class="img-thumbnail user-img-preview"/></td>--}}
                                             <td>{{$user->created_at}}</td>
                                             <td>
-                                                <a href="/management/users/{{$user->id}}/edit">
+                                                <a href="{{url('/management')}}/users/{{$user->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
                                                 @if($user->name != 'admin')
                                                     @if($user->is_active)
-                                                    <form class="inline-block" method="post" action="/management/users/{{$user->id}}/deactivate">
+                                                    <form class="inline-block" method="post" action="{{url('/management')}}/users/{{$user->id}}/deactivate">
                                                         @csrf
                                                         <button type="submit" class="btn btn-danger btn-icon-anim btn-square btn-xsm btn-deactivate-user">
                                                             <i class="fa fa-ban"></i>
                                                         </button>
                                                     </form>
                                                     @else
-                                                    <form class="inline-block" method="post" action="/management/users/{{$user->id}}/activate">
+                                                    <form class="inline-block" method="post" action="{{url('/management')}}/users/{{$user->id}}/activate">
                                                         @csrf
                                                         <button type="submit" class="btn btn-success btn-icon-anim btn-square btn-xsm btn-activate-user">
                                                             <i class="fa fa-check"></i>

@@ -23,11 +23,11 @@
                      <div  id="collapse_1" class="panel-wrapper collapse in">
                             <div  class="panel-body">
                                    <div class="form-wrap">
-                                          <form action="/maintenance/machines/{{$machine->id}}" method="POST" enctype="multipart/form-data">
+                                          <form action="{{url('/maintenance')}}/machines/{{$machine->id}}" method="POST" enctype="multipart/form-data">
                                                  @csrf
                                                  @method('PUT')
 
-                                                 <div class="form-group col-md-12">
+                                                 <div class="form-group col-md-6">
                                                         <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.store_name')}}</label>
                                                         <select name="maintenance_storage_id" id="maintenance_storage_id" required class="select2 form-control" style="direction: ltr" >
 
@@ -37,11 +37,21 @@
                                                                @endforelse
                                                         </select>
                                                  </div>
-                                                 <div class="form-group">
+                                                 <div class="form-group col-md-6">
+                                                        <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.manufacturer')}} </label>
+                                                        <select name="manufacturer" id="manufacturer" required class="select2" style="direction: ltr" >
+                                                               <option> {{__('maintenance::maintenance.manufacturer')}} </option>
+                                                               @forelse($manufacturers as $manufacturer)
+                                                               <option value="{{$manufacturer->id}}" @if($manufacturer->id == $machine->manufacturer_id) selected @endif>{{$manufacturer->en_name}}</option>
+                                                               @empty
+                                                               @endforelse
+                                                        </select>
+                                                 </div>
+                                                 <div class="form-group col-md-12">
                                                         <label for="">{{__('maintenance::maintenance.arabic_machine_name')}}</label>
                                                         <input type="text" name="machine_name_ar" class="form-control input-sm" value="{{$machine->machine_name_ar}}" >
                                                  </div>
-                                                 <div class="form-group">
+                                                 <div class="form-group col-md-12">
                                                         <label for="">{{__('maintenance::maintenance.english_machine_name')}}</label>
                                                         <input type="text" name="machine_name_en"  class="form-control input-sm" value="{{$machine->machine_name_en}}" >
                                                  </div>
@@ -51,7 +61,7 @@
                                                         <div class="fileinput fileinput-new input-group" data-provides="fileinput">
                                                                <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
                                                                <span class="input-group-addon fileupload btn btn-info btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">{{__('maintenance::maintenance.choose')}} </span>
-                                                              <input type="file" name="machine_photo" value="{{old('machine_photo')}}" >
+                                                              <input type="file" name="machine_photo" value="{{Storage::url($machine->machine_photo)}}" >
                                               </span> <a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text"> {{__('maintenance::maintenance.remove')}}</span></a>
                                                         </div>
                                                  </div>
@@ -60,11 +70,8 @@
                                                                <img class="card-img-top" src="{{ Storage::url($machine->machine_photo) }}" class="img-thumbnail" style="width: 90px;">
                                                         </div>
                                                  </div>
-                                                 {{--<div class="form-group">--}}
-                                                        {{--<label for="">AMI</label>--}}
-                                                        {{--<input type="text" name="machine_ami"  class="form-control input-sm" value="{{$machine->machine_ami}}" >--}}
-                                                 {{--</div>--}}
-                                                 <div class="form-group">
+                                               
+                                                 <div class="form-group col-md-12">
                                                         <label for=""> {{__('maintenance::maintenance.machine_description')}} </label>
                                                         <input type="text" name="machine_description"  class="form-control input-sm" value="{{$machine->machine_description}}" >
                                                  </div>
@@ -80,4 +87,4 @@
               </div>
        </div>
 
-       @endsection
+@endsection

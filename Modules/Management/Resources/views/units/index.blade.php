@@ -23,7 +23,7 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form action="/management/units" method="post">
+                            <form action="{{url('/management')}}/units" method="post">
                                 @csrf
                                 <div class="form-group">
                                     <label class="control-label mb-10 text-left">Model Name</label>
@@ -82,12 +82,12 @@
                                             <td>{{$unit->unit_name}}</td>
                                             <td>{{$unit->created_at}}</td>
                                             <td>
-                                                <a href="/management/units/{{$unit->id}}/edit">
+                                                <a href="{{url('/management')}}/units/{{$unit->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
-                                                <form class="inline-block" method="post" action="/management/units/{{$unit->id}}">
+                                                <form class="inline-block" method="post" action="{{url('/management')}}/units/{{$unit->id}}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="submit" class="btn btn-danger btn-icon-anim btn-square btn-xsm btn-delete-item">

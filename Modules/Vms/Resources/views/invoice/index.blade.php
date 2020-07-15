@@ -27,7 +27,7 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form action="/vms/PurchaseInvoices" method="post" enctype="multipart/form-data">
+                            <form action="{{url('/vms')}}/PurchaseInvoices" method="post" enctype="multipart/form-data">
                                 @csrf
                                 <div class="form-body">
                                     <div class="row">
@@ -148,22 +148,22 @@
                                             <td>{{$invoice->user->name}}</td>
                                             <td>{{$invoice->created_at}}</td>
                                             <td>
-                                                <a href="/vms/PurchaseInvoices/{{$invoice->id}}" target="_blank">
+                                                <a href="{{url('/vms')}}/PurchaseInvoices/{{$invoice->id}}" target="_blank">
                                                     <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-folder-open"></i>
                                                     </button>
                                                 </a>
-                                                <a href="/vms/PurchaseInvoices/{{$invoice->id}}/edit">
+                                                <a href="{{url('/vms')}}/PurchaseInvoices/{{$invoice->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
-                                                <a href="/vms/PurchaseInvoices/{{$invoice->id}}/download" target="_blank">
+                                                <a href="{{url('/vms')}}/PurchaseInvoices/{{$invoice->id}}/download" target="_blank">
                                                     <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-download"></i>
                                                     </button>
                                                 </a>
-                                                <form class="inline-block frm_del_vClassification" method="post" action="/vms/PurchaseInvoices/{{$invoice->id}}">
+                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/PurchaseInvoices/{{$invoice->id}}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">

@@ -35,7 +35,7 @@
                             <div class="tab-content">
                                 <div id="tab_add_request_item" class="tab-pane fade @if(!old('service_description')) active in @endif" role="tabpanel">
                                     <div class="form-wrap">
-                                        <form action="/vms/PurchaseRequests/{{$purchaseRequest->id}}/addItem" method="post">
+                                        <form action="{{url('/vms')}}/PurchaseRequests/{{$purchaseRequest->id}}/addItem" method="post">
                                             @csrf
                                             <div class="form-body">
                                                 <div class="row">
@@ -91,7 +91,7 @@
                                 </div>
                                 <div id="tab_add_request_service" class="tab-pane fade @if(old('service_description')) active in @endif" role="tabpanel">
                                     <div class="form-wrap">
-                                        <form action="/vms/PurchaseRequests/{{$purchaseRequest->id}}/addService" method="post">
+                                        <form action="{{url('/vms')}}/PurchaseRequests/{{$purchaseRequest->id}}/addService" method="post">
                                             @csrf
                                             <div class="form-body">
                                                 <div class="row">
@@ -161,7 +161,7 @@
                         <h6 class="panel-title txt-dark">{{__('vms::vehicle.purchace_request_items')}} : {{$purchaseRequest->request_number}}</h6>
                     </div>
                     <div class="pull-right">
-                        <a href="/vms/PurchaseRequests/{{$purchaseRequest->id}}/print" title={{__('vms::vehicle.print')}} target="_blank">
+                        <a href="{{url('/vms')}}/PurchaseRequests/{{$purchaseRequest->id}}/print" title={{__('vms::vehicle.print')}} target="_blank">
                             <i class="fa fa-print fa-2x"></i>
                         </a>
                     </div>
@@ -214,7 +214,7 @@
                                             <td>{{ $item->created_at }}</td>
                                             <td>
                                                 @if(! $purchaseRequest->is_saved)
-                                                <form class="inline-block frm_del_vClassification" method="post" action="/vms/PurchaseRequestItem/{{$item->id}}">
+                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/PurchaseRequestItem/{{$item->id}}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
@@ -276,7 +276,7 @@
                                             <td>{{ $service->created_at }}</td>
                                             <td>
                                                 @if(! $purchaseRequest->is_saved)
-                                                <form class="inline-block frm_del_vClassification" method="post" action="/vms/PurchaseRequestService/{{$service->id}}">
+                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/PurchaseRequestService/{{$service->id}}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
@@ -302,7 +302,7 @@
                             </div>
                             <div class="col-sm-4 text-center">
                                 @if((!$purchaseRequest->is_saved) || ($purchaseRequest->is_saved && $purchaseRequest->is_approved===null))
-                                    <form class="inline-block" style="width: 75%;" method="post" action="/vms/PurchaseRequests/{{$purchaseRequest->id}}/@if(!$purchaseRequest->is_saved){{'save'}}@elseif($purchaseRequest->is_saved && $purchaseRequest->is_approved===null){{'approve'}}@endif">
+                                    <form class="inline-block" style="width: 75%;" method="post" action="{{url('/vms')}}/PurchaseRequests/{{$purchaseRequest->id}}/@if(!$purchaseRequest->is_saved){{'save'}}@elseif($purchaseRequest->is_saved && $purchaseRequest->is_approved===null){{'approve'}}@endif">
                                         @csrf
                                 @endif
                                         <div class="form-group">
@@ -322,8 +322,8 @@
                                                 (($purchaseRequest->is_stores_approved === null)    && Auth::user()->hasPermission('Stores Approval','Update')) ||
                                                 (($purchaseRequest->is_stores_approved              && $purchaseRequest->is_purchases_approved === null)        && Auth::user()->hasPermission('Purchases Approval','Update')) ||
                                                 (($purchaseRequest->is_purchases_approved           && $purchaseRequest->is_finance_approved === null           && Auth::user()->hasPermission('Finance Approval','Update'))) ||
-                                                (($purchaseRequest->is_finance_approved           && $purchaseRequest->is_cfo_approved === null           && Auth::user()->hasPermission('CFO Approval','Update'))) ||
-                                                (($purchaseRequest->is_cfo_approved             && $purchaseRequest->is_approved === null)                  && Auth::user()->hasPermission('Management Approval','Update'))
+                                                (($purchaseRequest->is_finance_approved             && $purchaseRequest->is_cfo_approved === null           && Auth::user()->hasPermission('CFO Approval','Update'))) ||
+                                                (($purchaseRequest->is_cfo_approved                 && $purchaseRequest->is_approved === null)                  && Auth::user()->hasPermission('Management Approval','Update'))
                                             )
                                         )
                                             <div class="form-group inline-block">
@@ -381,7 +381,7 @@
                     <h5 class="modal-title">{{__('vms::vehicle.purchace_request_attachments')}}</h5>
                 </div>
                 <div class="modal-body">
-                    <form id="frm_add_vehicle_attachment" method="post" action="/vms/PurchaseRequests/{{$purchaseRequest->id}}/upload" enctype="multipart/form-data">
+                    <form id="frm_add_vehicle_attachment" method="post" action="{{url('/vms')}}/PurchaseRequests/{{$purchaseRequest->id}}/upload" enctype="multipart/form-data">
                         @csrf
                         <div class="form-group">
                             <label for="attachment_notes" class="control-label mb-10">:{{__('vms::vehicle.attachment')}}</label>

@@ -200,7 +200,7 @@
 </div>
 
 
-<form action="/kitcheninventory/downloadPDF" method="get">
+<form action="{{url('/kitcheninventory')}}/downloadPDF" method="get">
    <button>Generate PDF</button>
 </form>
 

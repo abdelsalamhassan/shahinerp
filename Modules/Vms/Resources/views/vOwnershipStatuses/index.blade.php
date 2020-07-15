@@ -23,7 +23,7 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form action="/vms/VehicleOwnershipStatuses" method="post">
+                            <form action="{{url('/vms')}}/VehicleOwnershipStatuses" method="post">
                                 @csrf
                                 <div class="form-group">
                                     <label class="control-label mb-10 text-left">حالة الملكية - عربى</label>
@@ -80,12 +80,12 @@
                                             <td>{{$vOwnershipStatus->user->name}}</td>
                                             <td>{{$vOwnershipStatus->created_at}}</td>
                                             <td>
-                                                <a href="/vms/VehicleOwnershipStatuses/{{$vOwnershipStatus->id}}/edit">
+                                                <a href="{{url('/vms')}}/VehicleOwnershipStatuses/{{$vOwnershipStatus->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
-                                                <form class="inline-block frm_del_vtype" method="post" action="/vms/VehicleOwnershipStatuses/{{$vOwnershipStatus->id}}">
+                                                <form class="inline-block frm_del_vtype" method="post" action="{{url('/vms')}}/VehicleOwnershipStatuses/{{$vOwnershipStatus->id}}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">

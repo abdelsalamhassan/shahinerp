@@ -23,7 +23,7 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form action="/vms/StorePurchaseRequesters/{{$storePurchaseRequester->id}}" method="post">
+                            <form action="{{url('/vms')}}/StorePurchaseRequesters/{{$storePurchaseRequester->id}}" method="post">
                                 @csrf
                                 @method('PUT')
                                 <div class="form-group">
@@ -36,7 +36,7 @@
                                 </div>
                                 <div class="form-group mb-0">
                                     <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.save')}}</button>
-                                    <a href="/vms/StorePurchaseRequesters" class="btn btn-default ml-10 btn-icon-anim">{{__('vms::vehicle.cancel')}}
+                                    <a href="{{url('/vms')}}/StorePurchaseRequesters" class="btn btn-default ml-10 btn-icon-anim">{{__('vms::vehicle.cancel')}}
 
                                     </a>
                                 </div>

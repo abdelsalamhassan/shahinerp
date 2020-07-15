@@ -38,7 +38,7 @@
 
                         <div align="center">
 
-                            <form class="form-inline" method="post" action="/kitcheninventory/entry_report">
+                            <form class="form-inline" method="post" action="{{url('/kitcheninventory')}}/entry_report">
                                 @csrf
 
                                 <button
@@ -122,7 +122,7 @@
 
                         <div align="center">
 
-                            <form class="form-inline" method="post" action="/kitcheninventory/issue_report">
+                            <form class="form-inline" method="post" action="{{url('/kitcheninventory')}}/issue_report">
                                 @csrf
                                 <button
                                         class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
@@ -204,7 +204,7 @@
 
                         <div align="center">
 
-                            <form class="form-inline" method="post" action="/kitcheninventory/store_report">
+                            <form class="form-inline" method="post" action="{{url('/kitcheninventory')}}/store_report">
                                 @csrf
 
                                 <select name="store" class="select2 form-control">
@@ -292,7 +292,7 @@
 
                         <div align="center">
 
-                            <form class="form-inline" method="post" action="/kitcheninventory/supplier_report">
+                            <form class="form-inline" method="post" action="{{url('/kitcheninventory')}}/supplier_report">
                                 @csrf
                                 <select name="supplier" class="select2 form-control">
                                     <option value="">أسماء الموردين</option>
@@ -380,7 +380,7 @@
 
                         <div align="center">
 
-                            <form class="form-inline" method="post" action="/kitcheninventory/items_report">
+                            <form class="form-inline" method="post" action="{{url('/kitcheninventory')}}/items_report">
                                 @csrf
 
                                 <select name="item" class="select2 form-control">
@@ -467,7 +467,7 @@
 
                         <div align="center">
 
-                            <form class="form-inline" method="post" action="/kitcheninventory/keeper_report">
+                            <form class="form-inline" method="post" action="{{url('/kitcheninventory')}}/keeper_report">
                                 @csrf
 
                                 <select name="keeper" class="select2 form-control">
@@ -551,7 +551,7 @@
 
                         <div align="center">
 
-                            <form class="form-inline" method="post" action="/kitcheninventory/accounting_report">
+                            <form class="form-inline" method="post" action="{{url('/kitcheninventory')}}/accounting_report">
                                 @csrf
 
                                 <select name="accountant" class="select2 form-control">
@@ -637,7 +637,7 @@
 
                         <div align="center">
 
-                            <form class="form-inline" method="post" action="/kitcheninventory/finantial_report">
+                            <form class="form-inline" method="post" action="{{url('/kitcheninventory')}}/finantial_report">
                                 @csrf
 
                                 <select name="finance" class="select2 form-control">
@@ -725,7 +725,7 @@
 
                         <div align="center">
 
-                            <form class="form-inline" method="post" action="/kitcheninventory/salesmen_report">
+                            <form class="form-inline" method="post" action="{{url('/kitcheninventory')}}/salesmen_report">
                                 @csrf
 
                                 <select name="salesmen" class="select2 form-control">
@@ -808,7 +808,7 @@
 
                         <div align="center">
 
-                            <form class="form-inline" method="post" action="/kitcheninventory/quantity_report">
+                            <form class="form-inline" method="post" action="{{url('/kitcheninventory')}}/quantity_report">
                                 @csrf
                                 <br><br>
                                 <div class='input-group  col-md-6 datetimepickerDate'>

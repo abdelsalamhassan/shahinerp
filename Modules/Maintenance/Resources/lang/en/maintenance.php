@@ -110,7 +110,15 @@ return [
     'item' => 'Item',
     'add_items' => 'Add Items',
     'request_agree' => 'Are You Agree To Purchase Order ?',
-
+    'request_type'=>'Purchase For',
+    'RequestNumber'=>'Request Number',
+    'JobNumber'=>'Job Number',
+    'ChooseJobOrder'=>'Choose Job Order',
+    'ChooseMaintenanceRequests'=>'Choose Maintenance Requests',
+    'ChooseRequestFor'=>'Choose Request For:',
+    'MaintenanceRequest'=>'Maintenance Request',
+    'JobOrder'=>'Job Order',
+    "stock"=>"Stock",
     //Machines
     'add_machine' => 'Add Machine' ,
     'arabic_machine_name' => 'Arabic Machine Name',
@@ -180,7 +188,10 @@ return [
     'option' => 'Option',
     'country' => 'Country',
     'add_new_manufacturer'=>'ADD New Manufacturer',
-    'edit_manufacturer'=>'Edit Manufacturer'
+    'edit_manufacturer'=>'Edit Manufacturer',
+    'manufacturer'=>'Manufacturer',
+    'manufacturers'=>'Manufacturers'
+
 
 
 

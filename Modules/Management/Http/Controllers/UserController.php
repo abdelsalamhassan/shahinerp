@@ -118,7 +118,7 @@ class UserController extends Controller
 
             DB::commit();
 
-            return  redirect('/management/users')->with('success_msg','User Account Has Been Updated Successfully');
+            return  redirect(config('app.url').'/management/users')->with('success_msg','User Account Has Been Updated Successfully');
         }catch (Exception $e){
             DB::rollBack();
             return back()->withErrors(['error_msg'=>'Failed To Update User Account'])->withInput($request->input());

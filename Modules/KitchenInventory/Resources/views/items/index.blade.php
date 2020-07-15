@@ -23,7 +23,7 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form action="/kitcheninventory/Items" method="post">
+                            <form action="{{url('/kitcheninventory')}}/Items" method="post">
                                 @csrf
                                 <div class="row">
                                     <div class="form-group col-md-2">
@@ -122,17 +122,17 @@
                                             <td>{{$storeItem->user->name}}</td>
                                             <td>{{$storeItem->created_at}}</td>
                                             <td>
-                                                {{--<a href="/vms/StoreItemQuantities/{{$storeItem->id}}/newEntry" target="_blank" title="إدخال كمية للمستودع">
+                                                {{--<a href="{{url('/vms')}}/StoreItemQuantities/{{$storeItem->id}}/newEntry" target="_blank" title="إدخال كمية للمستودع">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-plus"></i>
                                                     </button>
                                                 </a>--}}
-                                                <a href="/kitcheninventory/Items/{{$storeItem->id}}/edit">
+                                                <a href="{{url('/kitcheninventory')}}/Items/{{$storeItem->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
-                                                <form class="inline-block frm_del_vClassification" method="post" action="/kitcheninventory/Items/{{$storeItem->id}}">
+                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/kitcheninventory')}}/Items/{{$storeItem->id}}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">

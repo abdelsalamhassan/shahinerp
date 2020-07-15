@@ -80,7 +80,7 @@
                 invoiceItems = null;
                 if(invoiceID.length>0){
                     $.ajax({
-                        url : '/vms/ExternalMaintenance/GetServiceItems',
+                        url : sys_base_url+'/vms/ExternalMaintenance/GetServiceItems',
                         type: 'POST',
                         dataType: 'json',
                         data: {

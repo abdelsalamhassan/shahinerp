@@ -21,11 +21,11 @@ class CreateMaintenancePurchaceRequestItemsTable extends Migration
             $table->integer('stock_quantity');
             $table->text('item_notes')->nullable();
             $table->integer('added_by')->unsigned();
-
+            $table->integer('type_id')->nullable();
+            $table->enum('type', ['maintenanceRequest', 'maintenancejobOrder', 'stock'])->nullable();
             $table->foreign('request_id')->references('id')->on('maintenance_purchace_requests');
             $table->foreign('item_id')->references('id')->on('maintenance_items');
             $table->foreign('added_by')->references('id')->on('users');
-
             $table->timestamps();
             $table->softDeletes();
         });

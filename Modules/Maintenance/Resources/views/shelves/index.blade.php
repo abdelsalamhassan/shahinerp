@@ -25,11 +25,11 @@
             <div  id="collapse_1" class="panel-wrapper collapse in">
                 <div  class="panel-body">
                     <div class="form-wrap">
-                        <form action="/maintenance/shelves" method="POST" >
+                        <form action="{{url('/maintenance')}}/shelves" method="POST" >
                             @csrf
                             @method('POST')
 
-                            <div class="form-group col-md-12">
+                            <div class="form-group">
                                 <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.storage_name')}} </label>
                                 <select name="maintenance_storage_id" id="maintenance_storage_id" required class="select2" style="direction: ltr">
                                     <option value="">{{__('maintenance::maintenance.choose')}}</option>
@@ -92,12 +92,12 @@
                                         <td>{{$shelve->storages->storage_name_ar}}</td>
                                         <td>
 
-                                            <a href="/maintenance/shelves/{{$shelve->id}}/edit">
+                                            <a href="{{url('/maintenance')}}/shelves/{{$shelve->id}}/edit">
                                                 <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                     <i class="fa fa-pencil"></i>
                                                 </button>
                                             </a>
-                                            <form class="inline-block frm_del_vClassification" method="post" action="/maintenance/shelves/{{$shelve->id}}">
+                                            <form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/shelves/{{$shelve->id}}">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm result">
