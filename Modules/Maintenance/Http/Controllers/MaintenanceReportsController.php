@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Carbon;
+use Modules\Maintenance\Transformers\InvoicesReportCollection;
 use Modules\Maintenance\Entities\MaintenanceEntry;
 use Modules\Maintenance\Entities\MaintenanceInvoice;
 use Modules\Maintenance\Entities\MaintenanceIssue;
@@ -134,6 +135,16 @@ class MaintenanceReportsController extends Controller
             }
             //dd($invoice);
             $supplier_items = MaintenanceEntry::wherein('invoice_id',$invoice)->with('item','MaintenanceInvoice','item.itemPrimaryUnit','item.itemSecondaryUnit')->get();
+
+           if ($request->export_xls) {
+            return (new InvoicesReportCollection($supplier_items))
+                ->downloadExcel(
+                    'SuppliersReport.xlsx',
+                    $writerType = null,
+                    $headings = true
+                );
+        }
+
 
             // dd($supplier_items);
         }
