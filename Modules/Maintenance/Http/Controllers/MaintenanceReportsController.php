@@ -7,7 +7,11 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Carbon;
 use Modules\Maintenance\Entities\MaintenanceEntry;
+use Modules\Maintenance\Entities\MaintenanceInvoice;
+use Modules\Maintenance\Entities\MaintenanceIssue;
+use Modules\Maintenance\Entities\MaintenanceSupplier;
 use Modules\Maintenance\Transformers\EntriesReportCollection;
+use Modules\Management\Entities\User;
 
 class MaintenanceReportsController extends Controller
 {
@@ -18,7 +22,12 @@ class MaintenanceReportsController extends Controller
     public function index()
     {
         $pageTitle = "Reports";
-        return view('maintenance::reports.index' , compact('pageTitle'));
+        $suppliers = MaintenanceSupplier::all();
+
+        $entryStores = MaintenanceEntry::distinct('added_by')->pluck('added_by');
+        $stores = User::whereIn('id', $entryStores)->get();
+
+        return view('maintenance::reports.index', compact('pageTitle','suppliers','stores'));
     }
 
     public function entryReport(Request $request)
@@ -30,19 +39,17 @@ class MaintenanceReportsController extends Controller
         $is_totals_report = $request->chck_total_entries;
 
         if ($is_totals_report) {
-            $entries = MaintenanceEntry::where('is_approved' , 1)->with(['item', 'item.itemSecondaryUnit','MaintenanceInvoice'])
+            $entries = MaintenanceEntry::where('is_approved', 1)->with(['item', 'item.itemSecondaryUnit', 'MaintenanceInvoice'])
                 ->whereHas('MaintenanceInvoice', function ($query) use ($request) {
                     $query->whereBetween('invoice_date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
                 })->groupBy(['item_id'])->selectRaw('item_id,sum(secondary_unit_quantity) as tot_quantity , sum(total_price) as tot_price')->get();
+        } else {
+            $entries = MaintenanceEntry::where('is_approved', 1)->with('item', 'item.itemSecondaryUnit', 'MaintenanceInvoice', 'user')
+                ->whereHas('MaintenanceInvoice', function ($query) use ($request) {
+                    $query->whereBetween('invoice_date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
+                })->get();
         }
-        else
-            {
-              $entries = MaintenanceEntry::where('is_approved' , 1)->with('item','item.itemSecondaryUnit', 'MaintenanceInvoice','user')
-                  ->whereHas('MaintenanceInvoice', function ($query) use ($request) {
-                  $query->whereBetween('invoice_date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
-              })->get();
-            }
-         //  dd($entries);
+        //  dd($entries);
         if ($request->export_xls) {
             if (!$is_totals_report) {
                 return (new EntriesReportCollection($entries))
@@ -51,19 +58,88 @@ class MaintenanceReportsController extends Controller
                         $writerType = null,
                         $headings = true
                     );
-            } else {
-                $exported_data = [[
-                    'م',
-                    'اسم الصنف',
-                    'الكميه الصنف الاساسيه',
-                    'الكميه الصنف الفرعيه',
-                    'السعر',
-                ]];
             }
+//            else {
+//                $exported_data = [[
+//                    'م',
+//                    'اسم الصنف',
+//                    'الكميه الصنف الاساسيه',
+//                    'الكميه الصنف الفرعيه',
+//                    'السعر',
+//                ]];
+//            }
         }
- //dd($entries);
-        return view('maintenance::reports.entry', compact('entries','is_totals_report'));
-    }}
+        //dd($entries);
+        return view('maintenance::reports.entry', compact('entries', 'is_totals_report'));
+    }
+
+    public function issueReport(Request $request)
+    {
+        $request->validate([
+            'start_date' => 'required|date|before:end_date',
+            'end_date' => 'required|date|after:start_date',
+        ]);
+        $is_totals_report = $request->chck_total_entries;
+        if ($is_totals_report)
+        {
+            $issues = MaintenanceIssue::whereHas('issueOrder', function ($query) use ($request) {
+                $query->whereBetween('date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
+            })
+                ->with(['issueOrder','entry', 'item.itemSecondaryUnit'])
+                ->groupBy(['item_id'])
+                ->selectRaw('item_id,sum(total_secondary_quantity) as tot_quantity,sum(total_price) as tot_price')
+                ->get();
+        }
+        else
+        {
+            $issues = MaintenanceIssue::whereHas('issueOrder', function ($query) use ($request) {
+                $query->whereBetween('date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
+            })->with(['issueOrder', 'item','entry'])->get();
+        }
+        dd($issues);
+        return view('maintenance::reports.issues', compact('issues', 'is_totals_report'));
+    }
+
+    public function supplierReport(Request $request)
+    {
+
+        $request->validate([
+            'supplier' => 'required|integer',
+            'type' => 'required|string',
+            'start_date' => 'required_if:type,date|date|before:end_date|nullable',
+            'end_date' => 'required_if:type,date|date|after:start_date|nullable',
+        ]);
+        $is_totals_report = $request->chck_total_entries;
+        $supplier = MaintenanceSupplier::findOrFail($request->supplier);
+
+        // dd($supplier);
+        if ($is_totals_report)
+        {
+            $total_invoices = MaintenanceInvoice::with('supplier')->get();
+            return view('maintenance::reports.supplier',compact('supplier','total_invoices','is_totals_report'));
+        }
+        else
+        {
+            if ($request->type == 'date')
+            {
+                //dd('part');
+                $invoice = MaintenanceInvoice::where('is_finance_approved' , 1 )->where('supplier_id', $request->supplier)
+                    ->whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
+                    ->pluck('id');
+            }
+            else
+            {
+                //dd('all');
+                $invoice = MaintenanceInvoice::where('is_finance_approved' , 1 )->where('supplier_id', $request->supplier)->pluck('id');
+            }
+            //dd($invoice);
+            $supplier_items = MaintenanceEntry::wherein('invoice_id',$invoice)->with('item','MaintenanceInvoice','item.itemPrimaryUnit','item.itemSecondaryUnit')->get();
+
+            // dd($supplier_items);
+        }
+
+        return view('maintenance::reports.supplier',compact('supplier','supplier_items','is_totals_report'));
+    }
 
 //    /**
 //     * Show the form for creating a new resource.
@@ -124,3 +200,4 @@ class MaintenanceReportsController extends Controller
 //    {
 //        //
 //    }
+}

@@ -9,7 +9,7 @@
             <thead>
             <tr>
                 <th colspan="@if(!$is_totals_report) {{'10'}} @else {{'12'}} @endif" class="head_table" style="text-align:center;">
-                    <p style="font-size:12px;font-family:Droidkufi;">تقرير مدخلات مستودع الصيانه اليوميه</p>
+                    <p style="font-size:12px;font-family:Droidkufi;">تقرير مخرجات مستودع الصيانه اليوميه</p>
                     <p style="font-size:12px;margin-top:-10px;">Daily kitchen input report</p>
                 </th>
             </tr>
@@ -19,25 +19,22 @@
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">#</p>
                 </th>
                 {{--@if(!$is_totals_report)--}}
-                    <th class="second_head_table" style="text-align:center;">
-                        <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> </p>
-                        <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">Added By</p>
-                    </th>
+                    {{--<th class="second_head_table" style="text-align:center;">--}}
+                        {{--<p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> </p>--}}
+                        {{--<p style="margin-top:0px;margin-bottom:0px;font-size:11px;">Added By</p>--}}
+                    {{--</th>--}}
                 {{--@endif--}}
-                <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
-                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">code</p>
+                <th class="second_head_table" style="text-align:center;">
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> اسم الصنف</p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
                 </th>
                 <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">entry code</p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
                 </th>
-                <th class="second_head_table" style="text-align:center;">
-                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> اسم الصنف</p>
-                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
-                </th>
+
                 <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
-                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">الكميهالاساسيه </p>
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">الكميه الاساسيه </p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
                 </th>
                 <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
@@ -45,47 +42,42 @@
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
                 </th>
                 {{--@if(!$is_totals_report)--}}
-                    <th class="second_head_table" style="text-align:center;">
-                        <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> رقم الفاتوره</p>
-                        <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
-                    </th>
+                    {{--<th class="second_head_table" style="text-align:center;">--}}
+                        {{--<p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> رقم الفاتوره</p>--}}
+                        {{--<p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>--}}
+                    {{--</th>--}}
                 {{--@endif--}}
-                {{--<th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">--}}
-                    {{--<p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">added by</p>--}}
-                    {{--<p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>--}}
-                {{--</th>--}}
                 <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">اجمالى السعر</p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
                 </th>
+                @if(!$is_totals_report)
+                    <th class="second_head_table" style="text-align:center;">
+                        <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> تاريخ الخروج </p>
+                        <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"> </p>
+                    </th>
+                @endif
 
             </tr>
             </thead>
             <tbody>
-            @forelse($entries as $entry)
+            @forelse($issues as $issue)
                 <tr>
                     <td class="tbl_td">{{$loop->iteration}}</td>
-                    <td class="tbl_td">{{ $entry->user->name}}
-                    <td class="tbl_td">{{ $entry->code}}</td>
-                    <td class="tbl_td">{{ $entry->entry_code}}</td>
-                    <td class="tbl_td">{{ $entry->item->item_name_ar}} <br /> {{ $entry->item->item_name_en}}</td>
-                    <td class="tbl_td">{{$entry->primary_unit_quantity}} <br> {{ $entry->item->itemPrimaryUnit->unit_name_en}}</td>
-                    <td class="tbl_td">{{$entry->secondary_unit_quantity}} <br> {{ $entry->item->itemSecondaryUnit->unit_name_en}}</td>
-                    <td class="tbl_td">{{ $entry->MaintenanceInvoice->invoice_number }}</td>
-                    {{--<td class="tbl_td">{{ $entry->user->first()->name}}</td>--}}
+                    {{--@if(!$is_totals_report)<td class="tbl_td">{{$issue->issueOrder->user->name}}</td>@endif--}}
+                    <td class="tbl_td">{{$issue->item->item_name_ar}} <br>{{$issue->item->item_name_en}}</td>
+                    <td class="tbl_td">{{$issue->entry->entry_code}}</td>
+                    <td class="tbl_td">{{$issue->item->itemSecondaryUnit->item_unit_ar}}</td>
+                    @if(!$is_totals_report)
+                        <td class="tbl_td">{{$issue->total_secondary_quantity}}</td>
+                        <td class="tbl_td">{{$issue->total_price}}</td>
+                        <td class="tbl_td">{{$issue->created_at}}</td>
+                    @else
+                        <td class="tbl_td">{{$issue->tot_quantity}}</td>
+                        <td class="tbl_td">{{$issue->tot_price}}</td>
+                    @endif
 
-
-                    {{--@if(!$is_totals_report)--}}
-                        <td class="tbl_td">{{ $entry->total_price }}</td>
-                    {{--@else--}}
-                        {{--<td class="tbl_td">{{ $entry->tot_quantity }}</td>--}}
-                    {{--@endif--}}
-                    {{--@if(!$is_totals_report)--}}
-
-                        {{--<td class="tbl_td">{{ $entry->MaintenanceInvoice}} {{$entry->created_at }}</td>--}}
-                    {{--@endif--}}
                 </tr>
-
             @empty
             @endforelse
             </tbody>
@@ -99,7 +91,7 @@
                     <th colspan="4" class="head_table" style="text-align:right;">
                         <p style="color: #9e1847;   font-size: 16px; text-align: center" > اجمالى السعر ---
                             @php($total = 0)
-                            @foreach($entries as $entry)
+                            @foreach($issues as $entry)
                                 @if(!$is_totals_report)
                                     @php($total += $entry->total_price)
                                 @else

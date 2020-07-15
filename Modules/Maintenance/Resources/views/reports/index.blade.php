@@ -173,184 +173,204 @@
                 </div>
             </div>
         </div>
+    </div>
 
-        {{--<div class="col-md-6">--}}
-            {{--<div class="panel panel-default border-panel card-view">--}}
-                {{--<div class="panel-heading">--}}
-                    {{--<div class="pull-left">--}}
-                        {{--<h6 class="panel-title txt-dark">أمين المستودع</h6>--}}
-                    {{--</div>--}}
-                    {{--<div class="pull-right">--}}
-                        {{--<a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_3"--}}
-                           {{--aria-expanded="true">--}}
-                            {{--<i class="zmdi zmdi-chevron-down"></i>--}}
-                            {{--<i class="zmdi zmdi-chevron-up"></i>--}}
-                        {{--</a>--}}
-                    {{--</div>--}}
-                    {{--<div class="clearfix">طلب تقرير أمين ادخال المواد للمستودع</div>--}}
-                {{--</div>--}}
+    <div class="row">
+        <div class="col-md-6">
+            <div class="panel panel-default border-panel card-view">
+                <div class="panel-heading">
+                    <div class="pull-left">
+                        <h6 class="panel-title txt-dark">المــــوردين</h6>
+                    </div>
+                    <div class="pull-right">
+                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_4"
+                           aria-expanded="true">
+                            <i class="zmdi zmdi-chevron-down"></i>
+                            <i class="zmdi zmdi-chevron-up"></i>
+                        </a>
+                    </div>
+                    <div class="clearfix">طلب تقرير الموردين</div>
+                </div>
+                <div class="panel-wrapper collapse" id="collapse_4">
+                    <div class="panel-body">
 
-                {{--<div class="panel-wrapper collapse" id="collapse_3">--}}
-                    {{--<div class="panel-body">--}}
+                        <div align="center">
 
-                        {{--<div align="center">--}}
+                            <form class="form-inline" method="post" action="/maintenance/supplier_report">
+                                @csrf
+                                <select name="supplier" class="select2 form-control">
+                                    <option value="">أسماء الموردين</option>
+                                    @foreach($suppliers as $supplier)
 
-                            {{--<form class="form-inline" method="post" action="/maintenance/store_report">--}}
-                                {{--@csrf--}}
+                                        <option value="{{$supplier->id}}">{{$supplier->supplier_name_ar}}</option>
 
-                                {{--<select name="store" class="select2 form-control">--}}
-                                    {{--<option value="">أمين المستودع</option>--}}
-                                    {{--@foreach($stores as $store)--}}
-                                        {{--<option value="{{$store->id}}">{{$store->name}}</option>--}}
-                                    {{--@endforeach--}}
-                                {{--</select>--}}
-                                {{--<br><br>--}}
-                                {{--<select class="select2 form-control demoselect" id="demo1" name="type">--}}
-                                    {{--<option value="">نــــوع التقرير</option>--}}
-                                    {{--<option value="all"> الكـــــــل</option>--}}
-                                    {{--<option value="date"> مــــدة محددة</option>--}}
+                                    @endforeach
+                                </select><br><br>
 
+                                <select class="select2 form-control demoselect" id="demo2" name="type">
 
-                                {{--</select><br><br>--}}
-
-                                {{--<!-----------------                  Pick date                   -------------->--}}
-                                {{--<div class="row ">--}}
-                                    {{--<div class='input-group date select_date1 datetimepicker1'>--}}
-                                        {{--<input type='text' name="start_date" class="form-control"--}}
-                                               {{--placeholder="تاريخ بداية التقرير"/>--}}
-                                        {{--<span class="input-group-addon">--}}
-                                        {{--<span class="glyphicon glyphicon-calendar"></span>--}}
-                                    {{--</span>--}}
-                                    {{--</div>--}}
-
-                                    {{--<div class='input-group date select_date1 datetimepicker1'>--}}
-                                        {{--<input type='text' name="end_date" class="form-control"--}}
-                                               {{--placeholder="تاريخ نهاية التقرير"/>--}}
-                                        {{--<span class="input-group-addon">--}}
-                                        {{--<span class="glyphicon glyphicon-calendar"></span>--}}
-                                    {{--</span>--}}
-                                    {{--</div>--}}
-                                {{--</div>--}}
-
-                                {{--<br>--}}
-                                {{--<div class="form-group">--}}
-                                    {{--<div class='col-sm-12'>--}}
-                                        {{--<div class="form-group">--}}
-                                            {{--<div class="checkbox checkbox-danger">--}}
-                                                {{--<input type="checkbox" name="export_xls" value='true'>--}}
-                                                {{--<label for="checkbox_1"><span class="fa fa-file-excel-o"> Excel </span></label>--}}
-                                            {{--</div>--}}
-                                        {{--</div>--}}
-                                    {{--</div>--}}
-                                {{--</div>--}}
-                                {{--<br>--}}
-                                {{--<br><br>--}}
-                                {{--<!--------------------------------------------------------------------------------->--}}
+                                    <option value="">نــــوع التقرير</option>
+                                    <option value="all"> الكـــــــل</option>
+                                    <option value="date"> مــــدة محددة</option>
 
 
-                                {{--<button--}}
-                                        {{--class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">--}}
-                                    {{--<span class="btn-text">طلب تقرير أمين المستودع</span>--}}
-                                    {{--<span class="fa fa-file-text"></span>--}}
+                                </select><br><br>
 
-                                {{--</button>--}}
+                                <!-----------------                  Pick date                   -------------->
+                                <div class="row ">
+                                    <div class='input-group date select_date2 datetimepicker1'>
+                                        <input type='text' name="start_date" class="form-control"
+                                               placeholder="تاريخ بداية التقرير"/>
+                                        <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                    </div>
 
-                            {{--</form>--}}
-                        {{--</div>--}}
+                                    <div class='input-group date select_date2 datetimepicker1'>
+                                        <input type='text' name="end_date" class="form-control"
+                                               placeholder="تاريخ نهاية التقرير"/>
+                                        <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                    </div>
+                                </div>
 
-                    {{--</div>--}}
-                {{--</div>--}}
-            {{--</div>--}}
-        {{--</div>--}}
+                                <br>
+                                <div class="form-group">
+                                    <div class='col-sm-12'>
+                                        <div class="form-group">
+                                            <div class="checkbox checkbox-danger">
+                                                <input type="checkbox" name="export_xls" value='true'>
+                                                <label for="checkbox_1"><span class="fa fa-file-excel-o"> Excel </span></label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <div class="checkbox checkbox-danger">
+                                        <input type="checkbox" id="chck_total_entries" name="chck_total_entries" value="1">
+                                        <label for="chck_total_entries"> اجمالى فواتير مورد </label>
+                                    </div>
+                                </div>
+                                <br>
+                                <br><br>
 
-        {{--<div class="col-md-6">--}}
-            {{--<div class="panel panel-default border-panel card-view">--}}
-                {{--<div class="panel-heading">--}}
-                    {{--<div class="pull-left">--}}
-                        {{--<h6 class="panel-title txt-dark">المــــوردين</h6>--}}
-                    {{--</div>--}}
-                    {{--<div class="pull-right">--}}
-                        {{--<a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_4"--}}
-                           {{--aria-expanded="true">--}}
-                            {{--<i class="zmdi zmdi-chevron-down"></i>--}}
-                            {{--<i class="zmdi zmdi-chevron-up"></i>--}}
-                        {{--</a>--}}
-                    {{--</div>--}}
-                    {{--<div class="clearfix">طلب تقرير الموردين</div>--}}
-                {{--</div>--}}
-                {{--<div class="panel-wrapper collapse" id="collapse_4">--}}
-                    {{--<div class="panel-body">--}}
+                                <button
+                                        class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
+                                    <span class="btn-text"> تقرير الموردين </span>
+                                    <span class="fa fa-file-text"></span>
 
-                        {{--<div align="center">--}}
+                                </button>
 
-                            {{--<form class="form-inline" method="post" action="/maintenance/supplier_report">--}}
-                                {{--@csrf--}}
-                                {{--<select name="supplier" class="select2 form-control">--}}
-                                    {{--<option value="">أسماء الموردين</option>--}}
-                                    {{--@foreach($suppliers as $supplier)--}}
+                            </form>
+                        </div>
 
-                                        {{--<option value="{{$supplier->id}}">{{$supplier->supplier_name_ar}}</option>--}}
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="panel panel-default border-panel card-view">
+                <div class="panel-heading">
+                    <div class="pull-left">
+                        <h6 class="panel-title txt-dark">أمين المستودع</h6>
+                    </div>
+                    <div class="pull-right">
+                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_3"
+                           aria-expanded="true">
+                            <i class="zmdi zmdi-chevron-down"></i>
+                            <i class="zmdi zmdi-chevron-up"></i>
+                        </a>
+                    </div>
+                    <div class="clearfix">طلب تقرير أمين ادخال المواد للمستودع</div>
+                </div>
 
-                                    {{--@endforeach--}}
-                                {{--</select><br><br>--}}
+                <div class="panel-wrapper collapse" id="collapse_3">
+                    <div class="panel-body">
 
-                                {{--<select class="select2 form-control demoselect" id="demo2" name="type">--}}
+                        <div align="center">
 
-                                    {{--<option value="">نــــوع التقرير</option>--}}
-                                    {{--<option value="all"> الكـــــــل</option>--}}
-                                    {{--<option value="date"> مــــدة محددة</option>--}}
+                            <form class="form-inline" method="post" action="/maintenance/store_report">
+                                @csrf
+
+                                <select name="store" class="select2 form-control">
+                                    <option value="">أمين المستودع</option>
+                                    @foreach($stores as $store)
+                                        <option value="{{$store->id}}">{{$store->name}}</option>
+                                    @endforeach
+                                </select>
+                                <br><br>
+                                <select class="select2 form-control demoselect" id="demo1" name="type">
+                                    <option value="">نــــوع التقرير</option>
+                                    <option value="all"> الكـــــــل</option>
+                                    <option value="date"> مــــدة محددة</option>
 
 
-                                {{--</select><br><br>--}}
+                                </select><br><br>
 
-                                {{--<!-----------------                  Pick date                   -------------->--}}
-                                {{--<div class="row ">--}}
-                                    {{--<div class='input-group date select_date2 datetimepicker1'>--}}
-                                        {{--<input type='text' name="start_date" class="form-control"--}}
-                                               {{--placeholder="تاريخ بداية التقرير"/>--}}
-                                        {{--<span class="input-group-addon">--}}
-                                        {{--<span class="glyphicon glyphicon-calendar"></span>--}}
-                                    {{--</span>--}}
-                                    {{--</div>--}}
+                                <!-----------------                  Pick date                   -------------->
+                                <div class="row ">
+                                    <div class='input-group date select_date1 datetimepicker1'>
+                                        <input type='text' name="start_date" class="form-control"
+                                               placeholder="تاريخ بداية التقرير"/>
+                                        <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                    </div>
 
-                                    {{--<div class='input-group date select_date2 datetimepicker1'>--}}
-                                        {{--<input type='text' name="end_date" class="form-control"--}}
-                                               {{--placeholder="تاريخ نهاية التقرير"/>--}}
-                                        {{--<span class="input-group-addon">--}}
-                                        {{--<span class="glyphicon glyphicon-calendar"></span>--}}
-                                    {{--</span>--}}
-                                    {{--</div>--}}
-                                {{--</div>--}}
+                                    <div class='input-group date select_date1 datetimepicker1'>
+                                        <input type='text' name="end_date" class="form-control"
+                                               placeholder="تاريخ نهاية التقرير"/>
+                                        <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                    </div>
+                                </div>
 
-                                {{--<br>--}}
-                                {{--<div class="form-group">--}}
-                                    {{--<div class='col-sm-12'>--}}
-                                        {{--<div class="form-group">--}}
-                                            {{--<div class="checkbox checkbox-danger">--}}
-                                                {{--<input type="checkbox" name="export_xls" value='true'>--}}
-                                                {{--<label for="checkbox_1"><span class="fa fa-file-excel-o"> Excel </span></label>--}}
-                                            {{--</div>--}}
-                                        {{--</div>--}}
-                                    {{--</div>--}}
-                                {{--</div>--}}
-                                {{--<br>--}}
-                                {{--<br><br>--}}
+                                <br>
+                                <div class="form-group">
+                                    <div class='col-sm-12'>
+                                        <div class="form-group">
+                                            <div class="checkbox checkbox-danger">
+                                                <input type="checkbox" name="export_xls" value='true'>
+                                                <label for="checkbox_1"><span class="fa fa-file-excel-o"> Excel </span></label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <br>
+                                <br><br>
+                                <!--------------------------------------------------------------------------------->
 
-                                {{--<button--}}
-                                        {{--class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">--}}
-                                    {{--<span class="btn-text"> تقرير الموردين </span>--}}
-                                    {{--<span class="fa fa-file-text"></span>--}}
 
-                                {{--</button>--}}
+                                <button
+                                        class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
+                                    <span class="btn-text">طلب تقرير أمين المستودع</span>
+                                    <span class="fa fa-file-text"></span>
 
-                            {{--</form>--}}
-                        {{--</div>--}}
+                                </button>
 
-                    {{--</div>--}}
-                {{--</div>--}}
-            {{--</div>--}}
-        {{--</div>--}}
+                            </form>
+                        </div>
 
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+<div>
         {{--<div class="col-md-6">--}}
             {{--<div class="panel panel-default border-panel card-view">--}}
                 {{--<div class="panel-heading">--}}
