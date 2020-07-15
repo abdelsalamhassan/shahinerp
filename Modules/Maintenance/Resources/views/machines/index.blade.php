@@ -2,7 +2,6 @@
 
 @section('pageContent')
 
-    {{--@include('maintenance::layouts._error')--}}
 
     {{--Create New machine --}}
 
@@ -81,7 +80,6 @@
                 </div>
             </div>
         </div>
-    </div>
 
                                  {{--Start machine Index --}}
     <div class="col-sm-12">
@@ -104,7 +102,6 @@
                                     <th>{{__('maintenance::maintenance.english_machine_name')}}</th>
                                     {{--<th>Equipment Number</th>--}}
                                     <th>{{__('maintenance::maintenance.photo')}}</th>
-                                    <th>AMI</th>
                                     <th>{{__('maintenance::maintenance.machine_description')}}</th>
                                     <th>{{__('maintenance::maintenance.store_name')}}</th>
                                     <th>{{__('maintenance::maintenance.options')}}</th>
@@ -124,7 +121,6 @@
                                                 </div>
                                             </div>
                                         </td>
-                                        <td>{{$machine->machine_ami}}</td>
                                         <td>{{$machine->machine_description}}</td>
                                         <td>{{$machine->storages->storage_name_ar}}</td>
                                         <td>

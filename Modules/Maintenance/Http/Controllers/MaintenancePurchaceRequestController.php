@@ -27,10 +27,8 @@ class MaintenancePurchaceRequestController extends Controller
         }
         $pageTitle = 'طلبات الصيانة';
         $purhacseRequests = MaintenancePurchaceRequest::with(['user'])->get();
-        $jobOrders = maintenanceJobOrder::all();
-        $maintenanceRequests = MaintenanceRequest::all();
 
-        return view('maintenance::purchaseRequests.index', compact(['pageTitle', 'purhacseRequests', 'jobOrders', 'maintenanceRequests']));
+        return view('maintenance::purchaseRequests.index', compact(['pageTitle', 'purhacseRequests']));
     }
 
     /**
@@ -42,15 +40,9 @@ class MaintenancePurchaceRequestController extends Controller
      */
     public function store(Request $request)
     {
-        // dd($request->all());
         if (!Auth::user()->hasPermission('Maintenance Purchase Requests', 'Create')) {
             abort(403);
         }
-
-        $request->validate([
-            'type_id' => 'required|integer',
-            'type' => 'required|string|',
-        ]);
 
         $openRequest = MaintenancePurchaceRequest::where('is_saved', 0)->where('added_by', Auth::user()->id)->get();
         if (count($openRequest)) {
@@ -61,15 +53,13 @@ class MaintenancePurchaceRequestController extends Controller
 
         $maintenance_request = new MaintenancePurchaceRequest([
             'request_number' => $requestCode,
-            'type_id' => $request->type,
-            'type' => $request->PRType,
             'request_date' => date('Y-m-d'),
             'added_by' => Auth::user()->id,
         ]);
-        if($maintenance_request->save()){
-            return redirect(config('app.url').'/maintenance/purchase_requests/'.$maintenance_request->id)->with('success_msg','تم إنشاء طلب الشراء بنجاح');
-        }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية إنشاء طلب الشراء']);
+        if ($maintenance_request->save()) {
+            return redirect(config('app.url').'/maintenance/purchase_requests/'.$maintenance_request->id)->with('success_msg', 'تم إنشاء طلب الشراء بنجاح');
+        } else {
+            return back()->withErrors(['error_msg' => 'فشلت عملية إنشاء طلب الشراء']);
         }
     }
 
@@ -88,14 +78,15 @@ class MaintenancePurchaceRequestController extends Controller
         $pageTitle = 'محتويات طلب الشراء';
 
         $storeItems = MaintenanceItem::with(['itemPrimaryUnit', 'itemSecondaryUnit'])->get();
-//        dd($storeItems);
+        $jobOrders = maintenanceJobOrder::all();
+        $maintenanceRequests = MaintenanceRequest::all();
 
         $maintenanceRequest->load([
             'items.maintenanceItem.itemPrimaryUnit',
             'items.maintenanceItem.itemSecondaryUnit',
         ]);
-//    dd($storeItems);
-        return view('maintenance::purchaseRequests.show', compact(['pageTitle', 'maintenanceRequest', 'storeItems']));
+
+        return view('maintenance::purchaseRequests.show', compact(['pageTitle', 'maintenanceRequest', 'storeItems', 'jobOrders', 'maintenanceRequests']));
     }
 
     /**
@@ -125,10 +116,10 @@ class MaintenancePurchaceRequestController extends Controller
             $maintenance_request->saved_by = Auth::user()->id;
             $maintenance_request->request_notes = $request->request_notes;
 
-            if($maintenance_request->save()){
-                return redirect(config('app.url').'/maintenance/purchase_requests')->with('success_msg','تمت عملية حفظ طلب الشراء بنجاح');
-            }else{
-                return back()->withErrors(['error_msg'=>'فشلت عملية حفظ طلب الشراء']);
+            if ($maintenance_request->save()) {
+                return redirect(config('app.url').'/maintenance/purchase_requests')->with('success_msg', 'تمت عملية حفظ طلب الشراء بنجاح');
+            } else {
+                return back()->withErrors(['error_msg' => 'فشلت عملية حفظ طلب الشراء']);
             }
         } else {
             return back()->withErrors(['error_msg' => 'طلب الشراء غير خاص بك']);
@@ -141,11 +132,17 @@ class MaintenancePurchaceRequestController extends Controller
             abort(403);
         }
         if (!(
-             $maintenance_request->is_saved && (
-                 (($maintenance_request->is_approved === null) && Auth::user()->hasPermission('Maintenance Requests Approval', 'Update'))))
-         ) {
+            $maintenance_request->is_saved && (
+                (($maintenance_request->is_stores_approved === null) && Auth::user()->hasPermission('Stores Approval', 'Update')) ||
+                (($maintenance_request->is_stores_approved && $maintenance_request->is_purchases_approved === null) && Auth::user()->hasPermission('Purchases Approval', 'Update')) ||
+                (($maintenance_request->is_purchases_approved && $maintenance_request->is_finance_approved === null) && Auth::user()->hasPermission('Finance Approval', 'Update')) ||
+                (($maintenance_request->is_finance_approved && $maintenance_request->is_cfo_approved === null) && Auth::user()->hasPermission('CFO Approval', 'Update')) ||
+                (($maintenance_request->is_cfo_approved && $maintenance_request->is_approved === null) && Auth::user()->hasPermission('Management Approval', 'Update'))
+            ))
+        ) {
             abort(403);
         }
+
         $request->validate([
             'is_approved' => 'required|boolean',
         ]);
@@ -153,14 +150,43 @@ class MaintenancePurchaceRequestController extends Controller
             if ($maintenance_request->is_approved) {
                 return back()->withErrors(['error_msg' => 'تم تعديل حالة الموافقة على طلب الشراء من قبل المستودعات مسبقا']);
             }
+            $maintenance_request->is_stores_approved = $request->is_approved;
+            $maintenance_request->stores_approved_at = date('Y-m-d H:i:s');
+            $maintenance_request->stores_approved_by = Auth::user()->id;
+        } elseif (($maintenance_request->is_stores_approved && $maintenance_request->is_purchases_approved === null) && Auth::user()->hasPermission('Purchases Approval', 'Update')) {
+            if ($maintenance_request->is_purchases_approved) {
+                return back()->withErrors(['error_msg' => 'تم تعديل حالة الموافقة على طلب الشراء من قبل المشتريات مسبقا']);
+            }
+            $maintenance_request->is_purchases_approved = $request->is_approved;
+            $maintenance_request->purchases_approved_at = date('Y-m-d H:i:s');
+            $maintenance_request->purchases_approved_by = Auth::user()->id;
+        } elseif (($maintenance_request->is_purchases_approved && $maintenance_request->is_finance_approved === null) && Auth::user()->hasPermission('Finance Approval', 'Update')) {
+            if ($maintenance_request->is_finance_approved) {
+                return back()->withErrors(['error_msg' => 'تم تعديل حالة الموافقة على طلب الشراء من قبل المالية مسبقا']);
+            }
+            $maintenance_request->is_finance_approved = $request->is_approved;
+            $maintenance_request->finance_approved_at = date('Y-m-d H:i:s');
+            $maintenance_request->finance_approved_by = Auth::user()->id;
+        } elseif (($maintenance_request->is_finance_approved && $maintenance_request->is_cfo_approved === null) && Auth::user()->hasPermission('CFO Approval', 'Update')) {
+            if ($maintenance_request->is_cfo_approved) {
+                return back()->withErrors(['error_msg' => 'تم تعديل حالة الموافقة على طلب الشراء من قبل المدير المالي مسبقا']);
+            }
+            $maintenance_request->is_cfo_approved = $request->is_approved;
+            $maintenance_request->cfo_approved_at = date('Y-m-d H:i:s');
+            $maintenance_request->cfo_approved_by = Auth::user()->id;
+        } elseif (($maintenance_request->is_cfo_approved && $maintenance_request->is_approved === null) && Auth::user()->hasPermission('Management Approval', 'Update')) {
+            if ($maintenance_request->is_approved) {
+                return back()->withErrors(['error_msg' => 'تم تعديل حالة الموافقة على طلب الشراء من قبل الإدارة مسبقا']);
+            }
             $maintenance_request->is_approved = $request->is_approved;
             $maintenance_request->approved_at = date('Y-m-d H:i:s');
             $maintenance_request->approved_by = Auth::user()->id;
         }
-        if($maintenance_request->save()){
-            return redirect(config('app.url').'/maintenance/purchase_requests')->with(['success_msg'=>'تم تعديل حالة الموافقة على طلب الشراء']);
-        }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية تعديل حالة الموافقة طلب الشراء']);
+
+        if ($maintenance_request->save()) {
+            return redirect(config('app.url').'/maintenance/purchase_requests')->with(['success_msg' => 'تم تعديل حالة الموافقة على طلب الشراء']);
+        } else {
+            return back()->withErrors(['error_msg' => 'فشلت عملية تعديل حالة الموافقة طلب الشراء']);
         }
     }
 

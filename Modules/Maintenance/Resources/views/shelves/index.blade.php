@@ -29,7 +29,7 @@
                             @csrf
                             @method('POST')
 
-                            <div class="form-group col-md-12">
+                            <div class="form-group">
                                 <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.storage_name')}} </label>
                                 <select name="maintenance_storage_id" id="maintenance_storage_id" required class="select2" style="direction: ltr">
                                     <option value="">{{__('maintenance::maintenance.choose')}}</option>

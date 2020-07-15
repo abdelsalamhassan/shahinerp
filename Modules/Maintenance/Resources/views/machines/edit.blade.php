@@ -61,7 +61,7 @@
                                                         <div class="fileinput fileinput-new input-group" data-provides="fileinput">
                                                                <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
                                                                <span class="input-group-addon fileupload btn btn-info btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">{{__('maintenance::maintenance.choose')}} </span>
-                                                              <input type="file" name="machine_photo" value="{{old('machine_photo')}}" >
+                                                              <input type="file" name="machine_photo" value="{{Storage::url($machine->machine_photo)}}" >
                                               </span> <a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text"> {{__('maintenance::maintenance.remove')}}</span></a>
                                                         </div>
                                                  </div>
@@ -87,4 +87,4 @@
               </div>
        </div>
 
-       @endsection
+@endsection

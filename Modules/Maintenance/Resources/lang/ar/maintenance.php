@@ -106,6 +106,15 @@ return [
     'item' => 'الصنف',
     'add_items' => 'اٍضافة أصناف ',
     'request_agree' => 'هل توافق على طلب الشراء ؟',
+    'request_type' => 'سبب الشراء',
+    'RequestNumber' => 'طلب الصيانة',
+    'JobNumber' => ' طلب العمل',
+    'ChooseJobOrder' => 'اختر رقم طلب العمل',
+    'ChooseMaintenanceRequests' => 'اختر رقم طلب الصيانة',
+    'ChooseRequestFor' => 'سبب شراء المادة',
+    'MaintenanceRequest' => 'طلب الصيانة',
+    'JobOrder' => 'امر العمل',
+    'stock' => 'التخزين',
 
     //Machines
     'add_machine' => 'اٍضافة ماكينه',
