@@ -186,4 +186,23 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     //<editor-fold>
     //////////landing page to choose report type ///////////////
     //Route::get('/reports', 'MaintenanceReportsController@index');
+
+
+    //////////landing page to choose report type ///////////////
+    Route::get('/reports', 'MaintenanceReportsController@index');
+    //////////////////////Reports Report By Report///////////////////////
+    Route::post('/entry_report', 'MaintenanceReportsController@entryReport');
+    Route::post('/issue_report', 'MaintenanceReportsController@issueReport');
+    Route::post('/supplier_report', 'MaintenanceReportsController@supplierReport');
+
+
+    Route::post('/keeper_report', 'MaintenanceReportsController@keeperReport');
+    Route::post('/items_report', 'MaintenanceReportsController@itemsReport');
+    Route::post('/store_report', 'MaintenanceReportsController@storeReport');
+    Route::post('/salesmen_report', 'MaintenanceReportsController@salesMenReport');
+    Route::post('/accounting_report', 'MaintenanceReportsController@accountingReport');
+    Route::post('/finantial_report', 'MaintenanceReportsController@finantialReport');
+    Route::post('/quantity_report', 'MaintenanceReportsController@quantityDateReport');
+
+
 });

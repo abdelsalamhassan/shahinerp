@@ -178,14 +178,14 @@
         function generate_item_desc(){
             var item_desc = "AMI";
             var item_name           = $(".item_name_en").val();
-            var maintenance_type    = $("#maintenance_type_id").val();
-            var machine_id          = $("#maintenance_machine_id").val();
+            // var maintenance_type    = $("#maintenance_type_id").val();
+            // var machine_id          = $("#maintenance_machine_id").val();
             var belongs_to          = $("#item_belongs_to").val();
 
 
             var maintenance_typetx  = $("#maintenance_type_id option:selected").text();
             var machine_idtx        = $("#maintenance_machine_id option:selected").text();
-            var belongs_totx        = $("#item_belongs_to option:selected").text();
+            // var belongs_totx        = $("#item_belongs_to option:selected").text();
             if(item_name.length>0){
                 item_desc+='_'+item_name;
             }
