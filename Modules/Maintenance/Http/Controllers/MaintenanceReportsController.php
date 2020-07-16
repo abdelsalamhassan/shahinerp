@@ -28,7 +28,14 @@ class MaintenanceReportsController extends Controller
         $entryStores = MaintenanceEntry::distinct('added_by')->pluck('added_by');
         $stores = User::whereIn('id', $entryStores)->get();
 
-        return view('maintenance::reports.index', compact('pageTitle','suppliers','stores'));
+        $accounting_approved = MaintenanceInvoice::distinct('accounting_approved_by')->pluck('accounting_approved_by');
+        $accountings = User::whereIn('id' , $accounting_approved)->get();
+
+        $finance_approved = MaintenanceInvoice::distinct('accounting_approved_by')->pluck('accounting_approved_by');
+        $finances = User::whereIn('id' , $finance_approved)->get();
+
+
+        return view('maintenance::reports.index', compact('pageTitle','suppliers','stores','accountings','finances'));
     }
 
     public function entryReport(Request $request)
@@ -144,13 +151,102 @@ class MaintenanceReportsController extends Controller
                     $headings = true
                 );
         }
-
-
             // dd($supplier_items);
         }
 
         return view('maintenance::reports.supplier',compact('supplier','supplier_items','is_totals_report'));
     }
+
+    public function keeperReport(Request $request)
+    {
+        $request->validate([
+            'store' => 'required|integer',
+            'type' => 'required|string',
+            'start_date' => 'required_if:type,date|date|before:end_date|nullable',
+            'end_date' => 'required_if:type,date|date|after:start_date|nullable',
+        ]);
+        $keeper = User::findOrFail($request->store);
+
+        if ($request->type == 'date')
+        {
+
+            $keepers = MaintenanceEntry::where('is_approved' , 1)
+                ->whereBetween('created_at',[Carbon::parse($request->start_date) , Carbon::parse($request->end_date)])
+                ->with('item')->get();
+        }
+        else
+        {
+            $keepers = MaintenanceEntry::where('is_approved' , 1)->with('item')->get();
+        }
+
+
+     // dd($keepers);
+        if ($request->export_xls) {
+                return (new EntriesReportCollection($keepers))
+                    ->downloadExcel(
+                        'entriesReport.xlsx',
+                        $writerType = null,
+                        $headings = true
+                    );
+
+        }
+        return view('maintenance::reports.keeper',compact('keepers','keeper'));
+    }
+
+    public function accountingReport(Request $request)
+    {
+        $request->validate([
+            'accountant' => 'required|integer',
+            'type' => 'required|string',
+            'start_date' => 'required_if:type,date|date|before:end_date|nullable',
+            'end_date' => 'required_if:type,date|date|after:start_date|nullable',
+        ]);
+
+        $accountantUser = User::findOrFail($request->accountant);
+
+        if ($request->type == 'date')
+        {
+            $accountant = MaintenanceInvoice::where('is_accounting_approved' , 1)
+                ->whereBetween('invoice_date',[Carbon::parse($request->start_date),Carbon::parse($request->end_date)])
+                ->with('supplier')->get();
+        }
+        else
+        {
+            $accountant = MaintenanceInvoice::where('is_accounting_approved' , 1)->with('supplier')->get();
+        }
+
+        return view('maintenance::reports.accounting',compact('accountant','accountantUser'));
+    }
+
+
+    public function finantialReport(Request $request)
+    {
+
+        $request->validate([
+            'finance' => 'required|integer',
+            'type' => 'required|string',
+            'start_date' => 'required_if:type,date|date|before:end_date|nullable',
+            'end_date' => 'required_if:type,date|date|after:start_date|nullable',
+        ]);
+
+        $financeUser = User::findOrFail($request->finance);
+
+        if ($request->type == 'date')
+        {
+            $finances = MaintenanceInvoice::where('is_finance_approved' , 1)
+                ->whereBetween('invoice_date',[Carbon::parse($request->start_date),Carbon::parse($request->end_date)])
+                ->with('supplier')->get();
+        }
+        else
+        {
+            $finances = MaintenanceInvoice::where('is_finance_approved' , 1)->with('supplier')->get();
+        }
+
+        return view('maintenance::reports.finantial',compact('finances','financeUser'));
+    }
+
+
+
 
 //    /**
 //     * Show the form for creating a new resource.
