@@ -1,4 +1,17 @@
-<div class="table-wrap">
+
+<!-- DataTable Row -->
+<div class="row">
+    <div class="col-sm-12">
+        <div class="panel panel-default border-panel card-view">
+            <div class="panel-heading">
+                <div class="pull-left">
+                    <h6 class="panel-title txt-dark">مدخلات المستودع</h6>
+                </div>
+                <div class="clearfix"></div>
+            </div>
+            <div class="panel-wrapper collapse in">
+                <div class="panel-body">
+                    <div class="table-wrap">
     <div class="table-responsive">
         <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
             <thead class="bg-primary txt-light">
@@ -68,7 +81,7 @@
                                 </button>
                             </a>
                         @else
-                            <button class="btn btn-default btn-icon-anim btn-square btn-xsm" onclick="uploadAttachment('{{$service->id}}')">
+                            <button class="btn btn-default btn-icon-anim btn-square btn-xsm" onclick="uploadServiceAttachment('{{$service->id}}')">
                                 <i class="fa fa-upload"></i>
                             </button>
                         @endif
@@ -90,5 +103,45 @@
             @endforelse
             </tbody>
         </table>
+    </div>
+</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- /DataTable Row -->
+
+
+<!-- Vehicle Attachments Modal -->
+<div id="service_attachment_modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+    <div class="modal-dialog bd-example-modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                <h5 class="modal-title">مرفقات عملية الصيانة</h5>
+            </div>
+            <div class="modal-body">
+                <form id="frm_add_service_attachment" method="post" action="" enctype="multipart/form-data">
+                    @csrf
+                    <div class="form-group">
+                        <label for="attachment_notes" class="control-label mb-10">المرفق:</label>
+                        <div class="fileinput fileinput-new input-group" data-provides="fileinput">
+                            <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
+                            <span class="input-group-addon fileupload btn btn-info btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">إختر المرفق</span> <span class="fileinput-exists btn-text">تغيير</span>
+                                <input type="file" name="add_service_attachment" id="add_service_attachment" class="upload" required>
+                            </span><a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text"> حذف</span></a>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary btn-icon-anim">إضافة المرفق</button>
+                    </div>
+                </form>
+                </table>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+            </div>
+        </div>
     </div>
 </div>

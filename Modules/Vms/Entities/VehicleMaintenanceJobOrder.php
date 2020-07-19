@@ -16,6 +16,10 @@ class VehicleMaintenanceJobOrder extends Model
         'km_reading',
         'driver_id',
         'job_order_notes',
+        'job_order_problem',
+        'inspection_before_work',
+        'work_performed',
+        'inspection_after_work',
         'added_by'
     ];
 
@@ -47,5 +51,9 @@ class VehicleMaintenanceJobOrder extends Model
     {
 //        return $this->hasMany(VehicleMaintenanceService::class,'job_order_id');
         return $this->morphMany('Modules\Vms\Entities\VehicleMaintenanceService', 'is_for');
+    }
+
+    public function works(){
+        return $this->hasMany(JobOrderWork::class,'job_order_id');
     }
 }
