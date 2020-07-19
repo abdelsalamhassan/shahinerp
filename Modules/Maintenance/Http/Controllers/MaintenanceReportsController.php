@@ -134,17 +134,19 @@ class MaintenanceReportsController extends Controller
             {
                 //dd('part');
                 $invoice = MaintenanceInvoice::where('is_finance_approved' , 1 )->where('supplier_id', $request->supplier)
-                    ->whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
+                    ->whereBetween('invoice_date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
                     ->pluck('id');
+                //dd($invoice);
             }
             else
             {
-                //dd('all');
+               // dd('all');
                 $invoice = MaintenanceInvoice::where('is_finance_approved' , 1 )->where('supplier_id', $request->supplier)->pluck('id');
+              //  dd($invoice);
             }
-            //dd($invoice);
+
             $supplier_items = MaintenanceEntry::wherein('invoice_id',$invoice)->with('item','MaintenanceInvoice','item.itemPrimaryUnit','item.itemSecondaryUnit')->get();
-          //  dd($supplier_items);
+          // dd($supplier_items);
 
            if ($request->export_xls) {
             return (new EntriesReportCollection($supplier_items))
@@ -174,16 +176,18 @@ class MaintenanceReportsController extends Controller
         {
 
             $keepers = MaintenanceEntry::where('is_approved' , 1)
-                ->whereBetween('created_at',[Carbon::parse($request->start_date) , Carbon::parse($request->end_date)])
-                ->with('item')->get();
+                ->whereHas('MaintenanceInvoice', function ($query) use ($request) {
+                    $query->whereBetween('invoice_date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
+                })->with('item')->get();
+          //  dd($keepers);
         }
         else
         {
             $keepers = MaintenanceEntry::where('is_approved' , 1)->with('item')->get();
         }
 
-
      // dd($keepers);
+
         if ($request->export_xls) {
                 return (new EntriesReportCollection($keepers))
                     ->downloadExcel(
