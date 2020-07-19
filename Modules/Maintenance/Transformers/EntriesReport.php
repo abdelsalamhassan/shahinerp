@@ -14,14 +14,14 @@ class EntriesReport extends Resource
      */
     public function toArray($request)
     {
-        $primarQuantity =  $this->primary_unit_quantity;
-        $primaryUnit = $this->item->itemPrimaryUnit->unit_name_en;
-        $primaryConcatenat = $primarQuantity ." ".$primaryUnit;
 
-
-        $secondaryQuantity =  $this->secondary_unit_quantity;
-        $secondaryUnit = $this->item->itemSecondaryUnit->unit_name_en;
-        $secondaryConcatenat = $secondaryQuantity ." ".$secondaryUnit;
+//        $primarQuantity =  $this->primary_unit_quantity;
+//        $primaryUnit = $this->item->itemPrimaryUnit->unit_name_en;
+//        $primaryConcatenat = $primarQuantity ." ".$primaryUnit;
+//
+//        $secondaryQuantity =  $this->secondary_unit_quantity;
+//        $secondaryUnit = $this->item->itemSecondaryUnit->unit_name_en;
+//        $secondaryConcatenat = $secondaryQuantity ." ".$secondaryUnit;
 
 
         return
@@ -30,8 +30,10 @@ class EntriesReport extends Resource
            'User Name' => $this->user->name,
             'Item Code' => $this->code,
             'Entry Code' => $this->entry_code,
-            'Primary Quantity' => $primaryConcatenat,
-            'Secondary  Quantity' =>$secondaryConcatenat,
+            'Primary Quantity' => $this->primary_unit_quantity." ".$this->item->itemPrimaryUnit->unit_name_en,
+            'Secondary Quantity' => $this->secondary_unit_quantity." ".$this->item->itemSecondaryUnit->unit_name_en,
+//            'Primary Quantity' => $primaryConcatenat,
+//            'Secondary  Quantity' =>$secondaryConcatenat,
             'Total Price' =>$this->total_price,
             'Invoice Number' =>$this->MaintenanceInvoice->invoice_number,
         ];
