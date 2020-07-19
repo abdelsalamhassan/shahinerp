@@ -14,16 +14,26 @@ class EntriesReport extends Resource
      */
     public function toArray($request)
     {
+
+//        $primarQuantity =  $this->primary_unit_quantity;
+//        $primaryUnit = $this->item->itemPrimaryUnit->unit_name_en;
+//        $primaryConcatenat = $primarQuantity ." ".$primaryUnit;
+//
+//        $secondaryQuantity =  $this->secondary_unit_quantity;
+//        $secondaryUnit = $this->item->itemSecondaryUnit->unit_name_en;
+//        $secondaryConcatenat = $secondaryQuantity ." ".$secondaryUnit;
+
+
         return
         [
             '#' => $this->id,
            'User Name' => $this->user->name,
             'Item Code' => $this->code,
             'Entry Code' => $this->entry_code,
-            'Primary Unit Quantity' =>$this->primary_unit_quantity,
-            'Item Primary Unit' => $this->itemPrimaryUnit,
-            'Secondary Unit Quantity' => $this->secondary_unit_quantity,
-            'Item Secondary Unit' => $this->itemSecondaryUnit,
+            'Primary Quantity' => $this->primary_unit_quantity." ".$this->item->itemPrimaryUnit->unit_name_en,
+            'Secondary Quantity' => $this->secondary_unit_quantity." ".$this->item->itemSecondaryUnit->unit_name_en,
+//            'Primary Quantity' => $primaryConcatenat,
+//            'Secondary  Quantity' =>$secondaryConcatenat,
             'Total Price' =>$this->total_price,
             'Invoice Number' =>$this->MaintenanceInvoice->invoice_number,
         ];

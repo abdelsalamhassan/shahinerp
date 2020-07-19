@@ -58,4 +58,5 @@ class MaintenanceInvoice extends Model
     {
         return $this->hasMany(MaintenanceEntry::class, 'invoice_id');
     }
+
 }
