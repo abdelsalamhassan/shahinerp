@@ -76,11 +76,16 @@
                     @if(!$is_totals_report)
                         <td class="tbl_td">{{ $entry->code}}</td>
                         <td class="tbl_td">{{ $entry->entry_code}}</td>
-                    @endif
-                    <td class="tbl_td">{{ $entry->item->item_name_ar}} <br /> {{ $entry->item->item_name_en}}</td>
-                    <td class="tbl_td">{{$entry->primary_unit_quantity}} <br> {{ $entry->item->itemPrimaryUnit->unit_name_en}}</td>
-                    <td class="tbl_td">{{$entry->secondary_unit_quantity}} <br> {{ $entry->item->itemSecondaryUnit->unit_name_en}}</td>
 
+
+                        <td class="tbl_td">{{ $entry->item->item_name_ar}} <br /> {{ $entry->item->item_name_en}}</td>
+                        <td class="tbl_td">{{$entry->primary_unit_quantity}} <br> {{ $entry->item->itemPrimaryUnit->unit_name_en}}</td>
+                        <td class="tbl_td">{{$entry->secondary_unit_quantity}} <br> {{ $entry->item->itemSecondaryUnit->unit_name_en}}</td>
+                    @else
+                    <td class="tbl_td">{{ $entry->item->item_name_ar}} <br /> {{ $entry->item->item_name_en}}</td>
+                    <td class="tbl_td">{{$entry->tot_primary_quantity}} <br> {{ $entry->item->itemPrimaryUnit->unit_name_en}}</td>
+                    <td class="tbl_td">{{$entry->tot_quantity}} <br> {{ $entry->item->itemSecondaryUnit->unit_name_en}}</td>
+                    @endif
                     @if(!$is_totals_report)
                     <td class="tbl_td">{{ $entry->MaintenanceInvoice->invoice_number }}</td>
                     @endif
@@ -89,7 +94,7 @@
                         <td class="tbl_td">{{ $entry->total_price }}</td>
                         <td class="tbl_td">{{ $entry->user->name }}</td>
                     @else
-                        <td class="tbl_td">{{ $entry->tot_quantity }}</td>
+                        <td class="tbl_td">{{ $entry->tot_price }}</td>
                     @endif
                     @if(!$is_totals_report)
                         <td class="tbl_td">{{$entry->created_at }}</td>

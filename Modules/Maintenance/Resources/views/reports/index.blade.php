@@ -14,6 +14,7 @@
 
 @section('pageContent')
 
+    {{--********    Entries And Issues Report     ******--}}
     <div class="row">
         <div class="col-md-6">
             <div class="panel panel-default border-panel card-view">
@@ -94,7 +95,6 @@
                 </div>
             </div>
         </div>
-
         <div class="col-md-6">
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
@@ -180,6 +180,7 @@
         </div>
     </div>
 
+    {{--******    Supplier And Store Kepper Report    ******--}}
     <div class="row">
         <div class="col-md-6">
             <div class="panel panel-default border-panel card-view">
@@ -365,6 +366,7 @@
         </div>
     </div>
 
+    {{--*******     Accountant And Finance Report     *******--}}
     <div class="row">
         <div class="col-md-6">
             <div class="panel panel-default border-panel card-view">
@@ -539,6 +541,7 @@
             </div>
         </div>
     </div>
+
 
     {{--<div class="col-md-6">--}}
     {{--<div class="panel panel-default border-panel card-view">--}}

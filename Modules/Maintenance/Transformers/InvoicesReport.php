@@ -16,13 +16,15 @@ class InvoicesReport extends Resource
     {
         return
         [
-           '#'=> $this->item->item_name_ar,
-            'Invoice Number' =>$this->MaintenanceInvoice->invoice_number,
-            'Item Code' => $this->item->code,
-            'Primary Unit Quantity' => $this->item->itemPrimaryUnit->unit_name_en,
-            'secondary_unit_quantity' => $this->item->itemSecondaryUnit->unit_name_en,
-            'Secondary Unit Quantity' => $this->item->itemSecondaryUnit->unit_name_en,
-            'Total Price' => $this->total_price,
+           '#'=> $this->id,
+            'Invoice Number' =>$this->invoice_number,
+            'Supplier' => $this->supplier->supplier_name_en,
+            'Invoice Date' => $this->invoice_date,
+            'Total Price' => $this->total_amount,
+
+
+//            'Primary Unit Quantity' => $this->item->itemPrimaryUnit->unit_name_en,
+//            'Secondary Unit Quantity' => $this->item->itemSecondaryUnit->unit_name_en,
 
 
         ];

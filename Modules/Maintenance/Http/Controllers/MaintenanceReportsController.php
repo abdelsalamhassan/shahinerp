@@ -50,9 +50,11 @@ class MaintenanceReportsController extends Controller
             $entries = MaintenanceEntry::where('is_approved', 1)->with(['item', 'item.itemSecondaryUnit', 'MaintenanceInvoice'])
                 ->whereHas('MaintenanceInvoice', function ($query) use ($request) {
                     $query->whereBetween('invoice_date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
-                })->groupBy(['item_id'])->selectRaw('item_id,sum(secondary_unit_quantity) as tot_quantity , sum(total_price) as tot_price')->get();
-        } else {
-            $entries = MaintenanceEntry::where('is_approved', 1)->with('item', 'item.itemSecondaryUnit', 'MaintenanceInvoice', 'user')
+                })->groupBy(['item_id'])->selectRaw('item_id,sum(primary_unit_quantity) as tot_primary_quantity,sum(secondary_unit_quantity) as tot_quantity , sum(total_price) as tot_price')->get();
+        }
+
+        else {
+            $entries = MaintenanceEntry::where('is_approved', 1)->with('item', 'item.itemPrimaryUnit','item.itemSecondaryUnit', 'MaintenanceInvoice', 'user')
                 ->whereHas('MaintenanceInvoice', function ($query) use ($request) {
                     $query->whereBetween('invoice_date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
                 })->get();
@@ -62,7 +64,7 @@ class MaintenanceReportsController extends Controller
             if (!$is_totals_report) {
                 return (new EntriesReportCollection($entries))
                     ->downloadExcel(
-                        'entriesReport.xlsx',
+                        'EntriesReport.xlsx',
                         $writerType = null,
                         $headings = true
                     );
@@ -142,9 +144,10 @@ class MaintenanceReportsController extends Controller
             }
             //dd($invoice);
             $supplier_items = MaintenanceEntry::wherein('invoice_id',$invoice)->with('item','MaintenanceInvoice','item.itemPrimaryUnit','item.itemSecondaryUnit')->get();
+          //  dd($supplier_items);
 
            if ($request->export_xls) {
-            return (new InvoicesReportCollection($supplier_items))
+            return (new EntriesReportCollection($supplier_items))
                 ->downloadExcel(
                     'SuppliersReport.xlsx',
                     $writerType = null,
@@ -184,7 +187,7 @@ class MaintenanceReportsController extends Controller
         if ($request->export_xls) {
                 return (new EntriesReportCollection($keepers))
                     ->downloadExcel(
-                        'entriesReport.xlsx',
+                        'KeeperReport.xlsx',
                         $writerType = null,
                         $headings = true
                     );
@@ -206,13 +209,24 @@ class MaintenanceReportsController extends Controller
 
         if ($request->type == 'date')
         {
-            $accountant = MaintenanceInvoice::where('is_accounting_approved' , 1)
+            $accountant = MaintenanceInvoice::where('accounting_approved_by' , $request->accountant)
                 ->whereBetween('invoice_date',[Carbon::parse($request->start_date),Carbon::parse($request->end_date)])
-                ->with('supplier')->get();
+                ->with('supplier' ,'entryItems','entryItems.item')->get();
         }
         else
         {
-            $accountant = MaintenanceInvoice::where('is_accounting_approved' , 1)->with('supplier')->get();
+            $accountant = MaintenanceInvoice::where('accounting_approved_by' ,$request->accountant)->with('supplier','entryItems','entryItems.item')->get();
+        }
+       // dd($accountant);
+
+
+        if ($request->export_xls) {
+            return (new InvoicesReportCollection($accountant))
+                ->downloadExcel(
+                    'AccountantsReport.xlsx',
+                    $writerType = null,
+                    $headings = true
+                );
         }
 
         return view('maintenance::reports.accounting',compact('accountant','accountantUser'));
@@ -242,6 +256,14 @@ class MaintenanceReportsController extends Controller
             $finances = MaintenanceInvoice::where('is_finance_approved' , 1)->with('supplier')->get();
         }
 
+        if ($request->export_xls) {
+            return (new InvoicesReportCollection($finances))
+                ->downloadExcel(
+                    'AccountantsReport.xlsx',
+                    $writerType = null,
+                    $headings = true
+                );
+        }
         return view('maintenance::reports.finantial',compact('finances','financeUser'));
     }
 
