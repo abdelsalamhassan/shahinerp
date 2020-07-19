@@ -79,7 +79,7 @@
     <!-- /Form Row -->
 @endsection
 
-@section('addScripts')
+@section('addCustomScripts')
     <script>
         $(document).ready(function(){
 

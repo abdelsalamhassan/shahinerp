@@ -120,7 +120,7 @@
 
 @endsection
 
-@section('addScripts')
+@section('addCustomScripts')
     <script>
         $(document).ready(function(){
             $('button.result').click(function(){

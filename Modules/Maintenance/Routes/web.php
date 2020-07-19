@@ -73,7 +73,6 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     Route::delete('/manufacturer/{manufacturer}', 'MachineManufacturersController@destroy');
 
     //Maintenance request
-//    Route::resource('/requests','MaintenanceRequestController');
     Route::get('/requests', 'MaintenanceRequestController@index');
     Route::post('/requests', 'MaintenanceRequestController@store');
     Route::get('/requests/{order}/edit', 'MaintenanceRequestController@edit');

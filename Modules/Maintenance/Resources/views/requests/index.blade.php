@@ -26,8 +26,8 @@
                         <form action="{{url('/maintenance')}}/requests" method="POST" enctype="multipart/form-data">
                             @csrf
                             @method('POST')
-
-                            <div class="form-group">
+                            <div class="row">
+                           <div class="form-group col-md-5">
                                 <label for="">{{__('maintenance::maintenance.machine_name')}} </label>
                                 <select name="maintenance_machine_id" id="maintenance_machine_id" class="select2"
                                         style="direction: ltr">
@@ -38,11 +38,35 @@
 
                                     @endforeach
                                 </select>
-                                {{--<input type="text" name="machine_request_description"  class="form-control input-sm" value="{{old('machine_name_description')}}" >--}}
-                            </div>
+                            </div>     
+
+                            <div class="form-group col-md-3">
+                            <label> {{__('maintenance::maintenance.problem_condition')}}</label>
                             <div class="form-group">
-                                <label for="machine_request_description">{{__('maintenance::maintenance.problem_description')}}  </label>
-                                <textarea type="text" name="machine_request_description" class="form-control input-lg" value="" style="resize: none">{{old('machine_request_description')}}</textarea>
+                                <label for="problem_history">{{__('maintenance::maintenance.new')}} </label>
+                                <input name="problem_history" type="checkbox" value="1" class="js-switch js-switch-1"  data-color="#76c880" data-secondary-color="#ed6f56"{{ (old('problem_history')) ? 'checked' : ''}}/>
+                                <label for="problem_history"> {{__('maintenance::maintenance.old')}}  </label>
+                            </div>
+                            </div>
+                            
+                            <div class="form-group col-md-4">
+                                <label for="">{{__('maintenance::maintenance.history_problem')}} </label>
+                                <select name="maintenance_machine_id" id="maintenance_machine_id" class="select2"
+                                        style="direction: ltr">
+                                    <option value="">{{__('maintenance::maintenance.problem_history')}} </option>
+                                    @foreach($user_machines as $machine)
+                                        <option value="{{$machine->id}}"
+                                                @if($machine->id == old('maintenance_machine_id')) selected @endif > {{$machine->machine->machine_description}}</option>
+
+                                    @endforeach
+                                </select>
+                            </div>
+                            </div>
+
+
+                            <div class="form-group">
+                                <label for="problem">{{__('maintenance::maintenance.problem')}}  </label>
+                                <textarea type="text" name="problem" class="form-control input-lg" value="" style="resize: none">{{old('problem')}}</textarea>
                             </div>
 
 
@@ -62,17 +86,14 @@
                                                 class="btn-text"> {{__('maintenance::maintenance.remove')}} </span></a>
                                 </div>
                             </div>
-                            <label> {{__('maintenance::maintenance.problem_condition')}}</label>
-                            <div class="mt-25 form-group">
-                                <label for="problem_history">{{__('maintenance::maintenance.new')}} </label>
-                                <input name="problem_history" type="checkbox" value="1" class="js-switch js-switch-1"  data-color="#76c880" data-secondary-color="#ed6f56"{{ (old('problem_history')) ? 'checked' : ''}}/>
-                                <label for="problem_history"> {{__('maintenance::maintenance.old')}}  </label>
-                            </div>
+
+                       
                             <div class="form-group pt-60 col-md-6">
-                                <textarea type="text" name="request_note"  class="form-control input-lg" value="" style="resize: none" placeholder="{{__('maintenance::maintenance.notes')}} "></textarea><br>
-                                <button request="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button">
-                                    {{__('maintenance::maintenance.add_request')}}
-                                </button>
+                                <button request="submit" class="btn btn-primary btn-anim submit_button"> <i class="glyphicon glyphicon-plus"></i>
+                                    <span class="btn-text">{{__('maintenance::maintenance.add_request')}}</span>
+                               
+                                 </button>  
+
                             </div>
 
                         </form>
@@ -108,9 +129,9 @@
                                     <th>{{__('maintenance::maintenance.added_by')}} </th>
                                     <th>{{__('maintenance::maintenance.problem_condition')}} </th>
                                     <th>{{__('maintenance::maintenance.notes')}} </th>
-                                    <th> {{__('maintenance::maintenance.request_condition')}} </th>
+                                    <th>{{__('maintenance::maintenance.request_condition')}} </th>
                                     <th>{{__('maintenance::maintenance.machine_photo')}} </th>
-                                    <th> {{__('maintenance::maintenance.is_fixed')}} </th>
+                                    <th>{{__('maintenance::maintenance.is_fixed')}} </th>
                                     <th>{{__('maintenance::maintenance.options')}} </th>
                                 </tr>
                                 </thead>
@@ -198,7 +219,7 @@
     </div>
 @endsection
 
-@section('addScripts')
+@section('addCustomScripts')
     <script>
         $(document).ready(function () {
             $('button.result').click(function () {
