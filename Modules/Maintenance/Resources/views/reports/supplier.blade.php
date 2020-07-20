@@ -220,31 +220,31 @@
         <tbody>
 
         @if (!$is_totals_report)
-        @forelse($supplier_items as $item)
-            <tr>
-                <td class="tbl_td">{{$loop->iteration}}</td>
-                <td class="tbl_td">{{ $item->item->item_name_ar}}<br />{{ $item->item->item_name_en}}</td>
-                <td class="tbl_td">{{$item->MaintenanceInvoice->invoice_number}}</td>
-                <td class="tbl_td">{{$item->code}}</td>
-                <td class="tbl_td">{{$item->primary_unit_quantity}}<br />{{$item->item->itemPrimaryUnit->unit_name_en}}</td>
-                <td class="tbl_td">{{$item->secondary_unit_quantity}}<br />{{$item->item->itemSecondaryUnit->unit_name_en}}</td>
-                {{--<td class="tbl_td">{{$item->secondary_unit_quantity}}<br />{{$item->item->itemSecondaryUnit->unit_name_en}}</td>--}}
-                <td class="tbl_td">{{$item->total_price}}</td>
-                {{--<td class="tbl_td">{{$item->created_at}}</td>--}}
-            </tr>
-        @empty
-        @endforelse
+                    @forelse($supplier_items as $item)
+                        <tr>
+                            <td class="tbl_td">{{$loop->iteration}}</td>
+                            <td class="tbl_td">{{ $item->item->item_name_ar}}<br />{{ $item->item->item_name_en}}</td>
+                            <td class="tbl_td">{{$item->MaintenanceInvoice->invoice_number}}</td>
+                            <td class="tbl_td">{{$item->code}}</td>
+                            <td class="tbl_td">{{$item->primary_unit_quantity}}<br />{{$item->item->itemPrimaryUnit->unit_name_en}}</td>
+                            <td class="tbl_td">{{$item->secondary_unit_quantity}}<br />{{$item->item->itemSecondaryUnit->unit_name_en}}</td>
+                            {{--<td class="tbl_td">{{$item->secondary_unit_quantity}}<br />{{$item->item->itemSecondaryUnit->unit_name_en}}</td>--}}
+                            <td class="tbl_td">{{$item->total_price}}</td>
+                            {{--<td class="tbl_td">{{$item->created_at}}</td>--}}
+                        </tr>
+                    @empty
+                    @endforelse
 
             @else
-            @forelse($total_invoices as $total_invoice)
-                <tr>
-                    <td class="tbl_td">{{$loop->iteration}}</td>
-                    <td class="tbl_td">{{$total_invoice->invoice_number}}</td>
-                    <td class="tbl_td">{{$total_invoice->invoice_date}}</td>
-                    <td class="tbl_td">{{$total_invoice->total_amount}}</td>
-                </tr>
-            @empty
-            @endforelse
+                        @forelse($total_invoices as $total_invoice)
+                            <tr>
+                                <td class="tbl_td">{{$loop->iteration}}</td>
+                                <td class="tbl_td">{{$total_invoice->invoice_number}}</td>
+                                <td class="tbl_td">{{$total_invoice->invoice_date}}</td>
+                                <td class="tbl_td">{{$total_invoice->total_amount}}</td>
+                            </tr>
+                        @empty
+                        @endforelse
         @endif
         </tbody>
     </table>

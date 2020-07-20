@@ -116,20 +116,21 @@ class MaintenanceReportsController extends Controller
         $request->validate([
             'supplier' => 'required|integer',
             'type' => 'required|string',
-            'start_date' => 'required_if:type,date|date|before:end_date|nullable',
-            'end_date' => 'required_if:type,date|date|after:start_date|nullable',
+            'start_date' => 'required_if:type,date|date||nullable',
+            'end_date' => 'required_if:type,date|date|after_or_equal:start_date|nullable',
         ]);
-        $is_totals_report = $request->chck_total_entries;
+        $is_totals_report = $request->chck_total_suppliers;
         $supplier = MaintenanceSupplier::findOrFail($request->supplier);
 
-        // dd($supplier);
         if ($is_totals_report)
         {
-            $total_invoices = MaintenanceInvoice::with('supplier')->get();
+            $total_invoices = MaintenanceInvoice::where('supplier_id' , $supplier['id'] ) ->with('supplier')->get();
             return view('maintenance::reports.supplier',compact('supplier','total_invoices','is_totals_report'));
         }
+
         else
         {
+
             if ($request->type == 'date')
             {
                 //dd('part');
@@ -167,14 +168,17 @@ class MaintenanceReportsController extends Controller
         $request->validate([
             'store' => 'required|integer',
             'type' => 'required|string',
-            'start_date' => 'required_if:type,date|date|before:end_date|nullable',
-            'end_date' => 'required_if:type,date|date|after:start_date|nullable',
+            'start_date' => 'required_if:type,date|date||nullable',
+            'end_date' => 'required_if:type,date|date|after_or_equal:start_date|nullable',
         ]);
         $keeper = User::findOrFail($request->store);
 
+//        $date_from = Carbon::parse($request->input('start_date'));
+//        $date_to = Carbon::parse($request->input('end_date'))->endOfDay();
+//        dd($date_to);
+
         if ($request->type == 'date')
         {
-
             $keepers = MaintenanceEntry::where('is_approved' , 1)
                 ->whereHas('MaintenanceInvoice', function ($query) use ($request) {
                     $query->whereBetween('invoice_date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
@@ -185,7 +189,6 @@ class MaintenanceReportsController extends Controller
         {
             $keepers = MaintenanceEntry::where('is_approved' , 1)->with('item')->get();
         }
-
      // dd($keepers);
 
         if ($request->export_xls) {

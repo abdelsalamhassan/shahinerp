@@ -131,8 +131,7 @@
                                     <div class='col-sm-6'>
                                         <div class="form-group">
                                             <div class='input-group  datetimepicker1'>
-                                                <input type='text' name="start_date" class="form-control"
-                                                       placeholder="تاريخ بداية التقرير"/>
+                                                <input type='text' name="start_date" class="form-control" placeholder="تاريخ بداية التقرير"/>
                                                 <span class="input-group-addon">
                                                 <span class="glyphicon glyphicon-calendar"></span>
                                             </span>
@@ -142,8 +141,7 @@
                                     <div class='col-sm-6'>
                                         <div class="form-group">
                                             <div class='input-group  datetimepicker1'>
-                                                <input type='text' name="end_date" class="form-control"
-                                                       placeholder="تاريخ نهاية التقرير"/>
+                                                <input type='text' name="end_date" class="form-control" placeholder="تاريخ نهاية التقرير"/>
                                                 <span class="input-group-addon">
                                                 <span class="glyphicon glyphicon-calendar"></span>
                                             </span>
@@ -162,9 +160,8 @@
                                         </div>
                                         <div class="form-group">
                                             <div class="checkbox checkbox-danger">
-                                                <input type="checkbox" id="chck_total_issues" name="chck_total_issues"
-                                                       value="1">
-                                                <label for="chck_total_entries"> تقرير إجمالى </label>
+                                                <input type="checkbox" id="chck_total_issues" name="chck_total_issues" value="1">
+                                                <label for="chck_total_issues"> تقرير إجمالى </label>
                                             </div>
                                         </div>
                                     </div>
@@ -207,15 +204,13 @@
                                 <select name="supplier" class="select2 form-control">
                                     <option value="">أسماء الموردين</option>
                                     @foreach($suppliers as $supplier)
-
                                         <option value="{{$supplier->id}}">{{$supplier->supplier_name_ar}}</option>
-
                                     @endforeach
                                 </select><br><br>
 
                                 <select class="select2 form-control demoselect" id="demo2" name="type">
 
-                                    <option value="">نــــوع التقرير</option>
+                                    {{--<option value="">نــــوع التقرير</option>--}}
                                     <option value="all"> الكـــــــل</option>
                                     <option value="date"> مــــدة محددة</option>
 
@@ -225,16 +220,14 @@
                                 <!-----------------                  Pick date                   -------------->
                                 <div class="row ">
                                     <div class='input-group date select_date2 datetimepicker1'>
-                                        <input type='text' name="start_date" class="form-control"
-                                               placeholder="تاريخ بداية التقرير"/>
+                                        <input type='text' name="start_date" class="form-control" placeholder="تاريخ بداية التقرير"/>
                                         <span class="input-group-addon">
                                         <span class="glyphicon glyphicon-calendar"></span>
                                     </span>
                                     </div>
 
                                     <div class='input-group date select_date2 datetimepicker1'>
-                                        <input type='text' name="end_date" class="form-control"
-                                               placeholder="تاريخ نهاية التقرير"/>
+                                        <input type='text' name="end_date" class="form-control" placeholder="تاريخ نهاية التقرير"/>
                                         <span class="input-group-addon">
                                         <span class="glyphicon glyphicon-calendar"></span>
                                     </span>
@@ -254,9 +247,8 @@
                                 </div>
                                 <div class="form-group">
                                     <div class="checkbox checkbox-danger">
-                                        <input type="checkbox" id="chck_total_entries" name="chck_total_entries"
-                                               value="1">
-                                        <label for="chck_total_entries"> اجمالى فواتير مورد </label>
+                                        <input type="checkbox" id="chck_total_suppliers" name="chck_total_suppliers" value="1">
+                                        <label for="chck_total_suppliers"> اجمالى فواتير مورد </label>
                                     </div>
                                 </div>
                                 <br>
@@ -308,7 +300,7 @@
                                 </select>
                                 <br><br>
                                 <select class="select2 form-control demoselect" id="demo1" name="type">
-                                    <option value="">نــــوع التقرير</option>
+                                    {{--<option value="">نــــوع التقرير</option>--}}
                                     <option value="all"> الكـــــــل</option>
                                     <option value="date"> مــــدة محددة</option>
 
@@ -399,7 +391,7 @@
                                 </select>
                                 <br><br>
                                 <select class="select2 form-control demoselect" id="demo5" name="type">
-                                    <option value="">نــــوع التقرير</option>
+                                    {{--<option value="">نــــوع التقرير</option>--}}
                                     <option value="all"> الكـــــــل</option>
                                     <option value="date"> مــــدة محددة</option>
 
@@ -487,7 +479,7 @@
 
                                 <select class="select2 form-control demoselect" id="demo6" name="type">
 
-                                    <option value="">نــــوع التقرير</option>
+                                    {{--<option value="">نــــوع التقرير</option>--}}
                                     <option value="all"> الكـــــــل</option>
                                     <option value="date"> مــــدة محددة</option>
 
