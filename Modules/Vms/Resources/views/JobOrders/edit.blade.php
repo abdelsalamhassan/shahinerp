@@ -46,6 +46,10 @@
                                                 @endforelse
                                             </select>
                                         </div>
+                                        <div class="form-group col-md-2">
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.vjob_km_read')}}</label>
+                                            <input name="km_reading" id="km_reading" type="number" min="1" class="form-control input-sm" value="@if(old('km_reading')){{ old('km_reading') }}@else{{$card->km_reading}}@endif" >
+                                        </div>
                                         <div class="form-group col-md-3">
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.attachment')}}</label>
                                             <div class="fileinput fileinput-new input-group" data-provides="fileinput">
