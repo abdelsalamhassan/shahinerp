@@ -55,7 +55,7 @@ class MaintenanceEntry extends Model
 
     public function issues()
     {
-        return $this->hasMany(MaintenanceIssue::class, 'issue_id');
+        return $this->hasMany(MaintenanceIssue::class, 'entry_id');
     }
 
     public function allocations()
