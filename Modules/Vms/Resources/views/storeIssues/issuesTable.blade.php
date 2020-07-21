@@ -64,7 +64,7 @@
                                                     </button>
                                                 </a>
                                             @else
-                                                <button class="btn btn-default btn-icon-anim btn-square btn-xsm" onclick="uploadAttachment('{{$issue->id}}')">
+                                                <button class="btn btn-default btn-icon-anim btn-square btn-xsm" onclick="uploadIssueAttachment('{{$issue->id}}')">
                                                     <i class="fa fa-upload"></i>
                                                 </button>
                                             @endif

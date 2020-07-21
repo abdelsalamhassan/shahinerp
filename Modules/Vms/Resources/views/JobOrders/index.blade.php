@@ -108,6 +108,7 @@
                                             <th>{{__('vms::vehicle.vjob_date')}}</th>
                                             <th>{{__('vms::vehicle.vjob_status')}}</th>
                                             {{--<th>{{__('vms::vehicle.notes')}}</th>--}}
+                                            <th>{{--__('vms::vehicle.notes')--}}التكلفة الكلية</th>
                                             <th>{{__('vms::vehicle.added_by')}}</th>
                                             <th>{{__('vms::vehicle.added_date')}}</th>
                                             <th>{{__('vms::vehicle.options')}}</th>
@@ -131,6 +132,7 @@
                                                 @endif
                                             </td>
                                             {{--<td>{{$card->card_notes}}</td>--}}
+                                            <td>{{$card->total_amount}}</td>
                                             <td>{{$card->user->name}}</td>
                                             <td>{{$card->created_at}}</td>
                                             <td>
@@ -144,11 +146,17 @@
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
-                                                <a href="{{url('/vms')}}/JobOrders/{{$card->id}}/download" target="_blank">
-                                                    <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-download"></i>
+                                                @if($card->job_order_attachment)
+                                                    <a href="{{url('/vms')}}/JobOrders/{{$card->id}}/download" target="_blank">
+                                                        <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
+                                                            <i class="fa fa-download"></i>
+                                                        </button>
+                                                    </a>
+                                                @else
+                                                    <button class="btn btn-default btn-icon-anim btn-square btn-xsm" onclick="uploadJobOrderAttachment('{{$card->id}}')">
+                                                        <i class="fa fa-upload"></i>
                                                     </button>
-                                                </a>
+                                                @endif
                                                 <form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/JobOrders/{{$card->id}}">
                                                     @csrf
                                                     @method('DELETE')
@@ -171,6 +179,49 @@
     </div>
     <!-- /DataTable Row -->
 
+    <!-- Job Order Attachments Modal -->
+    <div id="job_order_attachment_modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+        <div class="modal-dialog bd-example-modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                    <h5 class="modal-title">مرفقات عملية الصيانة</h5>
+                </div>
+                <div class="modal-body">
+                    <form id="frm_add_job_order_attachment" method="post" action="" enctype="multipart/form-data">
+                        @csrf
+                        <div class="form-group">
+                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.attachment')}}</label>
+                            <div class="fileinput fileinput-new input-group" data-provides="fileinput">
+                                <div class="form-control" data-trigger="fileinput">
+                                    <i class="glyphicon glyphicon-file fileinput-exists"></i>
+                                    <span class="fileinput-filename"></span>
+                                </div>
+                                <span class="input-group-addon fileupload btn btn-default btn-anim btn-file">
+                                    <i class="fa fa-upload"></i>
+                                    <span class="fileinput-new btn-text">{{__('vms::vehicle.choose_file')}}</span>
+                                    <span class="fileinput-exists btn-text">{{__('vms::vehicle.change')}}</span>
+                                    <input type="file" name="job_order_attachment" id="add_job_order_attachment" />
+                                </span>
+                                <a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput">
+                                    <i class="fa fa-trash"></i>
+                                    <span class="btn-text">{{__('vms::vehicle.delete')}}</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary btn-icon-anim">إضافة المرفق</button>
+                        </div>
+                    </form>
+                    </table>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /Job Order Attachment Modal -->
 @endsection
 
 
@@ -224,5 +275,13 @@
                 });
             });
         });
+
+
+        function uploadJobOrderAttachment(job_order_id) {
+            action_url = sys_base_url+'/vms/JobOrders/'+job_order_id+'/upload';
+            $('form#frm_add_job_order_attachment').attr('action',action_url);
+            $('div#job_order_attachment_modal').modal();
+        }
+
     </script>
 @endsection

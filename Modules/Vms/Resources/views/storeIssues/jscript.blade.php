@@ -19,9 +19,9 @@
         });
     });
 
-    function uploadAttachment(issue_id) {
+    function uploadIssueAttachment(issue_id) {
 
-        action_url = '/vms/StoreItemIssues/'+issue_id+'/upload';
+        action_url = sys_base_url+'/vms/StoreItemIssues/'+issue_id+'/upload';
         $('form#frm_add_issue_attachment').attr('action',action_url);
         $('div#issue_attachment_modal').modal();
     }

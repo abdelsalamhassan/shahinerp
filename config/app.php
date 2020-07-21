@@ -152,7 +152,7 @@ return [
          * Package Service Providers...
          */
         Maatwebsite\Excel\ExcelServiceProvider::class,
-        Elibyy\TCPDF\ServiceProvider::class,
+//        Elibyy\TCPDF\ServiceProvider::class,
         Collective\Html\HtmlServiceProvider::class,
 
 
