@@ -28,13 +28,12 @@ class VehicleMaintenanceJobOrderController extends Controller
      */
     public function index()
     {
-//        if(!Auth::user()->hasPermission('Vehicle Maintenance Cards','Read') && !Auth::user()->hasPermission('Vehicle Maintenance Cards','Create')){
-//            abort(403);
-//        }
-        $cards      = VehicleMaintenanceJobOrder::with(['vehicle','driver','user'])->latest()->get();//(['supplier', 'user'])->get();
+        if(!Auth::user()->hasPermission('Job Order','Read') && !Auth::user()->hasPermission('Job Order','Create')){
+            abort(403);
+        }
+        $cards      = VehicleMaintenanceJobOrder::with(['vehicle','driver','user'])->latest()->get();
         $vehicles   = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
         $drivers    = VehicleDriver::all();
-//        $suppliers = KitchenSupplier::all();
         $pageTitle = 'أوامر العمل';
 
         return view('vms::JobOrders.index', compact(['pageTitle', 'cards', 'vehicles', 'drivers']));
@@ -47,9 +46,9 @@ class VehicleMaintenanceJobOrderController extends Controller
      */
     public function store(Request $request)
     {
-//        if(!Auth::user()->hasPermission('Vehicle Maintenance Cards','Create')){
-//            abort(403);
-//        }
+        if(!Auth::user()->hasPermission('Job Order','Create')){
+            abort(403);
+        }
         $request->validate([
             'vehicle_id'            => 'required|integer|exists:vehicles,id',
             'km_reading'            => 'required|integer|min:1',
@@ -97,6 +96,9 @@ class VehicleMaintenanceJobOrderController extends Controller
      */
     public function show(VehicleMaintenanceJobOrder $card)
     {
+        if(!Auth::user()->hasPermission('Job Order','Read')){
+            abort(403);
+        }
         $pageTitle = 'تفاصيل أمر العمل';
         $storeItems          = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit','user'])->latest()->get();
         $itemsFreeQuantities = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit'])->get();
@@ -130,6 +132,9 @@ class VehicleMaintenanceJobOrderController extends Controller
      */
     public function edit(VehicleMaintenanceJobOrder $card)
     {
+        if(!Auth::user()->hasPermission('Job Order','Update')){
+            abort(403);
+        }
         $pageTitle = 'تعديل أمر العمل';
         $vehicles   = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
         $drivers    = VehicleDriver::all();
@@ -145,7 +150,7 @@ class VehicleMaintenanceJobOrderController extends Controller
      */
     public function update(Request $request, VehicleMaintenanceJobOrder $card)
     {
-        if(!Auth::user()->hasPermission('Purchase Invoices','Update')){
+        if(!Auth::user()->hasPermission('Job Order','Update')){
             abort(403);
         }
         $request->validate([
@@ -198,9 +203,9 @@ class VehicleMaintenanceJobOrderController extends Controller
 
     public function saveJobOrder(Request $request, VehicleMaintenanceJobOrder $card)
     {
-//        if(!Auth::user()->hasPermission('Purchase Invoices','Update')){
-//            abort(403);
-//        }
+        if(!Auth::user()->hasPermission('Job Order','Create')){
+            abort(403);
+        }
         $request->validate([
             'job_order_problem'         => 'string|nullable',
             'inspection_before_work'    => 'string|nullable',
@@ -225,10 +230,9 @@ class VehicleMaintenanceJobOrderController extends Controller
 
     public function addJobOrderWork(Request $request, VehicleMaintenanceJobOrder $card)
     {
-//        dd($request);
-//        if(!Auth::user()->hasPermission('Purchase Invoices','Update')){
-//            abort(403);
-//        }
+        if(!Auth::user()->hasPermission('Job Order','Create')){
+            abort(403);
+        }
         $hrdb = DB::connection('mysql2')->getDatabaseName();
         $request->validate([
             'employee_id'       => 'required|integer',//|exists:'.$hrdb.'hs_hr_employee,id
@@ -284,6 +288,9 @@ class VehicleMaintenanceJobOrderController extends Controller
      */
     public function destroy(VehicleMaintenanceJobOrder $card)
     {
+        if(!Auth::user()->hasPermission('Job Order','Delete')){
+            abort(403);
+        }
         if($card->is_closed){
             return back()->withErrors(['error_msg'=>'Cannot delete a closed Job Order']);
         }else{
@@ -303,6 +310,9 @@ class VehicleMaintenanceJobOrderController extends Controller
 
     public function deleteJobWork(JobOrderWork $work)
     {
+        if(!Auth::user()->hasPermission('Job Order','Update')){
+            abort(403);
+        }
         if(!$work->jobOrder || $work->jobOrder->is_closed){
             return back()->withErrors(['error_msg'=>'Inavlid Job Order or Job Order is closed']);
         }else{
@@ -317,9 +327,9 @@ class VehicleMaintenanceJobOrderController extends Controller
 
     public function closeJobOrder(Request $request, VehicleMaintenanceJobOrder $card)
     {
-//        if(!Auth::user()->hasPermission('Purchase Invoices','Update')){
-//            abort(403);
-//        }
+        if(!Auth::user()->hasPermission('Job Order','Create')){
+            abort(403);
+        }
         $request->validate([
             'job_order_problem'         => 'string|nullable',
             'inspection_before_work'    => 'string|nullable',
@@ -350,17 +360,17 @@ class VehicleMaintenanceJobOrderController extends Controller
 
     public function downloadIssueAttachment(VehicleMaintenanceJobOrder $card)
     {
-//        if(!Auth::user()->hasPermission('Store Issues','Read')){
-//            abort(403);
-//        }
+        if(!Auth::user()->hasPermission('Job Order','Read')){
+            abort(403);
+        }
         return Storage::download($card->job_order_attachment);
     }
 
 
     public function uploadJobOrderAttachment(Request $request, VehicleMaintenanceJobOrder $card){
-        /*if(!Auth::user()->hasPermission('Store Issues','Update')){
+        if(!Auth::user()->hasPermission('Job Order','Update')){
             abort(403);
-        }*/
+        }
         $request->validate([
             'job_order_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024'
         ]);
@@ -390,6 +400,9 @@ class VehicleMaintenanceJobOrderController extends Controller
      */
     public function printJobOrder(Request $request, VehicleMaintenanceJobOrder $card)
     {
+        if(!Auth::user()->hasPermission('Job Order','Read')){
+            abort(403);
+        }
         $reportTitle = 'أمر العمل';
         $storeName   = 'مستودع الورشة';
         $reportTitle_en = 'Job Order';
