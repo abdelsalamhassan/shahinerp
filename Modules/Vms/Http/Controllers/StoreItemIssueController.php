@@ -297,7 +297,7 @@ class StoreItemIssueController extends Controller
             return back()->withErrors(['error_msg'=>'خطأ فى تفاصيل عملية الإخراج']);
         }
 
-        if((count($storeIssueQuantities) > 1) || (count($storeIssueQuantities) == 1 && empty($storeIssueQuantities[0]->vehicle_id))){
+        /*if((count($storeIssueQuantities) > 1) || (count($storeIssueQuantities) == 1 && empty($storeIssueQuantities[0]->vehicle_id))){
             $issues_after   = StoreItemIssue::whereHas('issueQuantities', function($query){
                 $query->whereNull('vehicle_id');
             })->where('store_item_id','=',$storeItemIssue->store_item_id)
@@ -307,6 +307,10 @@ class StoreItemIssueController extends Controller
             if(count($issues_after) > 0 || count($entries_after) > 0 ){
                 return back()->withErrors(['error_msg'=>'يرجى إلغاء عمليات الإخراج و الإدخال على الصنف التالية لعملية الإخراج المراد حذفها']);
             }
+        }*/
+
+        if($storeItemIssue->issued_for->is_closed){
+            return back()->withErrors(['error_msg'=>'Cannot delete issues of a closed Job Order']);
         }
         try{
             DB::beginTransaction();
