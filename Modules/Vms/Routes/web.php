@@ -390,4 +390,8 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
 
     Route::get('/reports' , 'VehicleReportController@index');
     Route::post('/entry_report' , 'VehicleReportController@entryReport');
+    Route::post('/issue_report' , 'VehicleReportController@issueReport');
+
+
+
 });
