@@ -15,7 +15,7 @@ class VehicleMaintenanceJobOrder extends Model
         'vehicle_id',
         'km_reading',
         'driver_id',
-        'job_order_notes',
+//        'job_order_notes',
         'job_order_problem',
         'inspection_before_work',
         'work_performed',
