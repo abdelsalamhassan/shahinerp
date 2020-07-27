@@ -47,7 +47,7 @@
             font-style: normal;
         }
         #headcontainer {
-            background: url('{{asset("img/reports/kitchen_report_head.png")}}') no-repeat;
+            background: url('{{asset("img/reports/maintenance_report_head.png")}}') no-repeat;
             width  : 1024px;
             height : 200px;
             background-size : contain;
