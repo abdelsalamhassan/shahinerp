@@ -32,7 +32,7 @@ class StoreItemIssueController extends Controller
         if(!Auth::user()->hasPermission('Store Issues','Read') && !Auth::user()->hasPermission('Store Issues','Create')){
             abort(403);
         }
-        $storeIssues    = StoreItemIssue::with(['storeItem','vehicle','user'])->latest()->get();
+        $storeIssues    = StoreItemIssue::with(['storeItem','issued_for','user'])->latest()->get();
         $pageTitle      = 'مخرجات المستودع';
         return view('vms::storeIssues.index',compact(['pageTitle','storeIssues']));
     }
