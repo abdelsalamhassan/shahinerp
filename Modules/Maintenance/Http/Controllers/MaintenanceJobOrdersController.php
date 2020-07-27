@@ -5,75 +5,415 @@ namespace Modules\Maintenance\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Modules\Vms\Entities\JobOrderWork;
+use Modules\Maintenance\Entities\MaintenanceInvoive;
+use Modules\Maintenance\Entities\MaintenanceItem;
+use Modules\Maintenance\Entities\MaintenanceJobOrder;
+;
 
 class MaintenanceJobOrdersController extends Controller
 {
     /**
      * Display a listing of the resource.
+     *
      * @return Response
      */
     public function index()
     {
-        return view('maintenance::index');
-    }
+        // if (!Auth::user()->hasPermission('Job Orders', 'Read') && !Auth::user()->hasPermission('Job Orders', 'Create')) {
+        //     abort(403);
+        // }
+        $cards = MaintenanceJobOrder::with(['user'])->latest()->get();
+        
+        $pageTitle = 'أوامر العمل';
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
-    public function create()
-    {
-        return view('maintenance::create');
+        return view('maintenance::JobOrders.index', compact(['pageTitle', 'cards']));
     }
 
     /**
      * Store a newly created resource in storage.
+     *
      * @param Request $request
+     *
      * @return Response
      */
     public function store(Request $request)
     {
-        //
+        if (!Auth::user()->hasPermission('Job Orders', 'Create')) {
+            abort(403);
+        }
+        $request->validate([
+            'driver_id' => 'required|integer|exists:vehicle_drivers,id',
+            'job_order_attachment' => 'nullable|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
+        ]);
+        $vehicleOpenCard = MaintenanceJobOrder::where([
+            'is_closed' => false,
+            'vehicle_id' => $request->vehicle_id
+        ])->get();
+        if (count($vehicleOpenCard)) {
+            return back()->withErrors(['error_msg' => 'المركبة لديها أمر عمل مفتوح']);
+        }
+        $cardCode = 'JO-'.str_pad(1 + MaintenanceJobOrder::withTrashed()->where('job_order_date', 'like', date('Y-m').'-%')->count(), 4, '0', STR_PAD_LEFT).'-'.date('m').'-'.date('y');
+        $card = new MaintenanceJobOrder([
+            'job_order_number' => $cardCode,
+            'job_order_date' => date('Y-m-d'),
+            'vehicle_id' => $request->vehicle_id,
+            'driver_id' => $request->driver_id,
+//            'job_order_notes'   => $request->card_notes,
+            'added_by' => Auth::user()->id,
+        ]);
+        if ($request->hasFile('job_order_attachment')) {
+            $filePath = $request->file('job_order_attachment')->store('public/vehicle_job_orders');
+            if ($filePath) {
+                $card->card_attachment = $filePath;
+            } else {
+                return back()->withErrors(['error_msg' => 'فشلت عملية إضافة المرفق']);
+            }
+        }
+        if ($card->save()) {
+            return redirect(config('app.url').'/maintenance/JobOrders/'.$card->id)->with('success_msg', 'تم إنشاء أمر العمل بنجاح');
+        } else {
+            return back()->withErrors(['error_msg' => 'فشلت عملية إنشاء أمر العمل']);
+        }
     }
 
     /**
      * Show the specified resource.
+     *
      * @param int $id
+     *
      * @return Response
      */
-    public function show($id)
+    public function show(MaintenanceJobOrder $card)
     {
-        return view('maintenance::show');
+        if (!Auth::user()->hasPermission('Job Orders', 'Read')) {
+            abort(403);
+        }
+        $pageTitle = 'تفاصيل أمر العمل';
+        $storeItems = StoreItem::with(['itemType.itemClassification', 'itemTrademark', 'itemUnit', 'user'])->latest()->get();
+        $itemsFreeQuantities = StoreItem::with(['itemType.itemClassification', 'itemTrademark', 'itemUnit'])->get();
+        $vehicles = Collection::make([$card->vehicle]);
+        $invoices = PurchaseInvoice::whereHas('services', function ($query) use ($card) {
+            $query->where('vehicle_id', '=', $card->vehicle_id);
+        })->with('supplier')->where('is_finance_approved', '=', 1)->latest()->get();
+        $issued_for_type = 'JobOrder';
+        $storeIssues = $card->issues()->with(['storeItem', 'issued_for', 'user'])->latest()->get();
+        $itemsReservations = StoreItem::whereHas('itemQuantities', function ($query) use ($card) {
+            $query->where('vehicle_id', '=', $card->vehicle_id);
+            $query->where('available_quantity', '>', 0);
+        })->with(['itemType.itemClassification', 'itemTrademark', 'itemUnit', 'itemReservedQuantities'])->get();
+        $card->load(['vehicle.vehicleType', 'vehicle.vehicleModel', 'vehicle.serviceLocation', 'driver', 'user', 'works.user', 'works.employee']);
+        $maintenanceServices = $card->externalMaintenanceServices()->with(['purchaseInvoiceService.invoice.supplier', 'purchaseInvoiceService.unit', 'is_for', 'user'])->latest()->get();
+        $employees = Employee::where([
+            'current_state' => 1,
+            'emp_on_job' => true,
+        ])->orderBy('employee_number', 'ASC')->get();
+        $works = $card->works()->with(['employee', 'user'])->get();
+//        $employee = Employee::with('workLocation')->where('employee_number','like','%1622')->first();
+//        dd($employee->total_salary);
+//        dd(compact(['pageTitle','card','itemsFreeQuantities','itemsReservations','storeItems','vehicles','issued_for_type','storeIssues','invoices']));
+        return view('maintenance::JobOrders.show', compact(['pageTitle', 'card', 'itemsFreeQuantities', 'itemsReservations', 'storeItems', 'vehicles', 'issued_for_type', 'storeIssues', 'invoices', 'maintenanceServices', 'employees', 'works']));
     }
 
     /**
      * Show the form for editing the specified resource.
+     *
      * @param int $id
+     *
      * @return Response
      */
-    public function edit($id)
+    public function edit(MaintenanceJobOrder $card)
     {
-        return view('maintenance::edit');
+        if (!Auth::user()->hasPermission('Job Orders', 'Update')) {
+            abort(403);
+        }
+        $pageTitle = 'تعديل أمر العمل';
+        $vehicles = Vehicle::where('is_external_vehicle', '=', false)->where('vehicle_ownership_status_id', '!=', 3)->latest()->get();
+        $drivers = VehicleDriver::all();
+        $card->load(['vehicle.vehicleType', 'vehicle.vehicleModel', 'vehicle.serviceLocation', 'driver', 'user']);
+
+        return view('maintenance::JobOrders.edit', compact(['pageTitle', 'card', 'vehicles', 'drivers']));
     }
 
     /**
      * Update the specified resource in storage.
+     *
      * @param Request $request
-     * @param int $id
+     * @param int     $id
+     *
      * @return Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, MaintenanceJobOrder $card)
     {
-        //
+        if (!Auth::user()->hasPermission('Job Orders', 'Update')) {
+            abort(403);
+        }
+        $request->validate([
+            'vehicle_id' => 'required|integer|exists:vehicles,id',
+            'km_reading' => 'required|integer|min:1',
+            'driver_id' => 'required|integer|exists:vehicle_drivers,id',
+            'job_order_attachment' => 'nullable|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
+//            'job_order_notes'       => 'string|nullable'
+        ]);
+
+        if ($card->is_closed) {
+            return back()->withErrors(['error_msg' => 'Cannot edit a closed Job Order']);
+        }
+
+        $storeIssues = $card->issues()->with(['storeItem', 'issued_for', 'user'])->latest()->get();
+        $maintenanceServices = $card->externalMaintenanceServices()->with(['purchaseInvoiceService.invoice.supplier', 'purchaseInvoiceService.unit', 'is_for', 'user'])->latest()->get();
+        if (count($storeIssues) || count($maintenanceServices)) {
+            return back()->withErrors(['error_msg' => 'Cannot edit Job Order with issues or services']);
+        }
+
+        $vehicleOpenCard = MaintenanceJobOrder::where([
+            'is_closed' => false,
+            'vehicle_id' => $request->vehicle_id, /*,
+            'driver_id' =>$request->driver_id*/
+        ])->where('id', '!=', $card->id)->get();
+        if (count($vehicleOpenCard)) {
+            return back()->withErrors(['error_msg' => 'المركبة لديها أمر عمل مفتوح']);
+        }
+
+        if ($request->hasFile('job_order_attachment')) {
+            $filePath = $request->file('job_order_attachment')->store('public/vehicle_job_orders');
+            if ($filePath) {
+                $card->card_attachment = $filePath;
+            } else {
+                return back()->withErrors(['error_msg' => 'فشلت عملية إضافة المرفق']);
+            }
+        }
+        $card->vehicle_id = $request->vehicle_id;
+        $card->km_reading = $request->km_reading;
+        $card->driver_id = $request->driver_id;
+//        $card->job_order_notes   = $request->card_notes;
+
+        if ($card->save()) {
+            return back()->with('success_msg', 'تمت عملية تعديل أمر العمل بنجاح');
+        } else {
+            return back()->withErrors(['error_msg' => 'فشلت عملية تعديل أمر العمل']);
+        }
+    }
+
+    public function saveJobOrder(Request $request, MaintenanceJobOrder $card)
+    {
+        if (!Auth::user()->hasPermission('Job Orders', 'Create')) {
+            abort(403);
+        }
+        $request->validate([
+            'job_order_problem' => 'string|nullable',
+            'inspection_before_work' => 'string|nullable',
+            'work_performed' => 'string|nullable',
+            'inspection_after_work' => 'string|nullable',
+        ]);
+
+        if ($card->is_closed) {
+            return back()->withErrors(['error_msg' => 'Cannot edit a closed Job Order']);
+        }
+        $card->job_order_problem = $request->job_order_problem;
+        $card->inspection_before_work = $request->inspection_before_work;
+        $card->work_performed = $request->work_performed;
+        $card->inspection_after_work = $request->inspection_after_work;
+
+        if ($card->save()) {
+            return back()->with('success_msg', 'تم حفظ بيانات أمر العمل بنجاح');
+        } else {
+            return back()->withErrors(['error_msg' => 'فشلت عملية حفظ بيانات أمر العمل']);
+        }
+    }
+
+    public function addJobOrderWork(Request $request, MaintenanceJobOrder $card)
+    {
+        if (!Auth::user()->hasPermission('Job Orders', 'Create')) {
+            abort(403);
+        }
+        $hrdb = DB::connection('mysql2')->getDatabaseName();
+        $request->validate([
+            'employee_id' => 'required|integer', //|exists:'.$hrdb.'hs_hr_employee,id
+            'work_hours' => 'required_if:work_minutes,0|integer|min:0',
+            'work_minutes' => 'required_if:work_hours,0|integer|min:0|max:59',
+            'work_description' => 'string|required',
+        ]);
+
+        if ($card->is_closed) {
+            return back()->withErrors(['error_msg' => 'Cannot edit a closed Job Order']);
+        }
+        if (0 >= ($request->work_hours + $request->work_minutes)) {
+            return back()->withErrors(['error_msg' => 'Invalid work time']);
+        }
+        $employee = Employee::with('workLocation')->findOrFail($request->employee_id);
+        if (!$employee || !$employee->workLocation) {
+            return back()->withErrors(['error_msg' => 'Employee is not assigned to a work location']);
+        }
+        $shift = $employee->workLocation->workShifts()->where('active', '=', '1')->first();
+        if (!$shift || !$shift->shift_time) {
+            return back()->withErrors(['error_msg' => 'Employee is not assigned to an active shift or invalid shift time']);
+        }
+        $duty_hours = doubleval($shift->shift_time) + 1.00; //add break time
+        $tot_salary = $employee->total_salary;
+        $hour_cost = doubleval($tot_salary / 30 / $duty_hours);
+        $tot_hours = doubleval($request->work_hours + doubleval($request->work_minutes / 60));
+        $total_cost = $tot_hours * $hour_cost;
+
+        $job_work = new JobOrderWork([
+            'job_order_id' => $card->id,
+            'employee_id' => $request->employee_id,
+            'work_description' => $request->work_description,
+            'work_hours' => $request->work_hours,
+            'work_minutes' => $request->work_minutes,
+            'total_salary' => $tot_salary,
+            'shift_hours' => $duty_hours,
+            'hour_salary' => $hour_cost,
+            'total_work_cost' => $total_cost,
+            'added_by' => Auth::user()->id,
+        ]);
+
+        if ($job_work->save()) {
+            return back()->with('success_msg', 'تمت إضافة العمل بنجاح');
+        } else {
+            return back()->withErrors(['error_msg' => 'فشلت عملية إضافة العمل']);
+        }
     }
 
     /**
      * Remove the specified resource from storage.
+     *
      * @param int $id
+     *
      * @return Response
      */
-    public function destroy($id)
+    public function destroy(MaintenanceJobOrder $card)
     {
-        //
+        if (!Auth::user()->hasPermission('Job Orders', 'Delete')) {
+            abort(403);
+        }
+        if ($card->is_closed) {
+            return back()->withErrors(['error_msg' => 'Cannot delete a closed Job Order']);
+        } else {
+            $storeIssues = $card->issues()->with(['storeItem', 'issued_for', 'user'])->latest()->get();
+            $maintenanceServices = $card->externalMaintenanceServices()->with(['purchaseInvoiceService.invoice.supplier', 'purchaseInvoiceService.unit', 'is_for', 'user'])->latest()->get();
+            if (count($storeIssues) || count($maintenanceServices)) {
+                return back()->withErrors(['error_msg' => 'Cannot delete Job Order with issues or services']);
+            } else {
+                if ($card->delete()) {
+                    return back()->with('success_msg', 'تمت عملية حذف أمر العمل بنجاح');
+                } else {
+                    return back()->withErrors(['error_msg' => 'فشلت عملية حذف أمر العمل']);
+                }
+            }
+        }
+    }
+
+    public function deleteJobWork(JobOrderWork $work)
+    {
+        if (!Auth::user()->hasPermission('Job Orders', 'Update')) {
+            abort(403);
+        }
+        if (!$work->jobOrder || $work->jobOrder->is_closed) {
+            return back()->withErrors(['error_msg' => 'Inavlid Job Order or Job Order is closed']);
+        } else {
+            if ($work->delete()) {
+                return back()->with('success_msg', 'تمت عملية حذف العمل بنجاح');
+            } else {
+                return back()->withErrors(['error_msg' => 'فشلت عملية حذف العمل']);
+            }
+        }
+    }
+
+    public function closeJobOrder(Request $request, MaintenanceJobOrder $card)
+    {
+        if (!Auth::user()->hasPermission('Job Orders', 'Create')) {
+            abort(403);
+        }
+        $request->validate([
+            'job_order_problem' => 'string|nullable',
+            'inspection_before_work' => 'string|nullable',
+            'work_performed' => 'string|nullable',
+            'inspection_after_work' => 'string|nullable',
+        ]);
+
+        if (!$card->job_order_problem || !$card->inspection_before_work || !$card->work_performed || !$card->inspection_after_work || $card->is_closed) {
+            return back()->withErrors(['error_msg' => 'Please fill all job information and make sure job order is not closed']);
+        }
+
+        $total_cost = doubleval($card->issues()->sum('total_price')) + doubleval($card->works()->sum('total_work_cost')) + doubleval($card->externalMaintenanceServices()->sum('total_price'));
+        if ($total_cost <= 0) {
+            return back()->withErrors(['error_msg' => 'Please enter all issued material, maintenance services and human work performed']);
+        }
+        $card->total_amount = $total_cost;
+        $card->is_closed = true;
+        $card->closed_at = date('Y-m-d H:i:s');
+        $card->closed_by = Auth::user()->id;
+
+        if ($card->save()) {
+            return back()->with('success_msg', 'تم إغلاق أمر العمل بنجاح');
+        } else {
+            return back()->withErrors(['error_msg' => 'فشلت عملية إغلاق أمر العمل']);
+        }
+    }
+
+    public function downloadIssueAttachment(MaintenanceJobOrder $card)
+    {
+        if (!Auth::user()->hasPermission('Job Orders', 'Read')) {
+            abort(403);
+        }
+
+        return Storage::download($card->job_order_attachment);
+    }
+
+    public function uploadJobOrderAttachment(Request $request, MaintenanceJobOrder $card)
+    {
+        if (!Auth::user()->hasPermission('Job Orders', 'Update')) {
+            abort(403);
+        }
+        $request->validate([
+            'job_order_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
+        ]);
+
+        if ($card->job_order_attachment) {
+            return back()->withErrors(['error_msg' => 'تم رفع المرفق سابقا']);
+        }
+
+        $filePath = $request->file('job_order_attachment')->store('public/vehicle_job_orders');
+        if (!$filePath) {
+            return back()->withErrors(['error_msg' => 'فشلت عملية رفع الملف المرفق']);
+        }
+
+        $card->job_order_attachment = $filePath;
+        if ($card->save()) {
+            return back()->with('success_msg', 'تمت عملية إرفاق الملف بنجاح');
+        } else {
+            return back()->withErrors(['error_msg' => 'فشلت عملية إضافة المرفق']);
+        }
+    }
+
+    /**
+     * Show the specified resource.
+     *
+     * @param int $id
+     *
+     * @return Response
+     */
+    public function printJobOrder(Request $request, MaintenanceJobOrder $card)
+    {
+        if (!Auth::user()->hasPermission('Job Orders', 'Read')) {
+            abort(403);
+        }
+        $reportTitle = 'أمر العمل';
+        $storeName = 'مستودع الورشة';
+        $reportTitle_en = 'Job Order';
+        $storeName_en = 'Workshop Store';
+        $storeIssues = $card->issues()->with(['storeItem', 'issued_for', 'user'])->latest()->get();
+        $card->load(['vehicle.vehicleType', 'vehicle.vehicleModel', 'vehicle.serviceLocation', 'driver', 'user', 'works.user', 'works.employee']);
+        $maintenanceServices = $card->externalMaintenanceServices()->with(['purchaseInvoiceService.invoice.supplier', 'purchaseInvoiceService.unit', 'is_for', 'user'])->latest()->get();
+
+        $works = $card->works()->with(['employee', 'user'])->get();
+        $total_cost = doubleval($card->issues()->sum('total_price')) + doubleval($card->works()->sum('total_work_cost')) + doubleval($card->externalMaintenanceServices()->sum('total_price'));
+
+        return view('maintenance::JobOrders.print', compact(['reportTitle', 'storeName', 'reportTitle_en', 'storeName_en', 'card', 'storeIssues', 'maintenanceServices', 'works', 'total_cost']));
     }
 }
