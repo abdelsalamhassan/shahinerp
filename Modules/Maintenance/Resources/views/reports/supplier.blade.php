@@ -47,7 +47,7 @@
             font-style: normal;
         }
         #headcontainer {
-            background: url('{{asset("img/reports/kitchen_report_head.png")}}') no-repeat;
+            background: url('{{asset("img/reports/maintenance_report_head.png")}}') no-repeat;
             width  : 1024px;
             height : 200px;
             background-size : contain;
@@ -162,7 +162,7 @@
         <tr>
             <th colspan="@if(!$is_totals_report) {{'10'}} @else {{'4'}} @endif" class="head_table" style="text-align:center;">
                 <p style="font-size:12px;font-family:Droidkufi;"> تقرير</p>
-                <p style="font-size:12px;margin-top:-10px;">Daily kitchen input report</p>
+                <p style="font-size:12px;margin-top:-10px;">Supplier Report</p>
             </th>
         </tr>
         <tr style="background:#eee;">

@@ -10,7 +10,7 @@
             <tr>
                 <th colspan="@if(!$is_totals_report) {{'10'}} @else {{'5'}} @endif" class="head_table" style="text-align:center;">
                     <p style="font-size:12px;font-family:Droidkufi;">تقرير مدخلات مستودع الصيانه اليوميه</p>
-                    <p style="font-size:12px;margin-top:-10px;">Daily kitchen input report</p>
+                    <p style="font-size:12px;margin-top:-10px;">Daily maintenance input report</p>
                 </th>
             </tr>
             <tr style="background:#eee;">

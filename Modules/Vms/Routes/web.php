@@ -384,4 +384,14 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     Route::delete('JobWork/{work}','VehicleMaintenanceJobOrderController@deleteJobWork');
     Route::post('JobOrders/{card}/print','VehicleMaintenanceJobOrderController@printJobOrder');
     //</editor-fold>
+
+
+    // Vehicle Report
+
+    Route::get('/reports' , 'VehicleReportController@index');
+    Route::post('/entry_report' , 'VehicleReportController@entryReport');
+    Route::post('/issue_report' , 'VehicleReportController@issueReport');
+
+
+
 });

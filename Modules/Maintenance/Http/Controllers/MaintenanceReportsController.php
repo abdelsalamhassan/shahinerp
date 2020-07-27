@@ -16,10 +16,7 @@ use Modules\Management\Entities\User;
 
 class MaintenanceReportsController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     * @return Response
-     */
+
     public function index()
     {
         $pageTitle = "Reports";
@@ -208,8 +205,8 @@ class MaintenanceReportsController extends Controller
         $request->validate([
             'accountant' => 'required|integer',
             'type' => 'required|string',
-            'start_date' => 'required_if:type,date|date|before:end_date|nullable',
-            'end_date' => 'required_if:type,date|date|after:start_date|nullable',
+            'start_date' => 'required_if:type,date|date||nullable',
+            'end_date' => 'required_if:type,date|date|after_or_equal:start_date|nullable',
         ]);
 
         $accountantUser = User::findOrFail($request->accountant);
@@ -239,15 +236,14 @@ class MaintenanceReportsController extends Controller
         return view('maintenance::reports.accounting',compact('accountant','accountantUser'));
     }
 
-
     public function finantialReport(Request $request)
     {
 
         $request->validate([
             'finance' => 'required|integer',
             'type' => 'required|string',
-            'start_date' => 'required_if:type,date|date|before:end_date|nullable',
-            'end_date' => 'required_if:type,date|date|after:start_date|nullable',
+            'start_date' => 'required_if:type,date|date||nullable',
+            'end_date' => 'required_if:type,date|date|after_or_equal:start_date|nullable',
         ]);
 
         $financeUser = User::findOrFail($request->finance);
@@ -276,64 +272,4 @@ class MaintenanceReportsController extends Controller
 
 
 
-
-//    /**
-//     * Show the form for creating a new resource.
-//     * @return Response
-//     */
-//    public function create()
-//    {
-//        return view('maintenance::create');
-//    }
-//
-//    /**
-//     * Store a newly created resource in storage.
-//     * @param Request $request
-//     * @return Response
-//     */
-//    public function store(Request $request)
-//    {
-//        //
-//    }
-//
-//    /**
-//     * Show the specified resource.
-//     * @param int $id
-//     * @return Response
-//     */
-//    public function show($id)
-//    {
-//        return view('maintenance::show');
-//    }
-//
-//    /**
-//     * Show the form for editing the specified resource.
-//     * @param int $id
-//     * @return Response
-//     */
-//    public function edit($id)
-//    {
-//        return view('maintenance::edit');
-//    }
-//
-//    /**
-//     * Update the specified resource in storage.
-//     * @param Request $request
-//     * @param int $id
-//     * @return Response
-//     */
-//    public function update(Request $request, $id)
-//    {
-//        //
-//    }
-//
-//    /**
-//     * Remove the specified resource from storage.
-//     * @param int $id
-//     * @return Response
-//     */
-//    public function destroy($id)
-//    {
-//        //
-//    }
 }
