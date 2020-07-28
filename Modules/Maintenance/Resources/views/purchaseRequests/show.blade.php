@@ -298,7 +298,7 @@
                                                 '<select name="jobNumber" id="jobNumber" class="select2 form-control">'+
                                                 '<option value="">{{__('maintenance::maintenance.ChooseJobOrder')}}</option>'+
                                                 '@forelse($jobOrders as $job)'+
-                                                '<option value="{{$job->id}}">{{ $job->number }}</option>'+
+                                                '<option value="{{$job->id}}">{{$job->job_order_number." ".$job->location->ar_name.' '.$job->location->en_name }}</option>'+
                                                 '@empty'+
                                                 '@endforelse'+
                                                 '</select>'

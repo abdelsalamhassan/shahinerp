@@ -1,13 +1,12 @@
 <?php
 
 return [
-
     //General
     'add' => 'Add',
     'options' => 'Options',
     'edit' => 'Edit',
     'choose' => 'Please Pick One',
-    'attachment' => 'Attachment' ,
+    'attachment' => 'Attachment',
     'remove' => 'Remove',
     'notes' => 'Notes',
     'added_by' => 'Added By',
@@ -19,13 +18,10 @@ return [
     'close' => 'Cancel',
     'delete_element' => 'Did You Want Delete This Element ?',
     'remove_element' => 'Element Will be Removed',
-    'photo' => 'Photo' ,
+    'photo' => 'Photo',
     'user' => 'User',
     'date' => 'Date',
     'price' => 'Price',
-    
-
-
 
     //Units
     'add_new_unit' => 'Add New Unit',
@@ -38,8 +34,8 @@ return [
     'add_new_type' => 'Add New Type',
     'arabic_type_name' => 'Arabic Type Name',
     'english_type_name' => 'Englisg Type Name',
-    'types'=> 'Types',
-    'edit_type'=> 'Edit Type',
+    'types' => 'Types',
+    'edit_type' => 'Edit Type',
 
     //Supplier
     'add_new_supplier' => 'Add New Supplier',
@@ -48,16 +44,16 @@ return [
     'supplier_address' => 'Supplier Address',
     'supplier_mobile' => 'Supplier Phone',
     'supplier_website' => 'Supplier Online WebSite',
-    'suppliers'=> 'Suppliers',
-    'edit_supplier'=> 'Edit Supplier',
+    'suppliers' => 'Suppliers',
+    'edit_supplier' => 'Edit Supplier',
 
     //Storage
     'add_new_storage' => 'Add New Storage',
     'arabic_storage_name' => 'Arabic Storage Name',
     'english_storage_name' => 'English Storage Name',
     'storage_location' => 'Storage Location',
-    'storages'=> 'Storages',
-    'edit_storage'=> 'Edit Storage',
+    'storages' => 'Storages',
+    'edit_storage' => 'Edit Storage',
     'storage' => 'Storage',
 
     //Shelves
@@ -65,20 +61,20 @@ return [
     'arabic_shelve_name' => 'Arabic Shelve Name',
     'english_shelve_name' => 'English Shelve Name',
     'storage_name' => 'Storage Name',
-    'shelves'=> 'Shelves',
-    'edit_shelve'=> 'Edit Shelve',
+    'shelves' => 'Shelves',
+    'edit_shelve' => 'Edit Shelve',
 
     //Request
     'add_new_request' => ' New Request',
-    'machine_name' => 'Machine Name ' ,
+    'machine_name' => 'Machine Name ',
     'machine_has_problem' => 'Choose Machine ',
-    'problem_description' => 'Decription The Problem' ,
-    'new' => 'New' ,
+    'problem_description' => 'Decription The Problem',
+    'new' => 'New',
     'old' => 'Old',
     'add_request' => 'Add Request',
-    'requests'=> 'Requests' ,
+    'requests' => 'Requests',
     'request_number' => 'Request Number',
-    'problem_condition' => 'Problem Condition' ,
+    'problem_condition' => 'Problem Condition',
     'request_condition' => 'Request Condition',
     'machine_photo' => 'Machine Photo',
     'is_fixed' => 'Fixed',
@@ -110,23 +106,23 @@ return [
     'item' => 'Item',
     'add_items' => 'Add Items',
     'request_agree' => 'Are You Agree To Purchase Order ?',
-    'request_type'=>'Purchase For',
-    'RequestNumber'=>'Request Number',
-    'JobNumber'=>'Job Number',
-    'ChooseJobOrder'=>'Choose Job Order',
-    'ChooseMaintenanceRequests'=>'Choose Maintenance Requests',
-    'ChooseRequestFor'=>'Choose Request For:',
-    'MaintenanceRequest'=>'Maintenance Request',
-    'JobOrder'=>'Job Order',
-    "stock"=>"Stock",
+    'request_type' => 'Purchase For',
+    'RequestNumber' => 'Request Number',
+    'JobNumber' => 'Job Number',
+    'ChooseJobOrder' => 'Choose Job Order',
+    'ChooseMaintenanceRequests' => 'Choose Maintenance Requests',
+    'ChooseRequestFor' => 'Choose Request For:',
+    'MaintenanceRequest' => 'Maintenance Request',
+    'JobOrder' => 'Job Order',
+    'stock' => 'Stock',
     //Machines
-    'add_machine' => 'Add Machine' ,
+    'add_machine' => 'Add Machine',
     'arabic_machine_name' => 'Arabic Machine Name',
-    'english_machine_name' => 'English Machine Name' ,
+    'english_machine_name' => 'English Machine Name',
     'machine_description' => 'Machine Description',
     'store_name' => 'Store Name',
     'machine_location' => 'Machine Location',
-    'machines' => 'Machines' ,
+    'machines' => 'Machines',
     'machine' => 'Machine',
     'supervisors' => 'Supervisors',
     'add_new_supervisor' => 'Add Machine Supervisor',
@@ -137,16 +133,16 @@ return [
     'add_new_item' => 'Add New Item',
     'arabic_item_name' => 'Arabic Item Name',
     'english_item_name' => 'English Item Name',
-    'item_description' => 'Item Description' ,
+    'item_description' => 'Item Description',
     'primary_unit' => 'Primary Unit',
-    'secondary_unit' => 'Secondary Unit' ,
+    'secondary_unit' => 'Secondary Unit',
     'shelve' => 'Shelve',
     'item_type' => 'Item Type',
     'items' => 'Items',
     'Item Belong To Machine' => 'Item Belong To Machine',
-    'General' => 'General' ,
+    'General' => 'General',
     'belong_to' => 'Belongs To Machine',
-    
+
     //Issues
     'warehouse_outputs' => 'WareHouse Outputs',
     'total_price' => 'Total Price',
@@ -159,7 +155,6 @@ return [
     'issue_order_must_saved' => 'Unkown Issue Order Must Be Saved',
     'agree_issue_order' => ' Did You Accept Issue Order Quantity ',
 
-
     //Invoices
 
     //Entries
@@ -168,13 +163,13 @@ return [
     'output' => 'Output',
     'print_barcode' => 'Print Barcode',
     'material_output' => 'Output Material From Stock',
-    'quantity_needed' => 'Quantity Needed' ,
+    'quantity_needed' => 'Quantity Needed',
     'reserve_material_to_maintenance_order' => 'Reserve Material From Stock To Maintenance Order',
 
     //Allocation
     'reserve_material_quantity' => 'Material Quantity Reserved From Stock',
     'reserved_material' => 'Reserved Material',
-    'allocate_material' => 'Allocate Material' ,
+    'allocate_material' => 'Allocate Material',
     'deallocate_material' => 'Deallocate material',
     'deallocate_details' => 'Deallocate Details',
     'secondary_unit_price' => 'Secondary Unit Price',
@@ -187,35 +182,19 @@ return [
     'website' => 'Website',
     'option' => 'Option',
     'country' => 'Country',
-    'add_new_manufacturer'=>'ADD New Manufacturer',
-    'edit_manufacturer'=>'Edit Manufacturer',
-    'manufacturer'=>'Manufacturer',
-    'manufacturers'=>'Manufacturers'
+    'add_new_manufacturer' => 'ADD New Manufacturer',
+    'edit_manufacturer' => 'Edit Manufacturer',
+    'manufacturer' => 'Manufacturer',
+    'manufacturers' => 'Manufacturers',
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+    //JobOrder
+    'job_location' => 'Job Location',
+    'maintenanceCards'=>'Maintenance Cards',
+    'create_work_location'=> 'Create Work Location',
+    'edit_work_location'=> 'Edit Work Location',
+    'note'=> 'Note',
+    'locations'=>'Locations',
+    'Job_location' =>'Job Location',
+    'chooseDoL' =>'Choose Department or Location',
+    
 ];

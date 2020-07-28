@@ -314,7 +314,6 @@ class VehicleMaintenanceJobOrderController extends Controller
         if(!Auth::user()->hasPermission('Job Orders','Update')){
             abort(403);
         }
-        dd($work->jobOrder);
         if($work->type == "vehicleJO"){
             $jobOrder = VehicleMaintenanceJobOrder::findOrFail($work->type_id);
             if($jobOrder->is_closed){
