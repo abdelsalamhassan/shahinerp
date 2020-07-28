@@ -34,6 +34,9 @@
             <li role="presentation" class="">
                 <a data-toggle="tab" id="profile_tab_13" role="tab" href="#profile_13" aria-expanded="false"> خدمات الصيانه الخارجيه </a>
             </li>
+            <li role="presentation" class="">
+                <a data-toggle="tab" id="profile_tab_19" role="tab" href="#profile_19" aria-expanded="false">  الجرد الفعلى </a>
+            </li>
             {{--<li role="presentation" class="">--}}
             {{--<a data-toggle="tab" id="profile_tab_11" role="tab" href="#profile_11" aria-expanded="false">أمين المستودع</a>--}}
             {{--</li>--}}
@@ -147,7 +150,6 @@
                         </div>
                     </div>
                 </div>
-
 
                 <div id="profile_10" class="tab-pane fade" role="tabpanel">
                     <div class="col-md-12">
@@ -479,7 +481,6 @@
                     {{--</div>--}}
                     {{--</div>--}}
                 </div>
-
 
                 <div id="profile_18" class="tab-pane fade" role="tabpanel">
                     {{--<div class="col-md-12">--}}
@@ -928,71 +929,56 @@
                     {{--</div>--}}
                 </div>
 
-                <div id="profile_18" class="tab-pane fade" role="tabpanel">
-                    {{--<div class="col-md-12">--}}
-                        {{--<div class="panel panel-default border-panel card-view">--}}
-                            {{--<div class="panel-heading">--}}
-                                {{--<div class="pull-left">--}}
-                                    {{--<h6 class="panel-title txt-dark">الجــرد الفعلــي </h6>--}}
-                                {{--</div>--}}
-                                {{--<div class="pull-right">--}}
-                                    {{--<a class="pull-left inline-block mr-15"--}}
-                                       {{--aria-expanded="true">--}}
-                                        {{--<i class="zmdi zmdi-chevron-down"></i>--}}
-                                        {{--<i class="zmdi zmdi-chevron-up"></i>--}}
-                                    {{--</a>--}}
-                                {{--</div>--}}
-                                {{--<div class="clearfix">تقرير جرد الفعلي بالتاريخ</div>--}}
-                            {{--</div>--}}
-                            {{--<div class="panel-wrapper">--}}
-                                {{--<div class="panel-body">--}}
 
-                                    {{--<div align="center">--}}
 
-                                        {{--<form class="form-inline" method="post"--}}
-                                              {{--action="{{url('/kitcheninventory')}}/quantity_report">--}}
-                                            {{--@csrf--}}
-                                            {{--<br><br>--}}
-                                            {{--<div class='input-group  col-md-6 datetimepickerDate'>--}}
-                                                {{--<input type='text' name="reportDate" class="form-control"--}}
-                                                       {{--placeholder="تاريخ التقرير"/>--}}
-                                                {{--<span class="input-group-addon">--}}
-                {{--<span class="glyphicon glyphicon-calendar"></span>--}}
-                {{--</span>--}}
-                                            {{--</div>--}}
+                <div id="profile_19" class="tab-pane fade" role="tabpanel">
+                    <div class="col-md-12">
+                        <div class="panel panel-default border-panel card-view">
+                            <div class="panel-heading">
+                                <div class="pull-left"><h6 class="panel-title txt-dark">الجــرد الفعلــي </h6></div>
+                                <div class="pull-right">
+                                    <a class="pull-left inline-block mr-15" aria-expanded="true"><i class="zmdi zmdi-chevron-down"></i><i class="zmdi zmdi-chevron-up"></i></a>
+                                </div>
+                                <div class="clearfix">تقرير جرد الفعلي بالتاريخ</div>
+                            </div>
+                            <div class="panel-wrapper">
+                                <div class="panel-body">
+                                    <div align="center">
+                                        <form class="form-inline" method="post" action="{{url('/vms')}}/quantity_report">
+                                            @csrf
+                                            <br><br>
+                                            <div class='input-group  col-md-6 datetimepickerDate'>
+                                                <input type='text' name="reportDate" class="form-control" placeholder="تاريخ التقرير"/>
+                                                <span class="input-group-addon"><span class="glyphicon glyphicon-calendar"></span></span>
+                                            </div>
+                                            <br><br><br>
+                                            <!-----------------                  Pick date                      -------------->
+                                            <br>
+                                            <div class="form-group">
+                                                <div class='col-sm-12'>
+                                                    <div class="form-group">
+                                                        <div class="checkbox checkbox-danger"><input type="checkbox" name="export_xls" value='true'>
+                                                            <label for="export_xls"><span class="fa fa-file-excel-o"> Excel </span></label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <br>
+                                            <br><br>
+                                            <!--------------------------------------------------------------------------------->
+                                            <button
+                                                    class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
+                                                <span class="btn-text">تقرير المواد </span>
+                                                <span class="fa fa-file-text"></span>
 
-                                            {{--<br><br><br>--}}
+                                            </button>
+                                        </form>
+                                    </div>
 
-                                            {{--<!-----------------                  Pick date                      -------------->--}}
-
-                                            {{--<br>--}}
-                                            {{--<div class="form-group">--}}
-                                                {{--<div class='col-sm-12'>--}}
-                                                    {{--<div class="form-group">--}}
-                                                        {{--<div class="checkbox checkbox-danger">--}}
-                                                            {{--<input type="checkbox" name="export_xls" value='true'>--}}
-                                                            {{--<label for="export_xls"><span--}}
-                                                                        {{--class="fa fa-file-excel-o"> Excel </span></label>--}}
-                                                        {{--</div>--}}
-                                                    {{--</div>--}}
-                                                {{--</div>--}}
-                                            {{--</div>--}}
-                                            {{--<br>--}}
-                                            {{--<br><br>--}}
-                                            {{--<!--------------------------------------------------------------------------------->--}}
-                                            {{--<button--}}
-                                                    {{--class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">--}}
-                                                {{--<span class="btn-text">تقرير المواد </span>--}}
-                                                {{--<span class="fa fa-file-text"></span>--}}
-
-                                            {{--</button>--}}
-                                        {{--</form>--}}
-                                    {{--</div>--}}
-
-                                {{--</div>--}}
-                            {{--</div>--}}
-                        {{--</div>--}}
-                    {{--</div>--}}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
             </div>

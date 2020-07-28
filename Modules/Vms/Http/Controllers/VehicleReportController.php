@@ -32,7 +32,6 @@ class VehicleReportController extends Controller
 
         $vehicles = Vehicle::all();
 
-
         return view('vms::reports.index', compact('pageTitle', 'items', 'vehicles'));
     }
 
@@ -193,7 +192,38 @@ class VehicleReportController extends Controller
     }
 
 
-    
+    public function QuantityReport(Request $request)
+    {
+
+        $request->validate([
+            'reportDate' => 'required:date|date|before:tomorrow',
+        ]);
+        $date = $request->reportDate;
+        $data = [];
+        $items = StoreItem::where('id','<',20)->with('itemEntries', 'itemIssues', 'itemUnit')->get();
+         //dd($items);
+
+        foreach ($items as $item) {
+            array_push($data, (object)([
+                'itemDescription' => $item->item_description_ar,
+                'itemUnit' => $item->itemUnit->item_unit_ar,
+                'itemIssueQuantity' => $item->itemIssues->where('created_at', '<', $date)->sum('quantity'),
+                'itemIssuePrice' => $item->itemIssues->where('created_at', '<', $date)->sum('total_price'),
+                'itemEntryQuantity' => $item->itemEntries->where('invoice_date', '<=', $date)->sum('quantity'),
+                'itemEntryPrice' => $item->itemEntries->where('invoice_date', '<=', $date)->sum('total_price'),
+
+            ]));
+        }
+        //dd($data);
+        $data = collect($data);
+        $totalIssue = $data->sum(['itemIssuePrice']);
+        $totalEntry = $data->sum(['itemEntryPrice']);
+        $totalPrice = $totalEntry - $totalIssue;
+        // dd($totalIssue);
+
+        return view('vms::reports.quantityDateReport', compact('data', 'date', 'totalIssue', 'totalEntry', 'totalPrice'));
+
+    }
 
 
     public function supplierReport(Request $request)
