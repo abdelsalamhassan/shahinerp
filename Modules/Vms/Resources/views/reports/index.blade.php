@@ -23,22 +23,24 @@
         <ul role="tablist" @if(App::getLocale() == 'en') class="nav nav-pills ver-nav-pills  pull-left"
             @else class="nav nav-pills ver-nav-pills  pull-left" @endif  id="myTabs_10">
             <li class="active" role="presentation">
-                <a aria-expanded="true" data-toggle="tab" role="tab" id="home_tab_10" href="#home_10">المدخلات
-                    اليوميه </a>
+                <a aria-expanded="true" data-toggle="tab" role="tab" id="home_tab_10" href="#home_10">المدخلات اليوميه </a>
             </li>
             <li role="presentation" class="">
-                <a data-toggle="tab" id="profile_tab_10" role="tab" href="#profile_10" aria-expanded="false">المخرجات
-                    اليوميه</a>
+                <a data-toggle="tab" id="profile_tab_10" role="tab" href="#profile_10" aria-expanded="false">المخرجات اليوميه</a>
+            </li>
+            <li role="presentation" class="">
+                <a data-toggle="tab" id="profile_tab_12" role="tab" href="#profile_12" aria-expanded="false"> أوامر العمل </a>
+            </li>
+            <li role="presentation" class="">
+                <a data-toggle="tab" id="profile_tab_13" role="tab" href="#profile_13" aria-expanded="false"> خدمات الصيانه الخارجيه </a>
             </li>
             {{--<li role="presentation" class="">--}}
             {{--<a data-toggle="tab" id="profile_tab_11" role="tab" href="#profile_11" aria-expanded="false">أمين المستودع</a>--}}
             {{--</li>--}}
             {{--<li role="presentation" class="">--}}
-            {{--<a data-toggle="tab" id="profile_tab_12" role="tab" href="#profile_12" aria-expanded="false">  الموردين </a>--}}
+            {{--<a data-toggle="tab" id="profile_tab_18" role="tab" href="#profile_18" aria-expanded="false">  الموردين </a>--}}
             {{--</li>--}}
-            {{--<li role="presentation" class="">--}}
-            {{--<a data-toggle="tab" id="profile_tab_13" role="tab" href="#profile_13" aria-expanded="false"> الأصناف </a>--}}
-            {{--</li>--}}
+
             {{--<li role="presentation" class="">--}}
             {{--<a data-toggle="tab" id="profile_tab_14" role="tab" href="#profile_14" aria-expanded="false"> صاحب العهده </a>--}}
             {{--</li>--}}
@@ -148,7 +150,6 @@
 
 
                 <div id="profile_10" class="tab-pane fade" role="tabpanel">
-
                     <div class="col-md-12">
                         <div class="panel panel-default border-panel card-view">
                             <div class="panel-heading">
@@ -168,6 +169,12 @@
                                     <div align="center">
                                         <form class="form-inline" method="post" action="{{url('/vms')}}/issue_report">
                                             @csrf
+                                            <select name="item" class="select2 form-control">
+                                                <option value=""> كل الاصناف</option>
+                                                @foreach($items as $item)
+                                                    <option value="{{$item->id}}">{{$item->item_description_ar}}</option>
+                                                @endforeach
+                                            </select><br><br>
                                             <button
                                                     class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
                                                 <span class="btn-text">طلب تقرير للمخرجات اليوميه</span>
@@ -190,8 +197,7 @@
                                                 <div class='col-sm-6'>
                                                     <div class="form-group">
                                                         <div class='input-group  datetimepicker1'>
-                                                            <input type='text' name="end_date" class="form-control"
-                                                                   placeholder="تاريخ نهاية التقرير"/>
+                                                            <input type='text' name="end_date" class="form-control" placeholder="تاريخ نهاية التقرير"/>
                                                             <span class="input-group-addon">
                                                                 <span class="glyphicon glyphicon-calendar"></span>
                                                             </span>
@@ -226,6 +232,151 @@
                         </div>
                     </div>
                 </div>
+
+                <div id="profile_12" class="tab-pane fade" role="tabpanel">
+                    <div class="col-md-12">
+                        <div class="panel panel-default border-panel card-view">
+                            <div class="panel-heading">
+                                <div class="pull-left">
+                                    <h6 class="panel-title txt-dark"> تقارير أوامر العمل </h6>
+                                </div>
+                                <div class="pull-right">
+                                    <a class="pull-left inline-block mr-15"
+                                       aria-expanded="true">
+                                        <i class="zmdi zmdi-chevron-down"></i>
+                                        <i class="zmdi zmdi-chevron-up"></i>
+                                    </a>
+                                </div>
+                                <div class="clearfix">تقريرأوامر العمل </div>
+                            </div>
+                            <div class="panel-wrapper">
+                                <div class="panel-body">
+
+                                    <div align="center">
+
+                                        <form class="form-inline" method="post" action="{{url('/vms')}}/job_order_report">
+                                            @csrf
+                                            <select class="select2 form-control demoselect" id="demo3" name="type">
+                                                <option value="all"> الكـــــــل</option>
+                                                <option value="date"> مــــدة محددة</option>
+                                            </select><br><br>
+                                            <!-----------------                  Pick date                   -------------->
+                                            <div class="row ">
+                                                <div class='input-group date select_date3 datetimepicker1'>
+                                                    <input type='text' name="start_date" class="form-control" placeholder="تاريخ بداية التقرير"/>
+                                                    <span class="input-group-addon"><span class="glyphicon glyphicon-calendar"></span>
+                                                    </span>
+                                                </div>
+                                                <div class='input-group date select_date3 datetimepicker1'>
+                                                    <input type='text' name="end_date" class="form-control" placeholder="تاريخ نهاية التقرير"/>
+                                                    <span class="input-group-addon">
+                                                         <span class="glyphicon glyphicon-calendar"></span>
+                                                    </span>
+                                                </div>
+                                            </div>
+
+                                            <br>
+                                            <div class="form-group">
+                                                <div class='col-sm-12'>
+                                                    <div class="form-group">
+                                                        <div class="checkbox checkbox-danger">
+                                                            <input type="checkbox" name="export_xls" value='true'>
+                                                            <label for="checkbox_1"><span class="fa fa-file-excel-o"> Excel </span></label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <br>
+                                            <br><br>
+                                            <!--------------------------------------------------------------------------------->
+                                            <button class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
+                                                <span class="btn-text">طلب تقرير  </span>
+                                                <span class="fa fa-file-text"></span>
+                                            </button>
+                                        </form>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="profile_13" class="tab-pane fade" role="tabpanel">
+                    <div class="col-md-12">
+                        <div class="panel panel-default border-panel card-view">
+                            <div class="panel-heading">
+                                <div class="pull-left">
+                                    <h6 class="panel-title txt-dark">خدمات الصيانه الخارجيه</h6>
+                                </div>
+                                <div class="pull-right">
+                                    <a class="pull-left inline-block mr-15"
+                                       aria-expanded="true">
+                                        <i class="zmdi zmdi-chevron-down"></i>
+                                        <i class="zmdi zmdi-chevron-up"></i>
+                                    </a>
+                                </div>
+                                <div class="clearfix">تقرير خدمات الصيانه الخارجيه</div>
+                            </div>
+                            <div class="panel-wrapper">
+                                <div class="panel-body">
+
+                                    <div align="center">
+
+                                        <form class="form-inline" method="post" action="{{url('/vms')}}/maintenance-services_report">
+                                            @csrf
+                                            <select class="select2 form-control demoselect" id="demo3" name="type">
+                                                <option value="all"> الكـــــــل</option>
+                                                <option value="date"> مــــدة محددة</option>
+                                            </select><br><br>
+                                            <!-----------------                  Pick date                   -------------->
+                                            <div class="row ">
+                                                <div class='input-group date select_date3 datetimepicker1'>
+                                                    <input type='text' name="start_date" class="form-control" placeholder="تاريخ بداية التقرير"/>
+                                                    <span class="input-group-addon">
+                                                        <span class="glyphicon glyphicon-calendar"></span>
+                                                    </span>
+                                                </div>
+                                                <div class='input-group date select_date3 datetimepicker1'>
+                                                    <input type='text' name="end_date" class="form-control" placeholder="تاريخ نهاية التقرير"/>
+                                                    <span class="input-group-addon">
+                                                         <span class="glyphicon glyphicon-calendar"></span>
+                                                    </span>
+                                                </div>
+                                            </div>
+
+                                            <br>
+                                            <div class="form-group">
+                                                <div class='col-sm-12'>
+                                                    <div class="form-group">
+                                                        <div class="checkbox checkbox-danger">
+                                                            <input type="checkbox" name="export_xls" value='true'>
+                                                            <label for="checkbox_1"><span class="fa fa-file-excel-o"> Excel </span></label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <br>
+                                            <br><br>
+                                            <!--------------------------------------------------------------------------------->
+                                            <button class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
+                                                <span class="btn-text">طلب تقرير  خدمات الصيانه الخارجيه</span>
+                                                <span class="fa fa-file-text"></span>
+                                            </button>
+                                        </form>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+
+
+
+
 
 
                 <div id="profile_11" class="tab-pane fade" role="tabpanel">
@@ -321,7 +472,8 @@
                     {{--</div>--}}
                 </div>
 
-                <div id="profile_12" class="tab-pane fade" role="tabpanel">
+
+                <div id="profile_18" class="tab-pane fade" role="tabpanel">
                     {{--<div class="col-md-12">--}}
                     {{--<div class="panel panel-default border-panel card-view">--}}
                     {{--<div class="panel-heading">--}}
@@ -343,7 +495,7 @@
                     {{--<div align="center">--}}
 
                     {{--<form class="form-inline" method="post"--}}
-                    {{--action="{{url('/kitcheninventory')}}/supplier_report">--}}
+                    {{--action="{{url('/vms')}}/supplier_report">--}}
                     {{--@csrf--}}
                     {{--<select name="supplier" class="select2 form-control">--}}
                     {{--<option value="">أسماء الموردين</option>--}}
@@ -355,8 +507,6 @@
                     {{--</select><br><br>--}}
 
                     {{--<select class="select2 form-control demoselect" id="demo2" name="type">--}}
-
-                    {{--<option value="">نــــوع التقرير</option>--}}
                     {{--<option value="all"> الكـــــــل</option>--}}
                     {{--<option value="date"> مــــدة محددة</option>--}}
 
@@ -410,97 +560,6 @@
                     {{--</div>--}}
                     {{--</div>--}}
                     {{--</div>--}}
-                    {{--</div>--}}
-                </div>
-
-                <div id="profile_13" class="tab-pane fade" role="tabpanel">
-                    {{--<div class="col-md-12">--}}
-                        {{--<div class="panel panel-default border-panel card-view">--}}
-                            {{--<div class="panel-heading">--}}
-                                {{--<div class="pull-left">--}}
-                                    {{--<h6 class="panel-title txt-dark">الأصناف</h6>--}}
-                                {{--</div>--}}
-                                {{--<div class="pull-right">--}}
-                                    {{--<a class="pull-left inline-block mr-15"--}}
-                                       {{--aria-expanded="true">--}}
-                                        {{--<i class="zmdi zmdi-chevron-down"></i>--}}
-                                        {{--<i class="zmdi zmdi-chevron-up"></i>--}}
-                                    {{--</a>--}}
-                                {{--</div>--}}
-                                {{--<div class="clearfix">تقرير الأصناف بالاسعار و الكميات المختلفة</div>--}}
-                            {{--</div>--}}
-                            {{--<div class="panel-wrapper">--}}
-                                {{--<div class="panel-body">--}}
-
-                                    {{--<div align="center">--}}
-
-                                        {{--<form class="form-inline" method="post"--}}
-                                              {{--action="{{url('/kitcheninventory')}}/items_report">--}}
-                                            {{--@csrf--}}
-
-                                            {{--<select name="item" class="select2 form-control">--}}
-                                                {{--<option value="">أختر صنف</option>--}}
-                                                {{--@foreach($items as $item)--}}
-                                                    {{--<option value="{{$item->id}}">{{$item->item_description_ar}}</option>--}}
-                                                {{--@endforeach--}}
-                                            {{--</select><br><br>--}}
-
-
-                                            {{--<select class="select2 form-control demoselect" id="demo3" name="type">--}}
-                                                {{--<option value="">نــــوع التقرير</option>--}}
-                                                {{--<option value="all"> الكـــــــل</option>--}}
-                                                {{--<option value="date"> مــــدة محددة</option>--}}
-
-
-                                            {{--</select><br><br>--}}
-
-                                            {{--<!-----------------                  Pick date                   -------------->--}}
-
-                                            {{--<div class="row ">--}}
-                                                {{--<div class='input-group date select_date3 datetimepicker1'>--}}
-
-                                                    {{--<input type='text' name="start_date" class="form-control"--}}
-                                                           {{--placeholder="تاريخ بداية التقرير"/>--}}
-                                                    {{--<span class="input-group-addon">--}}
-                {{--<span class="glyphicon glyphicon-calendar"></span>--}}
-                {{--</span>--}}
-                                                {{--</div>--}}
-                                                {{--<div class='input-group date select_date3 datetimepicker1'>--}}
-                                                    {{--<input type='text' name="end_date" class="form-control"--}}
-                                                           {{--placeholder="تاريخ نهاية التقرير"/>--}}
-                                                    {{--<span class="input-group-addon">--}}
-                {{--<span class="glyphicon glyphicon-calendar"></span>--}}
-                {{--</span>--}}
-                                                {{--</div>--}}
-                                            {{--</div>--}}
-
-                                            {{--<br>--}}
-                                            {{--<div class="form-group">--}}
-                                                {{--<div class='col-sm-12'>--}}
-                                                    {{--<div class="form-group">--}}
-                                                        {{--<div class="checkbox checkbox-danger">--}}
-                                                            {{--<input type="checkbox" name="export_xls" value='true'>--}}
-                                                            {{--<label for="checkbox_1"><span--}}
-                                                                        {{--class="fa fa-file-excel-o"> Excel </span></label>--}}
-                                                        {{--</div>--}}
-                                                    {{--</div>--}}
-                                                {{--</div>--}}
-                                            {{--</div>--}}
-                                            {{--<br>--}}
-                                            {{--<br><br>--}}
-                                            {{--<!--------------------------------------------------------------------------------->--}}
-                                            {{--<button--}}
-                                                    {{--class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">--}}
-                                                {{--<span class="btn-text">طلب تقرير أصناف المطبخ</span>--}}
-                                                {{--<span class="fa fa-file-text"></span>--}}
-
-                                            {{--</button>--}}
-                                        {{--</form>--}}
-                                    {{--</div>--}}
-
-                                {{--</div>--}}
-                            {{--</div>--}}
-                        {{--</div>--}}
                     {{--</div>--}}
                 </div>
 
