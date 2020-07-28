@@ -11,6 +11,7 @@ use Modules\Vms\Entities\StoreItem;
 use Modules\Vms\Entities\StoreItemEntry;
 use Modules\Vms\Entities\StoreItemIssue;
 use Modules\Vms\Entities\StoreSupplier;
+use Modules\Vms\Entities\Vehicle;
 use Modules\Vms\Entities\VehicleMaintenanceJobOrder;
 use Modules\Vms\Entities\VehicleMaintenanceService;
 use Modules\Vms\Transformers\EntriesReportCollection;
@@ -29,9 +30,10 @@ class VehicleReportController extends Controller
 //        $invoiceSupplier = PurchaseInvoice::distinct('supplier_id')->pluck('supplier_id');
 //        $suppliers = StoreSupplier::whereIn('id' , $invoiceSupplier)->get();
 
+        $vehicles = Vehicle::all();
 
 
-        return view('vms::reports.index', compact('pageTitle', 'items' ));
+        return view('vms::reports.index', compact('pageTitle', 'items', 'vehicles'));
     }
 
     public function entryReport(Request $request)
@@ -55,9 +57,8 @@ class VehicleReportController extends Controller
                     $query->whereBetween('invoice_date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
                 })->with('storeItem', 'storeItem.itemType', 'purchaseInvoice', 'user')->get();
             }
-        }
-       // Report For Only One Item
-         else {
+        } // Report For Only One Item
+        else {
 
             if ($is_totals_report)  //Choose Item with specific date and total report
             {
@@ -95,34 +96,25 @@ class VehicleReportController extends Controller
 
         $is_totals_report = $request->chck_total_issues;
 
-        if ($request->item == null)
-        {
-            if ($is_totals_report)
-            {
+        if ($request->item == null) {
+            if ($is_totals_report) {
                 $issues = StoreItemIssue::whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)->endOfDay()])
                     ->groupBy(['store_item_id'])->selectRaw('store_item_id,sum(quantity) as tot_quantity , sum(total_price) as tot_price')
-                    ->with('storeItem','issued_for')->get();
-            }
-            else
-            {
+                    ->with('storeItem', 'issued_for')->get();
+            } else {
                 $issues = StoreItemIssue::whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)->endOfDay()])
-                    ->with('storeItem','issued_for')->get();
+                    ->with('storeItem', 'issued_for')->get();
             }
-        }
-        else
-        {
-            if ($is_totals_report)
-            {
-                $issues = StoreItemIssue::where('store_item_id',$request->item)
+        } else {
+            if ($is_totals_report) {
+                $issues = StoreItemIssue::where('store_item_id', $request->item)
                     ->whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)->endOfDay()])
                     ->groupBy(['store_item_id'])->selectRaw('store_item_id,sum(quantity) as tot_quantity , sum(total_price) as tot_price')
-                    ->with('storeItem','issued_for')->get();
-            }
-            else
-            {
-                $issues = StoreItemIssue::where('store_item_id',$request->item)
-                        ->whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)->endOfDay()])
-                        ->with('storeItem','issued_for')->get();
+                    ->with('storeItem', 'issued_for')->get();
+            } else {
+                $issues = StoreItemIssue::where('store_item_id', $request->item)
+                    ->whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)->endOfDay()])
+                    ->with('storeItem', 'issued_for')->get();
             }
 
         }
@@ -140,7 +132,7 @@ class VehicleReportController extends Controller
         }
 
 
-        return view('vms::reports.issue',compact('is_totals_report','issues'));
+        return view('vms::reports.issue', compact('is_totals_report', 'issues'));
     }
 
     public function maintenanceServicesReport(Request $request)
@@ -149,53 +141,59 @@ class VehicleReportController extends Controller
             'start_date' => 'required_if:type,date|date||nullable',
             'end_date' => 'required_if:type,date|date|after_or_equal:start_date|nullable',
         ]);
-       if ($request->type == 'date')
-       {
-          // dd('date');
-           $services = VehicleMaintenanceService::whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)->endOfDay()])
-               ->with('purchaseInvoiceService' ,'purchaseInvoiceService.invoice', 'purchaseInvoiceService.invoice.supplier','purchaseInvoiceService.vehicle' ,'is_for')
-               ->get();
-         //  dd($services);
-       }
-       else
-       {
-          // dd('all');
-           $services = VehicleMaintenanceService::
-                 with('purchaseInvoiceService' ,'purchaseInvoiceService.invoice', 'purchaseInvoiceService.invoice.supplier','purchaseInvoiceService.vehicle' ,'is_for')
-               ->get();
-          // dd($services);
-       }
-       return view('vms::reports.maintenanceServices' , compact('services'));
+        if ($request->type == 'date') {
+            // dd('date');
+            $services = VehicleMaintenanceService::whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)->endOfDay()])
+                ->with('purchaseInvoiceService', 'purchaseInvoiceService.invoice', 'purchaseInvoiceService.invoice.supplier', 'purchaseInvoiceService.vehicle', 'is_for')
+                ->get();
+            //  dd($services);
+        } else {
+            // dd('all');
+            $services = VehicleMaintenanceService::
+            with('purchaseInvoiceService', 'purchaseInvoiceService.invoice', 'purchaseInvoiceService.invoice.supplier', 'purchaseInvoiceService.vehicle', 'is_for')
+                ->get();
+            // dd($services);
+        }
+        return view('vms::reports.maintenanceServices', compact('services'));
 
     }
 
     public function JobOrderReport(Request $request)
     {
 
-//        $request->validate([
-//            'start_date' => 'required_if:type,date|date||nullable',
-//            'end_date' => 'required_if:type,date|date|after_or_equal:start_date|nullable',
-//        ]);
-
-
-        $Orders = VehicleMaintenanceJobOrder::with('vehicle',
-                    'driver',
-                    'issues.issued_for',
-                    'issues.issueQuantities',
-                    'vehicle.serviceLocation',
-                    'works.user','works.employee',
-                    'externalMaintenanceServices',
-                    'externalMaintenanceServices.purchaseInvoiceService.invoice' ,
+        $request->validate([
+            'start_date' => 'required_if:type,date|date||nullable',
+            'end_date' => 'required_if:type,date|date|after_or_equal:start_date|nullable',
+        ]);
+        // dd($request->vehicle);
+        if ($request->vehicle == null) {
+            if ($request->type == 'date') {
+                $orders = VehicleMaintenanceJobOrder::where('is_closed', 1)->whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)->endOfDay()])
+                    ->with('vehicle', 'driver', 'issues.issued_for', 'issues.issueQuantities', 'vehicle.serviceLocation', 'works.user', 'works.employee', 'externalMaintenanceServices', 'externalMaintenanceServices.purchaseInvoiceService.invoice',
+                        'works')->get();
+            } else {
+                $orders = VehicleMaintenanceJobOrder::where('is_closed', 1)->with('vehicle', 'driver', 'issues.issued_for', 'issues.issueQuantities', 'vehicle.serviceLocation', 'works.user', 'works.employee', 'externalMaintenanceServices', 'externalMaintenanceServices.purchaseInvoiceService.invoice',
                     'works')->get();
-        dd($Orders);
+            }
 
-        return view('vms::reports.jobOrder' , compact('Orders'));
+        } else {
+            if ($request->type == 'date') {
+                $orders = VehicleMaintenanceJobOrder::where('is_closed', 1)->whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)->endOfDay()])
+                    ->with('vehicle', 'driver', 'issues.issued_for', 'issues.issueQuantities', 'vehicle.serviceLocation', 'works.user', 'works.employee', 'externalMaintenanceServices', 'externalMaintenanceServices.purchaseInvoiceService.invoice',
+                        'works')->get();
+            } else {
+                $orders = VehicleMaintenanceJobOrder::where('vehicle_id', $request->vehicle)->where('is_closed', 1)
+                    ->with('vehicle', 'driver', 'issues.issued_for', 'issues.issueQuantities', 'vehicle.serviceLocation', 'works.user', 'works.employee',
+                        'externalMaintenanceServices', 'externalMaintenanceServices.purchaseInvoiceService.invoice', 'works')->get();
+            }
+
+        }
+//      dd($orders);
+        return view('vms::reports.jobOrder', compact('orders'));
     }
 
 
-
-
-
+    
 
 
     public function supplierReport(Request $request)

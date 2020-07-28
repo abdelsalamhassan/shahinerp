@@ -19,17 +19,10 @@
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">#</p>
                 </th>
                 <th class="second_head_table" style="text-align:center;">
-                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">رقم أمر العمل </p>
-                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
-                </th>
-                <th class="second_head_table" style="text-align:center;">
-                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">تاريخ أمر العمل</p>
-                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
-                </th>
-                <th class="second_head_table" style="text-align:center;">
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> رقم السياره </p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
                 </th>
+
                 <th class="second_head_table" style="text-align:center;">
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> المركبه تابعه الى  </p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
@@ -39,25 +32,35 @@
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
                 </th>
                 <th class="second_head_table" style="text-align:center;">
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">عدد الكيلوميترات  </p>
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
+                </th>
+                <th class="second_head_table" style="text-align:center;">
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> التكلفه </p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
                 </th>
+                <th class="second_head_table" style="text-align:center;">
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">رقم أمر العمل </p>
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
+                </th>
+                <th class="second_head_table" style="text-align:center;">
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">تاريخ أمر العمل</p>
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
+                </th>
             </tr>
-
             </thead>
             <tbody>
-            @forelse($Orders as $Order)
+            @forelse($orders as $order)
                 <tr>
                     <td class="tbl_td">{{$loop->iteration}}</td>
-                    <td class="tbl_td">{{$Order->job_order_number}}</td>
-                    <td class="tbl_td">{{$Order->job_order_date}}</td>
-                    <td class="tbl_td">{{$Order->vehicle->vehicle_plate_char_ar}}</td>
-                    <td class="tbl_td">{{$Order->vehicle->serviceLocation->vehicle_service_location_ar}}</td>
-                    <td class="tbl_td">{{$Order->driver->employee_name_ar}}</td>
-                    <td class="tbl_td">{{$Order->total_amount}}</td>
-
+                    <td class="tbl_td">{{$order->vehicle->vehicle_plate_char_ar}}   {{ $order->vehicle->vehicle_plate_no_ar}}</td>
+                    <td class="tbl_td">{{$order->vehicle->serviceLocation->vehicle_service_location_ar}}</td>
+                    <td class="tbl_td">{{$order->driver->employee_name_ar}}</td>
+                    <td class="tbl_td">{{$order->km_reading}}</td>
+                    <td class="tbl_td">{{$order->total_amount}}</td>
+                    <td class="tbl_td">{{$order->job_order_number}}</td>
+                    <td class="tbl_td">{{$order->job_order_date}}</td>
                 </tr>
-
             @empty
             @endforelse
             </tbody>
@@ -69,17 +72,13 @@
                 <thead>
                 <tr>
                     <th colspan="4" class="head_table" style="text-align:right;">
-                        {{--<p style="color: #9e1847;   font-size: 16px; text-align: center"> اجمالى السعر -----}}
-                            {{--@php($total = 0)--}}
-                            {{--@foreach($entries as $entry)--}}
-                                {{--@if(!$is_totals_report)--}}
-                                    {{--@php($total += $entry->total_price)--}}
-                                {{--@else--}}
-                                    {{--@php($total += $entry->tot_price)--}}
-                                {{--@endif--}}
-                            {{--@endforeach--}}
-                            {{--{{$total}}--}}
-                        {{--</p>--}}
+                        <p style="color: #9e1847;   font-size: 16px; text-align: center"> اجمالى التكلفه فى الفتره المحدده ---
+                            @php($total = 0)
+                            @foreach($orders as $order)
+                                    @php($total += $order->total_amount)
+                            @endforeach
+                            {{$total}}
+                        </p>
                     </th>
                 </tr>
                 </thead>
