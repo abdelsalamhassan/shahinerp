@@ -17,7 +17,7 @@ class CreateMaintenanceStoragesTable extends Migration
             $table->increments('id');
             $table->string('storage_name_ar');
             $table->string('storage_name_en');
-            $table->string('location');
+            $table->string('location')->nullable();
             $table->timestamps();
             $table->softDeletes();
 

@@ -150,9 +150,9 @@
                             <div class="row">
                                     <div class="form-group col-md-6">
                                         <label class="control-label mb-10 text-left">  {{__('maintenance::maintenance.request_type')}} </label>
-                                        <select name="IssueType" id="IssueType" class="select2 form-control">
+                                        <select name="issueType" id="IssueType" class="select2 form-control">
                                         <option value="">Choose Issue Order For:</option>
-                                        <option value="maintenancejobOrder">Job Order</option>
+                                        <option value="maintenanceJobOrder">Job Order</option>
                                         <option value="maintenanceRequest">Maintenance Request</option>
                                         </select>
                                     </div>
@@ -201,15 +201,15 @@
 
             $('#IssueType').on('change',function(){
 
-                if($(this).val()=="maintenancejobOrder")
+                if($(this).val()=="maintenanceJobOrder")
                 {
                     $('#TypeSelect').empty();
                     $('#TypeSelect').append(
                                                 '<label class="control-label mb-10 text-left">  {{__('maintenance::maintenance.JobNumber')}} </label>'+
-                                                '<select name="type" id="JobNumber" class="select2 form-control">'+
+                                                '<select name="jobNumber" id="JobNumber" class="select2 form-control">'+
                                                 '<option value="">Choose Job Order</option>'+
                                                 '@forelse($jobOrders as $job)'+
-                                                '<option value="{{$job->id}}">{{ $job->number }}</option>'+
+                                                '<option value="{{$job->id}}">{{ $job->job_order_number." ".$job->location->ar_name.' '.$job->location->en_name }}</option>'+
                                                 '@empty'+
                                                 '@endforelse'+
                                                 '</select>'
@@ -222,7 +222,7 @@
                     $('#TypeSelect').empty();
                     $('#TypeSelect').append(
                                                 '<label class="control-label mb-10 text-left">  {{__('maintenance::maintenance.RequestNumber')}} </label>'+
-                                                '<select name="type" id="RequestNumber" class="select2 form-control">'+
+                                                '<select name="requestNumber" id="RequestNumber" class="select2 form-control">'+
                                                 '<option value="">Choose Maintenance Requests</option>'+
                                                 '@forelse($maintenanceRequests as $request)'+
                                                 '<option value="{{$request->id}}">{{ $request->request_number }}</option>'+

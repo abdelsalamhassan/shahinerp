@@ -9,6 +9,7 @@ class CreateMaintenanceRequestsTable extends Migration
     public function up()
     {
         Schema::create('maintenance_requests', function (Blueprint $table) {
+
             $table->increments('id');
             $table->integer('request_number')->unique();
             $table->date('request_date');
@@ -39,8 +40,8 @@ class CreateMaintenanceRequestsTable extends Migration
             $table->timestamp('received_at')->nullable();
             $table->boolean('is_received')->nullable();
 
-            $table->integer('reopend_by')->unsigned()->nullable();
-            $table->timestamp('reopend_at')->nullable();
+            $table->integer('reopened_by')->unsigned()->nullable();
+            $table->timestamp('reopened_at')->nullable();
 
             $table->timestamp('closed_at')->nullable();
             $table->boolean('is_closed')->nullable();
@@ -48,7 +49,7 @@ class CreateMaintenanceRequestsTable extends Migration
             $table->decimal('total_cost', 19, 4)->default(0);
             $table->decimal('maintenance_time', 19, 2)->default(0);
 
-            $table->foreign('reopend_by')->references('id')->on('users')->onDelete('set null');
+            $table->foreign('reopened_by')->references('id')->on('users')->onDelete('set null');
             $table->foreign('received_by')->references('id')->on('users')->onDelete('set null');
             $table->foreign('finished_by')->references('id')->on('users')->onDelete('set null');
             $table->foreign('accepted_by')->references('id')->on('users')->onDelete('set null');

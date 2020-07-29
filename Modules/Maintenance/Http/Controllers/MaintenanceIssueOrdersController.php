@@ -40,24 +40,34 @@ class MaintenanceIssueOrdersController extends Controller
      */
     public function store(Request $request)
     {
-
         if (!Auth::user()->hasPermission('Maintenance Issue Orders', 'Create')) {
             abort(403);
         }
         $request->validate([
             'orderDate' => 'required|date|before:tomorrow',
-            'type_id' => 'required|integer',
-            'type' => 'required|string|',
+            'issueType' => 'required',
+            'requestNumber' => 'required_if:IssueType,maintenanceRequest|exists:maintenance_requests,id',
+            'jobNumber' => 'required_if:IssueType,maintenanceJobOrder|exists:maintenance_job_orders,id',
         ]);
-        $openOrder = MaintenanceIssueOrder::where('is_saved', 0)->get();
-        if (count($openOrder)) {
+
+        switch ($request->issueType) {
+            case'maintenanceRequest':
+             $type = $request->requestNumber;
+            break;
+            case'maintenanceJobOrder':
+             $type = $request->jobNumber;
+            break;
+        }
+
+        $openOrder = MaintenanceIssueOrder::where('is_saved', 0)->where('type_id', $type)->where('type', $request->issueType)->get();
+        if (count($openOrder) > 0) {
             return back()->withErrors(['error_msg' => 'لديك أمر صرف تحت الإنشاء']);
         }
         $orderNumber = date('Y').date('m').str_pad(1 + MaintenanceIssueOrder::withTrashed()->where('created_at', 'like', date('Y-m').'-%')->count(), 4, '0', STR_PAD_LEFT);
         $issueOrder = new MaintenanceIssueOrder();
         $issueOrder->number = $orderNumber;
-        $issueOrder->type_id = $request->type;
-        $issueOrder->type = $request->IssueType;
+        $issueOrder->type_id = $type;
+        $issueOrder->type = $request->issueType;
         $issueOrder->date = $request->orderDate;
         $issueOrder->total_price = 0.00;
         $issueOrder->added_by = Auth::user()->id;

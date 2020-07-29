@@ -187,4 +187,16 @@ return [
     'edit_manufacturer' => 'تعديل مورد الماكينات',
     'manufacturer' => 'صانع الماكينة',
     'manufacturers' => 'صناع المكينات',
+
+    //JobOrder
+    'job_location' => 'مكان العمل',
+    'maintenanceCards' => 'كروت الصيانة',
+    'create_work_location' => 'اضافة مكان عمل',
+    'edit_work_location' => 'تعديل مكان العمل',
+    'note' => 'ملاحظات',
+    'locations' => 'الاماكن',
+    'Job_location' => 'مكان العمل',
+    'chooseDoL' => 'اختر قسم او مكان للعمل',
+    'choose_emp' =>'اختر موظف للاستلام',
+
 ];

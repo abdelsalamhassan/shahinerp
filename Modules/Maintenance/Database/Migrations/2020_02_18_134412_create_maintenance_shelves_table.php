@@ -18,7 +18,7 @@ class CreateMaintenanceShelvesTable extends Migration
             $table->string('shelve_name_ar');
             $table->string('shelve_name_en');
             $table->integer('maintenance_storage_id')->unsigned()->nullable();
-            $table->foreign('maintenance_storage_id')->references('id')->on('maintenance_storages')->onDelete('set null');
+            $table->foreign('maintenance_storage_id')->references('id')->on('maintenance_storages');
             $table->timestamps();
             $table->softDeletes();
 

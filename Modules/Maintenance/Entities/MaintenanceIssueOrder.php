@@ -24,6 +24,14 @@ class MaintenanceIssueOrder extends Model
     {
         return $this->hasMany(MaintenanceIssue::class,'issue_order_id');
     }
+    public function jobOrder()
+    {
+        return $this->belongsTo(MaintenanceJobOrder::class,'type_id');
+    }
+    public function maintenanceRequest()
+    {
+        return $this->belongsTo(MaintenanceRequest::class,'type_id');
+    }
 
     public function getPriceAttribute()
     {
