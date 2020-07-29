@@ -184,7 +184,7 @@
                                                     <div class="form-group col-md-4">
                                                         <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}الوقت المستغرق</label>
                                                         <div class="form-inline">
-                                                            <input name="work_hours" id="work_hours" type="number" min="0" max="12" class="form-control input-sm float-left" placeholder="HH" required >
+                                                            <input name="work_hours" id="work_hours" type="number" min="0"  class="form-control input-sm float-left" placeholder="HH" required >
                                                             <span class="bold">:</span>
                                                             <input name="work_minutes" id="work_minutes" type="number" min="0" max="59" class="form-control input-sm" placeholder="MM" required >
                                                         </div>

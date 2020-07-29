@@ -61,7 +61,7 @@ class MaintenanceIssueOrdersController extends Controller
 
         $openOrder = MaintenanceIssueOrder::where('is_saved', 0)->where('type_id', $type)->where('type', $request->issueType)->get();
         if (count($openOrder) > 0) {
-            return back()->withErrors(['error_msg' => 'لديك أمر صرف تحت الإنشاء']);
+            return back()->withErrors(['error_msg' => ' لديك أمر صرف لنفس امر الصيانة او العمل']);
         }
         $orderNumber = date('Y').date('m').str_pad(1 + MaintenanceIssueOrder::withTrashed()->where('created_at', 'like', date('Y-m').'-%')->count(), 4, '0', STR_PAD_LEFT);
         $issueOrder = new MaintenanceIssueOrder();

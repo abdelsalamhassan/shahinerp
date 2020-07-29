@@ -319,7 +319,7 @@ class MaintenanceJobOrdersController extends Controller
             return back()->withErrors(['error_msg' => 'Please fill all job information and make sure job order is not closed']);
         }
 
-        $total_cost = doubleval($card->issueOrder->total_price) + doubleval($card->works()->sum('total_work_cost'));
+        $total_cost = $card->issueOrder ? doubleval($card->issueOrder->total_price) :0 + doubleval($card->works()->sum('total_work_cost'));
         if ($total_cost <= 0) {
             return back()->withErrors(['error_msg' => 'Please enter all issued material, maintenance services and human work performed']);
         }
@@ -358,7 +358,7 @@ class MaintenanceJobOrdersController extends Controller
             return back()->withErrors(['error_msg' => 'تم رفع المرفق سابقا']);
         }
 
-        $filePath = $request->file('job_order_attachment')->store('public/vehicle_job_orders');
+        $filePath = $request->file('job_order_attachment')->store('public/maintenance_job_orders');
         if (!$filePath) {
             return back()->withErrors(['error_msg' => 'فشلت عملية رفع الملف المرفق']);
         }
@@ -387,11 +387,11 @@ class MaintenanceJobOrdersController extends Controller
         $storeName = 'مستودع الصيانة';
         $reportTitle_en = 'Job Order';
         $storeName_en = 'Maintenance Store';
-        $storeIssues = $card->issueOrder->issues->load(['item']);
+        $storeIssues = $card->issueOrder ? $card->issueOrder->issues->load(['item']) : [];
         $card->load(['location', 'user', 'receivedBy', 'works.user', 'works.employee']);
 
         $works = $card->works()->with(['employee', 'user'])->get();
-        $total_cost = doubleval($card->issueOrder->total_price) + doubleval($card->works()->sum('total_work_cost'));
+        $total_cost =  $card->issueOrder ? doubleval($card->issueOrder->total_price) :  doubleval($card->works()->sum('total_work_cost'));
 
         return view('maintenance::JobOrders.print', compact(['reportTitle', 'storeName', 'reportTitle_en', 'storeName_en', 'card', 'storeIssues',  'works', 'total_cost']));
     }

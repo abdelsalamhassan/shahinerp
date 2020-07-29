@@ -38,6 +38,9 @@
                 left:0;*/
             }
             /* ... the rest of the rules ... */
+    table, tr, td, th, tbody, thead, tfoot {
+        page-break-inside: avoid !important;
+    }
         }
         @font-face {
             font-family: 'droidkufi';
@@ -82,7 +85,10 @@
         .bg-primary{
             background-color: #a3b0c9;
         }
-    </style>
+    table, tr, td, th, tbody, thead, tfoot {
+        page-break-inside: avoid !important;
+    }
+</style>
 </head>
 <body>
 <div id="headcontainer">
@@ -104,6 +110,7 @@
     </table>
 </div>
 <div>
+   
     <fieldset style="direction: rtl;margin-top: 5px;text-align: center;">
         <legend style="font-size: 21px;font-weight: bold">بيانات أمر العمل</legend>
 
@@ -129,6 +136,8 @@
             </tbody>
         </table>
     </fieldset>
+    
+    @if($storeIssues)
     <fieldset style="direction: rtl;margin-top: 15px;text-align: center;">
         <legend style="font-size: 21px;font-weight: bold">قطع الغيار والمستلزمات</legend>
 
@@ -160,7 +169,8 @@
         </table>
 
     </fieldset>
-    
+    @endif
+    @if(count($works)>0)
     <fieldset style="direction: rtl;margin-top: 15px;text-align: center;">
         <legend style="font-size: 21px;font-weight: bold">المهام المنجزة</legend>
 
@@ -191,6 +201,7 @@
             </tbody>
         </table>
     </fieldset>
+    @endif
     <fieldset style="direction: rtl;margin-top: 15px;margin-bottom: 15px;text-align: center;">
         <legend style="font-size: 21px;font-weight: bold">الإجمالى</legend>
 
@@ -201,6 +212,42 @@
             </tr>
         </table>
     </fieldset>
+     <fieldset style="direction: rtl;margin-top: 5px;text-align: center;">
+        <legend style="font-size: 21px;font-weight: bold">تفاصيل بدأ العمل</legend>
+
+        <table class="JobOrder" align="center" style="width:100%;direction: rtl !important;font-size: large;" border="1">
+            <tbody>
+            <tr>
+                <th style="width:50%;" class="bg-primary txt-light">{{__('vms::vehicle.job_order_problem')}}</th>
+                <th style="width:50%;"  class="bg-primary txt-light">{{__('vms::vehicle.inspection_before_work')}}</th>
+            </tr>
+                
+                <tr>
+                     <td style="width:50%;">{{ $card->job_order_problem }}</td>
+                <td style="width:50%;">{{ $card->inspection_before_work }}</td>
+            </tr>
+          
+            </tbody>
+        </table>
+    </fieldset>
+     <fieldset style="direction: rtl;margin-top: 5px;text-align: center;">
+        <legend style="font-size: 21px;font-weight: bold">تفاصيل انهاء العمل</legend>
+
+        <table class="JobOrder" align="center" style="width:100%;direction: rtl !important;font-size: large;" border="1">
+            <tbody>
+          
+           <tr>
+              <th style="width:50%;"  class="bg-primary txt-light">{{__('vms::vehicle.work_performed')}}</th>
+                <th style="width:50%;"  class="bg-primary txt-light">{{__('vms::vehicle.inspection_after_work')}}</th></tr>
+            <tr>
+               
+                <td style="width:50%;">{{ $card->work_performed }}</td>
+                <td style="width:50%;">{{ $card->inspection_after_work }}</td>        
+            </tr>
+            </tbody>
+        </table>
+    </fieldset>
+    
 </div>
 <div id="footer"></div>
 <script src="{{asset('vendors/bower_components/jquery/dist/jquery.min.js')}}"></script>

@@ -69,7 +69,6 @@
                            <div  class="pills-struct">
                                 <ul role="tablist" class="nav nav-pills nav-pills-rounded" id="job_order_add_work_menu">
                                     <li class="active" role="presentation"><a aria-expanded="true" data-toggle="tab" id="add_human_work_table_lnk" role="tab" href="#add_human_work_table_tab" aria-expanded="false">{{__('الكادر البشرى')}}</a></li>
-                                    {{-- <li role="presentation"><a aria-expanded="false"  data-toggle="tab" role="tab" id="issue_quantities_tab_lnk" href="#issue_quantities_table_tab">{{__('صرف المواد و قطع الغيار')}}'vms::vehicle.StoreQuantities'</a></li> --}}
 
                                 </ul>
                                 <div class="tab-content" id="job_order_add_work_tab">
@@ -90,7 +89,7 @@
                                                     <div class="form-group col-md-4">
                                                         <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}الوقت المستغرق</label>
                                                         <div class="form-inline">
-                                                            <input name="work_hours" id="work_hours" type="number" min="0" max="12" class="form-control input-sm float-left" placeholder="HH" required >
+                                                            <input name="work_hours" id="work_hours" type="number" min="0"  class="form-control input-sm float-left" placeholder="HH" required >
                                                             <span class="bold">:</span>
                                                             <input name="work_minutes" id="work_minutes" type="number" min="0" max="59" class="form-control input-sm" placeholder="MM" required >
                                                         </div>
@@ -108,11 +107,7 @@
                                             </form>
                                         </div>
                                     </div>
-                                      {{-- <div id="issue_quantities_table_tab" class="tab-pane fade " role="tabpanel">
-                                        @if(count($storeIssues->issues))
-                                            @include('maintenance::issues.issues')
-                                        @endif
-                                    </div> --}}
+                                     
                                 </div>
                             </div>
                             <div class="clearfix"></div>
