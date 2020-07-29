@@ -6,6 +6,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Management\Entities\User;
 use Modules\Vms\Entities\JobOrderWork;
+use App\Employee;
+
 
 class MaintenanceJobOrder extends Model
 {
@@ -18,6 +20,7 @@ class MaintenanceJobOrder extends Model
         'inspection_before_work',
         'work_performed',
         'inspection_after_work',
+        'work_received_by',
         'added_by',
     ];
 
@@ -26,10 +29,10 @@ class MaintenanceJobOrder extends Model
         return $this->belongsTo(User::class, 'added_by');
     }
 
-    
+
     public function receivedBy()
     {
-        return $this->belongsTo(User::class, 'work_received_by');
+        return $this->belongsTo(Employee::class,'work_received_by');
     }
 
     public function maintaenanceManager()

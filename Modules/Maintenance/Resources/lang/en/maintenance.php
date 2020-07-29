@@ -189,13 +189,18 @@ return [
 
     //JobOrder
     'job_location' => 'Job Location',
-    'maintenanceCards'=>'Maintenance Cards',
-    'create_work_location'=> 'Create Work Location',
-    'edit_work_location'=> 'Edit Work Location',
-    'note'=> 'Note',
-    'locations'=>'Locations',
-    'Job_location' =>'Job Location',
-    'chooseDoL' =>'Choose Department or Location',
-    'choose_emp' =>'Choose Reciever Employee',
-    
+    'maintenanceCards' => 'Maintenance Cards',
+    'create_work_location' => 'Create Work Location',
+    'edit_work_location' => 'Edit Work Location',
+    'note' => 'Note',
+    'locations' => 'Locations',
+    'edit_location' => 'Edit Location',
+    'save_location' => 'Save Location',
+    'Job_location' => 'Job Location',
+    'chooseDoL' => 'Choose Department or Location',
+    'choose_emp' => 'Choose Reciever Employee',
+    'recived_by' => 'Recieved BY',
+    'received_by' => 'Recieved BY',
+    'closed_at' => 'Closed At',
+    'closed_by' => 'Closed By',
 ];

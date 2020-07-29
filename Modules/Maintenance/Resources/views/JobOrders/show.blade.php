@@ -18,12 +18,31 @@
                             </div>
                             <div class="table-wrap">
                                 <div class="table-responsive">
-                                    <table class="table table-condensed table-hover table-bordered display txt-center" >
+                                    <table class="table table-condensed table-hover table-bordered display txt-center">
                                         <tbody>
                                             <tr>
-                                                <th style="width:11%;" class="bg-primary txt-light">{{__('vms::vehicle.vjob_number')}}</th>
-                                                <td style="width:22%;">{{ $card->job_order_number }}</td>
+                                                <th style="width:7%;" class="bg-primary txt-light">{{__('vms::vehicle.vjob_number')}}</th>
+                                                <td style="width:11%;">{{ $card->job_order_number }}</td>
+                                                <th style="width:7%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.Job_location')}}</th>
+                                                <td style="width:11%;direction: ltr !important;" >{{  $card->location->en_name.'/'.$card->location->ar_name}}</td>
+                                                <th style="width:7%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.date')}}</th>
+                                                <td style="width:11%;">{{$card->job_order_date}}</td>
+                                                <th style="width:7%;" class="bg-primary txt-light">{{__('maintenance::maintenance.added_by')}}</th>
+                                                <td style="width:11%;">{{ $card->user->name }}</td>
                                             </tr>
+                                            @if($card->is_closed)
+                                                <tr>
+                                                    <th style="width:7%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.received_by')}}</th>
+                                                    <td style="width:11%;direction: ltr !important;" >{{$card->receivedBy->employee_number }} - {{$card->receivedBy->employee_name }}</td>
+                                                    <th style="width:7%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.closed_by')}}</th>
+                                                    <td style="width:11%;">{{ $card->maintaenanceManager->name }}</td>
+                                                    <th style="width:7%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.closed_at')}}</th>
+                                                    <td style="width:11%;direction: ltr !important;" >{{ $card->closed_at }}</td>
+                                                    <th style="width:7%;" class="bg-primary txt-light">{{__('maintenance::maintenance.total_price')}}</th>
+                                                    <td style="width:11%;">{{ $card->total_amount }}</td>
+                                                </tr>
+                                            @endif
+
                                         </tbody>
                                     </table>
                                 </div>
@@ -207,18 +226,20 @@
                             </div>
                             @if(!$card->is_closed && ($card->issueOrder || count($card->works)>0 ))
                             <div class="form-wrap pt-30">
-                                <form action="{{url('/maintenance')}}/JobOrders/{{$card->id}}/close" method="post" name="frm_close_job_order" id="frm_close_job_order">
-                                    @csrf
-                                    <div class="row">
+                                 <div class="row">
                                             <div class="col-md-4">
 
                                             </div>
+                                <form action="{{url('/maintenance')}}/JobOrders/{{$card->id}}/close" method="post" >
+                                    @csrf
+                                    @method('put')
+                                   
                                             <div class="form-group col-md-4">
-                                                <label class="control-label mb-10 text-left">إسم الموظف</label>
-                                                <select name="receiver" id="receiver" class="form-control select2" required>
+                                                <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.recived_by')}}</label>
+                                                <select name="receiver" id="receiver" class="form-control select2"  required>
                                                     <option value="" >{{__('maintenance::maintenance.choose_emp')}}</option>
                                                     @forelse($employees as $employee)
-                                                        <option value="{{$employee->id}}" >{{$employee->employee_number }} - {{$employee->employee_name }}</option>
+                                                        <option value="{{$employee->id}}" >{{ $employee->employee_number }} - - {{ $employee->employee_name }}</option>
                                                     @empty
                                                     @endforelse
                                                 </select>
@@ -229,11 +250,11 @@
                                                     <i class="fa fa-archive"></i>
                                                 </button>
                                             </div>
-                                            <div class="col-md-4">
+                                </form>
+                                  <div class="col-md-4">
 
                                             </div>
                                     </div>
-                                </form>
                             </div>
                             @endif
                         </div>

@@ -24,7 +24,7 @@ class MaintenanceJobOrdersController extends Controller
         if (!Auth::user()->hasPermission('Job Orders', 'Read') && !Auth::user()->hasPermission('Job Orders', 'Create')) {
             abort(403);
         }
-        $cards = MaintenanceJobOrder::with(['user', 'works', 'issueOrder', 'location'])->latest()->get();
+        $cards = MaintenanceJobOrder::with(['user', 'receivedBy', 'works', 'issueOrder', 'location'])->latest()->get();
         $locations = MaintenanceWorkLocation::all();
 
         $pageTitle = 'أوامر العمل';
@@ -90,7 +90,7 @@ class MaintenanceJobOrdersController extends Controller
             abort(403);
         }
         $pageTitle = 'تفاصيل أمر العمل';
-        $card->load(['user', 'works.user', 'works.employee', 'location']);
+        $card->load(['user', 'receivedBy', 'works.user', 'works.employee', 'location']);
         $employees = Employee::where([
             'current_state' => 1,
             'emp_on_job' => true,
@@ -312,7 +312,7 @@ class MaintenanceJobOrdersController extends Controller
             'inspection_before_work' => 'string|nullable',
             'work_performed' => 'string|nullable',
             'inspection_after_work' => 'string|nullable',
-            'receiver'=>'required|integer'
+            'receiver' => 'required|integer',
         ]);
 
         if (!$card->job_order_problem || !$card->inspection_before_work || !$card->work_performed || !$card->inspection_after_work || $card->is_closed) {
@@ -384,11 +384,11 @@ class MaintenanceJobOrdersController extends Controller
             abort(403);
         }
         $reportTitle = 'أمر العمل';
-        $storeName = 'مستودع الورشة';
+        $storeName = 'مستودع الصيانة';
         $reportTitle_en = 'Job Order';
-        $storeName_en = 'Workshop Store';
+        $storeName_en = 'Maintenance Store';
         $storeIssues = $card->issueOrder->issues->load(['item']);
-        $card->load(['location', 'user', 'works.user', 'works.employee']);
+        $card->load(['location', 'user', 'receivedBy', 'works.user', 'works.employee']);
 
         $works = $card->works()->with(['employee', 'user'])->get();
         $total_cost = doubleval($card->issueOrder->total_price) + doubleval($card->works()->sum('total_work_cost'));

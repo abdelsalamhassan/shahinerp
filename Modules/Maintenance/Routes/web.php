@@ -208,7 +208,7 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     Route::get('JobOrders/{card}', 'MaintenanceJobOrdersController@show');
     Route::get('JobOrders/{card}/edit', 'MaintenanceJobOrdersController@edit');
     Route::post('JobOrders/{card}/addHumanWork', 'MaintenanceJobOrdersController@addJobOrderWork');
-    Route::post('JobOrders/{card}/close', 'MaintenanceJobOrdersController@closeJobOrder');
+    Route::put('JobOrders/{card}/close', 'MaintenanceJobOrdersController@closeJobOrder');
     Route::post('JobOrders/{card}/save', 'MaintenanceJobOrdersController@saveJobOrder');
     Route::put('JobOrders/{card}', 'MaintenanceJobOrdersController@update');
     Route::get('JobOrders/{card}/download', 'MaintenanceJobOrdersController@downloadJobOrderAttachment');

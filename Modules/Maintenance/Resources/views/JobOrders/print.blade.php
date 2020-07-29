@@ -114,8 +114,8 @@
                 <td style="width:22%;">{{ $card->job_order_number }}</td>
                 <th style="width:11%;"  class="bg-primary txt-light">{{__('vms::vehicle.vehicle_service_location_id')}}</th>
                 <td>{{ $card->location->ar_name.'/'.$card->location->en_name }}</td>
-                <th style="width:11%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.recived_by')}}</th>
-                <td>{{ $card->receivedBy->name }}</td>
+                <th style="width:11%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.received_by')}}</th>
+                <td>{{$card->receivedBy->employee_number }} - {{$card->receivedBy->employee_name }}</td>
             </tr>
           
             <tr>
@@ -136,10 +136,9 @@
             <thead class="bg-primary txt-light">
             <tr>
                 <th>#</th>
+                <th>{{__('maintenance::maintenance.entry_code')}}</th>
+                <th>{{__('maintenance::maintenance.item_description')}}</th>
                 <th>{{__('vms::vehicle.item_type')}}</th>
-                <th>{{__('vms::vehicle.part_number')}}</th>
-                <th>{{__('vms::vehicle.trade_mark')}}</th>
-                <th>{{__('vms::vehicle.unit')}}</th>
                 <th>{{__('vms::vehicle.quantity')}}</th>
                 <th>{{__('vms::vehicle.total_price')}}</th>
             </tr>
@@ -149,11 +148,10 @@
             @forelse($storeIssues as $issue)
                 <tr>
                     <td>{{$loop->iteration}}</td>
-                    <td>{{ $issue->item->types->type_name_ar.'/'.$issue->item->types->type_name_en}}</td>
-                    <td>{{ $issue->item->item_description }}</td>
                     <td>{{ $issue->entry->code }}</td>
-                    <td>{{ $issue->item->itemSecondaryUnit->unit_name_ar.'/'.$issue->item->itemSecondaryUnit->unit_name_en }}</td>
-                    <td>{{$issue->secondary_quantity}}</td>
+                    <td>{{ $issue->item->item_description }}</td>
+                    <td>{{ $issue->item->types->type_name_ar.'/'.$issue->item->types->type_name_en}}</td>
+                    <td>{{$issue->secondary_quantity}} - {{ $issue->item->itemSecondaryUnit->unit_name_ar.'/'.$issue->item->itemSecondaryUnit->unit_name_en }}</td>
                     <td>{{$issue->total_price}}</td>
                 </tr>
             @empty
@@ -207,9 +205,9 @@
 <div id="footer"></div>
 <script src="{{asset('vendors/bower_components/jquery/dist/jquery.min.js')}}"></script>
 <script>
-    /*$(document).ready(function () {
+    $(document).ready(function () {
         window.print();
-    });*/
+    });
 </script>
 </body>
 </html>
