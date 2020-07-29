@@ -38,9 +38,9 @@
                 left:0;*/
             }
             /* ... the rest of the rules ... */
-    table, tr, td, th, tbody, thead, tfoot {
-        page-break-inside: avoid !important;
-    }
+            table, tr, td, th, tbody, thead, tfoot {
+                page-break-inside: avoid !important;
+            }
         }
         @font-face {
             font-family: 'droidkufi';
@@ -154,14 +154,14 @@
             </thead>
 
             <tbody>
-            @forelse($storeIssues as $issue)
+            @forelse($storeIssues as $ )
                 <tr>
-                    <td>{{$loop->iteration}}</td>
+                    <td>{{$loop->iteration }}</td>
                     <td>{{ $issue->entry->code }}</td>
                     <td>{{ $issue->item->item_description }}</td>
-                    <td>{{ $issue->item->types->type_name_ar.'/'.$issue->item->types->type_name_en}}</td>
-                    <td>{{$issue->secondary_quantity}} - {{ $issue->item->itemSecondaryUnit->unit_name_ar.'/'.$issue->item->itemSecondaryUnit->unit_name_en }}</td>
-                    <td>{{$issue->total_price}}</td>
+                    <td>{{ $issue->item->types->type_name_ar.'/'.$issue->item->types->type_name_en }}</td>
+                    <td>{{ $issue->secondary_quantity }} - {{ $issue->item->itemSecondaryUnit->unit_name_ar.'/'.$issue->item->itemSecondaryUnit->unit_name_en }}</td>
+                    <td>{{ $issue->total_price }}</td>
                 </tr>
             @empty
             @endforelse

@@ -253,6 +253,34 @@
             </tr>
         </table>
     </fieldset>
+    <fieldset style="direction: rtl;margin-top: 15px;margin-bottom: 15px;text-align: center;">
+        <legend style="font-size: 21px;font-weight: bold">الإجمالى</legend>
+
+        <table style="width: 100%;text-align:center;font-size:large;direction: rtl;font-weight: bold;" border="1" >
+            <tr>
+                <td class="bg-primary txt-light" style="width: 30%;">إجمالى تكلفة أمر العمل</td>
+                <td>{{$total_cost}}</td>
+            </tr>
+        </table>
+    </fieldset>
+    <fieldset style="direction: rtl;margin-top: 5px;text-align: center;">
+        <legend style="font-size: 21px;font-weight: bold">تفاصيل بدأ العمل</legend>
+
+        <table class="JobOrder" align="center" style="width:100%;direction: rtl !important;font-size: large;" border="1">
+            <tbody>
+            <tr>
+                <th style="width:50%;" class="bg-primary txt-light">{{__('vms::vehicle.job_order_problem')}}</th>
+                <th style="width:50%;"  class="bg-primary txt-light">{{__('vms::vehicle.inspection_before_work')}}</th>
+            </tr>
+
+            <tr>
+                <td style="width:50%;">{{ $card->job_order_problem }}</td>
+                <td style="width:50%;">{{ $card->inspection_before_work }}</td>
+            </tr>
+
+            </tbody>
+        </table>
+    </fieldset>
 </div>
 <div id="footer"></div>
 <script src="{{asset('vendors/bower_components/jquery/dist/jquery.min.js')}}"></script>
