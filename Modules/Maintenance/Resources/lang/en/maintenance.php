@@ -196,5 +196,6 @@ return [
     'locations'=>'Locations',
     'Job_location' =>'Job Location',
     'chooseDoL' =>'Choose Department or Location',
+    'choose_emp' =>'Choose Reciever Employee',
     
 ];

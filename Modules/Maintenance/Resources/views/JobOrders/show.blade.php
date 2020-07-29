@@ -214,15 +214,14 @@
 
                                             </div>
                                             <div class="form-group col-md-4">
-                                                                <label class="control-label mb-10 text-left">إسم الموظف</label>
-                                                                <select name="receiver" id="receiver" class="form-control select2" required>
-                                                                    <option value="" >{{__('mainteance::mainteance.choose.emp')}}</option>
-
-                                                                    @forelse($employees as $employee)
-                                                                        <option value="{{$employee->id}}" >{{$employee->employee_number }} - {{$employee->employee_name }}</option>
-                                                                    @empty
-                                                                    @endforelse
-                                                                </select>
+                                                <label class="control-label mb-10 text-left">إسم الموظف</label>
+                                                <select name="receiver" id="receiver" class="form-control select2" required>
+                                                    <option value="" >{{__('maintenance::maintenance.choose_emp')}}</option>
+                                                    @forelse($employees as $employee)
+                                                        <option value="{{$employee->id}}" >{{$employee->employee_number }} - {{$employee->employee_name }}</option>
+                                                    @empty
+                                                    @endforelse
+                                                </select>
                                             </div>
                                             <div class="col-md-1 pt-30">
                                                 <button type="submit" class="btn btn-primary btn-icon btn-icon-anim">

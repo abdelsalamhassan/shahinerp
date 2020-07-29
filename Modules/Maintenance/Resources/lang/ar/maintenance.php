@@ -195,6 +195,8 @@ return [
     'edit_work_location' => 'تعديل مكان العمل',
     'note' => 'ملاحظات',
     'locations' => 'الاماكن',
-     'Job_location' => 'مكان العمل',
+    'Job_location' => 'مكان العمل',
     'chooseDoL' => 'اختر قسم او مكان للعمل',
+    'choose_emp' =>'اختر موظف للاستلام',
+
 ];
