@@ -1,4 +1,4 @@
-@extends('kitcheninventory::reports.main')
+@extends('vms::reports.main')
 
 @section('content')
 
