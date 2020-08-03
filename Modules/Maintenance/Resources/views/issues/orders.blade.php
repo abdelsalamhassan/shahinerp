@@ -1,7 +1,6 @@
 @extends('layouts.main')
 
 @section('addStyles')
-    {{--<link href="{{Module::asset('Vms:css/vehicle.css')}}" rel="stylesheet" type="text/css"/>--}}
     <style>
         button#createOrder span i {
             color: #ffffff;
@@ -123,13 +122,13 @@
     <!-- /DataTable Row -->
 
     <!-- Issue Free Material Modal -->
-    <div id="modal_issue_order" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    <div id="modal_issue_order" class="modal  fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
          aria-hidden="true" style="display: none;">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
                     <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
-                    <h5 class="modal-title">اختر تاريخ امر الصرف</h5>
+                    <h5 class="modal-title">Issue Order Details</h5>
                 </div>
                 <div class="modal-body">
                     <div class="form-wrap">
@@ -137,21 +136,34 @@
                             @csrf
                             <div class="row">
 
-                                <div class="form-group col-md-6">
-                                    <label class="control-label mb-10 text-left">تاريخ امر الصرف</label>
+                                <div class="form-group col-md-12">
+                                    <label class="control-label mb-10 text-left">Issue Oreder Date</label>
                                     <div class="input-group date">
                                         <input name="orderDate" id="orderDate" type="text"
                                                class="form-control  orderDatePicker" required>
                                         <span class="input-group-addon">
-																	<span class="fa fa-calendar"></span>
-																</span>
+										<span class="fa fa-calendar"></span>
+										</span>
                                     </div>
                                 </div>
+                            </div>
+                            <div class="row">
+                                    <div class="form-group col-md-6">
+                                        <label class="control-label mb-10 text-left">  {{__('maintenance::maintenance.request_type')}} </label>
+                                        <select name="issueType" id="IssueType" class="select2 form-control">
+                                        <option value="">Choose Issue Order For:</option>
+                                        <option value="maintenanceJobOrder">Job Order</option>
+                                        <option value="maintenanceRequest">Maintenance Request</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group col-md-6" id="TypeSelect"> 
+                                    </div>
 
                             </div>
 
                             <div class="form-group pt-30 col-md-2">
-                                <button type="submit" class="btn btn-primary btn-icon-anim">إضافة</button>
+                                <button type="submit" class="btn btn-primary btn-icon-anim">Create</button>
                             </div>
                         </form>
                     </div>
@@ -168,48 +180,65 @@
 @endsection
 
 
-@section('addScripts')
+@section('addCustomScripts')
     <script>
         $(document).ready(function () {
 
             var today = new Date();
             today.setDate(today.getDate());
 
-            $('input.txt_date_input').datetimepicker({
-                format: 'YYYY-MM-DD'
-            });
-
             $('input.orderDatePicker').datetimepicker({
                 format: 'YYYY-MM-DD',
-                maxDate: today
-                
+                maxDate: today 
             });
-
-            $('a.btn_canthel_auth').click(function (e) {
-                e.preventDefault();
-                var href = $(this).attr('href');
-                swal({
-                    title: "هل تريد حقا إلغاء التفويض ؟",
-                    text: "سيتم تحويل حالة التفويض إلى لاغى",
-                    type: "warning",
-                    showCancelButton: true,
-                    dangerMode: true,
-                    confirmButtonText: "موافقة",
-                    confirmButtonColor: "red",
-                    cancelButtonText: "إلغاء",
-                    closeOnConfirm: false
-                }, function (isConfirmed) {
-                    if (isConfirmed) {
-                        window.location.href = href;
-                    } else {
-                        return false;
-                    }
-                });
-            });
-
+      
             $('#createOrder').click(function () {
                 $('div#modal_issue_order').modal();
             });
+
+
+        // Select Issue Order Type 
+
+            $('#IssueType').on('change',function(){
+
+                if($(this).val()=="maintenanceJobOrder")
+                {
+                    $('#TypeSelect').empty();
+                    $('#TypeSelect').append(
+                                                '<label class="control-label mb-10 text-left">  {{__('maintenance::maintenance.JobNumber')}} </label>'+
+                                                '<select name="jobNumber" id="JobNumber" class="select2 form-control">'+
+                                                '<option value="">Choose Job Order</option>'+
+                                                '@forelse($jobOrders as $job)'+
+                                                '<option value="{{$job->id}}">{{ $job->job_order_number." ".$job->location->ar_name.' '.$job->location->en_name }}</option>'+
+                                                '@empty'+
+                                                '@endforelse'+
+                                                '</select>'
+                                            )
+                    $('#JobNumber').select2();
+
+                }
+                else if($(this).val()=="maintenanceRequest")
+                {
+                    $('#TypeSelect').empty();
+                    $('#TypeSelect').append(
+                                                '<label class="control-label mb-10 text-left">  {{__('maintenance::maintenance.RequestNumber')}} </label>'+
+                                                '<select name="requestNumber" id="RequestNumber" class="select2 form-control">'+
+                                                '<option value="">Choose Maintenance Requests</option>'+
+                                                '@forelse($maintenanceRequests as $request)'+
+                                                '<option value="{{$request->id}}">{{ $request->request_number }}</option>'+
+                                                '@empty'+
+                                                '@endforelse'+
+                                                '</select>'
+                                            )
+                    $('#RequestNumber').select2();
+                }else
+                {
+                    $('#TypeSelect').empty();
+                }
+                
+            });
+
+        // END Select Issue Order Type 
 
             $('button.frm_del_vClassification_submit').click(function () {
                 var clickedButton = $(this);

@@ -35,7 +35,7 @@
                                                         <label for="">{{__('maintenance::maintenance.english_shelve_name')}}</label>
                                                         <input type="text" name="shelve_name_en"  class="form-control input-sm" value="{{$shelve->shelve_name_en}}">
                                                  </div>
-                                                 <div class="form-group col-md-2">
+                                                 <div class="form-group">
                                                         <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.storage_name')}} </label>
                                                         <select name="maintenance_storage_id" id="maintenance_storage_id" required class="select2" style="direction: ltr">
                                                                <option>{{__('maintenance::maintenance.choose')}} </option>

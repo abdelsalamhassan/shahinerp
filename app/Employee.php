@@ -6,6 +6,10 @@ use function doubleval;
 use Illuminate\Database\Eloquent\Model;
 use function intval;
 use MichaelAChrisco\ReadOnly\ReadOnlyTrait;
+use Modules\Maintenance\Entities\maintenanceJobOrder;
+use Modules\Maintenance\Entities\MaintenanceRequest;
+use Modules\Vms\Entities\VehicleMaintenanceJobOrder;
+
 
 class Employee extends Model
 {
@@ -43,5 +47,20 @@ class Employee extends Model
 
     public function getEmployeeNumberAttribute($value){
         return intval($value);
+    }
+
+    public function vechicleJobOrder()
+    {
+        return $this->belongsToMany(VehicleMaintenanceJobOrder::class, 'job_order_works', 'employee_id', 'type_id')->where('type', 'vehicleJO');
+    }
+
+    public function maintenanceJobOrder()
+    {
+        return $this->belongsToMany(MaintenanceJobOrder::class, 'job_order_works', 'employee_id', 'type_id')->where('type', 'maintenanceJO');
+    }
+
+    public function maintenanceRequest()
+    {
+        return $this->belongsToMany(MaintenanceRequest::class, 'job_order_works', 'employee_id', 'type_id')->where('type', 'maintenanceMR');
     }
 }

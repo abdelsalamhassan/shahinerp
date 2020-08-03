@@ -322,8 +322,8 @@
                                                 (($purchaseRequest->is_stores_approved === null)    && Auth::user()->hasPermission('Stores Approval','Update')) ||
                                                 (($purchaseRequest->is_stores_approved              && $purchaseRequest->is_purchases_approved === null)        && Auth::user()->hasPermission('Purchases Approval','Update')) ||
                                                 (($purchaseRequest->is_purchases_approved           && $purchaseRequest->is_finance_approved === null           && Auth::user()->hasPermission('Finance Approval','Update'))) ||
-                                                (($purchaseRequest->is_finance_approved           && $purchaseRequest->is_cfo_approved === null           && Auth::user()->hasPermission('CFO Approval','Update'))) ||
-                                                (($purchaseRequest->is_cfo_approved             && $purchaseRequest->is_approved === null)                  && Auth::user()->hasPermission('Management Approval','Update'))
+                                                (($purchaseRequest->is_finance_approved             && $purchaseRequest->is_cfo_approved === null           && Auth::user()->hasPermission('CFO Approval','Update'))) ||
+                                                (($purchaseRequest->is_cfo_approved                 && $purchaseRequest->is_approved === null)                  && Auth::user()->hasPermission('Management Approval','Update'))
                                             )
                                         )
                                             <div class="form-group inline-block">

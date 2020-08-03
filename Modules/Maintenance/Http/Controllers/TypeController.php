@@ -6,6 +6,7 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Modules\Maintenance\Entities\MaintenanceType;
+use Illuminate\Validation\Rule;
 
 class TypeController extends Controller
 {
@@ -96,8 +97,21 @@ class TypeController extends Controller
             abort(403);
         }
         $request->validate([
-           'type_name_ar'=>'required|string|min:2|unique:maintenance_types,type_name_ar'.$type->id,
-            'type_name_en'=>'required|string|min:2|unique:maintenance_types,type_name_en'.$type->id,
+          // 'type_name_ar'=>'required|string|min:2|unique:maintenance_types,type_name_ar'.$type->id,
+            'type_name_ar' => [
+                'required',
+                'string',
+                'min:2',
+                Rule::unique('maintenance_types')->ignore($type->id)
+            ],
+            
+           // 'type_name_en'=>'required|string|min:2|unique:maintenance_types,type_name_en'.$type->id,
+            'type_name_en' => [
+                'required',
+                'string',
+                'min:2',
+                Rule::unique('maintenance_types')->ignore($type->id)
+            ],
         ]);
         $type->type_name_ar = $request->type_name_ar;
         $type->type_name_en = $request->type_name_en;

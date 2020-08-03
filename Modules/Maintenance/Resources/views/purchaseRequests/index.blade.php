@@ -1,12 +1,11 @@
 @extends('layouts.main')
 
 @section('addStyles')
-    {{--<link href="{{Module::asset('Vms:css/vehicle.css')}}" rel="stylesheet" type="text/css"/>--}}
 <style>
-    button#btn_create_new_request span i{
+    button#createPR span i{
         color: #ffffff;
     }
-    button#btn_create_new_request:hover > span i{
+    button#createPR:hover > span i{
         color: #d2252b;
     }
 </style>
@@ -54,25 +53,38 @@
                                     </thead>
 
                                     <tbody>
-                                    @forelse($maintenanceRequests as $request)
+                                    @forelse($purhacseRequests as $request)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
                                             <td class="font-weight-bold">{{$request->request_number}}</td>
                                             <td>{{$request->request_date}}</td>
                                             <td>
                                                 @if(!$request->is_saved)
-                                                    <span class="label label-default font-15 bold">تحت الإنشاء {{__('maintenance::maintenance.under_creation')}}</span>
-
-                                                @elseif($request->is_approved === null)
-                                                    <span class="label label-primary font-15 bold">بإنتظار موافقة المالية  {{__('maintenance::maintenance.finance_agree')}}</span>
-
-                                                @elseif(!$request->is_approved)
-                                                    <span class="label label-danger font-15 bold"> {{__('maintenance::maintenance.finance_reject')}}</span>
-
+                                                    <span class="label label-default font-15 bold">{{__('vms::vehicle.under_construction')}}</span>
+                                                @elseif($request->is_stores_approved === null)
+                                                    <span class="label label-primary font-15 bold">{{__('vms::vehicle.pending_store_approval')}}</span>
+                                                @elseif(!$request->is_stores_approved)
+                                                    <span class="label label-danger font-15 bold">{{__('vms::vehicle.canceled_from_store')}}</span>
+                                                @elseif($request->is_purchases_approved === null)
+                                                    <span class="label label-primary font-15 bold">{{__('vms::vehicle.pending_sales_approval')}}</span>
+                                                @elseif(!$request->is_purchases_approved)
+                                                    <span class="label label-danger font-15 bold">{{__('vms::vehicle.canceled_from_sales')}}</span>
+                                                @elseif($request->is_finance_approved === null)
+                                                    <span class="label label-primary font-15 bold">{{__('vms::vehicle.pending_finance_approval')}}</span>
+                                                @elseif(!$request->is_finance_approved)
+                                                    <span class="label label-danger font-15 bold">{{__('vms::vehicle.canceled_from_finance')}}</span>
+                                                @elseif($request->is_cfo_approved === null)
+                                                    <span class="label label-primary font-15 bold">{{__('vms::vehicle.pending_cfo_finance_approval')}}</span>
+                                                @elseif(!$request->is_cfo_approved)
+                                                    <span class="label label-danger font-15 bold">{{__('vms::vehicle.canceled_from_cfo_finance')}}</span>
+                                                @elseif($request->is_approved===null)
+                                                    <span class="label label-default font-15 bold">{{__('vms::vehicle.pending_ceo_approval')}}</span>
                                                 @elseif($request->is_approved)
-                                                    <span class="label label-success font-15 bold"> {{__('maintenance::maintenance.accepted')}}</span>
+                                                    <span class="label label-success font-15 bold">{{__('vms::vehicle.ceo_approved')}}</span>
+                                                @elseif(!$request->is_approved)
+                                                    <span class="label label-danger font-15 bold">{{__('vms::vehicle.canceled_from_ceo')}}</span>
                                                 @else
-                                                    <span class="label label-warning font-15 bold">{{__('maintenance::maintenance.unknown')}}</span>
+                                                    <span class="label label-warning font-15 bold">{{__('vms::vehicle.not_defined')}}</span>
                                                 @endif
                                             </td>
                                             <td>{{$request->request_notes}}</td>
@@ -91,7 +103,7 @@
                                                             <i class="fa fa-download"></i>
                                                         </button>
                                                     </a>
-                                                @endif
+                                                @endif 
                                                 @if(!$request->is_saved)
                                                 <form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/purchase_requests/{{$request->id}}">
                                                     @csrf
@@ -115,39 +127,17 @@
         </div>
     </div>
     <!-- /DataTable Row -->
+
+
+    
+
+
 @endsection
 
 
-@section('addScripts')
+@section('addCustomScripts')
     <script>
         $(document).ready(function(){
-
-            $('input.txt_date_input').datetimepicker({
-                format: 'YYYY-MM-DD'
-            });
-
-            $('a.btn_canthel_auth').click(function(e){
-                e.preventDefault();
-                var href = $(this).attr('href');
-                swal({
-                    title: "هل تريد حقا إلغاء التفويض ؟",
-                    text: "سيتم تحويل حالة التفويض إلى لاغى",
-                    type: "warning",
-                    showCancelButton: true,
-                    dangerMode: true,
-                    confirmButtonText: "موافقة",
-                    confirmButtonColor: "red",
-                    cancelButtonText: "إلغاء",
-                    closeOnConfirm: false
-                }, function(isConfirmed){
-                    if(isConfirmed){
-                        window.location.href=href;
-                    }else{
-                        return false;
-                    }
-                });
-            });
-
             $('button.frm_del_vClassification_submit').click(function(){
                 var clickedButton = $(this);
                 swal({

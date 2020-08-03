@@ -28,7 +28,7 @@ class MaintenanceIssue extends Model
 
     public function entry()
     {
-        return $this->belongsTo(MaintenanceEntry::class);
+        return $this->belongsTo(MaintenanceEntry::class , 'entry_id' );
     }
 
     public function item()

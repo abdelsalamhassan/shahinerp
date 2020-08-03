@@ -54,7 +54,7 @@ class VehicleMaintenanceJobOrderController extends Controller
             'km_reading'            => 'required|integer|min:1',
             'driver_id'             => 'required|integer|exists:vehicle_drivers,id',
             'job_order_attachment'  => 'nullable|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
-            'job_order_notes'       => 'string|nullable'
+//            'job_order_notes'       => 'string|nullable'
         ]);
         $vehicleOpenCard = VehicleMaintenanceJobOrder::where([
             'is_closed' => false,
@@ -71,7 +71,7 @@ class VehicleMaintenanceJobOrderController extends Controller
             'vehicle_id'        => $request->vehicle_id,
             'km_reading'        => $request->km_reading,
             'driver_id'         => $request->driver_id,
-            'job_order_notes'   => $request->card_notes,
+//            'job_order_notes'   => $request->card_notes,
             'added_by'          => Auth::user()->id
         ]);
         if($request->hasFile('job_order_attachment')){
@@ -158,7 +158,7 @@ class VehicleMaintenanceJobOrderController extends Controller
             'km_reading'            => 'required|integer|min:1',
             'driver_id'             => 'required|integer|exists:vehicle_drivers,id',
             'job_order_attachment'  => 'nullable|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
-            'job_order_notes'       => 'string|nullable'
+//            'job_order_notes'       => 'string|nullable'
         ]);
 
         if($card->is_closed){
@@ -192,7 +192,7 @@ class VehicleMaintenanceJobOrderController extends Controller
         $card->vehicle_id        = $request->vehicle_id;
         $card->km_reading        = $request->km_reading;
         $card->driver_id         = $request->driver_id;
-        $card->job_order_notes   = $request->card_notes;
+//        $card->job_order_notes   = $request->card_notes;
 
         if($card->save()){
             return back()->with('success_msg','تمت عملية تعديل أمر العمل بنجاح');
@@ -262,7 +262,8 @@ class VehicleMaintenanceJobOrderController extends Controller
         $total_cost = $tot_hours * $hour_cost;
 
         $job_work = new JobOrderWork([
-            'job_order_id'      => $card->id,
+            'type_id'      => $card->id,
+            'type'      => 'vehicleJO',
             'employee_id'       => $request->employee_id,
             'work_description'  => $request->work_description,
             'work_hours'        => $request->work_hours,
@@ -313,13 +314,16 @@ class VehicleMaintenanceJobOrderController extends Controller
         if(!Auth::user()->hasPermission('Job Orders','Update')){
             abort(403);
         }
-        if(!$work->jobOrder || $work->jobOrder->is_closed){
-            return back()->withErrors(['error_msg'=>'Inavlid Job Order or Job Order is closed']);
-        }else{
-            if($work->delete()){
-                return back()->with('success_msg','تمت عملية حذف العمل بنجاح');
+        if($work->type == "vehicleJO"){
+            $jobOrder = VehicleMaintenanceJobOrder::findOrFail($work->type_id);
+            if($jobOrder->is_closed){
+                return back()->withErrors(['error_msg'=>'Job Order is closed']);
             }else{
-                return back()->withErrors(['error_msg'=>'فشلت عملية حذف العمل']);
+                if($work->delete()){
+                    return back()->with('success_msg','تمت عملية حذف العمل بنجاح');
+                }else{
+                    return back()->withErrors(['error_msg'=>'فشلت عملية حذف العمل']);
+                }
             }
         }
     }

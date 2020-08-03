@@ -11,10 +11,10 @@ class UsersTableSeeder extends Seeder
      */
     public function run()
     {
-		DB::table('users')->insert([
-			'name' => 'admin',
-			'email' => 'admin@admin.com',
-			'password' => bcrypt('admin@123'),
-		]);
+        DB::table('users')->insert([
+            'name' => 'admin',
+            'email' => 'admin@admin.com',
+            'password' => bcrypt('admin@123'),
+        ]);
     }
 }

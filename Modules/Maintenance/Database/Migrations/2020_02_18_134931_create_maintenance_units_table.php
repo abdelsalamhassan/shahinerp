@@ -31,5 +31,6 @@ class CreateMaintenanceUnitsTable extends Migration
     public function down()
     {
         Schema::dropIfExists('maintenance_units');
+        
     }
 }

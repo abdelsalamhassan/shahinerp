@@ -1,7 +1,6 @@
 <?php
 
 return [
-
     //General
        'add' => 'اضافه',
        'options' => 'الخيارات',
@@ -15,15 +14,14 @@ return [
        'print' => 'طباعه',
       'save' => 'حفظ',
       'no' => 'لا',
-      'yes' =>'نعم',
-      'close'=> 'اغلاق',
-      'delete_element'=> 'هل تريد حقا حذف العنصر ؟',
+      'yes' => 'نعم',
+      'close' => 'اغلاق',
+      'delete_element' => 'هل تريد حقا حذف العنصر ؟',
       'remove_element' => 'سيتم حذف العنصر نهائيا ؟',
       'photo' => 'الصورة',
       'user' => 'المستخدم',
-      'date' => 'التاريخ ' ,
-
-
+      'date' => 'التاريخ ',
+      'price' => 'السعر',
 
     //Units
        'add_new_unit' => 'إضافة وحده جديده',
@@ -35,7 +33,7 @@ return [
     //Types
     'add_new_type' => 'اضافة نوع جديد',
     'arabic_type_name' => 'اسم النوع بالعربيه',
-    'english_type_name'=> ' اسم النوع بالانجليزيه',
+    'english_type_name' => ' اسم النوع بالانجليزيه',
      'types' => 'الانواع',
     'edit_type' => 'تعديل النوع',
 
@@ -46,36 +44,37 @@ return [
     'supplier_address' => 'عنوان المورد',
     'supplier_mobile' => 'تليفون المورد',
     'supplier_website' => 'موقع المورد',
-    'suppliers'=> 'الموردين',
-    'edit_supplier'=> 'تعديل مورد',
+    'suppliers' => 'الموردين',
+    'edit_supplier' => 'تعديل مورد',
 
     //Storage
     'add_new_storage' => 'اضافة مخزن جديد ',
     'arabic_storage_name' => 'اسم المخزن بالعربيه',
     'english_storage_name' => 'اسم المخزن بالانجليزيه',
     'storage_location' => 'موقع المخزن',
-    'storages'=> 'المخازن',
-    'edit_storage'=> 'تعديل مخزن',
+    'storages' => 'المخازن',
+    'edit_storage' => 'تعديل مخزن',
+    'storage' => 'المخزن',
 
     //Shelves
     'add_new_shelve' => 'اضافة رف جديد',
     'arabic_shelve_name' => 'اسم الرف بالعربيه',
     'english_shelve_name' => 'اسم الرف بالانجليزيه',
     'storage_name' => 'اسم المخزن',
-    'shelves'=> 'الأرفف',
-    'edit_shelve'=> 'تعديل رف',
+    'shelves' => 'الأرفف',
+    'edit_shelve' => 'تعديل رف',
 
     //Request
     'add_new_request' => 'طلب جديد',
-    'machine_name' => 'اسم الماكينه ' ,
+    'machine_name' => 'اسم الماكينه ',
     'machine_has_problem' => 'اختر ماكينه',
-    'problem_description' => 'وصف المشكله' ,
-    'new' => 'جديده' ,
-    'old' => 'قديمه',
+    'problem_description' => 'وصف المشكله',
+    'new' => 'مشكلة جديدة',
+    'old' => 'مشكلة متكررة',
     'add_request' => 'طلب',
-    'requests'=> 'الطلبات' ,
+    'requests' => 'الطلبات',
     'request_number' => 'رقم الطلب',
-    'problem_condition' => 'حالة المشكله' ,
+    'problem_condition' => 'حالة المشكله',
     'request_condition' => 'حالة الطلب',
     'machine_photo' => 'صورة الماكينه',
     'is_fixed' => 'تم التصليح',
@@ -95,10 +94,10 @@ return [
     'request_date' => 'تاريخ الطلب ',
     'request_status' => ' حالة الطلب',
     'under_creation' => ' تحت الأنشاء',
-    'finance_agree' => ' بانتظار موفقه الماليخ ',
+    'finance_agree' => ' بانتظار موفقه الماليه ',
     'finance_reject' => 'تم رفض الطلب من قبل الماليه ',
     'unknown' => 'غير معرف',
-    'purchase_content' => '  محتويات طلب الشؤاء',
+    'purchase_content' => '  محتويات طلب الشراء',
     'item_name' => ' اســـم الصــــنف',
     'quantity' => 'الكميه المطلوبه',
     'stock_quantity' => ' الكميه بالمخزن',
@@ -107,26 +106,43 @@ return [
     'item' => 'الصنف',
     'add_items' => 'اٍضافة أصناف ',
     'request_agree' => 'هل توافق على طلب الشراء ؟',
+    'request_type' => 'سبب الشراء',
+    'RequestNumber' => 'طلب الصيانة',
+    'JobNumber' => ' طلب العمل',
+    'ChooseJobOrder' => 'اختر رقم طلب العمل',
+    'ChooseMaintenanceRequests' => 'اختر رقم طلب الصيانة',
+    'ChooseRequestFor' => 'سبب شراء المادة',
+    'MaintenanceRequest' => 'طلب الصيانة',
+    'JobOrder' => 'امر العمل',
+    'stock' => 'التخزين',
 
     //Machines
-    'add_machine' => 'اٍضافة ماكينه' ,
+    'add_machine' => 'اٍضافة ماكينه',
     'arabic_machine_name' => 'اسم الماكينه بالعربيه',
-    'english_machine_name' => 'اسم الماكينه بالانجليزيه' ,
+    'english_machine_name' => 'اسم الماكينه بالانجليزيه',
     'machine_description' => 'وصف الماكينه',
     'store_name' => 'اسم المخزن',
     'machine_location' => 'موقع الماكينه',
-    'machines' => 'الماكينات' ,
+    'machines' => 'الماكينات',
+    'machine' => 'الماكينه',
+    'supervisors' => 'المشرفين',
+    'add_new_supervisor' => 'اٍضافة مشرف ماكينه',
+    'machine_supervisor' => 'مشرف الماكينه',
+    'edit_supervisor' => 'تعديل مشرف',
 
     //Items
     'add_new_item' => 'اٍضافة صنف جديد',
     'arabic_item_name' => 'اٍسم الصنف بالعربيه',
     'english_item_name' => 'اسم الصنف بالانجليزيه',
-    'item_description' => 'وصف الصنف ' ,
+    'item_description' => 'وصف الصنف ',
     'primary_unit' => 'وحدة الصنف الرئيسيه',
-    'secondary_unit' => 'وحدة الصنف الفرعيه' ,
+    'secondary_unit' => 'وحدة الصنف الفرعيه',
     'shelve' => 'الرف',
     'item_type' => ' نوع الصنف',
     'items' => 'الأصناف',
+    'Item Belong To Machine' => 'هذا الصنف خاص بماكينه معينه',
+    'General' => 'عــام',
+    'belong_to' => 'خاص بماكينه',
 
     //Issues
     'warehouse_outputs' => 'مخرجات المستودع',
@@ -140,34 +156,51 @@ return [
     'issue_order_must_saved' => 'غير معرف يجب حفظ امر الصرف',
     'agree_issue_order' => ' هل توافق على امر اخراج الكميات ؟',
 
-
     //Invoices
 
     //Entries
     'reservation' => 'المحجوزات',
     'entry_code' => 'كود الأدخال',
+    'code' => 'الكود ',
     'output' => 'المخرجات',
     'print_barcode' => 'طباعة الباركود',
     'material_output' => 'اخراج مواد من المستودع',
-    'quantity_needed' => 'الكميه المطلوبه' ,
+    'quantity_needed' => 'الكميه المطلوبه',
     'reserve_material_to_maintenance_order' => 'حجز مواد من المستودع على امر صيانه',
 
     //Allocation
     'reserve_material_quantity' => 'كميات المواد المحجوزه من المستودع',
     'reserved_material' => 'المواد المحجوزه',
-    'allocate_material' => ' تخصيص مواد' ,
+    'allocate_material' => ' تخصيص مواد',
     'deallocate_material' => 'الغاء تخصيص مواد',
     'deallocate_details' => 'تفاصيل الغاء تخصيص مواد',
     'secondary_unit_price' => 'سعر الوحده الفرعيه',
 
+    //manufactures
+    'ar_name' => 'الاسم بالعربية',
+    'en_name' => 'الاسم بالانجليزية ',
+    'address' => 'العنوان',
+    'phone' => 'رقم الهاتف',
+    'website' => 'الموقع الالكتروني',
+    'option' => 'الخيارات',
+    'country' => 'الدولة',
+    'add_new_manufacturer' => 'اضافة مورد ماكينات',
+    'edit_manufacturer' => 'تعديل مورد الماكينات',
+    'manufacturer' => 'صانع الماكينة',
+    'manufacturers' => 'صناع المكينات',
 
-
-
-
-
-
+    //JobOrder
+    'job_location' => 'مكان العمل',
+    'maintenanceCards' => 'كروت الصيانة',
+    'create_work_location' => 'اضافة مكان عمل',
+    'edit_work_location' => 'تعديل مكان العمل',
+    'note' => 'ملاحظات',
+    'locations' => 'الاماكن',
+    'Job_location' => 'مكان العمل',
+    'chooseDoL' => 'اختر قسم او مكان للعمل',
+    'choose_emp' => 'اختر موظف للاستلام',
+    'recived_by' => 'تم الاستلام بوساطة موظف رقم',
+    'received_by' => 'المستلم',
+    'closed_at' => 'تاريخ الغلق',
+    'closed_by' => 'غلق بواسطة',
 ];
-
-
-
-

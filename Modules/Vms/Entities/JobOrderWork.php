@@ -12,15 +12,19 @@ class JobOrderWork extends Model
     use SoftDeletes;
     protected $guarded = [];
 
-    public function employee(){
+    public function employee()
+    {
         return $this->belongsTo(Employee::class,'employee_id');
     }
 
-    public function jobOrder(){
-        return $this->belongsTo(VehicleMaintenanceJobOrder::class,'job_order_id');
+    public function jobOrder()
+    {
+        return $this->belongsTo(VehicleMaintenanceJobOrder::class,'type_id');
+
     }
 
-    public function user(){
+    public function user()
+    {
         return $this->belongsTo(User::class,'added_by');
     }
 }

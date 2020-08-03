@@ -16,4 +16,8 @@ class MaintenanceStorage extends Model
     {
         return $this->hasMany(MaintenanceShelve::class);
     }
+    public function items()
+    {
+        return $this->hasMany(MaintenanceItem::class);//need to sure
+    }
 }

@@ -80,8 +80,8 @@
                 <div class="panel-body">
                     <div class="table-wrap">
                         <div class="table-responsive">
-                            <table id="datable_2"
-                                   class="table table-condensed table-hover table-bordered display txt-center">
+                            <table 
+                                   class="table table-condensed table-hover table-bordered display txt-center dataTable">
                                 <thead class="bg-primary txt-light">
                                 <tr>
                                     <th>#</th>

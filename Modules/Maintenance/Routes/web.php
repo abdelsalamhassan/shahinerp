@@ -51,6 +51,8 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
 
     //Item Route
     Route::get('/items', 'ItemController@index');
+    // Route::get('/items/inventory', 'ItemController@inventory');
+    // Route::get('/item/{machine}', 'ItemController@show');
     Route::post('/items', 'ItemController@store');
     Route::get('/items/{item}/edit', 'ItemController@edit');
     Route::put('/items/{item}', 'ItemController@update');
@@ -63,8 +65,14 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     Route::put('/suppliers/{supplier}', 'SupplierController@update');
     Route::delete('/suppliers/{supplier}', 'SupplierController@destroy');
 
+    //Manufacturer Route
+    Route::get('/manufacturers', 'MachineManufacturersController@index');
+    Route::post('/manufacturer', 'MachineManufacturersController@store');
+    Route::get('/manufacturer/{manufacturer}/edit', 'MachineManufacturersController@edit');
+    Route::put('/manufacturer/{manufacturer}', 'MachineManufacturersController@update');
+    Route::delete('/manufacturer/{manufacturer}', 'MachineManufacturersController@destroy');
+
     //Maintenance request
-//    Route::resource('/requests','MaintenanceRequestController');
     Route::get('/requests', 'MaintenanceRequestController@index');
     Route::post('/requests', 'MaintenanceRequestController@store');
     Route::get('/requests/{order}/edit', 'MaintenanceRequestController@edit');
@@ -177,4 +185,45 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     //<editor-fold>
     //////////landing page to choose report type ///////////////
     //Route::get('/reports', 'MaintenanceReportsController@index');
+
+    //////////landing page to choose report type ///////////////
+    Route::get('/reports', 'MaintenanceReportsController@index');
+    //////////////////////Reports Report By Report///////////////////////
+    Route::post('/entry_report', 'MaintenanceReportsController@entryReport');
+    Route::post('/issue_report', 'MaintenanceReportsController@issueReport');
+    Route::post('/supplier_report', 'MaintenanceReportsController@supplierReport');
+    Route::post('/keeper_report', 'MaintenanceReportsController@keeperReport');
+    Route::post('/accounting_report', 'MaintenanceReportsController@accountingReport');
+    Route::post('/finantial_report', 'MaintenanceReportsController@finantialReport');
+
+    Route::post('/items_report', 'MaintenanceReportsController@itemsReport');
+    Route::post('/store_report', 'MaintenanceReportsController@storeReport');
+    Route::post('/salesmen_report', 'MaintenanceReportsController@salesMenReport');
+    Route::post('/quantity_report', 'MaintenanceReportsController@quantityDateReport');
+
+    /* Job Order */
+    //<editor-fold>
+    Route::get('JobOrders', 'MaintenanceJobOrdersController@index');
+    Route::post('JobOrders', 'MaintenanceJobOrdersController@store');
+    Route::get('JobOrders/{card}', 'MaintenanceJobOrdersController@show');
+    Route::get('JobOrders/{card}/edit', 'MaintenanceJobOrdersController@edit');
+    Route::post('JobOrders/{card}/addHumanWork', 'MaintenanceJobOrdersController@addJobOrderWork');
+    Route::put('JobOrders/{card}/close', 'MaintenanceJobOrdersController@closeJobOrder');
+    Route::post('JobOrders/{card}/save', 'MaintenanceJobOrdersController@saveJobOrder');
+    Route::put('JobOrders/{card}', 'MaintenanceJobOrdersController@update');
+    Route::get('JobOrders/{card}/download', 'MaintenanceJobOrdersController@downloadJobOrderAttachment');
+    Route::post('JobOrders/{card}/upload', 'MaintenanceJobOrdersController@uploadJobOrderAttachment');
+    Route::delete('JobOrders/{card}', 'MaintenanceJobOrdersController@destroy');
+    Route::delete('JobWork/{work}', 'MaintenanceJobOrdersController@deleteJobWork');
+    Route::post('JobOrders/{card}/print', 'MaintenanceJobOrdersController@printJobOrder');
+    //</editor-fold>
+
+    /* Work Locations */
+    //<editor-fold>
+    Route::get('/locations', 'MaintenanceWorkLocationsController@index');
+    Route::post('/location', 'MaintenanceWorkLocationsController@store');
+    Route::get('/location/{location}/edit', 'MaintenanceWorkLocationsController@edit');
+    Route::put('/location/{location}', 'MaintenanceWorkLocationsController@update');
+    Route::delete('/location/{location}', 'MaintenanceWorkLocationsController@destroy');
+    //</editor-fold>
 });

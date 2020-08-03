@@ -8,6 +8,7 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
+use Modules\Maintenance\Entities\MaintenanceStorage;
 use Modules\Maintenance\Http\Requests\StoreItemRequest;
 use Modules\Maintenance\Http\Requests\UpdateItemRequest;
 use Modules\Management\Entities\User;
@@ -33,12 +34,13 @@ class ItemController extends Controller
         $units = MaintenanceUnit::all();
         $machines=MaintenanceMachine::all();
         $shelves = MaintenanceShelve::all();
+        $storages = MaintenanceStorage::all();
         $types = MaintenanceType::all();
         $users = User::all();
-       //dd($items);
+      // dd($storages);
       //    $items = MaintenanceItem::with(['units','machines','shelves','types','users'])->get();
 
-        return view('maintenance::items.index',compact(['pageTitle','items','units','machines','shelves','types','users']));
+        return view('maintenance::items.index',compact(['pageTitle','items','units','machines','shelves','storages','types','users']));
     }
     //End Of index function
 
@@ -59,13 +61,16 @@ class ItemController extends Controller
             'item_name_ar'=>$request->item_name_ar,
             'item_name_en'=>$request->item_name_en,
             'item_description' =>$request->item_description,
-          'item_primary_unit_id' => $request->item_primary_unit_id,
-        'item_secondary_unit_id' => $request->item_secondary_unit_id,
-            //'maintenance_machine_id'=>$request->maintenance_machine_id,
+            'item_primary_unit_id' => $request->item_primary_unit_id,
+            'item_secondary_unit_id' => $request->item_secondary_unit_id,
+            'maintenance_machine_id'=>$request->maintenance_machine_id,
             'maintenance_shelve_id'=>$request->maintenance_shelve_id,
+            'maintenance_storage_id' => $request->maintenance_storage_id,
             'maintenance_type_id' =>$request->maintenance_type_id,
             'added_by'=>Auth::id(),
         ]);
+
+
 
         
         if ($request->hasFile('item_image')) {
@@ -90,11 +95,15 @@ class ItemController extends Controller
     }
   //End Of Store function
 
-    /*public function show($id)
-    {
-        return view('maintenance::show');
-
-    }//End Of Show function*/
+    public function show(MaintenanceItem $item)
+    {    
+        // if(!Auth::user()->hasPermission('Maintenance Store Items','Read') && !Auth::user()->hasPermission('Maintenance Store Items','Create')){
+        //     abort(403);
+        // }
+        $pageTitle = 'تفاصيل المادة';
+        $item = $item->load(['units','machines','shelves','types','users','issues','entries']);
+        return view('maintenance::items.show',compact(['pageTitle','items']));
+    }
 
 
     public function edit( MaintenanceItem $item )
@@ -107,8 +116,10 @@ class ItemController extends Controller
      //   $item = MaintenanceItem::all();
         $units = MaintenanceUnit::all();
         $shelves = MaintenanceShelve::all();
+        $storages = MaintenanceStorage::all();
         $types = MaintenanceType::all();
-        return view('maintenance::items.edit',compact('pageTitle','item','units','shelves','types'));
+        $machines = MaintenanceMachine::all();
+        return view('maintenance::items.edit',compact('pageTitle','item','units','shelves', 'storages','types' , 'machines'));
 
     }
 
@@ -138,6 +149,10 @@ class ItemController extends Controller
         $item->item_primary_unit_id = $request->item_primary_unit_id;
         $item->item_secondary_unit_id = $request->item_secondary_unit_id;
         $item->maintenance_shelve_id = $request->maintenance_shelve_id;
+
+        $item->maintenance_storage_id = $request->maintenance_storage_id;
+        $item->maintenance_machine_id = $request->maintenance_machine_id;
+
         $item->maintenance_type_id = $request->maintenance_type_id;
 
 
@@ -151,10 +166,19 @@ class ItemController extends Controller
             return back()->withErrors('error_msg','فشلت عملية التعديل');
         }
 
-
-
     }//End Of update Function
 
+
+    public function inventory()
+    {
+        // if(!Auth::user()->hasPermission('Maintenance Store Items','Read') && !Auth::user()->hasPermission('Maintenance Store Items','Create')){
+        //     abort(403);
+        // }
+
+        $pageTitle = 'حصر المواد'; 
+        $items = MaintenanceItem::with(['units','machines','shelves','types','users','issues','entries'])->get();
+        return view('maintenance::items.inventory',compact(['pageTitle','items']));
+    }
 
     public function destroy(MaintenanceItem $item)
     {

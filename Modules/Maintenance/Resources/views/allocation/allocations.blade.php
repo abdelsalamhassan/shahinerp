@@ -4,7 +4,7 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">{{__('maintenance::maintenance. reserve_material_quantity')}}
+                        <h6 class="panel-title txt-dark">{{__('maintenance::maintenance.reserve_material_quantity')}}
                         </h6>
                     </div>
                     <div class="clearfix"></div>

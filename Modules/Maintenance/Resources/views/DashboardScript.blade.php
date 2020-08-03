@@ -20,7 +20,7 @@ $(window).on("load", function () {
         $.toast({
             heading: "Welcome to Maintenance",
             text:"Maintenance Analytics",
-            position: "top-left",
+            position:  "top-left",
             icon: "info",
             loaderBg: "#e3c94b",
             hideAfter: 3500,

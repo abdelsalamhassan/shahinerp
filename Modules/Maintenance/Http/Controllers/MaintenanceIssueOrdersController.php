@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Auth;
 use Modules\Maintenance\Entities\MaintenanceEntry;
 use Modules\Maintenance\Entities\MaintenanceRequest;
 use Modules\Maintenance\Entities\MaintenanceIssueOrder;
+use Modules\Maintenance\Entities\maintenanceJobOrder;
 
 class MaintenanceIssueOrdersController extends Controller
 {
@@ -19,13 +20,15 @@ class MaintenanceIssueOrdersController extends Controller
      */
     public function index()
     {
-         if(!Auth::user()->hasPermission('Maintenance Issue Orders','Read') && !Auth::user()->hasPermission('Maintenance Issue Orders','Create')){
-             abort(403);
-         }
+        if (!Auth::user()->hasPermission('Maintenance Issue Orders', 'Read') && !Auth::user()->hasPermission('Maintenance Issue Orders', 'Create')) {
+            abort(403);
+        }
         $pageTitle = 'أوامر الصرف';
         $issueOrders = MaintenanceIssueOrder::with(['user'])->get();
+        $jobOrders = maintenanceJobOrder::where('is_closed',0)->get();
+        $maintenanceRequests = MaintenanceRequest::all();
 
-        return view('maintenance::issues.orders', compact(['pageTitle', 'issueOrders']));
+        return view('maintenance::issues.orders', compact(['pageTitle', 'issueOrders', 'jobOrders', 'maintenanceRequests']));
     }
 
     /**
@@ -37,19 +40,34 @@ class MaintenanceIssueOrdersController extends Controller
      */
     public function store(Request $request)
     {
-         if(!Auth::user()->hasPermission('Maintenance Issue Orders','Create')){
-             abort(403);
-         }
+        if (!Auth::user()->hasPermission('Maintenance Issue Orders', 'Create')) {
+            abort(403);
+        }
         $request->validate([
             'orderDate' => 'required|date|before:tomorrow',
+            'issueType' => 'required',
+            'requestNumber' => 'required_if:IssueType,maintenanceRequest|exists:maintenance_requests,id',
+            'jobNumber' => 'required_if:IssueType,maintenanceJobOrder|exists:maintenance_job_orders,id',
         ]);
-        $openOrder = MaintenanceIssueOrder::where('is_saved', 0)->get();
-        if (count($openOrder)) {
-            return back()->withErrors(['error_msg' => 'لديك أمر صرف تحت الإنشاء']);
+
+        switch ($request->issueType) {
+            case'maintenanceRequest':
+             $type = $request->requestNumber;
+            break;
+            case'maintenanceJobOrder':
+             $type = $request->jobNumber;
+            break;
+        }
+
+        $openOrder = MaintenanceIssueOrder::where('is_saved', 0)->where('type_id', $type)->where('type', $request->issueType)->get();
+        if (count($openOrder) > 0) {
+            return back()->withErrors(['error_msg' => ' لديك أمر صرف لنفس امر الصيانة او العمل']);
         }
         $orderNumber = date('Y').date('m').str_pad(1 + MaintenanceIssueOrder::withTrashed()->where('created_at', 'like', date('Y-m').'-%')->count(), 4, '0', STR_PAD_LEFT);
         $issueOrder = new MaintenanceIssueOrder();
         $issueOrder->number = $orderNumber;
+        $issueOrder->type_id = $type;
+        $issueOrder->type = $request->issueType;
         $issueOrder->date = $request->orderDate;
         $issueOrder->total_price = 0.00;
         $issueOrder->added_by = Auth::user()->id;
@@ -70,27 +88,28 @@ class MaintenanceIssueOrdersController extends Controller
      */
     public function show(MaintenanceIssueOrder $issueOrder)
     {
-         if(!Auth::user()->hasPermission('Maintenance Issue Orders','Read')){
-             abort(403);
-         }
+        if (!Auth::user()->hasPermission('Maintenance Issue Orders', 'Read')) {
+            abort(403);
+        }
 
         $pageTitle = ' مستودع الصيانه';
         $entries = MaintenanceEntry::whereHas(
-            'MaintenanceInvoice',function($query){
+            'MaintenanceInvoice', function ($query) {
                 $query->where('is_accounting_approved', 1)->where('is_finance_approved', 1);
             }
         )->with(['item.itemSecondaryUnit'])->get();
         $maintenance_requests = MaintenanceRequest::with(['machine'])->get();
         $storeIssues = $issueOrder->load('issues');
 
-        return view('maintenance::issues.index', compact(['pageTitle', 'entries', 'storeIssues','maintenance_requests']));
+        return view('maintenance::issues.index', compact(['pageTitle', 'entries', 'storeIssues', 'maintenance_requests']));
     }
 
     public function downloadOrderAttachment(MaintenanceIssueOrder $issueOrder)
     {
-         if(!Auth::user()->hasPermission('Maintenance Issue Orders','Read')){
-             abort(403);
-         }
+        if (!Auth::user()->hasPermission('Maintenance Issue Orders', 'Read')) {
+            abort(403);
+        }
+
         return Storage::download($issueOrder->attachment);
     }
 
@@ -103,9 +122,9 @@ class MaintenanceIssueOrdersController extends Controller
      */
     public function destroy(MaintenanceIssueOrder $issueOrder)
     {
-         if(!Auth::user()->hasPermission('Maintenance Issue Orders','Delete')){
-             abort(403);
-         }
+        if (!Auth::user()->hasPermission('Maintenance Issue Orders', 'Delete')) {
+            abort(403);
+        }
 
         if (!$issueOrder->is_saved) {
             $issues = $issueOrder->issues;

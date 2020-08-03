@@ -30,21 +30,21 @@
                             @method('POST')
 
                             <div class="form-group">
-                                <label for="">{{__('maintenance::maintenance.arabic_shelve_name')}}</label>
-                                <input type="text" name="shelve_name_ar" class="form-control input-sm" value="{{old('shelve_name_ar')}}" >
-                            </div>
-                            <div class="form-group">
-                                <label for="">{{__('maintenance::maintenance.english_shelve_name')}}ى</label>
-                                <input type="text" name="shelve_name_en"  class="form-control input-sm" value="{{old('shelve_name_en')}}" >
-                            </div>
-                            <div class="form-group col-md-2">
-                            <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.storage_name')}} </label>
+                                <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.storage_name')}} </label>
                                 <select name="maintenance_storage_id" id="maintenance_storage_id" required class="select2" style="direction: ltr">
                                     <option value="">{{__('maintenance::maintenance.choose')}}</option>
                                     @foreach ($storages as $storage)
                                         <option value="{{ $storage->id }}" {{ old('maintenance_storage_id') == $storage->id ? 'selected' : '' }}>{{ $storage->storage_name_ar }}</option>
                                     @endforeach
                                 </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="">{{__('maintenance::maintenance.arabic_shelve_name')}}</label>
+                                <input type="text" name="shelve_name_ar" class="form-control input-sm" value="{{old('shelve_name_ar')}}" >
+                            </div>
+                            <div class="form-group">
+                                <label for="">{{__('maintenance::maintenance.english_shelve_name')}}</label>
+                                <input type="text" name="shelve_name_en"  class="form-control input-sm" value="{{old('shelve_name_en')}}" >
                             </div>
                             <div class="form-group pt-30 col-md-2">
                                 <button type="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button"> {{__('maintenance::maintenance.add')}}</button>
@@ -120,7 +120,7 @@
 
 @endsection
 
-@section('addScripts')
+@section('addCustomScripts')
     <script>
         $(document).ready(function(){
             $('button.result').click(function(){
