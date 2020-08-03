@@ -47,10 +47,12 @@ class MaintenanceWorkLocationsController extends Controller
         $request->validate([
             'ar_name' => 'required|string|unique:maintenance_work_locations,ar_name',
             'en_name' => 'required|string|unique:maintenance_work_locations,en_name',
+            'code' => 'nullable|string|unique:maintenance_work_locations,code',
         ]);
         $source = new MaintenanceWorkLocation();
         $source->ar_name = $request->ar_name;
         $source->en_name = $request->en_name;
+        $source->code = $request->code;
         $source->note = $request->note;
 
         if ($source->save()) {
@@ -102,9 +104,11 @@ class MaintenanceWorkLocationsController extends Controller
         $request->validate([
             'ar_name' => 'required|string|unique:maintenance_work_locations,ar_name,'.$location->id,
             'en_name' => 'required|string|unique:maintenance_work_locations,en_name,'.$location->id,
+            'code' => 'nullable|string|unique:maintenance_work_locations,code,'.$location->id,
         ]);
         $location->ar_name = $request->ar_name;
         $location->en_name = $request->en_name;
+        $location->code = $request->code;
         $location->note = $request->note;
 
         if ($location->save()) {

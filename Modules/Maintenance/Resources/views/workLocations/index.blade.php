@@ -35,6 +35,10 @@
                                     <label for="">{{__('maintenance::maintenance.en_name')}}</label>
                                     <input type="text" name="en_name"  class="form-control input-sm" value="{{old('en_name')}}">
                                 </div>
+                                 <div class="form-group">
+                                    <label for="">{{__('maintenance::maintenance.code')}}</label>
+                                    <input type="text" name="code"  class="form-control input-sm" value="{{old('code')}}">
+                                </div>
                                 <div class="form-gro">
                                     <label for=""> {{__('maintenance::maintenance.note')}}</label>
                                     <textarea type="text" class="form-control input-sm" name="note" value="{{old('note')}}"></textarea>
