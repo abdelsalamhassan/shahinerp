@@ -154,7 +154,7 @@
             </thead>
 
             <tbody>
-            @forelse($storeIssues as $ )
+            @forelse($storeIssues as $issue )
                 <tr>
                     <td>{{$loop->iteration }}</td>
                     <td>{{ $issue->entry->code }}</td>
