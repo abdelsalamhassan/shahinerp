@@ -42,7 +42,6 @@ class User extends Authenticatable
 
     public function hasPermission($section, $action)
     {
-        return true;
         $actionData = Action::where('action_name', '=', $action)->first();
         if (!is_null($actionData)) {
             $actionId = $actionData->id;
@@ -53,8 +52,6 @@ class User extends Authenticatable
             if (count($groups) > 0) {
                 return true;
             } elseif ($this->email == 'alisamy@alshahinmail.com' || $this->email == 'admin@admin.com') {
-                return true;
-            }elseif($this->email == 'admin@admin.com'){
                 return true;
             }
         } else {
