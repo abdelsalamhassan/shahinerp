@@ -160,6 +160,7 @@ return [
     //Entries
     'reservation' => 'Reservation',
     'entry_code' => 'Entry Code',
+    'code' => 'Code',
     'output' => 'Output',
     'print_barcode' => 'Print Barcode',
     'material_output' => 'Output Material From Stock',

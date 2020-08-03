@@ -161,6 +161,7 @@ return [
     //Entries
     'reservation' => 'المحجوزات',
     'entry_code' => 'كود الأدخال',
+    'code' => 'الكود ',
     'output' => 'المخرجات',
     'print_barcode' => 'طباعة الباركود',
     'material_output' => 'اخراج مواد من المستودع',
