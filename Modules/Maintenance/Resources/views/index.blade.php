@@ -465,6 +465,122 @@
             </div>
         </li>
 
+           {{--/////////////////////////////////////1st//////////////////////////////////////////////////--}}
+
+        <li>
+            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+                <div class="panel panel-default card-view pa-0 bg-gradient">
+                    <div class="panel-wrapper collapse in">
+                        <div class="panel-body pa-0">
+                            <div class="sm-data-box">
+                                <div class="container-fluid">
+                                    <div class="row">
+                                        <a href="{{url('/maintenance')}}/locations">
+                                            <div class="col-xs-6 text-center pl-0 pr-0 txt-light data-wrap-left">
+                                                <span class="block counter"><span class=""></span></span>
+                                                <span class="weight-500 uppercase-font block">Work Locations</span>
+                                            </div>
+                                            <div class="col-xs-6 text-center  pl-0 pr-0 txt-light data-wrap-right">
+                                                <i class="fa fa-location-arrow data-right-rep-icon txt-light"></i>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </li>
+
+        {{--/////////////////////////////////////2nd//////////////////////////////////////////////////--}}
+
+        <li>
+            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+                <div class="panel panel-default card-view pa-0 bg-gradient1">
+                    <div class="panel-wrapper collapse in">
+                        <div class="panel-body pa-0">
+                            <div class="sm-data-box">
+                                <div class="container-fluid">
+                                    <div class="row">
+                                        <a href="{{url('/maintenance')}}/JobOrders">
+                                            <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
+                                                <span class="txt-light block counter"><span class=""></span></span>
+                                                <span class="weight-500 uppercase-font block txt-light">Job Orders</span>
+                                            </div>
+                                            <div class="col-xs-6 text-center  pl-0 pr-0 data-wrap-right">
+                                                <i class="glyphicon glyphicon glyphicon-fire data-right-rep-icon txt-light"></i>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </li>
+
+        {{--/////////////////////////////////////3rd//////////////////////////////////////////////////--}}
+
+
+
+
+        <li>
+            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+                <div class="panel panel-default card-view pa-0 bg-gradient3">
+                    <div class="panel-wrapper collapse in">
+                        <div class="panel-body pa-0">
+                            <div class="sm-data-box">
+                                <div class="container-fluid">
+                                    <div class="row">
+                                        <a href="{{url('/maintenance')}}/manufacturers">
+                                        <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
+                                                <span class="txt-light block counter"><span class=""></span></span>
+                                                <span class="weight-500 uppercase-font block txt-light">manufacturers</span>
+                                            </div>
+                                            <div class="col-xs-6 text-center  pl-0 pr-0 data-wrap-right">
+                                                <i class="ti-wand data-right-rep-icon txt-light"></i>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </li> 
+
+        {{--/////////////////////////////////////4th//////////////////////////////////////////////////--}}
+
+     <li>
+            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+                <div class="panel panel-default card-view pa-0 bg-gradient2">
+                    <div class="panel-wrapper collapse in">
+                        <div class="panel-body pa-0">
+                            <div class="sm-data-box">
+                                <div class="container-fluid">
+                                    <div class="row">
+                                        <a href="#">
+                                            <div class="col-xs-6 text-center pl-0 pr-0 txt-light data-wrap-left">
+                                                <span class="block counter"><span class=""></span></span>
+                                                <span class="weight-500 uppercase-font block">Example</span>
+                                            </div>
+                                            <div class="col-xs-6 text-center  pl-0 pr-0 txt-light data-wrap-right">
+                                                <i class="ti-spray data-right-rep-icon"></i>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </li>
+
+
     </ul>
 
         @include('maintenance::DashboardAnalysies')
