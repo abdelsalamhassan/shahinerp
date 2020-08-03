@@ -78,7 +78,7 @@ class MaintenancePurchaceRequestController extends Controller
         $pageTitle = 'محتويات طلب الشراء';
 
         $storeItems = MaintenanceItem::with(['itemPrimaryUnit', 'itemSecondaryUnit'])->get();
-        $jobOrders = maintenanceJobOrder::all();
+        $jobOrders = maintenanceJobOrder::where('is_closed', 0)->get();
         $maintenanceRequests = MaintenanceRequest::all();
 
         $maintenanceRequest->load([
