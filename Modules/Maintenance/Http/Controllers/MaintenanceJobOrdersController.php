@@ -336,7 +336,7 @@ class MaintenanceJobOrdersController extends Controller
         }
     }
 
-    public function downloadIssueAttachment(MaintenanceJobOrder $card)
+    public function downloadJobOrderAttachment(MaintenanceJobOrder $card)
     {
         if (!Auth::user()->hasPermission('Job Orders', 'Read')) {
             abort(403);
