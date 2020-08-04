@@ -33,7 +33,7 @@ class ItemController extends Controller
         $items = MaintenanceItem::all();
         $units = MaintenanceUnit::all();
         $machines=MaintenanceMachine::all();
-        $shelves = MaintenanceShelve::all();
+        $shelves = MaintenanceShelve::all(); ///دي غلط لانها بتجيب كل الرفوف انت المفروض تجيب الرف الخاص بالمستودع اللي انت طلبته بس 
         $storages = MaintenanceStorage::all();
         $types = MaintenanceType::all();
         $users = User::all();
@@ -113,13 +113,13 @@ class ItemController extends Controller
             abort(403);
         }
         $pageTitle = 'تعديل الصنف';
-     //   $item = MaintenanceItem::all();
+     //   $item = MaintenanceItem::all(); //// دي هنا بتعمل ايه 
         $units = MaintenanceUnit::all();
-        $shelves = MaintenanceShelve::all();
+        $shelves = MaintenanceShelve::all(); ///دي غلط لانها بتجيب كل الرفوف انت المفروض تجيب الرف الخاص بالمستودع اللي انت طلبته بس 
         $storages = MaintenanceStorage::all();
         $types = MaintenanceType::all();
         $machines = MaintenanceMachine::all();
-        return view('maintenance::items.edit',compact('pageTitle','item','units','shelves', 'storages','types' , 'machines'));
+        return view('maintenance::items.edit',compact('pageTitle','item','units','shelves', 'storages','types' , 'machines')); //item هنا بتمثل ايه 
 
     }
 
