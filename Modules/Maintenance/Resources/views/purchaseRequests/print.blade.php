@@ -104,20 +104,38 @@
 <div id="headcontainer">
     <table style="width:100%;direction: ltr !important;" border="0">
         <tr>
-        <tr>
-            <td style="color: grey;font-size: 36px;font-weight: bold;width: 50%;">{{$reportTitle_en}}</td>
-            <td style="color: grey;font-size: 36px;font-weight: bold;">{{$reportTitle}}</td>
-        </tr>
-            <td style="height:150px;width:830px;"></td>
-            <td style="width:194px;">
-                <table style="width:100%;margin-top:25px;font-family:tahoma;">
-                    <tr><td style="height:24px;text-align:center;font-weight:bold;color:#c61617;" id="quot_code">{{$maintenancePurchaceRequest->request_number}}</td></tr>
-                    <tr><td style="height:24px;text-align:center;font-weight:bold;" id="date">{{$maintenancePurchaceRequest->request_date}}</td></tr>
+            <td style="height:150px;width:830px;">
+                <table border="0" style="margin-top:35px;width: 100%;text-align: center;">
+                    <tr>
+                        <td style="color: grey;font-size: 36px;font-weight: bold;width: 50%;">{{$reportTitle_en}}</td>
+                        <td style="color: grey;font-size: 36px;font-weight: bold;">{{$reportTitle}}</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;font-size: 19px;">{{$maintenancePurchaceRequest->request_number}}</td>
+                        <td style="font-weight: bold;font-size: 19px;">{{$maintenancePurchaceRequest->request_date}}</td>
+                    </tr>
                 </table>
             </td>
         </tr>
     </table>
 </div>
+{{--<div id="headcontainer">--}}
+    {{--<table style="width:100%;direction: ltr !important;" border="0">--}}
+        {{--<tr>--}}
+        {{--<tr>--}}
+            {{--<td style="color: grey;font-size: 36px;font-weight: bold;width: 50%;">{{$reportTitle_en}}</td>--}}
+            {{--<td style="color: grey;font-size: 36px;font-weight: bold;">{{$reportTitle}}</td>--}}
+        {{--</tr>--}}
+            {{--<td style="height:150px;width:830px;"></td>--}}
+            {{--<td style="width:194px;">--}}
+                {{--<table style="width:100%;margin-top:25px;font-family:tahoma;">--}}
+                    {{--<tr><td style="height:24px;text-align:center;font-weight:bold;color:#c61617;" id="quot_code">{{$maintenancePurchaceRequest->request_number}}</td></tr>--}}
+                    {{--<tr><td style="height:24px;text-align:center;font-weight:bold;" id="date">{{$maintenancePurchaceRequest->request_date}}</td></tr>--}}
+                {{--</table>--}}
+            {{--</td>--}}
+        {{--</tr>--}}
+    {{--</table>--}}
+{{--</div>--}}
 
 <div style="width:1024px;margin:auto;margin-top:-4px;" id="coil_sale_data">
     <table style="width:100%;font-family:tahoma;font-size:12px;" cellpadding="0" cellspacing="0" border="0">
