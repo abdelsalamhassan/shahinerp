@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Management\Entities\User;
 
-class MaintenancePurchaceRequestItem extends Model
+class MaintenancePurchaseRequestItem extends Model
 {
     use SoftDeletes;
     protected $fillable = [
@@ -20,16 +20,16 @@ class MaintenancePurchaceRequestItem extends Model
 
     public function user()
     {
-        return $this->belongsTo(User::class,'added_by');
+        return $this->belongsTo(User::class, 'added_by');
     }
 
     public function MaintenanceItem()
     {
-        return $this->belongsTo(MaintenanceItem::class,'item_id');
+        return $this->belongsTo(MaintenanceItem::class, 'item_id');
     }
 
     public function purchaseRequest()
     {
-       return $this->belongsTo(MaintenancePurchaceRequest::class,'request_id');
+        return $this->belongsTo(MaintenancePurchaseRequest::class, 'request_id');
     }
 }

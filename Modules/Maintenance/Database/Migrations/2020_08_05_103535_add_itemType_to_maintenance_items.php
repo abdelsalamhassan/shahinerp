@@ -25,7 +25,7 @@ class AddItemTypeToMaintenanceItems extends Migration
      */
     public function down()
     {
-        Schema::table('', function (Blueprint $table) {
+        Schema::table('maintenance_items', function (Blueprint $table) {
             $table->dropColumn('itemType');
         });
     }
