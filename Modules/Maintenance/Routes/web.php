@@ -109,7 +109,7 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     Route::get('purchase_requests/{maintenancePurchaseRequest}', 'MaintenancePurchaseRequestController@show');
     Route::get('purchase_requests/{maintenancePurchaseRequest}/print', 'MaintenancePurchaseRequestController@printPurchaseRequest');
     Route::get('purchase_requests/{maintenancePurchaseRequest}/download', 'MaintenancePurchaseRequestController@downloadRequestAttachment');
-    Route::delete('purchase_requests/{maintenancePurchaseRequest}', 'MaintenancePurchaseRequestController@clsoe');
+    Route::delete('purchase_requests/{maintenancePurchaseRequest}', 'MaintenancePurchaseRequestController@closePurchaseRequest');
     //</editor-fold>
 
     /* Purchase Request Items */
