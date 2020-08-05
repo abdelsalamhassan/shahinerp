@@ -57,10 +57,12 @@ class ItemController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Store Items', 'Create')) {
             abort(403);
         }
+//        dd($request);
         $items = new MaintenanceItem([
-            'item_name_ar' => $request->item_name_ar,
-            'item_name_en' => $request->item_name_en,
-            'itemType' => $request->itemType,
+            'item_name_ar'=>$request->item_name_ar,
+            'item_name_en'=>$request->item_name_en,
+            'itemType' =>$request->itemType,
+//            'plumper' =>  $request->plumper ? $request->plumper : null,
             'plumper' => $request->plumper,
             'item_description' => $request->item_description,
             'item_primary_unit_id' => $request->item_primary_unit_id,
@@ -139,6 +141,11 @@ class ItemController extends Controller
         $item->item_name_ar = $request->item_name_ar;
         $item->item_name_en = $request->item_name_en;
         $item->item_description = $request->item_description;
+
+        $item -> itemType = $request->itemType;
+//            'plumper' =>  $request->plumper ? $request->plumper : null,
+            $item ->plumper = $request->plumper;
+
         $item->item_primary_unit_id = $request->item_primary_unit_id;
         $item->item_secondary_unit_id = $request->item_secondary_unit_id;
         $item->maintenance_shelve_id = $request->maintenance_shelve_id;

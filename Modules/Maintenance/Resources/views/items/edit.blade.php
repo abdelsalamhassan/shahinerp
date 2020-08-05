@@ -109,28 +109,67 @@
                                                           </select>
                                                       </div>
                                               </div>
-                                                  <div class="form-group col-md-12 item_machine_type">
-                                                      <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.belong_to')}}  </label>
-                                                      <select name="" id="item_belongs_to"  class="select2 " style="direction: ltr" >
-                                                          <option value="item_general">{{__('maintenance::maintenance.General')}}</option>
-                                                          <option value="item_belong_to_machine" id="item_belong_to_machine">{{__('maintenance::maintenance.Item Belong To Machine')}}</option>
-                                                      </select>
-                                                  </div>
-                                                  <div class="form-group col-md-12 maintenance_machine_id" >
-                                                      <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.machine')}}  </label>
-                                                      <select name="maintenance_machine_id" id="maintenance_machine_id" required class="select2 " style="direction: ltr" >
-                                                          <option>     {{__('maintenance::maintenance.choose')}}  </option>
-                                                          @forelse($machines as $machine)
 
-                                                              <option value="{{$machine->id}}" {{$machine->id == $item->maintenance_machine_id ? 'selected' :''}}>{{$machine->machine_name_en}}</option>
-                                                          @empty
-                                                          @endforelse
-                                                      </select>
-                                                  </div>
+                                                  {{--<div class="form-group col-md-12 item_machine_type">--}}
+                                                      {{--<label class="control-label mb-10 text-left">{{__('maintenance::maintenance.belong_to')}}  </label>--}}
+                                                      {{--<select name="" id="item_belongs_to"  class="select2 " style="direction: ltr" >--}}
+                                                          {{--<option value="item_general">{{__('maintenance::maintenance.General')}}</option>--}}
+                                                          {{--<option value="item_belong_to_machine" id="item_belong_to_machine">{{__('maintenance::maintenance.Item Belong To Machine')}}</option>--}}
+                                                      {{--</select>--}}
+                                                  {{--</div>--}}
                                                   <div class="form-group">
                                                       <label for="">{{__('maintenance::maintenance.item_description')}} </label>
                                                       <input type="text" name="item_description"  class="form-control input-sm item_description" value="{{$item->item_description}}" >
                                                   </div>
+                                                  <div class="form-group col-md-12 item_machine_type">
+                                                      <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.belong_to')}}  </label>
+                                                      <select name="itemType" id="item_belongs_to"  class="select2 " style="direction: ltr" >
+                                                          @foreach((["G"=>"General" ,"M"=>"Machine" ,"PL" => "Plumper"]) as $item_type=> $type )
+                                                              <option value="{{$item_type}}">{{$type}}</option>
+                                                          @endforeach
+                                                          {{--<option value="item_belong_to_machine" id="item_belong_to_machine"> {{__('maintenance::maintenance.Item Belong To Machine')}}</option>--}}
+                                                      </select>
+                                                  </div>
+                                                  <div class="form-group col-md-12 maintenance_machine_id" >
+                                                      <div class="col-md-6">
+                                                          @php
+                                                          $plumpers = ['' =>'Not Specified', '1' => 'Long' , 'o'=> 'Short']
+                                                          @endphp
+                                                          <label class="control-label mb-10 text-left"> Item Status </label>
+                                                          <select name="plumper" id="plumper"  class="select2 " style="direction: ltr">
+                                                              @foreach($plumpers as $plumper)
+                                                                  <option value="" {{$plumper== $item->plumper ? 'selected' :''}}>{{$item->plumper}}</option>
+                                                                  @endforeach
+                                                              {{--<option value="">Not Specified</option>--}}
+                                                              {{--<option value="1">Long</option>--}}
+                                                              {{--<option value="0">Short</option>--}}
+                                                          </select>
+                                                          <br><br>
+                                                      </div>
+                                                      <div class="col-md-6">
+                                                          <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.machine')}}  </label>
+                                                          <select name="maintenance_machine_id" id="maintenance_machine_id" required class="select2 " style="direction: ltr" >
+                                                              {{--<option>{{__('maintenance::maintenance.choose')}}</option>--}}
+                                                              @forelse($machines as $machine)
+                                                                  <option value="{{$machine->id}}" {{$machine->id == $item->maintenance_machine_id ? 'selected' :''}}>{{$machine->machine_name_en}}</option>
+                                                              @empty
+                                                              @endforelse
+                                                          </select>
+                                                      </div>
+                                                  </div>
+                                                  {{--<div class="form-group col-md-12 maintenance_machine_id" >--}}
+                                                      {{--<label class="control-label mb-10 text-left">{{__('maintenance::maintenance.machine')}}  </label>--}}
+                                                      {{--<select name="maintenance_machine_id" id="maintenance_machine_id" required class="select2 " style="direction: ltr" >--}}
+                                                          {{--<option>     {{__('maintenance::maintenance.choose')}}  </option>--}}
+                                                          {{--@forelse($machines as $machine)--}}
+
+                                                              {{--<option value="{{$machine->id}}" {{$machine->id == $item->maintenance_machine_id ? 'selected' :''}}>{{$machine->machine_name_en}}</option>--}}
+                                                          {{--@empty--}}
+                                                          {{--@endforelse--}}
+                                                      {{--</select>--}}
+                                                  {{--</div>--}}
+                                                  </div>
+
 
                                                  <div class="form-group pt-30 col-md-2">
                                                         <button item="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button"> {{__('maintenance::maintenance.edit')}} </button>
@@ -144,11 +183,39 @@
        </div>
 
        @endsection
-
-@section('addScripts')
+@section('addCustomScripts')
     <script>
-        $ami = 'AMI_';
+        $(document).on('change', '#maintenance_storage_id', function () {
+            var item = $("#maintenance_storage_id").val();
+            $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                url: "{{url('/maintenance')}}/items/get_by_storage",
+                dataType: 'json',
+                type: 'POST',
+                data: {
+                    item: item,
+                },
+                success: function (res) {
+                    console.log(res);
 
+                    $("#maintenance_shelve_id").empty();
+                    $.each(res,function(key,value){
+                        $('#maintenance_shelve_id').append($("<option/>", {
+                            value: value.id,
+                            text: value.shelve_name_ar,
+                        }));
+                    });
+
+                },
+                error: function () {}
+            });
+        });
+
+
+
+        $ami = 'AMI_';
         $(".item_name_en").on("keyup", function () {
             generate_item_desc();
         });
@@ -157,12 +224,11 @@
         $('#maintenance_type_id').on('change', function () {
             generate_item_desc();
         });
-        $("#item_belongs_to").on('change' , function () {
+        $("#item_belongs_to").on('change', function () {
             var select_value = $("#item_belongs_to").val();
-            var option_value = $('#item_belong_to_machine').val();
+            var option_value = "M";
 
-            if (select_value == option_value)
-            {
+            if (select_value == option_value) {
                 $('.maintenance_machine_id').slideDown();
             }
             else {
@@ -173,31 +239,69 @@
         $('#maintenance_machine_id').on('change', function () {
             generate_item_desc();
         });
+        $('#plumper').on('change', function () {
+            generate_item_desc();
+        });
 
 
-        function generate_item_desc(){
+        function generate_item_desc() {
+
             var item_desc = "AMI";
-            var item_name           = $(".item_name_en").val();
-            // var maintenance_type    = $("#maintenance_type_id").val();
-            // var machine_id          = $("#maintenance_machine_id").val();
-            var belongs_to          = $("#item_belongs_to").val();
+            var item_name = $(".item_name_en").val();
+            var maintenance_type = $("#maintenance_type_id").val();
+            var machine_id = $("#maintenance_machine_id").val();
+            var belongs_to = $("#item_belongs_to").val();
+            var plumperval = $("#plumper").val();
 
 
-            var maintenance_typetx  = $("#maintenance_type_id option:selected").text();
-            var machine_idtx        = $("#maintenance_machine_id option:selected").text();
-            // var belongs_totx        = $("#item_belongs_to option:selected").text();
-            if(item_name.length>0){
-                item_desc+='_'+item_name;
+            var maintenance_typetx = $("#maintenance_type_id option:selected").text();
+            var machine_idtx = $("#maintenance_machine_id option:selected").text();
+            var belongs_totx = $("#item_belongs_to option:selected").text();
+
+             var plumpertxt = $("#plumper option:selected").text();
+            // alert(plumpertxt);
+
+            //Add Machine To Item Description
+            if (belongs_to == 'M' && machine_idtx.length > 0)
+            {
+                item_desc += '_' + machine_idtx;
+
+                //Add Status Of Item If Used  For Long Or Short Time
+                if ( plumperval == 1 || plumperval == 0)
+                {
+                    if (plumperval == 1) {
+                        item_desc += '_' + 'L';
+                    }
+                    else {
+                        item_desc += '_' + 'S';
+                    }
+                }
+
+
             }
-            if(maintenance_typetx.length>0){
-                item_desc+='_'+maintenance_typetx;
+            // If Item Is General Not Belong To Specific Machine
+            if (belongs_to == 'G') {
+                item_desc += '_' + 'G';
             }
-            if(belongs_to == 'item_belong_to_machine' && machine_idtx.length > 0){
-                item_desc+='_'+machine_idtx;
+            // If Item Is Plumper Not Belong To Specific Machine
+            if (belongs_to == 'PL') {
+                item_desc += '_' + 'PL';
             }
+
+            // Add Type Of Item To Item Description
+            if (maintenance_typetx.length > 0) {
+                item_desc += '_' + maintenance_typetx;
+            }
+
+            // Add Item Name To Item Name
+            if (item_name.length > 0) {
+                item_desc += '_' + item_name;
+            }
+            console.log(item_desc);
             $(".item_description").val(item_desc)
 
         }
+
         // ---------------------------------------------------------------------------------------------------------------------
         $(document).ready(function () {
             $('button.result').click(function () {
@@ -223,7 +327,5 @@
         });
 
     </script>
-
-
 
 @endsection

@@ -229,7 +229,7 @@ class MaintenancePurchaseRequestController extends Controller
         }
 
         $pageTitle = 'طلب الشراء';
-        $reportTitle_en = 'Report Purchase Request';
+        $reportTitle_en = 'Purchase Request';
         $reportTitle ='تقرير طلب الشراء';
 
         $maintenancePurchaseRequest->load([
