@@ -31,9 +31,8 @@
                                 @csrf
                                 <div class="form-body">
                                     <div class="row">
-                                        
-                                        
-                                         <div class="form-group col-md-2">
+                                         
+                                        <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.job_location')}}</label>
                                             <select name="location_id" id="location_id" required class="select2" style="direction: ltr">
                                             <option value="">{{__('maintenance::maintenance.chooseDoL')}}</option>

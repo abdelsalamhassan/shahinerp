@@ -24,6 +24,14 @@
 
                         <form class="form-inline" method="post" action="{{url('/maintenance')}}/purchase_requests">
                             @csrf
+                            <div class="form-group col-md-3">
+                            <label> {{__('maintenance::maintenance.problem_condition')}}</label>
+                            <div class="form-group">
+                                <label for="problem_history">{{__('maintenance::maintenance.new')}} </label>
+                                <input name="problem_history" type="checkbox" value="1" class="js-switch js-switch-1"  data-color="#76c880" data-secondary-color="#ed6f56"{{ (old('problem_history')) ? 'checked' : ''}}/>
+                                <label for="problem_history"> {{__('maintenance::maintenance.old')}}  </label>
+                            </div>
+                            </div>
                             <button id="btn_create_new_request" class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
                                 <span class="btn-text">{{__('maintenance::maintenance.new_request')}} </span>
                                 <span class="btn-label">
@@ -138,6 +146,9 @@
 @section('addCustomScripts')
     <script>
         $(document).ready(function(){
+            $('.js-switch-1').each(function() {
+                new Switchery($(this)[0], $(this).data());
+            });
             $('button.frm_del_vClassification_submit').click(function(){
                 var clickedButton = $(this);
                 swal({
@@ -157,6 +168,8 @@
                     }
                 });
             });
+           
+
         });
     </script>
 @endsection
