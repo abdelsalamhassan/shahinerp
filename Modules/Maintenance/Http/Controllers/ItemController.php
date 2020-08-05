@@ -74,7 +74,7 @@ class ItemController extends Controller
             'item_name_ar'=>$request->item_name_ar,
             'item_name_en'=>$request->item_name_en,
             'itemType' =>$request->itemType,
-
+            'plumper' => $request->plumper,
             'item_description' =>$request->item_description,
             'item_primary_unit_id' => $request->item_primary_unit_id,
             'item_secondary_unit_id' => $request->item_secondary_unit_id,
