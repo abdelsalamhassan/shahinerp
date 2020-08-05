@@ -119,8 +119,6 @@
                                     {{--<option value="item_belong_to_machine" id="item_belong_to_machine"> {{__('maintenance::maintenance.Item Belong To Machine')}}</option>--}}
                                 </select>
                             </div>
-
-
                             <div class="form-group col-md-12 maintenance_machine_id" >
                                 <div class="col-md-6">
                                     <label class="control-label mb-10 text-left"> Item Status </label>
@@ -318,7 +316,7 @@
                         item_desc += '_' + machine_idtx;
 
                         //Add Status Of Item If Used  For Long Or Short Time
-                        if ( plumperval == 1 || plumperval == 0)
+                        if ( plumperval != "" &&  plumperval !=null && (plumperval == 1 || plumperval == 0))
                         {
                             if (plumperval == 1) {
                                 item_desc += '_' + 'L';
