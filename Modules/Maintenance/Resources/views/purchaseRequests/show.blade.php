@@ -5,7 +5,7 @@
 @endsection
 
 @section('pageContent')
-    @if(!$maintenancePurchaceRequest->is_saved)
+    @if(!$maintenancePurchaseRequest->is_saved)
     <!-- Form Row -->
     <div class="row">
         <div class="col-md-12">
@@ -34,7 +34,7 @@
                             <div class="tab-content">
                                 <div id="tab_add_request_item" class="tab-pane fade @if(!old('service_description')) active in @endif" role="tabpanel">
                                     <div class="form-wrap">
-                                        <form action="{{url('/maintenance')}}/purchase_requests/{{$maintenancePurchaceRequest->id}}/addItem" method="post">
+                                        <form action="{{url('/maintenance')}}/purchase_requests/{{$maintenancePurchaseRequest->id}}/addItem" method="post">
                                             @csrf
                                             <div class="form-body">
                                                  <div class="row">
@@ -111,10 +111,10 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">عناصر طلب الشراء رقم : {{$maintenancePurchaceRequest->request_number}}</h6>
+                        <h6 class="panel-title txt-dark">عناصر طلب الشراء رقم : {{$maintenancePurchaseRequest->request_number}}</h6>
                     </div>
                     <div class="pull-right">
-                            <a href="{{url('/maintenance')}}/purchase_requests/{{$maintenancePurchaceRequest->id}}/print" title="{{__('maintenance::maintenance.print')}}" target="_blank">
+                            <a href="{{url('/maintenance')}}/purchase_requests/{{$maintenancePurchaseRequest->id}}/print" title="{{__('maintenance::maintenance.print')}}" target="_blank">
                             <i class="fa fa-print fa-2x"></i>
                         </a>
                     </div>
@@ -139,7 +139,7 @@
                                     </thead>
 
                                     <tbody>
-                                    @forelse($maintenancePurchaceRequest->items as $item)
+                                    @forelse($maintenancePurchaseRequest->items as $item)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
                                             <td>{{ $item->MaintenanceItem->item_description}}</td>
@@ -150,7 +150,7 @@
                                             <td>{{ @$item->item_notes }}</td>
 
                                             <td>
-                                                @if( !($maintenancePurchaceRequest->is_saved))
+                                                @if( !($maintenancePurchaseRequest->is_saved))
                                                 <form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/PurchaseRequestItem/{{ @$item->id }}">
                                                     @csrf
                                                     @method('delete')
@@ -176,15 +176,15 @@
                             <div class="col-sm-4">
                             </div>
                             <div class="col-sm-4 text-center">
-                                @if((!$maintenancePurchaceRequest->is_saved) || ($maintenancePurchaceRequest->is_saved && $maintenancePurchaceRequest->is_approved===null))
-                                    <form class="inline-block" style="width: 75%;" method="post" action="{{url('/maintenance')}}/purchase_requests/{{$maintenancePurchaceRequest->id}}/@if(!$maintenancePurchaceRequest->is_saved){{'save'}}@elseif($maintenancePurchaceRequest->is_saved && $maintenancePurchaceRequest->is_approved===null){{'approve'}}@endif">
+                                @if((!$maintenancePurchaseRequest->is_saved) || ($maintenancePurchaseRequest->is_saved && $maintenancePurchaseRequest->is_approved===null))
+                                    <form class="inline-block" style="width: 75%;" method="post" action="{{url('/maintenance')}}/purchase_requests/{{$maintenancePurchaseRequest->id}}/@if(!$maintenancePurchaseRequest->is_saved){{'save'}}@elseif($maintenancePurchaseRequest->is_saved && $maintenancePurchaseRequest->is_approved===null){{'approve'}}@endif">
                                         @csrf
                                 @endif
                                         <div class="form-group">
-                                            <textarea name="request_notes" class="form-control" rows="5" style="resize: none;" placeholder="الملاحظات..." @if($maintenancePurchaceRequest->is_saved){{'disabled'}}@endif>{{$maintenancePurchaceRequest->request_notes}}</textarea>
+                                            <textarea name="request_notes" class="form-control" rows="5" style="resize: none;" placeholder="الملاحظات..." @if($maintenancePurchaseRequest->is_saved){{'disabled'}}@endif>{{$maintenancePurchaseRequest->request_notes}}</textarea>
                                         </div>
 
-                                        @if(!$maintenancePurchaceRequest->is_saved)
+                                        @if(!$maintenancePurchaseRequest->is_saved)
                                             <div class="form-group inline-block">
                                                 <button type="submit" class="btn btn-success btn-icon btn-icon-anim">
                                                     <span>{{__('maintenance::maintenance.save')}}</span>
@@ -193,13 +193,13 @@
                                             </div>
                                         @endif
                                         @if(
-                                            $maintenancePurchaceRequest->is_saved 
+                                            $maintenancePurchaseRequest->is_saved 
                                             && (
-                                               (($maintenancePurchaceRequest->is_approved === null)    && Auth::user()->hasPermission('Stores Approval','Update'))||
-                                               (($maintenancePurchaceRequest->is_stores_approved       && $maintenancePurchaceRequest->is_purchases_approved === null)        && Auth::user()->hasPermission('Purchases Approval','Update'))||
-                                               (($maintenancePurchaceRequest->is_purchases_approved    && $maintenancePurchaceRequest->is_finance_approved === null           && Auth::user()->hasPermission('Finance Approval','Update')))||
-                                               (($maintenancePurchaceRequest->is_finance_approved      && $maintenancePurchaceRequest->is_cfo_approved === null               && Auth::user()->hasPermission('CFO Approval','Update'))) ||
-                                               (($maintenancePurchaceRequest->is_cfo_approved          && $maintenancePurchaceRequest->is_approved === null)                  && Auth::user()->hasPermission('Management Approval','Update'))
+                                               (($maintenancePurchaseRequest->is_approved === null)    && Auth::user()->hasPermission('Stores Approval','Update'))||
+                                               (($maintenancePurchaseRequest->is_stores_approved       && $maintenancePurchaseRequest->is_purchases_approved === null)        && Auth::user()->hasPermission('Purchases Approval','Update'))||
+                                               (($maintenancePurchaseRequest->is_purchases_approved    && $maintenancePurchaseRequest->is_finance_approved === null           && Auth::user()->hasPermission('Finance Approval','Update')))||
+                                               (($maintenancePurchaseRequest->is_finance_approved      && $maintenancePurchaseRequest->is_cfo_approved === null               && Auth::user()->hasPermission('CFO Approval','Update'))) ||
+                                               (($maintenancePurchaseRequest->is_cfo_approved          && $maintenancePurchaseRequest->is_approved === null)                  && Auth::user()->hasPermission('Management Approval','Update'))
                                             )
                                         )
                                             <div class="form-group inline-block">
@@ -225,7 +225,7 @@
                                             </button>
                                         @endif
 
-                                        @if(!$maintenancePurchaceRequest->request_attachment)
+                                        @if(!$maintenancePurchaseRequest->request_attachment)
                                             <div class="form-group inline-block">
                                                 <button type="button" id="btn_purchase_attachment" class="btn btn-primary btn-sm btn-icon btn-icon-anim inline-block">
                                                     <span>إضافة المرفق</span>
@@ -234,7 +234,7 @@
                                             </div>
                                         @endif
 
-                                @if((!$maintenancePurchaceRequest->is_saved) || ($maintenancePurchaceRequest->is_saved && $maintenancePurchaceRequest->is_approved===null))
+                                @if((!$maintenancePurchaseRequest->is_saved) || ($maintenancePurchaseRequest->is_saved && $maintenancePurchaseRequest->is_approved===null))
                                     </form>
                                 @endif
 
@@ -257,7 +257,7 @@
                     <h5 class="modal-title"> {{__('maintenance::maintenance.attachment')}}</h5>
                 </div>
                 <div class="modal-body">
-                    <form id="frm_add_vehicle_attachment" method="post" action="{{url('/maintenance')}}/purchase_requests/{{$maintenancePurchaceRequest->id}}/upload" enctype="multipart/form-data">
+                    <form id="frm_add_vehicle_attachment" method="post" action="{{url('/maintenance')}}/purchase_requests/{{$maintenancePurchaseRequest->id}}/upload" enctype="multipart/form-data">
                         @csrf
                         <div class="form-group">
                             <label for="attachment_notes" class="control-label mb-10">المرفق:</label>

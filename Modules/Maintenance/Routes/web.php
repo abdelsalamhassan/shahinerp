@@ -58,8 +58,6 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     Route::put('/items/{item}', 'ItemController@update');
     Route::delete('/items/{item}', 'ItemController@destroy');
 
-    Route::post('items/get_by_storage', 'ItemController@getByStorage');
-
     //Supplier Controller
     Route::get('/suppliers', 'SupplierController@index');
     Route::post('/suppliers', 'SupplierController@store');
@@ -102,22 +100,22 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
 
     /* Purchase Request */
     //<editor-fold>
-    Route::get('purchase_requests', 'MaintenancePurchaceRequestController@index');
-    Route::post('purchase_requests', 'MaintenancePurchaceRequestController@store');
-    Route::post('purchase_requests/{maintenancePurchaceRequest}/addService', 'MaintenancePurchaceRequestController@addPurchaseRequestService');
-    Route::post('purchase_requests/{maintenancePurchaceRequest}/save', 'MaintenancePurchaceRequestController@savePurchaseRequest');
-    Route::post('purchase_requests/{maintenancePurchaceRequest}/approve', 'MaintenancePurchaceRequestController@approvePurchaseRequest');
-    Route::post('purchase_requests/{maintenancePurchaceRequest}/upload', 'MaintenancePurchaceRequestController@uploadAttachment');
-    Route::get('purchase_requests/{maintenancePurchaceRequest}', 'MaintenancePurchaceRequestController@show');
-    Route::get('purchase_requests/{maintenancePurchaceRequest}/print', 'MaintenancePurchaceRequestController@printPurchaseRequest');
-    Route::get('purchase_requests/{maintenancePurchaceRequest}/download', 'MaintenancePurchaceRequestController@downloadRequestAttachment');
-    Route::delete('purchase_requests/{maintenancePurchaceRequest}', 'MaintenancePurchaceRequestController@destroy');
+    Route::get('purchase_requests', 'MaintenancePurchaseRequestController@index');
+    Route::post('purchase_requests', 'MaintenancePurchaseRequestController@store');
+    Route::post('purchase_requests/{maintenancePurchaseRequest}/addService', 'MaintenancePurchaseRequestController@addPurchaseRequestService');
+    Route::post('purchase_requests/{maintenancePurchaseRequest}/save', 'MaintenancePurchaseRequestController@savePurchaseRequest');
+    Route::post('purchase_requests/{maintenancePurchaseRequest}/approve', 'MaintenancePurchaseRequestController@approvePurchaseRequest');
+    Route::post('purchase_requests/{maintenancePurchaseRequest}/upload', 'MaintenancePurchaseRequestController@uploadAttachment');
+    Route::get('purchase_requests/{maintenancePurchaseRequest}', 'MaintenancePurchaseRequestController@show');
+    Route::get('purchase_requests/{maintenancePurchaseRequest}/print', 'MaintenancePurchaseRequestController@printPurchaseRequest');
+    Route::get('purchase_requests/{maintenancePurchaseRequest}/download', 'MaintenancePurchaseRequestController@downloadRequestAttachment');
+    Route::delete('purchase_requests/{maintenancePurchaseRequest}', 'MaintenancePurchaseRequestController@clsoe');
     //</editor-fold>
 
     /* Purchase Request Items */
     //<editor-fold>
-    Route::post('purchase_requests/{maintenance_request}/addItem', 'MaintenancePurchaceRequestItemsController@addPurchaseRequestItem');
-    Route::delete('PurchaseRequestItem/{maintenance_request_item}', 'MaintenancePurchaceRequestItemsController@deleteItem');
+    Route::post('purchase_requests/{maintenance_request}/addItem', 'MaintenancePurchaseRequestItemsController@addPurchaseRequestItem');
+    Route::delete('PurchaseRequestItem/{maintenance_request_item}', 'MaintenancePurchaseRequestItemsController@deleteItem');
     //</editor-fold>
 
     /* Purchase Invoices */
@@ -156,7 +154,6 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
 
     /* Store Items Quantities */
     //<editor-fold>
-    //    Route::post('StoreItemEntries','StoreItemEntryController@store');
     Route::get('StoreItemQuantities/{storeItem}/newEntry', 'MaintenanceIssuesController@addNewQuantity');
     Route::get('StoreItemQuantities/{storeItem}/newIssue', 'MaintenanceIssuesController@issueFreeQuantity');
     Route::get('StoreItemQuantities/{storeItemQuantity}/newReservedIssue', 'MaintenanceIssuesController@issueReservedQuantity');
@@ -180,7 +177,7 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
 
     /* AJAX Requests */
     //<editor-fold>
-    Route::post('item_details', 'MaintenancePurchaceRequestController@getItemDetails');
+    Route::post('item_details', 'MaintenancePurchaseRequestController@getItemDetails');
     //</editor-fold>
 
     /* Reports Requests */
