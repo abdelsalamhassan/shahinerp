@@ -224,13 +224,15 @@ class MaintenancePurchaceRequestController extends Controller
         }
 
         $pageTitle = 'طلب الشراء';
+        $reportTitle_en = 'Report Purchase Request';
+        $reportTitle ='تقرير طلب الشراء';
 
         $maintenance_request->load([
             'items.maintenanceItem.itemPrimaryUnit',
             'items.maintenanceItem.itemSecondaryUnit',
         ]);
 
-        return view('maintenance::purchaseRequests.print', compact(['pageTitle', 'maintenance_request']));
+        return view('maintenance::purchaseRequests.print', compact(['pageTitle', 'maintenance_request','reportTitle_en','reportTitle']));
     }
 
     /**

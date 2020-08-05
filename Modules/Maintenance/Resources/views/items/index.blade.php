@@ -319,7 +319,7 @@
                     {
                         item_desc += '_' + machine_idtx;
 
-                        //Add Status Of Item If Long Time Use Or Short Time Use
+                        //Add Status Of Item If Used  For Long Or Short Time
                         if ( plumperval == 1 || plumperval == 0)
                         {
                             if (plumperval == 1) {
@@ -335,7 +335,7 @@
                     if (belongs_to == 'G') {
                         item_desc += '_' + 'G';
                     }
-                    // If Item Is Plumper Not Belong To Specific Machine
+                    // If Item Is Plumper Not Belong To Plumper
                     if (belongs_to == 'PL') {
                         item_desc += '_' + 'PL';
                     }

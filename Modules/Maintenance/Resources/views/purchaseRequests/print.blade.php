@@ -104,6 +104,10 @@
 <div id="headcontainer">
     <table style="width:100%;direction: ltr !important;" border="0">
         <tr>
+        <tr>
+            <td style="color: grey;font-size: 36px;font-weight: bold;width: 50%;">{{$reportTitle_en}}</td>
+            <td style="color: grey;font-size: 36px;font-weight: bold;">{{$reportTitle}}</td>
+        </tr>
             <td style="height:150px;width:830px;"></td>
             <td style="width:194px;">
                 <table style="width:100%;margin-top:25px;font-family:tahoma;">
