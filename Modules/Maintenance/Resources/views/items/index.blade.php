@@ -41,12 +41,12 @@
                             {{--           End of Item Storage       --}}
                             <div class="form-group col-md-6">
                                 <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.shelve')}}  </label>
-                                <select name="maintenance_shelve_id" id="maintenance_shelve_id" required class="select2" style="direction: ltr" >
+                                <select name="maintenance_shelve_id" id="maintenance_shelve_id" required class="select2" style="direction: ltr"   >
                                     <option>     {{__('maintenance::maintenance.choose')}}  </option>
-                                    @forelse($shelves as $shelve)
-                                        <option value="{{$shelve->id}}" @if($shelve->id == old('maintenance_shelve_id')) selected @endif>{{$shelve->shelve_name_ar}}</option>
-                                    @empty
-                                    @endforelse
+                                    {{--@forelse($shelves as $shelve)--}}
+                                        {{--<option value="{{$shelve->id}}" @if($shelve->id == old('maintenance_shelve_id')) selected @endif>{{$shelve->shelve_name_ar}}</option>--}}
+                                    {{--@empty--}}
+                                    {{--@endforelse--}}
                                 </select>
                             </div>
                             {{--           End of Item Shelve       --}}
@@ -218,136 +218,113 @@
    
 @endsection
 
-@section('addScripts')
+@section('addCustomScripts')
     <script>
-        $ami = 'AMI_';
+            $(document).on('change', '#maintenance_storage_id', function () {
+                var item = $("#maintenance_storage_id").val();
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{url('/maintenance')}}/items/get_by_storage",
+                    dataType: 'json',
+                    type: 'POST',
+                    data: {
+                        item: item,
+                    },
+                    success: function (res) {
+                        console.log(res);
 
-            $(".item_name_en").on("keyup", function () {
-                /*if ($("#item_belongs_to").val() == $('#item_belong_to_machine').val() ) {
-                    $(".item_description").val(
-                        $ami + $(".item_name_en").val() + '_' + $(".maintenance_type_id option:selected").text() + '_' +$('#maintenance_machine_id').find('option:selected').text());
-                }
-                else
-                {
-                        $(".item_description").val($ami  +$(".item_name_en").val() + '_' + $(".maintenance_type_id option:selected").text());
-                }*/
-                generate_item_desc();
+                         $("#maintenance_shelve_id").empty();
+                        $.each(res,function(key,value){
+                            $('#maintenance_shelve_id').append($("<option/>", {
+                                value: value.id,
+                                text: value.shelve_name_ar,
+                            }));
+                        });
+
+                    },
+                    error: function () {}
+                });
             });
 
 
 
-        $('.maintenance_machine_id').hide();
-        $('#maintenance_type_id').on('change', function () {
-            /*var val = $(this).val();
-            if ($("#item_belongs_to").val() == $('#item_belong_to_machine').val())// && val != '' && val != null
-            {
-                var mach_names = $('#maintenance_machine_id').val();
-                    if(mach_names != '' && mach_names != null){
-                    $(".item_description").val($ami + $(".item_name_en").val() + '_'
-                        + $(this).find('option:selected').text() + '_'
-                        +$('#maintenance_machine_id').find('option:selected').text())
-                }else{
-                    $(".item_description").val($ami + $(".item_name_en").val() + '_'
-                        + $(this).find('option:selected').text());
-                }
-            }else
-            {
-                $(".item_description").val($ami + $(".item_name_en").val() + '_'
-                    + $(this).find('option:selected').text());
-                // $(".item_description").val($ami + $(".item_name_en").val() + '_' + $(this).find('option:selected').text())
-            }*/
-            generate_item_desc();
-        });
-        $("#item_belongs_to").on('change' , function () {
-            var select_value = $("#item_belongs_to").val();
-            var option_value = $('#item_belong_to_machine').val();
-
-            if (select_value == option_value)
-            {
-                $('.maintenance_machine_id').slideDown();
-            }
-            else {
-                $('.maintenance_machine_id').hide();
-                /*$(".item_description").val($ami + $(".item_name_en").val() + '_'
-                    + $('#maintenance_type_id').find('option:selected').text());*/
-            }
-            generate_item_desc();
-        });
-        $('#maintenance_machine_id').on('change', function () {
-            /*var mach_names = $('#maintenance_machine_id').val();
-            if(mach_names != '' && mach_names != null){
-                $(".item_description").val($ami + $(".item_name_en").val() + '_'
-                    + $('#maintenance_type_id').find('option:selected').text() + '_'
-                    +$('#maintenance_machine_id').find('option:selected').text())
-            }else{
-                $(".item_description").val($ami + $(".item_name_en").val() + '_'
-                    + $('#maintenance_type_id').find('option:selected').text());
-            }*/
-            // $(".item_description").val($(".item_description").val()+ '_' + $('#maintenance_type_id').find('option:selected').text())
-            generate_item_desc();
-        });
-
-
-        function generate_item_desc(){
-
-            var item_desc = "AMI";
-            var item_name           = $(".item_name_en").val();
-            var maintenance_type    = $("#maintenance_type_id").val();
-            var machine_id          = $("#maintenance_machine_id").val();
-            var belongs_to          = $("#item_belongs_to").val();
-
-
-            var maintenance_typetx  = $("#maintenance_type_id option:selected").text();
-            var machine_idtx        = $("#maintenance_machine_id option:selected").text();
-            var belongs_totx        = $("#item_belongs_to option:selected").text();
-            if(item_name.length>0){
-                item_desc+='_'+item_name;
-            }
-            if(maintenance_typetx.length>0){
-                item_desc+='_'+maintenance_typetx;
-            }
-            if(belongs_to == 'item_belong_to_machine' && machine_idtx.length > 0){
-                item_desc+='_'+machine_idtx;
-            }
-            $(".item_description").val(item_desc)
-
-         }
-        // $('.maintenance_machine_id').on('change', function () {
-            //     $(".item_description").val(
-            //         $(".item_name_en").val() + '_'+ $(".item_description").val()+ '_' + $(this).find('option:selected').text()
-            //     )
-            // });
-
-
-
-
-
-        // ---------------------------------------------------------------------------------------------------------------------
-        $(document).ready(function () {
-            $('button.result').click(function () {
-                var clickedButton = $(this);
-                swal({
-                    title: "{{__('maintenance::maintenance.delete_element')}} ",
-                    text: "{{__('maintenance::maintenance.remove_element')}} ",
-                    type: "warning",
-                    showCancelButton: true,
-                    dangerMode: true,
-                    confirmButtonText: "{{__('maintenance::maintenance.remove')}} ",
-                    cancelButtonText: "{{__('maintenance::maintenance.close')}} ",
-                    closeOnConfirm: false
-                }, function (isConfirmed) {
-                    if (isConfirmed) {
-                        clickedButton.closest('form').submit();
-                    } else {
-                        return false;
-                    }
+                $ami = 'AMI_';
+                $(".item_name_en").on("keyup", function () {
+                    generate_item_desc();
                 });
-            });//end of swal notification
-            generate_item_desc();
-        });
+
+                $('.maintenance_machine_id').hide();
+                $('#maintenance_type_id').on('change', function () {
+                    generate_item_desc();
+                });
+                $("#item_belongs_to").on('change', function () {
+                    var select_value = $("#item_belongs_to").val();
+                    var option_value = $('#item_belong_to_machine').val();
+
+                    if (select_value == option_value) {
+                        $('.maintenance_machine_id').slideDown();
+                    }
+                    else {
+                        $('.maintenance_machine_id').hide();
+                    }
+                    generate_item_desc();
+                });
+                $('#maintenance_machine_id').on('change', function () {
+                    generate_item_desc();
+                });
+
+
+                function generate_item_desc() {
+
+                    var item_desc = "AMI";
+                    var item_name = $(".item_name_en").val();
+                    var maintenance_type = $("#maintenance_type_id").val();
+                    var machine_id = $("#maintenance_machine_id").val();
+                    var belongs_to = $("#item_belongs_to").val();
+
+
+                    var maintenance_typetx = $("#maintenance_type_id option:selected").text();
+                    var machine_idtx = $("#maintenance_machine_id option:selected").text();
+                    var belongs_totx = $("#item_belongs_to option:selected").text();
+                    if (item_name.length > 0) {
+                        item_desc += '_' + item_name;
+                    }
+                    if (maintenance_typetx.length > 0) {
+                        item_desc += '_' + maintenance_typetx;
+                    }
+                    if (belongs_to == 'item_belong_to_machine' && machine_idtx.length > 0) {
+                        item_desc += '_' + machine_idtx;
+                    }
+                    $(".item_description").val(item_desc)
+
+                }
+
+                // ---------------------------------------------------------------------------------------------------------------------
+                $(document).ready(function () {
+                    $('button.result').click(function () {
+                        var clickedButton = $(this);
+                        swal({
+                            title: "{{__('maintenance::maintenance.delete_element')}} ",
+                            text: "{{__('maintenance::maintenance.remove_element')}} ",
+                            type: "warning",
+                            showCancelButton: true,
+                            dangerMode: true,
+                            confirmButtonText: "{{__('maintenance::maintenance.remove')}} ",
+                            cancelButtonText: "{{__('maintenance::maintenance.close')}} ",
+                            closeOnConfirm: false
+                        }, function (isConfirmed) {
+                            if (isConfirmed) {
+                                clickedButton.closest('form').submit();
+                            } else {
+                                return false;
+                            }
+                        });
+                    });//end of swal notification
+                    generate_item_desc();
+                });
 
     </script>
-
-
 
 @endsection

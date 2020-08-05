@@ -2,6 +2,7 @@
 
 namespace Modules\Maintenance\Http\Requests;
 
+use Illuminate\Http\Request;
 use Illuminate\Foundation\Http\FormRequest;
 use Modules\Maintenance\Entities\MaintenanceItem;
 
@@ -12,8 +13,9 @@ class StoreItemRequest extends FormRequest
      *
      * @return array
      */
-    public function rules(MaintenanceItem $item)
+    public function rules(MaintenanceItem $item,Request $request)
     {
+//        dd($request->all());
         return [
 
                 'item_name_ar'=>'required|string|unique:maintenance_items,item_name_ar',

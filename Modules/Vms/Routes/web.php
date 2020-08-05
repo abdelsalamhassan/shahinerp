@@ -395,6 +395,7 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     Route::post('/job_order_report' , 'VehicleReportController@JobOrderReport');
     Route::post('/quantity_report' , 'VehicleReportController@QuantityReport');
 
+    Route::post('/vehicle_expenses_report' , 'VehicleReportController@VehicleExpensesReport');
 
    // Route::post('/supplier_report' , 'VehicleReportController@supplierReport');
 

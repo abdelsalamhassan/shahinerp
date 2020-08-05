@@ -13,6 +13,7 @@ class MaintenanceItem extends Model
         'price',
         'total_issue_price',
         'total_entry_price',
+//        'plumper',
     ];
 
     public function shelves()
@@ -85,4 +86,8 @@ class MaintenanceItem extends Model
     {
         return doubleval($this->entries()->sum('total_price'));
     }
+//    public function getPlumperAttribute()
+//    {
+//        return 'Pl';
+//    }
 }

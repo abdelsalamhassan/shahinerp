@@ -42,7 +42,7 @@ class User extends Authenticatable
 
     public function hasPermission($section, $action)
     {
-        return true;
+//        return true;
         $actionData = Action::where('action_name', '=', $action)->first();
         if (!is_null($actionData)) {
             $actionId = $actionData->id;

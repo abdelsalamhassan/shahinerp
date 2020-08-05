@@ -20,8 +20,8 @@
 
 @section('pageContent')
     <div class="pills-struct vertical-pills mt-40 ">
-        <ul role="tablist" @if(App::getLocale() == 'en') class="nav nav-pills ver-nav-pills  pull-left"
-            @else class="nav nav-pills ver-nav-pills  pull-left" @endif  id="myTabs_10">
+        <ul role="tablist" @if(App::getLocale() == 'en') class="nav nav-pills ver-nav-pills  pull-left col-sm-2"
+            @else class="nav nav-pills ver-nav-pills  pull-left col-sm-2" @endif  id="myTabs_10">
             <li class="active" role="presentation">
                 <a aria-expanded="true" data-toggle="tab" role="tab" id="home_tab_10" href="#home_10">المدخلات اليوميه </a>
             </li>
@@ -37,9 +37,9 @@
             <li role="presentation" class="">
                 <a data-toggle="tab" id="profile_tab_19" role="tab" href="#profile_19" aria-expanded="false">  الجرد الفعلى </a>
             </li>
-            {{--<li role="presentation" class="">--}}
-            {{--<a data-toggle="tab" id="profile_tab_11" role="tab" href="#profile_11" aria-expanded="false">أمين المستودع</a>--}}
-            {{--</li>--}}
+            <li role="presentation" class="">
+            <a data-toggle="tab" id="profile_tab_11" role="tab" href="#profile_11" aria-expanded="false">مصروفات المركبات </a>
+            </li>
             {{--<li role="presentation" class="">--}}
             {{--<a data-toggle="tab" id="profile_tab_18" role="tab" href="#profile_18" aria-expanded="false">  الموردين </a>--}}
             {{--</li>--}}
@@ -390,96 +390,82 @@
 
 
                 <div id="profile_11" class="tab-pane fade" role="tabpanel">
-                    {{--<div class="col-md-12">--}}
-                    {{--<div class="panel panel-default border-panel card-view">--}}
-                    {{--<div class="panel-heading">--}}
-                    {{--<div class="pull-left">--}}
-                    {{--<h6 class="panel-title txt-dark">أمين المستودع</h6>--}}
-                    {{--</div>--}}
-                    {{--<div class="pull-right">--}}
-                    {{--<a class="pull-left inline-block mr-15"--}}
-                    {{--aria-expanded="true">--}}
-                    {{--<i class="zmdi zmdi-chevron-down"></i>--}}
-                    {{--<i class="zmdi zmdi-chevron-up"></i>--}}
-                    {{--</a>--}}
-                    {{--</div>--}}
-                    {{--<div class="clearfix">طلب تقرير أمين ادخال المواد للمستودع</div>--}}
-                    {{--</div>--}}
+                    <div class="col-md-12">
+                        <div class="panel panel-default border-panel card-view">
+                            <div class="panel-heading">
+                                <div class="pull-left">
+                                    <h6 class="panel-title txt-dark">طلب تقرير مصروفات المركبات   </h6>
+                                </div>
+                                <div class="pull-right">
+                                    <a class="pull-left inline-block mr-15"
+                                       aria-expanded="true">
+                                        <i class="zmdi zmdi-chevron-down"></i>
+                                        <i class="zmdi zmdi-chevron-up"></i>
+                                    </a>
+                                </div>
+                                <div class="clearfix">طلب تقرير مصروفات المركبات  </div>
+                            </div>
 
-                    {{--<div class="panel-wrapper">--}}
-                    {{--<div class="panel-body">--}}
+                            <div class="panel-wrapper">
+                                <div class="panel-body">
 
-                    {{--<div align="center">--}}
+                                    <div align="center">
 
-                    {{--<form class="form-inline" method="post"--}}
-                    {{--action="{{url('/kitcheninventory')}}/store_report">--}}
-                    {{--@csrf--}}
+                                        <form class="form-inline" method="post"
+                                              action="{{url('/vms')}}/vehicle_expenses_report">
+                                            @csrf
+                                            <select name="vehicle" class="select2 form-control">
+                                                <option value=""> كل المركبات </option>
+                                                @foreach($vehicles as $vehicle)
+                                                    <option value="{{$vehicle->id}}">{{$vehicle->vehicle_plate_char_en  }}   {{  $vehicle->vehicle_plate_no_ar}}</option>
+                                                @endforeach
+                                            </select><br><br>
+                                            <select class="select2 form-control demoselect" id="demo1" name="type">
+                                                <option value="all"> الكـــــــل</option>
+                                                <option value="date"> مــــدة محددة</option>
+                                            </select><br><br>
+                                            <!-----------------                  Pick date                   -------------->
+                                            <div class="row ">
+                                                <div class='input-group date select_date1 datetimepicker1'>
+                                                    <input type='text' name="start_date" class="form-control" placeholder="تاريخ بداية التقرير"/>
+                                                    <span class="input-group-addon"><span class="glyphicon glyphicon-calendar"></span></span>
+                                                </div>
 
-                    {{--<select name="store" class="select2 form-control">--}}
-                    {{--<option value="">أمين المستودع</option>--}}
-                    {{--@foreach($stores as $store)--}}
-                    {{--<option value="{{$store->id}}">{{$store->name}}</option>--}}
-                    {{--@endforeach--}}
-                    {{--</select>--}}
-                    {{--<br><br>--}}
-                    {{--<select class="select2 form-control demoselect" id="demo1" name="type">--}}
-                    {{--<option value="">نــــوع التقرير</option>--}}
-                    {{--<option value="all"> الكـــــــل</option>--}}
-                    {{--<option value="date"> مــــدة محددة</option>--}}
+                                                <div class='input-group date select_date1 datetimepicker1'>
+                                                    <input type='text' name="end_date" class="form-control" placeholder="تاريخ نهاية التقرير"/>
+                                                    <span class="input-group-addon"><span class="glyphicon glyphicon-calendar"></span></span>
+                                                </div>
+                                            </div>
 
+                                            <br>
+                                            <div class="form-group">
+                                                <div class='col-sm-12'>
+                                                    <div class="form-group">
+                                                        <div class="checkbox checkbox-danger">
+                                                            <input type="checkbox" name="export_xls" value='true'>
+                                                            <label for="checkbox_1"><span class="fa fa-file-excel-o"> Excel </span></label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <br>
+                                            <br><br>
+                                            <!--------------------------------------------------------------------------------->
 
-                    {{--</select><br><br>--}}
+                                            <button
+                                                    class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
+                                                <span class="btn-text">طلب تقرير مصروفات المركبات  </span>
+                                                <span class="fa fa-file-text"></span>
 
-                    {{--<!-----------------                  Pick date                   -------------->--}}
-                    {{--<div class="row ">--}}
-                    {{--<div class='input-group date select_date1 datetimepicker1'>--}}
-                    {{--<input type='text' name="start_date" class="form-control"--}}
-                    {{--placeholder="تاريخ بداية التقرير"/>--}}
-                    {{--<span class="input-group-addon">--}}
-                    {{--<span class="glyphicon glyphicon-calendar"></span>--}}
-                    {{--</span>--}}
-                    {{--</div>--}}
+                                            </button>
 
-                    {{--<div class='input-group date select_date1 datetimepicker1'>--}}
-                    {{--<input type='text' name="end_date" class="form-control"--}}
-                    {{--placeholder="تاريخ نهاية التقرير"/>--}}
-                    {{--<span class="input-group-addon">--}}
-                    {{--<span class="glyphicon glyphicon-calendar"></span>--}}
-                    {{--</span>--}}
-                    {{--</div>--}}
-                    {{--</div>--}}
+                                        </form>
+                                    </div>
 
-                    {{--<br>--}}
-                    {{--<div class="form-group">--}}
-                    {{--<div class='col-sm-12'>--}}
-                    {{--<div class="form-group">--}}
-                    {{--<div class="checkbox checkbox-danger">--}}
-                    {{--<input type="checkbox" name="export_xls" value='true'>--}}
-                    {{--<label for="checkbox_1"><span--}}
-                    {{--class="fa fa-file-excel-o"> Excel </span></label>--}}
-                    {{--</div>--}}
-                    {{--</div>--}}
-                    {{--</div>--}}
-                    {{--</div>--}}
-                    {{--<br>--}}
-                    {{--<br><br>--}}
-                    {{--<!--------------------------------------------------------------------------------->--}}
-
-
-                    {{--<button--}}
-                    {{--class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">--}}
-                    {{--<span class="btn-text">طلب تقرير أمين المستودع</span>--}}
-                    {{--<span class="fa fa-file-text"></span>--}}
-
-                    {{--</button>--}}
-
-                    {{--</form>--}}
-                    {{--</div>--}}
-
-                    {{--</div>--}}
-                    {{--</div>--}}
-                    {{--</div>--}}
-                    {{--</div>--}}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
 
                 <div id="profile_18" class="tab-pane fade" role="tabpanel">
