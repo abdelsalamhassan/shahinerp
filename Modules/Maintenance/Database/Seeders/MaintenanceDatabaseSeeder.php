@@ -13,12 +13,12 @@ class MaintenanceDatabaseSeeder extends Seeder
      */
     public function run()
     {
-        $this->call(SupplierTableSeeder::class);
-        $this->call(StorageTableSeeder::class);
-        $this->call(ShelveTableSeeder::class);
-        $this->call(UnitTableSeeder::class);
-        $this->call(TypeTableSeeder::class);
-        $this->call(MachineTableSeeder::class);
-        $this->call(ItemTableSeeder::class);
+//        $this->call(SupplierTableSeeder::class);
+//        $this->call(StorageTableSeeder::class);
+//        $this->call(ShelveTableSeeder::class);
+//        $this->call(UnitTableSeeder::class);
+//        $this->call(TypeTableSeeder::class);
+//        $this->call(MachineTableSeeder::class);
+//        $this->call(ItemTableSeeder::class);
     }
 }

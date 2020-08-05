@@ -17,6 +17,8 @@ use Modules\Maintenance\Entities\MaintenanceType;
 use Modules\Maintenance\Entities\MaintenanceUnit;
 use Modules\Maintenance\Entities\MaintenanceShelve;
 use Modules\Maintenance\Entities\MaintenanceMachine;
+use function MongoDB\BSON\toJSON;
+
 //use Sabberworm\CSS\Rule\Rule;
 
 
@@ -26,21 +28,31 @@ class ItemController extends Controller
     public function index(Request $request)
     {
 
+
         if(!Auth::user()->hasPermission('Maintenance Store Items','Read') && !Auth::user()->hasPermission('Maintenance Store Items','Create')){
             abort(403);
         }
         $pageTitle = 'الأصناف';
         $items = MaintenanceItem::all();
+        //dd($items);
+      // return response()->json($items);
         $units = MaintenanceUnit::all();
         $machines=MaintenanceMachine::all();
-        $shelves = MaintenanceShelve::all(); ///دي غلط لانها بتجيب كل الرفوف انت المفروض تجيب الرف الخاص بالمستودع اللي انت طلبته بس 
+//        $shelves = MaintenanceShelve::all();
         $storages = MaintenanceStorage::all();
         $types = MaintenanceType::all();
         $users = User::all();
       // dd($storages);
       //    $items = MaintenanceItem::with(['units','machines','shelves','types','users'])->get();
 
-        return view('maintenance::items.index',compact(['pageTitle','items','units','machines','shelves','storages','types','users']));
+        return view('maintenance::items.index',compact(['pageTitle','items','units','machines','storages','types','users']));
+    }
+
+    public function getByStorage(Request $request)
+    {
+        $shelves = MaintenanceShelve::where('maintenance_storage_id',$request->item)->get();
+        //dd($shelves,$request->all());
+        return response()->json($shelves);
     }
     //End Of index function
 
@@ -54,12 +66,15 @@ class ItemController extends Controller
     public function store(StoreItemRequest $request , MaintenanceItem $item)
     {
 
+
         if(!Auth::user()->hasPermission('Maintenance Store Items','Create')){
             abort(403);
         }
         $items = new MaintenanceItem([
             'item_name_ar'=>$request->item_name_ar,
             'item_name_en'=>$request->item_name_en,
+            'itemType' =>$request->itemType,
+            'plumper' => $request->plumper,
             'item_description' =>$request->item_description,
             'item_primary_unit_id' => $request->item_primary_unit_id,
             'item_secondary_unit_id' => $request->item_secondary_unit_id,
