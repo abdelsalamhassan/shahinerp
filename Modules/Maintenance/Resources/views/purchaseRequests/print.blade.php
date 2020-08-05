@@ -98,6 +98,9 @@
         body div{
             direction:ltr !important;
         }
+        table, tr, td, th, tbody, thead, tfoot {
+            page-break-inside: avoid !important;
+        }
     </style>
 </head>
 <body>

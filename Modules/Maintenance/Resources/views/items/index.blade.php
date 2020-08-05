@@ -125,7 +125,7 @@
                                 <div class="col-md-6">
                                     <label class="control-label mb-10 text-left"> Item Status </label>
                                     <select name="plumper" id="plumper"  class="select2 " style="direction: ltr" >
-                                        <option value="null">Not Specified</option>
+                                        <option value="">Not Specified</option>
                                         <option value="1">Long</option>
                                         <option value="0">Short</option>
                                     </select>
@@ -141,8 +141,6 @@
                                         @endforelse
                                     </select>
                                 </div>
-
-
                             </div>
                             <div class="form-group pt-30 col-md-3">
                                 <button item="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button"> {{__('maintenance::maintenance.add')}} </button>
@@ -330,12 +328,13 @@
                             }
                         }
 
+
                     }
                   // If Item Is General Not Belong To Specific Machine
                     if (belongs_to == 'G') {
                         item_desc += '_' + 'G';
                     }
-                    // If Item Is Plumper Not Belong To Plumper
+                    // If Item Is Plumper Not Belong To Specific Machine
                     if (belongs_to == 'PL') {
                         item_desc += '_' + 'PL';
                     }
@@ -349,7 +348,7 @@
                     if (item_name.length > 0) {
                         item_desc += '_' + item_name;
                     }
-
+console.log(item_desc);
                     $(".item_description").val(item_desc)
 
                 }
