@@ -37,26 +37,21 @@ class ShelveController extends Controller
             abort(403);
         }
         $request->validate([
-           // 'shelve_name_ar' => 'required|string|min:2|unique:maintenance_shelves,maintenance_storage_id'.$shelve->id,
 
           'shelve_name_ar' => [
               'required',
               'string',
-                //   'min:2', ///دي غلط لان التسمية ممكن تبقى ترتيب الفابتيكال او نوميريك يعني 123 او ABC
               Rule::unique('maintenance_shelves')->where(function ($query) use ($request) {
                   return $query->where('maintenance_storage_id', $request->maintenance_storage_id);
               }),
           ],
-          //  'shelve_name_en' => 'required|string|min:2|unique:maintenance_shelves,shelve_name_en'.$shelve->id,
           'shelve_name_en' => [
               'required',
               'string',
-                //   'min:2', ///دي غلط لان التسمية ممكن تبقى ترتيب الفابتيكال او نوميريك يعني 123 او ABC
               Rule::unique('maintenance_shelves')->where(function ($query) use ($request) {
                   return $query->where('maintenance_storage_id', $request->maintenance_storage_id);
               }),
           ],
-         // 'maintenance_storage_id' => 'required|integer|exists:maintenance_storages,id',
           'maintenance_storage_id' => [
               'required|',
               Rule::unique('maintenance_shelves')->where(function ($query) use ($request) {
@@ -109,13 +104,11 @@ class ShelveController extends Controller
             'shelve_name_ar' => [
                 'required',
               'string',
-            //   'min:2', ///دي غلط لان التسمية ممكن تبقى ترتيب الفابتيكال او نوميريك يعني 123 او ABC
               Rule::unique('maintenance_shelves')->ignore($shelve->id),
             ],
             'shelve_name_en' => [
                 'required',
                 'string',
-            //   'min:2', ///دي غلط لان التسمية ممكن تبقى ترتيب الفابتيكال او نوميريك يعني 123 او ABC
                 Rule::unique('maintenance_shelves')->ignore($shelve->id),
             ],
                   'maintenance_storage_id' => 'required|integer|exists:maintenance_storages,id',
