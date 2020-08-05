@@ -77,7 +77,7 @@ class VehicleMaintenanceJobOrderController extends Controller
         if($request->hasFile('job_order_attachment')){
             $filePath = $request->file('job_order_attachment')->store('public/vehicle_job_orders');
             if($filePath){
-                $card->card_attachment = $filePath;
+                $card->job_order_attachment = $filePath;
             }else{
                 return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المرفق']);
             }
@@ -362,7 +362,7 @@ class VehicleMaintenanceJobOrderController extends Controller
     }
 
 
-    public function downloadIssueAttachment(VehicleMaintenanceJobOrder $card)
+    public function downloadJobOrderAttachment(VehicleMaintenanceJobOrder $card)
     {
         if(!Auth::user()->hasPermission('Job Orders','Read')){
             abort(403);

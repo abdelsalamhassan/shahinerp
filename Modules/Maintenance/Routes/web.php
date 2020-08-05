@@ -104,14 +104,14 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     //<editor-fold>
     Route::get('purchase_requests', 'MaintenancePurchaceRequestController@index');
     Route::post('purchase_requests', 'MaintenancePurchaceRequestController@store');
-    Route::post('purchase_requests/{maintenance_request}/addService', 'MaintenancePurchaceRequestController@addPurchaseRequestService');
-    Route::post('purchase_requests/{maintenance_request}/save', 'MaintenancePurchaceRequestController@savePurchaseRequest');
-    Route::post('purchase_requests/{maintenance_request}/approve', 'MaintenancePurchaceRequestController@approvePurchaseRequest');
-    Route::post('purchase_requests/{maintenance_request}/upload', 'MaintenancePurchaceRequestController@uploadAttachment');
-    Route::get('purchase_requests/{maintenance_request}', 'MaintenancePurchaceRequestController@show');
-    Route::get('purchase_requests/{maintenance_request}/print', 'MaintenancePurchaceRequestController@printPurchaseRequest');
-    Route::get('purchase_requests/{maintenance_request}/download', 'MaintenancePurchaceRequestController@downloadRequestAttachment');
-    Route::delete('purchase_requests/{maintenance_request}', 'MaintenancePurchaceRequestController@destroy');
+    Route::post('purchase_requests/{maintenancePurchaceRequest}/addService', 'MaintenancePurchaceRequestController@addPurchaseRequestService');
+    Route::post('purchase_requests/{maintenancePurchaceRequest}/save', 'MaintenancePurchaceRequestController@savePurchaseRequest');
+    Route::post('purchase_requests/{maintenancePurchaceRequest}/approve', 'MaintenancePurchaceRequestController@approvePurchaseRequest');
+    Route::post('purchase_requests/{maintenancePurchaceRequest}/upload', 'MaintenancePurchaceRequestController@uploadAttachment');
+    Route::get('purchase_requests/{maintenancePurchaceRequest}', 'MaintenancePurchaceRequestController@show');
+    Route::get('purchase_requests/{maintenancePurchaceRequest}/print', 'MaintenancePurchaceRequestController@printPurchaseRequest');
+    Route::get('purchase_requests/{maintenancePurchaceRequest}/download', 'MaintenancePurchaceRequestController@downloadRequestAttachment');
+    Route::delete('purchase_requests/{maintenancePurchaceRequest}', 'MaintenancePurchaceRequestController@destroy');
     //</editor-fold>
 
     /* Purchase Request Items */
