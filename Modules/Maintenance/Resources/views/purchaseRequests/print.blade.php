@@ -107,8 +107,8 @@
             <td style="height:150px;width:830px;"></td>
             <td style="width:194px;">
                 <table style="width:100%;margin-top:25px;font-family:tahoma;">
-                    <tr><td style="height:24px;text-align:center;font-weight:bold;color:#c61617;" id="quot_code">{{$maintenance_request->request_number}}</td></tr>
-                    <tr><td style="height:24px;text-align:center;font-weight:bold;" id="date">{{$maintenance_request->request_date}}</td></tr>
+                    <tr><td style="height:24px;text-align:center;font-weight:bold;color:#c61617;" id="quot_code">{{$maintenancePurchaceRequest->request_number}}</td></tr>
+                    <tr><td style="height:24px;text-align:center;font-weight:bold;" id="date">{{$maintenancePurchaceRequest->request_date}}</td></tr>
                 </table>
             </td>
         </tr>
@@ -145,7 +145,7 @@
         </tr>
         </thead>
         <tbody>
-        @forelse($maintenance_request->items as $item)
+        @forelse($maintenancePurchaceRequest->items as $item)
             <tr>
                 <td class="tbl_td">{{$loop->iteration}}</td>
                 <td class="tbl_td">{{ $item->maintenanceItem->item_name_en}}</td>
@@ -163,16 +163,16 @@
         <tr><td colspan="7" style="height:24px;text-align:center;"></td></tr>
         <tr>
             <td style="width:53px;height:20px;text-align:center;"></td>
-            <td style="width:191px;height:20px;text-align:center;">{{$maintenance_request->user->name}}</td>
+            <td style="width:191px;height:20px;text-align:center;">{{$maintenancePurchaceRequest->user->name}}</td>
             <td style="width:80px;height:20px;text-align:center;"></td>
-            <td style="width:168px;height:20px;text-align:center;font-size:12px;">{{$maintenance_request->created_at}}@if($maintenance_request->is_saved) <br /> {{$maintenance_request->saved_at}}@endif</td>
+            <td style="width:168px;height:20px;text-align:center;font-size:12px;">{{$maintenancePurchaceRequest->created_at}}@if($maintenancePurchaceRequest->is_saved) <br /> {{$maintenancePurchaceRequest->saved_at}}@endif</td>
             <td style="width:50px;height:20px;text-align:center;"></td>
-            <td style="width:180px;height:20px;text-align:center;padding-top:5px;">@if($maintenance_request->is_approved) {{$maintenance_request->financeManager->name}}@endif</td>
-            <td style="height:20px;text-align:center;padding-left: 50px;font-size:12px;">@if($maintenance_request->is_approved) {{$maintenance_request->approved_at}}@endif</td>
+            <td style="width:180px;height:20px;text-align:center;padding-top:5px;">@if($maintenancePurchaceRequest->is_approved) {{$maintenancePurchaceRequest->financeManager->name}}@endif</td>
+            <td style="height:20px;text-align:center;padding-left: 50px;font-size:12px;">@if($maintenancePurchaceRequest->is_approved) {{$maintenancePurchaceRequest->approved_at}}@endif</td>
         </tr>
         <tr>
             <td colspan="2" style="height:24px;text-align:center;"></td>
-            <td colspan="5" style="height:24px;text-align:center;">{{$maintenance_request->request_notes}}</td>
+            <td colspan="5" style="height:24px;text-align:center;">{{$maintenancePurchaceRequest->request_notes}}</td>
         </tr>
     </table>
 </div>
