@@ -117,39 +117,58 @@
                                                           {{--<option value="item_belong_to_machine" id="item_belong_to_machine">{{__('maintenance::maintenance.Item Belong To Machine')}}</option>--}}
                                                       {{--</select>--}}
                                                   {{--</div>--}}
+
                                                   <div class="form-group">
                                                       <label for="">{{__('maintenance::maintenance.item_description')}} </label>
                                                       <input type="text" name="item_description"  class="form-control input-sm item_description" value="{{$item->item_description}}" >
                                                   </div>
+
                                                   <div class="form-group col-md-12 item_machine_type">
                                                       <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.belong_to')}}  </label>
                                                       <select name="itemType" id="item_belongs_to"  class="select2 " style="direction: ltr" >
                                                           @foreach((["G"=>"General" ,"M"=>"Machine" ,"PL" => "Plumper"]) as $item_type=> $type )
-                                                              <option value="{{$item_type}}">{{$type}}</option>
+                                                              {{--<option value="{{$item_type}}">{{$type}}</option>--}}
+                                                              <option value="{{$item_type}}" {{$item_type == $item->itemType ? 'selected' :''}}>{{$type}}</option>
                                                           @endforeach
-                                                          {{--<option value="item_belong_to_machine" id="item_belong_to_machine"> {{__('maintenance::maintenance.Item Belong To Machine')}}</option>--}}
                                                       </select>
                                                   </div>
+
+                                                  <div>
+                                                      {{--@php--}}
+                                                      {{--$plumpers= [ '0'=>"Short" ,  '1'=>"Long"];--}}
+                                                      {{--@endphp--}}
+                                                      {{--<div class="form-group col-md-12 maintenance_machine_id" >--}}
+                                                      {{--<div class="col-md-6">--}}
+                                                      {{--<label class="control-label mb-10 text-left"> Item Status </label>--}}
+                                                      {{--<select name="plumper" id="plumper"  class="select2 " style="direction: ltr" >--}}
+                                                      {{--@if(is_null($item->plumper))--}}
+                                                      {{--<option value="" selected > Not Specified </option>--}}
+                                                      {{--<option value="1">Long</option>--}}
+                                                      {{--<option value="0">Short</option>--}}
+                                                      {{--@else--}}
+                                                      {{--@foreach($plumpers as $plumper=>$plump)--}}
+                                                      {{--<option value="{{$plumper}}" {{$item->plumper === $plumper ? 'selected' :''}}>{{$plump}}</option>--}}
+                                                      {{--@endforeach--}}
+                                                      {{--@endif--}}
+                                                      {{--</select>--}}
+                                                      {{--<br><br>--}}
+                                                      {{--</div>--}}
+                                                  </div>
+                                                      @php $plumpers= [ '0'=>"Short" ,  '1'=>"Long" , ''=> 'Not Specified']; @endphp
                                                   <div class="form-group col-md-12 maintenance_machine_id" >
                                                       <div class="col-md-6">
-                                                          @php
-                                                          $plumpers = ['' =>'Not Specified', '1' => 'Long' , 'o'=> 'Short']
-                                                          @endphp
                                                           <label class="control-label mb-10 text-left"> Item Status </label>
-                                                          <select name="plumper" id="plumper"  class="select2 " style="direction: ltr">
-                                                              @foreach($plumpers as $plumper)
-                                                                  <option value="" {{$plumper== $item->plumper ? 'selected' :''}}>{{$item->plumper}}</option>
-                                                                  @endforeach
-                                                              {{--<option value="">Not Specified</option>--}}
-                                                              {{--<option value="1">Long</option>--}}
-                                                              {{--<option value="0">Short</option>--}}
+                                                          <select name="plumper" id="plumper"  class="select2 " style="direction: ltr" >
+                                                              @foreach($plumpers as $plumper=>$plump)
+                                                                  <option value="{{$plumper}}" @if(is_null($item->plumper) && $plump=='Not Specified') selected @else {{$item->plumper === $plumper ? 'selected' :''}} @endif>{{$plump}}</option>
+                                                              @endforeach
                                                           </select>
                                                           <br><br>
                                                       </div>
+
                                                       <div class="col-md-6">
                                                           <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.machine')}}  </label>
                                                           <select name="maintenance_machine_id" id="maintenance_machine_id" required class="select2 " style="direction: ltr" >
-                                                              {{--<option>{{__('maintenance::maintenance.choose')}}</option>--}}
                                                               @forelse($machines as $machine)
                                                                   <option value="{{$machine->id}}" {{$machine->id == $item->maintenance_machine_id ? 'selected' :''}}>{{$machine->machine_name_en}}</option>
                                                               @empty
@@ -157,7 +176,7 @@
                                                           </select>
                                                       </div>
                                                   </div>
-                                                  {{--<div class="form-group col-md-12 maintenance_machine_id" >--}}
+                                                  <div class="form-group col-md-12 maintenance_machine_id" >
                                                       {{--<label class="control-label mb-10 text-left">{{__('maintenance::maintenance.machine')}}  </label>--}}
                                                       {{--<select name="maintenance_machine_id" id="maintenance_machine_id" required class="select2 " style="direction: ltr" >--}}
                                                           {{--<option>     {{__('maintenance::maintenance.choose')}}  </option>--}}
@@ -168,8 +187,7 @@
                                                           {{--@endforelse--}}
                                                       {{--</select>--}}
                                                   {{--</div>--}}
-                                                  </div>
-
+                                              </div>
 
                                                  <div class="form-group pt-30 col-md-2">
                                                         <button item="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button"> {{__('maintenance::maintenance.edit')}} </button>
@@ -185,6 +203,7 @@
        @endsection
 @section('addCustomScripts')
     <script>
+
         $(document).on('change', '#maintenance_storage_id', function () {
             var item = $("#maintenance_storage_id").val();
             $.ajax({
@@ -213,14 +232,20 @@
             });
         });
 
-
+        if ($("#item_belongs_to").val() == 'M')
+        {
+            $('.maintenance_machine_id').show();
+        }
+        else {
+            $('.maintenance_machine_id').hide();
+        }
 
         $ami = 'AMI_';
         $(".item_name_en").on("keyup", function () {
             generate_item_desc();
         });
 
-        $('.maintenance_machine_id').hide();
+         // $('.maintenance_machine_id').hide();
         $('#maintenance_type_id').on('change', function () {
             generate_item_desc();
         });
@@ -267,16 +292,15 @@
                 item_desc += '_' + machine_idtx;
 
                 //Add Status Of Item If Used  For Long Or Short Time
-                if ( plumperval == 1 || plumperval == 0)
+                if (plumperval != "" &&  plumperval !=null && (plumperval == 1 || plumperval == 0))
                 {
                     if (plumperval == 1) {
                         item_desc += '_' + 'L';
                     }
-                    else {
+                    else if ( plumperval == 0 ){
                         item_desc += '_' + 'S';
                     }
                 }
-
 
             }
             // If Item Is General Not Belong To Specific Machine

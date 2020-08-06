@@ -124,6 +124,8 @@ class ItemController extends Controller
 
     public function update(UpdateItemRequest $request, MaintenanceItem $item)
     {
+
+
         if (!Auth::user()->hasPermission('Maintenance Store Items', 'Update')) {
             abort(403);
         }
