@@ -34,19 +34,19 @@
                                     <option value="">{{__('maintenance::maintenance.machine_has_problem')}} </option>
                                     @foreach($user_machines as $machine)
                                         <option value="{{$machine->id}}"
-                                                @if($machine->id == old('maintenance_machine_id')) selected @endif > {{$machine->machine->machine_description}}</option>
+                                                @if($machine->id == old('maintenance_machine_id')) selected @endif > {{$machine->machine}}</option>
 
                                     @endforeach
                                 </select>
                             </div>     
 
                             <div class="form-group col-md-3">
-                            <label> {{__('maintenance::maintenance.problem_condition')}}</label>
-                            <div class="form-group">
-                                <label for="problem_history">{{__('maintenance::maintenance.new')}} </label>
-                                <input name="problem_history" type="checkbox" value="1" class="js-switch js-switch-1"  data-color="#76c880" data-secondary-color="#ed6f56"{{ (old('problem_history')) ? 'checked' : ''}}/>
-                                <label for="problem_history"> {{__('maintenance::maintenance.old')}}  </label>
-                            </div>
+                                <label> {{__('maintenance::maintenance.problem_condition')}}</label>
+                                <div class="form-group">
+                                    <label for="problem_history">{{__('maintenance::maintenance.new')}} </label>
+                                    <input name="problem_history" type="checkbox" value="1" class="js-switch js-switch-1"  data-color="#76c880" data-secondary-color="#ed6f56"{{ (old('problem_history')) ? 'checked' : ''}}/>
+                                    <label for="problem_history"> {{__('maintenance::maintenance.old')}}  </label>
+                                </div>
                             </div>
                             
                             <div class="form-group col-md-4">
@@ -56,7 +56,7 @@
                                     <option value="">{{__('maintenance::maintenance.problem_history')}} </option>
                                     @foreach($user_machines as $machine)
                                         <option value="{{$machine->id}}"
-                                                @if($machine->id == old('maintenance_machine_id')) selected @endif > {{$machine->machine->machine_description}}</option>
+                                                @if($machine->id == old('maintenance_machine_id')) selected @endif > {{@$machine->machine}}</option>
 
                                     @endforeach
                                 </select>
@@ -141,7 +141,7 @@
                                     <tr>
                                         <td>{{$loop->iteration}}</td>
                                         <td>{{$order->request_number}}</td>
-                                        <td>{{$order->machine->machine_description}}</td>
+                                        <td>{{@$order->machine}}</td>
                                         <td>{{$order->users->name}}</td>
                                         <td>
                                             @if($order->problem_history == 1 )

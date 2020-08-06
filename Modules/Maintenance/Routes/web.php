@@ -73,21 +73,6 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     Route::put('/manufacturer/{manufacturer}', 'MachineManufacturersController@update');
     Route::delete('/manufacturer/{manufacturer}', 'MachineManufacturersController@destroy');
 
-    //Maintenance request
-    Route::get('/requests', 'MaintenanceRequestController@index');
-    Route::post('/requests', 'MaintenanceRequestController@store');
-    Route::get('/requests/{order}/edit', 'MaintenanceRequestController@edit');
-    Route::put('/requests/{maintenance_requests}', 'MaintenanceRequestController@update');
-
-    Route::delete('/requests/{order}', 'MaintenanceRequestController@destroy');
-    Route::get('/requests/{order}/edit', 'MaintenanceRequestController@edit');
-    // Route::get('/requests/changeStatus', 'UserController@changeStatus');
-
-    Route::put('/requests/manager_approve/{order}', 'MaintenanceRequestController@manager_approve');
-    Route::put('/requests/manager_reject/{order}', 'MaintenanceRequestController@manager_reject');
-    Route::put('/requests/request_status/{order}', 'MaintenanceRequestController@request_status');
-    Route::put('/requests/reopen/{order}', 'MaintenanceRequestController@reopen');
-
     // user machines route
 
     //  Route::resource('/user_machines' , 'UserMachineController');
@@ -217,6 +202,21 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     Route::delete('JobWork/{work}', 'MaintenanceJobOrdersController@deleteJobWork');
     Route::post('JobOrders/{card}/print', 'MaintenanceJobOrdersController@printJobOrder');
     //</editor-fold>
+
+    //Maintenance request
+    Route::get('/requests', 'MaintenanceRequestController@index');
+    Route::post('/requests', 'MaintenanceRequestController@store');
+    Route::get('/requests/{order}/edit', 'MaintenanceRequestController@edit');
+    Route::put('/requests/{maintenance_requests}', 'MaintenanceRequestController@update');
+
+    Route::delete('/requests/{order}', 'MaintenanceRequestController@destroy');
+    Route::get('/requests/{order}/edit', 'MaintenanceRequestController@edit');
+    // Route::get('/requests/changeStatus', 'UserController@changeStatus');
+
+    Route::put('/requests/manager_approve/{order}', 'MaintenanceRequestController@manager_approve');
+    Route::put('/requests/manager_reject/{order}', 'MaintenanceRequestController@manager_reject');
+    Route::put('/requests/request_status/{order}', 'MaintenanceRequestController@request_status');
+    Route::put('/requests/reopen/{order}', 'MaintenanceRequestController@reopen');
 
     /* Work Locations */
     //<editor-fold>
