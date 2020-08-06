@@ -31,7 +31,7 @@
                                 @csrf
                                 <div class="form-body">
                                     <div class="row">
-                                        <div class="form-group col-md-2">
+                                        <div class="form-group col-md-3">
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.invoice_number')}}</label>
                                             <input name="invoice_number" id="invoice_number" type="text" class="form-control input-sm" value="{{ old('invoice_number') }}" required>
                                         </div>
@@ -39,9 +39,10 @@
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.invoice_date')}}</label>
                                             <input name="invoice_date" id="invoice_date" type="text" class="form-control input-sm txt_date_input" value="{{ old('invoice_date') }}" required>
                                         </div>
-                                        <div class="form-group col-md-2">
+                                        <div class="form-group col-md-4">
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.supplier')}}</label>
                                             <select name="supplier_id" id="supplier_id" required class="select2" style="direction: ltr">
+                                                    <option value="">Choose Supplier</option>
                                                 @forelse($suppliers as $supplier)
                                                     <option value="{{$supplier->id}}" @if($supplier->id == old('supplier_id')) selected @endif>{{$supplier->supplier_name_ar}}</option>
                                                 @empty
@@ -60,7 +61,7 @@
                                     </div>
                                     <div class="row">
                                         <div class="form-group col-md-4">
-                                            <label class="control-label mb-10 text-left">{{__('الملاحظات')}}</label>
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.notes')}}</label>
 
                                             <textarea name="invoice_notes" id="invoice_notes" class="form-control" rows="3" style="resize: none;">{{ old('invoice_notes') }}</textarea>
                                         </div>
@@ -140,16 +141,19 @@
                                                         <i class="fa fa-folder-open"></i>
                                                     </button>
                                                 </a>
+                                                @if(!$invoice->is_saved)
                                                 <a href="{{url('/maintenance')}}/Invoices/{{$invoice->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
+                                                @endif
                                                 <a href="{{url('/maintenance')}}/Invoices/{{$invoice->id}}/download" target="_blank">
                                                     <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-download"></i>
                                                     </button>
                                                 </a>
+                                                @if(!$invoice->is_finance_approved && !$invoice->is_accounting_approved)
                                                 <form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/Invoices/{{$invoice->id}}">
                                                     @csrf
                                                     @method('DELETE')
@@ -157,6 +161,7 @@
                                                         <i class="fa fa-trash"></i>
                                                     </button>
                                                 </form>
+                                                @endif
                                             </td>
                                         </tr>
                                         @empty

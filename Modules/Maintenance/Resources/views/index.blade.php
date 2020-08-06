@@ -419,7 +419,7 @@
                             <div class="sm-data-box">
                                 <div class="container-fluid">
                                     <div class="row">
-                                        <a href="#">
+                                        <a href="{{url('/maintenance')}}/items/inventory">
                                             <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
                                                 <span class="txt-light block counter"><span class=""></span></span>
                                                 <span class="weight-500 uppercase-font block txt-light">Inventory</span>

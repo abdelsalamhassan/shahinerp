@@ -20,14 +20,15 @@ class MaintenanceItem extends Model
     {
         return $this->belongsTo(MaintenanceShelve::class, 'maintenance_shelve_id'); //item can be in many shelve
     }
+
     public function storages()
     {
-        return $this->belongsTo(MaintenanceStorage::class , 'maintenance_storage_id');
+        return $this->belongsTo(MaintenanceStorage::class, 'maintenance_storage_id');
     }
 
     public function machines()
     {
-        return $this->belongsTo(MaintenanceMachine::class , 'maintenance_machine_id'); //item belongs to many machine
+        return $this->belongsTo(MaintenanceMachine::class, 'maintenance_machine_id'); //item belongs to many machine
     }
 
     public function users()
@@ -57,13 +58,18 @@ class MaintenanceItem extends Model
 
     public function entries()
     {
-        return $this->hasMany(MaintenanceEntry::class, 'item_id');
+        return $this->hasMany(MaintenanceEntry::class, 'item_id')->whereHas('MaintenanceInvoice', function ($query) {
+            $query->where('is_accounting_approved', 1)->where('is_finance_approved', 1);
+        });
     }
 
     public function issues()
     {
-        return $this->hasMany(MaintenanceIssue::class, 'item_id');
+        return $this->hasMany(MaintenanceIssue::class, 'item_id')->whereHas('issueOrder', function ($query) {
+            $query->where('is_saved', 1);
+        });
     }
+    
 
     public function getSecondaryQuantityAttribute()
     {
@@ -86,6 +92,7 @@ class MaintenanceItem extends Model
     {
         return doubleval($this->entries()->sum('total_price'));
     }
+
 //    public function getPlumperAttribute()
 //    {
 //        return 'Pl';

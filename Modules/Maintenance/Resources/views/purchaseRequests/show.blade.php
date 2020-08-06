@@ -129,6 +129,7 @@
                                     <tr>
                                         <th>#</th>
                                         <th>{{__('maintenance::maintenance.item')}}</th>
+                                        <th>{{__('maintenance::maintenance.photo')}}</th>
                                         <th>{{__('maintenance::maintenance.quantity')}}</th>
                                         <th>{{__('maintenance::maintenance.stock_quantity')}}</th>
                                         <th>{{__('maintenance::maintenance.added_by')}}</th>
@@ -143,11 +144,18 @@
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
                                             <td>{{ $item->MaintenanceItem->item_description}}</td>
-                                            <td>{{ @$item->quantity }}</td>
+                                            <td>
+                                                <div class="col-md-6 offset-md-3 book-desc">
+                                                    <div class="card" style="transform: scale(1.2);">
+                                                        <img class="card-img-top" src="{{ config('app.url').Storage::url($item->MaintenanceItem->item_image) }}" class="img-thumbnail" style="width: 80px;hight:80px;">
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>{{ $item->quantity }}</td>
                                             <td>{{ $item->stock_quantity }}</td>
-                                            <td>{{ @$item->user->name }}</td>
-                                            <td>{{ @$item->created_at }}</td>
-                                            <td>{{ @$item->item_notes }}</td>
+                                            <td>{{ $item->user->name }}</td>
+                                            <td>{{ $item->created_at }}</td>
+                                            <td>{{ $item->item_notes }}</td>
 
                                             <td>
                                                 @if( !($maintenancePurchaseRequest->is_saved))
@@ -175,6 +183,21 @@
                         <div class="row">
                             <div class="col-sm-4">
                             </div>
+                            @if($maintenancePurchaseRequest->is_cfo_approved && !$maintenancePurchaseRequest->is_closed)
+                            <div class="col-sm-4 text-center">
+                                <form class="inline-block" style="width: 75%;" method="post" action="{{url('/maintenance')}}/closePR/{{$maintenancePurchaseRequest->id}}">
+                                    @csrf
+                                    @method('put')
+                                        <div class="form-group inline-block">
+                                            <button type="button" id="closePR" class="btn btn-primary btn-sm btn-icon btn-icon-anim inline-block">
+                                                <span>{{__('maintenance::maintenance.closePR')}}</span>
+                                                <i class="fa  fa-lock"></i>
+                                            </button>
+                                        </div>
+                                </form>       
+                            </div>
+
+                            @else
                             <div class="col-sm-4 text-center">
                                 @if((!$maintenancePurchaseRequest->is_saved) || ($maintenancePurchaseRequest->is_saved && $maintenancePurchaseRequest->is_approved===null))
                                     <form class="inline-block" style="width: 75%;" method="post" action="{{url('/maintenance')}}/purchase_requests/{{$maintenancePurchaseRequest->id}}/@if(!$maintenancePurchaseRequest->is_saved){{'save'}}@elseif($maintenancePurchaseRequest->is_saved && $maintenancePurchaseRequest->is_approved===null){{'approve'}}@endif">
@@ -203,7 +226,7 @@
                                             )
                                         )
                                             <div class="form-group inline-block">
-                                                <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_owner_id')--}}{{__('maintenance::maintenance.request_agree')}}</label>
+                                                <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.request_agree')}}</label>
                                                 <div class="radio-list">
                                                     <div class="radio-inline pl-50">
                                                         <span class="radio radio-primary">
@@ -238,6 +261,9 @@
                                     </form>
                                 @endif
 
+                            </div>
+                            @endif
+                            <div class="col-sm-4">
                             </div>
                         </div>
                     </div>
@@ -284,110 +310,122 @@
 
 @section('addCustomScripts')
     {{----------------------  delete department ------------------------------------}}
- <script>
-        $(document).ready(function(){
-            // Select PR Item Type 
-
-            $('#PRType').on('change',function(){
-
-                if($(this).val()=="maintenancejobOrder")
-                {
-                    $('#TypeSelect').empty();
-                    $('#TypeSelect').append(
-                                                '<label class="control-label mb-10 text-left">  {{__('maintenance::maintenance.JobNumber')}} </label>'+
-                                                '<select name="jobNumber" id="jobNumber" class="select2 form-control">'+
-                                                '<option value="">{{__('maintenance::maintenance.ChooseJobOrder')}}</option>'+
-                                                '@forelse($jobOrders as $job)'+
-                                                '<option value="{{$job->id}}">{{$job->job_order_number." ".$job->location->ar_name.' '.$job->location->en_name }}</option>'+
-                                                '@empty'+
-                                                '@endforelse'+
-                                                '</select>'
-                                            )
-                    $('#jobNumber').select2();
-
-                }
-                else if($(this).val()=="maintenanceRequest")
-                {
-                    $('#TypeSelect').empty();
-                    $('#TypeSelect').append(
-                                                '<label class="control-label mb-10 text-left">  {{__('maintenance::maintenance.RequestNumber')}} </label>'+
-                                                '<select name="requestNumber" id="requestNumber" class="select2 form-control">'+
-                                                '<option value="">{{__('maintenance::maintenance.ChooseMaintenanceRequests')}}</option>'+
-                                                '@forelse($maintenanceRequests as $request)'+
-                                                '<option value="{{$request->id}}">{{ $request->request_number }}</option>'+
-                                                '@empty'+
-                                                '@endforelse'+
-                                                '</select>'
-                                            )
-                    $('#requestNumber').select2();
-                }else
-                {
-                    $('#TypeSelect').empty();
-                }
-                
-            });
-
-        // END Select  PR Item Type 
-    });
-    </script>
-    <script>
-        $(document).on('change', '#store_item_id', function () {
-            var item = $('#store_item_id').val();
-            $('#units').attr('disabled');
-            $("#units").empty();
-            $.ajax({
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                url: sys_base_url+'/maintenance/item_details',
-                dataType: 'json',
-                type: 'POST',
-                data: {
-                    item: item,
-                },
-                success: function (response) {
-                    $("#stock_quantity").val(response.secondary_quantity),
-                    $("#units").removeAttr('disabled');
-                    $('#units').append($("<option />").val(response.item_primary_unit.unit_name_en).text(response.item_primary_unit.unit_name_en)),
-                    $('#units').append($("<option />").val(response.item_secondary_unit.unit_name_en).text(response.item_secondary_unit.unit_name_en)),
-                    $("#units").select2()
-
-                },
-                error: function (){
-
-                }
-            });
-        });
-    </script>
+ 
     <script>
         $(document).ready(function(){
-            var sel = $('select.select2optional').select2({
-                placeholder: 'بدون مركبة',
-                allowClear:true
-            }).trigger('change');
+            
+
             $('button#btn_purchase_attachment').click(function () {
                 $('div#purchase_attachment_modal').modal();
             })
-        });
+            $('button.frm_del_vClassification_submit').click(function(){
+                var clickedButton = $(this);
+                swal({
+                    title: "{{__('maintenance::maintenance.delete_element')}} ",
+                    text: " {{__('maintenance::maintenance.remove_element')}}",
+                    type: "warning",
+                    showCancelButton: true,
+                    dangerMode: true,
+                    confirmButtonText: " {{__('maintenance::maintenance.remove')}} ",
+                    confirmButtonColor: "red",
+                    cancelButtonText: "{{__('maintenance::maintenance.close')}}",
+                    closeOnConfirm: false
+                }, function(isConfirmed){
+                    if(isConfirmed){
+                        clickedButton.closest('form').submit();
+                    }else{
+                        return false;
+                    }
+                });
+            });
 
-        $('button.frm_del_vClassification_submit').click(function(){
-            var clickedButton = $(this);
-            swal({
-                title: "{{__('maintenance::maintenance.delete_element')}} ",
-                text: " {{__('maintenance::maintenance.remove_element')}}",
-                type: "warning",
-                showCancelButton: true,
-                dangerMode: true,
-                confirmButtonText: " {{__('maintenance::maintenance.remove')}} ",
-                confirmButtonColor: "red",
-                cancelButtonText: "{{__('maintenance::maintenance.close')}}",
-                closeOnConfirm: false
-            }, function(isConfirmed){
-                if(isConfirmed){
-                    clickedButton.closest('form').submit();
-                }else{
-                    return false;
-                }
+            $('#closePR').click(function(){
+                var clickedButton = $(this);
+                swal({
+                    title: "{{__('maintenance::maintenance.closePR')}} ",
+                    text: " {{__('maintenance::maintenance.closeQuery')}}",
+                    type: "warning",
+                    showCancelButton: true,
+                    dangerMode: true,
+                    confirmButtonText: " {{__('maintenance::maintenance.close')}} ",
+                    confirmButtonColor: "orange",
+                    cancelButtonText: "{{__('maintenance::maintenance.cancel')}}",
+                    closeOnConfirm: false
+                }, function(isConfirmed){
+                    if(isConfirmed){
+                        clickedButton.closest('form').submit();
+                    }else{
+                        return false;
+                    }
+                });
+            });
+
+            // Select PR Item Type 
+                $('#PRType').on('change',function(){
+
+                    if($(this).val()=="maintenancejobOrder")
+                    {
+                        $('#TypeSelect').empty();
+                        $('#TypeSelect').append(
+                                                    '<label class="control-label mb-10 text-left">  {{__('maintenance::maintenance.JobNumber')}} </label>'+
+                                                    '<select name="jobNumber" id="jobNumber" class="select2 form-control">'+
+                                                    '<option value="">{{__('maintenance::maintenance.ChooseJobOrder')}}</option>'+
+                                                    '@forelse($jobOrders as $job)'+
+                                                    '<option value="{{$job->id}}">{{$job->job_order_number." ".$job->location->ar_name.' '.$job->location->en_name }}</option>'+
+                                                    '@empty'+
+                                                    '@endforelse'+
+                                                    '</select>'
+                                                )
+                        $('#jobNumber').select2();
+                    }
+                    else if($(this).val()=="maintenanceRequest")
+                    {
+                        $('#TypeSelect').empty();
+                        $('#TypeSelect').append(
+                                                    '<label class="control-label mb-10 text-left">  {{__('maintenance::maintenance.RequestNumber')}} </label>'+
+                                                    '<select name="requestNumber" id="requestNumber" class="select2 form-control">'+
+                                                    '<option value="">{{__('maintenance::maintenance.ChooseMaintenanceRequests')}}</option>'+
+                                                    '@forelse($maintenanceRequests as $request)'+
+                                                    '<option value="{{$request->id}}">{{ $request->request_number }}</option>'+
+                                                    '@empty'+
+                                                    '@endforelse'+
+                                                    '</select>'
+                                                )
+                        $('#requestNumber').select2();
+                    }
+                    else
+                    {
+                        $('#TypeSelect').empty();
+                    }          
+                });
+            // END Select  PR Item Type 
+
+            $(document).on('change', '#store_item_id', function () {
+                var item = $('#store_item_id').val();
+                $('#units').attr('disabled');
+                $("#units").empty();
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: sys_base_url+'/maintenance/item_details',
+                    dataType: 'json',
+                    type: 'POST',
+                    data: {
+                        item: item,
+                    },
+                    success: function (response) {
+                        $("#stock_quantity").val(response.secondary_quantity),
+                        $("#units").removeAttr('disabled');
+                        $('#units').append($("<option />").val(response.item_primary_unit.unit_name_en).text(response.item_primary_unit.unit_name_en)),
+                        $('#units').append($("<option />").val(response.item_secondary_unit.unit_name_en).text(response.item_secondary_unit.unit_name_en)),
+                        $("#units").select2()
+
+                    },
+                    error: function (){
+
+                    }
+                });
             });
         });
     </script>

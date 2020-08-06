@@ -38,7 +38,8 @@ class MaintenancePurchaseRequest extends Model
         'cfo_approved_at',
         'is_closed',
         'closed_by',
-        'closed_at'
+        'closed_at',
+        'urgent',
     ];
 
     public function user()
