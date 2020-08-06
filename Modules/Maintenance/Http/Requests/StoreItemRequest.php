@@ -25,7 +25,7 @@ class StoreItemRequest extends FormRequest
                    'maintenance_unit_id'=>'exists:maintenance_units,id',
                 'item_primary_unit_id'=>'required|exists:maintenance_units,id',
                 'item_secondary_unit_id'=>'required|exists:maintenance_units,id',
-                'maintenance_machine_id'=>'exists:maintenance_machines,id',
+                'maintenance_machine_id'=>'nullable|exists:maintenance_machines,id',
                 'maintenance_shelve_id'=>'required|exists:maintenance_shelves,id',
                 'maintenance_storage_id' => 'required|exists:maintenance_storages,id',
                 'maintenance_type_id' =>'required|exists:maintenance_types,id',

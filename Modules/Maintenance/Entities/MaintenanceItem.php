@@ -4,6 +4,7 @@ namespace Modules\Maintenance\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 use Modules\Management\Entities\User;
+use Modules\Vms\Entities\PurchaseRequestItem;
 
 class MaintenanceItem extends Model
 {
@@ -91,6 +92,10 @@ class MaintenanceItem extends Model
     public function getTotalEntryPriceAttribute()
     {
         return doubleval($this->entries()->sum('total_price'));
+    }
+    public function purchaseRequestItem()
+    {
+        return $this->hasMany(PurchaseRequestItem::class);
     }
 
 //    public function getPlumperAttribute()

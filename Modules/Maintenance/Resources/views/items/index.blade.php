@@ -131,8 +131,8 @@
                                 </div>
                                 <div class="col-md-6">
                                     <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.machine')}}  </label>
-                                    <select name="maintenance_machine_id" id="maintenance_machine_id" required class="select2 " style="direction: ltr" >
-                                        {{--<option>{{__('maintenance::maintenance.choose')}}</option>--}}
+                                    <select name="maintenance_machine_id" id="maintenance_machine_id"  class="select2 " style="direction: ltr" >
+                                        <option value=""></option>
                                         @forelse($machines as $machine)
                                             <option value="{{$machine->id}}" @if($machine->id == old('maintenance_machine_id')) selected @endif>{{$machine->machine_name_en}}</option>
                                         @empty
