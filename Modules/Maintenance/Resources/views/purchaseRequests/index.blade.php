@@ -22,15 +22,12 @@
                     </div>
                     <div class="pull-right">
 
-                        <form class="form-inline" method="post" action="{{url('/maintenance')}}/purchase_requests">
-                            @csrf
                             <button id="btn_create_new_request" class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
                                 <span class="btn-text">{{__('maintenance::maintenance.new_request')}} </span>
                                 <span class="btn-label">
                                     <i class="fa fa-plus"></i>
                                 </span>
                             </button>
-                        </form>
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -61,6 +58,8 @@
                                             <td>
                                                 @if(!$request->is_saved)
                                                     <span class="label label-default font-15 bold">{{__('vms::vehicle.under_construction')}}</span>
+                                                @elseif($request->is_closed)
+                                                    <span class="label label-danger font-15 bold">{{__('maintenance::maintenance.closePR')}}</span>
                                                 @elseif($request->is_stores_approved === null)
                                                     <span class="label label-primary font-15 bold">{{__('vms::vehicle.pending_store_approval')}}</span>
                                                 @elseif(!$request->is_stores_approved)
@@ -129,6 +128,43 @@
     <!-- /DataTable Row -->
 
 
+     <!-- PR Type Modal -->
+    <div id="PRCreate" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+        <div class="modal-dialog bd-example-modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                    <h5 class="modal-title">{{__('maintenance::maintenance.PR_condition')}}</h5>
+                </div>
+                <div class="modal-body">
+                    <form id="prType" method="post" action="{{url('/maintenance')}}/purchase_requests">
+                        @csrf
+                        <div class="col-md-4"></div>   
+                        <div class="form-group  col-md-4">
+                            <label for="urgent">{{__('maintenance::maintenance.urgent')}} </label>
+                            <input name="urgent" id="urgent" value="1" type="checkbox"  class="js-switch js-switch-1" data-size="large" data-color="#d2252b"/>
+                            <label for="urgent"> {{__('maintenance::maintenance.normal')}}  </label>
+                        </div>
+                        <div class="col-md-4"></div>
+                        
+                    </form>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="modal-footer">
+                     <button type="submit" form="prType" class="btn btn-primary btn-lable-wrap left-label btn-icon-anim">
+                                <span class="btn-text">{{__('maintenance::maintenance.save')}} </span>
+                                <span class="btn-label">
+                                    <i class="fa fa-plus"></i>
+                                </span>
+                    </button>
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /PR Type Modal -->
+
+
     
 
 
@@ -138,16 +174,25 @@
 @section('addCustomScripts')
     <script>
         $(document).ready(function(){
+            $('.js-switch-1').each(function() {
+                new Switchery($(this)[0], $(this).data());
+            });
+
+            $('#btn_create_new_request').click(function () {
+                $('div#PRCreate').modal();
+            });
+
             $('button.frm_del_vClassification_submit').click(function(){
                 var clickedButton = $(this);
                 swal({
-                    title: "هل تريد حقا حذف العنصر ؟",
-                    text: "سيتم حذف العنصر نهائيا من النظام",
+                    title: "{{__('maintenance::maintenance.delete_element')}} ",
+                    text: " {{__('maintenance::maintenance.remove_element')}}",
                     type: "warning",
                     showCancelButton: true,
                     dangerMode: true,
-                    confirmButtonText: "حذف العنصر",
-                    cancelButtonText: "إلغاء",
+                    confirmButtonText: " {{__('maintenance::maintenance.remove')}} ",
+                    confirmButtonColor: "red",
+                    cancelButtonText: "{{__('maintenance::maintenance.close')}}",
                     closeOnConfirm: false
                 }, function(isConfirmed){
                     if(isConfirmed){
@@ -157,6 +202,8 @@
                     }
                 });
             });
+           
+
         });
     </script>
 @endsection

@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateMaintenancePurchaceRequestItemsTable extends Migration
+class CreateMaintenancePurchaseRequestItemsTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,7 +13,7 @@ class CreateMaintenancePurchaceRequestItemsTable extends Migration
      */
     public function up()
     {
-        Schema::create('maintenance_purchace_request_items', function (Blueprint $table) {
+        Schema::create('maintenance_purchase_request_items', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('request_id')->unsigned();
             $table->integer('item_id')->unsigned();

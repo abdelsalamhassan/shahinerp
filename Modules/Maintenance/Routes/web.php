@@ -51,7 +51,7 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
 
     //Item Route
     Route::get('/items', 'ItemController@index');
-    // Route::get('/items/inventory', 'ItemController@inventory');
+    Route::get('/items/inventory', 'ItemController@inventory');
     // Route::get('/item/{machine}', 'ItemController@show');
     Route::post('/items', 'ItemController@store');
     Route::get('/items/{item}/edit', 'ItemController@edit');
@@ -110,7 +110,8 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     Route::get('purchase_requests/{maintenancePurchaseRequest}', 'MaintenancePurchaseRequestController@show');
     Route::get('purchase_requests/{maintenancePurchaseRequest}/print', 'MaintenancePurchaseRequestController@printPurchaseRequest');
     Route::get('purchase_requests/{maintenancePurchaseRequest}/download', 'MaintenancePurchaseRequestController@downloadRequestAttachment');
-    Route::delete('purchase_requests/{maintenancePurchaseRequest}', 'MaintenancePurchaseRequestController@closePurchaseRequest');
+    Route::delete('purchase_requests/{maintenancePurchaseRequest}', 'MaintenancePurchaseRequestController@destroy');
+    Route::put('closePR/{maintenancePurchaseRequest}', 'MaintenancePurchaseRequestController@closePurchaseRequest');
     //</editor-fold>
 
     /* Purchase Request Items */
@@ -183,8 +184,7 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
 
     /* Reports Requests */
     //<editor-fold>
-    //////////landing page to choose report type ///////////////
-    //Route::get('/reports', 'MaintenanceReportsController@index');
+  
 
     //////////landing page to choose report type ///////////////
     Route::get('/reports', 'MaintenanceReportsController@index');

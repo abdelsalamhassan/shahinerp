@@ -40,12 +40,13 @@ class MaintenancePurchaseRequestController extends Controller
      */
     public function store(Request $request)
     {
+        // dd($request->all());
         if (!Auth::user()->hasPermission('Maintenance Purchase Requests', 'Create')) {
             abort(403);
         }
 
         $request->validate([
-            'urgent' => 'required|integer',
+            'urgent' => 'nullable|integer',
         ]);
 
         $openRequest = MaintenancePurchaseRequest::where('is_saved', 0)->where('added_by', Auth::user()->id)->get();
@@ -59,7 +60,7 @@ class MaintenancePurchaseRequestController extends Controller
             'request_number' => $requestCode,
             'request_date' => date('Y-m-d'),
             'added_by' => Auth::user()->id,
-            'urgent' => $request->urgent,
+            'urgent' => $request->urgent ? 1 : 0,
         ]);
         if ($maintenancePurchaseRequest->save()) {
             return redirect(config('app.url').'/maintenance/purchase_requests/'.$maintenancePurchaseRequest->id)->with('success_msg', 'تم إنشاء طلب الشراء بنجاح');
@@ -230,14 +231,14 @@ class MaintenancePurchaseRequestController extends Controller
 
         $pageTitle = 'طلب الشراء';
         $reportTitle_en = 'Purchase Request';
-        $reportTitle ='تقرير طلب الشراء';
+        $reportTitle = 'تقرير طلب الشراء';
 
         $maintenancePurchaseRequest->load([
             'items.maintenanceItem.itemPrimaryUnit',
             'items.maintenanceItem.itemSecondaryUnit',
         ]);
 
-        return view('maintenance::purchaseRequests.print', compact(['pageTitle', 'maintenancePurchaseRequest','reportTitle_en','reportTitle']));
+        return view('maintenance::purchaseRequests.print', compact(['pageTitle', 'maintenancePurchaseRequest', 'reportTitle_en', 'reportTitle']));
     }
 
     /**
@@ -299,22 +300,21 @@ class MaintenancePurchaseRequestController extends Controller
         return response()->json($item);
     }
 
-     public function closePurchaseRequest(Request $request, MaintenancePurchaseRequest $maintenancePurchaseRequest)
+    public function closePurchaseRequest(Request $request, MaintenancePurchaseRequest $maintenancePurchaseRequest)
     {
-        if (!Auth::user()->hasPermission('Purchace Request', 'close')) {
-            abort(403);
-        }
-      
+       
+        // if (!Auth::user()->hasPermission('Purchace Request', 'close')) {
+        //     abort(403);
+        // }
 
         if (!$maintenancePurchaseRequest->is_cfo_approved) {
             return back()->withErrors(['error_msg' => 'Please Be Sure To Take all Approvals information Before Closing Purchace Request']);
         }
-  
         $maintenancePurchaseRequest->is_closed = true;
         $maintenancePurchaseRequest->closed_at = date('Y-m-d H:i:s');
         $maintenancePurchaseRequest->closed_by = Auth::id();
 
-        if ($card->save()) {
+        if ($maintenancePurchaseRequest->save()) {
             return back()->with('success_msg', 'تم إغلاق أمر الشراء بنجاح');
         } else {
             return back()->withErrors(['error_msg' => 'فشلت عملية إغلاق أمر الشراء']);

@@ -42,10 +42,15 @@
                                     <th>#</th>
                                     <th>{{__('maintenance::maintenance.item_name')}} </th>
                                     <th>{{__('maintenance::maintenance.item_description')}} </th>
+                                    <th>{{__('maintenance::maintenance.photo')}} </th>
 
-                                    <th>{{__('maintenance::maintenance.secondary_unit')}}  </th>
+                                    <th>{{__('maintenance::maintenance.qty')}}  </th>
+                                    <th>{{__('maintenance::maintenance.entryPrice')}}  </th>
+                                    <th>{{__('maintenance::maintenance.issuePrice')}}  </th>
+                                    <th>{{__('maintenance::maintenance.price')}}  </th>
+
                                     
-                                    <th>{{__('maintenance::maintenance.options')}} </th>
+                                    {{-- <th>{{__('maintenance::maintenance.options')}} </th> --}}
                                 </tr>
                                 </thead>
                                 <tbody>
@@ -54,16 +59,28 @@
                                         <td>{{$loop->iteration}}</td>
                                         <td>{{$item->item_name_ar}} / {{$item->item_name_en}}</td>
                                         <td>{{$item->item_description}}</td>
-
-                                        <td>{{$item->itemSecondaryUnit->unit_name_en}}</td>
-
                                         <td>
+                                            <div class="col-md-6 offset-md-3 book-desc">
+                                                    <div class="card" style="transform: scale(1.2);">
+                                                        <img class="card-img-top" src="{{ config('app.url').Storage::url($item->item_image) }}" class="img-thumbnail" style="width: 80px;hight:80px;">
+                                                    </div>
+                                            </div>
+                                        </td>
+                                        
+                                        <td>{{$item->secondary_quantity}} -- {{$item->itemSecondaryUnit->unit_name_en}}</td>
+                                       
+                                        <td>{{$item->total_entry_price}} </td>
+                                        <td>{{$item->total_issue_price}} </td>
+                                         <td>{{$item->price}} </td>
+                                    
+
+                                        {{-- <td>
                                           <a href="/maintenance/items/{{$item->id}}/edit">
                                                 <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                                    <i class="fa fa-pencil"></i>
+                                                    <i class="fa fa-info"></i>
                                                 </button>
                                           </a>
-                                        </td>
+                                        </td> --}}
                                     </tr>
                                 @empty
                                 @endforelse
