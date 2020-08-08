@@ -26,29 +26,27 @@
                                           <form action="{{url('/maintenance')}}/items/{{$item->id}}" method="POST" enctype="multipart/form-data">
                                                  @csrf
                                                  @method('PUT')
-                                              <div class="form-group col-md-6">
-                                                  <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.storage')}}  </label>
-                                                  <select name="maintenance_storage_id" id="maintenance_storage_id" required class="select2" style="direction: ltr" >
-                                                      <option>     {{__('maintenance::maintenance.choose')}}  </option>
-                                                      @forelse($storages as $storage)
-
-                                                          <option value="{{$storage->id}}" {{$storage->id == $item->maintenance_storage_id ?'selected':''}} >{{$storage->storage_name_ar}}</option>
-
-                                                      @empty
-                                                      @endforelse
-                                                  </select>
-                                              </div>
+                                              {{--<div class="form-group col-md-6">--}}
+                                                  {{--<label class="control-label mb-10 text-left">{{__('maintenance::maintenance.storage')}}  </label>--}}
+                                                  {{--<select name="maintenance_storage_id" id="maintenance_storage_id" required class="select2" style="direction: ltr" >--}}
+                                                      {{--<option>     {{__('maintenance::maintenance.choose')}}  </option>--}}
+                                                      {{--@forelse($storages as $storage)--}}
+                                                          {{--<option value="{{$storage->id}}" {{$storage->id == $item->maintenance_storage_id ?'selected':''}} >{{$storage->storage_name_ar}}</option>--}}
+                                                      {{--@empty--}}
+                                                      {{--@endforelse--}}
+                                                  {{--</select>--}}
+                                              {{--</div>--}}
                                               {{--           End of Item Storage       --}}
-                                              <div class="form-group col-md-6">
-                                                  <label class="control-label mb-10 text-left"> {{__('maintenance::maintenance.shelve')}}  </label>
-                                                  <select name="maintenance_shelve_id" id="maintenance_shelve_id" required class="select2" style="direction: ltr" >
-                                                      <option> Pick One  </option>
-                                                      @forelse($shelves as $shelve)
-                                                          <option value="{{$shelve->id}}" {{$shelve->id == $item->maintenance_shelve_id ?'selected':''}} >{{$shelve->shelve_name_ar}}</option>
-                                                      @empty
-                                                      @endforelse
-                                                  </select>
-                                              </div>
+                                              {{--<div class="form-group col-md-6">--}}
+                                                  {{--<label class="control-label mb-10 text-left"> {{__('maintenance::maintenance.shelve')}}  </label>--}}
+                                                  {{--<select name="maintenance_shelve_id" id="maintenance_shelve_id" required class="select2" style="direction: ltr" >--}}
+                                                      {{--<option> Pick One  </option>--}}
+                                                      {{--@forelse($shelves as $shelve)--}}
+                                                          {{--<option value="{{$shelve->id}}" {{$shelve->id == $item->maintenance_shelve_id ?'selected':''}} >{{$shelve->shelve_name_ar}}</option>--}}
+                                                      {{--@empty--}}
+                                                      {{--@endforelse--}}
+                                                  {{--</select>--}}
+                                              {{--</div>--}}
 
                                               {{--           End of Item Shelve       --}}
                                               <div class="form-group col-md-12">

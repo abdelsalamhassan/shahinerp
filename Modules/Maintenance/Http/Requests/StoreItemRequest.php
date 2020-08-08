@@ -22,12 +22,12 @@ class StoreItemRequest extends FormRequest
                 'item_name_en'=>'required|string|unique:maintenance_items,item_name_en',
                 'item_description' =>'required|unique:maintenance_items,item_name_en',
                 'item_image' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
-                   'maintenance_unit_id'=>'exists:maintenance_units,id',
+                'maintenance_unit_id'=>'exists:maintenance_units,id',
                 'item_primary_unit_id'=>'required|exists:maintenance_units,id',
                 'item_secondary_unit_id'=>'required|exists:maintenance_units,id',
                 'maintenance_machine_id'=>'nullable|exists:maintenance_machines,id',
-                'maintenance_shelve_id'=>'required|exists:maintenance_shelves,id',
-                'maintenance_storage_id' => 'required|exists:maintenance_storages,id',
+//                'maintenance_shelve_id'=>'required|exists:maintenance_shelves,id',
+//                'maintenance_storage_id' => 'required|exists:maintenance_storages,id',
                 'maintenance_type_id' =>'required|exists:maintenance_types,id',
 
         ];

@@ -28,27 +28,27 @@
                             @csrf
                             @method('POST')
 
-                            <div class="form-group col-md-6">
-                                <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.storage')}}  </label>
-                                <select name="maintenance_storage_id" id="maintenance_storage_id" required class="select2" style="direction: ltr" >
-                                    <option>     {{__('maintenance::maintenance.choose')}}  </option>
-                                    @forelse($storages as $storage)
-                                        <option value="{{$storage->id}}" @if($storage->id == old('maintenance_storage_id')) selected @endif>{{$storage->storage_name_ar}}</option>
-                                    @empty
-                                    @endforelse
-                                </select>
-                            </div>
+                            {{--<div class="form-group col-md-6">--}}
+                                {{--<label class="control-label mb-10 text-left">{{__('maintenance::maintenance.storage')}}  </label>--}}
+                                {{--<select name="maintenance_storage_id" id="maintenance_storage_id" required class="select2" style="direction: ltr" >--}}
+                                    {{--<option>     {{__('maintenance::maintenance.choose')}}  </option>--}}
+                                    {{--@forelse($storages as $storage)--}}
+                                        {{--<option value="{{$storage->id}}" @if($storage->id == old('maintenance_storage_id')) selected @endif>{{$storage->storage_name_ar}}</option>--}}
+                                    {{--@empty--}}
+                                    {{--@endforelse--}}
+                                {{--</select>--}}
+                            {{--</div>--}}
                             {{--           End of Item Storage       --}}
-                            <div class="form-group col-md-6">
-                                <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.shelve')}}  </label>
-                                <select name="maintenance_shelve_id" id="maintenance_shelve_id" required class="select2" style="direction: ltr"   >
-                                    <option>     {{__('maintenance::maintenance.choose')}}  </option>
+                            {{--<div class="form-group col-md-6">--}}
+                                {{--<label class="control-label mb-10 text-left">{{__('maintenance::maintenance.shelve')}}  </label>--}}
+                                {{--<select name="maintenance_shelve_id" id="maintenance_shelve_id" required class="select2" style="direction: ltr"   >--}}
+                                    {{--<option>     {{__('maintenance::maintenance.choose')}}  </option>--}}
                                     {{--@forelse($shelves as $shelve)--}}
                                         {{--<option value="{{$shelve->id}}" @if($shelve->id == old('maintenance_shelve_id')) selected @endif>{{$shelve->shelve_name_ar}}</option>--}}
                                     {{--@empty--}}
                                     {{--@endforelse--}}
-                                </select>
-                            </div>
+                                {{--</select>--}}
+                            {{--</div>--}}
                             {{--           End of Item Shelve       --}}
                             <div class="form-group col-md-12">
                                 <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.item_type')}} </label>
@@ -175,8 +175,8 @@
                                     <th>{{__('maintenance::maintenance.photo')}} </th>
                                     <th>{{__('maintenance::maintenance.primary_unit')}} </th>
                                     <th> {{__('maintenance::maintenance.secondary_unit')}}  </th>
-                                    <th>{{__('maintenance::maintenance.shelve')}} </th>
-                                    <th>{{__('maintenance::maintenance.storage')}} </th>
+                                    {{--<th>{{__('maintenance::maintenance.shelve')}} </th>--}}
+                                    {{--<th>{{__('maintenance::maintenance.storage')}} </th>--}}
                                     <th>{{__('maintenance::maintenance.item_type')}} </th>
                                     {{--<th>{{__('maintenance::maintenance.machine')}} </th>--}}
                                     <th>{{__('maintenance::maintenance.options')}} </th>
@@ -198,8 +198,8 @@
                                         </td>
                                         <td>{{$item->itemPrimaryUnit->unit_name_en}}</td>
                                         <td>{{$item->itemSecondaryUnit->unit_name_en}}</td>
-                                        <td>{{$item->shelves->shelve_name_ar}}</td>
-                                        <td>{{$item->storages->storage_name_ar}}</td>
+                                        {{--<td>{{$item->shelves->shelve_name_ar}}</td>--}}
+                                        {{--<td>{{$item->storages->storage_name_ar}}</td>--}}
                                         <td>{{$item->types->type_name_ar}}</td>
                                         {{--<td>{{$item->machines->machine_name_ar}}</td>--}}
 

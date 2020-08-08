@@ -100,8 +100,9 @@ class MachineController extends Controller
         $pageTitle = 'تعديل الماكينات';
         $storages = MaintenanceStorage::all();
         $manufacturers = MachineManufacturer::all();
+        $machineLocations = MaintenanceWorkLocation::all();
 
-        return view('maintenance::machines.edit', compact(['pageTitle', 'machine', 'storages','manufacturers']));
+        return view('maintenance::machines.edit', compact(['pageTitle', 'machine', 'storages','machineLocations','manufacturers']));
     }
 
     //end of edit function
@@ -114,10 +115,11 @@ class MachineController extends Controller
         $request->validate([
            'machine_name_ar' => 'required|string|min:2|unique:maintenance_machines,machine_name_ar,'.$machine->id,
            'machine_name_en' => 'required|string|min:2unique:maintenance_machines,machine_name_en,'.$machine->id,
-            'machine_photo' => 'required|file|mimes:jpeg,jpg,png,bmp|max:1024',
+            'machine_photo' => 'nullable|file|mimes:jpeg,jpg,png,bmp|max:1024',
             'manufacturer' => 'required|integer|exists:machine_manufacturers,id',
             'machine_description' => 'required|string|unique:maintenance_machines,machine_description,'.$machine->id,
-            'maintenance_storage_id' => 'required|integer|exists:maintenance_storages,id',
+//            'maintenance_storage_id' => 'required|integer|exists:maintenance_storages,id',
+            'maintenance_work_location_id' => 'required|integer|exists:maintenance_work_locations,id',
         ]);
 
         if ($request->hasFile('machine_photo')) {
@@ -135,7 +137,8 @@ class MachineController extends Controller
         $machine->machine_name_en = $request->machine_name_en;
         $machine->manufacturer_id = $request->manufacturer;
         $machine->machine_description = $request->machine_description;
-        $machine->maintenance_storage_id = $request->maintenance_storage_id;
+//        $machine->maintenance_storage_id = $request->maintenance_storage_id;
+        $machine->maintenance_work_location_id = $request->maintenance_work_location_id;
 
         if ($machine->save())
         {
