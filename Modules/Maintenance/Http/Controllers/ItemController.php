@@ -182,9 +182,9 @@ class ItemController extends Controller
             abort(403);
         }
 
-        if (((count($item['issues'])) || count($item['entries']) || $item['machines'] || $item['purchaseRequestItem'] ))
+        if ( count($item['issues']) || count($item['entries']) || $item['machines'] || $item['purchaseRequestItem'] )
         {
-            return back()->withErrors('error_msg', ' can Not Delete This Item , It Used In Another Table');
+            return back()->withErrors(['error_msg'=>' can Not Delete This Item , It Used In Another Table']);
         }
 
         if ($item->delete()) {
@@ -192,7 +192,7 @@ class ItemController extends Controller
 
             return back()->with('success_msg', 'تمت عملية الحذف بنجاح ');
         } else {
-            return back()->withErrors('error_msg', 'فشلت عملية الحذف');
+            return back()->withErrors(['error_msg'=> 'فشلت عملية الحذف']);
         }
     }
 
