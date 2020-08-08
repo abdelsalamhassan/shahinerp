@@ -23,6 +23,8 @@ class UpdateItemRequest extends FormRequest
             'item_image' => 'nullable|file|mimes:pdf,jpeg,jpg,png,bmp|max:2048',  
             'item_primary_unit_id'=>'required|exists:maintenance_units,id',
             'item_secondary_unit_id'=>'required|exists:maintenance_units,id',
+            'maintenance_machine_id'=>'required_if:itemType,M|nullable|exists:maintenance_machines,id',
+            'plumper'=>'nullable',
 //            'maintenance_shelve_id'=>'required|exists:maintenance_shelves,id',
             'maintenance_type_id' =>'required|exists:maintenance_types,id',
         ];

@@ -26,6 +26,7 @@
                                           <form action="{{url('/maintenance')}}/items/{{$item->id}}" method="POST" enctype="multipart/form-data">
                                                  @csrf
                                                  @method('PUT')
+
                                               {{--<div class="form-group col-md-6">--}}
                                                   {{--<label class="control-label mb-10 text-left">{{__('maintenance::maintenance.storage')}}  </label>--}}
                                                   {{--<select name="maintenance_storage_id" id="maintenance_storage_id" required class="select2" style="direction: ltr" >--}}
@@ -68,7 +69,14 @@
                                                         <label for="">{{__('maintenance::maintenance.english_item_name')}} </label>
                                                         <input type="text" name="item_name_en"  class="form-control input-sm item_name_en" value="{{$item->item_name_en}}" >
                                                  </div>
-
+                                              <div class="form-group col-md-12">
+                                                  <label for="a">{{__('maintenance::maintenance.alpha_code')}} </label>
+                                                  <input type="text" name="alpha_code"  class="form-control input-sm alpha_code" value="{{$item->alpha_code}}" >
+                                              </div>
+                                              <div class="form-group">
+                                                  <label for="">{{__('maintenance::maintenance.item_description')}} </label>
+                                                  <input type="text" name="item_description"  class="form-control input-sm item_description" value="{{$item->item_description}}"  readonly>
+                                              </div>
 
                                                       <div class="form-group col-md-12">
                                                           <label class="control-label mb-10ext-right"> {{__('maintenance::maintenance.choose')}} </label>
@@ -116,10 +124,7 @@
                                                       {{--</select>--}}
                                                   {{--</div>--}}
 
-                                                  <div class="form-group">
-                                                      <label for="">{{__('maintenance::maintenance.item_description')}} </label>
-                                                      <input type="text" name="item_description"  class="form-control input-sm item_description" value="{{$item->item_description}}" >
-                                                  </div>
+
 
                                                   <div class="form-group col-md-12 item_machine_type">
                                                       <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.belong_to')}}  </label>
@@ -166,7 +171,7 @@
 
                                                       <div class="col-md-6">
                                                           <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.machine')}}  </label>
-                                                          <select name="maintenance_machine_id" id="maintenance_machine_id" required class="select2 " style="direction: ltr" >
+                                                          <select name="maintenance_machine_id" id="maintenance_machine_id" class="select2 " style="direction: ltr" >
                                                               @forelse($machines as $machine)
                                                                   <option value="{{$machine->id}}" {{$machine->id == $item->maintenance_machine_id ? 'selected' :''}}>{{$machine->machine_name_en}}</option>
                                                               @empty
@@ -235,6 +240,8 @@
             $('.maintenance_machine_id').show();
         }
         else {
+            $("#plumper").val(null);
+            $('#maintenance_machine_id').val(null);
             $('.maintenance_machine_id').hide();
         }
 
@@ -255,6 +262,8 @@
                 $('.maintenance_machine_id').slideDown();
             }
             else {
+                $("#plumper").val(null);
+                $('#maintenance_machine_id').val(null);
                 $('.maintenance_machine_id').hide();
             }
             generate_item_desc();

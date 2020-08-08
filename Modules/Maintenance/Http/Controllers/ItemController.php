@@ -71,6 +71,7 @@ class ItemController extends Controller
 //            'maintenance_shelve_id' => $request->maintenance_shelve_id,
 //            'maintenance_storage_id' => $request->maintenance_storage_id,
             'maintenance_type_id' => $request->maintenance_type_id,
+            'alpha_code' => $request->alpha_code,
             'added_by' => Auth::id(),
         ]);
 
@@ -154,6 +155,7 @@ class ItemController extends Controller
 //        $item->maintenance_storage_id = $request->maintenance_storage_id;
         $item->maintenance_machine_id = $request->maintenance_machine_id;
         $item->maintenance_type_id = $request->maintenance_type_id;
+        $item->alpha_code = $request->alpha_code;
 
         if ($item->save()) {
             return redirect(config('app.url').'/maintenance/items')->with('success_msg', 'تمت عملية التعديل بنجاح ');
@@ -183,7 +185,7 @@ class ItemController extends Controller
         }
         if ( count($item['issues']) || count($item['entries']) || $item['machines'] || $item['purchaseRequestItem'] )
         {
-            return back()->withErrors(['error_msg'=>' Can Not Delete This Item , It Used In Anothgit er Table']);
+            return back()->withErrors(['error_msg'=>' Can Not Delete This Item , It Used In Another Table']);
         }
         if ($item->delete()) {
             Storage::delete($item->item_image);

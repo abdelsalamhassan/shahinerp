@@ -142,6 +142,7 @@ return [
     'Item Belong To Machine' => 'Item Belong To Machine',
     'General' => 'General',
     'belong_to' => 'Belongs To Machine',
+    'alpha_code' => 'Alpha Code',
 
     //Issues
     'warehouse_outputs' => 'WareHouse Outputs',

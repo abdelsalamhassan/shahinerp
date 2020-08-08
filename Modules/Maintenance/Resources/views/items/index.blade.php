@@ -70,9 +70,13 @@
                                 <label for="">    {{__('maintenance::maintenance.english_item_name')}}</label>
                                 <input type="text" name="item_name_en"  class="form-control input-sm item_name_en" value="{{old('item_name_en')}}" >
                             </div>
+                            <div class="form-group col-md-12">
+                                <label for="">    {{__('maintenance::maintenance.alpha_code')}}</label>
+                                <input type="text" name="alpha_code"  class="form-control input-sm alpha_code" value="{{old('alpha_code')}}" >
+                            </div>
                             <div class="form-group">
                                 <label for=""> {{__('maintenance::maintenance.item_description')}}</label>
-                                <input type="text" name="item_description"  class="form-control input-sm item_description" value="{{old('item_description')}}" >
+                                <input type="text" name="item_description"  class="form-control input-sm item_description" value="{{old('item_description')}}" readonly>
                             </div>
 
 
@@ -114,7 +118,6 @@
                                    @foreach((["G"=>"General" ,"M"=>"Machine" ,"PL" => "Plumper"]) as $item_type=> $type )
                                        <option value="{{$item_type}}">{{$type}}</option>
                                     @endforeach
-
                                     {{--<option value="item_general">{{__('maintenance::maintenance.General')}}</option>--}}
                                     {{--<option value="item_belong_to_machine" id="item_belong_to_machine"> {{__('maintenance::maintenance.Item Belong To Machine')}}</option>--}}
                                 </select>
@@ -171,6 +174,7 @@
                                     <th>#</th>
                                     <th>{{__('maintenance::maintenance.arabic_item_name')}} </th>
                                     <th>{{__('maintenance::maintenance.english_item_name')}} </th>
+                                    <th>{{__('maintenance::maintenance.alpha_code')}} </th>
                                     <th>{{__('maintenance::maintenance.item_description')}} </th>
                                     <th>{{__('maintenance::maintenance.photo')}} </th>
                                     <th>{{__('maintenance::maintenance.primary_unit')}} </th>
@@ -188,6 +192,7 @@
                                         <td>{{$loop->iteration}}</td>
                                         <td>{{$item->item_name_ar}}</td>
                                         <td>{{$item->item_name_en}}</td>
+                                        <td>{{$item->alpha_code}}</td>
                                         <td>{{$item->item_description}}</td>
                                         <td>
                                             <div class="col-md-6 offset-md-3 book-desc">
@@ -263,7 +268,6 @@
             });
 
 
-
                 $ami = 'AMI_';
                 $(".item_name_en").on("keyup", function () {
                     generate_item_desc();
@@ -281,6 +285,8 @@
                         $('.maintenance_machine_id').slideDown();
                     }
                     else {
+                        $("#plumper").val(null);
+                        $('#maintenance_machine_id').val(null);
                         $('.maintenance_machine_id').hide();
                     }
                     generate_item_desc();
@@ -288,6 +294,12 @@
                 $('#maintenance_machine_id').on('change', function () {
                     generate_item_desc();
                 });
+
+            // if ($("#item_belongs_to").val() == 'M')
+            // {
+            //     $('.maintenance_machine_id').show();
+            // }
+
             $('#plumper').on('change', function () {
                 generate_item_desc();
             });
