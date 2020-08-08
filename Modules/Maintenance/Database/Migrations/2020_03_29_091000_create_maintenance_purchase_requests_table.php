@@ -13,13 +13,13 @@ class CreateMaintenancePurchaseRequestsTable extends Migration
      */
     public function up()
     {
-        Schema::create('maintenance_purchace_requests', function (Blueprint $table) {
+        Schema::create('maintenance_purchase_requests', function (Blueprint $table) {
             $table->increments('id');
             $table->string('request_number')->unique();
             $table->date('request_date');
             $table->text('request_notes')->nullable();
             $table->text('request_attachment')->nullable();
-            
+
             $table->boolean('is_saved')->default(false);
             $table->integer('saved_by')->unsigned()->nullable();
             $table->timestamp('saved_at')->nullable();
