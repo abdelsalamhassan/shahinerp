@@ -53,7 +53,7 @@
                                 <label for="">{{__('maintenance::maintenance.history_problem')}} </label>
                                 <select name="maintenance_machine_id" id="maintenance_machine_id" class="select2"
                                         style="direction: ltr">
-                                    <option value="">{{__('maintenance::maintenance.problem_history')}} </option>
+                                    <option value="">{{__('maintenance::maintenance.choose_history_problem')}} </option>
                                     @foreach($user_machines as $machine)
                                         <option value="{{$machine->id}}"
                                                 @if($machine->id == old('maintenance_machine_id')) selected @endif > {{@$machine->machine}}</option>
