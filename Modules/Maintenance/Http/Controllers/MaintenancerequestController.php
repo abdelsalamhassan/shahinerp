@@ -10,10 +10,8 @@ use Illuminate\Support\Facades\Storage;
 use Modules\Maintenance\Entities\MaintenanceRequest;
 use Modules\Maintenance\Entities\MaintenanceUserMachine;
 use Modules\Management\Entities\User;
-use function back;
-use function date;
-use function str_pad;
-use const STR_PAD_LEFT;
+use Modules\Vms\Entities\JobOrderWork;
+use App\Employee;
 
 class MaintenancerequestController extends Controller
 {
@@ -22,24 +20,20 @@ class MaintenancerequestController extends Controller
      *
      * @return Response
      */
-    public function index(Request $request, MaintenanceRequest $maintenance_request)
+    public function index()
     {
         if (!Auth::user()->hasPermission('Maintenance Requests', 'Read') && !Auth::user()->hasPermission('Maintenance Requests', 'Create')) {
             abort(403);
         }
-        $pageTitle = 'طلب صيانه';
+        $pageTitle = 'Machine Maintenance Request';
         $user_machines = MaintenanceUserMachine::with(['users', 'machine'])->where('added_by', Auth::id())->get();
         $orders = MaintenanceRequest::all();
 
-        return view('maintenance::requests.index', compact('pageTitle', 'orders', 'user_machines', 'maintenance_request'));
+        return view('maintenance::requests.index', compact('pageTitle', 'orders', 'user_machines'));
     }
 
     //end of index function
 
-//    public function create()
-//    {
-//        return view('maintenance::create');
-//    }//end of create function
 
     /**
      * @param Request            $request
@@ -49,7 +43,7 @@ class MaintenancerequestController extends Controller
      */
     public function store(Request $request)
     {
-        // dd($request->all());
+        dd($request->all());
 
         if (!Auth::user()->hasPermission('Maintenance Requests', 'Create')) {
             abort(403);
@@ -60,17 +54,17 @@ class MaintenancerequestController extends Controller
                'problem' => 'required',
                'request_note' => 'required',
                'maintenance_machine_id' => 'required|exists:maintenance_machines,id',
-           ]); //end validation
+        ]); //end validation
 
         $request_code = date('Y').date('m').str_pad(1 + MaintenanceRequest::where('request_date', 'like', date('Y-m').'-%')->withTrashed()->count(), 4, '0', STR_PAD_LEFT);
         $maintenance_requests = new MaintenanceRequest([
                 'request_number' => $request_code,
                 'request_date' => date('Y-m-d'),
-                'problem_history' => ($request->problem_history) ? true : false,
+                'problem_history' => $request->problem_history ? true : false,
                 'problem' => $request->machine_request_description,
                 'maintenance_machine_id' => $request->maintenance_machine_id,
                 'added_by' => Auth::user()->id,
-            ]);
+        ]);
         if ($request->hasFile('request_attachment')) {
             $filePath = $request->file('request_attachment')->store('public/maintenance_requests');
             if ($filePath) {
@@ -136,13 +130,6 @@ class MaintenancerequestController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Requests', 'Update')) {
             abort(403);
         }
-//        //if maintenance manager rejected request
-//        if ($order->status == 0 && $order->is_accept == 1 )
-//        {
-//            return back()->withErrors(['error_msg'=>'تم رفض الطلب من قبل']);
-//        }//end if
-//
-//        else {
 
         if ($order->status == 1 && $order->is_accept == 0) {
             $order->is_accept = 1;
@@ -150,16 +137,7 @@ class MaintenancerequestController extends Controller
 
             return redirect(config('app.url').'/maintenance/requests')->with('success_msg', 'تم الانتهاء من صيانة الماكينه ');
         }
-//            elseif ($order->status == 1 && $order->is_accept == 1) {
-//
-//                return redirect(config('app.url').'/maintenance/requests')->with('success_msg' , 'تم الانتهاء من تصليح الماكينه');
-//            }
-//            else {
-//                return redirect(config('app.url').'/maintenance/requests')->withErrors(['error_msg' => 'يجب الموافقه على طلب الصيانه اولا']);
-//            }
-      //  }//end of outer else
     }
-
     //end of request_status if maintenance is finished
 
     public function reopen(Request $request, MaintenanceRequest $order)
@@ -178,13 +156,9 @@ class MaintenancerequestController extends Controller
             return back()->withErrors(['error_msg' => 'لا يمكنك اعادة فتح الطلب']);
         }
     }
-
     //end of reopen method if request is mark is finished but machine does not maintenance
 
-    /*public function show($id)
-    {
-        return view('maintenance::show');
-    }//end of show function*/
+ 
 
     public function edit(MaintenanceRequest $order)
     {
@@ -227,7 +201,7 @@ class MaintenancerequestController extends Controller
 
         $maintenance_requests->machine_request_description = $request->machine_request_description;
         $maintenance_requests->maintenance_machine_id = $request->maintenance_machine_id;
-        $maintenance_requests->problem_history = ($request->problem_history) ? true : false;
+        $maintenance_requests->problem_history = $request->problem_history ? true : false;
         $maintenance_requests->request_note = $request->request_note;
 
         if ($maintenance_requests->save()) {
@@ -239,21 +213,6 @@ class MaintenancerequestController extends Controller
 
     //end of update function
 
-    public function destroy(MaintenanceRequest $order)
-    {
-        if (!Auth::user()->hasPermission('Maintenance Requests', 'Delete')) {
-            abort(403);
-        }
-        if ($order->delete()) {
-            Storage::delete($order->request_attachment);
-
-            return back()->with('success_msg', 'deleted_successfully');
-        } else {
-            return back()->withErrors('error_msg', ' delete failed');
-        }
-    }
-    //end of destroy function
-
     public function machineProblem(Request $request)
     {
         if (!Auth::user()->hasPermission('Maintenance Requests', 'Read') && !Auth::user()->hasPermission('Maintenance Requests', 'Create')) {
@@ -263,4 +222,251 @@ class MaintenancerequestController extends Controller
 
         return response()->json($oldRequests);
     }
+     /**
+     * Show the specified resource.
+     *
+     * @param int $id
+     *
+     * @return Response
+     */
+    public function show(MaintenanceRequest $maintenanceRequest)
+    {
+        if (!Auth::user()->hasPermission('Job Orders', 'Read')) {
+            abort(403);
+        }
+        $pageTitle = 'تفاصيل أمر العمل';
+        $maintenanceRequest->load(['user', 'receivedBy', 'works.user', 'works.employee', 'location']);
+        $employees = Employee::where([
+            'current_state' => 1,
+            'emp_on_job' => true,
+        ])->orderBy('employee_number', 'ASC')->get();
+        $works = $maintenanceRequest->works()->with(['employee', 'user'])->get();
+
+        $storeIssues = $maintenanceRequest->issueOrder ? $maintenanceRequest->issueOrder->load(['issues.entry', 'issues.item.itemSecondaryUnit']) : $maintenanceRequest->issueOrder;
+        $locations = MaintenanceWorkLocation::all();
+
+        return view('maintenance::requests.show', compact(['pageTitle', 'maintenanceRequest', 'employees', 'works', 'storeIssues', 'locations']));
+    }
+     public function saveJobOrder(Request $request, MaintenanceRequest $maintenanceRequest)
+    {
+        if (!Auth::user()->hasPermission('Job Orders', 'Create')) {
+            abort(403);
+        }
+        $request->validate([
+            'job_order_problem' => 'string|nullable',
+            'inspection_before_work' => 'string|nullable',
+            'work_performed' => 'string|nullable',
+            'inspection_after_work' => 'string|nullable',
+        ]);
+
+        if ($maintenanceRequest->is_closed) {
+            return back()->withErrors(['error_msg' => 'Cannot edit a closed Job Order']);
+        }
+        $maintenanceRequest->job_order_problem = $request->job_order_problem;
+        $maintenanceRequest->inspection_before_work = $request->inspection_before_work;
+        $maintenanceRequest->work_performed = $request->work_performed;
+        $maintenanceRequest->inspection_after_work = $request->inspection_after_work;
+
+        if ($maintenanceRequest->save()) {
+            return back()->with('success_msg', 'تم حفظ بيانات أمر العمل بنجاح');
+        } else {
+            return back()->withErrors(['error_msg' => 'فشلت عملية حفظ بيانات أمر العمل']);
+        }
+    }
+
+    public function addJobOrderWork(Request $request, MaintenanceRequest $maintenanceRequest)
+    {
+        if (!Auth::user()->hasPermission('Job Orders', 'Create')) {
+            abort(403);
+        }
+        $request->validate([
+            'employee_id' => 'required|integer',
+            'work_hours' => 'required_if:work_minutes,0|integer|min:0',
+            'work_minutes' => 'required_if:work_hours,0|integer|min:0|max:59',
+            'work_description' => 'string|required',
+        ]);
+
+        if ($maintenanceRequest->is_closed) {
+            return back()->withErrors(['error_msg' => 'Cannot edit a closed Job Order']);
+        }
+        if (0 >= ($request->work_hours + $request->work_minutes)) {
+            return back()->withErrors(['error_msg' => 'Invalid work time']);
+        }
+        $employee = Employee::with('workLocation')->findOrFail($request->employee_id);
+        if (!$employee || !$employee->workLocation) {
+            return back()->withErrors(['error_msg' => 'Employee is not assigned to a work location']);
+        }
+        $shift = $employee->workLocation->workShifts()->where('active', '=', '1')->first();
+        if (!$shift || !$shift->shift_time) {
+            return back()->withErrors(['error_msg' => 'Employee is not assigned to an active shift or invalid shift time']);
+        }
+        $duty_hours = doubleval($shift->shift_time) + 1.00; //add break time
+        $tot_salary = $employee->total_salary;
+        $hour_cost = doubleval($tot_salary / 30 / $duty_hours);
+        $tot_hours = doubleval($request->work_hours + doubleval($request->work_minutes / 60));
+        $total_cost = $tot_hours * $hour_cost;
+
+        $job_work = new JobOrderWork([
+            'type_id' => $maintenanceRequest->id,
+            'type' => 'maintenanceMR',
+            'employee_id' => $request->employee_id,
+            'work_description' => $request->work_description,
+            'work_hours' => $request->work_hours,
+            'work_minutes' => $request->work_minutes,
+            'total_salary' => $tot_salary,
+            'shift_hours' => $duty_hours,
+            'hour_salary' => $hour_cost,
+            'total_work_cost' => $total_cost,
+            'added_by' => Auth::user()->id,
+        ]);
+
+        if ($job_work->save()) {
+            return back()->with('success_msg', 'تمت إضافة العمل بنجاح');
+        } else {
+            return back()->withErrors(['error_msg' => 'فشلت عملية إضافة العمل']);
+        }
+    }
+
+    /**
+     * Remove the specified resource from storage.
+     *
+     * @param int $id
+     *
+     * @return Response
+     */
+    public function destroy(MaintenanceRequest $maintenanceRequest)
+    {
+        if (!Auth::user()->hasPermission('Job Orders', 'Delete')) {
+            abort(403);
+        }
+        if ($maintenanceRequest->is_closed) {
+            return back()->withErrors(['error_msg' => 'Cannot delete a closed Job Order']);
+        } else {
+            $issues = $maintenanceRequest->issueOrder;
+            if (count($issues)) {
+                return back()->withErrors(['error_msg' => 'Cannot delete Job Order with issues or services']);
+            } else {
+                if ($maintenanceRequest->delete()) {
+                    Storage::delete($order->request_attachment);
+                    return back()->with('success_msg', 'تمت عملية حذف أمر العمل بنجاح');
+                } else {
+                    return back()->withErrors(['error_msg' => 'فشلت عملية حذف أمر العمل']);
+                }
+            }
+        }
+    }
+
+    public function deleteJobWork(JobOrderWork $work)
+    {
+        if (!Auth::user()->hasPermission('Job Orders', 'Update')) {
+            abort(403);
+        }
+        if ($work->type == 'maintenanceJO') {
+            $jobOrder = MaintenanceRequest::findOrFail($work->type_id);
+            if ($jobOrder->is_closed) {
+                return back()->withErrors(['error_msg' => 'Job Order is closed']);
+            } else {
+                if ($work->delete()) {
+                    return back()->with('success_msg', 'تمت عملية حذف العمل بنجاح');
+                } else {
+                    return back()->withErrors(['error_msg' => 'فشلت عملية حذف العمل']);
+                }
+            }
+        }
+    }
+
+    public function closeJobOrder(Request $request, MaintenanceRequest $maintenanceRequest)
+    {
+        if (!Auth::user()->hasPermission('Job Orders', 'Create')) {
+            abort(403);
+        }
+        $request->validate([
+            'job_order_problem' => 'string|nullable',
+            'inspection_before_work' => 'string|nullable',
+            'work_performed' => 'string|nullable',
+            'inspection_after_work' => 'string|nullable',
+            'receiver' => 'required|integer',
+        ]);
+
+        if (!$maintenanceRequest->job_order_problem || !$maintenanceRequest->inspection_before_work || !$maintenanceRequest->work_performed || !$maintenanceRequest->inspection_after_work || $maintenanceRequest->is_closed) {
+            return back()->withErrors(['error_msg' => 'Please fill all job information and make sure job order is not closed']);
+        }
+
+        $total_cost = ($maintenanceRequest->issueOrder ? doubleval($maintenanceRequest->issueOrder->total_price) : 0) + doubleval($maintenanceRequest->works()->sum('total_work_cost'));
+        if ($total_cost <= 0) {
+            return back()->withErrors(['error_msg' => 'Please enter all issued material, maintenance services and human work performed']);
+        }
+        $maintenanceRequest->total_amount = $total_cost;
+        $maintenanceRequest->is_closed = true;
+        $maintenanceRequest->closed_at = date('Y-m-d H:i:s');
+        $maintenanceRequest->closed_by = Auth::id();
+        $maintenanceRequest->work_received_by = $request->receiver;
+
+        if ($maintenanceRequest->save()) {
+            return back()->with('success_msg', 'تم إغلاق أمر العمل بنجاح');
+        } else {
+            return back()->withErrors(['error_msg' => 'فشلت عملية إغلاق أمر العمل']);
+        }
+    }
+
+    public function downloadJobOrderAttachment(MaintenanceRequest $maintenanceRequest)
+    {
+        if (!Auth::user()->hasPermission('Job Orders', 'Read')) {
+            abort(403);
+        }
+
+        return Storage::download($maintenanceRequest->job_order_attachment);
+    }
+
+    public function uploadJobOrderAttachment(Request $request, MaintenanceRequest $maintenanceRequest)
+    {
+        if (!Auth::user()->hasPermission('Job Orders', 'Update')) {
+            abort(403);
+        }
+        $request->validate([
+            'job_order_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
+        ]);
+
+        if ($maintenanceRequest->job_order_attachment) {
+            return back()->withErrors(['error_msg' => 'تم رفع المرفق سابقا']);
+        }
+
+        $filePath = $request->file('job_order_attachment')->store('public/maintenance_job_orders');
+        if (!$filePath) {
+            return back()->withErrors(['error_msg' => 'فشلت عملية رفع الملف المرفق']);
+        }
+
+        $maintenanceRequest->job_order_attachment = $filePath;
+        if ($maintenanceRequest->save()) {
+            return back()->with('success_msg', 'تمت عملية إرفاق الملف بنجاح');
+        } else {
+            return back()->withErrors(['error_msg' => 'فشلت عملية إضافة المرفق']);
+        }
+    }
+
+    /**
+     * Show the specified resource.
+     *
+     * @param int $id
+     *
+     * @return Response
+     */
+    public function printJobOrder(Request $request, MaintenanceRequest $maintenanceRequest)
+    {
+        if (!Auth::user()->hasPermission('Job Orders', 'Read')) {
+            abort(403);
+        }
+        $reportTitle = 'أمر اصلاح الماكينة';
+        $storeName = 'مستودع الصيانة';
+        $reportTitle_en = 'Machine Maintenance Request';
+        $storeName_en = 'Maintenance Store';
+        $storeIssues = $maintenanceRequest->issueOrder ? $maintenanceRequest->issueOrder->issues->load(['item']) : [];
+        $maintenanceRequest->load(['location', 'user', 'receivedBy', 'works.user', 'works.employee']);
+
+        $works = $maintenanceRequest->works()->with(['employee', 'user'])->get();
+        $total_cost = ($maintenanceRequest->issueOrder ? doubleval($maintenanceRequest->issueOrder->total_price) : 0) + doubleval($maintenanceRequest->works()->sum('total_work_cost'));
+
+        return view('maintenance::requests.print', compact(['reportTitle', 'storeName', 'reportTitle_en', 'storeName_en', 'maintenanceRequest', 'storeIssues',  'works', 'total_cost']));
+    }
 }
+

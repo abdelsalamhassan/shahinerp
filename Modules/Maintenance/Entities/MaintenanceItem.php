@@ -14,7 +14,6 @@ class MaintenanceItem extends Model
         'price',
         'total_issue_price',
         'total_entry_price',
-//        'plumper',
     ];
 
     public function shelves()
@@ -70,7 +69,6 @@ class MaintenanceItem extends Model
             $query->where('is_saved', 1);
         });
     }
-    
 
     public function getSecondaryQuantityAttribute()
     {
@@ -93,13 +91,9 @@ class MaintenanceItem extends Model
     {
         return doubleval($this->entries()->sum('total_price'));
     }
+
     public function purchaseRequestItem()
     {
         return $this->hasMany(PurchaseRequestItem::class);
     }
-
-//    public function getPlumperAttribute()
-//    {
-//        return 'Pl';
-//    }
 }
