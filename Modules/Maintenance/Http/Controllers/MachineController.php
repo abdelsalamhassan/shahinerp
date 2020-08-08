@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Storage;
 use Modules\Maintenance\Entities\MaintenanceMachine;
 use Modules\Maintenance\Entities\MaintenanceStorage;
 use Modules\Maintenance\Entities\MachineManufacturer;
+use Modules\Maintenance\Entities\MaintenanceWorkLocation;
 
 class MachineController extends Controller
 {
@@ -27,9 +28,10 @@ class MachineController extends Controller
         $machines = MaintenanceMachine::all();
         $storages = MaintenanceStorage::all();
         $manufacturers = MachineManufacturer::all();
+        $machineLocations = MaintenanceWorkLocation::all();
 
 
-        return view('maintenance::machines.index', compact(['pageTitle', 'machines', 'storages','manufacturers']));
+        return view('maintenance::machines.index', compact(['pageTitle', 'machines', 'storages','manufacturers','machineLocations']));
     }
 
     //end of index function
@@ -51,7 +53,9 @@ class MachineController extends Controller
             'machine_photo' => 'required|file|mimes:jpeg,jpg,png,bmp|max:1024',
             'manufacturer' => 'required|integer|exists:machine_manufacturers,id',
             'machine_description' => 'required|string|unique:maintenance_machines,machine_description',
-            'maintenance_storage_id' => 'required|integer|exists:maintenance_storages,id',
+//            'maintenance_storage_id' => 'required|integer|exists:maintenance_storages,id',
+            'maintenance_work_location_id' => 'required|integer|exists:maintenance_work_locations,id',
+
         ]);
 
         $machines = new MaintenanceMachine([
@@ -59,7 +63,9 @@ class MachineController extends Controller
             'machine_name_en' => $request->machine_name_en,
             'manufacturer_id' =>$request->manufacturer,
             'machine_description' => trim($request->input('machine_description')),
-            'maintenance_storage_id' => $request->maintenance_storage_id,
+//            'maintenance_storage_id' => $request->maintenance_storage_id,
+            'maintenance_work_location_id' => $request->maintenance_work_location_id,
+
         ]);
 
         if ($request->hasFile('machine_photo')) {
