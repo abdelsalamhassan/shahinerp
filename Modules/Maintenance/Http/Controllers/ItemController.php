@@ -183,7 +183,7 @@ class ItemController extends Controller
         }
         if ( count($item['issues']) || count($item['entries']) || $item['machines'] || $item['purchaseRequestItem'] )
         {
-            return back()->withErrors(['error_msg'=>' Can Not Delete This Item , It Used In Another Table']);
+            return back()->withErrors(['error_msg'=>' Can Not Delete This Item , It Used In Anothgit er Table']);
         }
         if ($item->delete()) {
             Storage::delete($item->item_image);
