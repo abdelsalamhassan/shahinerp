@@ -28,7 +28,7 @@
                                 @method('PUT')
                                 <div class="form-body">
                                     <div class="row">
-                                        <div class="form-group col-md-2">
+                                        <div class="form-group col-md-3">
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.invoice_number')}}</label>
                                             <input name="invoice_number" id="invoice_number" type="text" class="form-control input-sm" value="{{ $purchaseInvoice->invoice_number }}" required>
                                         </div>
@@ -36,9 +36,11 @@
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.invoice_date')}}</label>
                                             <input name="invoice_date" id="invoice_date" type="text" class="form-control input-sm txt_date_input" value="{{ $purchaseInvoice->invoice_date }}" required>
                                         </div>
-                                        <div class="form-group col-md-2">
+                                        <div class="form-group col-md-4">
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.supplier')}}</label>
                                             <select name="supplier_id" id="supplier_id" required class="select2" style="direction: ltr">
+                                                <option value="">Choose Supplier</option>
+
                                                 @forelse($suppliers as $supplier)
                                                     <option value="{{$supplier->id}}" @if($supplier->id == $purchaseInvoice->supplier_id) selected @endif>{{$supplier->supplier_name_ar}}</option>
                                                 @empty
@@ -57,7 +59,7 @@
                                     </div>
                                     <div class="row">
                                         <div class="form-group col-md-4">
-                                            <label class="control-label mb-10 text-left">{{__('الملاحظات')}}</label>
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.notes')}}</label>
 
                                             <textarea name="invoice_notes" id="invoice_notes" class="form-control" rows="3" style="resize: none;">{{ $purchaseInvoice->invoice_notes }}</textarea>
                                         </div>

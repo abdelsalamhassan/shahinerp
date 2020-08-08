@@ -10,7 +10,8 @@ use Modules\Maintenance\Entities\MaintenanceEntry;
 use Modules\Maintenance\Entities\MaintenanceInvoice;
 use Modules\Maintenance\Entities\MaintenanceItem;
 use Modules\Maintenance\Entities\MaintenanceRequest;
-use Modules\Maintenance\Entities\MaintenanceRequestItem;
+use Modules\Maintenance\Entities\MaintenancePurchaseRequest;
+use Modules\Maintenance\Entities\MaintenancePurchaseRequestItem;
 use Illuminate\Support\Facades\DB;
 
 class MaintenanceEntriesController extends Controller
@@ -68,7 +69,7 @@ class MaintenanceEntriesController extends Controller
          }
         $request->validate([
             'item_id' => 'required|integer|exists:maintenance_items,id',
-            'request_id' => 'nullable|integer|exists:maintenance_requests,id',
+            'request_id' => 'nullable|integer|exists:maintenance_purchase_requests,id',
             'primary_unit_quantity' => 'required|numeric|min:0.0001',
             'unit_quantity_coefficient' => 'required|numeric|min:0.0001',
             'secondary_unit_quantity' => [
@@ -112,14 +113,17 @@ class MaintenanceEntriesController extends Controller
         //////////////////////////////// Forcing Items to Purchase Request /////////////////////
 
         // Below code has been commented to
-        /*$purchase_items = MaintenanceRequestItem::where([
-            'request_id' => $request->request_id,
-            'item_id' => $request->item_id,
-        ])->get();
-        if (!count($purchase_items)) {
-            return back()->withErrors(['error_msg' => 'هذا الصنف غير موجود فى طلب الشراء المختار']);
-        }*/
-
+        if($request->request_id)
+        {
+            $purchase_items = MaintenancePurchaseRequestItem::where([
+                'request_id' => $request->request_id,
+                'item_id' => $request->item_id,
+            ])->get();
+            if (!count($purchase_items)) {
+                return back()->withErrors(['error_msg' => 'هذا الصنف غير موجود فى طلب الشراء المختار']);
+            }
+        }
+       
         ////////////////////////////////  item Convertion Rate for Units  /////////////////////
 
         $item = MaintenanceItem::find($request->item_id);

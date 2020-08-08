@@ -98,22 +98,47 @@
         body div{
             direction:ltr !important;
         }
+        table, tr, td, th, tbody, thead, tfoot {
+            page-break-inside: avoid !important;
+        }
     </style>
 </head>
 <body>
 <div id="headcontainer">
     <table style="width:100%;direction: ltr !important;" border="0">
         <tr>
-            <td style="height:150px;width:830px;"></td>
-            <td style="width:194px;">
-                <table style="width:100%;margin-top:25px;font-family:tahoma;">
-                    <tr><td style="height:24px;text-align:center;font-weight:bold;color:#c61617;" id="quot_code">{{$maintenance_request->request_number}}</td></tr>
-                    <tr><td style="height:24px;text-align:center;font-weight:bold;" id="date">{{$maintenance_request->request_date}}</td></tr>
+            <td style="height:150px;width:830px;">
+                <table border="0" style="margin-top:35px;width: 100%;text-align: center;">
+                    <tr>
+                        <td style="color: grey;font-size: 36px;font-weight: bold;width: 50%;">{{$reportTitle_en}}</td>
+                        <td style="color: grey;font-size: 36px;font-weight: bold;">{{$reportTitle}}</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;font-size: 19px;">{{$maintenancePurchaseRequest->request_number}}</td>
+                        <td style="font-weight: bold;font-size: 19px;">{{$maintenancePurchaseRequest->request_date}}</td>
+                    </tr>
                 </table>
             </td>
         </tr>
     </table>
 </div>
+{{--<div id="headcontainer">--}}
+    {{--<table style="width:100%;direction: ltr !important;" border="0">--}}
+        {{--<tr>--}}
+        {{--<tr>--}}
+            {{--<td style="color: grey;font-size: 36px;font-weight: bold;width: 50%;">{{$reportTitle_en}}</td>--}}
+            {{--<td style="color: grey;font-size: 36px;font-weight: bold;">{{$reportTitle}}</td>--}}
+        {{--</tr>--}}
+            {{--<td style="height:150px;width:830px;"></td>--}}
+            {{--<td style="width:194px;">--}}
+                {{--<table style="width:100%;margin-top:25px;font-family:tahoma;">--}}
+                    {{--<tr><td style="height:24px;text-align:center;font-weight:bold;color:#c61617;" id="quot_code">{{$maintenancePurchaseRequest->request_number}}</td></tr>--}}
+                    {{--<tr><td style="height:24px;text-align:center;font-weight:bold;" id="date">{{$maintenancePurchaseRequest->request_date}}</td></tr>--}}
+                {{--</table>--}}
+            {{--</td>--}}
+        {{--</tr>--}}
+    {{--</table>--}}
+{{--</div>--}}
 
 <div style="width:1024px;margin:auto;margin-top:-4px;" id="coil_sale_data">
     <table style="width:100%;font-family:tahoma;font-size:12px;" cellpadding="0" cellspacing="0" border="0">
@@ -145,7 +170,7 @@
         </tr>
         </thead>
         <tbody>
-        @forelse($maintenance_request->items as $item)
+        @forelse($maintenancePurchaseRequest->items as $item)
             <tr>
                 <td class="tbl_td">{{$loop->iteration}}</td>
                 <td class="tbl_td">{{ $item->maintenanceItem->item_name_en}}</td>
@@ -163,16 +188,16 @@
         <tr><td colspan="7" style="height:24px;text-align:center;"></td></tr>
         <tr>
             <td style="width:53px;height:20px;text-align:center;"></td>
-            <td style="width:191px;height:20px;text-align:center;">{{$maintenance_request->user->name}}</td>
+            <td style="width:191px;height:20px;text-align:center;">{{$maintenancePurchaseRequest->user->name}}</td>
             <td style="width:80px;height:20px;text-align:center;"></td>
-            <td style="width:168px;height:20px;text-align:center;font-size:12px;">{{$maintenance_request->created_at}}@if($maintenance_request->is_saved) <br /> {{$maintenance_request->saved_at}}@endif</td>
+            <td style="width:168px;height:20px;text-align:center;font-size:12px;">{{$maintenancePurchaseRequest->created_at}}@if($maintenancePurchaseRequest->is_saved) <br /> {{$maintenancePurchaseRequest->saved_at}}@endif</td>
             <td style="width:50px;height:20px;text-align:center;"></td>
-            <td style="width:180px;height:20px;text-align:center;padding-top:5px;">@if($maintenance_request->is_approved) {{$maintenance_request->financeManager->name}}@endif</td>
-            <td style="height:20px;text-align:center;padding-left: 50px;font-size:12px;">@if($maintenance_request->is_approved) {{$maintenance_request->approved_at}}@endif</td>
+            <td style="width:180px;height:20px;text-align:center;padding-top:5px;">@if($maintenancePurchaseRequest->is_approved) {{$maintenancePurchaseRequest->financeManager->name}}@endif</td>
+            <td style="height:20px;text-align:center;padding-left: 50px;font-size:12px;">@if($maintenancePurchaseRequest->is_approved) {{$maintenancePurchaseRequest->approved_at}}@endif</td>
         </tr>
         <tr>
             <td colspan="2" style="height:24px;text-align:center;"></td>
-            <td colspan="5" style="height:24px;text-align:center;">{{$maintenance_request->request_notes}}</td>
+            <td colspan="5" style="height:24px;text-align:center;">{{$maintenancePurchaseRequest->request_notes}}</td>
         </tr>
     </table>
 </div>

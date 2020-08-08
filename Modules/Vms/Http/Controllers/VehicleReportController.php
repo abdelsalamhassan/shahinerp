@@ -200,8 +200,8 @@ class VehicleReportController extends Controller
         ]);
         $date = $request->reportDate;
         $data = [];
-        $items = StoreItem::where('id','<',20)->with('itemEntries', 'itemIssues', 'itemUnit')->get();
-         //dd($items);
+        $items = StoreItem::where('id', '<', 20)->with('itemEntries', 'itemIssues', 'itemUnit')->get();
+        //dd($items);
 
         foreach ($items as $item) {
             array_push($data, (object)([
@@ -222,6 +222,67 @@ class VehicleReportController extends Controller
         // dd($totalIssue);
 
         return view('vms::reports.quantityDateReport', compact('data', 'date', 'totalIssue', 'totalEntry', 'totalPrice'));
+
+    }
+
+    public function VehicleExpensesReport(Request $request)
+    {
+
+        $request->validate([
+            'start_date' => 'required_if:type,date|date||nullable',
+            'end_date' => 'required_if:type,date|date|after_or_equal:start_date|nullable',
+        ]);
+        // dd($request->vehicle);
+
+        if ($request->vehicle == null) {
+            //   dd('all With date');
+            if ($request->type == 'date') {
+                $vehicles = Vehicle::
+                whereHas('jobOrder', function ($query) use ($request) {
+                    $query->whereBetween('job_order_date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)->endOfDay()]);
+                })
+                    ->orWhereHas('issues', function ($query) use ($request) {
+                        $query->whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)->endOfDay()]);
+                    })
+                    ->orWhereHas('externalMaintenanceServices', function ($query) use ($request) {
+                        $query->whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)->endOfDay()]);
+                    })
+
+                    ->with('issues', 'externalMaintenanceServices', 'vehicleDriver', 'serviceLocation', 'jobOrder', 'jobOrder.works', 'issues.issued_for', 'jobOrder.issues')->get();
+               // dd($vehicles);
+            } else {
+                $vehicles = Vehicle::with('issues', 'externalMaintenanceServices', 'vehicleDriver', 'serviceLocation', 'jobOrder', 'jobOrder.works', 'jobOrder.issues')
+                    ->get();
+              //  dd($vehicles);
+            }
+        } else {
+
+            if ($request->type == 'date') {
+               dd('one With date');
+                $vehicles = Vehicle::
+                    whereHas('issues', function ($query) use ($request) {
+                        $query->where('id', $request->vehicle)->whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)->endOfDay()]);
+                    })
+                    ->orWhereHas('externalMaintenanceServices', function ($query) use ($request) {
+                        $query->whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)->endOfDay()]);
+                    })
+                    ->orWhereHas('jobOrder', function ($query) use ($request) {
+                        $query->whereBetween('job_order_date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)->endOfDay()]);
+                    })
+                    ->where('id', $request->vehicle)->with('issues', 'externalMaintenanceServices', 'vehicleDriver', 'serviceLocation', 'jobOrder', 'jobOrder.works')->get();
+                // dd($vehicles);
+            } else {
+                dd('one Without date');
+                $vehicles = Vehicle::where('id', $request->vehicle)
+                    ->with('issues', 'externalMaintenanceServices', 'vehicleDriver', 'serviceLocation', 'jobOrder', 'jobOrder.works')
+//                    ->selectRaw('jobOrder. , sum(total_work_cost) as total_cost')
+                    ->get();
+                // dd($vehicles);
+            }
+        }
+        //dd($vehicles);
+
+        return view('vms::reports.vehicleExpensesReport', compact('vehicles'));
 
     }
 

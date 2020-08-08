@@ -53,8 +53,8 @@ class StorageController extends Controller
             abort(403);
         }
         $request->validate([
-                'storage_name_ar'=>'required|string|min:2|unique:maintenance_storages,storage_name_ar'.$storage->id,
-                'storage_name_en'=>'required|string|min:2|unique:maintenance_storages,storage_name_en'.$storage->id,
+                'storage_name_ar'=>'required|string|min:1|unique:maintenance_storages,storage_name_ar'.$storage->id,
+                'storage_name_en'=>'required|string|min:1|unique:maintenance_storages,storage_name_en'.$storage->id,
                 'location'=>'required'
             ]);
 

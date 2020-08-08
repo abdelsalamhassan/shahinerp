@@ -4,6 +4,7 @@ namespace Modules\Vms\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Modules\Maintenance\Entities\MaintenanceItem;
 use Modules\Management\Entities\User;
 
 class PurchaseRequestItem extends Model
@@ -29,6 +30,10 @@ class PurchaseRequestItem extends Model
 
     public function vehicle(){
         return $this->belongsTo(Vehicle::class,'vehicle_id');
+    }
+    public function items()
+    {
+        return $this->belongsTo(MaintenanceItem::class);
     }
 
 }

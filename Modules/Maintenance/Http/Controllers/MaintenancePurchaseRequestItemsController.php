@@ -6,9 +6,9 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
-use Modules\Maintenance\Entities\MaintenancePurchaceRequestItem;
+use Modules\Maintenance\Entities\MaintenancePurchaseRequestItem;
 
-class MaintenancePurchaceRequestItemsController extends Controller
+class MaintenancePurchaseRequestItemsController extends Controller
 {
     /**
      * store request items  form for creating a new resource.
@@ -30,7 +30,7 @@ class MaintenancePurchaceRequestItemsController extends Controller
             'jobNumber' => 'required_if:PRType,maintenancejobOrder|exists:maintenance_job_orders,id',
         ]);
 
-        $item_exists = MaintenancePurchaceRequestItem::where('item_id', $request->store_item_id)->where('request_id', $id)->first();
+        $item_exists = MaintenancePurchaseRequestItem::where('item_id', $request->store_item_id)->where('request_id', $id)->first();
         if ($item_exists) {
             return back()->withErrors(['error_msg' => 'تمت إضافة الصنف مسبقا لطلب الشراء'])->withInput($request->input());
         }
@@ -46,9 +46,7 @@ class MaintenancePurchaceRequestItemsController extends Controller
              $type = null;
         }
 
-
-
-        $items = new MaintenancePurchaceRequestItem();
+        $items = new MaintenancePurchaseRequestItem();
         $items->request_id = $id;
         $items->item_id = $request->store_item_id;
         $items->quantity = $request->quantity.' '.$request->units;
@@ -62,7 +60,7 @@ class MaintenancePurchaceRequestItemsController extends Controller
         return back()->with('success_msg', 'تم إنشاء طلب الشراء بنجاح');
     }
 
-    public function deleteItem(MaintenancePurchaceRequestItem $maintenance_request_item)
+    public function deleteItem(MaintenancePurchaseRequestItem $maintenance_request_item)
     {
         if (!Auth::user()->hasPermission('Maintenance Purchase Request Items', 'Delete')) {
             abort(403);

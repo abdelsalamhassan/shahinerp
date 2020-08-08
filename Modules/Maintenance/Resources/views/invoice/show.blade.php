@@ -32,7 +32,7 @@
                                 @csrf
                                 <div class="form-body">
                                     <div class="row">
-                                        <div class="form-group col-md-4">
+                                        <div class="form-group col-md-6">
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.item_name')}}</label>
                                             <select name="item_id" id="item_id" required class="select2" style="direction: ltr">
                                                 @forelse($storeItems as $storeItem)
@@ -43,49 +43,50 @@
                                                 @endforelse
                                             </select>
                                         </div>
-                                        <div class="form-group col-md-1">
+                                        <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">{{__('الكمية-وحدة أساسية')}}</label>
                                             <input name="primary_unit_quantity" id="primary_unit_quantity" type="text" step="0.0001" required class="form-control input-sm" value="@if(old('primary_unit_quantity')){{ old('primary_unit_quantity') }}@else{{'1'}}@endif" >
                                         </div>
-                                        <div class="form-group col-md-1">
+                                        <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">{{__('معامل التحويل')}}</label>
                                             <input name="unit_quantity_coefficient" id="unit_quantity_coefficient" type="text" step="0.0001" required class="form-control input-sm" value="@if(old('unit_quantity_coefficient')){{ old('unit_quantity_coefficient') }}@else{{'1'}}@endif" >
                                         </div>
-                                        <div class="form-group col-md-1">
+                                        <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">{{__('الكمية-وحدة فرعية')}}</label>
                                             <input name="secondary_unit_quantity" id="secondary_unit_quantity" type="text" step="0.0001" required class="form-control input-sm" value="@if(old('secondary_unit_quantity')){{ old('secondary_unit_quantity') }}@else{{'1'}}@endif" >
                                         </div>
                                     </div>
                                     <div class="row">
-                                        {{--<div class="form-group col-md-2">
+                                        <div class="form-group col-md-4">
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.request_number')}}</label>
-                                            <select name="request_id" name="request_id" class="select2 form-control" required>
+                                            <select name="request_id" name="request_id" class="select2 form-control" >
+                                                <option value="">Choose {{__('vms::vehicle.request_number')}}</option>
                                                 @forelse($requests as $request)
                                                     <option value="{{$request->id}}" @if($request->id == old('purchase_request_id')) selected @endif>{{$request->request_number }}</option>
                                                 @empty
                                                 @endforelse
                                             </select>
-                                        </div>--}}
+                                        </div>
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">{{__('تاريخ إنتهاء الصلاحية')}}</label>
                                             <input name="expiry_date" id="expiry_date" type="text" class="form-control input-sm txt_date_input" value="{{ old('invoice_date') }}">
                                         </div>
-                                        <div class="form-group col-md-1">
+                                        <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">{{__('السعر-وحدة أساسية')}}</label>
                                             <input name="primary_unit_price" id="primary_unit_price" type="text" step="0.0001" required class="form-control input-sm" value="@if(old('primary_unit_price')){{ old('primary_unit_price') }}@else{{'1.00'}}@endif" >
                                         </div>
-                                        <div class="form-group col-md-1">
+                                        <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">{{__('السعر-وحدة فرعية')}}</label>
                                             <input name="secondary_unit_price" id="secondary_unit_price" type="text" step="0.0001" required class="form-control input-sm" value="@if(old('secondary_unit_price')){{ old('secondary_unit_price') }}@else{{'1.00'}}@endif" >
                                         </div>
-                                        <div class="form-group col-md-1">
+                                        <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.total_price')}}</label>
                                             <input name="total_price" readonly id="total_price" type="text" step="0.0001" required class="form-control input-sm" value="@if(old('total_price')){{ old('total_price') }}@else{{'1.00'}}@endif" >
                                         </div>
                                     </div>
                                     <div class="row">
                                         <div class="form-group col-md-7">
-                                            <label class="control-label mb-10 text-left">{{__('الملاحظات')}}</label>
+                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.notes')}}</label>
                                             <textarea name="entry_notes" id="entry_notes" class="form-control" rows="3" style="resize: none;">@if(old('entry_notes')){{ old('entry_notes') }}@endif</textarea>
                                         </div>
                                     </div>
@@ -143,7 +144,8 @@
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
                                             <td>{{ $item->item->item_description }}</td>
-                                            <td>@if($item->PurchaceRequest){{ $item->PurchaceRequest->request_number }}@endif</td>
+                                            
+                                            <td>{{ @$item->PurchaseRequest ?  $item->PurchaseRequest->request_number : null}}</td>
                                             <td>{{ $item->primary_unit_quantity }} {{$item->item->itemPrimaryUnit->unit_name_ar}}</td>
                                             <td>{{ $item->secondary_unit_quantity }} {{$item->item->itemSecondaryUnit->unit_name_ar}}</td>
                                             <td>{{ $item->primary_unit_price }}</td>
@@ -199,8 +201,8 @@
 
                                         @if(
                                             $purchaseInvoice->is_saved && (
-                                                (($purchaseInvoice->is_accounting_approved === null)    /*&& Auth::user()->hasPermission('Kitchen Invoice Account Approval','Update')*/) ||
-                                                (($purchaseInvoice->is_accounting_approved              && $purchaseInvoice->is_finance_approved === null)        /*&& Auth::user()->hasPermission('Kitchen Invoice Finance Approval','Update')*/)
+                                                (($purchaseInvoice->is_accounting_approved === null)    /*&& Auth::user()->hasPermission('Maintenance Invoice Account Approval','Update')*/) ||
+                                                (($purchaseInvoice->is_accounting_approved              && $purchaseInvoice->is_finance_approved === null)        /*&& Auth::user()->hasPermission('Maintenance Invoice Finance Approval','Update')*/)
                                             )
                                         )
                                             <div class="form-group inline-block">
