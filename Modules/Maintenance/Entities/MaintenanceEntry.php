@@ -31,6 +31,8 @@ class MaintenanceEntry extends Model
         'is_opening_balance',
         'is_approved',
         'added_by',
+        'shelve_id',
+        'storage_id',
     ];
 
     public function user()
@@ -60,7 +62,7 @@ class MaintenanceEntry extends Model
 
     public function allocations()
     {
-        return $this->hasMany(MaintenanceAllocation::class, 'entry_id')->where('available_secondary_quantity','<>','0');
+        return $this->hasMany(MaintenanceAllocation::class, 'entry_id')->where('available_secondary_quantity', '<>', '0');
     }
 
     public function getInvoiceDateAttribute()
@@ -68,5 +70,13 @@ class MaintenanceEntry extends Model
         return date($this->MaintenanceInvoice()->first()->invoice_date);
     }
 
- 
+    public function shelve()
+    {
+        return $this->belongsTo(MaintenanceShelve::class, 'shelve_id'); 
+    }
+
+    public function storage()
+    {
+        return $this->belongsTo(MaintenanceStorage::class, 'storage_id');
+    }
 }

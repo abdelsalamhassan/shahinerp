@@ -216,4 +216,5 @@ return [
     'problem' => 'المشكلة',
     'history_problem' => 'تاريخ المشكلة',
     'choose_history_problem' => 'اختر المشكلة القديمة',
+    'order_type'=>'نوع امر الاخراج'
 ];
