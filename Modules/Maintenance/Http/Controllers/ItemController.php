@@ -181,20 +181,16 @@ class ItemController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Store Items', 'Delete')) {
             abort(403);
         }
-
         if ( count($item['issues']) || count($item['entries']) || $item['machines'] || $item['purchaseRequestItem'] )
         {
-            return back()->withErrors(['error_msg'=>' can Not Delete This Item , It Used In Another Table']);
+            return back()->withErrors(['error_msg'=>' Can Not Delete This Item , It Used In Another Table']);
         }
-
         if ($item->delete()) {
             Storage::delete($item->item_image);
-
             return back()->with('success_msg', 'تمت عملية الحذف بنجاح ');
         } else {
             return back()->withErrors(['error_msg'=> 'فشلت عملية الحذف']);
         }
     }
-
     //End Of destroy function
 }
