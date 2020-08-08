@@ -29,10 +29,10 @@
 
                                                  <div class="form-group col-md-6">
                                                         <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.store_name')}}</label>
-                                                        <select name="maintenance_storage_id" id="maintenance_storage_id" required class="select2 form-control" style="direction: ltr" >
+                                                        <select name="maintenance_work_location_id" id="maintenance_work_location_id" required class="select2 form-control" style="direction: ltr" >
 
-                                                               @forelse($storages as $storage)
-                                                                      <option value="{{$storage->id}}" {{$storage->id == $machine->maintenance_storage_id ? 'selected' : ''}} >{{$storage->storage_name_ar}}</option>
+                                                               @forelse($machineLocations as $storage)
+                                                                      <option value="{{$storage->id}}" {{$storage->id == $machine->maintenance_work_location_id ? 'selected' : ''}} >{{$storage->ar_name}}</option>
                                                                @empty
                                                                @endforelse
                                                         </select>

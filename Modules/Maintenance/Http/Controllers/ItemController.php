@@ -29,12 +29,12 @@ class ItemController extends Controller
         $pageTitle = 'الأصناف';
         $units = MaintenanceUnit::all();
         $machines = MaintenanceMachine::all();
-        $storages = MaintenanceStorage::all();
+//        $storages = MaintenanceStorage::all();
         $types = MaintenanceType::all();
         $users = User::all();
         $items = MaintenanceItem::with(['units', 'machines', 'shelves', 'types', 'users'])->get();
 
-        return view('maintenance::items.index', compact(['pageTitle', 'items', 'units', 'machines', 'storages', 'types', 'users']));
+        return view('maintenance::items.index', compact(['pageTitle', 'items', 'units', 'machines', 'types', 'users']));
     }
 
     public function getByStorage(Request $request)
@@ -64,9 +64,10 @@ class ItemController extends Controller
             'item_primary_unit_id' => $request->item_primary_unit_id,
             'item_secondary_unit_id' => $request->item_secondary_unit_id,
             'maintenance_machine_id' => $request->maintenance_machine_id,
-            'maintenance_shelve_id' => $request->maintenance_shelve_id,
-            'maintenance_storage_id' => $request->maintenance_storage_id,
+//            'maintenance_shelve_id' => $request->maintenance_shelve_id,
+//            'maintenance_storage_id' => $request->maintenance_storage_id,
             'maintenance_type_id' => $request->maintenance_type_id,
+            'alpha_code' => $request->alpha_code,
             'added_by' => Auth::id(),
         ]);
 
@@ -108,12 +109,12 @@ class ItemController extends Controller
         $pageTitle = 'تعديل الصنف';
         //   $item = MaintenanceItem::all(); //// دي هنا بتعمل ايه
         $units = MaintenanceUnit::all();
-        $shelves = MaintenanceShelve::all(); ///دي غلط لانها بتجيب كل الرفوف انت المفروض تجيب الرف الخاص بالمستودع اللي انت طلبته بس
-        $storages = MaintenanceStorage::all();
+//        $shelves = MaintenanceShelve::all(); ///دي غلط لانها بتجيب كل الرفوف انت المفروض تجيب الرف الخاص بالمستودع اللي انت طلبته بس
+//        $storages = MaintenanceStorage::all();
         $types = MaintenanceType::all();
         $machines = MaintenanceMachine::all();
 
-        return view('maintenance::items.edit', compact('pageTitle', 'item', 'units', 'shelves', 'storages', 'types', 'machines')); //item هنا بتمثل ايه
+        return view('maintenance::items.edit', compact('pageTitle', 'item', 'units', 'types', 'machines')); //item هنا بتمثل ايه
     }
 
     //End Of edit Function
@@ -146,10 +147,11 @@ class ItemController extends Controller
 
         $item->item_primary_unit_id = $request->item_primary_unit_id;
         $item->item_secondary_unit_id = $request->item_secondary_unit_id;
-        $item->maintenance_shelve_id = $request->maintenance_shelve_id;
-        $item->maintenance_storage_id = $request->maintenance_storage_id;
+//        $item->maintenance_shelve_id = $request->maintenance_shelve_id;
+//        $item->maintenance_storage_id = $request->maintenance_storage_id;
         $item->maintenance_machine_id = $request->maintenance_machine_id;
         $item->maintenance_type_id = $request->maintenance_type_id;
+        $item->alpha_code = $request->alpha_code;
 
         if ($item->save()) {
             return redirect(config('app.url').'/maintenance/items')->with('success_msg', 'تمت عملية التعديل بنجاح ');
@@ -179,7 +181,7 @@ class ItemController extends Controller
         }
         if ( count($item['issues']) || count($item['entries']) || $item['machines'] || $item['purchaseRequestItem'] )
         {
-            return back()->withErrors(['error_msg'=>' Can Not Delete This Item , It Used In Anothgit er Table']);
+            return back()->withErrors(['error_msg'=>' Can Not Delete This Item , It Used In Another Table']);
         }
         if ($item->delete()) {
             Storage::delete($item->item_image);

@@ -119,6 +119,7 @@ return [
     'Item Belong To Machine' => 'هذا الصنف خاص بماكينه معينه',
     'General' => 'عــام',
     'belong_to' => 'خاص بماكينه',
+    'alpha_code' => 'كود ألفا',
 
     //Issues
     'warehouse_outputs' => 'مخرجات المستودع',

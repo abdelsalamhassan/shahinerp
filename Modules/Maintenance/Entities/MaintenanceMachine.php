@@ -32,4 +32,8 @@ class MaintenanceMachine extends Model
     {
         return $this->hasOne(MachineManufacturer::class);
     }
+    public function workLocation()
+    {
+        return $this->belongsTo(MaintenanceWorkLocation::class,'maintenance_work_location_id');
+    }
 }
