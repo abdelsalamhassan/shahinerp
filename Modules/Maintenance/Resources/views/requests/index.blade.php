@@ -34,7 +34,7 @@
                                     <option value="">{{__('maintenance::maintenance.machine_has_problem')}} </option>
                                     @foreach($user_machines as $machine)
                                         <option value="{{$machine->id}}"
-                                                @if($machine->id == old('maintenance_machine_id')) selected @endif > {{$machine->machine}}</option>
+                                                @if($machine->id == old('maintenance_machine_id')) selected @endif > {{$machine->machine->machine_description}}</option>
 
                                     @endforeach
                                 </select>
@@ -56,7 +56,7 @@
                                     <option value="">{{__('maintenance::maintenance.choose_history_problem')}} </option>
                                     @foreach($user_machines as $machine)
                                         <option value="{{$machine->id}}"
-                                                @if($machine->id == old('maintenance_machine_id')) selected @endif > {{@$machine->machine}}</option>
+                                                @if($machine->id == old('maintenance_machine_id')) selected @endif > {{@$machine->machine->machine_description}}</option>
 
                                     @endforeach
                                 </select>
