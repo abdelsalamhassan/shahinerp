@@ -20,7 +20,7 @@ class CreateMaintenanceIssueOrdersTable extends Migration
             $table->text('notes')->nullable();
             $table->text('attachment')->nullable();
             $table->integer('type_id')->nullable();
-            $table->enum('type', ['maintenanceRequest', 'maintenancejobOrder'])->nullable();
+            $table->enum('type', ['maintenanceRequest', 'maintenancejobOrder','maintenanceDaily'])->nullable();
             $table->boolean('is_saved')->default(false);
             $table->integer('saved_by')->unsigned()->nullable();
             $table->timestamp('saved_at')->nullable();

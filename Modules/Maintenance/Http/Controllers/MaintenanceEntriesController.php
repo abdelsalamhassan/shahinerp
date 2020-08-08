@@ -10,9 +10,9 @@ use Modules\Maintenance\Entities\MaintenanceEntry;
 use Modules\Maintenance\Entities\MaintenanceInvoice;
 use Modules\Maintenance\Entities\MaintenanceItem;
 use Modules\Maintenance\Entities\MaintenanceRequest;
-use Modules\Maintenance\Entities\MaintenancePurchaseRequest;
 use Modules\Maintenance\Entities\MaintenancePurchaseRequestItem;
 use Illuminate\Support\Facades\DB;
+use Modules\Maintenance\Entities\MaintenanceShelve;
 
 class MaintenanceEntriesController extends Controller
 {
@@ -23,7 +23,7 @@ class MaintenanceEntriesController extends Controller
      */
     public function index()
     {
-        if(!Auth::user()->hasPermission('Maintenance Store Entries','Read')){
+        if (!Auth::user()->hasPermission('Maintenance Store Entries', 'Read')) {
             abort(403);
         }
         $pageTitle = 'Maintenance Entries';
@@ -46,7 +46,7 @@ class MaintenanceEntriesController extends Controller
      */
     public function show(MaintenanceEntry $entry)
     {
-        if(!Auth::user()->hasPermission('Maintenance Store Entries','Read')){
+        if (!Auth::user()->hasPermission('Maintenance Store Entries', 'Read')) {
             abort(403);
         }
         $pageTitle = 'Entry Transactions';
@@ -64,12 +64,14 @@ class MaintenanceEntriesController extends Controller
      */
     public function addInvoiceItem(Request $request, MaintenanceInvoice $purchaseInvoice)
     {
-         if (!Auth::user()->hasPermission('Maintenance Invoice Items', 'Create')) {
-             abort(403);
-         }
+        if (!Auth::user()->hasPermission('Maintenance Invoice Items', 'Create')) {
+            abort(403);
+        }
         $request->validate([
             'item_id' => 'required|integer|exists:maintenance_items,id',
             'request_id' => 'nullable|integer|exists:maintenance_purchase_requests,id',
+            'storage' => 'required|integer|exists:maintenance_storages,id',
+            'shelve' => 'required|integer|exists:maintenance_shelves,id',
             'primary_unit_quantity' => 'required|numeric|min:0.0001',
             'unit_quantity_coefficient' => 'required|numeric|min:0.0001',
             'secondary_unit_quantity' => [
@@ -113,8 +115,7 @@ class MaintenanceEntriesController extends Controller
         //////////////////////////////// Forcing Items to Purchase Request /////////////////////
 
         // Below code has been commented to
-        if($request->request_id)
-        {
+        if ($request->request_id) {
             $purchase_items = MaintenancePurchaseRequestItem::where([
                 'request_id' => $request->request_id,
                 'item_id' => $request->item_id,
@@ -123,7 +124,7 @@ class MaintenanceEntriesController extends Controller
                 return back()->withErrors(['error_msg' => 'هذا الصنف غير موجود فى طلب الشراء المختار']);
             }
         }
-       
+
         ////////////////////////////////  item Convertion Rate for Units  /////////////////////
 
         $item = MaintenanceItem::find($request->item_id);
@@ -156,6 +157,8 @@ class MaintenanceEntriesController extends Controller
             'expiry_date' => $request->expiry_date,
             'item_notes' => $request->item_notes,
             'added_by' => Auth::user()->id,
+            'storage_id' => $request->storage,
+            'shelve_id' => $request->shelve,
         ]);
 
         $purchaseInvoice->total_amount = $purchaseInvoice->total_amount + ($request->total_price);
@@ -183,9 +186,9 @@ class MaintenanceEntriesController extends Controller
      */
     public function deleteInvoiceItem(MaintenanceEntry $invoiceItem)
     {
-         if (!(Auth::user()->hasPermission('Maintenance Invoice Items', 'Delete') && $invoiceItem->maintenanceInvoice->is_saved)) {
-             abort(403);
-         }
+        if (!(Auth::user()->hasPermission('Maintenance Invoice Items', 'Delete') && $invoiceItem->maintenanceInvoice->is_saved)) {
+            abort(403);
+        }
         $invoiceItem->maintenanceInvoice->total_amount -= $invoiceItem->total_price;
 
         try {
@@ -200,5 +203,12 @@ class MaintenanceEntriesController extends Controller
 
             return back()->withErrors(['error_msg' => 'فشلت عملية حذف العنصر']);
         }
+    }
+
+    public function getByStorage(Request $request)
+    {
+        $shelves = MaintenanceShelve::where('maintenance_storage_id', $request->storage)->get();
+
+        return response()->json($shelves);
     }
 }

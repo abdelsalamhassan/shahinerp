@@ -35,7 +35,7 @@ class CreateMaintenanceEntriesTable extends Migration
             $table->decimal('available_primary_quantity', 19, 4)->nullable();
             $table->decimal('available_secondary_quantity', 19, 4)->nullable();
             $table->foreign('item_id')->references('id')->on('maintenance_items');
-            $table->foreign('request_id')->references('id')->on('maintenance_purchace_requests');
+            $table->foreign('request_id')->references('id')->on('maintenance_purchase_requests');
             $table->foreign('invoice_id')->references('id')->on('maintenance_invoices');
             $table->foreign('added_by')->references('id')->on('users');
             $table->timestamps();

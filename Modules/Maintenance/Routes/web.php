@@ -122,6 +122,8 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     //<editor-fold>
     Route::post('Invoices/{purchaseInvoice}/addItem', 'MaintenanceEntriesController@addInvoiceItem');
     Route::delete('Invoices/{invoiceItem}/deleteItem', 'MaintenanceEntriesController@deleteeInvoiceItem');
+    Route::post('shelves/by/storage', 'MaintenanceEntriesController@getByStorage');
+
     //</editor-fold>
 
     /* Store Items Allocation  */

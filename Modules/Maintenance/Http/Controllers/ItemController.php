@@ -46,11 +46,7 @@ class ItemController extends Controller
 
     //End Of index function
 
-    /*public function create()
-    {
-        return view('maintenance::create');
-
-    }//End Of Create Function*/
+   
 
     public function store(StoreItemRequest $request, MaintenanceItem $item)
     {

@@ -10,6 +10,7 @@ use Modules\Maintenance\Entities\MaintenanceEntry;
 use Modules\Maintenance\Entities\MaintenanceRequest;
 use Modules\Maintenance\Entities\MaintenanceIssueOrder;
 use Modules\Maintenance\Entities\maintenanceJobOrder;
+use App\Employee;
 
 class MaintenanceIssueOrdersController extends Controller
 {
@@ -25,7 +26,7 @@ class MaintenanceIssueOrdersController extends Controller
         }
         $pageTitle = 'أوامر الصرف';
         $issueOrders = MaintenanceIssueOrder::with(['user'])->get();
-        $jobOrders = maintenanceJobOrder::where('is_closed',0)->get();
+        $jobOrders = maintenanceJobOrder::where('is_closed', 0)->get();
         $maintenanceRequests = MaintenanceRequest::all();
 
         return view('maintenance::issues.orders', compact(['pageTitle', 'issueOrders', 'jobOrders', 'maintenanceRequests']));
@@ -44,8 +45,8 @@ class MaintenanceIssueOrdersController extends Controller
             abort(403);
         }
         $request->validate([
-            'orderDate' => 'required|date|before:tomorrow',
-            'issueType' => 'required',
+            'orderDate' => 'required_unless:IssueType,maintenanceDaily|date|before:tomorrow',
+            'issueType' => 'required_unless:IssueType,maintenanceDaily',
             'requestNumber' => 'required_if:IssueType,maintenanceRequest|exists:maintenance_requests,id',
             'jobNumber' => 'required_if:IssueType,maintenanceJobOrder|exists:maintenance_job_orders,id',
         ]);
@@ -57,6 +58,8 @@ class MaintenanceIssueOrdersController extends Controller
             case'maintenanceJobOrder':
              $type = $request->jobNumber;
             break;
+            default:
+            $type = null;
         }
 
         $openOrder = MaintenanceIssueOrder::where('is_saved', 0)->where('type_id', $type)->where('type', $request->issueType)->get();
@@ -68,7 +71,7 @@ class MaintenanceIssueOrdersController extends Controller
         $issueOrder->number = $orderNumber;
         $issueOrder->type_id = $type;
         $issueOrder->type = $request->issueType;
-        $issueOrder->date = $request->orderDate;
+        $issueOrder->date = $request->orderDate ? $request->orderDate : date('YYYY-MM-DD');
         $issueOrder->total_price = 0.00;
         $issueOrder->added_by = Auth::user()->id;
 
@@ -100,8 +103,12 @@ class MaintenanceIssueOrdersController extends Controller
         )->with(['item.itemSecondaryUnit'])->get();
         $maintenance_requests = MaintenanceRequest::with(['machine'])->get();
         $storeIssues = $issueOrder->load('issues');
+        $employees = Employee::where([
+            'current_state' => 1,
+            'emp_on_job' => true,
+        ])->orderBy('employee_number', 'ASC')->get();
 
-        return view('maintenance::issues.index', compact(['pageTitle', 'entries', 'storeIssues', 'maintenance_requests']));
+        return view('maintenance::issues.index', compact(['pageTitle', 'entries', 'storeIssues', 'maintenance_requests', 'employees']));
     }
 
     public function downloadOrderAttachment(MaintenanceIssueOrder $issueOrder)

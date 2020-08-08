@@ -13,6 +13,7 @@ use Modules\Maintenance\Entities\MaintenanceItem;
 use Modules\Maintenance\Entities\MaintenanceUnit;
 use Modules\Maintenance\Entities\MaintenancePurchaseRequest;
 use Modules\Maintenance\Entities\MaintenanceSupplier;
+use Modules\Maintenance\Entities\MaintenanceStorage;
 
 class MaintenanceInvoicesController extends Controller
 {
@@ -106,14 +107,14 @@ class MaintenanceInvoicesController extends Controller
         $pageTitle = 'محتويات فاتورة المشتريات';
         $storeItems = MaintenanceItem::with(['itemPrimaryUnit', 'itemSecondaryUnit'])->get();
         $requests = MaintenancePurchaseRequest::where('is_closed', '<>', '1')->where('is_approved', '1')->latest()->get();
-
+        $storages = MaintenanceStorage::all();
         $purchaseInvoice->load([
             'entryItems.item.itemPrimaryUnit',
             'entryItems.item.itemSecondaryUnit',
             'entryItems.PurchaseRequest',
         ]);
 
-        return view('maintenance::invoice.show', compact(['pageTitle', 'purchaseInvoice', 'storeItems', 'requests']));
+        return view('maintenance::invoice.show', compact(['pageTitle', 'purchaseInvoice', 'storeItems', 'requests','storages']));
     }
 
     /**
