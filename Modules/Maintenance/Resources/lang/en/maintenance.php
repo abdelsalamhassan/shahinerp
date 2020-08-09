@@ -220,4 +220,5 @@ return [
     'history_problem' => 'History Problem',
     'choose_history_problem' => 'Choose History Problem',
     'order_type' => 'Order Type',
+    'created_at' => 'Created At',
 ];

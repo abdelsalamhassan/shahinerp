@@ -27,9 +27,9 @@ class MaintenancerequestController extends Controller
         }
         $pageTitle = 'Machine Maintenance Request';
         $user_machines = MaintenanceUserMachine::with(['users', 'machine'])->where('added_by', Auth::id())->get();
-        $orders = MaintenanceRequest::all();
+        $requests = MaintenanceRequest::where('added_by', Auth::id())->get();
 
-        return view('maintenance::requests.index', compact('pageTitle', 'orders', 'user_machines'));
+        return view('maintenance::requests.index', compact('pageTitle', 'requests', 'user_machines'));
     }
 
     //end of index function
@@ -43,16 +43,14 @@ class MaintenancerequestController extends Controller
      */
     public function store(Request $request)
     {
-        dd($request->all());
+        // dd($request->all());
 
         if (!Auth::user()->hasPermission('Maintenance Requests', 'Create')) {
             abort(403);
         }
         $request->validate([
-               'problem_history' => 'required',
-               'request_attachment' => 'required',
+               'request_attachment' => 'nullable|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
                'problem' => 'required',
-               'request_note' => 'required',
                'maintenance_machine_id' => 'required|exists:maintenance_machines,id',
         ]); //end validation
 
@@ -60,8 +58,7 @@ class MaintenancerequestController extends Controller
         $maintenance_requests = new MaintenanceRequest([
                 'request_number' => $request_code,
                 'request_date' => date('Y-m-d'),
-                'problem_history' => $request->problem_history ? true : false,
-                'problem' => $request->machine_request_description,
+                'problem' => $request->problem,
                 'maintenance_machine_id' => $request->maintenance_machine_id,
                 'added_by' => Auth::user()->id,
         ]);

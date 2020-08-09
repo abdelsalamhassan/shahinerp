@@ -26,7 +26,7 @@
                             @method('PUT')
 
                             <div class="form-group">
-                                <label for="">{{__('maintenance::maintenance.request_number')}}   </label>
+                                <label for="">{{__('maintenance::maintenance.request_number')}}  </label>
                                 <input type="number" name="request_number" class="form-control input-sm " value="{{$order->request_number}}" disabled>
                             </div>
                             <div class="form-group">

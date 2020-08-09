@@ -6,6 +6,10 @@ use function count;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Modules\Maintenance\Entities\MaintenanceUserMachine;
+use Modules\Maintenance\Entities\MaintenanceRequest;
+
+
 
 class User extends Authenticatable
 {
@@ -57,5 +61,21 @@ class User extends Authenticatable
         } else {
             return false;
         }
+    }
+    public function machines()
+    {
+       return $this->hasMany(MaintenanceUserMachine::class);
+    }
+    public function maintenanceRequests()
+    {
+       return $this->hasMany(MaintenanceRequest::class);
+    }
+    public function openMR()
+    {
+       return $this->hasMany(MaintenanceRequest::class)->where('is_finished','<>',1);
+    }
+    public function receviedMR()
+    {
+       return $this->hasMany(MaintenanceRequest::class)->where('is_received','<>',1);
     }
 }

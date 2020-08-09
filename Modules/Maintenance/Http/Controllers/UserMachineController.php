@@ -14,12 +14,12 @@ class UserMachineController extends Controller
 {
     /**
      * Display a listing of the resource.
+     *
      * @return Response
      */
     public function index(Request $request)
     {
-
-        if(!Auth::user()->hasPermission('Maintenance Machine users','Read') && !Auth::user()->hasPermission('Maintenance Machine users','Create')){
+        if (!Auth::user()->hasPermission('Maintenance Machine users', 'Read') && !Auth::user()->hasPermission('Maintenance Machine users', 'Create')) {
             abort(403);
         }
         $pageTitle = 'user have access machine';
@@ -27,105 +27,90 @@ class UserMachineController extends Controller
         $machines = MaintenanceMachine::all();
         $users = User::all();
         $user_machines = MaintenanceUserMachine::all();
-        return view('maintenance::user_machine.index',compact('pageTitle','machines','users','user_machines'));
 
+        return view('maintenance::user_machine.index', compact('pageTitle', 'machines', 'users', 'user_machines'));
     }
-
 
     /*public function create()
     {
         return view('maintenance::create');
     }*/
 
-
     /**
      * @param Request $request
+     *
      * @return $this|\Illuminate\Http\RedirectResponse
      */
     public function store(Request $request)
     {
-        if(!Auth::user()->hasPermission('Maintenance Machine users','Create')){
+        if (!Auth::user()->hasPermission('Maintenance Machine users', 'Create')) {
             abort(403);
         }
         $request->validate([
-           'maintenance_machine_id'=>'required|exists:maintenance_machines,id',
-            'added_by' => 'required|exists:users,id',
+           'maintenance_machine_id' => 'required|exists:maintenance_machines,id',
+            'user_id' => 'required|exists:users,id',
         ]);
-        if (count(MaintenanceUserMachine::where('maintenance_machine_id',$request->maintenance_machine_id)->where('added_by',$request->added_by)->get()))
-        {
-         return back()->withErrors(['error_msg' => 'تمت اضافة الماكينة من قبل مع نفس المستخدم']);
+        if (count(MaintenanceUserMachine::where('maintenance_machine_id', $request->maintenance_machine_id)->where('user_id', $request->user_id)->get())) {
+            return back()->withErrors(['error_msg' => 'تمت اضافة الماكينة من قبل مع نفس المستخدم']);
         }
 
         $user_machines = new MaintenanceUserMachine([
             'maintenance_machine_id' => $request->maintenance_machine_id,
-            'added_by' =>$request->added_by,
+            'user_id' => $request->user_id,
         ]);
 
-        if ($user_machines->save())
-        {
-            return back()->with('success_msg' , 'added_successfully');
-        }
-        else
-        {
-            return back()->withErrors('error_msg' , 'failed')->withInput($request->input());
+        if ($user_machines->save()) {
+            return back()->with('success_msg', 'added_successfully');
+        } else {
+            return back()->withErrors('error_msg', 'failed')->withInput($request->input());
         }
     }
-
 
     /*public function show($id)
     {
         return view('maintenance::show');
     }*/
 
-
-    public function edit( MaintenanceUserMachine $user_machine)
+    public function edit(MaintenanceUserMachine $user_machine)
     {
-        if(!Auth::user()->hasPermission('Maintenance Machine users','Update')){
+        if (!Auth::user()->hasPermission('Maintenance Machine users', 'Update')) {
             abort(403);
         }
         $pageTitle = 'edit';
         $machines = MaintenanceMachine::all();
         $users = User::all();
-        return view('maintenance::user_machine.edit',compact('pageTitle','machines','users','user_machine'));
-    }
 
+        return view('maintenance::user_machine.edit', compact('pageTitle', 'machines', 'users', 'user_machine'));
+    }
 
     public function update(Request $request, MaintenanceUserMachine $user_machine)
     {
-        if(!Auth::user()->hasPermission('Maintenance Machine users','Update')){
+        if (!Auth::user()->hasPermission('Maintenance Machine users', 'Update')) {
             abort(403);
         }
         $request->validate([
-            'maintenance_machine_id'=>'required|exists:maintenance_machines,id',
-            'added_by' => 'required|exists:users,id',
+            'maintenance_machine_id' => 'required|exists:maintenance_machines,id',
+            'user_id' => 'required|exists:users,id',
         ]);
         $user_machine->maintenance_machine_id = $request->maintenance_machine_id;
-        $user_machine->added_by = $request->added_by;
+        $user_machine->user_id = $request->user_id;
 
-        if ($user_machine->save())
-        {
-            return redirect(config('app.url').'/maintenance/user_machines')->with('success_msg' , 'updated successfully');
+        if ($user_machine->save()) {
+            return redirect(config('app.url').'/maintenance/user_machines')->with('success_msg', 'updated successfully');
+        } else {
+            return back()->withErrors('error_msg', 'failed to update');
         }
-        else
-        {
-            return back()->withErrors('error_msg' , 'failed to update');
-        }
-
     }
-
 
     public function destroy(MaintenanceUserMachine $user_machine)
     {
-        if(!Auth::user()->hasPermission('Maintenance Machine users','Delete')){
+        if (!Auth::user()->hasPermission('Maintenance Machine users', 'Delete')) {
             abort(403);
         }
-        if ($user_machine->delete())
-        {
-            return back()->with('success_msg','تمت عملية الحذف بنجاح');
-        }
-        else
-        {
-            return back()->withErrors('error_msg','فشلت عملية الحذف');
+        if ($user_machine->delete()) {
+            return back()->with('success_msg', 'تمت عملية الحذف بنجاح');
+        } else {
+            return back()->withErrors('error_msg', 'فشلت عملية الحذف');
         }
     }
 }

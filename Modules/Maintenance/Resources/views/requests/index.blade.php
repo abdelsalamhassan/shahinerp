@@ -3,6 +3,26 @@
 @section('pageContent')
 
     <div class="col-md-12">
+        <div class="table-wrap">
+                                <div class="table-responsive">
+                                    <table class="table table-condensed table-hover table-bordered display txt-center">
+                                        <tbody>
+                                            <tr>
+                                                <th style="width:7%;" class="bg-primary txt-light">{{__('maintenance::maintenance.user')}}</th>
+                                                <td style="width:11%;">{{ Auth()->user()->name }}</td>
+                                                <th style="width:7%;" class="bg-primary txt-light">{{__('maintenance::maintenance.noRequestsopen')}}</th>
+                                                <td style="width:11%;">{{Auth()->user()->name}}</td>
+                                                <th style="width:7%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.noRequestsFinished')}}</th>
+                                                <td style="width:11%;direction: ltr !important;" >{{  }}</td>
+                                                <th style="width:7%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.noRequests')}}</th>
+                                                <td style="width:11%;">{{count($requests)}}</td>
+            
+                                            </tr>
+                                          
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
         <div class="panel panel-default card-view border-panel">
             <div class="refresh-container">
                 <div class="la-anim-1"></div>
@@ -35,36 +55,33 @@
                                         @foreach($user_machines as $machine)
                                             <option value="{{$machine->id}}"
                                                     @if($machine->id == old('maintenance_machine_id')) selected @endif > {{$machine->machine->machine_description}}</option>
-
                                         @endforeach
                                     </select>
                                 </div>     
 
-
-                                <div class="form-group col-md-6">
+                                 <div class="form-group col-md-6">
+                                    <label class="control-label mb-10ext-right"> {{__('maintenance::maintenance.attachment')}}  </label>
+                                    <div class="fileinput fileinput-new input-group" data-provides="fileinput">
+                                        <div class="form-control" data-trigger="fileinput"><i class="glyphicon glyphicon-file fileinput-exists"></i> 
+                                            <span class="fileinput-filename"></span>
+                                        </div>
+                                        <span class="input-group-addon fileupload btn btn-info btn-anim btn-file"><i class="fa fa-upload"></i>
+                                        <span class="fileinput-new btn-text">{{__('maintenance::maintenance.choose')}} </span>
+                                            <input type="file" name="request_attachment"  value="{{old('requet_attachment')}}">
+                                        </span> 
+                                        <a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput">
+                                            <i class="fa fa-trash"></i><span class="btn-text"> {{__('maintenance::maintenance.remove')}} </span>
+                                        </a>
+                                    </div>
+                                </div>
+ 
+                            </div>
+                            <div class="row">
+                            <div class="form-group col-md-12">
                                     <label for="problem">{{__('maintenance::maintenance.problem')}}  </label>
-                                    <textarea type="text" name="problem" class="form-control input-lg" value="" style="resize: none">{{old('problem')}}</textarea>
-                                </div>
-                                
-                            </div>
-
-                            <div class="form-group col-md-6">
-                                <label class="control-label mb-10ext-right"> {{__('maintenance::maintenance.attachment')}}  </label>
-                                <div class="fileinput fileinput-new input-group" data-provides="fileinput">
-                                    <div class="form-control" data-trigger="fileinput"><i
-                                                class="glyphicon glyphicon-file fileinput-exists"></i> <span
-                                                class="fileinput-filename"></span></div>
-                                    <span class="input-group-addon fileupload btn btn-info btn-anim btn-file"><i
-                                                class="fa fa-upload"></i> <span class="fileinput-new btn-text">{{__('maintenance::maintenance.choose')}} </span>
-                                        <input type="file" name="request_attachment"
-                                               value="{{old('requet_attachment')}}">
-                                    </span> <a href="#"
-                                               class="input-group-addon btn btn-danger btn-anim fileinput-exists"
-                                               data-dismiss="fileinput"><i class="fa fa-trash"></i><span
-                                                class="btn-text"> {{__('maintenance::maintenance.remove')}} </span></a>
+                                    <textarea type="text" name="problem" class="form-control input-lg"   rows="10">{{old('problem')}}</textarea>
                                 </div>
                             </div>
-
                        
                             <div class="form-group pt-60 col-md-6">
                                 <button request="submit" class="btn btn-primary btn-anim submit_button"> <i class="glyphicon glyphicon-plus"></i>
@@ -104,40 +121,37 @@
                                     <th>#</th>
                                     <th>{{__('maintenance::maintenance.request_number')}} </th>
                                     <th>{{__('maintenance::maintenance.machine_name')}} </th>
-                                    <th>{{__('maintenance::maintenance.added_by')}} </th>
-                                    <th>{{__('maintenance::maintenance.problem_condition')}} </th>
-                                    <th>{{__('maintenance::maintenance.notes')}} </th>
+                                    <th>{{__('maintenance::maintenance.problem')}} </th>
                                     <th>{{__('maintenance::maintenance.request_condition')}} </th>
                                     <th>{{__('maintenance::maintenance.machine_photo')}} </th>
+                                    
                                     <th>{{__('maintenance::maintenance.is_fixed')}} </th>
+                                    
+                                    <th>{{__('maintenance::maintenance.created_at')}} </th>
                                     <th>{{__('maintenance::maintenance.options')}} </th>
                                 </tr>
                                 </thead>
                                 <tbody>
 
-                                @forelse( $orders as $order )
+                                @forelse( $requests as $request )
                                     <tr>
                                         <td>{{$loop->iteration}}</td>
-                                        <td>{{$order->request_number}}</td>
-                                        <td>{{@$order->machine}}</td>
-                                        <td>{{$order->users->name}}</td>
-                                        <td>
-                                            @if($order->problem_history == 1 )
-                                                <i>New</i>
-                                            @else
-                                                <i>Old</i>
-                                            @endif
-                                        </td>
-                                        <td>{{$order->request_note}}</td>
-                                        <td class="">
-                                            @if($order->status == 0 && $order->is_accept == 0)
+                                        <td>{{$request->request_number}}</td>
+                                        <td>{{@$request->machine->machine_description}}</td>
+                                        <td>{{$request->problem}}</td>
+                                        <td >
+                                            @if( $request->is_accepted == null)
                                                 <span class="label label-default font-15 bold status">  {{__('maintenance::maintenance.under_review')}} </span>
-                                            @elseif($order->status == 1 && $order->is_accept == 0)
-                                                <span class="label label-success font-15 bold status">{{__('maintenance::maintenance.accepted')}} </span>
-                                            @elseif($order->status == 1 && $order->is_accept == 1)
-                                                <span class="label label-info font-15 bold status"> {{__('maintenance::maintenance.finished')}} </span>
-                                            @elseif ($order->status == 0 && $order->is_accept == 1)
+                                            @elseif ($request->is_accepted == 0)
                                                 <span class="label label-danger font-15 bold status"> {{__('maintenance::maintenance.rejected')}} </span>
+                                            @elseif($request->is_accepted == 1 && !$request->is_finished == 0 )
+                                                <span class="label label-success font-15 bold status">{{__('maintenance::maintenance.accepted')}} </span>
+                                            @elseif($request->is_accepted == 1 && $request->is_finished == 1)
+                                                <span class="label label-info font-15 bold status"> {{__('maintenance::maintenance.finished')}} </span>
+                                            @elseif ($request->is_received == 1 && $request->is_finished == 1)
+                                                <span class="label label-warning font-15 bold status"> {{__('maintenance::maintenance.received')}} </span>
+                                             @elseif ($request->is_closed == 1)
+                                                <span class="label label-success font-15 bold status"> {{__('maintenance::maintenance.closed')}} </span>
                                             @endif
                                         </td>
 
@@ -145,35 +159,38 @@
                                             <div class="col-md-6 offset-md-3 book-desc">
                                                 <div class="card">
                                                     <img class="card-img-top"
-                                                         src="{{ config('app.url').Storage::url($order->request_attachment) }}"
+                                                         src="{{ config('app.url').Storage::url($request->request_attachment) }}"
                                                          class="img-thumbnail" style="width: 80px;">
                                                 </div>
                                             </div>
                                         </td>
-
+                                   
                                         <td>
-                                            <form class="btn-group" method="post" action="{{url('/maintenance')}}/requests/reopen/{{$order->id}}">
-                                                {{ method_field('PUT') }}
-                                                {{ csrf_field() }}
+                                             @if(!$request->is_closed == 1 && $request->is_received == 1)
+                                            <form class="btn-group" method="post" action="{{url('/maintenance')}}/requests/reopen/{{$request->id}}">
+                                                @method('PUT')
+                                                @csrf
                                                 <div class="btn-group-sm">
-                                                    <button type="submit"
-                                                            @if(( ($order->status == 0) && ($order->is_accept == 0) ) || ($order->status == 1)&& ($order->is_accept == 0))
-                                                               class="btn btn-danger hide"
-                                                            @else
-                                                            class="btn btn-danger"
-                                                            @endif >{{__('maintenance::maintenance.reopen')}}
+                                                    <button type="submit" class="btn btn-danger" >{{__('maintenance::maintenance.reopen')}}
                                                     </button>
                                                 </div>
                                             </form>
+                                            @else
+                                                ---------
+                                            @endif  
                                         </td>
+                                      
+                                        <td>{{$request->created_at}}</td>
                                         <td>
-                                            <a href="{{url('/maintenance')}}/requests/{{$order->id}}/edit">
+                                            @if(!$request->is_accepted == 1)
+                                            <a href="{{url('/maintenance')}}/requests/{{$request->id}}/edit">
                                                 <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                     <i class="fa fa-pencil"></i>
                                                 </button>
                                             </a>
+                                            
                                             <form class="inline-block frm_del_vClassification" method="post"
-                                                  action="{{url('/maintenance')}}/requests/{{$order->id}}/">
+                                                  action="{{url('/maintenance')}}/requests/{{$request->id}}/">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="button"
@@ -181,6 +198,7 @@
                                                     <i class="fa fa-trash"></i>
                                                 </button>
                                             </form>
+                                            @endif
                                         </td>
 
                                     </tr>
@@ -218,10 +236,6 @@
                         return false;
                     }
                 });//end of swal notification
-            });
-
-            $('.js-switch-1').each(function() {
-                new Switchery($(this)[0], $(this).data());
             });
 
         });
