@@ -22,7 +22,7 @@ class UserMachineController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Machine users', 'Read') && !Auth::user()->hasPermission('Maintenance Machine users', 'Create')) {
             abort(403);
         }
-        $pageTitle = 'user have access machine';
+        $pageTitle = 'Forman Machines';
 
         $machines = MaintenanceMachine::all();
         $users = User::all();
@@ -76,7 +76,7 @@ class UserMachineController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Machine users', 'Update')) {
             abort(403);
         }
-        $pageTitle = 'edit';
+        $pageTitle = 'Edit Forman Machine';
         $machines = MaintenanceMachine::all();
         $users = User::all();
 

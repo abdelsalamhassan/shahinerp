@@ -180,6 +180,7 @@ return [
     'choose_emp' => 'Choose Reciever Employee',
     'recived_by' => 'Recieved BY',
     'received_by' => 'Recieved BY',
+    'received' => 'Recieved',
     'closed_at' => 'Closed At',
     'closed_by' => 'Closed By',
     'normal' => 'Normal',
@@ -221,4 +222,6 @@ return [
     'choose_history_problem' => 'Choose History Problem',
     'order_type' => 'Order Type',
     'created_at' => 'Created At',
+    'attachmentMR' => 'Maintenance Request Attachment',
+    'closed'=>'Closed',
 ];

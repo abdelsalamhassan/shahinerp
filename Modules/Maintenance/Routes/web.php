@@ -206,19 +206,19 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     //</editor-fold>
 
     //Maintenance request
-    Route::get('/requests', 'MaintenanceRequestController@index');
-    Route::post('/requests', 'MaintenanceRequestController@store');
-    Route::get('/requests/{order}/edit', 'MaintenanceRequestController@edit');
-    Route::put('/requests/{maintenance_requests}', 'MaintenanceRequestController@update');
+    Route::get('/requests', 'MaintenanceRequestsController@index');
+    Route::post('/requests', 'MaintenanceRequestsController@store');
+     Route::get('request/{maintenanceRequest}/download', 'MaintenanceRequestsController@downloadRequestAttachment');
+    Route::post('request/{maintenanceRequest}/upload', 'MaintenanceRequestsController@uploadRequestAttachment');
+    Route::get('/request/{maintenanceRequest}/edit', 'MaintenanceRequestsController@edit');
+    Route::put('/request/{maintenanceRequest}', 'MaintenanceRequestsController@update');
 
-    Route::delete('/requests/{order}', 'MaintenanceRequestController@destroy');
-    Route::get('/requests/{order}/edit', 'MaintenanceRequestController@edit');
-    // Route::get('/requests/changeStatus', 'UserController@changeStatus');
+    Route::delete('/request/{maintenanceRequest}', 'MaintenanceRequestsController@destroy');
 
-    Route::put('/requests/manager_approve/{order}', 'MaintenanceRequestController@manager_approve');
-    Route::put('/requests/manager_reject/{order}', 'MaintenanceRequestController@manager_reject');
-    Route::put('/requests/request_status/{order}', 'MaintenanceRequestController@request_status');
-    Route::put('/requests/reopen/{order}', 'MaintenanceRequestController@reopen');
+    Route::put('/requests/manager_approve/{maintenanceRequest}', 'MaintenanceRequestsController@manager_approve');
+    Route::put('/requests/manager_reject/{maintenanceRequest}', 'MaintenanceRequestsController@manager_reject');
+    Route::put('/requests/request_status/{maintenanceRequest}', 'MaintenanceRequestsController@request_status');
+    Route::put('/request/reopen/{maintenanceRequest}', 'MaintenanceRequestsController@reOpenRequest');
 
     /* Work Locations */
     //<editor-fold>
