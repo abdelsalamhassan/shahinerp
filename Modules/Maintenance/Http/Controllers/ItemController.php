@@ -7,7 +7,6 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
-use Modules\Maintenance\Entities\MaintenanceStorage;
 use Modules\Maintenance\Http\Requests\StoreItemRequest;
 use Modules\Maintenance\Http\Requests\UpdateItemRequest;
 use Modules\Management\Entities\User;
@@ -29,12 +28,13 @@ class ItemController extends Controller
         $pageTitle = 'الأصناف';
         $units = MaintenanceUnit::all();
         $machines = MaintenanceMachine::all();
-//        $storages = MaintenanceStorage::all();
         $types = MaintenanceType::all();
         $users = User::all();
         $items = MaintenanceItem::with(['units', 'machines', 'shelves', 'types', 'users'])->get();
+        $lifeSpans = ['0' => 'Short',  '1' => 'Long', '' => 'Not Specified'];
+        $spacifications = ['G' => 'General', 'M' => 'Machine', 'PL' => 'Plumper'];
 
-        return view('maintenance::items.index', compact(['pageTitle', 'items', 'units', 'machines', 'types', 'users']));
+        return view('maintenance::items.index', compact(['pageTitle', 'items', 'units', 'machines', 'types', 'users', 'lifeSpans', 'spacifications']));
     }
 
     public function getByStorage(Request $request)
@@ -46,26 +46,20 @@ class ItemController extends Controller
 
     //End Of index function
 
-   
-
     public function store(StoreItemRequest $request, MaintenanceItem $item)
     {
         if (!Auth::user()->hasPermission('Maintenance Store Items', 'Create')) {
             abort(403);
         }
-//        dd($request);
         $items = new MaintenanceItem([
-            'item_name_ar'=>$request->item_name_ar,
-            'item_name_en'=>$request->item_name_en,
-            'itemType' =>$request->itemType,
-//            'plumper' =>  $request->plumper ? $request->plumper : null,
-            'plumper' => $request->plumper,
+            'item_name_ar' => $request->item_name_ar,
+            'item_name_en' => $request->item_name_en,
+            'itemType' => $request->itemType,
+            'life_span' => $request->lifeSpan,
             'item_description' => $request->item_description,
             'item_primary_unit_id' => $request->item_primary_unit_id,
             'item_secondary_unit_id' => $request->item_secondary_unit_id,
             'maintenance_machine_id' => $request->maintenance_machine_id,
-//            'maintenance_shelve_id' => $request->maintenance_shelve_id,
-//            'maintenance_storage_id' => $request->maintenance_storage_id,
             'maintenance_type_id' => $request->maintenance_type_id,
             'alpha_code' => $request->alpha_code,
             'added_by' => Auth::id(),
@@ -107,22 +101,20 @@ class ItemController extends Controller
             abort(403);
         }
         $pageTitle = 'تعديل الصنف';
-        //   $item = MaintenanceItem::all(); //// دي هنا بتعمل ايه
         $units = MaintenanceUnit::all();
-//        $shelves = MaintenanceShelve::all(); ///دي غلط لانها بتجيب كل الرفوف انت المفروض تجيب الرف الخاص بالمستودع اللي انت طلبته بس
-//        $storages = MaintenanceStorage::all();
         $types = MaintenanceType::all();
         $machines = MaintenanceMachine::all();
+        $lifeSpans = ['' => 'Not Specified','0' => 'Short',  '1' => 'Long'];
+        // dd($item->life_span,$lifeSpans);
+        $spacifications = ['G' => 'General', 'M' => 'Machine', 'PL' => 'Plumper'];
 
-        return view('maintenance::items.edit', compact('pageTitle', 'item', 'units', 'types', 'machines')); //item هنا بتمثل ايه
+        return view('maintenance::items.edit', compact('pageTitle', 'item', 'units', 'types', 'machines', 'lifeSpans', 'spacifications'));
     }
 
     //End Of edit Function
 
     public function update(UpdateItemRequest $request, MaintenanceItem $item)
     {
-
-
         if (!Auth::user()->hasPermission('Maintenance Store Items', 'Update')) {
             abort(403);
         }
@@ -141,14 +133,10 @@ class ItemController extends Controller
         $item->item_name_en = $request->item_name_en;
         $item->item_description = $request->item_description;
 
-        $item -> itemType = $request->itemType;
-//            'plumper' =>  $request->plumper ? $request->plumper : null,
-            $item ->plumper = $request->plumper;
-
+        $item->itemType = $request->itemType;
+        $item->life_span = $request->lifeSpan;
         $item->item_primary_unit_id = $request->item_primary_unit_id;
         $item->item_secondary_unit_id = $request->item_secondary_unit_id;
-//        $item->maintenance_shelve_id = $request->maintenance_shelve_id;
-//        $item->maintenance_storage_id = $request->maintenance_storage_id;
         $item->maintenance_machine_id = $request->maintenance_machine_id;
         $item->maintenance_type_id = $request->maintenance_type_id;
         $item->alpha_code = $request->alpha_code;
@@ -179,16 +167,17 @@ class ItemController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Store Items', 'Delete')) {
             abort(403);
         }
-        if ( count($item['issues']) || count($item['entries']) || $item['machines'] || $item['purchaseRequestItem'] )
-        {
-            return back()->withErrors(['error_msg'=>' Can Not Delete This Item , It Used In Another Table']);
+        if (count($item['issues']) || count($item['entries']) || $item['machines'] || $item['purchaseRequestItem']) {
+            return back()->withErrors(['error_msg' => ' Can Not Delete This Item , It Used In Another Table']);
         }
         if ($item->delete()) {
             Storage::delete($item->item_image);
+
             return back()->with('success_msg', 'تمت عملية الحذف بنجاح ');
         } else {
-            return back()->withErrors(['error_msg'=> 'فشلت عملية الحذف']);
+            return back()->withErrors(['error_msg' => 'فشلت عملية الحذف']);
         }
     }
+
     //End Of destroy function
 }
