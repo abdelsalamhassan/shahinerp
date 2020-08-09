@@ -11,16 +11,16 @@
             margin-right: 10px;
         }
         @media print {
-            html, body {
-                width: 210mm;
-                height: 297mm;
-            }
+            /*html, body {*/
+                /*width: 210mm;*/
+                /*height: 297mm;*/
+            /*}*/
             #sign_footer{
-                background: url('{{asset("img/reports/request_sign.png")}}') no-repeat;
-                width  : 1024px;
-                height : 150px;
-                background-size : contain;
-                margin:auto;
+                {{--background: url('{{asset("img/reports/request_sign.png")}}') no-repeat;--}}
+                {{--width  : 1024px;--}}
+                {{--height : 150px;--}}
+                {{--background-size : contain;--}}
+                {{--margin:auto;--}}
                 /*position:absolute;
                 bottom:100px;
                 left:auto;*/
@@ -36,6 +36,9 @@
                 bottom:10px;
                 left:0;*/
             }
+            table, tr, td, th, tbody, thead, tfoot {
+                page-break-inside: avoid !important;
+            }
             /* ... the rest of the rules ... */
         }
         @font-face {
@@ -46,7 +49,7 @@
             font-style: normal;
         }
         #headcontainer {
-            background: url('{{asset("img/reports/request_head.png")}}') no-repeat;
+            background: url('{{asset("img/reports/pub_report_head.png")}}') no-repeat;
             width  : 1024px;
             height : 200px;
             background-size : contain;
@@ -83,7 +86,7 @@
             bottom:10px;*/
         }
         #sign_footer{
-            background: url('{{asset("img/reports/request_sign.png")}}') no-repeat;
+            background: url('{{asset("img/reports/vms_request_sign.png")}}') no-repeat;
             width  : 1024px;
             height : 150px;
             background-size : contain;
@@ -122,23 +125,6 @@
         </tr>
     </table>
 </div>
-{{--<div id="headcontainer">--}}
-    {{--<table style="width:100%;direction: ltr !important;" border="0">--}}
-        {{--<tr>--}}
-        {{--<tr>--}}
-            {{--<td style="color: grey;font-size: 36px;font-weight: bold;width: 50%;">{{$reportTitle_en}}</td>--}}
-            {{--<td style="color: grey;font-size: 36px;font-weight: bold;">{{$reportTitle}}</td>--}}
-        {{--</tr>--}}
-            {{--<td style="height:150px;width:830px;"></td>--}}
-            {{--<td style="width:194px;">--}}
-                {{--<table style="width:100%;margin-top:25px;font-family:tahoma;">--}}
-                    {{--<tr><td style="height:24px;text-align:center;font-weight:bold;color:#c61617;" id="quot_code">{{$maintenancePurchaseRequest->request_number}}</td></tr>--}}
-                    {{--<tr><td style="height:24px;text-align:center;font-weight:bold;" id="date">{{$maintenancePurchaseRequest->request_date}}</td></tr>--}}
-                {{--</table>--}}
-            {{--</td>--}}
-        {{--</tr>--}}
-    {{--</table>--}}
-{{--</div>--}}
 
 <div style="width:1024px;margin:auto;margin-top:-4px;" id="coil_sale_data">
     <table style="width:100%;font-family:tahoma;font-size:12px;" cellpadding="0" cellspacing="0" border="0">
@@ -188,9 +174,11 @@
         <tr><td colspan="7" style="height:24px;text-align:center;"></td></tr>
         <tr>
             <td style="width:53px;height:20px;text-align:center;"></td>
-            <td style="width:191px;height:20px;text-align:center;">{{$maintenancePurchaseRequest->user->name}}</td>
+            {{--<td style="width:191px;height:20px;text-align:center;">{{$maintenancePurchaseRequest->user->name}}</td>--}}
+            <td style="width:191px;height:20px;text-align:center;"></td>
             <td style="width:80px;height:20px;text-align:center;"></td>
-            <td style="width:168px;height:20px;text-align:center;font-size:12px;">{{$maintenancePurchaseRequest->created_at}}@if($maintenancePurchaseRequest->is_saved) <br /> {{$maintenancePurchaseRequest->saved_at}}@endif</td>
+            <td style="width:168px;height:20px;text-align:center;font-size:12px;"></td>
+            {{--<td style="width:168px;height:20px;text-align:center;font-size:12px;">{{$maintenancePurchaseRequest->created_at}}@if($maintenancePurchaseRequest->is_saved) <br /> {{$maintenancePurchaseRequest->saved_at}}@endif</td>--}}
             <td style="width:50px;height:20px;text-align:center;"></td>
             <td style="width:180px;height:20px;text-align:center;padding-top:5px;">@if($maintenancePurchaseRequest->is_approved) {{$maintenancePurchaseRequest->financeManager->name}}@endif</td>
             <td style="height:20px;text-align:center;padding-left: 50px;font-size:12px;">@if($maintenancePurchaseRequest->is_approved) {{$maintenancePurchaseRequest->approved_at}}@endif</td>

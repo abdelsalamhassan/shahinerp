@@ -295,11 +295,6 @@
                     generate_item_desc();
                 });
 
-            // if ($("#item_belongs_to").val() == 'M')
-            // {
-            //     $('.maintenance_machine_id').show();
-            // }
-
             $('#plumper').on('change', function () {
                 generate_item_desc();
             });
@@ -358,7 +353,7 @@
                     if (item_name.length > 0) {
                         item_desc += '_' + item_name;
                     }
-console.log(item_desc);
+                    console.log(item_desc);
                     $(".item_description").val(item_desc)
 
                 }

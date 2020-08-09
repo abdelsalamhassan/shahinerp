@@ -16,15 +16,6 @@ class MaintenanceItem extends Model
         'total_entry_price',
     ];
 
-    public function shelves()
-    {
-        return $this->belongsTo(MaintenanceShelve::class, 'maintenance_shelve_id'); //item can be in many shelve
-    }
-
-    public function storages()
-    {
-        return $this->belongsTo(MaintenanceStorage::class, 'maintenance_storage_id');
-    }
 
     public function machines()
     {
