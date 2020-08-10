@@ -62,7 +62,7 @@
                                 </div>
                                 <div class="col-md-6 offset-md-3 book-desc">
                                     <div class="card">
-                                        <img class="card-img-top" src="{{ config('app.url').Storage::url($order->request_attachment) }}" class="img-thumbnail image-preview" style="width: 100px;">
+                                        <img class="card-img-top" src="{{ url(Storage::url($order->request_attachment)) }}" class="img-thumbnail image-preview" style="width: 100px;">
                                     </div>
                                 </div>
                             </div>

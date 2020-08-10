@@ -128,7 +128,7 @@
                                                     @endif
                                                 @endforeach
                                             </td>
-                                            {{--<td><img src="{{($user->profile_pic)?config('app.url').Storage::url($user->profile_pic):asset('img/profile.jpg')}}" alt="user_profile_pic" class="img-thumbnail user-img-preview"/></td>--}}
+                                            {{--<td><img src="{{($user->profile_pic)?url(Storage::url($user->profile_pic)):asset('img/profile.jpg')}}" alt="user_profile_pic" class="img-thumbnail user-img-preview"/></td>--}}
                                             <td>{{$user->created_at}}</td>
                                             <td>
                                                 <a href="{{url('/management')}}/users/{{$user->id}}/edit">

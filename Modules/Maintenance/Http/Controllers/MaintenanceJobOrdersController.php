@@ -71,7 +71,7 @@ class MaintenanceJobOrdersController extends Controller
             }
         }
         if ($card->save()) {
-            return redirect(config('app.url').'/maintenance/JobOrders/'.$card->id)->with('success_msg', 'تم إنشاء أمر العمل بنجاح');
+            return redirect(url('/maintenance/JobOrders/'.$card->id))->with('success_msg', 'تم إنشاء أمر العمل بنجاح');
         } else {
             return back()->withErrors(['error_msg' => 'فشلت عملية إنشاء أمر العمل']);
         }
@@ -169,9 +169,9 @@ class MaintenanceJobOrdersController extends Controller
         }
 
         if ($card->save()) {
-            return redirect(config('app.url').'/maintenance/JobOrders')->with('success_msg', 'تمت عملية تعديل أمر العمل بنجاح');
+            return redirect(url('/maintenance/JobOrders'))->with('success_msg', 'تمت عملية تعديل أمر العمل بنجاح');
         } else {
-            return redirect(config('app.url').'/maintenance/JobOrders')->withErrors(['error_msg' => 'فشلت عملية تعديل أمر العمل']);
+            return redirect(url('/maintenance/JobOrders'))->withErrors(['error_msg' => 'فشلت عملية تعديل أمر العمل']);
         }
     }
 

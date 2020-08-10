@@ -133,7 +133,7 @@ class MachineController extends Controller
 
         if ($machine->save())
         {
-            return redirect(config('app.url').'/maintenance/machines')->with('success_msg','تمت عملية التعديل بنجاح');
+            return redirect(url('/maintenance/machines'))->with('success_msg','تمت عملية التعديل بنجاح');
         }
         else
         {
