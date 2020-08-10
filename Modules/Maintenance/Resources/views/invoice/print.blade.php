@@ -86,7 +86,7 @@
             bottom:10px;*/
         }
         #sign_footer{
-            background: url('{{asset("img/reports/vms_request_sign.png")}}') no-repeat;
+            background: url('{{asset("img/reports/maintenance_invoice_sign.png")}}') no-repeat;
             width  : 1024px;
             height : 150px;
             background-size : contain;
@@ -130,7 +130,7 @@
     <table style="width:100%;font-family:tahoma;font-size:12px;" cellpadding="0" cellspacing="0" border="0">
         <thead>
         <tr>
-            <th colspan="6" class="head_table" style="text-align:center;"><p style="font-size:12px;font-family:Droidkufi;"> محتويات الفاتوره</p><p style="font-size:12px;margin-top:-10px;"></p></th>
+            <th colspan="8" class="head_table" style="text-align:center;"><p style="font-size:12px;font-family:Droidkufi;"> محتويات الفاتوره</p><p style="font-size:12px;margin-top:-10px;"></p></th>
         </tr>
         <tr style="background:#eee;">
             <th class="second_head_table" style="text-align:center;">
@@ -147,6 +147,15 @@
             <th class="second_head_table" style="text-align:center;">
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">سعر الوحده الفرعيه</p>
             </th>
+            <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> الكميه بالوحدة الرئيسيه</p>
+            </th>
+            <th class="second_head_table" style="text-align:center;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">سعر الوحده الرئيسيه</p>
+            </th>
+            <th class="second_head_table" style="text-align:center;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> رقم الطلب  </p>
+            </th>
             <th class="second_head_table" style="text-align:center;">
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> اجمالى السعر </p>
             </th>
@@ -156,9 +165,12 @@
         @forelse($purchaseInvoice->entryItems as $invoice)
             <tr>
                 <td class="tbl_td">{{$loop->iteration}}</td>
-                <td class="tbl_td">{{ $invoice->item->item_name_en}}</td>
-                <td class="tbl_td">{{ $invoice->secondary_unit_quantity }}</td>
+                <td class="tbl_td">{{ $invoice->item->item_name_en}} -- {{ $invoice->item->item_name_ar}}</td>
+                <td class="tbl_td">{{ $invoice->secondary_unit_quantity }} -- {{ $invoice->item->itemSecondaryUnit->unit_name_ar }}</td>
                 <td class="tbl_td">{{ $invoice->secondary_unit_price }}</td>
+                <td class="tbl_td">{{ $invoice->primary_unit_quantity }} -- {{ $invoice->item->itemPrimaryUnit->unit_name_ar }}</td>
+                <td class="tbl_td">{{ $invoice->primary_unit_price }}</td>
+                .  <td class="tbl_td">{{ @$invoice->PurchaseRequest->request_number }}</td>
                 <td class="tbl_td">{{ $invoice->total_price }}</td>
 
             </tr>
@@ -175,8 +187,10 @@
                         @php($invoice_total_price = 0)
                         @foreach($purchaseInvoice->entryItems as $invoice)
                                 @php($invoice_total_price += $invoice->total_price)
+                            {{--{{ $invoice->total_amount}}--}}
                         @endforeach
                         {{$invoice_total_price}}
+
                     </p>
                 </th>
             </tr>
@@ -188,11 +202,9 @@
     <table style="width:100%;font-family:Tahoma;" >
         <tr><td colspan="7" style="height:24px;text-align:center;"></td></tr>
         <tr>
-            <td style="width:53px;height:20px;text-align:center;"></td>
-            {{--<td style="width:191px;height:20px;text-align:center;">{{$purchaseInvoice->user->name}}</td>--}}
-            <td style="width:191px;height:20px;text-align:center;"></td>
-            <td style="width:80px;height:20px;text-align:center;"></td>
-            <td style="width:168px;height:20px;text-align:center;font-size:12px;"></td>
+            {{--<td style="width:53px;height:20px;text-align:center;"></td>--}}
+            {{--<td style="width:190px;height:20px;text-align:center;">{{$purchaseInvoice->user->name}}</td>--}}
+
             {{--<td style="width:168px;height:20px;text-align:center;font-size:12px;">{{$purchaseInvoice->created_at}}@if($purchaseInvoice->is_saved) <br /> {{$purchaseInvoice->saved_at}}@endif</td>--}}
             <td style="width:50px;height:20px;text-align:center;"></td>
             <td style="width:180px;height:20px;text-align:center;padding-top:5px;">@if($purchaseInvoice->is_approved) {{$purchaseInvoice->financeManager->name}}@endif</td>
@@ -208,7 +220,7 @@
 <script src="{{asset('vendors/bower_components/jquery/dist/jquery.min.js')}}"></script>
 <script>
     $(document).ready(function () {
-        window.print();
+        // window.print();
     });
 </script>
 </body>

@@ -318,8 +318,9 @@ class MaintenanceInvoicesController extends Controller
         $purchaseInvoice->load([
             'entryItems.item.itemPrimaryUnit',
             'entryItems.item.itemSecondaryUnit',
+            'entryItems.PurchaseRequest',
         ]);
-       // dd($purchaseInvoice);
+      // dd($purchaseInvoice);
 
         return view('maintenance::invoice.print', compact('pageTitle','reportTitle_en','reportTitle','purchaseInvoice'));
     }
