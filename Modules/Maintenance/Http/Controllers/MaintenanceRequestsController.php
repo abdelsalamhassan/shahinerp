@@ -106,11 +106,15 @@ class MaintenanceRequestsController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Requests', 'Update')) {
             abort(403);
         }
-//        dd($maintenanceRequest);
         $request->validate([
-            'machine_request_description' => 'required',
+            'problem' => 'required',
             'maintenance_machine_id' => 'required|exists:maintenance_machines,id',
         ]); //end validation
+
+        $checkMaintenance = MaintenanceRequest::whereNull('is_closed')->where('maintenance_machine_id', $request->maintenance_machine_id)->get();
+        if (count($checkMaintenance)) {
+            return back()->withErrors(['error_msg' => 'يوجد امر صيانة يتم العمل عليه حاليا لنفس الماكينة']);
+        }
 
         if ($request->hasFile('request_attachment')) {
             Storage::delete($maintenanceRequest->request_attachment);
@@ -122,10 +126,8 @@ class MaintenanceRequestsController extends Controller
             }
         }//end if to save attachment
 
-        $maintenanceRequest->machine_request_description = $request->machine_request_description;
         $maintenanceRequest->maintenance_machine_id = $request->maintenance_machine_id;
-        $maintenanceRequest->problem_history = $request->problem_history ? true : false;
-        $maintenanceRequest->request_note = $request->request_note;
+        $maintenanceRequest->problem = $request->request_note;
 
         if ($maintenanceRequest->save()) {
             return redirect(config('app.url').'/maintenance/requests')->with('success_msg', 'تم التعديل بنجاح');
@@ -223,8 +225,7 @@ class MaintenanceRequestsController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Request', 'Update')) {
             abort(403);
         }
-        // dd($request->all(),$maintenanceRequest);
-        //if request is finish or rejected you can reopen request
+        //if request is finish or received you can reopen request
         if (!$maintenanceRequest->is_closed) {
             try {
                 ///////// calculation begin //////////
@@ -237,6 +238,10 @@ class MaintenanceRequestsController extends Controller
 
                 $logs->reopened_by = $maintenanceRequest->reopened_by;
                 $logs->reopened_at = $maintenanceRequest->reopened_at;
+
+                $logs->work_performed = $maintenanceRequest->work_performed;
+                $logs->inspection_after_work = $maintenanceRequest->inspection_after_work;
+
 
                 $logs->total_cost = $maintenanceRequest->total_cost;
                 $logs->maintenance_time = $maintenanceRequest->maintenance_time;
