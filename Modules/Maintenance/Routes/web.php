@@ -112,6 +112,9 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     Route::get('Invoices/{purchaseInvoice}/edit', 'MaintenanceInvoicesController@edit');
     Route::post('Invoices/{purchaseInvoice}/save', 'MaintenanceInvoicesController@savePurchaseInvoice');
     Route::get('Invoices/{purchaseInvoice}', 'MaintenanceInvoicesController@show');
+    Route::get('Invoices/{purchaseInvoice}/print', 'MaintenanceInvoicesController@printInvoice');
+
+
     Route::put('Invoices/{purchaseInvoice}', 'MaintenanceInvoicesController@update');
     Route::get('Invoices/{purchaseInvoice}/download', 'MaintenanceInvoicesController@downloadInvoiceAttachment');
     Route::delete('Invoices/{purchaseInvoice}', 'MaintenanceInvoicesController@destroy');

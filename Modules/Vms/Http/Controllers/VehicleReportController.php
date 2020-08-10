@@ -235,7 +235,7 @@ class VehicleReportController extends Controller
         // dd($request->vehicle);
 
         if ($request->vehicle == null) {
-            //   dd('all With date');
+             //  dd('all vehicles');
             if ($request->type == 'date') {
                 $vehicles = Vehicle::
                 whereHas('jobOrder', function ($query) use ($request) {
