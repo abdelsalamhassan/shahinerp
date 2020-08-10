@@ -309,4 +309,18 @@ class MaintenanceInvoicesController extends Controller
             return redirect(config('app.url').'/maintenance/Invoices/')->withErrors(['error_msg' => 'فشلت عملية تعديل حالة الموافقة فاتورة الشراء'])->withInput($request->input());
         }
     }
+
+    public function printInvoice(MaintenanceInvoice $purchaseInvoice)
+    {
+        $pageTitle = 'طباعة فاتوره ';
+        $reportTitle_en = 'Invoice Report';
+        $reportTitle = ' طباعة فاتوره ';
+        $purchaseInvoice->load([
+            'entryItems.item.itemPrimaryUnit',
+            'entryItems.item.itemSecondaryUnit',
+        ]);
+       // dd($purchaseInvoice);
+
+        return view('maintenance::invoice.print', compact('pageTitle','reportTitle_en','reportTitle','purchaseInvoice'));
+    }
 }
