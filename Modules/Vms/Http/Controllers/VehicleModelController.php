@@ -120,7 +120,7 @@ class VehicleModelController extends Controller
 
 
         if($vehicleModel->save()){
-            return redirect(config('app.url').'/vms/VehicleModels')->with('success_msg','تمت عملية التعديل بنجاح');
+            return redirect(url('/vms/VehicleModels'))->with('success_msg','تمت عملية التعديل بنجاح');
         }else{
             return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
         }

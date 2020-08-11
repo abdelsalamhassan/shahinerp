@@ -83,7 +83,7 @@ class MaintenanceInvoicesController extends Controller
             ]);
 
             if ($purchaseInvoice->save()) {
-                return redirect(config('app.url').'/maintenance/Invoices/'.$purchaseInvoice->id)->with('success_msg', 'تمت عملية إضافة الفاتورة بنجاح');
+                return redirect(url('/maintenance/Invoices/'.$purchaseInvoice->id))->with('success_msg', 'تمت عملية إضافة الفاتورة بنجاح');
             } else {
                 return back()->withErrors(['error_msg' => 'فشلت عملية إضافة الفاتورة']);
             }
@@ -182,7 +182,7 @@ class MaintenanceInvoicesController extends Controller
         $purchaseInvoice->invoice_notes = $request->invoice_notes;
 
         if ($purchaseInvoice->save()) {
-            return redirect(config('app.url').'/Maintenance/Invoices')->with('success_msg', 'تمت عملية تعديل الفاتورة بنجاح');
+            return redirect(url('/Maintenance/Invoices'))->with('success_msg', 'تمت عملية تعديل الفاتورة بنجاح');
         } else {
             return back()->withErrors(['error_msg' => 'فشلت عملية إضافة الفاتورة']);
         }
@@ -250,9 +250,9 @@ class MaintenanceInvoicesController extends Controller
             $purchaseInvoice->invoice_notes = $request->invoice_notes;
 
             if ($purchaseInvoice->save()) {
-                return redirect(config('app.url').'/maintenance/Invoices/')->with('success_msg', 'تمت عملية حفظ الفاتورة بنجاح');
+                return redirect(url('/maintenance/Invoices/'))->with('success_msg', 'تمت عملية حفظ الفاتورة بنجاح');
             } else {
-                return redirect(config('app.url').'/maintenance/Invoices/')->withErrors(['error_msg' => 'فشلت عملية حفظ الفاتورة']);
+                return redirect(url('/maintenance/Invoices/'))->withErrors(['error_msg' => 'فشلت عملية حفظ الفاتورة']);
             }
         } else {
             return back()->withErrors(['error_msg' => 'الفاتورة غير خاصة بك']);
@@ -302,11 +302,11 @@ class MaintenanceInvoicesController extends Controller
             }
             DB::commit();
 
-            return redirect(config('app.url').'/maintenance/Invoices/')->with('success_msg', 'تم تعديل حالة الموافقة على فاتورة الشراء');
+            return redirect(url('/maintenance/Invoices/'))->with('success_msg', 'تم تعديل حالة الموافقة على فاتورة الشراء');
         } catch (Exception $e) {
             DB::rollBack();
 
-            return redirect(config('app.url').'/maintenance/Invoices/')->withErrors(['error_msg' => 'فشلت عملية تعديل حالة الموافقة فاتورة الشراء'])->withInput($request->input());
+            return redirect(url('/maintenance/Invoices/'))->withErrors(['error_msg' => 'فشلت عملية تعديل حالة الموافقة فاتورة الشراء'])->withInput($request->input());
         }
     }
 }

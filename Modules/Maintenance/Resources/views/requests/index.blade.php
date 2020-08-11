@@ -27,6 +27,7 @@
                             @csrf
                             @method('POST')
                             <div class="row">
+<<<<<<< HEAD
                                 <div class="form-group col-md-6">
                                     <label for="">{{__('maintenance::maintenance.machine_name')}} </label>
                                     <select name="maintenance_machine_id" id="maintenance_machine_id" class="select2"
@@ -44,9 +45,54 @@
                                 <div class="form-group col-md-6">
                                     <label for="problem">{{__('maintenance::maintenance.problem')}}  </label>
                                     <textarea type="text" name="problem" class="form-control input-lg" value="" style="resize: none">{{old('problem')}}</textarea>
+=======
+                           <div class="form-group col-md-5">
+                                <label for="">{{__('maintenance::maintenance.machine_name')}} </label>
+                                <select name="maintenance_machine_id" id="maintenance_machine_id" class="select2"
+                                        style="direction: ltr">
+                                    <option value="">{{__('maintenance::maintenance.machine_has_problem')}} </option>
+                                    @foreach($user_machines as $machine)
+                                        <option value="{{$machine->id}}"
+                                                @if($machine->id == old('maintenance_machine_id')) selected @endif > {{$machine->machine->machine_description}}</option>
+
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <div class="form-group col-md-3">
+                                <label> {{__('maintenance::maintenance.problem_condition')}}</label>
+                                <div class="form-group">
+                                    <label for="problem_history">{{__('maintenance::maintenance.new')}} </label>
+                                    <input name="problem_history" type="checkbox" value="1" class="js-switch js-switch-1"  data-color="#76c880" data-secondary-color="#ed6f56"{{ (old('problem_history')) ? 'checked' : ''}}/>
+                                    <label for="problem_history"> {{__('maintenance::maintenance.old')}}  </label>
+>>>>>>> alamir
                                 </div>
                                 
                             </div>
+<<<<<<< HEAD
+=======
+
+                            <div class="form-group col-md-4">
+                                <label for="">{{__('maintenance::maintenance.history_problem')}} </label>
+                                <select name="maintenance_machine_id" id="maintenance_machine_id" class="select2"
+                                        style="direction: ltr">
+                                    <option value="">{{__('maintenance::maintenance.choose_history_problem')}} </option>
+                                    @foreach($user_machines as $machine)
+                                        <option value="{{$machine->id}}"
+                                                @if($machine->id == old('maintenance_machine_id')) selected @endif > {{@$machine->machine->machine_description}}</option>
+
+                                    @endforeach
+                                </select>
+                            </div>
+                            </div>
+
+
+                            <div class="form-group">
+                                <label for="problem">{{__('maintenance::maintenance.problem')}}  </label>
+                                <textarea type="text" name="problem" class="form-control input-lg" value="" style="resize: none">{{old('problem')}}</textarea>
+                            </div>
+
+>>>>>>> alamir
 
                             <div class="form-group col-md-6">
                                 <label class="control-label mb-10ext-right"> {{__('maintenance::maintenance.attachment')}}  </label>
@@ -65,12 +111,12 @@
                                 </div>
                             </div>
 
-                       
+
                             <div class="form-group pt-60 col-md-6">
                                 <button request="submit" class="btn btn-primary btn-anim submit_button"> <i class="glyphicon glyphicon-plus"></i>
                                     <span class="btn-text">{{__('maintenance::maintenance.add_request')}}</span>
-                               
-                                 </button>  
+
+                                 </button>
 
                             </div>
 
@@ -145,7 +191,7 @@
                                             <div class="col-md-6 offset-md-3 book-desc">
                                                 <div class="card">
                                                     <img class="card-img-top"
-                                                         src="{{ config('app.url').Storage::url($order->request_attachment) }}"
+                                                         src="{{ url(Storage::url($order->request_attachment)) }}"
                                                          class="img-thumbnail" style="width: 80px;">
                                                 </div>
                                             </div>
