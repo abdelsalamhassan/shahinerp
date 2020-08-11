@@ -49,7 +49,6 @@ class MaintenanceRequest extends Model
        return $this->belongsTo(MaintenanceMachine::class , 'maintenance_machine_id' );
     }
 
-
     public function works()
     {
         return $this->hasMany(JobOrderWork::class,'type_id')->where('type','maintenanceMR');

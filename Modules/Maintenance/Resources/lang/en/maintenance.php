@@ -223,5 +223,11 @@ return [
     'order_type' => 'Order Type',
     'created_at' => 'Created At',
     'attachmentMR' => 'Maintenance Request Attachment',
-    'closed'=>'Closed',
+    'closed' => 'Closed',
+    'noRequests' => 'Number Of Requests',
+    'noRequestsOpen' => 'Requests Open',
+    'noRequestsAccept' => 'Requests Accept',
+    'noRequestsReject' => 'Requests Reject',
+    'noRequestsClosed' => 'Requests Closed',
+    'noRequestsFinished' => 'Requests Finished',
 ];

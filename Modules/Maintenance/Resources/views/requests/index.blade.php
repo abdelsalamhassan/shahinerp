@@ -8,15 +8,14 @@
                                     <table class="table table-condensed table-hover table-bordered display txt-center">
                                         <tbody>
                                             <tr>
-                                                <th style="width:7%;" class="bg-primary txt-light">{{__('maintenance::maintenance.user')}}</th>
-                                                <td style="width:11%;">{{ Auth()->user()->name }}</td>
-                                                <th style="width:7%;" class="bg-primary txt-light">{{__('maintenance::maintenance.noRequestsopen')}}</th>
-                                                <td style="width:11%;">{{Auth()->user()->name}}</td>
-                                                <th style="width:7%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.noRequestsFinished')}}</th>
-                                                <td style="width:11%;direction: ltr !important;" >{{ count($requests) }}</td>
-                                                <th style="width:7%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.noRequests')}}</th>
-                                                <td style="width:11%;">{{count($requests)}}</td>
-            
+                                                <th style="width:12%;" class="bg-primary txt-light">{{__('maintenance::maintenance.user')}}</th>
+                                                <td style="width:13%;">{{ Auth()->user()->name }}</td>
+                                                <th style="width:12%;" class="bg-primary txt-light">{{__('maintenance::maintenance.noRequestsOpen')}}</th>
+                                                <td style="width:13%;">{{count($requests)}}</td>
+                                                <th style="width:12%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.noRequestsClosed')}}</th>
+                                                <td style="width:13%;direction: ltr !important;" >{{ count($requests) }}</td>
+                                                <th style="width:12%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.noRequests')}}</th>
+                                                <td style="width:13%;">{{count($requests)}}</td>
                                             </tr>
                                           
                                         </tbody>
@@ -158,29 +157,40 @@
                                         <td>
                                             <div class="col-md-6 offset-md-3 book-desc">
                                                 <div class="card">
-                                                    @if($request->request_attachment)
-                                                        <img class="card-img-top"
-                                                            src="{{ config('app.url').Storage::url($request->request_attachment) }}"
-                                                            class="img-thumbnail" style="width: 80px;">
                                                     
-                                                    @endif
+                                                        <img class="card-img-top"
+                                                            src="{{ config('app.url').Storage::url(@$request->machine->machine_photo) }}"
+                                                            class="img-thumbnail" style="width: 80px;">
 
                                                 </div>
                                             </div>
                                         </td>
                                    
                                         <td>
-                                             @if(!$request->is_closed == 1 && ( $request->is_received == 1 ||  $request->is_finished == 1))
+                                            @if(!$request->is_closed == 1 && ( $request->is_received == 1 ||  $request->is_finished == 1))
                                                 <form class="btn-group" method="post" action="{{url('/maintenance')}}/request/reopen/{{$request->id}}">
                                                     @method('PUT')
                                                     @csrf
                                                     <div class="btn-group-sm">
-                                                        <button type="button" class="btn btn-danger  btn-anim submit_button reOpen" ><i class="glyphicon glyphicon-repeat"></i>
+                                                        <button type="button" class="btn btn-danger  btn-anim submit_button reOpen txt-light" ><i class="glyphicon glyphicon-repeat"></i>
                                                             <span class="btn-text">{{__('maintenance::maintenance.reopen')}}</span>
                                                         </button>
                                                     </div>
                                                 </form>
+                                            @endif
+                                            @if(!$request->is_received  && $request->is_finished  && !$request->is_closed)
+                                             <form class="btn-group" method="post" action="{{url('/maintenance')}}/request/received/{{$request->id}}">
+                                                    @method('PUT')
+                                                    @csrf
+                                                    <div class="btn-group-sm">
+                                                        <button type="button" class="btn btn-dark  btn-anim submit_button received txt-light" style="background: #337ab7;
+                                                                border: solid 1px #337ab7;"><i class="glyphicon glyphicon-thumbs-up"></i>
+                                                            <span class="btn-text">{{__('maintenance::maintenance.received')}}</span>
+                                                        </button>
+                                                    </div>
+                                                </form>
                                             @endif  
+
                                         </td>
                                       
                                         <td>{{$request->created_at}}</td>
@@ -304,6 +314,26 @@
                     showCancelButton: true,
                     dangerMode: true,
                     confirmButtonText: "reOpen",
+                    cancelButtonText: "Cancel",
+                    closeOnConfirm: false
+                }, function (isConfirmed) {
+                    if (isConfirmed) {
+                        clickedButton.closest('form').submit();
+                    } else {
+                        return false;
+                    }
+                });//end of swal notification
+            });
+
+            $('button.received').click(function () {
+                var clickedButton = $(this);
+                swal({
+                    title: "Receive Problem Solved",
+                    text: "Maintenance Work Finished And Your Request Will Be Closed",
+                    type: "info",
+                    showCancelButton: true,
+                    dangerMode: true,
+                    confirmButtonText: "received",
                     cancelButtonText: "Cancel",
                     closeOnConfirm: false
                 }, function (isConfirmed) {

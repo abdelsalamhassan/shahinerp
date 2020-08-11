@@ -211,7 +211,7 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     //Maintenance request
     Route::get('/requests', 'MaintenanceRequestsController@index');
     Route::post('/requests', 'MaintenanceRequestsController@store');
-     Route::get('request/{maintenanceRequest}/download', 'MaintenanceRequestsController@downloadRequestAttachment');
+    Route::get('request/{maintenanceRequest}/download', 'MaintenanceRequestsController@downloadRequestAttachment');
     Route::post('request/{maintenanceRequest}/upload', 'MaintenanceRequestsController@uploadRequestAttachment');
     Route::get('/request/{maintenanceRequest}/edit', 'MaintenanceRequestsController@edit');
     Route::put('/request/{maintenanceRequest}', 'MaintenanceRequestsController@update');
@@ -221,6 +221,10 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     Route::put('/requests/manager_approve/{maintenanceRequest}', 'MaintenanceRequestsController@manager_approve');
     Route::put('/requests/manager_reject/{maintenanceRequest}', 'MaintenanceRequestsController@manager_reject');
     Route::put('/requests/request_status/{maintenanceRequest}', 'MaintenanceRequestsController@request_status');
+    
+    Route::put('/request/accept/{maintenanceRequest}', 'MaintenanceRequestsController@acceptRequest');
+    Route::put('/request/finished/{maintenanceRequest}', 'MaintenanceRequestsController@finishedRequest');
+    Route::put('/request/received/{maintenanceRequest}', 'MaintenanceRequestsController@receivedRequest');
     Route::put('/request/reopen/{maintenanceRequest}', 'MaintenanceRequestsController@reOpenRequest');
 
     /* Work Locations */

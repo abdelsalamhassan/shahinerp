@@ -64,18 +64,18 @@ class User extends Authenticatable
     }
     public function machines()
     {
-       return $this->hasMany(MaintenanceUserMachine::class);
+       return $this->hasMany(MaintenanceUserMachine::class,'user_id');
     }
     public function maintenanceRequests()
     {
-       return $this->hasMany(MaintenanceRequest::class);
+       return $this->hasMany(MaintenanceRequest::class,'added_by');
     }
     public function openMR()
     {
-       return $this->hasMany(MaintenanceRequest::class)->where('is_finished','<>',1);
+       return $this->hasMany(MaintenanceRequest::class,'added_by')->where('is_finished','<>',1);
     }
     public function receviedMR()
     {
-       return $this->hasMany(MaintenanceRequest::class)->where('is_received','<>',1);
+       return $this->hasMany(MaintenanceRequest::class,'added_by')->where('is_received','<>',1);
     }
 }

@@ -162,44 +162,6 @@ class MaintenanceRequestsController extends Controller
         return view('maintenance::requests.show', compact(['pageTitle', 'maintenanceRequest', 'employees', 'works', 'storeIssues', 'locations']));
     }
 
-    public function manager_approve(Request $request, MaintenanceRequest $maintenanceRequest)
-    {
-        if (!Auth::user()->hasPermission('Maintenance Request Approval', 'Update')) {
-            abort(403);
-        }
-        if ($maintenanceRequest->status == 0 && $maintenanceRequest->is_accept == 1) {
-            return back()->withErrors(['error_msg' => 'تم رفض الطلب من قبل']);
-        } else {
-            if ($maintenanceRequest->status == 0) {
-                $maintenanceRequest->status = 1;
-                $maintenanceRequest->save();
-
-                return redirect(config('app.url').'/maintenance/requests')->with('success_msg', 'تمت الموافقه على طلب الصيانه');
-            } else {
-                return back()->withErrors(['error_msg' => 'تمت الموافقه على طلب الصيانه من قبل']);
-            }
-        }
-    }
-
-    //end changeStatus method if manager accept maintenance request .
-
-    public function manager_reject(Request $request, MaintenanceRequest $maintenanceRequest)
-    {
-        if (!Auth::user()->hasPermission('Maintenance Request Approval', 'Update')) {
-            abort(403);
-        }
-        if ($maintenanceRequest->status == 1 && $maintenanceRequest->is_accept == 0) {
-            return redirect(config('app.url').'/maintenance/requests')->withErrors(['error_msg' => ' لا يمكن رفض الطلب تمت الموافقه عليه من قبل']);
-        } elseif (!($maintenanceRequest->status == 0 && $maintenanceRequest->is_accept == 1)) {
-            $maintenanceRequest->status = 0;
-            $maintenanceRequest->is_accept = 1;
-            $maintenanceRequest->save();
-
-            return redirect(config('app.url').'/maintenance/requests')->with('success_msg', 'تم رفض طلب الصيانه');
-        } else {
-            return back()->withErrors(['error_msg' => 'تم رفض الطلب من قبل']);
-        }
-    }
 
     //end of request reject
 
@@ -241,7 +203,6 @@ class MaintenanceRequestsController extends Controller
 
                 $logs->work_performed = $maintenanceRequest->work_performed;
                 $logs->inspection_after_work = $maintenanceRequest->inspection_after_work;
-
 
                 $logs->total_cost = $maintenanceRequest->total_cost;
                 $logs->maintenance_time = $maintenanceRequest->maintenance_time;
@@ -287,6 +248,74 @@ class MaintenanceRequestsController extends Controller
     }
 
     //end of reopen method if request is mark is finished but machine does not maintenance
+
+    public function acceptRequset(Request $request, MaintenanceRequest $maintenanceRequest)
+    {
+        if (!Auth::user()->hasPermission('Maintenance Request', 'accept')) {
+            abort(403);
+        }
+        //if request is finish or received you can reopen request
+        if (!$maintenanceRequest->is_closed) {
+            /////////reset Request Record to Add Jobs, Workers and manage Maintenance again //////////
+            $maintenanceRequest->is_accepted = true;
+            $maintenanceRequest->accepted_by = Auth::id();
+            $maintenanceRequest->accepted_at = Carbon::now();
+
+            $maintenanceRequest->save();
+
+            return back()->with('success_msg', ' Maintenance Request Is Accepted');
+        } else {
+            return back()->withErrors(['error_msg' => 'Failure In Updating Closed Maintenance Request Create new One']);
+        }
+    }
+
+    //end of ACCEPT method
+
+    public function receivedRequest(Request $request, MaintenanceRequest $maintenanceRequest)
+    {
+        if (!Auth::user()->hasPermission('Maintenance Request', 'received')) {
+            abort(403);
+        }
+        //if request is finish or received you can reopen request
+        if (!$maintenanceRequest->is_closed) {
+            /////////reset Request Record to Add Jobs, Workers and manage Maintenance again //////////
+
+            $maintenanceRequest->received_by = Auth::id();
+            $maintenanceRequest->received_at = Carbon::now();
+            $maintenanceRequest->is_received = true;
+
+            $maintenanceRequest->save();
+
+            return back()->with('success_msg', ' Maintenance Request Is Received');
+        } else {
+            return back()->withErrors(['error_msg' => 'Failure In Updating Closed Maintenance Request']);
+        }
+    }
+
+    //end of RECEIVED method
+
+    public function finishedRequest(Request $request, MaintenanceRequest $maintenanceRequest)
+    {
+        if (!Auth::user()->hasPermission('Maintenance Request', 'finished')) {
+            abort(403);
+        }
+        //if request is finish or received you can reopen request
+        if (!$maintenanceRequest->is_closed) {
+            /////////reset Request Record to Add Jobs, Workers and manage Maintenance again //////////
+
+            $maintenanceRequest->is_finished = true;
+            $maintenanceRequest->finished_by = Auth::id();
+            $maintenanceRequest->finished_at = Carbon::now();
+
+            $maintenanceRequest->save();
+
+            return back()->with('success_msg', ' Maintenance Request Work Is Finished');
+        } else {
+            return back()->withErrors(['error_msg' => 'Failure In Updating Closed Maintenance Request']);
+        }
+    }
+
+    //end of Finished method
 
     public function saveRequest(Request $request, MaintenanceRequest $maintenanceRequest)
     {

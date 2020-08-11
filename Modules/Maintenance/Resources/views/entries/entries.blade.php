@@ -63,7 +63,7 @@
                                                                     <input type="hidden" class="code" value="{{$entry->code}}">
 
                                                                     <button class="btn btn-warning btn-icon-anim btn-square btn-xsm print" >
-                                                                        <i class="fa fa-print"></i>
+                                                                        <i class="glyphicon glyphicon-barcode"></i>
                                                                     </button>
                                                                 </form>
                                                              @endif

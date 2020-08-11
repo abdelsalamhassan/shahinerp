@@ -19,4 +19,6 @@ class MaintenanceUserMachine extends Model
     {
         return $this->belongsTo(MaintenanceMachine::class, 'maintenance_machine_id');
     }
+
+   
 }

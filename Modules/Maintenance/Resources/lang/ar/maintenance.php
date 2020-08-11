@@ -222,4 +222,10 @@ return [
     'created_at' => 'وقت الانشاء',
     'attachmentMR' => 'مرفقات امر الصيانة',
     'closed' => 'تم اغلاق الطلب',
+    'noRequests'=>'عدد طلبات صيانة الماكينات',
+    'noRequestsOpen'=>'طلبات الصيانة المفتوحة',
+    'noRequestsAccept'=>'الطلبات الموافق عليها',
+    'noRequestsReject'=>'الطلبات المرفوضة ',
+    'noRequestsClosed'=>'الطلبات المغلقة',
+    'noRequestsFinished'=>'الطلبات المنتهي العمل بها',
 ];
