@@ -19,10 +19,10 @@ class CreateStoreItemQuantitiesTable extends Migration
             $table->integer('store_item_id')->unsigned();
             $table->integer('store_item_entry_id')->unsigned()->nullable();
             $table->integer('vehicle_id')->unsigned()->nullable();
-            $table->decimal('entry_quantity',19,4);
-            $table->decimal('available_quantity',19,4);
-            $table->decimal('entry_unit_price',19,4);
-            $table->decimal('avg_unit_price',19,4);
+            $table->decimal('entry_quantity', 19, 4);
+            $table->decimal('available_quantity', 19, 4);
+            $table->decimal('entry_unit_price', 19, 4);
+            $table->decimal('avg_unit_price', 19, 4);
             $table->integer('parent_quantity_id')->unsigned()->nullable()->default(null);
             $table->integer('added_by')->unsigned();
 
@@ -43,6 +43,8 @@ class CreateStoreItemQuantitiesTable extends Migration
      */
     public function down()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('store_item_quantities');
+        Schema::enableForeignKeyConstraints();
     }
 }

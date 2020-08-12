@@ -21,13 +21,11 @@ class CreateVehicleMaintenanceServicesTable extends Migration
             $table->integer('invoice_service_id')->unsigned();
             $table->integer('vehicle_id')->unsigned()->nullable();
             $table->integer('quantity');
-            $table->decimal('unit_price',12,2);
-            $table->decimal('total_price',12,2);
+            $table->decimal('unit_price', 12, 2);
+            $table->decimal('total_price', 12, 2);
             $table->text('service_attachment')->nullable()->default(null);
             $table->text('service_notes')->nullable()->default(null);
             $table->integer('added_by')->unsigned();
-
-
 
 //            $table->foreign('purchase_requester_id')->references('id')->on('store_purchase_requesters');
             $table->foreign('purchase_request_id')->references('id')->on('purchase_requests');
@@ -48,6 +46,6 @@ class CreateVehicleMaintenanceServicesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('vehicle_maintenance_costs');
+        Schema::dropIfExists('vehicle_maintenance_services');
     }
 }

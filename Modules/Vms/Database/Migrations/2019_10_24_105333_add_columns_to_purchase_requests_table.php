@@ -30,9 +30,12 @@ class AddColumnsToPurchaseRequestsTable extends Migration
     public function down()
     {
         Schema::table('purchase_requests', function (Blueprint $table) {
-            $table->dropColumn('is_cfo_approved');
+            //    Schema::disableForeignKeyConstraints();
+            $table->dropForeign('purchase_requests_cfo_approved_by_foreign');
+            // $table->dropColumn('is_cfo_approved');
             $table->dropColumn('cfo_approved_by');
             $table->dropColumn('cfo_approved_at');
+            //    Schema::enableForeignKeyConstraints();
         });
     }
 }
