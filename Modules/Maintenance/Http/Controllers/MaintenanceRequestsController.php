@@ -176,7 +176,7 @@ class MaintenanceRequestsController extends Controller
             $maintenanceRequest->is_accept = 1;
             $maintenanceRequest->save();
 
-            return redirect(config('app.url').'/maintenance/requests')->with('success_msg', 'تم الانتهاء من صيانة الماكينه ');
+            return redirect(url('/maintenance/requests'))->with('success_msg', 'تم الانتهاء من صيانة الماكينه ');
         }
     }
 

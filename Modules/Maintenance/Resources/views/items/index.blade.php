@@ -173,7 +173,7 @@
                                         <td>
                                             <div class="col-md-6 offset-md-3 book-desc">
                                                 <div class="card" style="transform: scale(1.2);">
-                                                    <img class="card-img-top" src="{{ config('app.url').Storage::url($item->item_image) }}" class="img-thumbnail" style="width: 80px;">
+                                                    <img class="card-img-top" src="{{ url(Storage::url($item->item_image)) }}" class="img-thumbnail" style="width: 80px;">
                                                 </div>
                                             </div>
                                         </td>
@@ -209,7 +209,7 @@
         </div>
     </div>
     {{--End Of unit Index--}}
-   
+
 @endsection
 
 @section('addCustomScripts')

@@ -46,6 +46,7 @@
                             @csrf
                             @method('POST')
                             <div class="row">
+<<<<<<< HEAD
                                 <div class="form-group col-md-6">
                                     <label for="">{{__('maintenance::maintenance.machine_name')}} </label>
                                     <select name="maintenance_machine_id" id="maintenance_machine_id" class="select2"
@@ -58,6 +59,7 @@
                                     </select>
                                 </div>     
 
+<<<<<<< HEAD
                                  <div class="form-group col-md-6">
                                     <label class="control-label mb-10ext-right"> {{__('maintenance::maintenance.attachment')}}  </label>
                                     <div class="fileinput fileinput-new input-group" data-provides="fileinput">
@@ -72,9 +74,37 @@
                                             <i class="fa fa-trash"></i><span class="btn-text"> {{__('maintenance::maintenance.remove')}} </span>
                                         </a>
                                     </div>
+=======
+
+                                <div class="form-group col-md-6">
+                                    <label for="problem">{{__('maintenance::maintenance.problem')}}  </label>
+                                    <textarea type="text" name="problem" class="form-control input-lg" value="" style="resize: none">{{old('problem')}}</textarea>
+=======
+                           <div class="form-group col-md-5">
+                                <label for="">{{__('maintenance::maintenance.machine_name')}} </label>
+                                <select name="maintenance_machine_id" id="maintenance_machine_id" class="select2"
+                                        style="direction: ltr">
+                                    <option value="">{{__('maintenance::maintenance.machine_has_problem')}} </option>
+                                    @foreach($user_machines as $machine)
+                                        <option value="{{$machine->id}}"
+                                                @if($machine->id == old('maintenance_machine_id')) selected @endif > {{$machine->machine->machine_description}}</option>
+
+                                    @endforeach
+                                </select>
+                            </div>
+
+                            <div class="form-group col-md-3">
+                                <label> {{__('maintenance::maintenance.problem_condition')}}</label>
+                                <div class="form-group">
+                                    <label for="problem_history">{{__('maintenance::maintenance.new')}} </label>
+                                    <input name="problem_history" type="checkbox" value="1" class="js-switch js-switch-1"  data-color="#76c880" data-secondary-color="#ed6f56"{{ (old('problem_history')) ? 'checked' : ''}}/>
+                                    <label for="problem_history"> {{__('maintenance::maintenance.old')}}  </label>
+>>>>>>> alamir
+>>>>>>> c157357604f4cbecbcf1efcdbc1d86445f02a812
                                 </div>
  
                             </div>
+<<<<<<< HEAD
                             <div class="row">
                             <div class="form-group col-md-12">
                                     <label for="problem">{{__('maintenance::maintenance.problem')}}  </label>
@@ -82,11 +112,56 @@
                                 </div>
                             </div>
                        
+=======
+<<<<<<< HEAD
+=======
+
+                            <div class="form-group col-md-4">
+                                <label for="">{{__('maintenance::maintenance.history_problem')}} </label>
+                                <select name="maintenance_machine_id" id="maintenance_machine_id" class="select2"
+                                        style="direction: ltr">
+                                    <option value="">{{__('maintenance::maintenance.choose_history_problem')}} </option>
+                                    @foreach($user_machines as $machine)
+                                        <option value="{{$machine->id}}"
+                                                @if($machine->id == old('maintenance_machine_id')) selected @endif > {{@$machine->machine->machine_description}}</option>
+
+                                    @endforeach
+                                </select>
+                            </div>
+                            </div>
+
+
+                            <div class="form-group">
+                                <label for="problem">{{__('maintenance::maintenance.problem')}}  </label>
+                                <textarea type="text" name="problem" class="form-control input-lg" value="" style="resize: none">{{old('problem')}}</textarea>
+                            </div>
+
+>>>>>>> alamir
+
+                            <div class="form-group col-md-6">
+                                <label class="control-label mb-10ext-right"> {{__('maintenance::maintenance.attachment')}}  </label>
+                                <div class="fileinput fileinput-new input-group" data-provides="fileinput">
+                                    <div class="form-control" data-trigger="fileinput"><i
+                                                class="glyphicon glyphicon-file fileinput-exists"></i> <span
+                                                class="fileinput-filename"></span></div>
+                                    <span class="input-group-addon fileupload btn btn-info btn-anim btn-file"><i
+                                                class="fa fa-upload"></i> <span class="fileinput-new btn-text">{{__('maintenance::maintenance.choose')}} </span>
+                                        <input type="file" name="request_attachment"
+                                               value="{{old('requet_attachment')}}">
+                                    </span> <a href="#"
+                                               class="input-group-addon btn btn-danger btn-anim fileinput-exists"
+                                               data-dismiss="fileinput"><i class="fa fa-trash"></i><span
+                                                class="btn-text"> {{__('maintenance::maintenance.remove')}} </span></a>
+                                </div>
+                            </div>
+
+
+>>>>>>> c157357604f4cbecbcf1efcdbc1d86445f02a812
                             <div class="form-group pt-60 col-md-6">
                                 <button request="submit" class="btn btn-primary btn-anim submit_button"> <i class="glyphicon glyphicon-wrench"></i>
                                     <span class="btn-text">{{__('maintenance::maintenance.add_request')}}</span>
-                               
-                                 </button>  
+
+                                 </button>
 
                             </div>
 
@@ -161,6 +236,7 @@
                                                         <img class="card-img-top"
                                                             src="{{ config('app.url').Storage::url(@$request->machine->machine_photo) }}"
                                                             class="img-thumbnail" style="width: 80px;">
+
 
                                                 </div>
                                             </div>

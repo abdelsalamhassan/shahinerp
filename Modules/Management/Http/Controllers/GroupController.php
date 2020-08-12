@@ -65,9 +65,9 @@ class GroupController extends Controller
         $group->added_by    = Auth::user()->id;
 
         if($group->save()){
-            return redirect(config('app.url').'/management/groups')->with('success_msg','Data has been saved successfully');
+            return redirect(url('/management/groups'))->with('success_msg','Data has been saved successfully');
         }else{
-            return redirect(config('app.url').'/management/groups')->withErrors(['error_msg'=>'Failed to save data'])->withInput($request->input());
+            return redirect(url('/management/groups'))->withErrors(['error_msg'=>'Failed to save data'])->withInput($request->input());
         }
     }
     /**
@@ -113,7 +113,7 @@ class GroupController extends Controller
         $group->updated_by    = Auth::user()->id;
 
         if($group->save()){
-            return redirect(config('app.url').'/management/groups')->with('success_msg','Data has updated successfully');
+            return redirect(url('/management/groups'))->with('success_msg','Data has updated successfully');
         }else{
             return back()->withErrors(['error_msg'=>'Failed to update data'])->withInput($request->input());
         }
