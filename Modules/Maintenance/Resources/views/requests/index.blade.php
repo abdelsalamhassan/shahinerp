@@ -38,7 +38,7 @@
 
                                     @endforeach
                                 </select>
-                            </div>     
+                            </div>
 
                             <div class="form-group col-md-3">
                                 <label> {{__('maintenance::maintenance.problem_condition')}}</label>
@@ -48,7 +48,7 @@
                                     <label for="problem_history"> {{__('maintenance::maintenance.old')}}  </label>
                                 </div>
                             </div>
-                            
+
                             <div class="form-group col-md-4">
                                 <label for="">{{__('maintenance::maintenance.history_problem')}} </label>
                                 <select name="maintenance_machine_id" id="maintenance_machine_id" class="select2"
@@ -87,12 +87,12 @@
                                 </div>
                             </div>
 
-                       
+
                             <div class="form-group pt-60 col-md-6">
                                 <button request="submit" class="btn btn-primary btn-anim submit_button"> <i class="glyphicon glyphicon-plus"></i>
                                     <span class="btn-text">{{__('maintenance::maintenance.add_request')}}</span>
-                               
-                                 </button>  
+
+                                 </button>
 
                             </div>
 
@@ -167,7 +167,7 @@
                                             <div class="col-md-6 offset-md-3 book-desc">
                                                 <div class="card">
                                                     <img class="card-img-top"
-                                                         src="{{ config('app.url').Storage::url($order->request_attachment) }}"
+                                                         src="{{ url(Storage::url($order->request_attachment)) }}"
                                                          class="img-thumbnail" style="width: 80px;">
                                                 </div>
                                             </div>

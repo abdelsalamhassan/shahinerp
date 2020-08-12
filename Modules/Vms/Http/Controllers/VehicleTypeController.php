@@ -112,7 +112,7 @@ class VehicleTypeController extends Controller
         }
 
         if($vehicleType->save()){
-            return redirect(config('app.url').'/vms/VehicleTypes')->with('success_msg','تمت عملية التعديل بنجاح');
+            return redirect('/vms/VehicleTypes')->with('success_msg','تمت عملية التعديل بنجاح');
         }else{
             return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
         }

@@ -95,7 +95,7 @@ class MaintenancerequestController extends Controller
                 $order->status = 1;
                 $order->save();
 
-                return redirect(config('app.url').'/maintenance/requests')->with('success_msg', 'تمت الموافقه على طلب الصيانه');
+                return redirect(url('/maintenance/requests'))->with('success_msg', 'تمت الموافقه على طلب الصيانه');
             } else {
                 return back()->withErrors(['error_msg' => 'تمت الموافقه على طلب الصيانه من قبل']);
             }
@@ -110,13 +110,13 @@ class MaintenancerequestController extends Controller
             abort(403);
         }
         if ($order->status == 1 && $order->is_accept == 0) {
-            return redirect(config('app.url').'/maintenance/requests')->withErrors(['error_msg' => ' لا يمكن رفض الطلب تمت الموافقه عليه من قبل']);
+            return redirect(url('/maintenance/requests'))->withErrors(['error_msg' => ' لا يمكن رفض الطلب تمت الموافقه عليه من قبل']);
         } elseif (!($order->status == 0 && $order->is_accept == 1)) {
             $order->status = 0;
             $order->is_accept = 1;
             $order->save();
 
-            return redirect(config('app.url').'/maintenance/requests')->with('success_msg', 'تم رفض طلب الصيانه');
+            return redirect(url('/maintenance/requests'))->with('success_msg', 'تم رفض طلب الصيانه');
         } else {
             return back()->withErrors(['error_msg' => 'تم رفض الطلب من قبل']);
         }
@@ -135,7 +135,7 @@ class MaintenancerequestController extends Controller
             $order->is_accept = 1;
             $order->save();
 
-            return redirect(config('app.url').'/maintenance/requests')->with('success_msg', 'تم الانتهاء من صيانة الماكينه ');
+            return redirect(url('/maintenance/requests'))->with('success_msg', 'تم الانتهاء من صيانة الماكينه ');
         }
     }
     //end of request_status if maintenance is finished
@@ -158,7 +158,7 @@ class MaintenancerequestController extends Controller
     }
     //end of reopen method if request is mark is finished but machine does not maintenance
 
- 
+
 
     public function edit(MaintenanceRequest $order)
     {
@@ -205,9 +205,9 @@ class MaintenancerequestController extends Controller
         $maintenance_requests->request_note = $request->request_note;
 
         if ($maintenance_requests->save()) {
-            return redirect(config('app.url').'/maintenance/requests')->with('success_msg', 'تم التعديل بنجاح');
+            return redirect(url('/maintenance/requests'))->with('success_msg', 'تم التعديل بنجاح');
         } else {
-            return redirect(config('app.url').'/maintenance/requests')->withErrors(['error_msg' => 'فشلت عملية التعديل']);
+            return redirect(url('/maintenance/requests'))->withErrors(['error_msg' => 'فشلت عملية التعديل']);
         }
     }
 
