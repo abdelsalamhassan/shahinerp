@@ -28,8 +28,7 @@ class AddTypeCoulmnToJobOrderWorksTable extends Migration
     public function down()
     {
         Schema::table('job_order_works', function (Blueprint $table) {
-                    DB::connection()->getDoctrineSchemaManager()->getDatabasePlatform()->registerDoctrineTypeMapping('enum', 'string');
-
+            DB::connection()->getDoctrineSchemaManager()->getDatabasePlatform()->registerDoctrineTypeMapping('enum', 'string');
             $table->dropColumn('type');
             $table->renameColumn('type_id', 'job_order_id');
             $table->foreign('job_order_id')->references('id')->on('vehicle_maintenance_job_orders');
