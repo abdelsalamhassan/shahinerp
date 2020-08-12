@@ -10,6 +10,9 @@
             <p style="font-size:12px;margin-top:-10px;">Daily kitchen input report</p>
             
             تقرير امين العهدة<h3><i>{{ $keeper->name}}</i> </h3>
+                <p style="font-size:12px;margin-top:-10px; color: #1b4b72">
+                    {{$start_date}}/ تاريخ بداية التقرير/{{$end_date}}---   تاريخ نهاية التقرير
+                </p>
             </th>
         </tr>
         <tr style="background:#eee;">

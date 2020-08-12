@@ -8,8 +8,12 @@
     <table style="width:100%;font-family:tahoma;font-size:12px;" cellpadding="0" cellspacing="0" border="0">
         <thead>
         <tr>
-            <th colspan="@if(!$is_totals_report) {{'7'}} @else {{'5'}} @endif" class="head_table" style="text-align:center;"><p style="font-size:12px;font-family:Droidkufi;">تقرير مخرجات المطبخ اليوميه</p>
-            <p style="font-size:12px;margin-top:-10px;">Daily kitchen output report</p></th>
+            <th colspan="@if(!$is_totals_report) {{'7'}} @else {{'5'}} @endif" class="head_table" style="text-align:center;"><p style="font-size:12px;font-family:Droidkufi;">Daily kitchen output report  تقرير مخرجات المطبخ اليوميه</p>
+
+            <p style="font-size:12px;margin-top:-10px; color: #1b4b72">
+                {{$start_date}}/ تاريخ بداية التقرير/{{$end_date}}---   تاريخ نهاية التقرير
+            </p>
+            </th>
         </tr>
         <tr style="background:#eee;">
            <th class="second_head_table" style="text-align:center;">

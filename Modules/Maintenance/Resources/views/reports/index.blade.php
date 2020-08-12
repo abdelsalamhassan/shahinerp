@@ -9,6 +9,10 @@
         button.btn_create_new_request:hover > span i {
             color: #d2252b;
         }
+        div.panel-body {
+            min-height: 415px;
+            height: 415px;
+        }
     </style>
 @endsection
 
