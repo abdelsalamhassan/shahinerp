@@ -193,6 +193,8 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     //</editor-fold>
 
 
+    /*Vehicles Data Reports*/
+    //<editor-fold>
     Route::get('VehiclesReport','VehicleController@vehiclesReport');
     Route::post('VehiclesReport','VehicleController@exportVehicles');
     Route::get('EditVehicles','VehicleController@editVehiclesDataExcel');
@@ -400,8 +402,13 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
    // Route::post('/supplier_report' , 'VehicleReportController@supplierReport');
 
 
-   
 
+
+    /*Worksop Open Balances*/
+    //<editor-fold>
+    Route::get('OpenBalances','VehicleController@openBalances');
+    Route::post('OpenBalances','VehicleController@uploadOpenBalances');
+    //</editor-fold>
 
 
 });
