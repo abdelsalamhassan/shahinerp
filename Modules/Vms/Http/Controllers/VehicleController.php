@@ -2048,7 +2048,7 @@ class VehicleController extends Controller
         $types      = [];
         $units      = [];
         DB::beginTransaction();
-//        try{
+        try{
             for($counter = 1;$counter < count($audit_data);$counter++){
                 if(!isset($classes[trim($audit_data[$counter][2])])){
                     $itemClassification = new StoreItemClassification([
@@ -2116,12 +2116,11 @@ class VehicleController extends Controller
                 $itemEntry->storeQuantity()->save($quantity);
             }
             DB::commit();
-//            return back()->with('success_msg','تمت معالجة بيانات الملف بنجاح');
-//        }catch (Exception $e){
-//            DB::rollBack();
-//            dd($e->getTrace(),$audit_data,$classes,$types,$units);
-//            //return back()->withErrors(['error_msg'=>'فشلت عملية معالجة بيانات الملف'.'<br />'.$e->getMessage()]);
-//        }
+            return back()->with('success_msg','تمت معالجة بيانات الملف بنجاح');
+        }catch (Exception $e){
+            DB::rollBack();
+            return back()->withErrors(['error_msg'=>'فشلت عملية معالجة بيانات الملف'.'<br />'.$e->getMessage()]);
+        }
     }
     /***************************************************/
 }
