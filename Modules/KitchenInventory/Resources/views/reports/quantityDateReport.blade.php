@@ -20,9 +20,9 @@
                     <p style="font-size:15px;font-family:Droidkufi;"> Item Report تقرير الأصناف</p>
                     <p style="font-size:12px;margin-top:-10px;">
                          {{$date." :"}}  تـاريـخ الاسـتــعلام عـن حـركــات الاصنـاف حـتـى تاريـخ  </p>
-                    <p style="font-size:12px;margin-top:-10px; color: #1b4b72">
-                        {{$start_date}}/ تاريخ بداية التقرير/{{$end_date}}---   تاريخ نهاية التقرير
-                    </p>
+                    {{--<p style="font-size:12px;margin-top:-10px; color: #1b4b72">--}}
+                        {{--{{$start_date}}/ تاريخ بداية التقرير/{{$end_date}}---   تاريخ نهاية التقرير--}}
+                    {{--</p>--}}
                 </th>
             </tr>
             <tr style="background:#eee;">
