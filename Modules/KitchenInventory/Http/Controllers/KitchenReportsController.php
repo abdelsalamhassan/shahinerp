@@ -503,8 +503,6 @@ class KitchenReportsController extends Controller
         $request->validate([
             'reportDate' => 'required:date|date|before:tomorrow',
         ]);
-        $start_date = $request->start_date;
-        $end_date = $request->end_date;
 
         $date = $request->reportDate;
         $data = [];
@@ -534,6 +532,6 @@ class KitchenReportsController extends Controller
         $totalEntry = $data->sum(['entryPrice']);
         $totalPrice = $totalEntry - $totalIssue;
 
-        return view('kitcheninventory::reports.quantityDateReport', compact('data', 'date', 'totalEntry', 'totalIssue', 'totalPrice','start_date','end_date'));
+        return view('kitcheninventory::reports.quantityDateReport', compact('data', 'date', 'totalEntry', 'totalIssue', 'totalPrice'));
     }
 }
