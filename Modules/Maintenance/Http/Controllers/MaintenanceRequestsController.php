@@ -39,7 +39,6 @@ class MaintenanceRequestsController extends Controller
 
     /**
      * @param Request            $request
-     * @param MaintenanceRequest $maintenanceRequest
      *
      * @return $this|\Illuminate\Http\RedirectResponse
      */
@@ -162,27 +161,12 @@ class MaintenanceRequestsController extends Controller
         return view('maintenance::requests.show', compact(['pageTitle', 'maintenanceRequest', 'employees', 'works', 'storeIssues', 'locations']));
     }
 
-
     //end of request reject
 
-    //changeStatus
-    public function request_status(Request $request, MaintenanceRequest $maintenanceRequest)
-    {
-        if (!Auth::user()->hasPermission('Maintenance Requests', 'Update')) {
-            abort(403);
-        }
-
-        if ($maintenanceRequest->status == 1 && $maintenanceRequest->is_accept == 0) {
-            $maintenanceRequest->is_accept = 1;
-            $maintenanceRequest->save();
-
-            return redirect(url('/maintenance/requests'))->with('success_msg', 'تم الانتهاء من صيانة الماكينه ');
-        }
-    }
 
     //end of request_status if maintenance is finished
 
-    public function reOpenRequest(Request $request, MaintenanceRequest $maintenanceRequest)
+    public function reopenRequest(Request $request, MaintenanceRequest $maintenanceRequest)
     {
         if (!Auth::user()->hasPermission('Maintenance Request', 'Update')) {
             abort(403);
@@ -254,10 +238,17 @@ class MaintenanceRequestsController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Request', 'accept')) {
             abort(403);
         }
+
+         $request->validate([
+            'problem' => 'string|required',
+            'inspection_before_work' => 'string|required',
+            
+        ]);
+
         //if request is finish or received you can reopen request
         if (!$maintenanceRequest->is_closed) {
             /////////reset Request Record to Add Jobs, Workers and manage Maintenance again //////////
-            $maintenanceRequest->is_accepted = true;
+            $maintenanceRequest->is_accepted = $request->accept ? $request->accept : 0 ;
             $maintenanceRequest->accepted_by = Auth::id();
             $maintenanceRequest->accepted_at = Carbon::now();
 
@@ -299,6 +290,12 @@ class MaintenanceRequestsController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Request', 'finished')) {
             abort(403);
         }
+
+         $request->validate([
+            'work_performed' => 'string|required',
+            'inspection_after_work' => 'string|required',
+        ]);
+
         //if request is finish or received you can reopen request
         if (!$maintenanceRequest->is_closed) {
             /////////reset Request Record to Add Jobs, Workers and manage Maintenance again //////////
@@ -344,85 +341,29 @@ class MaintenanceRequestsController extends Controller
         }
     }
 
-    public function addJobOrderWork(Request $request, MaintenanceRequest $maintenanceRequest)
-    {
-        if (!Auth::user()->hasPermission('Job Orders', 'Create')) {
-            abort(403);
-        }
-        $request->validate([
-            'employee_id' => 'required|integer',
-            'work_hours' => 'required_if:work_minutes,0|integer|min:0',
-            'work_minutes' => 'required_if:work_hours,0|integer|min:0|max:59',
-            'work_description' => 'string|required',
-        ]);
-
-        if ($maintenanceRequest->is_closed) {
-            return back()->withErrors(['error_msg' => 'Cannot edit a closed Job Order']);
-        }
-        if (0 >= ($request->work_hours + $request->work_minutes)) {
-            return back()->withErrors(['error_msg' => 'Invalid work time']);
-        }
-        $employee = Employee::with('workLocation')->findOrFail($request->employee_id);
-        if (!$employee || !$employee->workLocation) {
-            return back()->withErrors(['error_msg' => 'Employee is not assigned to a work location']);
-        }
-        $shift = $employee->workLocation->workShifts()->where('active', '=', '1')->first();
-        if (!$shift || !$shift->shift_time) {
-            return back()->withErrors(['error_msg' => 'Employee is not assigned to an active shift or invalid shift time']);
-        }
-        $duty_hours = doubleval($shift->shift_time) + 1.00; //add break time
-        $tot_salary = $employee->total_salary;
-        $hour_cost = doubleval($tot_salary / 30 / $duty_hours);
-        $tot_hours = doubleval($request->work_hours + doubleval($request->work_minutes / 60));
-        $total_cost = $tot_hours * $hour_cost;
-
-        $job_work = new JobOrderWork([
-            'type_id' => $maintenanceRequest->id,
-            'type' => 'maintenanceMR',
-            'employee_id' => $request->employee_id,
-            'work_description' => $request->work_description,
-            'work_hours' => $request->work_hours,
-            'work_minutes' => $request->work_minutes,
-            'total_salary' => $tot_salary,
-            'shift_hours' => $duty_hours,
-            'hour_salary' => $hour_cost,
-            'total_work_cost' => $total_cost,
-            'added_by' => Auth::user()->id,
-        ]);
-
-        if ($job_work->save()) {
-            return back()->with('success_msg', 'تمت إضافة العمل بنجاح');
-        } else {
-            return back()->withErrors(['error_msg' => 'فشلت عملية إضافة العمل']);
-        }
-    }
+   
 
     public function closeRequest(Request $request, MaintenanceRequest $maintenanceRequest)
     {
-        if (!Auth::user()->hasPermission('Job Orders', 'Create')) {
+        if (!Auth::user()->hasPermission('Job Orders', 'close')) {
             abort(403);
         }
-        $request->validate([
-            'job_order_problem' => 'string|nullable',
-            'inspection_before_work' => 'string|nullable',
-            'work_performed' => 'string|nullable',
-            'inspection_after_work' => 'string|nullable',
-            'receiver' => 'required|integer',
-        ]);
-
+       
         if (!$maintenanceRequest->job_order_problem || !$maintenanceRequest->inspection_before_work || !$maintenanceRequest->work_performed || !$maintenanceRequest->inspection_after_work || $maintenanceRequest->is_closed) {
             return back()->withErrors(['error_msg' => 'Please fill all job information and make sure job order is not closed']);
         }
 
         $total_cost = ($maintenanceRequest->issueOrder ? doubleval($maintenanceRequest->issueOrder->total_price) : 0) + doubleval($maintenanceRequest->works()->sum('total_work_cost'));
+        // $time = ;
         if ($total_cost <= 0) {
             return back()->withErrors(['error_msg' => 'Please enter all issued material, maintenance services and human work performed']);
         }
-        $maintenanceRequest->total_amount = $total_cost;
+        $maintenanceRequest->total_cost = $total_cost;
         $maintenanceRequest->is_closed = true;
         $maintenanceRequest->closed_at = date('Y-m-d H:i:s');
         $maintenanceRequest->closed_by = Auth::id();
         $maintenanceRequest->work_received_by = $request->receiver;
+        $maintenanceRequest->maintenance_time= $time;
 
         if ($maintenanceRequest->save()) {
             return back()->with('success_msg', 'تم إغلاق أمر العمل بنجاح');
@@ -493,6 +434,59 @@ class MaintenanceRequestsController extends Controller
         $total_cost = ($maintenanceRequest->issueOrder ? doubleval($maintenanceRequest->issueOrder->total_price) : 0) + doubleval($maintenanceRequest->works()->sum('total_work_cost'));
 
         return view('maintenance::requests.print', compact(['reportTitle', 'storeName', 'reportTitle_en', 'storeName_en', 'maintenanceRequest', 'storeIssues',  'works', 'total_cost']));
+    }
+
+    public function addJobOrderWork(Request $request, MaintenanceRequest $maintenanceRequest)
+    {
+        if (!Auth::user()->hasPermission('Job Orders', 'Create')) {
+            abort(403);
+        }
+        $request->validate([
+            'employee_id' => 'required|integer',
+            'work_hours' => 'required_if:work_minutes,0|integer|min:0',
+            'work_minutes' => 'required_if:work_hours,0|integer|min:0|max:59',
+            'work_description' => 'string|required',
+        ]);
+
+        if ($maintenanceRequest->is_closed) {
+            return back()->withErrors(['error_msg' => 'Cannot edit a closed Job Order']);
+        }
+        if (0 >= ($request->work_hours + $request->work_minutes)) {
+            return back()->withErrors(['error_msg' => 'Invalid work time']);
+        }
+        $employee = Employee::with('workLocation')->findOrFail($request->employee_id);
+        if (!$employee || !$employee->workLocation) {
+            return back()->withErrors(['error_msg' => 'Employee is not assigned to a work location']);
+        }
+        $shift = $employee->workLocation->workShifts()->where('active', '=', '1')->first();
+        if (!$shift || !$shift->shift_time) {
+            return back()->withErrors(['error_msg' => 'Employee is not assigned to an active shift or invalid shift time']);
+        }
+        $duty_hours = doubleval($shift->shift_time) + 1.00; //add break time
+        $tot_salary = $employee->total_salary;
+        $hour_cost = doubleval($tot_salary / 30 / $duty_hours);
+        $tot_hours = doubleval($request->work_hours + doubleval($request->work_minutes / 60));
+        $total_cost = $tot_hours * $hour_cost;
+
+        $job_work = new JobOrderWork([
+            'type_id' => $maintenanceRequest->id,
+            'type' => 'maintenanceMR',
+            'employee_id' => $request->employee_id,
+            'work_description' => $request->work_description,
+            'work_hours' => $request->work_hours,
+            'work_minutes' => $request->work_minutes,
+            'total_salary' => $tot_salary,
+            'shift_hours' => $duty_hours,
+            'hour_salary' => $hour_cost,
+            'total_work_cost' => $total_cost,
+            'added_by' => Auth::user()->id,
+        ]);
+
+        if ($job_work->save()) {
+            return back()->with('success_msg', 'تمت إضافة العمل بنجاح');
+        } else {
+            return back()->withErrors(['error_msg' => 'فشلت عملية إضافة العمل']);
+        }
     }
 
     public function deleteJobWork(JobOrderWork $work)

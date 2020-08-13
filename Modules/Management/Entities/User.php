@@ -70,12 +70,5 @@ class User extends Authenticatable
     {
        return $this->hasMany(MaintenanceRequest::class,'added_by');
     }
-    public function openMR()
-    {
-       return $this->hasMany(MaintenanceRequest::class,'added_by')->where('is_finished','<>',1);
-    }
-    public function receviedMR()
-    {
-       return $this->hasMany(MaintenanceRequest::class,'added_by')->where('is_received','<>',1);
-    }
+    
 }
