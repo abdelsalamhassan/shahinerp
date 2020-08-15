@@ -1195,7 +1195,7 @@ class VehicleController extends Controller
             $validator = Validator::make($request->all(), [
                 'vehicle_id'        => 'required|integer|exists:vehicles,id',
                 'attachment_type_id'=> 'required|integer|exists:vehicle_attachment_types,id',
-                'vehicle_attachment'=> 'file|required|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
+                'vehicle_attachment'=> 'file|required|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
                 'attachment_notes'  => 'string|nullable|max:190'
             ]);
             if($validator->fails()){
@@ -1740,7 +1740,7 @@ class VehicleController extends Controller
         }
         $request->validate([
             'vehicles_data_file_type'   => 'required|string|in:values,dates,weights',
-            'vehicles_data_file'        => 'required|file|mimes:xls,xlsx|max:1024',
+            'vehicles_data_file'        => 'required|file|mimes:xls,xlsx|max:2048',
             'vehicles_data_notes'       => 'string|nullable'
         ]);
         $filePath = $request->file('vehicles_data_file')->store('public/vehicles_data_files');
@@ -2035,7 +2035,7 @@ class VehicleController extends Controller
             abort(403);
         }
         $request->validate([
-            'workshop_audit_file'        => 'required|file|mimes:xls,xlsx|max:1024'
+            'workshop_audit_file'        => 'required|file|mimes:xls,xlsx|max:2048'
         ]);
         $filePath = $request->file('workshop_audit_file')->store('public/workshop_audit_files');
         if(!$filePath){
