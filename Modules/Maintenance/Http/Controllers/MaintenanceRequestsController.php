@@ -242,7 +242,7 @@ class MaintenanceRequestsController extends Controller
          $request->validate([
             'problem' => 'string|required',
             'inspection_before_work' => 'string|required',
-            
+
         ]);
 
         //if request is finish or received you can reopen request
@@ -341,14 +341,14 @@ class MaintenanceRequestsController extends Controller
         }
     }
 
-   
+
 
     public function closeRequest(Request $request, MaintenanceRequest $maintenanceRequest)
     {
         if (!Auth::user()->hasPermission('Job Orders', 'close')) {
             abort(403);
         }
-       
+
         if (!$maintenanceRequest->job_order_problem || !$maintenanceRequest->inspection_before_work || !$maintenanceRequest->work_performed || !$maintenanceRequest->inspection_after_work || $maintenanceRequest->is_closed) {
             return back()->withErrors(['error_msg' => 'Please fill all job information and make sure job order is not closed']);
         }
@@ -389,7 +389,7 @@ class MaintenanceRequestsController extends Controller
             abort(403);
         }
         $request->validate([
-            'request_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
+            'request_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
         ]);
 
         if ($maintenanceRequest->request_attachment) {
