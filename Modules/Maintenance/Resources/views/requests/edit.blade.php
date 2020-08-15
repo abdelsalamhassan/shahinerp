@@ -26,7 +26,7 @@
                             @method('PUT')
 
                             <div class="form-group">
-                                <label for="">{{__('maintenance::maintenance.request_number')}}   </label>
+                                <label for="">{{__('maintenance::maintenance.request_number')}}  </label>
                                 <input type="number" name="request_number" class="form-control input-sm " value="{{$order->request_number}}" disabled>
                             </div>
                             <div class="form-group">
@@ -84,7 +84,7 @@
                                 </div>
                                 <div class="col-md-6 offset-md-3 book-desc">
                                     <div class="card">
-                                        <img class="card-img-top" src="{{ config('app.url').Storage::url($order->request_attachment) }}" class="img-thumbnail image-preview" style="width: 100px;">
+                                        <img class="card-img-top" src="{{ url(Storage::url($order->request_attachment)) }}" class="img-thumbnail image-preview" style="width: 100px;">
                                     </div>
                                 </div>
                             </div>

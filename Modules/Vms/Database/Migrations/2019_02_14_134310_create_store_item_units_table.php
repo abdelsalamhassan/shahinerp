@@ -33,6 +33,8 @@ class CreateStoreItemUnitsTable extends Migration
      */
     public function down()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('store_item_units');
+        Schema::enableForeignKeyConstraints();
     }
 }

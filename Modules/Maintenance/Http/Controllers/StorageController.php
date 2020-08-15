@@ -123,7 +123,7 @@ class StorageController extends Controller
 
         if($storage->save())
         {
-            return redirect(config('app.url').'/maintenance/storages')->with('success_msg','تمت عملية التعديل بنجاح');
+            return redirect(url('/maintenance/storages'))->with('success_msg','تمت عملية التعديل بنجاح');
         }
         else
         {

@@ -65,7 +65,7 @@ class PurchaseRequestController extends Controller
             'added_by'          => Auth::user()->id
         ]);
         if($purchaseRequest->save()){
-            return redirect(config('app.url').'/vms/PurchaseRequests/'.$purchaseRequest->id)->with('success_msg','تم إنشاء طلب الشراء بنجاح');
+            return redirect(url('/vms/PurchaseRequests/'.$purchaseRequest->id))->with('success_msg','تم إنشاء طلب الشراء بنجاح');
         }else{
             return back()->withErrors(['error_msg'=>'فشلت عملية إنشاء طلب الشراء']);
         }

@@ -18,7 +18,7 @@ class CreatePurchaseInvoicesTable extends Migration
             $table->string('invoice_number');
             $table->date('invoice_date');
             $table->integer('supplier_id')->unsigned();
-            $table->decimal('total_amount',19,4)->default(0);
+            $table->decimal('total_amount', 19, 4)->default(0);
             $table->text('invoice_attachment')->nullable()->default(null);
             $table->text('invoice_notes')->nullable()->default(null);
             $table->boolean('is_saved')->default(false);
@@ -42,6 +42,8 @@ class CreatePurchaseInvoicesTable extends Migration
      */
     public function down()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('purchase_invoices');
+        Schema::enableForeignKeyConstraints();
     }
 }

@@ -100,7 +100,7 @@ class VehicleInsurancePolicyController extends Controller
         $vehicleInsurancePolicy->expiry_date           = $request->expiry_date;
 
         if($vehicleInsurancePolicy->save()){
-            return redirect(config('app.url').'/vms/VehicleInsurancePolicies')->with('success_msg','Data has been Updated successfully');
+            return redirect(url('/vms/VehicleInsurancePolicies'))->with('success_msg','Data has been Updated successfully');
         }else{
             return back()->withErrors(['error_msg'=>'Failed to Update data'])->withInput($request->input());
         }

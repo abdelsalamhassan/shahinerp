@@ -33,6 +33,8 @@ class CreateStorePurchaseRequestersTable extends Migration
      */
     public function down()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('store_purchase_requesters');
+        Schema::enableForeignKeyConstraints();
     }
 }

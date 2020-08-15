@@ -86,7 +86,7 @@ class KitchenRequestsController extends Controller
             'added_by'          => Auth::user()->id
         ]);
         if($kitchen_request->save()){
-            return redirect(config('app.url').'/kitcheninventory/kitchen_requests/'.$kitchen_request->id)->with('success_msg','تم إنشاء طلب الشراء بنجاح');
+            return redirect(url('/kitcheninventory/kitchen_requests/'.$kitchen_request->id))->with('success_msg','تم إنشاء طلب الشراء بنجاح');
         }else{
             return back()->withErrors(['error_msg'=>'فشلت عملية إنشاء طلب الشراء']);
         }

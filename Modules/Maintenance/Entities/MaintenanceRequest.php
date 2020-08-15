@@ -5,7 +5,7 @@ namespace Modules\Maintenance\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Management\Entities\User;
-// use Modules\VMS\Entities\JobOrderWork;
+use Modules\VMS\Entities\JobOrderWork;
 
 
 class MaintenanceRequest extends Model
@@ -14,10 +14,36 @@ class MaintenanceRequest extends Model
 
     protected $guarded = [];
 
-    public function users()
+    public function formanCreator()
     {
         return $this->belongsTo(User::class , 'added_by');
     }
+
+    public function maintenanceLabor()
+    {
+        return $this->belongsTo(User::class , 'accepted_by');
+    }
+
+    public function formanReceiver()
+    {
+        return $this->belongsTo(User::class , 'received_by');
+    }
+
+    public function maintenanceEngineer()
+    {
+        return $this->belongsTo(User::class , 'finished_by');
+    }
+
+    public function productionEngineer()
+    {
+        return $this->belongsTo(User::class , 'reopen_by');
+    }
+
+    public function maintaenanceSystemManager()
+    {
+        return $this->belongsTo(User::class , 'closed_by');
+    }
+
     public function machine()
     {
        return $this->belongsTo(MaintenanceMachine::class , 'maintenance_machine_id' );

@@ -36,7 +36,7 @@
                             </div>
                             <div class="form-group">
                                 <label for=""> {{__('maintenance::maintenance.supervisors')}} </label>
-                                <select name="added_by" id="added_by" class="select2" style="direction: ltr"  >
+                                <select name="user_id" id="user_id" class="select2" style="direction: ltr"  >
                                     <option value="">{{__('maintenance::maintenance.choose')}}</option>
                                     @foreach($users as $user)
                                         <option value="{{$user->id}}" @if ($user->id == old('user_id')) selected @endif>{{$user->name}}</option>

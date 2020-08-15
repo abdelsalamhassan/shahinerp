@@ -44,7 +44,7 @@
                                                         <option value=""> {{__('maintenance::maintenance.ChooseRequestFor')}} </option>
                                                         <option value="stock"> {{__('maintenance::maintenance.stock')}} </option>
                                                         <option value="maintenancejobOrder"> {{__('maintenance::maintenance.JobOrder')}}</option>
-                                                        <option value="maintenanceRequest"> {{__('maintenance::maintenance.MaintenanceRequest')}}</option> 
+                                                        <option value="maintenanceRequest"> {{__('maintenance::maintenance.MaintenanceRequest')}}</option>
                                                         </select>
                                                     </div>
                                                     <div class="form-group col-md-6" id="TypeSelect"> </div>
@@ -147,7 +147,7 @@
                                             <td>
                                                 <div class="col-md-6 offset-md-3 book-desc">
                                                     <div class="card" style="transform: scale(1.2);">
-                                                        <img class="card-img-top" src="{{ config('app.url').Storage::url($item->MaintenanceItem->item_image) }}" class="img-thumbnail" style="width: 80px;hight:80px;">
+                                                        <img class="card-img-top" src="{{ url(Storage::url($item->MaintenanceItem->item_image)) }}" class="img-thumbnail" style="width: 80px;hight:80px;">
                                                     </div>
                                                 </div>
                                             </td>
@@ -194,7 +194,7 @@
                                                 <i class="fa  fa-lock"></i>
                                             </button>
                                         </div>
-                                </form>       
+                                </form>
                             </div>
 
                             @else
@@ -216,7 +216,7 @@
                                             </div>
                                         @endif
                                         @if(
-                                            $maintenancePurchaseRequest->is_saved 
+                                            $maintenancePurchaseRequest->is_saved
                                             && (
                                                (($maintenancePurchaseRequest->is_approved === null)    && Auth::user()->hasPermission('Stores Approval','Update'))||
                                                (($maintenancePurchaseRequest->is_stores_approved       && $maintenancePurchaseRequest->is_purchases_approved === null)        && Auth::user()->hasPermission('Purchases Approval','Update'))||
@@ -310,10 +310,10 @@
 
 @section('addCustomScripts')
     {{----------------------  delete department ------------------------------------}}
- 
+
     <script>
         $(document).ready(function(){
-            
+
 
             $('button#btn_purchase_attachment').click(function () {
                 $('div#purchase_attachment_modal').modal();
@@ -360,7 +360,7 @@
                 });
             });
 
-            // Select PR Item Type 
+            // Select PR Item Type
                 $('#PRType').on('change',function(){
 
                     if($(this).val()=="maintenancejobOrder")
@@ -396,9 +396,9 @@
                     else
                     {
                         $('#TypeSelect').empty();
-                    }          
+                    }
                 });
-            // END Select  PR Item Type 
+            // END Select  PR Item Type
 
             $(document).on('change', '#store_item_id', function () {
                 var item = $('#store_item_id').val();

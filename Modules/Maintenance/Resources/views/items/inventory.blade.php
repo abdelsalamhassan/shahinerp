@@ -19,7 +19,7 @@
                 </div>
                 <div class="clearfix"></div>
             </div>
-           
+
         </div>
     </div> --}}
 
@@ -49,7 +49,7 @@
                                     <th>{{__('maintenance::maintenance.issuePrice')}}  </th>
                                     <th>{{__('maintenance::maintenance.price')}}  </th>
 
-                                    
+
                                     {{-- <th>{{__('maintenance::maintenance.options')}} </th> --}}
                                 </tr>
                                 </thead>
@@ -62,17 +62,17 @@
                                         <td>
                                             <div class="col-md-6 offset-md-3 book-desc">
                                                     <div class="card" style="transform: scale(1.2);">
-                                                        <img class="card-img-top" src="{{ config('app.url').Storage::url($item->item_image) }}" class="img-thumbnail" style="width: 80px;hight:80px;">
+                                                        <img class="card-img-top" src="{{ url(Storage::url($item->item_image)) }}" class="img-thumbnail" style="width: 80px;hight:80px;">
                                                     </div>
                                             </div>
                                         </td>
-                                        
+
                                         <td>{{$item->secondary_quantity}} -- {{$item->itemSecondaryUnit->unit_name_en}}</td>
-                                       
+
                                         <td>{{$item->total_entry_price}} </td>
                                         <td>{{$item->total_issue_price}} </td>
                                          <td>{{$item->price}} </td>
-                                    
+
 
                                         {{-- <td>
                                           <a href="/maintenance/items/{{$item->id}}/edit">
@@ -93,10 +93,10 @@
         </div>
     </div>
     {{--End Of unit Index--}}
-   
+
 @endsection
 
 @section('addScripts')
-    
+
 
 @endsection

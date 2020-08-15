@@ -56,7 +56,7 @@ class MaintenanceWorkLocationsController extends Controller
         $source->note = $request->note;
 
         if ($source->save()) {
-            return redirect('maintenance/locations')->with('success_msg', 'تم حفظ مكان العمل  بنجاح');
+            return redirect(url('maintenance/locations'))->with('success_msg', 'تم حفظ مكان العمل  بنجاح');
         } else {
             return back()->withErrors(['error_msg' => 'فشلت عملية إنشاء مكان العمل']);
         }
@@ -112,7 +112,7 @@ class MaintenanceWorkLocationsController extends Controller
         $location->note = $request->note;
 
         if ($location->save()) {
-            return redirect('maintenance/locations')->with('success_msg', 'تم تعديل مكان العمل  بنجاح');
+            return redirect(url('maintenance/locations'))->with('success_msg', 'تم تعديل مكان العمل  بنجاح');
         } else {
             return back()->withErrors(['error_msg' => 'فشلت عملية تعديل مكان العمل']);
         }

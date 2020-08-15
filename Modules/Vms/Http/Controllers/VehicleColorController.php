@@ -120,7 +120,7 @@ class VehicleColorController extends Controller
 
 
         if($vehicleColor->save()){
-            return redirect(config('app.url').'/vms/VehicleColors')->with('success_msg','تمت عملية التعديل بنجاح');
+            return redirect(url('/vms/VehicleColors'))->with('success_msg','تمت عملية التعديل بنجاح');
         }else{
             return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
         }
