@@ -48,7 +48,7 @@
                                     @endforelse
                                 </select>
                             </div>
-                            
+
                             <div class="form-group col-md-12">
                                 <label for="">{{__('maintenance::maintenance.arabic_machine_name')}}</label>
                                 <input type="text" name="machine_name_ar"  class="form-control input-sm" value="{{old('machine_name_ar')}}" >
@@ -57,7 +57,7 @@
                                 <label for="">{{__('maintenance::maintenance.english_machine_name')}}</label>
                                 <input type="text" name="machine_name_en" id="machine_name_en" class="form-control input-sm machine_name_en" value="{{old('machine_name_en')}}" >
                             </div>
-                           
+
                             <div class="form-group col-md-12">
                                 <label for=""> {{__('maintenance::maintenance.machine_description')}} </label>
                                 <input type="text" id="machine_description" name="machine_description" class="form-control input-sm machine_description" value="{{old('machine_description')}}" >
@@ -117,7 +117,7 @@
                                         <td>
                                             <div class="col-md-6 offset-md-3 book-desc">
                                                 <div class="card">
-                                                    <img class="card-img-top" src="{{ config('app.url').Storage::url($machine->machine_photo) }}" class="img-thumbnail" style="width: 80px;">
+                                                    <img class="card-img-top" src="{{ url(Storage::url($machine->machine_photo)) }}" class="img-thumbnail" style="width: 80px;">
                                                 </div>
                                             </div>
                                         </td>

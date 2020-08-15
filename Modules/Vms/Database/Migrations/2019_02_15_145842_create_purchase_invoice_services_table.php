@@ -20,8 +20,8 @@ class CreatePurchaseInvoiceServicesTable extends Migration
             $table->string('service_description');
             $table->integer('unit_id')->unsigned();
             $table->integer('quantity');
-            $table->decimal('unit_price',19,4);
-            $table->decimal('total_price',19,4);
+            $table->decimal('unit_price', 19, 4);
+            $table->decimal('total_price', 19, 4);
             $table->text('service_notes')->nullable()->default(null);
             $table->integer('added_by')->unsigned();
 
@@ -40,6 +40,6 @@ class CreatePurchaseInvoiceServicesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('maintenance_invoice_items');
+        Schema::dropIfExists('purchase_invoice_services');
     }
 }

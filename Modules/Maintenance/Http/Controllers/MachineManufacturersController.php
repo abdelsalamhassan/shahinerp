@@ -64,7 +64,7 @@ class MachineManufacturersController extends Controller
         $source->country_id = $request->country;
 
         if ($source->save()) {
-            return redirect('maintenance/manufacturers')->with('success_msg', 'تم حفظ مورد الماكينات  بنجاح');
+            return redirect(url('maintenance/manufacturers'))->with('success_msg', 'تم حفظ مورد الماكينات  بنجاح');
         } else {
             return back()->withErrors(['error_msg' => 'فشلت عملية إنشاء مورد الماكينات']);
         }
@@ -125,7 +125,7 @@ class MachineManufacturersController extends Controller
         $manufacturer->address = $request->address;
         $manufacturer->country_id = $request->country;
         if ($manufacturer->save()) {
-            return redirect('maintenance/manufacturers')->with('success_msg', 'تم تعديل مورد الماكينات  بنجاح');
+            return redirect(url('maintenance/manufacturers'))->with('success_msg', 'تم تعديل مورد الماكينات  بنجاح');
         } else {
             return back()->withErrors(['error_msg' => 'فشلت عملية تعديل مورد الماكينات']);
         }

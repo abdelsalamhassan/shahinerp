@@ -809,7 +809,7 @@ class VehicleController extends Controller
             /*DB::rollBack();
             dd($vehicle_modifications);*/
             DB::commit();
-            return redirect(config('app.url').'/vms/Vehicles')->with('success_msg','تمت عملية التعديل بنجاح');
+            return redirect(url('/vms/Vehicles'))->with('success_msg','تمت عملية التعديل بنجاح');
         }catch (Exception $e){
             DB::rollBack();
             return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
@@ -1087,7 +1087,7 @@ class VehicleController extends Controller
             /*DB::rollBack();
             dd($vehicle_modifications);*/
             DB::commit();
-            return redirect(config('app.url').'/vms/Vehicles')->with('success_msg','تمت عملية التعديل بنجاح');
+            return redirect(url('/vms/Vehicles'))->with('success_msg','تمت عملية التعديل بنجاح');
         }catch (Exception $e){
             DB::rollBack();
             return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());

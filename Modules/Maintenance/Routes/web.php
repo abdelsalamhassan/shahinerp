@@ -209,19 +209,22 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     //</editor-fold>
 
     //Maintenance request
-    Route::get('/requests', 'MaintenanceRequestController@index');
-    Route::post('/requests', 'MaintenanceRequestController@store');
-    Route::get('/requests/{order}/edit', 'MaintenanceRequestController@edit');
-    Route::put('/requests/{maintenance_requests}', 'MaintenanceRequestController@update');
+    Route::get('/requests', 'MaintenanceRequestsController@index');
+    Route::post('/requests', 'MaintenanceRequestsController@store');
+   
+    Route::get('/request/{maintenanceRequest}/edit', 'MaintenanceRequestsController@edit');
+    Route::put('/request/{maintenanceRequest}', 'MaintenanceRequestsController@update');
+    
+    Route::put('/request/accept/{maintenanceRequest}'  , 'MaintenanceRequestsController@acceptRequest');   //M-Engineer inspect labour Report, Accept Or Reject MaintenanceRequest
+    Route::put('/request/finished/{maintenanceRequest}', 'MaintenanceRequestsController@finishedRequest'); //M-Engineer review Maintenance Performane and Finished JOb 
+    Route::put('/request/received/{maintenanceRequest}', 'MaintenanceRequestsController@receivedRequest'); //Forman Check and recieved work
+    Route::put('/request/reopen/{maintenanceRequest}'  , 'MaintenanceRequestsController@reopenRequest');   //Production Enginner Manager Ropen Request if the machine still has any issues    
+    Route::put('/request/close/{maintenanceRequest}'   , 'MaintenanceRequestsController@closeRequest');    //System Enginner Manager Close Request only by mail request from High Managment Level or after time priod "0" the request closed automatically    
 
-    Route::delete('/requests/{order}', 'MaintenanceRequestController@destroy');
-    Route::get('/requests/{order}/edit', 'MaintenanceRequestController@edit');
-    // Route::get('/requests/changeStatus', 'UserController@changeStatus');
+    Route::get('request/{maintenanceRequest}/download', 'MaintenanceRequestsController@downloadRequestAttachment');
+    Route::post('request/{maintenanceRequest}/upload', 'MaintenanceRequestsController@uploadRequestAttachment');
 
-    Route::put('/requests/manager_approve/{order}', 'MaintenanceRequestController@manager_approve');
-    Route::put('/requests/manager_reject/{order}', 'MaintenanceRequestController@manager_reject');
-    Route::put('/requests/request_status/{order}', 'MaintenanceRequestController@request_status');
-    Route::put('/requests/reopen/{order}', 'MaintenanceRequestController@reopen');
+    Route::delete('/request/{maintenanceRequest}', 'MaintenanceRequestsController@destroy');
 
     /* Work Locations */
     //<editor-fold>

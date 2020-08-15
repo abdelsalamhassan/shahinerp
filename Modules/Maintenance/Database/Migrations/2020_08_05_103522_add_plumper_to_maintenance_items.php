@@ -14,7 +14,7 @@ class AddPlumperToMaintenanceItems extends Migration
     public function up()
     {
         Schema::table('maintenance_items', function (Blueprint $table) {
-            $table->boolean('plumper')->nullable();
+            $table->boolean('life_span')->nullable();
         });
     }
 
@@ -26,7 +26,7 @@ class AddPlumperToMaintenanceItems extends Migration
     public function down()
     {
         Schema::table('maintenance_items', function (Blueprint $table) {
-          $table->dropColumn('plumper');
+            $table->dropColumn('life_span');
         });
     }
 }

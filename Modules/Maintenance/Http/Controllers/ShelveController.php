@@ -119,7 +119,7 @@ class ShelveController extends Controller
         $shelve->maintenance_storage_id = $request->maintenance_storage_id;
 
         if ($shelve->save()) {
-            return redirect(config('app.url').'/maintenance/shelves')->with('success_msg', 'تمت عملية التعديل بنجاح');
+            return redirect(url('/maintenance/shelves'))->with('success_msg', 'تمت عملية التعديل بنجاح');
         } else {
             return back()->withErrors('error_msg', 'فشلت عملية التعديل');
         }
