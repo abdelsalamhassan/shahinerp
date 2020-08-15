@@ -10,7 +10,9 @@
                     <p style="font-size:12px;font-family:Droidkufi;">
                         <i>{{$financeUser->name}} تقرير </i> </p>
                     <p style="font-size:12px;margin-top:-10px; color: #1b4b72">
-                        {{$start_date}}/ تاريخ بداية التقرير/{{$end_date}}---   تاريخ نهاية التقرير
+                        @if($type == 'date')
+                            {{$end_date}}/ تاريخ بداية التقرير/{{ $start_date}}---   تاريخ نهاية التقرير
+                        @endif
                     </p>
                 </th>
             </tr>

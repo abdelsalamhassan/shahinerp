@@ -217,6 +217,7 @@ class KitchenReportsController extends Controller
         ]);
         $start_date = $request->start_date;
         $end_date = $request->end_date;
+        $type = $request->type;
 
         $keeper = User::findOrFail($request->keeper);
         $orders = KitchenIssueOrder::where('added_by', $request->keeper)->pluck('id');
@@ -240,7 +241,7 @@ class KitchenReportsController extends Controller
                 );
         }
 
-        return view('kitcheninventory::reports.keeper', compact('keeper_issues', 'keeper','start_date','end_date'));
+        return view('kitcheninventory::reports.keeper', compact('keeper_issues', 'keeper','start_date','end_date','type'));
     }
 
     /**4
@@ -261,7 +262,7 @@ class KitchenReportsController extends Controller
         $start_date = $request->start_date;
         $end_date = $request->end_date;
         $supplier = KitchenSupplier::findOrFail($request->supplier);
-
+        $type = $request->type;
         if ($request->type == 'date') {
             $salesMenInvoices = KitchenInvoice::where('supplier_id', $request->supplier)
                 ->whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
@@ -282,7 +283,7 @@ class KitchenReportsController extends Controller
                 );
         }
 
-        return view('kitcheninventory::reports.supplier', compact('supplier', 'supplier_items','start_date','end_date'));
+        return view('kitcheninventory::reports.supplier', compact('supplier', 'supplier_items','start_date','end_date','type'));
     }
 
     /**5
@@ -302,6 +303,8 @@ class KitchenReportsController extends Controller
         ]);
         $start_date = $request->start_date;
         $end_date = $request->end_date;
+        $type = $request->type;
+
         $item_details = KitchenItem::findOrFail($request->item);
         if ($request->type == 'date') {
             $items = KitchenEntry::where('item_id', $request->item)
@@ -323,7 +326,7 @@ class KitchenReportsController extends Controller
                 );
         }
 
-        return view('kitcheninventory::reports.item', compact('items', 'item_details','start_date','end_date'));
+        return view('kitcheninventory::reports.item', compact('items', 'item_details','start_date','end_date','type'));
     }
 
     /*6
@@ -343,6 +346,8 @@ class KitchenReportsController extends Controller
         ]);
         $start_date = $request->start_date;
         $end_date = $request->end_date;
+        $type = $request->type;
+
         $storeKeeper = User::findOrFail($request->store);
 
         if ($request->type == 'date') {
@@ -365,7 +370,7 @@ class KitchenReportsController extends Controller
                 );
         }
 
-        return view('kitcheninventory::reports.store', compact('store', 'storeKeeper','start_date','end_date'));
+        return view('kitcheninventory::reports.store', compact('store', 'storeKeeper','start_date','end_date','type'));
     }
 
     /*7
@@ -385,6 +390,8 @@ class KitchenReportsController extends Controller
         ]);
         $start_date = $request->start_date;
         $end_date = $request->end_date;
+        $type = $request->type;
+
         $salesUser = User::findOrFail($request->salesmen);
 
         if ($request->type == 'date') {
@@ -407,7 +414,7 @@ class KitchenReportsController extends Controller
                 );
         }
 
-        return view('kitcheninventory::reports.salesmen', compact('salesmen', 'salesUser','start_date','end_date'));
+        return view('kitcheninventory::reports.salesmen', compact('salesmen', 'salesUser','start_date','end_date','type'));
     }
 
     /**8
@@ -427,6 +434,8 @@ class KitchenReportsController extends Controller
         ]);
         $start_date = $request->start_date;
         $end_date = $request->end_date;
+        $type = $request->type;
+
         $accountantUser = User::findOrFail($request->accountant);
         if ($request->type == 'date') {
             $accountant = KitchenInvoice::where('accounting_approved_by', $request->accountant)
@@ -447,7 +456,7 @@ class KitchenReportsController extends Controller
                 );
         }
 
-        return view('kitcheninventory::reports.accounting', compact('accountantUser', 'accountant','start_date','end_date'));
+        return view('kitcheninventory::reports.accounting', compact('accountantUser', 'accountant','start_date','end_date','type'));
     }
 
     /*9
@@ -467,6 +476,8 @@ class KitchenReportsController extends Controller
         ]);
         $start_date = $request->start_date;
         $end_date = $request->end_date;
+        $type = $request->type;
+
         $financeUser = User::findOrFail($request->finance);
         if ($request->type == 'date') {
             $finances = KitchenInvoice::where('finance_approved_by', $request->finance)
@@ -488,7 +499,7 @@ class KitchenReportsController extends Controller
                 );
         }
 
-        return view('kitcheninventory::reports.finantial', compact('finances', 'financeUser','start_date','end_date'));
+        return view('kitcheninventory::reports.finantial', compact('finances', 'financeUser','start_date','end_date','type'));
     }
 
     /*10

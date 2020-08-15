@@ -32,7 +32,7 @@ class ItemController extends Controller
 //        $storages = MaintenanceStorage::all();
         $types = MaintenanceType::all();
         $users = User::all();
-        $items = MaintenanceItem::with(['units', 'machines', 'shelves', 'types', 'users'])->get();
+        $items = MaintenanceItem::with(['units', 'machines', 'types', 'users'])->get();
 
         return view('maintenance::items.index', compact(['pageTitle', 'items', 'units', 'machines', 'types', 'users']));
     }
