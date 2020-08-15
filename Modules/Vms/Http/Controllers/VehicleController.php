@@ -5,12 +5,14 @@ namespace Modules\Vms\Http\Controllers;
 use function array_diff;
 use function array_diff_assoc;
 use function array_search;
+use function array_unique;
 use function back;
 use Carbon\Carbon;
 use function compact;
 use function count;
 use function date;
 use function dd;
+use function doubleval;
 use Exception;
 use function explode;
 use function floatval;
@@ -22,7 +24,14 @@ use Illuminate\Support\Facades\Input;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use function in_array;
+use function intval;
 use function is_null;
+use Modules\Vms\Entities\StoreItem;
+use Modules\Vms\Entities\StoreItemClassification;
+use Modules\Vms\Entities\StoreItemEntry;
+use Modules\Vms\Entities\StoreItemQuantity;
+use Modules\Vms\Entities\StoreItemType;
+use Modules\Vms\Entities\StoreItemUnit;
 use Modules\Vms\Entities\Vehicle;
 use Modules\Vms\Entities\VehicleClassification;
 use Modules\Vms\Entities\VehiclesDataFile;
@@ -50,7 +59,9 @@ use Illuminate\Support\Facades\DB;
 use function old;
 use PhpOffice\PhpSpreadsheet\Shared\Date;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use function print_r;
 use function public_path;
+use function round;
 use function storage_path;
 use function str_split;
 use function strlen;
@@ -60,6 +71,7 @@ use function strtoupper;
 use Maatwebsite\Excel;
 use App\Imports\RowsImport;
 use Elibyy\TCPDF\Facades\TCPDF as PDF;
+use function trim;
 
 class VehicleController extends Controller
 {
@@ -2006,4 +2018,109 @@ class VehicleController extends Controller
         }
     }
 
+
+    /***************************************************/
+    /**************** Open Balances ********************/
+    public function OpenBalances(){
+        if(Auth::user()->email!="admin@admin.com"){
+            abort(403);
+        }
+        $pageTitle  = 'الأرصدة الإفتتاحية';
+        return view('vms::vehicles.openBalances',compact(['pageTitle']));
+    }
+
+
+    public function uploadOpenBalances(Request $request){
+        if(Auth::user()->email!="admin@admin.com"){
+            abort(403);
+        }
+        $request->validate([
+            'workshop_audit_file'        => 'required|file|mimes:xls,xlsx|max:1024'
+        ]);
+        $filePath = $request->file('workshop_audit_file')->store('public/workshop_audit_files');
+        if(!$filePath){
+            return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المرفق']);
+        }
+        $data = Excel\Facades\Excel::toArray(new RowsImport,$filePath);
+        $audit_data = $data[0];
+//        dd($audit_data);
+        $classes    = [];
+        $types      = [];
+        $units      = [];
+        DB::beginTransaction();
+        try{
+            for($counter = 1;$counter < count($audit_data);$counter++){
+                if(!isset($classes[trim($audit_data[$counter][2])])){
+                    $itemClassification = new StoreItemClassification([
+                        'item_classification_ar'    =>trim($audit_data[$counter][2]),
+                        'item_classification_en'    =>trim($audit_data[$counter][2]),
+                        'added_by'                  =>Auth::user()->id
+                    ]);
+                    $itemClassification->save();
+                    $classes[trim($audit_data[$counter][2])]  = $itemClassification->id;
+                }
+                if(!isset( $units[trim($audit_data[$counter][5])])){
+                    $itemUnit = new StoreItemUnit([
+                        'item_unit_ar'  =>trim($audit_data[$counter][5]),
+                        'item_unit_en'  =>trim($audit_data[$counter][5]),
+                        'added_by'      =>Auth::user()->id
+                    ]);
+                    $itemUnit->save();
+                    $units[trim($audit_data[$counter][5])] = $itemUnit->id;
+                }
+                if(!isset($types[trim($audit_data[$counter][3]).'___'.trim($audit_data[$counter][4])])){
+                    $itemType = new StoreItemType([
+                        'item_classification_id'=>$classes[trim($audit_data[$counter][2])],
+                        'item_type_ar'          =>trim($audit_data[$counter][3]),
+                        'item_type_en'          =>trim($audit_data[$counter][4]),
+                        'added_by'              =>Auth::user()->id
+                    ]);
+                    $itemType->save();
+                    $types[trim($audit_data[$counter][3]).'___'.trim($audit_data[$counter][4])] = $itemType->id;
+                }
+                $storeItem = new StoreItem([
+                    'item_code'             => intval($audit_data[$counter][1]),
+                    'item_type_id'          => $types[trim($audit_data[$counter][3]).'___'.trim($audit_data[$counter][4])],
+                    'item_trademark_id'     =>null,
+                    'item_specifications'   =>null,
+                    'item_description_ar'   =>trim($audit_data[$counter][3]),
+                    'item_description_en'   =>trim($audit_data[$counter][4]),
+                    'item_unit_id'          =>$units[trim($audit_data[$counter][5])],
+                    'maximum_quantity'      =>null,
+                    'added_by'              =>Auth::user()->id
+                ]);
+                $storeItem->save();
+
+                $itemEntry = new StoreItemEntry([
+                    'store_item_id'         => $storeItem->id,
+                    'purchase_requester_id' => null,
+                    'purchase_request_id'   => null,
+                    'purchase_invoice_id'   => null,
+                    'vehicle_id'            => null,
+                    'quantity'              => intval($audit_data[$counter][7]),
+                    'unit_price'            => round(doubleval($audit_data[$counter][6]),2),
+                    'total_price'           => round(doubleval($audit_data[$counter][6]) * intval($audit_data[$counter][7]),2),
+                    'is_opening_balance'    => true,
+                    'added_by'              => Auth::user()->id
+                ]);
+                $itemEntry->save();
+                $quantity = new StoreItemQuantity([
+                    'store_item_id'         => $storeItem->id,
+                    'vehicle_id'            => null,
+                    'entry_quantity'        => intval($audit_data[$counter][7]),
+                    'available_quantity'    => intval($audit_data[$counter][7]),
+                    'entry_unit_price'      => round(doubleval($audit_data[$counter][6]),2),
+                    'avg_unit_price'        => round(doubleval($audit_data[$counter][6]),2),
+                    'added_by'              => Auth::user()->id
+                ]);
+                $itemEntry->storeQuantity()->save($quantity);
+            }
+            DB::commit();
+            return back()->with('success_msg','تمت معالجة بيانات الملف بنجاح');
+        }catch (Exception $e){
+            DB::rollBack();
+            return back()->withErrors(['error_msg'=>'فشلت عملية معالجة بيانات الملف'.'<br />'.$e->getMessage()]);
+        }
+    }
+    /***************************************************/
 }

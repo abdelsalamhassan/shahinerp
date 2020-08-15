@@ -26,7 +26,7 @@
                                 <td>{{$loop->iteration}}</td>
                                 <td>{{ $freeQuantity->itemType->item_type_name }}</td>
                                 <td>{{ $freeQuantity->item_specifications }}</td>
-                                <td>{{ $freeQuantity->itemTrademark->trademark_name }}</td>
+                                <td>@if($freeQuantity->itemTrademark){{ $freeQuantity->itemTrademark->trademark_name }}@endif</td>
                                 {{--<td>{{ $freeQuantity->item_description }}</td>--}}
                                 <td>{{ $freeQuantity->itemUnit->item_unit_name }}</td>
                                 <td>{{ floatval($freeQuantity->itemFreeQuantity())}}</td>
@@ -36,16 +36,16 @@
 											<i class="fa fa-plus"></i>
 										</button>
 									</a>--}}
-                                    @if( $freeQuantity->itemFreeQuantity() )
-                                        <form onsubmit="return false" class="inline-block">
-                                            <input type="hidden" class="hid_store_item_id" value="{{ $freeQuantity->id }}">
-                                            <input type="hidden" class="hid_free_qty" value="{{ intval($freeQuantity->itemFreeQuantity())}}">
-                                            <button class="btn btn-danger btn-icon-anim btn-square btn-xsm btn_issue_free_qty">
-                                                <i class="fa fa-minus"></i>
-                                            </button>
-                                        </form>
-                                    @else
-                                        {{'--'}}
+                                    @if($issued_for_type == 'JobOrder')
+                                        @if( $freeQuantity->itemFreeQuantity() )
+                                            <form onsubmit="return false" class="inline-block">
+                                                <input type="hidden" class="hid_store_item_id" value="{{ $freeQuantity->id }}">
+                                                <input type="hidden" class="hid_free_qty" value="{{ intval($freeQuantity->itemFreeQuantity())}}">
+                                                <button class="btn btn-danger btn-icon-anim btn-square btn-xsm btn_issue_free_qty">
+                                                    <i class="fa fa-minus"></i>
+                                                </button>
+                                            </form>
+                                        @endif
                                     @endif
                                 </td>
                             </tr>
@@ -87,16 +87,18 @@
                                     <td>
                                         {{ $reservedQuantity->vehicle->plate_number }}</td>
                                     <td>
-                                        @if( $reservedQuantity->available_quantity )
-                                            <form onsubmit="return false" class="inline-block">
-                                                <input type="hidden" class="hid_item_id" value="{{ $reservation->id }}">
-                                                <input type="hidden" class="hid_vehicle_id" value="{{ $reservedQuantity->vehicle->id }}">
-                                                <input type="hidden" class="hid_qty_id" value="{{ $reservedQuantity->id }}">
-                                                <input type="hidden" class="hid_qty" value="{{ $reservedQuantity->available_quantity}}">
-                                                <button class="btn btn-danger btn-icon-anim btn-square btn-xsm btn_issue_reserved_qty">
-                                                    <i class="fa fa-minus"></i>
-                                                </button>
-                                            </form>
+                                        @if($issued_for_type == 'JobOrder')
+                                            @if( $reservedQuantity->available_quantity )
+                                                <form onsubmit="return false" class="inline-block">
+                                                    <input type="hidden" class="hid_item_id" value="{{ $reservation->id }}">
+                                                    <input type="hidden" class="hid_vehicle_id" value="{{ $reservedQuantity->vehicle->id }}">
+                                                    <input type="hidden" class="hid_qty_id" value="{{ $reservedQuantity->id }}">
+                                                    <input type="hidden" class="hid_qty" value="{{ $reservedQuantity->available_quantity}}">
+                                                    <button class="btn btn-danger btn-icon-anim btn-square btn-xsm btn_issue_reserved_qty">
+                                                        <i class="fa fa-minus"></i>
+                                                    </button>
+                                                </form>
+                                            @endif
                                         @endif
                                     </td>
                                 </tr>
