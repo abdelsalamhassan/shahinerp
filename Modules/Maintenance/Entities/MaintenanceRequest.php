@@ -5,7 +5,8 @@ namespace Modules\Maintenance\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Management\Entities\User;
-use Modules\VMS\Entities\JobOrderWork;
+use Modules\Vms\Entities\JobOrderWork;
+
 
 
 class MaintenanceRequest extends Model

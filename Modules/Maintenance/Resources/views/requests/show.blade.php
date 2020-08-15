@@ -22,24 +22,23 @@
                                         <tbody>
                                             <tr>
                                                 <th style="width:7%;" class="bg-primary txt-light">{{__('vms::vehicle.vjob_number')}}</th>
-                                                <td style="width:11%;">{{ $maintenanceRequest->job_order_number }}</td>
-                                                <th style="width:7%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.Job_location')}}</th>
-                                                <td style="width:11%;direction: ltr !important;" >{{  $maintenanceRequest->location->en_name.'/'.$maintenanceRequest->location->ar_name}}</td>
+                                                <td style="width:11%;">{{ $maintenanceRequest->request_number }}</td>
+                                                
                                                 <th style="width:7%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.date')}}</th>
-                                                <td style="width:11%;">{{$maintenanceRequest->job_order_date}}</td>
+                                                <td style="width:11%;">{{$maintenanceRequest->request_date}}</td>
                                                 <th style="width:7%;" class="bg-primary txt-light">{{__('maintenance::maintenance.added_by')}}</th>
-                                                <td style="width:11%;">{{ $maintenanceRequest->user->name }}</td>
+                                                <td style="width:11%;">{{ $maintenanceRequest->formanCreator->name }}</td>
                                             </tr>
                                             @if($maintenanceRequest->is_closed)
                                                 <tr>
                                                     <th style="width:7%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.received_by')}}</th>
-                                                    <td style="width:11%;direction: ltr !important;" >{{$maintenanceRequest->receivedBy->employee_number }} - {{$maintenanceRequest->receivedBy->employee_name }}</td>
+                                                    <td style="width:11%;direction: ltr !important;" >{{$maintenanceRequest->formanReceive->name }}</td>
                                                     <th style="width:7%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.closed_by')}}</th>
-                                                    <td style="width:11%;">{{ $maintenanceRequest->maintaenanceManager->name }}</td>
+                                                    <td style="width:11%;">{{ $maintenanceRequest->maintaenanceSystemManager->name }}</td>
                                                     <th style="width:7%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.closed_at')}}</th>
                                                     <td style="width:11%;direction: ltr !important;" >{{ $maintenanceRequest->closed_at }}</td>
                                                     <th style="width:7%;" class="bg-primary txt-light">{{__('maintenance::maintenance.total_price')}}</th>
-                                                    <td style="width:11%;">{{ $maintenanceRequest->total_amount }}</td>
+                                                    <td style="width:11%;">{{ $maintenanceRequest->total_price }}</td>
                                                 </tr>
                                             @endif
 
@@ -50,6 +49,64 @@
                             <div class="seprator-block"></div>
                             <div class="form-wrap">
                                 <div class="form-body">
+                                    <div class="row">                                                                                                                                                  
+                            <div class="form-group col-md-6">
+                                <label> {{__('maintenance::maintenance.problem_condition')}}</label>
+                                <div class="form-group">
+                                    <label for="problem_history">{{__('maintenance::maintenance.new')}} </label>
+                                    <input name="problem_history" type="checkbox" value="1" class="js-switch js-switch-1"  data-color="#76c880" data-secondary-color="#ed6f56"{{ (old('problem_history')) ? 'checked' : ''}}/>
+                                    <label for="problem_history"> {{__('maintenance::maintenance.old')}}  </label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group col-md-6">
+                                <label for="">{{__('maintenance::maintenance.history_problem')}} </label>
+                                <select name="maintenance_machine_id" id="maintenance_machine_id" class="select2"
+                                        style="direction: ltr">
+                                    <option value="">{{__('maintenance::maintenance.choose_history_problem')}} </option>
+                                    @foreach($problemHistory as $machine)
+                                        <option value="{{$machine->id}}"
+                                                @if($machine->id == old('maintenance_machine_id')) selected @endif > {{@$machine->machine->machine_description}}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                </div>
+                <div class="row"> 
+                    @if( ( $maintenanceRequest->status  ) && ( !$maintenanceRequest->is_accepted ))
+                        <form class="btn-group" method="post"   action="{{url('/maintenance')}}/requests/request_status/{{$maintenanceRequest->id}}" >
+                            @method('PUT')
+                            @csrf 
+                            <div class="btn-group-sm">
+                                <button type="submit" class="btn btn-success btn-icon-anim">
+                                    <span>{{__('maintenance::maintenance.machine_fixed')}} </span>
+                                    <i class="fa fa-save"></i>
+                                </button>
+                            </div>
+                        </form>
+
+                    @else
+                        <form class="btn-group" method="post" action="{{url('/maintenance')}}/requests/manager_approve/{{$maintenanceRequest->id}}" >
+                            @method('PUT')
+                            @csrf 
+                            <div class="btn-group-sm">
+                                <button type="submit" class="btn btn-info btn-icon btn-icon-anim">
+                                    <span> {{__('maintenance::maintenance.is_agree')}}</span>
+                                    <i class="fa fa-check"></i>
+                                </button>
+                            </div>
+                        </form>
+                        <form class="btn-group" method="post" action="{{url('/maintenance')}}/requests/manager_reject/{{$maintenanceRequest->id}}" >
+                            @method('PUT')
+                            @csrf 
+                            <div class="btn-group-sm">
+                                <button type="submit" class="btn btn-danger btn-icon btn-icon-anim">
+                                    <span>{{__('maintenance::maintenance.rejected')}}</span>
+                                    <i class="glyphicon glyphicon-remove"></i>
+                                </button>
+                            </div>
+                        </form>
+                    @endif
+                </div>
                                     <div class="row">
                                         <div class="form-group col-md-6">
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.job_order_problem')}}</label>
@@ -263,6 +320,11 @@
 
 @section('addCustomScripts')
     <script>
+         
+        $('.js-switch-1').each(function() {
+            new Switchery($(this)[0], $(this).data());
+        });
+    
         $(document).ready(function(){
             
             $('select#purchase_invoice_id').select2({

@@ -4,24 +4,24 @@
 
     <div class="col-md-12">
         <div class="table-wrap">
-                                <div class="table-responsive">
-                                    <table class="table table-condensed table-hover table-bordered display txt-center">
-                                        <tbody>
-                                            <tr>
-                                                <th style="width:12%;" class="bg-primary txt-light">{{__('maintenance::maintenance.user')}}</th>
-                                                <td style="width:13%;">{{ Auth()->user()->name }}</td>
-                                                <th style="width:12%;" class="bg-primary txt-light">{{__('maintenance::maintenance.noRequestsOpen')}}</th>
-                                                <td style="width:13%;">{{count($requests)}}</td>
-                                                <th style="width:12%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.noRequestsClosed')}}</th>
-                                                <td style="width:13%;direction: ltr !important;" >{{ count($requests) }}</td>
-                                                <th style="width:12%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.noRequests')}}</th>
-                                                <td style="width:13%;">{{count($requests)}}</td>
-                                            </tr>
-                                          
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
+            <div class="table-responsive">
+                <table class="table table-condensed table-hover table-bordered display txt-center">
+                    <tbody>
+                        <tr>
+                            <th style="width:12%;" class="bg-primary txt-light">{{__('maintenance::maintenance.user')}}</th>
+                            <td style="width:13%;">{{ Auth()->user()->name }}</td>
+                            <th style="width:12%;" class="bg-primary txt-light">{{__('maintenance::maintenance.noRequestsOpen')}}</th>
+                            <td style="width:13%;">{{count($requests)}}</td>
+                            <th style="width:12%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.noRequestsClosed')}}</th>
+                            <td style="width:13%;direction: ltr !important;" >{{ count($requests) }}</td>
+                            <th style="width:12%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.noRequests')}}</th>
+                            <td style="width:13%;">{{count($requests)}}</td>
+                        </tr>
+                        
+                    </tbody>
+                </table>
+            </div>
+        </div>
         <div class="panel panel-default card-view border-panel">
             <div class="refresh-container">
                 <div class="la-anim-1"></div>
@@ -188,7 +188,12 @@
                                       
                                         <td>{{$request->created_at}}</td>
                                         <td>
-                                            @if(!$request->is_accepted == 1)
+                                            <a href="{{url('/maintenance')}}/request/{{$request->id}}" target="_blank">
+                                                    <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
+                                                        <i class="fa fa-folder-open"></i>
+                                                    </button>
+                                                </a>
+                                            @if(!$request->is_accepted)
                                             <a href="{{url('/maintenance')}}/request/{{$request->id}}/edit">
                                                 <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                     <i class="fa fa-pencil"></i>
