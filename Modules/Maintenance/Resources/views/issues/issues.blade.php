@@ -21,11 +21,14 @@
                                     <th>#</th>
                                     <th>{{__('vms::vehicle.store_item_name')}}</th>
                                     <th>{{__('vms::vehicle.quantity')}}</th>
-                                    <th>{{__('maintenance::maintenance.secondary_unit')}}</th>
+                                    @if($storeIssues->type == 'maintenanceDaily')
+                                    <th>{{__('maintenance::maintenance.received_by')}}</th>
+                                    @endif
                                     <th>{{__('maintenance::maintenance.total_price')}} </th>
                                     @if(!$storeIssues->is_saved)
                                     <th>{{__('vms::vehicle.options')}}</th>
                                     @endif
+                                    
                                 </tr>
                                 </thead>
 
@@ -33,11 +36,11 @@
                                 @forelse($storeIssues->issues as $issue)
                                     <tr>
                                         <td>{{$loop->iteration}}</td>
-                                        <td>
-                                            {{$issue->item->item_description }}
-                                        </td>
-                                        <td>{{$issue->secondary_quantity }}</td>
-                                        <td>{{$issue->item->itemSecondaryUnit->unit_name_ar}}</td>
+                                        <td>{{$issue->item->item_description }}</td>
+                                        <td>{{$issue->secondary_quantity }}--{{$issue->item->itemSecondaryUnit->unit_name_ar}}</td>
+                                        @if($storeIssues->type == 'maintenanceDaily')
+                                        <td>{{$issue->receivedBy->employee_name}}</td>
+                                        @endif
                                         <td>{{$issue->total_price}}</td>
                                         @if(!$storeIssues->is_saved)
                                         <td>

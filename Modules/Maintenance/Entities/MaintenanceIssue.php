@@ -4,7 +4,7 @@ namespace Modules\Maintenance\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-
+use App\Employee;
 
 class MaintenanceIssue extends Model
 {
@@ -23,26 +23,32 @@ class MaintenanceIssue extends Model
         'total_price',
         'issue_attachment',
         'issue_notes',
-        'added_by'
+        'added_by',
+        'received_by',
     ];
 
     public function entry()
     {
-        return $this->belongsTo(MaintenanceEntry::class , 'entry_id' );
+        return $this->belongsTo(MaintenanceEntry::class, 'entry_id');
     }
 
     public function item()
     {
-        return $this->belongsTo(MaintenanceItem::class,'item_id');
+        return $this->belongsTo(MaintenanceItem::class, 'item_id');
     }
 
     public function issueOrder()
     {
-        return $this->belongsTo(MaintenanceIssueOrder::class,'issue_order_id');
+        return $this->belongsTo(MaintenanceIssueOrder::class, 'issue_order_id');
     }
+
     public function getOrderDateAttribute()
     {
         return date($this->issueOrder()->first()->date);
+    }
 
+    public function receivedBy()
+    {
+        return $this->belongsTo(Employee::class, 'received_by');
     }
 }

@@ -46,9 +46,9 @@
                                         <th> {{__('maintenance::maintenance.issue_order_date')}}</th>
                                         <th> {{__('maintenance::maintenance.request_status')}}</th>
                                         <th> {{__('maintenance::maintenance.order_cost')}}</th>
-                                        <th> {{__('maintenance::maintenance.notes')}} </th>
                                         <th> {{__('maintenance::maintenance.added_by')}}</th>
-                                        <th> {{__('maintenance::maintenance.added_at')}}</th>
+                                        <th> {{__('maintenance::maintenance.order_type')}}</th>
+                                        <th> {{__('maintenance::maintenance.notes')}} </th>
                                         <th>{{__('maintenance::maintenance.options')}}</th>
                                     </tr>
                                     </thead>
@@ -76,9 +76,10 @@
                                                 @endif
                                             </td>
 
-                                            <td>{{$issueOrder->notes}}</td>
                                             <td>{{$issueOrder->user->name}}</td>
-                                            <td>{{$issueOrder->created_at}}</td>
+                                            <td>{{$issueOrder->type}}</td>
+                                            <td>{{$issueOrder->notes}}</td>
+
                                             <td>
                                                 <a href="{{url('/maintenance')}}/IssueOrders/{{$issueOrder->id}}"
                                                    target="_blank">
@@ -136,8 +137,8 @@
                             @csrf
                             <div class="row">
 
-                                <div class="form-group col-md-12">
-                                    <label class="control-label mb-10 text-left">Issue Oreder Date</label>
+                                <div class="form-group col-md-12" id="dateDiv">
+                                    <label class="control-label mb-10 text-left">Issue Order Date</label>
                                     <div class="input-group date">
                                         <input name="orderDate" id="orderDate" type="text"
                                                class="form-control  orderDatePicker" required>
@@ -149,11 +150,12 @@
                             </div>
                             <div class="row">
                                     <div class="form-group col-md-6">
-                                        <label class="control-label mb-10 text-left">  {{__('maintenance::maintenance.request_type')}} </label>
+                                        <label class="control-label mb-10 text-left">  {{__('maintenance::maintenance.order_type')}} </label>
                                         <select name="issueType" id="IssueType" class="select2 form-control">
                                         <option value="">Choose Issue Order For:</option>
                                         <option value="maintenanceJobOrder">Job Order</option>
                                         <option value="maintenanceRequest">Maintenance Request</option>
+                                        <option value="maintenanceDaily">Daily Store Issues</option>
                                         </select>
                                     </div>
 
@@ -203,10 +205,12 @@
 
                 if($(this).val()=="maintenanceJobOrder")
                 {
+                    $('#dateDiv').show();
+                    $('#orderDate').attr('required');
                     $('#TypeSelect').empty();
                     $('#TypeSelect').append(
                                                 '<label class="control-label mb-10 text-left">  {{__('maintenance::maintenance.JobNumber')}} </label>'+
-                                                '<select name="jobNumber" id="JobNumber" class="select2 form-control">'+
+                                                '<select name="jobNumber" id="JobNumber" class="select2 form-control" required>'+
                                                 '<option value="">Choose Job Order</option>'+
                                                 '@forelse($jobOrders as $job)'+
                                                 '<option value="{{$job->id}}">{{ $job->job_order_number." ".$job->location->ar_name.' '.$job->location->en_name }}</option>'+
@@ -219,10 +223,12 @@
                 }
                 else if($(this).val()=="maintenanceRequest")
                 {
+                    $('#dateDiv').show();
+                    $('#orderDate').attr('required');
                     $('#TypeSelect').empty();
                     $('#TypeSelect').append(
                                                 '<label class="control-label mb-10 text-left">  {{__('maintenance::maintenance.RequestNumber')}} </label>'+
-                                                '<select name="requestNumber" id="RequestNumber" class="select2 form-control">'+
+                                                '<select name="requestNumber" id="RequestNumber" class="select2 form-control" required>'+
                                                 '<option value="">Choose Maintenance Requests</option>'+
                                                 '@forelse($maintenanceRequests as $request)'+
                                                 '<option value="{{$request->id}}">{{ $request->request_number }}</option>'+
@@ -231,7 +237,15 @@
                                                 '</select>'
                                             )
                     $('#RequestNumber').select2();
-                }else
+                }
+                else if($(this).val()=="maintenanceDaily")
+                {
+                    $('#dateDiv').hide();
+                    $('#TypeSelect').empty();
+                    $('#orderDate').removeAttr('required');
+                   
+                }
+                else
                 {
                     $('#TypeSelect').empty();
                 }

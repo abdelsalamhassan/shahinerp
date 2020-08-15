@@ -119,6 +119,7 @@ return [
     'Item Belong To Machine' => 'Item Belong To Machine',
     'General' => 'General',
     'belong_to' => 'Belongs To Machine',
+    'alpha_code' => 'Alpha Code',
 
     //Issues
     'warehouse_outputs' => 'WareHouse Outputs',
@@ -179,6 +180,7 @@ return [
     'choose_emp' => 'Choose Reciever Employee',
     'recived_by' => 'Recieved BY',
     'received_by' => 'Recieved BY',
+    'received' => 'Recieved',
     'closed_at' => 'Closed At',
     'closed_by' => 'Closed By',
     'normal' => 'Normal',
@@ -218,4 +220,14 @@ return [
     'problem' => 'Problem',
     'history_problem' => 'History Problem',
     'choose_history_problem' => 'Choose History Problem',
+    'order_type' => 'Order Type',
+    'created_at' => 'Created At',
+    'attachmentMR' => 'Maintenance Request Attachment',
+    'closed' => 'Closed',
+    'noRequests' => 'Number Of Requests',
+    'noRequestsOpen' => 'Requests Open',
+    'noRequestsAccept' => 'Requests Accept',
+    'noRequestsReject' => 'Requests Reject',
+    'noRequestsClosed' => 'Requests Closed',
+    'noRequestsFinished' => 'Requests Finished',
 ];

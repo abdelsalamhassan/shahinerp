@@ -33,6 +33,26 @@
                                 <div class="form-body">
                                     <div class="row">
                                         <div class="form-group col-md-6">
+                                            <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.storage')}}  </label>
+                                            <select name="storage" id="storage" required class="select2" style="direction: ltr" >
+                                                <option>     {{__('maintenance::maintenance.choose')}}  </option>
+                                                @forelse($storages as $storage)
+                                                    <option value="{{$storage->id}}" @if($storage->id == old('storage')) selected @endif>{{$storage->storage_name_ar}}</option>
+                                                @empty
+                                                @endforelse
+                                            </select>
+                                        </div>
+                                        {{--           End of Item Storage       --}}
+                                        <div class="form-group col-md-6">
+                                            <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.shelve')}}  </label>
+                                            <select name="shelve" id="shelve" required class="select2" style="direction: ltr"   >
+                                            <option>     {{__('maintenance::maintenance.choose')}}  </option>
+                                            </select>
+                                        </div>
+                                        {{--           End of Item Shelve       --}}
+                                    </div>
+                                    <div class="row">
+                                        <div class="form-group col-md-6">
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.item_name')}}</label>
                                             <select name="item_id" id="item_id" required class="select2" style="direction: ltr">
                                                 @forelse($storeItems as $storeItem)
@@ -232,11 +252,23 @@
                                     </form>
                                 @endif
 
+                                    <div class="pull-center">
+
+                                        <a href="{{url('/maintenance')}}/Invoices/{{$purchaseInvoice->id}}/print"
+                                           title="{{__('maintenance::maintenance.print')}}" target="_blank"
+                                           class="btn btn-primary btn-icon-anim " >
+                                            Print Invoice
+                                        </a>
+
+
+                                    </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
+
+
         </div>
     </div>
     <!-- /DataTable Row -->
@@ -245,6 +277,32 @@
 @section('addCustomScripts')
     <script>
         $(document).ready(function(){
+
+            $(document).on('change', '#storage', function () {
+                var storage = $("#storage").val();
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{url('/maintenance')}}/shelves/by/storage",
+                    dataType: 'json',
+                    type: 'POST',
+                    data: {
+                        storage: storage,
+                    },
+                    success: function (res) {
+                        $("#shelve").empty();
+                        $.each(res,function(key,value){
+                            $('#shelve').append($("<option/>", {
+                                value: value.id,
+                                text: value.shelve_name_ar,
+                            }));
+                        });
+                    },
+                    error: function () {}
+                });
+            });
+
             var is_sec_last_changed = false;
             $('input#expiry_date').datetimepicker({
                 format: 'YYYY-MM-DD'

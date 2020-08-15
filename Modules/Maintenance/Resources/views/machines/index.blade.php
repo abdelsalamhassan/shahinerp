@@ -29,11 +29,11 @@
                             @method('POST')
 
                             <div class="form-group col-md-6">
-                                <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.store_name')}} </label>
-                                <select name="maintenance_storage_id" id="maintenance_storage_id" required class="select2" style="direction: ltr" >
+                                <label class="control-label mb-10 text-left">Machine Location </label>
+                                <select name="maintenance_work_location_id" id="maintenance_work_location_id" required class="select2" style="direction: ltr" >
                                     <option> {{__('maintenance::maintenance.machine_location')}} </option>
-                                    @forelse($storages as $storage)
-                                        <option value="{{$storage->id}}" @if($storage->id == old('maintenance_storage_id')) selected @endif>{{$storage->storage_name_ar}}</option>
+                                    @forelse($machineLocations as $storage)
+                                        <option value="{{$storage->id}}" @if($storage->id == old('maintenance_work_location_id')) selected @endif>{{$storage->ar_name}}</option>
                                     @empty
                                     @endforelse
                                 </select>
@@ -122,7 +122,7 @@
                                             </div>
                                         </td>
                                         <td>{{$machine->machine_description}}</td>
-                                        <td>{{$machine->storages->storage_name_ar}}</td>
+                                        <td>{{$machine->workLocation->ar_name}}</td>
                                         <td>
                                             <a href="{{url('/maintenance')}}/machines/{{$machine->id}}/edit">
                                                 <button class="btn btn-success btn-icon-anim btn-square btn-xsm">

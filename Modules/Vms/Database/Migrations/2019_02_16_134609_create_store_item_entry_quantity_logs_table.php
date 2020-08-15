@@ -23,10 +23,10 @@ class CreateStoreItemEntryQuantityLogsTable extends Migration
             $table->integer('store_item_id')->unsigned();
             $table->integer('store_item_entry_id')->unsigned()->nullable();
             $table->integer('vehicle_id')->unsigned()->nullable();
-            $table->decimal('entry_quantity',19,4);
-            $table->decimal('available_quantity',19,4);
-            $table->decimal('entry_unit_price',19,4);
-            $table->decimal('avg_unit_price',19,4);
+            $table->decimal('entry_quantity', 19, 4);
+            $table->decimal('available_quantity', 19, 4);
+            $table->decimal('entry_unit_price', 19, 4);
+            $table->decimal('avg_unit_price', 19, 4);
             $table->integer('parent_quantity_id')->unsigned()->nullable();
             $table->integer('added_by')->unsigned();
 
@@ -36,8 +36,6 @@ class CreateStoreItemEntryQuantityLogsTable extends Migration
             $table->foreign('quantity_id')->references('id')->on('store_item_quantities');
             $table->foreign('vehicle_id')->references('id')->on('vehicles');
             $table->foreign('added_by')->references('id')->on('users');
-
-
 
             $table->timestamps();
             $table->softDeletes();
@@ -51,6 +49,6 @@ class CreateStoreItemEntryQuantityLogsTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('store_item_entry_logs');
+        Schema::dropIfExists('store_item_entry_quantity_logs');
     }
 }

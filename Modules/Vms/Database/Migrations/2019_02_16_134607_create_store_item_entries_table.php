@@ -22,9 +22,9 @@ class CreateStoreItemEntriesTable extends Migration
             $table->integer('purchase_invoice_id')->unsigned()->nullable();
 //            $table->integer('supplier_id')->unsigned()->nullable();
             $table->integer('vehicle_id')->unsigned()->nullable();
-            $table->decimal('quantity',19,4);
-            $table->decimal('unit_price',19,4);
-            $table->decimal('total_price',19,4);
+            $table->decimal('quantity', 19, 4);
+            $table->decimal('unit_price', 19, 4);
+            $table->decimal('total_price', 19, 4);
             $table->text('entry_attachment')->nullable()->default(null);
             $table->text('entry_notes')->nullable()->default(null);
             $table->boolean('is_opening_balance')->default(false);
@@ -50,6 +50,8 @@ class CreateStoreItemEntriesTable extends Migration
      */
     public function down()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('store_item_entries');
+        Schema::enableForeignKeyConstraints();
     }
 }

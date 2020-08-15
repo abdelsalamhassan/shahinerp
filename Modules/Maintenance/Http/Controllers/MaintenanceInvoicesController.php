@@ -13,6 +13,7 @@ use Modules\Maintenance\Entities\MaintenanceItem;
 use Modules\Maintenance\Entities\MaintenanceUnit;
 use Modules\Maintenance\Entities\MaintenancePurchaseRequest;
 use Modules\Maintenance\Entities\MaintenanceSupplier;
+use Modules\Maintenance\Entities\MaintenanceStorage;
 
 class MaintenanceInvoicesController extends Controller
 {
@@ -106,14 +107,14 @@ class MaintenanceInvoicesController extends Controller
         $pageTitle = 'محتويات فاتورة المشتريات';
         $storeItems = MaintenanceItem::with(['itemPrimaryUnit', 'itemSecondaryUnit'])->get();
         $requests = MaintenancePurchaseRequest::where('is_closed', '<>', '1')->where('is_approved', '1')->latest()->get();
-
+        $storages = MaintenanceStorage::all();
         $purchaseInvoice->load([
             'entryItems.item.itemPrimaryUnit',
             'entryItems.item.itemSecondaryUnit',
             'entryItems.PurchaseRequest',
         ]);
 
-        return view('maintenance::invoice.show', compact(['pageTitle', 'purchaseInvoice', 'storeItems', 'requests']));
+        return view('maintenance::invoice.show', compact(['pageTitle', 'purchaseInvoice', 'storeItems', 'requests','storages']));
     }
 
     /**
@@ -307,5 +308,20 @@ class MaintenanceInvoicesController extends Controller
 
             return redirect(url('/maintenance/Invoices/'))->withErrors(['error_msg' => 'فشلت عملية تعديل حالة الموافقة فاتورة الشراء'])->withInput($request->input());
         }
+    }
+
+    public function printInvoice(MaintenanceInvoice $purchaseInvoice)
+    {
+        $pageTitle = 'طباعة فاتوره ';
+        $reportTitle_en = 'Invoice Report';
+        $reportTitle = ' طباعة فاتوره ';
+        $purchaseInvoice->load([
+            'entryItems.item.itemPrimaryUnit',
+            'entryItems.item.itemSecondaryUnit',
+            'entryItems.PurchaseRequest',
+        ]);
+      // dd($purchaseInvoice);
+
+        return view('maintenance::invoice.print', compact('pageTitle','reportTitle_en','reportTitle','purchaseInvoice'));
     }
 }

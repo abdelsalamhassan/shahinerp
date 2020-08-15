@@ -119,6 +119,7 @@ return [
     'Item Belong To Machine' => 'هذا الصنف خاص بماكينه معينه',
     'General' => 'عــام',
     'belong_to' => 'خاص بماكينه',
+    'alpha_code' => 'كود ألفا',
 
     //Issues
     'warehouse_outputs' => 'مخرجات المستودع',
@@ -177,6 +178,7 @@ return [
     'choose_emp' => 'اختر موظف للاستلام',
     'recived_by' => 'تم الاستلام بوساطة موظف رقم',
     'received_by' => 'المستلم',
+    'received' => 'تم الاستلام',
     'closed_at' => 'تاريخ الغلق',
     'closed_by' => 'غلق بواسطة',
     'normal' => 'طبيعي',
@@ -216,4 +218,14 @@ return [
     'problem' => 'المشكلة',
     'history_problem' => 'تاريخ المشكلة',
     'choose_history_problem' => 'اختر المشكلة القديمة',
+    'order_type' => 'نوع امر الاخراج',
+    'created_at' => 'وقت الانشاء',
+    'attachmentMR' => 'مرفقات امر الصيانة',
+    'closed' => 'تم اغلاق الطلب',
+    'noRequests'=>'عدد طلبات صيانة الماكينات',
+    'noRequestsOpen'=>'طلبات الصيانة المفتوحة',
+    'noRequestsAccept'=>'الطلبات الموافق عليها',
+    'noRequestsReject'=>'الطلبات المرفوضة ',
+    'noRequestsClosed'=>'الطلبات المغلقة',
+    'noRequestsFinished'=>'الطلبات المنتهي العمل بها',
 ];

@@ -901,8 +901,7 @@
                                             @csrf
                                             <br><br>
                                             <div class='input-group  col-md-6 datetimepickerDate'>
-                                                <input type='text' name="reportDate" class="form-control"
-                                                       placeholder="تاريخ التقرير"/>
+                                                <input type='text' name="reportDate" class="form-control" placeholder="تاريخ التقرير"/>
                                                 <span class="input-group-addon">
                 <span class="glyphicon glyphicon-calendar"></span>
                 </span>

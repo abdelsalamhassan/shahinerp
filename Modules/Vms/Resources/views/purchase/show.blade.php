@@ -74,7 +74,7 @@
                                                 </div>
                                                 <div class="row">
                                                     <div class="form-group col-md-4">
-                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_notes')}}</label>
+                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.notes')}}</label>
 
                                                         <textarea name="item_notes" id="item_notes" class="form-control" rows="3" style="resize: none;"></textarea>
                                                     </div>
@@ -127,7 +127,7 @@
                                                 </div>
                                                 <div class="row">
                                                     <div class="form-group col-md-4">
-                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_notes')}}</label>
+                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.notes')}}</label>
 
                                                         <textarea name="service_notes" class="form-control" rows="3" style="resize: none;"></textarea>
                                                     </div>
@@ -203,7 +203,7 @@
                                             <td>{{$loop->iteration}}</td>
                                             <td>{{ $item->storeItem->itemType->item_type_name }}</td>
                                             <td>{{ $item->storeItem->item_specifications }}</td>
-                                            <td>{{ $item->storeItem->itemTrademark->trademark_name }}</td>
+                                            <td>@if($item->storeItem->itemTrademark){{ $item->storeItem->itemTrademark->trademark_name }}@endif</td>
                                             {{--<td>{{ $item->storeItem->item_description }}</td>--}}
                                             <td>{{ $item->storeItem->itemUnit->item_unit_name }}</td>
                                             <td>{{ $item->quantity }}</td>

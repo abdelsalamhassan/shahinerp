@@ -26,7 +26,7 @@
                             @method('PUT')
 
                             <div class="form-group">
-                                <label for="">{{__('maintenance::maintenance.request_number')}}   </label>
+                                <label for="">{{__('maintenance::maintenance.request_number')}}  </label>
                                 <input type="number" name="request_number" class="form-control input-sm " value="{{$order->request_number}}" disabled>
                             </div>
                             <div class="form-group">
@@ -37,6 +37,28 @@
                                         <option value="{{$machine->id}}" {{$machine->id == $order->maintenance_machine_id ? 'selected' :'' }}> {{$machine->machine->machine_description}}</option>
                                     @endforeach
                                 </select>
+                            </div>
+                            <div class="form-group col-md-3">
+                                <label> {{__('maintenance::maintenance.problem_condition')}}</label>
+                                <div class="form-group">
+                                    <label for="problem_history">{{__('maintenance::maintenance.new')}} </label>
+                                    <input name="problem_history" type="checkbox" value="1" class="js-switch js-switch-1"  data-color="#76c880" data-secondary-color="#ed6f56"{{ (old('problem_history')) ? 'checked' : ''}}/>
+                                    <label for="problem_history"> {{__('maintenance::maintenance.old')}}  </label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group col-md-4">
+                                <label for="">{{__('maintenance::maintenance.history_problem')}} </label>
+                                <select name="maintenance_machine_id" id="maintenance_machine_id" class="select2"
+                                        style="direction: ltr">
+                                    <option value="">{{__('maintenance::maintenance.choose_history_problem')}} </option>
+                                    @foreach($user_machines as $machine)
+                                        <option value="{{$machine->id}}"
+                                                @if($machine->id == old('maintenance_machine_id')) selected @endif > {{@$machine->machine->machine_description}}</option>
+
+                                    @endforeach
+                                </select>
+                            </div>
                             </div>
 
                             <div class="mt-25 form-group">

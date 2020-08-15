@@ -169,6 +169,9 @@
             <th colspan="12" class="head_table" style="text-align:center;">
                 <p style="font-size:12px;font-family:Droidkufi;"> تقرير المورد </p>
                 <p style="font-size:12px;margin-top:-10px;">Supplier Report</p>
+                <p style="font-size:12px;margin-top:-10px; color: #1b4b72">
+                    {{$start_date}}/ تاريخ بداية التقرير/{{$end_date}}---   تاريخ نهاية التقرير
+                </p>
             </th>
         </tr>
         <tr style="background:#eee;">
