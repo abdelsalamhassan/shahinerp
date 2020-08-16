@@ -26,6 +26,8 @@ use Illuminate\Support\Facades\Validator;
 use function in_array;
 use function intval;
 use function is_null;
+use Modules\Vms\Entities\PurchaseInvoice;
+use Modules\Vms\Entities\PurchaseInvoiceItem;
 use Modules\Vms\Entities\StoreItem;
 use Modules\Vms\Entities\StoreItemClassification;
 use Modules\Vms\Entities\StoreItemEntry;
@@ -2043,12 +2045,12 @@ class VehicleController extends Controller
         }
         $data = Excel\Facades\Excel::toArray(new RowsImport,$filePath);
         $audit_data = $data[0];
-//        dd($audit_data);
         $classes    = [];
         $types      = [];
         $units      = [];
         DB::beginTransaction();
         try{
+            $invoice = PurchaseInvoice::findOrFail(1);
             for($counter = 1;$counter < count($audit_data);$counter++){
                 if(!isset($classes[trim($audit_data[$counter][2])])){
                     $itemClassification = new StoreItemClassification([
@@ -2091,30 +2093,60 @@ class VehicleController extends Controller
                 ]);
                 $storeItem->save();
 
-                $itemEntry = new StoreItemEntry([
-                    'store_item_id'         => $storeItem->id,
-                    'purchase_requester_id' => null,
-                    'purchase_request_id'   => null,
-                    'purchase_invoice_id'   => null,
-                    'vehicle_id'            => null,
-                    'quantity'              => intval($audit_data[$counter][7]),
-                    'unit_price'            => round(doubleval($audit_data[$counter][6]),2),
-                    'total_price'           => round(doubleval($audit_data[$counter][6]) * intval($audit_data[$counter][7]),2),
-                    'is_opening_balance'    => true,
-                    'added_by'              => Auth::user()->id
-                ]);
-                $itemEntry->save();
-                $quantity = new StoreItemQuantity([
-                    'store_item_id'         => $storeItem->id,
-                    'vehicle_id'            => null,
-                    'entry_quantity'        => intval($audit_data[$counter][7]),
-                    'available_quantity'    => intval($audit_data[$counter][7]),
-                    'entry_unit_price'      => round(doubleval($audit_data[$counter][6]),2),
-                    'avg_unit_price'        => round(doubleval($audit_data[$counter][6]),2),
-                    'added_by'              => Auth::user()->id
-                ]);
-                $itemEntry->storeQuantity()->save($quantity);
+                $quantity   = intval($audit_data[$counter][7]);
+                $unitPrice  = round(doubleval($audit_data[$counter][6]),2);
+                $totPrice   = round(doubleval($audit_data[$counter][6]) * intval($audit_data[$counter][7]),2);
+                if($quantity > 0){
+                    $invoiceItem = new PurchaseInvoiceItem([
+                        'invoice_id'                => 1,
+                        'store_item_id'             => $storeItem->id,
+                        'purchase_requester_id'     => null,
+                        'purchase_request_id'       => null,
+                        'vehicle_id'                => null,
+                        'quantity'                  => $quantity,
+                        'unit_price_without_vat'    => $unitPrice,
+                        'vat_percentage'            => 0,
+                        'unit_price_vat_amount'     => 0,
+                        'unit_price'                => $unitPrice,
+                        'total_price_without_vat'   => $totPrice,
+                        'total_price'               => $totPrice,
+                        'item_notes'                => null,
+                        'added_by'                  => Auth::user()->id
+                    ]);
+                    $invoiceItem->save();
+                    /*$itemEntry = new StoreItemEntry([
+                        'store_item_id'         => $storeItem->id,
+                        'purchase_requester_id' => null,
+                        'purchase_request_id'   => null,
+                        'purchase_invoice_id'   => 1,
+                        'vehicle_id'            => null,
+                        'quantity'              => $quantity,
+                        'unit_price'            => $unitPrice,
+                        'total_price'           => $totPrice,
+                        'is_opening_balance'    => true,
+                        'added_by'              => Auth::user()->id
+                    ]);
+                    $itemEntry->save();
+                    $quantity = new StoreItemQuantity([
+                        'store_item_id'         => $storeItem->id,
+                        'vehicle_id'            => null,
+                        'entry_quantity'        => $quantity,
+                        'available_quantity'    => $quantity,
+                        'entry_unit_price'      => $unitPrice,
+                        'avg_unit_price'        => $unitPrice,
+                        'added_by'              => Auth::user()->id
+                    ]);
+                    $itemEntry->storeQuantity()->save($quantity);*/
+                }
             }
+
+            $tot_invoice = $invoice->items()->sum('total_price');
+            $invoice->total_amount_without_vat  = $tot_invoice;
+            $invoice->total_amount              = $tot_invoice;
+            $invoice->vat_amount                = 0;
+            $invoice->vat_percentage            = 0;
+            $invoice->save();
+
             DB::commit();
             return back()->with('success_msg','تمت معالجة بيانات الملف بنجاح');
         }catch (Exception $e){
