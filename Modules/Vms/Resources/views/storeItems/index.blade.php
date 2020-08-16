@@ -137,7 +137,7 @@
                                             <td>{{$storeItem->itemType->itemClassification->item_class_name}}</td>
                                             <td>{{$storeItem->itemType->item_type_name}}</td>
                                             <td>{{$storeItem->item_specifications}}</td>
-                                            <td>{{$storeItem->itemTrademark->trademark_name}}</td>
+                                            <td>@if($storeItem->itemTrademark){{$storeItem->itemTrademark->trademark_name}}@endif</td>
                                             {{--<td>{{$storeItem->item_description }}</td>--}}
                                             <td>{{$storeItem->itemUnit->item_unit_name }}</td>
                                             <td>@if(!is_null($storeItem->maximum_quantity)){{$storeItem->maximum_quantity}}@else{{'--'}}@endif</td>

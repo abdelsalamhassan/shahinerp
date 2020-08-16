@@ -37,7 +37,7 @@
                                         <td>{{$loop->iteration}}</td>
                                         <td>{{ $issue->storeItem->itemType->item_type_name }}</td>
                                         <td>{{ $issue->storeItem->item_specifications }}</td>
-                                        <td>{{ $issue->storeItem->itemTrademark->trademark_name }}</td>
+                                        <td>@if($issue->storeItem->itemTrademark){{ $issue->storeItem->itemTrademark->trademark_name }}@endif</td>
                                         {{--<td>{{ $issue->storeItem->item_description }}</td>--}}
                                         <td>{{ $issue->storeItem->itemUnit->item_unit_name }}</td>
                                         <td>{{$issue->quantity}}</td>

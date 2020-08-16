@@ -47,12 +47,12 @@
                                             <td>{{ $loop->iteration }}</td>
                                             <td>{{ $entry->storeItem->itemType->item_type_name }}</td>
                                             <td>{{ $entry->storeItem->item_specifications }}</td>
-                                            <td>{{ $entry->storeItem->itemTrademark->trademark_name }}</td>
+                                            <td>@if($entry->storeItem->itemTrademark){{ $entry->storeItem->itemTrademark->trademark_name }}@endif</td>
                                             {{--<td>{{ $entry->storeItem->item_description_ar }}</td>--}}
                                             <td>{{$entry->quantity}}</td>
                                             <td>@if($entry->purchaseRequest){{$entry->purchaseRequest->request_number}}@else {{'--'}} @endif</td>
-                                            <td>{{$entry->purchaseInvoice->invoice_number}}</td>
-                                            <td>{{$entry->purchaseInvoice->supplier->supplier_name_ar}}</td>
+                                            <td>@if($entry->purchaseInvoice){{$entry->purchaseInvoice->invoice_number}}@endif</td>
+                                            <td>@if($entry->purchaseInvoice){{$entry->purchaseInvoice->supplier->supplier_name_ar}}@endif</td>
                                             <td>{{$entry->unit_price}}</td>
                                             <td>{{$entry->total_price}}</td>
                                             <td>
