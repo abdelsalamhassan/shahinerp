@@ -283,12 +283,13 @@
 @section('addCustomScripts')
     <script>
         $(document).ready(function () {
+
             $('button.result').click(function () {
                 var clickedButton = $(this);
                 swal({
                     title: "هل تريد حقا حذف العنصر ؟",
                     text: "سيتم حذف العنصر نهائيا من النظام",
-                    type: "warning",
+                    type: "error",
                     showCancelButton: true,
                     dangerMode: true,
                     confirmButtonText: "حذف العنصر",
@@ -307,11 +308,11 @@
                 var clickedButton = $(this);
                 swal({
                     title: "Open Problem Policy",
-                    text: "Maintenance Work Will be Starting again Soon",
-                    type: "warning",
+                    text: "Maintenance Work Will be Starting again !!",
+                    type: "error",
                     showCancelButton: true,
                     dangerMode: true,
-                    confirmButtonText: "reOpen",
+                    confirmButtonText: "ReOpen",
                     cancelButtonText: "Cancel",
                     closeOnConfirm: false
                 }, function (isConfirmed) {
@@ -328,10 +329,10 @@
                 swal({
                     title: "Receive Problem Solved",
                     text: "Maintenance Work Finished And Your Request Will Be Closed",
-                    type: "info",
+                    type: "success",
                     showCancelButton: true,
                     dangerMode: true,
-                    confirmButtonText: "received",
+                    confirmButtonText: "Received",
                     cancelButtonText: "Cancel",
                     closeOnConfirm: false
                 }, function (isConfirmed) {

@@ -146,7 +146,7 @@ class MaintenanceRequestsController extends Controller
         if (!Auth::user()->hasPermission('Job Orders', 'Read')) {
             abort(403);
         }
-        $pageTitle = 'تفاصيل أمر صيانة الماكينة';
+        $pageTitle = __('maintenance::maintenance.MRDetails');
         $maintenanceRequest->load(['formanCreator', 'maintenanceLabor','formanReceiver','maintenanceEngineer','productionEngineer' ,'works.user', 'works.employee']);
         $employees = Employee::where([
             'current_state' => 1,
