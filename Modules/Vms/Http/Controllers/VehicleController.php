@@ -27,6 +27,7 @@ use function in_array;
 use function intval;
 use function is_null;
 use Modules\Vms\Entities\PurchaseInvoice;
+use Modules\Vms\Entities\PurchaseInvoiceItem;
 use Modules\Vms\Entities\StoreItem;
 use Modules\Vms\Entities\StoreItemClassification;
 use Modules\Vms\Entities\StoreItemEntry;
@@ -2112,6 +2113,7 @@ class VehicleController extends Controller
                         'item_notes'                => null,
                         'added_by'                  => Auth::user()->id
                     ]);
+                    $invoiceItem->save();
                     /*$itemEntry = new StoreItemEntry([
                         'store_item_id'         => $storeItem->id,
                         'purchase_requester_id' => null,
@@ -2135,14 +2137,16 @@ class VehicleController extends Controller
                         'added_by'              => Auth::user()->id
                     ]);
                     $itemEntry->storeQuantity()->save($quantity);*/
-
-                    $invoice->total_amount_without_vat  =  $invoice->total_amount_without_vat + $totPrice;
-                    $invoice->total_amount              =  $invoice->total_amount + $totPrice;
-                    $invoice->vat_amount                =  0;
-                    $invoice->vat_percentage            =  0;
-
                 }
             }
+
+            $tot_invoice = $invoice->items()->sum('total_price');
+            $invoice->total_amount_without_vat  = $tot_invoice;
+            $invoice->total_amount              = $tot_invoice;
+            $invoice->vat_amount                = 0;
+            $invoice->vat_percentage            = 0;
+            $invoice->save();
+
             DB::commit();
             return back()->with('success_msg','تمت معالجة بيانات الملف بنجاح');
         }catch (Exception $e){
