@@ -14,32 +14,41 @@
                     <div  class="panel-body">
                         <div class="col-md-12">
                             <div class="form-group">
-                                <label class="control-label mb-10 text-left">{{-- {{__('vms::vehicle.vehicle_data')}}--}} بيانات امر العمل </label> 
+                                <label class="control-label mb-10 text-left"> {{__('maintenance::maintenance.RDetails')}} </label> 
                             </div>
                             <div class="table-wrap">
                                 <div class="table-responsive">
                                     <table class="table table-condensed table-hover table-bordered display txt-center">
                                         <tbody>
                                             <tr>
-                                                <th style="width:7%;" class="bg-primary txt-light">{{__('vms::vehicle.vjob_number')}}</th>
-                                                <td style="width:11%;">{{ $maintenanceRequest->job_order_number }}</td>
-                                                <th style="width:7%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.Job_location')}}</th>
-                                                <td style="width:11%;direction: ltr !important;" >{{  $maintenanceRequest->location->en_name.'/'.$maintenanceRequest->location->ar_name}}</td>
+                                                <th style="width:7%;" class="bg-primary txt-light">{{__('maintenance::maintenance.request_number')}}</th>
+                                                <td style="width:11%;">{{ $maintenanceRequest->request_number }}</td>
                                                 <th style="width:7%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.date')}}</th>
-                                                <td style="width:11%;">{{$maintenanceRequest->job_order_date}}</td>
+                                                <td style="width:11%;">{{$maintenanceRequest->request_date}}</td>
                                                 <th style="width:7%;" class="bg-primary txt-light">{{__('maintenance::maintenance.added_by')}}</th>
-                                                <td style="width:11%;">{{ $maintenanceRequest->user->name }}</td>
+                                                <td style="width:11%;">{{ $maintenanceRequest->formanCreator->name }}</td>
                                             </tr>
+
+                                            @if($maintenanceRequest->is_accepted)
+                                                <tr>
+                                                    <th style="width:20%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.accepted_by')}}</th>
+                                                    <td style="width:30%;direction: ltr !important;" >{{$maintenanceRequest->maintenanceLabor->name }}</td>
+                                                    <th style="width:20%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.accepted_at')}}</th>
+                                                    <td style="width:30%;">{{ $maintenanceRequest->accepted_at }}</td>
+                                                </tr>
+                                            @endif
                                             @if($maintenanceRequest->is_closed)
                                                 <tr>
                                                     <th style="width:7%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.received_by')}}</th>
-                                                    <td style="width:11%;direction: ltr !important;" >{{$maintenanceRequest->receivedBy->employee_number }} - {{$maintenanceRequest->receivedBy->employee_name }}</td>
+                                                    <td style="width:11%;direction: ltr !important;" >{{$maintenanceRequest->formanReceive->name }}</td>
                                                     <th style="width:7%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.closed_by')}}</th>
-                                                    <td style="width:11%;">{{ $maintenanceRequest->maintaenanceManager->name }}</td>
+                                                    <td style="width:11%;">{{ $maintenanceRequest->maintaenanceSystemManager->name }}</td>
                                                     <th style="width:7%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.closed_at')}}</th>
                                                     <td style="width:11%;direction: ltr !important;" >{{ $maintenanceRequest->closed_at }}</td>
                                                     <th style="width:7%;" class="bg-primary txt-light">{{__('maintenance::maintenance.total_price')}}</th>
-                                                    <td style="width:11%;">{{ $maintenanceRequest->total_amount }}</td>
+                                                    <td style="width:11%;">{{ $maintenanceRequest->total_price }}</td>
+                                                    <th style="width:7%;" class="bg-primary txt-light">{{__('maintenance::maintenance.maintenance_time')}}</th>
+                                                    <td style="width:11%;">{{ $maintenanceRequest->maintenance_time }}</td>
                                                 </tr>
                                             @endif
 
@@ -50,209 +59,258 @@
                             <div class="seprator-block"></div>
                             <div class="form-wrap">
                                 <div class="form-body">
+                                    <div class="row">                                                                                                                                                  
+                                            <div class="form-group col-md-6">
+                                                <label> {{__('maintenance::maintenance.problem_condition')}}</label>
+                                                <div class="form-group">
+                                                    <label for="problem_history">{{__('maintenance::maintenance.new')}} </label>
+                                                    <input name="problem_history" type="checkbox" value="1" class="js-switch js-switch-1"  data-color="#76c880" data-secondary-color="#ed6f56"{{ (old('problem_history')) ? 'checked' : ''}}/>
+                                                    <label for="problem_history"> {{__('maintenance::maintenance.old')}}  </label>
+                                                </div>
+                                            </div>
+                            
+                                            <div class="form-group col-md-6">
+                                                <label for="">{{__('maintenance::maintenance.history_problem')}} </label>
+                                                <select name="maintenance_machine_id" id="maintenance_machine_id" class="select2"
+                                                        style="direction: ltr">
+                                                    <option value="">{{__('maintenance::maintenance.choose_history_problem')}} </option>
+                                                    @foreach($problemHistory as $machine)
+                                                        <option value="{{$machine->id}}"
+                                                                @if($machine->id == old('maintenance_machine_id')) selected @endif > {{@$machine->machine->machine_description}}</option>
+                                                    @endforeach
+                                                </select>
+                                            </div>
+                                    </div>
                                     <div class="row">
                                         <div class="form-group col-md-6">
-                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.job_order_problem')}}</label>
-                                        <textarea name="job_order_problem" id="job_order_problem" form="frm_save_job_data" class="form-control" rows="5" style="resize: none;" form="frm_save_job_data" @if($maintenanceRequest->is_closed) disabled @endif @if($maintenanceRequest->job_order_problem) readonly @endif value="{{$maintenanceRequest->job_order_problem}}">{{$maintenanceRequest->job_order_problem}}</textarea>
+                                            <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.job_order_problem')}}</label>
+                                        <textarea name="job_order_problem" id="job_order_problem" form="frm_save_job_data" class="form-control" rows="10" style="resize: none;"  disabled  ">{{$maintenanceRequest->problem}}</textarea>
                                         </div>
                                         <div class="form-group col-md-6">
-                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.inspection_before_work')}}</label>
-                                            <textarea name="inspection_before_work" id="inspection_before_work" form="frm_save_job_data" class="form-control" rows="5" style="resize: none;" form="frm_save_job_data" @if($maintenanceRequest->is_closed) disabled @endif @if($maintenanceRequest->inspection_before_work) readonly @endif value="{{$maintenanceRequest->inspection_before_work}}">{{$maintenanceRequest->inspection_before_work}}</textarea>
+                                            <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.inspection_before_work')}}</label>
+                                            <textarea name="inspection_before_work" id="inspection_before_work" form="frm_save_job_data" class="form-control" rows="10" style="resize: none;"  disabled ">{{$maintenanceRequest->inspection_before_work}}</textarea>
                                         </div>
                                     </div>
-                                </div>
-                            </div>
-                            @if(!$maintenanceRequest->is_closed)
-                            <div class="seprator-block"></div>
-                            <h6>{{__('إضافة الخدمات')}}</h6>
-                            <hr class="light-grey-hr" />
-                           <div  class="pills-struct">
-                                <ul role="tablist" class="nav nav-pills nav-pills-rounded" id="job_order_add_work_menu">
-                                    <li class="active" role="presentation"><a aria-expanded="true" data-toggle="tab" id="add_human_work_table_lnk" role="tab" href="#add_human_work_table_tab" aria-expanded="false">{{__('الكادر البشرى')}}</a></li>
-
-                                </ul>
-                                <div class="tab-content" id="job_order_add_work_tab">
-                                    <div id="add_human_work_table_tab" class="tab-pane fade  active in" role="tabpanel">
-                                        <div class="form-wrap">
-                                            <form action="{{url('/maintenance')}}/JobOrders/{{$maintenanceRequest->id}}/addHumanWork" method="post"{{-- enctype="multipart/form-data"--}}>
-                                                @csrf
-                                                <div class="row">
-                                                    <div class="form-group col-md-4 form-inline">
-                                                        <label class="control-label mb-10 text-left">إسم الموظف</label>
-                                                        <select name="employee_id" id="job_work_employee_id" class="form-control select2" required>
-                                                            @forelse($employees as $employee)
-                                                                <option value="{{$employee->id}}" >{{$employee->employee_number }} - {{$employee->employee_name }}</option>
-                                                            @empty
-                                                            @endforelse
-                                                        </select>
+                                    <div class="row"> 
+                                        <div class="form-group col-md-4"></div>
+                                        <div class="form-group col-md-4">
+                                            @if( $maintenanceRequest->is_accepted === null )
+                                               
+                                                <form class="btn-group" method="post" action="{{url('/maintenance')}}/requests/manager_approve/{{$maintenanceRequest->id}}" >
+                                                    @method('PUT')
+                                                    @csrf 
+                                                    <div class="btn-group-sm"> 
+                                                        <button  type="button" class=" accept btn btn-success btn-lg btn-anim submit_button" > <i class="glyphicon glyphicon-check"></i><span class="btn-text">{{__('maintenance::maintenance.acceptRequest')}}</span> </button><br>
                                                     </div>
-                                                    <div class="form-group col-md-4">
-                                                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}الوقت المستغرق</label>
-                                                        <div class="form-inline">
-                                                            <input name="work_hours" id="work_hours" type="number" min="0"  class="form-control input-sm float-left" placeholder="HH" required >
-                                                            <span class="bold">:</span>
-                                                            <input name="work_minutes" id="work_minutes" type="number" min="0" max="59" class="form-control input-sm" placeholder="MM" required >
+                                                </form>
+                                                <form class="btn-group" method="post" action="{{url('/maintenance')}}/requests/manager_reject/{{$maintenanceRequest->id}}" >
+                                                    @method('PUT')
+                                                    @csrf 
+                                                    <div class="btn-group-sm">  
+                                                        <button type="button" class="  reject btn btn-danger btn-lg btn-anim submit_button" > <i class="glyphicon glyphicon-remove"></i><span class="btn-text">{{__('maintenance::maintenance.rejectRequest')}}</span> </button><br>
+                                                    </div>
+                                                </form>
+                                            @endif
+                                        </div>
+                                        <div class="form-group col-md-4"></div>
+                                    </div>
+                            </div>
+                        </div>
+                        @if($maintenanceRequest->is_accepted)
+                                @if(!$maintenanceRequest->is_closed)
+                                <div class="seprator-block"></div>
+                                <h6>{{__('إضافة الخدمات')}}</h6>
+                                <hr class="light-grey-hr" />
+                            <div  class="pills-struct">
+                                    <ul role="tablist" class="nav nav-pills nav-pills-rounded" id="job_order_add_work_menu">
+                                        <li class="active" role="presentation"><a aria-expanded="true" data-toggle="tab" id="add_human_work_table_lnk" role="tab" href="#add_human_work_table_tab" aria-expanded="false">{{__('الكادر البشرى')}}</a></li>
+
+                                    </ul>
+                                    <div class="tab-content" id="job_order_add_work_tab">
+                                        <div id="add_human_work_table_tab" class="tab-pane fade  active in" role="tabpanel">
+                                            <div class="form-wrap">
+                                                <form action="{{url('/maintenance')}}/JobOrders/{{$maintenanceRequest->id}}/addHumanWork" method="post"{{-- enctype="multipart/form-data"--}}>
+                                                    @csrf
+                                                    <div class="row">
+                                                        <div class="form-group col-md-4 form-inline">
+                                                            <label class="control-label mb-10 text-left">إسم الموظف</label>
+                                                            <select name="employee_id" id="job_work_employee_id" class="form-control select2" required>
+                                                                @forelse($employees as $employee)
+                                                                    <option value="{{$employee->id}}" >{{$employee->employee_number }} - {{$employee->employee_name }}</option>
+                                                                @empty
+                                                                @endforelse
+                                                            </select>
+                                                        </div>
+                                                        <div class="form-group col-md-4">
+                                                            <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}الوقت المستغرق</label>
+                                                            <div class="form-inline">
+                                                                <input name="work_hours" id="work_hours" type="number" min="0"  class="form-control input-sm float-left" placeholder="HH" required >
+                                                                <span class="bold">:</span>
+                                                                <input name="work_minutes" id="work_minutes" type="number" min="0" max="59" class="form-control input-sm" placeholder="MM" required >
+                                                            </div>
                                                         </div>
                                                     </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="form-group col-md-4">
-                                                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_notes')--}}العمل المنجز</label>
-                                                        <textarea name="work_description" id="work_description" class="form-control" rows="3" style="resize: none;" required></textarea>
+                                                    <div class="row">
+                                                        <div class="form-group col-md-4">
+                                                            <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_notes')--}}العمل المنجز</label>
+                                                            <textarea name="work_description" id="work_description" class="form-control" rows="3" style="resize: none;" required></textarea>
+                                                        </div>
                                                     </div>
-                                                </div>
-                                                <div class="form-group pt-30 col-md-2">
-                                                    <button type="submit" class="btn btn-primary btn-icon-anim">إضافة</button>
-                                                </div>
-                                            </form>
-                                        </div>
-                                    </div>
-                                     
-                                </div>
-                            </div>
-                            <div class="clearfix"></div>
-                            @endif
-                            <div class="seprator-block"></div>
-                            <h6>{{__('قطع الغيار والخدمات')}}</h6>
-                            <hr class="light-grey-hr" />
-                            <div  class="pills-struct">
-                                <ul role="tablist" class="nav nav-pills nav-pills-rounded" id="job_order_work_menu">
-                                   <li class="active" role="presentation"><a  data-toggle="tab" id="human_work_table_lnk" role="tab" href="#human_work_table_table_tab" aria-expanded="true">{{--__('vms::vehicle.VehicleItems')--}}الأعمال المنجزة</a></li>
-                                     @if($storeIssues) 
-                                     <li role="presentation"><a aria-expanded="false"  data-toggle="tab" role="tab" id="issue_quantities_tab_lnk" href="#issue_quantities_table_tab">{{__(' المواد و قطع الغيار')}}</a></li>
-                                     @endif
-                                    
-                                </ul>
-                                <div class="tab-content" id="job_order_work_tab">
-                                    
-                                    <div id="human_work_table_table_tab" class="tab-pane fade  active in" role="tabpanel">
-                                        <div class="table-wrap">
-                                            <div class="table-responsive">
-                                                <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
-                                                    <thead class="bg-primary txt-light">
-                                                    <tr>
-                                                        <th>#</th>
-                                                        <th>{{--__('vms::vehicle.arabic_material_unit')--}}بيانات الموظف</th>
-                                                        <th>{{--__('vms::vehicle.arabic_material_unit')--}}العمل المنجز</th>
-                                                        <th>{{--__('vms::vehicle.arabic_material_unit')--}}مدة العمل</th>
-                                                        <th>{{--__('vms::vehicle.arabic_material_unit')--}}تكلفة ساعة العمل</th>
-                                                        <th>{{--__('vms::vehicle.arabic_material_unit')--}}إجمالى التكلفة</th>
-                                                        <th>{{__('vms::vehicle.added_by')}}</th>
-                                                        <th>{{__('vms::vehicle.added_date')}}</th>
-                                                        <th>{{__('vms::vehicle.options')}}</th>
-                                                    </tr>
-                                                    </thead>
-
-                                                    <tbody>
-                                                    @forelse($works as $work)
-                                                        <tr>
-                                                            <td>{{$loop->iteration}}</td>
-                                                            <td>{{$work->employee->employee_number}} - {{$work->employee->employee_name}}</td>
-                                                            <td>{{$work->work_description}}</td>
-                                                            <td style="direction: ltr !important;">{{str_pad($work->work_hours,2,'0',STR_PAD_LEFT)}} : {{str_pad($work->work_minutes,2,'0',STR_PAD_LEFT)}}</td>
-                                                            <td>{{$work->hour_salary}}</td>
-                                                            <td>{{$work->total_work_cost}}</td>
-                                                            <td>{{$work->user->name}}</td>
-                                                            <td>{{$work->created_at}}</td>
-                                                            <td>
-                                                                @if(!$maintenanceRequest->is_closed)
-                                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/JobWork/{{$work->id}}">
-                                                                    @csrf
-                                                                    @method('DELETE')
-                                                                    <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
-                                                                        <i class="fa fa-trash"></i>
-                                                                    </button>
-                                                                </form>
-                                                                @endif
-                                                            </td>
-                                                        </tr>
-                                                    @empty
-                                                    @endforelse
-                                                    </tbody>
-                                                </table>
+                                                    <div class="form-group pt-30 col-md-2">
+                                                        <button type="submit" class="btn btn-primary btn-icon-anim">إضافة</button>
+                                                    </div>
+                                                </form>
                                             </div>
                                         </div>
+                                        
                                     </div>
-                                    @if($storeIssues)
-                                    <div id="issue_quantities_table_tab" class="tab-pane fade " role="tabpanel"> 
-                                    @include('maintenance::issues.issues')
-                                    </div>
-                                    @endif
-
                                 </div>
-                            </div>
-
-                            <div class="form-wrap">
-                                @if(!$maintenanceRequest->is_closed)
-                                <form action="{{url('/maintenance')}}/JobOrders/{{$maintenanceRequest->id}}/save" method="post" name="frm_save_job_data" id="frm_save_job_data">
-                                    @csrf
+                                <div class="clearfix"></div>
                                 @endif
-                                    <div class="form-body">
-                                        <div class="row">
-                                            <div class="form-group col-md-6">
-                                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.work_performed')}}</label>
-                                                <textarea name="work_performed" id="work_performed" form="frm_save_job_data" class="form-control" rows="5" style="resize: none;" @if($maintenanceRequest->is_closed) disabled @endif @if($maintenanceRequest->work_performed) readonly @endif value="{{$maintenanceRequest->work_performed}}">{{$maintenanceRequest->work_performed}}</textarea>
-                                            </div>
-                                            <div class="form-group col-md-6">
-                                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.inspection_after_work')}}</label>
-                                                <textarea name="inspection_after_work" form="frm_save_job_data" id="inspection_after_work" class="form-control" rows="5" style="resize: none;" @if($maintenanceRequest->is_closed) disabled @endif @if($maintenanceRequest->inspection_after_work) readonly @endif   value="{{$maintenanceRequest->inspection_after_work}}">{{$maintenanceRequest->inspection_after_work}}</textarea>
+                                <div class="seprator-block"></div>
+                                <h6>{{__('قطع الغيار والخدمات')}}</h6>
+                                <hr class="light-grey-hr" />
+                                <div  class="pills-struct">
+                                    <ul role="tablist" class="nav nav-pills nav-pills-rounded" id="job_order_work_menu">
+                                    <li class="active" role="presentation"><a  data-toggle="tab" id="human_work_table_lnk" role="tab" href="#human_work_table_table_tab" aria-expanded="true">{{--__('vms::vehicle.VehicleItems')--}}الأعمال المنجزة</a></li>
+                                        @if($storeIssues) 
+                                        <li role="presentation"><a aria-expanded="false"  data-toggle="tab" role="tab" id="issue_quantities_tab_lnk" href="#issue_quantities_table_tab">{{__(' المواد و قطع الغيار')}}</a></li>
+                                        @endif
+                                        
+                                    </ul>
+                                    <div class="tab-content" id="job_order_work_tab">
+                                        
+                                        <div id="human_work_table_table_tab" class="tab-pane fade  active in" role="tabpanel">
+                                            <div class="table-wrap">
+                                                <div class="table-responsive">
+                                                    <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
+                                                        <thead class="bg-primary txt-light">
+                                                        <tr>
+                                                            <th>#</th>
+                                                            <th>{{--__('vms::vehicle.arabic_material_unit')--}}بيانات الموظف</th>
+                                                            <th>{{--__('vms::vehicle.arabic_material_unit')--}}العمل المنجز</th>
+                                                            <th>{{--__('vms::vehicle.arabic_material_unit')--}}مدة العمل</th>
+                                                            <th>{{--__('vms::vehicle.arabic_material_unit')--}}تكلفة ساعة العمل</th>
+                                                            <th>{{--__('vms::vehicle.arabic_material_unit')--}}إجمالى التكلفة</th>
+                                                            <th>{{__('vms::vehicle.added_by')}}</th>
+                                                            <th>{{__('vms::vehicle.added_date')}}</th>
+                                                            <th>{{__('vms::vehicle.options')}}</th>
+                                                        </tr>
+                                                        </thead>
+
+                                                        <tbody>
+                                                        @forelse($works as $work)
+                                                            <tr>
+                                                                <td>{{$loop->iteration}}</td>
+                                                                <td>{{$work->employee->employee_number}} - {{$work->employee->employee_name}}</td>
+                                                                <td>{{$work->work_description}}</td>
+                                                                <td style="direction: ltr !important;">{{str_pad($work->work_hours,2,'0',STR_PAD_LEFT)}} : {{str_pad($work->work_minutes,2,'0',STR_PAD_LEFT)}}</td>
+                                                                <td>{{$work->hour_salary}}</td>
+                                                                <td>{{$work->total_work_cost}}</td>
+                                                                <td>{{$work->user->name}}</td>
+                                                                <td>{{$work->created_at}}</td>
+                                                                <td>
+                                                                    @if(!$maintenanceRequest->is_closed)
+                                                                    <form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/JobWork/{{$work->id}}">
+                                                                        @csrf
+                                                                        @method('DELETE')
+                                                                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
+                                                                            <i class="fa fa-trash"></i>
+                                                                        </button>
+                                                                    </form>
+                                                                    @endif
+                                                                </td>
+                                                            </tr>
+                                                        @empty
+                                                        @endforelse
+                                                        </tbody>
+                                                    </table>
+                                                </div>
                                             </div>
                                         </div>
+                                        @if($storeIssues)
+                                        <div id="issue_quantities_table_tab" class="tab-pane fade " role="tabpanel"> 
+                                        @include('maintenance::issues.issues')
+                                        </div>
+                                        @endif
+
                                     </div>
-                                @if(!$maintenanceRequest->is_closed)
-                                    <div class="form-group mb-0 text-center">
-                                        <button type="submit" class="btn btn-success btn-icon btn-icon-anim">
-                                            <span>{{__('vms::vehicle.save')}}</span>
-                                            <i class="fa fa-save"></i>
-                                        </button>
-                                    </div>
-                                </form>
-                                    @else
-                                    <form action="{{url('/maintenance')}}/JobOrders/{{$maintenanceRequest->id}}/print" method="post" name="frm_save_job_data" id="frm_save_job_data">
+                                </div>
+
+                                <div class="form-wrap">
+                                    @if(!$maintenanceRequest->is_closed)
+                                    <form action="{{url('/maintenance')}}/JobOrders/{{$maintenanceRequest->id}}/save" method="post" name="frm_save_job_data" id="frm_save_job_data">
                                         @csrf
+                                    @endif
+                                        <div class="form-body">
+                                            <div class="row">
+                                                <div class="form-group col-md-6">
+                                                    <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.work_performed')}}</label>
+                                                    <textarea name="work_performed" id="work_performed" form="frm_save_job_data" class="form-control" rows="5" style="resize: none;" @if($maintenanceRequest->is_closed) disabled @endif @if($maintenanceRequest->work_performed) readonly @endif value="{{$maintenanceRequest->work_performed}}">{{$maintenanceRequest->work_performed}}</textarea>
+                                                </div>
+                                                <div class="form-group col-md-6">
+                                                    <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.inspection_after_work')}}</label>
+                                                    <textarea name="inspection_after_work" form="frm_save_job_data" id="inspection_after_work" class="form-control" rows="5" style="resize: none;" @if($maintenanceRequest->is_closed) disabled @endif @if($maintenanceRequest->inspection_after_work) readonly @endif   value="{{$maintenanceRequest->inspection_after_work}}">{{$maintenanceRequest->inspection_after_work}}</textarea>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    @if(!$maintenanceRequest->is_closed)
                                         <div class="form-group mb-0 text-center">
-                                            <button type="submit" class="btn btn-primary btn-icon btn-icon-anim">
-                                                <span>{{--__('vms::vehicle.print')--}}طباعة أمر العمل</span>
-                                                <i class="fa fa-print"></i>
+                                            <button type="submit" class="btn btn-success btn-icon btn-icon-anim">
+                                                <span>{{__('vms::vehicle.save')}}</span>
+                                                <i class="fa fa-save"></i>
                                             </button>
                                         </div>
                                     </form>
-                                @endif
-                            </div>
-                            @if(!$maintenanceRequest->is_closed && ($maintenanceRequest->issueOrder || count($maintenanceRequest->works)>0 ))
-                            <div class="form-wrap pt-30">
-                                 <div class="row">
-                                            <div class="col-md-4">
-
-                                            </div>
-                                <form action="{{url('/maintenance')}}/JobOrders/{{$maintenanceRequest->id}}/close" method="post" >
-                                    @csrf
-                                    @method('put')
-                                   
-                                            <div class="form-group col-md-4">
-                                                <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.recived_by')}}</label>
-                                                <select name="receiver" id="receiver" class="form-control select2"  required>
-                                                    <option value="" >{{__('maintenance::maintenance.choose_emp')}}</option>
-                                                    @forelse($employees as $employee)
-                                                        <option value="{{$employee->id}}" >{{ $employee->employee_number }} - - {{ $employee->employee_name }}</option>
-                                                    @empty
-                                                    @endforelse
-                                                </select>
-                                            </div>
-                                            <div class="col-md-1 pt-30">
+                                        @else
+                                        <form action="{{url('/maintenance')}}/JobOrders/{{$maintenanceRequest->id}}/print" method="post" name="frm_save_job_data" id="frm_save_job_data">
+                                            @csrf
+                                            <div class="form-group mb-0 text-center">
                                                 <button type="submit" class="btn btn-primary btn-icon btn-icon-anim">
-                                                    <span>{{__('vms::vehicle.close')}}</span>
-                                                    <i class="fa fa-archive"></i>
+                                                    <span>{{--__('vms::vehicle.print')--}}طباعة أمر العمل</span>
+                                                    <i class="fa fa-print"></i>
                                                 </button>
                                             </div>
-                                </form>
-                                  <div class="col-md-4">
+                                        </form>
+                                    @endif
+                                </div>
+                                @if(!$maintenanceRequest->is_closed && ($maintenanceRequest->issueOrder || count($maintenanceRequest->works)>0 ))
+                                <div class="form-wrap pt-30">
+                                    <div class="row">
+                                                <div class="col-md-4">
 
-                                            </div>
-                                    </div>
+                                                </div>
+                                    <form action="{{url('/maintenance')}}/JobOrders/{{$maintenanceRequest->id}}/close" method="post" >
+                                        @csrf
+                                        @method('put')
+                                    
+                                                <div class="form-group col-md-4">
+                                                    <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.recived_by')}}</label>
+                                                    <select name="receiver" id="receiver" class="form-control select2"  required>
+                                                        <option value="" >{{__('maintenance::maintenance.choose_emp')}}</option>
+                                                        @forelse($employees as $employee)
+                                                            <option value="{{$employee->id}}" >{{ $employee->employee_number }} - - {{ $employee->employee_name }}</option>
+                                                        @empty
+                                                        @endforelse
+                                                    </select>
+                                                </div>
+                                                <div class="col-md-1 pt-30">
+                                                    <button type="submit" class="btn btn-primary btn-icon btn-icon-anim">
+                                                        <span>{{__('vms::vehicle.close')}}</span>
+                                                        <i class="fa fa-archive"></i>
+                                                    </button>
+                                                </div>
+                                    </form>
+                                    <div class="col-md-4">
+
+                                                </div>
+                                        </div>
+                                </div>
+                                @endif
+                                
+
                             </div>
-                            @endif
-                        </div>
+                        @endif    
                     </div>
                 </div>
             </div>
@@ -263,88 +321,87 @@
 
 @section('addCustomScripts')
     <script>
+         
+      
+    
         $(document).ready(function(){
             
-            $('select#purchase_invoice_id').select2({
-                placeholder: 'إختر الفاتورة',
-                allowClear:true
+            $('.js-switch-1').each(function() {
+                    new Switchery($(this)[0], $(this).data());
             });
 
-            $('select#purchase_invoice_id').change(function(){
+            $('select#problemHistory').change(function(){
                 var invoiceID   = $(this).val();
                 var vehicleId   = $('#vehicle_id').val();
-                var csrf        = $('meta[name="csrf-token"]').attr('content');
-                // var quantity    = parseInt($('input#quantity').val());
+               
                 $('select#invoice_service_id').empty();
-                $('input#service_unit').val('');
-                $('input#service_unit_price').val('');
-                $('input#service_total_price').val('');
-                invoiceItems = null;
-                if(invoiceID.length>0){
-                    $.ajax({
-                        url : sys_base_url+'/maintenance/ExternalMaintenance/GetServiceItems',
-                        type: 'POST',
-                        dataType: 'json',
-                        data: {
-                            _token      : csrf,
-                            invoice_id  : invoiceID,
-                            vehicle_id  : vehicleId
-                        },
-                        beforeSend: function() {
-                            blockElement($('div#collapse_1'));
-                        },
-                        success: function(result){
-                            if(result.status){
-                                invoiceItems = result.serviceItems;
-                                console.log(invoiceItems);
-                                for(idx in result.serviceItems){
-                                    $('select#invoice_service_id').append('<option value="'+result.serviceItems[idx].id+'">'+result.serviceItems[idx].service_description+'</option>');
-                                    if(idx == 0){
-                                        $('input#service_unit').val(result.serviceItems[idx].unit.item_unit_ar);
-                                        $('input#service_unit_price').val(parseFloat(result.serviceItems[idx].unit_price));
-                                        $('input#service_quantity').val(parseFloat(result.serviceItems[idx].quantity));
-                                        $('input#service_total_price').val(parseFloat(result.serviceItems[idx].total_price));
-                                        // if(!isNaN(quantity)){
-                                        //     $('input#total_price').val(quantity * parseFloat(result.serviceItems[idx].unit_price));
-                                        // }
-                                    }
-                                }
-                            }else{
-                                showError('Error',result.message);
-                            }
-                        },
-                        error:function(reqObject,errStatus,errThrown){
-                            showError('Unexpected Error','Code('+errStatus+') : '+errThrown+', Please Contact System Admin.');
-                        },
-                        complete:function(){
-                            $('div#collapse_1').unblock();
-                        }
-                    });
-                }
+               
+               
             });
 
-          
-        });
-        $('button.frm_del_vClassification_submit').click(function(){
-            var clickedButton = $(this);
-            swal({
-                title: '{{__('vms::vehicle.delete_query')}}',
-                text: '{{__('vms::vehicle.delete_body')}}',
-                type: "warning",
-                showCancelButton: true,
-                dangerMode: true,
-                confirmButtonText: '{{__('vms::vehicle.delete_element')}}',
-                confirmButtonColor: "red",
-                cancelButtonText: '{{__('vms::vehicle.cancel')}}',
-                closeOnConfirm: false
-            }, function(isConfirmed){
-                if(isConfirmed){
-                    clickedButton.closest('form').submit();
-                }else{
-                    return false;
-                }
+
+             $('button.reject').click(function () {
+                var clickedButton = $(this);
+                swal({
+                    title: "Reject Problem Policy",
+                    text: "Maintenance Cancel Request !!",
+                    type: "error",
+                    showCancelButton: true,
+                    dangerMode: true,
+                    confirmButtonText: "Reject",
+                    cancelButtonText: "Cancel",
+                    closeOnConfirm: false
+                }, function (isConfirmed) {
+                    if (isConfirmed) {
+                        clickedButton.closest('form').submit();
+                    } else {
+                        return false;
+                    }
+                });//end of swal notification
             });
+
+            $('button.accept').click(function () {
+                var clickedButton = $(this);
+                swal({
+                    title: "Accept Problem Policy",
+                    text: "Maintenance Work Inspection Finished We will Start Soon",
+                    type: "success",
+                    showCancelButton: true,
+                    dangerMode: true,
+                    confirmButtonText: "Accept",
+                    cancelButtonText: "Cancel",
+                    closeOnConfirm: false
+                }, function (isConfirmed) {
+                    if (isConfirmed) {
+                        clickedButton.closest('form').submit();
+                    } else {
+                        return false;
+                    }
+                });//end of swal notification
+            });
+
+            $('button.frm_del_vClassification_submit').click(function(){
+                var clickedButton = $(this);
+                swal({
+                    title: '{{__('vms::vehicle.delete_query')}}',
+                    text: '{{__('vms::vehicle.delete_body')}}',
+                    type: "warning",
+                    showCancelButton: true,
+                    dangerMode: true,
+                    confirmButtonText: '{{__('vms::vehicle.delete_element')}}',
+                    confirmButtonColor: "red",
+                    cancelButtonText: '{{__('vms::vehicle.cancel')}}',
+                    closeOnConfirm: false
+                }, function(isConfirmed){
+                    if(isConfirmed){
+                        clickedButton.closest('form').submit();
+                    }else{
+                        return false;
+                    }
+                });
+            }); 
         });
+        
     </script>
 @endsection
 
