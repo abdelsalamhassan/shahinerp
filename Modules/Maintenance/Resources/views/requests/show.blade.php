@@ -9,116 +9,109 @@
     <div class="row">
         <div class="col-md-12">
             <div class="panel panel-default card-view border-panel">
-              
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="col-md-12">
-                            <div class="form-group">
-                                <label class="control-label mb-10 text-left"> {{__('maintenance::maintenance.RDetails')}} </label> 
-                            </div>
-                            <div class="table-wrap">
-                                <div class="table-responsive">
-                                    <table class="table table-condensed table-hover table-bordered display txt-center">
-                                        <tbody>
-                                            <tr>
-                                                <th style="width:7%;" class="bg-primary txt-light">{{__('maintenance::maintenance.request_number')}}</th>
-                                                <td style="width:11%;">{{ $maintenanceRequest->request_number }}</td>
-                                                <th style="width:7%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.date')}}</th>
-                                                <td style="width:11%;">{{$maintenanceRequest->request_date}}</td>
-                                                <th style="width:7%;" class="bg-primary txt-light">{{__('maintenance::maintenance.added_by')}}</th>
-                                                <td style="width:11%;">{{ $maintenanceRequest->formanCreator->name }}</td>
-                                            </tr>
-
-                                            @if($maintenanceRequest->is_accepted)
-                                                <tr>
-                                                    <th style="width:20%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.accepted_by')}}</th>
-                                                    <td style="width:30%;direction: ltr !important;" >{{$maintenanceRequest->maintenanceLabor->name }}</td>
-                                                    <th style="width:20%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.accepted_at')}}</th>
-                                                    <td style="width:30%;">{{ $maintenanceRequest->accepted_at }}</td>
-                                                </tr>
-                                            @endif
-                                            @if($maintenanceRequest->is_closed)
-                                                <tr>
-                                                    <th style="width:7%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.received_by')}}</th>
-                                                    <td style="width:11%;direction: ltr !important;" >{{$maintenanceRequest->formanReceive->name }}</td>
-                                                    <th style="width:7%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.closed_by')}}</th>
-                                                    <td style="width:11%;">{{ $maintenanceRequest->maintaenanceSystemManager->name }}</td>
-                                                    <th style="width:7%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.closed_at')}}</th>
-                                                    <td style="width:11%;direction: ltr !important;" >{{ $maintenanceRequest->closed_at }}</td>
-                                                    <th style="width:7%;" class="bg-primary txt-light">{{__('maintenance::maintenance.total_price')}}</th>
-                                                    <td style="width:11%;">{{ $maintenanceRequest->total_price }}</td>
-                                                    <th style="width:7%;" class="bg-primary txt-light">{{__('maintenance::maintenance.maintenance_time')}}</th>
-                                                    <td style="width:11%;">{{ $maintenanceRequest->maintenance_time }}</td>
-                                                </tr>
-                                            @endif
-
-                                        </tbody>
-                                    </table>
+                                <div class="form-group">
+                                    <label class="control-label mb-10 text-left"> {{__('maintenance::maintenance.RDetails')}} </label> 
                                 </div>
-                            </div>
-                            {{-- <div class="seprator-block"></div> --}}
+                                <div class="table-wrap">
+                                    <div class="table-responsive">
+                                        <table class="table table-condensed table-hover table-bordered display txt-center">
+                                            <tbody>
+                                                <tr>
+                                                    <th style="width:7%;" class="bg-primary txt-light">{{__('maintenance::maintenance.request_number')}}</th>
+                                                    <td style="width:11%;">{{ $maintenanceRequest->request_number }}</td>
+                                                    <th style="width:7%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.date')}}</th>
+                                                    <td style="width:11%;">{{$maintenanceRequest->request_date}}</td>
+                                                    <th style="width:7%;" class="bg-primary txt-light">{{__('maintenance::maintenance.added_by')}}</th>
+                                                    <td style="width:11%;">{{ $maintenanceRequest->formanCreator->name }}</td>
+                                                </tr>
+
+                                                @if($maintenanceRequest->is_accepted)
+                                                    <tr>
+                                                        <th style="width:20%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.accepted_by')}}</th>
+                                                        <td style="width:30%;direction: ltr !important;" >{{$maintenanceRequest->maintenanceLabor->name }}</td>
+                                                        <th style="width:20%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.accepted_at')}}</th>
+                                                        <td style="width:30%;">{{ $maintenanceRequest->accepted_at }}</td>
+                                                    </tr>
+                                                @endif
+                                                @if($maintenanceRequest->is_closed)
+                                                    <tr>
+                                                        <th style="width:7%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.received_by')}}</th>
+                                                        <td style="width:11%;direction: ltr !important;" >{{$maintenanceRequest->formanReceive->name }}</td>
+                                                        <th style="width:7%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.closed_by')}}</th>
+                                                        <td style="width:11%;">{{ $maintenanceRequest->maintaenanceSystemManager->name }}</td>
+                                                        <th style="width:7%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.closed_at')}}</th>
+                                                        <td style="width:11%;direction: ltr !important;" >{{ $maintenanceRequest->closed_at }}</td>
+                                                        <th style="width:7%;" class="bg-primary txt-light">{{__('maintenance::maintenance.total_price')}}</th>
+                                                        <td style="width:11%;">{{ $maintenanceRequest->total_price }}</td>
+                                                        <th style="width:7%;" class="bg-primary txt-light">{{__('maintenance::maintenance.maintenance_time')}}</th>
+                                                        <td style="width:11%;">{{ $maintenanceRequest->maintenance_time }}</td>
+                                                    </tr>
+                                                @endif
+
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                                <div class="seprator-block"></div>
                             <div class="row">
-                                <div class="form-group col-md-12">
+                                <div class="form-group  mb-10 col-md-12">
                                         <label class="control-label  text-left">{{__('maintenance::maintenance.job_order_problem')}}</label>
                                         <textarea name="job_order_problem" id="job_order_problem"  class="form-control" rows="10" style="resize: none;" disabled>{{$maintenanceRequest->problem}}</textarea>
                                 </div>
                             </div>
-                            <div class="form-wrap">
-                                <div class="form-body">
-                                    <div class="row">                                                                                                                                                  
-                                            <div class="form-group col-md-6">
-                                                <label> {{__('maintenance::maintenance.problem_condition')}}</label>
-                                                <div class="form-group">
-                                                    <label for="problem_history">{{__('maintenance::maintenance.new')}} </label>
-                                                    <input name="problem_history" type="checkbox" value="1" class="js-switch js-switch-1"  data-color="#76c880" data-secondary-color="#ed6f56"{{ (old('problem_history')) ? 'checked' : ''}}/>
-                                                    <label for="problem_history"> {{__('maintenance::maintenance.old')}}  </label>
-                                                </div>
-                                            </div>
-                            
-                                            <div class="form-group col-md-6">
-                                                <label for="">{{__('maintenance::maintenance.history_problem')}} </label>
-                                                <select name="maintenance_machine_id" id="maintenance_machine_id" class="select2"
-                                                        style="direction: ltr">
-                                                    <option value="">{{__('maintenance::maintenance.choose_history_problem')}} </option>
-                                                    @foreach($problemHistory as $machine)
-                                                        <option value="{{$machine->id}}"
-                                                                @if($machine->id == old('maintenance_machine_id')) selected @endif > {{@$machine->machine->machine_description}}</option>
-                                                    @endforeach
-                                                </select>
-                                            </div>
-                                    </div>
-                                    <div class="row">
-                                        
-                                        <div class="form-group col-md-6">
-                                            <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.inspection_before_work')}}</label>
-                                            <textarea name="inspection_before_work" id="inspection_before_work" form="frm_save_job_data" class="form-control" rows="10" style="resize: none;"  disabled ">{{$maintenanceRequest->inspection_before_work}}</textarea>
-                                        </div>
-                                    </div>
-                                    <div class="row"> 
-                                        <div class="form-group col-md-4"></div>
-                                        <div class="form-group col-md-4">
-                                            @if( $maintenanceRequest->is_accepted === null )
-                                               
-                                                <form class="btn-group" method="post" action="{{url('/maintenance')}}/requests/manager_approve/{{$maintenanceRequest->id}}" >
-                                                    @method('PUT')
-                                                    @csrf 
-                                                    <div class="btn-group-sm"> 
-                                                        <button  type="button" class=" accept btn btn-success btn-lg btn-anim submit_button" > <i class="glyphicon glyphicon-check"></i><span class="btn-text">{{__('maintenance::maintenance.acceptRequest')}}</span> </button><br>
-                                                    </div>
-                                                </form>
-                                                <form class="btn-group" method="post" action="{{url('/maintenance')}}/requests/manager_reject/{{$maintenanceRequest->id}}" >
-                                                    @method('PUT')
-                                                    @csrf 
-                                                    <div class="btn-group-sm">  
-                                                        <button type="button" class="  reject btn btn-danger btn-lg btn-anim submit_button" > <i class="glyphicon glyphicon-remove"></i><span class="btn-text">{{__('maintenance::maintenance.rejectRequest')}}</span> </button><br>
-                                                    </div>
-                                                </form>
-                                            @endif
-                                        </div>
-                                        <div class="form-group col-md-4"></div>
-                                    </div>
-                            </div>
                         </div>
+
+                        @if( $maintenanceRequest->is_accepted === null )
+                            <form  method="post" action="{{url('/maintenance')}}/request/accept/{{$maintenanceRequest->id}}" >
+                                @method('put')
+                                @csrf 
+                                <div class="form-wrap">
+                                    <div class="form-body">
+                                        <div class="row">                                                                                                                                                  
+                                                <div class="form-group col-md-6">
+                                                    <label> {{__('maintenance::maintenance.problem_condition')}}</label>
+                                                    <div class="form-group">
+                                                        <label for="problem_history"> {{__('maintenance::maintenance.old')}}  </label>
+                                                        <input name="problem_history" id="problem_history" type="checkbox"  data-on="1" data-off="0" value ="1" class="js-switch js-switch-1"  data-color="#76c880" {{ old('problem_history') ? 'checked' : ''}}/>
+                                                        <label for="problem_history">{{__('maintenance::maintenance.new')}} </label>
+                                                    </div>
+                                                </div>
+                                
+                                                <div class="form-group col-md-6 selectOldProblem">
+                                                    <label for="">{{__('maintenance::maintenance.history_problem')}} </label>
+                                                    <select name="oldProblem" id="oldProblem"  data-style="btn-primary btn-outline" class="select2"
+                                                            style="direction: ltr">
+                                                        <option value="">{{__('maintenance::maintenance.choose_history_problem')}} </option>
+                                                        @foreach($problemHistory as $history)
+                                                            <option value="{{$history->id}}"
+                                                                    @if($history->id == old($maintenanceRequest->problem_id,'oldProblem')) selected @endif > {{@$history->request_number}}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                        </div>
+                                        <div class="seprator-block"></div>
+                                        <div class="row">
+                                            <div class="form-group col-md-12">
+                                                <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.inspection_before_work')}}</label>
+                                                <textarea name="inspection_before_work" id="inspection_before_work"  class="form-control" rows="10" style="resize: none;" @if($maintenanceRequest->is_accepted !== null) 'disabled' @endif>{{$maintenanceRequest->inspection_before_work}}</textarea>
+                                            </div>
+                                        </div>
+                                        <div class="row"> 
+                                            <input type="hidden" name="accept" value="">
+                                            <div class="col-sm-12 mt-15">
+                                            <div class="btn-group mt-15 mr-10">      
+                                                <button  type="button" class="accept btn btn-success btn-lg btn-anim submit_button btn-group" > <i class="glyphicon glyphicon-check"></i><span class="btn-text">{{__('maintenance::maintenance.acceptRequest')}}</span> </button><br>
+                                                <button type="button" class="reject btn btn-danger btn-lg btn-anim submit_button btn-group" > <i class="glyphicon glyphicon-remove"></i><span class="btn-text">{{__('maintenance::maintenance.rejectRequest')}}</span> </button><br>
+                                            </div>
+                                            </div>
+                                        </div>    
+                                    </div>
+                                </div>
+                            </form>
+                        @endif    
                         @if($maintenanceRequest->is_accepted)
                                 @if(!$maintenanceRequest->is_closed)
                                 <div class="seprator-block"></div>
@@ -328,16 +321,31 @@
       
     
         $(document).ready(function(){
-            
+
+            if($('#problem_history').val()==1)
+                {
+                    $('.selectOldProblem').show();
+                }
+            else if($('#problem_history').val()==0)
+            {
+                $('.selectOldProblem').hide();
+            }
+
             $('.js-switch-1').each(function() {
                 new Switchery($(this)[0], $(this).data());
             });
 
-            $('select#problemHistory').change(function(){
-                var invoiceID   = $(this).val();
-                var vehicleId   = $('#vehicle_id').val();
-               
-                $('select#invoice_service_id').empty();
+            $('#problem_history').change(function(){
+                if($('#problem_history').val()==0)
+                {
+                    $('#problem_history').val('1');
+                    $('.selectOldProblem').show();
+                }
+                else if($('#problem_history').val()==1)
+                {
+                    $('#problem_history').val('0');
+                    $('.selectOldProblem').hide();
+                }
             });
 
 

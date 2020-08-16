@@ -230,8 +230,9 @@ class MaintenanceRequestsController extends Controller
 
     //end of reopen method if request is mark is finished but machine does not maintenance
 
-    public function acceptRequset(Request $request, MaintenanceRequest $maintenanceRequest)
+    public function acceptRequest  (Request $request, MaintenanceRequest $maintenanceRequest)
     {
+        dd($request->all());
         if (!Auth::user()->hasPermission('Maintenance Request', 'accept')) {
             abort(403);
         }
@@ -239,22 +240,24 @@ class MaintenanceRequestsController extends Controller
         $request->validate([
             'problem' => 'string|required',
             'inspection_before_work' => 'string|required',
+            'problem_history'=>'nullable|integer',
+            'oldProblem'=>'nullable|integer|exists:maintenance_requests,id',
         ]);
 
         //if request is finish or received you can reopen request
         if (!$maintenanceRequest->is_closed) {
             /////////reset Request Record to Add Jobs, Workers and manage Maintenance again //////////
-            $maintenanceRequest->is_accepted = $request->accept ;
-            $maintenanceRequest->accepted_by = Auth::id();
-            $maintenanceRequest->accepted_at = Carbon::now();
+                $maintenanceRequest->is_accepted = $request->accept ;
+                $maintenanceRequest->accepted_by = Auth::id();
+                $maintenanceRequest->accepted_at = Carbon::now();
 
-            $maintenanceRequest->problem_history = $request->problem_history ? 1 : 0;
-            $maintenanceRequest->problem_id = $request->oldProblem;
+                $maintenanceRequest->problem_history = $request->problem_history ? 1 : 0;
+                $maintenanceRequest->problem_id = $request->oldProblem;
 
-            $maintenanceRequest->problem = $request->problem;
-            $maintenanceRequest->inspection_before_work = $request->inspection_before_work;
+                $maintenanceRequest->problem = $request->problem;
+                $maintenanceRequest->inspection_before_work = $request->inspection_before_work;
 
-            $maintenanceRequest->save();
+                $maintenanceRequest->save();
             if( $maintenanceRequest->is_accepted == 1 )
             {
                  return back()->with('success_msg', ' Maintenance Request Is Accepted');
