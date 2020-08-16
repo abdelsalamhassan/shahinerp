@@ -230,4 +230,12 @@ return [
     'noRequestsReject' => 'Requests Reject',
     'noRequestsClosed' => 'Requests Closed',
     'noRequestsFinished' => 'Requests Finished',
+    'MRDetails'=>'Maintenance Request Details',
+    'RDetails'=>'Request Details',
+    'job_order_problem'=>'Maintenance Request Details',
+    'inspection_before_work'=>"Inspection Before Work",
+    'work_performed'=>"Work Performed",
+    'inspection_after_work'=>"Inspection After Work",
+    'acceptRequest'=>'Accept Request',
+    'rejectRequest'=>'Reject Request',
 ];

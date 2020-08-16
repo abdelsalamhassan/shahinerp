@@ -107,7 +107,7 @@ class MaintenanceReportsController extends Controller
         }
         else {
             $issues = MaintenanceIssueOrder::with(['dailyIssues','issues.item', 'jobOrderIssues', 'maintenanceRequestIssues', 'issues'])
-//                ->select('maintenance_issue_orders.number','maintenance_issue_orders.type','maintenance_issue_orders.date','maintenance_issues.total_price')
+
                 ->Join('maintenance_issues' , 'maintenance_issue_orders.id' ,'=','maintenance_issues.issue_order_id' )
 
 //                ->whereHas('dailyIssues', function ($query) use ($request) {

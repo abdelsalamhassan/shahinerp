@@ -12,7 +12,7 @@
                     <p style="font-size:12px;font-family:Droidkufi;">تقرير مدخلات المطبخ اليوميه Daily kitchen input
                         report</p>
                     <p style="font-size:12px;margin-top:-10px; color: #1b4b72">
-                        {{$start_date}}/ تاريخ بداية التقرير/{{$end_date}}---   تاريخ نهاية التقرير
+                        {{$end_date}}/ تاريخ بداية التقرير/{{ $start_date}}---   تاريخ نهاية التقرير
                     </p>
                     <br>
                 </th>

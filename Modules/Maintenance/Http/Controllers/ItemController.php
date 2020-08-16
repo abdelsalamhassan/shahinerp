@@ -7,14 +7,14 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use Modules\Maintenance\Entities\MaintenanceItem;
+use Modules\Maintenance\Entities\MaintenanceMachine;
+use Modules\Maintenance\Entities\MaintenanceShelve;
+use Modules\Maintenance\Entities\MaintenanceType;
+use Modules\Maintenance\Entities\MaintenanceUnit;
 use Modules\Maintenance\Http\Requests\StoreItemRequest;
 use Modules\Maintenance\Http\Requests\UpdateItemRequest;
 use Modules\Management\Entities\User;
-use Modules\Maintenance\Entities\MaintenanceItem;
-use Modules\Maintenance\Entities\MaintenanceType;
-use Modules\Maintenance\Entities\MaintenanceUnit;
-use Modules\Maintenance\Entities\MaintenanceShelve;
-use Modules\Maintenance\Entities\MaintenanceMachine;
 
 //use Sabberworm\CSS\Rule\Rule;
 
@@ -30,8 +30,8 @@ class ItemController extends Controller
         $machines = MaintenanceMachine::all();
         $types = MaintenanceType::all();
         $users = User::all();
-        $items = MaintenanceItem::with(['units', 'machines', 'shelves', 'types', 'users'])->get();
-        $lifeSpans = ['0' => 'Short',  '1' => 'Long', '' => 'Not Specified'];
+        $items = MaintenanceItem::with(['units', 'machines', 'types', 'users'])->get();
+        $lifeSpans = ['0' => 'Short', '1' => 'Long', '' => 'Not Specified'];
         $spacifications = ['G' => 'General', 'M' => 'Machine', 'PL' => 'Plumper'];
 
         return view('maintenance::items.index', compact(['pageTitle', 'items', 'units', 'machines', 'types', 'users', 'lifeSpans', 'spacifications']));
@@ -104,7 +104,7 @@ class ItemController extends Controller
         $units = MaintenanceUnit::all();
         $types = MaintenanceType::all();
         $machines = MaintenanceMachine::all();
-        $lifeSpans = ['' => 'Not Specified','0' => 'Short',  '1' => 'Long'];
+        $lifeSpans = ['' => 'Not Specified', '0' => 'Short', '1' => 'Long'];
         // dd($item->life_span,$lifeSpans);
         $spacifications = ['G' => 'General', 'M' => 'Machine', 'PL' => 'Plumper'];
 

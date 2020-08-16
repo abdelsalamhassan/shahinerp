@@ -11,7 +11,9 @@
             
             تقرير امين العهدة<h3><i>{{ $keeper->name}}</i> </h3>
                 <p style="font-size:12px;margin-top:-10px; color: #1b4b72">
-                    {{$start_date}}/ تاريخ بداية التقرير/{{$end_date}}---   تاريخ نهاية التقرير
+                    @if($type == 'date')
+                        {{$end_date}}/ تاريخ بداية التقرير/{{ $start_date}}---   تاريخ نهاية التقرير
+                    @endif
                 </p>
             </th>
         </tr>

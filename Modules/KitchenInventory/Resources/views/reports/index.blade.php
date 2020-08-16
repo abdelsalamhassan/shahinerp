@@ -62,7 +62,7 @@
                         المشترى </a>
                 </li>
                 <li role="presentation" class="">
-                    <a data-toggle="tab" id="profile_tab_17" role="tab" href="#profile_17" aria-expanded="false">
+                    <a data-toggle="tab" id="profile_tab_18" role="tab" href="#profile_18" aria-expanded="false">
                         الجرد الفعلى </a>
                 </li>
             </ul>
