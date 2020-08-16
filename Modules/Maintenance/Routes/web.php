@@ -214,6 +214,7 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
    
     Route::get('/request/{maintenanceRequest}/edit', 'MaintenanceRequestsController@edit');
     Route::put('/request/{maintenanceRequest}', 'MaintenanceRequestsController@update');
+    Route::get('/request/{maintenanceRequest}', 'MaintenanceRequestsController@show');
     
     Route::put('/request/accept/{maintenanceRequest}'  , 'MaintenanceRequestsController@acceptRequest');   //M-Engineer inspect labour Report, Accept Or Reject MaintenanceRequest
     Route::put('/request/finished/{maintenanceRequest}', 'MaintenanceRequestsController@finishedRequest'); //M-Engineer review Maintenance Performane and Finished JOb 

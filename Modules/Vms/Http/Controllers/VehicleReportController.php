@@ -46,13 +46,13 @@ class VehicleReportController extends Controller
         if ($request->item == null) {
             if ($is_totals_report)  //Choose Item with a total report
             {
-                $entries = StoreItemEntry::with(['storeItem', 'purchaseInvoice', 'vehicle'])
-                    ->whereHas('purchaseInvoice', function ($query) use ($request) {
+                $entries = StoreItemEntry::with(['storeItem', 'purchaseInvoice', 'vehicle'])->doesntHave('purchaseInvoice')
+                    ->orWhereHas('purchaseInvoice', function ($query) use ($request) {
                         $query->whereBetween('invoice_date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
                     })->groupBy(['store_item_id'])->selectRaw('store_item_id,sum(quantity) as tot_quantity , sum(total_price) as tot_price')->get();
             } else //Choose Item with all details
             {
-                $entries = StoreItemEntry::whereHas('purchaseInvoice', function ($query) use ($request) {
+                $entries = StoreItemEntry::doesntHave('purchaseInvoice')->orWhereHas('purchaseInvoice', function ($query) use ($request) {
                     $query->whereBetween('invoice_date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
                 })->with('storeItem', 'storeItem.itemType', 'purchaseInvoice', 'user')->get();
             }

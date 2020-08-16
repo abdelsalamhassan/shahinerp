@@ -30,7 +30,7 @@ class MaintenanceRequestsController extends Controller
         }
         $pageTitle = 'Machine Maintenance Request';
         $user_machines = MaintenanceUserMachine::with(['users', 'machine'])->where('user_id', Auth::id())->get();
-        $requests = MaintenanceRequest::where('added_by', Auth::id())->get();
+        $requests = MaintenanceRequest::with(['formanCreator'])->where('added_by', Auth::id())->get();
 
         return view('maintenance::requests.index', compact('pageTitle', 'requests', 'user_machines'));
     }
@@ -38,7 +38,7 @@ class MaintenanceRequestsController extends Controller
     //end of index function
 
     /**
-     * @param Request            $request
+     * @param Request $request
      *
      * @return $this|\Illuminate\Http\RedirectResponse
      */
@@ -87,13 +87,12 @@ class MaintenanceRequestsController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Requests', 'Update')) {
             abort(403);
         }
-        if ($maintenanceRequest->status == 0 && $maintenanceRequest->is_accept == 1 || $maintenanceRequest->status == 1 && $maintenanceRequest->is_accept == 1) {
-            return back()->withErrors(['error_msg' => 'لا يمكن تعديل الطلب']);
+        if ($maintenanceRequest->is_accepted || $maintenanceRequest->is_closed) {
+            return back()->withErrors(['error_msg' => 'لا يمكن تعديل طلب بدأت الصيانة به او انتهت !!']);
         } else {
             $pageTitle = 'تعديل طلب صيانة الماكينة';
-            $user_machines = MaintenanceUserMachine::all();
-            $user_machines = MaintenanceUserMachine::with(['users', 'machine'])->where('added_by', Auth::id())->get();
-
+            $user_machines = MaintenanceUserMachine::with(['users', 'machine'])->where('user_id', Auth::id())->get();
+            $maintenanceRequest->load(['formanCreator']);
             return view('maintenance::requests.edit', compact('pageTitle', 'maintenanceRequest', 'user_machines'));
         }
     }
@@ -111,7 +110,7 @@ class MaintenanceRequestsController extends Controller
         ]); //end validation
 
         $checkMaintenance = MaintenanceRequest::whereNull('is_closed')->where('maintenance_machine_id', $request->maintenance_machine_id)->get();
-        if (count($checkMaintenance)) {
+        if (count($checkMaintenance) > 1) {
             return back()->withErrors(['error_msg' => 'يوجد امر صيانة يتم العمل عليه حاليا لنفس الماكينة']);
         }
 
@@ -126,7 +125,7 @@ class MaintenanceRequestsController extends Controller
         }//end if to save attachment
 
         $maintenanceRequest->maintenance_machine_id = $request->maintenance_machine_id;
-        $maintenanceRequest->problem = $request->request_note;
+        $maintenanceRequest->problem = $request->problem;
 
         if ($maintenanceRequest->save()) {
             return redirect(config('app.url').'/maintenance/requests')->with('success_msg', 'تم التعديل بنجاح');
@@ -147,22 +146,20 @@ class MaintenanceRequestsController extends Controller
         if (!Auth::user()->hasPermission('Job Orders', 'Read')) {
             abort(403);
         }
-        $pageTitle = 'تفاصيل أمر صيانة الماكينة';
-        $maintenanceRequest->load(['user', 'receivedBy', 'works.user', 'works.employee', 'location']);
+        $pageTitle = __('maintenance::maintenance.MRDetails');
+        $maintenanceRequest->load(['formanCreator', 'maintenanceLabor','formanReceiver','maintenanceEngineer','productionEngineer' ,'works.user', 'works.employee']);
         $employees = Employee::where([
             'current_state' => 1,
             'emp_on_job' => true,
         ])->orderBy('employee_number', 'ASC')->get();
         $works = $maintenanceRequest->works()->with(['employee', 'user'])->get();
-        $problemHistory = MaintenanceRequest::where('maintenance_machine_id', $request->oldMachine)->get();
+        $problemHistory = MaintenanceRequest::where('maintenance_machine_id', $maintenanceRequest->maintenance_machine_id)->get();
         $storeIssues = $maintenanceRequest->issueOrder ? $maintenanceRequest->issueOrder->load(['issues.entry', 'issues.item.itemSecondaryUnit']) : $maintenanceRequest->issueOrder;
-        $locations = MaintenanceWorkLocation::all();
 
-        return view('maintenance::requests.show', compact(['pageTitle', 'maintenanceRequest', 'employees', 'works', 'storeIssues', 'locations']));
+        return view('maintenance::requests.show', compact(['pageTitle', 'maintenanceRequest', 'employees', 'works','problemHistory', 'storeIssues']));
     }
 
     //end of request reject
-
 
     //end of request_status if maintenance is finished
 
@@ -239,18 +236,20 @@ class MaintenanceRequestsController extends Controller
             abort(403);
         }
 
-         $request->validate([
+        $request->validate([
             'problem' => 'string|required',
             'inspection_before_work' => 'string|required',
-            
         ]);
 
         //if request is finish or received you can reopen request
         if (!$maintenanceRequest->is_closed) {
             /////////reset Request Record to Add Jobs, Workers and manage Maintenance again //////////
-            $maintenanceRequest->is_accepted = $request->accept ? $request->accept : 0 ;
+            $maintenanceRequest->is_accepted = $request->accept ? $request->accept : 0;
             $maintenanceRequest->accepted_by = Auth::id();
             $maintenanceRequest->accepted_at = Carbon::now();
+
+            $maintenanceRequest->problem = $request->problem;
+            $maintenanceRequest->inspection_before_work = $request->inspection_before_work;
 
             $maintenanceRequest->save();
 
@@ -291,7 +290,7 @@ class MaintenanceRequestsController extends Controller
             abort(403);
         }
 
-         $request->validate([
+        $request->validate([
             'work_performed' => 'string|required',
             'inspection_after_work' => 'string|required',
         ]);
@@ -303,6 +302,9 @@ class MaintenanceRequestsController extends Controller
             $maintenanceRequest->is_finished = true;
             $maintenanceRequest->finished_by = Auth::id();
             $maintenanceRequest->finished_at = Carbon::now();
+
+            $maintenanceRequest->work_performed = $request->work_performed;
+            $maintenanceRequest->inspection_after_work = $request->inspection_after_work;
 
             $maintenanceRequest->save();
 
@@ -341,20 +343,20 @@ class MaintenanceRequestsController extends Controller
         }
     }
 
-   
+
 
     public function closeRequest(Request $request, MaintenanceRequest $maintenanceRequest)
     {
         if (!Auth::user()->hasPermission('Job Orders', 'close')) {
             abort(403);
         }
-       
+
         if (!$maintenanceRequest->job_order_problem || !$maintenanceRequest->inspection_before_work || !$maintenanceRequest->work_performed || !$maintenanceRequest->inspection_after_work || $maintenanceRequest->is_closed) {
             return back()->withErrors(['error_msg' => 'Please fill all job information and make sure job order is not closed']);
         }
 
         $total_cost = ($maintenanceRequest->issueOrder ? doubleval($maintenanceRequest->issueOrder->total_price) : 0) + doubleval($maintenanceRequest->works()->sum('total_work_cost'));
-        // $time = ;
+        $time = Carbon::parse($maintenanceRequest->received_at)->floatDiffInHours(Carbon::parse($maintenanceRequest->accepted_at));
         if ($total_cost <= 0) {
             return back()->withErrors(['error_msg' => 'Please enter all issued material, maintenance services and human work performed']);
         }
@@ -363,7 +365,7 @@ class MaintenanceRequestsController extends Controller
         $maintenanceRequest->closed_at = date('Y-m-d H:i:s');
         $maintenanceRequest->closed_by = Auth::id();
         $maintenanceRequest->work_received_by = $request->receiver;
-        $maintenanceRequest->maintenance_time= $time;
+        $maintenanceRequest->maintenance_time = $time;
 
         if ($maintenanceRequest->save()) {
             return back()->with('success_msg', 'تم إغلاق أمر العمل بنجاح');
@@ -389,7 +391,7 @@ class MaintenanceRequestsController extends Controller
             abort(403);
         }
         $request->validate([
-            'request_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
+            'request_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
         ]);
 
         if ($maintenanceRequest->request_attachment) {

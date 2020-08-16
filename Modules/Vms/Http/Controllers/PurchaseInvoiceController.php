@@ -60,7 +60,7 @@ class PurchaseInvoiceController extends Controller
             'invoice_number'        => 'required|string',
             'invoice_date'          => 'required|date',
             'supplier_id'           => 'required|integer|exists:store_suppliers,id',
-            'invoice_attachment'    => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
+            'invoice_attachment'    => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
             'invoice_notes'         => 'string|nullable'
         ]);
 
@@ -100,7 +100,7 @@ class PurchaseInvoiceController extends Controller
         $request->validate([
             'store_item_id'             => 'required|integer|exists:store_items,id',
             'purchase_requester_id'     => 'nullable|integer|exists:store_purchase_requesters,id',
-            'purchase_request_id'       => 'nullable|integer|exists:purchase_requests,id',
+            'purchase_request_id'       => 'required|integer|exists:purchase_requests,id',//nullable
             'vehicle_id'                => 'nullable|integer|exists:vehicles,id',
             'quantity'                  => 'required|numeric|min:0.01',
             'unit_price_without_vat'    => 'required|numeric|min:0.01',
@@ -211,7 +211,7 @@ class PurchaseInvoiceController extends Controller
             'service_description'       => 'required|string',
             'unit_id'                   => 'required|integer|exists:store_item_units,id',
             'purchase_requester_id'     => 'nullable|integer|exists:store_purchase_requesters,id',
-            'purchase_request_id'       => 'nullable|integer|exists:purchase_requests,id',
+            'purchase_request_id'       => 'required|integer|exists:purchase_requests,id',//nullable
             'vehicle_id'                => 'nullable|integer|exists:vehicles,id',
             'quantity'                  => 'required|integer|min:1',
             'unit_price_without_vat'    => 'required|numeric|min:0.01',
@@ -416,7 +416,7 @@ class PurchaseInvoiceController extends Controller
             'invoice_number'        => 'required|string',
             'invoice_date'          => 'required|date',
             'supplier_id'           => 'required|integer|exists:store_suppliers,id',
-            'invoice_attachment'    => 'sometimes|required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
+            'invoice_attachment'    => 'sometimes|required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
             'invoice_notes'         => 'string|nullable'
         ]);
 

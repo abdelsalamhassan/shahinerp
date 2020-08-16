@@ -54,7 +54,7 @@ class CreateMaintenanceRequestLogsTable extends Migration
      */
     public function down()
     {
-         Schema::disableForeignKeyConstraints();
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('maintenance_request_logs');
         Schema::enableForeignKeyConstraints();
     }

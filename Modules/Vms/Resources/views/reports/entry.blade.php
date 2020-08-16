@@ -82,8 +82,8 @@
                     <td class="tbl_td">{{$loop->iteration}}</td>
                     @if(!$is_totals_report)
                         <td class="tbl_td">{{ $entry->storeItem->item_description_ar }}</td>
-                        <td class="tbl_td">{{ $entry->purchaseInvoice->invoice_number }}</td>
-                        <td class="tbl_td">{{ $entry->purchaseInvoice->invoice_date }} </td>
+                        <td class="tbl_td">@if($entry->purchaseInvoice){{ $entry->purchaseInvoice->invoice_number }}@endif</td>
+                        <td class="tbl_td">@if($entry->purchaseInvoice){{ $entry->purchaseInvoice->invoice_date }}@endif</td>
 
                         <td class="tbl_td">{{ $entry->quantity}} </td>
                         <td class="tbl_td">{{ $entry-> total_price}} </td>
