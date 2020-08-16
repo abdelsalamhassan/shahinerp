@@ -46,7 +46,7 @@ class MaintenanceJobOrdersController extends Controller
         }
         $request->validate([
             'location_id' => 'required|integer|exists:maintenance_work_locations,id',
-            'job_order_attachment' => 'nullable|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
+            'job_order_attachment' => 'nullable|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
         ]);
         $OpenCard = MaintenanceJobOrder::where([
             'is_closed' => false,
@@ -136,7 +136,7 @@ class MaintenanceJobOrdersController extends Controller
             abort(403);
         }
         $request->validate([
-            'job_order_attachment' => 'nullable|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
+            'job_order_attachment' => 'nullable|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
             'location_id' => 'required|integer|exists:maintenance_work_locations,id',
         ]);
 
@@ -351,7 +351,7 @@ class MaintenanceJobOrdersController extends Controller
             abort(403);
         }
         $request->validate([
-            'job_order_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
+            'job_order_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
         ]);
 
         if ($card->job_order_attachment) {

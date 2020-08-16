@@ -53,7 +53,7 @@ class VehicleMaintenanceJobOrderController extends Controller
             'vehicle_id'            => 'required|integer|exists:vehicles,id',
             'km_reading'            => 'required|integer|min:1',
             'driver_id'             => 'required|integer|exists:vehicle_drivers,id',
-            'job_order_attachment'  => 'nullable|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
+            'job_order_attachment'  => 'nullable|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
 //            'job_order_notes'       => 'string|nullable'
         ]);
         $vehicleOpenCard = VehicleMaintenanceJobOrder::where([
@@ -157,7 +157,7 @@ class VehicleMaintenanceJobOrderController extends Controller
             'vehicle_id'            => 'required|integer|exists:vehicles,id',
             'km_reading'            => 'required|integer|min:1',
             'driver_id'             => 'required|integer|exists:vehicle_drivers,id',
-            'job_order_attachment'  => 'nullable|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
+            'job_order_attachment'  => 'nullable|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
 //            'job_order_notes'       => 'string|nullable'
         ]);
 
@@ -376,7 +376,7 @@ class VehicleMaintenanceJobOrderController extends Controller
             abort(403);
         }
         $request->validate([
-            'job_order_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024'
+            'job_order_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048'
         ]);
 
         if($card->job_order_attachment){

@@ -69,7 +69,7 @@ class StoreItemEntryController extends Controller
             'vehicle_id'            => 'nullable|integer|exists:vehicles,id',
 //            'supplier_id'           => 'required|integer|exists:store_suppliers,id',
             'quantity'              => 'required|numeric|min:1',
-            'entry_attachment'      => 'sometimes|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
+            'entry_attachment'      => 'sometimes|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
             'entry_notes'           => 'string|nullable'
         ]);
 
@@ -197,7 +197,7 @@ class StoreItemEntryController extends Controller
             abort(403);
         }
         $request->validate([
-            'add_entry_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024'
+            'add_entry_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048'
         ]);
 
         if($storeItemEntry->entry_attachment){

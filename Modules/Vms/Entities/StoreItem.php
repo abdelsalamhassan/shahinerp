@@ -11,6 +11,7 @@ class StoreItem extends Model
 {
     use SoftDeletes;
     protected $fillable = [
+        'item_code',
         'item_type_id',
         'item_trademark_id',
         'item_specifications',

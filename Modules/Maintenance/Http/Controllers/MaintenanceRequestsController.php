@@ -343,6 +343,8 @@ class MaintenanceRequestsController extends Controller
         }
     }
 
+
+
     public function closeRequest(Request $request, MaintenanceRequest $maintenanceRequest)
     {
         if (!Auth::user()->hasPermission('Job Orders', 'close')) {
@@ -389,7 +391,7 @@ class MaintenanceRequestsController extends Controller
             abort(403);
         }
         $request->validate([
-            'request_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:1024',
+            'request_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
         ]);
 
         if ($maintenanceRequest->request_attachment) {
