@@ -140,19 +140,32 @@ class VehicleReportController extends Controller
             'start_date' => 'required_if:type,date|date||nullable',
             'end_date' => 'required_if:type,date|date|after_or_equal:start_date|nullable',
         ]);
-        if ($request->type == 'date') {
-            // dd('date');
-            $services = VehicleMaintenanceService::whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)->endOfDay()])
+        if ($request->vehicle == null){
+            if ($request->type == 'date') {
+                $services = VehicleMaintenanceService::whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)->endOfDay()])
+                    ->with('purchaseInvoiceService', 'purchaseInvoiceService.invoice', 'purchaseInvoiceService.invoice.supplier', 'purchaseInvoiceService.vehicle', 'is_for')
+                    ->get();
+            } else {
+                $services = VehicleMaintenanceService::
+                with('purchaseInvoiceService', 'purchaseInvoiceService.invoice', 'purchaseInvoiceService.invoice.supplier', 'purchaseInvoiceService.vehicle', 'is_for')
+                    ->get();
+            }
+        }else
+        {
+
+            if ($request->type == 'date') {
+
+                $services = VehicleMaintenanceService::where('is_for_id', $request->vehicle)->whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)->endOfDay()])
+                    ->with('purchaseInvoiceService', 'purchaseInvoiceService.invoice', 'purchaseInvoiceService.invoice.supplier', 'purchaseInvoiceService.vehicle', 'is_for')
+                    ->get();
+            } else {
+//                dd('hhhh');
+                $services = VehicleMaintenanceService::where('is_for_id', $request->vehicle)
                 ->with('purchaseInvoiceService', 'purchaseInvoiceService.invoice', 'purchaseInvoiceService.invoice.supplier', 'purchaseInvoiceService.vehicle', 'is_for')
-                ->get();
-            //  dd($services);
-        } else {
-            // dd('all');
-            $services = VehicleMaintenanceService::
-            with('purchaseInvoiceService', 'purchaseInvoiceService.invoice', 'purchaseInvoiceService.invoice.supplier', 'purchaseInvoiceService.vehicle', 'is_for')
-                ->get();
-            // dd($services);
+                    ->get();
+            }
         }
+
         return view('vms::reports.maintenanceServices', compact('services'));
 
     }
