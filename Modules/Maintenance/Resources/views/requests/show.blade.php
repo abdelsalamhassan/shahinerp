@@ -56,7 +56,13 @@
                                     </table>
                                 </div>
                             </div>
-                            <div class="seprator-block"></div>
+                            {{-- <div class="seprator-block"></div> --}}
+                            <div class="row">
+                                <div class="form-group col-md-12">
+                                        <label class="control-label  text-left">{{__('maintenance::maintenance.job_order_problem')}}</label>
+                                        <textarea name="job_order_problem" id="job_order_problem"  class="form-control" rows="10" style="resize: none;" disabled>{{$maintenanceRequest->problem}}</textarea>
+                                </div>
+                            </div>
                             <div class="form-wrap">
                                 <div class="form-body">
                                     <div class="row">                                                                                                                                                  
@@ -82,10 +88,7 @@
                                             </div>
                                     </div>
                                     <div class="row">
-                                        <div class="form-group col-md-6">
-                                            <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.job_order_problem')}}</label>
-                                        <textarea name="job_order_problem" id="job_order_problem" form="frm_save_job_data" class="form-control" rows="10" style="resize: none;"  disabled  ">{{$maintenanceRequest->problem}}</textarea>
-                                        </div>
+                                        
                                         <div class="form-group col-md-6">
                                             <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.inspection_before_work')}}</label>
                                             <textarea name="inspection_before_work" id="inspection_before_work" form="frm_save_job_data" class="form-control" rows="10" style="resize: none;"  disabled ">{{$maintenanceRequest->inspection_before_work}}</textarea>
@@ -327,7 +330,7 @@
         $(document).ready(function(){
             
             $('.js-switch-1').each(function() {
-                    new Switchery($(this)[0], $(this).data());
+                new Switchery($(this)[0], $(this).data());
             });
 
             $('select#problemHistory').change(function(){
@@ -335,8 +338,6 @@
                 var vehicleId   = $('#vehicle_id').val();
                
                 $('select#invoice_service_id').empty();
-               
-               
             });
 
 

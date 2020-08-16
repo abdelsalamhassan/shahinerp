@@ -108,8 +108,7 @@ class MaintenanceReportsController extends Controller
         else {
             $issues = MaintenanceIssueOrder::with(['dailyIssues','issues.item', 'jobOrderIssues', 'maintenanceRequestIssues', 'issues'])
 
-                ->Join('maintenance_issues' , 'maintenance_issue_orders.id' ,'=','maintenance_issues.issue_order_id' )
-
+                ->Join(MaintenanceIssue::class , MaintenanceIssueOrder['id'] ,'=','maintenance_issues.issue_order_id' )
 //                ->whereHas('dailyIssues', function ($query) use ($request) {
 //                    $query->whereBetween('date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
 //                })
