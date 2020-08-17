@@ -236,4 +236,6 @@ return [
     'inspection_after_work' => 'تقرير الصيانة النهائي',
     'acceptRequest'=>'موافق على الصيانة',
     'rejectRequest'=>'رفض طلب الصيانة',
+    'historyDetails'=>'تفاصيل المشكلة المتكررة',
+
 ];

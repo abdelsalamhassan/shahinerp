@@ -75,21 +75,24 @@
                                                     <label> {{__('maintenance::maintenance.problem_condition')}}</label>
                                                     <div class="form-group">
                                                         <label for="problem_history"> {{__('maintenance::maintenance.old')}}  </label>
-                                                        <input name="problem_history" id="problem_history" type="checkbox"  data-on="1" data-off="0" value ="1" class="js-switch js-switch-1"  data-color="#76c880" {{ old('problem_history') ? 'checked' : ''}}/>
+                                                        <input name="problem_history" id="problem_history" type="checkbox"  value ="0" class="js-switch js-switch-1"  data-color="#76c880" {{ old('problem_history') ? 'checked' : ''}}/>
                                                         <label for="problem_history">{{__('maintenance::maintenance.new')}} </label>
                                                     </div>
                                                 </div>
                                 
-                                                <div class="form-group col-md-6 selectOldProblem">
+                                                <div class="form-group col-md-6 selectOldProblem ">
                                                     <label for="">{{__('maintenance::maintenance.history_problem')}} </label>
-                                                    <select name="oldProblem" id="oldProblem"  data-style="btn-primary btn-outline" class="select2"
-                                                            style="direction: ltr">
-                                                        <option value="">{{__('maintenance::maintenance.choose_history_problem')}} </option>
+                                                    <select name="oldProblem" id="oldProblem"  data-style="btn-primary btn-outline" class="select2" style="direction: ltr">
                                                         @foreach($problemHistory as $history)
-                                                            <option value="{{$history->id}}"
+                                                                    <option value="{{$history->id}}" historyDetails="{{$history->problem}}"
                                                                     @if($history->id == old($maintenanceRequest->problem_id,'oldProblem')) selected @endif > {{@$history->request_number}}</option>
                                                         @endforeach
                                                     </select>
+                                                </div>
+
+                                                <div class="form-group col-md-12 historyDetails">
+                                                    <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.historyDetails')}}</label>
+                                                    <textarea name="historyDetails" id="historyDetails"  class="form-control" rows="10" style="resize: none;" disabled></textarea>
                                                 </div>
                                         </div>
                                         <div class="seprator-block"></div>
@@ -99,13 +102,17 @@
                                                 <textarea name="inspection_before_work" id="inspection_before_work"  class="form-control" rows="10" style="resize: none;" @if($maintenanceRequest->is_accepted !== null) 'disabled' @endif>{{$maintenanceRequest->inspection_before_work}}</textarea>
                                             </div>
                                         </div>
+                                            <input type="hidden" name="acceptRequest" id="acceptRequest" value="">
+
                                         <div class="row"> 
-                                            <input type="hidden" name="accept" value="">
                                             <div class="col-sm-12 mt-15">
-                                            <div class="btn-group mt-15 mr-10">      
-                                                <button  type="button" class="accept btn btn-success btn-lg btn-anim submit_button btn-group" > <i class="glyphicon glyphicon-check"></i><span class="btn-text">{{__('maintenance::maintenance.acceptRequest')}}</span> </button><br>
-                                                <button type="button" class="reject btn btn-danger btn-lg btn-anim submit_button btn-group" > <i class="glyphicon glyphicon-remove"></i><span class="btn-text">{{__('maintenance::maintenance.rejectRequest')}}</span> </button><br>
-                                            </div>
+                                                <div class="mt-15 mr-10">      
+                                                    <button  type="button" class="accept btn btn-success btn-lg btn-anim submit_button btn-group" > <i class="glyphicon glyphicon-check"></i><span class="btn-text">{{__('maintenance::maintenance.acceptRequest')}}</span> </button><br>
+                                                </div>
+
+                                                <div class="mt-15 mr-10"> 
+                                                    <button type="button" class="reject btn btn-danger btn-lg btn-anim submit_button btn-group" > <i class="glyphicon glyphicon-remove"></i><span class="btn-text">{{__('maintenance::maintenance.rejectRequest')}}</span> </button><br>
+                                                </div>
                                             </div>
                                         </div>    
                                     </div>
@@ -317,43 +324,64 @@
 
 @section('addCustomScripts')
     <script>
-         
-      
     
         $(document).ready(function(){
+            $('.js-switch-1').each(function() {
+                new Switchery($(this)[0], {
+                    color: '#7c8bc7', jackColor: '#9decff' ,disabled:false
+                });
+            });
 
-            if($('#problem_history').val()==1)
-                {
-                    $('.selectOldProblem').show();
-                }
-            else if($('#problem_history').val()==0)
+            if($('#problem_history').checked)
+            {
+                $('.selectOldProblem').show();
+            }
+            else
             {
                 $('.selectOldProblem').hide();
             }
 
-            $('.js-switch-1').each(function() {
-                new Switchery($(this)[0], $(this).data());
-            });
+            if($('#oldProblem').val())
+            {
+                $('.historyDetails').show();
+                var problemHistory = $('#problem_history').attr('historyDetails');
+                $('#historyDetails').text(problemHistory)
+            }else{
+                $('.historyDetails').hide();
+            }
+            
+
+            
 
             $('#problem_history').change(function(){
-                if($('#problem_history').val()==0)
+                if($('#problem_history').val()== 0 )
                 {
                     $('#problem_history').val('1');
                     $('.selectOldProblem').show();
+                    $('.historyDetails').show();
+                    $('#historyDetails').text($(this).find('option:selected').attr('historyDetails'));
                 }
-                else if($('#problem_history').val()==1)
+                else if($('#problem_history').val()== 1 )
                 {
                     $('#problem_history').val('0');
                     $('.selectOldProblem').hide();
+                    $('.selectOldProblem').val('');
+                    $('.historyDetails').hide();
                 }
             });
 
+            $('#oldProblem').change(function(){
+                $('.historyDetails').show();
+                $('#historyDetails').text($(this).find('option:selected').attr('historyDetails'));
+            });
 
-             $('button.reject').click(function () {
+
+            $('button.reject').click(function () {
+                $('#acceptRequest').val(0); 
                 var clickedButton = $(this);
                 swal({
                     title: "Reject Problem Policy",
-                    text: "Maintenance Cancel Request !!",
+                    text: "Maintenance Will Cancel Request !!",
                     type: "error",
                     showCancelButton: true,
                     dangerMode: true,
@@ -370,10 +398,11 @@
             });
 
             $('button.accept').click(function () {
+                $('#acceptRequest').val(1); 
                 var clickedButton = $(this);
                 swal({
                     title: "Accept Problem Policy",
-                    text: "Maintenance Work Inspection Finished We will Start Soon",
+                    text: "Maintenance Work Inspection Finished We will Start Process Soon",
                     type: "success",
                     showCancelButton: true,
                     dangerMode: true,
@@ -389,26 +418,7 @@
                 });//end of swal notification
             });
 
-            $('button.frm_del_vClassification_submit').click(function(){
-                var clickedButton = $(this);
-                swal({
-                    title: '{{__('vms::vehicle.delete_query')}}',
-                    text: '{{__('vms::vehicle.delete_body')}}',
-                    type: "warning",
-                    showCancelButton: true,
-                    dangerMode: true,
-                    confirmButtonText: '{{__('vms::vehicle.delete_element')}}',
-                    confirmButtonColor: "red",
-                    cancelButtonText: '{{__('vms::vehicle.cancel')}}',
-                    closeOnConfirm: false
-                }, function(isConfirmed){
-                    if(isConfirmed){
-                        clickedButton.closest('form').submit();
-                    }else{
-                        return false;
-                    }
-                });
-            }); 
+            
         });
         
     </script>
