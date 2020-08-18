@@ -81,6 +81,9 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     Route::get('/user_machines/{user_machine}/edit', 'UserMachineController@edit');
     Route::put('/user_machines/{user_machine}', 'UserMachineController@update');
     Route::delete('/user_machines/{user_machine}', 'UserMachineController@destroy');
+    Route::get('/user_machine_check', 'UserMachineController@UserMachineCheck');
+
+
 
     ////////////////////////////////////////Storage Begain///////////////////////////////////////
 

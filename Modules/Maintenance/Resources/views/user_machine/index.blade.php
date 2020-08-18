@@ -25,24 +25,51 @@
                             @csrf
                             @method('POST')
 
-                            <div class="form-group">
-                                <label for=""> {{__('maintenance::maintenance.machine_description')}}</label>
-                                <select name="maintenance_machine_id" id="maintenance_machine_id" class="select2" style="direction: ltr" required>
-                                    <option value="">{{__('maintenance::maintenance.choose')}}</option>
+                            <div class="treeview" id="treeview2">
+                                <div class="form-inline form-group inline-block vertical-align-middle">
+                                    <label class="control-label mb-10 text-right block col-md-12"> تحديد الماكينة </label>
                                     @foreach($machines as $machine)
-                                        <option value="{{$machine->id}}" @if ( $machine->id == old('maintenance_machine_id') ) selected  @endif>{{$machine->machine_description}}</option>
-                                        @endforeach
-                                </select>
+
+                                    <div class="checkbox checkbox-primary col-md-12">
+                                            <ul class="list-group">
+
+                                                <li class="list-group-item node-permissions_treeview">
+                                                    {{--@if($user_machine_id)--}}
+                                                    <input name="maintenance_machine_id[]" id="{{"maintenance_machine".$machine->id}}"
+                                                           type="checkbox" value="{{$machine->id}}" class="maintenance_machine_id">
+                                                    <label for="maintenance_machine_id">{{$machine->machine_description}}</label>
+                                                        {{--@endif--}}
+
+
+                                                </li>
+
+                                            </ul>
+                                        </div>
+                                    @endforeach
+
+                                </div>
                             </div>
                             <div class="form-group">
                                 <label for=""> {{__('maintenance::maintenance.supervisors')}} </label>
-                                <select name="user_id" id="user_id" class="select2" style="direction: ltr"  >
+                                <select name="user_id" id="user_id" class="select2" style="direction: ltr">
                                     <option value="">{{__('maintenance::maintenance.choose')}}</option>
                                     @foreach($users as $user)
-                                        <option value="{{$user->id}}" @if ($user->id == old('user_id')) selected @endif>{{$user->name}}</option>
+                                        <option value="{{$user->id}}"
+                                                @if ($user->id == old('user_id')) selected @endif>{{$user->name}}</option>
                                     @endforeach
                                 </select>
                             </div>
+
+                            {{--<div class="form-group">--}}
+                                {{--<label for=""> {{__('maintenance::maintenance.machine_description')}}</label>--}}
+                                {{--<select name="maintenance_machine_id" id="maintenance_machine_id" class="select2" style="direction: ltr" required>--}}
+                                    {{--<option value="">{{__('maintenance::maintenance.choose')}}</option>--}}
+                                    {{--@foreach($machines as $machine)--}}
+                                        {{--<option value="{{$machine->id}}" @if ( $machine->id == old('maintenance_machine_id') ) selected  @endif>{{$machine->machine_description}}</option>--}}
+                                        {{--@endforeach--}}
+                                {{--</select>--}}
+                            {{--</div>--}}
+
 
                             <div class="form-group pt-30 col-md-3">
                                 <button request="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button"> {{__('maintenance::maintenance.add_new_supervisor')}} </button>
@@ -76,7 +103,7 @@
                                     <th>#</th>
                                     <th>{{__('maintenance::maintenance.machine_supervisor')}}</th>
                                     <th>{{__('maintenance::maintenance.machine')}}  </th>
-                                    <th> {{__('maintenance::maintenance.options')}}  </th>
+                                    {{--<th> {{__('maintenance::maintenance.options')}}  </th>--}}
 
                                 </tr>
                                 </thead>
@@ -86,21 +113,21 @@
                                             <td>{{$loop->iteration}}</td>
                                             <td>{{$user_machine->users->name}}</td>
                                             <td>{{$user_machine->machine->machine_description}}</td>
-                                        <td>
-                                            <a href="{{url('/maintenance')}}/user_machines/{{$user_machine->id}}/edit">
-                                                <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                                    <i class="fa fa-pencil"></i>
-                                                </button>
-                                            </a>
-                                            <form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/user_machines/{{$user_machine->id}}">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm result">
-                                                    <i class="fa fa-trash"></i>
-                                                </button>
-                                            </form>
+                                        {{--<td>--}}
+                                            {{--<a href="{{url('/maintenance')}}/user_machines/{{$user_machine->id}}/edit">--}}
+                                                {{--<button class="btn btn-success btn-icon-anim btn-square btn-xsm">--}}
+                                                    {{--<i class="fa fa-pencil"></i>--}}
+                                                {{--</button>--}}
+                                            {{--</a>--}}
+                                            {{--<form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/user_machines/{{$user_machine->id}}">--}}
+                                                {{--@csrf--}}
+                                                {{--@method('DELETE')--}}
+                                                {{--<button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm result">--}}
+                                                    {{--<i class="fa fa-trash"></i>--}}
+                                                {{--</button>--}}
+                                            {{--</form>--}}
 
-                                        </td>
+                                        {{--</td>--}}
                                     </tr>
                                 @empty
                                 @endforelse
@@ -117,6 +144,8 @@
 
 @section('addScripts')
 <script>
+
+
     $(document).ready(function(){
         $('button.result').click(function(){
             var clickedButton = $(this);
@@ -138,5 +167,36 @@
             });
         });
     });
+
+    $(document).on('change', '#user_id', function () {
+
+        @foreach($machines as $machine)
+        $('#maintenance_machine' + '{{$machine->id}}').prop('checked', false);
+                @endforeach
+        var user_id = $("#user_id").val();
+
+        $.ajax({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            url: '/maintenance/user_machine_check',
+            type: 'GET',
+            data: {
+                user_id: user_id,
+            },
+            success: function (response) {
+
+                for (let i = 0; i <= response.length; i++) {
+                    var x = response[i].maintenance_machine_id;
+
+                    $('#maintenance_machine' + x).prop('checked', true);
+                }
+            },
+            error: function () {
+
+            }
+        });
+    });
+
 </script>
     @endsection
