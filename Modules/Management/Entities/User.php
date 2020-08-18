@@ -6,6 +6,7 @@ use function count;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
+use Modules\Maintenance\Entities\MaintenanceMachine;
 use Modules\Maintenance\Entities\MaintenanceUserMachine;
 use Modules\Maintenance\Entities\MaintenanceRequest;
 
@@ -62,10 +63,16 @@ class User extends Authenticatable
             return false;
         }
     }
-    public function machines()
+
+//    public function machines()
+//    {
+//       return $this->belongsToMany(MaintenanceMachine::class,'maintenance_user_machines');
+//    }
+    public function userMachines()
     {
-       return $this->hasMany(MaintenanceUserMachine::class,'user_id');
+        return $this->belongsToMany(MaintenanceMachine::class,'maintenance_user_machines');
     }
+
     public function maintenanceRequests()
     {
        return $this->hasMany(MaintenanceRequest::class,'added_by');

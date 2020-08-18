@@ -43,16 +43,7 @@ class UserMachineController extends Controller
       return response()->json($user_id);
     }
 
-    /*public function create()
-    {
-        return view('maintenance::create');
-    }*/
 
-    /**
-     * @param Request $request
-     *
-     * @return $this|\Illuminate\Http\RedirectResponse
-     */
     public function store(Request $request)
     {
         if (!Auth::user()->hasPermission('Maintenance Machine users', 'Create')) {
@@ -62,36 +53,23 @@ class UserMachineController extends Controller
            'maintenance_machine_id' => 'required|exists:maintenance_machines,id',
             'user_id' => 'required|exists:users,id',
         ]);
-//       if (count(MaintenanceUserMachine::where('maintenance_machine_id', $request->maintenance_machine_id)->where('user_id', $request->user_id)->get())) {
-//            return back()->withErrors(['error_msg' => 'تمت اضافة الماكينة من قبل مع نفس المستخدم']);
-//        }
+//        foreach ($request->input("maintenance_machine_id") as $key => $value) {
+//            if (count(MaintenanceUserMachine::where('maintenance_machine_id', $value)->where('user_id', $request->user_id)->get()))
+//                {
+//                    continue;
+//                }
+//                else
+//                {
+//                    $user_machines = new MaintenanceUserMachine;
+//                    $user_machines->maintenance_machine_id = $value;
+//                    $user_machines->user_id = $request->user_id;
+//                    $user_machines->save();
+//                }
+//            }
 
-       $checked = MaintenanceUserMachine::where('maintenance_machine_id', $request->maintenance_machine_id)->where('user_id', $request->user_id)->get();
+        $user_machine =User::find($request->user_id);
 
-        foreach ($request->input("maintenance_machine_id") as $key => $value) {
-
-            if (count(MaintenanceUserMachine::where('maintenance_machine_id', $value)->where('user_id', $request->user_id)->get()))
-                {
-                    continue;
-                }
-                else
-                {
-                    $user_machines = new MaintenanceUserMachine;
-                    $user_machines->maintenance_machine_id = $value;
-                    $user_machines->user_id = $request->user_id;
-                    $user_machines->save();
-
-                }
-
-            }
-
-//        $user_machines =  new MaintenanceUserMachine([
-////          'maintenance_machine_id' => $request->maintenance_machine_id,
-//            'user_id' => $request->user_id,
-//       ]);
-      //  dd($user_machines);
-
-       if ($user_machines->save()) {
+       if ($user_machine->userMachines()->sync($request->maintenance_machine_id)) {
             return back()->with('success_msg', 'added_successfully');
        } else {
            return back()->withErrors('error_msg', 'failed')->withInput($request->input());

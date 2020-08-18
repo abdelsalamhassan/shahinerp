@@ -25,31 +25,7 @@
                             @csrf
                             @method('POST')
 
-                            <div class="treeview" id="treeview2">
-                                <div class="form-inline form-group inline-block vertical-align-middle">
-                                    <label class="control-label mb-10 text-right block col-md-12"> تحديد الماكينة </label>
-                                    @foreach($machines as $machine)
-
-                                    <div class="checkbox checkbox-primary col-md-12">
-                                            <ul class="list-group">
-
-                                                <li class="list-group-item node-permissions_treeview">
-                                                    {{--@if($user_machine_id)--}}
-                                                    <input name="maintenance_machine_id[]" id="{{"maintenance_machine".$machine->id}}"
-                                                           type="checkbox" value="{{$machine->id}}" class="maintenance_machine_id">
-                                                    <label for="maintenance_machine_id">{{$machine->machine_description}}</label>
-                                                        {{--@endif--}}
-
-
-                                                </li>
-
-                                            </ul>
-                                        </div>
-                                    @endforeach
-
-                                </div>
-                            </div>
-                            <div class="form-group">
+                            <div class="form-group col-md-12">
                                 <label for=""> {{__('maintenance::maintenance.supervisors')}} </label>
                                 <select name="user_id" id="user_id" class="select2" style="direction: ltr">
                                     <option value="">{{__('maintenance::maintenance.choose')}}</option>
@@ -60,20 +36,52 @@
                                 </select>
                             </div>
 
-                            {{--<div class="form-group">--}}
-                                {{--<label for=""> {{__('maintenance::maintenance.machine_description')}}</label>--}}
-                                {{--<select name="maintenance_machine_id" id="maintenance_machine_id" class="select2" style="direction: ltr" required>--}}
-                                    {{--<option value="">{{__('maintenance::maintenance.choose')}}</option>--}}
-                                    {{--@foreach($machines as $machine)--}}
-                                        {{--<option value="{{$machine->id}}" @if ( $machine->id == old('maintenance_machine_id') ) selected  @endif>{{$machine->machine_description}}</option>--}}
-                                        {{--@endforeach--}}
-                                {{--</select>--}}
-                            {{--</div>--}}
+                                {{--<div class="form-group pt-30 col-md-2">--}}
+                                    {{--<button  class="btn btn-primary btn-icon-anim btn-icon left-icon" >--}}
+                                        {{--<input type="checkbox" id="uncheck_all" class="btn btn-primary btn-icon-anim btn-icon left-icon" >--}}
+                                        {{--<span>UnCheck All</span>--}}
+                                    {{--</button>--}}
 
+                                {{--</div>--}}
 
-                            <div class="form-group pt-30 col-md-3">
-                                <button request="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button"> {{__('maintenance::maintenance.add_new_supervisor')}} </button>
+                            <div class="treeview">
+                                <div class="form-inline form-group inline-block vertical-align-middle  col-md-12">
+                                    <label class="control-label text-right block" style="padding-right: 27px"> تحديد الماكينة
+                                        <div class="checkbox checkbox-danger" style="padding-right: 30px">
+                                            <input name="check_all" id="check_all" class="" type="checkbox" value="">
+                                            <label for="check_all">Check All</label>
+                                        </div>
+                                    </label>
+                                    @foreach($machines as $machine)
+
+                                        <div class="checkbox checkbox-primary  col-md-12">
+                                            {{--<ul class="list-group">--}}
+                                            <li class="list-group-item node-permissions_treeview">
+                                                <input name="maintenance_machine_id[]"
+                                                       id="{{"maintenance_machine".$machine->id}}"
+                                                       type="checkbox" value="{{$machine->id}}"
+                                                       class="maintenance_machine_id">
+                                                <label for="maintenance_machine_id">{{$machine->machine_description}}</label>
+
+                                            </li>
+
+                                            {{--</ul>--}}
+                                        </div>
+                                    @endforeach
+
+                                </div>
                             </div>
+
+                                {{--<div class="checkbox checkbox-danger inline-block  col-md-2">--}}
+                                    {{--<input id="uncheck_all" class="" type="checkbox" value="">--}}
+                                    {{--<label for="uncheck_all">UnCheck All</label>--}}
+                                {{--</div>--}}
+
+                                <div class="form-group pt-30 col-md-6 " style="padding-right: 40px">
+                                    <button request="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button"> {{__('maintenance::maintenance.add_new_supervisor')}} </button>
+                                </div>
+
+
 
                         </form>
                     </div>
@@ -168,7 +176,25 @@
         });
     });
 
+
+
+
     $(document).on('change', '#user_id', function () {
+        $(document).on('change', '#check_all', function () {
+            if($("#check_all").prop('checked') == true){
+                @foreach($machines as $machine)
+                $('#maintenance_machine' + '{{$machine->id}}').prop('checked', true);
+                @endforeach
+                $('#uncheck_all').prop('checked', false);
+            }
+            else {
+                @foreach($machines as $machine)
+                $('#maintenance_machine' + '{{$machine->id}}').prop('checked', false);
+                @endforeach
+                $('#check_all').prop('checked', false);
+            }
+
+        });
 
         @foreach($machines as $machine)
         $('#maintenance_machine' + '{{$machine->id}}').prop('checked', false);
