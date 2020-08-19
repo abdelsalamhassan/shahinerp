@@ -43,7 +43,6 @@ class ShelveController extends Controller
               'string',
               Rule::unique('maintenance_shelves')->where(function ($query) use ($request) {
                   return $query->where('maintenance_storage_id', $request->maintenance_storage_id);
-
               }),
           ],
           'shelve_name_en' => [
@@ -107,15 +106,18 @@ class ShelveController extends Controller
                 'required',
                 'string',
                 'min:1',
-               Rule::unique('maintenance_shelves')->ignore($shelve->id),
+               Rule::unique('maintenance_shelves')->where(function ($query) use ($request) {
+                   return $query->where('maintenance_storage_id', $request->maintenance_storage_id);
+               })->ignore($shelve->id),
             ],
 
             'shelve_name_ar'=>[
                 'required',
                 'string',
                 'min:1',
-                Rule::unique('maintenance_shelves')->ignore($shelve->id),
-
+                Rule::unique('maintenance_shelves')->where(function ($query) use ($request) {
+                    return $query->where('maintenance_storage_id', $request->maintenance_storage_id);
+                })->ignore($shelve->id),
             ],
            'maintenance_storage_id' => 'required|integer|exists:maintenance_storages,id',
         ]);
