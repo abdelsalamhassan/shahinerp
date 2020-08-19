@@ -50,9 +50,9 @@ class MachineManufacturersController extends Controller
         $request->validate([
             'ar_name' => 'required|string|unique:machine_manufacturers,ar_name',
             'en_name' => 'required|string|unique:machine_manufacturers,en_name',
-            'phone' => 'required|string|unique:machine_manufacturers,phone',
+            'phone' => 'nullable|string|unique:machine_manufacturers,phone',
             'website' => 'required|string|unique:machine_manufacturers,website',
-            'address' => 'required|string',
+            'address' => 'nullable|string',
             'country' => 'required|integer|exists:countries,id',
         ]);
         $source = new MachineManufacturer();
@@ -113,9 +113,9 @@ class MachineManufacturersController extends Controller
         $request->validate([
             'ar_name' => 'required|string|unique:machine_manufacturers,ar_name,'.$manufacturer->id,
             'en_name' => 'required|string|unique:machine_manufacturers,en_name,'.$manufacturer->id,
-            'phone' => 'required|string|unique:machine_manufacturers,phone,'.$manufacturer->id,
+            'phone' => 'nullable|string|unique:machine_manufacturers,phone,'.$manufacturer->id,
             'website' => 'required|string|unique:machine_manufacturers,website,'.$manufacturer->id,
-            'address' => 'required|string',
+            'address' => 'nullable|string',
             'country' => 'required|integer|exists:countries,id',
         ]);
         $manufacturer->ar_name = $request->ar_name;
@@ -143,10 +143,10 @@ class MachineManufacturersController extends Controller
         //  if(!Auth::user()->hasPermission('Maintenance Manufacturer','Delete')){
         //     abort(403);
         // }
-        if($manufacturer->delete()){
-            return back()->with('success_msg','تمت عملية الحذف بنجاح');
-        }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+        if ($manufacturer->delete()) {
+            return back()->with('success_msg', 'تمت عملية الحذف بنجاح');
+        } else {
+            return back()->withErrors(['error_msg' => 'فشلت عملية حذف العنصر']);
         }
     }
 }
