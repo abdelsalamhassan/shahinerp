@@ -3,6 +3,7 @@
 namespace Modules\Maintenance\Entities;
 
 use Illuminate\Database\Eloquent\Model;
+use Modules\Management\Entities\User;
 
 class MaintenanceMachine extends Model
 {
@@ -18,9 +19,9 @@ class MaintenanceMachine extends Model
         return $this->belongsTo(MaintenanceStorage::class, 'maintenance_storage_id');
     }
 
-    public function userMachine()
+    public function machine_users()
     {
-        return $this->belongsTo(MaintenanceUserMachine::class, 'maintenance_user_machine_id');
+        return $this->belongsToMany(User::class, 'maintenance_user_machines');
     }
 
     public function maintenance_request()

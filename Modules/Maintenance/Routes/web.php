@@ -81,6 +81,9 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     Route::get('/user_machines/{user_machine}/edit', 'UserMachineController@edit');
     Route::put('/user_machines/{user_machine}', 'UserMachineController@update');
     Route::delete('/user_machines/{user_machine}', 'UserMachineController@destroy');
+    Route::get('/user_machine_check', 'UserMachineController@UserMachineCheck');
+
+
 
     ////////////////////////////////////////Storage Begain///////////////////////////////////////
 
@@ -211,20 +214,16 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     //Maintenance request
     Route::get('/requests', 'MaintenanceRequestsController@index');
     Route::post('/requests', 'MaintenanceRequestsController@store');
-   
     Route::get('/request/{maintenanceRequest}/edit', 'MaintenanceRequestsController@edit');
     Route::put('/request/{maintenanceRequest}', 'MaintenanceRequestsController@update');
-    Route::get('/request/{maintenanceRequest}', 'MaintenanceRequestsController@show');
-    
+    Route::get('/request/{maintenanceRequest}', 'MaintenanceRequestsController@show');  
     Route::put('/request/accept/{maintenanceRequest}'  , 'MaintenanceRequestsController@acceptRequest');   //M-Engineer inspect labour Report, Accept Or Reject MaintenanceRequest
     Route::put('/request/finished/{maintenanceRequest}', 'MaintenanceRequestsController@finishedRequest'); //M-Engineer review Maintenance Performane and Finished JOb 
     Route::put('/request/received/{maintenanceRequest}', 'MaintenanceRequestsController@receivedRequest'); //Forman Check and recieved work
     Route::put('/request/reopen/{maintenanceRequest}'  , 'MaintenanceRequestsController@reopenRequest');   //Production Enginner Manager Ropen Request if the machine still has any issues    
     Route::put('/request/close/{maintenanceRequest}'   , 'MaintenanceRequestsController@closeRequest');    //System Enginner Manager Close Request only by mail request from High Managment Level or after time priod "0" the request closed automatically    
-
     Route::get('request/{maintenanceRequest}/download', 'MaintenanceRequestsController@downloadRequestAttachment');
     Route::post('request/{maintenanceRequest}/upload', 'MaintenanceRequestsController@uploadRequestAttachment');
-
     Route::delete('/request/{maintenanceRequest}', 'MaintenanceRequestsController@destroy');
 
     /* Work Locations */
@@ -235,4 +234,12 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     Route::put('/location/{location}', 'MaintenanceWorkLocationsController@update');
     Route::delete('/location/{location}', 'MaintenanceWorkLocationsController@destroy');
     //</editor-fold>
+
+    // Store User
+
+    Route::get('/store_users', 'StoreUserController@index');
+    Route::post('/store_users', 'StoreUserController@store');
+    Route::delete('/store_users/{store_user}', 'StoreUserController@destroy');
+
+    Route::get('/user_store_check', 'StoreUserController@StoreUserCheck');
 });
