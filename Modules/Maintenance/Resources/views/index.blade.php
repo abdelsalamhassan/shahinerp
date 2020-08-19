@@ -565,10 +565,10 @@
                                         <a href="#">
                                             <div class="col-xs-6 text-center pl-0 pr-0 txt-light data-wrap-left">
                                                 <span class="block counter"><span class=""></span></span>
-                                                <span class="weight-500 uppercase-font block">Example</span>
+                                                <span class="weight-500 uppercase-font block">User Stores</span>
                                             </div>
                                             <div class="col-xs-6 text-center  pl-0 pr-0 txt-light data-wrap-right">
-                                                <i class="ti-spray data-right-rep-icon"></i>
+                                                <i class="fa  data-right-rep-icon txt-light fa-users"></i>
                                             </div>
                                         </a>
                                     </div>
@@ -583,7 +583,7 @@
 
     </ul>
 
-        @include('maintenance::DashboardAnalysies')
+        {{-- @include('maintenance::DashboardAnalysies') --}}
 
 
 @endsection
@@ -591,25 +591,25 @@
 @section('addScripts')
 
 	<!-- Counter Animation JavaScript -->
-	<script src="{{asset('vendors/bower_components/waypoints/lib/jquery.waypoints.min.js')}}"></script>
-	<script src="{{asset('vendors/bower_components/jquery.counterup/jquery.counterup.min.js')}}"></script>
+	{{-- <script src="{{asset('vendors/bower_components/waypoints/lib/jquery.waypoints.min.js')}}"></script>
+	<script src="{{asset('vendors/bower_components/jquery.counterup/jquery.counterup.min.js')}}"></script> --}}
 	
 	<!-- Owl JavaScript -->
-	<script src="{{asset('vendors/bower_components/owl.carousel/dist/owl.carousel.min.js')}}"></script>
+	{{-- <script src="{{asset('vendors/bower_components/owl.carousel/dist/owl.carousel.min.js')}}"></script> --}}
 	
 	<!-- Switchery JavaScript -->
-	<script src="{{asset('vendors/bower_components/switchery/dist/switchery.min.js')}}"></script>
+	{{-- <script src="{{asset('vendors/bower_components/switchery/dist/switchery.min.js')}}"></script> --}}
 	
 	<!-- Sparkline JavaScript -->
-	<script src="{{asset('vendors/jquery.sparkline/dist/jquery.sparkline.min.js')}}"></script>
+	{{-- <script src="{{asset('vendors/jquery.sparkline/dist/jquery.sparkline.min.js')}}"></script> --}}
 	
 
 	<!-- EChartJS JavaScript -->
-    <script src="{{asset('vendors/bower_components/echarts/dist/echarts-en.min.js')}}"></script>
-    <script src="{{asset('vendors/echarts-liquidfill.min.js')}}"></script>
+    {{-- <script src="{{asset('vendors/bower_components/echarts/dist/echarts-en.min.js')}}"></script>
+    <script src="{{asset('vendors/echarts-liquidfill.min.js')}}"></script> --}}
 
         <!-- Toast JavaScript -->
-    <script src="{{asset('vendors/bower_components/jquery-toast-plugin/dist/jquery.toast.min.js')}}"></script>
+    {{-- <script src="{{asset('vendors/bower_components/jquery-toast-plugin/dist/jquery.toast.min.js')}}"></script> --}}
 
     {{-- //////////////// --}}
     <!-- Counter Animation JavaScript -->

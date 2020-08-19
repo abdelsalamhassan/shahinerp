@@ -157,7 +157,7 @@ class ItemController extends Controller
         // }
 
         $pageTitle = 'حصر المواد';
-        $items = MaintenanceItem::with(['units', 'machines', 'shelves', 'types', 'users', 'issues', 'entries'])->get();
+        $items = MaintenanceItem::with(['units', 'machines', 'types', 'users', 'issues', 'entries'])->get();
 
         return view('maintenance::items.inventory', compact(['pageTitle', 'items']));
     }
