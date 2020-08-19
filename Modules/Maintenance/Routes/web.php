@@ -81,6 +81,9 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     Route::get('/user_machines/{user_machine}/edit', 'UserMachineController@edit');
     Route::put('/user_machines/{user_machine}', 'UserMachineController@update');
     Route::delete('/user_machines/{user_machine}', 'UserMachineController@destroy');
+    Route::get('/user_machine_check', 'UserMachineController@UserMachineCheck');
+
+
 
     ////////////////////////////////////////Storage Begain///////////////////////////////////////
 
@@ -231,4 +234,12 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     Route::put('/location/{location}', 'MaintenanceWorkLocationsController@update');
     Route::delete('/location/{location}', 'MaintenanceWorkLocationsController@destroy');
     //</editor-fold>
+
+    // Store User
+
+    Route::get('/store_users', 'StoreUserController@index');
+    Route::post('/store_users', 'StoreUserController@store');
+    Route::delete('/store_users/{store_user}', 'StoreUserController@destroy');
+
+    Route::get('/user_store_check', 'StoreUserController@StoreUserCheck');
 });

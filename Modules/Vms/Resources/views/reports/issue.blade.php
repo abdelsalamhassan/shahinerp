@@ -51,7 +51,7 @@
                         <p style="margin-top:1px;margin-bottom:3px;font-size:12px;"></p>
                     </th>
                     <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
-                        <p style="margin-top:1px;margin-bottom:3px;font-size:11px;font-family:Droidkufi;direction:rtl;">Added By</p>
+                        <p style="margin-top:1px;margin-bottom:3px;font-size:11px;font-family:Droidkufi;direction:rtl;">اضيف بواسطة</p>
                         <p style="margin-top:1px;margin-bottom:3px;font-size:12px;"></p>
                     </th>
                     @endif
