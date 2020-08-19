@@ -71,11 +71,11 @@
                                 <div class="form-wrap">
                                     <div class="form-body">
                                         <div class="row">                                                                                                                                                  
-                                                <div class="form-group col-md-6">
-                                                    <label> {{__('maintenance::maintenance.problem_condition')}}</label>
-                                                    <div class="form-group">
+                                                <div class="form-group col-md-6 pull-left">
+                                                    <label class="form-group  pull-left"> {{__('maintenance::maintenance.problem_condition')}}</label>
+                                                    <div class="form-group  pull-left" style="direction:rtl !important; ">
                                                         <label for="problem_history"> {{__('maintenance::maintenance.old')}}  </label>
-                                                        <input name="problem_history" id="problem_history" type="checkbox"  value ="0" class="js-switch js-switch-1"  data-color="#76c880" {{ old('problem_history') ? 'checked' : ''}}/>
+                                                        <input name="problem_history" id="problem_history" type="checkbox"  value ="0" class="js-switch js-switch-1"  data-color="#76c880" {{ old($maintenanceRequest->problem_history,'problem_history') ? 'checked' : ''}}/>
                                                         <label for="problem_history">{{__('maintenance::maintenance.new')}} </label>
                                                     </div>
                                                 </div>
@@ -83,6 +83,7 @@
                                                 <div class="form-group col-md-6 selectOldProblem ">
                                                     <label for="">{{__('maintenance::maintenance.history_problem')}} </label>
                                                     <select name="oldProblem" id="oldProblem"  data-style="btn-primary btn-outline" class="select2" style="direction: ltr">
+                                                         <option value="" historyDetails="">Choose Same Old Problem</option>
                                                         @foreach($problemHistory as $history)
                                                                     <option value="{{$history->id}}" historyDetails="{{$history->problem}}"
                                                                     @if($history->id == old($maintenanceRequest->problem_id,'oldProblem')) selected @endif > {{@$history->request_number}}</option>
@@ -99,7 +100,7 @@
                                         <div class="row">
                                             <div class="form-group col-md-12">
                                                 <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.inspection_before_work')}}</label>
-                                                <textarea name="inspection_before_work" id="inspection_before_work"  class="form-control" rows="10" style="resize: none;" @if($maintenanceRequest->is_accepted !== null) 'disabled' @endif>{{$maintenanceRequest->inspection_before_work}}</textarea>
+                                                <textarea name="inspection_before_work" id="inspection_before_work"  class="form-control" rows="10" style="resize: none;" required @if($maintenanceRequest->is_accepted !== null) 'disabled' @endif>{{$maintenanceRequest->inspection_before_work}}</textarea>
                                             </div>
                                         </div>
                                             <input type="hidden" name="acceptRequest" id="acceptRequest" value="">
@@ -341,10 +342,10 @@
                 $('.selectOldProblem').hide();
             }
 
-            if($('#oldProblem').val())
+            if($('#oldProblem').val() !== "")
             {
                 $('.historyDetails').show();
-                var problemHistory = $('#problem_history').attr('historyDetails');
+                var problemHistory = $('#problem_history').find('option:selected').attr('historyDetails');
                 $('#historyDetails').text(problemHistory)
             }else{
                 $('.historyDetails').hide();
@@ -365,7 +366,8 @@
                 {
                     $('#problem_history').val('0');
                     $('.selectOldProblem').hide();
-                    $('.selectOldProblem').val('');
+                    $('#oldProblem').val(0);
+                    $('#historyDetails').text('');
                     $('.historyDetails').hide();
                 }
             });
