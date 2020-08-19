@@ -238,4 +238,5 @@ return [
     'inspection_after_work'=>"Inspection After Work",
     'acceptRequest'=>'Accept Request',
     'rejectRequest'=>'Reject Request',
+    'historyDetails'=>'History Details',
 ];
