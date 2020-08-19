@@ -34,7 +34,7 @@
                                 <select name="maintenance_storage_id" id="maintenance_storage_id" required class="select2" style="direction: ltr">
                                     <option value="">{{__('maintenance::maintenance.choose')}}</option>
                                     @foreach ($storages as $storage)
-                                        <option value="{{ $storage->id }}" {{ old('maintenance_storage_id') == $storage->id ? 'selected' : '' }}>{{ $storage->storage_name_ar }}</option>
+                                        <option value="{{ $storage->id }}" {{ old('maintenance_storage_id') == $storage->id ? 'selected' : '' }}>{{ $storage->storage_name_en }}</option>
                                     @endforeach
                                 </select>
                             </div>

@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Modules\Maintenance\Entities\MaintenanceMachine;
+use Modules\Maintenance\Entities\MaintenanceStorage;
 use Modules\Maintenance\Entities\MaintenanceUserMachine;
 use Modules\Maintenance\Entities\MaintenanceRequest;
 
@@ -71,6 +72,10 @@ class User extends Authenticatable
     public function userMachines()
     {
         return $this->belongsToMany(MaintenanceMachine::class,'maintenance_user_machines');
+    }
+    public function storeUsers()
+    {
+        return $this->belongsToMany(MaintenanceStorage::class,'store_users');
     }
 
     public function maintenanceRequests()

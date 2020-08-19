@@ -238,4 +238,12 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     Route::put('/location/{location}', 'MaintenanceWorkLocationsController@update');
     Route::delete('/location/{location}', 'MaintenanceWorkLocationsController@destroy');
     //</editor-fold>
+
+    // Store User
+
+    Route::get('/store_users', 'StoreUserController@index');
+    Route::post('/store_users', 'StoreUserController@store');
+    Route::delete('/store_users/{store_user}', 'StoreUserController@destroy');
+
+    Route::get('/user_store_check', 'StoreUserController@StoreUserCheck');
 });
