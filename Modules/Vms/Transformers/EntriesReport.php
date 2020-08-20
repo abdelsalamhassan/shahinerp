@@ -16,12 +16,13 @@ class EntriesReport extends Resource
     {
         return [
             "id" => $this->id,
+            "item Code" => $this->storeItem->item_code,
             "item Description" => $this->storeItem->item_description_ar,
             " Item Description " => $this->storeItem->item_description_ar ,
             " Invoice Number " => $this->purchaseInvoice->invoice_number,
             " Quantity " => $this->quantity,
             " Total Price " => $this->total_price,
-            " Created At " => $this->created_at,
+            " Created At " => $this->created_at->toString(),
             " Added By " => $this->user->name,
         ];
 

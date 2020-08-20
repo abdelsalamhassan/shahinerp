@@ -22,7 +22,10 @@
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> رقم السياره </p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
                 </th>
-
+                <th class="second_head_table" style="text-align:center;">
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">عدد الكيلوميترات  </p>
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
+                </th>
                 <th class="second_head_table" style="text-align:center;">
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> المركبه تابعه الى  </p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
@@ -32,15 +35,15 @@
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
                 </th>
                 <th class="second_head_table" style="text-align:center;">
-                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">عدد الكيلوميترات  </p>
-                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
-                </th>
-                <th class="second_head_table" style="text-align:center;">
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> التكلفه </p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
                 </th>
                 <th class="second_head_table" style="text-align:center;">
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">رقم أمر العمل </p>
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
+                </th>
+                <th class="second_head_table" style="text-align:center;">
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">حالة أمر العمل </p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
                 </th>
                 <th class="second_head_table" style="text-align:center;">
@@ -54,11 +57,18 @@
                 <tr>
                     <td class="tbl_td">{{$loop->iteration}}</td>
                     <td class="tbl_td">{{$order->vehicle->vehicle_plate_char_ar}}   {{ $order->vehicle->vehicle_plate_no_ar}}</td>
+                    <td class="tbl_td">{{$order->km_reading}}</td>
                     <td class="tbl_td">{{$order->vehicle->serviceLocation->vehicle_service_location_ar}}</td>
                     <td class="tbl_td">{{$order->driver->employee_name_ar}}</td>
-                    <td class="tbl_td">{{$order->km_reading}}</td>
                     <td class="tbl_td">{{$order->total_amount}}</td>
                     <td class="tbl_td">{{$order->job_order_number}}</td>
+                    <td class="tbl_td">
+                        @if($order->is_closed)
+                            <span style="font-weight: bold;color: red;">{{__('vms::vehicle.vjob_closed')}}</span>
+                        @else
+                            <span style="font-weight: bold;color: limegreen;">{{__('vms::vehicle.vjob_open')}}</span>
+                        @endif
+                    </td>
                     <td class="tbl_td">{{$order->job_order_date}}</td>
                 </tr>
             @empty
