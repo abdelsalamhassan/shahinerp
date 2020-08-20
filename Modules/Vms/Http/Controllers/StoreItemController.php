@@ -47,6 +47,7 @@ class StoreItemController extends Controller
         }
         $request->validate([
             'item_type_id'          =>'required|integer|exists:store_item_types,id',
+            'item_code'             =>'required|string|max:190|unique:store_items',
             'item_trademark_id'     =>'nullable|integer|exists:store_item_trademarks,id',
             'item_specifications'   =>'nullable|string|max:190',
             'item_unit_id'          =>'required|integer|exists:store_item_units,id',
@@ -86,6 +87,7 @@ class StoreItemController extends Controller
 
         $storeItem = new StoreItem([
             'item_type_id'          =>$request->item_type_id,
+            'item_code'             =>$request->item_code,
             'item_trademark_id'     =>$request->item_trademark_id,
             'item_specifications'   =>$request->item_specifications,
             'item_description_ar'   =>$desc_ar,
