@@ -37,7 +37,7 @@
                                             <select name="storage" id="storage" required class="select2" style="direction: ltr" >
                                                 <option>     {{__('maintenance::maintenance.choose')}}  </option>
                                                 @forelse($storages as $storage)
-                                                    <option value="{{$storage->id}}" @if($storage->id == old('storage')) selected @endif>{{$storage->storage_name_ar}}</option>
+                                                    <option value="{{$storage->id}}" @if($storage->id == old('storage')) selected @endif>{{$storage->storage_name_en}}</option>
                                                 @empty
                                                 @endforelse
                                             </select>
@@ -64,15 +64,15 @@
                                             </select>
                                         </div>
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">{{__('الكمية-وحدة أساسية')}}</label>
+                                            <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.QuantityPrimaryUnit')}}</label>
                                             <input name="primary_unit_quantity" id="primary_unit_quantity" type="text" step="0.0001" required class="form-control input-sm" value="@if(old('primary_unit_quantity')){{ old('primary_unit_quantity') }}@else{{'1'}}@endif" >
                                         </div>
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">{{__('معامل التحويل')}}</label>
+                                            <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.ConversionFactor')}}</label>
                                             <input name="unit_quantity_coefficient" id="unit_quantity_coefficient" type="text" step="0.0001" required class="form-control input-sm" value="@if(old('unit_quantity_coefficient')){{ old('unit_quantity_coefficient') }}@else{{'1'}}@endif" >
                                         </div>
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">{{__('الكمية-وحدة فرعية')}}</label>
+                                            <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.QuantitySecondaryUnit')}}</label>
                                             <input name="secondary_unit_quantity" id="secondary_unit_quantity" type="text" step="0.0001" required class="form-control input-sm" value="@if(old('secondary_unit_quantity')){{ old('secondary_unit_quantity') }}@else{{'1'}}@endif" >
                                         </div>
                                     </div>
@@ -88,15 +88,15 @@
                                             </select>
                                         </div>
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">{{__('تاريخ إنتهاء الصلاحية')}}</label>
+                                            <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.ExpirationDate')}}</label>
                                             <input name="expiry_date" id="expiry_date" type="text" class="form-control input-sm txt_date_input" value="{{ old('invoice_date') }}">
                                         </div>
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">{{__('السعر-وحدة أساسية')}}</label>
+                                            <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.PricePrimaryUnit')}}</label>
                                             <input name="primary_unit_price" id="primary_unit_price" type="text" step="0.0001" required class="form-control input-sm" value="@if(old('primary_unit_price')){{ old('primary_unit_price') }}@else{{'1.00'}}@endif" >
                                         </div>
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">{{__('السعر-وحدة فرعية')}}</label>
+                                            <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.PriceSecondaryUnit')}}</label>
                                             <input name="secondary_unit_price" id="secondary_unit_price" type="text" step="0.0001" required class="form-control input-sm" value="@if(old('secondary_unit_price')){{ old('secondary_unit_price') }}@else{{'1.00'}}@endif" >
                                         </div>
                                         <div class="form-group col-md-2">
@@ -145,12 +145,12 @@
                                     <thead class="bg-primary txt-light">
                                     <tr>
                                         <th>#</th>
-                                        <th>{{__('إسم الصنف')}}</th>
-                                        <th>{{__('رقم طلب الشراء')}}</th>
-                                        <th>{{__('الكمية بالوحدة الأساسية')}}</th>
-                                        <th>{{__('الكمية بالوحدة الفرعية')}}</th>
-                                        <th>{{__('سعر الوحدة ألأساسية')}} </th>
-                                        <th>{{__('سعر الوحدة الفرعية')}} </th>
+                                        <th>{{__('maintenance::maintenance.item_name')}}</th>
+                                        <th>{{__('maintenance::maintenance.PurchaseOrderNumber')}}</th>
+                                        <th> {{__('maintenance::maintenance.QuantityPrimaryUnit')}}</th>
+                                        <th>{{__('maintenance::maintenance.QuantitySecondaryUnit')}}</th>
+                                        <th>{{__('maintenance::maintenance.PricePrimaryUnit')}} </th>
+                                        <th>{{__('maintenance::maintenance.PriceSecondaryUnit')}}</th>
                                         <th>{{__('vms::vehicle.total_price')}}</th>
                                         <th>{{__('vms::vehicle.notes')}}</th>
                                         <th>{{__('vms::vehicle.added_by')}}</th>
@@ -166,8 +166,8 @@
                                             <td>{{ $item->item->item_description }}</td>
                                             
                                             <td>{{ @$item->PurchaseRequest ?  $item->PurchaseRequest->request_number : null}}</td>
-                                            <td>{{ $item->primary_unit_quantity }} {{$item->item->itemPrimaryUnit->unit_name_ar}}</td>
-                                            <td>{{ $item->secondary_unit_quantity }} {{$item->item->itemSecondaryUnit->unit_name_ar}}</td>
+                                            <td>{{ $item->primary_unit_quantity }} {{$item->item->itemPrimaryUnit->unit_name_en}}</td>
+                                            <td>{{ $item->secondary_unit_quantity }} {{$item->item->itemSecondaryUnit->unit_name_en}}</td>
                                             <td>{{ $item->primary_unit_price }}</td>
                                             <td>{{ $item->secondary_unit_price }}</td>
                                             <td>{{ $item->total_price }}</td>
@@ -195,7 +195,7 @@
                             </div>
                         </div>
                         <hr class="light-grey-hr" />
-                        <h6>{{__('إجمالى قيمة الفاتورة')}} {{$purchaseInvoice->total_amount}}{{__('vms::vehicle.sar')}}</h6>
+                        <h6>{{__('maintenance::maintenance.The total value of the invoice')}} {{$purchaseInvoice->total_amount}}{{__('vms::vehicle.sar')}}</h6>
                         <hr class="light-grey-hr" />
                         <div class="row">
                             <div class="col-sm-4">
@@ -226,18 +226,18 @@
                                             )
                                         )
                                             <div class="form-group inline-block">
-                                                <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_owner_id')--}}هل توافق على فاتورة الشراء المدخلة ؟</label>
+                                                <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.Do you agree with the entered purchase invoice?')}}</label>
                                                 <div class="radio-list">
                                                     <div class="radio-inline pl-50">
                                                         <span class="radio radio-primary">
                                                             <input type="radio" name="is_approved" id="rad_req_rej" value="0" checked>
-                                                            <label for="rad_req_rej">لا</label>
+                                                            <label for="rad_req_rej">{{__('maintenance::maintenance.No')}}</label>
                                                         </span>
                                                     </div>
                                                     <div class="radio-inline">
                                                         <span class="radio radio-primary">
                                                             <input type="radio" name="is_approved" id="rad_req_app" value="1">
-                                                            <label for="rad_req_app">نعم</label>
+                                                            <label for="rad_req_app">{{__('maintenance::maintenance.Yes')}}</label>
                                                         </span>
                                                     </div>
                                                 </div>

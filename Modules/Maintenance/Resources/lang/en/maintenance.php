@@ -22,6 +22,8 @@ return [
     'user' => 'User',
     'date' => 'Date',
     'price' => 'Price',
+    'No' => 'No',
+    'Yes' => 'Yes',
 
     //Units
     'add_new_unit' => 'Add New Unit',
@@ -135,6 +137,18 @@ return [
 
     //Invoices
 
+    'QuantityPrimaryUnit' => 'Quantity - Primary Unit',
+    'QuantitySecondaryUnit' => 'Quantity - Secondary Unit',
+    'ConversionFactor' => 'Conversion Factor',
+    'ExpirationDate'=> 'Expiration Date',
+    'PricePrimaryUnit' => 'Price - Primary Unit',
+    'PriceSecondaryUnit' => 'Price - Secondary Unit',
+    'PurchaseOrderNumber' => 'Purchase order number',
+    'The total value of the invoice' => 'The total value of the invoice',
+    'The total price of the invoice' => 'The total value of the invoice',
+    'Contents of the purchase invoice' => 'Contents of the purchase invoice',
+    'Do you agree with the entered purchase invoice?' => 'Do you agree with the entered purchase invoice?',
+
     //Entries
     'reservation' => 'Reservation',
     'entry_code' => 'Entry Code',
@@ -144,6 +158,9 @@ return [
     'material_output' => 'Output Material From Stock',
     'quantity_needed' => 'Quantity Needed',
     'reserve_material_to_maintenance_order' => 'Reserve Material From Stock To Maintenance Order',
+
+
+
 
     //Allocation
     'reserve_material_quantity' => 'Material Quantity Reserved From Stock',
