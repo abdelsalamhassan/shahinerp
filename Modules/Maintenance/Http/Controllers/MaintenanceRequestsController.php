@@ -143,7 +143,7 @@ class MaintenanceRequestsController extends Controller
      */
     public function show(MaintenanceRequest $maintenanceRequest)
     {
-        if (!Auth::user()->hasPermission('Job Orders', 'Read')) {
+        if (!Auth::user()->hasPermission('Maintenance Requests', 'Read')) {
             abort(403);
         }
         $pageTitle = __('maintenance::maintenance.MRDetails');
@@ -232,7 +232,7 @@ class MaintenanceRequestsController extends Controller
 
     public function acceptRequset(Request $request, MaintenanceRequest $maintenanceRequest)
     {
-        if (!Auth::user()->hasPermission('Maintenance Request', 'accept')) {
+        if (!Auth::user()->hasPermission('Maintenance Request Accept', 'Update')) {
             abort(403);
         }
 
@@ -263,7 +263,7 @@ class MaintenanceRequestsController extends Controller
             {
                  return back()->with('success_msg', ' Maintenance Request Is Rejected');
             }
-           
+
         } else {
             return back()->withErrors(['error_msg' => 'Failure In Updating Closed Maintenance Request Create new One']);
         }
@@ -271,10 +271,10 @@ class MaintenanceRequestsController extends Controller
 
     //end of ACCEPT method
 
-   
+
     public function receivedRequest(Request $request, MaintenanceRequest $maintenanceRequest)
     {
-        if (!Auth::user()->hasPermission('Maintenance Request', 'received')) {
+        if (!Auth::user()->hasPermission('Maintenance Request Receive', 'Update')) {
             abort(403);
         }
         //if request is finish or received you can reopen request
@@ -297,7 +297,7 @@ class MaintenanceRequestsController extends Controller
 
     public function finishedRequest(Request $request, MaintenanceRequest $maintenanceRequest)
     {
-        if (!Auth::user()->hasPermission('Maintenance Request', 'finished')) {
+        if (!Auth::user()->hasPermission('Maintenance Request Finish', 'Update')) {
             abort(403);
         }
 
@@ -327,10 +327,10 @@ class MaintenanceRequestsController extends Controller
 
     //end of Finished method
 
-    
+
     public function closeRequest(Request $request, MaintenanceRequest $maintenanceRequest)
     {
-        if (!Auth::user()->hasPermission('Job Orders', 'close')) {
+        if (!Auth::user()->hasPermission('Maintenance Request Close', 'Update')) {
             abort(403);
         }
 
@@ -407,7 +407,7 @@ class MaintenanceRequestsController extends Controller
      */
     public function printRequest(Request $request, MaintenanceRequest $maintenanceRequest)
     {
-        if (!Auth::user()->hasPermission('Job Orders', 'Read')) {
+        if (!Auth::user()->hasPermission('Maintenance Requests', 'Read')) {
             abort(403);
         }
         $reportTitle = 'أمر اصلاح الماكينة';
@@ -427,7 +427,7 @@ class MaintenanceRequestsController extends Controller
 
     public function addJobOrderWork(Request $request, MaintenanceRequest $maintenanceRequest)
     {
-        if (!Auth::user()->hasPermission('Job Orders', 'Create')) {
+        if (!Auth::user()->hasPermission('Maintenance Requests', 'Create')) {
             abort(403);
         }
         $request->validate([
@@ -476,13 +476,13 @@ class MaintenanceRequestsController extends Controller
         } else {
             return back()->withErrors(['error_msg' => 'فشلت عملية إضافة العمل']);
         }
-    } 
-    
-    //complete Maintenance Workers 
+    }
+
+    //complete Maintenance Workers
 
     public function deleteJobWork(JobOrderWork $work)
     {
-        if (!Auth::user()->hasPermission('Job Orders', 'Update')) {
+        if (!Auth::user()->hasPermission('Maintenance Requests', 'Update')) {
             abort(403);
         }
         if ($work->type == 'maintenanceJO') {
@@ -499,7 +499,7 @@ class MaintenanceRequestsController extends Controller
         }
     }
 
-     //complete Delete Maintenance Workers 
+     //complete Delete Maintenance Workers
 
 
     /**

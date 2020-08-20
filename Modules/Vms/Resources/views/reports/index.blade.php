@@ -285,7 +285,7 @@
                                                 </div>
                                             </div>
 
-                                            <br>
+                                            {{--<br>
                                             <div class="form-group">
                                                 <div class='col-sm-12'>
                                                     <div class="form-group">
@@ -295,7 +295,7 @@
                                                         </div>
                                                     </div>
                                                 </div>
-                                            </div>
+                                            </div>--}}
                                             <br>
                                             <br><br>
                                             <!--------------------------------------------------------------------------------->

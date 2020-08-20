@@ -16,6 +16,7 @@
                                 <thead class="bg-primary txt-light">
                                 <tr>
                                     <th>#</th>
+                                    <th>{{__('vms::vehicle.item_code')}}</th>
                                     <th>{{__('vms::vehicle.item_type')}}</th>
                                     <th>{{__('vms::vehicle.part_number')}}</th>
                                     <th>{{__('vms::vehicle.trade_mark')}}</th>
@@ -35,6 +36,7 @@
                                 @forelse($storeIssues as $issue)
                                     <tr>
                                         <td>{{$loop->iteration}}</td>
+                                        <td>{{ $issue->storeItem->item_code }}</td>
                                         <td>{{ $issue->storeItem->itemType->item_type_name }}</td>
                                         <td>{{ $issue->storeItem->item_specifications }}</td>
                                         <td>@if($issue->storeItem->itemTrademark){{ $issue->storeItem->itemTrademark->trademark_name }}@endif</td>

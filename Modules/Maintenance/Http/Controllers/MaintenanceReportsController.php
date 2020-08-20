@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\Auth;
 use Modules\Maintenance\Entities\MaintenanceIssueOrder;
 use Modules\Maintenance\Transformers\InvoicesReportCollection;
 use Modules\Maintenance\Entities\MaintenanceEntry;
@@ -20,6 +21,9 @@ class MaintenanceReportsController extends Controller
 
     public function index()
     {
+        if (!Auth::user()->hasPermission('Maintenance Reports', 'Read')) {
+            abort(403);
+        }
         $pageTitle = "Reports";
         $suppliers = MaintenanceSupplier::all();
 
@@ -38,6 +42,9 @@ class MaintenanceReportsController extends Controller
 
     public function entryReport(Request $request)
     {
+        if (!Auth::user()->hasPermission('Maintenance Reports', 'Read')) {
+            abort(403);
+        }
         $request->validate([
             'start_date' => 'required|date|before:end_date',
             'end_date' => 'required|date|after:start_date',
@@ -83,6 +90,9 @@ class MaintenanceReportsController extends Controller
 
     public function issueReport(Request $request)
     {
+        if (!Auth::user()->hasPermission('Maintenance Reports', 'Read')) {
+            abort(403);
+        }
         $request->validate([
             'start_date' => 'required|date|before:end_date',
             'end_date' => 'required|date|after:start_date',
@@ -128,6 +138,9 @@ class MaintenanceReportsController extends Controller
 
     public function supplierReport(Request $request)
     {
+        if (!Auth::user()->hasPermission('Maintenance Reports', 'Read')) {
+            abort(403);
+        }
 
         $request->validate([
             'supplier' => 'required|integer',
@@ -181,6 +194,9 @@ class MaintenanceReportsController extends Controller
 
     public function keeperReport(Request $request)
     {
+        if (!Auth::user()->hasPermission('Maintenance Reports', 'Read')) {
+            abort(403);
+        }
         $request->validate([
             'store' => 'required|integer',
             'type' => 'required|string',
@@ -221,6 +237,9 @@ class MaintenanceReportsController extends Controller
 
     public function accountingReport(Request $request)
     {
+        if (!Auth::user()->hasPermission('Maintenance Reports', 'Read')) {
+            abort(403);
+        }
         $request->validate([
             'accountant' => 'required|integer',
             'type' => 'required|string',
@@ -257,7 +276,9 @@ class MaintenanceReportsController extends Controller
 
     public function finantialReport(Request $request)
     {
-
+        if (!Auth::user()->hasPermission('Maintenance Reports', 'Read')) {
+            abort(403);
+        }
         $request->validate([
             'finance' => 'required|integer',
             'type' => 'required|string',

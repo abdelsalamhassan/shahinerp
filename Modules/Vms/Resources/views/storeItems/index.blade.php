@@ -114,6 +114,7 @@
                                             <th>#</th>
 
                                             <th>{{__('vms::vehicle.item_classification')}}</th>
+                                            <th>{{__('vms::vehicle.item_code')}}</th>
                                             <th>{{__('vms::vehicle.item_type')}}</th>
                                             <th>{{__('vms::vehicle.part_number')}}</th>
                                             <th>{{__('vms::vehicle.trade_mark')}}</th>
@@ -135,6 +136,7 @@
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
                                             <td>{{$storeItem->itemType->itemClassification->item_class_name}}</td>
+                                            <td>{{$storeItem->item_code}}</td>
                                             <td>{{$storeItem->itemType->item_type_name}}</td>
                                             <td>{{$storeItem->item_specifications}}</td>
                                             <td>@if($storeItem->itemTrademark){{$storeItem->itemTrademark->trademark_name}}@endif</td>
