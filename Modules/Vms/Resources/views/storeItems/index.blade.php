@@ -54,7 +54,7 @@
 
                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.item_descriptions')}}</label>
 
-                                        <input name="item_specifications" id="item_specifications" type="text" class="form-control input-sm" value="{{ old('item_specifications') }}" required>
+                                        <input name="item_specifications" id="item_specifications" type="text" class="form-control input-sm" value="{{ old('item_specifications') }}">
                                     </div>
                                 </div>
                                 <div class="row">
