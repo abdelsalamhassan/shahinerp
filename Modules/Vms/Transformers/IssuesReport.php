@@ -16,10 +16,11 @@ class IssuesReport extends Resource
     {
         return[
             "id" => $this->id,
+            "item Code" => $this->storeItem->item_code,
             "item Description" => $this->storeItem->item_description_ar,
             " Quantity " => $this->quantity,
             " Total Price " => $this->total_price,
-            " Created At " => $this->created_at,
+            " Created At " => $this->created_at->toString(),
             " Added By " => $this->user->name
         ];
     }

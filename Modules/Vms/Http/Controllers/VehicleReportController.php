@@ -6,6 +6,7 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Collection;
 use Modules\Vms\Entities\PurchaseInvoice;
 use Modules\Vms\Entities\StoreItem;
 use Modules\Vms\Entities\StoreItemEntry;
@@ -46,13 +47,13 @@ class VehicleReportController extends Controller
         if ($request->item == null) {
             if ($is_totals_report)  //Choose Item with a total report
             {
-                $entries = StoreItemEntry::with(['storeItem', 'purchaseInvoice', 'vehicle'])->doesntHave('purchaseInvoice')
-                    ->orWhereHas('purchaseInvoice', function ($query) use ($request) {
+                $entries = StoreItemEntry::with(['storeItem', 'purchaseInvoice', 'vehicle'])
+                    ->whereHas('purchaseInvoice', function ($query) use ($request) {
                         $query->whereBetween('invoice_date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
                     })->groupBy(['store_item_id'])->selectRaw('store_item_id,sum(quantity) as tot_quantity , sum(total_price) as tot_price')->get();
             } else //Choose Item with all details
             {
-                $entries = StoreItemEntry::doesntHave('purchaseInvoice')->orWhereHas('purchaseInvoice', function ($query) use ($request) {
+                $entries = StoreItemEntry::whereHas('purchaseInvoice', function ($query) use ($request) {
                     $query->whereBetween('invoice_date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
                 })->with('storeItem', 'storeItem.itemType', 'purchaseInvoice', 'user')->get();
             }
@@ -80,6 +81,29 @@ class VehicleReportController extends Controller
                         $writerType = null,
                         $headings = true
                     );
+            }else {
+                $exported_data = [[
+                    'م',
+                    'كود الصنف',
+                    'اسم الصنف',
+                    'وحدة الصنف',
+                    'الكميه',
+                    'السعر',
+                ]];
+
+                $counter = 0;
+                foreach ($entries as $entry) {
+                    $exported_data[] = [
+                        ++$counter,
+                        $entry->storeItem->item_code,
+                        $entry->storeItem->item_description_ar,
+                        $entry->storeItem->itemUnit->item_unit_ar,
+                        $entry->tot_quantity,
+                        $entry->tot_price,
+                    ];
+                }
+
+                return (Collection::make($exported_data))->downloadExcel('entriesReport.xlsx');
             }
         }
 
@@ -127,6 +151,29 @@ class VehicleReportController extends Controller
                         $writerType = null,
                         $headings = true
                     );
+            } else {
+                $exported_data = [[
+                    'م',
+                    'كود الصنف',
+                    'اسم الصنف',
+                    'وحدة الصنف',
+                    'الكميه',
+                    'السعر',
+                ]];
+
+                $counter = 0;
+                foreach ($issues as $issue) {
+                    $exported_data[] = [
+                        ++$counter,
+                        $issue->storeItem->item_code,
+                        $issue->storeItem->item_description_ar,
+                        $issue->storeItem->itemUnit->item_unit_ar,
+                        $issue->tot_quantity,
+                        $issue->tot_price,
+                    ];
+                }
+
+                return (Collection::make($exported_data))->downloadExcel('issuesReport.xlsx');
             }
         }
 
@@ -180,21 +227,21 @@ class VehicleReportController extends Controller
         // dd($request->vehicle);
         if ($request->vehicle == null) {
             if ($request->type == 'date') {
-                $orders = VehicleMaintenanceJobOrder::where('is_closed', 1)->whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)->endOfDay()])
+                $orders = VehicleMaintenanceJobOrder::/*where('is_closed', 1)->*/whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)->endOfDay()])
                     ->with('vehicle', 'driver', 'issues.issued_for', 'issues.issueQuantities', 'vehicle.serviceLocation', 'works.user', 'works.employee', 'externalMaintenanceServices', 'externalMaintenanceServices.purchaseInvoiceService.invoice',
                         'works')->get();
             } else {
-                $orders = VehicleMaintenanceJobOrder::where('is_closed', 1)->with('vehicle', 'driver', 'issues.issued_for', 'issues.issueQuantities', 'vehicle.serviceLocation', 'works.user', 'works.employee', 'externalMaintenanceServices', 'externalMaintenanceServices.purchaseInvoiceService.invoice',
+                $orders = VehicleMaintenanceJobOrder::/*where('is_closed', 1)->*/with('vehicle', 'driver', 'issues.issued_for', 'issues.issueQuantities', 'vehicle.serviceLocation', 'works.user', 'works.employee', 'externalMaintenanceServices', 'externalMaintenanceServices.purchaseInvoiceService.invoice',
                     'works')->get();
             }
 
         } else {
             if ($request->type == 'date') {
-                $orders = VehicleMaintenanceJobOrder::where('is_closed', 1)->whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)->endOfDay()])
+                $orders = VehicleMaintenanceJobOrder::/*where('is_closed', 1)->*/whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)->endOfDay()])
                     ->with('vehicle', 'driver', 'issues.issued_for', 'issues.issueQuantities', 'vehicle.serviceLocation', 'works.user', 'works.employee', 'externalMaintenanceServices', 'externalMaintenanceServices.purchaseInvoiceService.invoice',
                         'works')->get();
             } else {
-                $orders = VehicleMaintenanceJobOrder::where('vehicle_id', $request->vehicle)->where('is_closed', 1)
+                $orders = VehicleMaintenanceJobOrder::where('vehicle_id', $request->vehicle)/*->where('is_closed', 1)*/
                     ->with('vehicle', 'driver', 'issues.issued_for', 'issues.issueQuantities', 'vehicle.serviceLocation', 'works.user', 'works.employee',
                         'externalMaintenanceServices', 'externalMaintenanceServices.purchaseInvoiceService.invoice', 'works')->get();
             }
