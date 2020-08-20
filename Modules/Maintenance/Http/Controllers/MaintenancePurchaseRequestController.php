@@ -134,16 +134,13 @@ class MaintenancePurchaseRequestController extends Controller
 
     public function approvePurchaseRequest(Request $request, MaintenancePurchaseRequest $maintenancePurchaseRequest)
     {
-        if (!Auth::user()->hasPermission('Maintenance Requests Approval', 'Update')) {
-            abort(403);
-        }
         if (!(
             $maintenancePurchaseRequest->is_saved && (
-                (($maintenancePurchaseRequest->is_stores_approved === null) && Auth::user()->hasPermission('Stores Approval', 'Update')) ||
-                (($maintenancePurchaseRequest->is_stores_approved && $maintenancePurchaseRequest->is_purchases_approved === null) && Auth::user()->hasPermission('Purchases Approval', 'Update')) ||
-                (($maintenancePurchaseRequest->is_purchases_approved && $maintenancePurchaseRequest->is_finance_approved === null) && Auth::user()->hasPermission('Finance Approval', 'Update')) ||
-                (($maintenancePurchaseRequest->is_finance_approved && $maintenancePurchaseRequest->is_cfo_approved === null) && Auth::user()->hasPermission('CFO Approval', 'Update')) ||
-                (($maintenancePurchaseRequest->is_cfo_approved && $maintenancePurchaseRequest->is_approved === null) && Auth::user()->hasPermission('Management Approval', 'Update'))
+                (($maintenancePurchaseRequest->is_stores_approved === null) && Auth::user()->hasPermission('Maintenance Purchase Request Stores Approval', 'Update')) ||
+                (($maintenancePurchaseRequest->is_stores_approved && $maintenancePurchaseRequest->is_purchases_approved === null) && Auth::user()->hasPermission('Maintenance Purchase Request Purchases Approval', 'Update')) ||
+                (($maintenancePurchaseRequest->is_purchases_approved && $maintenancePurchaseRequest->is_finance_approved === null) && Auth::user()->hasPermission('Maintenance Purchase Request Finance Approval', 'Update')) ||
+                (($maintenancePurchaseRequest->is_finance_approved && $maintenancePurchaseRequest->is_cfo_approved === null) && Auth::user()->hasPermission('Maintenance Purchase Request CFO Approval', 'Update')) ||
+                (($maintenancePurchaseRequest->is_cfo_approved && $maintenancePurchaseRequest->is_approved === null) && Auth::user()->hasPermission('Maintenance Purchase Request Management Approval', 'Update'))
             ))
         ) {
             abort(403);
@@ -152,35 +149,35 @@ class MaintenancePurchaseRequestController extends Controller
         $request->validate([
             'is_approved' => 'required|boolean',
         ]);
-        if (($maintenancePurchaseRequest->is_approved === null) && Auth::user()->hasPermission('Maintenance Requests Approval', 'Update')) {
-            if ($maintenancePurchaseRequest->is_approved) {
+        if (($maintenancePurchaseRequest->is_stores_approved === null) && Auth::user()->hasPermission('Maintenance Purchase Request Stores Approval', 'Update')) {
+            if ($maintenancePurchaseRequest->is_stores_approved) {
                 return back()->withErrors(['error_msg' => 'تم تعديل حالة الموافقة على طلب الشراء من قبل المستودعات مسبقا']);
             }
             $maintenancePurchaseRequest->is_stores_approved = $request->is_approved;
             $maintenancePurchaseRequest->stores_approved_at = date('Y-m-d H:i:s');
             $maintenancePurchaseRequest->stores_approved_by = Auth::user()->id;
-        } elseif (($maintenancePurchaseRequest->is_stores_approved && $maintenancePurchaseRequest->is_purchases_approved === null) && Auth::user()->hasPermission('Purchases Approval', 'Update')) {
+        } elseif (($maintenancePurchaseRequest->is_stores_approved && $maintenancePurchaseRequest->is_purchases_approved === null) && Auth::user()->hasPermission('Maintenance Purchase Request Purchases Approval', 'Update')) {
             if ($maintenancePurchaseRequest->is_purchases_approved) {
                 return back()->withErrors(['error_msg' => 'تم تعديل حالة الموافقة على طلب الشراء من قبل المشتريات مسبقا']);
             }
             $maintenancePurchaseRequest->is_purchases_approved = $request->is_approved;
             $maintenancePurchaseRequest->purchases_approved_at = date('Y-m-d H:i:s');
             $maintenancePurchaseRequest->purchases_approved_by = Auth::user()->id;
-        } elseif (($maintenancePurchaseRequest->is_purchases_approved && $maintenancePurchaseRequest->is_finance_approved === null) && Auth::user()->hasPermission('Finance Approval', 'Update')) {
+        } elseif (($maintenancePurchaseRequest->is_purchases_approved && $maintenancePurchaseRequest->is_finance_approved === null) && Auth::user()->hasPermission('Maintenance Purchase Request Finance Approval', 'Update')) {
             if ($maintenancePurchaseRequest->is_finance_approved) {
                 return back()->withErrors(['error_msg' => 'تم تعديل حالة الموافقة على طلب الشراء من قبل المالية مسبقا']);
             }
             $maintenancePurchaseRequest->is_finance_approved = $request->is_approved;
             $maintenancePurchaseRequest->finance_approved_at = date('Y-m-d H:i:s');
             $maintenancePurchaseRequest->finance_approved_by = Auth::user()->id;
-        } elseif (($maintenancePurchaseRequest->is_finance_approved && $maintenancePurchaseRequest->is_cfo_approved === null) && Auth::user()->hasPermission('CFO Approval', 'Update')) {
+        } elseif (($maintenancePurchaseRequest->is_finance_approved && $maintenancePurchaseRequest->is_cfo_approved === null) && Auth::user()->hasPermission('Maintenance Purchase Request CFO Approval', 'Update')) {
             if ($maintenancePurchaseRequest->is_cfo_approved) {
                 return back()->withErrors(['error_msg' => 'تم تعديل حالة الموافقة على طلب الشراء من قبل المدير المالي مسبقا']);
             }
             $maintenancePurchaseRequest->is_cfo_approved = $request->is_approved;
             $maintenancePurchaseRequest->cfo_approved_at = date('Y-m-d H:i:s');
             $maintenancePurchaseRequest->cfo_approved_by = Auth::user()->id;
-        } elseif (($maintenancePurchaseRequest->is_cfo_approved && $maintenancePurchaseRequest->is_approved === null) && Auth::user()->hasPermission('Management Approval', 'Update')) {
+        } elseif (($maintenancePurchaseRequest->is_cfo_approved && $maintenancePurchaseRequest->is_approved === null) && Auth::user()->hasPermission('Maintenance Purchase Request Management Approval', 'Update')) {
             if ($maintenancePurchaseRequest->is_approved) {
                 return back()->withErrors(['error_msg' => 'تم تعديل حالة الموافقة على طلب الشراء من قبل الإدارة مسبقا']);
             }
@@ -303,11 +300,11 @@ class MaintenancePurchaseRequestController extends Controller
     public function closePurchaseRequest(Request $request, MaintenancePurchaseRequest $maintenancePurchaseRequest)
     {
 
-        // if (!Auth::user()->hasPermission('Purchace Request', 'close')) {
-        //     abort(403);
-        // }
+         if (!Auth::user()->hasPermission('Maintenance Purchase Request Close', 'Update')) {
+             abort(403);
+         }
 
-        if (!$maintenancePurchaseRequest->is_cfo_approved) {
+        if (!$maintenancePurchaseRequest->is_approved) {
             return back()->withErrors(['error_msg' => 'Please Be Sure To Take all Approvals information Before Closing Purchace Request']);
         }
         $maintenancePurchaseRequest->is_closed = true;

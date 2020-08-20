@@ -23,6 +23,7 @@
                                         <tr>
                                             <th>#</th>
                                             {{--<th>{{__('vms::vehicle.store_item_name')}}</th>--}}
+                                            <th>{{__('vms::vehicle.item_code')}}</th>
                                             <th>{{__('vms::vehicle.item_type')}}</th>
                                             <th>{{__('vms::vehicle.part_number')}}</th>
                                             <th>{{__('vms::vehicle.trade_mark')}}</th>
@@ -45,6 +46,7 @@
                                     @forelse($storeEntries as $entry)
                                         <tr>
                                             <td>{{ $loop->iteration }}</td>
+                                            <td>{{ $entry->storeItem->item_code}}</td>
                                             <td>{{ $entry->storeItem->itemType->item_type_name }}</td>
                                             <td>{{ $entry->storeItem->item_specifications }}</td>
                                             <td>@if($entry->storeItem->itemTrademark){{ $entry->storeItem->itemTrademark->trademark_name }}@endif</td>

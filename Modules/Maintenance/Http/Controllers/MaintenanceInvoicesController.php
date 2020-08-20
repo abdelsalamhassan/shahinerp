@@ -312,6 +312,9 @@ class MaintenanceInvoicesController extends Controller
 
     public function printInvoice(MaintenanceInvoice $purchaseInvoice)
     {
+        if (!Auth::user()->hasPermission('Maintenance Invoices', 'Read')) {
+            abort(403);
+        }
         $pageTitle = 'طباعة فاتوره ';
         $reportTitle_en = 'Invoice Report';
         $reportTitle = ' طباعة فاتوره ';

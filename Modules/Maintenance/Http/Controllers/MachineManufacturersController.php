@@ -18,24 +18,14 @@ class MachineManufacturersController extends Controller
      */
     public function index()
     {
-        // if(!Auth::user()->hasPermission('Maintenance Store Allocations','Read')){// && !Auth::user()->hasPermission('Maintenance Store Allocations','Create')
-        //     abort(403);
-        // }
+         if(!Auth::user()->hasPermission('Maintenance Manufacturers','Read')&& !Auth::user()->hasPermission('Maintenance Manufacturers','Create')){
+             abort(403);
+         }
         $pageTitle = 'Maintenance Manufactures';
         $sources = MachineManufacturer::with(['country'])->get();
         $countries = Country::all();
 
         return view('maintenance::manufacturers.index', compact('pageTitle', 'sources', 'countries'));
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return Response
-     */
-    public function create()
-    {
-        return view('maintenance::create');
     }
 
     /**
@@ -47,6 +37,9 @@ class MachineManufacturersController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Maintenance Manufacturers','Create')){
+            abort(403);
+        }
         $request->validate([
             'ar_name' => 'required|string|unique:machine_manufacturers,ar_name',
             'en_name' => 'required|string|unique:machine_manufacturers,en_name',
@@ -71,18 +64,6 @@ class MachineManufacturersController extends Controller
     }
 
     /**
-     * Show the specified resource.
-     *
-     * @param int $id
-     *
-     * @return Response
-     */
-    public function show(MachineManufacturer $manufacturer)
-    {
-        return view('maintenance::show');
-    }
-
-    /**
      * Show the form for editing the specified resource.
      *
      * @param int $id
@@ -91,9 +72,9 @@ class MachineManufacturersController extends Controller
      */
     public function edit(MachineManufacturer $manufacturer)
     {
-        // if(!Auth::user()->hasPermission('Maintenance Store Allocations','Read')){// && !Auth::user()->hasPermission('Maintenance Store Allocations','Create')
-        //     abort(403);
-        // }
+        if(!Auth::user()->hasPermission('Maintenance Manufacturers','Update')){
+            abort(403);
+        }
         $pageTitle = 'Edit Maintenance Manufactures';
         $countries = Country::all();
 
@@ -110,6 +91,9 @@ class MachineManufacturersController extends Controller
      */
     public function update(Request $request, MachineManufacturer $manufacturer)
     {
+        if(!Auth::user()->hasPermission('Maintenance Manufacturers','Update')){
+            abort(403);
+        }
         $request->validate([
             'ar_name' => 'required|string|unique:machine_manufacturers,ar_name,'.$manufacturer->id,
             'en_name' => 'required|string|unique:machine_manufacturers,en_name,'.$manufacturer->id,
@@ -140,13 +124,13 @@ class MachineManufacturersController extends Controller
      */
     public function destroy(MachineManufacturer $manufacturer)
     {
-        //  if(!Auth::user()->hasPermission('Maintenance Manufacturer','Delete')){
-        //     abort(403);
-        // }
-        if ($manufacturer->delete()) {
-            return back()->with('success_msg', 'تمت عملية الحذف بنجاح');
-        } else {
-            return back()->withErrors(['error_msg' => 'فشلت عملية حذف العنصر']);
+        if(!Auth::user()->hasPermission('Maintenance Manufacturers','Delete')){
+            abort(403);
+        }
+        if($manufacturer->delete()){
+            return back()->with('success_msg','تمت عملية الحذف بنجاح');
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
         }
     }
 }
