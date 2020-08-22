@@ -28,9 +28,10 @@ class Kernel extends ConsoleKernel
     {
         // $schedule->command('inspire')
         //          ->hourly();
-         $schedule->command('request:expire')->weekly()->when(function () {
-             return date('W') % 2; //Check to see if the week is even or odd
-         });
+         $schedule->command('request:expire')->weekly();
+//             ->weekly()->when(function () {
+//             return date('W') % 2; //Check to see if the week is even or odd
+//         });
     }
 
     /**
