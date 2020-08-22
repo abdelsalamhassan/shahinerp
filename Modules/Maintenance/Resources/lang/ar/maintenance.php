@@ -216,7 +216,7 @@ return [
     'machine_fixed' => 'تم تصليح الماكينه',
     'is_agree' => 'هل توافق على تصليح الماكينه',
     'problem' => 'المشكلة',
-    'history_problem' => 'تاريخ المشكلة',
+    'history_problem' => 'مشاكل متكررة',
     'choose_history_problem' => 'اختر المشكلة القديمة',
     'order_type' => 'نوع امر الاخراج',
     'created_at' => 'وقت الانشاء',
