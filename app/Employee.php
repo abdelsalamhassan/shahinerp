@@ -38,11 +38,11 @@ class Employee extends Model
     }
 
     public function getEmployeeNameAttribute(){
-        if(app()->getLocale() == 'en'){
-            return $this->emp_eng_fname.' '.$this->emp_eng_mname.' '.$this->emp_eng_lname.' '.$this->emp_eng_gname;
-        }else{
+        // if(app()->getLocale() == 'en'){
+        //     return $this->emp_eng_fname.' '.$this->emp_eng_mname.' '.$this->emp_eng_lname.' '.$this->emp_eng_gname;
+        // }else{
             return $this->emp_first_name.' '.$this->emp_middle_name.' '.$this->emp_last_name.' '.$this->emp_grand_name;
-        }
+        // }
     }
 
     public function getEmployeeNumberAttribute($value){

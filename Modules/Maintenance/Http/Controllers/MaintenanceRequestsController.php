@@ -242,8 +242,7 @@ class MaintenanceRequestsController extends Controller
             'problem_history' => 'nullable|integer',
             'acceptRequest' => 'required|integer',
             'piriority' => 'required|integer|in:0,1,2,3',
-            'oldProblem' => 'required_if:problem_history,1|integer|exists:maintenance_requests,id',
-            'oldProblem' => 'required_if:problem_history,1|integer|exists:maintenance_requests,id',
+            'oldProblem' => $request->problem_history ? 'required_if:problem_history,1|integer|exists:maintenance_requests,id' : 'nullable',
         ]);
 
         //if request is finish or received you can reopen request
@@ -257,15 +256,18 @@ class MaintenanceRequestsController extends Controller
             $maintenanceRequest->problem_id = $request->oldProblem;
 
             $maintenanceRequest->inspection_before_work = $request->inspection_before_work;
+            $maintenanceRequest->piriority = $request->piriority;
 
             $maintenanceRequest->save();
             if ($maintenanceRequest->is_accepted == 1) {
                 return back()->with('success_msg', ' Maintenance Request Is Accepted');
             } elseif ($maintenanceRequest->is_accepted == 0) {
+
+                
                 return back()->with('success_msg', ' Maintenance Request Is Rejected');
             }
         } else {
-            return back()->withErrors(['error_msg' => 'Failure In Updating Closed Maintenance Request Create new One']);
+            return back()->withErrors(['error_msg' => 'Failure In Updating Closed Maintenance Request Create New One']);
         }
     }
 

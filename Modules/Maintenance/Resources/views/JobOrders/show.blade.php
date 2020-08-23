@@ -14,32 +14,32 @@
                     <div  class="panel-body">
                         <div class="col-md-12">
                             <div class="form-group">
-                                <label class="control-label mb-10 text-left">{{-- {{__('vms::vehicle.vehicle_data')}}--}} بيانات امر العمل </label> 
+                                <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.JODetails')}} </label> 
                             </div>
                             <div class="table-wrap">
                                 <div class="table-responsive">
                                     <table class="table table-condensed table-hover table-bordered display txt-center">
                                         <tbody>
                                             <tr>
-                                                <th style="width:7%;" class="bg-primary txt-light">{{__('vms::vehicle.vjob_number')}}</th>
-                                                <td style="width:11%;">{{ $card->job_order_number }}</td>
-                                                <th style="width:7%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.Job_location')}}</th>
-                                                <td style="width:11%;direction: ltr !important;" >{{  $card->location->en_name.'/'.$card->location->ar_name}}</td>
-                                                <th style="width:7%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.date')}}</th>
-                                                <td style="width:11%;">{{$card->job_order_date}}</td>
-                                                <th style="width:7%;" class="bg-primary txt-light">{{__('maintenance::maintenance.added_by')}}</th>
-                                                <td style="width:11%;">{{ $card->user->name }}</td>
+                                                <th style="width:10%;" class="bg-primary txt-light">{{__('maintenance::maintenance.job_number')}}</th>
+                                                <td style="width:15%;">{{ $card->job_order_number }}</td>
+                                                <th style="width:10%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.Job_location')}}</th>
+                                                <td style="width:15%;direction: ltr !important;" >{{  $card->location->en_name.'/'.$card->location->ar_name}}</td>
+                                                <th style="width:10%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.date')}}</th>
+                                                <td style="width:15%;">{{$card->job_order_date}}</td>
+                                                <th style="width:10%;" class="bg-primary txt-light">{{__('maintenance::maintenance.added_by')}}</th>
+                                                <td style="width:15%;">{{ $card->user->name }}</td>
                                             </tr>
                                             @if($card->is_closed)
                                                 <tr>
-                                                    <th style="width:7%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.received_by')}}</th>
-                                                    <td style="width:11%;direction: ltr !important;" >{{$card->receivedBy->employee_number }} - {{$card->receivedBy->employee_name }}</td>
-                                                    <th style="width:7%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.closed_by')}}</th>
-                                                    <td style="width:11%;">{{ $card->maintaenanceManager->name }}</td>
-                                                    <th style="width:7%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.closed_at')}}</th>
-                                                    <td style="width:11%;direction: ltr !important;" >{{ $card->closed_at }}</td>
-                                                    <th style="width:7%;" class="bg-primary txt-light">{{__('maintenance::maintenance.total_price')}}</th>
-                                                    <td style="width:11%;">{{ $card->total_amount }}</td>
+                                                    <th style="width:10%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.received_by')}}</th>
+                                                    <td style="width:15%;direction: ltr !important;" >{{$card->receivedBy->employee_number }} - {{$card->receivedBy->employee_name }}</td>
+                                                    <th style="width:10%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.closed_by')}}</th>
+                                                    <td style="width:15%;">{{ $card->maintaenanceManager->name }}</td>
+                                                    <th style="width:10%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.closed_at')}}</th>
+                                                    <td style="width:15%;direction: ltr !important;" >{{ $card->closed_at }}</td>
+                                                    <th style="width:10%;" class="bg-primary txt-light">{{__('maintenance::maintenance.total_price')}}</th>
+                                                    <td style="width:15%;">{{ $card->total_amount }}</td>
                                                 </tr>
                                             @endif
 
@@ -52,11 +52,11 @@
                                 <div class="form-body">
                                     <div class="row">
                                         <div class="form-group col-md-6">
-                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.job_order_problem')}}</label>
+                                            <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.job_order_problem')}}</label>
                                         <textarea name="job_order_problem" id="job_order_problem" form="frm_save_job_data" class="form-control" rows="5" style="resize: none;" form="frm_save_job_data" @if($card->is_closed) disabled @endif @if($card->job_order_problem) readonly @endif value="{{$card->job_order_problem}}">{{$card->job_order_problem}}</textarea>
                                         </div>
                                         <div class="form-group col-md-6">
-                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.inspection_before_work')}}</label>
+                                            <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.inspection_before_work')}}</label>
                                             <textarea name="inspection_before_work" id="inspection_before_work" form="frm_save_job_data" class="form-control" rows="5" style="resize: none;" form="frm_save_job_data" @if($card->is_closed) disabled @endif @if($card->inspection_before_work) readonly @endif value="{{$card->inspection_before_work}}">{{$card->inspection_before_work}}</textarea>
                                         </div>
                                     </div>
@@ -64,21 +64,21 @@
                             </div>
                             @if(!$card->is_closed)
                             <div class="seprator-block"></div>
-                            <h6>{{__('إضافة الخدمات')}}</h6>
+                            <h6>{{__('maintenance::maintenance.addService')}}</h6>
                             <hr class="light-grey-hr" />
                            <div  class="pills-struct">
                                 <ul role="tablist" class="nav nav-pills nav-pills-rounded" id="job_order_add_work_menu">
-                                    <li class="active" role="presentation"><a aria-expanded="true" data-toggle="tab" id="add_human_work_table_lnk" role="tab" href="#add_human_work_table_tab" aria-expanded="false">{{__('الكادر البشرى')}}</a></li>
+                                    <li class="active" role="presentation"><a aria-expanded="true" data-toggle="tab" id="add_human_work_table_lnk" role="tab" href="#add_human_work_table_tab" aria-expanded="false">{{__('maintenance::maintenance.jobWorkers')}}</a></li>
 
                                 </ul>
                                 <div class="tab-content" id="job_order_add_work_tab">
                                     <div id="add_human_work_table_tab" class="tab-pane fade  active in" role="tabpanel">
                                         <div class="form-wrap">
-                                            <form action="{{url('/maintenance')}}/JobOrders/{{$card->id}}/addHumanWork" method="post"{{-- enctype="multipart/form-data"--}}>
+                                            <form action="{{url('/maintenance')}}/JobOrders/{{$card->id}}/addHumanWork" method="post">
                                                 @csrf
                                                 <div class="row">
                                                     <div class="form-group col-md-4 form-inline">
-                                                        <label class="control-label mb-10 text-left">إسم الموظف</label>
+                                                        <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.employeeName')}}</label>
                                                         <select name="employee_id" id="job_work_employee_id" class="form-control select2" required>
                                                             @forelse($employees as $employee)
                                                                 <option value="{{$employee->id}}" >{{$employee->employee_number }} - {{$employee->employee_name }}</option>
@@ -87,7 +87,7 @@
                                                         </select>
                                                     </div>
                                                     <div class="form-group col-md-4">
-                                                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_driver_id')--}}الوقت المستغرق</label>
+                                                        <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.workTime')}}</label>
                                                         <div class="form-inline">
                                                             <input name="work_hours" id="work_hours" type="number" min="0"  class="form-control input-sm float-left" placeholder="HH" required >
                                                             <span class="bold">:</span>
@@ -96,13 +96,13 @@
                                                     </div>
                                                 </div>
                                                 <div class="row">
-                                                    <div class="form-group col-md-4">
-                                                        <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_notes')--}}العمل المنجز</label>
+                                                    <div class="form-group col-md-8">
+                                                        <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.workPerformed')}}</label>
                                                         <textarea name="work_description" id="work_description" class="form-control" rows="3" style="resize: none;" required></textarea>
                                                     </div>
                                                 </div>
                                                 <div class="form-group pt-30 col-md-2">
-                                                    <button type="submit" class="btn btn-primary btn-icon-anim">إضافة</button>
+                                                    <button type="submit" class="btn btn-primary btn-icon-anim">{{__('maintenance::maintenance.add')}}</button>
                                                 </div>
                                             </form>
                                         </div>
@@ -113,13 +113,13 @@
                             <div class="clearfix"></div>
                             @endif
                             <div class="seprator-block"></div>
-                            <h6>{{__('قطع الغيار والخدمات')}}</h6>
+                            <h6>{{__('maintenance::maintenance.itemPartsServices')}}</h6>
                             <hr class="light-grey-hr" />
                             <div  class="pills-struct">
                                 <ul role="tablist" class="nav nav-pills nav-pills-rounded" id="job_order_work_menu">
-                                   <li class="active" role="presentation"><a  data-toggle="tab" id="human_work_table_lnk" role="tab" href="#human_work_table_table_tab" aria-expanded="true">{{--__('vms::vehicle.VehicleItems')--}}الأعمال المنجزة</a></li>
+                                   <li class="active" role="presentation"><a  data-toggle="tab" id="human_work_table_lnk" role="tab" href="#human_work_table_table_tab" aria-expanded="true">{{__('maintenance::maintenance.workPerformed')}}</a></li>
                                      @if($storeIssues) 
-                                     <li role="presentation"><a aria-expanded="false"  data-toggle="tab" role="tab" id="issue_quantities_tab_lnk" href="#issue_quantities_table_tab">{{__(' المواد و قطع الغيار')}}</a></li>
+                                     <li role="presentation"><a aria-expanded="false"  data-toggle="tab" role="tab" id="issue_quantities_tab_lnk" href="#issue_quantities_table_tab">{{__('maintenance::maintenance.itemParts')}}</a></li>
                                      @endif
                                     
                                 </ul>
@@ -132,14 +132,14 @@
                                                     <thead class="bg-primary txt-light">
                                                     <tr>
                                                         <th>#</th>
-                                                        <th>{{--__('vms::vehicle.arabic_material_unit')--}}بيانات الموظف</th>
-                                                        <th>{{--__('vms::vehicle.arabic_material_unit')--}}العمل المنجز</th>
-                                                        <th>{{--__('vms::vehicle.arabic_material_unit')--}}مدة العمل</th>
-                                                        <th>{{--__('vms::vehicle.arabic_material_unit')--}}تكلفة ساعة العمل</th>
-                                                        <th>{{--__('vms::vehicle.arabic_material_unit')--}}إجمالى التكلفة</th>
-                                                        <th>{{__('vms::vehicle.added_by')}}</th>
-                                                        <th>{{__('vms::vehicle.added_date')}}</th>
-                                                        <th>{{__('vms::vehicle.options')}}</th>
+                                                        <th>{{__('maintenance::maintenance.employeeData')}}</th>
+                                                        <th>{{__('maintenance::maintenance.workPerformed')}}</th>
+                                                        <th>{{__('maintenance::maintenance.workTime')}}</th>
+                                                        <th>{{__('maintenance::maintenance.hourCost')}}</th>
+                                                        <th>{{__('maintenance::maintenance.totalCost')}}</th>
+                                                        <th>{{__('maintenance::maintenance.added_by')}}</th>
+                                                        <th>{{__('maintenance::maintenance.created_at')}}</th>
+                                                        <th>{{__('maintenance::maintenance.options')}}</th>
                                                     </tr>
                                                     </thead>
 
@@ -173,15 +173,18 @@
                                             </div>
                                         </div>
                                     </div>
+                                    
                                     @if($storeIssues)
                                     <div id="issue_quantities_table_tab" class="tab-pane fade " role="tabpanel"> 
                                     @include('maintenance::issues.issues')
                                     </div>
+                                    
                                     @endif
 
                                 </div>
                             </div>
-
+                           
+                            <br>
                             <div class="form-wrap">
                                 @if(!$card->is_closed)
                                 <form action="{{url('/maintenance')}}/JobOrders/{{$card->id}}/save" method="post" name="frm_save_job_data" id="frm_save_job_data">
@@ -190,11 +193,11 @@
                                     <div class="form-body">
                                         <div class="row">
                                             <div class="form-group col-md-6">
-                                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.work_performed')}}</label>
+                                                <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.work_performed')}}</label>
                                                 <textarea name="work_performed" id="work_performed" form="frm_save_job_data" class="form-control" rows="5" style="resize: none;" @if($card->is_closed) disabled @endif @if($card->work_performed) readonly @endif value="{{$card->work_performed}}">{{$card->work_performed}}</textarea>
                                             </div>
                                             <div class="form-group col-md-6">
-                                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.inspection_after_work')}}</label>
+                                                <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.inspection_after_work')}}</label>
                                                 <textarea name="inspection_after_work" form="frm_save_job_data" id="inspection_after_work" class="form-control" rows="5" style="resize: none;" @if($card->is_closed) disabled @endif @if($card->inspection_after_work) readonly @endif   value="{{$card->inspection_after_work}}">{{$card->inspection_after_work}}</textarea>
                                             </div>
                                         </div>
@@ -212,7 +215,7 @@
                                         @csrf
                                         <div class="form-group mb-0 text-center">
                                             <button type="submit" class="btn btn-primary btn-icon btn-icon-anim">
-                                                <span>{{--__('vms::vehicle.print')--}}طباعة أمر العمل</span>
+                                                <span>{{__('maintenance::maintenance.printJO')}}</span>
                                                 <i class="fa fa-print"></i>
                                             </button>
                                         </div>
@@ -230,7 +233,7 @@
                                     @method('put')
                                    
                                             <div class="form-group col-md-4">
-                                                <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.recived_by')}}</label>
+                                                <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.recieved_by')}}</label>
                                                 <select name="receiver" id="receiver" class="form-control select2"  required>
                                                     <option value="" >{{__('maintenance::maintenance.choose_emp')}}</option>
                                                     @forelse($employees as $employee)
@@ -263,88 +266,29 @@
 
 @section('addCustomScripts')
     <script>
-        $(document).ready(function(){
-            
-            $('select#purchase_invoice_id').select2({
-                placeholder: 'إختر الفاتورة',
-                allowClear:true
-            });
-
-            $('select#purchase_invoice_id').change(function(){
-                var invoiceID   = $(this).val();
-                var vehicleId   = $('#vehicle_id').val();
-                var csrf        = $('meta[name="csrf-token"]').attr('content');
-                // var quantity    = parseInt($('input#quantity').val());
-                $('select#invoice_service_id').empty();
-                $('input#service_unit').val('');
-                $('input#service_unit_price').val('');
-                $('input#service_total_price').val('');
-                invoiceItems = null;
-                if(invoiceID.length>0){
-                    $.ajax({
-                        url : sys_base_url+'/maintenance/ExternalMaintenance/GetServiceItems',
-                        type: 'POST',
-                        dataType: 'json',
-                        data: {
-                            _token      : csrf,
-                            invoice_id  : invoiceID,
-                            vehicle_id  : vehicleId
-                        },
-                        beforeSend: function() {
-                            blockElement($('div#collapse_1'));
-                        },
-                        success: function(result){
-                            if(result.status){
-                                invoiceItems = result.serviceItems;
-                                console.log(invoiceItems);
-                                for(idx in result.serviceItems){
-                                    $('select#invoice_service_id').append('<option value="'+result.serviceItems[idx].id+'">'+result.serviceItems[idx].service_description+'</option>');
-                                    if(idx == 0){
-                                        $('input#service_unit').val(result.serviceItems[idx].unit.item_unit_ar);
-                                        $('input#service_unit_price').val(parseFloat(result.serviceItems[idx].unit_price));
-                                        $('input#service_quantity').val(parseFloat(result.serviceItems[idx].quantity));
-                                        $('input#service_total_price').val(parseFloat(result.serviceItems[idx].total_price));
-                                        // if(!isNaN(quantity)){
-                                        //     $('input#total_price').val(quantity * parseFloat(result.serviceItems[idx].unit_price));
-                                        // }
-                                    }
-                                }
-                            }else{
-                                showError('Error',result.message);
-                            }
-                        },
-                        error:function(reqObject,errStatus,errThrown){
-                            showError('Unexpected Error','Code('+errStatus+') : '+errThrown+', Please Contact System Admin.');
-                        },
-                        complete:function(){
-                            $('div#collapse_1').unblock();
-                        }
-                    });
-                }
-            });
-
-          
-        });
-        $('button.frm_del_vClassification_submit').click(function(){
-            var clickedButton = $(this);
-            swal({
-                title: '{{__('vms::vehicle.delete_query')}}',
-                text: '{{__('vms::vehicle.delete_body')}}',
-                type: "warning",
-                showCancelButton: true,
-                dangerMode: true,
-                confirmButtonText: '{{__('vms::vehicle.delete_element')}}',
-                confirmButtonColor: "red",
-                cancelButtonText: '{{__('vms::vehicle.cancel')}}',
-                closeOnConfirm: false
-            }, function(isConfirmed){
-                if(isConfirmed){
-                    clickedButton.closest('form').submit();
-                }else{
-                    return false;
-                }
+        $(document).ready(function(){   
+            $('button.frm_del_vClassification_submit').click(function(){
+                var clickedButton = $(this);
+                swal({
+                    title: '{{__('vms::vehicle.delete_query')}}',
+                    text: '{{__('vms::vehicle.delete_body')}}',
+                    type: "warning",
+                    showCancelButton: true,
+                    dangerMode: true,
+                    confirmButtonText: '{{__('vms::vehicle.delete_element')}}',
+                    confirmButtonColor: "red",
+                    cancelButtonText: '{{__('vms::vehicle.cancel')}}',
+                    closeOnConfirm: false
+                }, function(isConfirmed){
+                    if(isConfirmed){
+                        clickedButton.closest('form').submit();
+                    }else{
+                        return false;
+                    }
+                });
             });
         });
+
     </script>
 @endsection
 
