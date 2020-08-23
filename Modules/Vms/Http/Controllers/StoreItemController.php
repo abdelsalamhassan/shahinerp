@@ -8,6 +8,7 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use function implode;
 use Modules\Vms\Entities\StoreItem;
+use Modules\Vms\Entities\StoreItemClassification;
 use Modules\Vms\Entities\StoreItemType;
 use Modules\Vms\Entities\StoreItemTrademark;
 use Modules\Vms\Entities\StoreItemUnit;
@@ -26,13 +27,13 @@ class StoreItemController extends Controller
         if(!Auth::user()->hasPermission('Store Items','Read') && !Auth::user()->hasPermission('Store Items','Create')){
             abort(403);
         }
-//        $itemClassifications    = StoreItem::all();
+        $itemClassifications    = StoreItemClassification::all();
         $itemTypes              = StoreItemType::all();
         $itemTrademarks         = StoreItemTrademark::all();
         $itemUnits              = StoreItemUnit::all();
         $storeItems             = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit','user'])->get();
         $pageTitle              = 'مواد المستودع';
-        return view('vms::storeItems.index',compact(['pageTitle','itemTypes','itemTrademarks','itemUnits','storeItems']));//,'itemClassifications'
+        return view('vms::storeItems.index',compact(['pageTitle','itemTypes','itemTrademarks','itemUnits','storeItems','itemClassifications']));
     }
 
     /**
