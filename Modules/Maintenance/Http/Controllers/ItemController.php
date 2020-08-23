@@ -105,7 +105,6 @@ class ItemController extends Controller
         $types = MaintenanceType::all();
         $machines = MaintenanceMachine::all();
         $lifeSpans = ['' => 'Not Specified', '0' => 'Short', '1' => 'Long'];
-        // dd($item->life_span,$lifeSpans);
         $spacifications = ['G' => 'General', 'M' => 'Machine', 'PL' => 'Plumper'];
 
         return view('maintenance::items.edit', compact('pageTitle', 'item', 'units', 'types', 'machines', 'lifeSpans', 'spacifications'));

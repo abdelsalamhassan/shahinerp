@@ -237,5 +237,8 @@ return [
     'acceptRequest'=>'موافق على الصيانة',
     'rejectRequest'=>'رفض طلب الصيانة',
     'historyDetails'=>'تفاصيل المشكلة المتكررة',
+    'accepted_at'=>'قبلت في',
+    'accepted_by'=>'قبلت من طرف',
+    'piriority'=>'أولوية',
 
 ];

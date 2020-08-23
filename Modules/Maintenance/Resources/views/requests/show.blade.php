@@ -118,16 +118,17 @@
                                                 <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.inspection_before_work')}}</label>
                                                 <textarea name="inspection_before_work" id="inspection_before_work"  class="form-control" rows="10" style="resize: none;" required @if($maintenanceRequest->is_accepted !== null) 'disabled' @endif>{{$maintenanceRequest->inspection_before_work}}</textarea>
                                             </div>
-                                            <div class="form-group col-md-6 selectOldProblem hide">
+                                            <div class="form-group col-md-6   bootstrap-select open">
                                                     <label  class="form-group  mb-20 pull-left col-sm-3 control-label" for="piriority">{{__('maintenance::maintenance.piriority')}} </label>
-                                                    <select name="piriority" id="piriority"  data-style="btn-primary btn-outline" class="select2" style="direction: ltr">
-                                                         <option value="0">Normal Piriority</option>
-                                                         <option value="1">Urgent Piriority</option>
-                                                         <option value="2">Top Urgent Piriority</option>
-                                                         <option value="3">extreme Piriority</option>
+                                                    <select name="piriority" id="piriority"  data-style="btn-primary btn-outline" class="selectpicker" style="direction: ltr">
+                                                         <option value="0" {{$maintenanceRequest->piriority == 0 ? 'selected': ""}}><b>Normal Piriority</b></option>
+                                                         <option value="1" {{$maintenanceRequest->piriority == 1 ? 'selected': ""}}><b>Urgent Piriority</b></option>
+                                                         <option value="2" {{$maintenanceRequest->piriority == 2 ? 'selected': ""}}><b>Top Urgent Piriority</b></option>
+                                                         <option value="3" {{$maintenanceRequest->piriority == 3 ? 'selected': ""}}><b>Extreme Piriority</b></option>
                                                     </select>
-                                                </div>
+                                            </div>
                                         </div>
+                                        
                                     @if( $maintenanceRequest->is_accepted === null )
                                         <div class="row">
                                             <input type="hidden" name="acceptRequest" id="acceptRequest" value="">

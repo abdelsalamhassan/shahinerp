@@ -240,10 +240,11 @@ class MaintenanceRequestsController extends Controller
         $request->validate([
             'inspection_before_work' => 'string|required',
             'problem_history' => 'nullable|integer',
-            'acceptRequest'=>'required|integer',
+            'acceptRequest' => 'required|integer',
+            'piriority' => 'required|integer|in:0,1,2,3',
+            'oldProblem' => 'required_if:problem_history,1|integer|exists:maintenance_requests,id',
             'oldProblem' => 'required_if:problem_history,1|integer|exists:maintenance_requests,id',
         ]);
-       
 
         //if request is finish or received you can reopen request
         if (!$maintenanceRequest->is_closed) {

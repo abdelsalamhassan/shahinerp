@@ -239,4 +239,7 @@ return [
     'acceptRequest'=>'Accept Request',
     'rejectRequest'=>'Reject Request',
     'historyDetails'=>'History Details',
+    'accepted_at'=>'Accepted at',
+    'accepted_by'=>'Accepted by',
+    'piriority'=>'Piriority',
 ];

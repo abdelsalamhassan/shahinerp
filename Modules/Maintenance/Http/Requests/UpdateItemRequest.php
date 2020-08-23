@@ -15,17 +15,17 @@ class UpdateItemRequest extends FormRequest
      */
     public function rules()
     {
-//        dd($this->item->id);
+
         return [
             'item_name_ar'=>'required|string|unique:maintenance_items,item_name_ar,'.$this->item->id,
             'item_name_en'=>'required|string|unique:maintenance_items,item_name_en,'.$this->item->id,
             'item_description' =>'required|unique:maintenance_items,item_description,'.$this->item->id,
+            'alpha_code'=>'required|unique:maintenance_items,alpha_code,'.$this->item->id,
             'item_image' => 'nullable|file|mimes:pdf,jpeg,jpg,png,bmp|max:2048',  
             'item_primary_unit_id'=>'required|exists:maintenance_units,id',
             'item_secondary_unit_id'=>'required|exists:maintenance_units,id',
             'maintenance_machine_id'=>'required_if:itemType,M|nullable|exists:maintenance_machines,id',
             'plumper'=>'nullable',
-//            'maintenance_shelve_id'=>'required|exists:maintenance_shelves,id',
             'maintenance_type_id' =>'required|exists:maintenance_types,id',
         ];
     }
