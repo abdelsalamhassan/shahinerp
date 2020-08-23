@@ -87,8 +87,8 @@
                                                     </div>
                                                     <div class="form-group col-md-2">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.request_number')}}</label>
-                                                        <select name="purchase_request_id" id="item_purchase_request_id" class="select2{{--optional--}} form-control" required>
-                                                            {{--<option></option>--}}
+                                                        <select name="purchase_request_id" id="item_purchase_request_id" class="select2optional form-control" {{--required--}}>
+                                                            <option></option>
                                                             @forelse($requests as $request)
                                                                 <option value="{{$request->id}}" @if($request->id == old('purchase_request_id')) selected @endif>{{$request->request_number }}</option>
                                                             @empty
@@ -181,8 +181,8 @@
                                                     </div>
                                                     <div class="form-group col-md-2">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.request_number')}}</label>
-                                                        <select name="purchase_request_id" name="service_purchase_request_id" class="select2{{--optional--}} form-control" required>
-                                                            {{--<option></option>--}}
+                                                        <select name="purchase_request_id" name="service_purchase_request_id" class="select2optional form-control" {{--required--}}>
+                                                            <option></option>
                                                             @forelse($requests as $request)
                                                                 <option value="{{$request->id}}" @if($request->id == old('purchase_request_id')) selected @endif>{{$request->request_number }}</option>
                                                             @empty

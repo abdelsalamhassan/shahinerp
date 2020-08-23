@@ -80,7 +80,7 @@
                             <div class="panel-wrapper">
                                 <div class="panel-body">
                                     <div align="center">
-                                        <form class="form-inline" method="post" action="{{url('/vms')}}/entry_report">
+                                        <form class="form-inline" method="post" target="_blank" action="{{url('/vms')}}/entry_report">
                                             @csrf
                                             <select name="item" class="select2 form-control">
                                                 <option value=""> كل الاصناف</option>
@@ -169,7 +169,7 @@
                             <div class="panel-wrapper">
                                 <div class="panel-body">
                                     <div align="center">
-                                        <form class="form-inline" method="post" action="{{url('/vms')}}/issue_report">
+                                        <form class="form-inline" method="post" target="_blank" action="{{url('/vms')}}/issue_report">
                                             @csrf
                                             <select name="item" class="select2 form-control">
                                                 <option value=""> كل الاصناف</option>
@@ -256,7 +256,7 @@
 
                                     <div align="center">
 
-                                        <form class="form-inline" method="post" action="{{url('/vms')}}/job_order_report">
+                                        <form class="form-inline" method="post" target="_blank" action="{{url('/vms')}}/job_order_report">
                                             @csrf
 
                                             <select name="vehicle" class="select2 form-control">
@@ -333,7 +333,7 @@
 
                                     <div align="center">
 
-                                        <form class="form-inline" method="post" action="{{url('/vms')}}/maintenance-services_report">
+                                        <form class="form-inline" method="post" target="_blank" action="{{url('/vms')}}/maintenance-services_report">
                                             @csrf
                                             <select name="vehicle" class="select2 form-control">
                                                 <option value=""> كل المركبات </option>
@@ -418,7 +418,7 @@
                                     <div align="center">
 
                                         <form class="form-inline" method="post"
-                                              action="{{url('/vms')}}/vehicle_expenses_report">
+                                              target="_blank" action="{{url('/vms')}}/vehicle_expenses_report">
                                             @csrf
                                             <select name="vehicle" class="select2 form-control">
                                                 <option value=""> كل المركبات </option>
@@ -936,7 +936,7 @@
                             <div class="panel-wrapper">
                                 <div class="panel-body">
                                     <div align="center">
-                                        <form class="form-inline" method="post" action="{{url('/vms')}}/quantity_report">
+                                        <form class="form-inline" method="post" target="_blank" action="{{url('/vms')}}/quantity_report">
                                             @csrf
                                             <br><br>
                                             <div class='input-group  col-md-6 datetimepickerDate'>
