@@ -130,7 +130,7 @@
     <table style="width:100%;font-family:tahoma;font-size:12px;" cellpadding="0" cellspacing="0" border="0">
         <thead>
         <tr>
-            <th colspan="8" class="head_table" style="text-align:center;"><p style="font-size:12px;font-family:Droidkufi;"> محتويات الفاتوره</p><p style="font-size:12px;margin-top:-10px;"></p></th>
+            <th colspan="8" class="head_table" style="text-align:center;"><p style="font-size:12px;font-family:Droidkufi;"> {{__('maintenance::maintenance.Contents of the purchase invoice')}} </p><p style="font-size:12px;margin-top:-10px;"></p></th>
         </tr>
         <tr style="background:#eee;">
             <th class="second_head_table" style="text-align:center;">
@@ -142,22 +142,22 @@
                 {{--<p style="margin-top:0px;margin-bottom:0px;font-size:11px;">اسم الصنف </p>--}}
             </th>
             <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> الكميه بالوحدة الفرعيه</p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> {{__('maintenance::maintenance.QuantitySecondaryUnit')}}</p>
             </th>
             <th class="second_head_table" style="text-align:center;">
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">سعر الوحده الفرعيه</p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> {{__('maintenance::maintenance.PriceSecondaryUnit')}}</p>
             </th>
             <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> الكميه بالوحدة الرئيسيه</p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">  {{__('maintenance::maintenance.QuantityPrimaryUnit')}}</p>
             </th>
             <th class="second_head_table" style="text-align:center;">
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">سعر الوحده الرئيسيه</p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> {{__('maintenance::maintenance.PricePrimaryUnit')}}</p>
             </th>
             <th class="second_head_table" style="text-align:center;">
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> رقم الطلب  </p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> {{__('maintenance::maintenance.PurchaseOrderNumber')}} </p>
             </th>
             <th class="second_head_table" style="text-align:center;">
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> اجمالى السعر </p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> {{__('maintenance::maintenance.total_price')}} </p>
             </th>
         </tr>
         </thead>
@@ -166,9 +166,9 @@
             <tr>
                 <td class="tbl_td">{{$loop->iteration}}</td>
                 <td class="tbl_td">{{ $invoice->item->item_name_en}} -- {{ $invoice->item->item_name_ar}}</td>
-                <td class="tbl_td">{{ $invoice->secondary_unit_quantity }} -- {{ $invoice->item->itemSecondaryUnit->unit_name_ar }}</td>
+                <td class="tbl_td">{{ $invoice->secondary_unit_quantity }} -- {{ $invoice->item->itemSecondaryUnit->unit_name_en }}</td>
                 <td class="tbl_td">{{ $invoice->secondary_unit_price }}</td>
-                <td class="tbl_td">{{ $invoice->primary_unit_quantity }} -- {{ $invoice->item->itemPrimaryUnit->unit_name_ar }}</td>
+                <td class="tbl_td">{{ $invoice->primary_unit_quantity }} -- {{ $invoice->item->itemPrimaryUnit->unit_name_en}}</td>
                 <td class="tbl_td">{{ $invoice->primary_unit_price }}</td>
                 .  <td class="tbl_td">{{ @$invoice->PurchaseRequest->request_number }}</td>
                 <td class="tbl_td">{{ $invoice->total_price }}</td>
@@ -183,7 +183,7 @@
             <thead>
             <tr>
                 <th colspan="4" class="head_table" style="text-align:right;">
-                    <p style="color: #9e1847;   font-size: 16px; text-align: center" > اجمالى سعر الفاتوره ---
+                    <p style="color: #9e1847;   font-size: 16px; text-align: center" > {{__('maintenance::maintenance.The total price of the invoice')}} ---
                         @php($invoice_total_price = 0)
                         @foreach($purchaseInvoice->entryItems as $invoice)
                                 @php($invoice_total_price += $invoice->total_price)

@@ -22,6 +22,8 @@ return [
       'user' => 'المستخدم',
       'date' => 'التاريخ ',
       'price' => 'السعر',
+    'No' => 'لا',
+    'Yes' => 'نعم',
 
     //Units
        'add_new_unit' => 'إضافة وحده جديده',
@@ -134,6 +136,19 @@ return [
     'agree_issue_order' => ' هل توافق على امر اخراج الكميات ؟',
 
     //Invoices
+
+
+    'QuantityPrimaryUnit' => 'الكمية-وحدة أساسية',
+    'QuantitySecondaryUnit' => 'الكمية-وحدة فرعية',
+    'ConversionFactor' => 'معامل التحويل',
+    'ExpirationDate'=> 'تاريخ إنتهاء الصلاحية',
+    'PricePrimaryUnit' => 'السعر -وحدة أساسيه',
+    'PriceSecondaryUnit' => 'السعر -وحدة فرعيه',
+    'The total value of the invoice' => 'إجمالى قيمة الفاتورة',
+    'The total price of the invoice' => 'اجمالى سعر الفاتوره',
+    'Contents of the purchase invoice' => 'محتويات فاتورة المشتريات',
+    'Do you agree with the entered purchase invoice?' => 'هل توافق على فاتورة الشراء المدخلة ؟',
+
 
     //Entries
     'reservation' => 'المحجوزات',
