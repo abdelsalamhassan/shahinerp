@@ -22,6 +22,8 @@ return [
       'user' => 'المستخدم',
       'date' => 'التاريخ ',
       'price' => 'السعر',
+    'No' => 'لا',
+    'Yes' => 'نعم',
 
     //Units
        'add_new_unit' => 'إضافة وحده جديده',
@@ -135,6 +137,19 @@ return [
 
     //Invoices
 
+
+    'QuantityPrimaryUnit' => 'الكمية-وحدة أساسية',
+    'QuantitySecondaryUnit' => 'الكمية-وحدة فرعية',
+    'ConversionFactor' => 'معامل التحويل',
+    'ExpirationDate'=> 'تاريخ إنتهاء الصلاحية',
+    'PricePrimaryUnit' => 'السعر -وحدة أساسيه',
+    'PriceSecondaryUnit' => 'السعر -وحدة فرعيه',
+    'The total value of the invoice' => 'إجمالى قيمة الفاتورة',
+    'The total price of the invoice' => 'اجمالى سعر الفاتوره',
+    'Contents of the purchase invoice' => 'محتويات فاتورة المشتريات',
+    'Do you agree with the entered purchase invoice?' => 'هل توافق على فاتورة الشراء المدخلة ؟',
+
+
     //Entries
     'reservation' => 'المحجوزات',
     'entry_code' => 'كود الأدخال',
@@ -191,6 +206,23 @@ return [
     'qty' => 'الرصيد المتاح',
     'entryPrice' => 'سعر الادخالات',
     'issuePrice' => 'سعر الاخراجات',
+    'job_number' => 'تسلسل رقم العمل',
+    'Work_performed' => 'العمل المنجز',
+    'Inspection_after_work' => 'الفحص بعد العمل',
+    'Job_order_problem' => 'العمل المطلوب انجازه ',
+    'Inspection_before_work' => 'الفحص قبل بدأ العمل',
+    'jobWorkers' => 'الكادر البشرى',
+    'employeeName' => 'أسم الموظف',
+    'workTime' => 'فترة العمل',
+    'workPerformed' => 'العمل المنجز',
+    'itemParts' => 'Items &Parts Issued',
+    'employeeData' => 'بيانات الموظف',
+    'hourCost' => 'تكلفة الساعة',
+    'totalCost' => 'تكلفة العمل',
+    'printJO' => 'طباعة امر العمل',
+    'addService' => 'اضافة خدمة',
+    'itemPartsServices' => 'المواد و الخدمات المستهلكة',
+    'JODetails' => 'تفاصيل أمر العمل',
 
     //Request
     'add_new_request' => 'طلب جديد',
@@ -216,7 +248,7 @@ return [
     'machine_fixed' => 'تم تصليح الماكينه',
     'is_agree' => 'هل توافق على تصليح الماكينه',
     'problem' => 'المشكلة',
-    'history_problem' => 'تاريخ المشكلة',
+    'history_problem' => 'مشاكل متكررة',
     'choose_history_problem' => 'اختر المشكلة القديمة',
     'order_type' => 'نوع امر الاخراج',
     'created_at' => 'وقت الانشاء',
@@ -234,8 +266,14 @@ return [
     'inspection_before_work' => 'تقرير الفحص المبدئي',
     'work_performed' => 'تقرير العمل المنجز',
     'inspection_after_work' => 'تقرير الصيانة النهائي',
-    'acceptRequest'=>'موافق على الصيانة',
-    'rejectRequest'=>'رفض طلب الصيانة',
-    'historyDetails'=>'تفاصيل المشكلة المتكررة',
-
+    'acceptRequest' => 'موافق على الصيانة',
+    'rejectRequest' => 'رفض طلب الصيانة',
+    'historyDetails' => 'تفاصيل المشكلة المتكررة',
+    'accepted_at' => 'قبلت في',
+    'accepted_by' => 'قبلت من طرف',
+    'piriority' => 'أولوية',
+    'rejected_by' => 'رفضت بواسطة',
+    'rejected_at' => 'رفضت في :',
+    'printMR' => 'طباعة طلب الصيانة',
+    'finishMR' => 'انهاء الصيانة',
 ];

@@ -22,6 +22,8 @@ return [
     'user' => 'User',
     'date' => 'Date',
     'price' => 'Price',
+    'No' => 'No',
+    'Yes' => 'Yes',
 
     //Units
     'add_new_unit' => 'Add New Unit',
@@ -135,6 +137,18 @@ return [
 
     //Invoices
 
+    'QuantityPrimaryUnit' => 'Quantity - Primary Unit',
+    'QuantitySecondaryUnit' => 'Quantity - Secondary Unit',
+    'ConversionFactor' => 'Conversion Factor',
+    'ExpirationDate'=> 'Expiration Date',
+    'PricePrimaryUnit' => 'Price - Primary Unit',
+    'PriceSecondaryUnit' => 'Price - Secondary Unit',
+    'PurchaseOrderNumber' => 'Purchase order number',
+    'The total value of the invoice' => 'The total value of the invoice',
+    'The total price of the invoice' => 'The total value of the invoice',
+    'Contents of the purchase invoice' => 'Contents of the purchase invoice',
+    'Do you agree with the entered purchase invoice?' => 'Do you agree with the entered purchase invoice?',
+
     //Entries
     'reservation' => 'Reservation',
     'entry_code' => 'Entry Code',
@@ -144,6 +158,9 @@ return [
     'material_output' => 'Output Material From Stock',
     'quantity_needed' => 'Quantity Needed',
     'reserve_material_to_maintenance_order' => 'Reserve Material From Stock To Maintenance Order',
+
+
+
 
     //Allocation
     'reserve_material_quantity' => 'Material Quantity Reserved From Stock',
@@ -193,6 +210,23 @@ return [
     'qty' => 'Avilable Quantity',
     'entryPrice' => 'Entry Price',
     'issuePrice' => 'Issue Price',
+    'job_number' => 'Job Number',
+    'Work_performed' => 'Work Performed',
+    'Inspection_after_work' => 'Inspection After Work',
+    'Job_order_problem' => 'Job Order Problem',
+    'Inspection_before_work' => 'Inspection Before Work',
+    'jobWorkers'=> 'Job Workers',
+    'employeeName'=> 'Employee Name',
+    'workTime'=> 'Work Time',
+    'workPerformed'=> 'Work Performed',
+    'itemParts'=> 'Items &Parts Issued',
+    'employeeData'=> 'Employee Data',
+    'hourCost'=> 'Hour Cost',
+    'totalCost'=> 'Total Cost',
+    'printJO'=> 'Print Job Order',
+    'addService'=>'Add Service',
+    'itemPartsServices'=>'Items &Parts Consumed',
+    'JODetails'=>'Job Order Details',
 
     //Request
     'add_new_request' => ' New Request',
@@ -230,13 +264,21 @@ return [
     'noRequestsReject' => 'Requests Reject',
     'noRequestsClosed' => 'Requests Closed',
     'noRequestsFinished' => 'Requests Finished',
-    'MRDetails'=>'Maintenance Request Details',
-    'RDetails'=>'Request Details',
-    'job_order_problem'=>'Maintenance Request Details',
-    'inspection_before_work'=>"Inspection Before Work",
-    'work_performed'=>"Work Performed",
-    'inspection_after_work'=>"Inspection After Work",
-    'acceptRequest'=>'Accept Request',
-    'rejectRequest'=>'Reject Request',
-    'historyDetails'=>'History Details',
+    'MRDetails' => 'Maintenance Request Details',
+    'RDetails' => 'Request Details',
+    'job_order_problem' => 'Maintenance Request Details',
+    'inspection_before_work' => 'Inspection Before Work',
+    'work_performed' => 'Work Performed',
+    'inspection_after_work' => 'Inspection After Work',
+    'acceptRequest' => 'Accept Request',
+    'rejectRequest' => 'Reject Request',
+    'historyDetails' => 'History Details',
+    'accepted_at' => 'Accepted at',
+    'accepted_by' => 'Accepted by',
+    'piriority' => 'Piriority',
+    'rejected_by' => 'Rejected By' , 
+    'rejected_at' => 'Rejected At' , 
+    'printMR'=>'Print Maintenance Request',
+    'finishMR'=> 'Finish Maintenance Request'
+
 ];

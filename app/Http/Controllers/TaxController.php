@@ -2,9 +2,90 @@
 
 namespace App\Http\Controllers;
 
+use App\Tax;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 
 class TaxController extends Controller
 {
-    //
+    public function index()
+    {
+        $pageTitle = 'Taxes';
+        $taxes = Tax::all();
+        $tax_type = ['Fixed', 'Percentage'];
+
+        return view('taxes.index', compact('pageTitle', 'taxes', 'tax_type'));
+    }
+
+    public function store(Request $request)
+    {
+        $request->validate([
+            'ar_name' => 'required|unique:taxes,ar_name',
+            'en_name' => 'required|unique:taxes,en_name',
+            'tax_type' => 'required',
+            'tax' => 'required'
+        ]);
+
+        $taxes = new Tax([
+            'ar_name' => $request->ar_name,
+            'en_name' => $request->en_name,
+            'tax_type' => $request->tax_type,
+            'tax' => $request->tax,
+        ]);
+
+        // dd($request->tax_type);
+        if ($taxes->save()) {
+            return back()->with('success_msg', 'Tax Added Successfully');
+        } else {
+            return back()->withErrors(['error_msg' => 'Can Not Add Tax']);
+        }
+    }
+
+    public function edit(Tax $tax)
+    {
+        $pageTitle = 'Edit Tax';
+        $tax_type = ['Fixed', 'Percentage'];
+
+        return view('taxes.edit', compact('pageTitle', 'tax_type', 'tax'));
+    }
+
+    public function update(Request $request, Tax $tax)
+    {
+        $request->validate([
+            'ar_name' => [
+                'required',
+                Rule::unique('taxes')->ignore($tax->id),
+            ],
+            'en_name' => [
+                'required',
+                Rule::unique('taxes')->ignore($tax->id),
+            ],
+            'tax_type' => 'required',
+            'tax' => 'required'
+        ]);
+
+        $tax->ar_name = $request->ar_name;
+        $tax->en_name = $request->en_name;
+        $tax->tax_type = $request->tax_type;
+        $tax->tax = $request->tax;
+
+
+        if ($tax->save()) {
+            return redirect('/taxes')->with('success_msg', 'Tax Updated Successfully');
+        } else {
+            return redirect('/taxes')->withErrors(['error_msg' => 'Can Not Add Tax']);
+        }
+
+    }
+
+    public function destroy(Tax $tax)
+    {
+
+        if ($tax->delete()) {
+            return back()->with('success_msg', 'Tax deleted');
+        } else {
+            return back()->withErrors(['error_msg' => 'Failed Deleted']);
+        }
+
+    }
 }

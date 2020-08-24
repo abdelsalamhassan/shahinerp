@@ -59,7 +59,7 @@
                                                             @if( $entry->available_secondary_quantity  > 0.01 && $entry->entry_code )
                                                                 <form onsubmit="return false" class="inline-block">
                                                                     <input type="hidden" class="entry_id" value="{{ $entry->id }}">
-                                                                    <input type="hidden" class="entry_code" value="{{$entry->entry_code}}">
+                                                                    <input type="hidden" class="entry_code" value="{{$entry->item->item_description}}">
                                                                     <input type="hidden" class="code" value="{{$entry->code}}">
 
                                                                     <button class="btn btn-warning btn-icon-anim btn-square btn-xsm print" >

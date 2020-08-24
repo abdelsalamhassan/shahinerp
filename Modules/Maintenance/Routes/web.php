@@ -207,7 +207,6 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     Route::get('JobOrders/{card}/download', 'MaintenanceJobOrdersController@downloadJobOrderAttachment');
     Route::post('JobOrders/{card}/upload', 'MaintenanceJobOrdersController@uploadJobOrderAttachment');
     Route::delete('JobOrders/{card}', 'MaintenanceJobOrdersController@destroy');
-    Route::delete('JobWork/{work}', 'MaintenanceJobOrdersController@deleteJobWork');
     Route::post('JobOrders/{card}/print', 'MaintenanceJobOrdersController@printJobOrder');
     //</editor-fold>
 
@@ -222,10 +221,15 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     Route::put('/request/received/{maintenanceRequest}', 'MaintenanceRequestsController@receivedRequest'); //Forman Check and recieved work
     Route::put('/request/reopen/{maintenanceRequest}'  , 'MaintenanceRequestsController@reopenRequest');   //Production Enginner Manager Ropen Request if the machine still has any issues    
     Route::put('/request/close/{maintenanceRequest}'   , 'MaintenanceRequestsController@closeRequest');    //System Enginner Manager Close Request only by mail request from High Managment Level or after time priod "0" the request closed automatically    
+    Route::get('/request/print/{maintenanceRequest}', 'MaintenanceRequestsController@printRequest'); 
     Route::get('request/{maintenanceRequest}/download', 'MaintenanceRequestsController@downloadRequestAttachment');
     Route::post('request/{maintenanceRequest}/upload', 'MaintenanceRequestsController@uploadRequestAttachment');
+    Route::post('request/{maintenanceRequest}/addHumanWork', 'MaintenanceRequestsController@addJobOrderWork');
     Route::delete('/request/{maintenanceRequest}', 'MaintenanceRequestsController@destroy');
 
+    // Delete Worker
+        Route::delete('JobWork/{work}', 'MaintenanceJobOrdersController@deleteJobWork');
+    
     /* Work Locations */
     //<editor-fold>
     Route::get('/locations', 'MaintenanceWorkLocationsController@index');

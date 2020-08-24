@@ -65,10 +65,7 @@ class User extends Authenticatable
         }
     }
 
-//    public function machines()
-//    {
-//       return $this->belongsToMany(MaintenanceMachine::class,'maintenance_user_machines');
-//    }
+
     public function userMachines()
     {
         return $this->belongsToMany(MaintenanceMachine::class,'maintenance_user_machines');
