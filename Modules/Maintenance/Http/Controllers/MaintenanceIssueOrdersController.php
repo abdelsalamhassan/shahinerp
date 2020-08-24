@@ -27,8 +27,8 @@ class MaintenanceIssueOrdersController extends Controller
         $pageTitle = 'أوامر الصرف';
         $issueOrders = MaintenanceIssueOrder::with(['user'])->get();
         $jobOrders = maintenanceJobOrder::where('is_closed', 0)->get();
-        $maintenanceRequests = MaintenanceRequest::all();
-
+        $maintenanceRequests = MaintenanceRequest::where('is_accepted', true)->whereNull('is_finished')->get();
+        
         return view('maintenance::issues.orders', compact(['pageTitle', 'issueOrders', 'jobOrders', 'maintenanceRequests']));
     }
 

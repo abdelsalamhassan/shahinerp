@@ -2,8 +2,10 @@
 
 namespace App\Console;
 
+use App\Console\Commands\RequestExpire;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
+
 
 class Kernel extends ConsoleKernel
 {
@@ -13,7 +15,7 @@ class Kernel extends ConsoleKernel
      * @var array
      */
     protected $commands = [
-        //
+        RequestExpire::class,
     ];
 
     /**
@@ -26,6 +28,10 @@ class Kernel extends ConsoleKernel
     {
         // $schedule->command('inspire')
         //          ->hourly();
+         $schedule->command('request:expire')->weekly();
+//             ->weekly()->when(function () {
+//             return date('W') % 2; //Check to see if the week is even or odd
+//         });
     }
 
     /**

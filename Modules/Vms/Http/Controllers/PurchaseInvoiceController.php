@@ -19,8 +19,10 @@ use Modules\Vms\Entities\PurchaseRequest;
 use Modules\Vms\Entities\PurchaseRequestItem;
 use Modules\Vms\Entities\PurchaseRequestService;
 use Modules\Vms\Entities\StoreItem;
+use Modules\Vms\Entities\StoreItemClassification;
 use Modules\Vms\Entities\StoreItemEntry;
 use Modules\Vms\Entities\StoreItemQuantity;
+use Modules\Vms\Entities\StoreItemType;
 use Modules\Vms\Entities\StoreItemUnit;
 use Modules\Vms\Entities\StorePurchaseRequester;
 use Modules\Vms\Entities\StoreSupplier;
@@ -355,11 +357,13 @@ class PurchaseInvoiceController extends Controller
             abort(403);
         }
         $pageTitle      = 'محتويات فاتورة المشتريات';
+        $itemTypes      = StoreItemType::all();
         $storeItems     = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit'])->get();
         $requesters     = StorePurchaseRequester::latest()->get();
         $requests       = PurchaseRequest::where('is_approved','=','1')->latest()->get();
         $vehicles       = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
         $units          = StoreItemUnit::all();
+        $itemClassifications    = StoreItemClassification::all();
         $purchaseInvoice->load([
             'items.storeItem.itemType',
             'items.storeItem.itemTrademark',
@@ -374,7 +378,7 @@ class PurchaseInvoiceController extends Controller
 //        dd($purchaseRequest->items);
 
 //        dd($purchaseRequest);
-        return view('vms::invoice.show',compact(['pageTitle','purchaseInvoice','storeItems','vehicles','requesters','requests','units']));
+        return view('vms::invoice.show',compact(['pageTitle','purchaseInvoice','storeItems','vehicles','requesters','requests','units','itemTypes','itemClassifications']));
     }
 
     public function downloadInvoiceAttachment(PurchaseInvoice $purchaseInvoice)

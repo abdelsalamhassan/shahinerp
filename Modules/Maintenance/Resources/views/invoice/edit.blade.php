@@ -42,7 +42,7 @@
                                                 <option value="">Choose Supplier</option>
 
                                                 @forelse($suppliers as $supplier)
-                                                    <option value="{{$supplier->id}}" @if($supplier->id == $purchaseInvoice->supplier_id) selected @endif>{{$supplier->supplier_name_ar}}</option>
+                                                    <option value="{{$supplier->id}}" @if($supplier->id == $purchaseInvoice->supplier_id) selected @endif>{{$supplier->supplier_name_en}}</option>
                                                 @empty
                                                 @endforelse
                                             </select>

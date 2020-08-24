@@ -1,7 +1,7 @@
 <script>
     $(document).ready(function () {
 
-        $('.print').on('click',function () {
+        $('body').on('click','button.print',function () {
             var entry = parseInt($(this).siblings('input.entry_id').val());
             var fullCode = $(this).siblings('input.entry_code').val();
             var code = $(this).siblings('input.code').val();
