@@ -7,5 +7,5 @@
  */
 
 return [
-    'percentage' => env('VAT_PERCENTAGE', 5.00),
+    'percentage' => env('VAT_PERCENTAGE', 15.00),
 ];
