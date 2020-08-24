@@ -260,4 +260,5 @@ return [
     'rejected_by' => 'رفضت بواسطة',
     'rejected_at' => 'رفضت في :',
     'printMR' => 'طباعة طلب الصيانة',
+    'finishMR' => 'انهاء الصيانة',
 ];

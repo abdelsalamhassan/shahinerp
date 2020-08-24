@@ -285,20 +285,20 @@
                                             <div class="row">
                                                 <div class="form-group col-md-6">
                                                     <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.work_performed')}}</label>
-                                                    <textarea name="work_performed" id="work_performed"  class="form-control" rows="5" style="resize: none;" @if($maintenanceRequest->is_finished) disabled @endif >{{$maintenanceRequest->work_performed}}</textarea>
+                                                    <textarea name="work_performed" id="work_performed"  class="form-control" rows="5" style="resize: none;" @if($maintenanceRequest->is_finished) disabled @endif required>{{$maintenanceRequest->work_performed}}</textarea>
                                                 </div>
                                                 <div class="form-group col-md-6">
                                                     <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.inspection_after_work')}}</label>
-                                                    <textarea name="inspection_after_work"  id="inspection_after_work" class="form-control" rows="5" style="resize: none;" @if($maintenanceRequest->is_finished) disabled @endif >{{$maintenanceRequest->inspection_after_work}}</textarea>
+                                                    <textarea name="inspection_after_work"  id="inspection_after_work" class="form-control" rows="5" style="resize: none;" @if($maintenanceRequest->is_finished) disabled @endif required>{{$maintenanceRequest->inspection_after_work}}</textarea>
                                                 </div>
                                             </div>
                                         </div>
                                     @if(!$maintenanceRequest->is_finished && ($maintenanceRequest->issueOrder || count($maintenanceRequest->works)>0 ))
                                         <div class="form-group mb-0 text-center">
                                             
-                                            <button type="submit" class="reject btn btn-success btn-lg btn-anim submit_button" > 
-                                                    <i class="glyphicon glyphicon-save"></i>
-                                                    <span class="btn-text">{{__('maintenance::maintenance.save')}}</span>
+                                            <button type="submit" class="btn btn-success btn-lg btn-anim submit_button" > 
+                                                    <i class="glyphicon glyphicon-floppy-saved data-right-rep-icon txt-ligh"></i>
+                                                    <span class="btn-text">{{__('maintenance::maintenance.finishMR')}}</span>
                                             </button>
                                         </div>
                                         </form>
@@ -308,7 +308,7 @@
                                             @method('get')
                                             <div class="form-group mb-0 text-center">
                                               
-                                                <button type="button" class="reject btn btn-primary btn-lg btn-anim submit_button " > 
+                                                <button type="button" class="btn btn-primary btn-lg btn-anim submit_button " > 
                                                     <i class="glyphicon glyphicon-print"></i>
                                                     <span class="btn-text">{{__('maintenance::maintenance.printMR')}}</span>
                                                  </button>
