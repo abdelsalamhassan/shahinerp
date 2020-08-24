@@ -60,4 +60,11 @@ class StoreItemEntry extends Model
     public function entryReturn(){
         return $this->hasOne(StoreItemReturn::class,'item_entry_id');
     }
+
+    public function getInvoiceDateAttribute()
+    {
+        return date($this->purchaseInvoice()->first()->invoice_date);
+
+    }
+
 }
