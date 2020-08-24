@@ -137,18 +137,16 @@ return [
 
     //Invoices
 
-
     'QuantityPrimaryUnit' => 'الكمية-وحدة أساسية',
     'QuantitySecondaryUnit' => 'الكمية-وحدة فرعية',
     'ConversionFactor' => 'معامل التحويل',
-    'ExpirationDate'=> 'تاريخ إنتهاء الصلاحية',
+    'ExpirationDate' => 'تاريخ إنتهاء الصلاحية',
     'PricePrimaryUnit' => 'السعر -وحدة أساسيه',
     'PriceSecondaryUnit' => 'السعر -وحدة فرعيه',
     'The total value of the invoice' => 'إجمالى قيمة الفاتورة',
     'The total price of the invoice' => 'اجمالى سعر الفاتوره',
     'Contents of the purchase invoice' => 'محتويات فاتورة المشتريات',
     'Do you agree with the entered purchase invoice?' => 'هل توافق على فاتورة الشراء المدخلة ؟',
-
 
     //Entries
     'reservation' => 'المحجوزات',
@@ -276,4 +274,5 @@ return [
     'rejected_at' => 'رفضت في :',
     'printMR' => 'طباعة طلب الصيانة',
     'finishMR' => 'انهاء الصيانة',
+    'inventory' => 'المخزن',
 ];

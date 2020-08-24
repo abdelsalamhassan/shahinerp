@@ -279,6 +279,7 @@ return [
     'rejected_by' => 'Rejected By' , 
     'rejected_at' => 'Rejected At' , 
     'printMR'=>'Print Maintenance Request',
-    'finishMR'=> 'Finish Maintenance Request'
+    'finishMR'=> 'Finish Maintenance Request',
+    'inventory' => 'Inventory'
 
 ];

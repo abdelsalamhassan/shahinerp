@@ -154,7 +154,7 @@ class MaintenanceRequestsController extends Controller
             'emp_on_job' => true,
         ])->orderBy('employee_number', 'ASC')->get();
         $works = $maintenanceRequest->works()->with(['employee', 'user'])->get();
-        $problemHistory = MaintenanceRequest::where('id', '<>', $maintenanceRequest->id)->where('is_finished',true)->where('maintenance_machine_id', $maintenanceRequest->maintenance_machine_id)->get();
+        $problemHistory = MaintenanceRequest::where('id', '<>', $maintenanceRequest->id)->where('is_finished', true)->where('maintenance_machine_id', $maintenanceRequest->maintenance_machine_id)->get();
         $storeIssues = $maintenanceRequest->issueOrder ? $maintenanceRequest->issueOrder->load(['issues.entry', 'issues.item.itemSecondaryUnit']) : $maintenanceRequest->issueOrder;
 
         return view('maintenance::requests.show', compact(['pageTitle', 'maintenanceRequest', 'employees', 'works', 'problemHistory', 'storeIssues']));
@@ -262,8 +262,6 @@ class MaintenanceRequestsController extends Controller
             if ($maintenanceRequest->is_accepted == 1) {
                 return back()->with('success_msg', ' Maintenance Request Is Accepted');
             } elseif ($maintenanceRequest->is_accepted == 0) {
-
-                
                 return back()->with('success_msg', ' Maintenance Request Is Rejected');
             }
         } else {
@@ -311,6 +309,16 @@ class MaintenanceRequestsController extends Controller
         if (!$maintenanceRequest->is_closed) {
             /////////reset Request Record to Add Jobs, Workers and manage Maintenance again //////////
 
+            $total_cost = ($maintenanceRequest->issueOrder ? doubleval($maintenanceRequest->issueOrder->total_price) : 0) + doubleval($maintenanceRequest->works()->sum('total_work_cost'));
+            $time = Carbon::now()->floatDiffInHours(Carbon::parse($maintenanceRequest->accepted_at));
+            if ($total_cost <= 0) {
+                return back()->withErrors(['error_msg' => 'Please enter all issued material, maintenance services and human work performed']);
+            }
+
+            dd($total_cost, $time);
+
+            $maintenanceRequest->total_cost = $total_cost;
+            $maintenanceRequest->maintenance_time = $time;
             $maintenanceRequest->is_finished = true;
             $maintenanceRequest->finished_by = Auth::id();
             $maintenanceRequest->finished_at = Carbon::now();
@@ -338,18 +346,9 @@ class MaintenanceRequestsController extends Controller
             return back()->withErrors(['error_msg' => 'Please fill all job information and make sure job order is not closed']);
         }
 
-        $total_cost = ($maintenanceRequest->issueOrder ? doubleval($maintenanceRequest->issueOrder->total_price) : 0) + doubleval($maintenanceRequest->works()->sum('total_work_cost'));
-        $time = Carbon::parse($maintenanceRequest->received_at)->floatDiffInHours(Carbon::parse($maintenanceRequest->accepted_at));
-        if ($total_cost <= 0) {
-            return back()->withErrors(['error_msg' => 'Please enter all issued material, maintenance services and human work performed']);
-        }
-        $maintenanceRequest->total_cost = $total_cost;
         $maintenanceRequest->is_closed = true;
         $maintenanceRequest->closed_at = date('Y-m-d H:i:s');
         $maintenanceRequest->closed_by = Auth::id();
-        $maintenanceRequest->work_received_by = $request->receiver;
-        $maintenanceRequest->maintenance_time = $time;
-
         if ($maintenanceRequest->save()) {
             return back()->with('success_msg', 'تم إغلاق أمر العمل بنجاح');
         } else {
