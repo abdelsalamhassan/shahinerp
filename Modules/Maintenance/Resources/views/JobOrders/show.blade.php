@@ -124,66 +124,80 @@
                                     
                                 </ul>
                                 <div class="tab-content" id="job_order_work_tab">
-                                    
-                                    <div id="human_work_table_table_tab" class="tab-pane fade  active in" role="tabpanel">
-                                        <div class="table-wrap">
-                                            <div class="table-responsive">
-                                                <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
-                                                    <thead class="bg-primary txt-light">
-                                                    <tr>
-                                                        <th>#</th>
-                                                        <th>{{__('maintenance::maintenance.employeeData')}}</th>
-                                                        <th>{{__('maintenance::maintenance.workPerformed')}}</th>
-                                                        <th>{{__('maintenance::maintenance.workTime')}}</th>
-                                                        <th>{{__('maintenance::maintenance.hourCost')}}</th>
-                                                        <th>{{__('maintenance::maintenance.totalCost')}}</th>
-                                                        <th>{{__('maintenance::maintenance.added_by')}}</th>
-                                                        <th>{{__('maintenance::maintenance.created_at')}}</th>
-                                                        <th>{{__('maintenance::maintenance.options')}}</th>
-                                                    </tr>
-                                                    </thead>
+                                        <div id="human_work_table_table_tab" class="tab-pane fade  active in" role="tabpanel">
+                                            <div class="row">
+                                                <div class="col-sm-12">
+                                                    <div class="panel panel-default border-panel card-view">
+                                                        <div class="panel-heading">
+                                                            <div class="pull-left">
+                                                                <h6 class="panel-title txt-dark">{{__('maintenance::maintenance.employeeCost')}}</h6>
+                                                            </div>
+                                                            <div class="clearfix"></div>
+                                                        </div>
+                                                        <div class="panel-wrapper collapse in">
+                                                            <div class="panel-body">
+                                                                <div class="table-wrap">
+                                                                    <div class="table-responsive">
+                                                                        <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
+                                                                            <thead class="bg-primary txt-light">
+                                                                            <tr>
+                                                                                <th>#</th>
+                                                                                <th>{{__('maintenance::maintenance.employeeData')}}</th>
+                                                                                <th>{{__('maintenance::maintenance.workPerformed')}}</th>
+                                                                                <th>{{__('maintenance::maintenance.workTime')}}</th>
+                                                                                <th>{{__('maintenance::maintenance.hourCost')}}</th>
+                                                                                <th>{{__('maintenance::maintenance.totalCost')}}</th>
+                                                                                <th>{{__('maintenance::maintenance.added_by')}}</th>
+                                                                                <th>{{__('maintenance::maintenance.created_at')}}</th>
+                                                                                <th>{{__('maintenance::maintenance.options')}}</th>
+                                                                            </tr>
+                                                                            </thead>
 
-                                                    <tbody>
-                                                    @forelse($works as $work)
-                                                        <tr>
-                                                            <td>{{$loop->iteration}}</td>
-                                                            <td>{{$work->employee->employee_number}} - {{$work->employee->employee_name}}</td>
-                                                            <td>{{$work->work_description}}</td>
-                                                            <td style="direction: ltr !important;">{{str_pad($work->work_hours,2,'0',STR_PAD_LEFT)}} : {{str_pad($work->work_minutes,2,'0',STR_PAD_LEFT)}}</td>
-                                                            <td>{{$work->hour_salary}}</td>
-                                                            <td>{{$work->total_work_cost}}</td>
-                                                            <td>{{$work->user->name}}</td>
-                                                            <td>{{$work->created_at}}</td>
-                                                            <td>
-                                                                @if(!$card->is_closed)
-                                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/JobWork/{{$work->id}}">
-                                                                    @csrf
-                                                                    @method('DELETE')
-                                                                    <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
-                                                                        <i class="fa fa-trash"></i>
-                                                                    </button>
-                                                                </form>
-                                                                @endif
-                                                            </td>
-                                                        </tr>
-                                                    @empty
-                                                    @endforelse
-                                                    </tbody>
-                                                </table>
+                                                                            <tbody>
+                                                                                @forelse($works as $work)
+                                                                                    <tr>
+                                                                                        <td>{{$loop->iteration}}</td>
+                                                                                        <td>{{$work->employee->employee_number}} - {{$work->employee->employee_name}}</td>
+                                                                                        <td>{{$work->work_description}}</td>
+                                                                                        <td style="direction: ltr !important;">{{str_pad($work->work_hours,2,'0',STR_PAD_LEFT)}} : {{str_pad($work->work_minutes,2,'0',STR_PAD_LEFT)}}</td>
+                                                                                        <td>{{$work->hour_salary}}</td>
+                                                                                        <td>{{$work->total_work_cost}}</td>
+                                                                                        <td>{{$work->user->name}}</td>
+                                                                                        <td>{{$work->created_at}}</td>
+                                                                                        <td>
+                                                                                            @if(!$card->is_closed)
+                                                                                            <form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/JobWork/{{$work->id}}">
+                                                                                                @csrf
+                                                                                                @method('DELETE')
+                                                                                                <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
+                                                                                                    <i class="fa fa-trash"></i>
+                                                                                                </button>
+                                                                                            </form>
+                                                                                            @endif
+                                                                                        </td>
+                                                                                    </tr>
+                                                                                @empty
+                                                                                @endforelse
+                                                                            </tbody>
+                                                                        </table>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>        
+                                                                <hr class="light-grey-hr" />
+                                                                    <h6>{{__('maintenance::maintenance.workCost')}}  <strong style="color:red">{{doubleval($card->works()->sum('total_work_cost'))}}  {{__('vms::vehicle.sar')}}</strong></h6>
+                                                                <hr class="light-grey-hr" />
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
-                                    </div>
-                                    
                                     @if($storeIssues)
-                                    <div id="issue_quantities_table_tab" class="tab-pane fade " role="tabpanel"> 
-                                    @include('maintenance::issues.issues')
-                                    </div>
-                                    
+                                        <div id="issue_quantities_table_tab" class="tab-pane fade " role="tabpanel"> 
+                                            @include('maintenance::issues.issues')
+                                        </div>
                                     @endif
-
                                 </div>
                             </div>
-                           
                             <br>
                             <div class="form-wrap">
                                 @if(!$card->is_closed)
@@ -266,7 +280,9 @@
 
 @section('addCustomScripts')
     <script>
+
         $(document).ready(function(){   
+
             $('button.frm_del_vClassification_submit').click(function(){
                 var clickedButton = $(this);
                 swal({
@@ -287,6 +303,7 @@
                     }
                 });
             });
+            
         });
 
     </script>

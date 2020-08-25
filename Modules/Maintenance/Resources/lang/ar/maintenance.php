@@ -275,4 +275,9 @@ return [
     'printMR' => 'طباعة طلب الصيانة',
     'finishMR' => 'انهاء الصيانة',
     'inventory' => 'المخزن',
+    'totalIssues' => 'اجمالي الاخراجات',
+    'workCost' => 'اجمالي قيمة العمل',
+    'recieved_by' => 'استلم من قبل :',
+    'employeeCost'=> 'تكلفة العمالة',
+
 ];

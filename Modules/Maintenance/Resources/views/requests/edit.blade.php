@@ -48,7 +48,7 @@
                                     <select name="maintenance_machine_id" id="maintenance_machine_id" class="select2" style="direction: ltr">
                                         <option value="">{{__('maintenance::maintenance.choose')}} </option>
                                             @foreach($user_machines as $machine)
-                                                <option value="{{$machine->maintenance_machine_id}}" {{$machine->maintenance_machine_id == $maintenanceRequest->maintenance_machine_id ? 'selected' : '' }}>{{$machine->machine->machine_description}}</option>
+                                                <option value="{{$machine->id}}" {{$machine->id == $maintenanceRequest->maintenance_machine_id ? 'selected' : '' }}>{{$machine->machine_description}}</option>
                                             @endforeach
                                     </select>
                                 </div>

@@ -280,6 +280,10 @@ return [
     'rejected_at' => 'Rejected At' , 
     'printMR'=>'Print Maintenance Request',
     'finishMR'=> 'Finish Maintenance Request',
-    'inventory' => 'Inventory'
+    'inventory' => 'Inventory',
+    'totalIssues'=>'Total Issues',
+    'workCost'=> "Work Cost",
+    "recieved_by"=> "Recieved By",
+    'employeeCost'=> 'Employee Cost',
 
 ];

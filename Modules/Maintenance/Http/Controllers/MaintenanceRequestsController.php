@@ -29,8 +29,10 @@ class MaintenanceRequestsController extends Controller
             abort(403);
         }
         $pageTitle = 'Machine Maintenance Request';
-        $user_machines = MaintenanceUserMachine::with(['users', 'machine'])->where('user_id', Auth::id())->get();
-        $requests = MaintenanceRequest::with(['formanCreator'])->where('added_by', Auth::id())->get();
+        $user_machines = Auth()->user()->userMachines;
+        
+        
+        $requests = Auth()->user()->maintenanceRequests->load(['formanCreator']);
 
         return view('maintenance::requests.index', compact('pageTitle', 'requests', 'user_machines'));
     }
@@ -91,7 +93,8 @@ class MaintenanceRequestsController extends Controller
             return back()->withErrors(['error_msg' => 'لا يمكن تعديل طلب بدأت الصيانة به او انتهت !!']);
         } else {
             $pageTitle = 'تعديل طلب صيانة الماكينة';
-            $user_machines = MaintenanceUserMachine::with(['users', 'machine'])->where('user_id', Auth::id())->get();
+            
+            $user_machines = Auth()->user()->userMachines;
             $maintenanceRequest->load(['formanCreator']);
 
             return view('maintenance::requests.edit', compact('pageTitle', 'maintenanceRequest', 'user_machines'));
@@ -299,14 +302,17 @@ class MaintenanceRequestsController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Request Finish', 'Update')) {
             abort(403);
         }
-
+        // dd($maintenanceRequest->issueOrder);
+        if (!$maintenanceRequest->issueOrder->is_saved) {
+                    return back()->withErrors(['error_msg' => 'Failure In Finishing Request,You Must Close IssueOrder First']);
+        }
         $request->validate([
             'work_performed' => 'string|required',
             'inspection_after_work' => 'string|required',
         ]);
 
         //if request is finish or received you can reopen request
-        if (!$maintenanceRequest->is_closed) {
+        if (!$maintenanceRequest->issueOrder->is_saved) {
             /////////reset Request Record to Add Jobs, Workers and manage Maintenance again //////////
 
             $total_cost = ($maintenanceRequest->issueOrder ? doubleval($maintenanceRequest->issueOrder->total_price) : 0) + doubleval($maintenanceRequest->works()->sum('total_work_cost'));
@@ -330,7 +336,7 @@ class MaintenanceRequestsController extends Controller
 
             return back()->with('success_msg', ' Maintenance Request Work Is Finished');
         } else {
-            return back()->withErrors(['error_msg' => 'Failure In Updating Closed Maintenance Request']);
+            return back()->withErrors(['error_msg' => 'Failure In Finishing Request,You Must Close IssueOrder First']);
         }
     }
 

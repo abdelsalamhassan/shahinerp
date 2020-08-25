@@ -42,7 +42,7 @@ class MaintenanceJobOrder extends Model
 
     public function issueOrder()
     {
-        return $this->hasOne(MaintenanceIssueOrder::class, 'type_id')->where('is_saved', true)->where('type', 'maintenancejobOrder');
+        return $this->hasOne(MaintenanceIssueOrder::class, 'type_id')->where('type', 'maintenancejobOrder');
     }
 
     public function location()
