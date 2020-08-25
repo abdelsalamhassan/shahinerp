@@ -30,10 +30,10 @@ class StoreItemController extends Controller
         $itemClassifications    = StoreItemClassification::all();
         $itemTypes              = StoreItemType::all();
         $itemTrademarks         = StoreItemTrademark::all();
-        $itemUnits              = StoreItemUnit::all();
+        $units                  = StoreItemUnit::all();
         $storeItems             = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit','user'])->get();
         $pageTitle              = 'مواد المستودع';
-        return view('vms::storeItems.index',compact(['pageTitle','itemTypes','itemTrademarks','itemUnits','storeItems','itemClassifications']));
+        return view('vms::storeItems.index',compact(['pageTitle','itemTypes','itemTrademarks','units','storeItems','itemClassifications']));
     }
 
     /**
@@ -48,7 +48,7 @@ class StoreItemController extends Controller
         }
         $request->validate([
             'item_type_id'          =>'required|integer|exists:store_item_types,id',
-            'item_code'             =>'required|string|max:190|unique:store_items',
+            'item_code'             =>'nullable|string|max:190|unique:store_items',
             'item_trademark_id'     =>'nullable|integer|exists:store_item_trademarks,id',
             'item_specifications'   =>'nullable|string|max:190',
             'item_unit_id'          =>'required|integer|exists:store_item_units,id',

@@ -19,8 +19,10 @@ use Modules\Vms\Entities\PurchaseRequest;
 use Modules\Vms\Entities\PurchaseRequestItem;
 use Modules\Vms\Entities\PurchaseRequestService;
 use Modules\Vms\Entities\StoreItem;
+use Modules\Vms\Entities\StoreItemClassification;
 use Modules\Vms\Entities\StoreItemEntry;
 use Modules\Vms\Entities\StoreItemQuantity;
+use Modules\Vms\Entities\StoreItemType;
 use Modules\Vms\Entities\StoreItemUnit;
 use Modules\Vms\Entities\StorePurchaseRequester;
 use Modules\Vms\Entities\StoreSupplier;
@@ -109,42 +111,42 @@ class PurchaseInvoiceController extends Controller
                 'required',
                 'numeric',
                 'required_with:vat_percentage,unit_price_without_vat',
-                function ($attribute, $value, $fail) use ($request) {
+               /* function ($attribute, $value, $fail) use ($request) {
                     if ($value != round($request->unit_price_without_vat*$request->vat_percentage/100.00,4)) {
                         $fail($attribute.' is not correct');
                     }
-                }
+                }*/
             ],
             'unit_price'                => [
                 'required',
                 'numeric',
                 'min:0.01',
                 'required_with:unit_price_without_vat,unit_price_vat_amount',
-                function ($attribute, $value, $fail) use ($request) {
+                /*function ($attribute, $value, $fail) use ($request) {
                     if ($value != round($request->unit_price_without_vat+$request->unit_price_vat_amount,4)) {
                         $fail($attribute.' is not correct');
                     }
-                }
+                }*/
             ],
             'total_price_without_vat'   => [
                 'required',
                 'numeric',
                 'required_with:quantity,unit_price_without_vat',
-                function ($attribute, $value, $fail) use ($request) {
+                /*function ($attribute, $value, $fail) use ($request) {
                     if ($value != round($request->quantity*$request->unit_price_without_vat,4)) {
                         $fail($attribute.' is not correct');
                     }
-                }
+                }*/
             ],
             'total_price'               => [
                 'required',
                 'numeric',
                 'required_with:quantity,unit_price',
-                function ($attribute, $value, $fail) use ($request) {
+                /*function ($attribute, $value, $fail) use ($request) {
                     if ($value != round($request->quantity*$request->unit_price,4)) {
                         $fail($attribute.' is not correct');
                     }
-                }
+                }*/
             ],
             'item_notes'                => 'string|nullable'
         ]);
@@ -176,16 +178,16 @@ class PurchaseInvoiceController extends Controller
             'quantity'                  => $request->quantity,
             'unit_price_without_vat'    => $request->unit_price_without_vat,
             'vat_percentage'            => $request->vat_percentage,
-            'unit_price_vat_amount'     => $request->unit_price_vat_amount,
-            'unit_price'                => $request->unit_price,
-            'total_price_without_vat'   => $request->total_price_without_vat,
-            'total_price'               => $request->total_price,
+            'unit_price_vat_amount'     => round($request->unit_price_without_vat*$request->vat_percentage/100.00,4),
+            'unit_price'                => round($request->unit_price_without_vat + round($request->unit_price_without_vat*$request->vat_percentage/100.00,4),4),
+            'total_price_without_vat'   => round($request->quantity*$request->unit_price_without_vat,4),
+            'total_price'               => round($request->quantity*round($request->unit_price_without_vat + round($request->unit_price_without_vat*$request->vat_percentage/100.00,4),4),4),
             'item_notes'                => $request->item_notes,
             'added_by'                  => Auth::user()->id
         ]);
 
-        $purchaseInvoice->total_amount_without_vat  =  $purchaseInvoice->total_amount_without_vat + $request->total_price_without_vat;
-        $purchaseInvoice->total_amount              =  $purchaseInvoice->total_amount + $request->total_price;
+        $purchaseInvoice->total_amount_without_vat  =  $purchaseInvoice->total_amount_without_vat + round($request->quantity*$request->unit_price_without_vat,4);
+        $purchaseInvoice->total_amount              =  $purchaseInvoice->total_amount + round($request->quantity*round($request->unit_price_without_vat + round($request->unit_price_without_vat*$request->vat_percentage/100.00,4),4),4);
         $purchaseInvoice->vat_amount                =  $purchaseInvoice->total_amount - $purchaseInvoice->total_amount_without_vat;
         $purchaseInvoice->vat_percentage            =  ($purchaseInvoice->total_amount_without_vat > 0 )?round($purchaseInvoice->vat_amount / $purchaseInvoice->total_amount_without_vat * 100.00,4):0;
 
@@ -355,11 +357,13 @@ class PurchaseInvoiceController extends Controller
             abort(403);
         }
         $pageTitle      = 'محتويات فاتورة المشتريات';
+        $itemTypes      = StoreItemType::all();
         $storeItems     = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit'])->get();
         $requesters     = StorePurchaseRequester::latest()->get();
         $requests       = PurchaseRequest::where('is_approved','=','1')->latest()->get();
         $vehicles       = Vehicle::where('is_external_vehicle','=',false)->where('vehicle_ownership_status_id','!=',3)->latest()->get();
         $units          = StoreItemUnit::all();
+        $itemClassifications    = StoreItemClassification::all();
         $purchaseInvoice->load([
             'items.storeItem.itemType',
             'items.storeItem.itemTrademark',
@@ -374,7 +378,7 @@ class PurchaseInvoiceController extends Controller
 //        dd($purchaseRequest->items);
 
 //        dd($purchaseRequest);
-        return view('vms::invoice.show',compact(['pageTitle','purchaseInvoice','storeItems','vehicles','requesters','requests','units']));
+        return view('vms::invoice.show',compact(['pageTitle','purchaseInvoice','storeItems','vehicles','requesters','requests','units','itemTypes','itemClassifications']));
     }
 
     public function downloadInvoiceAttachment(PurchaseInvoice $purchaseInvoice)

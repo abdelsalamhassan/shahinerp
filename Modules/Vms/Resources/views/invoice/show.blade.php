@@ -40,7 +40,10 @@
                                             <div class="form-body">
                                                 <div class="row">
                                                     <div class="form-group col-md-4">
-                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.item_name')}}</label>
+                                                        <label class="control-label mb-10 text-left">
+                                                            {{__('vms::vehicle.item_name')}}
+                                                            <i class="fa fa-plus bold text-success" style="cursor: pointer;font-size: larger;" title="Add Store Item" id="add_store_item_modal_btn"></i>
+                                                        </label>
                                                         <select name="store_item_id" id="store_item_id" required class="select2" style="direction: ltr">
                                                             @forelse($storeItems as $storeItem)
                                                                 <option value="{{$storeItem->id}}" @if($storeItem->id == old('store_item_id')) selected @endif>
@@ -55,7 +58,7 @@
                                                     </div>
                                                     <div class="form-group col-md-1">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.quantity')}}</label>
-                                                        <input name="quantity" id="item_quantity" type="number" min="1" step="0.01" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
+                                                        <input name="quantity" id="item_quantity" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
                                                     </div>
                                                     <div class="form-group col-md-1">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.unit_price')}}</label>
@@ -63,7 +66,7 @@
                                                     </div>
                                                     <div class="form-group col-md-1">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.vat_percentage')}}</label>
-                                                        <input name="vat_percentage" id="item_vat_percentage" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('vat_percentage')){{ old('vat_percentage') }}@else{{config('vat.percentage')}}@endif" >
+                                                        <input name="vat_percentage" id="item_vat_percentage" type="number" min="0" step="0.0001" class="form-control input-sm" value="@if(old('vat_percentage')){{ old('vat_percentage') }}@else{{config('vat.percentage')}}@endif" >
                                                     </div>
                                                     <div class="form-group col-md-1">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.vat_amount')}}</label>
@@ -153,7 +156,7 @@
                                                     </div>
                                                     <div class="form-group col-md-1">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.quantity')}}</label>
-                                                        <input name="quantity" id="service_quantity" type="number" min="1" step="1" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
+                                                        <input name="quantity" id="service_quantity" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
                                                     </div>
                                                     <div class="form-group col-md-1">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.unit_price')}}</label>
@@ -161,7 +164,7 @@
                                                     </div>
                                                     <div class="form-group col-md-1">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.vat_percentage')}}</label>
-                                                        <input name="vat_percentage" id="service_vat_percentage" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('vat_percentage')){{ old('vat_percentage') }}@else{{config('vat.percentage')}}@endif" >
+                                                        <input name="vat_percentage" id="service_vat_percentage" type="number" min="0" step="0.0001" class="form-control input-sm" value="@if(old('vat_percentage')){{ old('vat_percentage') }}@else{{config('vat.percentage')}}@endif" >
                                                     </div>
                                                     <div class="form-group col-md-1">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.vat_amount')}}</label>
@@ -584,6 +587,48 @@
     </div>
 
 
+    <!-- Issue Free Material Modal -->
+    <div id="modal_add_store_item" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+         aria-hidden="true" style="display: none;">
+        <div class="modal-dialog" style="width: 70%;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                    <h5 class="modal-title">{{__('vms::vehicle.storeItems')}}</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="form-wrap">
+                        @include('vms::storeItems.addForm')
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">{{__('vms::vehicle.close')}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Issue Free Material Modal -->
+    <div id="modal_add_item_type" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+         aria-hidden="true" style="display: none;">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                    <h5 class="modal-title">{{__('vms::vehicle.item_classification')}}</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="form-wrap">
+                        @include('vms::itemTypes.addForm')
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">{{__('vms::vehicle.close')}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection
 
 @section('addCustomScripts')
@@ -653,6 +698,26 @@
                         return false;
                     }
                 });
+            });
+            $('i#add_store_item_modal_btn').click(function () {
+                $('div#modal_add_store_item').modal();
+            });
+
+            $('select#item_type_id,select#item_trademark_id,input#item_specifications').change(function(){
+                var type        = $('select#item_type_id option:selected').text();
+                var trademark   = $('select#item_trademark_id option:selected').text();
+                var specs       = $.trim($('input#item_specifications').val());
+
+                var desc = [type,trademark,specs].join(' ');
+                $('input#item_desc').val(desc);
+            });
+
+            $('i#add_item_type_modal_btn').click(function () {
+                $('div#modal_add_item_type').modal();
+            });
+
+            $('select#item_type_id').select2({
+                dropdownParent: $('#modal_add_store_item')
             });
         });
 
