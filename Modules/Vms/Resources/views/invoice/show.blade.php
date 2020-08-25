@@ -58,7 +58,7 @@
                                                     </div>
                                                     <div class="form-group col-md-1">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.quantity')}}</label>
-                                                        <input name="quantity" id="item_quantity" type="number" min="1" step="0.01" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
+                                                        <input name="quantity" id="item_quantity" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
                                                     </div>
                                                     <div class="form-group col-md-1">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.unit_price')}}</label>
@@ -156,7 +156,7 @@
                                                     </div>
                                                     <div class="form-group col-md-1">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.quantity')}}</label>
-                                                        <input name="quantity" id="service_quantity" type="number" min="1" step="1" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
+                                                        <input name="quantity" id="service_quantity" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
                                                     </div>
                                                     <div class="form-group col-md-1">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.unit_price')}}</label>
