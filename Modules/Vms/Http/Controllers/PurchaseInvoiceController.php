@@ -669,7 +669,7 @@ class PurchaseInvoiceController extends Controller
                     $service->unit_price_discount           = round($service_total_discount / $service->quantity,2);
                     $service->total_price_without_vat       = round($service->total_price_without_vat - $service_total_discount,2);
 
-                    $service->unit_price_before_discount    = $item->unit_price_without_vat;
+                    $service->unit_price_before_discount    = $service->unit_price_without_vat;
                     $service->unit_price_without_vat        = round($service->total_price_without_vat / $service->quantity,2);
 
                     $service->unit_price_vat_amount         = round($service->unit_price_without_vat * $service->vat_percentage / 100.00,2);
