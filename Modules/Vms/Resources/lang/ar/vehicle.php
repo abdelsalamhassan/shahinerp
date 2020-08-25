@@ -223,6 +223,7 @@ return [
     'freeQuantity' => 'الكمية الحرة',
     'allocatedQuantity' => 'الكمية المخصصة',
     'part_number' => 'رقم المادة',
+    'item_code' => 'كود الصنف',
 
 
 

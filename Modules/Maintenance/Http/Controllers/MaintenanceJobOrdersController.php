@@ -21,7 +21,7 @@ class MaintenanceJobOrdersController extends Controller
      */
     public function index()
     {
-        if (!Auth::user()->hasPermission('Job Orders', 'Read') && !Auth::user()->hasPermission('Job Orders', 'Create')) {
+        if (!Auth::user()->hasPermission('Maintenance Job Orders', 'Read') && !Auth::user()->hasPermission('Maintenance Job Orders', 'Create')) {
             abort(403);
         }
         $cards = MaintenanceJobOrder::with(['user', 'receivedBy', 'works', 'issueOrder', 'location'])->latest()->get();
@@ -41,7 +41,7 @@ class MaintenanceJobOrdersController extends Controller
      */
     public function store(Request $request)
     {
-        if (!Auth::user()->hasPermission('Job Orders', 'Create')) {
+        if (!Auth::user()->hasPermission('Maintenance Job Orders', 'Create')) {
             abort(403);
         }
         $request->validate([
@@ -86,7 +86,7 @@ class MaintenanceJobOrdersController extends Controller
      */
     public function show(MaintenanceJobOrder $card)
     {
-        if (!Auth::user()->hasPermission('Job Orders', 'Read')) {
+        if (!Auth::user()->hasPermission('Maintenance Job Orders', 'Read')) {
             abort(403);
         }
         $pageTitle = 'تفاصيل أمر العمل';
@@ -112,7 +112,7 @@ class MaintenanceJobOrdersController extends Controller
      */
     public function edit(MaintenanceJobOrder $card)
     {
-        if (!Auth::user()->hasPermission('Job Orders', 'Update')) {
+        if (!Auth::user()->hasPermission('Maintenance Job Orders', 'Update')) {
             abort(403);
         }
         $pageTitle = 'تعديل أمر العمل';
@@ -132,7 +132,7 @@ class MaintenanceJobOrdersController extends Controller
      */
     public function update(Request $request, MaintenanceJobOrder $card)
     {
-        if (!Auth::user()->hasPermission('Job Orders', 'Update')) {
+        if (!Auth::user()->hasPermission('Maintenance Job Orders', 'Update')) {
             abort(403);
         }
         $request->validate([
@@ -177,7 +177,7 @@ class MaintenanceJobOrdersController extends Controller
 
     public function saveJobOrder(Request $request, MaintenanceJobOrder $card)
     {
-        if (!Auth::user()->hasPermission('Job Orders', 'Create')) {
+        if (!Auth::user()->hasPermission('Maintenance Job Orders', 'Create')) {
             abort(403);
         }
         $request->validate([
@@ -204,7 +204,7 @@ class MaintenanceJobOrdersController extends Controller
 
     public function addJobOrderWork(Request $request, MaintenanceJobOrder $card)
     {
-        if (!Auth::user()->hasPermission('Job Orders', 'Create')) {
+        if (!Auth::user()->hasPermission('Maintenance Job Orders', 'Create')) {
             abort(403);
         }
         $request->validate([
@@ -264,7 +264,7 @@ class MaintenanceJobOrdersController extends Controller
      */
     public function destroy(MaintenanceJobOrder $card)
     {
-        if (!Auth::user()->hasPermission('Job Orders', 'Delete')) {
+        if (!Auth::user()->hasPermission('Maintenance Job Orders', 'Delete')) {
             abort(403);
         }
         if ($card->is_closed) {
@@ -285,7 +285,7 @@ class MaintenanceJobOrdersController extends Controller
 
     public function deleteJobWork(JobOrderWork $work)
     {
-        if (!Auth::user()->hasPermission('Job Orders', 'Update')) {
+        if (!Auth::user()->hasPermission('Maintenance Job Orders', 'Update')) {
             abort(403);
         }
         if ($work->type == 'maintenanceJO') {
@@ -304,7 +304,7 @@ class MaintenanceJobOrdersController extends Controller
 
     public function closeJobOrder(Request $request, MaintenanceJobOrder $card)
     {
-        if (!Auth::user()->hasPermission('Job Orders', 'Create')) {
+        if (!Auth::user()->hasPermission('Maintenance Job Orders', 'Create')) {
             abort(403);
         }
         $request->validate([
@@ -338,7 +338,7 @@ class MaintenanceJobOrdersController extends Controller
 
     public function downloadJobOrderAttachment(MaintenanceJobOrder $card)
     {
-        if (!Auth::user()->hasPermission('Job Orders', 'Read')) {
+        if (!Auth::user()->hasPermission('Maintenance Job Orders', 'Read')) {
             abort(403);
         }
 
@@ -347,7 +347,7 @@ class MaintenanceJobOrdersController extends Controller
 
     public function uploadJobOrderAttachment(Request $request, MaintenanceJobOrder $card)
     {
-        if (!Auth::user()->hasPermission('Job Orders', 'Update')) {
+        if (!Auth::user()->hasPermission('Maintenance Job Orders', 'Update')) {
             abort(403);
         }
         $request->validate([
@@ -380,7 +380,7 @@ class MaintenanceJobOrdersController extends Controller
      */
     public function printJobOrder(Request $request, MaintenanceJobOrder $card)
     {
-        if (!Auth::user()->hasPermission('Job Orders', 'Read')) {
+        if (!Auth::user()->hasPermission('Maintenance Job Orders', 'Read')) {
             abort(403);
         }
         $reportTitle = 'أمر العمل';

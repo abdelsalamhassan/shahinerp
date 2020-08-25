@@ -8,11 +8,13 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use function implode;
 use Modules\Vms\Entities\StoreItem;
+use Modules\Vms\Entities\StoreItemClassification;
 use Modules\Vms\Entities\StoreItemType;
 use Modules\Vms\Entities\StoreItemTrademark;
 use Modules\Vms\Entities\StoreItemUnit;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
+use function trim;
 
 class StoreItemController extends Controller
 {
@@ -25,13 +27,13 @@ class StoreItemController extends Controller
         if(!Auth::user()->hasPermission('Store Items','Read') && !Auth::user()->hasPermission('Store Items','Create')){
             abort(403);
         }
-//        $itemClassifications    = StoreItem::all();
+        $itemClassifications    = StoreItemClassification::all();
         $itemTypes              = StoreItemType::all();
         $itemTrademarks         = StoreItemTrademark::all();
         $itemUnits              = StoreItemUnit::all();
         $storeItems             = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit','user'])->get();
         $pageTitle              = 'مواد المستودع';
-        return view('vms::storeItems.index',compact(['pageTitle','itemTypes','itemTrademarks','itemUnits','storeItems']));//,'itemClassifications'
+        return view('vms::storeItems.index',compact(['pageTitle','itemTypes','itemTrademarks','itemUnits','storeItems','itemClassifications']));
     }
 
     /**
@@ -46,8 +48,9 @@ class StoreItemController extends Controller
         }
         $request->validate([
             'item_type_id'          =>'required|integer|exists:store_item_types,id',
-            'item_trademark_id'     =>'required|integer|exists:store_item_trademarks,id',
-            'item_specifications'   =>'required|string|max:190',
+            'item_code'             =>'required|string|max:190|unique:store_items',
+            'item_trademark_id'     =>'nullable|integer|exists:store_item_trademarks,id',
+            'item_specifications'   =>'nullable|string|max:190',
             'item_unit_id'          =>'required|integer|exists:store_item_units,id',
             'maximum_quantity'      =>'integer|nullable|min:1'
         ]);
@@ -59,18 +62,33 @@ class StoreItemController extends Controller
 //            ,
 //            ['item_unit_id','=',$request->item_unit_id]
         ])->get();
+        /*if($request->item_trademark_id)
+        $item_exists->where([
+            ['item_trademark_id','=',$request->item_trademark_id]
+        ]);
+        else
+            $item_exists->whereNull('item_trademark_id');
+        if($request->item_specifications)
+        $item_exists->where([
+            ['item_specifications','=',$request->item_specifications]
+        ]);
+        else
+            $item_exists->whereNull('item_specifications');
+
+        $item_exists = $item_exists->get();*/
 
         if(count($item_exists)){
             return back()->withErrors(['error_msg'=>'بيانات الصنف تم إدخالها سابقا'])->withInput($request->input());
         }
         $item_type      = StoreItemType::findOrFail($request->item_type_id);
-        $item_trademark = StoreItemTrademark::findOrFail($request->item_trademark_id);
-        $desc_ar = $item_type->item_type_ar.' '.$item_trademark->item_trademark_ar.' '.$request->item_specifications;
-        $desc_en = $item_type->item_type_en.' '.$item_trademark->item_trademark_en.' '.$request->item_specifications;
+        $item_trademark = StoreItemTrademark::find($request->item_trademark_id);
+        $desc_ar = trim($item_type->item_type_ar.' '.(($item_trademark)?$item_trademark->item_trademark_ar:'').' '.$request->item_specifications);
+        $desc_en = trim($item_type->item_type_en.' '.(($item_trademark)?$item_trademark->item_trademark_en:'').' '.$request->item_specifications);
 
 
         $storeItem = new StoreItem([
             'item_type_id'          =>$request->item_type_id,
+            'item_code'             =>$request->item_code,
             'item_trademark_id'     =>$request->item_trademark_id,
             'item_specifications'   =>$request->item_specifications,
             'item_description_ar'   =>$desc_ar,

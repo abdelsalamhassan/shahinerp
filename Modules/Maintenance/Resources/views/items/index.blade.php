@@ -75,7 +75,7 @@
                                 <select name="item_primary_unit_id" id="item_primary_unit_id" required class="select2 item_primary_unit_id" style="direction: ltr" >
                                     <option>     {{__('maintenance::maintenance.choose')}} </option>
                                     @forelse($units as $unit)
-                                        <option value="{{$unit->id}}" @if($unit->id == old('item_primary_unit_id')) selected @endif >{{$unit->unit_name_ar}}</option>
+                                <option value="{{$unit->id}}" @if($unit->id == old('item_primary_unit_id')) selected @endif >{{$unit->unit_name_en}} \ {{$unit->unit_name_ar}}</option>
                                     @empty
                                     @endforelse
                                 </select>
@@ -85,7 +85,7 @@
                                 <select name="item_secondary_unit_id" id="item_secondary_unit_id" required class="select2 item_secondary_unit_id" style="direction: ltr" >
                                     <option> {{__('maintenance::maintenance.choose')}}  </option>
                                     @forelse($units as $unit)
-                                        <option value="{{$unit->id}}" @if($unit->id == old('item_secondary_unit_id')) selected @endif >{{$unit->unit_name_ar}}</option>
+                                        <option value="{{$unit->id}}" @if($unit->id == old('item_secondary_unit_id')) selected @endif >{{$unit->unit_name_en}} \ {{$unit->unit_name_ar}}</option>
                                     @empty
                                     @endforelse
                                 </select>

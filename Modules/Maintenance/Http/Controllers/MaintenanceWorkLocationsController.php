@@ -5,6 +5,7 @@ namespace Modules\Maintenance\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Modules\Maintenance\Entities\MaintenanceWorkLocation;
 
 class MaintenanceWorkLocationsController extends Controller
@@ -16,23 +17,13 @@ class MaintenanceWorkLocationsController extends Controller
      */
     public function index()
     {
-        // if(!Auth::user()->hasPermission('Maintenance Store Allocations','Read')){// && !Auth::user()->hasPermission('Maintenance Store Allocations','Create')
-        //     abort(403);
-        // }
+         if(!Auth::user()->hasPermission('Maintenance Work Locations','Read') && !Auth::user()->hasPermission('Maintenance Work Locations','Create')){
+             abort(403);
+         }
         $pageTitle = 'Maintenance Locations';
         $locations = MaintenanceWorkLocation::all();
 
         return view('maintenance::workLocations.index', compact('pageTitle', 'locations'));
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return Response
-     */
-    public function create()
-    {
-        return view('maintenance::create');
     }
 
     /**
@@ -44,6 +35,9 @@ class MaintenanceWorkLocationsController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Maintenance Work Locations','Create')){
+            abort(403);
+        }
         $request->validate([
             'ar_name' => 'required|string|unique:maintenance_work_locations,ar_name',
             'en_name' => 'required|string|unique:maintenance_work_locations,en_name',
@@ -63,18 +57,6 @@ class MaintenanceWorkLocationsController extends Controller
     }
 
     /**
-     * Show the specified resource.
-     *
-     * @param int $id
-     *
-     * @return Response
-     */
-    public function show(MaintenanceWorkLocation $location)
-    {
-        return view('maintenance::show');
-    }
-
-    /**
      * Show the form for editing the specified resource.
      *
      * @param int $id
@@ -83,9 +65,9 @@ class MaintenanceWorkLocationsController extends Controller
      */
     public function edit(MaintenanceWorkLocation $location)
     {
-        // if(!Auth::user()->hasPermission('Maintenance Store Allocations','Read')){// && !Auth::user()->hasPermission('Maintenance Store Allocations','Create')
-        //     abort(403);
-        // }
+        if(!Auth::user()->hasPermission('Maintenance Work Locations','Update')){
+            abort(403);
+        }
         $pageTitle = 'Edit Maintenance Locations';
 
         return view('maintenance::workLocations.edit', compact('pageTitle', 'location'));
@@ -101,6 +83,9 @@ class MaintenanceWorkLocationsController extends Controller
      */
     public function update(Request $request, MaintenanceWorkLocation $location)
     {
+        if(!Auth::user()->hasPermission('Maintenance Work Locations','Update')){
+            abort(403);
+        }
         $request->validate([
             'ar_name' => 'required|string|unique:maintenance_work_locations,ar_name,'.$location->id,
             'en_name' => 'required|string|unique:maintenance_work_locations,en_name,'.$location->id,
@@ -127,9 +112,9 @@ class MaintenanceWorkLocationsController extends Controller
      */
     public function destroy(MaintenanceWorkLocation $location)
     {
-        //  if(!Auth::user()->hasPermission('Maintenance Location','Delete')){
-        //     abort(403);
-        // }
+        if(!Auth::user()->hasPermission('Maintenance Work Locations','Delete')){
+            abort(403);
+        }
         if ($location->delete()) {
             return back()->with('success_msg', 'تمت عملية الحذف بنجاح');
         } else {

@@ -56,8 +56,8 @@ class VehicleMaintenanceJobOrder extends Model
     public function works(){
         return $this->hasMany(JobOrderWork::class,'type_id')->where('type','vehicleJO');
     }
-    public function vehicleJobOrder()
+/*    public function vehicleJobOrder()
     {
         return $this->belongsTo(Vehicle::class,'vehicle_id');
-    }
+    }*/
 }

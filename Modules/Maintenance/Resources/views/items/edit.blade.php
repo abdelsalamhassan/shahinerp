@@ -33,7 +33,7 @@
                                                   <select name="maintenance_type_id" id="maintenance_type_id" required class="select2" style="direction: ltr" >
                                                       {{--<option> {{__('maintenance::maintenance.choose')}}   </option>--}}
                                                       @forelse($types as $type)
-                                                          <option value="{{$type->id}}" {{$type->id == $item->maintenance_type_id ? 'selected':''}}>{{$type->type_name_ar}}</option>
+                                                          <option value="{{$type->id}}" {{$type->id == $item->maintenance_type_id ? 'selected':''}}>{{$type->type_name_en}}</option>
                                                       @empty
                                                       @endforelse
                                                   </select>

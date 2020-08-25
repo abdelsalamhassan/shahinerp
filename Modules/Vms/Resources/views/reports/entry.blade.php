@@ -13,15 +13,20 @@
                     <p style="font-size:12px;margin-top:-10px;"></p>
                 </th>
             </tr>
-            @if($is_totals_report)
+            <tr style="background:#eee;">
                 <th class="second_head_table" style="text-align:center;">
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">الرقم</p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">#</p>
                 </th>
                 <th class="second_head_table" style="text-align:center;">
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> كود الصنف</p>
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
+                </th>
+                <th class="second_head_table" style="text-align:center;">
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> اسم الصنف</p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
                 </th>
+            @if($is_totals_report)
                 <th class="second_head_table" style="text-align:center;">
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> الكميه الكليه</p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
@@ -31,19 +36,9 @@
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
                 </th>
             @else
-            <tr style="background:#eee;">
-                <th class="second_head_table" style="text-align:center;">
-                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">الرقم</p>
-                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">#</p>
-                </th>
-                <th class="second_head_table" style="text-align:center;">
-                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> اسم الصنف</p>
-                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
-                </th>
                 {{--@if(!$is_totals_report)--}}
                 <th class="second_head_table" style="text-align:center;">
-                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">
-                        تاريخ الفاتوره</p>
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> رقم الفاتورة</p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
                 </th>
                 {{--@endif--}}
@@ -80,8 +75,9 @@
             @forelse($entries as $entry)
                 <tr>
                     <td class="tbl_td">{{$loop->iteration}}</td>
+                    <td class="tbl_td">{{ $entry->storeItem->item_code }}</td>
+                    <td class="tbl_td">{{ $entry->storeItem->item_description_ar }}</td>
                     @if(!$is_totals_report)
-                        <td class="tbl_td">{{ $entry->storeItem->item_description_ar }}</td>
                         <td class="tbl_td">@if($entry->purchaseInvoice){{ $entry->purchaseInvoice->invoice_number }}@endif</td>
                         <td class="tbl_td">@if($entry->purchaseInvoice){{ $entry->purchaseInvoice->invoice_date }}@endif</td>
 
@@ -91,7 +87,6 @@
                         <td class="tbl_td">{{ $entry->user->name}} </td>
                     @endif
                     @if($is_totals_report)
-                        <td class="tbl_td">{{ $entry->storeItem->item_description_ar }}</td>
                         <td class="tbl_td">{{ $entry->tot_quantity }}</td>
                         <td class="tbl_td">{{ $entry->tot_price }}</td>
                     @endif
