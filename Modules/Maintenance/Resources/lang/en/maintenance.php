@@ -58,6 +58,8 @@ return [
     'edit_storage' => 'Edit Storage',
     'storage' => 'Storage',
 
+    'check_store' => "Check Store",
+
     //Shelves
     'add_new_shelve' => 'Add New Shelve',
     'arabic_shelve_name' => 'Arabic Shelve Name',
@@ -107,6 +109,10 @@ return [
     'add_new_supervisor' => 'Add Machine Supervisor',
     'machine_supervisor' => 'Machine Supervisor',
     'edit_supervisor' => 'Edit Supervisor',
+    'check_all' => 'Check All ',
+    'check_machine' => 'Check Machine',
+
+
 
     //Items
     'add_new_item' => 'Add New Item',

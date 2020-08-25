@@ -252,16 +252,15 @@
                                     </form>
                                 @endif
 
-                                    <div class="pull-center">
-
-                                        <a href="{{url('/maintenance')}}/Invoices/{{$purchaseInvoice->id}}/print"
-                                           title="{{__('maintenance::maintenance.print')}}" target="_blank"
-                                           class="btn btn-primary btn-icon-anim " >
-                                            Print Invoice
-                                        </a>
-
-
-                                    </div>
+                                    @if($purchaseInvoice->is_finance_approved)
+                                        <div class="pull-center">
+                                            <a href="{{url('/maintenance')}}/Invoices/{{$purchaseInvoice->id}}/print"
+                                               title="{{__('maintenance::maintenance.print')}}" target="_blank"
+                                               class="btn btn-primary btn-icon-anim ">
+                                                Print Invoice
+                                            </a>
+                                        </div>
+                                    @endif
                             </div>
                         </div>
                     </div>

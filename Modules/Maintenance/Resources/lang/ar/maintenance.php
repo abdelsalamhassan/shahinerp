@@ -58,6 +58,8 @@ return [
     'edit_storage' => 'تعديل مخزن',
     'storage' => 'المخزن',
 
+    'check_store' => 'تحديد مخزن',
+
     //Shelves
     'add_new_shelve' => 'اضافة رف جديد',
     'arabic_shelve_name' => 'اسم الرف بالعربيه',
@@ -107,6 +109,8 @@ return [
     'add_new_supervisor' => 'اٍضافة مشرف ماكينه',
     'machine_supervisor' => 'مشرف الماكينه',
     'edit_supervisor' => 'تعديل مشرف',
+    'check_all' => 'تحديد الكل',
+    'check_machine' => 'تحديد ماكينه',
 
     //Items
     'add_new_item' => 'اٍضافة صنف جديد',
