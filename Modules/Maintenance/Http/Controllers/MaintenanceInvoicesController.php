@@ -107,7 +107,7 @@ class MaintenanceInvoicesController extends Controller
         $pageTitle = __('maintenance::maintenance.Contents of the purchase invoice');
         $storeItems = MaintenanceItem::with(['itemPrimaryUnit', 'itemSecondaryUnit'])->get();
         $requests = MaintenancePurchaseRequest::where('is_closed', '<>', '1')->where('is_approved', '1')->latest()->get();
-        $storages = MaintenanceStorage::all();
+        $storages = Auth()->user()->storeUsers;
         $purchaseInvoice->load([
             'entryItems.item.itemPrimaryUnit',
             'entryItems.item.itemSecondaryUnit',

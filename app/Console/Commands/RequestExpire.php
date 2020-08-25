@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use Illuminate\Console\Command;
 use Modules\Maintenance\Entities\MaintenanceRequest;
+use Carbon\Carbon;
 
 class RequestExpire extends Command
 {
@@ -38,11 +39,16 @@ class RequestExpire extends Command
      */
     public function handle()
     {
-        $requests = MaintenanceRequest::where('status', 0)->get();
+        $maintenanceRequests = MaintenanceRequest::where('is_received', true)->whereNull('is_closed')->get();
+        $now = Carbon::now();
 
-        foreach($requests as $request)
-        {
-            $request->update(['status'=>1]);
+        foreach ($maintenanceRequests as $maintenanceRequest) {
+            if (Carbon::parse($maintenanceRequest->received_at)->diffInDays($now) >= 7) {
+                $maintenanceRequest->is_closed = true;
+                $maintenanceRequest->closed_at = $now;
+                $maintenanceRequest->closed_by = 1; //AdminSystem Automatically admin@admin.com
+                $maintenanceRequest->save();
+            }
         }
     }
 }

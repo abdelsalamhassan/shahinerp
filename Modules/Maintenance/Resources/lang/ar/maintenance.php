@@ -58,6 +58,8 @@ return [
     'edit_storage' => 'تعديل مخزن',
     'storage' => 'المخزن',
 
+    'check_store' => 'تحديد مخزن',
+
     //Shelves
     'add_new_shelve' => 'اضافة رف جديد',
     'arabic_shelve_name' => 'اسم الرف بالعربيه',
@@ -107,6 +109,8 @@ return [
     'add_new_supervisor' => 'اٍضافة مشرف ماكينه',
     'machine_supervisor' => 'مشرف الماكينه',
     'edit_supervisor' => 'تعديل مشرف',
+    'check_all' => 'تحديد الكل',
+    'check_machine' => 'تحديد ماكينه',
 
     //Items
     'add_new_item' => 'اٍضافة صنف جديد',
@@ -137,18 +141,16 @@ return [
 
     //Invoices
 
-
     'QuantityPrimaryUnit' => 'الكمية-وحدة أساسية',
     'QuantitySecondaryUnit' => 'الكمية-وحدة فرعية',
     'ConversionFactor' => 'معامل التحويل',
-    'ExpirationDate'=> 'تاريخ إنتهاء الصلاحية',
+    'ExpirationDate' => 'تاريخ إنتهاء الصلاحية',
     'PricePrimaryUnit' => 'السعر -وحدة أساسيه',
     'PriceSecondaryUnit' => 'السعر -وحدة فرعيه',
     'The total value of the invoice' => 'إجمالى قيمة الفاتورة',
     'The total price of the invoice' => 'اجمالى سعر الفاتوره',
     'Contents of the purchase invoice' => 'محتويات فاتورة المشتريات',
     'Do you agree with the entered purchase invoice?' => 'هل توافق على فاتورة الشراء المدخلة ؟',
-
 
     //Entries
     'reservation' => 'المحجوزات',
@@ -276,4 +278,10 @@ return [
     'rejected_at' => 'رفضت في :',
     'printMR' => 'طباعة طلب الصيانة',
     'finishMR' => 'انهاء الصيانة',
+    'inventory' => 'المخزن',
+    'totalIssues' => 'اجمالي الاخراجات',
+    'workCost' => 'اجمالي قيمة العمل',
+    'recieved_by' => 'استلم من قبل :',
+    'employeeCost'=> 'تكلفة العمالة',
+
 ];

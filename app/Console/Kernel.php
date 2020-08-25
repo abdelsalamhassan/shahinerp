@@ -26,12 +26,7 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule)
     {
-        // $schedule->command('inspire')
-        //          ->hourly();
-         $schedule->command('request:expire')->weekly();
-//             ->weekly()->when(function () {
-//             return date('W') % 2; //Check to see if the week is even or odd
-//         });
+        $schedule->command('request:expire')->twiceDaily(6, 12); // Clsoe MR, Task will Check every day before DayShift and During Break MidDay
     }
 
     /**

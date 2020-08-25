@@ -2,15 +2,15 @@
 
 namespace Modules\Maintenance\Http\Controllers;
 
+use App\Employee;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Modules\Maintenance\Entities\MaintenanceEntry;
 use Modules\Maintenance\Entities\MaintenanceRequest;
-use Modules\Maintenance\Entities\MaintenanceIssueOrder;
 use Modules\Maintenance\Entities\maintenanceJobOrder;
-use App\Employee;
+use Modules\Maintenance\Entities\MaintenanceIssueOrder;
 
 class MaintenanceIssueOrdersController extends Controller
 {
@@ -94,11 +94,12 @@ class MaintenanceIssueOrdersController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Issue Orders', 'Read')) {
             abort(403);
         }
-
-        $pageTitle = ' مستودع الصيانه';
-        $entries = MaintenanceEntry::whereHas(
-            'MaintenanceInvoice', function ($query) {
-                $query->where('is_accounting_approved', 1)->where('is_finance_approved', 1);
+        $pageTitle = __('maintenance::maintenance.inventory');
+        $userStorage = count(Auth()->user()->storeUsers) ? Auth()->user()->storeUsers()->pluck('maintenance_storage_id') :[] ;
+        // dd($userStorage); 
+        $entries = MaintenanceEntry::whereIn('storage_id',$userStorage)->where('available_secondary_quantity','<>',0)
+            ->whereHas('MaintenanceInvoice', function ($query) {
+                $query->where('is_finance_approved', 1);
             }
         )->with(['item.itemSecondaryUnit'])->get();
         $maintenance_requests = MaintenanceRequest::with(['machine'])->get();
