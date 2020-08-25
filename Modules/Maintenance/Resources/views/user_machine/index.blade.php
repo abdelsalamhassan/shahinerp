@@ -46,29 +46,34 @@
 
                             <div class="treeview">
                                 <div class="form-inline form-group inline-block vertical-align-middle  col-md-12">
-                                    <label class="control-label text-right block" style="padding-right: 27px"> تحديد الماكينة
-                                        <div class="checkbox checkbox-danger" style="padding-right: 30px">
+
+                                    <div class="row">
+                                        <label class="control-label text-right block pull-left " @if(App::getLocale() == 'en')style="padding-left: 34px" @else style="padding-right: 34px" @endif >
+                                            {{__('maintenance::maintenance.check_machine')}}
+                                        </label>
+                                    </div>
+
+
+                                    <label class="control-label text-right block pull-left" >
+                                        <div class="checkbox checkbox-danger" style="padding-right: 22px">
+                                            <li class="list-group-item node-permissions_treeview">
                                             <input name="check_all" id="check_all" class="" type="checkbox" value="">
-                                            <label for="check_all">Check All</label>
+                                            <label for="check_all">{{__('maintenance::maintenance.check_all')}}</label>
+                                            </li>
                                         </div>
                                     </label>
                                     @foreach($machines as $machine)
-
                                         <div class="checkbox checkbox-primary  col-md-12">
-                                            {{--<ul class="list-group">--}}
+
                                             <li class="list-group-item node-permissions_treeview">
                                                 <input name="maintenance_machine_id[]"
                                                        id="{{"maintenance_machine".$machine->id}}"
                                                        type="checkbox" value="{{$machine->id}}"
                                                        class="maintenance_machine_id">
                                                 <label for="maintenance_machine_id">{{$machine->machine_description}}</label>
-
                                             </li>
-
-                                            {{--</ul>--}}
                                         </div>
                                     @endforeach
-
                                 </div>
                             </div>
 

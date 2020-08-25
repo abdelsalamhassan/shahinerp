@@ -82,7 +82,7 @@ class TaxController extends Controller
     {
 
         if ($tax->delete()) {
-            return back()->with('success_msg', 'Tax deleted');
+            return back()->with('success_msg', 'Tax Added Successfully');
         } else {
             return back()->withErrors(['error_msg' => 'Failed Deleted']);
         }

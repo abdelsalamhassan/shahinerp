@@ -36,12 +36,19 @@
                                 </select>
                             </div>
 
-                            <div class="treeview">
+                            <div class="treeview" >
                                 <div class="form-inline form-group inline-block vertical-align-middle  col-md-12">
-                                    <label class="control-label text-right block" style="padding-right: 27px"> تحديد المخزن
-                                        <div class="checkbox checkbox-danger" style="padding-right: 30px">
+                                    <div class="row">
+                                        <label class="control-label text-right block pull-left " @if(App::getLocale() == 'en')style="padding-left: 34px" @else style="padding-right: 34px" @endif >
+                                            {{__('maintenance::maintenance.check_store')}}
+                                        </label>
+                                    </div>
+                                    <label >
+                                        <div class="checkbox checkbox-danger pull-left" style="padding-right: 22px">
+                                            <li class="list-group-item node-permissions_treeview">
                                             <input name="check_all" id="check_all" class="" type="checkbox" value="">
-                                            <label for="check_all">Check All</label>
+                                            <label for="check_all">{{__('maintenance::maintenance.check_all')}}</label>
+                                            </li>
                                         </div>
                                     </label>
                                     @foreach($storages as $storage)
