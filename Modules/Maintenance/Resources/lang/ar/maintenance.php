@@ -184,6 +184,8 @@ return [
     'manufacturers' => 'صناع المكينات',
 
     //JobOrder
+    'jobOrder' => 'امر العمل',
+    'jobOrders' => 'اوامر العمل',
     'job_location' => 'مكان العمل',
     'maintenanceCards' => 'كروت الصيانة',
     'create_work_location' => 'اضافة مكان عمل',
@@ -225,6 +227,14 @@ return [
     'addService' => 'اضافة خدمة',
     'itemPartsServices' => 'المواد و الخدمات المستهلكة',
     'JODetails' => 'تفاصيل أمر العمل',
+    'job_closed'=> 'امر العمل مغلق',
+    'job_open'=> 'امر العمل مفتوح',
+    'job_date'=> 'تاريخ العمل',
+    'job_status'=> 'حالة امر العمل',
+    'JODetailsStarted'=>'تفاصيل بدأ العمل',
+    'JODetailsFinished'=>'تفاصيل انهاء العمل',
+    'jobOrderCost' => 'تكلفة طلب العمل',
+
 
     //Request
     'add_new_request' => 'طلب جديد',
@@ -265,6 +275,7 @@ return [
     'MRDetails' => 'تفاصيل امر الصيانة',
     'RDetails' => 'طلب الصيانة',
     'job_order_problem' => 'المشكلة المبلغ عنها',
+    'MRProblem' => 'المشكلة المبلغ عنها',
     'inspection_before_work' => 'تقرير الفحص المبدئي',
     'work_performed' => 'تقرير العمل المنجز',
     'inspection_after_work' => 'تقرير الصيانة النهائي',

@@ -259,7 +259,7 @@
                                                                                     <td>{{$work->created_at}}</td>
                                                                                     <td>
                                                                                         @if(!$maintenanceRequest->is_finished)
-                                                                                        <form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/JobWork/{{$work->id}}">
+                                                                                        <form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/request/JobWork/{{$work->id}}">
                                                                                             @csrf
                                                                                             @method('DELETE')
                                                                                             <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
@@ -304,11 +304,11 @@
                                             <div class="row">
                                                 <div class="form-group col-md-6">
                                                     <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.work_performed')}}</label>
-                                                    <textarea name="work_performed" id="work_performed"  class="form-control" rows="5" style="resize: none;" @if($maintenanceRequest->is_finished) disabled @endif required>{{$maintenanceRequest->work_performed}}</textarea>
+                                                    <textarea name="work_performed" id="work_performed"  class="form-control" rows="5" style="resize: none;" @if($maintenanceRequest->is_finished) disabled @endif required value="{{old('work_performed')}}">{{$maintenanceRequest->work_performed}}</textarea>
                                                 </div>
                                                 <div class="form-group col-md-6">
                                                     <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.inspection_after_work')}}</label>
-                                                    <textarea name="inspection_after_work"  id="inspection_after_work" class="form-control" rows="5" style="resize: none;" @if($maintenanceRequest->is_finished) disabled @endif required>{{$maintenanceRequest->inspection_after_work}}</textarea>
+                                                    <textarea name="inspection_after_work"  id="inspection_after_work" class="form-control" rows="5" style="resize: none;" @if($maintenanceRequest->is_finished) disabled @endif required value="{{old('inspection_after_work')}}">{{$maintenanceRequest->inspection_after_work}}</textarea>
                                                 </div>
                                             </div>
                                         </div>
@@ -354,6 +354,27 @@
             $('.js-switch-1').each(function() {
                 new Switchery($(this)[0], {
                     color: '#7c8bc7', jackColor: '#9decff' ,disabled:false
+                });
+            });
+
+             $('button.frm_del_vClassification_submit').click(function(){
+                var clickedButton = $(this);
+                swal({
+                    title: '{{__('vms::vehicle.delete_query')}}',
+                    text: '{{__('vms::vehicle.delete_body')}}',
+                    type: "warning",
+                    showCancelButton: true,
+                    dangerMode: true,
+                    confirmButtonText: '{{__('vms::vehicle.delete_element')}}',
+                    confirmButtonColor: "red",
+                    cancelButtonText: '{{__('vms::vehicle.cancel')}}',
+                    closeOnConfirm: false
+                }, function(isConfirmed){
+                    if(isConfirmed){
+                        clickedButton.closest('form').submit();
+                    }else{
+                        return false;
+                    }
                 });
             });
 
@@ -428,6 +449,27 @@
                         return false;
                     }
                 });//end of swal notification
+            });
+
+            $('body').on('click','button.IssueSaveBtn',function () {
+                var clickedButton = $(this);
+                swal({
+                        title: 'امر اخراج الكميات', 
+                        text: 'هل متأكد من حفظ امر اخراج الكميات ؟',
+                        type: "warning",
+                        showCancelButton: true,
+                        dangerMode: true,
+                        confirmButtonText: '{{__('vms::vehicle.save')}}',
+                        confirmButtonColor: "primary",
+                        cancelButtonText: '{{__('vms::vehicle.cancel')}}',
+                        closeOnConfirm: false
+                    }, function(isConfirmed){
+                        if(isConfirmed){
+                            clickedButton.closest('form').submit();
+                        }else{
+                            return false;
+                        }
+                });
             });
 
         });

@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="ar">
 <head>
-    <title>Job Order</title>
+    <title>{{__('maintenance::maintenance.MRDetails')}}</title>
+
     <style>
         @page {
             size: A4;
@@ -112,12 +113,12 @@
 <div>
    
     <fieldset style="direction: rtl;margin-top: 5px;text-align: center;">
-        <legend style="font-size: 21px;font-weight: bold">بيانات طلب الصيانة</legend>
+        <legend style="font-size: 21px;font-weight: bold">{{__('maintenance::maintenance.JODetails')}}</legend>
 
         <table align="center" style="width:100%;direction: rtl !important;font-size: large;" border="1">
             <tbody>
             <tr>
-                <th style="width:11%;" class="bg-primary txt-light">{{__('vms::vehicle.vjob_number')}}</th>
+                <th style="width:11%;" class="bg-primary txt-light">{{__('maintenance::maintenance.job_number')}}</th>
                 <td style="width:22%;">{{ $maintenanceRequest->job_order_number }}</td>
                 <th style="width:11%;"  class="bg-primary txt-light">{{__('vms::vehicle.vehicle_service_location_id')}}</th>
                 <td>{{ $maintenanceRequest->location->ar_name.'/'.$maintenanceRequest->location->en_name }}</td>
@@ -130,7 +131,7 @@
                 <td>{{ $maintenanceRequest->user->name }}</td>
                 <th style="width:11%;"  class="bg-primary txt-light">{{__('vms::vehicle.added_date')}}</th>
                 <td>{{ $maintenanceRequest->created_at }}</td>
-                <th style="width:11%;"  class="bg-primary txt-light">{{__('تاريخ الإغلاق')}}</th>
+                <th style="width:11%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.closed_at')}}</th>
                 <td>{{ $maintenanceRequest->closed_at}}</td>
             </tr>
             </tbody>
@@ -139,7 +140,7 @@
     
     @if($storeIssues)
     <fieldset style="direction: rtl;margin-top: 15px;text-align: center;">
-        <legend style="font-size: 21px;font-weight: bold">قطع الغيار والمستلزمات</legend>
+        <legend style="font-size: 21px;font-weight: bold">{{__('maintenance::maintenance.itemPartsServices')}}</legend>
 
         <table style="width: 100%;text-align:center;font-size:large;direction: rtl;" border="1" >
             <thead class="bg-primary txt-light">
@@ -172,17 +173,18 @@
     @endif
     @if(count($works)>0)
     <fieldset style="direction: rtl;margin-top: 15px;text-align: center;">
-        <legend style="font-size: 21px;font-weight: bold">المهام المنجزة</legend>
+        <legend style="font-size: 21px;font-weight: bold">{{__('maintenance::maintenance.work_performed')}}</legend>
 
         <table style="width: 100%;text-align:center;font-size:large;direction: rtl;" border="1" >
             <thead class="bg-primary txt-light">
             <tr>
                 <th>#</th>
-                <th>{{--__('vms::vehicle.arabic_material_unit')--}}بيانات الموظف</th>
-                <th>{{--__('vms::vehicle.arabic_material_unit')--}}العمل المنجز</th>
-                <th>{{--__('vms::vehicle.arabic_material_unit')--}}مدة العمل</th>
-                <th>{{--__('vms::vehicle.arabic_material_unit')--}}تكلفة ساعة العمل</th>
-                <th>{{--__('vms::vehicle.arabic_material_unit')--}}إجمالى التكلفة</th>
+                <th>{{__('maintenance::maintenance.employeeData')}}</th>
+                <th>{{__('maintenance::maintenance.workPerformed')}}</th>
+                <th>{{__('maintenance::maintenance.workTime')}}</th>
+                <th>{{__('maintenance::maintenance.hourCost')}}</th>
+                <th>{{__('maintenance::maintenance.totalCost')}}</th>
+                                                                           
             </tr>
             </thead>
 
@@ -203,27 +205,27 @@
     </fieldset>
     @endif
     <fieldset style="direction: rtl;margin-top: 15px;margin-bottom: 15px;text-align: center;">
-        <legend style="font-size: 21px;font-weight: bold">الإجمالى</legend>
+        <legend style="font-size: 21px;font-weight: bold">{{__('maintenance::maintenance.jobOrderCost')}}</legend>
 
         <table style="width: 100%;text-align:center;font-size:large;direction: rtl;font-weight: bold;" border="1" >
             <tr>
-                <td class="bg-primary txt-light" style="width: 30%;">إجمالى تكلفة أمر العمل</td>
+                <td class="bg-primary txt-light" style="width: 30%;">{{__('maintenance::maintenance.totalCost')}}</td>
                 <td>{{$total_cost}}</td>
             </tr>
         </table>
     </fieldset>
      <fieldset style="direction: rtl;margin-top: 5px;text-align: center;">
-        <legend style="font-size: 21px;font-weight: bold">تفاصيل بدأ العمل</legend>
+        <legend style="font-size: 21px;font-weight: bold">{{__('maintenance::maintenance.JODetailsStarted')}}</legend>
 
         <table class="JobOrder" align="center" style="width:100%;direction: rtl !important;font-size: large;" border="1">
             <tbody>
             <tr>
-                <th style="width:50%;" class="bg-primary txt-light">{{__('vms::vehicle.job_order_problem')}}</th>
-                <th style="width:50%;"  class="bg-primary txt-light">{{__('vms::vehicle.inspection_before_work')}}</th>
+                <th style="width:50%;" class="bg-primary txt-light">{{__('maintenance::maintenance.MRProblem')}}</th>
+                <th style="width:50%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.inspection_before_work')}}</th>
             </tr>
                 
                 <tr>
-                     <td style="width:50%;">{{ $maintenanceRequest->job_order_problem }}</td>
+                     <td style="width:50%;">{{ $maintenanceRequest->problem }}</td>
                 <td style="width:50%;">{{ $maintenanceRequest->inspection_before_work }}</td>
             </tr>
           
@@ -231,14 +233,14 @@
         </table>
     </fieldset>
      <fieldset style="direction: rtl;margin-top: 5px;text-align: center;">
-        <legend style="font-size: 21px;font-weight: bold">تفاصيل انهاء العمل</legend>
+        <legend style="font-size: 21px;font-weight: bold">{{__('maintenance::maintenance.JODetailsFinished')}}</legend>
 
         <table class="JobOrder" align="center" style="width:100%;direction: rtl !important;font-size: large;" border="1">
             <tbody>
           
            <tr>
-              <th style="width:50%;"  class="bg-primary txt-light">{{__('vms::vehicle.work_performed')}}</th>
-                <th style="width:50%;"  class="bg-primary txt-light">{{__('vms::vehicle.inspection_after_work')}}</th></tr>
+              <th style="width:50%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.work_performed')}}</th>
+                <th style="width:50%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.inspection_after_work')}}</th></tr>
             <tr>
                
                 <td style="width:50%;">{{ $maintenanceRequest->work_performed }}</td>

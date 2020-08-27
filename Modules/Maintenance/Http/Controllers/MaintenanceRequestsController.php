@@ -2,6 +2,9 @@
 
 namespace Modules\Maintenance\Http\Controllers;
 
+use App\Employee;
+use Carbon\Carbon;
+use DB;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
@@ -9,12 +12,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Modules\Maintenance\Entities\MaintenanceRequest;
 use Modules\Maintenance\Entities\MaintenanceRequestLog;
-use Modules\Maintenance\Entities\MaintenanceUserMachine;
-use Modules\Management\Entities\User;
 use Modules\Vms\Entities\JobOrderWork;
-use App\Employee;
-use Carbon\Carbon;
-use DB;
 
 class MaintenanceRequestsController extends Controller
 {
@@ -29,19 +27,16 @@ class MaintenanceRequestsController extends Controller
             abort(403);
         }
         $pageTitle = 'Machine Maintenance Request';
-        $user_machines = Auth()->user()->userMachines;
-        
-        
-        $requests = Auth()->user()->maintenanceRequests->load(['formanCreator']);
+        $machines = Auth()->user()->userMachines;
 
-        return view('maintenance::requests.index', compact('pageTitle', 'requests', 'user_machines'));
+        $requests = MaintenanceRequest::whereIn('maintenance_machine_id', $machines->pluck('id'))->get();
+
+        return view('maintenance::requests.index', compact('pageTitle', 'requests', 'machines'));
     }
 
     //end of index function
 
     /**
-     * @param Request $request
-     *
      * @return $this|\Illuminate\Http\RedirectResponse
      */
     public function store(Request $request)
@@ -93,11 +88,11 @@ class MaintenanceRequestsController extends Controller
             return back()->withErrors(['error_msg' => 'لا يمكن تعديل طلب بدأت الصيانة به او انتهت !!']);
         } else {
             $pageTitle = 'تعديل طلب صيانة الماكينة';
-            
-            $user_machines = Auth()->user()->userMachines;
+
+            $machines = Auth()->user()->userMachines;
             $maintenanceRequest->load(['formanCreator']);
 
-            return view('maintenance::requests.edit', compact('pageTitle', 'maintenanceRequest', 'user_machines'));
+            return view('maintenance::requests.edit', compact('pageTitle', 'maintenanceRequest', 'machines'));
         }
     }
 
@@ -140,8 +135,6 @@ class MaintenanceRequestsController extends Controller
 
     /**
      * Show the specified resource.
-     *
-     * @param int $id
      *
      * @return Response
      */
@@ -304,7 +297,7 @@ class MaintenanceRequestsController extends Controller
         }
         // dd($maintenanceRequest->issueOrder);
         if (!$maintenanceRequest->issueOrder->is_saved) {
-                    return back()->withErrors(['error_msg' => 'Failure In Finishing Request,You Must Close IssueOrder First']);
+            return back()->withErrors(['error_msg' => 'Failure In Finishing Request,You Must Close IssueOrder First']);
         }
         $request->validate([
             'work_performed' => 'string|required',
@@ -312,19 +305,28 @@ class MaintenanceRequestsController extends Controller
         ]);
 
         //if request is finish or received you can reopen request
-        if (!$maintenanceRequest->issueOrder->is_saved) {
+        if ($maintenanceRequest->issueOrder->is_saved) {
             /////////reset Request Record to Add Jobs, Workers and manage Maintenance again //////////
 
             $total_cost = ($maintenanceRequest->issueOrder ? doubleval($maintenanceRequest->issueOrder->total_price) : 0) + doubleval($maintenanceRequest->works()->sum('total_work_cost'));
-            $time = Carbon::now()->floatDiffInHours(Carbon::parse($maintenanceRequest->accepted_at));
             if ($total_cost <= 0) {
                 return back()->withErrors(['error_msg' => 'Please enter all issued material, maintenance services and human work performed']);
             }
 
-            dd($total_cost, $time);
+            // $time = Carbon::now()->floatDiffInHours(Carbon::parse($maintenanceRequest->accepted_at)); //Deduction hours
+            $days = Carbon::now()->floatDiffInDays(Carbon::parse($maintenanceRequest->accepted_at));
+            $workingTime = $days * 10.5;  ///// 10.5 number of hour Per Day
+
+            $employeeTime = $maintenanceRequest->works()->get()->filter(function ($employee) use ($workingTime) {
+                return ($employee->work_hours + $employee->work_minutes / 60) > $workingTime;
+            });
+
+            if (count($employeeTime)) {
+                return back()->withErrors(['error_msg' => 'Please Enter Work Hours Time Correct For Employee : '.$employeeTime->first()->employee->employee_name]);
+            }
 
             $maintenanceRequest->total_cost = $total_cost;
-            $maintenanceRequest->maintenance_time = $time;
+            $maintenanceRequest->maintenance_time = $workingTime;
             $maintenanceRequest->is_finished = true;
             $maintenanceRequest->finished_by = Auth::id();
             $maintenanceRequest->finished_at = Carbon::now();
@@ -405,8 +407,6 @@ class MaintenanceRequestsController extends Controller
 
     /**
      * Show the specified resource.
-     *
-     * @param int $id
      *
      * @return Response
      */
@@ -490,15 +490,15 @@ class MaintenanceRequestsController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Requests', 'Update')) {
             abort(403);
         }
-        if ($work->type == 'maintenanceJO') {
+        if ($work->type == 'maintenanceMR') {
             $jobOrder = MaintenanceRequest::findOrFail($work->type_id);
-            if ($jobOrder->is_closed) {
-                return back()->withErrors(['error_msg' => 'Job Order is closed']);
+            if ($jobOrder->is_finished) {
+                return back()->withErrors(['error_msg' => 'Job Order is Finished You Can Not Change Anything Now']);
             } else {
                 if ($work->delete()) {
-                    return back()->with('success_msg', 'تمت عملية حذف العمل بنجاح');
+                    return back()->with('success_msg', 'تمت عملية الحذف  بنجاح');
                 } else {
-                    return back()->withErrors(['error_msg' => 'فشلت عملية حذف العمل']);
+                    return back()->withErrors(['error_msg' => 'فشلت عملية الحذف ']);
                 }
             }
         }
@@ -508,8 +508,6 @@ class MaintenanceRequestsController extends Controller
 
     /**
      * Remove the specified resource from storage.
-     *
-     * @param int $id
      *
      * @return Response
      */

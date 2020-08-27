@@ -201,6 +201,7 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     Route::get('JobOrders/{card}', 'MaintenanceJobOrdersController@show');
     Route::get('JobOrders/{card}/edit', 'MaintenanceJobOrdersController@edit');
     Route::post('JobOrders/{card}/addHumanWork', 'MaintenanceJobOrdersController@addJobOrderWork');
+    Route::delete('JobWork/{work}', 'MaintenanceJobOrdersController@deleteJobWork');
     Route::put('JobOrders/{card}/close', 'MaintenanceJobOrdersController@closeJobOrder');
     Route::post('JobOrders/{card}/save', 'MaintenanceJobOrdersController@saveJobOrder');
     Route::put('JobOrders/{card}', 'MaintenanceJobOrdersController@update');
@@ -225,10 +226,12 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     Route::get('request/{maintenanceRequest}/download', 'MaintenanceRequestsController@downloadRequestAttachment');
     Route::post('request/{maintenanceRequest}/upload', 'MaintenanceRequestsController@uploadRequestAttachment');
     Route::post('request/{maintenanceRequest}/addHumanWork', 'MaintenanceRequestsController@addJobOrderWork');
+    Route::delete('request/JobWork/{work}', 'MaintenanceRequestsController@deleteJobWork');
+
     Route::delete('/request/{maintenanceRequest}', 'MaintenanceRequestsController@destroy');
 
     // Delete Worker
-        Route::delete('JobWork/{work}', 'MaintenanceJobOrdersController@deleteJobWork');
+        
     
     /* Work Locations */
     //<editor-fold>
