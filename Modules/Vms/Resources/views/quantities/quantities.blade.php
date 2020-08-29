@@ -84,7 +84,7 @@
                                     <td>{{ $reservation->item_code }}</td>
                                     <td>{{ $reservation->itemType->item_type_name }}</td>
                                     <td>{{ $reservation->item_specifications }}</td>
-                                    <td>{{ $reservation->itemTrademark->trademark_name }}</td>
+                                    <td>@if($reservation->itemTrademark){{ $reservation->itemTrademark->trademark_name }}@endif</td>
                                     {{--<td>{{ $reservation->item_description }}</td>--}}
                                     <td>{{ $reservation->itemUnit->item_unit_name }}</td>
                                     <td>{{ floatval($reservedQuantity->available_quantity) }}</td>
