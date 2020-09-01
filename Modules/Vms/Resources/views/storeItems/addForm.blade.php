@@ -36,7 +36,7 @@
 
             <label class="control-label mb-10 text-left">{{__('vms::vehicle.item_code')}}</label>
 
-            <input name="item_code" id="item_code" type="text" class="form-control input-sm" value="{{ old('item_code') }}">
+            <input name="item_code" id="item_code" type="text" class="form-control input-sm" value="{{ old('item_code') }}" required >
         </div>
     </div>
     <div class="row">

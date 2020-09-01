@@ -40,7 +40,10 @@
                                             <input name="invoice_date" id="invoice_date" type="text" class="form-control input-sm txt_date_input" value="{{ old('invoice_date') }}" required>
                                         </div>
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.supplier')}}</label>
+                                            <label class="control-label mb-10 text-left">
+                                                {{__('vms::vehicle.supplier')}}
+                                                <i class="fa fa-plus bold text-success" style="cursor: pointer;font-size: larger;" title="Add Supplier" id="add_store_supplier_btn"></i>
+                                            </label>
                                             <select name="supplier_id" id="supplier_id" required class="select2" style="direction: ltr">
                                                 @forelse($suppliers as $supplier)
                                                     <option value="{{$supplier->id}}" @if($supplier->id == old('supplier_id')) selected @endif>{{$supplier->supplier_name}}</option>
@@ -185,6 +188,27 @@
     </div>
     <!-- /DataTable Row -->
 
+
+    <!-- Issue Free Material Modal -->
+    <div id="modal_add_store_supplier" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+         aria-hidden="true" style="display: none;">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                    <h5 class="modal-title">{{__('vms::vehicle.add_resource_supplier')}}</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="form-wrap">
+                        @include('vms::storeSuppliers.addForm')
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">{{__('vms::vehicle.close')}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection
 
 
@@ -236,6 +260,10 @@
                         return false;
                     }
                 });
+            });
+
+            $('i#add_store_supplier_btn').click(function () {
+                $('div#modal_add_store_supplier').modal();
             });
         });
     </script>
