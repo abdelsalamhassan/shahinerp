@@ -23,13 +23,17 @@
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
                 </th>
                 <th class="second_head_table" style="text-align:center;">
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> رقم المركبة </p>
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
+                </th>
+                <th class="second_head_table" style="text-align:center;">
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> رقم الفاتوره </p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
                 </th>
-                    <th class="second_head_table" style="text-align:center;">
-                        <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> المورد  </p>
-                        <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
-                    </th>
+                <th class="second_head_table" style="text-align:center;">
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> المورد  </p>
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
+                </th>
                 <th class="second_head_table" style="text-align:center;">
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">  اجمالى سعر الخدمه </p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
@@ -43,20 +47,31 @@
             <tbody>
             @forelse($services as $service)
                 <tr>
-                    <td class="tbl_td">{{$loop->iteration}}</td>
-                        <td class="tbl_td">{{ $service-> purchaseInvoiceService -> service_description}}</td>
+                    <td class="tbl_td">{{ $loop->iteration }}</td>
+                    <td class="tbl_td">{{ $service-> purchaseInvoiceService -> service_description}}</td>
+                    <td class="tbl_td">{{ $service->ServiceVehicle }}</td>
+                    {{--<td class="tbl_td">
+                        @if($service->is_for)
+                            @if($service->is_for->plate_number)
+                                {{ $service->is_for->plate_number }}
+                            @elseif($service->is_for->job_order_number)
+                                {{ $service->is_for->vehicle->plate_number }}<br />{{ $service->is_for->job_order_number }}
+                            @endif
+                        @else
+                            {{__('vms::vehicle.workshop')}}
+                        @endif
+                    </td>--}}
+                    <td class="tbl_td">{{ $service->purchaseInvoiceService ->invoice-> invoice_number }}</td>
+                    <td class="tbl_td">{{ $service->purchaseInvoiceService ->invoice-> supplier ->supplier_name_ar }} </td>
 
-                        <td class="tbl_td">{{ $service->purchaseInvoiceService ->invoice-> invoice_number }}</td>
-                        <td class="tbl_td">{{ $service->purchaseInvoiceService ->invoice-> supplier ->supplier_name_ar }} </td>
-
-                        {{--<td class="tbl_td">{{ $service->quantity}} </td>--}}
-                        <td class="tbl_td">{{ $service-> total_price}} </td>
-                        <td class="tbl_td">{{ $service->created_at}} </td>
-                        {{--<td class="tbl_td">{{ $service->user->name}} </td>--}}
-                   {{----}}
-                        {{--<td class="tbl_td">{{ $service->storeItem->item_description_ar }}</td>--}}
-                        {{--<td class="tbl_td">{{ $service->tot_quantity }}</td>--}}
-                        {{--<td class="tbl_td">{{ $service->tot_price }}</td>--}}
+                    {{--<td class="tbl_td">{{ $service->quantity}} </td>--}}
+                    <td class="tbl_td">{{ $service-> total_price}} </td>
+                    <td class="tbl_td">{{ $service->purchaseInvoiceService->invoice->invoice_date}} </td>
+                    {{--<td class="tbl_td">{{ $service->user->name}} </td>--}}
+               {{----}}
+                    {{--<td class="tbl_td">{{ $service->storeItem->item_description_ar }}</td>--}}
+                    {{--<td class="tbl_td">{{ $service->tot_quantity }}</td>--}}
+                    {{--<td class="tbl_td">{{ $service->tot_price }}</td>--}}
                 </tr>
 
             @empty

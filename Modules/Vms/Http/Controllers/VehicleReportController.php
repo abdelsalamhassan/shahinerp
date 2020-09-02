@@ -19,6 +19,8 @@ use Modules\Vms\Entities\VehicleMaintenanceJobOrder;
 use Modules\Vms\Entities\VehicleMaintenanceService;
 use Modules\Vms\Transformers\EntriesReportCollection;
 use Modules\Vms\Transformers\IssuesReportCollection;
+use Modules\Vms\Transformers\JobOrdersReportCollection;
+use Modules\Vms\Transformers\VehiclemaintenanceReportCollection;
 
 //use Modules\Vms\Transformers\IssuesReportCollection;
 
@@ -44,6 +46,8 @@ class VehicleReportController extends Controller
             'start_date' => 'required_if:type,date|date||nullable',
             'end_date' => 'required_if:type,date|date|after_or_equal:start_date|nullable',
         ]);
+        $start_date = $request->start_date;
+        $end_date   = $request->end_date;
         $is_totals_report = $request->chck_total_entries;
         //    Report For All Items
         if ($request->item == null) {
@@ -109,7 +113,7 @@ class VehicleReportController extends Controller
             }
         }
 
-        return view('vms::reports.entry', compact('is_totals_report', 'entries'));
+        return view('vms::reports.entry', compact(['is_totals_report', 'entries','start_date','end_date']));
     }
 
     public function issueReport(Request $request)
@@ -119,6 +123,8 @@ class VehicleReportController extends Controller
             'end_date' => 'required_if:type,date|date|after_or_equal:start_date|nullable',
         ]);
 
+        $start_date = $request->start_date;
+        $end_date   = $request->end_date;
         $is_totals_report = $request->chck_total_issues;
 
         if ($request->item == null) {
@@ -180,7 +186,7 @@ class VehicleReportController extends Controller
         }
 
 
-        return view('vms::reports.issue', compact('is_totals_report', 'issues'));
+        return view('vms::reports.issue', compact(['is_totals_report', 'issues','start_date','end_date']));
     }
 
     public function maintenanceServicesReport(Request $request)
@@ -189,6 +195,8 @@ class VehicleReportController extends Controller
             'start_date' => 'required_if:type,date|date||nullable',
             'end_date' => 'required_if:type,date|date|after_or_equal:start_date|nullable',
         ]);
+        $start_date = $request->start_date;
+        $end_date   = $request->end_date;
         if ($request->vehicle == null){
             if ($request->type == 'date') {
                 $services = VehicleMaintenanceService::whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)->endOfDay()])
@@ -214,7 +222,16 @@ class VehicleReportController extends Controller
             }
         }
 
-        return view('vms::reports.maintenanceServices', compact('services'));
+
+        if ($request->export_xls) {
+            return (new VehiclemaintenanceReportCollection($services))
+                ->downloadExcel(
+                    'ServicesReport.xlsx',
+                    $writerType = null,
+                    $headings = true
+                );
+        }
+        return view('vms::reports.maintenanceServices', compact(['services','start_date','end_date']));
 
     }
 
@@ -247,6 +264,14 @@ class VehicleReportController extends Controller
 
         }
 
+        if ($request->export_xls) {
+            return (new JobOrdersReportCollection($orders))
+                ->downloadExcel(
+                    'JobOrdersReport.xlsx',
+                    $writerType = null,
+                    $headings = true
+                );
+        }
 //      dd($orders);
         return view('vms::reports.jobOrder', compact('orders'));
     }
