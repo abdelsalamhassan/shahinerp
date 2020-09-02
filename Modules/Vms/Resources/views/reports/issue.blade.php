@@ -8,7 +8,9 @@
             <tr>
                 <th colspan="10" class="head_table" style="text-align:center;">
                     <p style="font-size:12px;font-family:Droidkufi;">تقرير مخرجات مستودع المركبات اليوميه</p>
-                    <p style="font-size:12px;margin-top:-10px;"></p>
+                    <p style="font-size:12px;margin-top:-10px; color: #1b4b72">
+                        فى الفترة من : {{ $start_date}} إلى : {{$end_date}}
+                    </p>
                 </th>
             </tr>
             <tr style="background:#eee;">
