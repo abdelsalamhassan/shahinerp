@@ -128,11 +128,7 @@
                                             <td>
                                                 @if(!$invoice->is_saved)
                                                     <span class="label label-default font-15 bold">{{__('vms::vehicle.under_construction')}}</span>
-                                                @elseif($invoice->is_saved && $invoice->is_accounting_approved === null)
-                                                    <span class="label label-primary font-15 bold">{{__('vms::vehicle.inv_wait_acc')}}</span>
-                                                @elseif(!$invoice->is_accounting_approved)
-                                                    <span class="label label-danger font-15 bold">{{__('vms::vehicle.inv_acc_rej')}}</span>
-                                                @elseif($invoice->is_accounting_approved && $invoice->is_finance_approved === null)
+                                                @elseif($invoice->is_finance_approved === null)
                                                     <span class="label label-primary font-15 bold">{{__('vms::vehicle.inv_wait_fin_mng')}}</span>
                                                 @elseif(!$invoice->is_finance_approved)
                                                     <span class="label label-danger font-15 bold">{{__('vms::vehicle.inv_fin_mng_rej')}}</span>
@@ -140,13 +136,6 @@
                                                     <span class="label label-success font-15 bold">{{__('vms::vehicle.inv_fin_mng_aprv')}}</span>
                                                 @endif
                                             </td>
-                                            {{--<td>
-                                                @if($invoice->is_saved)
-                                                    <span class="label label-success font-15 bold">{{__('vms::vehicle.saved')}}</span>
-                                                    @else
-                                                    <span class="label label-default font-15 bold">{{__('vms::vehicle.under_construction')}}</span>
-                                                @endif
-                                            </td>--}}
                                             <td>{{$invoice->invoice_notes}}</td>
                                             <td>{{$invoice->user->name}}</td>
                                             <td>{{$invoice->created_at}}</td>

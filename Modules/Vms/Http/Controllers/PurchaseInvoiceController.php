@@ -542,8 +542,9 @@ class PurchaseInvoiceController extends Controller
     {
         if (!(
             $purchaseInvoice->is_saved && (
-                (($purchaseInvoice->is_accounting_approved === null) && Auth::user()->hasPermission('Purchase Invoices Accountant Approval', 'Update')) ||
-                (($purchaseInvoice->is_accounting_approved && $purchaseInvoice->is_finance_approved === null) && Auth::user()->hasPermission('Purchase Invoices Finance Approval', 'Update'))
+                (!$purchaseInvoice->is_finance_approved) && Auth::user()->hasPermission('Purchase Invoices Finance Approval', 'Update')
+                /*(($purchaseInvoice->is_accounting_approved === null) && Auth::user()->hasPermission('Purchase Invoices Accountant Approval', 'Update')) ||
+                (($purchaseInvoice->is_accounting_approved && $purchaseInvoice->is_finance_approved === null) && Auth::user()->hasPermission('Purchase Invoices Finance Approval', 'Update'))*/
             )
         )
         ) {
@@ -555,19 +556,10 @@ class PurchaseInvoiceController extends Controller
         ]);
         try {
             DB::beginTransaction();
-            if (($purchaseInvoice->is_accounting_approved === null) && Auth::user()->hasPermission('Purchase Invoices Accountant Approval', 'Update')) {
-                $purchaseInvoice->is_accounting_approved = $request->is_approved;
-                $purchaseInvoice->accounting_approved_at = date('Y-m-d H:i:s');
-                $purchaseInvoice->accounting_approved_by = Auth::user()->id;
-                if (!$request->is_approved){
-                    $purchaseInvoice->is_saved = false;
-                }
-                $purchaseInvoice->save();
-            } elseif (($purchaseInvoice->is_accounting_approved && $purchaseInvoice->is_finance_approved === null) && Auth::user()->hasPermission('Purchase Invoices Finance Approval', 'Update')) {
+            if ((!$purchaseInvoice->is_finance_approved) && Auth::user()->hasPermission('Purchase Invoices Finance Approval', 'Update')) {
                 $purchaseInvoice->is_finance_approved = $request->is_approved;
                 $purchaseInvoice->finance_approved_at = date('Y-m-d H:i:s');
                 $purchaseInvoice->finance_approved_by = Auth::user()->id;
-                $purchaseInvoice->save();
 
                 if ($request->is_approved) {
                     $items = $purchaseInvoice->items;
@@ -615,7 +607,10 @@ class PurchaseInvoiceController extends Controller
                         ]);
                         $maintenanceService->save();
                     }
+                }else{
+                    $purchaseInvoice->is_saved = false;
                 }
+                $purchaseInvoice->save();
             }
             DB::commit();
 
