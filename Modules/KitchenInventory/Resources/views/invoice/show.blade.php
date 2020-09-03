@@ -179,8 +179,8 @@
                             <div class="col-sm-4">
                             </div>
                             <div class="col-sm-4 text-center">
-                                @if((!$purchaseInvoice->is_saved) || ($purchaseInvoice->is_saved && $purchaseInvoice->is_finance_approved===null))
-                                    <form class="inline-block" style="width: 75%;" method="post" action="{{url('/kitcheninventory')}}/Invoices/{{$purchaseInvoice->id}}/@if(!$purchaseInvoice->is_saved){{'save'}}@elseif($purchaseInvoice->is_saved && $purchaseInvoice->is_finance_approved===null){{'approve'}}@endif">
+                                @if((!$purchaseInvoice->is_saved) || ($purchaseInvoice->is_saved && !$purchaseInvoice->is_finance_approved))
+                                    <form class="inline-block" style="width: 75%;" method="post" action="{{url('/kitcheninventory')}}/Invoices/{{$purchaseInvoice->id}}/@if(!$purchaseInvoice->is_saved){{'save'}}@elseif($purchaseInvoice->is_saved && !$purchaseInvoice->is_finance_approved){{'approve'}}@endif">
                                         @csrf
                                 @endif
                                         <div class="form-group">
@@ -199,8 +199,7 @@
 
                                         @if(
                                             $purchaseInvoice->is_saved && (
-                                                (($purchaseInvoice->is_accounting_approved === null)    /*&& Auth::user()->hasPermission('Kitchen Invoice Account Approval','Update')*/) ||
-                                                (($purchaseInvoice->is_accounting_approved              && $purchaseInvoice->is_finance_approved === null)        /*&& Auth::user()->hasPermission('Kitchen Invoice Finance Approval','Update')*/)
+                                                ((!$purchaseInvoice->is_finance_approved) && Auth::user()->hasPermission('Kitchen Invoice Finance Approval','Update'))
                                             )
                                         )
                                             <div class="form-group inline-block">
@@ -226,7 +225,7 @@
                                             </button>
                                         @endif
 
-                                @if((!$purchaseInvoice->is_saved) || ($purchaseInvoice->is_saved && $purchaseInvoice->is_finance_approved===null))
+                                @if((!$purchaseInvoice->is_saved) || ($purchaseInvoice->is_saved && !$purchaseInvoice->is_finance_approved))
                                     </form>
                                 @endif
 

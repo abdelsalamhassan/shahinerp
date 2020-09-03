@@ -110,10 +110,11 @@ class Vehicle extends Model
         return $this->belongsTo(VehicleInsuranceType::class,'vehicle_insurance_type_id');
     }
 
-    public function vehicleValues()
+    //Unknown function, Really i don't know why did i add it
+    /*public function vehicleValues()
     {
         return $this->hasMany(VehicleValue::class);
-    }
+    }*/
 
     /* Defineing accessors */
     public function getPlateNumberAttribute(){
