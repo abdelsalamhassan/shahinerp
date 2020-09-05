@@ -8,9 +8,9 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Modules\Maintenance\Entities\MaintenanceEntry;
-use Modules\Maintenance\Entities\MaintenanceRequest;
-use Modules\Maintenance\Entities\maintenanceJobOrder;
 use Modules\Maintenance\Entities\MaintenanceIssueOrder;
+use Modules\Maintenance\Entities\maintenanceJobOrder;
+use Modules\Maintenance\Entities\MaintenanceRequest;
 
 class MaintenanceIssueOrdersController extends Controller
 {
@@ -28,14 +28,12 @@ class MaintenanceIssueOrdersController extends Controller
         $issueOrders = MaintenanceIssueOrder::with(['user'])->get();
         $jobOrders = maintenanceJobOrder::where('is_closed', 0)->get();
         $maintenanceRequests = MaintenanceRequest::where('is_accepted', true)->whereNull('is_finished')->get();
-        
+
         return view('maintenance::issues.orders', compact(['pageTitle', 'issueOrders', 'jobOrders', 'maintenanceRequests']));
     }
 
     /**
      * Store a newly created resource in storage.
-     *
-     * @param Request $request
      *
      * @return Response
      */
@@ -62,7 +60,7 @@ class MaintenanceIssueOrdersController extends Controller
             $type = null;
         }
 
-        $openOrder = MaintenanceIssueOrder::where('is_saved', 0)->where('type_id', $type)->where('type', $request->issueType)->get();
+        $openOrder = MaintenanceIssueOrder::where('type_id', $type)->where('type', $request->issueType)->get();
         if (count($openOrder) > 0) {
             return back()->withErrors(['error_msg' => ' لديك أمر صرف لنفس امر الصيانة او العمل']);
         }
@@ -95,9 +93,9 @@ class MaintenanceIssueOrdersController extends Controller
             abort(403);
         }
         $pageTitle = __('maintenance::maintenance.inventory');
-        $userStorage = count(Auth()->user()->storeUsers) ? Auth()->user()->storeUsers()->pluck('maintenance_storage_id') :[] ;
-        // dd($userStorage); 
-        $entries = MaintenanceEntry::whereIn('storage_id',$userStorage)->where('available_secondary_quantity','<>',0)
+        $userStorage = count(Auth()->user()->storeUsers) ? Auth()->user()->storeUsers()->pluck('maintenance_storage_id') : [];
+        // dd($userStorage);
+        $entries = MaintenanceEntry::whereIn('storage_id', $userStorage)->where('available_secondary_quantity', '<>', 0)
             ->whereHas('MaintenanceInvoice', function ($query) {
                 $query->where('is_finance_approved', 1);
             }

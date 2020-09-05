@@ -312,7 +312,7 @@
                                                 </div>
                                             </div>
                                         </div>
-                                    @if(!$maintenanceRequest->is_finished && ($maintenanceRequest->issueOrder || count($maintenanceRequest->works)>0 ))
+                                    @if(!$maintenanceRequest->is_finished&& ($maintenanceRequest->issueOrder || count($maintenanceRequest->works)>0 ))
                                         <div class="form-group mb-0 text-center">
                                             
                                             <button type="submit" class="btn btn-success btn-lg btn-anim submit_button" > 

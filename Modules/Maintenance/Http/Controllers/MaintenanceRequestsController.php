@@ -435,6 +435,10 @@ class MaintenanceRequestsController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Requests', 'Update')) {
             abort(403);
         }
+        $workers = JobOrderWork::where('employee_id', $request->employee_id)->where('type', 'maintenanceMR')->where('type_id', $maintenanceRequest->id)->get();
+        if (count($workers) > 0) {
+            return back()->withErrors(['error_msg' => 'Cannot add same Employee Twice']);
+        }
         $request->validate([
             'employee_id' => 'required|integer',
             'work_hours' => 'required_if:work_minutes,0|integer|min:0',
