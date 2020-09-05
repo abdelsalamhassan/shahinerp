@@ -29,7 +29,7 @@ class MaintenanceEntriesController extends Controller
         $pageTitle = 'Maintenance Entries';
         $entries = MaintenanceEntry::whereHas(
             'MaintenanceInvoice', function ($query) {
-                $query->where('is_accounting_approved', 1)->where('is_finance_approved', 1);
+                $query->where('is_finance_approved', 1);
             }
         )->with(['item', 'PurchaseRequest', 'MaintenanceInvoice'])->get();
         $maintenance_requests = MaintenanceRequest::with(['machine'])->get();
@@ -109,7 +109,7 @@ class MaintenanceEntriesController extends Controller
                     }
                 },
             ],
-            'entry_notes' => 'string|nullable',
+            'entry_notes' => 'string|nullable',    
         ]);
 
         //////////////////////////////// Forcing Items to Purchase Request /////////////////////

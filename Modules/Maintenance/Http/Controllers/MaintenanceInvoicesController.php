@@ -29,7 +29,7 @@ class MaintenanceInvoicesController extends Controller
         }
         $purchaseInvoices = MaintenanceInvoice::with(['supplier', 'user'])->get();
         $suppliers = MaintenanceSupplier::all();
-        $pageTitle = 'فواتير المشتريات';
+        $pageTitle = __('maintenance::maintenance.invoices');
 
         return view('maintenance::invoice.index', compact(['pageTitle', 'purchaseInvoices', 'suppliers']));
     }
@@ -106,7 +106,8 @@ class MaintenanceInvoicesController extends Controller
         }
         $pageTitle = __('maintenance::maintenance.Contents of the purchase invoice');
         $storeItems = MaintenanceItem::with(['itemPrimaryUnit', 'itemSecondaryUnit'])->get();
-        $requests = MaintenancePurchaseRequest::where('is_closed', '<>', '1')->where('is_approved', '1')->latest()->get();
+        $requests = MaintenancePurchaseRequest::where('is_closed',null)->where('is_approved', '1')->latest()->get();
+        
         $storages = Auth()->user()->storeUsers;
         $purchaseInvoice->load([
             'entryItems.item.itemPrimaryUnit',

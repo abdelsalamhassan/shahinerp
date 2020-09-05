@@ -95,6 +95,8 @@ return [
     'MaintenanceRequest' => 'Maintenance Request',
     'JobOrder' => 'Job Order',
     'stock' => 'Stock',
+    'PR' => 'Purchase Request',
+
 
     //Machines
     'add_machine' => 'Add Machine',
@@ -136,13 +138,14 @@ return [
     'new_issue' => 'New Issue',
     'issue_order_number' => 'Issue Order Number',
     'issue_order_date' => 'Issue Order Date',
+    'issueOrders' => 'Issue Orders',
     'order_cost' => 'Order Cost',
     'order_saved' => 'Issue Order Saved',
     'issue_order_must_saved' => 'Unkown Issue Order Must Be Saved',
     'agree_issue_order' => ' Did You Accept Issue Order Quantity ',
 
     //Invoices
-
+    'invoices'=>'Invoices',
     'QuantityPrimaryUnit' => 'Quantity - Primary Unit',
     'QuantitySecondaryUnit' => 'Quantity - Secondary Unit',
     'ConversionFactor' => 'Conversion Factor',

@@ -24,7 +24,7 @@ class MaintenanceIssueOrdersController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Issue Orders', 'Read') && !Auth::user()->hasPermission('Maintenance Issue Orders', 'Create')) {
             abort(403);
         }
-        $pageTitle = 'أوامر الصرف';
+        $pageTitle = __('maintenance::maintenance.issueOrders');
         $issueOrders = MaintenanceIssueOrder::with(['user'])->get();
         $jobOrders = maintenanceJobOrder::where('is_closed', 0)->get();
         $maintenanceRequests = MaintenanceRequest::where('is_accepted', true)->whereNull('is_finished')->get();

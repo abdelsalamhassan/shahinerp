@@ -95,6 +95,7 @@ return [
     'MaintenanceRequest' => 'طلب الصيانة',
     'JobOrder' => 'امر العمل',
     'stock' => 'التخزين',
+    'PR' => 'طلب الشراء',
 
     //Machines
     'add_machine' => 'اٍضافة ماكينه',
@@ -134,13 +135,14 @@ return [
     'new_issue' => 'امر صرف جديد',
     'issue_order_number' => 'رقم امر الصرف',
     'issue_order_date' => 'تاريخ امر الصرف',
+    'issueOrders' => ' اوامر الصرف',
     'order_cost' => 'تكلفة طلب المستودع',
     'order_saved' => 'حفظ امر الصرف',
     'issue_order_must_saved' => 'غير معرف يجب حفظ امر الصرف',
     'agree_issue_order' => ' هل توافق على امر اخراج الكميات ؟',
 
     //Invoices
-
+    'invoices'=>'فواتير المشتريات',
     'QuantityPrimaryUnit' => 'الكمية-وحدة أساسية',
     'QuantitySecondaryUnit' => 'الكمية-وحدة فرعية',
     'ConversionFactor' => 'معامل التحويل',
@@ -227,14 +229,13 @@ return [
     'addService' => 'اضافة خدمة',
     'itemPartsServices' => 'المواد و الخدمات المستهلكة',
     'JODetails' => 'تفاصيل أمر العمل',
-    'job_closed'=> 'امر العمل مغلق',
-    'job_open'=> 'امر العمل مفتوح',
-    'job_date'=> 'تاريخ العمل',
-    'job_status'=> 'حالة امر العمل',
-    'JODetailsStarted'=>'تفاصيل بدأ العمل',
-    'JODetailsFinished'=>'تفاصيل انهاء العمل',
+    'job_closed' => 'امر العمل مغلق',
+    'job_open' => 'امر العمل مفتوح',
+    'job_date' => 'تاريخ العمل',
+    'job_status' => 'حالة امر العمل',
+    'JODetailsStarted' => 'تفاصيل بدأ العمل',
+    'JODetailsFinished' => 'تفاصيل انهاء العمل',
     'jobOrderCost' => 'تكلفة طلب العمل',
-
 
     //Request
     'add_new_request' => 'طلب جديد',
@@ -293,6 +294,5 @@ return [
     'totalIssues' => 'اجمالي الاخراجات',
     'workCost' => 'اجمالي قيمة العمل',
     'recieved_by' => 'استلم من قبل :',
-    'employeeCost'=> 'تكلفة العمالة',
-
+    'employeeCost' => 'تكلفة العمالة',
 ];

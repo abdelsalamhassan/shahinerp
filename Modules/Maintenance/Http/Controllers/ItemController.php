@@ -25,7 +25,7 @@ class ItemController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Store Items', 'Read') && !Auth::user()->hasPermission('Maintenance Store Items', 'Create')) {
             abort(403);
         }
-        $pageTitle = 'الأصناف';
+        $pageTitle = __('maintenance::maintenance.items');
         $units = MaintenanceUnit::all();
         $machines = MaintenanceMachine::all();
         $types = MaintenanceType::all();

@@ -210,7 +210,7 @@
         <table style="width: 100%;text-align:center;font-size:large;direction: rtl;font-weight: bold;" border="1" >
             <tr>
                 <td class="bg-primary txt-light" style="width: 30%;">{{__('maintenance::maintenance.totalCost')}}</td>
-                <td>{{$total_cost}}</td>
+                <td>{{$work->total_cost}}</td>
             </tr>
         </table>
     </fieldset>

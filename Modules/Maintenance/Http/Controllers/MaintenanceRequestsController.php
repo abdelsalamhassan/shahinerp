@@ -315,7 +315,7 @@ class MaintenanceRequestsController extends Controller
 
             // $time = Carbon::now()->floatDiffInHours(Carbon::parse($maintenanceRequest->accepted_at)); //Deduction hours
             $days = Carbon::now()->floatDiffInDays(Carbon::parse($maintenanceRequest->accepted_at));
-            $workingTime = $days * 10.5;  ///// 10.5 number of hour Per Day
+            $workingTime = $days * config('vat.shiftHours');  /////
 
             $employeeTime = $maintenanceRequest->works()->get()->filter(function ($employee) use ($workingTime) {
                 return ($employee->work_hours + $employee->work_minutes / 60) > $workingTime;
@@ -423,9 +423,8 @@ class MaintenanceRequestsController extends Controller
         $maintenanceRequest->load(['location', 'user', 'receivedBy', 'works.user', 'works.employee']);
 
         $works = $maintenanceRequest->works()->with(['employee', 'user'])->get();
-        $total_cost = ($maintenanceRequest->issueOrder ? doubleval($maintenanceRequest->issueOrder->total_price) : 0) + doubleval($maintenanceRequest->works()->sum('total_work_cost'));
 
-        return view('maintenance::requests.print', compact(['reportTitle', 'storeName', 'reportTitle_en', 'storeName_en', 'maintenanceRequest', 'storeIssues',  'works', 'total_cost']));
+        return view('maintenance::requests.print', compact(['reportTitle', 'storeName', 'reportTitle_en', 'storeName_en', 'maintenanceRequest', 'storeIssues',  'works']));
     }
 
     //complete Print Request
