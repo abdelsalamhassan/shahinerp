@@ -73,7 +73,7 @@ class MaintenanceRequestsController extends Controller
         if ($maintenanceRequest->save()) {
             return back()->with('success_msg', 'تمت اضافة الطلب بنجاح');
         } else {
-            return back()->withErrors('error_msg', 'فشلت عملية اضافة الطلب ');
+            return back()->withInput($request->input())->withErrors('error_msg', 'فشلت عملية اضافة الطلب ');
         }//end if
     }
 
@@ -297,7 +297,7 @@ class MaintenanceRequestsController extends Controller
         }
         // dd($maintenanceRequest->issueOrder);
         if (!$maintenanceRequest->issueOrder->is_saved) {
-            return back()->withErrors(['error_msg' => 'Failure In Finishing Request,You Must Close IssueOrder First']);
+            return back()->withInput($request->input())->withErrors(['error_msg' => 'Failure In Finishing Request,You Must Close IssueOrder First']);
         }
         $request->validate([
             'work_performed' => 'string|required',
@@ -310,7 +310,7 @@ class MaintenanceRequestsController extends Controller
 
             $total_cost = ($maintenanceRequest->issueOrder ? doubleval($maintenanceRequest->issueOrder->total_price) : 0) + doubleval($maintenanceRequest->works()->sum('total_work_cost'));
             if ($total_cost <= 0) {
-                return back()->withErrors(['error_msg' => 'Please enter all issued material, maintenance services and human work performed']);
+                return back()->withInput($request->input())->withErrors(['error_msg' => 'Please enter all issued material, maintenance services and human work performed']);
             }
 
             // $time = Carbon::now()->floatDiffInHours(Carbon::parse($maintenanceRequest->accepted_at)); //Deduction hours
@@ -338,7 +338,7 @@ class MaintenanceRequestsController extends Controller
 
             return back()->with('success_msg', ' Maintenance Request Work Is Finished');
         } else {
-            return back()->withErrors(['error_msg' => 'Failure In Finishing Request,You Must Close IssueOrder First']);
+            return back()->withInput($request->input())->withErrors(['error_msg' => 'Failure In Finishing Request,You Must Close IssueOrder First']);
         }
     }
 
@@ -360,7 +360,7 @@ class MaintenanceRequestsController extends Controller
         if ($maintenanceRequest->save()) {
             return back()->with('success_msg', 'تم إغلاق أمر العمل بنجاح');
         } else {
-            return back()->withErrors(['error_msg' => 'فشلت عملية إغلاق أمر العمل']);
+            return back()->withInput($request->input())->withErrors(['error_msg' => 'فشلت عملية إغلاق أمر العمل']);
         }
     }
 
@@ -420,8 +420,7 @@ class MaintenanceRequestsController extends Controller
         $reportTitle_en = 'Machine Maintenance Request';
         $storeName_en = 'Maintenance Store';
         $storeIssues = $maintenanceRequest->issueOrder ? $maintenanceRequest->issueOrder->issues->load(['item']) : [];
-        $maintenanceRequest->load(['location', 'user', 'receivedBy', 'works.user', 'works.employee']);
-
+        $maintenanceRequest->load(['formanCreator','maintenanceLabor','formanReceiver','maintenanceEngineer', 'works.user', 'works.employee']);
         $works = $maintenanceRequest->works()->with(['employee', 'user'])->get();
 
         return view('maintenance::requests.print', compact(['reportTitle', 'storeName', 'reportTitle_en', 'storeName_en', 'maintenanceRequest', 'storeIssues',  'works']));
@@ -436,7 +435,7 @@ class MaintenanceRequestsController extends Controller
         }
         $workers = JobOrderWork::where('employee_id', $request->employee_id)->where('type', 'maintenanceMR')->where('type_id', $maintenanceRequest->id)->get();
         if (count($workers) > 0) {
-            return back()->withErrors(['error_msg' => 'Cannot add same Employee Twice']);
+            return back()->withInput($request->input())->withErrors(['error_msg' => 'Cannot add same Employee Twice']);
         }
         $request->validate([
             'employee_id' => 'required|integer',
@@ -446,18 +445,18 @@ class MaintenanceRequestsController extends Controller
         ]);
 
         if ($maintenanceRequest->is_closed) {
-            return back()->withErrors(['error_msg' => 'Cannot edit a closed Job Order']);
+            return back()->withInput($request->input())->withErrors(['error_msg' => 'Cannot edit a closed Job Order']);
         }
         if (0 >= ($request->work_hours + $request->work_minutes)) {
             return back()->withErrors(['error_msg' => 'Invalid work time']);
         }
         $employee = Employee::with('workLocation')->findOrFail($request->employee_id);
         if (!$employee || !$employee->workLocation) {
-            return back()->withErrors(['error_msg' => 'Employee is not assigned to a work location']);
+            return back()->withInput($request->input())->withErrors(['error_msg' => 'Employee is not assigned to a work location']);
         }
         $shift = $employee->workLocation->workShifts()->where('active', '=', '1')->first();
         if (!$shift || !$shift->shift_time) {
-            return back()->withErrors(['error_msg' => 'Employee is not assigned to an active shift or invalid shift time']);
+            return back()->withInput($request->input())->withErrors(['error_msg' => 'Employee is not assigned to an active shift or invalid shift time']);
         }
         $duty_hours = doubleval($shift->shift_time) + 1.00; //add break time
         $tot_salary = $employee->total_salary;
@@ -482,7 +481,7 @@ class MaintenanceRequestsController extends Controller
         if ($job_work->save()) {
             return back()->with('success_msg', 'تمت إضافة العمل بنجاح');
         } else {
-            return back()->withErrors(['error_msg' => 'فشلت عملية إضافة العمل']);
+            return back()->withInput($request->input())->withErrors(['error_msg' => 'فشلت عملية إضافة العمل']);
         }
     }
 

@@ -236,6 +236,8 @@ return [
     'JODetailsStarted' => 'تفاصيل بدأ العمل',
     'JODetailsFinished' => 'تفاصيل انهاء العمل',
     'jobOrderCost' => 'تكلفة طلب العمل',
+    'minutes'=>'دقائق',
+
 
     //Request
     'add_new_request' => 'طلب جديد',
@@ -295,4 +297,6 @@ return [
     'workCost' => 'اجمالي قيمة العمل',
     'recieved_by' => 'استلم من قبل :',
     'employeeCost' => 'تكلفة العمالة',
+    'finished_at'=>'وقت الانتهاء',
+    'finished_by'=>'انتهى تحت اشراف',
 ];

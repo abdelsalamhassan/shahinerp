@@ -30,7 +30,7 @@
                                                     <td style="width:15%;">{{ $maintenanceRequest->formanCreator->name }}</td>
                                                 </tr>
 
-                                                @if($maintenanceRequest->is_accepted !== null)
+                                                 @if($maintenanceRequest->is_accepted !== null)
                                                     <tr>
                                                         
                                                         <th style="width:10%;"  class="bg-primary txt-light">{{$maintenanceRequest->is_accepted ? __('maintenance::maintenance.accepted_by') : __('maintenance::maintenance.rejected_by') }}</th>
@@ -38,11 +38,11 @@
                                                         <th style="width:10%;"  class="bg-primary txt-light">{{$maintenanceRequest->is_accepted ? __('maintenance::maintenance.accepted_at') : __('maintenance::maintenance.rejected_at') }}</th>
                                                         <td style="width:15%;">{{ $maintenanceRequest->accepted_at }}</td>
                                                         
-                                                        @if($maintenanceRequest->is_received)
-                                                        <th style="width:10%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.received_by')}}</th>
-                                                        <td style="width:15%;direction: ltr !important;" >{{$maintenanceRequest->formanReceive->name }}</td>
-                                                        <th style="width:10%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.received_at')}}</th>
-                                                        <td style="width:15%;direction: ltr !important;" >{{$maintenanceRequest->received_at }}</td>
+                                                        @if($maintenanceRequest->is_finished)
+                                                        <th style="width:10%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.finished_by')}}</th>
+                                                        <td style="width:15%;direction: ltr !important;" >{{$maintenanceRequest->maintenanceEngineer->name }}</td>
+                                                        <th style="width:10%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.finished_at')}}</th>
+                                                        <td style="width:15%;direction: ltr !important;" >{{$maintenanceRequest->finished_at }}</td>
                                                         @else
                                                         <th style="width:10%;"  class="bg-primary txt-light"></th>
                                                         <td style="width:15%;"></td>
@@ -51,16 +51,23 @@
                                                         @endif
                                                     </tr>
                                                 @endif
-                                                @if($maintenanceRequest->is_closed)
+                                                @if($maintenanceRequest->is_received)
                                                     <tr>
+                                                        <th style="width:10%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.received_by')}}</th>
+                                                        <td style="width:15%;direction: ltr !important;" >{{$maintenanceRequest->formanReceive->name }}</td>
+                                                        <th style="width:10%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.received_at')}}</th>
+                                                        <td style="width:15%;direction: ltr !important;" >{{$maintenanceRequest->received_at }}</td>
+                                                        @if($maintenanceRequest->is_closed)
                                                         <th style="width:10%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.closed_by')}}</th>
                                                         <td style="width:15%;">{{ $maintenanceRequest->maintaenanceSystemManager->name }}</td>
                                                         <th style="width:10%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.closed_at')}}</th>
                                                         <td style="width:15%;direction: ltr !important;" >{{ $maintenanceRequest->closed_at }}</td>
-                                                        <th style="width:10%;" class="bg-primary txt-light">{{__('maintenance::maintenance.total_price')}}</th>
-                                                        <td style="width:15%;">{{ $maintenanceRequest->total_price }}</td>
-                                                        <th style="width:10%;" class="bg-primary txt-light">{{__('maintenance::maintenance.maintenance_time')}}</th>
-                                                        <td style="width:15%;">{{ $maintenanceRequest->maintenance_time }}</td>
+                                                        @else
+                                                        <th style="width:10%;"  class="bg-primary txt-light"></th>
+                                                        <td style="width:15%;"></td>
+                                                        <th style="width:10%;" class="bg-primary txt-light"></th>
+                                                        <td style="width:15%;"></td>
+                                                        @endif
                                                     </tr>
                                                 @endif
 
@@ -152,7 +159,7 @@
                             </form>
                         @endif    
                         @if($maintenanceRequest->is_accepted)
-                                @if(!$maintenanceRequest->is_closed)
+                                @if(!$maintenanceRequest->is_finished)
                                 <div class="seprator-block"></div>                         
                                 <h6>{{__('maintenance::maintenance.addService')}}</h6>
 
@@ -327,7 +334,7 @@
                                             @method('get')
                                             <div class="form-group mb-0 text-center">
                                               
-                                                <button type="button" class="btn btn-primary btn-lg btn-anim submit_button " > 
+                                                <button type="submit" class="btn btn-primary btn-lg btn-anim submit_button " > 
                                                     <i class="glyphicon glyphicon-print"></i>
                                                     <span class="btn-text">{{__('maintenance::maintenance.printMR')}}</span>
                                                  </button>
