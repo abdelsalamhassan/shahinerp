@@ -60,8 +60,8 @@ class MaintenanceIssueOrdersController extends Controller
             $type = null;
         }
 
-        $openOrder = MaintenanceIssueOrder::where('type_id', $type)->where('type', $request->issueType)->get();
-        if (count($openOrder) > 0) {
+        $orders = MaintenanceIssueOrder::where('type_id', $type)->where('type', $request->issueType)->get();
+        if (count($orders) > 0) {
             return back()->withErrors(['error_msg' => ' لديك أمر صرف لنفس امر الصيانة او العمل']);
         }
         $orderNumber = date('Y').date('m').str_pad(1 + MaintenanceIssueOrder::withTrashed()->where('created_at', 'like', date('Y-m').'-%')->count(), 4, '0', STR_PAD_LEFT);

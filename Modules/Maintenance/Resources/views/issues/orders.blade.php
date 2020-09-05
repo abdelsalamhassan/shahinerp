@@ -77,7 +77,7 @@
                                             </td>
 
                                             <td>{{$issueOrder->user->name}}</td>
-                                            <td>{{$issueOrder->type}}</td>
+                                            <td>NO:  {{$issueOrder->type_id}}--{{$issueOrder->type}} </td>
                                             <td>{{$issueOrder->notes}}</td>
 
                                             <td>
