@@ -333,6 +333,7 @@ class PurchaseInvoiceController extends Controller
                 return back()->withErrors(['error_msg'=>'تم حفظ الفاتورة مسبقا']);
             }
             $purchaseInvoice->is_saved = true;
+            $purchaseInvoice->saved_by = Auth::user()->id;
             $purchaseInvoice->saved_at = date('Y-m-d H:i:s');
             $purchaseInvoice->invoice_notes = $request->invoice_notes;
 
@@ -541,8 +542,9 @@ class PurchaseInvoiceController extends Controller
     {
         if (!(
             $purchaseInvoice->is_saved && (
-                (($purchaseInvoice->is_accounting_approved === null) && Auth::user()->hasPermission('Purchase Invoices Accountant Approval', 'Update')) ||
-                (($purchaseInvoice->is_accounting_approved && $purchaseInvoice->is_finance_approved === null) && Auth::user()->hasPermission('Purchase Invoices Finance Approval', 'Update'))
+                (!$purchaseInvoice->is_finance_approved) && Auth::user()->hasPermission('Purchase Invoices Finance Approval', 'Update')
+                /*(($purchaseInvoice->is_accounting_approved === null) && Auth::user()->hasPermission('Purchase Invoices Accountant Approval', 'Update')) ||
+                (($purchaseInvoice->is_accounting_approved && $purchaseInvoice->is_finance_approved === null) && Auth::user()->hasPermission('Purchase Invoices Finance Approval', 'Update'))*/
             )
         )
         ) {
@@ -554,19 +556,10 @@ class PurchaseInvoiceController extends Controller
         ]);
         try {
             DB::beginTransaction();
-            if (($purchaseInvoice->is_accounting_approved === null) && Auth::user()->hasPermission('Purchase Invoices Accountant Approval', 'Update')) {
-                $purchaseInvoice->is_accounting_approved = $request->is_approved;
-                $purchaseInvoice->accounting_approved_at = date('Y-m-d H:i:s');
-                $purchaseInvoice->accounting_approved_by = Auth::user()->id;
-                if (!$request->is_approved){
-                    $purchaseInvoice->is_saved = false;
-                }
-                $purchaseInvoice->save();
-            } elseif (($purchaseInvoice->is_accounting_approved && $purchaseInvoice->is_finance_approved === null) && Auth::user()->hasPermission('Purchase Invoices Finance Approval', 'Update')) {
+            if ((!$purchaseInvoice->is_finance_approved) && Auth::user()->hasPermission('Purchase Invoices Finance Approval', 'Update')) {
                 $purchaseInvoice->is_finance_approved = $request->is_approved;
                 $purchaseInvoice->finance_approved_at = date('Y-m-d H:i:s');
                 $purchaseInvoice->finance_approved_by = Auth::user()->id;
-                $purchaseInvoice->save();
 
                 if ($request->is_approved) {
                     $items = $purchaseInvoice->items;
@@ -614,7 +607,10 @@ class PurchaseInvoiceController extends Controller
                         ]);
                         $maintenanceService->save();
                     }
+                }else{
+                    $purchaseInvoice->is_saved = false;
                 }
+                $purchaseInvoice->save();
             }
             DB::commit();
 
@@ -669,7 +665,7 @@ class PurchaseInvoiceController extends Controller
                     $service->unit_price_discount           = round($service_total_discount / $service->quantity,2);
                     $service->total_price_without_vat       = round($service->total_price_without_vat - $service_total_discount,2);
 
-                    $service->unit_price_before_discount    = $item->unit_price_without_vat;
+                    $service->unit_price_before_discount    = $service->unit_price_without_vat;
                     $service->unit_price_without_vat        = round($service->total_price_without_vat / $service->quantity,2);
 
                     $service->unit_price_vat_amount         = round($service->unit_price_without_vat * $service->vat_percentage / 100.00,2);

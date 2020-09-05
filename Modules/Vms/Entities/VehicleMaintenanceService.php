@@ -30,6 +30,18 @@ class VehicleMaintenanceService extends Model
         return $this->belongsTo(Vehicle::class,'vehicle_id');
     }*/
 
+    public function getServiceVehicleAttribute(){
+        if($this->is_for){
+            if($this->is_for->plate_number){
+                return $this->is_for->plate_number;
+            }else if($this->is_for->job_order_number){
+                return  $this->is_for->vehicle->plate_number;
+            }
+        }else{
+            return __('vms::vehicle.workshop');
+        }
+    }
+
     public function purchaseInvoiceService(){
         return $this->belongsTo(PurchaseInvoiceService::class,'invoice_service_id');
     }

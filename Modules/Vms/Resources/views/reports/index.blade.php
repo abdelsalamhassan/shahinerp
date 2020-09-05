@@ -126,7 +126,7 @@
                                                 <div class='col-sm-12'>
                                                     <div class="form-group">
                                                         <div class="checkbox checkbox-danger">
-                                                            <input type="checkbox" name="export_xls" value='true'>
+                                                            <input type="checkbox" name="export_xls" id="checkbox_1" value='true'>
                                                             <label for="checkbox_1"><span class="fa fa-file-excel-o"> Excel </span></label>
                                                         </div>
                                                     </div>
@@ -212,8 +212,8 @@
                                                 <div class='col-sm-12'>
                                                     <div class="form-group">
                                                         <div class="checkbox checkbox-danger">
-                                                            <input type="checkbox" name="export_xls" value='true'>
-                                                            <label for="checkbox_1"><span class="fa fa-file-excel-o"> Excel </span></label>
+                                                            <input type="checkbox" name="export_xls" id="checkbox_2" value='true'>
+                                                            <label for="checkbox_2"><span class="fa fa-file-excel-o"> Excel </span></label>
                                                         </div>
                                                     </div>
                                                     <div class="form-group">
@@ -285,17 +285,17 @@
                                                 </div>
                                             </div>
 
-                                            {{--<br>
+                                            <br>
                                             <div class="form-group">
                                                 <div class='col-sm-12'>
                                                     <div class="form-group">
                                                         <div class="checkbox checkbox-danger">
-                                                            <input type="checkbox" name="export_xls" value='true'>
-                                                            <label for="checkbox_1"><span class="fa fa-file-excel-o"> Excel </span></label>
+                                                            <input type="checkbox" name="export_xls" id="checkbox_3" value='true'>
+                                                            <label for="checkbox_3"><span class="fa fa-file-excel-o"> Excel </span></label>
                                                         </div>
                                                     </div>
                                                 </div>
-                                            </div>--}}
+                                            </div>
                                             <br>
                                             <br><br>
                                             <!--------------------------------------------------------------------------------->

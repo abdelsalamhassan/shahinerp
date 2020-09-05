@@ -372,8 +372,7 @@ class KitchenInvoicesController extends Controller
     {
         if (!(
                 $purchaseInvoice->is_saved && (
-                (($purchaseInvoice->is_accounting_approved === null) && Auth::user()->hasPermission('Kitchen Invoice Accountant Approval', 'Update')) ||
-                (($purchaseInvoice->is_accounting_approved && $purchaseInvoice->is_finance_approved === null) && Auth::user()->hasPermission('Kitchen Invoice Finance Approval', 'Update'))
+                ((!$purchaseInvoice->is_finance_approved) && Auth::user()->hasPermission('Kitchen Invoice Finance Approval', 'Update'))
             )
             )
         ) {
@@ -385,33 +384,30 @@ class KitchenInvoicesController extends Controller
         ]);
         try {
             DB::beginTransaction();
-            if (($purchaseInvoice->is_accounting_approved === null) && Auth::user()->hasPermission('Kitchen Invoice Accountant Approval', 'Update')) {
-                $purchaseInvoice->is_accounting_approved = $request->is_approved;
-                $purchaseInvoice->accounting_approved_at = date('Y-m-d H:i:s');
-                $purchaseInvoice->accounting_approved_by = Auth::user()->id;
-                if (!$request->is_approved){
-                    $purchaseInvoice->is_saved = false;
-                }
-                $purchaseInvoice->save();
-            } elseif (($purchaseInvoice->is_accounting_approved && $purchaseInvoice->is_finance_approved === null) && Auth::user()->hasPermission('Kitchen Invoice Finance Approval', 'Update')) {
+           if ((!$purchaseInvoice->is_finance_approved) && Auth::user()->hasPermission('Kitchen Invoice Finance Approval', 'Update')) {
                 $purchaseInvoice->is_finance_approved = $request->is_approved;
                 $purchaseInvoice->finance_approved_at = date('Y-m-d H:i:s');
                 $purchaseInvoice->finance_approved_by = Auth::user()->id;
                 $purchaseInvoice->save();
 
-                $entries = $purchaseInvoice->items;
-                foreach ($entries as $entry) {
-                    $entry->is_approved = $request->is_approved;
-                    $entry->save();
-                    if ($request->is_approved) {
-                        KitchenQuantity::create([
-                            'entry_id' => $entry->id,
-                            'item_id' => $entry->kitchenItem->id,
-                            'available_primary_quantity' => $entry->primary_unit_quantity,
-                            'available_secondary_quantity' => $entry->secondary_unit_quantity,
-                        ]);
+                if ($request->is_approved) {
+                    $entries = $purchaseInvoice->items;
+                    foreach ($entries as $entry) {
+                        $entry->is_approved = $request->is_approved;
+                        $entry->save();
+                        if ($request->is_approved) {
+                            KitchenQuantity::create([
+                                'entry_id' => $entry->id,
+                                'item_id' => $entry->kitchenItem->id,
+                                'available_primary_quantity' => $entry->primary_unit_quantity,
+                                'available_secondary_quantity' => $entry->secondary_unit_quantity,
+                            ]);
+                        }
                     }
+                }else{
+                    $purchaseInvoice->is_saved = false;
                 }
+               $purchaseInvoice->save();
             }
             DB::commit();
 

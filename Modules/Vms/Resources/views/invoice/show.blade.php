@@ -481,12 +481,8 @@
                             <div class="col-sm-4">
                             </div>
                             <div class="col-sm-4 text-center">
-                                {{--@if(!$purchaseInvoice->is_saved)
-                                    <form class="inline-block" style="width: 75%;" method="post" action="{{url('/vms')}}/PurchaseInvoices/{{$purchaseInvoice->id}}/save">
-                                        @csrf
-                                @endif--}}
-                                @if((!$purchaseInvoice->is_saved) || ($purchaseInvoice->is_saved && $purchaseInvoice->is_finance_approved===null))
-                                    <form class="inline-block" style="width: 75%;" method="post" action="{{url('/vms')}}/PurchaseInvoices/{{$purchaseInvoice->id}}/@if(!$purchaseInvoice->is_saved){{'save'}}@elseif($purchaseInvoice->is_saved && $purchaseInvoice->is_finance_approved===null){{'approve'}}@endif">
+                                @if((!$purchaseInvoice->is_saved) || ($purchaseInvoice->is_saved && !$purchaseInvoice->is_finance_approved))
+                                    <form class="inline-block" style="width: 75%;" method="post" action="{{url('/vms')}}/PurchaseInvoices/{{$purchaseInvoice->id}}/@if(!$purchaseInvoice->is_saved){{'save'}}@elseif($purchaseInvoice->is_saved && !$purchaseInvoice->is_finance_approved){{'approve'}}@endif">
                                         @csrf
                                 @endif
                                         <div class="form-group">
@@ -512,12 +508,8 @@
                                                 @endif
                                             </div>
                                         @endif
-                                        @if(
-                                            $purchaseInvoice->is_saved && (
-                                                (($purchaseInvoice->is_accounting_approved === null)    /*&& Auth::user()->hasPermission('Kitchen Invoice Account Approval','Update')*/) ||
-                                                (($purchaseInvoice->is_accounting_approved              && $purchaseInvoice->is_finance_approved === null)        /*&& Auth::user()->hasPermission('Kitchen Invoice Finance Approval','Update')*/)
-                                            )
-                                        )
+
+                                        @if( $purchaseInvoice->is_saved && (( !$purchaseInvoice->is_finance_approved) && Auth::user()->hasPermission('Kitchen Invoice Finance Approval','Update')) )
                                             <div class="form-group inline-block">
                                                 <label class="control-label mb-10 text-left">{{--__('vms::vehicle.vehicle_owner_id')--}}هل توافق على فاتورة الشراء المدخلة ؟</label>
                                                 <div class="radio-list">
@@ -541,8 +533,7 @@
                                             </button>
                                         @endif
 
-                                {{--@if(!$purchaseInvoice->is_saved)--}}
-                                @if((!$purchaseInvoice->is_saved) || ($purchaseInvoice->is_saved && $purchaseInvoice->is_finance_approved===null))
+                                @if((!$purchaseInvoice->is_saved) || ($purchaseInvoice->is_saved && !$purchaseInvoice->is_finance_approved))
                                     </form>
                                 @endif
 
