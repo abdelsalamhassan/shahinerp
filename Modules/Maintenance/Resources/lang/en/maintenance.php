@@ -97,6 +97,8 @@ return [
     'stock' => 'Stock',
     'PR' => 'Purchase Request',
     'PRItems'=>'Purchase Request Items',
+    'approved'=>'Approved',
+
 
 
     //Machines

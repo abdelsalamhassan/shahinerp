@@ -97,6 +97,7 @@ return [
     'stock' => 'التخزين',
     'PR' => 'طلب الشراء',
     'PRItems' => 'محتويات طلب الشراء',
+    'approved'=>'موافقة',
 
     //Machines
     'add_machine' => 'اٍضافة ماكينه',
