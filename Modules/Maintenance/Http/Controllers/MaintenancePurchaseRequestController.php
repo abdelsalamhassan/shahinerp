@@ -101,14 +101,11 @@ class MaintenancePurchaseRequestController extends Controller
             'items.maintenanceItem.itemPrimaryUnit',
             'items.maintenanceItem.itemSecondaryUnit',
         ]);
-        $last_entries = MaintenanceEntry::/*where('item_id',$request->store_item_id)->*/with([ 'item','MaintenanceInvoice.supplier' => function($query)
-        {
-           return   $query->distinct('supplier_id');
-        }
-        ])->latest()->take(2)->get();/*::where with('item','MaintenanceInvoice.supplier')->distinct('MaintenanceInvoice.supplier_id')->get();*/
+        
+      
 
-//     dd($last_entries);
-        return view('maintenance::purchaseRequests.show', compact(['pageTitle', 'maintenancePurchaseRequest', 'storeItems', 'jobOrders', 'maintenanceRequests','last_entries']));
+    dd($maintenancePurchaseRequest);
+        return view('maintenance::purchaseRequests.show', compact(['pageTitle', 'maintenancePurchaseRequest', 'storeItems', 'jobOrders', 'maintenanceRequests']));
     }
 
     /**
