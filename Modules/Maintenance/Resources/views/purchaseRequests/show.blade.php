@@ -195,7 +195,7 @@
                                 <thead>
                                     <tr>
                                         <th>Supplier</th>
-                                        <th>Item</th>
+                                        {{--<th>Item</th>--}}
                                         <th>Primary Price</th>
                                         <th>Secondary Price</th>
                                         <th>Total Price</th>
@@ -206,7 +206,7 @@
                                     <tbody>
                                     <tr>
                                         <td>{{$item->supplierName}}</td>
-                                        <td>{{$item->itemName}}</td>
+                                        {{--<td>{{$item->itemName}}</td>--}}
                                         <td>{{$item->primaryPrice}}</td>
                                         <td>{{$item->secondaryPrice}}</td>
                                         <td>{{$item->totalPrice}}</td>
