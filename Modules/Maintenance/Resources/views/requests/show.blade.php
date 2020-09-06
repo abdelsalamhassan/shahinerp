@@ -30,7 +30,7 @@
                                                     <td style="width:15%;">{{ $maintenanceRequest->formanCreator->name }}</td>
                                                 </tr>
 
-                                                @if($maintenanceRequest->is_accepted !== null)
+                                                 @if($maintenanceRequest->is_accepted !== null)
                                                     <tr>
                                                         
                                                         <th style="width:10%;"  class="bg-primary txt-light">{{$maintenanceRequest->is_accepted ? __('maintenance::maintenance.accepted_by') : __('maintenance::maintenance.rejected_by') }}</th>
@@ -38,11 +38,11 @@
                                                         <th style="width:10%;"  class="bg-primary txt-light">{{$maintenanceRequest->is_accepted ? __('maintenance::maintenance.accepted_at') : __('maintenance::maintenance.rejected_at') }}</th>
                                                         <td style="width:15%;">{{ $maintenanceRequest->accepted_at }}</td>
                                                         
-                                                        @if($maintenanceRequest->is_received)
-                                                        <th style="width:10%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.received_by')}}</th>
-                                                        <td style="width:15%;direction: ltr !important;" >{{$maintenanceRequest->formanReceive->name }}</td>
-                                                        <th style="width:10%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.received_at')}}</th>
-                                                        <td style="width:15%;direction: ltr !important;" >{{$maintenanceRequest->received_at }}</td>
+                                                        @if($maintenanceRequest->is_finished)
+                                                        <th style="width:10%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.finished_by')}}</th>
+                                                        <td style="width:15%;direction: ltr !important;" >{{$maintenanceRequest->maintenanceEngineer->name }}</td>
+                                                        <th style="width:10%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.finished_at')}}</th>
+                                                        <td style="width:15%;direction: ltr !important;" >{{$maintenanceRequest->finished_at }}</td>
                                                         @else
                                                         <th style="width:10%;"  class="bg-primary txt-light"></th>
                                                         <td style="width:15%;"></td>
@@ -51,16 +51,23 @@
                                                         @endif
                                                     </tr>
                                                 @endif
-                                                @if($maintenanceRequest->is_closed)
+                                                @if($maintenanceRequest->is_received)
                                                     <tr>
+                                                        <th style="width:10%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.received_by')}}</th>
+                                                        <td style="width:15%;direction: ltr !important;" >{{$maintenanceRequest->formanReceive->name }}</td>
+                                                        <th style="width:10%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.received_at')}}</th>
+                                                        <td style="width:15%;direction: ltr !important;" >{{$maintenanceRequest->received_at }}</td>
+                                                        @if($maintenanceRequest->is_closed)
                                                         <th style="width:10%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.closed_by')}}</th>
                                                         <td style="width:15%;">{{ $maintenanceRequest->maintaenanceSystemManager->name }}</td>
                                                         <th style="width:10%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.closed_at')}}</th>
                                                         <td style="width:15%;direction: ltr !important;" >{{ $maintenanceRequest->closed_at }}</td>
-                                                        <th style="width:10%;" class="bg-primary txt-light">{{__('maintenance::maintenance.total_price')}}</th>
-                                                        <td style="width:15%;">{{ $maintenanceRequest->total_price }}</td>
-                                                        <th style="width:10%;" class="bg-primary txt-light">{{__('maintenance::maintenance.maintenance_time')}}</th>
-                                                        <td style="width:15%;">{{ $maintenanceRequest->maintenance_time }}</td>
+                                                        @else
+                                                        <th style="width:10%;"  class="bg-primary txt-light"></th>
+                                                        <td style="width:15%;"></td>
+                                                        <th style="width:10%;" class="bg-primary txt-light"></th>
+                                                        <td style="width:15%;"></td>
+                                                        @endif
                                                     </tr>
                                                 @endif
 
@@ -152,7 +159,7 @@
                             </form>
                         @endif    
                         @if($maintenanceRequest->is_accepted)
-                                @if(!$maintenanceRequest->is_closed)
+                                @if(!$maintenanceRequest->is_finished)
                                 <div class="seprator-block"></div>                         
                                 <h6>{{__('maintenance::maintenance.addService')}}</h6>
 
@@ -259,7 +266,7 @@
                                                                                     <td>{{$work->created_at}}</td>
                                                                                     <td>
                                                                                         @if(!$maintenanceRequest->is_finished)
-                                                                                        <form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/JobWork/{{$work->id}}">
+                                                                                        <form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/request/JobWork/{{$work->id}}">
                                                                                             @csrf
                                                                                             @method('DELETE')
                                                                                             <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
@@ -304,15 +311,15 @@
                                             <div class="row">
                                                 <div class="form-group col-md-6">
                                                     <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.work_performed')}}</label>
-                                                    <textarea name="work_performed" id="work_performed"  class="form-control" rows="5" style="resize: none;" @if($maintenanceRequest->is_finished) disabled @endif required>{{$maintenanceRequest->work_performed}}</textarea>
+                                                    <textarea name="work_performed" id="work_performed"  class="form-control" rows="5" style="resize: none;" @if($maintenanceRequest->is_finished) disabled @endif required value="{{old('work_performed')}}">{{$maintenanceRequest->work_performed}}</textarea>
                                                 </div>
                                                 <div class="form-group col-md-6">
                                                     <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.inspection_after_work')}}</label>
-                                                    <textarea name="inspection_after_work"  id="inspection_after_work" class="form-control" rows="5" style="resize: none;" @if($maintenanceRequest->is_finished) disabled @endif required>{{$maintenanceRequest->inspection_after_work}}</textarea>
+                                                    <textarea name="inspection_after_work"  id="inspection_after_work" class="form-control" rows="5" style="resize: none;" @if($maintenanceRequest->is_finished) disabled @endif required value="{{old('inspection_after_work')}}">{{$maintenanceRequest->inspection_after_work}}</textarea>
                                                 </div>
                                             </div>
                                         </div>
-                                    @if(!$maintenanceRequest->is_finished && ($maintenanceRequest->issueOrder || count($maintenanceRequest->works)>0 ))
+                                    @if(!$maintenanceRequest->is_finished&& ($maintenanceRequest->issueOrder || count($maintenanceRequest->works)>0 ))
                                         <div class="form-group mb-0 text-center">
                                             
                                             <button type="submit" class="btn btn-success btn-lg btn-anim submit_button" > 
@@ -327,7 +334,7 @@
                                             @method('get')
                                             <div class="form-group mb-0 text-center">
                                               
-                                                <button type="button" class="btn btn-primary btn-lg btn-anim submit_button " > 
+                                                <button type="submit" class="btn btn-primary btn-lg btn-anim submit_button " > 
                                                     <i class="glyphicon glyphicon-print"></i>
                                                     <span class="btn-text">{{__('maintenance::maintenance.printMR')}}</span>
                                                  </button>
@@ -354,6 +361,27 @@
             $('.js-switch-1').each(function() {
                 new Switchery($(this)[0], {
                     color: '#7c8bc7', jackColor: '#9decff' ,disabled:false
+                });
+            });
+
+             $('button.frm_del_vClassification_submit').click(function(){
+                var clickedButton = $(this);
+                swal({
+                    title: '{{__('vms::vehicle.delete_query')}}',
+                    text: '{{__('vms::vehicle.delete_body')}}',
+                    type: "warning",
+                    showCancelButton: true,
+                    dangerMode: true,
+                    confirmButtonText: '{{__('vms::vehicle.delete_element')}}',
+                    confirmButtonColor: "red",
+                    cancelButtonText: '{{__('vms::vehicle.cancel')}}',
+                    closeOnConfirm: false
+                }, function(isConfirmed){
+                    if(isConfirmed){
+                        clickedButton.closest('form').submit();
+                    }else{
+                        return false;
+                    }
                 });
             });
 
@@ -428,6 +456,27 @@
                         return false;
                     }
                 });//end of swal notification
+            });
+
+            $('body').on('click','button.IssueSaveBtn',function () {
+                var clickedButton = $(this);
+                swal({
+                        title: 'امر اخراج الكميات', 
+                        text: 'هل متأكد من حفظ امر اخراج الكميات ؟',
+                        type: "warning",
+                        showCancelButton: true,
+                        dangerMode: true,
+                        confirmButtonText: '{{__('vms::vehicle.save')}}',
+                        confirmButtonColor: "primary",
+                        cancelButtonText: '{{__('vms::vehicle.cancel')}}',
+                        closeOnConfirm: false
+                    }, function(isConfirmed){
+                        if(isConfirmed){
+                            clickedButton.closest('form').submit();
+                        }else{
+                            return false;
+                        }
+                });
             });
 
         });

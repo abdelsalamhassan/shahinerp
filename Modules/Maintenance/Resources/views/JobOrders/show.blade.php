@@ -303,6 +303,28 @@
                     }
                 });
             });
+
+            $('body').on('click','button.IssueSaveBtn',function () {
+                var clickedButton = $(this);
+                swal({
+                    title: 'امر اخراج الكميات',
+                    text: 'هل متأكد من حفظ امر اخراج الكميات ؟',
+                    type: "warning",
+                    showCancelButton: true,
+                    dangerMode: true,
+                    confirmButtonText: '{{__('vms::vehicle.save')}}',
+                    confirmButtonColor: "primary",
+                    cancelButtonText: '{{__('vms::vehicle.cancel')}}',
+                    closeOnConfirm: false
+                }, function(isConfirmed){
+                    if(isConfirmed){
+                        clickedButton.closest('form').submit();
+                    }else{
+                        return false;
+                    }
+                });
+            }); 
+       
             
         });
 

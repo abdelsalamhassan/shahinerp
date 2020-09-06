@@ -67,7 +67,7 @@
                                                  </div>
                                                  <div class="col-md-12  book-desc">
                                                         <div class="card">
-                                                               <img class="card-img-top" src="{{ Storage::url($machine->machine_photo) }}" class="img-thumbnail" style="width: 90px;">
+                                                               <img class="card-img-top" src="{{ url(Storage::url($machine->machine_photo)) }}" class="img-thumbnail" style="width: 90px;">
                                                         </div>
                                                  </div>
                                                

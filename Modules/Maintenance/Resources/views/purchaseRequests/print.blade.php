@@ -86,7 +86,7 @@
             bottom:10px;*/
         }
         #sign_footer{
-            background: url('{{asset("img/reports/vms_request_sign.png")}}') no-repeat;
+            background: url('{{asset("img/reports/maintenance_request_sign.png")}}') no-repeat;
             width  : 1024px;
             height : 150px;
             background-size : contain;
@@ -130,7 +130,7 @@
     <table style="width:100%;font-family:tahoma;font-size:12px;" cellpadding="0" cellspacing="0" border="0">
         <thead>
         <tr>
-            <th colspan="5" class="head_table" style="text-align:center;"><p style="font-size:12px;font-family:Droidkufi;"> {{__('maintenance::maintenance.purchase_content')}}</p><p style="font-size:12px;margin-top:-10px;">{{__('maintenance::maintenance.purchase_content')}}</p></th>
+            <th colspan="7" class="head_table" style="text-align:center;"><p style="font-size:12px;font-family:Droidkufi;"> {{__('maintenance::maintenance.purchase_content')}}</p><p style="font-size:12px;margin-top:-10px;">{{__('maintenance::maintenance.purchase_content')}}</p></th>
         </tr>
         <tr style="background:#eee;">
             <th class="second_head_table" style="text-align:center;">
@@ -141,6 +141,12 @@
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> {{__('maintenance::maintenance.item_name')}} </p>
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">Item Description</p>
             </th>
+             <th class="second_head_table" style="text-align:center;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">  {{__('maintenance::maintenance.photo')}} </p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;" >Item Photo</p>
+            </th>
+            
+
             <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> {{__('maintenance::maintenance.quantity')}}</p>
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">Request Quantity</p>
@@ -160,6 +166,14 @@
             <tr>
                 <td class="tbl_td">{{$loop->iteration}}</td>
                 <td class="tbl_td">{{ $item->maintenanceItem->item_name_en}}</td>
+                <td class="tbl_td">
+                    <div class="col-md-6 offset-md-3 book-desc">
+                        <div class="card" style="transform: scale(1);">
+                            <img class="card-img-top" src="{{ url(Storage::url($item->MaintenanceItem->item_image)) }}" class="img-thumbnail"
+                                 style="width: 80px;hight:80px; padding-left: 1px">
+                        </div>
+                    </div>
+                 </td>
                 <td class="tbl_td">{{ $item->quantity }}</td>
                 <td class="tbl_td">{{ $item->stock_quantity }}</td>
                 <td class="tbl_td">{{ $item->item_notes }}</td>
@@ -169,24 +183,27 @@
         </tbody>
     </table>
 </div>
+<br><br>
 <div id="sign_footer" style="direction: ltr !important;padding-top: 33px;">
     <table style="width:100%;font-family:Tahoma;" >
-        <tr><td colspan="7" style="height:24px;text-align:center;"></td></tr>
+        {{--<tr><td colspan="7" style="height:24px;text-align:center;"></td></tr>--}}
         <tr>
             <td style="width:53px;height:20px;text-align:center;"></td>
-            {{--<td style="width:191px;height:20px;text-align:center;">{{$maintenancePurchaseRequest->user->name}}</td>--}}
-            <td style="width:191px;height:20px;text-align:center;"></td>
-            <td style="width:80px;height:20px;text-align:center;"></td>
-            <td style="width:168px;height:20px;text-align:center;font-size:12px;"></td>
+            <td style="width:180px;height:20px;text-align:center;padding-top:5px;padding-left:110px;">@if($maintenancePurchaseRequest->is_stores_approved) {{$maintenancePurchaseRequest->storeKeeper->name}}@endif</td>
+            <td style="width:180px;height:20px;text-align:center;padding-top:3px;padding-right:130px; ">@if($maintenancePurchaseRequest->is_purchases_approved) {{$maintenancePurchaseRequest->purchaseManager->name}}@endif</td>
+
+            {{--<td style="width:191px;height:20px;text-align:center;"></td>--}}
+            {{--<td style="width:80px;height:20px;text-align:center;"></td>--}}
+            {{--<td style="width:168px;height:20px;text-align:center;font-size:12px;"></td>--}}
             {{--<td style="width:168px;height:20px;text-align:center;font-size:12px;">{{$maintenancePurchaseRequest->created_at}}@if($maintenancePurchaseRequest->is_saved) <br /> {{$maintenancePurchaseRequest->saved_at}}@endif</td>--}}
-            <td style="width:50px;height:20px;text-align:center;"></td>
-            <td style="width:180px;height:20px;text-align:center;padding-top:5px;">@if($maintenancePurchaseRequest->is_approved) {{$maintenancePurchaseRequest->financeManager->name}}@endif</td>
-            <td style="height:20px;text-align:center;padding-left: 50px;font-size:12px;">@if($maintenancePurchaseRequest->is_approved) {{$maintenancePurchaseRequest->approved_at}}@endif</td>
-        </tr>
-        <tr>
-            <td colspan="2" style="height:24px;text-align:center;"></td>
-            <td colspan="5" style="height:24px;text-align:center;">{{$maintenancePurchaseRequest->request_notes}}</td>
-        </tr>
+            {{--<td style="width:50px;height:20px;text-align:center;"></td>--}}
+            {{--<td style="width:180px;height:20px;text-align:center;padding-top:5px;">@if($maintenancePurchaseRequest->is_approved) {{$maintenancePurchaseRequest->financeManager->name}}@endif</td>--}}
+            {{--<td style="height:20px;text-align:center;padding-left: 50px;font-size:12px;">@if($maintenancePurchaseRequest->is_approved) {{$maintenancePurchaseRequest->approved_at}}@endif</td>--}}
+        {{--</tr>--}}
+        {{--<tr>--}}
+            {{--<td colspan="2" style="height:24px;text-align:center;"></td>--}}
+            {{--<td colspan="5" style="height:24px;text-align:center;">{{$maintenancePurchaseRequest->request_notes}}</td>--}}
+        {{--</tr>--}}
     </table>
 </div>
 <div id="footer"></div>

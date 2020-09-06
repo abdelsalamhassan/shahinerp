@@ -24,9 +24,9 @@ class MaintenanceMachine extends Model
         return $this->belongsToMany(User::class, 'maintenance_user_machines');
     }
 
-    public function maintenance_request()
+    public function maintenanceRequests()
     {
-        return $this->hasMany(MaintenanceRequest::class, 'maintenance_request_id', 'id');
+        return $this->hasMany(MaintenanceRequest::class, 'maintenance_machine_id');
     }
 
     public function manufacturer()

@@ -213,6 +213,11 @@ class MaintenanceJobOrdersController extends Controller
             'work_minutes' => 'required_if:work_hours,0|integer|min:0|max:59',
             'work_description' => 'string|required',
         ]);
+        $workers = JobOrderWork::where('employee_id',$request->employee_id)->where('type','maintenanceMR')->where
+        ('type_id',$maintenanceRequest->id)->get();
+        if (count($workers)>0) {
+            return back()->withErrors(['error_msg' => 'Cannot add same Employee Twice']);
+        }
 
         if ($card->is_closed) {
             return back()->withErrors(['error_msg' => 'Cannot edit a closed Job Order']);

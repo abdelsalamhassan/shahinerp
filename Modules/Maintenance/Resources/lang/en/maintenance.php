@@ -95,6 +95,11 @@ return [
     'MaintenanceRequest' => 'Maintenance Request',
     'JobOrder' => 'Job Order',
     'stock' => 'Stock',
+    'PR' => 'Purchase Request',
+    'PRItems'=>'Purchase Request Items',
+    'approved'=>'Approved',
+
+
 
     //Machines
     'add_machine' => 'Add Machine',
@@ -136,13 +141,14 @@ return [
     'new_issue' => 'New Issue',
     'issue_order_number' => 'Issue Order Number',
     'issue_order_date' => 'Issue Order Date',
+    'issueOrders' => 'Issue Orders',
     'order_cost' => 'Order Cost',
     'order_saved' => 'Issue Order Saved',
     'issue_order_must_saved' => 'Unkown Issue Order Must Be Saved',
     'agree_issue_order' => ' Did You Accept Issue Order Quantity ',
 
     //Invoices
-
+    'invoices'=>'Invoices',
     'QuantityPrimaryUnit' => 'Quantity - Primary Unit',
     'QuantitySecondaryUnit' => 'Quantity - Secondary Unit',
     'ConversionFactor' => 'Conversion Factor',
@@ -190,6 +196,8 @@ return [
     'manufacturers' => 'Manufacturers',
 
     //JobOrder
+    'jobOrder' => 'Job Order',
+    'jobOrders' => 'Job Orders',
     'job_location' => 'Job Location',
     'maintenanceCards' => 'Maintenance Cards',
     'create_work_location' => 'Create Work Location',
@@ -200,7 +208,7 @@ return [
     'save_location' => 'Save Location',
     'Job_location' => 'Job Location',
     'chooseDoL' => 'Choose Department or Location',
-    'choose_emp' => 'Choose Reciever Employee',
+    'choose_emp' => 'Choose Receiver Employee',
     'recived_by' => 'Recieved BY',
     'received_by' => 'Recieved BY',
     'received' => 'Recieved',
@@ -233,7 +241,14 @@ return [
     'addService'=>'Add Service',
     'itemPartsServices'=>'Items &Parts Consumed',
     'JODetails'=>'Job Order Details',
-
+    'job_closed'=> 'Job Closed',
+    'job_open'=> 'Job Open',
+    'job_date'=> 'Job Date',
+    'job_status'=> 'Job Status',
+    'JODetailsStarted'=>'Job Order Details Started',
+    'JODetailsFinished'=>'Job Order Details Finished',
+    'jobOrderCost'=> 'Job Order Cost',
+    'minutes'=>'Minutes',
     //Request
     'add_new_request' => ' New Request',
     'machine_name' => 'Machine Name ',
@@ -272,7 +287,8 @@ return [
     'noRequestsFinished' => 'Requests Finished',
     'MRDetails' => 'Maintenance Request Details',
     'RDetails' => 'Request Details',
-    'job_order_problem' => 'Maintenance Request Details',
+    'job_order_problem' => 'Job Order Problems',
+    'MRProblem' => 'Maintenance Request Problems',
     'inspection_before_work' => 'Inspection Before Work',
     'work_performed' => 'Work Performed',
     'inspection_after_work' => 'Inspection After Work',
@@ -291,5 +307,8 @@ return [
     'workCost'=> "Work Cost",
     "recieved_by"=> "Recieved By",
     'employeeCost'=> 'Employee Cost',
+    'finished_at'=>'Finished At',
+    'finished_by'=>'Finished By',
+    
 
 ];

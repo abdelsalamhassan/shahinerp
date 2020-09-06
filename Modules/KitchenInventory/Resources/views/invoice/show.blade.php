@@ -124,6 +124,7 @@
                                     <thead class="bg-primary txt-light">
                                     <tr>
                                         <th>#</th>
+                                        <th>{{__('كود الصنف')}}</th>
                                         <th>{{__('إسم الصنف')}}</th>
                                         <th>{{__('رقم طلب الشراء')}}</th>
                                         <th>{{__('الكمية بالوحدة الأساسية')}}</th>
@@ -142,6 +143,7 @@
                                     @forelse($purchaseInvoice->items as $item)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
+                                            <td>{{ $item->kitchenItem->alpha_code }}</td>
                                             <td>{{ $item->kitchenItem->item_description_ar }}</td>
                                             <td>@if($item->kitchenRequest){{ $item->kitchenRequest->request_number }}@endif</td>
                                             <td>{{ $item->primary_unit_quantity }} {{$item->kitchenItem->itemPrimaryUnit->item_unit_ar}}</td>

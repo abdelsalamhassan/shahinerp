@@ -174,16 +174,59 @@
                                     @empty
                                     @endforelse
 
-
                                     </tbody>
                                 </table>
                             </div>
                         </div>
+
+
+                    @forelse($itemGrouped as $key=>$items)
+                        <div class="table-wrap mt-40">
+                            <div class="table-responsive">
+                                <table class="table table-condensed table-hover table-bordered display txt-center">
+                                    <thead>
+                                        <tr>
+                                    <th class="second_head_table" colspan="6" style="text-align:center;border-left:2px solid #ccc;" >
+                                      <b>{{$key}}</b>
+
+                                    </th>
+                                        </tr>
+                                </thead>
+                                <thead>
+                                    <tr>
+                                        <th>Supplier</th>
+                                        <th>Item</th>
+                                        <th>Primary Price</th>
+                                        <th>Secondary Price</th>
+                                        <th>Total Price</th>
+                                        <th>Invoice Date</th>
+                                    </tr>
+                                    </thead>
+                                    @forelse($items as $item)
+                                    <tbody>
+                                    <tr>
+                                        <td>{{$item->supplierName}}</td>
+                                        <td>{{$item->itemName}}</td>
+                                        <td>{{$item->primaryPrice}}</td>
+                                        <td>{{$item->secondaryPrice}}</td>
+                                        <td>{{$item->totalPrice}}</td>
+                                        <td>{{$item->invoiceDate}}</td>
+                                    </tr>
+                                    </tbody>
+                                    @empty
+                                    @endforelse
+                                </table>
+                            </div>
+                        </div>
+                    @empty
+                    @endforelse
+
+
                         <hr class="light-grey-hr" />
                         <div class="row">
                             <div class="col-sm-4">
                             </div>
-                            @if($maintenancePurchaseRequest->is_cfo_approved && !$maintenancePurchaseRequest->is_closed)
+                            @if($maintenancePurchaseRequest->is_approved && !$maintenancePurchaseRequest->is_closed)
                             <div class="col-sm-4 text-center">
                                 <form class="inline-block" style="width: 75%;" method="post" action="{{url('/maintenance')}}/closePR/{{$maintenancePurchaseRequest->id}}">
                                     @csrf
@@ -219,10 +262,10 @@
                                             $maintenancePurchaseRequest->is_saved
                                             && (
                                                (($maintenancePurchaseRequest->is_approved === null)    && Auth::user()->hasPermission('Stores Approval','Update'))||
-                                               (($maintenancePurchaseRequest->is_stores_approved       && $maintenancePurchaseRequest->is_purchases_approved === null)        && Auth::user()->hasPermission('Purchases Approval','Update'))||
-                                               (($maintenancePurchaseRequest->is_purchases_approved    && $maintenancePurchaseRequest->is_finance_approved === null           && Auth::user()->hasPermission('Finance Approval','Update')))||
-                                               (($maintenancePurchaseRequest->is_finance_approved      && $maintenancePurchaseRequest->is_cfo_approved === null               && Auth::user()->hasPermission('CFO Approval','Update'))) ||
-                                               (($maintenancePurchaseRequest->is_cfo_approved          && $maintenancePurchaseRequest->is_approved === null)                  && Auth::user()->hasPermission('Management Approval','Update'))
+                                               (($maintenancePurchaseRequest->is_stores_approved       && $maintenancePurchaseRequest->is_purchases_approved === null)        && Auth::user()->hasPermission('Purchases Approval','Update'))
+                                            //    (($maintenancePurchaseRequest->is_purchases_approved    && $maintenancePurchaseRequest->is_finance_approved === null           && Auth::user()->hasPermission('Finance Approval','Update')))||
+                                            //    (($maintenancePurchaseRequest->is_finance_approved      && $maintenancePurchaseRequest->is_cfo_approved === null               && Auth::user()->hasPermission('CFO Approval','Update'))) ||
+                                            //    (($maintenancePurchaseRequest->is_cfo_approved          && $maintenancePurchaseRequest->is_approved === null)                  && Auth::user()->hasPermission('Management Approval','Update'))
                                             )
                                         )
                                             <div class="form-group inline-block">
@@ -427,6 +470,26 @@
                     }
                 });
             });
+
+            // $(document).on('change', '#store_item_id', function () {
+            //         var item = $('#store_item_id').val();
+            //         $.ajax({
+            //             headers: {
+            //                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            //             },
+            //             url: sys_base_url+'/maintenance/purchase_requests/get_last_entry',
+            //             dataType: 'json',
+            //             type: 'POST',
+            //             data: {
+            //                 last_entries: item,
+            //             },
+            //             success: function (response) {
+            //             },
+            //             error: function (){
+            //
+            //             }
+            //         });
+            // });
         });
     </script>
 @endsection

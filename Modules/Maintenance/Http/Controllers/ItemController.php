@@ -25,7 +25,7 @@ class ItemController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Store Items', 'Read') && !Auth::user()->hasPermission('Maintenance Store Items', 'Create')) {
             abort(403);
         }
-        $pageTitle = 'الأصناف';
+        $pageTitle = __('maintenance::maintenance.items');
         $units = MaintenanceUnit::all();
         $machines = MaintenanceMachine::all();
         $types = MaintenanceType::all();
@@ -165,9 +165,9 @@ class ItemController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Store Items', 'Delete')) {
             abort(403);
         }
-        if (count($item['issues']) || count($item['entries']) || $item['machines'] || $item['purchaseRequestItem']) {
-            return back()->withErrors(['error_msg' => ' Can Not Delete This Item , It Used In Another Table']);
-        }
+//        if (count($item['issues']) || count($item['entries']) || $item['machines'] || $item['purchaseRequestItem']) {
+//            return back()->withErrors(['error_msg' => ' Can Not Delete This Item , It Used In Another Table']);
+//        }
         if ($item->delete()) {
             Storage::delete($item->item_image);
 

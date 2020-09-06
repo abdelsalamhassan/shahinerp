@@ -51,7 +51,7 @@
                                     <select name="maintenance_machine_id" id="maintenance_machine_id" class="select2"
                                             style="direction: ltr">
                                         <option value="">{{__('maintenance::maintenance.machine_has_problem')}} </option>
-                                        @foreach($user_machines as $machine)
+                                        @foreach($machines as $machine)
                                             <option value="{{$machine->id}}"
                                                     @if($machine->id == old('maintenance_machine_id')) selected @endif > {{$machine->machine_description}}
                                             </option>
@@ -79,7 +79,7 @@
                             <div class="row">
                                 <div class="form-group col-md-12">
                                         <label for="problem">{{__('maintenance::maintenance.problem')}}  </label>
-                                        <textarea type="text" name="problem" class="form-control input-lg"   rows="10">{{old('problem')}}</textarea>
+                                <textarea type="text" name="problem" class="form-control input-lg" rows="10">{{old('problem')}}</textarea>
                                 </div>
                             </div>
                             <div class="row">

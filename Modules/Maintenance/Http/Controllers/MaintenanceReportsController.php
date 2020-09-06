@@ -118,23 +118,38 @@ class MaintenanceReportsController extends Controller
                 ->get();
         }
         else {
-            $issues = MaintenanceIssueOrder::select('maintenance_issue_orders.*','maintenance_issues.*')
-                ->Join('maintenance_issues' , 'maintenance_issue_orders.id' ,'=','maintenance_issues.issue_order_id')
-               ->whereHas('dailyIssues', function ($query) use ($request) {
-                   $query->whereBetween('date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
-               })
-               ->orWhereHas('jobOrderIssues', function ($query) use ($request) {
-                   $query->whereBetween('date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
-                })
-                ->orWhereHas('maintenanceRequestIssues', function ($query) use ($request) {
-                    $query->whereBetween('date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
-                })
-                ->with('dailyIssues','issues.item','issues.item.itemSecondaryUnit','jobOrderIssues','maintenanceRequestIssues','issues')
-//                ->select('maintenance_issue_orders.number','maintenance_issue_orders.type','maintenance_issue_orders.date','maintenance_issues.total_price')
-//                ->groupBy('maintenance_issue_orders.number')
+            $issues = MaintenanceIssueOrder::Join('maintenance_issues' , 'maintenance_issue_orders.id' ,'=','maintenance_issues.issue_order_id')
+                ->whereBetween('date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)->endOfDay()])
+            ->with([
+//                'dailyIssues'=> function ($query) use ($request) {
+//                    $query->whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
+//                },
+//                'jobOrderIssues'=> function ($query) use ($request) {
+//                    $query->whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
+//                },
+//                'maintenanceRequestIssues'=> function ($query) use ($request) {
+//                    $query->whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
+//                },
+               'issues.item','issues.item.itemPrimaryUnit','issues.item.itemSecondaryUnit',
+//                'dailyIssues','jobOrderIssues','maintenanceRequestIssues',
+            ])
+//                with([
+//                'issueOrder' => function ($query) use ($request) {
+//                    $query->whereBetween('date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)->endOfDay()]);
+//                },
+//                    'issueOrder.jobOrder'=> function ($query) use ($request) {
+//                        $query->whereBetween('job_order_date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
+//                    },
+//                    'issueOrder.maintenanceRequest'=> function ($query) use ($request) {
+//                        $query->whereBetween('request_date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
+//                    },
+//                    'item.itemPrimaryUnit','item.itemSecondaryUnit'
+//                ])
                 ->get();
        }
 //   dd($issues);
+//        return json_decode($issues);
+//        dd(MaintenanceIssue::with('item','issueOrder')->whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])->get());
         return view('maintenance::reports.issues', compact('issues', 'is_totals_report'));
 
     }

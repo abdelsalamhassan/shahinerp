@@ -9,10 +9,11 @@
             onScan: function(sCode, iQty)
             { 
                 // Alternative to document.addEventListener('scan') 
-                //  $('#DataTables_Table_0').prev().find('input[type=search]').val(sCode).focus();
+               
+                 $('#DataTables_Table_0').DataTable().search(sCode).draw();
                  $('#DataTables_Table_0 td:contains('+sCode+')').siblings().find('button.btn_issue_free_qty').click();
                  $('#DataTables_Table_0 td:contains('+sCode+')').parent().css('color','red').css('background-color','gray');
-                 console.log($('#DataTables_Table_0 td:contains('+sCode+')'))
+                 
             },
         
         });
@@ -48,6 +49,7 @@
                 $('input#item_issue_id').val(issue_id);
                 $('input#return_quantity').attr('max', qty).val(qty);
                 $('div#modal_return_qty').modal();
+                
             }
         });
 
@@ -93,6 +95,6 @@
                 }
             });
         });
-        });
+    });
 
 </script>

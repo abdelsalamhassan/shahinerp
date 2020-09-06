@@ -34,7 +34,6 @@ class StoreUserController extends Controller
             'user_id' => "required|exists:users,id",
             'maintenance_storage_id'=>"required|exists:maintenance_storages,id"
         ]);
-
         $store_users = User::find($request->user_id);
 //        dd($request->maintenance_storage_id);
 

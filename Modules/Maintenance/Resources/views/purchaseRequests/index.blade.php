@@ -68,7 +68,9 @@
                                                     <span class="label label-primary font-15 bold">{{__('vms::vehicle.pending_sales_approval')}}</span>
                                                 @elseif(!$request->is_purchases_approved)
                                                     <span class="label label-danger font-15 bold">{{__('vms::vehicle.canceled_from_sales')}}</span>
-                                                @elseif($request->is_finance_approved === null)
+                                                @elseif($request->is_purchases_approved)
+                                                    <span class="label label-success font-15 bold">{{__('maintenance::maintenance.approved')}}</span>
+                                                {{-- @elseif($request->is_finance_approved === null)
                                                     <span class="label label-primary font-15 bold">{{__('vms::vehicle.pending_finance_approval')}}</span>
                                                 @elseif(!$request->is_finance_approved)
                                                     <span class="label label-danger font-15 bold">{{__('vms::vehicle.canceled_from_finance')}}</span>
@@ -81,7 +83,7 @@
                                                 @elseif($request->is_approved)
                                                     <span class="label label-success font-15 bold">{{__('vms::vehicle.ceo_approved')}}</span>
                                                 @elseif(!$request->is_approved)
-                                                    <span class="label label-danger font-15 bold">{{__('vms::vehicle.canceled_from_ceo')}}</span>
+                                                    <span class="label label-danger font-15 bold">{{__('vms::vehicle.canceled_from_ceo')}}</span> --}}
                                                 @else
                                                     <span class="label label-warning font-15 bold">{{__('vms::vehicle.not_defined')}}</span>
                                                 @endif
