@@ -186,11 +186,11 @@
 <br><br>
 <div id="sign_footer" style="direction: ltr !important;padding-top: 33px;">
     <table style="width:100%;font-family:Tahoma;" >
-        <tr><td colspan="7" style="height:24px;text-align:center;"></td></tr>
+        {{--<tr><td colspan="7" style="height:24px;text-align:center;"></td></tr>--}}
         <tr>
             <td style="width:53px;height:20px;text-align:center;"></td>
-            <td style="width:180px;height:20px;text-align:center;padding-top:15px;padding-left:0px;">@if($maintenancePurchaseRequest->is_stores_approved) {{$maintenancePurchaseRequest->storeKeeper->name}}@endif</td>
-            <td style="width:180px;height:20px;text-align:center;padding-top:5px;padding-right:500px; ">@if($maintenancePurchaseRequest->is_purchases_approved) {{$maintenancePurchaseRequest->purchaseManager->name}}@endif</td>
+            <td style="width:180px;height:20px;text-align:center;padding-top:5px;padding-left:110px;">@if($maintenancePurchaseRequest->is_stores_approved) {{$maintenancePurchaseRequest->storeKeeper->name}}@endif</td>
+            <td style="width:180px;height:20px;text-align:center;padding-top:3px;padding-right:130px; ">@if($maintenancePurchaseRequest->is_purchases_approved) {{$maintenancePurchaseRequest->purchaseManager->name}}@endif</td>
 
             {{--<td style="width:191px;height:20px;text-align:center;"></td>--}}
             {{--<td style="width:80px;height:20px;text-align:center;"></td>--}}
@@ -209,9 +209,9 @@
 <div id="footer"></div>
 <script src="{{asset('vendors/bower_components/jquery/dist/jquery.min.js')}}"></script>
 <script>
-    // $(document).ready(function () {
-    //     window.print();
-    // });
+    $(document).ready(function () {
+        window.print();
+    });
 </script>
 </body>
 </html>
