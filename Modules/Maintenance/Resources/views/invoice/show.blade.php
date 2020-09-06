@@ -145,6 +145,7 @@
                                     <thead class="bg-primary txt-light">
                                     <tr>
                                         <th>#</th>
+                                        <th>{{__('كود الصنف')}}</th>
                                         <th>{{__('maintenance::maintenance.item_name')}}</th>
                                         <th>{{__('maintenance::maintenance.PurchaseOrderNumber')}}</th>
                                         <th> {{__('maintenance::maintenance.QuantityPrimaryUnit')}}</th>
@@ -163,6 +164,7 @@
                                     @forelse($purchaseInvoice->entryItems as $item)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
+                                            <td>{{ $item->item->alpha_code }}</td>
                                             <td>{{ $item->item->item_description }}</td>
 
                                             <td>{{ @$item->PurchaseRequest ?  $item->PurchaseRequest->request_number : null}}</td>
