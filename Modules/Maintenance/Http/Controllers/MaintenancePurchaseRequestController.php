@@ -6,15 +6,13 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
-use Modules\Maintenance\Entities\MaintenanceEntry;
-use Modules\Management\Entities\User;
 use Illuminate\Support\Facades\Storage;
+use Modules\Maintenance\Entities\MaintenanceEntry;
 use Modules\Maintenance\Entities\MaintenanceItem;
-use Modules\Maintenance\Entities\MaintenancePurchaseRequest;
 use Modules\Maintenance\Entities\maintenanceJobOrder;
+use Modules\Maintenance\Entities\MaintenancePurchaseRequest;
 use Modules\Maintenance\Entities\MaintenanceRequest;
-use DB;
-use Modules\Maintenance\Entities\MaintenanceInvoice;
+use Modules\Management\Entities\User;
 
 class MaintenancePurchaseRequestController extends Controller
 {
@@ -36,8 +34,6 @@ class MaintenancePurchaseRequestController extends Controller
 
     /**
      * Store a newly created resource in storage.
-     *
-     * @param Request $request
      *
      * @return Response
      */
@@ -75,17 +71,14 @@ class MaintenancePurchaseRequestController extends Controller
     /**
      * Show the specified resource.
      *
-     * @param int $id
-     *
      * @return Response
      */
-    public function show(MaintenancePurchaseRequest $maintenancePurchaseRequest , Request $request)
+    public function show(MaintenancePurchaseRequest $maintenancePurchaseRequest, Request $request)
     {
         if (!Auth::user()->hasPermission('Maintenance Purchase Requests', 'Read')) {
             abort(403);
         }
         $pageTitle = __('maintenance::maintenance.PRItems');
-
 
         $storeItems = MaintenanceItem::with(['itemPrimaryUnit', 'itemSecondaryUnit'])->get();
         $jobOrders = maintenanceJobOrder::where('is_closed', 0)->get();
@@ -94,56 +87,35 @@ class MaintenancePurchaseRequestController extends Controller
         $maintenancePurchaseRequest->load([
             'items.maintenanceItem.itemPrimaryUnit',
             'items.maintenanceItem.itemSecondaryUnit',
-            'items.maintenanceItem.entries.MaintenanceInvoice.supplier'
+            'items.maintenanceItem.entries.MaintenanceInvoice.supplier',
         ]);
 
+        $itemHistories = MaintenanceEntry::with(['MaintenanceInvoice.supplier', 'item'])->whereIn('item_id', $maintenancePurchaseRequest->items()->pluck('id'))
+       ->latest()->get()->groupBy('item_id');
 
-        $items = $maintenancePurchaseRequest->items;
-        dd($items);
-        
-      
+        $data = [];
+        foreach ($itemHistories as $itemHistory) {
+            for ($itration = 0; $itration <= 2; ++$itration) {
+                array_push($data,(object) [
+                                'supplierName' => $itemHistory[$itration]->MaintenanceInvoice->supplier->supplier_name_en.'/'.$itemHistory[$itration]->MaintenanceInvoice->supplier->supplier_name_ar,
+                                'itemName' => $itemHistory[$itration]->item->item_name_en.'/'.$itemHistory[$itration]->item->item_name_ar,
+                                'primaryPrice' => $itemHistory[$itration]->primary_unit_price,
+                                'secondaryPrice' => $itemHistory[$itration]->secondary_unit_price,
+                                'totalPrice' => $itemHistory[$itration]->total_price,
+                                'invoiceDate' => $itemHistory[$itration]->MaintenanceInvoice->invoice_date,
+                ]);
+            }
+        }
+        $collectionUnique = collect($data)->unique(function ($item) {
+            return $item->supplierName.$item->itemName;
+        });
+        $itemGrouped = $collectionUnique->groupBy('itemName');
 
-        
-    //     $itemHistories = MaintenanceEntry::with(['MaintenanceInvoice.supplier','item'])->whereIn('item_id',$maintenancePurchaseRequest->items()->pluck('id'))
-    //    ->latest()->get()->groupBy('item_id');
-
-        
-
-    //     $data = [];
-    //    foreach($itemHistories as $itemHistory){
-    //        for($itration=0;$itration<=2;$itration++ ){
-            
-    //        array_push($data,[
-    //                     "supplierName" => $itemHistory[$itration]->MaintenanceInvoice->supplier->supplier_name_en."/".$itemHistory[$itration]->MaintenanceInvoice->supplier->supplier_name_ar,
-    //                     "itemName" =>$itemHistory[$itration]->item->item_name_en."/".$itemHistory[$itration]->item->item_name_ar,
-    //                     "primaryPrice" =>$itemHistory[$itration]->primary_unit_price,
-    //                     "secondaryPrice" =>$itemHistory[$itration]->secondary_unit_price,
-    //                     "totalPrice" =>$itemHistory[$itration]->total_price,
-    //                 ]);       
-    //        }
-          
-    //     }
-    //     $collectionUnique = collect($data)->unique(function ($item) {
-    //             return $item['supplierName'].$item['itemName'];
-    //         });
-    //     $collectionGrouped =   $collectionUnique->groupBy('itemName');
-    //      dd($collectionGrouped);
-      
-    //    ->unique('MaintenanceInvoice.supplier_id')
-        // dd(MaintenanceInvoice::distinct('supplier_id')->pluck('supplier_id'));
-    //    $itemHistory = DB::table('maintenance_entries')->whereIn('item_id',$maintenancePurchaseRequest->items()->pluck('id'))->
-    //    Join('maintenance_invoices','maintenance_entries.invoice_id','maintenance_invoices.id')->
-    //    Join('maintenance_suppliers','maintenance_invoices.supplier_id','maintenance_suppliers.id')->
-    //    Join('maintenance_items','maintenance_entries.item_id','maintenance_items.id')->distinct('supplier_id')->select('*')->get();
-       dd($itemHistory);
-        
-        return view('maintenance::purchaseRequests.show', compact(['pageTitle', 'maintenancePurchaseRequest', 'storeItems', 'jobOrders', 'maintenanceRequests','itemHistory']));
+        return view('maintenance::purchaseRequests.show', compact(['pageTitle', 'maintenancePurchaseRequest', 'storeItems', 'jobOrders', 'maintenanceRequests', 'itemGrouped']));
     }
 
     /**
      * Show the form for editing the specified resource.
-     *
-     * @param int $id
      *
      * @return Response
      */
@@ -182,10 +154,10 @@ class MaintenancePurchaseRequestController extends Controller
         if (!(
             $maintenancePurchaseRequest->is_saved && (
                 (($maintenancePurchaseRequest->is_stores_approved === null) && Auth::user()->hasPermission('Maintenance Purchase Request Stores Approval', 'Update')) ||
-                (($maintenancePurchaseRequest->is_stores_approved && $maintenancePurchaseRequest->is_purchases_approved === null) && Auth::user()->hasPermission('Maintenance Purchase Request Purchases Approval', 'Update')) ||
-                (($maintenancePurchaseRequest->is_purchases_approved && $maintenancePurchaseRequest->is_finance_approved === null) && Auth::user()->hasPermission('Maintenance Purchase Request Finance Approval', 'Update')) ||
-                (($maintenancePurchaseRequest->is_finance_approved && $maintenancePurchaseRequest->is_cfo_approved === null) && Auth::user()->hasPermission('Maintenance Purchase Request CFO Approval', 'Update')) ||
-                (($maintenancePurchaseRequest->is_cfo_approved && $maintenancePurchaseRequest->is_approved === null) && Auth::user()->hasPermission('Maintenance Purchase Request Management Approval', 'Update'))
+                (($maintenancePurchaseRequest->is_stores_approved && $maintenancePurchaseRequest->is_purchases_approved === null) && Auth::user()->hasPermission('Maintenance Purchase Request Purchases Approval', 'Update'))
+                // (($maintenancePurchaseRequest->is_purchases_approved && $maintenancePurchaseRequest->is_finance_approved === null) && Auth::user()->hasPermission('Maintenance Purchase Request Finance Approval', 'Update')) ||
+                // (($maintenancePurchaseRequest->is_finance_approved && $maintenancePurchaseRequest->is_cfo_approved === null) && Auth::user()->hasPermission('Maintenance Purchase Request CFO Approval', 'Update')) ||
+                // (($maintenancePurchaseRequest->is_cfo_approved && $maintenancePurchaseRequest->is_approved === null) && Auth::user()->hasPermission('Maintenance Purchase Request Management Approval', 'Update'))
             ))
         ) {
             abort(403);
@@ -208,28 +180,30 @@ class MaintenancePurchaseRequestController extends Controller
             $maintenancePurchaseRequest->is_purchases_approved = $request->is_approved;
             $maintenancePurchaseRequest->purchases_approved_at = date('Y-m-d H:i:s');
             $maintenancePurchaseRequest->purchases_approved_by = Auth::user()->id;
-        } elseif (($maintenancePurchaseRequest->is_purchases_approved && $maintenancePurchaseRequest->is_finance_approved === null) && Auth::user()->hasPermission('Maintenance Purchase Request Finance Approval', 'Update')) {
-            if ($maintenancePurchaseRequest->is_finance_approved) {
-                return back()->withErrors(['error_msg' => 'تم تعديل حالة الموافقة على طلب الشراء من قبل المالية مسبقا']);
-            }
-            $maintenancePurchaseRequest->is_finance_approved = $request->is_approved;
-            $maintenancePurchaseRequest->finance_approved_at = date('Y-m-d H:i:s');
-            $maintenancePurchaseRequest->finance_approved_by = Auth::user()->id;
-        } elseif (($maintenancePurchaseRequest->is_finance_approved && $maintenancePurchaseRequest->is_cfo_approved === null) && Auth::user()->hasPermission('Maintenance Purchase Request CFO Approval', 'Update')) {
-            if ($maintenancePurchaseRequest->is_cfo_approved) {
-                return back()->withErrors(['error_msg' => 'تم تعديل حالة الموافقة على طلب الشراء من قبل المدير المالي مسبقا']);
-            }
-            $maintenancePurchaseRequest->is_cfo_approved = $request->is_approved;
-            $maintenancePurchaseRequest->cfo_approved_at = date('Y-m-d H:i:s');
-            $maintenancePurchaseRequest->cfo_approved_by = Auth::user()->id;
-        } elseif (($maintenancePurchaseRequest->is_cfo_approved && $maintenancePurchaseRequest->is_approved === null) && Auth::user()->hasPermission('Maintenance Purchase Request Management Approval', 'Update')) {
-            if ($maintenancePurchaseRequest->is_approved) {
-                return back()->withErrors(['error_msg' => 'تم تعديل حالة الموافقة على طلب الشراء من قبل الإدارة مسبقا']);
-            }
-            $maintenancePurchaseRequest->is_approved = $request->is_approved;
-            $maintenancePurchaseRequest->approved_at = date('Y-m-d H:i:s');
-            $maintenancePurchaseRequest->approved_by = Auth::user()->id;
         }
+        // elseif (($maintenancePurchaseRequest->is_purchases_approved && $maintenancePurchaseRequest->is_finance_approved === null) && Auth::user()->hasPermission('Maintenance Purchase Request Finance Approval', 'Update')) {
+        //     if ($maintenancePurchaseRequest->is_finance_approved) {
+        //         return back()->withErrors(['error_msg' => 'تم تعديل حالة الموافقة على طلب الشراء من قبل المالية مسبقا']);
+        //     }
+        //     $maintenancePurchaseRequest->is_finance_approved = $request->is_approved;
+        //     $maintenancePurchaseRequest->finance_approved_at = date('Y-m-d H:i:s');
+        //     $maintenancePurchaseRequest->finance_approved_by = Auth::user()->id;
+        // } elseif (($maintenancePurchaseRequest->is_finance_approved && $maintenancePurchaseRequest->is_cfo_approved === null) && Auth::user()->hasPermission('Maintenance Purchase Request CFO Approval', 'Update')) {
+        //     if ($maintenancePurchaseRequest->is_cfo_approved) {
+        //         return back()->withErrors(['error_msg' => 'تم تعديل حالة الموافقة على طلب الشراء من قبل المدير المالي مسبقا']);
+        //     }
+        //     $maintenancePurchaseRequest->is_cfo_approved = $request->is_approved;
+        //     $maintenancePurchaseRequest->cfo_approved_at = date('Y-m-d H:i:s');
+        //     $maintenancePurchaseRequest->cfo_approved_by = Auth::user()->id;
+        // }
+        // elseif (($maintenancePurchaseRequest->is_cfo_approved && $maintenancePurchaseRequest->is_approved === null) && Auth::user()->hasPermission('Maintenance Purchase Request Management Approval', 'Update')) {
+        //     if ($maintenancePurchaseRequest->is_approved) {
+        //         return back()->withErrors(['error_msg' => 'تم تعديل حالة الموافقة على طلب الشراء من قبل الإدارة مسبقا']);
+        //     }
+        //     $maintenancePurchaseRequest->is_approved = $request->is_approved;
+        //     $maintenancePurchaseRequest->approved_at = date('Y-m-d H:i:s');
+        //     $maintenancePurchaseRequest->approved_by = Auth::user()->id;
+        // }
 
         if ($maintenancePurchaseRequest->save()) {
             return redirect(url('/maintenance/purchase_requests'))->with(['success_msg' => 'تم تعديل حالة الموافقة على طلب الشراء']);
@@ -280,14 +254,32 @@ class MaintenancePurchaseRequestController extends Controller
             'items.maintenanceItem.itemSecondaryUnit',
         ]);
 
-        return view('maintenance::purchaseRequests.print', compact(['pageTitle', 'maintenancePurchaseRequest', 'reportTitle_en', 'reportTitle']));
+        $itemHistories = MaintenanceEntry::with(['MaintenanceInvoice.supplier', 'item'])->whereIn('item_id', $maintenancePurchaseRequest->items()->pluck('id'))
+       ->latest()->get()->groupBy('item_id');
+
+        $data = [];
+        foreach ($itemHistories as $itemHistory) {
+            for ($itration = 0; $itration <= 2; ++$itration) {
+                array_push($data,(object) [
+                                'supplierName' => $itemHistory[$itration]->MaintenanceInvoice->supplier->supplier_name_en.'/'.$itemHistory[$itration]->MaintenanceInvoice->supplier->supplier_name_ar,
+                                'itemName' => $itemHistory[$itration]->item->item_name_en.'/'.$itemHistory[$itration]->item->item_name_ar,
+                                'primaryPrice' => $itemHistory[$itration]->primary_unit_price,
+                                'secondaryPrice' => $itemHistory[$itration]->secondary_unit_price,
+                                'totalPrice' => $itemHistory[$itration]->total_price,
+                                'invoiceDate' => $itemHistory[$itration]->MaintenanceInvoice->invoice_date,
+                ]);
+            }
+        }
+        $collectionUnique = collect($data)->unique(function ($item) {
+            return $item->supplierName.$item->itemName;
+        });
+        $itemGrouped = $collectionUnique->groupBy('itemName');
+
+        return view('maintenance::purchaseRequests.print', compact(['pageTitle', 'maintenancePurchaseRequest', 'reportTitle_en', 'reportTitle','itemGrouped']));
     }
 
     /**
      * downloadRequestAttachment the specified resource in storage.
-     *
-     * @param Request $request
-     * @param int     $id
      *
      * @return Response
      */
@@ -302,8 +294,6 @@ class MaintenancePurchaseRequestController extends Controller
 
     /**
      * Remove the specified resource from storage.
-     *
-     * @param int $id
      *
      * @return Response
      */
@@ -328,8 +318,6 @@ class MaintenancePurchaseRequestController extends Controller
     /**
      * Ajax Request Get specified resource from Items.
      *
-     * @param Request $request
-     *
      * @return Response
      */
     public function getItemDetails(Request $request)
@@ -342,15 +330,11 @@ class MaintenancePurchaseRequestController extends Controller
         return response()->json($item);
     }
 
-    
-
-
     public function closePurchaseRequest(Request $request, MaintenancePurchaseRequest $maintenancePurchaseRequest)
     {
-
-         if (!Auth::user()->hasPermission('Maintenance Purchase Request Close', 'Update')) {
-             abort(403);
-         }
+        if (!Auth::user()->hasPermission('Maintenance Purchase Request Close', 'Update')) {
+            abort(403);
+        }
 
         if (!$maintenancePurchaseRequest->is_approved) {
             return back()->withErrors(['error_msg' => 'Please Be Sure To Take all Approvals information Before Closing Purchace Request']);

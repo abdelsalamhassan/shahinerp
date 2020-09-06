@@ -180,34 +180,46 @@
                         </div>
 
 
-                    {{-- @foreach($maintenancePurchaseRequest->items as $item)
+                    @forelse($itemGrouped as $key=>$items)
                         <div class="table-wrap mt-40">
                             <div class="table-responsive">
                                 <table class="table table-condensed table-hover table-bordered display txt-center">
                                     <thead>
-                                    <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;" >
-                                      {{$item->MaintenanceItem->item_name_en}}
+                                        <tr>
+                                    <th class="second_head_table" colspan="6" style="text-align:center;border-left:2px solid #ccc;" >
+                                      <b>{{$key}}</b>
 
                                     </th>
+                                        </tr>
+                                </thead>
+                                <thead>
                                     <tr>
                                         <th>Supplier</th>
-                                        <th>Price</th>
+                                        <th>Item</th>
+                                        <th>Primary Price</th>
+                                        <th>Secondary Price</th>
+                                        <th>Total Price</th>
+                                        <th>Invoice Date</th>
                                     </tr>
                                     </thead>
-                                    @foreach($last_entries as $last_entry)
+                                    @forelse($items as $item)
                                     <tbody>
                                     <tr>
-                                        <td>{{$last_entry->MaintenanceInvoice->supplier->supplier_name_en}}</td>
-                                        <td>{{$last_entry->secondary_unit_price}}</td>
+                                        <td>{{$item->supplierName}}</td>
+                                        <td>{{$item->itemName}}</td>
+                                        <td>{{$item->primaryPrice}}</td>
+                                        <td>{{$item->secondaryPrice}}</td>
+                                        <td>{{$item->totalPrice}}</td>
+                                        <td>{{$item->invoiceDate}}</td>
                                     </tr>
                                     </tbody>
-
-                                    @endforeach
+                                    @empty
+                                    @endforelse
                                 </table>
                             </div>
                         </div>
-                    @endforeach --}}
-
+                    @empty
+                    @endforelse
 
 
                         <hr class="light-grey-hr" />
@@ -250,10 +262,10 @@
                                             $maintenancePurchaseRequest->is_saved
                                             && (
                                                (($maintenancePurchaseRequest->is_approved === null)    && Auth::user()->hasPermission('Stores Approval','Update'))||
-                                               (($maintenancePurchaseRequest->is_stores_approved       && $maintenancePurchaseRequest->is_purchases_approved === null)        && Auth::user()->hasPermission('Purchases Approval','Update'))||
-                                               (($maintenancePurchaseRequest->is_purchases_approved    && $maintenancePurchaseRequest->is_finance_approved === null           && Auth::user()->hasPermission('Finance Approval','Update')))||
-                                               (($maintenancePurchaseRequest->is_finance_approved      && $maintenancePurchaseRequest->is_cfo_approved === null               && Auth::user()->hasPermission('CFO Approval','Update'))) ||
-                                               (($maintenancePurchaseRequest->is_cfo_approved          && $maintenancePurchaseRequest->is_approved === null)                  && Auth::user()->hasPermission('Management Approval','Update'))
+                                               (($maintenancePurchaseRequest->is_stores_approved       && $maintenancePurchaseRequest->is_purchases_approved === null)        && Auth::user()->hasPermission('Purchases Approval','Update'))
+                                            //    (($maintenancePurchaseRequest->is_purchases_approved    && $maintenancePurchaseRequest->is_finance_approved === null           && Auth::user()->hasPermission('Finance Approval','Update')))||
+                                            //    (($maintenancePurchaseRequest->is_finance_approved      && $maintenancePurchaseRequest->is_cfo_approved === null               && Auth::user()->hasPermission('CFO Approval','Update'))) ||
+                                            //    (($maintenancePurchaseRequest->is_cfo_approved          && $maintenancePurchaseRequest->is_approved === null)                  && Auth::user()->hasPermission('Management Approval','Update'))
                                             )
                                         )
                                             <div class="form-group inline-block">
