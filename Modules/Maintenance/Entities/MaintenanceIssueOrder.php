@@ -24,24 +24,28 @@ class MaintenanceIssueOrder extends Model
     {
         return $this->hasMany(MaintenanceIssue::class,'issue_order_id');
     }
+
     public function dailyIssues()
     {
         return $this->hasMany(MaintenanceIssue::class,'issue_order_id')->whereHas('issueOrder',function ($q){
             $q->where('type',  'maintenanceDaily');
         });
     }
+
     public function jobOrderIssues()
     {
         return $this->hasMany(MaintenanceIssue::class,'issue_order_id')->whereHas('issueOrder',function ($q){
             $q->where('type',  'maintenancejobOrder');
         });
     }
+
     public function maintenanceRequestIssues()
     {
         return $this->hasMany(MaintenanceIssue::class,'issue_order_id')->whereHas('issueOrder',function ($q){
             $q->where('type',  'maintenanceRequest');
         });
     }
+
     public function jobOrder()
     {
         return $this->belongsTo(MaintenanceJobOrder::class,'type_id');
