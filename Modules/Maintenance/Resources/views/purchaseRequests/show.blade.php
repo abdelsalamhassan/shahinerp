@@ -174,11 +174,42 @@
                                     @empty
                                     @endforelse
 
-
                                     </tbody>
                                 </table>
                             </div>
                         </div>
+
+
+                    @foreach($maintenancePurchaseRequest->items as $item)
+                        <div class="table-wrap mt-40">
+                            <div class="table-responsive">
+                                <table class="table table-condensed table-hover table-bordered display txt-center">
+                                    <thead>
+                                    <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;" >
+                                      {{$item->MaintenanceItem->item_name_en}}
+
+                                    </th>
+                                    <tr>
+                                        <th>Supplier</th>
+                                        <th>Price</th>
+                                    </tr>
+                                    </thead>
+                                    @foreach($last_entries as $last_entry)
+                                    <tbody>
+                                    <tr>
+                                        <td>{{$last_entry->MaintenanceInvoice->supplier->supplier_name_en}}</td>
+                                        <td>{{$last_entry->secondary_unit_price}}</td>
+                                    </tr>
+                                    </tbody>
+
+                                    @endforeach
+                                </table>
+                            </div>
+                        </div>
+                        @endforeach
+
+
+
                         <hr class="light-grey-hr" />
                         <div class="row">
                             <div class="col-sm-4">
@@ -427,6 +458,26 @@
                     }
                 });
             });
+
+            // $(document).on('change', '#store_item_id', function () {
+            //         var item = $('#store_item_id').val();
+            //         $.ajax({
+            //             headers: {
+            //                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            //             },
+            //             url: sys_base_url+'/maintenance/purchase_requests/get_last_entry',
+            //             dataType: 'json',
+            //             type: 'POST',
+            //             data: {
+            //                 last_entries: item,
+            //             },
+            //             success: function (response) {
+            //             },
+            //             error: function (){
+            //
+            //             }
+            //         });
+            // });
         });
     </script>
 @endsection
