@@ -96,6 +96,7 @@ return [
     'JobOrder' => 'Job Order',
     'stock' => 'Stock',
     'PR' => 'Purchase Request',
+    'PRItems'=>'Purchase Request Items',
 
 
     //Machines

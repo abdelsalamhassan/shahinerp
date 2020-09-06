@@ -13,6 +13,8 @@ use Modules\Maintenance\Entities\MaintenanceItem;
 use Modules\Maintenance\Entities\MaintenancePurchaseRequest;
 use Modules\Maintenance\Entities\maintenanceJobOrder;
 use Modules\Maintenance\Entities\MaintenanceRequest;
+use DB;
+use Modules\Maintenance\Entities\MaintenanceInvoice;
 
 class MaintenancePurchaseRequestController extends Controller
 {
@@ -82,30 +84,60 @@ class MaintenancePurchaseRequestController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Purchase Requests', 'Read')) {
             abort(403);
         }
-        $pageTitle = 'محتويات طلب الشراء';
+        $pageTitle = __('maintenance::maintenance.PRItems');
 
-        $storeItems = MaintenanceItem::with(['itemPrimaryUnit', 'itemSecondaryUnit', 'entries'
 
-        => function ($query) {
-           return $query->with(['MaintenanceInvoice' => function ($q)
-            {
-               return $q->distinct('supplier_id')->latest()->take(3);
-            }]);
-        }
-        ])->get();
-
+        $storeItems = MaintenanceItem::with(['itemPrimaryUnit', 'itemSecondaryUnit'])->get();
         $jobOrders = maintenanceJobOrder::where('is_closed', 0)->get();
         $maintenanceRequests = MaintenanceRequest::where('is_closed', 0)->get();
 
         $maintenancePurchaseRequest->load([
             'items.maintenanceItem.itemPrimaryUnit',
             'items.maintenanceItem.itemSecondaryUnit',
+            'items.maintenanceItem.entries.MaintenanceInvoice.supplier'
         ]);
+
+
+        $items = $maintenancePurchaseRequest->items;
+        dd($items);
         
       
 
-    dd($maintenancePurchaseRequest);
-        return view('maintenance::purchaseRequests.show', compact(['pageTitle', 'maintenancePurchaseRequest', 'storeItems', 'jobOrders', 'maintenanceRequests']));
+        
+    //     $itemHistories = MaintenanceEntry::with(['MaintenanceInvoice.supplier','item'])->whereIn('item_id',$maintenancePurchaseRequest->items()->pluck('id'))
+    //    ->latest()->get()->groupBy('item_id');
+
+        
+
+    //     $data = [];
+    //    foreach($itemHistories as $itemHistory){
+    //        for($itration=0;$itration<=2;$itration++ ){
+            
+    //        array_push($data,[
+    //                     "supplierName" => $itemHistory[$itration]->MaintenanceInvoice->supplier->supplier_name_en."/".$itemHistory[$itration]->MaintenanceInvoice->supplier->supplier_name_ar,
+    //                     "itemName" =>$itemHistory[$itration]->item->item_name_en."/".$itemHistory[$itration]->item->item_name_ar,
+    //                     "primaryPrice" =>$itemHistory[$itration]->primary_unit_price,
+    //                     "secondaryPrice" =>$itemHistory[$itration]->secondary_unit_price,
+    //                     "totalPrice" =>$itemHistory[$itration]->total_price,
+    //                 ]);       
+    //        }
+          
+    //     }
+    //     $collectionUnique = collect($data)->unique(function ($item) {
+    //             return $item['supplierName'].$item['itemName'];
+    //         });
+    //     $collectionGrouped =   $collectionUnique->groupBy('itemName');
+    //      dd($collectionGrouped);
+      
+    //    ->unique('MaintenanceInvoice.supplier_id')
+        // dd(MaintenanceInvoice::distinct('supplier_id')->pluck('supplier_id'));
+    //    $itemHistory = DB::table('maintenance_entries')->whereIn('item_id',$maintenancePurchaseRequest->items()->pluck('id'))->
+    //    Join('maintenance_invoices','maintenance_entries.invoice_id','maintenance_invoices.id')->
+    //    Join('maintenance_suppliers','maintenance_invoices.supplier_id','maintenance_suppliers.id')->
+    //    Join('maintenance_items','maintenance_entries.item_id','maintenance_items.id')->distinct('supplier_id')->select('*')->get();
+       dd($itemHistory);
+        
+        return view('maintenance::purchaseRequests.show', compact(['pageTitle', 'maintenancePurchaseRequest', 'storeItems', 'jobOrders', 'maintenanceRequests','itemHistory']));
     }
 
     /**
@@ -310,12 +342,7 @@ class MaintenancePurchaseRequestController extends Controller
         return response()->json($item);
     }
 
-    public function getLastEntry(Request $request)
-    {
-//        dd('hh');
-        $last_entries = MaintenanceEntry::with('item','MaintenanceInvoice.supplier')->distinct('MaintenanceInvoice.supplier_id')->latest()->take(3)->get();
-        return response()->json($last_entries);
-    }
+    
 
 
     public function closePurchaseRequest(Request $request, MaintenancePurchaseRequest $maintenancePurchaseRequest)

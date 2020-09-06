@@ -180,7 +180,7 @@
                         </div>
 
 
-                    @foreach($maintenancePurchaseRequest->items as $item)
+                    {{-- @foreach($maintenancePurchaseRequest->items as $item)
                         <div class="table-wrap mt-40">
                             <div class="table-responsive">
                                 <table class="table table-condensed table-hover table-bordered display txt-center">
@@ -206,7 +206,7 @@
                                 </table>
                             </div>
                         </div>
-                        @endforeach
+                    @endforeach --}}
 
 
 
