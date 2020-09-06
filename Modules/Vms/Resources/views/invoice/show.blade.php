@@ -271,6 +271,7 @@
                                     <thead class="bg-primary txt-light">
                                     <tr>
                                         <th>#</th>
+                                        <th>{{__('كود الصنف')}}</th>
                                         <th>{{__('vms::vehicle.item_type')}}</th>
                                         <th>{{__('vms::vehicle.part_number')}}</th>
                                         <th>{{__('vms::vehicle.trade_mark')}}</th>
@@ -296,6 +297,7 @@
                                     @forelse($purchaseInvoice->items as $item)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
+                                            <td>{{ $item->storeItem->item_code }}</td>
                                             <td>{{ $item->storeItem->itemType->item_type_name }}</td>
                                             <td>{{ $item->storeItem->item_specifications }}</td>
                                             <td>@if($item->storeItem->itemTrademark){{ $item->storeItem->itemTrademark->trademark_name }}@endif</td>
