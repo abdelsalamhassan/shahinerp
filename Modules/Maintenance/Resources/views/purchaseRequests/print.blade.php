@@ -141,6 +141,12 @@
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> {{__('maintenance::maintenance.item_name')}} </p>
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">Item Description</p>
             </th>
+             <th class="second_head_table" style="text-align:center;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">  {{__('maintenance::maintenance.photo')}} </p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">Item Photo</p>
+            </th>
+            
+
             <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> {{__('maintenance::maintenance.quantity')}}</p>
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">Request Quantity</p>
@@ -160,6 +166,13 @@
             <tr>
                 <td class="tbl_td">{{$loop->iteration}}</td>
                 <td class="tbl_td">{{ $item->maintenanceItem->item_name_en}}</td>
+                <td>
+                    <div class="col-md-6 offset-md-3 book-desc">
+                        <div class="card" style="transform: scale(1.2);">
+                            <img class="card-img-top" src="{{ url(Storage::url($item->MaintenanceItem->item_image)) }}" class="img-thumbnail" style="width: 80px;hight:80px;">
+                        </div>
+                    </div>
+                 </td>
                 <td class="tbl_td">{{ $item->quantity }}</td>
                 <td class="tbl_td">{{ $item->stock_quantity }}</td>
                 <td class="tbl_td">{{ $item->item_notes }}</td>

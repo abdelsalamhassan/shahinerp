@@ -2,15 +2,15 @@
 
 namespace Modules\Maintenance\Http\Controllers;
 
+use App\Employee;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Modules\Maintenance\Entities\MaintenanceEntry;
-use Modules\Maintenance\Entities\MaintenanceRequest;
 use Modules\Maintenance\Entities\MaintenanceIssueOrder;
 use Modules\Maintenance\Entities\maintenanceJobOrder;
-use App\Employee;
+use Modules\Maintenance\Entities\MaintenanceRequest;
 
 class MaintenanceIssueOrdersController extends Controller
 {
@@ -24,18 +24,16 @@ class MaintenanceIssueOrdersController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Issue Orders', 'Read') && !Auth::user()->hasPermission('Maintenance Issue Orders', 'Create')) {
             abort(403);
         }
-        $pageTitle = 'أوامر الصرف';
+        $pageTitle = __('maintenance::maintenance.issueOrders');
         $issueOrders = MaintenanceIssueOrder::with(['user'])->get();
         $jobOrders = maintenanceJobOrder::where('is_closed', 0)->get();
         $maintenanceRequests = MaintenanceRequest::where('is_accepted', true)->whereNull('is_finished')->get();
-        
+
         return view('maintenance::issues.orders', compact(['pageTitle', 'issueOrders', 'jobOrders', 'maintenanceRequests']));
     }
 
     /**
      * Store a newly created resource in storage.
-     *
-     * @param Request $request
      *
      * @return Response
      */
@@ -62,8 +60,8 @@ class MaintenanceIssueOrdersController extends Controller
             $type = null;
         }
 
-        $openOrder = MaintenanceIssueOrder::where('is_saved', 0)->where('type_id', $type)->where('type', $request->issueType)->get();
-        if (count($openOrder) > 0) {
+        $orders = MaintenanceIssueOrder::where('type_id', $type)->where('type', $request->issueType)->get();
+        if (count($orders) > 0) {
             return back()->withErrors(['error_msg' => ' لديك أمر صرف لنفس امر الصيانة او العمل']);
         }
         $orderNumber = date('Y').date('m').str_pad(1 + MaintenanceIssueOrder::withTrashed()->where('created_at', 'like', date('Y-m').'-%')->count(), 4, '0', STR_PAD_LEFT);
@@ -94,11 +92,12 @@ class MaintenanceIssueOrdersController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Issue Orders', 'Read')) {
             abort(403);
         }
-
-        $pageTitle = ' مستودع الصيانه';
-        $entries = MaintenanceEntry::whereHas(
-            'MaintenanceInvoice', function ($query) {
-                $query->where('is_accounting_approved', 1)->where('is_finance_approved', 1);
+        $pageTitle = __('maintenance::maintenance.inventory');
+        $userStorage = count(Auth()->user()->storeUsers) ? Auth()->user()->storeUsers()->pluck('maintenance_storage_id') : [];
+        // dd($userStorage);
+        $entries = MaintenanceEntry::whereIn('storage_id', $userStorage)->where('available_secondary_quantity', '<>', 0)
+            ->whereHas('MaintenanceInvoice', function ($query) {
+                $query->where('is_finance_approved', 1);
             }
         )->with(['item.itemSecondaryUnit'])->get();
         $maintenance_requests = MaintenanceRequest::with(['machine'])->get();

@@ -4,6 +4,7 @@ namespace Modules\Vms\Http\Controllers;
 
 use Carbon\Carbon;
 use function dd;
+use function doubleval;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
@@ -18,6 +19,8 @@ use Modules\Vms\Entities\VehicleMaintenanceJobOrder;
 use Modules\Vms\Entities\VehicleMaintenanceService;
 use Modules\Vms\Transformers\EntriesReportCollection;
 use Modules\Vms\Transformers\IssuesReportCollection;
+use Modules\Vms\Transformers\JobOrdersReportCollection;
+use Modules\Vms\Transformers\VehiclemaintenanceReportCollection;
 
 //use Modules\Vms\Transformers\IssuesReportCollection;
 
@@ -43,6 +46,8 @@ class VehicleReportController extends Controller
             'start_date' => 'required_if:type,date|date||nullable',
             'end_date' => 'required_if:type,date|date|after_or_equal:start_date|nullable',
         ]);
+        $start_date = $request->start_date;
+        $end_date   = $request->end_date;
         $is_totals_report = $request->chck_total_entries;
         //    Report For All Items
         if ($request->item == null) {
@@ -108,7 +113,7 @@ class VehicleReportController extends Controller
             }
         }
 
-        return view('vms::reports.entry', compact('is_totals_report', 'entries'));
+        return view('vms::reports.entry', compact(['is_totals_report', 'entries','start_date','end_date']));
     }
 
     public function issueReport(Request $request)
@@ -118,6 +123,8 @@ class VehicleReportController extends Controller
             'end_date' => 'required_if:type,date|date|after_or_equal:start_date|nullable',
         ]);
 
+        $start_date = $request->start_date;
+        $end_date   = $request->end_date;
         $is_totals_report = $request->chck_total_issues;
 
         if ($request->item == null) {
@@ -179,7 +186,7 @@ class VehicleReportController extends Controller
         }
 
 
-        return view('vms::reports.issue', compact('is_totals_report', 'issues'));
+        return view('vms::reports.issue', compact(['is_totals_report', 'issues','start_date','end_date']));
     }
 
     public function maintenanceServicesReport(Request $request)
@@ -188,6 +195,8 @@ class VehicleReportController extends Controller
             'start_date' => 'required_if:type,date|date||nullable',
             'end_date' => 'required_if:type,date|date|after_or_equal:start_date|nullable',
         ]);
+        $start_date = $request->start_date;
+        $end_date   = $request->end_date;
         if ($request->vehicle == null){
             if ($request->type == 'date') {
                 $services = VehicleMaintenanceService::whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)->endOfDay()])
@@ -200,7 +209,6 @@ class VehicleReportController extends Controller
             }
         }else
         {
-
             if ($request->type == 'date') {
 
                 $services = VehicleMaintenanceService::where('is_for_id', $request->vehicle)->whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)->endOfDay()])
@@ -214,18 +222,25 @@ class VehicleReportController extends Controller
             }
         }
 
-        return view('vms::reports.maintenanceServices', compact('services'));
+
+        if ($request->export_xls) {
+            return (new VehiclemaintenanceReportCollection($services))
+                ->downloadExcel(
+                    'ServicesReport.xlsx',
+                    $writerType = null,
+                    $headings = true
+                );
+        }
+        return view('vms::reports.maintenanceServices', compact(['services','start_date','end_date']));
 
     }
 
     public function JobOrderReport(Request $request)
     {
-
         $request->validate([
             'start_date' => 'required_if:type,date|date||nullable',
             'end_date' => 'required_if:type,date|date|after_or_equal:start_date|nullable',
         ]);
-        // dd($request->vehicle);
         if ($request->vehicle == null) {
             if ($request->type == 'date') {
                 $orders = VehicleMaintenanceJobOrder::/*where('is_closed', 1)->*/whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)->endOfDay()])
@@ -248,6 +263,15 @@ class VehicleReportController extends Controller
             }
 
         }
+
+        if ($request->export_xls) {
+            return (new JobOrdersReportCollection($orders))
+                ->downloadExcel(
+                    'JobOrdersReport.xlsx',
+                    $writerType = null,
+                    $headings = true
+                );
+        }
 //      dd($orders);
         return view('vms::reports.jobOrder', compact('orders'));
     }
@@ -261,22 +285,63 @@ class VehicleReportController extends Controller
         ]);
         $date = $request->reportDate;
         $data = [];
+        if ($request->export_xls) {
+            $data[] = [
+                'كود الصنف',
+                'وصف الصنف',
+                'وحدة الصنف',
+                'اجمالي الادخالات',
+                'سعر الادخالات',
+                'اجمالي الاخراجات',
+                'سعر الاخراجات',
+                'المتبقي',
+                'اجمالي السعر'
+            ];
+        }
+
         $items = StoreItem::with('itemEntries', 'itemIssues', 'itemUnit')->get();
         //dd($items);
 
         foreach ($items as $item) {
-            array_push($data, (object)([
-                'itemDescription' => $item->item_description_ar,
-                'itemUnit' => $item->itemUnit->item_unit_ar,
-                'itemIssueQuantity' => $item->itemIssues->where('created_at', '<', $date)->sum('quantity'),
-                'itemIssuePrice' => $item->itemIssues->where('created_at', '<', $date)->sum('total_price'),
-                'itemEntryQuantity' => $item->itemEntries->where('invoice_date', '<=', $date)->sum('quantity'),
-                'itemEntryPrice' => $item->itemEntries->where('invoice_date', '<=', $date)->sum('total_price'),
 
-            ]));
+            $issQ = doubleval($item->itemIssues()->whereDate('created_at', '<=', $date)->sum('quantity'));
+            $issP = doubleval($item->itemIssues()->whereDate('created_at', '<=', $date)->sum('total_price'));
+            $entQ = doubleval($item->itemEntries->where('invoice_date', '<=', $date)->sum('quantity'));
+            $entP = doubleval($item->itemEntries->where('invoice_date', '<=', $date)->sum('total_price'));
+            $remQ = $entQ - $issQ;
+            $remP = $entP - $issP;
+            if($request->export_xls){
+                array_push($data, [
+                    $item->item_code,
+                    $item->item_description_ar,
+                    $item->itemUnit->item_unit_ar,
+                    $entQ,
+                    $entP,
+                    $issQ,
+                    $issP,
+                    $remQ,
+                    $remP,
+                ]);
+            }else{
+                array_push($data, (object)([
+                    'itemCode' => $item->item_code,
+                    'itemDescription' => $item->item_description_ar,
+                    'itemUnit' => $item->itemUnit->item_unit_ar,
+                    'itemIssueQuantity' => $issQ,//$item->itemIssues()->whereDate('created_at', '<=', $date)->sum('quantity'),
+                    'itemIssuePrice' => $issP,//$item->itemIssues()->whereDate('created_at', '<=', $date)->sum('total_price'),
+                    'itemEntryQuantity' => $entQ,//$item->itemEntries->where('invoice_date', '<=', $date)->sum('quantity'),
+                    'itemEntryPrice' => $entP,//$item->itemEntries->where('invoice_date', '<=', $date)->sum('total_price'),
+
+                ]));
+            }
         }
-        //dd($data);
+
+//        dd($data);
         $data = collect($data);
+        if($request->export_xls){
+            return $data->downloadExcel('QuantitiesReport.xlsx');
+        }
+//        dd($data);
         $totalIssue = $data->sum(['itemIssuePrice']);
         $totalEntry = $data->sum(['itemEntryPrice']);
         $totalPrice = $totalEntry - $totalIssue;

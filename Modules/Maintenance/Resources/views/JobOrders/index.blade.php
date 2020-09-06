@@ -73,7 +73,7 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.invoices')}}</h6>
+                        <h6 class="panel-title txt-dark">{{__('maintenance::maintenance.jobOrder')}}</h6>
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -85,11 +85,11 @@
                                     <thead class="bg-primary txt-light">
                                         <tr>
                                             <th>#</th>
-                                            <th>{{__('vms::vehicle.vjob_number')}}</th>
+                                            <th>{{__('maintenance::maintenance.job_number')}}</th>
                                             <th>{{__('maintenance::maintenance.job_location')}}</th>
-                                            <th>{{__('vms::vehicle.vjob_date')}}</th>
-                                            <th>{{__('vms::vehicle.vjob_status')}}</th>
-                                            <th>{{--__('vms::vehicle.notes')--}}التكلفة الكلية</th>
+                                            <th>{{__('maintenance::maintenance.job_date')}}</th>
+                                            <th>{{__('maintenance::maintenance.job_status')}}</th>
+                                            <th>{{__('maintenance::maintenance.totalCost')}}</th>
                                             <th>{{__('vms::vehicle.added_by')}}</th>
                                             <th>{{__('vms::vehicle.added_date')}}</th>
                                             <th>{{__('vms::vehicle.options')}}</th>
@@ -105,9 +105,9 @@
                                             <td>{{$card->job_order_date}}</td>
                                             <td>
                                                 @if($card->is_closed)
-                                                    <span class="label label-danger font-15 bold">{{__('vms::vehicle.vjob_closed')}}</span>
+                                                    <span class="label label-danger font-15 bold">{{__('maintenance::maintenance.job_closed')}}</span>
                                                     @else
-                                                    <span class="label label-success font-15 bold">{{__('vms::vehicle.vjob_open')}}</span>
+                                                    <span class="label label-success font-15 bold">{{__('maintenance::maintenance.job_open')}}</span>
                                                 @endif
                                             </td>
                                             <td>{{$card->total_amount}}</td>

@@ -54,4 +54,9 @@ class MaintenanceRequest extends Model
     {
         return $this->hasMany(JobOrderWork::class,'type_id')->where('type','maintenanceMR');
     }
+    
+    public function issueOrder()
+    {
+        return $this->hasOne(MaintenanceIssueOrder::class, 'type_id')->where('type', 'maintenanceRequest');
+    }
 }

@@ -48,11 +48,11 @@ class MaintenanceIssueOrder extends Model
 
     public function jobOrder()
     {
-        return $this->belongsTo(MaintenanceJobOrder::class,'type_id');
+        return $this->belongsTo(MaintenanceJobOrder::class,'type_id')->where('type',  'maintenancejobOrder');
     }
     public function maintenanceRequest()
     {
-        return $this->belongsTo(MaintenanceRequest::class,'type_id');
+        return $this->belongsTo(MaintenanceRequest::class,'type_id')->where('type',  'maintenanceRequest');
     }
 
     public function getPriceAttribute()

@@ -67,7 +67,7 @@
 
 
             <hr class="light-grey-hr" />
-            <h6>{{__('إجمالى قيمة امر اخراج الكميات')}}  <strong style="color:red">{{$storeIssues->price}}  {{__('vms::vehicle.sar')}}</strong></h6>
+            <h6>{{__('maintenance::maintenance.totalIssues')}}  <strong style="color:red">{{$storeIssues->price}}  {{__('vms::vehicle.sar')}}</strong></h6>
             <hr class="light-grey-hr" />
         <!-- Issue Table -->
 

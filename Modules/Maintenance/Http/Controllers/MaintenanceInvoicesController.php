@@ -29,7 +29,7 @@ class MaintenanceInvoicesController extends Controller
         }
         $purchaseInvoices = MaintenanceInvoice::with(['supplier', 'user'])->get();
         $suppliers = MaintenanceSupplier::all();
-        $pageTitle = 'فواتير المشتريات';
+        $pageTitle = __('maintenance::maintenance.invoices');
 
         return view('maintenance::invoice.index', compact(['pageTitle', 'purchaseInvoices', 'suppliers']));
     }
@@ -106,8 +106,9 @@ class MaintenanceInvoicesController extends Controller
         }
         $pageTitle = __('maintenance::maintenance.Contents of the purchase invoice');
         $storeItems = MaintenanceItem::with(['itemPrimaryUnit', 'itemSecondaryUnit'])->get();
-        $requests = MaintenancePurchaseRequest::where('is_closed', '<>', '1')->where('is_approved', '1')->latest()->get();
-        $storages = MaintenanceStorage::all();
+        $requests = MaintenancePurchaseRequest::where('is_closed',null)->where('is_approved', '1')->latest()->get();
+        
+        $storages = Auth()->user()->storeUsers;
         $purchaseInvoice->load([
             'entryItems.item.itemPrimaryUnit',
             'entryItems.item.itemSecondaryUnit',
@@ -263,8 +264,7 @@ class MaintenanceInvoicesController extends Controller
     {
         if (!(
                  $purchaseInvoice->is_saved && (
-                 (($purchaseInvoice->is_accounting_approved === null) && Auth::user()->hasPermission('Maintenance Invoice Accountant Approval', 'Update')) ||
-                 (($purchaseInvoice->is_accounting_approved && $purchaseInvoice->is_finance_approved === null) && Auth::user()->hasPermission('Maintenance Invoice Finance Approval', 'Update'))
+                 ((!$purchaseInvoice->is_finance_approved) && Auth::user()->hasPermission('Maintenance Invoice Finance Approval', 'Update'))
              )
              )
          ) {
@@ -277,28 +277,26 @@ class MaintenanceInvoicesController extends Controller
 
         try {
             DB::beginTransaction();
-            if (($purchaseInvoice->is_accounting_approved === null) && Auth::user()->hasPermission('Maintenance Invoice Accountant Approval', 'Update')) {
-                // dd('test1');
-                $purchaseInvoice->is_accounting_approved = $request->is_approved;
-                $purchaseInvoice->accounting_approved_at = date('Y-m-d H:i:s');
-                $purchaseInvoice->accounting_approved_by = Auth::user()->id;
-                $purchaseInvoice->save();
-            } elseif (($purchaseInvoice->is_accounting_approved && $purchaseInvoice->is_finance_approved === null) && Auth::user()->hasPermission('Maintenance Invoice Finance Approval', 'Update')) {
+            if ((!$purchaseInvoice->is_finance_approved) && Auth::user()->hasPermission('Maintenance Invoice Finance Approval', 'Update')) {
                 $purchaseInvoice->is_finance_approved = $request->is_approved;
                 $purchaseInvoice->finance_approved_at = date('Y-m-d H:i:s');
                 $purchaseInvoice->finance_approved_by = Auth::user()->id;
-                $purchaseInvoice->save();
 
-                $entries = $purchaseInvoice->entryItems;
-                foreach ($entries as $entry) {
-                    $entry->is_approved = $request->is_approved;
+                if ($request->is_approved) {
+                    $entries = $purchaseInvoice->entryItems;
+                    foreach ($entries as $entry) {
+                        $entry->is_approved = $request->is_approved;
 
-                    if ($request->is_approved) {
-                        $entry->available_primary_quantity = $entry->primary_unit_quantity;
-                        $entry->available_secondary_quantity = $entry->secondary_unit_quantity;
+                        if ($request->is_approved) {
+                            $entry->available_primary_quantity = $entry->primary_unit_quantity;
+                            $entry->available_secondary_quantity = $entry->secondary_unit_quantity;
+                        }
+                        $entry->save();
                     }
-                    $entry->save();
+                }else{
+                    $purchaseInvoice->is_saved = false;
                 }
+                $purchaseInvoice->save();
             }
             DB::commit();
 

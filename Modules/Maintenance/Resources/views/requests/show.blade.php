@@ -217,54 +217,73 @@
                                     </ul>
                                     <div class="tab-content" id="job_order_work_tab">
                                         
-                                        <div id="human_work_table_table_tab" class="tab-pane fade  active in" role="tabpanel">
-                                            <div class="table-wrap">
-                                                <div class="table-responsive">
-                                                    <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
-                                                        <thead class="bg-primary txt-light">
-                                                        <tr>
-                                                            <th>#</th>
-                                                            <th>{{__('maintenance::maintenance.employeeData')}}</th>
-                                                            <th>{{__('maintenance::maintenance.workPerformed')}}</th>
-                                                            <th>{{__('maintenance::maintenance.workTime')}}</th>
-                                                            <th>{{__('maintenance::maintenance.hourCost')}}</th>
-                                                            <th>{{__('maintenance::maintenance.totalCost')}}</th>
-                                                            <th>{{__('maintenance::maintenance.added_by')}}</th>
-                                                            <th>{{__('maintenance::maintenance.created_at')}}</th>
-                                                            <th>{{__('maintenance::maintenance.options')}}</th>
-                                                        </tr>
-                                                        </thead>
+                                       <div id="human_work_table_table_tab" class="tab-pane fade  active in" role="tabpanel">
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <div class="panel panel-default border-panel card-view">
+                                                    <div class="panel-heading">
+                                                        <div class="pull-left">
+                                                            <h6 class="panel-title txt-dark">{{__('maintenance::maintenance.employeeCost')}}</h6>
+                                                        </div>
+                                                        <div class="clearfix"></div>
+                                                    </div>
+                                                    <div class="panel-wrapper collapse in">
+                                                        <div class="panel-body">
+                                                            <div class="table-wrap">
+                                                                <div class="table-responsive">
+                                                                    <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
+                                                                        <thead class="bg-primary txt-light">
+                                                                        <tr>
+                                                                            <th>#</th>
+                                                                            <th>{{__('maintenance::maintenance.employeeData')}}</th>
+                                                                            <th>{{__('maintenance::maintenance.workPerformed')}}</th>
+                                                                            <th>{{__('maintenance::maintenance.workTime')}}</th>
+                                                                            <th>{{__('maintenance::maintenance.hourCost')}}</th>
+                                                                            <th>{{__('maintenance::maintenance.totalCost')}}</th>
+                                                                            <th>{{__('maintenance::maintenance.added_by')}}</th>
+                                                                            <th>{{__('maintenance::maintenance.created_at')}}</th>
+                                                                            <th>{{__('maintenance::maintenance.options')}}</th>
+                                                                        </tr>
+                                                                        </thead>
 
-                                                        <tbody>
-                                                        @forelse($works as $work)
-                                                            <tr>
-                                                                <td>{{$loop->iteration}}</td>
-                                                                <td>{{$work->employee->employee_number}} - {{$work->employee->employee_name}}</td>
-                                                                <td>{{$work->work_description}}</td>
-                                                                <td style="direction: ltr !important;">{{str_pad($work->work_hours,2,'0',STR_PAD_LEFT)}} : {{str_pad($work->work_minutes,2,'0',STR_PAD_LEFT)}}</td>
-                                                                <td>{{$work->hour_salary}}</td>
-                                                                <td>{{$work->total_work_cost}}</td>
-                                                                <td>{{$work->user->name}}</td>
-                                                                <td>{{$work->created_at}}</td>
-                                                                <td>
-                                                                    @if(!$maintenanceRequest->is_closed)
-                                                                    <form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/JobWork/{{$work->id}}">
-                                                                        @csrf
-                                                                        @method('DELETE')
-                                                                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
-                                                                            <i class="fa fa-trash"></i>
-                                                                        </button>
-                                                                    </form>
-                                                                    @endif
-                                                                </td>
-                                                            </tr>
-                                                        @empty
-                                                        @endforelse
-                                                        </tbody>
-                                                    </table>
+                                                                        <tbody>
+                                                                            @forelse($works as $work)
+                                                                                <tr>
+                                                                                    <td>{{$loop->iteration}}</td>
+                                                                                    <td>{{$work->employee->employee_number}} - {{$work->employee->employee_name}}</td>
+                                                                                    <td>{{$work->work_description}}</td>
+                                                                                    <td style="direction: ltr !important;">{{str_pad($work->work_hours,2,'0',STR_PAD_LEFT)}} : {{str_pad($work->work_minutes,2,'0',STR_PAD_LEFT)}}</td>
+                                                                                    <td>{{$work->hour_salary}}</td>
+                                                                                    <td>{{$work->total_work_cost}}</td>
+                                                                                    <td>{{$work->user->name}}</td>
+                                                                                    <td>{{$work->created_at}}</td>
+                                                                                    <td>
+                                                                                        @if(!$maintenanceRequest->is_finished)
+                                                                                        <form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/request/JobWork/{{$work->id}}">
+                                                                                            @csrf
+                                                                                            @method('DELETE')
+                                                                                            <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
+                                                                                                <i class="fa fa-trash"></i>
+                                                                                            </button>
+                                                                                        </form>
+                                                                                        @endif
+                                                                                    </td>
+                                                                                </tr>
+                                                                            @empty
+                                                                            @endforelse
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>        
+                                                            <hr class="light-grey-hr" />
+                                                                <h6>{{__('maintenance::maintenance.workCost')}}  <strong style="color:red">{{doubleval($maintenanceRequest->works()->sum('total_work_cost'))}}  {{__('vms::vehicle.sar')}}</strong></h6>
+                                                            <hr class="light-grey-hr" />
                                                 </div>
                                             </div>
                                         </div>
+                                    </div>
                                         @if($storeIssues)
                                         <div id="issue_quantities_table_tab" class="tab-pane fade " role="tabpanel"> 
                                         @include('maintenance::issues.issues')
@@ -285,15 +304,15 @@
                                             <div class="row">
                                                 <div class="form-group col-md-6">
                                                     <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.work_performed')}}</label>
-                                                    <textarea name="work_performed" id="work_performed"  class="form-control" rows="5" style="resize: none;" @if($maintenanceRequest->is_finished) disabled @endif required>{{$maintenanceRequest->work_performed}}</textarea>
+                                                    <textarea name="work_performed" id="work_performed"  class="form-control" rows="5" style="resize: none;" @if($maintenanceRequest->is_finished) disabled @endif required value="{{old('work_performed')}}">{{$maintenanceRequest->work_performed}}</textarea>
                                                 </div>
                                                 <div class="form-group col-md-6">
                                                     <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.inspection_after_work')}}</label>
-                                                    <textarea name="inspection_after_work"  id="inspection_after_work" class="form-control" rows="5" style="resize: none;" @if($maintenanceRequest->is_finished) disabled @endif required>{{$maintenanceRequest->inspection_after_work}}</textarea>
+                                                    <textarea name="inspection_after_work"  id="inspection_after_work" class="form-control" rows="5" style="resize: none;" @if($maintenanceRequest->is_finished) disabled @endif required value="{{old('inspection_after_work')}}">{{$maintenanceRequest->inspection_after_work}}</textarea>
                                                 </div>
                                             </div>
                                         </div>
-                                    @if(!$maintenanceRequest->is_finished && ($maintenanceRequest->issueOrder || count($maintenanceRequest->works)>0 ))
+                                    @if(!$maintenanceRequest->is_finished&& ($maintenanceRequest->issueOrder || count($maintenanceRequest->works)>0 ))
                                         <div class="form-group mb-0 text-center">
                                             
                                             <button type="submit" class="btn btn-success btn-lg btn-anim submit_button" > 
@@ -335,6 +354,27 @@
             $('.js-switch-1').each(function() {
                 new Switchery($(this)[0], {
                     color: '#7c8bc7', jackColor: '#9decff' ,disabled:false
+                });
+            });
+
+             $('button.frm_del_vClassification_submit').click(function(){
+                var clickedButton = $(this);
+                swal({
+                    title: '{{__('vms::vehicle.delete_query')}}',
+                    text: '{{__('vms::vehicle.delete_body')}}',
+                    type: "warning",
+                    showCancelButton: true,
+                    dangerMode: true,
+                    confirmButtonText: '{{__('vms::vehicle.delete_element')}}',
+                    confirmButtonColor: "red",
+                    cancelButtonText: '{{__('vms::vehicle.cancel')}}',
+                    closeOnConfirm: false
+                }, function(isConfirmed){
+                    if(isConfirmed){
+                        clickedButton.closest('form').submit();
+                    }else{
+                        return false;
+                    }
                 });
             });
 
@@ -409,6 +449,27 @@
                         return false;
                     }
                 });//end of swal notification
+            });
+
+            $('body').on('click','button.IssueSaveBtn',function () {
+                var clickedButton = $(this);
+                swal({
+                        title: 'امر اخراج الكميات', 
+                        text: 'هل متأكد من حفظ امر اخراج الكميات ؟',
+                        type: "warning",
+                        showCancelButton: true,
+                        dangerMode: true,
+                        confirmButtonText: '{{__('vms::vehicle.save')}}',
+                        confirmButtonColor: "primary",
+                        cancelButtonText: '{{__('vms::vehicle.cancel')}}',
+                        closeOnConfirm: false
+                    }, function(isConfirmed){
+                        if(isConfirmed){
+                            clickedButton.closest('form').submit();
+                        }else{
+                            return false;
+                        }
+                });
             });
 
         });

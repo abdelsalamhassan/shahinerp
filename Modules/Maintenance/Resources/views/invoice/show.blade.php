@@ -164,7 +164,7 @@
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
                                             <td>{{ $item->item->item_description }}</td>
-                                            
+
                                             <td>{{ @$item->PurchaseRequest ?  $item->PurchaseRequest->request_number : null}}</td>
                                             <td>{{ $item->primary_unit_quantity }} {{$item->item->itemPrimaryUnit->unit_name_en}}</td>
                                             <td>{{ $item->secondary_unit_quantity }} {{$item->item->itemSecondaryUnit->unit_name_en}}</td>
@@ -201,8 +201,8 @@
                             <div class="col-sm-4">
                             </div>
                             <div class="col-sm-4 text-center">
-                                @if((!$purchaseInvoice->is_saved) || ($purchaseInvoice->is_saved && $purchaseInvoice->is_finance_approved===null))
-                                    <form class="inline-block" style="width: 75%;" method="post" action="{{url('/maintenance')}}/Invoices/{{$purchaseInvoice->id}}/@if(!$purchaseInvoice->is_saved){{'save'}}@elseif($purchaseInvoice->is_saved && $purchaseInvoice->is_finance_approved===null){{'approve'}}@endif">
+                                @if((!$purchaseInvoice->is_saved) || ($purchaseInvoice->is_saved && !$purchaseInvoice->is_finance_approved))
+                                    <form class="inline-block" style="width: 75%;" method="post" action="{{url('/maintenance')}}/Invoices/{{$purchaseInvoice->id}}/@if(!$purchaseInvoice->is_saved){{'save'}}@elseif($purchaseInvoice->is_saved && !$purchaseInvoice->is_finance_approved){{'approve'}}@endif">
                                         @csrf
                                 @endif
                                         <div class="form-group">
@@ -218,13 +218,7 @@
                                             </div>
                                         @endif
 
-
-                                        @if(
-                                            $purchaseInvoice->is_saved && (
-                                                (($purchaseInvoice->is_accounting_approved === null)    /*&& Auth::user()->hasPermission('Maintenance Invoice Account Approval','Update')*/) ||
-                                                (($purchaseInvoice->is_accounting_approved              && $purchaseInvoice->is_finance_approved === null)        /*&& Auth::user()->hasPermission('Maintenance Invoice Finance Approval','Update')*/)
-                                            )
-                                        )
+                                        @if( $purchaseInvoice->is_saved && ((!$purchaseInvoice->is_finance_approved) && Auth::user()->hasPermission('Maintenance Invoice Finance Approval','Update')) )
                                             <div class="form-group inline-block">
                                                 <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.Do you agree with the entered purchase invoice?')}}</label>
                                                 <div class="radio-list">
@@ -248,7 +242,7 @@
                                             </button>
                                         @endif
 
-                                @if((!$purchaseInvoice->is_saved) || ($purchaseInvoice->is_saved && $purchaseInvoice->is_finance_approved===null))
+                                @if((!$purchaseInvoice->is_saved) || ($purchaseInvoice->is_saved && !$purchaseInvoice->is_finance_approved))
                                     </form>
                                 @endif
 

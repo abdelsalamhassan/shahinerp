@@ -26,7 +26,7 @@ class MaintenancePurchaseRequestController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Purchase Requests', 'Read') && !Auth::user()->hasPermission('Maintenance Purchase Requests', 'Create')) {
             abort(403);
         }
-        $pageTitle = 'طلبات الصيانة';
+        $pageTitle = __('maintenance::maintenance.PR');
         $purhacseRequests = MaintenancePurchaseRequest::with(['user'])->get();
 
         return view('maintenance::purchaseRequests.index', compact(['pageTitle', 'purhacseRequests']));

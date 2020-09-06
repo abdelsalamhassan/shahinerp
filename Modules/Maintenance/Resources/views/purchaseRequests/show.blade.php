@@ -214,7 +214,7 @@
                         <div class="row">
                             <div class="col-sm-4">
                             </div>
-                            @if($maintenancePurchaseRequest->is_cfo_approved && !$maintenancePurchaseRequest->is_closed)
+                            @if($maintenancePurchaseRequest->is_approved && !$maintenancePurchaseRequest->is_closed)
                             <div class="col-sm-4 text-center">
                                 <form class="inline-block" style="width: 75%;" method="post" action="{{url('/maintenance')}}/closePR/{{$maintenancePurchaseRequest->id}}">
                                     @csrf

@@ -66,11 +66,12 @@ class User extends Authenticatable
     }
 
 
-    public function userMachines()
+    public function userMachines() ///return Machines Objects
     {
         return $this->belongsToMany(MaintenanceMachine::class,'maintenance_user_machines');
     }
-    public function storeUsers()
+
+    public function storeUsers() ///return Stores Objects
     {
         return $this->belongsToMany(MaintenanceStorage::class,'store_users');
     }
@@ -79,5 +80,5 @@ class User extends Authenticatable
     {
        return $this->hasMany(MaintenanceRequest::class,'added_by');
     }
-    
+   
 }

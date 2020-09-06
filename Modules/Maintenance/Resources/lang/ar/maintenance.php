@@ -95,6 +95,7 @@ return [
     'MaintenanceRequest' => 'طلب الصيانة',
     'JobOrder' => 'امر العمل',
     'stock' => 'التخزين',
+    'PR' => 'طلب الشراء',
 
     //Machines
     'add_machine' => 'اٍضافة ماكينه',
@@ -134,25 +135,24 @@ return [
     'new_issue' => 'امر صرف جديد',
     'issue_order_number' => 'رقم امر الصرف',
     'issue_order_date' => 'تاريخ امر الصرف',
+    'issueOrders' => ' اوامر الصرف',
     'order_cost' => 'تكلفة طلب المستودع',
     'order_saved' => 'حفظ امر الصرف',
     'issue_order_must_saved' => 'غير معرف يجب حفظ امر الصرف',
     'agree_issue_order' => ' هل توافق على امر اخراج الكميات ؟',
 
     //Invoices
-
-
+    'invoices'=>'فواتير المشتريات',
     'QuantityPrimaryUnit' => 'الكمية-وحدة أساسية',
     'QuantitySecondaryUnit' => 'الكمية-وحدة فرعية',
     'ConversionFactor' => 'معامل التحويل',
-    'ExpirationDate'=> 'تاريخ إنتهاء الصلاحية',
+    'ExpirationDate' => 'تاريخ إنتهاء الصلاحية',
     'PricePrimaryUnit' => 'السعر -وحدة أساسيه',
     'PriceSecondaryUnit' => 'السعر -وحدة فرعيه',
     'The total value of the invoice' => 'إجمالى قيمة الفاتورة',
     'The total price of the invoice' => 'اجمالى سعر الفاتوره',
     'Contents of the purchase invoice' => 'محتويات فاتورة المشتريات',
     'Do you agree with the entered purchase invoice?' => 'هل توافق على فاتورة الشراء المدخلة ؟',
-
 
     //Entries
     'reservation' => 'المحجوزات',
@@ -186,6 +186,8 @@ return [
     'manufacturers' => 'صناع المكينات',
 
     //JobOrder
+    'jobOrder' => 'امر العمل',
+    'jobOrders' => 'اوامر العمل',
     'job_location' => 'مكان العمل',
     'maintenanceCards' => 'كروت الصيانة',
     'create_work_location' => 'اضافة مكان عمل',
@@ -227,6 +229,13 @@ return [
     'addService' => 'اضافة خدمة',
     'itemPartsServices' => 'المواد و الخدمات المستهلكة',
     'JODetails' => 'تفاصيل أمر العمل',
+    'job_closed' => 'امر العمل مغلق',
+    'job_open' => 'امر العمل مفتوح',
+    'job_date' => 'تاريخ العمل',
+    'job_status' => 'حالة امر العمل',
+    'JODetailsStarted' => 'تفاصيل بدأ العمل',
+    'JODetailsFinished' => 'تفاصيل انهاء العمل',
+    'jobOrderCost' => 'تكلفة طلب العمل',
 
     //Request
     'add_new_request' => 'طلب جديد',
@@ -267,6 +276,7 @@ return [
     'MRDetails' => 'تفاصيل امر الصيانة',
     'RDetails' => 'طلب الصيانة',
     'job_order_problem' => 'المشكلة المبلغ عنها',
+    'MRProblem' => 'المشكلة المبلغ عنها',
     'inspection_before_work' => 'تقرير الفحص المبدئي',
     'work_performed' => 'تقرير العمل المنجز',
     'inspection_after_work' => 'تقرير الصيانة النهائي',
@@ -280,4 +290,9 @@ return [
     'rejected_at' => 'رفضت في :',
     'printMR' => 'طباعة طلب الصيانة',
     'finishMR' => 'انهاء الصيانة',
+    'inventory' => 'المخزن',
+    'totalIssues' => 'اجمالي الاخراجات',
+    'workCost' => 'اجمالي قيمة العمل',
+    'recieved_by' => 'استلم من قبل :',
+    'employeeCost' => 'تكلفة العمالة',
 ];

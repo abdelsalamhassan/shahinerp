@@ -57,7 +57,7 @@
                                                     <input type="file" name="invoice_attachment" id="invoice_attachment" required>
                                                 </span><a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text">{{__('vms::vehicle.delete')}}</span></a>
                                             </div>
-                                        </div> 
+                                        </div>
                                     </div>
                                     <div class="row">
                                         <div class="form-group col-md-4">
@@ -120,16 +120,12 @@
                                             <td>
                                                 @if(!$invoice->is_saved)
                                                     <span class="label label-default font-15 bold">{{__('vms::vehicle.under_construction')}}</span>
-                                                @elseif($invoice->is_saved && $invoice->is_accounting_approved === null)
-                                                    <span class="label label-primary font-15 bold">{{__('بإنتظار تأكيد محاسب الصيانة')}}</span>
-                                                @elseif(!$invoice->is_accounting_approved)
-                                                    <span class="label label-danger font-15 bold">{{__('رفضت من محاسب الصيانة')}}</span>
-                                                @elseif($invoice->is_accounting_approved && $invoice->is_finance_approved === null)
-                                                    <span class="label label-primary font-15 bold">{{__('بإنتظار موافقة الإدارة المالية')}}</span>
+                                                @elseif($invoice->is_finance_approved === null)
+                                                    <span class="label label-primary font-15 bold">{{__('vms::vehicle.inv_wait_fin_mng')}}</span>
                                                 @elseif(!$invoice->is_finance_approved)
-                                                    <span class="label label-danger font-15 bold">{{__('رفضت من قبل الإدارة المالية')}}</span>
+                                                    <span class="label label-danger font-15 bold">{{__('vms::vehicle.inv_fin_mng_rej')}}</span>
                                                 @elseif($invoice->is_finance_approved)
-                                                    <span class="label label-success font-15 bold">{{__('تمت موافقة الإدارة المالية')}}</span>
+                                                    <span class="label label-success font-15 bold">{{__('vms::vehicle.inv_fin_mng_aprv')}}</span>
                                                 @endif
                                             </td>
                                             <td>{{$invoice->invoice_notes}}</td>

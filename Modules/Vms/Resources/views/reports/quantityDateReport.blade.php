@@ -5,7 +5,7 @@
     <style>
 
     .foot{
-    background:#eee;font-size: 17 !important;
+    background:#eee;font-size:17px !important;
     font-family: 'Open Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif!important;
     font-weight: bolder!important;
     color: red!important;
@@ -16,7 +16,7 @@
         <table style="width:100%;font-family:tahoma;font-size:13px;" cellpadding="0" cellspacing="0" border="0">
             <thead>
             <tr>
-                <th colspan="9" class="head_table" style="text-align:center;">
+                <th colspan="10" class="head_table" style="text-align:center;">
                     <p style="font-size:15px;font-family:Droidkufi;"> Item Report تقرير الأصناف</p>
                     <p style="font-size:12px;margin-top:-10px;">
                          {{$date." :"}}  تـاريـخ الاسـتــعلام عـن حـركــات الاصنـاف حـتـى تاريـخ  </p>
@@ -26,6 +26,10 @@
                 <th class="second_head_table" style="text-align:center;">
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">الرقم</p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">#</p>
+                </th>
+                <th class="second_head_table" style="text-align:center;">
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> كود الصنف</p>
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
                 </th>
                 <th class="second_head_table" style="text-align:center;">
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> وصف الصنف </p>
@@ -65,6 +69,7 @@
             @forelse($data as $item)
                 <tr>
                     <td class="tbl_td">{{$loop->iteration}}</td>
+                    <td class="tbl_td">{{$item->itemCode}}</td>
                     <td class="tbl_td">{{$item->itemDescription}}</td>
                     <td class="tbl_td">{{$item->itemUnit}}</td>
                     <td class="tbl_td">{{round($item->itemEntryQuantity,4) }}</td>

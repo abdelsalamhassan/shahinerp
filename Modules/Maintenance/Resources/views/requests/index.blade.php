@@ -51,9 +51,9 @@
                                     <select name="maintenance_machine_id" id="maintenance_machine_id" class="select2"
                                             style="direction: ltr">
                                         <option value="">{{__('maintenance::maintenance.machine_has_problem')}} </option>
-                                        @foreach($user_machines as $machine)
-                                            <option value="{{$machine->maintenance_machine_id}}"
-                                                    @if($machine->maintenance_machine_id == old('maintenance_machine_id')) selected @endif > {{$machine->machine->machine_description}}
+                                        @foreach($machines as $machine)
+                                            <option value="{{$machine->id}}"
+                                                    @if($machine->id == old('maintenance_machine_id')) selected @endif > {{$machine->machine_description}}
                                             </option>
                                         @endforeach
                                     </select>
@@ -122,6 +122,7 @@
                                     <th>{{__('maintenance::maintenance.request_condition')}} </th>
                                     <th>{{__('maintenance::maintenance.machine_photo')}} </th>
                                     <th>{{__('maintenance::maintenance.is_fixed')}} </th>
+                                    <th>{{__('maintenance::maintenance.added_by')}} </th>
                                     <th>{{__('maintenance::maintenance.created_at')}} </th>
                                     <th>{{__('maintenance::maintenance.options')}} </th>
                                 </tr>
@@ -186,6 +187,7 @@
 
                                         </td>
                                       
+                                        <td>{{$request->formanCreator->name}}</td>
                                         <td>{{$request->created_at}}</td>
                                         <td>
                                             <a href="{{url('/maintenance')}}/request/{{$request->id}}" target="_blank">
@@ -193,7 +195,7 @@
                                                         <i class="fa fa-folder-open"></i>
                                                     </button>
                                                 </a>
-                                            @if(!$request->is_accepted)
+                                            @if($request->is_accepted === null)
                                             <a href="{{url('/maintenance')}}/request/{{$request->id}}/edit">
                                                 <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                     <i class="fa fa-pencil"></i>
