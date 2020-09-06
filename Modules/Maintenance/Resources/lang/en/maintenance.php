@@ -245,6 +245,7 @@ return [
     'JODetailsStarted'=>'Job Order Details Started',
     'JODetailsFinished'=>'Job Order Details Finished',
     'jobOrderCost'=> 'Job Order Cost',
+    'minutes'=>'Minutes',
     //Request
     'add_new_request' => ' New Request',
     'machine_name' => 'Machine Name ',
@@ -303,6 +304,8 @@ return [
     'workCost'=> "Work Cost",
     "recieved_by"=> "Recieved By",
     'employeeCost'=> 'Employee Cost',
+    'finished_at'=>'Finished At',
+    'finished_by'=>'Finished By',
     
 
 ];

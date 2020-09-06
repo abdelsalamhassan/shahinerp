@@ -79,7 +79,7 @@
                             <div class="row">
                                 <div class="form-group col-md-12">
                                         <label for="problem">{{__('maintenance::maintenance.problem')}}  </label>
-                                        <textarea type="text" name="problem" class="form-control input-lg"   rows="10">{{old('problem')}}</textarea>
+                                <textarea type="text" name="problem" class="form-control input-lg" rows="10">{{old('problem')}}</textarea>
                                 </div>
                             </div>
                             <div class="row">
