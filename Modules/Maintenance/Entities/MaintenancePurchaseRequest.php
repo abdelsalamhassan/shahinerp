@@ -51,7 +51,10 @@ class MaintenancePurchaseRequest extends Model
     {
         return $this->belongsTo(User::class, 'saved_by');
     }
-
+    public function purchaseManager()
+    {
+        return $this->belongsTo(User::class, 'approved_by');
+    }
     public function financeManager()
     {
         return $this->belongsTo(User::class, 'approved_by');
