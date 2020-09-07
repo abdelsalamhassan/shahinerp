@@ -88,6 +88,7 @@ class MaintenancePurchaseRequestController extends Controller
             'items.maintenanceItem.itemPrimaryUnit',
             'items.maintenanceItem.itemSecondaryUnit',
             'items.maintenanceItem.entries.MaintenanceInvoice.supplier',
+            'items.maintenanceItem.entries',
         ]);
         
         $itemGrouped = $this->itemHistory($maintenancePurchaseRequest->items()->pluck('id'));
