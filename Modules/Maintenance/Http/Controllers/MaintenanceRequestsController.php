@@ -304,6 +304,10 @@ class MaintenanceRequestsController extends Controller
             'inspection_after_work' => 'string|required',
         ]);
 
+        if (!$maintenanceRequest->job_order_problem || !$maintenanceRequest->inspection_before_work || !$maintenanceRequest->work_performed || !$maintenanceRequest->inspection_after_work ) {
+            return back()->withErrors(['error_msg' => 'Please fill all job information and make sure job order is not closed']);
+        }
+
         //if request is finish or received you can reopen request
         if ($maintenanceRequest->issueOrder->is_saved) {
             /////////reset Request Record to Add Jobs, Workers and manage Maintenance again //////////
@@ -348,10 +352,6 @@ class MaintenanceRequestsController extends Controller
     {
         if (!Auth::user()->hasPermission('Maintenance Request Close', 'Update')) {
             abort(403);
-        }
-
-        if (!$maintenanceRequest->job_order_problem || !$maintenanceRequest->inspection_before_work || !$maintenanceRequest->work_performed || !$maintenanceRequest->inspection_after_work || $maintenanceRequest->is_closed) {
-            return back()->withErrors(['error_msg' => 'Please fill all job information and make sure job order is not closed']);
         }
 
         $maintenanceRequest->is_closed = true;
@@ -420,7 +420,7 @@ class MaintenanceRequestsController extends Controller
         $reportTitle_en = 'Machine Maintenance Request';
         $storeName_en = 'Maintenance Store';
         $storeIssues = $maintenanceRequest->issueOrder ? $maintenanceRequest->issueOrder->issues->load(['item']) : [];
-        $maintenanceRequest->load(['formanCreator','maintenanceLabor','formanReceiver','maintenanceEngineer', 'works.user', 'works.employee']);
+        $maintenanceRequest->load(['formanCreator', 'maintenanceLabor', 'formanReceiver', 'maintenanceEngineer', 'works.user', 'works.employee']);
         $works = $maintenanceRequest->works()->with(['employee', 'user'])->get();
 
         return view('maintenance::requests.print', compact(['reportTitle', 'storeName', 'reportTitle_en', 'storeName_en', 'maintenanceRequest', 'storeIssues',  'works']));
