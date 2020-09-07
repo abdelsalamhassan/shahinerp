@@ -42,9 +42,9 @@ class SupplierController extends Controller
         $request->validate([
            'supplier_name_ar' => 'required|unique:maintenance_suppliers|string|min:2',
            'supplier_name_en' => 'required|unique:maintenance_suppliers|string|min:2',
-           'supplier_phone'=>'required|unique:maintenance_suppliers|numeric|min:9',
+           'supplier_phone'=>'nullable|unique:maintenance_suppliers|numeric',
            'supplier_address' => 'required|string|min:2',
-           'supplier_website' => [ 'unique:maintenance_suppliers','required', 'url', 'regex:/((http:|https:)\/\/)[^\/]+/']
+           'supplier_website' => [ 'unique:maintenance_suppliers','nullable', 'url', 'regex:/((http:|https:)\/\/)[^\/]+/']
         ]);
 
 
@@ -97,7 +97,8 @@ class SupplierController extends Controller
           Rule::unique('maintenance_suppliers')->ignore($supplier->id),
            ],
            'supplier_address'=> 'required',
-           'supplier_website'=>['required', 'url', 'regex:/((http:|https:)\/\/)[^\/]+/'],
+           'supplier_phone'=>'nullable|numeric|unique:maintenance_suppliers'.$supplier->id,
+           'supplier_website'=>'nullable|url|regex:/((http:|https:)\/\/)[^\/]+/|unique:maintenance_suppliers'.$supplier->id,
         ]);
 
 
