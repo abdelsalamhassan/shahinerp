@@ -105,7 +105,7 @@
                                         </div>
                                     </div>
                                     <div class="row">
-                                        <div class="form-group col-md-7">
+                                        <div class="form-group col-md-12">
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.notes')}}</label>
                                             <textarea name="entry_notes" id="entry_notes" class="form-control" rows="3" style="resize: none;">@if(old('entry_notes')){{ old('entry_notes') }}@endif</textarea>
                                         </div>
