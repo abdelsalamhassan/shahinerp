@@ -249,22 +249,23 @@
 @endforelse
 
 
-<br><br>
-<div id="sign_footer" style="direction: ltr !important;padding-top: 33px;">
-    <table style="width:100%;font-family:Tahoma;">
-        {{--<tr><td colspan="7" style="height:24px;text-align:center;"></td></tr>--}}
+<br>
+<div id="sign_footer" style="direction: ltr !important;padding-bottom: 3px;">
+    <table style="/*-width:100%;font-family:Tahoma;*/padding-bottom:300px;padding-left:355px;">
+        <tr style="width:191px;height:20px; padding-right:200px;padding-bottom: 100px;">
+            <td style="width:120px;height:20px;text-align:center;padding-top:14px;padding-right:165px;">@if($maintenancePurchaseRequest->is_stores_approved) {{$maintenancePurchaseRequest->storeKeeper->name}}@endif</td>
+            <br> <td style="padding-top:14px;padding-right:165px;">@if($maintenancePurchaseRequest->is_purchases_approved) {{$maintenancePurchaseRequest->purchaseManager->name}}@endif</td>
+        </tr>
         <tr>
-            <td style="width:53px;height:20px;text-align:center;"></td>
-            <td style="width:180px;height:20px;text-align:center;padding-top:5px;padding-left:110px;">@if($maintenancePurchaseRequest->is_stores_approved) {{$maintenancePurchaseRequest->storeKeeper->name}}@endif</td>
-            <td style="width:180px;height:20px;text-align:center;padding-top:3px;padding-right:130px; ">@if($maintenancePurchaseRequest->is_purchases_approved) {{$maintenancePurchaseRequest->purchaseManager->name}}@endif</td>
-
+            <td style="padding-top: 20px;">@if($maintenancePurchaseRequest->is_stores_approved) {{$maintenancePurchaseRequest->stores_approved_at}}@endif</td>
+            <td style="padding-top: 30px;padding-left: 10px;">@if($maintenancePurchaseRequest->is_purchases_approved) {{$maintenancePurchaseRequest->purchases_approved_at}}@endif</td>
+        </tr>
         {{--<td style="width:191px;height:20px;text-align:center;"></td>--}}
         {{--<td style="width:80px;height:20px;text-align:center;"></td>--}}
         {{--<td style="width:168px;height:20px;text-align:center;font-size:12px;"></td>--}}
         {{--<td style="width:168px;height:20px;text-align:center;font-size:12px;">{{$maintenancePurchaseRequest->created_at}}@if($maintenancePurchaseRequest->is_saved) <br /> {{$maintenancePurchaseRequest->saved_at}}@endif</td>--}}
         {{--<td style="width:50px;height:20px;text-align:center;"></td>--}}
         {{--<td style="width:180px;height:20px;text-align:center;padding-top:5px;">@if($maintenancePurchaseRequest->is_approved) {{$maintenancePurchaseRequest->financeManager->name}}@endif</td>--}}
-        {{--<td style="height:20px;text-align:center;padding-left: 50px;font-size:12px;">@if($maintenancePurchaseRequest->is_approved) {{$maintenancePurchaseRequest->approved_at}}@endif</td>--}}
         {{--</tr>--}}
 
     </table>
