@@ -88,9 +88,10 @@ class MaintenancePurchaseRequestController extends Controller
             'items.maintenanceItem.itemPrimaryUnit',
             'items.maintenanceItem.itemSecondaryUnit',
             'items.maintenanceItem.entries.MaintenanceInvoice.supplier',
-            'items.maintenanceItem.entries',
+            // 'items.maintenanceItem.lastEntries',
+            // 'items.entryItems',
         ]);
-        
+        // dd($maintenancePurchaseRequest->items);
         $itemGrouped = $this->itemHistory($maintenancePurchaseRequest->items()->pluck('id'));
 
         return view('maintenance::purchaseRequests.show', compact(['pageTitle', 'maintenancePurchaseRequest', 'storeItems', 'jobOrders', 'maintenanceRequests', 'itemGrouped']));

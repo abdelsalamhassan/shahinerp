@@ -242,8 +242,8 @@
 
                             @else
                             <div class="col-sm-4 text-center">
-                                @if((!$maintenancePurchaseRequest->is_saved) || ($maintenancePurchaseRequest->is_saved && $maintenancePurchaseRequest->is_approved===null))
-                                    <form class="inline-block" style="width: 75%;" method="post" action="{{url('/maintenance')}}/purchase_requests/{{$maintenancePurchaseRequest->id}}/@if(!$maintenancePurchaseRequest->is_saved){{'save'}}@elseif($maintenancePurchaseRequest->is_saved && $maintenancePurchaseRequest->is_approved===null){{'approve'}}@endif">
+                                @if((!$maintenancePurchaseRequest->is_saved) || ($maintenancePurchaseRequest->is_saved && $maintenancePurchaseRequest->is_purchases_approved===null))
+                                    <form class="inline-block" style="width: 75%;" method="post" action="{{url('/maintenance')}}/purchase_requests/{{$maintenancePurchaseRequest->id}}/@if(!$maintenancePurchaseRequest->is_saved){{'save'}}@elseif($maintenancePurchaseRequest->is_saved && $maintenancePurchaseRequest->is_purchases_approved===null){{'approve'}}@endif">
                                         @csrf
                                 @endif
                                         <div class="form-group">
@@ -261,7 +261,7 @@
                                         @if(
                                             $maintenancePurchaseRequest->is_saved
                                             && (
-                                               (($maintenancePurchaseRequest->is_approved === null)    && Auth::user()->hasPermission('Stores Approval','Update'))||
+                                               (($maintenancePurchaseRequest->is_stores_approved === null)    && Auth::user()->hasPermission('Stores Approval','Update'))||
                                                (($maintenancePurchaseRequest->is_stores_approved       && $maintenancePurchaseRequest->is_purchases_approved === null)        && Auth::user()->hasPermission('Purchases Approval','Update'))
                                             //    (($maintenancePurchaseRequest->is_purchases_approved    && $maintenancePurchaseRequest->is_finance_approved === null           && Auth::user()->hasPermission('Finance Approval','Update')))||
                                             //    (($maintenancePurchaseRequest->is_finance_approved      && $maintenancePurchaseRequest->is_cfo_approved === null               && Auth::user()->hasPermission('CFO Approval','Update'))) ||
@@ -300,7 +300,7 @@
                                             </div>
                                         @endif
 
-                                @if((!$maintenancePurchaseRequest->is_saved) || ($maintenancePurchaseRequest->is_saved && $maintenancePurchaseRequest->is_approved===null))
+                                @if((!$maintenancePurchaseRequest->is_saved) || ($maintenancePurchaseRequest->is_saved && $maintenancePurchaseRequest->is_purchases_approved===null))
                                     </form>
                                 @endif
 
