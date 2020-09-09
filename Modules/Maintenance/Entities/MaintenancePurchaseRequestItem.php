@@ -32,4 +32,11 @@ class MaintenancePurchaseRequestItem extends Model
     {
         return $this->belongsTo(MaintenancePurchaseRequest::class, 'request_id');
     }
+
+    // public function entryItems()
+    // {
+    //     return $this->hasMany(MaintenanceEntry::class, 'item_id','item_id')->whereHas('MaintenanceInvoice', function ($query) {
+    //         $query->where('is_finance_approved', 1);
+    //     })->latest();
+    // }
 }

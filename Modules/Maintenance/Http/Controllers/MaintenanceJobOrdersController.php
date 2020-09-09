@@ -214,7 +214,7 @@ class MaintenanceJobOrdersController extends Controller
             'work_description' => 'string|required',
         ]);
         $workers = JobOrderWork::where('employee_id',$request->employee_id)->where('type','maintenanceMR')->where
-        ('type_id',$maintenanceRequest->id)->get();
+        ('type_id',$card->id)->get();
         if (count($workers)>0) {
             return back()->withErrors(['error_msg' => 'Cannot add same Employee Twice']);
         }
