@@ -183,7 +183,7 @@
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
-            url: '/maintenance/user_store_check',
+            url:  sys_base_url+'/maintenance/user_store_check',
             type: 'GET',
             data: {
                 user_id: user_id,
