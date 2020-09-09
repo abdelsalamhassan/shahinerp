@@ -57,7 +57,7 @@
                                             <select name="item_id" id="item_id" required class="select2" style="direction: ltr">
                                                 @forelse($storeItems as $storeItem)
                                                     <option value="{{$storeItem->id}}" @if($storeItem->id == old('store_item_id')) selected @endif>
-                                                        {{ $storeItem->item_description }} - ({{ $storeItem->itemPrimaryUnit->unit_name_ar }} : {{ $storeItem->itemSecondaryUnit->unit_name_ar }})
+                                                        {{ $storeItem->item_description }} - ({{ $storeItem->itemPrimaryUnit->unit_name_en }} : {{ $storeItem->itemSecondaryUnit->unit_name_en }})
                                                         </option>
                                                     @empty
                                                 @endforelse
@@ -145,7 +145,7 @@
                                     <thead class="bg-primary txt-light">
                                     <tr>
                                         <th>#</th>
-                                        <th>{{__('كود الصنف')}}</th>
+                                        <th>{{__('maintenance::maintenance.alpha_code')}}</th>
                                         <th>{{__('maintenance::maintenance.item_name')}}</th>
                                         <th>{{__('maintenance::maintenance.PurchaseOrderNumber')}}</th>
                                         <th> {{__('maintenance::maintenance.QuantityPrimaryUnit')}}</th>
@@ -197,7 +197,7 @@
                             </div>
                         </div>
                         <hr class="light-grey-hr" />
-                        <h6>{{__('maintenance::maintenance.The total value of the invoice')}} {{$purchaseInvoice->total_amount}}{{__('vms::vehicle.sar')}}</h6>
+                        <h6>{{__('maintenance::maintenance.The total value of the invoice')}} {{$purchaseInvoice->total_amount}}  {{__('vms::vehicle.sar')}}</h6>
                         <hr class="light-grey-hr" />
                         <div class="row">
                             <div class="col-sm-4">

@@ -45,8 +45,8 @@
                                 <input type="text" name="phone" data-mask="+99 999 999 999" class="form-control input-sm {{App::isLocale('en')  ? "text-left" : "text-right" }} value="{{old('phone')}}" dir="ltr">
                             </div>
                              <div class="form-group">
-                                <label for="">{{__('maintenance::maintenance.website')}}</label>
-                                <input type="text" name="website" class="form-control input-sm" value="{{old('website')}}" >
+                                <label for="">{{__('maintenance::maintenance.contacts')}}</label>
+                                <textarea type="text" name="website" class="form-control input-sm" >{{old('website')}}</textarea>
                             </div>
     
                             <div class="form-group">
@@ -93,7 +93,7 @@
                                     <th>{{__('maintenance::maintenance.ar_name')}}</th>
                                     <th>{{__('maintenance::maintenance.en_name')}}</th>
                                     <th>{{__('maintenance::maintenance.phone')}}</th>
-                                    <th>{{__('maintenance::maintenance.website')}}</th>
+                                    <th>{{__('maintenance::maintenance.contacts')}}</th>
                                     <th>{{__('maintenance::maintenance.country')}}</th>
                                     <th>{{__('maintenance::maintenance.address')}}</th>
                                     <th>{{__('maintenance::maintenance.option')}}</th>

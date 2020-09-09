@@ -42,8 +42,8 @@
                                 <input type="text" name="phone" data-mask="+99 999 999 999" class="form-control input-sm {{ App::isLocale('en')  ? "text-left" : "text-right" }}" value="{{$manufacturer->phone}}" dir="ltr">
                             </div>
                              <div class="form-group">
-                                <label for="">{{__('maintenance::maintenance.website')}}</label>
-                                <input type="text" name="website" class="form-control input-sm" value="{{$manufacturer->website}}" >
+                                <label for="">{{__('maintenance::maintenance.contacts')}}</label>
+                                <textarea type="text" name="website" class="form-control input-sm">{{$manufacturer->website}}</textarea>
                             </div>
     
                             <div class="form-group">

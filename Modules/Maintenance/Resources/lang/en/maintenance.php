@@ -58,7 +58,7 @@ return [
     'edit_storage' => 'Edit Storage',
     'storage' => 'Storage',
 
-    'check_store' => "Check Store",
+    'check_store' => 'Check Store',
 
     //Shelves
     'add_new_shelve' => 'Add New Shelve',
@@ -96,10 +96,10 @@ return [
     'JobOrder' => 'Job Order',
     'stock' => 'Stock',
     'PR' => 'Purchase Request',
-    'PRItems'=>'Purchase Request Items',
-    'approved'=>'Approved',
-
-
+    'PRItems' => 'Purchase Request Items',
+    'approved' => 'Approved',
+    'type' => 'Type',
+    'PRtype' => 'Puchase Request Type',
 
     //Machines
     'add_machine' => 'Add Machine',
@@ -116,8 +116,6 @@ return [
     'edit_supervisor' => 'Edit Supervisor',
     'check_all' => 'Check All ',
     'check_machine' => 'Check Machine',
-
-
 
     //Items
     'add_new_item' => 'Add New Item',
@@ -148,11 +146,11 @@ return [
     'agree_issue_order' => ' Did You Accept Issue Order Quantity ',
 
     //Invoices
-    'invoices'=>'Invoices',
+    'invoices' => 'Invoices',
     'QuantityPrimaryUnit' => 'Quantity - Primary Unit',
     'QuantitySecondaryUnit' => 'Quantity - Secondary Unit',
     'ConversionFactor' => 'Conversion Factor',
-    'ExpirationDate'=> 'Expiration Date',
+    'ExpirationDate' => 'Expiration Date',
     'PricePrimaryUnit' => 'Price - Primary Unit',
     'PriceSecondaryUnit' => 'Price - Secondary Unit',
     'PurchaseOrderNumber' => 'Purchase order number',
@@ -170,9 +168,6 @@ return [
     'material_output' => 'Output Material From Stock',
     'quantity_needed' => 'Quantity Needed',
     'reserve_material_to_maintenance_order' => 'Reserve Material From Stock To Maintenance Order',
-
-
-
 
     //Allocation
     'reserve_material_quantity' => 'Material Quantity Reserved From Stock',
@@ -194,6 +189,7 @@ return [
     'edit_manufacturer' => 'Edit Manufacturer',
     'manufacturer' => 'Manufacturer',
     'manufacturers' => 'Manufacturers',
+    'contacts' => 'Contacts',
 
     //JobOrder
     'jobOrder' => 'Job Order',
@@ -219,6 +215,7 @@ return [
     'condition' => 'Condition',
     'PR_condition' => 'Purchase Request Condition',
     'closePR' => 'Close Purchase Request',
+    'closedPR' => 'Closed Purchase Request',
     'closeQuery' => 'You Can not Aassign New invoice items for this PR any more',
     'cancel' => 'Cancel',
     'qty' => 'Avilable Quantity',
@@ -229,26 +226,26 @@ return [
     'Inspection_after_work' => 'Inspection After Work',
     'Job_order_problem' => 'Job Order Problem',
     'Inspection_before_work' => 'Inspection Before Work',
-    'jobWorkers'=> 'Job Workers',
-    'employeeName'=> 'Employee Name',
-    'workTime'=> 'Work Time',
-    'workPerformed'=> 'Work Performed',
-    'itemParts'=> 'Items &Parts Issued',
-    'employeeData'=> 'Employee Data',
-    'hourCost'=> 'Hour Cost',
-    'totalCost'=> 'Total Cost',
-    'printJO'=> 'Print Job Order',
-    'addService'=>'Add Service',
-    'itemPartsServices'=>'Items &Parts Consumed',
-    'JODetails'=>'Job Order Details',
-    'job_closed'=> 'Job Closed',
-    'job_open'=> 'Job Open',
-    'job_date'=> 'Job Date',
-    'job_status'=> 'Job Status',
-    'JODetailsStarted'=>'Job Order Details Started',
-    'JODetailsFinished'=>'Job Order Details Finished',
-    'jobOrderCost'=> 'Job Order Cost',
-    'minutes'=>'Minutes',
+    'jobWorkers' => 'Job Workers',
+    'employeeName' => 'Employee Name',
+    'workTime' => 'Work Time',
+    'workPerformed' => 'Work Performed',
+    'itemParts' => 'Items &Parts Issued',
+    'employeeData' => 'Employee Data',
+    'hourCost' => 'Hour Cost',
+    'totalCost' => 'Total Cost',
+    'printJO' => 'Print Job Order',
+    'addService' => 'Add Service',
+    'itemPartsServices' => 'Items &Parts Consumed',
+    'JODetails' => 'Job Order Details',
+    'job_closed' => 'Job Closed',
+    'job_open' => 'Job Open',
+    'job_date' => 'Job Date',
+    'job_status' => 'Job Status',
+    'JODetailsStarted' => 'Job Order Details Started',
+    'JODetailsFinished' => 'Job Order Details Finished',
+    'jobOrderCost' => 'Job Order Cost',
+    'minutes' => 'Minutes',
     //Request
     'add_new_request' => ' New Request',
     'machine_name' => 'Machine Name ',
@@ -298,17 +295,15 @@ return [
     'accepted_at' => 'Accepted at',
     'accepted_by' => 'Accepted by',
     'piriority' => 'Piriority',
-    'rejected_by' => 'Rejected By' , 
-    'rejected_at' => 'Rejected At' , 
-    'printMR'=>'Print Maintenance Request',
-    'finishMR'=> 'Finish Maintenance Request',
+    'rejected_by' => 'Rejected By',
+    'rejected_at' => 'Rejected At',
+    'printMR' => 'Print Maintenance Request',
+    'finishMR' => 'Finish Maintenance Request',
     'inventory' => 'Inventory',
-    'totalIssues'=>'Total Issues',
-    'workCost'=> "Work Cost",
-    "recieved_by"=> "Recieved By",
-    'employeeCost'=> 'Employee Cost',
-    'finished_at'=>'Finished At',
-    'finished_by'=>'Finished By',
-    
-
+    'totalIssues' => 'Total Issues',
+    'workCost' => 'Work Cost',
+    'recieved_by' => 'Recieved By',
+    'employeeCost' => 'Employee Cost',
+    'finished_at' => 'Finished At',
+    'finished_by' => 'Finished By',
 ];
