@@ -38,7 +38,7 @@
 											<i class="fa fa-plus"></i>
 										</button>
 									</a>--}}
-                                    @if($issued_for_type == 'JobOrder')
+                                    {{--@if($issued_for_type == 'JobOrder')--}}
                                         @if( $freeQuantity->itemFreeQuantity() )
                                             <form onsubmit="return false" class="inline-block">
                                                 <input type="hidden" class="hid_store_item_id" value="{{ $freeQuantity->id }}">
@@ -48,7 +48,7 @@
                                                 </button>
                                             </form>
                                         @endif
-                                    @endif
+                                    {{--@endif--}}
                                 </td>
                             </tr>
                         @empty
@@ -91,7 +91,7 @@
                                     <td>
                                         {{ $reservedQuantity->vehicle->plate_number }}</td>
                                     <td>
-                                        @if($issued_for_type == 'JobOrder')
+                                        {{--@if($issued_for_type == 'JobOrder')--}}
                                             @if( $reservedQuantity->available_quantity )
                                                 <form onsubmit="return false" class="inline-block">
                                                     <input type="hidden" class="hid_item_id" value="{{ $reservation->id }}">
@@ -103,7 +103,7 @@
                                                     </button>
                                                 </form>
                                             @endif
-                                        @endif
+                                        {{--@endif--}}
                                     </td>
                                 </tr>
                             @endforeach

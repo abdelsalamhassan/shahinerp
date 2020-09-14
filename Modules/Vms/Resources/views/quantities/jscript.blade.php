@@ -35,5 +35,9 @@
                 $('div#modal_issue_reserved_qty').modal();
             }
         });
+
+        $('input.inpt_dt_pkr').datetimepicker({
+            format: 'YYYY-MM-DD'
+        });
     });
 </script>

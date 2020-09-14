@@ -70,6 +70,7 @@ return [
     'issued_for' => 'Issued For',
     'failure' => 'Failure',
     'failure_message' => 'Failure In Quantity Or Data Entry',
+    'issue_date'  => 'Issue Date',
 
     //////////////////////////////////////////////////////////////////
     ////////////////////////PURCHASE REQUESTS//////////////////////////////////

@@ -17,6 +17,26 @@
                 $('div#modal_return_qty').modal();
             }
         });
+
+        $('button.frm_del_vClassification_submit').click(function(){
+            var clickedButton = $(this);
+            swal({
+                title: '{{__('vms::vehicle.delete_query')}}',
+                text: '{{__('vms::vehicle.delete_body')}}',
+                type: "warning",
+                showCancelButton: true,
+                dangerMode: true,
+                confirmButtonText: '{{__('vms::vehicle.delete_element')}}',
+                cancelButtonText: '{{__('vms::vehicle.cancel')}}',
+                closeOnConfirm: false
+            }, function(isConfirmed){
+                if(isConfirmed){
+                    clickedButton.closest('form').submit();
+                }else{
+                    return false;
+                }
+            });
+        });
     });
 
     function uploadIssueAttachment(issue_id) {

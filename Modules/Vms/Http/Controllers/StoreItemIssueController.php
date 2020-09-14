@@ -4,6 +4,7 @@ namespace Modules\Vms\Http\Controllers;
 
 use function back;
 use function count;
+use function date;
 use function dd;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -48,6 +49,7 @@ class StoreItemIssueController extends Controller
             'issued_for_id'         => 'required|integer',
             'issued_for_type'       => 'required|in:Vehicle,JobOrder',
             'quantity'              => 'required|numeric|min:1',
+            'issue_date'            => 'required|date|before_or_equal:'.date('Y-m-d'),
             'issue_attachment'      => 'sometimes|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
             'issue_notes'           => 'string|nullable'
         ]);
@@ -58,6 +60,9 @@ class StoreItemIssueController extends Controller
                 break;
             case 'JobOrder':
                     $jobOrder = VehicleMaintenanceJobOrder::findOrFail($request->issued_for_id);
+                    if ($request->issue_date < $jobOrder->job_order_date ){
+                        return back()->withErrors(['error_msg'=>'لا يمكن صرف المواد بتاريخ قبل تاريخ أمر العمل']);
+                    }
                 break;
             default:
                     return back()->withErrors(['error_msg'=>'Error With Issue Reference']);
@@ -141,6 +146,7 @@ class StoreItemIssueController extends Controller
                     'quantity'          => $request->quantity,
                     'unit_price'        => $unit_price,
                     'total_price'       => $request->quantity*$unit_price,*/
+                    'issue_date'        => $request->issue_date,
                     'issue_notes'       => $request->issue_notes,
                     'issue_attachment'  => $filePath,
                     'added_by'          => Auth::user()->id
@@ -181,17 +187,38 @@ class StoreItemIssueController extends Controller
         $request->validate([
 //            'store_item_id'   => 'required|integer|exists:store_items,id',
             'quantity_id'       => 'required|integer|exists:store_item_quantities,id',
-            'vehicle_id'        => 'nullable|integer|exists:vehicles,id',
+//            'vehicle_id'        => 'nullable|integer|exists:vehicles,id',
+            'issued_for_id'     => 'required|integer',
+            'issued_for_type'   => 'required|in:Vehicle,JobOrder',
             'quantity'          => 'required|numeric|min:1',
+            'issue_date'        => 'required|date|before_or_equal:'.date('Y-m-d'),
             'issue_attachment'  => 'sometimes|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
             'issue_notes'       => 'string|nullable'
         ]);
         $storeItemQuantity = StoreItemQuantity::findOrFail($request->quantity_id);
         if($request->quantity > $storeItemQuantity->available_quantity){
             return back()->withErrors(['error_msg'=>'الكمية المصروفة أكبر من الكمية بالمستودع']);
-        }elseif ($request->vehicle_id != $storeItemQuantity->vehicle_id){
-            return back()->withErrors(['error_msg'=>'لا يمكن ']);
         }else{
+            switch ($request->issued_for_type){
+                case 'Vehicle':
+                    if ($request->issued_for_id != $storeItemQuantity->vehicle_id){
+                        return back()->withErrors(['error_msg'=>'لا يمكن صرف المواد على مركبة أخرى']);
+                    }
+                    $vehicle = Vehicle::findOrFail($request->issued_for_id);
+                    break;
+                case 'JobOrder':
+                    $jobOrder = VehicleMaintenanceJobOrder::findOrFail($request->issued_for_id);
+                    if ($jobOrder->vehicle->id != $storeItemQuantity->vehicle_id){
+                        return back()->withErrors(['error_msg'=>'لا يمكن صرف المواد على أمر عمل خاص بمركبة أخرى']);
+                    }
+                    if ($request->issue_date < $jobOrder->job_order_date ){
+                        return back()->withErrors(['error_msg'=>'لا يمكن صرف المواد بتاريخ قبل تاريخ أمر العمل']);
+                    }
+                    break;
+                default:
+                    return back()->withErrors(['error_msg'=>'Error With Issue Reference']);
+                    break;
+            }
             $filePath = null;
             if($request->hasFile('issue_attachment')){
 				$filePath = $request->file('issue_attachment')->store('public/store_issues_attchments');
@@ -207,16 +234,29 @@ class StoreItemIssueController extends Controller
 
                 $issue = new StoreItemIssue([
                     'store_item_id'     => $storeItemQuantity->store_item_id,
-                    'vehicle_id'        => $request->vehicle_id,
+//                    'vehicle_id'        => $request->vehicle_id,
                     'quantity'          => $request->quantity,
                     'unit_price'        => $storeItemQuantity->avg_unit_price,
                     'total_price'       => $request->quantity*$storeItemQuantity->avg_unit_price,
+                    'issue_date'        => $request->issue_date,
                     'issue_notes'       => $request->issue_notes,
                     'issue_attachment'  => $filePath,
                     'added_by'          => Auth::user()->id
                 ]);
 
-                $issue->save();
+
+                switch ($request->issued_for_type){
+                    case 'Vehicle':
+                        $vehicle->issues()->save($issue);
+                        break;
+                    case 'JobOrder':
+                        $jobOrder->issues()->save($issue);
+                        break;
+                    default:
+                        return back()->withErrors(['error_msg'=>'Error With Issue Reference']);
+                        break;
+                }
+//                $issue->save();
 
                 $issue->issueQuantities()->attach($storeItemQuantity->id,[
                     'issue_quantity'    => $request->quantity,

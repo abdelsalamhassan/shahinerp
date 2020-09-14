@@ -16,6 +16,7 @@ class StoreItemIssue extends Model
         'quantity',
         'unit_price',
         'total_price',
+        'issue_date',
         'issue_notes',
         'issue_attachment',
         'added_by'

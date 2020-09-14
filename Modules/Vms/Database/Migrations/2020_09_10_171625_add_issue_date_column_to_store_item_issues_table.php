@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class AddColumnsToMaintenancePurchaseRequests extends Migration
+class AddIssueDateColumnToStoreItemIssuesTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,8 +13,8 @@ class AddColumnsToMaintenancePurchaseRequests extends Migration
      */
     public function up()
     {
-        Schema::table('maintenance_purchase_requests', function (Blueprint $table) {
-                $table->mediumText('item_histories')->nullable();
+        Schema::table('store_item_issues', function (Blueprint $table) {
+            $table->date('issue_date')->after('total_price')->nullable()->default(null);
         });
     }
 
@@ -25,8 +25,8 @@ class AddColumnsToMaintenancePurchaseRequests extends Migration
      */
     public function down()
     {
-        Schema::table('maintenance_purchase_requests', function (Blueprint $table) {
-            $table->dropColumn('item_histories');
+        Schema::table('store_item_issues', function (Blueprint $table) {
+            $table->dropColumn('issue_date');
         });
     }
 }
