@@ -304,7 +304,7 @@ class MaintenanceRequestsController extends Controller
             'inspection_after_work' => 'string|required',
         ]);
 
-        if (!$maintenanceRequest->job_order_problem || !$maintenanceRequest->inspection_before_work || !$maintenanceRequest->work_performed || !$maintenanceRequest->inspection_after_work ) {
+        if (!$maintenanceRequest->problem || !$maintenanceRequest->inspection_before_work || !$maintenanceRequest->work_performed || !$maintenanceRequest->inspection_after_work ) {
             return back()->withErrors(['error_msg' => 'Please fill all job information and make sure job order is not closed']);
         }
 

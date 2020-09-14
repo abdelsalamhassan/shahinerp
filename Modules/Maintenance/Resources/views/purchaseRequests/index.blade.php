@@ -42,9 +42,11 @@
                                             <th>{{__('maintenance::maintenance.request_number')}}</th>
                                             <th>{{__('maintenance::maintenance.request_date')}}</th>
                                             <th> {{__('maintenance::maintenance.request_status')}}</th>
-                                            <th> {{__('maintenance::maintenance.notes')}}</th>
+                                            <th> {{__('maintenance::maintenance.urgent')}}</th>
                                             <th> {{__('maintenance::maintenance.added_by')}}</th>
-                                            <th> {{__('maintenance::maintenance.added_at')}} </th>
+                                            <th> {{__('maintenance::maintenance.notes')}}</th>
+
+                                            
                                             <th>{{__('maintenance::maintenance.options')}}</th>
                                         </tr>
                                     </thead>
@@ -59,7 +61,7 @@
                                                 @if(!$request->is_saved)
                                                     <span class="label label-default font-15 bold">{{__('vms::vehicle.under_construction')}}</span>
                                                 @elseif($request->is_closed)
-                                                    <span class="label label-danger font-15 bold">{{__('maintenance::maintenance.closePR')}}</span>
+                                                    <span class="label label-danger font-15 bold">{{__('maintenance::maintenance.closedPR')}}</span>
                                                 @elseif($request->is_stores_approved === null)
                                                     <span class="label label-primary font-15 bold">{{__('vms::vehicle.pending_store_approval')}}</span>
                                                 @elseif(!$request->is_stores_approved)
@@ -85,12 +87,14 @@
                                                 @elseif(!$request->is_approved)
                                                     <span class="label label-danger font-15 bold">{{__('vms::vehicle.canceled_from_ceo')}}</span> --}}
                                                 @else
-                                                    <span class="label label-warning font-15 bold">{{__('vms::vehicle.not_defined')}}</span>
+                                                    <span class="label label-info font-15 bold">{{__('vms::vehicle.not_defined')}}</span>
                                                 @endif
                                             </td>
-                                            <td>{{$request->request_notes}}</td>
+                                            <td>@if($request->urgent)<span class="label label-danger font-15 bold">{{__('maintenance::maintenance.urgent')}}</span>@else<span class="label label-info font-15 bold">{{__('maintenance::maintenance.normal')}}</span>@endif</td>
                                             <td>{{$request->user->name}}</td>
-                                            <td>{{$request->created_at}}</td>
+                                            <td>{{$request->request_notes}}</td>
+
+                                            
                                             <td>
                                                 <a href="{{url('/maintenance')}}/purchase_requests/{{$request->id}}" target="_blank">
                                                     <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
@@ -141,13 +145,15 @@
                 <div class="modal-body">
                     <form id="prType" method="post" action="{{url('/maintenance')}}/purchase_requests">
                         @csrf
-                        <div class="col-md-4"></div>   
-                        <div class="form-group  col-md-4">
+                        <div class="col-md-3"></div>   
+                        <div class="form-group col-md-6 pull-left" style="direction:rtl !important; ">
                             <label for="urgent">{{__('maintenance::maintenance.urgent')}} </label>
                             <input name="urgent" id="urgent" value="1" type="checkbox"  class="js-switch js-switch-1" data-size="large" data-color="#d2252b"/>
                             <label for="urgent"> {{__('maintenance::maintenance.normal')}}  </label>
                         </div>
-                        <div class="col-md-4"></div>
+                         
+                       
+                        <div class="col-md-3"></div>
                         
                     </form>
                     <div class="clearfix"></div>

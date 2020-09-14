@@ -111,7 +111,7 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">عناصر طلب الشراء رقم : {{$maintenancePurchaseRequest->request_number}}</h6>
+                        <h6 class="panel-title txt-dark">{{__('maintenance::maintenance.PRItems')}}: {{$maintenancePurchaseRequest->request_number}}</h6>
                     </div>
                     <div class="pull-right">
                             <a href="{{url('/maintenance')}}/purchase_requests/{{$maintenancePurchaseRequest->id}}/print" title="{{__('maintenance::maintenance.print')}}" target="_blank">
@@ -132,6 +132,7 @@
                                         <th>{{__('maintenance::maintenance.photo')}}</th>
                                         <th>{{__('maintenance::maintenance.quantity')}}</th>
                                         <th>{{__('maintenance::maintenance.stock_quantity')}}</th>
+                                        <th>{{__('maintenance::maintenance.type')}}</th>
                                         <th>{{__('maintenance::maintenance.added_by')}}</th>
                                         <th>{{__('maintenance::maintenance.added_at')}} </th>
                                         <th>{{__('maintenance::maintenance.notes')}}</th>
@@ -143,7 +144,7 @@
                                     @forelse($maintenancePurchaseRequest->items as $item)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
-                                            <td>{{ $item->MaintenanceItem->item_description}}</td>
+                                            <td>{{ $item->maintenanceItem->item_name_en}}</td>
                                             <td>
                                                 <div class="col-md-6 offset-md-3 book-desc">
                                                     <div class="card" style="transform: scale(1.2);">
@@ -153,6 +154,7 @@
                                             </td>
                                             <td>{{ $item->quantity }}</td>
                                             <td>{{ $item->stock_quantity }}</td>
+                                            <td>{{ $item->type }}</td>
                                             <td>{{ $item->user->name }}</td>
                                             <td>{{ $item->created_at }}</td>
                                             <td>{{ $item->item_notes }}</td>
@@ -242,8 +244,8 @@
 
                             @else
                             <div class="col-sm-4 text-center">
-                                @if((!$maintenancePurchaseRequest->is_saved) || ($maintenancePurchaseRequest->is_saved && $maintenancePurchaseRequest->is_approved===null))
-                                    <form class="inline-block" style="width: 75%;" method="post" action="{{url('/maintenance')}}/purchase_requests/{{$maintenancePurchaseRequest->id}}/@if(!$maintenancePurchaseRequest->is_saved){{'save'}}@elseif($maintenancePurchaseRequest->is_saved && $maintenancePurchaseRequest->is_approved===null){{'approve'}}@endif">
+                                @if((!$maintenancePurchaseRequest->is_saved) || ($maintenancePurchaseRequest->is_saved && $maintenancePurchaseRequest->is_purchases_approved===null))
+                                    <form class="inline-block" style="width: 75%;" method="post" action="{{url('/maintenance')}}/purchase_requests/{{$maintenancePurchaseRequest->id}}/@if(!$maintenancePurchaseRequest->is_saved){{'save'}}@elseif($maintenancePurchaseRequest->is_saved && $maintenancePurchaseRequest->is_purchases_approved===null){{'approve'}}@endif">
                                         @csrf
                                 @endif
                                         <div class="form-group">
@@ -261,7 +263,7 @@
                                         @if(
                                             $maintenancePurchaseRequest->is_saved
                                             && (
-                                               (($maintenancePurchaseRequest->is_approved === null)    && Auth::user()->hasPermission('Stores Approval','Update'))||
+                                               (($maintenancePurchaseRequest->is_stores_approved === null)    && Auth::user()->hasPermission('Stores Approval','Update'))||
                                                (($maintenancePurchaseRequest->is_stores_approved       && $maintenancePurchaseRequest->is_purchases_approved === null)        && Auth::user()->hasPermission('Purchases Approval','Update'))
                                             //    (($maintenancePurchaseRequest->is_purchases_approved    && $maintenancePurchaseRequest->is_finance_approved === null           && Auth::user()->hasPermission('Finance Approval','Update')))||
                                             //    (($maintenancePurchaseRequest->is_finance_approved      && $maintenancePurchaseRequest->is_cfo_approved === null               && Auth::user()->hasPermission('CFO Approval','Update'))) ||
@@ -300,7 +302,7 @@
                                             </div>
                                         @endif
 
-                                @if((!$maintenancePurchaseRequest->is_saved) || ($maintenancePurchaseRequest->is_saved && $maintenancePurchaseRequest->is_approved===null))
+                                @if((!$maintenancePurchaseRequest->is_saved) || ($maintenancePurchaseRequest->is_saved && $maintenancePurchaseRequest->is_purchases_approved===null))
                                     </form>
                                 @endif
 

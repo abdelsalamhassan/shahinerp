@@ -97,7 +97,7 @@ return [
     'stock' => 'التخزين',
     'PR' => 'طلب الشراء',
     'PRItems' => 'محتويات طلب الشراء',
-    'approved'=>'موافقة',
+    'approved' => 'موافقة',
 
     //Machines
     'add_machine' => 'اٍضافة ماكينه',
@@ -186,6 +186,7 @@ return [
     'edit_manufacturer' => 'تعديل مورد الماكينات',
     'manufacturer' => 'صانع الماكينة',
     'manufacturers' => 'صناع المكينات',
+    'contacts'=>'التواصل',
 
     //JobOrder
     'jobOrder' => 'امر العمل',
@@ -209,6 +210,7 @@ return [
     'condition' => 'الحالة',
     'PR_condition' => 'حالة طلب الشراء',
     'closePR' => 'اغلاق طلب الشراء',
+    'closedPR' => ' طلب الشراء مغلق',
     'closeQuery' => ' لن يمكنك ادخال مواد جديدة على الفاتورة لهذا الطلب مرة اخرى',
     'cancel' => 'الغاء',
     'qty' => 'الرصيد المتاح',
@@ -239,6 +241,8 @@ return [
     'JODetailsFinished' => 'تفاصيل انهاء العمل',
     'jobOrderCost' => 'تكلفة طلب العمل',
     'minutes' => 'دقائق',
+    'type' => 'النوع',
+    'PRtype' => 'نوع طلب الشراء',
 
     //Request
     'add_new_request' => 'طلب جديد',

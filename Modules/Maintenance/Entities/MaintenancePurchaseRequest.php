@@ -64,4 +64,6 @@ class MaintenancePurchaseRequest extends Model
     {
         return $this->hasMany(MaintenancePurchaseRequestItem::class, 'request_id');
     }
+
+    
 }

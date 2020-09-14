@@ -51,8 +51,13 @@ class MaintenanceItem extends Model
     {
         return $this->hasMany(MaintenanceEntry::class, 'item_id')->whereHas('MaintenanceInvoice', function ($query) {
             $query->where('is_finance_approved', 1);
-        });
+        })->latest();
     }
+
+    // public function lastEntries($num = 3)
+    // {
+    //     return $this->entries()->limit($num);
+    // }
 
     public function issues()
     {
