@@ -27,7 +27,10 @@
                             @if($issued_for_type == 'Vehicle')
                             <div class="form-group col-md-6">
                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.issueFor')}}</label>
-                                <select name="issued_for_id" id="vehicle_id" class="form-control select2">
+                                <select name="issued_for_id" id="vehicle_id" class="form-control @if($issued_for_type != 'Vehicle') select2 @else select2optionalv @endif">
+                                    @if($issued_for_type == 'Vehicle')
+                                    <option></option>
+                                    @endif
                                     @forelse($vehicles as $vehicle)
                                         <option value="{{$vehicle->id}}" @if($vehicle->id == old('vehicle_id')) selected @endif >{{ $vehicle->plate_number }}</option>
                                     @empty

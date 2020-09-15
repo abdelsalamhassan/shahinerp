@@ -118,11 +118,12 @@ class Vehicle extends Model
 
     /* Defineing accessors */
     public function getPlateNumberAttribute(){
-        if(app()->getLocale() == 'en'){
+        return $this->vehicle_plate_no_en.' '.$this->vehicle_plate_char_en .' - '. $this->vehicle_plate_char_ar.' '.$this->vehicle_plate_no_ar;
+        /*if(app()->getLocale() == 'en'){
             return $this->vehicle_plate_no_en.' '.$this->vehicle_plate_char_en;
         }else{
             return $this->vehicle_plate_no_ar.' '.$this->vehicle_plate_char_ar;
-        }
+        }*/
     }
     /* End Of Defineing accessors */
 
