@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use function intval;
+use function is_null;
 use Modules\Vms\Entities\StoreItem;
 use Modules\Vms\Entities\StoreItemEntry;
 use Modules\Vms\Entities\StoreItemIssue;
@@ -20,6 +21,7 @@ use Modules\Vms\Entities\StoreItemQuantity;
 use Modules\Vms\Entities\Vehicle;
 use Modules\Vms\Entities\VehicleMaintenanceJobOrder;
 use function round;
+use Carbon\Carbon;
 
 class StoreItemIssueController extends Controller
 {
@@ -46,7 +48,7 @@ class StoreItemIssueController extends Controller
         $request->validate([
             'store_item_id'         => 'required|integer|exists:store_items,id',
 //            'vehicle_id'            => 'nullable|integer|exists:vehicles,id',
-            'issued_for_id'         => 'required|integer',
+            'issued_for_id'         => 'nullable|integer',
             'issued_for_type'       => 'required|in:Vehicle,JobOrder',
             'quantity'              => 'required|numeric|min:1',
             'issue_date'            => 'required|date|before_or_equal:'.date('Y-m-d'),
@@ -56,7 +58,11 @@ class StoreItemIssueController extends Controller
         $storeItem      = StoreItem::findOrFail($request->store_item_id);
         switch ($request->issued_for_type){
             case 'Vehicle':
+                if(is_null($request->issued_for_id)){
+                    $vehicle = null;
+                }else{
                     $vehicle = Vehicle::findOrFail($request->issued_for_id);
+                }
                 break;
             case 'JobOrder':
                     $jobOrder = VehicleMaintenanceJobOrder::findOrFail($request->issued_for_id);
@@ -90,7 +96,7 @@ class StoreItemIssueController extends Controller
             $unit_price = $freeQuantities->first()->avg_unit_price;
 
              if($request->hasFile('issue_attachment')){
-				 $filePath = $request->file('issue_attachment')->store('public/store_issues_attchments');
+				 $filePath = $request->file('issue_attachment')->store('public/store_issues_attachments');
 				 if(!$filePath){
 					 return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المرفق']);
 				 }
@@ -155,7 +161,12 @@ class StoreItemIssueController extends Controller
 //                $vehicle = Vehicle::findOrFail($request->vehicle_id);
                 switch ($request->issued_for_type){
                     case 'Vehicle':
-                        $vehicle->issues()->save($issue);
+                        if($vehicle){
+                            $vehicle->issues()->save($issue);
+                        }else{
+                            $issue->issued_for_type = $request->issued_for_type;
+                            $issue->save();
+                        }
                         break;
                     case 'JobOrder':
                         $jobOrder->issues()->save($issue);
@@ -221,7 +232,7 @@ class StoreItemIssueController extends Controller
             }
             $filePath = null;
             if($request->hasFile('issue_attachment')){
-				$filePath = $request->file('issue_attachment')->store('public/store_issues_attchments');
+				$filePath = $request->file('issue_attachment')->store('public/store_issues_attachments');
 				if(!$filePath){
 					return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المرفق']);
 				}
@@ -274,7 +285,6 @@ class StoreItemIssueController extends Controller
         }
     }
 
-
     public function downloadIssueAttachment(StoreItemIssue $storeItemIssue)
     {
         if(!Auth::user()->hasPermission('Store Issues','Read')){
@@ -295,7 +305,7 @@ class StoreItemIssueController extends Controller
             return back()->withErrors(['error_msg'=>'تم رفع المرفق سابقا']);
         }
 
-        $filePath = $request->file('add_issue_attachment')->store('public/store_issues_attchments');
+        $filePath = $request->file('add_issue_attachment')->store('public/store_issues_attachments');
         if(!$filePath){
             return back()->withErrors(['error_msg'=>'فشلت عملية رفع الملف المرفق']);
         }
@@ -355,13 +365,14 @@ class StoreItemIssueController extends Controller
         try{
             DB::beginTransaction();
             foreach ($storeIssueQuantities as $quantity){
-                if($quantity->avg_unit_price == $storeItemIssue->unit_price){
+//                if($quantity->avg_unit_price == $storeItemIssue->unit_price){
                     $quantity->available_quantity += $quantity->pivot->issue_quantity;
                     $quantity->save();
-                }else{
-                    DB::rollBack();
-                    return back()->withErrors(['error_msg'=>'تم تغيير سعر المواد يرجى إجراء عملية إعادة للمستودع']);
-                }
+                    $storeItemIssue->issueQuantities()->updateExistingPivot($quantity->id,['deleted_at' => Carbon::now()]);
+//                }else{
+//                    DB::rollBack();
+//                    return back()->withErrors(['error_msg'=>'تم تغيير سعر المواد يرجى إجراء عملية إعادة للمستودع']);
+//                }
             }
             $storeItemIssue->delete();
             DB::commit();

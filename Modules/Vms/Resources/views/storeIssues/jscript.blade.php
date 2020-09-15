@@ -18,7 +18,7 @@
             }
         });
 
-        $('button.frm_del_vClassification_submit').click(function(){
+        $('body').on('click','button.frm_del_vClassification_submit',function(){
             var clickedButton = $(this);
             swal({
                 title: '{{__('vms::vehicle.delete_query')}}',
@@ -37,6 +37,13 @@
                 }
             });
         });
+
+        @if($issued_for_type == 'Vehicle')
+        $('select.select2optionalv').select2({
+            placeholder: '{{__('vms::vehicle.workshop_inventory')}}',
+            allowClear:true
+        }).trigger('change');
+        @endif
     });
 
     function uploadIssueAttachment(issue_id) {

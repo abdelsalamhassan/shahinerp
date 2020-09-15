@@ -38,6 +38,7 @@ class StoreItemIssue extends Model
 
     public function issueQuantities()
     {
+//        return $this->belongsToMany(StoreItemQuantity::class,'item_issue_quantities','item_issue_id','quantity_id')->whereNull('item_issue_quantities.deleted_at')->withPivot('issue_quantity', 'issue_unit_price')->withTimestamps();
         return $this->belongsToMany(StoreItemQuantity::class,'item_issue_quantities','item_issue_id','quantity_id')->withPivot('issue_quantity', 'issue_unit_price')->withTimestamps();
     }
 
