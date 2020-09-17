@@ -14,7 +14,7 @@
     margin-right: 3px;
 }
 .table_vehicle_plate td{
-    border: 1px solid black !important;
+    border: 1px solid black;
     white-space: nowrap;
     padding-top: 0 !important;
     padding-bottom: 0 !important;
