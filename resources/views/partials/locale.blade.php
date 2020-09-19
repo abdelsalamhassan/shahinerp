@@ -23,12 +23,13 @@
 <div id="mobile_only_nav" class="mobile-only-nav pull-right">
 	<ul class="nav navbar-right top-nav pull-right">
 		<li class="dropdown">
-	<a href="#" class="dropdown-toggle" data-toggle="dropdown"><img src="@if((Illuminate\Support\Facades\Cookie::get('style') == '6')){{asset('svg/light.png')}}@else{{asset('svg/dark.png')}}@endif" class="vertical-align-middle img-flag" /></a>
+	<a href="#" class="dropdown-toggle" data-toggle="dropdown" title="@if((Illuminate\Support\Facades\Cookie::get('style') == '6')) {{__('maintenance::maintenance.Light')}} @else{{__('maintenance::maintenance.Dark')}}@endif">
+		<img src="@if((Illuminate\Support\Facades\Cookie::get('style') == '6')){{asset('svg/light.png')}}@else{{asset('svg/dark.png')}}@endif" class="vertical-align-middle img-flag" /></a>
 
 	<ul class="dropdown-menu dropdown-locale dropdown-menu" data-dropdown-in="bounceIn" data-dropdown-out="bounceOut"  >
 		<li class="text-md-center">
-			<a href="{{url('/getStyle')}}">
-				@if((Illuminate\Support\Facades\Cookie::get('style') == '6')) {{__('Light')}} @else{{__('Dark')}}@endif
+			<a href="{{url('/getStyle')}}" >
+				@if((Illuminate\Support\Facades\Cookie::get('style') == '6')) {{__('maintenance::maintenance.Light')}} @else{{__('maintenance::maintenance.Dark')}}@endif
 					<img src="@if((Illuminate\Support\Facades\Cookie::get('style') == '6')){{asset('svg/light.png')}}@else{{asset('svg/dark.png')}}@endif" class="img-flag" />
 					&nbsp;
 			</a>
