@@ -26,9 +26,10 @@
                                     <th>{{__('vms::vehicle.issued_for')}}</th>
                                     {{--<th>{{__('vms::vehicle.piece_price')}}</th>--}}
                                     <th>{{__('vms::vehicle.total_price')}}</th>
+                                    <th>{{__('vms::vehicle.issue_number')}}</th>
                                     <th>{{__('vms::vehicle.issue_date')}}</th>
                                     <th>{{__('vms::vehicle.added_by')}}</th>
-                                    {{--<th>{{__('vms::vehicle.added_date')}}</th>--}}
+                                    <th>{{__('vms::vehicle.added_date')}}</th>
                                     <th>{{__('vms::vehicle.options')}}</th>
                                 </tr>
                                 </thead>
@@ -57,9 +58,10 @@
                                         </td>
                                         {{--<td>{{$issue->unit_price}}</td>--}}
                                         <td>{{$issue->total_price}}</td>
+                                        <td>{{$issue->issue_number}}</td>
                                         <td>{{$issue->issue_date}}</td>
                                         <td>{{$issue->user->name}}</td>
-                                        {{--<td>{{$issue->created_at}}</td>--}}
+                                        <td>{{$issue->created_at}}</td>
                                         <td>
                                             @if($issue->issue_attachment)
                                                 <a href="{{url('/vms')}}/StoreItemIssues/{{$issue->id}}/download" target="_blank">

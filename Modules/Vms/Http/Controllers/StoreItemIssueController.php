@@ -52,6 +52,7 @@ class StoreItemIssueController extends Controller
             'issued_for_type'       => 'required|in:Vehicle,JobOrder',
             'quantity'              => 'required|numeric|min:1',
             'issue_date'            => 'required|date|before_or_equal:'.date('Y-m-d'),
+            'issue_number'          => 'required|string',
             'issue_attachment'      => 'sometimes|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
             'issue_notes'           => 'string|nullable'
         ]);
@@ -153,6 +154,7 @@ class StoreItemIssueController extends Controller
                     'unit_price'        => $unit_price,
                     'total_price'       => $request->quantity*$unit_price,*/
                     'issue_date'        => $request->issue_date,
+                    'issue_number'      => $request->issue_number,
                     'issue_notes'       => $request->issue_notes,
                     'issue_attachment'  => $filePath,
                     'added_by'          => Auth::user()->id
@@ -203,6 +205,7 @@ class StoreItemIssueController extends Controller
             'issued_for_type'   => 'required|in:Vehicle,JobOrder',
             'quantity'          => 'required|numeric|min:1',
             'issue_date'        => 'required|date|before_or_equal:'.date('Y-m-d'),
+            'issue_number'      => 'required|string',
             'issue_attachment'  => 'sometimes|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
             'issue_notes'       => 'string|nullable'
         ]);
@@ -250,6 +253,7 @@ class StoreItemIssueController extends Controller
                     'unit_price'        => $storeItemQuantity->avg_unit_price,
                     'total_price'       => $request->quantity*$storeItemQuantity->avg_unit_price,
                     'issue_date'        => $request->issue_date,
+                    'issue_number'      => $request->issue_number,
                     'issue_notes'       => $request->issue_notes,
                     'issue_attachment'  => $filePath,
                     'added_by'          => Auth::user()->id

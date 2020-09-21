@@ -50,7 +50,7 @@
                                                                     {{--{{ $storeItem->itemType->item_type_ar }} -
                                                                     {{ $storeItem->itemTrademark->item_trademark_ar }} -
                                                                     {{ $storeItem->item_specifications }}--}}
-                                                                    {{ $storeItem->item_description }} - {{ $storeItem->itemUnit->item_unit_name }}
+                                                                    {{ $storeItem->item_code }} - {{ $storeItem->item_description }} - {{ $storeItem->itemUnit->item_unit_name }}
                                                                 </option>
                                                             @empty
                                                             @endforelse
@@ -336,9 +336,10 @@
                                                         <i class="fa fa-trash"></i>
                                                     </button>
                                                 </form>
-                                                @else
-                                                    {{'--'}}
                                                 @endif
+                                                <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm" title="Print Item Barcode" onclick="print_vms_item_barcode('{{$item->storeItem->item_code}}','{{$item->storeItem->item_description}}')">
+                                                    <i class="fa fa-barcode"></i>
+                                                </button>
                                             </td>
                                         </tr>
                                     @empty
@@ -622,11 +623,79 @@
             </div>
         </div>
     </div>
+
+    <!-- Print Material Modal -->
+    <div id="modal_barcode" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+         aria-hidden="true" style="display: none;">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                    <h5 class="modal-title">{{__('maintenance::maintenance.print_barcode')}}</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="form-wrap">
+                        <div class="row" align="center" id="div_item_barcode_print">
+                            <div  align="center" id="co_title" style="font-family:fantasy;font-option:italic;font-size:17px;color:#000">AL SHAHIN METAL INDUSTRIES</div>
+                            <div  align="center" id="store_title" style="font-family:fantasy;font-option:italic;font-size:15px;color:#000">Vehicles Wrokshop Store</div>
+                            <div  align="center">
+                                <svg id="item_barcode"></svg>
+                            </div>
+                            <div  align="center" id="item_code" style="font-family:fantasy;font-option:italic;font-size:17px;color:#000"></div>
+                            <br>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="form-group">
+                                    <label class="control-label mb-10">{{__('vms::vehicle.bar_printer_type')}}</label>
+                                    <div class="radio-list">
+                                        <div class="radio-inline pl-0">
+                                            <span class="radio radio-primary">
+                                                <input type="radio" name="barcode_printer_type" id="prntr_type_barcode" value="barcode" checked>
+                                                <label for="prntr_type_barcode">{{__('vms::vehicle.bar_printer')}}</label>
+                                            </span>
+                                        </div>
+                                        <div class="radio-inline">
+                                            <span class="radio radio-primary">
+                                                <input type="radio" name="barcode_printer_type" id="prntr_type_normal" value="normal">
+                                                <label for="prntr_type_normal">{{__('vms::vehicle.norm_printer')}}</label>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="form-group pt-30 col-md-2">
+                            <button type="button" class="btn btn-primary btn-icon-anim" id="item_barcode_print">  {{__('maintenance::maintenance.print')}}</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default btn-icon-anim" data-dismiss="modal" style="margin-right: 35px;">{{__('maintenance::maintenance.close')}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /Print Material Modal-->
 @endsection
 
 @section('addCustomScripts')
     <script src="{{Module::asset('Vms:js/vehicle.js')}}"></script>
+    <script src="{{asset('vendors/bower_components/barCode/JsBarcode.all.min.js')}}"></script>
     <script>
+        function print_vms_item_barcode(code,desc){
+            JsBarcode("#item_barcode", code, {
+                format: "CODE128",
+                width: 1.5,
+                height:50,
+                lineColor: "#000",
+                fontOptions:"normal",
+                font:"arial",
+                fontSize:17
+            });
+            $('div#item_code').text(desc);
+            $('div#modal_barcode').modal();
+        }
         $(document).ready(function(){
             $('#item_quantity,#item_unit_price_without_vat,#item_vat_percentage').change(function(){
                 var quantity        = parseFloat($('#item_quantity').val());
@@ -712,26 +781,54 @@
             $('select#item_type_id').select2({
                 dropdownParent: $('#modal_add_store_item')
             });
-        });
 
-        $('button.frm_del_vClassification_submit').click(function(){
-            var clickedButton = $(this);
-            swal({
-                title: '{{__('vms::vehicle.delete_query')}}',
-                text: '{{__('vms::vehicle.delete_body')}}',
-                type: "warning",
-                showCancelButton: true,
-                dangerMode: true,
-                confirmButtonText: '{{__('vms::vehicle.delete_element')}}',
-                confirmButtonColor: "red",
-                cancelButtonText: '{{__('vms::vehicle.cancel')}}',
-                closeOnConfirm: false
-            }, function(isConfirmed){
-                if(isConfirmed){
-                    clickedButton.closest('form').submit();
+            $('button.frm_del_vClassification_submit').click(function(){
+                var clickedButton = $(this);
+                swal({
+                    title: '{{__('vms::vehicle.delete_query')}}',
+                    text: '{{__('vms::vehicle.delete_body')}}',
+                    type: "warning",
+                    showCancelButton: true,
+                    dangerMode: true,
+                    confirmButtonText: '{{__('vms::vehicle.delete_element')}}',
+                    confirmButtonColor: "red",
+                    cancelButtonText: '{{__('vms::vehicle.cancel')}}',
+                    closeOnConfirm: false
+                }, function(isConfirmed){
+                    if(isConfirmed){
+                        clickedButton.closest('form').submit();
+                    }else{
+                        return false;
+                    }
+                });
+            });
+
+            $('#item_barcode_print').on('click', function() {
+                var divContents     = $('div#div_item_barcode_print').html();
+                var is_bar_printer  = $('input#prntr_type_barcode').is(':checked');
+                var a = window.open();
+                a.document.write('<html>');
+                a.document.write('<body>');
+                if(is_bar_printer){
+                    a.document.write('<div>');
+                    a.document.write(divContents);
+                    a.document.write('</div>');
                 }else{
-                    return false;
+                    a.document.write('<table style="width: 100%;">');
+                    for(rcount=1;rcount<=6;rcount++){
+                        a.document.write('<tr>');
+                        for(ccount=1;ccount<=3;ccount++){
+                            a.document.write('<td>');
+                            a.document.write(divContents);
+                            a.document.write('</td>');
+                        }
+                        a.document.write('</tr>');
+                    }
+                    a.document.write('</table>');
                 }
+                a.document.write('</body></html>');
+                a.document.close();
+                a.print();
             });
         });
     </script>

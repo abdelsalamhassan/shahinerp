@@ -14,7 +14,7 @@ class AddItemCodeColToStoreItemsTable extends Migration
     public function up()
     {
         Schema::table('store_items', function (Blueprint $table) {
-            $table->string('item_code')->after('id')->nullable()->default(null);
+            $table->string('item_code')->after('id')->nullable()->default(null)->unique();
             $table->integer('item_trademark_id')->unsigned()->nullable()->change();
             $table->string('item_specifications')->nullable()->change();
         });
