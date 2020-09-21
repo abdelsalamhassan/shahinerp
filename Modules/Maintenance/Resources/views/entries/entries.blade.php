@@ -45,7 +45,7 @@
                                                         <td>{{ $entry->item->itemSecondaryUnit->unit_name_ar.'/'.$entry->item->itemSecondaryUnit->unit_name_en }}</td>
                                                         <td>{{ $entry->available_primary_quantity * $entry->primary_unit_price }}</td>
                                                         <td>
-                                                      
+
                                                             @if( count($entry->issues) || count($entry->allocations) )
                                                             <form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/entries/details/{{$entry->id}}">
                                                                     @csrf
@@ -121,17 +121,39 @@
                 </div>
                 <div class="modal-body">
                     <div class="form-wrap">
-                            <div class="row" align="center" id="barPrint">
-                                  <div  align="center" id="title" style="font-family:fantasy;font-option:italic;font-size:16px;color:#000">AL SHAHIN METAL INDUSTRIAL</div>   
-                                    <div  align="center">
-                                          <svg id="barCode"></svg>
-                                     </div>
-                                    <div  align="center" id="code" style="font-family:fantasy;font-option:italic;font-size:16px;color:#000"></div>   
-                                    <br>
+                        <div class="row" align="center" id="barPrint">
+                              <div  align="center" id="title" style="font-family:fantasy;font-option:italic;font-size:16px;color:#000">AL SHAHIN METAL INDUSTRIES</div>
+                              <div  align="center" id="title" style="font-family:fantasy;font-option:italic;font-size:15px;color:#000">Maintenance Store</div>
+                                <div  align="center">
+                                      <svg id="barCode"></svg>
+                                 </div>
+                                <div  align="center" id="code" style="font-family:fantasy;font-option:italic;font-size:16px;color:#000"></div>
+                                <br>
+                        </div>
+                        <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-group">
+                                <label class="control-label mb-10">{{__('vms::vehicle.bar_printer_type')}}</label>
+                                <div class="radio-list">
+                                    <div class="radio-inline pl-0">
+                                        <span class="radio radio-primary">
+                                            <input type="radio" name="barcode_printer_type" id="prntr_type_barcode" value="barcode" checked>
+                                            <label for="prntr_type_barcode">{{__('vms::vehicle.bar_printer')}}</label>
+                                        </span>
+                                    </div>
+                                    <div class="radio-inline">
+                                        <span class="radio radio-primary">
+                                            <input type="radio" name="barcode_printer_type" id="prntr_type_normal" value="normal">
+                                            <label for="prntr_type_normal">{{__('vms::vehicle.norm_printer')}}</label>
+                                        </span>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="form-group pt-30 col-md-2">
-                                <button type="button" class="btn btn-primary btn-icon-anim" id="print">  {{__('maintenance::maintenance.print')}}</button>
-                            </div>
+                        </div>
+                    </div>
+                        <div class="form-group pt-30 col-md-2">
+                            <button type="button" class="btn btn-primary btn-icon-anim" id="print">  {{__('maintenance::maintenance.print')}}</button>
+                        </div>
                     </div>
                 </div>
                 <div class="modal-footer">
@@ -141,7 +163,7 @@
         </div>
     </div>
     <!-- /Print Material Modal-->
-    
+
    @if(@$storeIssues)
      <!-- Issue Free Material Modal -->
     <div id="modal_issue_free_qty" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
@@ -179,7 +201,7 @@
                                 </div>
 
                             </div>
-                        @if(@$storeIssues->type == 'maintenanceDaily')    
+                        @if(@$storeIssues->type == 'maintenanceDaily')
                             <div class="row">
                                 <div class="form-group col-md-3"></div>
                                 <div class="form-group col-md-6">
@@ -194,7 +216,7 @@
                                 </div>
                                  <div class="form-group col-md-3"></div>
                             </div>
-                        @endif   
+                        @endif
                             <div class="form-group pt-30 col-md-2">
                                 <button type="submit" class="btn btn-primary btn-icon-anim">  {{__('maintenance::maintenance.add')}}</button>
                             </div>
@@ -222,7 +244,7 @@
                 </div>
                 <div class="modal-body">
                     <div class="form-wrap" id="allocate">
-                        
+
                     </div>
                 </div>
                 <div class="modal-footer">

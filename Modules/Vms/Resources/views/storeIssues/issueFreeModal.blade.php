@@ -17,8 +17,7 @@
                                 <select name="store_item_id" id="store_item_id" class="select2 form-control" >
                                     @forelse($storeItems as $storeItem)
                                         <option value="{{$storeItem->id}}" @if($storeItem->id == old('store_item_id')) selected @endif>
-
-                                            {{ $storeItem->item_description }} - {{ $storeItem->itemUnit->item_unit_name }}
+                                            {{ $storeItem->item_code }} - {{ $storeItem->item_description }} - {{ $storeItem->itemUnit->item_unit_name }}
                                         </option>
                                     @empty
                                     @endforelse
@@ -57,6 +56,13 @@
                             </div>
                         {{--</div>
                         <div class="row">--}}
+                            <div class="form-group col-md-6">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.issue_number')}}</label>
+                                <input name="issue_number" id="free_issue_number" type="text" required class="form-control input-sm" value="@if(old('issue_number')){{ old('issue_number') }}@endif" >
+                            </div>
+                            @if($issued_for_type == 'JobOrder')
+                                <div class="clearfix"></div>
+                            @endif
                             <div class="form-group col-md-6">
                                 <label for="attachment_notes" class="control-label mb-10">{{__('vms::vehicle.attachment')}}</label>
                                 <div class="fileinput fileinput-new input-group" data-provides="fileinput">

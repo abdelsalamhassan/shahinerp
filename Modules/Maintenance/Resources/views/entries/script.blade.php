@@ -14,21 +14,38 @@
                 font:"arial",
                 fontSize:16
             });
-            $('#code').text(fullCode);      
-            $('div#modal_bar_code').modal(); 
-        }); 
+            $('#code').text(fullCode);
+            $('div#modal_bar_code').modal();
+        });
 
         $('#print').on('click', function() {
             var divContents =  $('#barPrint').html();
+            var is_bar_printer  = $('input#prntr_type_barcode').is(':checked');
             var code = 'AL SHAHIN METAL INDUSTRIAL'
             var a = window.open();
-            a.document.write('<html>'); 
-            a.document.write('<body>'); 
-            a.document.write('<div>'); 
-            a.document.write(divContents); 
-            a.document.write('</div></body></html>'); 
-            a.document.close(); 
-            a.print(); 
+            a.document.write('<html>');
+            a.document.write('<body>');
+
+            if(is_bar_printer){
+                a.document.write('<div>');
+                a.document.write(divContents);
+                a.document.write('</div>');
+            }else{
+                a.document.write('<table style="width: 100%;">');
+                for(rcount=1;rcount<=6;rcount++){
+                    a.document.write('<tr>');
+                    for(ccount=1;ccount<=3;ccount++){
+                        a.document.write('<td>');
+                        a.document.write(divContents);
+                        a.document.write('</td>');
+                    }
+                    a.document.write('</tr>');
+                }
+                a.document.write('</table>');
+            }
+            a.document.write('</body></html>');
+            a.document.close();
+            a.print();
         });
 
         $('body').on('click','button.btn_allocate',function () {
@@ -65,6 +82,6 @@
                 $('select#maintenance_requset').select2().trigger('change');
                 $('div#modal_allocate').modal();
             }
-        });   
+        });
     });
 </script>
