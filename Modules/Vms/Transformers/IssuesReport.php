@@ -15,13 +15,22 @@ class IssuesReport extends Resource
     public function toArray($request)
     {
         return[
-            "id" => $this->id,
-            "item Code" => $this->storeItem->item_code,
-            "item Description" => $this->storeItem->item_description_ar,
-            " Quantity " => $this->quantity,
-            " Total Price " => $this->total_price,
-            " Created At " => $this->created_at->toString(),
-            " Added By " => $this->user->name
+            "id"                => $this->id,
+            "item Code"         => $this->storeItem->item_code,
+            "item Description"  => $this->storeItem->item_description_ar,
+            "Quantity"          => $this->quantity,
+            "Total Price"       => $this->total_price,
+            "Issue Date"        => $this->issue_date,
+            "Issue Number"      => $this->issue_number,
+            "Added By"          => $this->user->name,
+            "Issued For"        =>
+                ($this->issued_for)
+                ?
+                    ($this->issued_for->plate_number)
+                    ? $this->issued_for->plate_number
+                    : $this->issued_for->vehicle->plate_number
+
+                :__('vms::vehicle.workshop')
         ];
     }
 }

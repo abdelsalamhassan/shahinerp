@@ -17,6 +17,33 @@
                 $('div#modal_return_qty').modal();
             }
         });
+
+        $('body').on('click','button.frm_del_vClassification_submit',function(){
+            var clickedButton = $(this);
+            swal({
+                title: '{{__('vms::vehicle.delete_query')}}',
+                text: '{{__('vms::vehicle.delete_body')}}',
+                type: "warning",
+                showCancelButton: true,
+                dangerMode: true,
+                confirmButtonText: '{{__('vms::vehicle.delete_element')}}',
+                cancelButtonText: '{{__('vms::vehicle.cancel')}}',
+                closeOnConfirm: false
+            }, function(isConfirmed){
+                if(isConfirmed){
+                    clickedButton.closest('form').submit();
+                }else{
+                    return false;
+                }
+            });
+        });
+
+        @if($issued_for_type == 'Vehicle')
+        $('select.select2optionalv').select2({
+            placeholder: '{{__('vms::vehicle.workshop_inventory')}}',
+            allowClear:true
+        }).trigger('change');
+        @endif
     });
 
     function uploadIssueAttachment(issue_id) {

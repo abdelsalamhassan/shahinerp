@@ -54,7 +54,7 @@
                         <td class="tbl_td">{{$vehicle->vehicle_plate_char_ar}}  {{$vehicle->vehicle_plate_no_ar}}</td>
                         <td class="tbl_td">قطع غيار</td>
                         <td class="tbl_td">{{ $issue->storeItem->item_description_ar }}</td>
-                        <td class="tbl_td">{{ $issue->created_at}} </td>
+                        <td class="tbl_td">{{ $issue->issue_date}} </td>
                         <td class="tbl_td">{{ $issue-> total_price}} </td>
                     </tr>
                 @empty
@@ -70,7 +70,7 @@
                         <td class="tbl_td">{{$vehicle->vehicle_plate_char_ar}}  {{$vehicle->vehicle_plate_no_ar}}</td>
                         <td class="tbl_td">قطع غيار</td>
                         <td class="tbl_td">{{ $issue->storeItem->item_description_ar }}</td>
-                        <td class="tbl_td">{{ $issue->created_at}} </td>
+                        <td class="tbl_td">{{ $issue->issue_date }} </td>
                         <td class="tbl_td">{{ $issue-> total_price}} </td>
                     </tr>
                     @empty

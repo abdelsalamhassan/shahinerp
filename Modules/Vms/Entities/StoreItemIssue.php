@@ -16,6 +16,8 @@ class StoreItemIssue extends Model
         'quantity',
         'unit_price',
         'total_price',
+        'issue_date',
+        'issue_number',
         'issue_notes',
         'issue_attachment',
         'added_by'
@@ -37,6 +39,7 @@ class StoreItemIssue extends Model
 
     public function issueQuantities()
     {
+//        return $this->belongsToMany(StoreItemQuantity::class,'item_issue_quantities','item_issue_id','quantity_id')->whereNull('item_issue_quantities.deleted_at')->withPivot('issue_quantity', 'issue_unit_price')->withTimestamps();
         return $this->belongsToMany(StoreItemQuantity::class,'item_issue_quantities','item_issue_id','quantity_id')->withPivot('issue_quantity', 'issue_unit_price')->withTimestamps();
     }
 

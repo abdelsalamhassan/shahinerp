@@ -26,6 +26,8 @@
                                     <th>{{__('vms::vehicle.issued_for')}}</th>
                                     {{--<th>{{__('vms::vehicle.piece_price')}}</th>--}}
                                     <th>{{__('vms::vehicle.total_price')}}</th>
+                                    <th>{{__('vms::vehicle.issue_number')}}</th>
+                                    <th>{{__('vms::vehicle.issue_date')}}</th>
                                     <th>{{__('vms::vehicle.added_by')}}</th>
                                     <th>{{__('vms::vehicle.added_date')}}</th>
                                     <th>{{__('vms::vehicle.options')}}</th>
@@ -56,6 +58,8 @@
                                         </td>
                                         {{--<td>{{$issue->unit_price}}</td>--}}
                                         <td>{{$issue->total_price}}</td>
+                                        <td>{{$issue->issue_number}}</td>
+                                        <td>{{$issue->issue_date}}</td>
                                         <td>{{$issue->user->name}}</td>
                                         <td>{{$issue->created_at}}</td>
                                         <td>
@@ -73,7 +77,7 @@
                                             <form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/StoreItemIssues/{{$issue->id}}">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="submit" class="btn btn-danger btn-icon-anim btn-square btn-xsm">
+                                                <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
                                                     <i class="fa fa-trash"></i>
                                                 </button>
                                             </form>

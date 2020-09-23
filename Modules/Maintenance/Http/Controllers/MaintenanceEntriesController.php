@@ -109,7 +109,7 @@ class MaintenanceEntriesController extends Controller
                     }
                 },
             ],
-            'entry_notes' => 'string|nullable',    
+            'entry_notes' => 'string|nullable',
         ]);
 
         //////////////////////////////// Forcing Items to Purchase Request /////////////////////

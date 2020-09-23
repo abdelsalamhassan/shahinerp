@@ -70,6 +70,8 @@ return [
     'issued_for' => 'Issued For',
     'failure' => 'Failure',
     'failure_message' => 'Failure In Quantity Or Data Entry',
+    'issue_date'  => 'Issue Date',
+    'issue_number'  => 'Issue Number',
 
     //////////////////////////////////////////////////////////////////
     ////////////////////////PURCHASE REQUESTS//////////////////////////////////
@@ -247,5 +249,11 @@ return [
     'arabic_material_unit' => 'Arabic material unit',
     'english_material_unit' => 'english material unit',
     'edit_material_unit'  => 'edit material unit',
+
+/////////////////////////////////////////////////////////////////////////////////
+
+    'bar_printer_type'  => 'Printer Type',
+    'bar_printer'       => 'Barcode Printer',
+    'norm_printer'      => 'Normal Printer',
 
 ];
