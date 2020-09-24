@@ -46,6 +46,12 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Exception $exception)
     {
+        if ($exception instanceof TokenMismatchException) {
+            return redirect()
+                ->back()
+                ->withInput($request->except('_token'))
+                ->withErrors(['error_msg'=>'Your form has expired. Please try again']);
+        }
         return parent::render($request, $exception);
     }
 }
