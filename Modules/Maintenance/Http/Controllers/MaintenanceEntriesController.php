@@ -73,6 +73,7 @@ class MaintenanceEntriesController extends Controller
             'storage' => 'required|integer|exists:maintenance_storages,id',
             'shelve' => 'required|integer|exists:maintenance_shelves,id',
             'primary_unit_quantity' => 'required|numeric|min:0.0001',
+            'pr_paper_serial' => 'required|numeric',
             'unit_quantity_coefficient' => 'required|numeric|min:0.0001',
             'secondary_unit_quantity' => [
                 'required',
@@ -159,6 +160,8 @@ class MaintenanceEntriesController extends Controller
             'added_by' => Auth::user()->id,
             'storage_id' => $request->storage,
             'shelve_id' => $request->shelve,
+            'pr_paper_serial' => $request->pr_paper_serial,
+            'status' => $request->status ? $request->status :false ,
         ]);
 
         $purchaseInvoice->total_amount = $purchaseInvoice->total_amount + ($request->total_price);
@@ -208,7 +211,6 @@ class MaintenanceEntriesController extends Controller
     public function getByStorage(Request $request)
     {
         $shelves = MaintenanceShelve::where('maintenance_storage_id', $request->storage)->get();
-
         return response()->json($shelves);
     }
 }
