@@ -201,9 +201,16 @@
                                 </div>
 
                             </div>
-                        @if(@$storeIssues->type == 'maintenanceDaily')
+
                             <div class="row">
-                                <div class="form-group col-md-3"></div>
+
+                                <div class="form-group col-md-6">
+                                    <label class="control-label mb-10 text-left">   {{__('maintenance::maintenance.order_paper_serial')}} </label>
+                                    <input name="order_paper_serial" id="order_paper_serial" type="number" min="1" step="1"
+                                           class="form-control input-sm"
+                                           value="@if(old('order_paper_serial')){{ old('order_paper_serial') }}@endif" required>
+                                </div>
+                                @if(@$storeIssues->type == 'maintenanceDaily')
                                 <div class="form-group col-md-6">
                                     <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.recived_by')}}</label>
                                     <select name="receiver" id="receiver" class="form-control select2"  required>
@@ -214,9 +221,9 @@
                                         @endforelse
                                     </select>
                                 </div>
-                                 <div class="form-group col-md-3"></div>
+                                @endif
                             </div>
-                        @endif
+
                             <div class="form-group pt-30 col-md-2">
                                 <button type="submit" class="btn btn-primary btn-icon-anim">  {{__('maintenance::maintenance.add')}}</button>
                             </div>

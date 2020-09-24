@@ -79,13 +79,16 @@
                                     <div class="row">
                                         <div class="form-group col-md-4">
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.request_number')}}</label>
-                                            <select name="request_id" name="request_id" class="select2 form-control" >
-                                                <option value="">Choose {{__('vms::vehicle.request_number')}}</option>
-                                                @forelse($requests as $request)
-                                                    <option value="{{$request->id}}" @if($request->id == old('purchase_request_id')) selected @endif>{{$request->request_number }}</option>
-                                                @empty
-                                                @endforelse
-                                            </select>
+                                            <input name="pr_paper_serial" id="pr_paper_serial" type="number" min="0" step="1" class="form-control input-sm txt_date_input" value="{{ old('pr_paper_serial') }}">
+
+                                            {{--<select name="request_id" name="request_id" class="select2 form-control" >--}}
+                                                {{--<option value="">Choose {{__('vms::vehicle.request_number')}}</option>--}}
+                                                {{--@forelse($requests as $request)--}}
+                                                    {{--<option value="{{$request->id}}" @if($request->id == old('purchase_request_id')) selected @endif>{{$request->request_number }}</option>--}}
+                                                {{--@empty--}}
+                                                {{--@endforelse--}}
+                                            {{--</select>--}}
+
                                         </div>
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.ExpirationDate')}}</label>

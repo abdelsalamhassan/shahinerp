@@ -25,6 +25,7 @@ class MaintenanceIssue extends Model
         'issue_notes',
         'added_by',
         'received_by',
+        'order_paper_serial',
     ];
 
     public function entry()
