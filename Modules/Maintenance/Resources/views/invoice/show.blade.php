@@ -170,7 +170,7 @@
                                             <td>{{ $item->item->alpha_code }}</td>
                                             <td>{{ $item->item->item_description }}</td>
 
-                                            <td>{{ @$item->PurchaseRequest ?  $item->PurchaseRequest->request_number : null}}</td>
+                                            <td>{{ @$item->PurchaseRequest ?  $item->PurchaseRequest->request_number : $item->pr_paper_serial}}</td>
                                             <td>{{ $item->primary_unit_quantity }} {{$item->item->itemPrimaryUnit->unit_name_en}}</td>
                                             <td>{{ $item->secondary_unit_quantity }} {{$item->item->itemSecondaryUnit->unit_name_en}}</td>
                                             <td>{{ $item->primary_unit_price }}</td>
