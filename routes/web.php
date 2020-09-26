@@ -21,6 +21,8 @@ Route::get('/home', 'HomeController@index')->name('home');
 Route::get('/changeLang', 'HomeController@setLocale')->name('chgLang');
 
 Route::get('/getStyle', 'HomeController@getStyle');
+//Route::get('/getStyle2', 'HomeController@getStyle2');
+
 Route::get('/changeStyle', 'HomeController@setStyle');
 
 

@@ -42,6 +42,12 @@
         @elseif(app()->getLocale() == 'en' && (Illuminate\Support\Facades\Cookie::get('style') == '5') )
             <link href="{{ asset('dist/css/styleL.css' )}}" rel="stylesheet" type="text/css">
 
+
+        {{--@elseif( (app()->getLocale() == 'en' )  && (Illuminate\Support\Facades\Cookie::get('style') == '1') )--}}
+            {{--<link href="{{ asset('dist/css/styleL.css' )}}" rel="stylesheet" type="text/css">--}}
+        {{--@elseif( (app()->getLocale() == 'ar' )  && (Illuminate\Support\Facades\Cookie::get('style') == '1') )--}}
+            {{--<link href="{{ asset('dist/css/style_rtl.css' )}}" rel="stylesheet" type="text/css">--}}
+
      {{--//*************                 Here Is The Problem RTL With Dark Deos Not Work             *************//--}}
         @elseif((app()->getLocale() == 'ar' && (Illuminate\Support\Facades\Cookie::get('style') == '6')))
          <link href="{{ asset('dist/css/style_rtl_d.css' )}}" rel="stylesheet" type="text/css">

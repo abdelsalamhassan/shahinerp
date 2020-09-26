@@ -71,6 +71,22 @@ class HomeController extends Controller
         return back();
     }
 
+//    public function getStyle2(Request $request )
+//    {
+//        $minutes = 60;
+//        $cookie = Cookie::get('style');
+//        if ( $cookie == "6" || $cookie == "5")
+//        {
+//            Cookie::queue(Cookie::make('style', '1', $minutes));
+//        }
+//        else
+//        {
+//            Cookie::queue(Cookie::make('style', '6', $minutes));
+//        }
+//
+//        return back();
+//    }
+
 
 	public function setStyle(Request $request)
     {

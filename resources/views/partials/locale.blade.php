@@ -34,6 +34,13 @@
 					&nbsp;
 			</a>
 		</li>
+		{{--<li class="text-md-center">--}}
+			{{--<a href="{{url('/getStyle2')}}" >--}}
+				{{--@if((Illuminate\Support\Facades\Cookie::get('style') == '6')) {{__('maintenance::maintenance.Light')}} @else{{__('maintenance::maintenance.Dark')}}@endif--}}
+				{{--<img src="@if((Illuminate\Support\Facades\Cookie::get('style') == '6')){{asset('svg/light.png')}}@else{{asset('svg/dark.png')}}@endif" class="img-flag" />--}}
+				{{--&nbsp;--}}
+			{{--</a>--}}
+		{{--</li>--}}
 
 	</ul>
 </li>
