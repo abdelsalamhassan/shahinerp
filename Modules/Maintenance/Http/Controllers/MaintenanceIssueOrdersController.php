@@ -39,7 +39,6 @@ class MaintenanceIssueOrdersController extends Controller
      */
     public function store(Request $request)
     {
-        dd($request->issueType);
         if (!Auth::user()->hasPermission('Maintenance Issue Orders', 'Create')) {
             abort(403);
         }
