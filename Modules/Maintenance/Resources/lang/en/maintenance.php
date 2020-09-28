@@ -307,4 +307,8 @@ return [
     'employeeCost' => 'Employee Cost',
     'finished_at' => 'Finished At',
     'finished_by' => 'Finished By',
+
+
+    'Light' => ' Light Mood',
+    'Dark' => ' Dark Mood ',
 ];

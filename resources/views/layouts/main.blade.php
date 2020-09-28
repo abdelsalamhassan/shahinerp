@@ -11,7 +11,15 @@
 
 <body>
 @include('partials.preloader')
-<div class="wrapper theme-6-active pimary-color-red"{{-- slide-nav-toggle--}}>
+
+			@if((Illuminate\Support\Facades\Cookie::get('style') == '6'))
+				<div class="wrapper theme-6-active pimary-color-red"{{-- slide-nav-toggle--}}>
+					{{--@elseif((Illuminate\Support\Facades\Cookie::get('style') == '1'))--}}
+						{{--<div class="wrapper theme-1-active pimary-color-red"--}}{{-- slide-nav-toggle--}}{{-->--}}
+			@else
+				<div class="wrapper theme-5-active pimary-color-red"{{-- slide-nav-toggle--}}>
+			@endif
+
 	@auth
 		@include('partials.navBar')
 		@include('partials.sideBarLeft')
@@ -36,6 +44,8 @@
 	<!-- /Main Content -->
 
 </div>
+
+				</div>
 <!-- /#wrapper -->
 
 <!-- JavaScript -->
