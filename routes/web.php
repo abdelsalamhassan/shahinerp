@@ -20,6 +20,12 @@ Auth::routes(['register' => false]);
 Route::get('/home', 'HomeController@index')->name('home');
 Route::get('/changeLang', 'HomeController@setLocale')->name('chgLang');
 
+Route::get('/getStyle', 'HomeController@getStyle');
+//Route::get('/getStyle2', 'HomeController@getStyle2');
+
+Route::get('/changeStyle', 'HomeController@setStyle');
+
+
 Route::get('/taxes' , 'TaxController@index');
 Route::post('/taxes' , 'TaxController@store');
 Route::get('/taxes/{tax}/edit', 'TaxController@edit');

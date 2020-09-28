@@ -43,10 +43,10 @@ class MaintenanceIssueOrdersController extends Controller
             abort(403);
         }
         $request->validate([
-            'orderDate' => 'required_unless:IssueType,maintenanceDaily|date|before:tomorrow',
-            'issueType' => 'required_unless:IssueType,maintenanceDaily',
-            'requestNumber' => 'required_if:IssueType,maintenanceRequest|exists:maintenance_requests,id',
-            'jobNumber' => 'required_if:IssueType,maintenanceJobOrder|exists:maintenance_job_orders,id',
+            'orderDate' => 'required_unless:issueType,maintenanceDaily|date|before:tomorrow',
+            'issueType' => 'required_unless:issueType,maintenanceDaily',
+            'requestNumber' => 'required_if:issueType,maintenanceRequest|exists:maintenance_requests,id',
+            'jobNumber' => 'required_if:issueType,maintenanceJobOrder|exists:maintenance_job_orders,id',
         ]);
 
         switch ($request->issueType) {

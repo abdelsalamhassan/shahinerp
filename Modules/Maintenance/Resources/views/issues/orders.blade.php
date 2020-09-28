@@ -122,7 +122,7 @@
     </div>
     <!-- /DataTable Row -->
 
-    <!-- Issue Free Material Modal -->
+    <!-- Issue Order  Modal -->
     <div id="modal_issue_order" class="modal  fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
          aria-hidden="true" style="display: none;">
         <div class="modal-dialog modal-lg">
