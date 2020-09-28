@@ -5,13 +5,15 @@ namespace App\Http\Controllers;
 use function back;
 use function compact;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Session;
+use Illuminate\Support\Facades\Cookie;
+use Illuminate\Support\Facades\Response;
 use Modules\Management\Entities\Module;
 use function redirect;
 use function session;
 use Modules\Management\Entities;
 use Illuminate\Support\Facades\Auth;
 use function strtolower;
+use Svg\Style;
 
 
 class HomeController extends Controller
@@ -52,4 +54,45 @@ class HomeController extends Controller
 		}
 		return back();
 	}
+
+    public function getStyle(Request $request )
+    {
+        $minutes = 60;
+        $cookie = Cookie::get('style');
+        if ( $cookie == "6")
+        {
+            Cookie::queue(Cookie::make('style', '5', $minutes));
+        }
+        else
+        {
+            Cookie::queue(Cookie::make('style', '6', $minutes));
+        }
+
+        return back();
+    }
+
+//    public function getStyle2(Request $request )
+//    {
+//        $minutes = 60;
+//        $cookie = Cookie::get('style');
+//        if ( $cookie == "6" || $cookie == "5")
+//        {
+//            Cookie::queue(Cookie::make('style', '1', $minutes));
+//        }
+//        else
+//        {
+//            Cookie::queue(Cookie::make('style', '6', $minutes));
+//        }
+//
+//        return back();
+//    }
+
+
+	public function setStyle(Request $request)
+    {
+       $minutes = 120;
+       $cookie =   Cookie::queue(Cookie::make('style', '6', $minutes));
+
+        return redirect('/getStyle');
+    }
 }
