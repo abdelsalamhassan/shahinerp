@@ -2,6 +2,8 @@
 
 namespace Modules\Urgent\Providers;
 
+use function array_filter;
+use function file_exists;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Factory;
 
@@ -68,9 +70,11 @@ class UrgentServiceProvider extends ServiceProvider
             $sourcePath => $viewPath
         ],'views');
 
-        $this->loadViewsFrom(array_merge(array_map(function ($path) {
+        $this->loadViewsFrom(array_filter(array_merge(array_map(function ($path) {
             return $path . '/modules/urgent';
-        }, \Config::get('view.paths')), [$sourcePath]), 'urgent');
+        }, \Config::get('view.paths')), [$sourcePath]),function ($path){
+            return file_exists($path);
+        }), 'urgent');
     }
 
     /**
@@ -91,7 +95,7 @@ class UrgentServiceProvider extends ServiceProvider
 
     /**
      * Register an additional directory of factories.
-     * 
+     *
      * @return void
      */
     public function registerFactories()
