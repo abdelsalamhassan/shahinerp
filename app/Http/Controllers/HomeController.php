@@ -57,15 +57,15 @@ class HomeController extends Controller
 
     public function getStyle(Request $request )
     {
-        $minutes = 60;
+//        $minutes = 60;
         $cookie = Cookie::get('style');
         if ( $cookie == "6")
         {
-            Cookie::queue(Cookie::make('style', '5', $minutes));
+            Cookie::queue(Cookie::forever('style', '5'));
         }
         else
         {
-            Cookie::queue(Cookie::make('style', '6', $minutes));
+            Cookie::queue(Cookie::forever('style', '6'));
         }
 
         return back();
