@@ -2,6 +2,8 @@
 
 namespace Modules\Vms\Providers;
 
+use function array_filter;
+use function file_exists;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Factory;
 
@@ -68,9 +70,11 @@ class VmsServiceProvider extends ServiceProvider
             $sourcePath => $viewPath
         ],'views');
 
-        $this->loadViewsFrom(array_merge(array_map(function ($path) {
+        $this->loadViewsFrom(array_filter(array_merge(array_map(function ($path) {
             return $path . '/modules/vms';
-        }, \Config::get('view.paths')), [$sourcePath]), 'vms');
+        }, \Config::get('view.paths')), [$sourcePath]),function($path){
+            return file_exists($path);
+        }), 'vms');
     }
 
     /**
@@ -91,7 +95,7 @@ class VmsServiceProvider extends ServiceProvider
 
     /**
      * Register an additional directory of factories.
-     * 
+     *
      * @return void
      */
     public function registerFactories()

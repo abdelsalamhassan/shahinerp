@@ -11,11 +11,13 @@
 |
 */
 
-Route::get('/', function () {
-    return redirect(route('login'));
-});
+//Route::get('/', function () {
+//    return redirect(route('login'));
+//});
 
 Auth::routes(['register' => false]);
+
+Route::redirect('/', '/login');
 
 Route::get('/home', 'HomeController@index')->name('home');
 Route::get('/changeLang', 'HomeController@setLocale')->name('chgLang');
