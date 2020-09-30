@@ -7886,5 +7886,17 @@ ul.inbox-nav li a:hover, ul.inbox-nav li.active a, ul.inbox-nav li a:focus {
     background-color: #737272;
     opacity: 1;
 }
+.modal-header{
+    background-color: #212121;
+}
+
+.modal-footer {
+   background-color: #212121;
+}
+
+.modal-body {
+    background-color: #212121;
+}
+
 
 /*# sourceMappingURL=style.css.map */
