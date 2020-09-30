@@ -5027,23 +5027,25 @@ button.btn-small.btn-select.fc-agendaWeek-button, .btn-small.btn-select.fc-prev-
 .treeview .list-group {
   margin-bottom: 0; }
   .treeview .list-group .list-group-item {
-    border: 1px solid #dedede;
+    border: 1px solid rgba(255, 255, 255, 0.1);
     height: 42px;
-    padding: 10px 12px; }
+    padding: 10px 12px;
+    background: transparent; }
     .treeview .list-group .list-group-item.node-selected {
       background: #635bd6 !important; }
     .treeview .list-group .list-group-item:hover {
-      background: #f7f7f9; }
+      background: rgba(255, 255, 255, 0.05); }
     .treeview .list-group .list-group-item:first-child, .treeview .list-group .list-group-item:last-child {
+
       border-radius: 0; }
-.treeview span.icon {
-  margin-left: 5px;
-  margin-right: 0 !important; }
 
 /*Modals*/
 .modal-dialog .modal-content {
   border-radius: 2px;
-  border: none; }
+  border: none;
+  background-color: #2a2a2a; }
+.modal-dialog .modal-header {
+  border-bottom: 1px solid #565656; }
 .modal-dialog .modal-footer {
   border: none; }
 
@@ -7897,6 +7899,8 @@ ul.inbox-nav li a:hover, ul.inbox-nav li.active a, ul.inbox-nav li a:focus {
 .modal-body {
     background-color: #212121;
 }
-
+.treeview .list-group .list-group-item {
+    background-color:  #212121 !important;
+}
 
 /*# sourceMappingURL=style.css.map */
