@@ -4777,6 +4777,7 @@ button.btn-small.btn-select.fc-agendaWeek-button, .btn-small.btn-select.fc-prev-
     .treeview .list-group .list-group-item:hover {
       background: rgba(255, 255, 255, 0.05); }
     .treeview .list-group .list-group-item:first-child, .treeview .list-group .list-group-item:last-child {
+
       border-radius: 0; }
 
 /*Modals*/
@@ -7624,4 +7625,18 @@ ul.inbox-nav li a:hover, ul.inbox-nav li.active a, ul.inbox-nav li a:focus {
     background-color: #737272;
     opacity: 1;
 }
+
+.modal-header{
+    background-color: #212121;
+}
+.modal-footer {
+   background-color: #212121;
+}
+.modal-body {
+    background-color: #212121;
+}
+/*
+.treeview .list-group .list-group-item {
+    background-color:  #212121 !important;
+
 /*# sourceMappingURL=style.css.map */

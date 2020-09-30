@@ -57,7 +57,8 @@
         @elseif(app()->getLocale() == 'ar' && (Illuminate\Support\Facades\Cookie::get('style') == '5') )
             <link href="{{ asset('dist/css/style_rtl.css' )}}" rel="stylesheet" type="text/css">
         @else
-            <link href="{{ asset('dist/css/styleL.css' )}}" rel="stylesheet" type="text/css">
+            <link href="{{ asset('dist/css/style_rtl.css' )}}" rel="stylesheet" type="text/css">
+            {{--<link href="{{ asset('dist/css/styleL.css' )}}" rel="stylesheet" type="text/css">--}}
         @endif
 
 	<style>

@@ -2,6 +2,8 @@
 
 namespace Modules\Management\Providers;
 
+use function array_filter;
+use function file_exists;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Factory;
 
@@ -68,9 +70,11 @@ class ManagementServiceProvider extends ServiceProvider
             $sourcePath => $viewPath
         ],'views');
 
-        $this->loadViewsFrom(array_merge(array_map(function ($path) {
+        $this->loadViewsFrom(array_filter(array_merge(array_map(function ($path) {
             return $path . '/modules/management';
-        }, \Config::get('view.paths')), [$sourcePath]), 'management');
+        }, \Config::get('view.paths')), [$sourcePath]),function($path){
+            return file_exists($path);
+        }), 'management');
     }
 
     /**
@@ -91,7 +95,7 @@ class ManagementServiceProvider extends ServiceProvider
 
     /**
      * Register an additional directory of factories.
-     * 
+     *
      * @return void
      */
     public function registerFactories()
