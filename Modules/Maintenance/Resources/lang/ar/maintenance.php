@@ -142,6 +142,8 @@ return [
     'order_saved' => 'حفظ امر الصرف',
     'issue_order_must_saved' => 'غير معرف يجب حفظ امر الصرف',
     'agree_issue_order' => ' هل توافق على امر اخراج الكميات ؟',
+    'order_paper_serial' => 'رقم سند الاخراج',
+
 
     //Invoices
     'invoices' => 'فواتير المشتريات',

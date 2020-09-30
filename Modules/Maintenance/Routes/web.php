@@ -131,7 +131,7 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     /* Purchase Invoices Entries */
     //<editor-fold>
     Route::post('Invoices/{purchaseInvoice}/addItem', 'MaintenanceEntriesController@addInvoiceItem');
-    Route::delete('Invoices/{invoiceItem}/deleteItem', 'MaintenanceEntriesController@deleteeInvoiceItem');
+    Route::delete('Invoices/{invoiceItem}/deleteItem', 'MaintenanceEntriesController@deleteInvoiceItem');
     Route::post('shelves/by/storage', 'MaintenanceEntriesController@getByStorage');
 
     //</editor-fold>

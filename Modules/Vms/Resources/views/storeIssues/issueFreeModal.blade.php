@@ -17,8 +17,7 @@
                                 <select name="store_item_id" id="store_item_id" class="select2 form-control" >
                                     @forelse($storeItems as $storeItem)
                                         <option value="{{$storeItem->id}}" @if($storeItem->id == old('store_item_id')) selected @endif>
-
-                                            {{ $storeItem->item_description }} - {{ $storeItem->itemUnit->item_unit_name }}
+                                            {{ $storeItem->item_code }} - {{ $storeItem->item_description }} - {{ $storeItem->itemUnit->item_unit_name }}
                                         </option>
                                     @empty
                                     @endforelse
@@ -27,7 +26,10 @@
                             @if($issued_for_type == 'Vehicle')
                             <div class="form-group col-md-6">
                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.issueFor')}}</label>
-                                <select name="issued_for_id" id="vehicle_id" class="form-control select2">
+                                <select name="issued_for_id" id="vehicle_id" class="form-control @if($issued_for_type != 'Vehicle') select2 @else select2optionalv @endif">
+                                    @if($issued_for_type == 'Vehicle')
+                                    <option></option>
+                                    @endif
                                     @forelse($vehicles as $vehicle)
                                         <option value="{{$vehicle->id}}" @if($vehicle->id == old('vehicle_id')) selected @endif >{{ $vehicle->plate_number }}</option>
                                     @empty
@@ -44,6 +46,24 @@
                                 <input name="quantity" id="quantity" type="number" min="1" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
                             </div>
                             <div class="form-group col-md-6">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.issue_date')}}</label>
+                                <div class="input-group date select_date3">
+                                    <input type="text" name="issue_date" id="free_issue_date" class="form-control inpt_dt_pkr" required/>
+                                    <span class="input-group-addon">
+                                         <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                </div>
+                            </div>
+                        {{--</div>
+                        <div class="row">--}}
+                            <div class="form-group col-md-6">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.issue_number')}}</label>
+                                <input name="issue_number" id="free_issue_number" type="text" required class="form-control input-sm" value="@if(old('issue_number')){{ old('issue_number') }}@endif" >
+                            </div>
+                            @if($issued_for_type == 'JobOrder')
+                                <div class="clearfix"></div>
+                            @endif
+                            <div class="form-group col-md-6">
                                 <label for="attachment_notes" class="control-label mb-10">{{__('vms::vehicle.attachment')}}</label>
                                 <div class="fileinput fileinput-new input-group" data-provides="fileinput">
                                     <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
@@ -53,8 +73,6 @@
                                     <a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text">{{__('vms::vehicle.delete')}} </span></a>
                                 </div>
                             </div>
-                        </div>
-                        <div class="row">
                             <div class="form-group col-md-6">
                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.notes')}}</label>
 

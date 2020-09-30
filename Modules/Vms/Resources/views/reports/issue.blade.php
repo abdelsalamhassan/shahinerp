@@ -45,7 +45,11 @@
                         <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
                     </th>
                     <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
-                        <p style="margin-top:1px;margin-bottom:3px;font-size:11px;font-family:Droidkufi;direction:rtl;">تاريخ الانشاء</p>
+                        <p style="margin-top:1px;margin-bottom:3px;font-size:11px;font-family:Droidkufi;direction:rtl;">تاريخ الصرف</p>
+                        <p style="margin-top:1px;margin-bottom:3px;font-size:12px;"></p>
+                    </th>
+                    <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
+                        <p style="margin-top:1px;margin-bottom:3px;font-size:11px;font-family:Droidkufi;direction:rtl;">رقم إذن الصرف</p>
                         <p style="margin-top:1px;margin-bottom:3px;font-size:12px;"></p>
                     </th>
                     <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
@@ -68,7 +72,8 @@
                     @if(!$is_totals_report)
                         <td class="tbl_td">{{ $issue->quantity}} </td>
                         <td class="tbl_td">{{ $issue-> total_price}} </td>
-                        <td class="tbl_td">{{ $issue->created_at}} </td>
+                        <td class="tbl_td">{{ $issue->issue_date}} </td>
+                        <td class="tbl_td">{{ $issue->issue_number}} </td>
                         <td class="tbl_td">{{ $issue->user->name}} </td>
                         <td class="tbl_td">
                             @if($issue->issued_for)

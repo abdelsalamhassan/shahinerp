@@ -25,6 +25,7 @@
                                     <th>{{__('maintenance::maintenance.received_by')}}</th>
                                     @endif
                                     <th>{{__('maintenance::maintenance.total_price')}} </th>
+                                    <th>{{__('maintenance::maintenance.order_paper_serial')}} </th>
                                     @if(!$storeIssues->is_saved)
                                     <th>{{__('vms::vehicle.options')}}</th>
                                     @endif
@@ -42,7 +43,9 @@
                                         <td>{{$issue->receivedBy->employee_name}}</td>
                                         @endif
                                         <td>{{$issue->total_price}}</td>
-                                        @if(!$storeIssues->is_saved)
+                                        <td>{{$issue->order_paper_serial }}</td>
+
+                                    @if(!$storeIssues->is_saved)
                                         <td>
                                             <form class="inline-block frm_del_vClassification" method="post"
                                                   action="{{url('/maintenance')}}/issueFreeMaterial/{{$issue->id}}">

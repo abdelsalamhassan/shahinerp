@@ -33,6 +33,8 @@ class MaintenanceEntry extends Model
         'added_by',
         'shelve_id',
         'storage_id',
+        'pr_paper_serial',
+        'status',
     ];
 
     public function user()

@@ -55,6 +55,8 @@ class MaintenanceIssuesController extends Controller
                     'primary_quantity' => $request->quantity / $entry->unit_quantity_coefficient,
                     'secondary_quantity' => $request->quantity,
                     'total_price' => $request->quantity * $entry->secondary_unit_price,
+                    'order_paper_serial' => $request->order_paper_serial,
+
                 ]);
 
                 DB::commit();
