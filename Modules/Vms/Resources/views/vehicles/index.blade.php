@@ -580,7 +580,7 @@
                                                         <td>{{$loop->iteration}}</td>
                                                         <td>{{$vehicle->vehicleType->vehicleClassification->vehicle_classification_ar}}</td>
                                                         <td>{{$vehicle->vehicleType->vehicle_type_ar}}</td>
-                                                        <td>@if(!is_null($vehicle->vehicleType->vehicle_profile_pic))<img src="{{url(Storage::url($vehicle->vehicleType->vehicle_profile_pic))}}" class="preview-xs" alt="Vehicle Profile" />@endif </td>
+                                                        <td>@if(!is_null($vehicle->vehicleType->vehicle_profile_pic))<img src="{{url(Storage::url($vehicle->vehicleType->vehicle_profile_pic))}}" class="preview-xs vehicle_profile_img" alt="Vehicle Profile" />@endif </td>
                                                         <td>{{$vehicle->vehicleTrademark->vehicle_trademark_ar}}</td>
                                                         <td>{{$vehicle->vehicleModel->vehicle_model_ar}}</td>
                                                         <td><div class="div_vehicle_color_preview" style="background-color: {{$vehicle->vehicleColor->vehicle_color_hex}};"></div> {{$vehicle->vehicleColor->vehicle_color_ar}}</td>
