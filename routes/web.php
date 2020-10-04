@@ -17,7 +17,7 @@
 
 Auth::routes(['register' => false]);
 
-Route::redirect('/', '/login');
+Route::redirect('/', url('/login'));
 
 Route::get('/home', 'HomeController@index')->name('home');
 Route::get('/changeLang', 'HomeController@setLocale')->name('chgLang');
