@@ -276,7 +276,6 @@ class VehicleReportController extends Controller
         return view('vms::reports.jobOrder', compact('orders'));
     }
 
-
     public function QuantityReport(Request $request)
     {
 
@@ -455,10 +454,92 @@ class VehicleReportController extends Controller
             }
         }
 //        dd($vehicles[0]->issues);
+        if($request->export_xls){
+            $data = [
+                [
+                    'م',
+                    'رقم السياره',
+                    'نوع العملية',
+                    'وصف العملية',
+                    'تاريخ العملية',
+                    'تكلفة العملية',
+                ]
+            ];
+            $counter = 0;
+            $total   = 0;
+            foreach($vehicles as $vehicle):
+                foreach($vehicle->issues as $issue):
+//                        $total+=$issue-> total_price;
+                    $data[] = [
+                        ++$counter,
+                        $vehicle->vehicle_plate_char_ar.' '.$vehicle->vehicle_plate_no_ar,
+                        'صرف من المستودع',
+                         $issue->storeItem->item_description_ar ,
+                         $issue->issue_date,
+                         $issue-> total_price
+                    ];
+                endforeach;
+
+                foreach($vehicle->jobOrder as $job):
+                    foreach($job->issues as $issue):
+//                    $total+=$issue-> total_price;
+                    $data[] = [
+                        ++$counter,
+                        $vehicle->vehicle_plate_char_ar.' '.$vehicle->vehicle_plate_no_ar,
+                        'صرف من المستودع',
+                         $issue->storeItem->item_description_ar ,
+                         $issue->issue_date ,
+                         $issue-> total_price
+                    ];
+                    endforeach;
+                endforeach;
+
+                foreach($vehicle->externalMaintenanceServices as $service):
+                        $total+=$service-> total_price;
+                    $data[] = [
+                        ++$counter,
+                        $vehicle->vehicle_plate_char_ar.' '.$vehicle->vehicle_plate_no_ar,
+                        'صيانة خارجية',
+                         $service->purchaseInvoiceService->service_description ,
+                         $service->purchaseInvoiceService->invoice->invoice_date,
+                         $service-> total_price
+                    ];
+                endforeach;
+
+                foreach($vehicle->jobOrder as $job):
+                    foreach($job->externalMaintenanceServices as $service):
+                    $total+=$service-> total_price;
+                    $data[] = [
+                        ++$counter,
+                        $vehicle->vehicle_plate_char_ar.' '.$vehicle->vehicle_plate_no_ar,
+                        'صيانة خارجية',
+                         $service->purchaseInvoiceService->service_description ,
+                         $service->purchaseInvoiceService->invoice->invoice_date,
+                         $service-> total_price
+                    ];
+                    endforeach;
+                endforeach;
+
+                foreach($vehicle->jobOrder as $job):
+                    foreach($job->works as $work):
+                    $total+=$work-> total_work_cost;
+                    $data[] = [
+                        ++$counter,
+                        $vehicle->vehicle_plate_char_ar.' '.$vehicle->vehicle_plate_no_ar,
+                        'عمل بشرى',
+                         $work->work_description ,
+                         $work->created_at,
+                         $work-> total_work_cost
+                    ];
+                    endforeach;
+                endforeach;
+            endforeach;
+
+            return collect($data)->downloadExcel('VehicleExpenses.xlsx');
+        }
         return view('vms::reports.vehicleExpensesReport', compact('vehicles'));
 
     }
-
 
     public function supplierReport(Request $request)
     {
@@ -479,6 +560,5 @@ class VehicleReportController extends Controller
 //
 //        return view('vms::reports.supplier');
     }
-
 
 }
