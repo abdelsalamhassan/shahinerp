@@ -14,7 +14,7 @@ class AddIssueNumberColumnToStoreItemIssuesTable extends Migration
     public function up()
     {
         Schema::table('store_item_issues', function (Blueprint $table) {
-            $table->string('issue_number')->after('issue_date')->nullable()->default(null)->unique();
+            $table->string('issue_number')->after('issue_date')->nullable()->default(null)/*->unique()*/;
 
         });
     }
