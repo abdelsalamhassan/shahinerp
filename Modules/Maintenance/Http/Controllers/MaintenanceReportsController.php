@@ -225,8 +225,6 @@ class MaintenanceReportsController extends Controller
 
 //        $date_from = Carbon::parse($request->input('start_date'));
 //        $date_to = Carbon::parse($request->input('end_date'))->endOfDay();
-        dd($date_to);
-
         if ($request->type == 'date')
         {
             $keepers = MaintenanceEntry::where('is_approved' , 1)

@@ -36,5 +36,7 @@ Route::delete('/taxes/{tax}','TaxController@destroy');
 
 
 
-
+Route::get('/strumis',function (){
+    return view('strumis.customerAddress')->with(['pageTitle' => 'Strumis']);
+});
 
