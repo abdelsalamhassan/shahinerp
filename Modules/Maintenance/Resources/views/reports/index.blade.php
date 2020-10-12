@@ -68,7 +68,7 @@
                                 <div class="panel-body">
                                     <div align="center">
 
-                                        <form class="form-inline" method="post" action="/maintenance/entry_report">
+                                        <form class="form-inline" method="post" action="{{url('/maintenance')}}/entry_report"  >
                                             @csrf
                                             <button class="btn btn-primary  btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
                                                 <span class="btn-text"> طلب تقرير لمدخلات مستودع الصيانه اليوميه</span>
@@ -153,7 +153,7 @@
 
                                     <div align="center">
 
-                                        <form class="form-inline" method="post" action="/maintenance/issue_report">
+                                        <form class="form-inline" method="post" action="{{url('/maintenance')}}/issue_report">
                                             @csrf
                                             <button
                                                     class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
@@ -240,7 +240,7 @@
 
                                     <div align="center">
 
-                                        <form class="form-inline" method="post" action="/maintenance/supplier_report">
+                                        <form class="form-inline" method="post" action="{{url('/maintenance')}}/supplier_report">
                                             @csrf
                                             <select name="supplier" class="select2 form-control">
                                                 <option value="">أسماء الموردين</option>
@@ -335,7 +335,7 @@
 
                                     <div align="center">
 
-                                        <form class="form-inline" method="post" action="/maintenance/keeper_report">
+                                        <form class="form-inline" method="post" action="{{url('/maintenance')}}/keeper_report">
                                             @csrf
 
                                             <select name="store" class="select2 form-control">
@@ -427,7 +427,7 @@
 
                                     <div align="center">
 
-                                        <form class="form-inline" method="post" action="/maintenance/accounting_report">
+                                        <form class="form-inline" method="post" action="{{url('/maintenance')}}/accounting_report">
                                             @csrf
 
                                             <select name="accountant" class="select2 form-control">
@@ -514,7 +514,7 @@
 
                                     <div align="center">
 
-                                        <form class="form-inline" method="post" action="/maintenance/finantial_report">
+                                        <form class="form-inline" method="post" action="{{url('/maintenance')}}/finantial_report">
                                             @csrf
 
                                             <select name="finance" class="select2 form-control">
