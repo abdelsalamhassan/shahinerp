@@ -7902,5 +7902,9 @@ ul.inbox-nav li a:hover, ul.inbox-nav li.active a, ul.inbox-nav li a:focus {
 .treeview .list-group .list-group-item {
     background-color:  #212121 !important;
 }
+.fixed-sidebar-left .side-nav li .user-profile .dropdown-menu {
+    background: #212121;
+   
+}
 
 /*# sourceMappingURL=style.css.map */
