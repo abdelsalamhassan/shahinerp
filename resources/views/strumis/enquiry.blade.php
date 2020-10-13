@@ -39,31 +39,42 @@
                                 <label for="">Enquiry</label>
                                 <input type="text" name="enquiry"  class="form-control input-sm" value="{{old('enquiry')}}">
                             </div>
-                            <div class="form-group">
-                                <label for="">Customers</label>
-                                <select name="tax_type" id="tax_type"  class="select2 " style="direction: ltr" >
-                                    @foreach($customers as  $customer )
-                                        <option value="{{$customer}}" >{{$customer}}</option>
-                                    @endforeach
-                                </select>
+                            {{--<div class="form-group">--}}
+                                {{--<label for="">Customers</label>--}}
+                                {{--<select name="tax_type" id="tax_type"  class="select2 " style="direction: ltr" >--}}
+                                    {{--@foreach($customers as  $customer )--}}
+                                        {{--<option value="{{$customer}}" >{{$customer}}</option>--}}
+                                    {{--@endforeach--}}
+                                {{--</select>--}}
 
-                            </div>
-                            <div class="form-group">
-                                <label for=""> Line3</label>
-                                <input type="" name=""  class="form-control input-sm" value="{{old('')}}">
-                            </div>
-                            <div class="form-group">
-                                <label for="">Line4 </label>
-                                <input type="" name=""  class="form-control input-sm" value="{{old('')}}">
-                            </div>
-                            <div class="form-group">
-                                <label for="">Zip Code</label>
-                                <input type="number" name="zip_code"  class="form-control input-sm" value="{{old('zip_code')}}">
-                            </div>
+                            {{--</div>--}}
                             <div class="form-group">
                                 <label for="">Contact</label>
                                 <input type="text" name="contact"  class="form-control input-sm" value="{{old('contact')}}">
                             </div>
+                            {{--<div class="form-group">--}}
+                                {{--<label for="">Address</label>--}}
+                                {{--<select name="tax_type" id="tax_type" class="select2 " style="direction: ltr">--}}
+                                    {{--@foreach($address as  $addres )--}}
+                                        {{--<option value="{{$addres}}">{{$addres}}</option>--}}
+                                    {{--@endforeach--}}
+                                {{--</select>--}}
+
+                            {{--</div>--}}
+                            {{--<div class="form-group">--}}
+                                {{--<label for="">Customer Contatcts</label>--}}
+                                {{--<select name="tax_type" id="tax_type" class="select2 " style="direction: ltr">--}}
+                                    {{--@foreach($Contacts as  $contact)--}}
+                                        {{--<option value="{{$contact}}">{{$contact}}</option>--}}
+                                    {{--@endforeach--}}
+                                {{--</select>--}}
+
+                            {{--</div>--}}
+                            <div class="form-group">
+                                <label for="">Zip Code</label>
+                                <input type="number" name="zip_code"  class="form-control input-sm" value="{{old('zip_code')}}">
+                            </div>
+
                             <div class="form-group">
                                 <label for="">Telephone</label>
                                 <input type="number" name="telephone"  class="form-control input-sm" value="{{old('telephone')}}">
@@ -80,6 +91,11 @@
                                 <label for="">Email</label>
                                 <input type="email" name="email"  class="form-control input-sm" value="{{old('email')}}">
                             </div>
+
+
+
+
+
                             <div class="form-group pt-30 col-md-2">
                                 <button type="submit" class="glyphicon glyphicon-plus btn btn-primary ">Add</button>
                             </div>
