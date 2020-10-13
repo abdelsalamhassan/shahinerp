@@ -97,8 +97,21 @@ class SupplierController extends Controller
           Rule::unique('maintenance_suppliers')->ignore($supplier->id),
            ],
            'supplier_address'=> 'required',
-           'supplier_phone'=>'nullable|numeric|unique:maintenance_suppliers'.$supplier->id,
-           'supplier_website'=>'nullable|url|regex:/((http:|https:)\/\/)[^\/]+/|unique:maintenance_suppliers'.$supplier->id,
+           'supplier_phone'=>
+               [
+                   'nullable',
+                   'numeric',
+                   Rule::unique('maintenance_suppliers')->ignore($supplier->id),
+
+               ],
+
+          'supplier_website'=>
+              [
+                  'nullable',
+                  'url',
+                  'regex:/((http:|https:)\/\/)[^\/]+/',
+                  Rule::unique('maintenance_suppliers')->ignore($supplier->id),
+              ]
         ]);
 
 

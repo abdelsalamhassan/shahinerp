@@ -44,6 +44,53 @@
             allowClear:true
         }).trigger('change');
         @endif
+
+        // Initialize with options
+        onScan.attachTo(document, {
+            // suffixKeyCodes: [13], // enter-key expected at the end of a scan
+            reactToPaste: true, // Compatibility to built-in scanners in paste-mode (as opposed to keyboard-mode)
+            onScan: function(sCode)
+            {
+                // Alternative to document.addEventListener('scan')
+                var visibleTable = $('div#store_quantities_tab .active .table-wrap .table-responsive table.datatables').DataTable();
+                visibleTable.search(sCode).draw();
+                var count = visibleTable.rows({search:'applied'}).count();
+                if(count==1){
+                    console.log(visibleTable.row({search:'applied'}).node())
+                    var itemQuantity = parseFloat( $('div#store_quantities_tab .active .table-wrap .table-responsive table.datatables tbody tr:first td:eq(6)').text());
+
+                    if(!isNaN(itemQuantity) && itemQuantity > 0){
+                        $('div#store_quantities_tab .active .table-wrap .table-responsive table.datatables tr td:last button').trigger('click');
+                        // $($(visibleTable.row(0).data()[7]).find('button')).trigger('click');
+                    }else{
+                        $('.modal').modal('hide');
+                        showWarning('Attention','There is no quantity of this item');
+                    }
+                    // var row = visibleTable.row(0).data()[7].trigger('click');
+                    // console.log(row.data()[7].trigger(click));
+                }else if(count>1){
+                    $('.modal').modal('hide');
+                    showWarning('Attention','There Are Many Records For Scanned Barcode , Kindly Issue Required Material Manually');
+                }else{
+                    $('.modal').modal('hide');
+                    visibleTable.search('').draw();
+                    showError('Error', 'Invalid Barcode Scanned');
+                }
+
+                // alert(count);
+                /*$('#DataTables_Table_0').DataTable().search(sCode).draw();
+                $('#DataTables_Table_0 td:contains('+sCode+')').siblings().find('button.btn_issue_free_qty').click();
+                $('#DataTables_Table_0 td:contains('+sCode+')').parent().css('color','red').css('background-color','gray');*/
+
+            },
+
+        });
+        $('.modal').on('show.bs.modal', function () {
+            swal.close();
+            $('.modal').not($(this)).each(function () {
+                $(this).modal('hide');
+            });
+        });
     });
 
     function uploadIssueAttachment(issue_id) {

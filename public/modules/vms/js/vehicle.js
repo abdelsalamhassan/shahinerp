@@ -557,6 +557,33 @@ $(document).ready(function(){
 
     $('body').tooltip( {selector: '[data-toggle=tooltip]'} );
 
+    $('#item_barcode_print').on('click', function() {
+        var divContents     = $('div#div_item_barcode_print').html();
+        var is_bar_printer  = $('input#prntr_type_barcode').is(':checked');
+        var a = window.open();
+        a.document.write('<html>');
+        a.document.write('<body>');
+        if(is_bar_printer){
+            a.document.write('<div>');
+            a.document.write(divContents);
+            a.document.write('</div>');
+        }else{
+            a.document.write('<table style="width: 100%;">');
+            for(rcount=1;rcount<=6;rcount++){
+                a.document.write('<tr>');
+                for(ccount=1;ccount<=3;ccount++){
+                    a.document.write('<td>');
+                    a.document.write(divContents);
+                    a.document.write('</td>');
+                }
+                a.document.write('</tr>');
+            }
+            a.document.write('</table>');
+        }
+        a.document.write('</body></html>');
+        a.document.close();
+        a.print();
+    });
 
 });
 
@@ -616,4 +643,18 @@ function reload_vehicle_keys_table(vehicle_keys){
         }
     }
     keys_table.draw();
+}
+
+function print_vms_item_barcode(code,desc){
+    JsBarcode("#item_barcode", code, {
+        format: "CODE128",
+        width: 1.5,
+        height:50,
+        lineColor: "#000",
+        fontOptions:"normal",
+        font:"arial",
+        fontSize:17
+    });
+    $('div#item_code').text(desc);
+    $('div#modal_barcode').modal();
 }

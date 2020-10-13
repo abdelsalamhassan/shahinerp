@@ -27,6 +27,7 @@
 @endsection
 
 @section('addCustomScripts')
+    <script src="{{asset('vendors/bower_components/onScan/onscan.min.js')}}"></script>
     @include('vms::quantities.jscript')
     @include('vms::storeIssues.jscript')
 @endsection

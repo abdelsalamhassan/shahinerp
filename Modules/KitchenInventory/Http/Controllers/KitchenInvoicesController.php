@@ -199,9 +199,14 @@ class KitchenInvoicesController extends Controller
         if (!Auth::user()->hasPermission('Kitchen Invoices', 'Delete')) {
             abort(403);
         }
-        if ($purchaseInvoice->delete()) {
+        try {
+            DB::beginTransaction();
+            $purchaseInvoice->items()->delete();
+            $purchaseInvoice->delete();
+            DB::commit();
             return back()->with('success_msg', 'تمت عملية حذف الفاتورة بنجاح');
-        } else {
+        } catch (Exception $e) {
+            DB::rollBack();
             return back()->withErrors(['error_msg' => 'فشلت عملية حذف الفاتورة']);
         }
     }

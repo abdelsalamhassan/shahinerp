@@ -11,11 +11,13 @@
 |
 */
 
-Route::get('/', function () {
-    return redirect(route('login'));
-});
+//Route::get('/', function () {
+//    return redirect(route('login'));
+//});
 
 Auth::routes(['register' => false]);
+
+Route::redirect('/', url('/login'));
 
 Route::get('/home', 'HomeController@index')->name('home');
 Route::get('/changeLang', 'HomeController@setLocale')->name('chgLang');
@@ -34,5 +36,7 @@ Route::delete('/taxes/{tax}','TaxController@destroy');
 
 
 
-
+Route::get('/strumis',function (){
+    return view('strumis.customerAddress')->with(['pageTitle' => 'Strumis']);
+});
 
