@@ -84,11 +84,11 @@ return [
 
         'sqlsrv' => [
             'driver' => 'sqlsrv',
-            'host' => env('DB_HOST', 'localhost'),
-            'port' => env('DB_PORT', '1433'),
-            'database' => env('DB_DATABASE', 'forge'),
-            'username' => env('DB_USERNAME', 'forge'),
-            'password' => env('DB_PASSWORD', ''),
+            'host' => env('SQL_SRVR_DB_HOST', 'localhost'),
+            'port' => env('SQL_SRVR_DB_PORT', '1433'),
+            'database' => env('SQL_SRVR_DB_DATABASE', 'forge'),
+            'username' => env('SQL_SRVR_DB_USERNAME', 'forge'),
+            'password' => env('SQL_SRVR_DB_PASSWORD', ''),
             'charset' => 'utf8',
             'prefix' => '',
         ],

@@ -91,11 +91,16 @@
                                             <td>{{$storeItem->user->name}}</td>
                                             <td>{{$storeItem->created_at}}</td>
                                             <td>
-                                                <a href="{{url('/vms')}}/StoreItemQuantities/{{$storeItem->id}}/newEntry" target="_blank" title="{{__('vms::vehicle.add_quantity')}}">
+                                                {{--<a href="{{url('/vms')}}/StoreItemQuantities/{{$storeItem->id}}/newEntry" target="_blank" title="{{__('vms::vehicle.add_quantity')}}">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-plus"></i>
                                                     </button>
-                                                </a>
+                                                </a>--}}
+                                                @if(!(empty($storeItem->item_code) || empty($storeItem->item_description)))
+                                                <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm" title="Print Item Barcode" onclick="print_vms_item_barcode('{{$storeItem->item_code}}','{{$storeItem->item_description}}')">
+                                                    <i class="fa fa-barcode"></i>
+                                                </button>
+                                                @endif
                                                 <a href="{{url('/vms')}}/StoreItems/{{$storeItem->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
@@ -124,7 +129,7 @@
     <!-- /DataTable Row -->
 
 
-    <!-- Issue Free Material Modal -->
+    <!-- Add Item Type Modal -->
     <div id="modal_add_item_type" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
          aria-hidden="true" style="display: none;">
         <div class="modal-dialog modal-lg">
@@ -144,9 +149,14 @@
             </div>
         </div>
     </div>
+
+    @include('vms::storeItems.barcodeModal')
+
 @endsection
 
 @section('addScripts')
+    <script src="{{asset('vendors/bower_components/barCode/JsBarcode.all.min.js')}}"></script>
+    <script src="{{Module::asset('Vms:js/vehicle.js')}}"></script>
     <script>
         $(document).ready(function(){
             $('select#item_type_id,select#item_trademark_id,input#item_specifications').change(function(){

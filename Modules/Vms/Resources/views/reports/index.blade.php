@@ -262,7 +262,7 @@
                                             <select name="vehicle" class="select2 form-control">
                                                 <option value=""> كل المركبات </option>
                                                 @foreach($vehicles as $vehicle)
-                                                    <option value="{{$vehicle->id}}">{{$vehicle->vehicle_plate_char_en  }}   {{  $vehicle->vehicle_plate_no_ar}}</option>
+                                                    <option value="{{$vehicle->id}}">{{$vehicle->vehicle_plate_char_en}}   {{$vehicle->vehicle_plate_no_en}} - {{$vehicle->vehicle_plate_char_ar}}   {{$vehicle->vehicle_plate_no_ar}}</option>
                                                 @endforeach
                                             </select><br><br>
 
@@ -338,7 +338,7 @@
                                             <select name="vehicle" class="select2 form-control">
                                                 <option value=""> كل المركبات </option>
                                                 @foreach($vehicles as $vehicle)
-                                                    <option value="{{$vehicle->id}}">{{$vehicle->vehicle_plate_char_en  }}   {{  $vehicle->vehicle_plate_no_ar}}</option>
+                                                    <option value="{{$vehicle->id}}">{{$vehicle->vehicle_plate_char_en}}   {{$vehicle->vehicle_plate_no_en}} - {{$vehicle->vehicle_plate_char_ar}}   {{$vehicle->vehicle_plate_no_ar}}</option>
                                                 @endforeach
                                             </select><br><br>
                                             <select class="select2 form-control demoselect" id="demo3" name="type">
@@ -423,7 +423,7 @@
                                             <select name="vehicle" class="select2 form-control">
                                                 <option value=""> كل المركبات </option>
                                                 @foreach($vehicles as $vehicle)
-                                                    <option value="{{$vehicle->id}}">{{$vehicle->vehicle_plate_char_en  }}   {{  $vehicle->vehicle_plate_no_ar}}</option>
+                                                    <option value="{{$vehicle->id}}">{{$vehicle->vehicle_plate_char_en}}   {{$vehicle->vehicle_plate_no_en}} - {{$vehicle->vehicle_plate_char_ar}}   {{$vehicle->vehicle_plate_no_ar}}</option>
                                                 @endforeach
                                             </select><br><br>
                                             <select class="select2 form-control demoselect" id="demo1" name="type">
