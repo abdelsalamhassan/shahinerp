@@ -81,4 +81,9 @@ class MaintenanceEntry extends Model
     {
         return $this->belongsTo(MaintenanceStorage::class, 'storage_id');
     }
+
+    public function entryTaxes()
+    {
+        return $this->hasMany(MaintenanceEntryTax::class, 'entry_id');
+    }
 }

@@ -2,18 +2,19 @@
 
 namespace Modules\Maintenance\Http\Controllers;
 
+use App\Tax;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
-use Modules\Maintenance\Entities\MaintenanceInvoice;
 use Modules\Maintenance\Entities\MaintenanceItem;
 use Modules\Maintenance\Entities\MaintenanceUnit;
-use Modules\Maintenance\Entities\MaintenancePurchaseRequest;
-use Modules\Maintenance\Entities\MaintenanceSupplier;
+use Modules\Maintenance\Entities\MaintenanceInvoice;
 use Modules\Maintenance\Entities\MaintenanceStorage;
+use Modules\Maintenance\Entities\MaintenanceSupplier;
+use Modules\Maintenance\Entities\MaintenancePurchaseRequest;
 
 class MaintenanceInvoicesController extends Controller
 {
@@ -27,11 +28,12 @@ class MaintenanceInvoicesController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Invoices', 'Read') && !Auth::user()->hasPermission('Maintenance Invoices', 'Create')) {
             abort(403);
         }
+        $pageTitle = __('maintenance::maintenance.invoices');
         $purchaseInvoices = MaintenanceInvoice::with(['supplier', 'user'])->get();
         $suppliers = MaintenanceSupplier::all();
-        $pageTitle = __('maintenance::maintenance.invoices');
+        $taxes = Tax::get()->groupBy('tax_type');
 
-        return view('maintenance::invoice.index', compact(['pageTitle', 'purchaseInvoices', 'suppliers']));
+        return view('maintenance::invoice.index', compact(['pageTitle', 'purchaseInvoices', 'suppliers','taxes']));
     }
 
     /**
@@ -107,6 +109,7 @@ class MaintenanceInvoicesController extends Controller
         $pageTitle = __('maintenance::maintenance.Contents of the purchase invoice');
         $storeItems = MaintenanceItem::with(['itemPrimaryUnit', 'itemSecondaryUnit'])->get();
         $requests = MaintenancePurchaseRequest::where('is_closed',null)->where('is_approved', '1')->latest()->get();
+        $taxes = Tax::get()->groupBy('tax_type');
         
         $storages = Auth()->user()->storeUsers;
         $purchaseInvoice->load([
@@ -115,7 +118,7 @@ class MaintenanceInvoicesController extends Controller
             'entryItems.PurchaseRequest',
         ]);
 
-        return view('maintenance::invoice.show', compact(['pageTitle', 'purchaseInvoice', 'storeItems', 'requests','storages']));
+        return view('maintenance::invoice.show', compact(['pageTitle', 'purchaseInvoice', 'storeItems', 'requests','storages','taxes']));
     }
 
     /**
@@ -133,8 +136,10 @@ class MaintenanceInvoicesController extends Controller
         if (!$purchaseInvoice->is_saved) {
             $pageTitle = 'تعديل بيانات فاتورة مشتريات';
             $suppliers = MaintenanceSupplier::all();
+            $taxes = Tax::get()->groupBy('tax_type');
 
-            return view('maintenance::invoice.edit', compact(['pageTitle', 'purchaseInvoice', 'suppliers']));
+
+            return view('maintenance::invoice.edit', compact(['pageTitle', 'purchaseInvoice', 'suppliers','taxes']));
         } else {
             return back()->withErrors(['error_msg' => 'You Can not Edit or update Saved Invoice']);
         }
