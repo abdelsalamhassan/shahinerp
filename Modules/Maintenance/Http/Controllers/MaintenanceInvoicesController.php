@@ -270,7 +270,7 @@ class MaintenanceInvoicesController extends Controller
 
     public function approveMaintenanceInvoice(Request $request, MaintenanceInvoice $purchaseInvoice)
     {
-        if (!(
+        if(!(
                  $purchaseInvoice->is_saved && (
                  ((!$purchaseInvoice->is_finance_approved) && Auth::user()->hasPermission('Maintenance Invoice Finance Approval', 'Update'))
              )

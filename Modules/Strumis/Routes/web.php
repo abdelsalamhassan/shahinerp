@@ -20,7 +20,6 @@ Route::prefix('strumis')->group(function() {
 //    Route::get('/customers','CustomerController@index');
     Route::resource('/customers','CustomerController');
 
-
     Route::resource('/customer_address','CustomerController');
 
     Route::get('/enquiry','EnquiryController@index');

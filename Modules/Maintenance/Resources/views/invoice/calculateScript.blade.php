@@ -90,7 +90,6 @@
                 $('#secondary_price_with_vat').val(secondaryUnitWithVat);
 
 
-
             }
             // End Caculate Vat
 
@@ -127,14 +126,12 @@
                     calculateVat();
                 }
 
-
             });
             // End Changing of Discount
 
 
 
             $('#primary_unit_quantity,#primary_unit_price,#unit_quantity_coefficient').change(function(){
-               
                 var pquantity   = parseFloat($('#primary_unit_quantity').val());
                 var coefficient = parseFloat($('#unit_quantity_coefficient').val());
                 var pprice      = parseFloat($('#primary_unit_price').val());
@@ -158,7 +155,6 @@
                         calculateVat();
                     }
                     //END Operation Calculation on Item
-                    
                 }
             });
 
@@ -176,7 +172,6 @@
                     $('#primary_unit_quantity').val(pquantity);
                     $('#primary_unit_price').val(pprice);
                     $('#total_price').val(tprice);
-
                     //BEGIN Operation Calculation on Item
                     if($('#discounted').is(':checked'))
                     {
