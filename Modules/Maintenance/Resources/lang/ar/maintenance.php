@@ -181,6 +181,8 @@ return [
     'rmv_discount_conf' => 'هل تريد حقا إلغاء الخصم؟ ',
     'vat_amount' => 'قيمة الضريبة',
     'vat_percentage' => 'الضريبة %',
+    'total_with_discount' => 'الاجمالي مع الخصم',
+
 
     //Entries
     'reservation' => 'المحجوزات',

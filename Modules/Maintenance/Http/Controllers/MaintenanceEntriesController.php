@@ -67,6 +67,7 @@ class MaintenanceEntriesController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Invoice Items', 'Create')) {
             abort(403);
         }
+        dd("Calculate Vat && Discount First");
         $request->validate([
             'item_id' => 'required|integer|exists:maintenance_items,id',
             'request_id' => 'nullable|integer|exists:maintenance_purchase_requests,id',

@@ -13,7 +13,11 @@ class EditPriceWithoutVatColumnInMaintenanceInvoices extends Migration
      */
     public function up()
     {
-        $table->renameColumn('price_without_vat', 'price_with_vat');
+        Schema::table('maintenance_invoices', function (Blueprint $table) {
+            $table->renameColumn('price_before_discount', 'discount');
+            $table->renameColumn('price_without_vat', 'price_with_vat');   
+        });
+        
     }
 
     /**
@@ -23,6 +27,9 @@ class EditPriceWithoutVatColumnInMaintenanceInvoices extends Migration
      */
     public function down()
     {
-        $table->renameColumn('price_with_vat', 'price_without_vat');
+        Schema::table('maintenance_invoices', function (Blueprint $table) {
+            $table->renameColumn('discount', 'price_before_discount');
+            $table->renameColumn('price_with_vat', 'price_without_vat');
+        });
     }
 }

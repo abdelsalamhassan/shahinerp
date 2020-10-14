@@ -58,6 +58,9 @@ class MaintenanceInvoicesController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Invoices', 'Create')) {
             abort(403);
         }
+
+        dd("Save Vat && Discount First");
+
         $request->validate([
             'invoice_number' => 'required|string',
             'invoice_date' => 'required|date',

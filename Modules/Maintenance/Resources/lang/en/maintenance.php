@@ -183,6 +183,7 @@ return [
     'rmv_discount_conf' => 'Are you sure to delete discount?',
     'vat_amount' => 'VAT Amount',
     'vat_percentage' => 'VAT %',
+    'total_with_discount' => 'Total With Discount',
 
 
     //Entries
