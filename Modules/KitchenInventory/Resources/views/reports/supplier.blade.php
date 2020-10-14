@@ -229,7 +229,7 @@
                 </td>
                 <td class="tbl_td">{{$item->primary_unit_price}}</td>
                 <td class="tbl_td">{{$item->total_price}}</td>
-                <td class="tbl_td">{{$item->kitchenItem->created_at}}</td>
+                <td class="tbl_td">{{$item->created_at}}</td>
 
 
             </tr>
