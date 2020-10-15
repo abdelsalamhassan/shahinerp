@@ -14,6 +14,7 @@ use Modules\Maintenance\Entities\MaintenanceUnit;
 use Modules\Maintenance\Entities\MaintenanceInvoice;
 use Modules\Maintenance\Entities\MaintenanceStorage;
 use Modules\Maintenance\Entities\MaintenanceSupplier;
+use Modules\Maintenance\Entities\MaintenanceInvoiceTax;
 use Modules\Maintenance\Entities\MaintenancePurchaseRequest;
 
 class MaintenanceInvoicesController extends Controller
@@ -59,15 +60,18 @@ class MaintenanceInvoicesController extends Controller
             abort(403);
         }
 
-        dd("Save Vat && Discount First");
-
         $request->validate([
             'invoice_number' => 'required|string',
             'invoice_date' => 'required|date',
             'supplier_id' => 'required|integer|exists:maintenance_suppliers,id',
             'invoice_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
             'invoice_notes' => 'string|nullable',
+            'tax'=>'required_if:taxed,1|array',
+            'discount'=>'required_if:discounted,1',
+            'taxed'=>'sometimes|integer',
+            'discounted'=>'sometimes|integer',
         ]);
+
 
         $purchaseInvoice_exists = MaintenanceInvoice::where([
             'invoice_number' => $request->invoice_number,
@@ -78,18 +82,29 @@ class MaintenanceInvoicesController extends Controller
         }
         $filePath = $request->file('invoice_attachment')->store('public/maintenance_invoices');
         if ($filePath) {
-            $purchaseInvoice = new MaintenanceInvoice([
-                'invoice_number' => $request->invoice_number,
-                'invoice_date' => $request->invoice_date,
-                'supplier_id' => $request->supplier_id,
-                'invoice_attachment' => $filePath,
-                'invoice_notes' => $request->invoice_notes,
-                'added_by' => Auth::user()->id,
-            ]);
-
-            if ($purchaseInvoice->save()) {
+            try {
+                DB::beginTransaction();
+                    $purchaseInvoice = new MaintenanceInvoice([
+                        'invoice_number' => $request->invoice_number,
+                        'invoice_date' => $request->invoice_date,
+                        'supplier_id' => $request->supplier_id,
+                        'invoice_attachment' => $filePath,
+                        'invoice_notes' => $request->invoice_notes,
+                        'added_by' => Auth::user()->id,
+                        'is_vated' => $request->taxed , 
+                        'is_discounted' => $request->discounted , 
+                        'discount' => $request->discount ,
+                    ]);
+            
+                    $purchaseInvoice->save();
+                    $purchaseInvoice->invoiceTaxes()->attach($request->tax);
+                
+                DB::commit();
+    
                 return redirect(url('/maintenance/Invoices/'.$purchaseInvoice->id))->with('success_msg', 'تمت عملية إضافة الفاتورة بنجاح');
-            } else {
+            } catch (Exception $e) {
+                DB::rollBack();
+    
                 return back()->withErrors(['error_msg' => 'فشلت عملية إضافة الفاتورة']);
             }
         } else {
@@ -135,7 +150,10 @@ class MaintenanceInvoicesController extends Controller
     {
         if (!Auth::user()->hasPermission('Maintenance Invoices', 'Update')) {
             abort(403);
+        }else if((count($purchaseInvoice->entryItems) && $purchaseInvoice->is_vated) || (count($purchaseInvoice->entryItems) && $purchaseInvoice->is_dicounted) ){
+            return back()->withErrors(['error_msg' => 'You Can Not Edit  Vated Or Discounted Invoice']);
         }
+        
         if (!$purchaseInvoice->is_saved) {
             $pageTitle = 'تعديل بيانات فاتورة مشتريات';
             $suppliers = MaintenanceSupplier::all();
@@ -160,13 +178,24 @@ class MaintenanceInvoicesController extends Controller
     {
         if (!Auth::user()->hasPermission('Maintenance Invoices', 'Update')) {
             abort(403);
+        }else if((count($purchaseInvoice->entryItems) && $purchaseInvoice->is_vated) || (count($purchaseInvoice->entryItems) && $purchaseInvoice->is_dicounted) ){
+            return back()->withErrors(['error_msg' => 'You Can Not Edit  Vated Or Discounted Invoice']);
+        }else if($purchaseInvoice->is_saved){
+            return back()->withErrors(['error_msg' => 'You Can Not update Saved Invoice']);
         }
+
+
+
         $request->validate([
             'invoice_number' => 'required|string',
             'invoice_date' => 'required|date',
             'supplier_id' => 'required|integer|exists:maintenance_suppliers,id',
             'invoice_attachment' => 'sometimes|required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
             'invoice_notes' => 'string|nullable',
+            'tax'=>'required_if:taxed,1|array',
+            'discount'=>'required_if:discounted,1',
+            'taxed'=>'sometimes|integer',
+            'discounted'=>'sometimes|integer',
         ]);
 
         $purchaseInvoice_exists = MaintenanceInvoice::where([
@@ -185,16 +214,31 @@ class MaintenanceInvoicesController extends Controller
                 return back()->withErrors(['error_msg' => 'فشلت عملية إضافة المرفق']);
             }
         }
-        $purchaseInvoice->invoice_number = $request->invoice_number;
-        $purchaseInvoice->invoice_date = $request->invoice_date;
-        $purchaseInvoice->supplier_id = $request->supplier_id;
-        $purchaseInvoice->invoice_notes = $request->invoice_notes;
-
-        if ($purchaseInvoice->save()) {
+        try {
+            DB::beginTransaction();
+                
+                    $purchaseInvoice->invoice_number = $request->invoice_number;
+                    $purchaseInvoice->invoice_date = $request->invoice_date;
+                    $purchaseInvoice->supplier_id = $request->supplier_id;
+                    $purchaseInvoice->invoice_notes = $request->invoice_notes;
+                    $purchaseInvoice->added_by = Auth::user()->id;
+                    $purchaseInvoice->is_vated = $request->taxed ; 
+                    $purchaseInvoice->is_discounted = $request->discounted ; 
+                    $purchaseInvoice->discount = $request->discount ;
+                    $purchaseInvoice->save();
+                    $purchaseInvoice->invoiceTaxes()->sync($request->tax);
+               
+            DB::commit();
             return redirect(url('/Maintenance/Invoices'))->with('success_msg', 'تمت عملية تعديل الفاتورة بنجاح');
-        } else {
-            return back()->withErrors(['error_msg' => 'فشلت عملية إضافة الفاتورة']);
+        } catch (Exception $e) {
+            DB::rollBack();
+            return back()->withErrors(['error_msg' => 'فشلت عملية تعديل الفاتورة']);
         }
+
+
+        
+       
+    
     }
 
     /**
@@ -209,7 +253,7 @@ class MaintenanceInvoicesController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Invoices', 'Delete')) {
             abort(403);
         }
-        if (!$purchaseInvoice->is_accounting_approved && !$purchaseInvoice->is_finance_approved) {
+        if (!$purchaseInvoice->is_accounting_approved || !$purchaseInvoice->is_finance_approved) {
             try {
                 DB::beginTransaction();
                 foreach ($purchaseInvoice->entryItems as $entry) {
@@ -225,7 +269,7 @@ class MaintenanceInvoicesController extends Controller
                 return back()->withErrors(['error_msg' => 'فشلت عملية حذف العنصر']);
             }
         } else {
-            return back()->withErrors(['error_msg' => 'You Can not Delete or update Approved Invoice']);
+            return back()->withErrors(['error_msg' => 'You Can Not Delete or update Approved Invoice']);
         }
     }
 
@@ -240,6 +284,8 @@ class MaintenanceInvoicesController extends Controller
 
     public function savePurchaseInvoice(Request $request, MaintenanceInvoice $purchaseInvoice)
     {
+        dd("Save Vat && Discount First",$request->all());
+
         if (!Auth::user()->hasPermission('Maintenance Invoices', 'Create')) {
             abort(403);
         }

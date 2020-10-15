@@ -17,8 +17,7 @@
                     $('.discount').removeClass('hide');
                     var totalPrice = $('#total_price').val();
                     $('#total_with_discount').val(totalPrice);
-                    
-                   
+                
                 }
                 else{
                     $('.discount').addClass('hide');
@@ -28,11 +27,10 @@
 
            
 
-            $('#taxed').change(function(){    
+            $('#taxed').change(function(){
                 if($('#taxed').is(':checked'))
                 {
                     $('.tax').removeClass('hide');
-                    
                 }
                 else{
                     $('.tax').addClass('hide');
