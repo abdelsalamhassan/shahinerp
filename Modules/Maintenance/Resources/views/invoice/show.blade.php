@@ -114,6 +114,7 @@
                                         </div>
                                     </div>
 
+                                    @if(!$purchaseInvoice->is_discounted)
                                     <div class="row">
                                         <div class="form-group col-md-6 pull-left">
                                             <label class="form-group  mb-20 pull-left col-sm-3 control-label" > {{__('maintenance::maintenance.discounted')}}</label>
@@ -134,6 +135,8 @@
                                             <input name="total_with_discount" readonly id="total_with_discount" type="text" step="0.0001" required class="form-control input-sm" value="@if(old('total_with_discount')){{ old('total_with_discount') }}@else{{'0'}}@endif" >
                                         </div>
                                     </div>
+
+                                    @endif
 
                                     <div class="row">
                                         <div class="form-group col-md-6 pull-left">

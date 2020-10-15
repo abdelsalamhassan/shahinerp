@@ -6,24 +6,27 @@
                 $('.tax').removeClass('hide');
             }
 
-            if($('#discounted').is(':checked'))
-            {
-                $('.discount').removeClass('hide');
-            }
+            @if(!$purchaseInvoice->is_discounted)
 
-            $('#discounted').change(function(){    
                 if($('#discounted').is(':checked'))
                 {
                     $('.discount').removeClass('hide');
-                    var totalPrice = $('#total_price').val();
-                    $('#total_with_discount').val(totalPrice);
-                
                 }
-                else{
-                    $('.discount').addClass('hide');
-                    $('#discount').val(0);
-                }
-            });
+
+                $('#discounted').change(function(){    
+                    if($('#discounted').is(':checked'))
+                    {
+                        $('.discount').removeClass('hide');
+                        var totalPrice = $('#total_price').val();
+                        $('#total_with_discount').val(totalPrice);
+                    
+                    }
+                    else{
+                        $('.discount').addClass('hide');
+                        $('#discount').val(0);
+                    }
+                });
+            @endif
 
            
 
@@ -42,8 +45,25 @@
 
             // End Of Initialize Section
 
+
+            // Start Caculate Discount
+            function calculate(){
+                 //BEGIN Operation Calculation on Item
+                 if($('#discounted').is(':checked'))
+                    {
+                        calculateDiscount();
+                    }
+                    if($('#taxed').is(':checked'))
+                    {
+                        calculateVat();
+                    }
+                    //END Operation Calculation on Item
+            }
+
+            // End Caculate Discount
+
             // Start Caculate Vat
-            function calculateVat(coefficient){
+            function calculateVat(){
                 
                 //Calculation DOM Variables
                 var taxes  = $('#tax option:selected');
@@ -62,8 +82,15 @@
                     }
                 });
                
-                //Caculate Vat To Item After Discount 
-                var totalWithDiscount =  Number($('#total_with_discount').val());
+
+                @if($purchaseInvoice->is_discounted)
+                    // discount in this case on all items on Total price of invoice
+                    var totalWithDiscount =  Number($('#total_price').val());
+                @else
+                    //Caculate Vat To Item After Discount 
+                    var totalWithDiscount =  Number($('#total_with_discount').val());
+                @endif
+                
 
                 //Caculate Amont Of Percentage Vat
                 var vatPercentageAmount =    totalWithDiscount*vatPercentage/100 ; 
@@ -115,17 +142,19 @@
             });
             // End Changing of Vat
 
-            // Start Changing of Discount
-            $('#discount').change(function(){    
-               
-                calculateDiscount();
-                if($('#taxed').is(':checked'))
-                {
-                    calculateVat();
-                }
+            @if(!$purchaseInvoice->is_discounted)
+                // Start Changing of Discount
+                $('#discount').change(function(){    
+                
+                    calculateDiscount();
+                    if($('#taxed').is(':checked'))
+                    {
+                        calculateVat();
+                    }
 
-            });
-            // End Changing of Discount
+                });
+                // End Changing of Discount
+            @endif
 
 
 
@@ -143,16 +172,9 @@
                     $('#secondary_unit_price').val(sprice);
                     $('#total_price').val(tprice);
 
-                    //BEGIN Operation Calculation on Item
-                    if($('#discounted').is(':checked'))
-                    {
-                        calculateDiscount();
-                    }
-                    if($('#taxed').is(':checked'))
-                    {
-                        calculateVat();
-                    }
-                    //END Operation Calculation on Item
+                    calculate()
+
+                  
                 }
             });
 
@@ -170,16 +192,8 @@
                     $('#primary_unit_quantity').val(pquantity);
                     $('#primary_unit_price').val(pprice);
                     $('#total_price').val(tprice);
-                    //BEGIN Operation Calculation on Item
-                    if($('#discounted').is(':checked'))
-                    {
-                        calculateDiscount();
-                    }
-                    if($('#taxed').is(':checked'))
-                    {
-                        calculateVat();
-                    }
-                    //END Operation Calculation on Item
+
+                    calculate()
                 }
             });
          
