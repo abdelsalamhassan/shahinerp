@@ -127,7 +127,7 @@
 
                                         <div class="form-group col-md-3 discount hide">
                                             <label class="control-label mb-6">{{__('maintenance::maintenance.discount')}}</label>
-                                            <input name="discount" id="discount" type="text" step="0.0001"  class="form-control input-sm" value="@if(old('discount')){{ old('discount') }}@else{{'0'}}@endif" >
+                                            <input name="discount" id="discount" type="text" step="0.0001"  class="form-control input-sm" value="@if(old('discount')){{ old('discount') }}@else{{'0'}}@endif">
                                         </div>
 
                                         <div class="form-group col-md-3 discount hide">
@@ -143,19 +143,20 @@
                                             <label class="form-group  mb-20 pull-left col-sm-3 control-label" > {{__('maintenance::maintenance.taxed')}}</label>
                                             <div class="form-group  pull-left" style="direction:rtl !important; ">
                                                 <label for="taxed"> {{__('maintenance::maintenance.hasTaxes')}}  </label>
-                                                <input name="taxed" id="taxed" type="checkbox"  value ="1" class="js-switch js-switch-1"  data-color="#76c880" {{ $purchaseInvoice->is_vated ? 'checked' : ''}} {{ $purchaseInvoice->is_vated !==null ? 'disabled': ""}}/>
+                                                <input name="taxed" id="taxed" type="checkbox"  value ="1" class="js-switch js-switch-1"  data-color="#76c880" {{ $purchaseInvoice->is_vated ? 'checked' : ''}} {{ $purchaseInvoice->is_vated  ? 'disabled': ""}}/>
                                                 <label for="taxed">{{__('maintenance::maintenance.noTaxes')}} </label>
                                             </div>
                                         </div>
 
                                         <div class="form-group col-md-6 tax hide">
                                             <label class="control-label mb-6">{{__('maintenance::maintenance.taxes')}}</label>
-                                            <select name="tax" id="tax" class="select2 select2-multiple hide" multiple="multiple" data-placeholder="Choose">
+                                            <select name="tax" id="tax" class="select2 select2-multiple hide" multiple="multiple" data-placeholder="Choose" {{ $purchaseInvoice->is_vated ? 'disabled':'' }}>
                                                 @forelse($taxes as $key=>$value)
                                                 
                                                 <optgroup label="{{$key}}">
                                                     @forelse($value as $tax)
-                                                <option value="{{$tax->id}}" tax="{{$tax->tax}}" type="{{$tax->tax_type}}">{{$tax->tax}}{{$key == "Percentage" ? "%" : "SAR"}}-{{$tax->ar_name}}-{{$tax->en_name}}</option>
+                                                <option value="{{$tax->id}}" tax="{{$tax->tax}}" type="{{$tax->tax_type}}" {{ collect(old('tax'))->contains($tax->id) ? 'selected':'' }} {{ $purchaseInvoice->invoiceTaxes->contains($tax->id) ? 'selected':'' }}>{{$tax->tax}}{{$key == "Percentage" ? "%" : "SAR"}}-{{$tax->ar_name}}-{{$tax->en_name}}</option>
+
                                                     @empty
                                                     @endforelse
                                                 </optgroup>
@@ -233,9 +234,9 @@
                                         <th>{{__('maintenance::maintenance.alpha_code')}}</th>
                                         <th>{{__('maintenance::maintenance.item_name')}}</th>
                                         <th>{{__('maintenance::maintenance.PurchaseOrderNumber')}}</th>
-                                        <th> {{__('maintenance::maintenance.QuantityPrimaryUnit')}}</th>
+                                        <th>{{__('maintenance::maintenance.QuantityPrimaryUnit')}}</th>
                                         <th>{{__('maintenance::maintenance.QuantitySecondaryUnit')}}</th>
-                                        <th>{{__('maintenance::maintenance.PricePrimaryUnit')}} </th>
+                                        <th>{{__('maintenance::maintenance.PricePrimaryUnit')}}</th>
                                         <th>{{__('maintenance::maintenance.PriceSecondaryUnit')}}</th>
                                         <th>{{__('vms::vehicle.total_price')}}</th>
                                         <th>{{__('vms::vehicle.notes')}}</th>
@@ -251,7 +252,6 @@
                                             <td>{{$loop->iteration}}</td>
                                             <td>{{ $item->item->alpha_code }}</td>
                                             <td>{{ $item->item->item_description }}</td>
-
                                             <td>{{ @$item->PurchaseRequest ?  $item->PurchaseRequest->request_number : $item->pr_paper_serial}}</td>
                                             <td>{{ $item->primary_unit_quantity }} {{$item->item->itemPrimaryUnit->unit_name_en}}</td>
                                             <td>{{ $item->secondary_unit_quantity }} {{$item->item->itemSecondaryUnit->unit_name_en}}</td>
@@ -282,7 +282,43 @@
                             </div>
                         </div>
                         <hr class="light-grey-hr" />
-                        <h6>{{__('maintenance::maintenance.The total value of the invoice')}} {{$purchaseInvoice->total_amount}}  {{__('vms::vehicle.sar')}}</h6>
+                        <h6>{{__('maintenance::maintenance.The total value of the invoice')}}</h6>
+                        {{-- <h6>{{__('maintenance::maintenance.The total value of the invoice')}} {{$purchaseInvoice->total_amount}}  {{__('vms::vehicle.sar')}}</h6> --}}
+                        <hr class="light-grey-hr" />
+                        {{-- <h6>{{__('vms::vehicle.discount_val')}} {{$purchaseInvoice->discount}}  {{__('vms::vehicle.sar')}}</h6>
+                        <hr class="light-grey-hr" /> --}}
+                        <table class="table table-condensed table-bordered align-center" style="width: 30%;">
+                            <tr>
+                                <td style="width: 65%">{{__('vms::vehicle.total_price')}}</td>
+                                <td style="width: 25%" class="text-center">{{floatval($purchaseInvoice->total_amount)}}</td>
+                                <td style="width: 10%">{{__('vms::vehicle.sar')}}</td>
+                            </tr>
+                            <tr>
+                                <td>{{__('vms::vehicle.discount_val')}}</td>
+                                <td class="text-center">{{floatval($purchaseInvoice->discount)}}</td>
+                                <td>{{__('vms::vehicle.sar')}}</td>
+                            </tr>
+                            <tr>
+                                <td style="width: 65%">{{__('vms::vehicle.total_no_vat')}}</td>
+                                <td style="width: 25%" class="text-center">{{floatval($purchaseInvoice->price_discount)}}</td>
+                                <td>{{__('vms::vehicle.sar')}}</td>
+                            </tr>
+                            <tr>
+                                <td>{{__('vms::vehicle.vat_percentage')}}</td>
+                                <td class="text-center">{{floatval($purchaseInvoice->vat_percentage)}}</td>
+                                <td>%%</td>
+                            </tr>
+                            <tr>
+                                <td>{{__('vms::vehicle.vat_amount')}}</td>
+                                <td class="text-center">{{floatval($purchaseInvoice->vat_amount)}}</td>
+                                <td>{{__('vms::vehicle.sar')}}</td>
+                            </tr>
+                            <tr>
+                                <td>{{__('vms::vehicle.total_with_vat')}}</td>
+                                <td class="text-center">{{floatval($purchaseInvoice->price_with_vat)}}</td>
+                                <td>{{__('vms::vehicle.sar')}}</td>
+                            </tr>
+                        </table>
                         <hr class="light-grey-hr" />
                         <div class="row">
                             <div class="col-sm-4">

@@ -67,7 +67,6 @@ class MaintenanceEntriesController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Invoice Items', 'Create')) {
             abort(403);
         }
-        dd("Calculate Vat && Discount First");
         $request->validate([
             'item_id' => 'required|integer|exists:maintenance_items,id',
             'request_id' => 'nullable|integer|exists:maintenance_purchase_requests,id',
@@ -117,15 +116,15 @@ class MaintenanceEntriesController extends Controller
         //////////////////////////////// Forcing Items to Purchase Request /////////////////////
 
         // Below code has been commented to
-        if ($request->request_id) {
-            $purchase_items = MaintenancePurchaseRequestItem::where([
-                'request_id' => $request->request_id,
-                'item_id' => $request->item_id,
-            ])->get();
-            if (!count($purchase_items)) {
-                return back()->withErrors(['error_msg' => 'هذا الصنف غير موجود فى طلب الشراء المختار']);
-            }
-        }
+        // if ($request->request_id) {
+        //     $purchase_items = MaintenancePurchaseRequestItem::where([
+        //         'request_id' => $request->request_id,
+        //         'item_id' => $request->item_id,
+        //     ])->get();
+        //     if (!count($purchase_items)) {
+        //         return back()->withErrors(['error_msg' => 'هذا الصنف غير موجود فى طلب الشراء المختار']);
+        //     }
+        // }
 
         ////////////////////////////////  item Convertion Rate for Units  /////////////////////
 
@@ -143,6 +142,9 @@ class MaintenanceEntriesController extends Controller
         }
         $code = date('Y').date('m').str_pad(1 + MaintenanceEntry::withTrashed()->where('created_at', 'like', date('Y-m').'-%')->count(), 5, '0', STR_PAD_LEFT);
         $item_description = MaintenanceItem::find($request->item_id)->item_description;
+
+        dd("Calculate Vat && Discount First",$_POST);
+
 
         $entry = new MaintenanceEntry([
             'code' => $code,
@@ -170,6 +172,7 @@ class MaintenanceEntriesController extends Controller
         try {
             DB::beginTransaction();
             $entry->save();
+            $entry->entryTaxes()->attach($request->tax);
             $purchaseInvoice->save();
             DB::commit();
 
@@ -179,6 +182,8 @@ class MaintenanceEntriesController extends Controller
 
             return back()->withErrors(['error_msg' => 'فشلت عملية إضافة الصنف'])->withInput($request->input());
         }
+
+        
     }
 
     /**
