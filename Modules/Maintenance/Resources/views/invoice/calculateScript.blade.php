@@ -122,8 +122,8 @@
             function calculateDiscount(){
                 var totalPrice =Number($('#total_price').val());
                 var discount = Number($('#discount').val());
+                var priceWithDiscount = totalPrice-discount;
                 if(totalPrice < discount){
-                    var priceWithDiscount = totalPrice-discount;
                     $('#total_with_discount').val(0);
 
                 }else{
