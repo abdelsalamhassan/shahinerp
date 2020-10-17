@@ -280,7 +280,7 @@
                 var storage = $("#storage").val();
                 $.ajax({
                     headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content');
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
                     url: "{{url('/maintenance')}}/shelves/by/storage",
                     dataType: 'json',
