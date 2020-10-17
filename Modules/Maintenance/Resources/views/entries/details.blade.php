@@ -87,8 +87,8 @@
                                     <th>#</th>
                                     <th>{{__('vms::vehicle.store_item_name')}}</th>
                                     <th>{{__('vms::vehicle.quantity')}}</th>
-                                    <th>  {{__('maintenance::maintenance.secondary_unit')}}  </th>
-                                    <th>  {{__('maintenance::maintenance.total_price')}} </th>
+                                    <th>{{__('maintenance::maintenance.secondary_unit')}}</th>
+                                    <th>{{__('maintenance::maintenance.total_price')}}</th>
                                    
                                 </tr>
                                 </thead>

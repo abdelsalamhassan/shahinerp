@@ -95,7 +95,7 @@
     </div>
 
     <!-- Issue Free Material Modal -->
-    <div id="modal_issue_free_qty" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    <div id="modal_issue_free_qty" class="modal fade"  role="dialog" aria-labelledby="myModalLabel"
          aria-hidden="true" style="display: none;">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">

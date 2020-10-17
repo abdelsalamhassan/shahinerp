@@ -220,18 +220,12 @@
 
             <tr>
                 <td class="tbl_td">{{$loop->iteration}}</td>
-                <td class="tbl_td">
-                    {{ $item->kitchenItem->item_description_ar}}<br />{{ $item->kitchenItem->item_description_en}}</td>
-
+                <td class="tbl_td"> {{ $item->kitchenItem->item_description_ar}}<br />{{ $item->kitchenItem->item_description_en}}</td>
                 <td class="tbl_td">{{$item->primary_unit_quantity}}</td>
-                <td class="tbl_td">
-                    {{$item->kitchenItem->itemPrimaryUnit->item_unit_ar}}<br />{{$item->kitchenItem->itemPrimaryUnit->item_unit_en}}
-                </td>
+                <td class="tbl_td"> {{$item->kitchenItem->itemPrimaryUnit->item_unit_ar}}<br />{{$item->kitchenItem->itemPrimaryUnit->item_unit_en}}</td>
                 <td class="tbl_td">{{$item->primary_unit_price}}</td>
                 <td class="tbl_td">{{$item->total_price}}</td>
                 <td class="tbl_td">{{$item->created_at}}</td>
-
-
             </tr>
         @empty
         @endforelse
