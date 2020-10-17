@@ -16,7 +16,7 @@
                                 <li class="active" role="presentation">
                                     <a aria-expanded="true" data-toggle="tab"
                                        role="tab" id="free_quantities_tab_lnk"
-                                       href="#free_quantities_table_tab">مواد المستودع </a>
+                                       href="#free_quantities_table_tab">مواد المستودع</a>
                                 </li>
                             </ul>
                             <div class="tab-content" id="store_quantities_tab">
@@ -29,10 +29,10 @@
                                                     <th>#</th>
                                                     <th>  {{__('maintenance::maintenance.entry_code')}} </th>
                                                     <th>  {{__('maintenance::maintenance.item_name')}} </th>
-                                                    <th>   {{__('maintenance::maintenance.secondary_unit')}}  </th>
-                                                    <th>    {{__('maintenance::maintenance.primary_unit')}}</th>
-                                                    <th>   {{__('maintenance::maintenance.price')}} </th>
-                                                    <th>   {{__('maintenance::maintenance.output')}}</th>
+                                                    <th>  {{__('maintenance::maintenance.secondary_unit')}}  </th>
+                                                    <th>  {{__('maintenance::maintenance.primary_unit')}}</th>
+                                                    <th>  {{__('maintenance::maintenance.price')}} </th>
+                                                    <th>  {{__('maintenance::maintenance.output')}}</th>
                                                 </tr>
                                                 </thead>
                                                 <tbody>
@@ -111,7 +111,7 @@
     </div>
 
     <!-- Print Material Modal -->
-    <div id="modal_bar_code" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    <div id="modal_bar_code" class="modal fade" role="dialog" aria-labelledby="myModalLabel"
          aria-hidden="true" style="display: none;">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
@@ -164,9 +164,9 @@
     </div>
     <!-- /Print Material Modal-->
 
-   @if(@$storeIssues)
+   {{-- @if(@$storeIssues) --}}
      <!-- Issue Free Material Modal -->
-    <div id="modal_issue_free_qty" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    <div id="modal_issue_free_qty" class="modal fade"  role="dialog" aria-labelledby="myModalLabel"
          aria-hidden="true" style="display: none;">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
@@ -214,14 +214,21 @@
                                 <div class="form-group col-md-6">
                                     <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.recived_by')}}</label>
                                     <select name="receiver" id="receiver" class="form-control select2"  required>
-                                        <option value="" >{{__('maintenance::maintenance.choose_emp')}}</option>
+                                        <option value="">{{__('maintenance::maintenance.choose_emp')}}</option>
                                         @forelse($employees as $employee)
-                                            <option value="{{$employee->id}}" >{{ $employee->employee_number }} - - {{ $employee->employee_name }}</option>
+                                            <option value="{{$employee->id}}">{{ $employee->employee_number }} -- {{ $employee->employee_name }}</option>
                                         @empty
                                         @endforelse
                                     </select>
                                 </div>
                                 @endif
+                            </div>
+                            
+                            <div class="row">
+                                <div class="form-group col-md-12">
+                                    <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.notes')}}</label>
+                                    <textarea name="issue_notes" id="issue_notes" class="form-control" rows="3" style="resize: none;">@if(old('issue_notes')){{ old('issue_notes') }}@endif</textarea>
+                                </div>
                             </div>
 
                             <div class="form-group pt-30 col-md-2">
@@ -237,11 +244,11 @@
         </div>
     </div>
     <!-- /Issue Free Material Modal -->
-   @endif
+   {{-- @endif --}}
 
 
      <!-- Allocating Material Modal -->
-    <div id="modal_allocate" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    <div id="modal_allocate" class="modal fade"  role="dialog" aria-labelledby="myModalLabel"
          aria-hidden="true" style="display: none;">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">

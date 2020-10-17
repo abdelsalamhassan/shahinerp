@@ -39,12 +39,13 @@ class MaintenanceIssueOrdersController extends Controller
      */
     public function store(Request $request)
     {
+        // dd($request->all());
         if (!Auth::user()->hasPermission('Maintenance Issue Orders', 'Create')) {
             abort(403);
         }
         $request->validate([
-            'orderDate' => 'required_unless:issueType,maintenanceDaily|date|before:tomorrow',
-            'issueType' => 'required_unless:issueType,maintenanceDaily',
+            'orderDate' => 'required|date|before:tomorrow',
+            'issueType' => 'required',
             'requestNumber' => 'required_if:issueType,maintenanceRequest|exists:maintenance_requests,id',
             'jobNumber' => 'required_if:issueType,maintenanceJobOrder|exists:maintenance_job_orders,id',
         ]);
@@ -60,16 +61,16 @@ class MaintenanceIssueOrdersController extends Controller
             $type = null;
         }
 
-        $orders = MaintenanceIssueOrder::where('type_id', $type)->where('type', $request->issueType)->get();
+        $orders = MaintenanceIssueOrder::where('type_id', $type)->where('type', $request->issueType)->where('date',$request->orderDate)->where('is_saved',false)->get();
         if (count($orders) > 0) {
-            return back()->withErrors(['error_msg' => ' لديك أمر صرف لنفس امر الصيانة او العمل']);
+            return back()->withErrors(['error_msg' => '  أمر صرف مواد متكرر ']);
         }
         $orderNumber = date('Y').date('m').str_pad(1 + MaintenanceIssueOrder::withTrashed()->where('created_at', 'like', date('Y-m').'-%')->count(), 4, '0', STR_PAD_LEFT);
         $issueOrder = new MaintenanceIssueOrder();
         $issueOrder->number = $orderNumber;
         $issueOrder->type_id = $type;
         $issueOrder->type = $request->issueType;
-        $issueOrder->date = $request->orderDate ? $request->orderDate : date('YYYY-MM-DD');
+        $issueOrder->date = $request->orderDate ;
         $issueOrder->total_price = 0.00;
         $issueOrder->added_by = Auth::user()->id;
 
@@ -139,7 +140,6 @@ class MaintenanceIssueOrdersController extends Controller
                 $issue->entry->available_primary_quantity += $issue->primary_quantity;
                 $issue->entry->available_secondary_quantity += $issue->secondary_quantity;
                 $issue->entry->save();
-
                 /////////////Delete Issue//////////////
                 $issue->delete();
             }
