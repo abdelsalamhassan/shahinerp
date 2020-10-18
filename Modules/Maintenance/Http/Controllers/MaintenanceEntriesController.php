@@ -189,8 +189,11 @@ class MaintenanceEntriesController extends Controller
      */
     public function deleteInvoiceItem(MaintenanceEntry $invoiceItem)
     {
-        if (!(Auth::user()->hasPermission('Maintenance Invoice Items', 'Delete') && $invoiceItem->maintenanceInvoice->is_saved)) {
+        if (!(Auth::user()->hasPermission('Maintenance Invoice Items', 'Delete'))) {
             abort(403);
+        }else if($invoiceItem->maintenanceInvoice->is_saved){
+            return back()->withErrors(['error_msg' => 'You Can not Delete Saved Invoice']);
+
         }
         $invoiceItem->maintenanceInvoice->total_amount -= $invoiceItem->total_price;
 
