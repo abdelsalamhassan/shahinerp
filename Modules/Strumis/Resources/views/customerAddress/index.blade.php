@@ -1,4 +1,4 @@
-@extends('layouts.main')
+@extends('resources.views.layouts.main')
 
 @section('pageContent')
 
@@ -23,7 +23,7 @@
                 <div  class="panel-body">
                     <div class="form-wrap">
 
-                        <form action="{{url('/strumis')}}" method="POST" >
+                        <form action="{{url('/customer_address')}}" method="POST" >
                             @csrf
                             @method('POST')
 

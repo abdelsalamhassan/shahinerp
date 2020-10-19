@@ -6,9 +6,9 @@
         <table style="width:100%;font-family:tahoma;font-size:12px;" cellpadding="0" cellspacing="0" border="0">
             <thead>
             <tr>
-                <th colspan="@if(!$is_totals_report) {{'12'}} @else {{'12'}} @endif" class="head_table" style="text-align:center;">
+                <th colspan="12" class="head_table" style="text-align:center;">
                     <p style="font-size:12px;font-family:Droidkufi;">تقرير مخرجات مستودع الصيانه اليوميه</p>
-                    <p style="font-size:12px;margin-top:-10px;">Daily maintenance output report</p>
+
                 </th>
             </tr>
             <tr style="background:#eee;">
@@ -16,88 +16,97 @@
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">الرقم</p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">#</p>
                 </th>
-                {{--@if(!$is_totals_report)--}}
-                    {{--<th class="second_head_table" style="text-align:center;">--}}
-                        {{--<p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> رقم امر الاخراج</p>--}}
-                        {{--<p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>--}}
-                    {{--</th>--}}
-                {{--@endif--}}
-                <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
-                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">  اسم الصنف </p>
+                <th class="second_head_table" style="text-align:center;">
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> اسم الصنف</p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
                 </th>
-                <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
-                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">  الكميه بالوحده الفرعيه </p>
-                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
-                </th>
-                <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
-                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">  الكميه بالوحده الاساسيه </p>
-                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
-                </th>
-                <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
-                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> اخراج بموجب </p>
+                <th class="second_head_table" style="text-align:center;">
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> وصف الصنف</p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
                 </th>
 
-                <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
-                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">اجمالى السعر  </p>
-                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
-                </th>
-
-
-                {{--<th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">--}}
-                    {{--<p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">   </p>--}}
-                    {{--<p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>--}}
-                {{--</th>--}}
-                {{--<th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">--}}
-                    {{--<p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">   </p>--}}
-                    {{--<p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>--}}
-                {{--</th>--}}
-                {{--<th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">--}}
-                    {{--<p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">الكميه الفرعيه </p>--}}
-                    {{--<p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>--}}
-                {{--</th>--}}
-                {{--@if(!$is_totals_report)--}}
-                    {{--<th class="second_head_table" style="text-align:center;">--}}
-                        {{--<p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> رقم الفاتوره</p>--}}
-                        {{--<p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>--}}
-                    {{--</th>--}}
-                {{--@endif--}}
-
-                @if(!$is_totals_report)
+                @if($is_totals_report)
                     <th class="second_head_table" style="text-align:center;">
-                        <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> تاريخ الخروج </p>
-                        <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"> </p>
+                        <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> الكميه الكليه</p>
+                        <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
+                    </th>
+                    <th class="second_head_table" style="text-align:center;">
+                        <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">  اجمالى السعر </p>
+                        <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
+                    </th>
+                @else
+                    <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
+                        <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">الكميه الفرعيه </p>
+                        <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
+                    </th>
+                    <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
+                        <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">الكميه الأساسيه </p>
+                        <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
+                    </th>
+                    <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
+                        <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">اجمالى السعر </p>
+                        <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
+                    </th>
+                    <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
+                        <p style="margin-top:1px;margin-bottom:3px;font-size:11px;font-family:Droidkufi;direction:rtl;">تاريخ الصرف</p>
+                        <p style="margin-top:1px;margin-bottom:3px;font-size:12px;"></p>
+                    </th>
+                    <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
+                        <p style="margin-top:1px;margin-bottom:3px;font-size:11px;font-family:Droidkufi;direction:rtl;">رقم إذن الصرف</p>
+                        <p style="margin-top:1px;margin-bottom:3px;font-size:12px;"></p>
+                    </th>
+                    <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
+                        <p style="margin-top:1px;margin-bottom:3px;font-size:11px;font-family:Droidkufi;direction:rtl;">صرف بواسطة</p>
+                        <p style="margin-top:1px;margin-bottom:3px;font-size:12px;"></p>
+                    </th>
+
+                    <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
+                        <p style="margin-top:1px;margin-bottom:3px;font-size:11px;font-family:Droidkufi;direction:rtl;">صرف إلى</p>
+                        <p style="margin-top:1px;margin-bottom:3px;font-size:12px;"></p>
+                    </th>
+                    <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
+                        <p style="margin-top:1px;margin-bottom:3px;font-size:11px;font-family:Droidkufi;direction:rtl;">صرف بموجب</p>
+                        <p style="margin-top:1px;margin-bottom:3px;font-size:12px;"></p>
                     </th>
                 @endif
-
             </tr>
             </thead>
             <tbody>
             @forelse($issues as $issue)
                 <tr>
                     <td class="tbl_td">{{$loop->iteration}}</td>
-                    {{--@foreach($issue->issues as $item)--}}
-                        {{--<td class="tbl_td">{{$item->item_name_en}}</td>--}}
-                        {{--<td class="tbl_td">{{$issue->secondary_quantity}}  {{$item->itemSecondaryUnit->unit_name_en}}</td>--}}
-                        {{--<td class="tbl_td">{{$issue->primary_quantity}}  {{$item->itemPrimaryUnit->unit_name_en}}</td>--}}
-                    {{--@endforeach--}}
+                    <td class="tbl_td">{{ $issue->item->item_name_en }}</td>
+                    <td class="tbl_td">{{ $issue->item->item_description }}</td>
+                    @if(!$is_totals_report)
+                        <td class="tbl_td">{{ $issue->secondary_quantity}} </td>
+                        <td class="tbl_td">{{ $issue->primary_quantity}} </td>
+                        <td class="tbl_td">{{ $issue-> total_price}} </td>
+                        <td class="tbl_td">{{ $issue->created_at}} </td>
+                        <td class="tbl_td">{{ $issue->issueOrder->number}} </td>
+                        <td class="tbl_td">{{ @$issue->issueOrder->user->name}} </td>
+                        <td class="tbl_td">{{ @$issue->issueOrder->receivedBy->received_by}} </td>
+                        <td class="tbl_td">
+                            @if($issue->issueOrder)
+                                @if($issue->issueOrder->type == 'maintenancejobOrder')
+                                    {{ 'maintenancejobOrder'}}<br/>
+                                @elseif($issue->issueOrder->type == 'maintenanceRequest')
+                                    {{ 'maintenanceRequest'}} <br/>
+                                @else
+                                    {{' maintenanceDaily' }}
+                                @endif
 
-                    <td class="tbl_td">{{$issue->type}}</td>
-                    <td class="tbl_td">{{$issue->total_price}}</td>
-
-
-                    <td class="tbl_td">{{$issue->date}}</td>
-                    {{--<td class="tbl_td">{{$issue->receivedBy->emp_first_name}} {{$issue->receivedBy->emp_last_name}}</td>--}}
-
+                            @endif
+                        </td>
+                    @else
+                        {{--@if($is_totals_report)--}}
+                        <td class="tbl_td">{{ $issue->tot_quantity }}</td>
+                        <td class="tbl_td">{{ $issue->tot_price }}</td>
+                    @endif
                 </tr>
+
             @empty
             @endforelse
-
-
-
             </tbody>
-
         </table>
         <br><br>
         <div style="width:1024px;margin:auto;margin-top:-4px; border: 1px solid darkred;">
