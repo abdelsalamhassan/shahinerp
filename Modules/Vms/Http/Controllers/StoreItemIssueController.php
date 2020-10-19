@@ -47,7 +47,7 @@ class StoreItemIssueController extends Controller
         }
         $request->validate([
             'store_item_id'         => 'required|integer|exists:store_items,id',
-            'km_reading'            => 'required_if:store_item_id,467|integer|min:1',//replace value by id val for diesel
+            'km_reading'            => 'nullable|required_if:store_item_id,467|integer|min:1',//replace value by id val for diesel
 //            'vehicle_id'            => 'nullable|integer|exists:vehicles,id',
             'issued_for_id'         => 'nullable|integer',
             'issued_for_type'       => 'required|in:Vehicle,JobOrder',
