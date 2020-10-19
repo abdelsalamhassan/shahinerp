@@ -74,6 +74,13 @@
                                 </div>
                             </div>
                             <div class="form-group col-md-6">
+                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.vjob_km_read')}}</label>
+                                <input name="km_reading" id="km_reading" type="number" min="1" class="form-control input-sm" value="@if(old('km_reading')){{ old('km_reading') }}@else{{'1000'}}@endif" >
+                            </div>
+                            @if($issued_for_type == 'JobOrder')
+                                <div class="clearfix"></div>
+                            @endif
+                            <div class="form-group col-md-6">
                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.notes')}}</label>
 
                                 <textarea name="issue_notes" id="issue_notes" class="form-control" rows="3" style="resize: none;"></textarea>
