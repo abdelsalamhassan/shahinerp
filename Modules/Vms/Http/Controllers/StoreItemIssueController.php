@@ -47,6 +47,7 @@ class StoreItemIssueController extends Controller
         }
         $request->validate([
             'store_item_id'         => 'required|integer|exists:store_items,id',
+            'km_reading'            => 'required_if:store_item_id,467|integer|min:1',//replace value by id val for diesel
 //            'vehicle_id'            => 'nullable|integer|exists:vehicles,id',
             'issued_for_id'         => 'nullable|integer',
             'issued_for_type'       => 'required|in:Vehicle,JobOrder',
@@ -156,6 +157,7 @@ class StoreItemIssueController extends Controller
                     'issue_date'        => $request->issue_date,
                     'issue_number'      => $request->issue_number,
                     'issue_notes'       => $request->issue_notes,
+                    'km_reading'        => $request->km_reading,
                     'issue_attachment'  => $filePath,
                     'added_by'          => Auth::user()->id
                 ]);
@@ -363,7 +365,7 @@ class StoreItemIssueController extends Controller
             }
         }*/
 
-        if($storeItemIssue->issued_for->is_closed){
+        if($storeItemIssue->issued_for && $storeItemIssue->issued_for->is_closed){
             return back()->withErrors(['error_msg'=>'Cannot delete issues of a closed Job Order']);
         }
         try{

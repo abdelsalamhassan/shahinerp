@@ -28,6 +28,7 @@
                                     <th>{{__('vms::vehicle.total_price')}}</th>
                                     <th>{{__('vms::vehicle.issue_number')}}</th>
                                     <th>{{__('vms::vehicle.issue_date')}}</th>
+                                    <th>{{__('vms::vehicle.vjob_km_read')}}</th>
                                     <th>{{__('vms::vehicle.added_by')}}</th>
                                     <th>{{__('vms::vehicle.added_date')}}</th>
                                     <th>{{__('vms::vehicle.options')}}</th>
@@ -60,6 +61,7 @@
                                         <td>{{$issue->total_price}}</td>
                                         <td>{{$issue->issue_number}}</td>
                                         <td>{{$issue->issue_date}}</td>
+                                        <td>{{$issue->km_reading}}</td>
                                         <td>{{$issue->user->name}}</td>
                                         <td>{{$issue->created_at}}</td>
                                         <td>
