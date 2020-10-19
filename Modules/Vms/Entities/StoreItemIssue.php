@@ -20,6 +20,7 @@ class StoreItemIssue extends Model
         'issue_number',
         'issue_notes',
         'issue_attachment',
+        'km_reading',
         'added_by'
     ];
 
