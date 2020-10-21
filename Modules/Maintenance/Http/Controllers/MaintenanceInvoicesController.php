@@ -301,6 +301,7 @@ class MaintenanceInvoicesController extends Controller
             }
 
             $purchaseInvoice->is_saved = true;
+            $purchaseInvoice->is_finance_approved = null;
             $purchaseInvoice->saved_by = Auth::user()->id;
             $purchaseInvoice->saved_at = date('Y-m-d H:i:s');
             $purchaseInvoice->invoice_notes = $request->invoice_notes;

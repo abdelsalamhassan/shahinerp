@@ -90,6 +90,20 @@
             $('.modal').not($(this)).each(function () {
                 $(this).modal('hide');
             });
+            if($(this).attr('id') == 'modal_issue_free_qty'){
+                $('select#store_item_id').trigger('change');
+            }
+        });
+        $('select#store_item_id').change(function(){
+            if($(this).val() != 467){// id val for diesel
+                $('input#km_reading').val('');
+                $('input#km_reading').removeAttr('required');
+                $('input#km_reading').parent().hide();
+            }else{
+                $('input#km_reading').val('');
+                $('input#km_reading').attr('required',true);
+                $('input#km_reading').parent().show();
+            }
         });
     });
 

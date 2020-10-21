@@ -251,6 +251,23 @@ return [
     'edit_material_unit'  => 'edit material unit',
 
 /////////////////////////////////////////////////////////////////////////////////
+////////////////////////// Vehicle Maintenance Job Orders //////////////////////////////
+    'vehicle_data'  => 'Vehicle Data',
+    'plate_number'  => 'Plate Number',
+    'driver_name'   => 'Driver Name',
+    'vjob_number'   => 'Card Number',
+    'vjob_date'     => 'Card Date',
+    'vjob_status'   => 'Card Status',
+    'vjob_km_read'  => 'Kilometers',
+    'vjob_open'     => 'Open',
+    'vjob_closed'   => 'Closed',
+    'driver_id'     => 'Employee ID',
+    'job_order_problem'     => 'Problem Reported',
+    'inspection_before_work'     => 'Initial Inspection',
+    'work_performed'     => 'Work Performed',
+    'inspection_after_work'     => 'Final Inspection',
+
+/////////////////////////////////////////////////////////////////////////////////
 
     'bar_printer_type'  => 'Printer Type',
     'bar_printer'       => 'Barcode Printer',
