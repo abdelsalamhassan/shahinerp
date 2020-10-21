@@ -238,7 +238,12 @@
                                         <th>{{__('maintenance::maintenance.QuantitySecondaryUnit')}}</th>
                                         <th>{{__('maintenance::maintenance.PricePrimaryUnit')}}</th>
                                         <th>{{__('maintenance::maintenance.PriceSecondaryUnit')}}</th>
-                                        <th>{{__('vms::vehicle.total_price')}}</th>
+                                        <th>{{__('maintenance::maintenance.total_price')}}</th>
+                                        <th>{{__('maintenance::maintenance.discount')}}</th>
+                                        <th>{{__('maintenance::maintenance.total_with_discount')}}</th>
+                                        <th>{{__('vms::vehicle.vat_amount')}}</th>
+                                        <th>{{__('vms::vehicle.vat_percentage')}}</th>
+                                        <th>{{__('vms::vehicle.total_with_vat')}}</th>
                                         <th>{{__('vms::vehicle.notes')}}</th>
                                         <th>{{__('vms::vehicle.added_by')}}</th>
                                         <th>{{__('vms::vehicle.added_date')}}</th>
@@ -258,6 +263,11 @@
                                             <td>{{ $item->primary_unit_price }}</td>
                                             <td>{{ $item->secondary_unit_price }}</td>
                                             <td>{{ $item->total_price }}</td>
+                                            <td>{{ $item->discount }}</td>
+                                            <td>{{ $item->price_discount }}</td>
+                                            <td>{{ $item->vat_amount }}</td>
+                                            <td>{{ $item->vat_percentage }}</td>
+                                            <td>{{ $item->price_with_taxes }}</td>
                                             <td>{{ $item->entry_notes }}</td>
                                             <td>{{ $item->user->name }}</td>
                                             <td>{{ $item->created_at }}</td>
@@ -295,7 +305,7 @@
                             </tr>
                             <tr>
                                 <td>{{__('vms::vehicle.discount_val')}}</td>
-                                <td class="text-center">{{floatval($purchaseInvoice->discount)}}</td>
+                                <td class="text-center">{{floatval($purchaseInvoice->entryDiscount())}}</td>
                                 <td>{{__('vms::vehicle.sar')}}</td>
                             </tr>
                             <tr>

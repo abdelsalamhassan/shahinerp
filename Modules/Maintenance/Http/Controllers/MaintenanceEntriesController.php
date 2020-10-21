@@ -84,6 +84,7 @@ class MaintenanceEntriesController extends Controller
         // }
 
         ////////////////////////////////  item Convertion Rate for Units  /////////////////////
+       
 
         $item = MaintenanceItem::find($request->item_id);
         if ($item->item_primary_unit_id != $item->item_secondary_unit_id && $request->unit_quantity_coefficient <= 1) {
@@ -91,7 +92,6 @@ class MaintenanceEntriesController extends Controller
         } elseif ($item->item_primary_unit_id == $item->item_secondary_unit_id && $request->unit_quantity_coefficient != 1) {
             return back()->withErrors(['error_msg' => 'معامل التحويل يجب أن تساوى 1 لأن وحدات التخزين متطابقة']);
         }
-
         //////////////////////////////// Dublicate item in Invoice /////////////////////
         $item_exists = $purchaseInvoice->entryItems()->where('item_id', '=', $request->item_id)->get();
         if (count($item_exists)) {
@@ -104,18 +104,31 @@ class MaintenanceEntriesController extends Controller
 
         //////////////////////////// Taxes Valdition //////////////////////////////////////////
 
-
-        // dd("Calculate Vat && Discount First",$_POST);
-        $invoiceTax = $purchaseInvoice->invoiceTaxes();
+        $invoiceTax = $purchaseInvoice->invoiceTaxes;
         $entryTax = Tax::find($request->tax);
+
         
-        $collection = $invoiceTax->toBase()->merge($entryTax);
-        
+        $taxes = $entryTax ?  $invoiceTax->merge($entryTax)->groupBy('tax_type') : $invoiceTax->groupBy('tax_type') ;
 
-        dd($invoiceTax, $entryTax, $collection );
+          //////////////////////////// Taxes Calculations //////////////////////////////////////////
+        $fixedTaxes = $taxes['Percentage'] ? $taxes['Percentage']->sum('tax') : 0 ;
+        $percentageTaxes = $taxes['Fixed'] ? $taxes['Fixed']->sum('tax') : 0 ;
 
 
+         //Caculate Amont Of Percentage Vat
+        $vatPercentageAmount =    $request->total_with_discount*$percentageTaxes/100 ; 
 
+        //Caculate Cost Of All Vat
+        $vatTotalAmount = $vatPercentageAmount + $fixedTaxes ; 
+
+        //Caculate Percentage Of All Vat
+        $vatAmount = $vatTotalAmount/$request->total_with_discount*100 ; 
+
+        //Caculate Total Price With Vat 
+        $totalWithVat = $vatTotalAmount + $request->total_with_discount ; 
+
+
+        //// Begain DB Game 
         $entry = new MaintenanceEntry();
         $entry->code = $code;
         $entry->entry_code = $item_description.' '.$code;
@@ -137,23 +150,23 @@ class MaintenanceEntriesController extends Controller
         $entry->status = $request->status ? $request->status :false ;
 
 
-
         //// Calculate VAT And Discount For one Entry which in normal type
         $entry->total_price = $request->total_price;
         $entry->discount = $request->discount;
-        $entry->price_discount = $request->price_discount;
-        $entry->vat_amount = $request->vat_amount ;
-        $entry->vat_percentage = $request->vat_percentage;
-        $entry->price_with_taxes = $request->price_with_taxes;
+        $entry->price_discount = $request->total_price - $request->discount;
+        $entry->vat_amount = $vatTotalAmount;
+        $entry->vat_percentage = $vatAmount;
+        $entry->price_with_taxes =  $totalWithVat;
        
         
         //// Calculate VAT And Discount To INCREASE amounts in Invoices which in normal type
-        $purchaseInvoice->total_amount = $purchaseInvoice->total_amount + ($request->total_price);
-        $purchaseInvoice->discount = $purchaseInvoice->discount + ($request->discount);
-        $purchaseInvoice->price_discount = $purchaseInvoice->price_discount + ($request->total_with_discount);
-        $purchaseInvoice->vat_amount = $purchaseInvoice->vat_amount + ($request->vat_price);
-        $purchaseInvoice->vat_percentage = $purchaseInvoice->vat_percentage + ($request->vat_price/$request->total_with_discount);
-        $purchaseInvoice->price_with_taxes = $purchaseInvoice->price_with_taxes + ($request->vat_total_price);
+        $purchaseInvoice->total_amount +=  $request->total_price;
+        $purchaseInvoice->discount +=  $request->discount;
+        $purchaseInvoice->price_discount += $request->total_with_discount;
+        $purchaseInvoice->vat_amount +=  $vatTotalAmount;
+        $purchaseInvoice->price_with_vat +=  $totalWithVat;
+        $purchaseInvoice->vat_percentage = $purchaseInvoice->vat_amount/$purchaseInvoice->price_with_vat *100;
+
       
 
         try {

@@ -72,4 +72,9 @@ class MaintenanceInvoice extends Model
         return $this->belongsToMany(Tax::class,'maintenance_invoice_taxes', 'invoice_id','tax_id');
     }
 
+    public function entryDiscount()
+    {
+        return doubleval($this->entryItems()->sum('discount'));
+    }
+
 }
