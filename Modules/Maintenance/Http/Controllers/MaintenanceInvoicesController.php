@@ -299,6 +299,7 @@ class MaintenanceInvoicesController extends Controller
             if ($purchaseInvoice->is_saved) {
                 return back()->withErrors(['error_msg' => 'تم حفظ الفاتورة مسبقا']);
             }
+
             $purchaseInvoice->is_saved = true;
             $purchaseInvoice->saved_by = Auth::user()->id;
             $purchaseInvoice->saved_at = date('Y-m-d H:i:s');

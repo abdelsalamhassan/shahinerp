@@ -114,13 +114,13 @@
                                         </div>
                                     </div>
 
-                                    @if(!$purchaseInvoice->is_discounted)
+                                   
                                     <div class="row">
                                         <div class="form-group col-md-6 pull-left">
                                             <label class="form-group  mb-20 pull-left col-sm-3 control-label" > {{__('maintenance::maintenance.discounted')}}</label>
                                             <div class="form-group  pull-left" style="direction:rtl !important; ">
                                                 <label for="discounted"> {{__('maintenance::maintenance.hasDiscount')}}  </label>
-                                                <input name="discounted" id="discounted" type="checkbox"  value ="1" class="js-switch js-switch-1"  data-color="#76c880" {{ $purchaseInvoice->is_discounted ? 'checked' : ''}} {{ $purchaseInvoice->is_discounted !==null ? 'disabled': ""}}/>
+                                                <input name="discounted" id="discounted" type="checkbox"  value ="1" class="js-switch js-switch-1"  data-color="#76c880" />
                                                 <label for="discounted">{{__('maintenance::maintenance.noDiscount')}} </label>
                                             </div>
                                         </div>
@@ -136,26 +136,26 @@
                                         </div>
                                     </div>
 
-                                    @endif
+                                    
 
                                     <div class="row">
                                         <div class="form-group col-md-6 pull-left">
                                             <label class="form-group  mb-20 pull-left col-sm-3 control-label" > {{__('maintenance::maintenance.taxed')}}</label>
                                             <div class="form-group  pull-left" style="direction:rtl !important; ">
                                                 <label for="taxed"> {{__('maintenance::maintenance.hasTaxes')}}  </label>
-                                                <input name="taxed" id="taxed" type="checkbox"  value ="1" class="js-switch js-switch-1"  data-color="#76c880" {{ $purchaseInvoice->is_vated ? 'checked' : ''}} {{ $purchaseInvoice->is_vated  ? 'disabled': ""}}/>
+                                                <input name="taxed" id="taxed" type="checkbox"  value ="1" class="js-switch js-switch-1"  data-color="#76c880" {{ $purchaseInvoice->is_vated ? 'checked' : ''}} {{ $purchaseInvoice->is_vated  ? 'readonly': ""}}/>
                                                 <label for="taxed">{{__('maintenance::maintenance.noTaxes')}} </label>
                                             </div>
                                         </div>
 
                                         <div class="form-group col-md-6 tax hide">
                                             <label class="control-label mb-6">{{__('maintenance::maintenance.taxes')}}</label>
-                                            <select name="tax" id="tax" class="select2 select2-multiple hide" multiple="multiple" data-placeholder="Choose" {{ $purchaseInvoice->is_vated ? 'disabled':'' }}>
+                                            <select name="tax[]" id="tax" class="select2 select2-multiple hide" multiple="multiple" data-placeholder="Choose">
                                                 @forelse($taxes as $key=>$value)
                                                 
                                                 <optgroup label="{{$key}}">
                                                     @forelse($value as $tax)
-                                                <option value="{{$tax->id}}" tax="{{$tax->tax}}" type="{{$tax->tax_type}}" {{ collect(old('tax'))->contains($tax->id) ? 'selected':'' }} {{ $purchaseInvoice->invoiceTaxes->contains($tax->id) ? 'selected':'' }}>{{$tax->tax}}{{$key == "Percentage" ? "%" : "SAR"}}-{{$tax->ar_name}}-{{$tax->en_name}}</option>
+                                                <option value="{{$tax->id}}" tax="{{$tax->tax}}" type="{{$tax->tax_type}}" {{ collect(old('tax'))->contains($tax->id) ? 'selected':'' }} {{ $purchaseInvoice->invoiceTaxes->contains($tax->id) ? 'selected disabled':'' }}>{{$tax->tax}}{{$key == "Percentage" ? "%" : "SAR"}}-{{$tax->ar_name}}-{{$tax->en_name}}</option>
 
                                                     @empty
                                                     @endforelse
@@ -180,12 +180,12 @@
 
                                         <div class="form-group col-md-3 tax hide">
                                             <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.vat_amount')}}</label>
-                                            <input name="vat_price" readonly id="vat_price" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('unit_price_vat_amount')){{ old('unit_price_vat_amount') }}@else{{'1'}}@endif" >
+                                            <input name="vat_price" readonly id="vat_price" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('vat_price')){{ old('vat_price') }}@else{{'1'}}@endif" >
                                         </div>
 
                                         <div class="form-group col-md-3 tax hide">
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.total_with_vat')}}</label>
-                                            <input name="vat-total_price" id="vat_total_price" readonly type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('total_price')){{ old('total_price') }}@else{{'1'}}@endif" >
+                                            <input name="vat_total_price" id="vat_total_price" readonly type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('vat_total_price')){{ old('vat_total_price') }}@else{{'1'}}@endif" >
                                         </div> 
                                     </div>
 
@@ -389,8 +389,7 @@
     </div>
     <!-- /DataTable Row -->
 @endsection
-@section('addScripts')
-@endsection
+
 
 @section('addCustomScripts')
     <script>

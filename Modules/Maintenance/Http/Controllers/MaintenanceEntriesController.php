@@ -2,17 +2,19 @@
 
 namespace Modules\Maintenance\Http\Controllers;
 
+use App\Tax;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\Auth;
-use Modules\Maintenance\Entities\MaintenanceEntry;
-use Modules\Maintenance\Entities\MaintenanceInvoice;
-use Modules\Maintenance\Entities\MaintenanceItem;
-use Modules\Maintenance\Entities\MaintenanceRequest;
-use Modules\Maintenance\Entities\MaintenancePurchaseRequestItem;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
+use Modules\Maintenance\Entities\MaintenanceItem;
+use Modules\Maintenance\Entities\MaintenanceEntry;
 use Modules\Maintenance\Entities\MaintenanceShelve;
+use Modules\Maintenance\Entities\MaintenanceInvoice;
+use Modules\Maintenance\Entities\MaintenanceRequest;
+use Modules\Maintenance\Http\Requests\CreateInvoiceItemRequest;
+use Modules\Maintenance\Entities\MaintenancePurchaseRequestItem;
 
 class MaintenanceEntriesController extends Controller
 {
@@ -62,56 +64,11 @@ class MaintenanceEntriesController extends Controller
      *
      * @return Response
      */
-    public function addInvoiceItem(Request $request, MaintenanceInvoice $purchaseInvoice)
+    public function addInvoiceItem(CreateInvoiceItemRequest $request, MaintenanceInvoice $purchaseInvoice)
     {
         if (!Auth::user()->hasPermission('Maintenance Invoice Items', 'Create')) {
             abort(403);
         }
-        $request->validate([
-            'item_id' => 'required|integer|exists:maintenance_items,id',
-            'request_id' => 'nullable|integer|exists:maintenance_purchase_requests,id',
-            'storage' => 'required|integer|exists:maintenance_storages,id',
-            'shelve' => 'required|integer|exists:maintenance_shelves,id',
-            'primary_unit_quantity' => 'required|numeric|min:0.0001',
-            'pr_paper_serial' => 'required|numeric',
-            'unit_quantity_coefficient' => 'required|numeric|min:0.0001',
-            'secondary_unit_quantity' => [
-                'required',
-                'numeric',
-                'min:0.0001',
-                'required_with:primary_unit_quantity,unit_quantity_coefficient',
-                function ($attribute, $value, $fail) use ($request) {
-                    if ($value != ($request->primary_unit_quantity * $request->unit_quantity_coefficient)) {
-                        $fail($attribute.' is not correct');
-                    }
-                },
-            ],
-            'primary_unit_price' => 'required|numeric|min:0.0001',
-            'secondary_unit_price' => [
-                'required',
-                'numeric',
-                'min:0.0001',
-                'required_with:primary_unit_quantity,primary_unit_price,secondary_unit_quantity',
-                function ($attribute, $value, $fail) use ($request) {
-                    if ($value != ($request->primary_unit_quantity * $request->primary_unit_price / $request->secondary_unit_quantity)) {
-                        $fail($attribute.' is not correct');
-                    }
-                },
-            ],
-            'expiry_date' => 'date|nullable',
-            'total_price' => [
-                'required',
-                'numeric',
-                'min:0.0001',
-                'required_with:primary_unit_quantity,primary_unit_price',
-                function ($attribute, $value, $fail) use ($request) {
-                    if ($value != ($request->primary_unit_quantity * $request->primary_unit_price)) {
-                        $fail($attribute.' is not correct');
-                    }
-                },
-            ],
-            'entry_notes' => 'string|nullable',
-        ]);
 
         //////////////////////////////// Forcing Items to Purchase Request /////////////////////
 
@@ -143,36 +100,69 @@ class MaintenanceEntriesController extends Controller
         $code = date('Y').date('m').str_pad(1 + MaintenanceEntry::withTrashed()->where('created_at', 'like', date('Y-m').'-%')->count(), 5, '0', STR_PAD_LEFT);
         $item_description = MaintenanceItem::find($request->item_id)->item_description;
 
-        dd("Calculate Vat && Discount First",$_POST);
 
 
-        $entry = new MaintenanceEntry([
-            'code' => $code,
-            'entry_code' => $item_description.' '.$code,
-            'item_id' => $request->item_id,
-            'request_id' => $request->request_id,
-            'invoice_id' => $purchaseInvoice->id,
-            'primary_unit_quantity' => $request->primary_unit_quantity,
-            'unit_quantity_coefficient' => $request->unit_quantity_coefficient,
-            'secondary_unit_quantity' => $request->secondary_unit_quantity,
-            'primary_unit_price' => $request->primary_unit_price,
-            'secondary_unit_price' => $request->secondary_unit_price,
-            'total_price' => $request->total_price,
-            'expiry_date' => $request->expiry_date,
-            'item_notes' => $request->item_notes,
-            'added_by' => Auth::user()->id,
-            'storage_id' => $request->storage,
-            'shelve_id' => $request->shelve,
-            'pr_paper_serial' => $request->pr_paper_serial,
-            'status' => $request->status ? $request->status :false ,
-        ]);
+        //////////////////////////// Taxes Valdition //////////////////////////////////////////
 
+
+        // dd("Calculate Vat && Discount First",$_POST);
+        $invoiceTax = $purchaseInvoice->invoiceTaxes();
+        $entryTax = Tax::find($request->tax);
+        
+        $collection = $invoiceTax->toBase()->merge($entryTax);
+        
+
+        dd($invoiceTax, $entryTax, $collection );
+
+
+
+        $entry = new MaintenanceEntry();
+        $entry->code = $code;
+        $entry->entry_code = $item_description.' '.$code;
+        $entry->item_id = $request->item_id;
+        $entry->request_id = $request->request_id;
+        $entry->invoice_id = $purchaseInvoice->id;
+        $entry->primary_unit_quantity = $request->primary_unit_quantity;
+        $entry->unit_quantity_coefficient = $request->unit_quantity_coefficient;
+        $entry->secondary_unit_quantity = $request->secondary_unit_quantity;
+        $entry->primary_unit_price = $request->primary_unit_price;
+        $entry->secondary_unit_price = $request->secondary_unit_price;
+        $entry->total_price = $request->total_price;
+        $entry->expiry_date = $request->expiry_date;
+        $entry->entry_notes = $request->item_notes;
+        $entry->added_by = Auth::user()->id;
+        $entry->storage_id = $request->storage;
+        $entry->shelve_id = $request->shelve;
+        $entry->pr_paper_serial = $request->pr_paper_serial;
+        $entry->status = $request->status ? $request->status :false ;
+
+
+
+        //// Calculate VAT And Discount For one Entry which in normal type
+        $entry->total_price = $request->total_price;
+        $entry->discount = $request->discount;
+        $entry->price_discount = $request->price_discount;
+        $entry->vat_amount = $request->vat_amount ;
+        $entry->vat_percentage = $request->vat_percentage;
+        $entry->price_with_taxes = $request->price_with_taxes;
+       
+        
+        //// Calculate VAT And Discount To INCREASE amounts in Invoices which in normal type
         $purchaseInvoice->total_amount = $purchaseInvoice->total_amount + ($request->total_price);
+        $purchaseInvoice->discount = $purchaseInvoice->discount + ($request->discount);
+        $purchaseInvoice->price_discount = $purchaseInvoice->price_discount + ($request->total_with_discount);
+        $purchaseInvoice->vat_amount = $purchaseInvoice->vat_amount + ($request->vat_price);
+        $purchaseInvoice->vat_percentage = $purchaseInvoice->vat_percentage + ($request->vat_price/$request->total_with_discount);
+        $purchaseInvoice->price_with_taxes = $purchaseInvoice->price_with_taxes + ($request->vat_total_price);
+      
 
         try {
             DB::beginTransaction();
             $entry->save();
-            $entry->entryTaxes()->attach($request->tax);
+            if($request->tax)
+            {
+                $entry->entryTaxes()->attach($request->tax);
+            }
             $purchaseInvoice->save();
             DB::commit();
 
@@ -202,6 +192,11 @@ class MaintenanceEntriesController extends Controller
 
         }
         $invoiceItem->maintenanceInvoice->total_amount -= $invoiceItem->total_price;
+        $invoiceItem->maintenanceInvoice->discount -= $invoiceItem->discount ;
+        $invoiceItem->maintenanceInvoice->price_discount -= $invoiceItem->price_discount ;
+        $invoiceItem->maintenanceInvoice->vat_amount -= $invoiceItem->vat_amount ;
+        $invoiceItem->maintenanceInvoice->vat_percentage -= $invoiceItem->vat_percentage ;
+        $invoiceItem->maintenanceInvoice->price_with_taxes -= $invoiceItem->price_with_taxes;
 
         try {
             DB::beginTransaction();
@@ -222,4 +217,7 @@ class MaintenanceEntriesController extends Controller
         $shelves = MaintenanceShelve::where('maintenance_storage_id', $request->storage)->get();
         return response()->json($shelves);
     }
+
+   
+    
 }

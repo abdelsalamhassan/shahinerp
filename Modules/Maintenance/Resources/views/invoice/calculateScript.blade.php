@@ -6,7 +6,7 @@
                 $('.tax').removeClass('hide');
             }
 
-            @if(!$purchaseInvoice->is_discounted)
+            
 
                 if($('#discounted').is(':checked'))
                 {
@@ -26,7 +26,7 @@
                         $('#discount').val(0);
                     }
                 });
-            @endif
+            
 
            
 
@@ -83,14 +83,17 @@
                 });
                
 
-                @if($purchaseInvoice->is_discounted)
-                    // discount in this case on all items on Total price of invoice
-                    var totalWithDiscount =  Number($('#total_price').val());
-                @else
+                if($('#discounted').is(':checked'))
+                {
                     //Caculate Vat To Item After Discount 
                     var totalWithDiscount =  Number($('#total_with_discount').val());
-                @endif
-                
+                }
+                else
+                {
+                     // discount in this case on all items on Total price of invoice
+                     var totalWithDiscount =  Number($('#total_price').val());
+                }
+                    
 
                 //Caculate Amont Of Percentage Vat
                 var vatPercentageAmount =    totalWithDiscount*vatPercentage/100 ; 
@@ -142,7 +145,6 @@
             });
             // End Changing of Vat
 
-            @if(!$purchaseInvoice->is_discounted)
                 // Start Changing of Discount
                 $('#discount').change(function(){    
                 
@@ -154,7 +156,6 @@
 
                 });
                 // End Changing of Discount
-            @endif
 
 
 
@@ -171,6 +172,7 @@
                     $('#secondary_unit_quantity').val(squantity);
                     $('#secondary_unit_price').val(sprice);
                     $('#total_price').val(tprice);
+                    $('#total_with_discount').val(tprice);
 
                     calculate()
 
@@ -192,6 +194,7 @@
                     $('#primary_unit_quantity').val(pquantity);
                     $('#primary_unit_price').val(pprice);
                     $('#total_price').val(tprice);
+                    $('#total_with_discount').val(tprice);
 
                     calculate()
                 }
