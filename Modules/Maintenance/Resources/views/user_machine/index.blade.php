@@ -53,28 +53,36 @@
                                         </label>
                                     </div>
 
-
-                                    <label class="control-label text-right block pull-left" >
-                                        <div class="checkbox checkbox-danger" style="padding-right: 22px">
-                                            <li class="list-group-item node-permissions_treeview">
-                                            <input name="check_all" id="check_all" class="" type="checkbox" value="">
-                                            <label for="check_all">{{__('maintenance::maintenance.check_all')}}</label>
-                                            </li>
-                                        </div>
-                                    </label>
+                                    <div class="col-md-12">
+                                        <label class="control-label text-right block pull-left">
+                                            <div class="checkbox checkbox-danger">
+                                                <ul>
+                                                    <li class="list-group-item node-permissions_treeview">
+                                                        <input name="check_all" id="check_all" class="" type="checkbox"
+                                                               value=""
+                                                               placeholder="{{__('maintenance::maintenance.check_all')}}">
+                                                        <label for="check_all">{{__('maintenance::maintenance.check_all')}}</label>
+                                                    </li>
+                                                </ul>
+                                            </div><br><br>
+                                        </label>
+                                    </div>
                                     @foreach($machines as $machine)
-                                        <div class="checkbox checkbox-primary  col-md-12">
-
-                                            <li class="list-group-item node-permissions_treeview">
-                                                <input name="maintenance_machine_id[]"
-                                                       id="{{"maintenance_machine".$machine->id}}"
-                                                       type="checkbox" value="{{$machine->id}}"
-                                                       class="maintenance_machine_id">
-                                                <label for="maintenance_machine_id">{{$machine->machine_description}}</label>
-                                            </li>
+                                        <div class="checkbox checkbox-primary  col-md-3">
+                                            <ul>
+                                                <li class="list-group-item node-permissions_treeview">
+                                                    <input name="maintenance_machine_id[]"
+                                                           id="{{"maintenance_machine".$machine->id}}"
+                                                           type="checkbox" value="{{$machine->id}}"
+                                                           class="maintenance_machine_id">
+                                                    <label for="maintenance_machine_id">{{$machine->machine_description}}</label>
+                                                </li>
+                                            </ul>
+                                            <br>
                                         </div>
                                     @endforeach
                                 </div>
+
                             </div>
 
                                 {{--<div class="checkbox checkbox-danger inline-block  col-md-2">--}}
@@ -210,7 +218,7 @@
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
-            url: '/maintenance/user_machine_check',
+            url: sys_base_url+'/maintenance/user_machine_check',
             type: 'GET',
             data: {
                 user_id: user_id,
