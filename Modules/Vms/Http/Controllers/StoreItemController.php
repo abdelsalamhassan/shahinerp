@@ -132,14 +132,16 @@ class StoreItemController extends Controller
         }
         $request->validate([
             'item_type_id'          =>'required|integer|exists:store_item_types,id',
-            'item_trademark_id'     =>'required|integer|exists:store_item_trademarks,id',
-            'item_specifications'   =>'required|string|max:190',
+            'item_code'             =>'required|string|max:190|unique:store_items,item_code,'.$storeItem->id,
+            'item_trademark_id'     =>'nullable|integer|exists:store_item_trademarks,id',
+            'item_specifications'   =>'nullable|string|max:190',
             'item_unit_id'          =>'required|integer|exists:store_item_units,id',
             'maximum_quantity'      =>'integer|nullable|min:1'
         ]);
 
         $item_exists = StoreItem::where([
             ['item_type_id','=',$request->item_type_id],
+            ['item_code','=',$request->item_code],
             ['item_trademark_id','=',$request->item_trademark_id],
             ['item_specifications','=',$request->item_specifications],
 //            ['item_unit_id','=',$request->item_unit_id],
@@ -151,12 +153,13 @@ class StoreItemController extends Controller
         }
 
         $item_type      = StoreItemType::findOrFail($request->item_type_id);
-        $item_trademark = StoreItemTrademark::findOrFail($request->item_trademark_id);
-        $desc_ar = $item_type->item_type_ar.' '.$item_trademark->item_trademark_ar.' '.$request->item_specifications;
-        $desc_en = $item_type->item_type_en.' '.$item_trademark->item_trademark_en.' '.$request->item_specifications;
+        $item_trademark = StoreItemTrademark::find($request->item_trademark_id);
+        $desc_ar = $item_type->item_type_ar.' '.(($item_trademark)?$item_trademark->item_trademark_ar:'').' '.$request->item_specifications;
+        $desc_en = $item_type->item_type_en.' '.(($item_trademark)?$item_trademark->item_trademark_en:'').' '.$request->item_specifications;
 
 
         $storeItem->item_type_id        = $request->item_type_id;
+        $storeItem->item_code           = $request->item_code;
         $storeItem->item_trademark_id   = $request->item_trademark_id;
         $storeItem->item_specifications = $request->item_specifications;
         $storeItem->item_description_ar = $desc_ar;

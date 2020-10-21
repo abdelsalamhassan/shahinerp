@@ -40,7 +40,7 @@
                                             @endforelse
                                         </select>
                                     </div>
-                                    <div class="form-group col-md-2">
+                                    {{--<div class="form-group col-md-2">
 
                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.trade_mark')}}</label>
 
@@ -56,6 +56,12 @@
                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.item_descriptions')}}</label>
 
                                         <input name="item_specifications" id="item_specifications" type="text" class="form-control input-sm" value="{{ $storeItem->item_specifications }}" required>
+                                    </div>--}}
+                                    <div class="form-group col-md-2">
+
+                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.item_code')}}</label>
+
+                                        <input name="item_code" id="item_code" type="text" class="form-control input-sm" value="{{ $storeItem->item_code }}" required >
                                     </div>
                                 </div>
                                 <div class="row">
