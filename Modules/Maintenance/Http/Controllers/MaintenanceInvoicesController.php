@@ -307,6 +307,28 @@ class MaintenanceInvoicesController extends Controller
                     $entries = $purchaseInvoice->entryItems;
                     $separateDiscount = $purchaseInvoice->discount /count($entries);
                     foreach($entries as $entry){
+                        $invoiceTax = $purchaseInvoice->invoiceTaxes;
+                        $entryTax = Tax::find($request->tax);
+                
+                        
+                        $taxes = $entryTax ?  $invoiceTax->merge($entryTax)->groupBy('tax_type') : $invoiceTax->groupBy('tax_type') ;
+                
+                          //////////////////////////// Taxes Calculations //////////////////////////////////////////
+                        $fixedTaxes = $taxes['Percentage'] ? $taxes['Percentage']->sum('tax') : 0 ;
+                        $percentageTaxes = $taxes['Fixed'] ? $taxes['Fixed']->sum('tax') : 0 ;
+                
+                
+                        //Caculate Amont Of Percentage Vat
+                        $vatPercentageAmount =    $request->total_with_discount*$percentageTaxes/100 ; 
+                
+                        //Caculate Cost Of All Vat
+                        $vatTotalAmount = $vatPercentageAmount + $fixedTaxes ; 
+                
+                        //Caculate Percentage Of All Vat
+                        $vatAmount = $vatTotalAmount/$request->total_with_discount*100 ; 
+                
+                        //Caculate Total Price With Vat
+                        $totalWithVat = $vatTotalAmount + $request->total_with_discount ; 
                         $entry->discount += $separateDiscount ;
                          //// Calculate VAT And Discount For one Entry which in normal type
                         $entry->price_discount = $request->total_price - $request->discount;
