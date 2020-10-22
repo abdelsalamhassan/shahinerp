@@ -1081,7 +1081,7 @@
     <!-- /DataTable Row -->
 
     <!-- Vehicle Attachments Modal -->
-    <div id="vehicle_attachment_modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+    <div id="vehicle_attachment_modal" class="modal fade"  role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
         <div class="modal-dialog bd-example-modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
@@ -1196,7 +1196,7 @@
     </div>
 
     <!-- Vehicle Keys Modal -->
-    <div id="vehicle_keys_modal" class="modal fade bd-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+    <div id="vehicle_keys_modal" class="modal fade bd-example-modal-lg"  role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
@@ -1262,7 +1262,7 @@
     </div>
 
     <!-- Edit Vehicle value Modal -->
-    <div id="edit_vehicle_value_modal" class="modal fade bd-example-modal-lg" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+    <div id="edit_vehicle_value_modal" class="modal fade bd-example-modal-lg"  role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">

@@ -123,7 +123,7 @@
     <!-- /DataTable Row -->
 
     <!-- Issue Order  Modal -->
-    <div id="modal_issue_order" class="modal  fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+    <div id="modal_issue_order" class="modal  fade"  role="dialog" aria-labelledby="myModalLabel"
          aria-hidden="true" style="display: none;">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
@@ -217,7 +217,7 @@
                                                 '@empty'+
                                                 '@endforelse'+
                                                 '</select>'
-                                            )
+                                            );
                     $('#JobNumber').select2();
 
                 }
@@ -235,15 +235,13 @@
                                                 '@empty'+
                                                 '@endforelse'+
                                                 '</select>'
-                                            )
+                                            );
                     $('#RequestNumber').select2();
                 }
                 else if($(this).val()=="maintenanceDaily")
                 {
-                    $('#dateDiv').hide();
                     $('#TypeSelect').empty();
                     $('#orderDate').removeAttr('required');
-                   
                 }
                 else
                 {

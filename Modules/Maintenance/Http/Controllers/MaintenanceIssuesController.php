@@ -56,6 +56,7 @@ class MaintenanceIssuesController extends Controller
                     'secondary_quantity' => $request->quantity,
                     'total_price' => $request->quantity * $entry->secondary_unit_price,
                     'order_paper_serial' => $request->order_paper_serial,
+                    'issue_notes'=>$request->issue_notes,
 
                 ]);
 
