@@ -38,7 +38,7 @@
     <!-- Jasny-bootstrap CSS -->
     <link href="{{asset('vendors/bower_components/jasny-bootstrap/dist/css/jasny-bootstrap.min.css')}}" rel="stylesheet" type="text/css"/>
 	<!-- Custom CSS -->
-        @if((app()->getLocale() == 'en' && (Illuminate\Support\Facades\Cookie::get('style') == '6')) || (Illuminate\Support\Facades\Cookie::get('style') == '1') )  )
+        @if((app()->getLocale() == 'en' && (Illuminate\Support\Facades\Cookie::get('style') == '6'))  )
             <link href="{{ asset('dist/css/styleD.css' )}}" rel="stylesheet" type="text/css">
             <style>
                 img.vehicle_profile_img{
@@ -46,17 +46,17 @@
                     filter: invert(1);
                 }
             </style>
-        @elseif(app()->getLocale() == 'en' && (Illuminate\Support\Facades\Cookie::get('style') == '5')|| (Illuminate\Support\Facades\Cookie::get('style') == '1') )  )
+        @elseif(app()->getLocale() == 'en' && (Illuminate\Support\Facades\Cookie::get('style') == '5') )
             <link href="{{ asset('dist/css/styleL.css' )}}" rel="stylesheet" type="text/css">
 
 
-        {{--@elseif( (app()->getLocale() == 'en' )  && (Illuminate\Support\Facades\Cookie::get('style') == '1') )--}}
-            {{--<link href="{{ asset('dist/css/styleL.css' )}}" rel="stylesheet" type="text/css">--}}
-        {{--@elseif( (app()->getLocale() == 'ar' )  && (Illuminate\Support\Facades\Cookie::get('style') == '1') )--}}
-            {{--<link href="{{ asset('dist/css/style_rtl.css' )}}" rel="stylesheet" type="text/css">--}}
+        @elseif( (app()->getLocale() == 'en' )  && (Illuminate\Support\Facades\Cookie::get('style') == '1') )
+            <link href="{{ asset('dist/css/styleD.css' )}}" rel="stylesheet" type="text/css">
+        @elseif( (app()->getLocale() == 'ar' )  && (Illuminate\Support\Facades\Cookie::get('style') == '1') )
+            <link href="{{ asset('dist/css/style_rtl_d.css' )}}" rel="stylesheet" type="text/css">
 
      {{--//*************                 Here Is The Problem RTL With Dark Deos Not Work             *************//--}}
-        @elseif((app()->getLocale() == 'ar' && ( (Illuminate\Support\Facades\Cookie::get('style') == '6')) || (Illuminate\Support\Facades\Cookie::get('style') == '1') )  )
+        @elseif((app()->getLocale() == 'ar' && ( (Illuminate\Support\Facades\Cookie::get('style') == '6')) )  )
          <link href="{{ asset('dist/css/style_rtl_d.css' )}}" rel="stylesheet" type="text/css">
          <style>
              img.vehicle_profile_img{
