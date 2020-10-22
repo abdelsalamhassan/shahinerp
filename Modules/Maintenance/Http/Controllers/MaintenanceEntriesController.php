@@ -115,7 +115,7 @@ class MaintenanceEntriesController extends Controller
         $percentageTaxes = $taxes['Fixed'] ? $taxes['Fixed']->sum('tax') : 0 ;
 
 
-         //Caculate Amont Of Percentage Vat
+        //Caculate Amont Of Percentage Vat
         $vatPercentageAmount =    $request->total_with_discount*$percentageTaxes/100 ; 
 
         //Caculate Cost Of All Vat
@@ -124,7 +124,7 @@ class MaintenanceEntriesController extends Controller
         //Caculate Percentage Of All Vat
         $vatAmount = $vatTotalAmount/$request->total_with_discount*100 ; 
 
-        //Caculate Total Price With Vat 
+        //Caculate Total Price With Vat
         $totalWithVat = $vatTotalAmount + $request->total_with_discount ; 
 
 
@@ -161,7 +161,6 @@ class MaintenanceEntriesController extends Controller
         
         //// Calculate VAT And Discount To INCREASE amounts in Invoices which in normal type
         $purchaseInvoice->total_amount +=  $request->total_price;
-        $purchaseInvoice->discount +=  $request->discount;
         $purchaseInvoice->price_discount += $request->total_with_discount;
         $purchaseInvoice->vat_amount +=  $vatTotalAmount;
         $purchaseInvoice->price_with_vat +=  $totalWithVat;

@@ -305,7 +305,7 @@
                             </tr>
                             <tr>
                                 <td>{{__('vms::vehicle.discount_val')}}</td>
-                                <td class="text-center">{{floatval($purchaseInvoice->entryDiscount())}}</td>
+                                <td class="text-center">{{floatval($purchaseInvoice->entryItems()->sum('discount'))}}</td>
                                 <td>{{__('vms::vehicle.sar')}}</td>
                             </tr>
                             <tr>

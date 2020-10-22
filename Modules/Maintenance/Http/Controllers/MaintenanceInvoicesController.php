@@ -298,18 +298,43 @@ class MaintenanceInvoicesController extends Controller
             if ($purchaseInvoice->is_saved) {
                 return back()->withErrors(['error_msg' => 'تم حفظ الفاتورة مسبقا']);
             }
+            try {
+                DB::beginTransaction();
 
-            $purchaseInvoice->is_saved = true;
-            $purchaseInvoice->is_finance_approved = null;
-            $purchaseInvoice->saved_by = Auth::user()->id;
-            $purchaseInvoice->saved_at = date('Y-m-d H:i:s');
-            $purchaseInvoice->invoice_notes = $request->invoice_notes;
+                if($purchaseInvoice->discount > 0){
+                    //// In case Invoice Have total Deduction Distribute it on all work 
+                    $purchaseInvoice->load['entryItems'];
+                    $entries = $purchaseInvoice->entryItems;
+                    $separateDiscount = $purchaseInvoice->discount /count($entries);
+                    foreach($entries as $entry){
+                        $entry->discount += $separateDiscount ;
+                         //// Calculate VAT And Discount For one Entry which in normal type
+                        $entry->price_discount = $request->total_price - $request->discount;
+                        $entry->vat_amount = $vatTotalAmount;
+                        $entry->vat_percentage = $vatAmount;
+                        $entry->price_with_taxes =  $totalWithVat;
+                        $entry->save(); 
+                    }
+                    $purchaseInvoice->discount +=  $entries()->sum('discount');
+                    $purchaseInvoice->price_discount =  $entries()->sum('discount');
 
-            if ($purchaseInvoice->save()) {
-                return redirect(url('/maintenance/Invoices/'))->with('success_msg', 'تمت عملية حفظ الفاتورة بنجاح');
-            } else {
+                }
+
+                $purchaseInvoice->is_saved = true;
+                $purchaseInvoice->is_finance_approved = null;
+                $purchaseInvoice->saved_by = Auth::user()->id;
+                $purchaseInvoice->saved_at = date('Y-m-d H:i:s');
+                $purchaseInvoice->invoice_notes = $request->invoice_notes;
+                $purchaseInvoice->save();
+                DB::commit();
+    
+                return redirect(url('/maintenance/Invoices/'))->with('success_msg', 'تمت عملية حفظ الفاتورة بنجاح');            
+            } catch (Exception $e) {
+                DB::rollBack();
+    
                 return redirect(url('/maintenance/Invoices/'))->withErrors(['error_msg' => 'فشلت عملية حفظ الفاتورة']);
             }
+            
         } else {
             return back()->withErrors(['error_msg' => 'الفاتورة غير خاصة بك']);
         }
