@@ -7635,6 +7635,10 @@ ul.inbox-nav li a:hover, ul.inbox-nav li.active a, ul.inbox-nav li a:focus {
 .modal-body {
     background-color: #212121;
 }
+.list-group-item:last-child {
+    background-color: #2121;
+    color: #fff;
+}
 /*
 .treeview .list-group .list-group-item {
     background-color:  #212121 !important;

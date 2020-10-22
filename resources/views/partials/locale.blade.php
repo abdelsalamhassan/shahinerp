@@ -42,7 +42,7 @@
 		<li class="text-md-center">
 			<a href="{{url('/getStyle2')}}" >
 				@if((Illuminate\Support\Facades\Cookie::get('style') == '1'))  {{__('maintenance::maintenance.Dark')}} @else {{__('maintenance::maintenance.DarkLight')}} @endif
-				<img src="@if((Illuminate\Support\Facades\Cookie::get('style') == '1')){{asset('svg/light.png')}}@else{{asset('svg/dark_light.png')}}@endif" class="img-flag" />
+				<img src="@if((Illuminate\Support\Facades\Cookie::get('style') == '1')){{asset('svg/dark.png')}}@else{{asset('svg/dark_light.png')}}@endif" class="img-flag" />
 				&nbsp;
 			</a>
 		</li>
