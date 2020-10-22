@@ -337,4 +337,5 @@ return [
 
     'Light' => ' Light Mood',
     'Dark' => ' Dark Mood ',
+    'DarkLight' => 'Normal Mood',
 ];
