@@ -5,6 +5,7 @@ namespace Modules\Strumis\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Modules\Strumis\Entities\CustomerAddress;
 
 class CustomerAddressController extends Controller
 {
@@ -15,7 +16,7 @@ class CustomerAddressController extends Controller
     public function index()
     {
         $pageTitle = 'Customer Address';
-        return view('strumis::index',compact('pageTitle'));
+        return view('strumis::customerAddress.index',compact('pageTitle'));
     }
 
     /**
@@ -34,7 +35,7 @@ class CustomerAddressController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        dd($request->all());
     }
 
     /**
@@ -52,10 +53,10 @@ class CustomerAddressController extends Controller
      * @param int $id
      * @return Response
      */
-    public function edit($id)
+    public function edit(CustomerAddress $customer_address)
     {
         $pageTitle = 'Customer Address';
-        return view('strumis::edit',compact('pageTitle'));
+        return view('strumis::customerAddress.edit',compact('pageTitle'));
     }
 
     /**
@@ -64,9 +65,9 @@ class CustomerAddressController extends Controller
      * @param int $id
      * @return Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request , CustomerAddress $customer_address)
     {
-        //
+        dd($request->all());
     }
 
     /**

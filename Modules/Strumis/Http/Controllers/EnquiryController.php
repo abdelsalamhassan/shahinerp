@@ -5,6 +5,7 @@ namespace Modules\Strumis\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Modules\Strumis\Entities\Enquiry;
 
 class EnquiryController extends Controller
 {
@@ -34,7 +35,7 @@ class EnquiryController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        dd($request->all());
     }
 
     /**
@@ -52,10 +53,10 @@ class EnquiryController extends Controller
      * @param int $id
      * @return Response
      */
-    public function edit($id)
+    public function edit(Enquiry $enquiry)
     {
         $pageTitle = 'Edit Enquiry';
-        return view('strumis::edit',compact('pageTitle'));
+        return view('strumis::enquiry.edit',compact('pageTitle'));
     }
 
     /**
@@ -64,9 +65,9 @@ class EnquiryController extends Controller
      * @param int $id
      * @return Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, Enquiry $enquiry)
     {
-        //
+        dd($request->all());
     }
 
     /**

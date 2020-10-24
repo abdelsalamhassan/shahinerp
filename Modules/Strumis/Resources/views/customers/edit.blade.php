@@ -23,55 +23,55 @@
                 <div  class="panel-body">
                     <div class="form-wrap">
 
-                        <form action="{{url('/strumis')}}" method="POST" >
+                        <form action="{{url('/strumis/customers')}}/{{$customer->id}}" method="POST" >
                             @csrf
                             @method('PUT')
 
-                            <div class="form-group">
+                            <div class="form-group col-md-6">
                                 <label for="">Customer ID</label>
                                 <input type="number" name="customer_id" class="form-control input-sm" value="" >
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-md-6">
                                 <label for="">Customer Name</label>
                                 <input type="text" name="customer_name"  class="form-control input-sm" value="">
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-md-6">
                                 <label for="">Customer Type</label>
                                 <input type="text" name="customer_type"  class="form-control input-sm" value="">
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-md-6">
                                 <label for="">Customer Currency</label>
                                 <input type="number" name="customer_currency"  class="form-control input-sm" value="">
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-md-6">
                                 <label for=""> External Reference</label>
                                 <input type="text" name="external_reference"  class="form-control input-sm" value="">
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-md-6">
                                 <label for="">Default Payment Terms</label>
                                 <input type="number" name="default_payment_terms"  class="form-control input-sm" value="">
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-md-6">
                                 <label for="">Default Tax Code</label>
                                 <input type="number" name="default_tax_code"  class="form-control input-sm" value="">
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-md-6">
                                 <label for="">Contact</label>
                                 <input type="text" name="contact"  class="form-control input-sm" value="">
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-md-6">
                                 <label for="">Telephone</label>
                                 <input type="number" name="telephone"  class="form-control input-sm" value="}">
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-md-6">
                                 <label for="">Fax</label>
                                 <input type="text" name="fax"  class="form-control input-sm" value="">
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-md-6">
                                 <label for="">Cell/Mobile</label>
                                 <input type="number" name="mobile"  class="form-control input-sm" value="">
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-md-6">
                                 <label for="">Email</label>
                                 <input type="email" name="email"  class="form-control input-sm" value="">
                             </div>
