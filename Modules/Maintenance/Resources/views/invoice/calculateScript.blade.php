@@ -4,28 +4,29 @@
             if($('#taxed').is(':checked'))
             {
                 $('.tax').removeClass('hide');
+                calculateVat();
             }
 
             
 
+            if($('#discounted').is(':checked'))
+            {
+                $('.discount').removeClass('hide');
+            }
+
+            $('#discounted').change(function(){    
                 if($('#discounted').is(':checked'))
                 {
                     $('.discount').removeClass('hide');
+                    var totalPrice = $('#total_price').val();
+                    $('#total_with_discount').val(totalPrice);
+                
                 }
-
-                $('#discounted').change(function(){    
-                    if($('#discounted').is(':checked'))
-                    {
-                        $('.discount').removeClass('hide');
-                        var totalPrice = $('#total_price').val();
-                        $('#total_with_discount').val(totalPrice);
-                    
-                    }
-                    else{
-                        $('.discount').addClass('hide');
-                        $('#discount').val(0);
-                    }
-                });
+                else{
+                    $('.discount').addClass('hide');
+                    $('#discount').val(0);
+                }
+            });
             
 
            
@@ -102,7 +103,7 @@
                 var vatTotalAmount = vatPercentageAmount + vatFixed ; 
                 $('#vat_price').val(vatTotalAmount);
                 //Caculate Percentage Of All Vat
-                var vatAmount = vatTotalAmount/totalWithDiscount*100 ; 
+                var vatTotalPercentage = vatTotalAmount/totalWithDiscount*100 ; 
                
                 //Caculate Total Price With Vat 
                 var totalWithVat = vatTotalAmount + totalWithDiscount ; 

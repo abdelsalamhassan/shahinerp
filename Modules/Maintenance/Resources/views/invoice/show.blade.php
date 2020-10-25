@@ -132,7 +132,7 @@
 
                                         <div class="form-group col-md-3 discount hide">
                                             <label class="control-label mb-6 text-left">{{__('maintenance::maintenance.total_with_discount')}}</label>
-                                            <input name="total_with_discount" readonly id="total_with_discount" type="text" step="0.0001" required class="form-control input-sm" value="@if(old('total_with_discount')){{ old('total_with_discount') }}@else{{'0'}}@endif" >
+                                            <input name="total_with_discount" readonly id="total_with_discount" type="text" step="0.0001" required class="form-control input-sm" value="@if(old('total_with_discount')){{ old('total_with_discount') }}@else{{'1'}}@endif" >
                                         </div>
                                     </div>
 

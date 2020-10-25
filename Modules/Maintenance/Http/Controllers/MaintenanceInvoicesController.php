@@ -233,11 +233,6 @@ class MaintenanceInvoicesController extends Controller
             DB::rollBack();
             return back()->withErrors(['error_msg' => 'فشلت عملية تعديل الفاتورة']);
         }
-
-
-        
-       
-    
     }
 
     /**
@@ -283,7 +278,7 @@ class MaintenanceInvoicesController extends Controller
 
     public function savePurchaseInvoice(Request $request, MaintenanceInvoice $purchaseInvoice)
     {
-        dd("Save Vat && Discount First",$request->all());
+        // dd("Save Vat && Discount First",$request->all());
 
         if (!Auth::user()->hasPermission('Maintenance Invoices', 'Create')) {
             abort(403);
@@ -301,53 +296,61 @@ class MaintenanceInvoicesController extends Controller
             try {
                 DB::beginTransaction();
 
+                $purchaseInvoice->load(['entryItems','invoiceTaxes']);
+                $entries = $purchaseInvoice->entryItems;
+
                 if($purchaseInvoice->discount > 0){
-                    //// In case Invoice Have total Deduction Distribute it on all work 
-                    $purchaseInvoice->load['entryItems'];
-                    $entries = $purchaseInvoice->entryItems;
-                    $separateDiscount = $purchaseInvoice->discount /count($entries);
+                    //// In case Invoice Have total Discount Distribute it on all entries,Calculate finally when we Save Invoice 
+                    
+                    $separateDiscount = $purchaseInvoice->discount / count($entries);
+                    $invoiceTax = $purchaseInvoice->invoiceTaxes;
                     foreach($entries as $entry){
-                        $invoiceTax = $purchaseInvoice->invoiceTaxes;
-                        $entryTax = Tax::find($request->tax);
+                        $entry->load(['entryTaxes']);
+                        $entryTax = $entry->entryTaxes;
+                        $taxes = $entryTax ?  $invoiceTax->merge($entryTax)->groupBy('tax_type') : $invoiceTax->groupBy('tax_type');
                 
-                        
-                        $taxes = $entryTax ?  $invoiceTax->merge($entryTax)->groupBy('tax_type') : $invoiceTax->groupBy('tax_type') ;
-                
-                          //////////////////////////// Taxes Calculations //////////////////////////////////////////
+                        //////////////////////////// Taxes Calculations //////////////////////////////////////////
                         $fixedTaxes = $taxes['Percentage'] ? $taxes['Percentage']->sum('tax') : 0 ;
                         $percentageTaxes = $taxes['Fixed'] ? $taxes['Fixed']->sum('tax') : 0 ;
                 
-                
-                        //Caculate Amont Of Percentage Vat
-                        $vatPercentageAmount =    $request->total_with_discount*$percentageTaxes/100 ; 
-                
-                        //Caculate Cost Of All Vat
-                        $vatTotalAmount = $vatPercentageAmount + $fixedTaxes ; 
-                
-                        //Caculate Percentage Of All Vat
-                        $vatAmount = $vatTotalAmount/$request->total_with_discount*100 ; 
-                
-                        //Caculate Total Price With Vat
-                        $totalWithVat = $vatTotalAmount + $request->total_with_discount ; 
                         $entry->discount += $separateDiscount ;
-                         //// Calculate VAT And Discount For one Entry which in normal type
-                        $entry->price_discount = $request->total_price - $request->discount;
+
+                        //// Calculate VAT And Discount For one Entry which in normal type ////
+                        $entry->price_discount = $entry->total_price - $entry->discount;
+
+                        // Caculate Amont Of Percentage Vat //
+                        $vatPercentageAmount =  $entry->price_discount * $percentageTaxes / 100 ;
+                
+                        // Caculate Cost Of All Vat //
+                        $vatTotalAmount = $vatPercentageAmount + $fixedTaxes ;
+                
+                        // Caculate Percentage Of All Vat //
+                        $vatTotalPercentage = $vatTotalAmount / $entry->price_discount * 100 ;
+                
+                        // Caculate Total Price With Vat //
+                        $totalWithVat = $vatTotalAmount + $entry->price_discount ;
+                       
                         $entry->vat_amount = $vatTotalAmount;
-                        $entry->vat_percentage = $vatAmount;
+                        $entry->vat_percentage = $vatTotalPercentage;
                         $entry->price_with_taxes =  $totalWithVat;
                         $entry->save(); 
                     }
-                    $purchaseInvoice->discount +=  $entries()->sum('discount');
-                    $purchaseInvoice->price_discount =  $entries()->sum('discount');
-
+                   
                 }
-
                 $purchaseInvoice->is_saved = true;
                 $purchaseInvoice->is_finance_approved = null;
                 $purchaseInvoice->saved_by = Auth::user()->id;
                 $purchaseInvoice->saved_at = date('Y-m-d H:i:s');
                 $purchaseInvoice->invoice_notes = $request->invoice_notes;
+                ///// recalculate Invoice Price After Total Deduction 
+                $purchaseInvoice->total_amount =  $entries->sum('total_price');
+                $purchaseInvoice->price_with_vat =  $entries->sum('price_with_taxes');
+                $purchaseInvoice->discount =  $entries->sum('discount');
+                $purchaseInvoice->price_discount =  $entries->sum('price_discount');
+                $purchaseInvoice->vat_amount =  $entries->sum('vat_amount');
+                $purchaseInvoice->vat_percentage = $purchaseInvoice->vat_amount / $purchaseInvoice->price_discount * 100  ;
                 $purchaseInvoice->save();
+
                 DB::commit();
     
                 return redirect(url('/maintenance/Invoices/'))->with('success_msg', 'تمت عملية حفظ الفاتورة بنجاح');            

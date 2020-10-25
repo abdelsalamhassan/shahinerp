@@ -84,14 +84,13 @@ class MaintenanceEntriesController extends Controller
         // }
 
         ////////////////////////////////  item Convertion Rate for Units  /////////////////////
-       
-
         $item = MaintenanceItem::find($request->item_id);
         if ($item->item_primary_unit_id != $item->item_secondary_unit_id && $request->unit_quantity_coefficient <= 1) {
             return back()->withErrors(['error_msg' => 'معامل التحويل يجب أن يكون أكبر من 1 لأن وحدات التخزين مختلفة']);
         } elseif ($item->item_primary_unit_id == $item->item_secondary_unit_id && $request->unit_quantity_coefficient != 1) {
             return back()->withErrors(['error_msg' => 'معامل التحويل يجب أن تساوى 1 لأن وحدات التخزين متطابقة']);
         }
+
         //////////////////////////////// Dublicate item in Invoice /////////////////////
         $item_exists = $purchaseInvoice->entryItems()->where('item_id', '=', $request->item_id)->get();
         if (count($item_exists)) {
@@ -100,33 +99,27 @@ class MaintenanceEntriesController extends Controller
         $code = date('Y').date('m').str_pad(1 + MaintenanceEntry::withTrashed()->where('created_at', 'like', date('Y-m').'-%')->count(), 5, '0', STR_PAD_LEFT);
         $item_description = MaintenanceItem::find($request->item_id)->item_description;
 
-
-
         //////////////////////////// Taxes Valdition //////////////////////////////////////////
-
         $invoiceTax = $purchaseInvoice->invoiceTaxes;
         $entryTax = Tax::find($request->tax);
 
         
         $taxes = $entryTax ?  $invoiceTax->merge($entryTax)->groupBy('tax_type') : $invoiceTax->groupBy('tax_type') ;
 
+        
           //////////////////////////// Taxes Calculations //////////////////////////////////////////
-        $fixedTaxes = $taxes['Percentage'] ? $taxes['Percentage']->sum('tax') : 0 ;
-        $percentageTaxes = $taxes['Fixed'] ? $taxes['Fixed']->sum('tax') : 0 ;
-
+        $percentageTaxes= @$taxes['Percentage'] ? $taxes['Percentage']->sum('tax') : 0 ;
+        $fixedTaxes = @$taxes['Fixed'] ? $taxes['Fixed']->sum('tax') : 0 ;
 
         //Caculate Amont Of Percentage Vat
         $vatPercentageAmount =    $request->total_with_discount*$percentageTaxes/100 ; 
-
         //Caculate Cost Of All Vat
         $vatTotalAmount = $vatPercentageAmount + $fixedTaxes ; 
 
         //Caculate Percentage Of All Vat
-        $vatAmount = $vatTotalAmount/$request->total_with_discount*100 ; 
-
+        $vatTotalPercentage = $request->total_with_discount ?  $vatTotalAmount/$request->total_with_discount*100 : 0 ; 
         //Caculate Total Price With Vat
         $totalWithVat = $vatTotalAmount + $request->total_with_discount ; 
-
 
         //// Begain DB Game 
         $entry = new MaintenanceEntry();
@@ -142,7 +135,7 @@ class MaintenanceEntriesController extends Controller
         $entry->secondary_unit_price = $request->secondary_unit_price;
         $entry->total_price = $request->total_price;
         $entry->expiry_date = $request->expiry_date;
-        $entry->entry_notes = $request->item_notes;
+        $entry->entry_notes = $request->entry_notes;
         $entry->added_by = Auth::user()->id;
         $entry->storage_id = $request->storage;
         $entry->shelve_id = $request->shelve;
@@ -155,7 +148,7 @@ class MaintenanceEntriesController extends Controller
         $entry->discount = $request->discount;
         $entry->price_discount = $request->total_price - $request->discount;
         $entry->vat_amount = $vatTotalAmount;
-        $entry->vat_percentage = $vatAmount;
+        $entry->vat_percentage = $vatTotalPercentage;
         $entry->price_with_taxes =  $totalWithVat;
        
         
@@ -164,8 +157,9 @@ class MaintenanceEntriesController extends Controller
         $purchaseInvoice->price_discount += $request->total_with_discount;
         $purchaseInvoice->vat_amount +=  $vatTotalAmount;
         $purchaseInvoice->price_with_vat +=  $totalWithVat;
-        $purchaseInvoice->vat_percentage = $purchaseInvoice->vat_amount/$purchaseInvoice->price_with_vat *100;
+        $purchaseInvoice->vat_percentage = $purchaseInvoice->vat_amount/$purchaseInvoice->price_discount *100;
 
+        // dd($taxes);
       
 
         try {
@@ -204,11 +198,10 @@ class MaintenanceEntriesController extends Controller
 
         }
         $invoiceItem->maintenanceInvoice->total_amount -= $invoiceItem->total_price;
-        $invoiceItem->maintenanceInvoice->discount -= $invoiceItem->discount ;
         $invoiceItem->maintenanceInvoice->price_discount -= $invoiceItem->price_discount ;
         $invoiceItem->maintenanceInvoice->vat_amount -= $invoiceItem->vat_amount ;
         $invoiceItem->maintenanceInvoice->vat_percentage -= $invoiceItem->vat_percentage ;
-        $invoiceItem->maintenanceInvoice->price_with_taxes -= $invoiceItem->price_with_taxes;
+        $invoiceItem->maintenanceInvoice->price_with_vat -= $invoiceItem->price_with_taxes;
 
         try {
             DB::beginTransaction();
