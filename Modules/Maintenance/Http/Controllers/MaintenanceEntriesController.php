@@ -66,48 +66,17 @@ class MaintenanceEntriesController extends Controller
      */
     public function addInvoiceItem(CreateInvoiceItemRequest $request, MaintenanceInvoice $purchaseInvoice)
     {
-        if (!Auth::user()->hasPermission('Maintenance Invoice Items', 'Create')) {
-            abort(403);
-        }
-
-        //////////////////////////////// Forcing Items to Purchase Request /////////////////////
-
-        // Below code has been commented to
-        // if ($request->request_id) {
-        //     $purchase_items = MaintenancePurchaseRequestItem::where([
-        //         'request_id' => $request->request_id,
-        //         'item_id' => $request->item_id,
-        //     ])->get();
-        //     if (!count($purchase_items)) {
-        //         return back()->withErrors(['error_msg' => 'هذا الصنف غير موجود فى طلب الشراء المختار']);
-        //     }
-        // }
-
-        ////////////////////////////////  item Convertion Rate for Units  /////////////////////
-        $item = MaintenanceItem::find($request->item_id);
-        if ($item->item_primary_unit_id != $item->item_secondary_unit_id && $request->unit_quantity_coefficient <= 1) {
-            return back()->withErrors(['error_msg' => 'معامل التحويل يجب أن يكون أكبر من 1 لأن وحدات التخزين مختلفة']);
-        } elseif ($item->item_primary_unit_id == $item->item_secondary_unit_id && $request->unit_quantity_coefficient != 1) {
-            return back()->withErrors(['error_msg' => 'معامل التحويل يجب أن تساوى 1 لأن وحدات التخزين متطابقة']);
-        }
-
-        //////////////////////////////// Dublicate item in Invoice /////////////////////
-        $item_exists = $purchaseInvoice->entryItems()->where('item_id', '=', $request->item_id)->get();
-        if (count($item_exists)) {
-            return back()->withErrors(['error_msg' => 'تمت إضافة الصنف مسبقا للفاتورة'])->withInput($request->input());
-        }
+        ////////////////////Create Serialize Entry Code //////////////////////////////////////////////////
         $code = date('Y').date('m').str_pad(1 + MaintenanceEntry::withTrashed()->where('created_at', 'like', date('Y-m').'-%')->count(), 5, '0', STR_PAD_LEFT);
         $item_description = MaintenanceItem::find($request->item_id)->item_description;
 
-        //////////////////////////// Taxes Valdition //////////////////////////////////////////
+        //////////////////////////// Taxes Filtration //////////////////////////////////////////
         $invoiceTax = $purchaseInvoice->invoiceTaxes;
         $entryTax = Tax::find($request->tax);
-
-        
         $taxes = $entryTax ?  $invoiceTax->merge($entryTax)->groupBy('tax_type') : $invoiceTax->groupBy('tax_type') ;
 
         
-          //////////////////////////// Taxes Calculations //////////////////////////////////////////
+          //////////////////////////// Taxes Total Type Calculations //////////////////////////////////////////
         $percentageTaxes= @$taxes['Percentage'] ? $taxes['Percentage']->sum('tax') : 0 ;
         $fixedTaxes = @$taxes['Fixed'] ? $taxes['Fixed']->sum('tax') : 0 ;
 

@@ -61,25 +61,37 @@ class MaintenanceInvoicesController extends Controller
         }
 
         $request->validate([
-            'invoice_number' => 'required|string',
+            'invoice_number' => [
+                'required',
+                'string',
+                //Handling Invoice Existanse 
+                function ($attribute, $value, $fail) use ($request) {
+                    if (count( MaintenanceInvoice::where(['invoice_number' => $request->invoice_number,'supplier_id' => $request->supplier_id,])->get())) {
+                        $fail('Dublicated Entry , This Invoice Had Been Created && تمت إضافة هذة الفاتورة مسبقا');
+                    }
+                },
+
+            ],
             'invoice_date' => 'required|date',
             'supplier_id' => 'required|integer|exists:maintenance_suppliers,id',
             'invoice_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
             'invoice_notes' => 'string|nullable',
-            'tax'=>'required_if:taxed,1|array',
+            'tax'=>['required_if:taxed,1',
+            'array',
+             //Handling Taxes Select 
+             function ($attribute, $value, $fail) use ($request) {
+                if (array_intersect($value,Tax::pluck('id')->toArray()) != $value) {
+                    $fail('Taxes Not Found Refresh And Choose Correctly');
+                }
+            },
+            ],
             'discount'=>'required_if:discounted,1',
             'taxed'=>'sometimes|integer',
             'discounted'=>'sometimes|integer',
         ]);
 
 
-        $purchaseInvoice_exists = MaintenanceInvoice::where([
-            'invoice_number' => $request->invoice_number,
-            'supplier_id' => $request->supplier_id,
-        ])->get();
-        if (count($purchaseInvoice_exists)) {
-            return back()->withErrors(['error_msg' => 'تمت إضافة هذة الفاتورة مسبقا']);
-        }
+
         $filePath = $request->file('invoice_attachment')->store('public/maintenance_invoices');
         if ($filePath) {
             try {
@@ -186,12 +198,30 @@ class MaintenanceInvoicesController extends Controller
 
 
         $request->validate([
-            'invoice_number' => 'required|string',
+            'invoice_number' => [
+                'required',
+                'string',
+                //Handling Invoice Existanse 
+                // function ($attribute, $value, $fail) use ($request) {
+                //     if (count( MaintenanceInvoice::where(['invoice_number' => $request->invoice_number,'supplier_id' => $request->supplier_id,])->get())) {
+                //         $fail('Dublicated Entry , This Invoice Had Been Created && تمت إضافة هذة الفاتورة مسبقا');
+                //     }
+                // },
+
+            ],
             'invoice_date' => 'required|date',
             'supplier_id' => 'required|integer|exists:maintenance_suppliers,id',
             'invoice_attachment' => 'sometimes|required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
             'invoice_notes' => 'string|nullable',
-            'tax'=>'required_if:taxed,1|array',
+            'tax'=>['required_if:taxed,1',
+            'array',
+             //Handling Taxes Select 
+             function ($attribute, $value, $fail) use ($request) {
+                if (array_intersect($value,Tax::pluck('id')->toArray()) != $value) {
+                    $fail('Taxes Not Found Refresh And Choose Correctly');
+                }
+            },
+            ],
             'discount'=>'required_if:discounted,1',
             'taxed'=>'sometimes|integer',
             'discounted'=>'sometimes|integer',
@@ -228,7 +258,7 @@ class MaintenanceInvoicesController extends Controller
                     $purchaseInvoice->invoiceTaxes()->sync($request->tax);
                
             DB::commit();
-            return redirect(url('/Maintenance/Invoices'))->with('success_msg', 'تمت عملية تعديل الفاتورة بنجاح');
+            return redirect(url('/maintenance/Invoices'))->with('success_msg', 'تمت عملية تعديل الفاتورة بنجاح');
         } catch (Exception $e) {
             DB::rollBack();
             return back()->withErrors(['error_msg' => 'فشلت عملية تعديل الفاتورة']);
@@ -299,7 +329,7 @@ class MaintenanceInvoicesController extends Controller
                 $purchaseInvoice->load(['entryItems','invoiceTaxes']);
                 $entries = $purchaseInvoice->entryItems;
 
-                if($purchaseInvoice->discount > 0){
+                if($purchaseInvoice->discount > 0 && $purchaseInvoice->is_finance_approved === null){
                     //// In case Invoice Have total Discount Distribute it on all entries,Calculate finally when we Save Invoice 
                     
                     $separateDiscount = $purchaseInvoice->discount / count($entries);
@@ -309,9 +339,10 @@ class MaintenanceInvoicesController extends Controller
                         $entryTax = $entry->entryTaxes;
                         $taxes = $entryTax ?  $invoiceTax->merge($entryTax)->groupBy('tax_type') : $invoiceTax->groupBy('tax_type');
                 
+                        // dd($taxes);
                         //////////////////////////// Taxes Calculations //////////////////////////////////////////
-                        $fixedTaxes = $taxes['Percentage'] ? $taxes['Percentage']->sum('tax') : 0 ;
-                        $percentageTaxes = $taxes['Fixed'] ? $taxes['Fixed']->sum('tax') : 0 ;
+                        $percentageTaxes = @$taxes['Percentage'] ? $taxes['Percentage']->sum('tax') : 0 ;
+                        $fixedTaxes= @$taxes['Fixed'] ? $taxes['Fixed']->sum('tax') : 0 ;
                 
                         $entry->discount += $separateDiscount ;
 
@@ -350,7 +381,6 @@ class MaintenanceInvoicesController extends Controller
                 $purchaseInvoice->vat_amount =  $entries->sum('vat_amount');
                 $purchaseInvoice->vat_percentage = $purchaseInvoice->vat_amount / $purchaseInvoice->price_discount * 100  ;
                 $purchaseInvoice->save();
-
                 DB::commit();
     
                 return redirect(url('/maintenance/Invoices/'))->with('success_msg', 'تمت عملية حفظ الفاتورة بنجاح');            
@@ -382,7 +412,9 @@ class MaintenanceInvoicesController extends Controller
 
         try {
             DB::beginTransaction();
-            if ((!$purchaseInvoice->is_finance_approved) && Auth::user()->hasPermission('Maintenance Invoice Finance Approval', 'Update')) {
+            if ((!$purchaseInvoice->is_finance_approved) && Auth::user()->hasPermission('Maintenance Invoice Finance Approval', 'Update')) 
+            {
+
                 $purchaseInvoice->is_finance_approved = $request->is_approved;
                 $purchaseInvoice->finance_approved_at = date('Y-m-d H:i:s');
                 $purchaseInvoice->finance_approved_by = Auth::user()->id;

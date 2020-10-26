@@ -72,7 +72,7 @@
                                             <select name="storage" id="storage" required class="select2" style="direction: ltr" >
                                                 <option>     {{__('maintenance::maintenance.choose')}}  </option>
                                                 @forelse($storages as $storage)
-                                                    <option value="{{$storage->id}}" @if($storage->id == old('storage')) selected @endif>{{$storage->storage_name_en}}</option>
+                                                    <option value="{{$storage->id}}" >{{$storage->storage_name_en}}</option>
                                                 @empty
                                                 @endforelse
                                             </select>
