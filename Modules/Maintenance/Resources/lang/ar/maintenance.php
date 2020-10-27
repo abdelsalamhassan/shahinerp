@@ -182,6 +182,7 @@ return [
     'vat_amount' => 'قيمة الضريبة',
     'vat_percentage' => 'الضريبة %',
     'total_with_discount' => 'الاجمالي مع الخصم',
+    'invoiceTotalDiscount' => 'توزيع خصم الفاتورة',
 
 
     //Entries

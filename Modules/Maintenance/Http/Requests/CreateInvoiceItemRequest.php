@@ -26,9 +26,7 @@ class CreateInvoiceItemRequest extends FormRequest
      */
     public function rules(Request $request)
     {
-        if (!Auth::user()->hasPermission('Maintenance Invoice Items', 'Create')) {
-            abort(403);
-        }
+        
         /////// Request Segment to Retrive invoice ID due to we Can't to adapt with Dependency Injection Auto wiring here  
         $purchaseInvoice =MaintenanceInvoice::findOrFail((intval(Request::segment(3))>0)?Request::segment(3):Request::segment(4));
 
@@ -42,23 +40,17 @@ class CreateInvoiceItemRequest extends FormRequest
                     'required',
                     'integer',
                     'exists:maintenance_items,id',
-                    function ($attribute, $value, $fail) use ($request,$item,$purchaseItems,$itemExists) {
-                        if ($value <= 1 && ($item->item_primary_unit_id != $item->item_secondary_unit_id)) {
-                            $fail($attribute.'Unit Quantity Coefficient Must Be Greater than  One Due to Units of Item Not Equal && معامل التحويل يجب أن يكون أكبر من 1 لأن وحدات التخزين مختلفة');
+                    function ($attribute, $value, $fail) use ($purchaseItems,$itemExists) {
+                       
+                        //////////////////////////////// Dublicate item in Invoice /////////////////////
+                        if($itemExists){
+                            $fail('Item Dublicated in Same Invoice  && هذا الصنف  موجود مسبقا فى الفاتورة');
                         }
-                        else if($value != 1 && ($item->item_primary_unit_id == $item->item_secondary_unit_id))
-                        {
-                            $fail('Unit Quantity Coefficient Must Be Equal One Due to Units of Item Equal && معامل التحويل يجب أن تساوى 1 لأن وحدات التخزين متطابقة');
-                        //////////////////////////////// Forcing Items to Purchase Request /////////////////////
-                        }
+                         //////////////////////////////// Forcing Items to Purchase Request /////////////////////
                         // else if(!count($purchaseItems))
                         // {
                         //     $fail('Item Not Found in Purchase Request && هذا الصنف غير موجود فى طلب الشراء المختار');
                         // } 
-                        //////////////////////////////// Dublicate item in Invoice /////////////////////
-                        else if($itemExists){
-                            $fail('Item Dublicated in Same Invoice  && هذا الصنف  موجود مسبقا فى الفاتورة');
-                        }
                     },
                 ],
                 'request_id' => 'nullable|integer|exists:maintenance_purchase_requests,id',
@@ -74,7 +66,7 @@ class CreateInvoiceItemRequest extends FormRequest
                     'min:0.0001',
                     function ($attribute, $value, $fail) use ($request,$item) {
                         if ($value <= 1 && ($item->item_primary_unit_id != $item->item_secondary_unit_id)) {
-                            $fail($attribute.'معامل التحويل يجب أن يكون أكبر من 1 لأن وحدات التخزين مختلفة');
+                            $fail('Unit Quantity Coefficient Must Be Greater than  One Due to Units of Item Not Equal && معامل التحويل يجب أن يكون أكبر من 1 لأن وحدات التخزين مختلفة');
                         }else if($value != 1 && ($item->item_primary_unit_id == $item->item_secondary_unit_id))
                         {
                             $fail('Unit Quantity Coefficient Must Be Equal One Due to Units of Item Equals && معامل التحويل يجب أن تساوى 1 لأن وحدات التخزين متطابقة');
@@ -163,6 +155,6 @@ class CreateInvoiceItemRequest extends FormRequest
      */
     public function authorize()
     {
-        return true;
+        return Auth::user()->hasPermission('Maintenance Invoice Items', 'Create');
     }
 }

@@ -240,14 +240,17 @@
                                         <th>{{__('maintenance::maintenance.PriceSecondaryUnit')}}</th>
                                         <th>{{__('maintenance::maintenance.total_price')}}</th>
                                         <th>{{__('maintenance::maintenance.discount')}}</th>
+                                        <th>{{__('maintenance::maintenance.invoiceTotalDiscount')}}</th>
                                         <th>{{__('maintenance::maintenance.total_with_discount')}}</th>
                                         <th>{{__('vms::vehicle.vat_amount')}}</th>
                                         <th>{{__('vms::vehicle.vat_percentage')}}</th>
                                         <th>{{__('vms::vehicle.total_with_vat')}}</th>
-                                        <th>{{__('vms::vehicle.notes')}}</th>
+                                        {{-- <th>{{__('vms::vehicle.notes')}}</th>
                                         <th>{{__('vms::vehicle.added_by')}}</th>
-                                        <th>{{__('vms::vehicle.added_date')}}</th>
+                                        <th>{{__('vms::vehicle.added_date')}}</th> --}}
+                                        @if(! $purchaseInvoice->is_saved)
                                         <th>{{__('vms::vehicle.options')}}</th>
+                                        @endif
                                     </tr>
                                     </thead>
 
@@ -264,26 +267,26 @@
                                             <td>{{ $item->secondary_unit_price }}</td>
                                             <td>{{ $item->total_price }}</td>
                                             <td>{{ $item->discount }}</td>
+                                            <td>{{ $item->invoice_discount }}</td>
                                             <td>{{ $item->price_discount }}</td>
                                             <td>{{ $item->vat_amount }}</td>
                                             <td>{{ $item->vat_percentage }}</td>
                                             <td>{{ $item->price_with_taxes }}</td>
-                                            <td>{{ $item->entry_notes }}</td>
+                                            {{-- <td>{{ $item->entry_notes }}</td>
                                             <td>{{ $item->user->name }}</td>
-                                            <td>{{ $item->created_at }}</td>
-                                            <td>
-                                                @if(! $purchaseInvoice->is_saved)
-                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/Invoices/{{$item->id}}/deleteItem">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
-                                                        <i class="fa fa-trash"></i>
-                                                    </button>
-                                                </form>
-                                                @else
-                                                    {{'--'}}
-                                                @endif
-                                            </td>
+                                            <td>{{ $item->created_at }}</td> --}}
+                                            @if(! $purchaseInvoice->is_saved)
+                                                <td>
+                                                    <form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/Invoices/{{$item->id}}/deleteItem">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
+                                                            <i class="fa fa-trash"></i>
+                                                        </button>
+                                                    </form>
+                                                </td>
+                                            @endif
+
                                         </tr>
                                     @empty
                                     @endforelse
@@ -305,11 +308,11 @@
                             </tr>
                             <tr>
                                 <td>{{__('vms::vehicle.discount_val')}}</td>
-                                <td class="text-center">{{floatval($purchaseInvoice->entryItems()->sum('discount'))}}</td>
+                                    <td class="text-center">{{floatval($purchaseInvoice->entryItems->sum('discount')+$purchaseInvoice->entryItems->sum('invoice_discount'))}}</td>
                                 <td>{{__('vms::vehicle.sar')}}</td>
                             </tr>
                             <tr>
-                                <td style="width: 65%">{{__('vms::vehicle.total_no_vat')}}</td>
+                                <td style="width: 65%">{{__('maintenance::maintenance.total_with_discount')}}</td>
                                 <td style="width: 25%" class="text-center">{{floatval($purchaseInvoice->price_discount)}}</td>
                                 <td>{{__('vms::vehicle.sar')}}</td>
                             </tr>

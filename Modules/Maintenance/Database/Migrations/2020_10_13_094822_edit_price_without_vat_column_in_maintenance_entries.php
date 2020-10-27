@@ -17,9 +17,7 @@ class EditPriceWithoutVatColumnInMaintenanceEntries extends Migration
             $table->renameColumn('price_before_discount', 'discount');
             $table->renameColumn('price_without_vat', 'price_with_taxes');
         });
-       
-
-        
+     
     }
 
     /**

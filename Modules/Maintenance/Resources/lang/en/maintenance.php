@@ -184,6 +184,7 @@ return [
     'vat_amount' => 'VAT Amount',
     'vat_percentage' => 'VAT %',
     'total_with_discount' => 'Total With Discount',
+    'invoiceTotalDiscount'=>'Invoice Total Discount',
 
 
     //Entries

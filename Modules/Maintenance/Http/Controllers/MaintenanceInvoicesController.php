@@ -161,7 +161,7 @@ class MaintenanceInvoicesController extends Controller
     {
         if (!Auth::user()->hasPermission('Maintenance Invoices', 'Update')) {
             abort(403);
-        }else if((count($purchaseInvoice->entryItems) && $purchaseInvoice->is_vated) || (count($purchaseInvoice->entryItems) && $purchaseInvoice->is_dicounted) ){
+        }else if((count($purchaseInvoice->entryItems) && $purchaseInvoice->is_vated) ){
             return back()->withErrors(['error_msg' => 'You Can Not Edit  Vated Or Discounted Invoice']);
         }
         
@@ -189,24 +189,22 @@ class MaintenanceInvoicesController extends Controller
     {
         if (!Auth::user()->hasPermission('Maintenance Invoices', 'Update')) {
             abort(403);
-        }else if((count($purchaseInvoice->entryItems) && $purchaseInvoice->is_vated) || (count($purchaseInvoice->entryItems) && $purchaseInvoice->is_dicounted) ){
-            return back()->withErrors(['error_msg' => 'You Can Not Edit  Vated Or Discounted Invoice']);
+        }else if((count($purchaseInvoice->entryItems) && $purchaseInvoice->is_vated)  ){
+            return back()->withErrors(['error_msg' => 'You Can Not Edit  Vated  Invoice']);
         }else if($purchaseInvoice->is_saved){
             return back()->withErrors(['error_msg' => 'You Can Not update Saved Invoice']);
         }
-
-
 
         $request->validate([
             'invoice_number' => [
                 'required',
                 'string',
                 //Handling Invoice Existanse 
-                // function ($attribute, $value, $fail) use ($request) {
-                //     if (count( MaintenanceInvoice::where(['invoice_number' => $request->invoice_number,'supplier_id' => $request->supplier_id,])->get())) {
-                //         $fail('Dublicated Entry , This Invoice Had Been Created && تمت إضافة هذة الفاتورة مسبقا');
-                //     }
-                // },
+                function ($attribute, $value, $fail) use ($request,$purchaseInvoice) {
+                    if (count( MaintenanceInvoice::where(['invoice_number' => $request->invoice_number,'supplier_id' => $request->supplier_id,])->where('id', '!=', $purchaseInvoice->id)->get())) {
+                        $fail('Dublicated Entry , This Invoice Had Been Created && تمت إضافة هذة الفاتورة مسبقا');
+                    }
+                },
 
             ],
             'invoice_date' => 'required|date',
@@ -227,13 +225,7 @@ class MaintenanceInvoicesController extends Controller
             'discounted'=>'sometimes|integer',
         ]);
 
-        $purchaseInvoice_exists = MaintenanceInvoice::where([
-            'invoice_number' => $request->invoice_number,
-            'supplier_id' => $request->supplier_id,
-        ])->where('id', '!=', $purchaseInvoice->id)->get();
-        if (count($purchaseInvoice_exists)) {
-            return back()->withErrors(['error_msg' => 'تمت إضافة هذة الفاتورة مسبقا']);
-        }
+       
 
         if ($request->hasFile('invoice_attachment')) {
             $filePath = $request->file('invoice_attachment')->store('public/maintenance_invoices');
@@ -329,57 +321,15 @@ class MaintenanceInvoicesController extends Controller
                 $purchaseInvoice->load(['entryItems','invoiceTaxes']);
                 $entries = $purchaseInvoice->entryItems;
 
-                if($purchaseInvoice->discount > 0 && $purchaseInvoice->is_finance_approved === null){
+                if($purchaseInvoice->discount > 0 ){
                     //// In case Invoice Have total Discount Distribute it on all entries,Calculate finally when we Save Invoice 
-                    
-                    $separateDiscount = $purchaseInvoice->discount / count($entries);
-                    $invoiceTax = $purchaseInvoice->invoiceTaxes;
-                    foreach($entries as $entry){
-                        $entry->load(['entryTaxes']);
-                        $entryTax = $entry->entryTaxes;
-                        $taxes = $entryTax ?  $invoiceTax->merge($entryTax)->groupBy('tax_type') : $invoiceTax->groupBy('tax_type');
-                
-                        // dd($taxes);
-                        //////////////////////////// Taxes Calculations //////////////////////////////////////////
-                        $percentageTaxes = @$taxes['Percentage'] ? $taxes['Percentage']->sum('tax') : 0 ;
-                        $fixedTaxes= @$taxes['Fixed'] ? $taxes['Fixed']->sum('tax') : 0 ;
-                
-                        $entry->discount += $separateDiscount ;
-
-                        //// Calculate VAT And Discount For one Entry which in normal type ////
-                        $entry->price_discount = $entry->total_price - $entry->discount;
-
-                        // Caculate Amont Of Percentage Vat //
-                        $vatPercentageAmount =  $entry->price_discount * $percentageTaxes / 100 ;
-                
-                        // Caculate Cost Of All Vat //
-                        $vatTotalAmount = $vatPercentageAmount + $fixedTaxes ;
-                
-                        // Caculate Percentage Of All Vat //
-                        $vatTotalPercentage = $vatTotalAmount / $entry->price_discount * 100 ;
-                
-                        // Caculate Total Price With Vat //
-                        $totalWithVat = $vatTotalAmount + $entry->price_discount ;
-                       
-                        $entry->vat_amount = $vatTotalAmount;
-                        $entry->vat_percentage = $vatTotalPercentage;
-                        $entry->price_with_taxes =  $totalWithVat;
-                        $entry->save(); 
-                    }
-                   
+                    $this->calculate($entries,$purchaseInvoice,'saving');
                 }
                 $purchaseInvoice->is_saved = true;
                 $purchaseInvoice->is_finance_approved = null;
                 $purchaseInvoice->saved_by = Auth::user()->id;
                 $purchaseInvoice->saved_at = date('Y-m-d H:i:s');
                 $purchaseInvoice->invoice_notes = $request->invoice_notes;
-                ///// recalculate Invoice Price After Total Deduction 
-                $purchaseInvoice->total_amount =  $entries->sum('total_price');
-                $purchaseInvoice->price_with_vat =  $entries->sum('price_with_taxes');
-                $purchaseInvoice->discount =  $entries->sum('discount');
-                $purchaseInvoice->price_discount =  $entries->sum('price_discount');
-                $purchaseInvoice->vat_amount =  $entries->sum('vat_amount');
-                $purchaseInvoice->vat_percentage = $purchaseInvoice->vat_amount / $purchaseInvoice->price_discount * 100  ;
                 $purchaseInvoice->save();
                 DB::commit();
     
@@ -414,24 +364,29 @@ class MaintenanceInvoicesController extends Controller
             DB::beginTransaction();
             if ((!$purchaseInvoice->is_finance_approved) && Auth::user()->hasPermission('Maintenance Invoice Finance Approval', 'Update')) 
             {
+                //Load Maintenace Entries 
+                $entries = $purchaseInvoice->load(['entryItems','invoiceTaxes'])->entryItems;
 
+                //Insert Approval Status 
                 $purchaseInvoice->is_finance_approved = $request->is_approved;
                 $purchaseInvoice->finance_approved_at = date('Y-m-d H:i:s');
                 $purchaseInvoice->finance_approved_by = Auth::user()->id;
 
+                /// Make Item Transaction If Approval == True 
                 if ($request->is_approved) {
-                    $entries = $purchaseInvoice->entryItems;
                     foreach ($entries as $entry) {
                         $entry->is_approved = $request->is_approved;
-
-                        if ($request->is_approved) {
-                            $entry->available_primary_quantity = $entry->primary_unit_quantity;
-                            $entry->available_secondary_quantity = $entry->secondary_unit_quantity;
-                        }
+                        $entry->available_primary_quantity = $entry->primary_unit_quantity;
+                        $entry->available_secondary_quantity = $entry->secondary_unit_quantity;
                         $entry->save();
                     }
+                    
                 }else{
+                
+                /// Make Calculation Only on entry it self not total Invoice 
                     $purchaseInvoice->is_saved = false;
+                    $this->calculate($entries,$purchaseInvoice,'reCalcualte');
+
                 }
                 $purchaseInvoice->save();
             }
@@ -462,4 +417,61 @@ class MaintenanceInvoicesController extends Controller
 
         return view('maintenance::invoice.print', compact('pageTitle','reportTitle_en','reportTitle','purchaseInvoice'));
     }
+
+    private function calculate($entries,$purchaseInvoice,$case)
+    {
+        $invoiceTax = $purchaseInvoice->invoiceTaxes;
+        foreach($entries as $entry){
+            $entry->load(['entryTaxes']);
+            $entryTax = $entry->entryTaxes;
+            $taxes = $entryTax ?  $invoiceTax->merge($entryTax)->groupBy('tax_type') : $invoiceTax->groupBy('tax_type');
+    
+            //////////////////////////// Taxes Calculations //////////////////////////////////////////
+            $percentageTaxes = @$taxes['Percentage'] ? $taxes['Percentage']->sum('tax') : 0 ;
+            $fixedTaxes= @$taxes['Fixed'] ? $taxes['Fixed']->sum('tax') : 0 ;
+    
+            switch ($case) {
+                case 'saving':
+                    
+                    //Separate Discount Via Entry Total Price Percentage    
+                    $entry->invoice_discount += $purchaseInvoice->discount * ($entry->total_price/$purchaseInvoice->total_amount);
+                    break;
+                
+                case 'reCalcualte':
+
+                    //Set Discount Via Entry To Zero    
+                    $entry->invoice_discount = 0;
+                    break;
+            }
+            //// Calculate VAT And Discount For one Entry which in normal type ////
+            $entry->price_discount = $entry->total_price - ($entry->discount + $entry->invoice_discount);
+
+            // Caculate Amont Of Percentage Vat //
+            $vatPercentageAmount =  $entry->price_discount * $percentageTaxes / 100 ;
+    
+            // Caculate Cost Of All Vat //
+            $vatTotalAmount = $vatPercentageAmount + $fixedTaxes ;
+    
+            // Caculate Percentage Of All Vat //
+            $vatTotalPercentage = $vatTotalAmount / $entry->price_discount * 100 ;
+    
+            // Caculate Total Price With Vat //
+            $totalWithVat = $vatTotalAmount + $entry->price_discount ;
+           
+            $entry->vat_amount = $vatTotalAmount;
+            $entry->vat_percentage = $vatTotalPercentage;
+            $entry->price_with_taxes =  $totalWithVat;
+            $entry->save(); 
+        }
+        ///// recalculate Invoice Price After  Deduction 
+        $purchaseInvoice->total_amount =  $entries->sum('total_price');
+        $purchaseInvoice->price_with_vat =  $entries->sum('price_with_taxes');
+        $purchaseInvoice->discount =  $entries->sum('discount');
+        $purchaseInvoice->price_discount =  $entries->sum('price_discount');
+        $purchaseInvoice->vat_amount =  $entries->sum('vat_amount');
+        $purchaseInvoice->vat_percentage = $purchaseInvoice->vat_amount / $purchaseInvoice->price_discount * 100 ;
+        $purchaseInvoice->save(); 
+    }
+
+    
 }

@@ -112,7 +112,7 @@ class MaintenanceEntriesController extends Controller
         $entry->status = $request->status ? $request->status :false ;
 
 
-        //// Calculate VAT And Discount For one Entry which in normal type
+        //// Calculate VAT And Discount For one Entry which in Entry type Scale
         $entry->total_price = $request->total_price;
         $entry->discount = $request->discount;
         $entry->price_discount = $request->total_price - $request->discount;
@@ -121,14 +121,12 @@ class MaintenanceEntriesController extends Controller
         $entry->price_with_taxes =  $totalWithVat;
        
         
-        //// Calculate VAT And Discount To INCREASE amounts in Invoices which in normal type
+        //// Calculate VAT And Discount To INCREASE amounts in Invoices which in Invoice type Scale
         $purchaseInvoice->total_amount +=  $request->total_price;
         $purchaseInvoice->price_discount += $request->total_with_discount;
         $purchaseInvoice->vat_amount +=  $vatTotalAmount;
         $purchaseInvoice->price_with_vat +=  $totalWithVat;
         $purchaseInvoice->vat_percentage = $purchaseInvoice->vat_amount/$purchaseInvoice->price_discount *100;
-
-        // dd($taxes);
       
 
         try {
@@ -163,15 +161,14 @@ class MaintenanceEntriesController extends Controller
         if (!(Auth::user()->hasPermission('Maintenance Invoice Items', 'Delete'))) {
             abort(403);
         }else if($invoiceItem->maintenanceInvoice->is_saved){
-            return back()->withErrors(['error_msg' => 'You Can not Delete Saved Invoice']);
+            return back()->withErrors(['error_msg' => 'You Can Not Delete Saved Invoice']);
 
         }
-        $invoiceItem->maintenanceInvoice->total_amount -= $invoiceItem->total_price;
-        $invoiceItem->maintenanceInvoice->price_discount -= $invoiceItem->price_discount ;
-        $invoiceItem->maintenanceInvoice->vat_amount -= $invoiceItem->vat_amount ;
-        $invoiceItem->maintenanceInvoice->vat_percentage -= $invoiceItem->vat_percentage ;
-        $invoiceItem->maintenanceInvoice->price_with_vat -= $invoiceItem->price_with_taxes;
-
+            $invoiceItem->maintenanceInvoice->total_amount -= $invoiceItem->total_price;
+            $invoiceItem->maintenanceInvoice->price_discount -= $invoiceItem->price_discount;
+            $invoiceItem->maintenanceInvoice->vat_amount -= $invoiceItem->vat_amount;
+            $invoiceItem->maintenanceInvoice->vat_percentage -= $invoiceItem->vat_percentage;
+            $invoiceItem->maintenanceInvoice->price_with_vat -= $invoiceItem->price_with_taxes;
         try {
             DB::beginTransaction();
             $invoiceItem->maintenanceInvoice->save();
