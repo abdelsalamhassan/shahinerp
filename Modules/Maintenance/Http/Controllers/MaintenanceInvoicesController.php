@@ -413,7 +413,6 @@ class MaintenanceInvoicesController extends Controller
             'entryItems.item.itemSecondaryUnit',
             'entryItems.PurchaseRequest',
         ]);
-      // dd($purchaseInvoice);
 
         return view('maintenance::invoice.print', compact('pageTitle','reportTitle_en','reportTitle','purchaseInvoice'));
     }
@@ -425,48 +424,50 @@ class MaintenanceInvoicesController extends Controller
             $entry->load(['entryTaxes']);
             $entryTax = $entry->entryTaxes;
             $taxes = $entryTax ?  $invoiceTax->merge($entryTax)->groupBy('tax_type') : $invoiceTax->groupBy('tax_type');
-    
+
             //////////////////////////// Taxes Calculations //////////////////////////////////////////
             $percentageTaxes = @$taxes['Percentage'] ? $taxes['Percentage']->sum('tax') : 0 ;
             $fixedTaxes= @$taxes['Fixed'] ? $taxes['Fixed']->sum('tax') : 0 ;
-    
+
             switch ($case) {
                 case 'saving':
-                    
-                    //Separate Discount Via Entry Total Price Percentage    
-                    $entry->invoice_discount += $purchaseInvoice->discount * ($entry->total_price/$purchaseInvoice->total_amount);
+
+                    //Separate Discount Via Entry Total Price Percentage
+                    $entry->invoice_discount = $purchaseInvoice->discount * ($entry->total_price/$purchaseInvoice->total_amount);
                     break;
-                
+
                 case 'reCalcualte':
 
-                    //Set Discount Via Entry To Zero    
+                    //Set Discount Via Entry To Zero 
                     $entry->invoice_discount = 0;
                     break;
             }
-            //// Calculate VAT And Discount For one Entry which in normal type ////
-            $entry->price_discount = $entry->total_price - ($entry->discount + $entry->invoice_discount);
 
-            // Caculate Amont Of Percentage Vat //
+            ////  Calculate VAT And Discount For one Entry which in normal type  ////
+            $entry->price_discount = $entry->total_price > ($entry->discount + $entry->invoice_discount) ? $entry->total_price - ($entry->discount + $entry->invoice_discount) : 0;
+
+            ///  Caculate Amont Of Percentage Vat  ///
             $vatPercentageAmount =  $entry->price_discount * $percentageTaxes / 100 ;
-    
-            // Caculate Cost Of All Vat //
+
+            ///  Caculate Cost Of All Vat  ///
             $vatTotalAmount = $vatPercentageAmount + $fixedTaxes ;
-    
-            // Caculate Percentage Of All Vat //
-            $vatTotalPercentage = $vatTotalAmount / $entry->price_discount * 100 ;
-    
+
+            ///  Caculate Percentage Of All Vat  ///
+            $vatTotalPercentage = $entry->price_discount ?  $vatTotalAmount/$entry->price_discount*100 : 0  ;
+
             // Caculate Total Price With Vat //
             $totalWithVat = $vatTotalAmount + $entry->price_discount ;
-           
+
             $entry->vat_amount = $vatTotalAmount;
             $entry->vat_percentage = $vatTotalPercentage;
             $entry->price_with_taxes =  $totalWithVat;
             $entry->save(); 
         }
-        ///// recalculate Invoice Price After  Deduction 
+
+        /////  recalculate Invoice Price After Deduction  ////
         $purchaseInvoice->total_amount =  $entries->sum('total_price');
         $purchaseInvoice->price_with_vat =  $entries->sum('price_with_taxes');
-        $purchaseInvoice->discount =  $entries->sum('discount');
+        $purchaseInvoice->discount =  $entries->sum('discount') + $entries->sum('invoice_discount');
         $purchaseInvoice->price_discount =  $entries->sum('price_discount');
         $purchaseInvoice->vat_amount =  $entries->sum('vat_amount');
         $purchaseInvoice->vat_percentage = $purchaseInvoice->vat_amount / $purchaseInvoice->price_discount * 100 ;

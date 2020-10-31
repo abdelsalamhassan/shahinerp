@@ -49,9 +49,8 @@ class MaintenanceItem extends Model
 
     public function entries()
     {
-        return $this->hasMany(MaintenanceEntry::class, 'item_id')->whereHas('MaintenanceInvoice', function ($query) {
-            $query->where('is_finance_approved', 1);
-        })->latest();
+        return $this->hasMany(MaintenanceEntry::class, 'item_id')->where('is_approved', 1)->latest();
+        
     }
 
     // public function lastEntries($num = 3)

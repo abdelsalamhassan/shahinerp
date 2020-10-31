@@ -109,7 +109,6 @@ class MaintenanceEntriesController extends Controller
         $entry->storage_id = $request->storage;
         $entry->shelve_id = $request->shelve;
         $entry->pr_paper_serial = $request->pr_paper_serial;
-        $entry->status = $request->status ? $request->status :false ;
 
 
         //// Calculate VAT And Discount For one Entry which in Entry type Scale
