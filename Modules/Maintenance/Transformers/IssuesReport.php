@@ -23,6 +23,7 @@ class IssuesReport extends Resource
             "Total Price"       => $this->total_price,
             "Issue Date"        => $this->created_at  ,
             "Issue Number"      => $this->issue_number,
+            "alpha Code"         => $this->item->alpha_code,
             "Added By"          => $this->issueOrder->user->name,
             "Issue Type"        =>
                 ( $this->issueOrder->type == 'maintenancejobOrder') ?  'maintenancejobOrder' :
