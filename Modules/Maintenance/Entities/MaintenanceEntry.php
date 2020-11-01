@@ -5,6 +5,8 @@ namespace Modules\Maintenance\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Management\Entities\User;
+use App\Tax;
+
 
 class MaintenanceEntry extends Model
 {
@@ -35,6 +37,11 @@ class MaintenanceEntry extends Model
         'storage_id',
         'pr_paper_serial',
         'status',
+        'price_with_vat',
+        'vat_percentage',
+        'vat_amount',
+        'discount',
+        'price_discount',
     ];
 
     public function user()
@@ -80,5 +87,10 @@ class MaintenanceEntry extends Model
     public function storage()
     {
         return $this->belongsTo(MaintenanceStorage::class, 'storage_id');
+    }
+
+    public function entryTaxes()
+    {
+        return $this->belongsToMany(Tax::class,'maintenance_entry_taxes', 'entry_id','tax_id');
     }
 }

@@ -58,6 +58,50 @@
                                         </div>
                                     </div>
                                     <div class="row">
+                                        <div class="form-group col-md-6 pull-left">
+                                            <label class="form-group  mb-20 pull-left col-sm-3 control-label" > {{__('maintenance::maintenance.discounted')}}</label>
+                                            <div class="form-group  pull-left" style="direction:rtl !important; ">
+                                                <label for="discounted"> {{__('maintenance::maintenance.hasDiscount')}}  </label>
+                                                <input name="discounted" id="discounted" type="checkbox"  value ="1" class="js-switch js-switch-1"  data-color="#76c880" {{ $purchaseInvoice->is_discounted ? 'checked' : ''}} />
+                                                <label for="discounted">{{__('maintenance::maintenance.noDiscount')}} </label>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group col-md-3 discount hide">
+                                            <label class="control-label mb-6">{{__('maintenance::maintenance.discount')}}</label>
+                                            <input name="discount" id="discount" type="text" step="0.0001"  class="form-control input-sm" value="{{ old('discount',$purchaseInvoice->discount) ? old('discount',$purchaseInvoice->discount) : 0  }}" >
+                                        </div>
+
+                                    </div>
+
+                                    <div class="row">
+                                        <div class="form-group col-md-6 pull-left">
+                                            <label class="form-group  mb-20 pull-left col-sm-3 control-label" > {{__('maintenance::maintenance.taxed')}}</label>
+                                            <div class="form-group  pull-left" style="direction:rtl !important; ">
+                                                <label for="taxed"> {{__('maintenance::maintenance.hasTaxes')}}  </label>
+                                                <input name="taxed" id="taxed" type="checkbox"  value ="1" class="js-switch js-switch-1"  data-color="#76c880" {{ $purchaseInvoice->is_vated ? 'checked' : ''}} />
+                                                <label for="taxed">{{__('maintenance::maintenance.noTaxes')}} </label>
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group col-md-6 tax hide">
+                                            <label class="control-label mb-6">{{__('maintenance::maintenance.taxes')}}</label>
+                                            <select name="tax[]" id="tax" class="select2 select2-multiple hide" multiple="multiple" data-placeholder="Choose">
+                                                @forelse($taxes as $key=>$value)
+                                                
+                                                <optgroup label="{{$key}}">
+                                                    @forelse($value as $tax)
+                                                <option value="{{$tax->id}}" tax="{{$tax->tax}}" type="{{$tax->tax_type}}" {{ collect(old('tax'))->contains($tax->id) ? 'selected':'' }} {{ $purchaseInvoice->invoiceTaxes->contains($tax->id) ? 'selected':'' }}>{{$tax->tax}}{{$key == "Percentage" ? "%" : "SAR"}}-{{$tax->ar_name}}-{{$tax->en_name}}</option>
+                                                    @empty
+                                                    @endforelse
+                                                </optgroup>
+                                                @empty
+                                                @endforelse
+                                                
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="row">
                                         <div class="form-group col-md-12">
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.notes')}}</label>
 
@@ -87,6 +131,49 @@
 
             $('input.txt_date_input').datetimepicker({
                 format: 'YYYY-MM-DD'
+            });
+
+            $('.js-switch-1').each(function() {
+                new Switchery($(this)[0], {
+                    color: '#7c8bc7', jackColor: '#9decff' ,disabled:false
+                });
+            });
+
+            if($('#taxed').is(':checked'))
+            {
+                $('.tax').removeClass('hide');
+            }
+
+            $('#taxed').change(function(){    
+                if($('#taxed').is(':checked'))
+                {
+                    $('.tax').removeClass('hide');
+                    
+                   
+                }
+                else{
+                    $('.tax').addClass('hide');
+                    $('#tax').val('');
+                    $(".select2-selection__choice").remove();
+                }
+            });
+
+            if($('#discounted').is(':checked'))
+            {
+                $('.discount').removeClass('hide');
+            }
+
+            $('#discounted').change(function(){    
+                if($('#discounted').is(':checked'))
+                {
+                    $('.discount').removeClass('hide');
+                    
+                   
+                }
+                else{
+                    $('.discount').addClass('hide');
+                    $('#discount').val(0);
+                }
             });
 
         });

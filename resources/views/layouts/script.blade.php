@@ -14,6 +14,8 @@
 <script src="{{asset('vendors/bower_components/select2/dist/js/select2.full.min.js')}}"></script>
 <!-- Bootstrap Select JavaScript -->
 <script src="{{asset('vendors/bower_components/bootstrap-select/dist/js/bootstrap-select.min.js')}}"></script>
+<!-- Multiselect JavaScript -->
+<script src="{{asset('/vendors/bower_components/multiselect/js/jquery.multi-select.js')}}"></script>
 
 <!-- Data table JavaScript -->
 <script src="{{asset('vendors/bower_components/datatables/media/js/jquery.dataTables.min.js')}}"></script>
