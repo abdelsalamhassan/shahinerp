@@ -156,7 +156,7 @@
                                     <th>{{__('maintenance::maintenance.photo')}} </th>
                                     <th>{{__('maintenance::maintenance.primary_unit')}} </th>
                                     <th> {{__('maintenance::maintenance.secondary_unit')}}  </th>
-                                   
+
                                     <th>{{__('maintenance::maintenance.item_type')}} </th>
                                     <th>{{__('maintenance::maintenance.machine')}} </th>
                                     <th>{{__('maintenance::maintenance.options')}} </th>
@@ -179,7 +179,7 @@
                                         </td>
                                         <td>{{$item->itemPrimaryUnit->unit_name_en}}</td>
                                         <td>{{$item->itemSecondaryUnit->unit_name_en}}</td>
-                                       
+
                                         <td>{{$item->types->type_name_ar}}</td>
                                         <td>{{@$item->machines->machine_name_ar}}</td>
 
