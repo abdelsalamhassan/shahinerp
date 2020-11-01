@@ -28,10 +28,9 @@
                                                 <tr>
                                                     <th>#</th>
                                                     <th>  {{__('maintenance::maintenance.entry_code')}}          </th>
+                                                    <th>  {{__('maintenance::maintenance.alpha_code')}}          </th>
                                                     <th>  {{__('maintenance::maintenance.item_name')}}           </th>
                                                     <th>  {{__('maintenance::maintenance.quantities')}}          </th>
-                                                    <th>  {{__('maintenance::maintenance.total_price')}}         </th>
-                                                    <th>  {{__('maintenance::maintenance.discount')}}            </th>
                                                     <th>  {{__('maintenance::maintenance.total_with_discount')}} </th>
                                                     <th>  {{__('maintenance::maintenance.storage')}}             </th>
                                                     <th>  {{__('maintenance::maintenance.output')}}              </th>
@@ -42,10 +41,9 @@
                                                     <tr>
                                                         <td>{{ $loop->iteration }}</td>
                                                         <td>{{ $entry->code }}</td>
-                                                        <td>{{ $entry->item->item_name_ar }}</td>
+                                                        <td>{{ $entry->item->alpha_code }}</td>
+                                                        <td>{{ $entry->item->item_name_ar." / ".$entry->item->item_name_en }}</td>
                                                         <td>{{ $entry->available_secondary_quantity." ".$entry->item->itemSecondaryUnit->unit_name_ar."/".$entry->item->itemSecondaryUnit->unit_name_en }}</td>
-                                                        <td>{{ $entry->total_price }}</td>
-                                                        <td>{{ $entry->discount + $entry->invoice_discount }}</td>
                                                         <td>{{ $entry->price_discount }}</td>
                                                         <td>{{ $entry->storage->storage_name_en ."/". $entry->shelve->shelve_name_en }}</td>
                                                         <td>
