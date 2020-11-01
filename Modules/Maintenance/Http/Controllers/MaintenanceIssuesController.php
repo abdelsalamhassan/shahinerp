@@ -54,7 +54,7 @@ class MaintenanceIssuesController extends Controller
                     'issue_order_id' => $issueOrder->id,
                     'primary_quantity' => $request->quantity / $entry->unit_quantity_coefficient,
                     'secondary_quantity' => $request->quantity,
-                    'total_price' => $request->quantity * $entry->secondary_unit_price,
+                    'total_price' => $request->quantity * ($entry->price_discount/$entry->secondary_unit_quantity),
                     'order_paper_serial' => $request->order_paper_serial,
                     'issue_notes'=>$request->issue_notes,
 

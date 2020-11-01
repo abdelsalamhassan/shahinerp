@@ -467,10 +467,10 @@ class MaintenanceInvoicesController extends Controller
         /////  recalculate Invoice Price After Deduction  ////
         $purchaseInvoice->total_amount =  $entries->sum('total_price');
         $purchaseInvoice->price_with_vat =  $entries->sum('price_with_taxes');
-        $purchaseInvoice->discount =  $entries->sum('discount') + $entries->sum('invoice_discount');
+        $purchaseInvoice->entries_discount =  $entries->sum('discount') ;
         $purchaseInvoice->price_discount =  $entries->sum('price_discount');
         $purchaseInvoice->vat_amount =  $entries->sum('vat_amount');
-        $purchaseInvoice->vat_percentage = $purchaseInvoice->vat_amount / $purchaseInvoice->price_discount * 100 ;
+        $purchaseInvoice->vat_percentage =$purchaseInvoice->price_discount > 0 ?  $purchaseInvoice->vat_amount / $purchaseInvoice->price_discount * 100 : 0 ;
         $purchaseInvoice->save(); 
     }
 

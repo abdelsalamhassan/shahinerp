@@ -196,6 +196,7 @@ return [
     'material_output' => 'Output Material From Stock',
     'quantity_needed' => 'Quantity Needed',
     'reserve_material_to_maintenance_order' => 'Reserve Material From Stock To Maintenance Order',
+    'quantities'=>'Quantities',
 
     //Allocation
     'reserve_material_quantity' => 'Material Quantity Reserved From Stock',

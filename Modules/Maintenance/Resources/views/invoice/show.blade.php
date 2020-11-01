@@ -316,11 +316,13 @@
                                 <td style="width: 25%" class="text-center">{{floatval($purchaseInvoice->price_discount)}}</td>
                                 <td>{{__('vms::vehicle.sar')}}</td>
                             </tr>
+                            @if(floatval($purchaseInvoice->vat_percentage)>0)
                             <tr>
                                 <td>{{__('vms::vehicle.vat_percentage')}}</td>
                                 <td class="text-center">{{floatval($purchaseInvoice->vat_percentage)}}</td>
                                 <td>%%</td>
                             </tr>
+                            @endif
                             <tr>
                                 <td>{{__('vms::vehicle.vat_amount')}}</td>
                                 <td class="text-center">{{floatval($purchaseInvoice->vat_amount)}}</td>
@@ -434,7 +436,7 @@
                         $.each(res,function(key,value){
                             $('#shelve').append($("<option/>", {
                                 value: value.id,
-                                text: value.shelve_name_ar,
+                                text: value.shelve_name_en,
                             }));
                         });
                     },

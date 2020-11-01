@@ -102,7 +102,7 @@ class CreateInvoiceItemRequest extends FormRequest
                 ],
                 'expiry_date' => 'date|nullable',
 
-                 ////////////////////////////////  Total Price Convertion Rate for Units  /////////////////////
+                ////////////////////////////////  Total Price Convertion Rate for Units  ////////////////////////////
                 'total_price' => [
                     'required',
                     'numeric',
@@ -117,16 +117,16 @@ class CreateInvoiceItemRequest extends FormRequest
                 'entry_notes' => 'string|nullable',
                 'discount' => 'required|numeric|min:0',
 
-                ////////////////////////////////  Total Price Convertion Rate for Units  /////////////////////
-                'total_with_discount' => [
-                                            'required_with:discount,total_price',
-                                            'numeric',
-                                            function ($attribute, $value, $fail) use ($request) {
-                                                if ($value != ($request->total_price - $request->discount)) {
-                                                    $fail('Total Price With Discount Is Not Correct');
-                                                }
-                                            },
-                                        ],
+                ////////////////////////////////  Total Price Convertion Rate for Units  /////////////////////////////
+                'total_with_discount' =>    [
+                                                'required_with:discount,total_price',
+                                                'numeric',
+                                                function ($attribute, $value, $fail) use ($request) {
+                                                    if ($value != ($request->total_price - $request->discount)) {
+                                                        $fail('Total Price With Discount Is Not Correct');
+                                                    }
+                                                },
+                                            ], 
                 'tax'=>[
                     'sometimes',
                     'array',

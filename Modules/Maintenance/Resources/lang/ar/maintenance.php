@@ -194,6 +194,8 @@ return [
     'material_output' => 'اخراج مواد من المستودع',
     'quantity_needed' => 'الكميه المطلوبه',
     'reserve_material_to_maintenance_order' => 'حجز مواد من المستودع على امر صيانه',
+    'quantities'=>'الكميات',
+
 
     //Allocation
     'reserve_material_quantity' => 'كميات المواد المحجوزه من المستودع',

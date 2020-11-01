@@ -27,12 +27,14 @@
                                                 <thead class="bg-primary txt-light">
                                                 <tr>
                                                     <th>#</th>
-                                                    <th>  {{__('maintenance::maintenance.entry_code')}} </th>
-                                                    <th>  {{__('maintenance::maintenance.item_name')}} </th>
-                                                    <th>  {{__('maintenance::maintenance.secondary_unit')}}  </th>
-                                                    <th>  {{__('maintenance::maintenance.primary_unit')}}</th>
-                                                    <th>  {{__('maintenance::maintenance.price')}} </th>
-                                                    <th>  {{__('maintenance::maintenance.output')}}</th>
+                                                    <th>  {{__('maintenance::maintenance.entry_code')}}          </th>
+                                                    <th>  {{__('maintenance::maintenance.item_name')}}           </th>
+                                                    <th>  {{__('maintenance::maintenance.quantities')}}          </th>
+                                                    <th>  {{__('maintenance::maintenance.total_price')}}         </th>
+                                                    <th>  {{__('maintenance::maintenance.discount')}}            </th>
+                                                    <th>  {{__('maintenance::maintenance.total_with_discount')}} </th>
+                                                    <th>  {{__('maintenance::maintenance.storage')}}             </th>
+                                                    <th>  {{__('maintenance::maintenance.output')}}              </th>
                                                 </tr>
                                                 </thead>
                                                 <tbody>
@@ -41,9 +43,11 @@
                                                         <td>{{ $loop->iteration }}</td>
                                                         <td>{{ $entry->code }}</td>
                                                         <td>{{ $entry->item->item_name_ar }}</td>
-                                                        <td>{{ $entry->available_secondary_quantity }}</td>
-                                                        <td>{{ $entry->item->itemSecondaryUnit->unit_name_ar.'/'.$entry->item->itemSecondaryUnit->unit_name_en }}</td>
-                                                        <td>{{ $entry->available_primary_quantity * $entry->primary_unit_price }}</td>
+                                                        <td>{{ $entry->available_secondary_quantity." ".$entry->item->itemSecondaryUnit->unit_name_ar."/".$entry->item->itemSecondaryUnit->unit_name_en }}</td>
+                                                        <td>{{ $entry->total_price }}</td>
+                                                        <td>{{ $entry->discount + $entry->invoice_discount }}</td>
+                                                        <td>{{ $entry->price_discount }}</td>
+                                                        <td>{{ $entry->storage->storage_name_en ."/". $entry->shelve->shelve_name_en }}</td>
                                                         <td>
 
                                                             @if( count($entry->issues) || count($entry->allocations) )
