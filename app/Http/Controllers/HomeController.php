@@ -59,7 +59,8 @@ class HomeController extends Controller
     {
 //        $minutes = 60;
         $cookie = Cookie::get('style');
-        if ( $cookie == "6")
+
+        if ( $cookie == "6" || $cookie == "1")
         {
             Cookie::queue(Cookie::forever('style', '5'));
         }
@@ -71,21 +72,21 @@ class HomeController extends Controller
         return back();
     }
 
-//    public function getStyle2(Request $request )
-//    {
-//        $minutes = 60;
-//        $cookie = Cookie::get('style');
-//        if ( $cookie == "6" || $cookie == "5")
-//        {
-//            Cookie::queue(Cookie::make('style', '1', $minutes));
-//        }
-//        else
-//        {
-//            Cookie::queue(Cookie::make('style', '6', $minutes));
-//        }
-//
-//        return back();
-//    }
+    public function getStyle2(Request $request )
+    {
+
+        $cookie = Cookie::get('style');
+        if ( $cookie == "6" || $cookie == "5")
+        {
+            Cookie::queue(Cookie::make('style', '1'));
+        }
+        else
+        {
+            Cookie::queue(Cookie::make('style', '6'));
+        }
+
+        return back();
+    }
 
 
 	public function setStyle(Request $request)

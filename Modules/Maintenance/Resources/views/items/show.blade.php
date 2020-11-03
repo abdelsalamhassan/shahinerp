@@ -21,7 +21,7 @@
                                                 class=""></li>
                                         </ol>
                                         <div role="listbox" class="carousel-inner">
-                                            <div class="item active"><img src="{{url('/img/gallery/mock1.jpg')}}"
+                                            <div class="item active"><img loading=lazy src="{{url('/img/gallery/mock1.jpg')}}"
                                                                           alt="First slide image"></div>
                                             <div class="item"><img src="{{url('img/gallery/mock4.jpg')}}"
                                                                    alt="Second slide image"></div>

@@ -35,6 +35,8 @@ class EntriesReport extends Resource
 //            'Primary Quantity' => $primaryConcatenat,
 //            'Secondary  Quantity' =>$secondaryConcatenat,
             'Total Price' =>$this->total_price,
+            'Alpha Code' =>$this->alpha_code,
+
             'Invoice Number' =>$this->MaintenanceInvoice->invoice_number,
         ];
     }

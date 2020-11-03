@@ -36,7 +36,7 @@ class CustomerController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        dd($request->all());
     }
 
     /**
@@ -46,7 +46,7 @@ class CustomerController extends Controller
      */
     public function show($id)
     {
-        return view('strumis::show');
+        return view('strumis::customers.edit');
     }
 
     /**
@@ -68,7 +68,7 @@ class CustomerController extends Controller
      */
     public function update(Request $request, Customer $customer)
     {
-        //
+        dd($request->all());
     }
 
     /**

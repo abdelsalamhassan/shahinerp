@@ -19,6 +19,7 @@
                                 <thead class="bg-primary txt-light">
                                 <tr>
                                     <th>#</th>
+                                    <th>{{__('maintenance::maintenance.alpha_code')}}</th>
                                     <th>{{__('vms::vehicle.store_item_name')}}</th>
                                     <th>{{__('vms::vehicle.quantity')}}</th>
                                     @if($storeIssues->type == 'maintenanceDaily')
@@ -37,6 +38,7 @@
                                 @forelse($storeIssues->issues as $issue)
                                     <tr>
                                         <td>{{$loop->iteration}}</td>
+                                        <td>{{$issue->item->alpha_code }}</td>
                                         <td>{{$issue->item->item_description }}</td>
                                         <td>{{$issue->secondary_quantity }}--{{$issue->item->itemSecondaryUnit->unit_name_ar}}</td>
                                         @if($storeIssues->type == 'maintenanceDaily')

@@ -48,6 +48,10 @@
                         <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
                     </th>
                     <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
+                        <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">كود ألفا  </p>
+                        <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
+                    </th>
+                    <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
                         <p style="margin-top:1px;margin-bottom:3px;font-size:11px;font-family:Droidkufi;direction:rtl;">تاريخ الصرف</p>
                         <p style="margin-top:1px;margin-bottom:3px;font-size:12px;"></p>
                     </th>
@@ -80,19 +84,20 @@
                     @if(!$is_totals_report)
                         <td class="tbl_td">{{ $issue->secondary_quantity}} </td>
                         <td class="tbl_td">{{ $issue->primary_quantity}} </td>
-                        <td class="tbl_td">{{ $issue-> total_price}} </td>
+                        <td class="tbl_td">{{ $issue->total_price}} </td>
+                        <td class="tbl_td">{{ $issue->item->code_alpha}} </td>
                         <td class="tbl_td">{{ $issue->created_at}} </td>
                         <td class="tbl_td">{{ $issue->issueOrder->number}} </td>
                         <td class="tbl_td">{{ @$issue->issueOrder->user->name}} </td>
-                        <td class="tbl_td">{{ @$issue->issueOrder->receivedBy->received_by}} </td>
+                        <td class="tbl_td">{{ @$issue->receivedBy->employee_name}} </td>
                         <td class="tbl_td">
                             @if($issue->issueOrder)
                                 @if($issue->issueOrder->type == 'maintenancejobOrder')
-                                    {{ 'maintenancejobOrder'}}<br/>
+                                    {{ 'Maintenance Job Order'}}<br/>
                                 @elseif($issue->issueOrder->type == 'maintenanceRequest')
-                                    {{ 'maintenanceRequest'}} <br/>
+                                    {{ 'Maintenance Request'}} <br/>
                                 @else
-                                    {{' maintenanceDaily' }}
+                                    {{'Maintenance Daily' }}
                                 @endif
 
                             @endif

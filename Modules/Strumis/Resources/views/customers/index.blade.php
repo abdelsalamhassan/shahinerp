@@ -23,55 +23,55 @@
                 <div  class="panel-body">
                     <div class="form-wrap">
 
-                        <form action="{{url('/customer')}}" method="POST" >
+                        <form action="{{url('/strumis/customers')}}" method="POST" >
                             @csrf
                             @method('POST')
 
-                            <div class="form-group">
+                            <div class="form-group col-md-6">
                                 <label for="">Customer ID</label>
                                 <input type="number" name="customer_id" class="form-control input-sm" value="{{old('customer_id')}}" >
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-md-6">
                                 <label for="">Customer Name</label>
                                 <input type="text" name="customer_name"  class="form-control input-sm" value="{{old('customer_name')}}">
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-md-6">
                                 <label for="">Customer Type</label>
                                 <input type="text" name="customer_type"  class="form-control input-sm" value="{{old('customer_type')}}">
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-md-6">
                                 <label for="">Customer Currency</label>
                                 <input type="number" name="customer_currency"  class="form-control input-sm" value="{{old('customer_currency')}}">
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-md-6">
                                 <label for=""> External Reference</label>
                                 <input type="text" name="external_reference"  class="form-control input-sm" value="{{old('external_reference')}}">
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-md-6">
                                 <label for="">Default Payment Terms</label>
                                 <input type="number" name="default_payment_terms"  class="form-control input-sm" value="{{old('default_payment_terms')}}">
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-md-6">
                                 <label for="">Default Tax Code</label>
                                 <input type="number" name="default_tax_code"  class="form-control input-sm" value="{{old('default_tax_code')}}">
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-md-6">
                                 <label for="">Contact</label>
                                 <input type="text" name="contact"  class="form-control input-sm" value="{{old('contact')}}">
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-md-6">
                                 <label for="">Telephone</label>
                                 <input type="number" name="telephone"  class="form-control input-sm" value="{{old('telephone')}}">
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-md-6">
                                 <label for="">Fax</label>
                                 <input type="text" name="fax"  class="form-control input-sm" value="{{old('fax')}}">
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-md-6">
                                 <label for="">Cell/Mobile</label>
                                 <input type="number" name="mobile"  class="form-control input-sm" value="{{old('mobile')}}">
                             </div>
-                            <div class="form-group">
+                            <div class="form-group col-md-6">
                                 <label for="">Email</label>
                                 <input type="email" name="email"  class="form-control input-sm" value="{{old('email')}}">
                             </div>
@@ -123,12 +123,22 @@
                                 {{--@forelse($customers as $customer)--}}
                                     {{--<tr>--}}
                                         {{--<td>{{$loop->iteration}}</td>--}}
+                                        {{--<td>{{$customer->customer_id }}</td>--}}
+                                        {{--<td>{{$customer-> customer_name}}</td>--}}
+                                        {{--<td>{{$customer->customer_type }}</td>--}}
+                                        {{--<td>{{$customer->customer_currency }}</td>--}}
+                                        {{--<td>{{$customer->external_reference }}</td>--}}
+                                        {{--<td>{{$customer-> default_payment_terms}}</td>--}}
+                                        {{--<td>{{$customer->default_tax_code }}</td>--}}
+                                        {{--<td>{{$customer-> contact}}</td>--}}
+                                        {{--<td>{{$customer-> telephone}}</td>--}}
+                                        {{--<td>{{$customer-> fax}}</td>--}}
+                                        {{--<td>{{$customer-> mobile}}</td>--}}
+                                        {{--<td>{{$customer-> email}}</td>--}}
 
                                         {{--<td>--}}
                                             {{--<a href="{{url('/customers')}}/{{$customer->id}}/edit">--}}
-                                                {{--<button class="btn btn-success btn-icon-anim btn-square btn-xsm">--}}
-                                                    {{--<i class="fa fa-pencil"></i>--}}
-                                                {{--</button>--}}
+                                                {{--<button class="btn btn-success btn-icon-anim btn-square btn-xsm"><i class="fa fa-pencil"></i></button>--}}
                                             {{--</a>--}}
                                             {{--<form class="inline-block frm_del_vClassification" method="post"--}}
                                                   {{--action="{{url('/customers')}}/{{$customer->id}}">--}}

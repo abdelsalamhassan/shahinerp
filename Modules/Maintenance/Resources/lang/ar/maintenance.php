@@ -157,6 +157,33 @@ return [
     'The total price of the invoice' => 'اجمالى سعر الفاتوره',
     'Contents of the purchase invoice' => 'محتويات فاتورة المشتريات',
     'Do you agree with the entered purchase invoice?' => 'هل توافق على فاتورة الشراء المدخلة ؟',
+    'tax' => 'ضريبة',
+    'taxed' => 'الضريبة',
+    'hasTaxes' => 'يوجد ضريبة',
+    'noTaxes' => 'لا يوجد ضريبة',    
+    'taxes' => 'ضرائب',
+    'discount' => 'خصم',
+    'hasDiscount' => 'يوجد خصم',
+    'noDiscount' => 'لا يوجد خصم',
+    'discounted' => 'الخصم',
+    'primary_price_with_vat'=>'سعر الوحدة الاساسية بالضريبة',
+    'secondary_price_with_vat'=>'سعر الوحدة الفرعية بالضريبة',
+    'total_no_vat' => 'الإجمالى بدون ضريبة',
+    'total_with_vat' => 'الإجمالى مع الضريبة',
+    'inv_wait_acc' => 'بإنتظار تأكيد محاسب الورشة',
+    'inv_acc_rej' => 'رفضت من محاسب الورشة',
+    'inv_wait_fin_mng' => 'بإنتظار موافقة الإدارة المالية',
+    'inv_fin_mng_rej' => 'رفضت من قبل الإدارة المالية',
+    'inv_fin_mng_aprv' => 'تمت موافقة الإدارة المالية',
+    'discount_val' => 'قيمة الخصم',
+    'add_discount_val' => 'إضافة خصم',
+    'rmv_discount_val' => 'إلغاء الخصم',
+    'rmv_discount_conf' => 'هل تريد حقا إلغاء الخصم؟ ',
+    'vat_amount' => 'قيمة الضريبة',
+    'vat_percentage' => 'الضريبة %',
+    'total_with_discount' => 'الاجمالي مع الخصم',
+    'invoiceTotalDiscount' => 'توزيع خصم الفاتورة',
+
 
     //Entries
     'reservation' => 'المحجوزات',
@@ -167,6 +194,8 @@ return [
     'material_output' => 'اخراج مواد من المستودع',
     'quantity_needed' => 'الكميه المطلوبه',
     'reserve_material_to_maintenance_order' => 'حجز مواد من المستودع على امر صيانه',
+    'quantities'=>'الكميات',
+
 
     //Allocation
     'reserve_material_quantity' => 'كميات المواد المحجوزه من المستودع',
@@ -312,4 +341,5 @@ return [
 
     'Light' => 'الوضع النهارى',
     'Dark' => ' الوضع الليلى ',
+    'DarkLight' => 'الوضع العادي'
 ];
