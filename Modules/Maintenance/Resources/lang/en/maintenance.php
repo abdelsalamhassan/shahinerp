@@ -148,6 +148,8 @@ return [
 
     //Invoices
     'invoices' => 'Invoices',
+    'invoice' => 'Invoice',
+    'invoice_number' =>'Invoice Number',
     'QuantityPrimaryUnit' => 'Quantity - Primary Unit',
     'QuantitySecondaryUnit' => 'Quantity - Secondary Unit',
     'ConversionFactor' => 'Conversion Factor',
@@ -197,6 +199,8 @@ return [
     'quantity_needed' => 'Quantity Needed',
     'reserve_material_to_maintenance_order' => 'Reserve Material From Stock To Maintenance Order',
     'quantities'=>'Quantities',
+    'avillableQuantities'=>'Avillable Quantities',
+    'entriesQuantities'=>'Entries Quantities',
 
     //Allocation
     'reserve_material_quantity' => 'Material Quantity Reserved From Stock',
@@ -222,6 +226,8 @@ return [
 
     //JobOrder
     'jobOrder' => 'Job Order',
+    'editJobOrder' => 'Edit Job Order',
+    'jobOrderDetails' => 'Job Order Details',
     'jobOrders' => 'Job Orders',
     'job_location' => 'Job Location',
     'maintenanceCards' => 'Maintenance Cards',
@@ -275,8 +281,10 @@ return [
     'JODetailsFinished' => 'Job Order Details Finished',
     'jobOrderCost' => 'Job Order Cost',
     'minutes' => 'Minutes',
+
     //Request
     'add_new_request' => ' New Request',
+    'editMaintenanceRequest'=>'Edit Maintenance Request',
     'machine_name' => 'Machine Name ',
     'machine_has_problem' => 'Choose Machine ',
     'problem_description' => 'Decription The Problem',
