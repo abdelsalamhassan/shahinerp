@@ -26,11 +26,6 @@ class MachineRequestsReport extends Resource
             'Request Date' => $this->request_date ,
             'Total Cost' => $this->total_cost,
 
-
-
-
-
-
         ];
     }
 }
