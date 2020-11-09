@@ -41,3 +41,7 @@ Route::get('/strumis',function (){
     return view('strumis.customerAddress')->with(['pageTitle' => 'Strumis']);
 });
 
+
+Route::get('sendbasicemail','MailController@basicEmail');
+Route::get('sendhtmlemail','MailController@htmlEmail');
+Route::get('sendattachmentemail','MailController@attachmentEmail');
