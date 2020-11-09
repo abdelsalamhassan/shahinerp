@@ -27,7 +27,7 @@ class IssuesReport extends Resource
             "Added By"          => $this->issueOrder->user->name,
             "Issue Type"        =>
                 ( $this->issueOrder->type == 'maintenancejobOrder') ?  'maintenancejobOrder' :
-                    ( $this->issueOrder->type == 'maintenancejobOrder') ? 'maintenanceRequest': 'maintenanceDaily',
+                    (( $this->issueOrder->type == 'maintenancejobOrder') ? 'maintenanceRequest': 'maintenanceDaily'),
 
 
 

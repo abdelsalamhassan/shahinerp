@@ -233,13 +233,13 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <br><br>
-                                            <div class="form-group ">
-                                                <input type="text" name="employee_cost" class="form-control "
-                                                       value="{{ old('employee_cost') }}">
-                                                <label for="employee_cost" class="control-label mb-10 text-left">
-                                                    Employee Cost </label>
-                                            </div>
+                                            {{--<br><br>--}}
+                                            {{--<div class="form-group ">--}}
+                                                {{--<input type="text" name="employee_cost" class="form-control "--}}
+                                                       {{--value="{{ old('employee_cost') }}">--}}
+                                                {{--<label for="employee_cost" class="control-label mb-10 text-left">--}}
+                                                    {{--Employee Cost </label>--}}
+                                            {{--</div>--}}
                                             <!-- ------------------------------------------------------->
                                         </form>
                                     </div>
