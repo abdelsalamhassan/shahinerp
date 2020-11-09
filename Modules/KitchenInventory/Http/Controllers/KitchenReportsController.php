@@ -147,6 +147,9 @@ class KitchenReportsController extends Controller
         $start_date = $request->start_date;
         $end_date = $request->end_date;
         $is_totals_report = $request->chck_total_issues;
+        $employee_cost = $request->employee_cost;
+        $day_number =( strtotime($end_date) - strtotime($start_date) )/ 86400  ;
+
 
         if ($is_totals_report) {
             $issues = KitchenIssue::whereHas('issueOrder', function ($query) use ($request) {
@@ -197,7 +200,7 @@ class KitchenReportsController extends Controller
             }
         }
 
-        return view('kitcheninventory::reports.issue', compact(['issues', 'is_totals_report','start_date','end_date']));
+        return view('kitcheninventory::reports.issue', compact(['issues', 'is_totals_report','start_date','end_date' ,'employee_cost' ,'day_number']));
     }
 
     /**3

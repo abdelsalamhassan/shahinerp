@@ -27,17 +27,20 @@ class EntriesReport extends Resource
         return
         [
             '#' => $this->id,
-           'User Name' => $this->user->name,
+            'User Name' => $this->user->name,
             'Item Code' => $this->code,
             'Entry Code' => $this->entry_code,
-            'Primary Quantity' => $this->primary_unit_quantity." ".$this->item->itemPrimaryUnit->unit_name_en,
-            'Secondary Quantity' => $this->secondary_unit_quantity." ".$this->item->itemSecondaryUnit->unit_name_en,
+            'Primary Quantity' => $this->primary_unit_quantity . " " . $this->item->itemPrimaryUnit->unit_name_en,
+            'Secondary Quantity' => $this->secondary_unit_quantity . " " . $this->item->itemSecondaryUnit->unit_name_en,
 //            'Primary Quantity' => $primaryConcatenat,
 //            'Secondary  Quantity' =>$secondaryConcatenat,
-            'Total Price' =>$this->total_price,
-            'Alpha Code' =>$this->alpha_code,
+            'Total Price' => $this->total_price,
+            'Alpha Code' => $this->item->alpha_code,
 
-            'Invoice Number' =>$this->MaintenanceInvoice->invoice_number,
+            'Invoice Number' => $this->MaintenanceInvoice->invoice_number,
+
+
+
         ];
     }
 }
