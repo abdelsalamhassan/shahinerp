@@ -214,6 +214,7 @@
                                                 </div>
                                             </div>
                                             <br>
+
                                             <div class="form-group">
                                                 <div class='col-sm-12'>
                                                     <div class="form-group">
@@ -222,6 +223,7 @@
                                                             <label for="checkbox_1"><span class="fa fa-file-excel-o"> Excel </span></label>
                                                         </div>
                                                     </div>
+
                                                     <div class="form-group">
                                                         <div class="checkbox checkbox-danger">
                                                             <input type="checkbox" id="chck_total_issues"
@@ -231,7 +233,13 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <br>
+                                            {{--<br><br>--}}
+                                            {{--<div class="form-group ">--}}
+                                                {{--<input type="text" name="employee_cost" class="form-control "--}}
+                                                       {{--value="{{ old('employee_cost') }}">--}}
+                                                {{--<label for="employee_cost" class="control-label mb-10 text-left">--}}
+                                                    {{--Employee Cost </label>--}}
+                                            {{--</div>--}}
                                             <!-- ------------------------------------------------------->
                                         </form>
                                     </div>

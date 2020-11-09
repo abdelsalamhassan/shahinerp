@@ -27,7 +27,7 @@ class MaintenanceJobOrdersController extends Controller
         $cards = MaintenanceJobOrder::with(['user', 'receivedBy', 'works', 'issueOrder', 'location'])->latest()->get();
         $locations = MaintenanceWorkLocation::all();
 
-        $pageTitle = 'أوامر العمل';
+        $pageTitle = __('maintenance::maintenance.jobOrders');
 
         return view('maintenance::JobOrders.index', compact(['pageTitle', 'cards', 'locations']));
     }
@@ -89,7 +89,7 @@ class MaintenanceJobOrdersController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Job Orders', 'Read')) {
             abort(403);
         }
-        $pageTitle = 'تفاصيل أمر العمل';
+        $pageTitle = __('maintenance::maintenance.jobOrderDetails');
         $card->load(['user', 'receivedBy', 'works.user', 'works.employee', 'location']);
         $employees = Employee::where([
             'current_state' => 1,
@@ -115,8 +115,7 @@ class MaintenanceJobOrdersController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Job Orders', 'Update')) {
             abort(403);
         }
-        $pageTitle = 'تعديل أمر العمل';
-
+        $pageTitle = __('maintenance::maintenance.editJobOrder');
         $card->load(['user']);
 
         return view('maintenance::JobOrders.edit', compact(['pageTitle', 'card']));

@@ -30,9 +30,11 @@
                                                     <th>  {{__('maintenance::maintenance.entry_code')}}          </th>
                                                     <th>  {{__('maintenance::maintenance.alpha_code')}}          </th>
                                                     <th>  {{__('maintenance::maintenance.item_name')}}           </th>
-                                                    <th>  {{__('maintenance::maintenance.quantities')}}          </th>
+                                                    <th>  {{__('maintenance::maintenance.avillableQuantities')}} </th>
+                                                    <th>  {{__('maintenance::maintenance.entriesQuantities')}}   </th>
                                                     <th>  {{__('maintenance::maintenance.total_with_discount')}} </th>
                                                     <th>  {{__('maintenance::maintenance.storage')}}             </th>
+                                                    <th>  {{__('maintenance::maintenance.invoice_number')}}             </th>
                                                     <th>  {{__('maintenance::maintenance.output')}}              </th>
                                                 </tr>
                                                 </thead>
@@ -44,8 +46,10 @@
                                                         <td>{{ $entry->item->alpha_code }}</td>
                                                         <td>{{ $entry->item->item_name_ar." / ".$entry->item->item_name_en }}</td>
                                                         <td>{{ $entry->available_secondary_quantity." ".$entry->item->itemSecondaryUnit->unit_name_ar."/".$entry->item->itemSecondaryUnit->unit_name_en }}</td>
+                                                        <td>{{ $entry->secondary_unit_quantity." ".$entry->item->itemSecondaryUnit->unit_name_ar."/".$entry->item->itemSecondaryUnit->unit_name_en }}</td>
                                                         <td>{{ $entry->price_discount }}</td>
                                                         <td>{{ $entry->storage->storage_name_en ."/". $entry->shelve->shelve_name_en }}</td>
+                                                        <td>{{ $entry->MaintenanceInvoice->invoice_number }}</td>
                                                         <td>
 
                                                             @if( count($entry->issues) || count($entry->allocations) )
@@ -68,9 +72,9 @@
                                                                         <i class="glyphicon glyphicon-barcode"></i>
                                                                     </button>
                                                                 </form>
-                                                             @endif
+                                                            @endif
 
-                                                             @if( $entry->available_secondary_quantity > 0.01 && count($maintenance_requests))
+                                                            @if( $entry->available_secondary_quantity > 0.01 && count($maintenance_requests))
                                                                 <form onsubmit="return false" class="inline-block">
                                                                     <input type="hidden" class="entry_allocated"
                                                                            value="{{ $entry->id }}">
@@ -93,7 +97,11 @@
                                                                     </button>
                                                                 </form>
                                                             @endif
-
+                                                            <a href="{{url('/maintenance')}}/Invoices/{{$entry->MaintenanceInvoice->id}}/download" target="_blank">
+                                                                <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
+                                                                    <i class="fa fa-download"></i>
+                                                                </button>
+                                                            </a>
                                                         </td>
                                                     </tr>
                                                 @empty
