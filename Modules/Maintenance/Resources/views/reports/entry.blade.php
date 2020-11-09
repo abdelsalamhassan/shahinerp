@@ -8,7 +8,7 @@
         <table style="width:100%;font-family:tahoma;font-size:12px;" cellpadding="0" cellspacing="0" border="0">
             <thead>
             <tr>
-                <th colspan="@if(!$is_totals_report) {{'11'}} @else {{'5'}} @endif" class="head_table" style="text-align:center;">
+                <th colspan="@if(!$is_totals_report) {{'11'}} @else {{'6'}} @endif" class="head_table" style="text-align:center;">
                     <p style="font-size:12px;font-family:Droidkufi;">تقرير مدخلات مستودع الصيانه اليوميه</p>
                     <p style="font-size:12px;margin-top:-10px;">Daily maintenance input report</p>
                 </th>
@@ -41,6 +41,10 @@
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">الكميه الفرعيه </p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
                 </th>
+                <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> كود ألفا </p>
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
+                </th>
 
                 @if(!$is_totals_report)
                     <th class="second_head_table" style="text-align:center;">
@@ -56,10 +60,7 @@
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">اجمالى السعر</p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
                 </th>
-                <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
-                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> كود ألفا </p>
-                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
-                </th>
+
 
                 @if(!$is_totals_report)
                     <th class="second_head_table" style="text-align:center;">
@@ -88,9 +89,12 @@
                         <td class="tbl_td">{{$entry->secondary_unit_quantity}} <br> {{ $entry->item->itemSecondaryUnit->unit_name_en}}</td>
 
                     @else
-                    <td class="tbl_td">{{ $entry->item->item_name_ar}} <br /> {{ $entry->item->item_name_en}}</td>
-                    <td class="tbl_td">{{$entry->tot_primary_quantity}} <br> {{ $entry->item->itemPrimaryUnit->unit_name_en}}</td>
-                    <td class="tbl_td">{{$entry->tot_quantity}} <br> {{ $entry->item->itemSecondaryUnit->unit_name_en}}</td>
+                        <td class="tbl_td">{{ $entry->item->item_name_ar}} <br/> {{ $entry->item->item_name_en}}</td>
+                        <td class="tbl_td">{{$entry->tot_primary_quantity}}
+                            <br> {{ $entry->item->itemPrimaryUnit->unit_name_en}}</td>
+                        <td class="tbl_td">{{$entry->tot_quantity}}
+                            <br> {{ $entry->item->itemSecondaryUnit->unit_name_en}}</td>
+                        <td class="tbl_td">{{$entry->item->alpha_code}}</td>
                     @endif
                     @if(!$is_totals_report)
                     <td class="tbl_td">{{ $entry->MaintenanceInvoice->invoice_number }}</td>
@@ -98,7 +102,7 @@
 
                     @if(!$is_totals_report)
                         <td class="tbl_td">{{ $entry->total_price }}</td>
-                        <td class="tbl_td">{{$entry->item->alpha_code}}</td>
+
                         <td class="tbl_td">{{ $entry->user->name }}</td>
                     @else
                         <td class="tbl_td">{{ $entry->tot_price }}</td>
