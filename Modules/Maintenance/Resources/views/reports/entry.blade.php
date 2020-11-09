@@ -8,7 +8,7 @@
         <table style="width:100%;font-family:tahoma;font-size:12px;" cellpadding="0" cellspacing="0" border="0">
             <thead>
             <tr>
-                <th colspan="@if(!$is_totals_report) {{'11'}} @else {{'6'}} @endif" class="head_table" style="text-align:center;">
+                <th colspan="@if(!$is_totals_report) {{'11'}} @else {{'7'}} @endif" class="head_table" style="text-align:center;">
                     <p style="font-size:12px;font-family:Droidkufi;">تقرير مدخلات مستودع الصيانه اليوميه</p>
                     <p style="font-size:12px;margin-top:-10px;">Daily maintenance input report</p>
                 </th>
@@ -83,18 +83,16 @@
                         <td class="tbl_td">{{ $entry->code}}</td>
                         <td class="tbl_td">{{ $entry->entry_code}}</td>
 
-
                         <td class="tbl_td">{{ $entry->item->item_name_ar}} <br /> {{ $entry->item->item_name_en}}</td>
                         <td class="tbl_td">{{$entry->primary_unit_quantity}} <br> {{ $entry->item->itemPrimaryUnit->unit_name_en}}</td>
                         <td class="tbl_td">{{$entry->secondary_unit_quantity}} <br> {{ $entry->item->itemSecondaryUnit->unit_name_en}}</td>
+                        <td class="tbl_td">{{$entry->item->alpha_code}}</td>
 
                     @else
                         <td class="tbl_td">{{ $entry->item->item_name_ar}} <br/> {{ $entry->item->item_name_en}}</td>
-                        <td class="tbl_td">{{$entry->tot_primary_quantity}}
-                            <br> {{ $entry->item->itemPrimaryUnit->unit_name_en}}</td>
-                        <td class="tbl_td">{{$entry->tot_quantity}}
-                            <br> {{ $entry->item->itemSecondaryUnit->unit_name_en}}</td>
-                        <td class="tbl_td">{{$entry->item->alpha_code}}</td>
+                        <td class="tbl_td">{{$entry->tot_primary_quantity}}<br> {{ $entry->item->itemPrimaryUnit->unit_name_en}}</td>
+                        <td class="tbl_td">{{$entry->tot_quantity}}<br> {{ $entry->item->itemSecondaryUnit->unit_name_en}}</td>
+
                     @endif
                     @if(!$is_totals_report)
                     <td class="tbl_td">{{ $entry->MaintenanceInvoice->invoice_number }}</td>
@@ -105,6 +103,8 @@
 
                         <td class="tbl_td">{{ $entry->user->name }}</td>
                     @else
+                        <td class="tbl_td">{{$entry->item->alpha_code}}</td>
+
                         <td class="tbl_td">{{ $entry->tot_price }}</td>
                     @endif
                     @if(!$is_totals_report)
