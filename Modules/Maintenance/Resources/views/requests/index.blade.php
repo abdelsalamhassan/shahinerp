@@ -11,9 +11,9 @@
                             <th style="width:12%;" class="bg-primary txt-light">{{__('maintenance::maintenance.user')}}</th>
                             <td style="width:13%;">{{ Auth()->user()->name }}</td>
                             <th style="width:12%;" class="bg-primary txt-light">{{__('maintenance::maintenance.noRequestsOpen')}}</th>
-                            <td style="width:13%;">{{count($requests)}}</td>
+                            <td style="width:13%;">{{count($requests->where('is_accepted',true))}}</td>
                             <th style="width:12%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.noRequestsClosed')}}</th>
-                            <td style="width:13%;direction: ltr !important;" >{{ count($requests) }}</td>
+                            <td style="width:13%;direction: ltr !important;" >{{ count($requests->where('is_accepted',false)) }}</td>
                             <th style="width:12%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.noRequests')}}</th>
                             <td style="width:13%;">{{count($requests)}}</td>
                         </tr>
