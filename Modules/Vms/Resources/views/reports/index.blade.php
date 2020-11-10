@@ -19,47 +19,47 @@
 @endsection
 
 @section('pageContent')
-    <div class="pills-struct vertical-pills mt-40 ">
+    <div class="pills-struct vertical-pills mt-40 nav nav-tab " id="myTab">
         <ul role="tablist" @if(App::getLocale() == 'en') class="nav nav-pills ver-nav-pills  pull-left col-sm-2"
             @else class="nav nav-pills ver-nav-pills  pull-left col-sm-2" @endif  id="myTabs_10">
             <li class="active" role="presentation">
                 <a aria-expanded="true" data-toggle="tab" role="tab" id="home_tab_10" href="#home_10">المدخلات اليوميه </a>
             </li>
-            <li role="presentation" class="">
+            <li role="presentation" class="nav-item">
                 <a data-toggle="tab" id="profile_tab_10" role="tab" href="#profile_10" aria-expanded="false">المخرجات اليوميه</a>
             </li>
-            <li role="presentation" class="">
+            <li role="presentation" class="nav-item">
                 <a data-toggle="tab" id="profile_tab_12" role="tab" href="#profile_12" aria-expanded="false"> أوامر العمل </a>
             </li>
-            <li role="presentation" class="">
+            <li role="presentation" class="nav-item">
                 <a data-toggle="tab" id="profile_tab_13" role="tab" href="#profile_13" aria-expanded="false"> خدمات الصيانه الخارجيه </a>
             </li>
-            <li role="presentation" class="">
+            <li role="presentation" class="nav-item">
                 <a data-toggle="tab" id="profile_tab_19" role="tab" href="#profile_19" aria-expanded="false">  الجرد الفعلى </a>
             </li>
-            <li role="presentation" class="">
+            <li role="presentation" class="nav-item">
             <a data-toggle="tab" id="profile_tab_11" role="tab" href="#profile_11" aria-expanded="false">مصروفات المركبات </a>
             </li>
-            {{--<li role="presentation" class="">--}}
+            {{--<li role="presentation" class="nav-item">--}}
             {{--<a data-toggle="tab" id="profile_tab_18" role="tab" href="#profile_18" aria-expanded="false">  الموردين </a>--}}
             {{--</li>--}}
 
-            {{--<li role="presentation" class="">--}}
+            {{--<li role="presentation" class="nav-item">--}}
             {{--<a data-toggle="tab" id="profile_tab_14" role="tab" href="#profile_14" aria-expanded="false"> صاحب العهده </a>--}}
             {{--</li>--}}
-            {{--<li role="presentation" class="">--}}
+            {{--<li role="presentation" class="nav-item">--}}
             {{--<a data-toggle="tab" id="profile_tab_15" role="tab" href="#profile_15" aria-expanded="false"> المحاسب </a>--}}
             {{--</li>--}}
-            {{--<li role="presentation" class="">--}}
+            {{--<li role="presentation" class="nav-item">--}}
             {{--<a data-toggle="tab" id="profile_tab_16" role="tab" href="#profile_16" aria-expanded="false"> الأداره </a>--}}
             {{--</li>--}}
-            {{--<li role="presentation" class="">--}}
+            {{--<li role="presentation" class="nav-item">--}}
             {{--<a data-toggle="tab" id="profile_tab_17" role="tab" href="#profile_17" aria-expanded="false"> المشترى </a>--}}
             {{--</li>--}}
         </ul>
 
         <div class="row">
-            <div class="tab-content" id="myTabContent_10">
+            <div class="tab-content " id="myTabContent_10">
 
                 <div id="home_10" class="tab-pane fade active in" role="tabpanel">
                     <div class="col-md-12">
@@ -387,12 +387,6 @@
                         </div>
                     </div>
                 </div>
-
-
-
-
-
-
 
 
                 <div id="profile_11" class="tab-pane fade" role="tabpanel">
@@ -982,7 +976,17 @@
 
 
 @section('addScripts')
-
+    <script>
+        $(document).ready(function(){
+            $('a[data-toggle="tab"]').on('show.bs.tab', function(e) {
+                localStorage.setItem('activeTab', $(e.target).attr('href'));
+            });
+            var activeTab = localStorage.getItem('activeTab');
+            if(activeTab){
+                $('#myTab a[href="' + activeTab + '"]').tab('show');
+            }
+        });
+    </script>
     <script>
         var today = new Date();
         today.setDate(today.getDate());

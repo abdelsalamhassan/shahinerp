@@ -21,31 +21,31 @@
 @section('pageContent')
 
 
-    <div class="pills-struct vertical-pills mt-40 ">
+    <div class="pills-struct vertical-pills mt-40 nav nav-tabs" id="myTab">
 
             <ul role="tablist" @if(App::getLocale() == 'en') class="nav nav-pills ver-nav-pills  pull-left col-sm-2"
                 @else class="nav nav-pills ver-nav-pills  pull-left col-sm-2" @endif  id="myTabs_10">
-                <li class="active" role="presentation">
+                <li class="nav-item" role="presentation">
                     <a aria-expanded="true" data-toggle="tab" role="tab" id="home_tab_10" href="#home_10">المدخلات
                         اليوميه </a>
                 </li>
-                <li role="presentation" class="">
+                <li role="presentation" class="nav-item">
                     <a data-toggle="tab" id="profile_tab_10" role="tab" href="#profile_10" aria-expanded="false">المخرجات
                         اليوميه</a>
                 </li>
-                <li role="presentation" class="">
+                <li role="presentation" class="nav-item">
                     <a data-toggle="tab" id="profile_tab_11" role="tab" href="#profile_11" aria-expanded="false">أمين
                         المستودع</a>
                 </li>
-                <li role="presentation" class="">
+                <li role="presentation" class="nav-item">
                     <a data-toggle="tab" id="profile_tab_12" role="tab" href="#profile_12" aria-expanded="false">
                         الموردين </a>
                 </li>
-                <li role="presentation" class="">
+                <li role="presentation" class="nav-item">
                     <a data-toggle="tab" id="profile_tab_13" role="tab" href="#profile_13" aria-expanded="false">
                         الأصناف </a>
                 </li>
-                <li role="presentation" class="">
+                <li role="presentation" class="nav-item">
                     <a data-toggle="tab" id="profile_tab_14" role="tab" href="#profile_14" aria-expanded="false"> صاحب
                         العهده </a>
                 </li>
@@ -53,15 +53,15 @@
                     {{--<a data-toggle="tab" id="profile_tab_15" role="tab" href="#profile_15" aria-expanded="false">--}}
                         {{--المحاسب </a>--}}
                 {{--</li>--}}
-                <li role="presentation" class="">
+                <li role="presentation" class="nav-item">
                     <a data-toggle="tab" id="profile_tab_16" role="tab" href="#profile_16" aria-expanded="false">
                         الأداره </a>
                 </li>
-                <li role="presentation" class="">
+                <li role="presentation" class="nav-item">
                     <a data-toggle="tab" id="profile_tab_17" role="tab" href="#profile_17" aria-expanded="false">
                         المشترى </a>
                 </li>
-                <li role="presentation" class="">
+                <li role="presentation" class="nav-item">
                     <a data-toggle="tab" id="profile_tab_18" role="tab" href="#profile_18" aria-expanded="false">
                         الجرد الفعلى </a>
                 </li>
@@ -233,13 +233,13 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <br><br>
-                                            <div class="form-group ">
-                                                <input type="text" name="employee_cost" class="form-control "
-                                                       value="{{ old('employee_cost') }}">
-                                                <label for="employee_cost" class="control-label mb-10 text-left">
-                                                    Employee Cost </label>
-                                            </div>
+                                            {{--<br><br>--}}
+                                            {{--<div class="form-group ">--}}
+                                                {{--<input type="text" name="employee_cost" class="form-control "--}}
+                                                       {{--value="{{ old('employee_cost') }}">--}}
+                                                {{--<label for="employee_cost" class="control-label mb-10 text-left">--}}
+                                                    {{--Employee Cost </label>--}}
+                                            {{--</div>--}}
                                             <!-- ------------------------------------------------------->
                                         </form>
                                     </div>
@@ -958,7 +958,17 @@
 
 
 @section('addScripts')
-
+    <script>
+        $(document).ready(function(){
+            $('a[data-toggle="tab"]').on('show.bs.tab', function(e) {
+                localStorage.setItem('activeTab', $(e.target).attr('href'));
+            });
+            var activeTab = localStorage.getItem('activeTab');
+            if(activeTab){
+                $('#myTab a[href="' + activeTab + '"]').tab('show');
+            }
+        });
+    </script>
     <script>
         var today = new Date();
         today.setDate(today.getDate());

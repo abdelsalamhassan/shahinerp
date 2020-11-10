@@ -17,38 +17,38 @@
 @endsection
 
 @section('pageContent')
-    <div class="pills-struct vertical-pills mt-40 ">
+    <div class="pills-struct vertical-pills mt-40 nav nav-tabs " id="myTab">
         <ul role="tablist" @if(App::getLocale() == 'en') class="nav nav-pills ver-nav-pills  pull-left col-sm-2"
             @else class="nav nav-pills ver-nav-pills  pull-left col-sm-2" @endif  id="myTabs_10">
             <li class="active" role="presentation">
-                <a aria-expanded="true" data-toggle="tab" role="tab" id="home_tab_10" href="#home_10">المدخلات
+                <a aria-expanded="true" class="nav-link active" data-toggle="tab" role="tab" id="home_tab_10" href="#home_10">المدخلات
                     اليوميه </a>
             </li>
-            <li role="presentation" class="">
-                <a data-toggle="tab" id="profile_tab_10" role="tab" href="#profile_10" aria-expanded="false">المخرجات
+            <li role="presentation" class="nav-item">
+                <a data-toggle="tab" id="profile_tab_10" class="nav-link" role="tab" href="#profile_10" aria-expanded="false">المخرجات
                     اليوميه</a>
             </li>
-            <li role="presentation" class="">
-                <a data-toggle="tab" id="profile_tab_11" role="tab" href="#profile_11" aria-expanded="false">
+            <li role="presentation" class="nav-item">
+                <a data-toggle="tab" id="profile_tab_11" class="nav-link" role="tab" href="#profile_11" aria-expanded="false">
                     الموردين </a>
             </li>
-            <li role="presentation" class="">
-                <a data-toggle="tab" id="profile_tab_12" role="tab" href="#profile_12" aria-expanded="false"> أمين
+            <li role="presentation" class="nav-item">
+                <a data-toggle="tab" id="profile_tab_12" class="nav-link" role="tab" href="#profile_12" aria-expanded="false"> أمين
                     المستودع </a>
             </li>
             {{--<li role="presentation" class="">--}}
                 {{--<a data-toggle="tab" id="profile_tab_13" role="tab" href="#profile_13" aria-expanded="false">--}}
                     {{--المحاسب </a>--}}
             {{--</li>--}}
-            <li role="presentation" class="">
-                <a data-toggle="tab" id="profile_tab_15" role="tab" href="#profile_15" aria-expanded="false">
+            <li role="presentation" class="nav-item">
+                <a data-toggle="tab" id="profile_tab_15" class="nav-link" role="tab" href="#profile_15" aria-expanded="false">
                     تقرير ماكينه </a>
             </li>
-            <li role="presentation" class="">
-                <a data-toggle="tab" id="profile_tab_16" role="tab" href="#profile_16" aria-expanded="false">تقرير موقع </a>
+            <li role="presentation" class="nav-item">
+                <a data-toggle="tab" id="profile_tab_16" class="nav-link" role="tab" href="#profile_16" aria-expanded="false">تقرير موقع </a>
             </li>
-            <li role="presentation" class="">
-                <a data-toggle="tab" id="profile_tab_11" role="tab" href="#profile_11"
+            <li role="presentation" class="nav-item">
+                <a data-toggle="tab" id="profile_tab_14" class="nav-link" role="tab" href="#profile_14"
                    aria-expanded="false">الأداره </a>
             </li>
         </ul>
@@ -617,7 +617,7 @@
                                         <form class="form-inline" method="post" action="{{url('/maintenance')}}/machine_report">
                                             @csrf
                                             <select name="machine" class="select2 form-control">
-                                                <option value="">أسماء الماكينات</option>
+                                                <option value="all">أسماء الماكينات</option>
                                                 @foreach($machines as $machine)
                                                     <option value="{{$machine->id}}">{{$machine->machine_name_en}}</option>
                                                 @endforeach
@@ -626,8 +626,8 @@
                                             <select class="select2 form-control demoselect" id="demo15" name="type">
 
                                                 {{--<option value="">نــــوع التقرير</option>--}}
-                                                <option value="all" > الكـــــــل</option>
-                                                <option value="date"> مــــدة محددة</option>
+                                                <option value="all"  > الكـــــــل</option>
+                                                <option value="date" > مــــدة محددة</option>
 
 
                                             </select><br><br>
@@ -689,6 +689,104 @@
                 </div>
 
                 {{----************              **********************----}}
+                {{----************              **********************----}}
+                <div id="profile_16" class="tab-pane fade" role="tabpanel">
+                    <div class="col-md-12">
+                        <div class="panel panel-default border-panel card-view">
+                            <div class="panel-heading">
+                                <div class="pull-left">
+                                    <h6 class="panel-title txt-dark">المواقع</h6>
+                                </div>
+                                <div class="pull-right">
+                                    <a class="pull-left inline-block mr-15" data-toggle="" href="#"
+                                       aria-expanded="true">
+                                        <i class="zmdi zmdi-chevron-down"></i>
+                                        <i class="zmdi zmdi-chevron-up"></i>
+                                    </a>
+                                </div>
+                                <div class="clearfix">طلب تقرير موقع</div>
+                            </div>
+                            <div class="panel-wrapper " id="">
+                                <div class="panel-body">
+
+                                    <div align="center">
+
+                                        <form class="form-inline" method="post" action="{{url('/maintenance')}}/location_report">
+                                            @csrf
+                                            <select name="location" class="select2 form-control">
+                                                <option value="all">أسماء المواقع</option>
+                                                @foreach($locations as $location)
+                                                    <option value="{{$location->id}}">{{$location->en_name}}</option>
+                                                @endforeach
+                                            </select><br><br>
+
+                                            <select class="select2 form-control demoselect" id="demo16" name="type">
+
+                                                {{--<option value="">نــــوع التقرير</option>--}}
+                                                <option value="all"  > الكـــــــل</option>
+                                                <option value="date" > مــــدة محددة</option>
+
+
+                                            </select><br><br>
+
+                                            <!-----------------                  Pick date                   -------------->
+                                            <div class="row ">
+                                                <div class='input-group date select_date2 datetimepicker1'>
+                                                    <input type='text' name="start_date" class="form-control"
+                                                           placeholder="تاريخ بداية التقرير"/>
+                                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                                </div>
+
+                                                <div class='input-group date select_date2 datetimepicker1'>
+                                                    <input type='text' name="end_date" class="form-control"
+                                                           placeholder="تاريخ نهاية التقرير"/>
+                                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                                </div>
+                                            </div>
+
+                                            <br>
+                                            <div class="form-group">
+                                                <div class='col-sm-12'>
+                                                    <div class="form-group">
+                                                        <div class="checkbox checkbox-danger">
+                                                            <input type="checkbox" name="export_xls" value='true'>
+                                                            <label for="checkbox_1"><span class="fa fa-file-excel-o"> Excel </span></label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            {{--<div class="form-group">--}}
+                                            {{--<div class="checkbox checkbox-danger">--}}
+                                            {{--<input type="checkbox" id="chck_total_locations"--}}
+                                            {{--name="chck_total_locations" value="1">--}}
+                                            {{--<label for="chck_total_locations"> اجمالى تقرير  </label>--}}
+                                            {{--</div>--}}
+                                            {{--</div>--}}
+                                            <br>
+                                            <br><br>
+
+                                            <button
+                                                    class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
+                                                <span class="btn-text"> تقرير الموقع </span>
+                                                <span class="fa fa-file-text"></span>
+
+                                            </button>
+
+                                        </form>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {{----************              **********************----}}
+
 
 
 
@@ -1031,7 +1129,17 @@
 
 
 @section('addScripts')
-
+    <script>
+        $(document).ready(function(){
+            $('a[data-toggle="tab"]').on('show.bs.tab', function(e) {
+                localStorage.setItem('activeTab', $(e.target).attr('href'));
+            });
+            var activeTab = localStorage.getItem('activeTab');
+            if(activeTab){
+                $('#myTab a[href="' + activeTab + '"]').tab('show');
+            }
+        });
+    </script>
     <script>
         var today = new Date();
         today.setDate(today.getDate());

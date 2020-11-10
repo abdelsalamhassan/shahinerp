@@ -94,9 +94,9 @@
                     @endforeach
                     {{$total}} <br><br>
                 </p>
-                <p style="color: #9e1847;   font-size: 16px; text-align: center" > تكلفة الموظف الواحد فى اليوم الواحد ---
-                    {{ ( $total /  $day_number  ) / $employee_cost }}
-                </p>
+                {{--<p style="color: #9e1847;   font-size: 16px; text-align: center" > تكلفة الموظف الواحد فى اليوم الواحد -----}}
+                    {{--{{ ( $total /  $day_number  ) / $employee_cost }}--}}
+                {{--</p>--}}
             </th>
 
         </tr>
