@@ -133,6 +133,7 @@
                                 @endif
                             @endforeach
                             {{$total}}
+                           @endphp
                         </p>
                     </th>
                 </tr>

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar">
 <head>
-    <title>Purchase Request</title>
+    <title>Maintenance Reports</title>
     <style>
         @page {
             size: A4;

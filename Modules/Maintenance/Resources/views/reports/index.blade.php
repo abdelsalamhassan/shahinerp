@@ -51,6 +51,10 @@
                 <a data-toggle="tab" id="profile_tab_14" class="nav-link" role="tab" href="#profile_14"
                    aria-expanded="false">الأداره </a>
             </li>
+            <li role="presentation" class="nav-item">
+                <a data-toggle="tab" id="profile_tab_14" class="nav-link" role="tab" href="#profile_18"
+                   aria-expanded="false">الجرد الفعلي </a>
+            </li>
         </ul>
         {{--********    Entries And Issues Report     ******--}}
         <div class="row">
@@ -60,7 +64,7 @@
                         <div class="panel panel-default border-panel card-view">
                             <div class="panel-heading">
                                 <div class="pull-left">
-                                    <h6 class="panel-title txt-dark">المدخلات اليومية </h6>
+                                    <h6 class="panel-title txt-dark">المدخلات اليومية</h6>
                                 </div>
                                 <div class="pull-right">
                                     <a class="pull-left inline-block mr-15" data-toggle="" href=""
@@ -787,7 +791,72 @@
 
                 {{----************              **********************----}}
 
+                <div id="profile_18" class="tab-pane fade" role="tabpanel">
+                    <div class="col-md-12">
+                        <div class="panel panel-default border-panel card-view">
+                            <div class="panel-heading">
+                                <div class="pull-left">
+                                    <h6 class="panel-title txt-dark">الجــرد الفعلــي </h6>
+                                </div>
+                                <div class="pull-right">
+                                    <a class="pull-left inline-block mr-15"
+                                       aria-expanded="true">
+                                        <i class="zmdi zmdi-chevron-down"></i>
+                                        <i class="zmdi zmdi-chevron-up"></i>
+                                    </a>
+                                </div>
+                                <div class="clearfix">تقرير جرد الفعلي بالتاريخ</div>
+                            </div>
+                            <div class="panel-wrapper">
+                                <div class="panel-body">
 
+                                    <div align="center">
+
+                                        <form class="form-inline" method="post"
+                                              action="{{url('/maintenance')}}/audit_report">
+                                            @csrf
+                                            @method('POST')
+                                            <br><br>
+                                            <div class='input-group  col-md-6 datetimepickerDate'>
+                                                <input type='text' name="date" class="form-control" placeholder="تاريخ التقرير"/>
+                                                <span class="input-group-addon">
+                                                <span class="glyphicon glyphicon-calendar"></span>
+                                                </span>
+                                            </div>
+
+                                            <br><br><br>
+
+                                            <!-----------------                  Pick date                      -------------->
+
+                                            <br>
+                                            <div class="form-group">
+                                                <div class='col-sm-12'>
+                                                    <div class="form-group">
+                                                        <div class="checkbox checkbox-danger">
+                                                            <input type="checkbox" name="export_xls" value='true'>
+                                                            <label for="export_xls"><span
+                                                                        class="fa fa-file-excel-o"> Excel </span></label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <br>
+                                            <br><br>
+                                            <!--------------------------------------------------------------------------------->
+                                            <button
+                                                    class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
+                                                <span class="btn-text">تقرير المواد </span>
+                                                <span class="fa fa-file-text"></span>
+
+                                            </button>
+                                        </form>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
 
 

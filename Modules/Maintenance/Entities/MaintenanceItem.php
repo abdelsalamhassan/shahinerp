@@ -5,6 +5,8 @@ namespace Modules\Maintenance\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Modules\Management\Entities\User;
 use Modules\Vms\Entities\PurchaseRequestItem;
+use Illuminate\Http\Request;
+
 
 class MaintenanceItem extends Model
 {
@@ -14,6 +16,10 @@ class MaintenanceItem extends Model
         'price',
         'total_issue_price',
         'total_entry_price',
+        'secondary_quantity_by_date',
+        'price_by_date',
+        'total_issue_price_by_date',
+        'total_entry_price_by_date',
     ];
 
 
@@ -73,7 +79,7 @@ class MaintenanceItem extends Model
     public function getPriceAttribute()
     {
         return $this->entries()
-                ->selectRaw('SUM(available_secondary_quantity * secondary_unit_price) as available_price')
+                ->selectRaw('SUM(price_with_taxes/available_secondary_quantity) as available_price')
                 ->first()->available_price;
     }
 
@@ -84,11 +90,56 @@ class MaintenanceItem extends Model
 
     public function getTotalEntryPriceAttribute()
     {
-        return doubleval($this->entries()->sum('total_price'));
+        return doubleval($this->entries()->sum('price_with_taxes'));
     }
 
     public function purchaseRequestItem()
     {
         return $this->hasMany(PurchaseRequestItem::class);
     }
+
+
+    ////////////////////////Start Reports Date Collections/////////////////////////////
+    public function entriesByDate()
+    {
+        if (request()->date) {
+             return $this->entries()->whereHas('MaintenanceInvoice', function ($query) {
+                $query->where('invoice_date', '<=', request()->date);
+            });
+        }
+    }
+
+    public function getTotalEntryPriceByDateAttribute()
+    {
+        return doubleval($this->entriesByDate()->sum('price_with_taxes'));
+    }
+
+    public function getPriceByDateAttribute()
+    {
+        return doubleval($this->entriesByDate()->selectRaw('SUM(price_with_taxes/available_secondary_quantity) as available_price')
+        ->first()->available_price);
+    }
+
+    public function getSecondaryQuantityByDateAttribute()
+    {
+        return doubleval($this->entriesByDate()->sum('available_secondary_quantity'));
+    }
+
+    public function issuesByDate()
+    {
+        if(request()->date){
+            return $this->issues()->whereHas('issueOrder', function ($query) {
+                $query->where('date','<=',request()->date);
+            });
+        }
+       
+    }
+
+    public function getTotalIssuePriceByDateAttribute()
+    {
+        return doubleval($this->issuesByDate()->sum('total_price'));
+    }
+   
+    ////////////////////////End Reports Date Collections/////////////////////////////
+
 }
