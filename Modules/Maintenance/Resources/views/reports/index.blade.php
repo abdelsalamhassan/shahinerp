@@ -617,7 +617,7 @@
                                         <form class="form-inline" method="post" action="{{url('/maintenance')}}/machine_report">
                                             @csrf
                                             <select name="machine" class="select2 form-control">
-                                                <option value="">أسماء الماكينات</option>
+                                                <option value="all">أسماء الماكينات</option>
                                                 @foreach($machines as $machine)
                                                     <option value="{{$machine->id}}">{{$machine->machine_name_en}}</option>
                                                 @endforeach
@@ -626,8 +626,8 @@
                                             <select class="select2 form-control demoselect" id="demo15" name="type">
 
                                                 {{--<option value="">نــــوع التقرير</option>--}}
-                                                <option value="all" > الكـــــــل</option>
-                                                <option value="date"> مــــدة محددة</option>
+                                                <option value="all"  > الكـــــــل</option>
+                                                <option value="date" > مــــدة محددة</option>
 
 
                                             </select><br><br>
@@ -689,6 +689,104 @@
                 </div>
 
                 {{----************              **********************----}}
+                {{----************              **********************----}}
+                <div id="profile_16" class="tab-pane fade" role="tabpanel">
+                    <div class="col-md-12">
+                        <div class="panel panel-default border-panel card-view">
+                            <div class="panel-heading">
+                                <div class="pull-left">
+                                    <h6 class="panel-title txt-dark">المواقع</h6>
+                                </div>
+                                <div class="pull-right">
+                                    <a class="pull-left inline-block mr-15" data-toggle="" href="#"
+                                       aria-expanded="true">
+                                        <i class="zmdi zmdi-chevron-down"></i>
+                                        <i class="zmdi zmdi-chevron-up"></i>
+                                    </a>
+                                </div>
+                                <div class="clearfix">طلب تقرير موقع</div>
+                            </div>
+                            <div class="panel-wrapper " id="">
+                                <div class="panel-body">
+
+                                    <div align="center">
+
+                                        <form class="form-inline" method="post" action="{{url('/maintenance')}}/location_report">
+                                            @csrf
+                                            <select name="location" class="select2 form-control">
+                                                <option value="all">أسماء المواقع</option>
+                                                @foreach($locations as $location)
+                                                    <option value="{{$location->id}}">{{$location->en_name}}</option>
+                                                @endforeach
+                                            </select><br><br>
+
+                                            <select class="select2 form-control demoselect" id="demo16" name="type">
+
+                                                {{--<option value="">نــــوع التقرير</option>--}}
+                                                <option value="all"  > الكـــــــل</option>
+                                                <option value="date" > مــــدة محددة</option>
+
+
+                                            </select><br><br>
+
+                                            <!-----------------                  Pick date                   -------------->
+                                            <div class="row ">
+                                                <div class='input-group date select_date2 datetimepicker1'>
+                                                    <input type='text' name="start_date" class="form-control"
+                                                           placeholder="تاريخ بداية التقرير"/>
+                                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                                </div>
+
+                                                <div class='input-group date select_date2 datetimepicker1'>
+                                                    <input type='text' name="end_date" class="form-control"
+                                                           placeholder="تاريخ نهاية التقرير"/>
+                                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                                </div>
+                                            </div>
+
+                                            <br>
+                                            <div class="form-group">
+                                                <div class='col-sm-12'>
+                                                    <div class="form-group">
+                                                        <div class="checkbox checkbox-danger">
+                                                            <input type="checkbox" name="export_xls" value='true'>
+                                                            <label for="checkbox_1"><span class="fa fa-file-excel-o"> Excel </span></label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            {{--<div class="form-group">--}}
+                                            {{--<div class="checkbox checkbox-danger">--}}
+                                            {{--<input type="checkbox" id="chck_total_locations"--}}
+                                            {{--name="chck_total_locations" value="1">--}}
+                                            {{--<label for="chck_total_locations"> اجمالى تقرير  </label>--}}
+                                            {{--</div>--}}
+                                            {{--</div>--}}
+                                            <br>
+                                            <br><br>
+
+                                            <button
+                                                    class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
+                                                <span class="btn-text"> تقرير الموقع </span>
+                                                <span class="fa fa-file-text"></span>
+
+                                            </button>
+
+                                        </form>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                {{----************              **********************----}}
+
 
 
 

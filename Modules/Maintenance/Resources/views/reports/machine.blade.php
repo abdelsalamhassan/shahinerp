@@ -168,7 +168,7 @@
             </th>
             <th class="second_head_table" style="text-align:center;">
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">  رقم الطلب </p>
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">ٌ Request Number  </p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">Request Number  </p>
             </th>
             <th class="second_head_table" style="text-align:center;">
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> تاريخ الطلب </p>
