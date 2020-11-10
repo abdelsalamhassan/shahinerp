@@ -17,38 +17,38 @@
 @endsection
 
 @section('pageContent')
-    <div class="pills-struct vertical-pills mt-40 ">
+    <div class="pills-struct vertical-pills mt-40 nav nav-tabs " id="myTab">
         <ul role="tablist" @if(App::getLocale() == 'en') class="nav nav-pills ver-nav-pills  pull-left col-sm-2"
             @else class="nav nav-pills ver-nav-pills  pull-left col-sm-2" @endif  id="myTabs_10">
             <li class="active" role="presentation">
-                <a aria-expanded="true" data-toggle="tab" role="tab" id="home_tab_10" href="#home_10">المدخلات
+                <a aria-expanded="true" class="nav-link active" data-toggle="tab" role="tab" id="home_tab_10" href="#home_10">المدخلات
                     اليوميه </a>
             </li>
-            <li role="presentation" class="">
-                <a data-toggle="tab" id="profile_tab_10" role="tab" href="#profile_10" aria-expanded="false">المخرجات
+            <li role="presentation" class="nav-item">
+                <a data-toggle="tab" id="profile_tab_10" class="nav-link" role="tab" href="#profile_10" aria-expanded="false">المخرجات
                     اليوميه</a>
             </li>
-            <li role="presentation" class="">
-                <a data-toggle="tab" id="profile_tab_11" role="tab" href="#profile_11" aria-expanded="false">
+            <li role="presentation" class="nav-item">
+                <a data-toggle="tab" id="profile_tab_11" class="nav-link" role="tab" href="#profile_11" aria-expanded="false">
                     الموردين </a>
             </li>
-            <li role="presentation" class="">
-                <a data-toggle="tab" id="profile_tab_12" role="tab" href="#profile_12" aria-expanded="false"> أمين
+            <li role="presentation" class="nav-item">
+                <a data-toggle="tab" id="profile_tab_12" class="nav-link" role="tab" href="#profile_12" aria-expanded="false"> أمين
                     المستودع </a>
             </li>
             {{--<li role="presentation" class="">--}}
                 {{--<a data-toggle="tab" id="profile_tab_13" role="tab" href="#profile_13" aria-expanded="false">--}}
                     {{--المحاسب </a>--}}
             {{--</li>--}}
-            <li role="presentation" class="">
-                <a data-toggle="tab" id="profile_tab_15" role="tab" href="#profile_15" aria-expanded="false">
+            <li role="presentation" class="nav-item">
+                <a data-toggle="tab" id="profile_tab_15" class="nav-link" role="tab" href="#profile_15" aria-expanded="false">
                     تقرير ماكينه </a>
             </li>
-            <li role="presentation" class="">
-                <a data-toggle="tab" id="profile_tab_16" role="tab" href="#profile_16" aria-expanded="false">تقرير موقع </a>
+            <li role="presentation" class="nav-item">
+                <a data-toggle="tab" id="profile_tab_16" class="nav-link" role="tab" href="#profile_16" aria-expanded="false">تقرير موقع </a>
             </li>
-            <li role="presentation" class="">
-                <a data-toggle="tab" id="profile_tab_11" role="tab" href="#profile_11"
+            <li role="presentation" class="nav-item">
+                <a data-toggle="tab" id="profile_tab_14" class="nav-link" role="tab" href="#profile_14"
                    aria-expanded="false">الأداره </a>
             </li>
         </ul>
@@ -1031,7 +1031,17 @@
 
 
 @section('addScripts')
-
+    <script>
+        $(document).ready(function(){
+            $('a[data-toggle="tab"]').on('show.bs.tab', function(e) {
+                localStorage.setItem('activeTab', $(e.target).attr('href'));
+            });
+            var activeTab = localStorage.getItem('activeTab');
+            if(activeTab){
+                $('#myTab a[href="' + activeTab + '"]').tab('show');
+            }
+        });
+    </script>
     <script>
         var today = new Date();
         today.setDate(today.getDate());
