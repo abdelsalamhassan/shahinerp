@@ -57,6 +57,7 @@ return [
     'storages' => 'Storages',
     'edit_storage' => 'Edit Storage',
     'storage' => 'Storage',
+
     'check_store' => 'Check Store',
 
     //Shelves
