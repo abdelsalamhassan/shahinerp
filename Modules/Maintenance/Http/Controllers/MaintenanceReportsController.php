@@ -8,6 +8,7 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Modules\Maintenance\Entities\MaintenanceIssueOrder;
+use Modules\Maintenance\Entities\MaintenanceJobOrder;
 use Modules\Maintenance\Entities\MaintenanceMachine;
 use Modules\Maintenance\Entities\MaintenanceRequest;
 use Modules\Maintenance\Entities\MaintenanceWorkLocation;
@@ -18,6 +19,7 @@ use Modules\Maintenance\Entities\MaintenanceIssue;
 use Modules\Maintenance\Entities\MaintenanceSupplier;
 use Modules\Maintenance\Transformers\EntriesReportCollection;
 use Modules\Maintenance\Transformers\IssuesReportCollection;
+use Modules\Maintenance\Transformers\LocationJobOrderReportCollection;
 use Modules\Maintenance\Transformers\MachineRequestsReportCollection;
 use Modules\Management\Entities\User;
 use Illuminate\Support\Collection;
@@ -320,17 +322,14 @@ class MaintenanceReportsController extends Controller
             'end_date' => 'required_if:type,date|date|after_or_equal:start_date|nullable',
         ]);
         $is_totals_report = $request->chck_total_machines;
-//        $machine = MaintenanceMachine::findOrFail($request->machine);
-
-        if ($is_totals_report)
-        {
-//            $total_machines = MaintenanceRequest::where('is_closed' , 1 )->where('maintenance_machine_id' , $machine['id'])->get();
+        $machine = MaintenanceMachine::findOrFail($request->machine);
+//        if ($is_totals_report)
+//        {
+//            $total_machines = MaintenanceRequest::where('is_closed' , 1 )->get();
 //            return view('maintenance::reports.machine',compact('machine','total_machines','is_totals_report'));
-        }
-
-        else
-        {
-
+//        }
+//        else
+//        {
             if ($request->type == 'date')
             {
                 $machine_requests = MaintenanceRequest::where('is_closed' , 1 )->where('maintenance_machine_id', $request->machine)
@@ -345,14 +344,50 @@ class MaintenanceReportsController extends Controller
             if ($request->export_xls) {
                 return (new MachineRequestsReportCollection($machine_requests))
                     ->downloadExcel(
-                        'SuppliersReport.xlsx',
+                        'MachineReport.xlsx',
                         $writerType = null,
                         $headings = true
                     );
             }
+//        }
+        return view('maintenance::reports.machine',compact('machine_requests','machine','is_totals_report'));
+    }
+
+    public function locationReport(Request $request)
+    {
+        if (!Auth::user()->hasPermission('Maintenance Reports', 'Read')) {
+            abort(403);
         }
 
-        return view('maintenance::reports.machine',compact('machine_requests','machine','is_totals_report'));
+        $request->validate([
+            'location' => 'required|integer',
+            'type' => 'required|string',
+            'start_date' => 'required_if:type,date|date||nullable',
+            'end_date' => 'required_if:type,date|date|after_or_equal:start_date|nullable',
+        ]);
+        $is_totals_report = $request->chck_total_locations;
+        $location = MaintenanceWorkLocation::findOrFail($request->location);
+
+            if ($request->type == 'date')
+            {
+                $location_job_order = MaintenanceJobOrder::where('is_closed' , 1 )->where('location_id', $request->location)
+                    ->whereBetween('job_order_date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
+                    ->with('location')->get();
+            }
+            else
+            {
+                $location_job_order = MaintenanceJobOrder::where('is_closed' , 1 )->where('location_id', $request->location)->with('location')->get();
+            }
+
+            if ($request->export_xls) {
+                return (new LocationJobOrderReportCollection($location_job_order))
+                    ->downloadExcel(
+                        'LocationReport.xlsx',
+                        $writerType = null,
+                        $headings = true
+                    );
+            }
+        return view('maintenance::reports.location',compact('location_job_order','location','is_totals_report'));
     }
 
 

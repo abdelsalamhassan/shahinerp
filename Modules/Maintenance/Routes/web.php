@@ -194,6 +194,7 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     Route::post('/finantial_report', 'MaintenanceReportsController@finantialReport');
 
     Route::post('/machine_report', 'MaintenanceReportsController@machineReport');
+    Route::post('/location_report', 'MaintenanceReportsController@locationReport');
 
 
 
