@@ -30,7 +30,7 @@
                         <div class="form-wrap">
                             <form action="{{url('/maintenance')}}/Invoices/{{$purchaseInvoice->id}}/addItem" method="post">
                                 @csrf
-                                
+
                                 <div class="form-body col-md-12">
                                     <div class="row">
                                         <div class="form-group col-md-5">
@@ -86,8 +86,8 @@
                                         </div>
                                         {{--           End of Item Shelve       --}}
                                     </div>
-                                    
-                                    <div class="row">       
+
+                                    <div class="row">
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.QuantityPrimaryUnit')}}</label>
                                             <input name="primary_unit_quantity" id="primary_unit_quantity" type="text" step="0.0001" required class="form-control input-sm" value="@if(old('primary_unit_quantity')){{ old('primary_unit_quantity') }}@else{{'1'}}@endif" >
@@ -114,7 +114,7 @@
                                         </div>
                                     </div>
 
-                                   
+
                                     <div class="row">
                                         <div class="form-group col-md-6 pull-left">
                                             <label class="form-group  mb-20 pull-left col-sm-3 control-label" > {{__('maintenance::maintenance.discounted')}}</label>
@@ -136,7 +136,7 @@
                                         </div>
                                     </div>
 
-                                    
+
 
                                     <div class="row">
                                         <div class="form-group col-md-6 pull-left">
@@ -152,7 +152,7 @@
                                             <label class="control-label mb-6">{{__('maintenance::maintenance.taxes')}}</label>
                                             <select name="tax[]" id="tax" class="select2 select2-multiple hide" multiple="multiple" data-placeholder="Choose">
                                                 @forelse($taxes as $key=>$value)
-                                                
+
                                                 <optgroup label="{{$key}}">
                                                     @forelse($value as $tax)
                                                 <option value="{{$tax->id}}" tax="{{$tax->tax}}" type="{{$tax->tax_type}}" {{ collect(old('tax'))->contains($tax->id) ? 'selected':'' }} {{ $purchaseInvoice->invoiceTaxes->contains($tax->id) ? 'selected disabled':'' }}>{{$tax->tax}}{{$key == "Percentage" ? "%" : "SAR"}}-{{$tax->ar_name}}-{{$tax->en_name}}</option>
@@ -162,12 +162,12 @@
                                                 </optgroup>
                                                 @empty
                                                 @endforelse
-                                                
+
                                             </select>
                                         </div>
                                     </div>
 
-                                    <div class="row">      
+                                    <div class="row">
                                         <div class="form-group col-md-3 tax hide">
                                             <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.primary_price_with_vat')}}</label>
                                             <input name="primary_price_with_vat" readonly id="primary_price_with_vat" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('primary_price_with_vat')){{ old('primary_price_with_vat') }}@else{{'1'}}@endif" >
@@ -186,7 +186,7 @@
                                         <div class="form-group col-md-3 tax hide">
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.total_with_vat')}}</label>
                                             <input name="vat_total_price" id="vat_total_price" readonly type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('vat_total_price')){{ old('vat_total_price') }}@else{{'1'}}@endif" >
-                                        </div> 
+                                        </div>
                                     </div>
 
                                     <div class="row">
@@ -307,7 +307,7 @@
                                 <td style="width: 10%">{{__('vms::vehicle.sar')}}</td>
                             </tr>
                             <tr>
-                                <td>{{__('vms::vehicle.discount_val')}}</td>
+                                <td>{{__('vms::vehicle.discount_val')}} (Pending : {{floatval($purchaseInvoice->discount)}})</td>
                                     <td class="text-center">{{floatval($purchaseInvoice->entryItems->sum('discount')+$purchaseInvoice->entryItems->sum('invoice_discount'))}}</td>
                                 <td>{{__('vms::vehicle.sar')}}</td>
                             </tr>
@@ -409,8 +409,8 @@
 @section('addCustomScripts')
     <script>
         $(document).ready(function(){
-            
-            // Start OF Initialize Section 
+
+            // Start OF Initialize Section
 
             $('.js-switch-1').each(function() {
                 new Switchery($(this)[0], {
@@ -418,7 +418,7 @@
                 });
             });
 
-           
+
             $(document).on('change', '#storage', function () {
                 var storage = $("#storage").val();
                 $.ajax({
@@ -448,7 +448,7 @@
                 format: 'YYYY-MM-DD'
             });
 
-           
+
             $('button.frm_del_vClassification_submit').click(function(){
                 var clickedButton = $(this);
                 swal({
