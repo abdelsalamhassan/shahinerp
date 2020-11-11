@@ -22,6 +22,7 @@ use Modules\Maintenance\Transformers\EntriesReportCollection;
 use Modules\Maintenance\Transformers\IssuesReportCollection;
 use Modules\Maintenance\Transformers\LocationJobOrderReportCollection;
 use Modules\Maintenance\Transformers\MachineRequestsReportCollection;
+use Modules\Maintenance\Transformers\MaintenanceAuditReportCollection;
 use Modules\Management\Entities\User;
 use Illuminate\Support\Collection;
 
@@ -432,19 +433,18 @@ class MaintenanceReportsController extends Controller
 
        
         $audit = MaintenanceItem::with(['units'])->get();
-        dd($audit[0]->secondary_quantity_by_date);
-
-       
+        $date=$request->date;
+        // dd($audit[0]->secondary_quantity_by_date);
 
         if ($request->export_xls) {
-            return (new AuditReportCollection($audit))
+            return (new MaintenanceAuditReportCollection($audit))
                 ->downloadExcel(
                     'AuditReport.xlsx',
                     $writerType = null,
                     $headings = true
                 );
         }
-        return view('maintenance::reports.audit',compact(['audit'=>$audit,'date'=>$request->date]));
+        return view('maintenance::reports.audit',compact('audit','date'));
     }
 
 
