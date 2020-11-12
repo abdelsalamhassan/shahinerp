@@ -37,4 +37,15 @@ Route::prefix('strumis')->group(function() {
     Route::put('/enquiries/{enquiry}','EnquiryController@update');
     Route::delete('/enquiries/{enquiry}','EnquiryController@destory');
 
+
+
+    //    Route::resource('/contracts','ContractController');
+    Route::get('/contracts','ContractController@index');
+    Route::get('/contracts/create','ContractController@create');
+    Route::post('/contracts','ContractController@store');
+    Route::get('/contracts/{contract}/edit','ContractController@edit');
+    Route::put('/contracts/{contract}','ContractController@update');
+    Route::delete('/contracts/{contract}','ContractController@destory');
+
+
 });
