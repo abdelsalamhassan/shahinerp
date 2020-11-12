@@ -114,7 +114,7 @@ class MaintenanceEntriesController extends Controller
         //// Calculate VAT And Discount For one Entry which in Entry type Scale
         $entry->total_price = $request->total_price;
         $entry->discount = $request->discount;
-        $entry->price_discount = $request->total_price - $request->discount;
+        $entry->price_discount = $request->total_with_discount;
         $entry->vat_amount = $vatTotalAmount;
         $entry->vat_percentage = $vatTotalPercentage;
         $entry->price_with_taxes =  $totalWithVat;

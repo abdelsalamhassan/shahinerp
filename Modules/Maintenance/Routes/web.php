@@ -57,7 +57,7 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     Route::get('/items/{item}/edit', 'ItemController@edit');
     Route::put('/items/{item}', 'ItemController@update');
     Route::delete('/items/{item}', 'ItemController@destroy');
-    Route::post('items/get_by_storage', 'ItemController@getByStorage');
+    Route::get('/items/{item}', 'ItemController@show');
 
     //Supplier Controller
     Route::get('/suppliers', 'SupplierController@index');
@@ -195,6 +195,9 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
 
     Route::post('/machine_report', 'MaintenanceReportsController@machineReport');
     Route::post('/location_report', 'MaintenanceReportsController@locationReport');
+    Route::post('/audit_report', 'MaintenanceReportsController@auditReport');
+
+    
 
 
 

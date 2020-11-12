@@ -57,6 +57,7 @@ return [
     'storages' => 'Storages',
     'edit_storage' => 'Edit Storage',
     'storage' => 'Storage',
+
     'check_store' => 'Check Store',
 
     //Shelves
@@ -186,7 +187,7 @@ return [
     'vat_percentage' => 'VAT %',
     'total_with_discount' => 'Total With Discount',
     'invoiceTotalDiscount'=>'Invoice Total Discount',
-
+    
 
     //Entries
     'reservation' => 'Reservation',
@@ -342,6 +343,9 @@ return [
     'employeeCost' => 'Employee Cost',
     'finished_at' => 'Finished At',
     'finished_by' => 'Finished By',
+
+    'issuesQuantity' => 'Issues Quantity',
+    'entriesQuantity' => 'Entries Quantity',
 
 
     'Light' => ' Light Mood',
