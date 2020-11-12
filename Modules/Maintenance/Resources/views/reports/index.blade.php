@@ -21,19 +21,19 @@
         <ul role="tablist" @if(App::getLocale() == 'en') class="nav nav-pills ver-nav-pills  pull-left col-sm-2"
             @else class="nav nav-pills ver-nav-pills  pull-left col-sm-2" @endif  id="myTabs_10">
             <li class="active" role="presentation">
-                <a aria-expanded="true" class="nav-link active" data-toggle="tab" role="tab" id="home_tab_10" href="#home_10">المدخلات
+                <a aria-expanded="true" class="nav-link active" data-toggle="tab" role="tab" id="entries_tab" href="#entries">المدخلات
                     اليوميه </a>
             </li>
             <li role="presentation" class="nav-item">
-                <a data-toggle="tab" id="profile_tab_10" class="nav-link" role="tab" href="#profile_10" aria-expanded="false">المخرجات
+                <a data-toggle="tab" id="isues_tab" class="nav-link" role="tab" href="#issues" aria-expanded="false">المخرجات
                     اليوميه</a>
             </li>
             <li role="presentation" class="nav-item">
-                <a data-toggle="tab" id="profile_tab_11" class="nav-link" role="tab" href="#profile_11" aria-expanded="false">
+                <a data-toggle="tab" id="supplier_tab" class="nav-link" role="tab" href="#supplier" aria-expanded="false">
                     الموردين </a>
             </li>
             <li role="presentation" class="nav-item">
-                <a data-toggle="tab" id="profile_tab_12" class="nav-link" role="tab" href="#profile_12" aria-expanded="false"> أمين
+                <a data-toggle="tab" id="store_keeper_tab" class="nav-link" role="tab" href="#store_keeper" aria-expanded="false"> أمين
                     المستودع </a>
             </li>
             {{--<li role="presentation" class="">--}}
@@ -41,14 +41,14 @@
                     {{--المحاسب </a>--}}
             {{--</li>--}}
             <li role="presentation" class="nav-item">
-                <a data-toggle="tab" id="profile_tab_15" class="nav-link" role="tab" href="#profile_15" aria-expanded="false">
+                <a data-toggle="tab" id="machines_tab" class="nav-link" role="tab" href="#machinees" aria-expanded="false">
                     تقرير ماكينه </a>
             </li>
             <li role="presentation" class="nav-item">
-                <a data-toggle="tab" id="profile_tab_16" class="nav-link" role="tab" href="#profile_16" aria-expanded="false">تقرير موقع </a>
+                <a data-toggle="tab" id="locations_tab" class="nav-link" role="tab" href="#locations" aria-expanded="false">تقرير موقع </a>
             </li>
             <li role="presentation" class="nav-item">
-                <a data-toggle="tab" id="profile_tab_14" class="nav-link" role="tab" href="#profile_14"
+                <a data-toggle="tab" id="managment_tab" class="nav-link" role="tab" href="#managment"
                    aria-expanded="false">الأداره </a>
             </li>
             <li role="presentation" class="nav-item">
@@ -59,7 +59,7 @@
         {{--********    Entries And Issues Report     ******--}}
         <div class="row">
             <div class="tab-content" id="myTabContent_10">
-                <div id="home_10" class="tab-pane fade active in" role="tabpanel">
+                <div id="entries" class="tab-pane fade active in" role="tabpanel">
                     <div class="col-md-12">
                         <div class="panel panel-default border-panel card-view">
                             <div class="panel-heading">
@@ -141,7 +141,7 @@
                         </div>
                     </div>
                 </div>
-                <div id="profile_10" class="tab-pane fade" role="tabpanel">
+                <div id="issues" class="tab-pane fade" role="tabpanel">
                     <div class="col-md-12">
                         <div class="panel panel-default border-panel card-view">
                             <div class="panel-heading">
@@ -230,7 +230,7 @@
 
                 {{--******    Supplier And Store Kepper Report    ******--}}
 
-                <div id="profile_11" class="tab-pane fade" role="tabpanel">
+                <div id="supplier" class="tab-pane fade" role="tabpanel">
                     <div class="col-md-12">
                         <div class="panel panel-default border-panel card-view">
                             <div class="panel-heading">
@@ -324,7 +324,7 @@
                         </div>
                     </div>
                 </div>
-                <div id="profile_12" class="tab-pane fade" role="tabpanel">
+                <div id="store_keeper" class="tab-pane fade" role="tabpanel">
                     <div class="col-md-12">
                         <div class="panel panel-default border-panel card-view">
                             <div class="panel-heading">
@@ -504,7 +504,7 @@
                         {{--</div>--}}
                     {{--</div>--}}
                 </div>
-                <div id="profile_14" class="tab-pane fade" role="tabpanel">
+                <div id="managment" class="tab-pane fade" role="tabpanel">
                     <div class="col-md-12">
                         <div class="panel panel-default border-panel card-view">
                             <div class="panel-heading">
@@ -597,7 +597,7 @@
 
 
                 {{----************              **********************----}}
-                <div id="profile_15" class="tab-pane fade" role="tabpanel">
+                <div id="machinees" class="tab-pane fade" role="tabpanel">
                     <div class="col-md-12">
                         <div class="panel panel-default border-panel card-view">
                             <div class="panel-heading">
@@ -694,7 +694,7 @@
 
                 {{----************              **********************----}}
                 {{----************              **********************----}}
-                <div id="profile_16" class="tab-pane fade" role="tabpanel">
+                <div id="locations" class="tab-pane fade" role="tabpanel">
                     <div class="col-md-12">
                         <div class="panel panel-default border-panel card-view">
                             <div class="panel-heading">
