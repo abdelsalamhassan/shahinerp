@@ -44,19 +44,19 @@ class ItemController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Store Items', 'Create')) {
             abort(403);
         }
-        $items = new MaintenanceItem([
-            'item_name_ar' => $request->item_name_ar,
-            'item_name_en' => $request->item_name_en,
-            'itemType' => $request->itemType,
-            'life_span' => $request->lifeSpan,
-            'item_description' => $request->item_description,
-            'item_primary_unit_id' => $request->item_primary_unit_id,
-            'item_secondary_unit_id' => $request->item_secondary_unit_id,
-            'maintenance_machine_id' => $request->maintenance_machine_id,
-            'maintenance_type_id' => $request->maintenance_type_id,
-            'alpha_code' => $request->alpha_code,
-            'added_by' => Auth::id(),
-        ]);
+        $items = new MaintenanceItem();
+        $item->item_name_ar = $request->item_name_ar;
+        $item->item_name_en = $request->item_name_en;
+        $item->itemType = $request->itemType;
+        $item->life_span = $request->lifeSpan;
+        $item->item_description = $request->item_description;
+        $item->item_primary_unit_id = $request->item_primary_unit_id;
+        $item->item_secondary_unit_id = $request->item_secondary_unit_id;
+        $item->maintenance_machine_id = $request->maintenance_machine_id;
+        $item->maintenance_type_id = $request->maintenance_type_id;
+        $item->alpha_code = $request->alpha_code;
+        $item->added_by = Auth::id();
+        
 
         if ($request->hasFile('item_image')) {
             $filePath = $request->file('item_image')->store('public/items_image');

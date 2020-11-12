@@ -48,18 +48,18 @@ class MaintenanceIssuesController extends Controller
 
                 ///////// create issue with total price with issue quantities  //////////
 
-                $issue = MaintenanceIssue::create([
-                    'item_id' => $entry->item_id,
-                    'received_by' => $request->receiver,
-                    'entry_id' => $entry->id,
-                    'issue_order_id' => $issueOrder->id,
-                    'primary_quantity' => $request->quantity / $entry->unit_quantity_coefficient,
-                    'secondary_quantity' => $request->quantity,
-                    'total_price' => $request->quantity * ($entry->price_with_taxes/$entry->secondary_unit_quantity),
-                    'order_paper_serial' => $request->order_paper_serial,
-                    'issue_notes'=>$request->issue_notes,
+                $issue =new MaintenanceIssue();
+                $issue->item_id = $entry->item_id;
+                $issue->received_by = $request->receiver;
+                $issue->entry_id = $entry->id;
+                $issue->issue_order_id = $issueOrder->id;
+                $issue->primary_quantity = $request->quantity / $entry->unit_quantity_coefficient;
+                $issue->secondary_quantity = $request->quantity;
+                $issue->total_price = $request->quantity * ($entry->price_with_taxes/$entry->secondary_unit_quantity);
+                $issue->order_paper_serial = $request->order_paper_serial;
+                $issue->issue_notes=$request->issue_notes;
+                $issue->save();
 
-                ]);
 
                 DB::commit();
                 return back()->with('success_msg', 'تمت عملية صرف المواد بنجاح');

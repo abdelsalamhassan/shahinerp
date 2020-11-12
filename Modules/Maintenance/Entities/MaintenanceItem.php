@@ -16,9 +16,9 @@ class MaintenanceItem extends Model
         'price',
         'total_issue_price',
         'total_entry_price',
-        'avillable_entries_quantity_by_date', //Secondary Unit
+        // 'avillable_entries_quantity_by_date', //Secondary Unit
         'entries_quantity_by_date',           //Secondary Unit
-        'price_by_date',
+        // 'price_by_date',
         'total_issue_price_by_date',  
         'issue_quantity_by_date',             //Secondary Unit
         'total_entry_price_by_date',
@@ -68,7 +68,8 @@ class MaintenanceItem extends Model
 
     public function issues()
     {
-        return $this->hasMany(MaintenanceIssue::class, 'item_id')/*->whereHas('issueOrder', function ($query) {
+        return $this->hasMany(MaintenanceIssue::class, 'item_id')
+        /*->whereHas('issueOrder', function ($query) {
             $query->where('is_saved', 1);
         })*/;
     }
@@ -121,22 +122,22 @@ class MaintenanceItem extends Model
         }
     }
 
-    public function getPriceByDateAttribute()
-    {
-        if ($this->entriesByDate()) {
-            return doubleval($this->entriesByDate()->selectRaw('SUM(price_with_taxes/secondary_unit_quantity*available_secondary_quantity) as available_price')
-            ->first()->available_price);
-        }
-    }
+    // public function getPriceByDateAttribute()
+    // {
+    //     if ($this->entriesByDate()) {
+    //         return doubleval($this->entriesByDate()->selectRaw('SUM(price_with_taxes/secondary_unit_quantity*available_secondary_quantity) as available_price')
+    //         ->first()->available_price);
+    //     }
+    // }
 
     
-    public function getAvillableEntriesQuantityByDateAttribute()
-    {
-        if($this->entriesByDate()){
-            return doubleval($this->entriesByDate()->sum('available_secondary_quantity'));
-        }
+    // public function getAvillableEntriesQuantityByDateAttribute()
+    // {
+    //     if($this->entriesByDate()){
+    //         return doubleval($this->entriesByDate()->sum('available_secondary_quantity'));
+    //     }
         
-    }
+    // }
 
     public function getEntriesQuantityByDateAttribute()
     {

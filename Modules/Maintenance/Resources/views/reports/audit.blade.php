@@ -91,8 +91,8 @@
                     <td class="tbl_td">{{round($item->total_entry_price_by_date,4)}}</td>
                     <td class="tbl_td">{{$item->issue_quantity_by_date}}</td>
                     <td class="tbl_td">{{round($item->total_issue_price_by_date,4)}}</td>
-                    <td class="tbl_td">{{$item->avillable_entries_quantity_by_date}}</td>
-                    <td class="tbl_td">{{round($item->price_by_date,4)}}</td>
+                    <td class="tbl_td">{{$item->entries_quantity_by_date - $item->issue_quantity_by_date }}</td>
+                    <td class="tbl_td">{{ round($item->total_entry_price_by_date,4)-round($item->total_issue_price_by_date,4) }}</td>
                 </tr>
             @empty
             @endforelse
@@ -119,10 +119,9 @@
                 <td class=""></td>
                 <td class="foot">{{round($audit->sum('total_issue_price_by_date'),4)}}</td>
                 <td class=""></td>
-                <td class="foot">{{round($audit->sum('price_by_date'),4)}}</td>
+                <td class="foot">{{round($audit->sum('total_entry_price_by_date'),4) - round($audit->sum('total_issue_price_by_date'),4) }}</td>
 
             </tr>
-
             </tbody>
         </table>
     </div>

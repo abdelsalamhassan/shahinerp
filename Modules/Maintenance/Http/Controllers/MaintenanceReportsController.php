@@ -68,7 +68,7 @@ class MaintenanceReportsController extends Controller
             $entries = MaintenanceEntry::where('is_approved', 1)->with(['item', 'item.itemSecondaryUnit', 'MaintenanceInvoice'])
                 ->whereHas('MaintenanceInvoice', function ($query) use ($request) {
                     $query->whereBetween('invoice_date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
-                })->groupBy(['item_id'])->selectRaw('item_id,sum(primary_unit_quantity) as tot_primary_quantity,sum(secondary_unit_quantity) as tot_quantity , sum(total_price) as tot_price')->get();
+                })->groupBy(['item_id'])->selectRaw('item_id,sum(primary_unit_quantity) as tot_primary_quantity,sum(secondary_unit_quantity) as tot_quantity , sum(price_with_taxes) as tot_price')->get();
         } else {
             $entries = MaintenanceEntry::where('is_approved', 1)->with('item', 'item.itemPrimaryUnit', 'item.itemSecondaryUnit', 'MaintenanceInvoice', 'user')
                 ->whereHas('MaintenanceInvoice', function ($query) use ($request) {
@@ -128,14 +128,15 @@ class MaintenanceReportsController extends Controller
         $is_totals_report = $request->chck_total_issues;
         if ($is_totals_report)
         {
-           // dd('date');
-            $issues = MaintenanceIssue::whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])//->endOfDay()
-            ->groupBy(['item_id'])->selectRaw('item_id,sum(secondary_quantity) as tot_quantity , sum(total_price) as tot_price')
-         ->with('item', 'issueOrder')->get();
+            $issues = MaintenanceIssue::whereHas('issueOrder',function($q){
+               $q->whereBetween('date', [Carbon::parse(request()->start_date), Carbon::parse(request()->end_date)]);//->endOfDay()
+            })->groupBy(['item_id'])->selectRaw('item_id,sum(secondary_quantity) as tot_quantity , sum(total_price) as tot_price')->with('item', 'issueOrder')->get();
 
         }
         else {
-            $issues = MaintenanceIssue::whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])//->endOfDay()
+            $issues = MaintenanceIssue::whereHas('issueOrder',function($q){
+                $q->whereBetween('date', [Carbon::parse(request()->start_date), Carbon::parse(request()->end_date)]);
+            })//->endOfDay()
             ->with('receivedBy','item', 'issueOrder')->get();
       }
         if ($request->export_xls) {
