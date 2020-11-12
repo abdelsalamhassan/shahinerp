@@ -42,12 +42,15 @@
                                     <th>#</th>
                                     <th>{{__('maintenance::maintenance.item_name')}} </th>
                                     <th>{{__('maintenance::maintenance.alpha_code')}} </th>
+                                    <th>{{__('maintenance::maintenance.unit')}} </th>
                                     <th>{{__('maintenance::maintenance.item_description')}} </th>
                                     <th>{{__('maintenance::maintenance.photo')}} </th>
 
-                                    <th>{{__('maintenance::maintenance.qty')}}  </th>
+                                    <th>{{__('maintenance::maintenance.entriesQuantity')}}  </th>
                                     <th>{{__('maintenance::maintenance.entryPrice')}}  </th>
+                                    <th>{{__('maintenance::maintenance.issuesQuantity')}}  </th>
                                     <th>{{__('maintenance::maintenance.issuePrice')}}  </th>
+                                    <th>{{__('maintenance::maintenance.qty')}}  </th>
                                     <th>{{__('maintenance::maintenance.price')}}  </th>
 
 
@@ -60,6 +63,7 @@
                                         <td>{{$loop->iteration}}</td>
                                         <td>{{$item->item_name_ar}} / {{$item->item_name_en}}</td>
                                         <td>{{$item->alpha_code}} </td>
+                                        <td>{{$item->itemSecondaryUnit->unit_name_en}} </td>
                                         <td>{{$item->item_description}}</td>
                                         <td>
                                             <div class="col-md-6 offset-md-3 book-desc">
@@ -69,10 +73,11 @@
                                             </div>
                                         </td>
 
-                                        <td>{{$item->secondary_quantity}} -- {{$item->itemSecondaryUnit->unit_name_en}}</td>
-
+                                        <td>{{$item->entries()->sum('secondary_unit_quantity')}} </td>
                                         <td>{{$item->total_entry_price}} </td>
+                                        <td>{{$item->issues()->sum('secondary_quantity')}} </td>
                                         <td>{{$item->total_issue_price}} </td>
+                                        <td>{{$item->secondary_quantity}} </td>
                                         <td>{{$item->price}} </td>
 
 
