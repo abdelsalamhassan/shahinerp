@@ -14,8 +14,8 @@
 
 			@if((Illuminate\Support\Facades\Cookie::get('style') == '6'))
 				<div class="wrapper theme-6-active pimary-color-red"{{-- slide-nav-toggle--}}>
-					@elseif((Illuminate\Support\Facades\Cookie::get('style') == '1'))
-						<div class="wrapper theme-2-active pimary-color-red" >
+					{{--@elseif((Illuminate\Support\Facades\Cookie::get('style') == '1'))--}}
+						{{--<div class="wrapper theme-2-active pimary-color-red" >--}}
 			@else
 				<div class="wrapper theme-5-active pimary-color-red"{{-- slide-nav-toggle--}}>
 			@endif

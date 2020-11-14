@@ -124,15 +124,22 @@
                 <tr>
                     <th colspan="4" class="head_table" style="text-align:right;">
                         <p style="color: #9e1847;   font-size: 16px; text-align: center" > اجمالى السعر ---
-                            @php($total = 0)
+                            @php
+                                $total = 0;
+                            @endphp
                             @foreach($entries as $entry)
                                 @if(!$is_totals_report)
-                                    @php($total += $entry->total_price)
+                                    @php
+                                    $total += $entry->price_with_taxes;
+                                    @endphp
                                 @else
-                                    @php($total += $entry->tot_price)
+                                    @php
+                                    $total += $entry->tot_price;
+                                    @endphp
                                 @endif
                             @endforeach
                             {{$total}}
+                        
                         </p>
                     </th>
                 </tr>

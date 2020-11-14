@@ -8,7 +8,9 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Modules\Maintenance\Entities\MaintenanceIssueOrder;
+use Modules\Maintenance\Entities\MaintenanceJobOrder;
 use Modules\Maintenance\Entities\MaintenanceMachine;
+use Modules\Maintenance\Entities\MaintenanceItem;
 use Modules\Maintenance\Entities\MaintenanceRequest;
 use Modules\Maintenance\Entities\MaintenanceWorkLocation;
 use Modules\Maintenance\Transformers\InvoicesReportCollection;
@@ -18,7 +20,9 @@ use Modules\Maintenance\Entities\MaintenanceIssue;
 use Modules\Maintenance\Entities\MaintenanceSupplier;
 use Modules\Maintenance\Transformers\EntriesReportCollection;
 use Modules\Maintenance\Transformers\IssuesReportCollection;
+use Modules\Maintenance\Transformers\LocationJobOrderReportCollection;
 use Modules\Maintenance\Transformers\MachineRequestsReportCollection;
+use Modules\Maintenance\Transformers\MaintenanceAuditReportCollection;
 use Modules\Management\Entities\User;
 use Illuminate\Support\Collection;
 
@@ -64,7 +68,7 @@ class MaintenanceReportsController extends Controller
             $entries = MaintenanceEntry::where('is_approved', 1)->with(['item', 'item.itemSecondaryUnit', 'MaintenanceInvoice'])
                 ->whereHas('MaintenanceInvoice', function ($query) use ($request) {
                     $query->whereBetween('invoice_date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
-                })->groupBy(['item_id'])->selectRaw('item_id,sum(primary_unit_quantity) as tot_primary_quantity,sum(secondary_unit_quantity) as tot_quantity , sum(total_price) as tot_price')->get();
+                })->groupBy(['item_id'])->selectRaw('item_id,sum(primary_unit_quantity) as tot_primary_quantity,sum(secondary_unit_quantity) as tot_quantity , sum(price_with_taxes) as tot_price')->get();
         } else {
             $entries = MaintenanceEntry::where('is_approved', 1)->with('item', 'item.itemPrimaryUnit', 'item.itemSecondaryUnit', 'MaintenanceInvoice', 'user')
                 ->whereHas('MaintenanceInvoice', function ($query) use ($request) {
@@ -73,40 +77,40 @@ class MaintenanceReportsController extends Controller
         }
         //  dd($entries);
         if ($request->export_xls) {
-            if (!$is_totals_report) {
-                return (new EntriesReportCollection($entries))
-                    ->downloadExcel(
-                        'EntriesReport.xlsx',
-                        $writerType = null,
-                        $headings = true
-                    );
-            } else {
-                $exported_data = [[
-                    'م',
-                    'اسم الصنف',
-                    'الكميه الصنف الاساسيه',
-                    'وحدة الصنف الاساسيه',
-                    'الكميه الصنف الفرعيه',
-                    'وحدة الصنف الفرعيه',
-                    'كود ألفا',
-                    'السعر',
-                ]];
+                if (!$is_totals_report) {
+                    return (new EntriesReportCollection($entries))
+                        ->downloadExcel(
+                            'EntriesReport.xlsx',
+                            $writerType = null,
+                            $headings = true
+                        );
+                } else {
+                    $exported_data = [[
+                        'م',
+                        'اسم الصنف',
+                        'الكميه الصنف الاساسيه',
+                        'وحدة الصنف الاساسيه',
+                        'الكميه الصنف الفرعيه',
+                        'وحدة الصنف الفرعيه',
+                        'كود ألفا',
+                        'السعر',
+                    ]];
+                }
+
+            $counter = 0;
+            foreach ($entries as $entry) {
+                $exported_data[] = [
+                    ++$counter,
+                    $entry->item->item_name_ar,
+                    $entry->tot_primary_quantity,$entry->item->itemPrimaryUnit->unit_name_en,
+                    $entry->tot_quantity,$entry->item->itemSecondaryUnit->unit_name_en,
+                    $entry->item->alpha_code,
+                    $entry->tot_price,
+
+                ];
             }
-
-        $counter = 0;
-        foreach ($entries as $entry) {
-            $exported_data[] = [
-                ++$counter,
-                $entry->item->item_name_ar,
-                $entry->tot_primary_quantity,$entry->item->itemPrimaryUnit->unit_name_en,
-                $entry->tot_quantity,$entry->item->itemSecondaryUnit->unit_name_en,
-                $entry->item->alpha_code,
-                $entry->tot_price,
-
-            ];
+            return (Collection::make($exported_data))->downloadExcel('entriesReport.xlsx');
         }
-        return (Collection::make($exported_data))->downloadExcel('entriesReport.xlsx');
-    }
 
         //dd($entries);
         return view('maintenance::reports.entry', compact('entries', 'is_totals_report'));
@@ -124,14 +128,15 @@ class MaintenanceReportsController extends Controller
         $is_totals_report = $request->chck_total_issues;
         if ($is_totals_report)
         {
-           // dd('date');
-            $issues = MaintenanceIssue::whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])//->endOfDay()
-            ->groupBy(['item_id'])->selectRaw('item_id,sum(secondary_quantity) as tot_quantity , sum(total_price) as tot_price')
-         ->with('item', 'issueOrder')->get();
+            $issues = MaintenanceIssue::whereHas('issueOrder',function($q){
+               $q->whereBetween('date', [Carbon::parse(request()->start_date), Carbon::parse(request()->end_date)]);//->endOfDay()
+            })->groupBy(['item_id'])->selectRaw('item_id,sum(secondary_quantity) as tot_quantity , sum(total_price) as tot_price')->with('item', 'issueOrder')->get();
 
         }
         else {
-            $issues = MaintenanceIssue::whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])//->endOfDay()
+            $issues = MaintenanceIssue::whereHas('issueOrder',function($q){
+                $q->whereBetween('date', [Carbon::parse(request()->start_date), Carbon::parse(request()->end_date)]);
+            })//->endOfDay()
             ->with('receivedBy','item', 'issueOrder')->get();
       }
         if ($request->export_xls) {
@@ -240,8 +245,7 @@ class MaintenanceReportsController extends Controller
         ]);
         $keeper = User::findOrFail($request->store);
 
-//        $date_from = Carbon::parse($request->input('start_date'));
-//        $date_to = Carbon::parse($request->input('end_date'))->endOfDay();
+
         if ($request->type == 'date')
         {
             $keepers = MaintenanceEntry::where('is_approved' , 1)
@@ -320,16 +324,7 @@ class MaintenanceReportsController extends Controller
             'end_date' => 'required_if:type,date|date|after_or_equal:start_date|nullable',
         ]);
         $is_totals_report = $request->chck_total_machines;
-//        $machine = MaintenanceMachine::findOrFail($request->machine);
-
-        if ($is_totals_report)
-        {
-//            $total_machines = MaintenanceRequest::where('is_closed' , 1 )->where('maintenance_machine_id' , $machine['id'])->get();
-//            return view('maintenance::reports.machine',compact('machine','total_machines','is_totals_report'));
-        }
-
-        else
-        {
+        $machine = MaintenanceMachine::findOrFail($request->machine);
 
             if ($request->type == 'date')
             {
@@ -345,14 +340,49 @@ class MaintenanceReportsController extends Controller
             if ($request->export_xls) {
                 return (new MachineRequestsReportCollection($machine_requests))
                     ->downloadExcel(
-                        'SuppliersReport.xlsx',
+                        'MachineReport.xlsx',
                         $writerType = null,
                         $headings = true
                     );
             }
+        return view('maintenance::reports.machine',compact('machine_requests','machine','is_totals_report'));
+    }
+
+    public function locationReport(Request $request)
+    {
+        if (!Auth::user()->hasPermission('Maintenance Reports', 'Read')) {
+            abort(403);
         }
 
-        return view('maintenance::reports.machine',compact('machine_requests','machine','is_totals_report'));
+        $request->validate([
+            'location' => 'required|integer',
+            'type' => 'required|string',
+            'start_date' => 'required_if:type,date|date||nullable',
+            'end_date' => 'required_if:type,date|date|after_or_equal:start_date|nullable',
+        ]);
+        $is_totals_report = $request->chck_total_locations;
+        $location = MaintenanceWorkLocation::findOrFail($request->location);
+
+            if ($request->type == 'date')
+            {
+                $location_job_order = MaintenanceJobOrder::where('is_closed' , 1 )->where('location_id', $request->location)
+                    ->whereBetween('job_order_date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
+                    ->with('location')->get();
+            }
+            else
+            {
+                $location_job_order = MaintenanceJobOrder::where('is_closed' , 1 )->where('location_id', $request->location)->with('location')->get();
+            }
+
+            if ($request->export_xls) {
+                return (new LocationJobOrderReportCollection($location_job_order))
+                    ->downloadExcel(
+                        'LocationReport.xlsx',
+                        $writerType = null,
+                        $headings = true
+                    );
+            }
+        return view('maintenance::reports.location',compact('location_job_order','location','is_totals_report'));
     }
 
 
@@ -390,6 +420,32 @@ class MaintenanceReportsController extends Controller
                 );
         }
         return view('maintenance::reports.finantial',compact('finances','financeUser'));
+    }
+
+    public function auditReport(Request $request)
+    {
+        if (!Auth::user()->hasPermission('Maintenance Reports', 'Read')) {
+            abort(403);
+        }
+        $request->validate([
+            'date' => 'required:type,date|date|before_or_equal:today',
+        ]);
+
+
+       
+        $audit = MaintenanceItem::with(['units'])->get();
+        $date=$request->date;
+        // dd($audit[0]->secondary_quantity_by_date);
+
+        if ($request->export_xls) {
+            return (new MaintenanceAuditReportCollection($audit))
+                ->downloadExcel(
+                    'AuditReport.xlsx',
+                    $writerType = null,
+                    $headings = true
+                );
+        }
+        return view('maintenance::reports.audit',compact('audit','date'));
     }
 
 

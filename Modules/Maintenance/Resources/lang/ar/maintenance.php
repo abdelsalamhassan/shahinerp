@@ -343,9 +343,8 @@ return [
     'finished_at' => 'وقت الانتهاء',
     'finished_by' => 'انتهى تحت اشراف',
 
-
-
-
+    'issuesQuantity' => 'كمية الاخراجات',
+    'entriesQuantity' => 'كمية الادخالات',
     'Light' => 'الوضع النهارى',
     'Dark' => ' الوضع الليلى ',
     'DarkLight' => 'الوضع العادي'
