@@ -24,8 +24,8 @@ class MaintenanceAuditReport extends Resource
             'Entries Price'=> round($this->total_entry_price_by_date,4),
             'Issues Quantity'=> $this->issue_quantity_by_date,
             'Issues Price'=> round($this->total_issue_price_by_date,4),
-            'Audit Quantity'=> $this->avillable_entries_quantity_by_date,
-            'Audit Price'=> round($this->price_by_date,4),
+            'Audit Quantity'=> $this->entries_quantity_by_date - $this->issue_quantity_by_date,
+            'Audit Price'=>  round(($this->total_entry_price_by_date-$this->total_issue_price_by_date),4),
         ];
     }
 }
