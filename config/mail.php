@@ -99,7 +99,7 @@ return [
     |
     */
 
-    'sendmail' => '/usr/sbin/sendmail -bs',
+    'sendmail' => 'C:/laragon/bin/sendmail/sendmail.exe -t',//'/usr/sbin/sendmail -bs',
 
     /*
     |--------------------------------------------------------------------------

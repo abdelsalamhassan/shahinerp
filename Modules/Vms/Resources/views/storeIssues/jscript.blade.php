@@ -38,7 +38,7 @@
             });
         });
 
-        @if($issued_for_type == 'Vehicle')
+        @if(isset($issued_for_type) && $issued_for_type == 'Vehicle')
         $('select.select2optionalv').select2({
             placeholder: '{{__('vms::vehicle.workshop_inventory')}}',
             allowClear:true

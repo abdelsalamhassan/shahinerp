@@ -45,6 +45,12 @@
                     -webkit-filter: invert(1);
                     filter: invert(1);
                 }
+                .sweet-alert {
+                    background-color: #222;
+                }
+                .sweet-alert h2 {
+                     color: #FFF;
+                }
             </style>
         @elseif(app()->getLocale() == 'en' && (Illuminate\Support\Facades\Cookie::get('style') == '5') )
             <link href="{{ asset('dist/css/styleL.css' )}}" rel="stylesheet" type="text/css">
@@ -62,6 +68,15 @@
              img.vehicle_profile_img{
                  -webkit-filter: invert(1);
                  filter: invert(1);
+             }
+            .sweet-alert {
+                background-color: #222;
+            }
+             .sweet-alert h2 {
+                 color: #FFF;
+             }
+             .dataTables_wrapper .dataTables_length, .dataTables_wrapper .dataTables_filter, .dataTables_wrapper .dataTables_info, .dataTables_wrapper .dataTables_processing, .dataTables_wrapper .dataTables_paginate {
+                  color: #878787;
              }
          </style>
      {{--//*******************************************************************************************************//--}}
@@ -116,4 +131,14 @@
         .wrapper.theme-1-active.pimary-color-blue .fixed-sidebar-left .side-nav > li > a.active, .wrapper.theme-2-active.pimary-color-blue .fixed-sidebar-left .side-nav > li > a.active, .wrapper.theme-3-active.pimary-color-blue .fixed-sidebar-left .side-nav > li > a.active, .wrapper.theme-4-active.pimary-color-blue .fixed-sidebar-left .side-nav > li > a.active, .wrapper.theme-5-active.pimary-color-blue .fixed-sidebar-left .side-nav > li > a.active, .wrapper.theme-6-active.pimary-color-blue .fixed-sidebar-left .side-nav > li > a.active {
             color: #3490dc !important;
         }
-	</style>
+        .dataTables_wrapper .dataTables_length{
+            padding-top: 0px !important;
+        }
+        .dataTables_wrapper .dataTables_length, .dataTables_wrapper .dataTables_filter {
+            padding-top: 0px !important;
+        }
+        .sweet-alert p {
+            font-size: 19px;
+            font-weight: bold;
+        }
+</style>
