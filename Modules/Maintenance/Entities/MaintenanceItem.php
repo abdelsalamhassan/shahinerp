@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 
 class MaintenanceItem extends Model
 {
+    use SoftDeletes;
     protected $guarded = [];
     protected $appends = [
         'secondary_quantity',
@@ -98,7 +99,7 @@ class MaintenanceItem extends Model
 
     public function purchaseRequestItem()
     {
-        return $this->hasMany(PurchaseRequestItem::class);
+        return $this->hasMany(MaintenancePurchaseRequestItem::class);
     }
 
 

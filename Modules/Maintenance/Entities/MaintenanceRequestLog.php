@@ -3,9 +3,11 @@
 namespace Modules\Maintenance\Entities;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class MaintenanceRequestLog extends Model
 {
+    use SoftDelets ; 
     protected $fillable = [];
 
     
@@ -22,5 +24,10 @@ class MaintenanceRequestLog extends Model
     public function productionEngineer()
     {
         return $this->belongsTo(User::class , 'reopen_by');
+    }
+
+    public function maintenanceRequest()
+    {
+        return $this->belongsTo(MaintenanceRequest::class , 'problem_id');
     }
 }

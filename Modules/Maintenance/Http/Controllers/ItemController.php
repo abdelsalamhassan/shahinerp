@@ -144,10 +144,9 @@ class ItemController extends Controller
 
     public function inventory()
     {
-         if(!Auth::user()->hasPermission('Maintenance Store Items','Read')){
+        if(!Auth::user()->hasPermission('Maintenance Store Items','Read')){
              abort(403);
-         }
-
+        }
         $pageTitle = 'حصر المواد';
         $items = MaintenanceItem::with(['units', 'machines', 'types', 'users', 'issues', 'entries'])->get();
 
@@ -159,17 +158,16 @@ class ItemController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Store Items', 'Delete')) {
             abort(403);
         }
-        if (count($item['issues']) || count($item['entries']) || $item['machines'] || $item['purchaseRequestItem']) {
+        $item = $item->load(['issues','entries','machines','purchaseRequestItem']);
+        if (count($item->issues) > 0 || count($item->entries) > 0 || $item->machines || count($item->purchaseRequestItem)) {
             return back()->withErrors(['error_msg' => ' Can Not Delete This Item , It Used In Another Table']);
         }
         if ($item->delete()) {
             Storage::delete($item->item_image);
-
             return back()->with('success_msg', 'تمت عملية الحذف بنجاح ');
         } else {
             return back()->withErrors(['error_msg' => 'فشلت عملية الحذف']);
         }
     }
-
     //End Of destroy function
 }

@@ -4,9 +4,12 @@ namespace Modules\Maintenance\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 use Modules\Management\Entities\User;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
 
 class MaintenanceMachine extends Model
 {
+    use SoftDeletes ; 
     protected $guarded = [];
 
     public function items()
