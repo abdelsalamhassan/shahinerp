@@ -16,7 +16,7 @@ class ShelveController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Store Shelves', 'Read') && !Auth::user()->hasPermission('Maintenance Store Shelves', 'Create')) {
             abort(403);
         }
-        $pageTitle = 'الأرفف';
+        $pageTitle = 'Shelves';
         $shelves = MaintenanceShelve::all();
 
         $storages = MaintenanceStorage::all();
@@ -88,7 +88,7 @@ class ShelveController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Store Shelves', 'Update')) {
             abort(403);
         }
-        $pageTitle = 'تعديل الارفف';
+        $pageTitle = 'Shelve Edit';
         $storages = MaintenanceStorage::all();
 
         return view('maintenance::shelves.edit', compact(['shelve', 'storages', 'pageTitle']));

@@ -42,10 +42,6 @@ class MaintenanceItem extends Model
         return $this->belongsTo(MaintenanceType::class, 'maintenance_type_id'); //item can be in many type
     }
 
-    public function units()
-    {
-        return $this->belongsTo(MaintenanceUnit::class, 'maintenance_unit_id'); //item has many unit
-    }
 
     public function itemPrimaryUnit()
     {
@@ -55,6 +51,11 @@ class MaintenanceItem extends Model
     public function itemSecondaryUnit()
     {
         return $this->belongsTo(MaintenanceUnit::class, 'item_secondary_unit_id');
+    }
+
+    public function purchaseRequestItem()
+    {
+        return $this->hasMany(MaintenancePurchaseRequestItem::class,'item_id');
     }
 
     public function entries()
@@ -98,12 +99,7 @@ class MaintenanceItem extends Model
         return doubleval($this->entries()->sum('price_with_taxes'));
     }
 
-    public function purchaseRequestItem()
-    {
-        return $this->hasMany(MaintenancePurchaseRequestItem::class);
-    }
-
-
+    
     ////////////////////////Start Reports Date Collections/////////////////////////////
 
 

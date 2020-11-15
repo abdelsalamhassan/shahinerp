@@ -147,9 +147,7 @@ class MaintenanceAllocationsController extends Controller
         if(!Auth::user()->hasPermission('Maintenance Store Allocations','Delete')){
             abort(403);
         }
-        // if (!Auth::user()->hasPermission('Maintenance Invoice Items', 'Delete') && !$invoiceItem->maintenanceInvoice->is_saved) {
-        //     abort(403);
-        // }
+        
         if (count($allocation->transactions)) {
             return back()->withErrors(['error_msg' => 'فشلت عملية الحذف لوجود عمليات تمت على العنصر']);
 
