@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Modules\Management\Entities\User;
 use Modules\Vms\Entities\PurchaseRequestItem;
 use Illuminate\Http\Request;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 
 class MaintenanceItem extends Model
