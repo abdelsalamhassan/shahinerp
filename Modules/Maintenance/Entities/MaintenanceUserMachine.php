@@ -5,6 +5,7 @@ namespace Modules\Maintenance\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Modules\Management\Entities\User;
 
+
 class MaintenanceUserMachine extends Model
 {
     protected $guarded = [];

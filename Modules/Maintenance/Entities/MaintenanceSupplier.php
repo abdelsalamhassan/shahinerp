@@ -3,9 +3,14 @@
 namespace Modules\Maintenance\Entities;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class MaintenanceSupplier extends Model
 {
-//    protected $fillable = [];
+    use SoftDeletes ; 
     protected $guarded =[];
+    public function invoices()
+    {
+        return $this->hasMany(MaintenanceInvoice::class);
+    }
 }

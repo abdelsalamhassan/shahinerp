@@ -3,9 +3,12 @@
 namespace Modules\Maintenance\Entities;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
 
 class MaintenanceWorkLocation extends Model
 {
+    use SoftDeletes ; 
     protected $fillable = [];
     protected $table ='maintenance_work_locations';
 

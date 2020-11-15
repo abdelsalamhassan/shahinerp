@@ -12,7 +12,7 @@
 */
 
 Route::prefix('strumis')->group(function() {
-//    Route::get('/', 'StrumisController@index');
+   Route::get('/', 'StrumisController@index');
     Route::get('/download/{attachment}', 'StrumisController@create');
     Route::get('/transfer/{attachment}', 'StrumisController@store');
 

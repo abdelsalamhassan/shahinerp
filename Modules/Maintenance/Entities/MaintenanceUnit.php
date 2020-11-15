@@ -3,15 +3,17 @@
 namespace Modules\Maintenance\Entities;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
 
 class MaintenanceUnit extends Model
 {
-    //protected $fillable = ['unit_name_ar','unit_name_en'];
+    use SoftDeletes ; 
+
     protected $guarded = [];
 
     public function items()
     {
-//        return $this->hasMany(MaintenanceItem::class,'maintenance_item_id');
-        return $this->belongsTo(MaintenanceStorage::class,'maintenance_item_id');
+       return $this->hasMany(MaintenanceItem::class,'maintenance_item_id');
     }
 }
