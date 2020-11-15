@@ -23,7 +23,7 @@ class StorageController extends Controller
         if(!Auth::user()->hasPermission('Maintenance Stores','Read') && !Auth::user()->hasPermission('Maintenance Stores','Create')){
             abort(403);
         }
-        $pageTitle="Maintenance";
+        $pageTitle="Storage";
         $storages=MaintenanceStorage::all();
 
         return view('maintenance::storages.index',compact(['pageTitle','storages']));
@@ -88,7 +88,7 @@ class StorageController extends Controller
         if(!Auth::user()->hasPermission('Maintenance Stores','Update')){
             abort(403);
         }
-        $pageTitle = 'تعديل مادة';
+        $pageTitle = 'Storage Edit';
 
 //
         return view('maintenance::storages.edit',compact(['pageTitle','storage']));

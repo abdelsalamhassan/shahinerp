@@ -13,7 +13,7 @@ class StoreItemRequest extends FormRequest
      *
      * @return array
      */
-    public function rules(MaintenanceItem $item,Request $request)
+    public function rules(Request $request)
     {
 
         return [
@@ -28,7 +28,6 @@ class StoreItemRequest extends FormRequest
                 'item_secondary_unit_id'=>'required|exists:maintenance_units,id',
                 'maintenance_machine_id'=>'required_if:itemType,M|nullable|exists:maintenance_machines,id',
                 'maintenance_type_id' =>'required|exists:maintenance_types,id',
-                
 
         ];
 

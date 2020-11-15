@@ -9,8 +9,9 @@ class MaintenanceSupplier extends Model
 {
     use SoftDeletes ; 
     protected $guarded =[];
+
     public function invoices()
     {
-        return $this->hasMany(MaintenanceInvoice::class);
+        return $this->hasMany(MaintenanceInvoice::class,'supplier_id');
     }
 }

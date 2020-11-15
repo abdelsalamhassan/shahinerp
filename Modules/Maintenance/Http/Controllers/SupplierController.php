@@ -7,7 +7,6 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Modules\Maintenance\Entities\MaintenanceSupplier;
-//use Sabberworm\CSS\Rule\Rule;
 use Illuminate\Validation\Rule;
 
 class SupplierController extends Controller
@@ -67,7 +66,7 @@ class SupplierController extends Controller
     }*/
 
 
-    public function edit(MaintenanceSupplier $supplier )
+    public function edit(MaintenanceSupplier $supplier)
     {
 
         if(!Auth::user()->hasPermission('Maintenance Suppliers','Update')){
@@ -133,6 +132,10 @@ class SupplierController extends Controller
     {
         if(!Auth::user()->hasPermission('Maintenance Suppliers','Delete')){
             abort(403);
+        }
+
+        if(count($supplier->invoices)>0){
+            return back()->withErrors('error_msg','This Supplier Have Invoices Cannot Be Deleted , هذا المورد لديه فواتير في النظام لا يمكن حذفه');
         }
         if ($supplier->delete())
         {
