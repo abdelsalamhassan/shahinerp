@@ -140,6 +140,13 @@ class ShelveController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Store Shelves', 'Delete')) {
             abort(403);
         }
+
+
+        $shelve = $shelve->load([ 'entries']);
+
+        if ( count($shelve->entries) > 0  ) {
+            return back()->withErrors(['error_msg' => ' Can Not Delete This Shelve , It Used In Another Table']);
+        }
         if ($shelve->delete()) {
             return back()->with('success_msg', 'تمت عملية الحذف بنجاح');
         } else {

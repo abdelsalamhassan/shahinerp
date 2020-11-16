@@ -141,6 +141,14 @@ class StorageController extends Controller
         if(!Auth::user()->hasPermission('Maintenance Stores','Delete')){
             abort(403);
         }
+
+
+        $storage = $storage->load([ 'entries']);
+
+        if ( count($storage->entries) > 0  ) {
+            return back()->withErrors(['error_msg' => ' Can Not Delete This Storage , It Used In Another Table']);
+        }
+
         if($storage->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
         }else{
