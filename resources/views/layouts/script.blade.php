@@ -148,7 +148,7 @@
 
         $('.example, table.dataTable, table.datatables, #datable_1').dataTable( {
 
-                dom: 'Bfrtip',
+                dom: 'Blfrtip',
                 buttons: [
                             //Copy Table
                             {
@@ -222,6 +222,69 @@
 
                 ],
             stateSave: true,
+            lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]]
+        });
+        $('div#sys_user_notifications div.sl-item a').click(function (e) {
+            e.preventDefault();
+            var lnk     = $(this);
+            var lnkUrl  = $(this).attr('href');
+            var title   = $(this).find('span:first').text();
+            var body    = $(this).find('p:first').text();
+            var csrf    = $('meta[name="csrf-token"]').attr('content');
+            var count   = parseInt($('span#sys_user_notifications_count').text());
+
+            $.ajax({
+                url : lnkUrl,
+                type: 'POST',
+                dataType: 'json',
+                data: {
+                    _token      : csrf
+                },
+                success: function(result){
+                    if(result.isRead){
+                        showWarning(title,body);
+                        $(lnk).parent().remove();
+                        if(!isNaN(count)){
+                            if(count > 1){
+                                $('span#sys_user_notifications_count').text(--count);
+                            }else{
+                                $('span#sys_user_notifications_count').hide();
+                            }
+                        }
+                    }
+                },
+                error:function(reqObject,errStatus,errThrown){
+                    showError('Unexpected Error','Code('+errStatus+') : '+errThrown+', Please Contact System Admin.');
+                }
+            });
+        });
+        $('body').on('click','a.lnk_read_all_sys_notifications',function (e) {
+            e.preventDefault();
+            var lnk     = $(this);
+            var lnkUrl  = $(this).attr('href');
+            var csrf    = $('meta[name="csrf-token"]').attr('content');
+
+            $.ajax({
+                url : lnkUrl,
+                type: 'POST',
+                dataType: 'json',
+                data: {
+                    _token      : csrf
+                },
+                success: function(result){
+                    if(result.isRead){
+                        $('div.sl-item').remove();
+                        $('span#sys_user_notifications_count').text(0);
+                        $('span#sys_user_notifications_count').hide();
+                        if($('div.div_read_all_notifications').length){
+                            location.reload(true);
+                        }
+                    }
+                },
+                error:function(reqObject,errStatus,errThrown){
+                    showError('Unexpected Error','Code('+errStatus+') : '+errThrown+', Please Contact System Admin.');
+                }
+            });
         });
     })
 </script>

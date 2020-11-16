@@ -5,6 +5,7 @@ namespace App\Console;
 use App\Console\Commands\RequestExpire;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
+use Modules\Vms\Console\SendAuthorizationExpirationEmail;
 
 
 class Kernel extends ConsoleKernel
@@ -16,6 +17,7 @@ class Kernel extends ConsoleKernel
      */
     protected $commands = [
         RequestExpire::class,
+        SendAuthorizationExpirationEmail::class
     ];
 
     /**
