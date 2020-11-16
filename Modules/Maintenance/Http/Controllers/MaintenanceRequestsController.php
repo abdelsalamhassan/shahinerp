@@ -87,7 +87,7 @@ class MaintenanceRequestsController extends Controller
         if ($maintenanceRequest->is_accepted || $maintenanceRequest->is_closed) {
             return back()->withErrors(['error_msg' => 'لا يمكن تعديل طلب بدأت الصيانة به او انتهت !!']);
         } else {
-            $pageTitle = 'تعديل طلب صيانة الماكينة';
+            $pageTitle = __('maintenance::maintenance.editMaintenanceRequest');
 
             $machines = Auth()->user()->userMachines;
             $maintenanceRequest->load(['formanCreator']);
@@ -171,46 +171,46 @@ class MaintenanceRequestsController extends Controller
                 ///////// calculation begin //////////
                 DB::beginTransaction();
 
-                /////////log old data in request //////////
-                $logs = new MaintenanceRequestLog();
+                    /////////log old data in request //////////
+                    $logs = new MaintenanceRequestLog();
 
-                $logs->problem_id = $maintenanceRequest->id;
+                    $logs->problem_id = $maintenanceRequest->id;
 
-                $logs->reopened_by = $maintenanceRequest->reopened_by;
-                $logs->reopened_at = $maintenanceRequest->reopened_at;
+                    $logs->reopened_by = $maintenanceRequest->reopened_by;
+                    $logs->reopened_at = $maintenanceRequest->reopened_at;
 
-                $logs->work_performed = $maintenanceRequest->work_performed;
-                $logs->inspection_after_work = $maintenanceRequest->inspection_after_work;
+                    $logs->work_performed = $maintenanceRequest->work_performed;
+                    $logs->inspection_after_work = $maintenanceRequest->inspection_after_work;
 
-                $logs->total_cost = $maintenanceRequest->total_cost;
-                $logs->maintenance_time = $maintenanceRequest->maintenance_time;
+                    $logs->total_cost = $maintenanceRequest->total_cost;
+                    $logs->maintenance_time = $maintenanceRequest->maintenance_time;
 
-                $logs->is_finished = $maintenanceRequest->is_finished;
-                $logs->finished_at = $maintenanceRequest->finished_at;
-                $logs->finished_by = $maintenanceRequest->finished_by;
+                    $logs->is_finished = $maintenanceRequest->is_finished;
+                    $logs->finished_at = $maintenanceRequest->finished_at;
+                    $logs->finished_by = $maintenanceRequest->finished_by;
 
-                $logs->received_by = $maintenanceRequest->received_by;
-                $logs->received_at = $maintenanceRequest->received_at;
-                $logs->is_received = $maintenanceRequest->is_received;
+                    $logs->received_by = $maintenanceRequest->received_by;
+                    $logs->received_at = $maintenanceRequest->received_at;
+                    $logs->is_received = $maintenanceRequest->is_received;
 
-                $logs->save();
+                    $logs->save();
 
-                /////////reset Request Record to Add Jobs, Workers and manage Maintenance again //////////
-                $maintenanceRequest->reopened_by = Auth::id();
-                $maintenanceRequest->reopened_at = Carbon::now();
+                    /////////reset Request Record to Add Jobs, Workers and manage Maintenance again //////////
+                    $maintenanceRequest->reopened_by = Auth::id();
+                    $maintenanceRequest->reopened_at = Carbon::now();
 
-                $maintenanceRequest->total_cost = 0;
-                $maintenanceRequest->maintenance_time = 0;
+                    $maintenanceRequest->total_cost = 0;
+                    $maintenanceRequest->maintenance_time = 0;
 
-                $maintenanceRequest->is_finished = null;
-                $maintenanceRequest->finished_at = null;
-                $maintenanceRequest->finished_at = null;
+                    $maintenanceRequest->is_finished = null;
+                    $maintenanceRequest->finished_at = null;
+                    $maintenanceRequest->finished_at = null;
 
-                $maintenanceRequest->received_by = null;
-                $maintenanceRequest->received_at = null;
-                $maintenanceRequest->is_received = null;
+                    $maintenanceRequest->received_by = null;
+                    $maintenanceRequest->received_at = null;
+                    $maintenanceRequest->is_received = null;
 
-                $maintenanceRequest->save();
+                    $maintenanceRequest->save();
 
                 DB::commit();
 
@@ -304,7 +304,7 @@ class MaintenanceRequestsController extends Controller
             'inspection_after_work' => 'string|required',
         ]);
 
-        if (!$maintenanceRequest->problem || !$maintenanceRequest->inspection_before_work || !$maintenanceRequest->work_performed || !$maintenanceRequest->inspection_after_work ) {
+        if (!$maintenanceRequest->problem || !$maintenanceRequest->inspection_before_work  ) {
             return back()->withErrors(['error_msg' => 'Please fill all job information and make sure job order is not closed']);
         }
 

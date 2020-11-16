@@ -32,6 +32,7 @@ class MaintenanceIssuesController extends Controller
             'entry_id' => 'required|integer|exists:maintenance_entries,id',
             'quantity' => 'required|numeric|min:0.0001|max:'.MaintenanceEntry::find($request->entry_id)->available_secondary_quantity,
             'receiver' => 'required_if:'.$issueOrder->type.',maintenanceDaily|integer',
+            'order_paper_serial' =>'required|numeric',
         ]);
         $entry = MaintenanceEntry::find($request->entry_id);
 
@@ -40,32 +41,30 @@ class MaintenanceIssuesController extends Controller
                 ///////// calculation begin //////////
                 DB::beginTransaction();
 
-                /////////quantity free charge and get total price calculation  //////////
+                ///////// quantity free charge and get total price calculation  //////////
                 $entry->available_secondary_quantity -= $request->quantity;
                 $entry->available_primary_quantity = $entry->available_secondary_quantity / $entry->unit_quantity_coefficient;
                 $entry->save();
 
-                /////////create issue with total price with issue quantities//////////
+                ///////// create issue with total price with issue quantities  //////////
 
-                $issue = MaintenanceIssue::create([
-                    'item_id' => $entry->item_id,
-                    'received_by' => $request->receiver,
-                    'entry_id' => $entry->id,
-                    'issue_order_id' => $issueOrder->id,
-                    'primary_quantity' => $request->quantity / $entry->unit_quantity_coefficient,
-                    'secondary_quantity' => $request->quantity,
-                    'total_price' => $request->quantity * ($entry->price_discount/$entry->secondary_unit_quantity),
-                    'order_paper_serial' => $request->order_paper_serial,
-                    'issue_notes'=>$request->issue_notes,
+                $issue =new MaintenanceIssue();
+                $issue->item_id = $entry->item_id;
+                $issue->received_by = $request->receiver;
+                $issue->entry_id = $entry->id;
+                $issue->issue_order_id = $issueOrder->id;
+                $issue->primary_quantity = $request->quantity / $entry->unit_quantity_coefficient;
+                $issue->secondary_quantity = $request->quantity;
+                $issue->total_price = $request->quantity * ($entry->price_with_taxes/$entry->secondary_unit_quantity);
+                $issue->order_paper_serial = $request->order_paper_serial;
+                $issue->issue_notes=$request->issue_notes;
+                $issue->save();
 
-                ]);
 
                 DB::commit();
-
                 return back()->with('success_msg', 'تمت عملية صرف المواد بنجاح');
             } catch (Exception $e) {
                 DB::rollBack();
-
                 return back()->withErrors(['error_msg' => 'فشلت عملية صرف المواد']);
             }
         }
@@ -87,7 +86,7 @@ class MaintenanceIssuesController extends Controller
         if ($issueOrder->is_saved) {
             return back()->withErrors(['error_msg' => 'فشلت حفظ المخرجات بنجاح']);
         } else {
-            /////////////set total price for issue order calculation by relation//////////////
+            ///////////// set total price for issue order calculation by relation //////////////
             $issueOrder->total_price = $issueOrder->price; /////////////////relation
             $issueOrder->is_saved = 1;
             $issueOrder->saved_by = Auth::id();

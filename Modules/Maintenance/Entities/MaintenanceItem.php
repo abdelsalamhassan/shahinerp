@@ -5,15 +5,25 @@ namespace Modules\Maintenance\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Modules\Management\Entities\User;
 use Modules\Vms\Entities\PurchaseRequestItem;
+use Illuminate\Http\Request;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
 
 class MaintenanceItem extends Model
 {
+    use SoftDeletes;
     protected $guarded = [];
     protected $appends = [
         'secondary_quantity',
         'price',
         'total_issue_price',
         'total_entry_price',
+        // 'avillable_entries_quantity_by_date', //Secondary Unit
+        'entries_quantity_by_date',           //Secondary Unit
+        // 'price_by_date',
+        'total_issue_price_by_date',  
+        'issue_quantity_by_date',             //Secondary Unit
+        'total_entry_price_by_date',
     ];
 
 
@@ -32,10 +42,6 @@ class MaintenanceItem extends Model
         return $this->belongsTo(MaintenanceType::class, 'maintenance_type_id'); //item can be in many type
     }
 
-    public function units()
-    {
-        return $this->belongsTo(MaintenanceUnit::class, 'maintenance_unit_id'); //item has many unit
-    }
 
     public function itemPrimaryUnit()
     {
@@ -45,6 +51,11 @@ class MaintenanceItem extends Model
     public function itemSecondaryUnit()
     {
         return $this->belongsTo(MaintenanceUnit::class, 'item_secondary_unit_id');
+    }
+
+    public function purchaseRequestItem()
+    {
+        return $this->hasMany(MaintenancePurchaseRequestItem::class,'item_id');
     }
 
     public function entries()
@@ -60,9 +71,10 @@ class MaintenanceItem extends Model
 
     public function issues()
     {
-        return $this->hasMany(MaintenanceIssue::class, 'item_id')->whereHas('issueOrder', function ($query) {
+        return $this->hasMany(MaintenanceIssue::class, 'item_id')
+        /*->whereHas('issueOrder', function ($query) {
             $query->where('is_saved', 1);
-        });
+        })*/;
     }
 
     public function getSecondaryQuantityAttribute()
@@ -73,7 +85,7 @@ class MaintenanceItem extends Model
     public function getPriceAttribute()
     {
         return $this->entries()
-                ->selectRaw('SUM(available_secondary_quantity * secondary_unit_price) as available_price')
+                ->selectRaw('SUM(price_with_taxes/secondary_unit_quantity*available_secondary_quantity) as available_price')
                 ->first()->available_price;
     }
 
@@ -84,11 +96,82 @@ class MaintenanceItem extends Model
 
     public function getTotalEntryPriceAttribute()
     {
-        return doubleval($this->entries()->sum('total_price'));
+        return doubleval($this->entries()->sum('price_with_taxes'));
     }
 
-    public function purchaseRequestItem()
+    
+    ////////////////////////Start Reports Date Collections/////////////////////////////
+
+
+    ///////////// First Entries By Invoice Date ////////////
+    public function entriesByDate()
     {
-        return $this->hasMany(PurchaseRequestItem::class);
+        if (request()->date) {
+             return $this->entries()->whereHas('MaintenanceInvoice', function ($query) {
+                $query->where('invoice_date', '<=', request()->date);
+            });
+        }
     }
+
+    public function getTotalEntryPriceByDateAttribute()
+    {
+        if ($this->entriesByDate()) {
+            return doubleval($this->entriesByDate()->sum('price_with_taxes'));
+        }
+    }
+
+    // public function getPriceByDateAttribute()
+    // {
+    //     if ($this->entriesByDate()) {
+    //         return doubleval($this->entriesByDate()->selectRaw('SUM(price_with_taxes/secondary_unit_quantity*available_secondary_quantity) as available_price')
+    //         ->first()->available_price);
+    //     }
+    // }
+
+    
+    // public function getAvillableEntriesQuantityByDateAttribute()
+    // {
+    //     if($this->entriesByDate()){
+    //         return doubleval($this->entriesByDate()->sum('available_secondary_quantity'));
+    //     }
+        
+    // }
+
+    public function getEntriesQuantityByDateAttribute()
+    {
+        if($this->entriesByDate()){
+            return doubleval($this->entriesByDate()->sum('secondary_unit_quantity'));
+        }
+        
+    }
+
+    ///////////// End Entries By Invoice Date ////////////
+
+    ///////////// Second Issues By Issue Order Date ////////////
+    public function issuesByDate()
+    {
+        if(request()->date){
+            return $this->issues()->whereHas('issueOrder', function ($query) {
+                $query->where('date','<=',request()->date);
+            });
+        }
+       
+    }
+
+    public function getIssueQuantityByDateAttribute()
+    {
+        if ($this->entriesByDate()) {
+            return doubleval($this->issuesByDate()->sum('secondary_quantity'));
+        }
+    }   
+
+    public function getTotalIssuePriceByDateAttribute()
+    {
+        if ($this->entriesByDate()) {
+            return doubleval($this->issuesByDate()->sum('total_price'));
+        }
+    }   
+    ///////////// End Issues By Issue Order Date ////////////
+    ////////////////////////End Reports Date Collections/////////////////////////////
+
 }

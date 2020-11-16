@@ -3,14 +3,17 @@
 namespace Modules\Maintenance\Entities;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
 
 class MaintenanceShelve extends Model
 {
+    use SoftDeletes ; 
     protected $guarded = [];
 
-    public function items()
+    public function entries()
     {
-        return $this->hasMany(MaintenanceItem::class);//need to sure
+        return $this->hasMany(MaintenanceEntries::class,'shelve_id');
     }
     public function storages()
     {

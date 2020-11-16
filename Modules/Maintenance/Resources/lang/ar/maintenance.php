@@ -147,6 +147,8 @@ return [
 
     //Invoices
     'invoices' => 'فواتير المشتريات',
+    'invoice' => 'فاتورة الشراء',
+    'invoice_number' => 'رقم فاتورة الشراء',
     'QuantityPrimaryUnit' => 'الكمية-وحدة أساسية',
     'QuantitySecondaryUnit' => 'الكمية-وحدة فرعية',
     'ConversionFactor' => 'معامل التحويل',
@@ -195,6 +197,8 @@ return [
     'quantity_needed' => 'الكميه المطلوبه',
     'reserve_material_to_maintenance_order' => 'حجز مواد من المستودع على امر صيانه',
     'quantities'=>'الكميات',
+    'avillableQuantities'=>'الكميات المتاحة',
+    'entriesQuantities'=>'المواد المدخلة',
 
 
     //Allocation
@@ -221,6 +225,8 @@ return [
 
     //JobOrder
     'jobOrder' => 'امر العمل',
+    'editJobOrder' => 'تعديل امر العمل',
+    'jobOrderDetails' => ' تفاصيل امر العمل',
     'jobOrders' => 'اوامر العمل',
     'job_location' => 'مكان العمل',
     'maintenanceCards' => 'كروت الصيانة',
@@ -280,6 +286,7 @@ return [
     'machine_name' => 'اسم الماكينه ',
     'machine_has_problem' => 'اختر ماكينه',
     'problem_description' => 'وصف المشكله',
+    'editMaintenanceRequest'=>'تعديل طلب صيانة الماكينة',
     'new' => 'مشكلة جديدة',
     'old' => 'مشكلة متكررة',
     'add_request' => 'طلب',
@@ -336,9 +343,8 @@ return [
     'finished_at' => 'وقت الانتهاء',
     'finished_by' => 'انتهى تحت اشراف',
 
-
-
-
+    'issuesQuantity' => 'كمية الاخراجات',
+    'entriesQuantity' => 'كمية الادخالات',
     'Light' => 'الوضع النهارى',
     'Dark' => ' الوضع الليلى ',
     'DarkLight' => 'الوضع العادي'

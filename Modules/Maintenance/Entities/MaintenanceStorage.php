@@ -4,27 +4,26 @@ namespace Modules\Maintenance\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 use Modules\Management\Entities\User;
-
+use Illuminate\Database\Eloquent\SoftDeletes;
+ 
 class MaintenanceStorage extends Model
 {
+    use SoftDeletes ;
     protected $guarded = [];
 
-    public function machines()
-    {
-        return $this->hasMany(MaintenanceMachine::class);
-    }
+   
     public function shelves()
     {
-        return $this->hasMany(MaintenanceShelve::class);
+        return $this->hasMany(MaintenanceShelve::class,'storage_id');
     }
-    public function items()
+    public function entries()
     {
-        return $this->hasMany(MaintenanceItem::class);//need to sure
+        return $this->hasMany(MaintenanceEntries::class,'storage_id');
     }
 
     public function storeUsers()
     {
-            return $this->belongsToMany(User::class,'store_users');
+        return $this->belongsToMany(User::class,'store_users');
     }
 
 }

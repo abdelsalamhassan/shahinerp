@@ -62,7 +62,6 @@ class MaintenanceAllocationsController extends Controller
             abort(403);
         }
                
-
         $request->validate([
             'allocated_quantity' => 'required|numeric|min:0.01|max:'.$entry->available_secondary_quantity,
             'maintenance_requset' => 'required|integer|exists:maintenance_requests,id',
@@ -148,9 +147,7 @@ class MaintenanceAllocationsController extends Controller
         if(!Auth::user()->hasPermission('Maintenance Store Allocations','Delete')){
             abort(403);
         }
-        // if (!Auth::user()->hasPermission('Maintenance Invoice Items', 'Delete') && !$invoiceItem->maintenanceInvoice->is_saved) {
-        //     abort(403);
-        // }
+        
         if (count($allocation->transactions)) {
             return back()->withErrors(['error_msg' => 'فشلت عملية الحذف لوجود عمليات تمت على العنصر']);
 

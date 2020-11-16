@@ -118,7 +118,6 @@ class MachineController extends Controller
             'machine_photo' => 'nullable|file|mimes:jpeg,jpg,png,bmp|max:2048',
             'manufacturer' => 'required|integer|exists:machine_manufacturers,id',
             'machine_description' => 'required|string|unique:maintenance_machines,machine_description,'.$machine->id,
-//            'maintenance_storage_id' => 'required|integer|exists:maintenance_storages,id',
             'maintenance_work_location_id' => 'required|integer|exists:maintenance_work_locations,id',
         ]);
 
@@ -137,7 +136,6 @@ class MachineController extends Controller
         $machine->machine_name_en = $request->machine_name_en;
         $machine->manufacturer_id = $request->manufacturer;
         $machine->machine_description = $request->machine_description;
-//        $machine->maintenance_storage_id = $request->maintenance_storage_id;
         $machine->maintenance_work_location_id = $request->maintenance_work_location_id;
 
         if ($machine->save())
@@ -160,15 +158,12 @@ class MachineController extends Controller
      *
      * @throws \Exception
      */
-    public function destroy(MaintenanceMachine $machine, Request $request)
+    public function destroy(MaintenanceMachine $machine)
     {
         if (!Auth::user()->hasPermission('Maintenance Machines', 'Delete')) {
             abort(403);
         }
-        //Storage::delete( public_path('/public/maintenance_machines/' .$machine->machine_photo));
-
-        //Storage::disk('public')->delete('/maintenance_machines/'.$machine->machine_photo);
-
+        
         if ($machine->delete()) {
             Storage::delete($machine->machine_photo);
 

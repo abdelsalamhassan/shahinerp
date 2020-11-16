@@ -3,7 +3,6 @@
 namespace Modules\Maintenance\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
-use Modules\Maintenance\Entities\MaintenanceItem;
 use Illuminate\Validation\Rule;
 
 class UpdateItemRequest extends FormRequest
@@ -15,6 +14,7 @@ class UpdateItemRequest extends FormRequest
      */
     public function rules()
     {
+
 
         return [
             'item_name_ar'=>'required|string|unique:maintenance_items,item_name_ar,'.$this->item->id,
