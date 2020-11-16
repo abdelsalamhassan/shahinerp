@@ -145,7 +145,7 @@
                 <div class="panel-body">
                     <div class="table-wrap">
                         <div class="table-responsive">
-                            <table  class="table example table-hover  pb-30 table-condensed table-hover table-bordered display txt-center" >
+                            <table  class="table  table-hover  pb-30 table-condensed table-hover table-bordered display txt-center" >
                                 <thead class="bg-primary txt-light">
                                 <tr>
                                     <th>#</th>
@@ -202,6 +202,9 @@
                                 @endforelse
                                 </tbody>
                             </table>
+                            <div class="d-flex justify-content-center">
+
+                            </div>
                         </div>
                     </div>
                 </div>
