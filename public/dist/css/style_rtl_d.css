@@ -821,7 +821,7 @@ hr {
   margin-bottom: 35px;
   border-top: 1px solid #76c880; }
   hr.light-grey-hr {
-    border-top: 1px solid #dedede; }
+    border-top: 1px solid rgba(255, 255, 255, 0.1); }
 
 .seprator-block {
   margin-bottom: 80px; }
@@ -3145,7 +3145,7 @@ a#toggle_mobile_nav {
       width: 400px; }
       .navbar.navbar-inverse.navbar-fixed-top .nav > li .dropdown-menu.alert-dropdown .notification-box-head-wrap .notification-box-head {
         font-size: 16px;
-        color: #212121;
+        color: #fff;
         display: block;
         text-transform: capitalize;
         padding: 7px 15px 10px; }
