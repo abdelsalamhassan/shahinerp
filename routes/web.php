@@ -15,6 +15,11 @@
 //    return redirect(route('login'));
 //});
 
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Mail;
+use Modules\Vms\Entities\Authorization;
+use Modules\Vms\Notifications\AuthorizationExpiration;
+
 Auth::routes(['register' => false]);
 
 Route::redirect('/', url('/login'));
@@ -37,7 +42,19 @@ Route::delete('/taxes/{tax}','TaxController@destroy');
 
 
 
-Route::get('/strumis',function (){
+/*Route::get('/strumis',function (){
     return view('strumis.customerAddress')->with(['pageTitle' => 'Strumis']);
-});
+});*/
+/*Route::get('/email',function (){
+//    dispatch(function () {
+//        Mail::raw('Test Mail',function($message){
+//            $message->subject('Shahin ERP');
+//            $message->to('alamir.mahmoud64@gmail.com');
+//        });
+//    });
+//   Mail::raw('Test Mail',function($message){
+//      $message->subject('Test');
+//      $message->to('alamir@alshahinmail.com');
+//   });
+});*/
 

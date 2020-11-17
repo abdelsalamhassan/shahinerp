@@ -176,35 +176,57 @@
 					</li>
 				</ul>
 			</li>--}}
-			{{--<li class="dropdown alert-drp">
-				<a href="#" class="dropdown-toggle" data-toggle="dropdown"><i class="zmdi zmdi-notifications top-nav-icon"></i><span class="top-nav-icon-badge">5</span></a>
+
+            <!-- Notifications Area -->
+			<li class="dropdown alert-drp">
+				<a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                    <i class="zmdi zmdi-notifications top-nav-icon"></i>
+                    @php
+                        $unreadNotificationsCount   = auth()->user()->unreadNotifications->count();
+                        $unreadNotifications        = auth()->user()->unreadNotifications;
+
+                    @endphp
+                    @if($unreadNotificationsCount)
+                    <span class="top-nav-icon-badge" id="sys_user_notifications_count">
+                        {{$unreadNotificationsCount}}
+                    </span>
+                    @endif
+                </a>
 				<ul  class="dropdown-menu alert-dropdown" data-dropdown-in="bounceIn" data-dropdown-out="bounceOut">
 					<li>
 						<div class="notification-box-head-wrap">
 							<span class="notification-box-head pull-left inline-block">notifications</span>
-							<a class="txt-danger pull-right clear-notifications inline-block" href="javascript:void(0)"> clear all </a>
+
+                            @if($unreadNotificationsCount)
+							<a class="txt-danger pull-right clear-notifications inline-block lnk_read_all_sys_notifications" href="{{url('/management')}}/notifications/read"> clear all </a>
+                            @endif
 							<div class="clearfix"></div>
 							<hr class="light-grey-hr ma-0"/>
 						</div>
 					</li>
 					<li>
-						<div class="streamline message-nicescroll-bar">
-							<div class="sl-item">
-								<a href="javascript:void(0)">
-									<div class="icon bg-green">
-										<i class="zmdi zmdi-flag"></i>
-									</div>
-									<div class="sl-content">
+						<div class="streamline message-nicescroll-bar" id="sys_user_notifications">
+                            @foreach($unreadNotifications as $notification)
+                                    <div class="sl-item">
+                                        <a href="{{url('/management')}}/notifications/{{$notification->id}}/read">
+                                            <div class="icon bg-green">
+                                                <i class="zmdi zmdi-flag"></i>
+                                            </div>
+                                            <div class="sl-content">
 												<span class="inline-block capitalize-font  pull-left truncate head-notifications">
-												New subscription created</span>
-										<span class="inline-block font-11  pull-right notifications-time">2pm</span>
-										<div class="clearfix"></div>
-										<p class="truncate">Your customer subscribed for the basic plan. The customer will pay $25 per month.</p>
-									</div>
-								</a>
-							</div>
-							<hr class="light-grey-hr ma-0"/>
-							<div class="sl-item">
+												{{$notification->data['title']}}
+                                                </span>
+                                                <span class="inline-block font-11  pull-right notifications-time" style="direction: ltr;">{{$notification->created_at}}</span>
+                                                <div class="clearfix"></div>
+                                                <p class="truncate">{{$notification->data['body']}}</p>
+                                            </div>
+                                        </a>
+                                    </div>
+                                @if($loop->iteration < $unreadNotificationsCount || $unreadNotificationsCount < 4)
+                                    <hr class="light-grey-hr ma-0"/>
+                                @endif
+                            @endforeach
+							<!--<div class="sl-item">
 								<a href="javascript:void(0)">
 									<div class="icon bg-yellow">
 										<i class="zmdi zmdi-trending-down"></i>
@@ -258,18 +280,18 @@
 										<p class="truncate">consectetur, adipisci velit.</p>
 									</div>
 								</a>
-							</div>
+							</div>-->
 						</div>
 					</li>
 					<li>
 						<div class="notification-box-bottom-wrap">
 							<hr class="light-grey-hr ma-0"/>
-							<a class="block text-center read-all" href="javascript:void(0)"> read all </a>
+							<a class="block text-center read-all" href="{{url('/management')}}/notifications"> read all </a>
 							<div class="clearfix"></div>
 						</div>
 					</li>
 				</ul>
-			</li>--}}
+			</li>
 			<li class="dropdown auth-drp">
 				<a href="#" class="dropdown-toggle pr-0" data-toggle="dropdown"><img src="{{(Auth::user()->profile_pic)?url(Storage::url(Auth::user()->profile_pic)):asset('img/profile.jpg')}}" alt="user_auth" class="user-auth-img img-circle"/><span class="user-online-status"></span></a>
 				<ul class="dropdown-menu user-auth-dropdown" data-dropdown-in="flipInX" data-dropdown-out="flipOutX">
