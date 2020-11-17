@@ -2,16 +2,17 @@
 
 namespace Modules\Strumis\Http\Controllers;
 
-use function base64_decode;
-use function compact;
 use function dd;
+use function compact;
+use function phpinfo;
 use Illuminate\Http\File;
+use function base64_decode;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Storage;
+use Modules\Strumis\Entities\SystemObject;
 use Modules\Strumis\Entities\SystemObjectAttachment;
-use function phpinfo;
 
 class StrumisController extends Controller
 {
@@ -21,10 +22,10 @@ class StrumisController extends Controller
      */
     public function index()
     {
-        $attachments = SystemObjectAttachment::with('SystemObject')->orderBy('AttachmentID','desc')->limit(100)->select('AttachmentID','SystemObjectID','SystemObjectKey','Name','System')->get();
-//        dd($attchments);
-//        echo phpinfo();
-//        die();
+        // $attachments = SystemObjectAttachment::with('SystemObject')->orderBy('AttachmentID','desc')->limit(100)->select('AttachmentID','SystemObjectID','SystemObjectKey','Name','System')->get();
+        $attachments = SystemObjectAttachment::paginate(5);
+        $attachmentType = SystemObject::find(1);
+        // dd($attachments,$attachmentType);
         return view('strumis::index',compact(['attachments']));
     }
 
@@ -37,8 +38,6 @@ class StrumisController extends Controller
         return response()->streamDownload(function () use($attachment) {
             echo base64_decode($attachment->FileImage);
         }, $attachment->Name);
-//        dd($attachment);
-//        return view('strumis::create');
     }
 
     /**
@@ -48,8 +47,7 @@ class StrumisController extends Controller
      */
     public function store(SystemObjectAttachment $attachment)
     {
-        //
-//        $path = Storage::put('strumis/'.$attachment->Name,base64_decode($attachment->FileImage));
+        dd($attachment);
         $path = Storage::putFile('strumis', New File(base64_decode($attachment->FileImage)));
         echo $path;
     }

@@ -15,7 +15,6 @@
                 <td>{{$attachment->SystemObject->Name}}</td>
                 <td> <a href="{{url('/strumis')}}/download/{{$attachment->AttachmentID}}">download</a></td>
                 <td> <a href="{{url('/strumis')}}/transfer/{{$attachment->AttachmentID}}">Transfer</a></td>
-                <td> <a href="{{url('/strumis')}}/tdownload/{{$attachment->AttachmentID}}">download</a></td>
             </tr>
         @endforeach
         </tbody>

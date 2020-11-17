@@ -4,7 +4,7 @@ namespace Modules\Strumis\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 
-class Attachments extends Model
+class Attachment extends Model
 {
     protected $guard = [];
 }

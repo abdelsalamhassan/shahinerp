@@ -40,12 +40,11 @@ class RequestExpire extends Command
     public function handle()
     {
         $maintenanceRequests = MaintenanceRequest::where('is_received', true)->whereNull('is_closed')->get();
-        $now = Carbon::now();
 
         foreach ($maintenanceRequests as $maintenanceRequest) {
             if (Carbon::parse($maintenanceRequest->received_at)->diffInDays($now) >= 7) {
                 $maintenanceRequest->is_closed = true;
-                $maintenanceRequest->closed_at = $now;
+                $maintenanceRequest->closed_at =  Carbon::now();
                 $maintenanceRequest->closed_by = 1; //AdminSystem Automatically admin@admin.com
                 $maintenanceRequest->save();
             }
