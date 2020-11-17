@@ -5,7 +5,7 @@ namespace App\Console;
 use App\Console\Commands\RequestExpire;
 use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
-use Modules\Vms\Console\SendAuthorizationExpirationEmail;
+use Modules\Vms\Console\AuthorizationNotify;
 
 
 class Kernel extends ConsoleKernel
@@ -17,7 +17,7 @@ class Kernel extends ConsoleKernel
      */
     protected $commands = [
         RequestExpire::class,
-        SendAuthorizationExpirationEmail::class
+        AuthorizationNotify::class
     ];
 
     /**
@@ -29,6 +29,7 @@ class Kernel extends ConsoleKernel
     protected function schedule(Schedule $schedule)
     {
         $schedule->command('request:expire')->twiceDaily(6, 12); // Clsoe MR, Task will Check every day before DayShift and During Break MidDay
+        $schedule->command('authorization:notify')->dailyAt('08:00');
     }
 
     /**

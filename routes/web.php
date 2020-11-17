@@ -42,27 +42,19 @@ Route::delete('/taxes/{tax}','TaxController@destroy');
 
 
 
-Route::get('/strumis',function (){
+/*Route::get('/strumis',function (){
     return view('strumis.customerAddress')->with(['pageTitle' => 'Strumis']);
-});
-Route::get('/email',function (){
-//    $unreadNotifications        = auth()->user()->unreadNotifications;
-//    dd($unreadNotifications);
-    /*dispatch(function () {
-        Mail::raw('Test Mail',function($message){
-            $message->subject('Shahin ERP');
-            $message->to('alamir.mahmoud64@gmail.com');
-        });
-    });*/
+});*/
+/*Route::get('/email',function (){
+//    dispatch(function () {
+//        Mail::raw('Test Mail',function($message){
+//            $message->subject('Shahin ERP');
+//            $message->to('alamir.mahmoud64@gmail.com');
+//        });
+//    });
 //   Mail::raw('Test Mail',function($message){
 //      $message->subject('Test');
 //      $message->to('alamir@alshahinmail.com');
 //   });
-   $user=Auth::user();
-//   dd($user);
-   $auth = Authorization::find(3);
-//    Notification::route('mail', 'alamir@alshahinmail.com')
-//        ->route('database', $user)
-    $user->notify(new AuthorizationExpiration($auth));
-});
+});*/
 

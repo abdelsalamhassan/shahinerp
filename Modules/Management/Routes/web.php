@@ -78,6 +78,4 @@ Route::prefix('management')->middleware(['auth','isActive'])->group(function() {
     Route::post('notifications','NotificationsController@readAllNotifications');
     Route::post('notifications/{notification}/read','NotificationsController@readNotification');
     Route::post('notifications/read','NotificationsController@readAllNotifications');
-    /*Route::put('groups/{group}','GroupController@update');
-    Route::delete('groups/{group}','GroupController@destroy');*/
 });
