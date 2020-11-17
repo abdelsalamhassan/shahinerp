@@ -163,7 +163,7 @@
                                             <td>{{$invoice->invoice_number}} </td>
                                             <td>{{$invoice->supplier->supplier_name_en}}</td>
                                             <td>{{$invoice->invoice_date}}</td>
-                                            <td>{{$invoice->total_amount}}</td>
+                                            <td>{{$invoice->price_with_vat}}</td>
                                             <td>
                                                 @if(!$invoice->is_saved)
                                                     <span class="label label-default font-15 bold">{{__('vms::vehicle.under_construction')}}</span>
