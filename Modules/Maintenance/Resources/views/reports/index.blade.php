@@ -55,6 +55,10 @@
                 <a data-toggle="tab" id="profile_tab_14" class="nav-link" role="tab" href="#profile_18"
                    aria-expanded="false">الجرد الفعلي </a>
             </li>
+            <li role="presentation" class="nav-item">
+                <a data-toggle="tab" id="profile_tab_order_serial" class="nav-link" role="tab" href="#order_paper_serial"
+                   aria-expanded="false">تقرير  المخرجات اليوميه بإذن الصرف  </a>
+            </li>
         </ul>
         {{--********    Entries And Issues Report     ******--}}
         <div class="row">
@@ -214,6 +218,13 @@
                                                             <label for="chck_total_issues"> تقرير إجمالى </label>
                                                         </div>
                                                     </div>
+                                                    {{--<div class="form-group">--}}
+                                                        {{--<div class="checkbox checkbox-danger">--}}
+                                                            {{--<input type="checkbox" id="order_paper_serial"--}}
+                                                                   {{--name="order_paper_serial" value="1">--}}
+                                                            {{--<label for="order_paper_serial"> تقرير إذن الصرف </label>--}}
+                                                        {{--</div>--}}
+                                                    {{--</div>--}}
                                                 </div>
                                             </div>
                                             <br>
@@ -818,7 +829,8 @@
                                             @method('POST')
                                             <br><br>
                                             <div class='input-group  col-md-6 datetimepickerDate'>
-                                                <input type='text' name="date" class="form-control" placeholder="تاريخ التقرير"/>
+                                                <input type='text' name="date" class="form-control"
+                                                       placeholder="تاريخ التقرير"/>
                                                 <span class="input-group-addon">
                                                 <span class="glyphicon glyphicon-calendar"></span>
                                                 </span>
@@ -859,9 +871,68 @@
                 </div>
 
 
+                <div id="order_paper_serial" class="tab-pane fade" role="tabpanel">
+                    <div class="col-md-12">
+                        <div class="panel panel-default border-panel card-view">
+                            <div class="panel-heading">
+                                <div class="pull-left">
+                                    <h6 class="panel-title txt-dark">تقرير المخرجات بإذن الصرف  </h6>
+                                </div>
+
+                                <div class="pull-right">
+                                    <a class="pull-left inline-block mr-15" data-toggle="" href="#"
+                                       aria-expanded="true">
+                                        <i class="zmdi zmdi-chevron-down"></i>
+                                        <i class="zmdi zmdi-chevron-up"></i>
+                                    </a>
+                                </div>
+                                <div class="clearfix">المخرجات اليوميه </div>
+                            </div>
+
+                            <div class="panel-wrapper " id="">
+                                <div class="panel-body">
+
+                                    <div align="center">
+
+                                        <form class="form-inline" method="post" action="{{url('/maintenance')}}/order_paper_serial_report">
+                                            @csrf
+                                            <select name="order_paper_serial" class="select2 form-control">
+                                                <option value="all">رقم إذن الصرف </option>
+                                                @foreach($order_paper_serial  as $serial)
+                                                    <option value="{{$serial}}">{{$serial}}</option>
+                                                @endforeach
+                                            </select><br><br>
+
+                                            <button
+                                                    class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
+                                                <span class="btn-text"> طلب تقرير للمخرجات اليوميه بإذن الصرف </span>
+                                                <span class="fa fa-file-text"></span>
+                                            </button>
+                                            <br><br>
+                                            <!------------------------  Pick date   --------------------------->
 
 
 
+                                            <div class="form-group">
+                                                <div class='col-sm-12'>
+                                                    <div class="form-group">
+                                                        <div class="checkbox checkbox-danger">
+                                                            <input type="checkbox" name="export_xls" value='true'>
+                                                            <label for="checkbox_1"><span class="fa fa-file-excel-o"> Excel </span></label>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <br>
+                                            <!-- ------------------------------------------------------->
+                                        </form>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
 
 

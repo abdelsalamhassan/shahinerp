@@ -23,6 +23,7 @@ use Modules\Maintenance\Transformers\IssuesReportCollection;
 use Modules\Maintenance\Transformers\LocationJobOrderReportCollection;
 use Modules\Maintenance\Transformers\MachineRequestsReportCollection;
 use Modules\Maintenance\Transformers\MaintenanceAuditReportCollection;
+use Modules\Maintenance\Transformers\OrderSerialReportCollection;
 use Modules\Management\Entities\User;
 use Illuminate\Support\Collection;
 
@@ -49,8 +50,9 @@ class MaintenanceReportsController extends Controller
         $machines = MaintenanceMachine::all();
         $locations = MaintenanceWorkLocation::all();
 
+        $order_paper_serial = MaintenanceIssue::distinct('order_paper_serial')->pluck('order_paper_serial');
 
-        return view('maintenance::reports.index', compact('pageTitle', 'suppliers', 'stores', 'accountings', 'finances','machines','locations'));
+        return view('maintenance::reports.index', compact('pageTitle', 'suppliers', 'stores', 'accountings', 'finances','machines','locations','order_paper_serial'));
     }
 
     public function entryReport(Request $request)
@@ -172,6 +174,8 @@ class MaintenanceReportsController extends Controller
                 return (Collection::make($exported_data))->downloadExcel('issuesReport.xlsx');
             }
         }
+
+//        dd($issues);
         return view('maintenance::reports.issues', compact('issues', 'is_totals_report'));
 
     }
@@ -446,6 +450,32 @@ class MaintenanceReportsController extends Controller
                 );
         }
         return view('maintenance::reports.audit',compact('audit','date'));
+    }
+
+    public function orderpaperSerialReport(Request $request)
+    {
+        if (!Auth::user()->hasPermission('Maintenance Reports', 'Read')) {
+            abort(403);
+        }
+        $request->validate([
+            'order_paper_serial' => 'required',
+
+        ]);
+
+        $order_paper_serial = $request->order_paper_serial;
+       $order_serial = MaintenanceIssue::where('order_paper_serial' , $order_paper_serial )->with('item')->get();
+//       dd($order_serial);
+        if ($request->export_xls) {
+                return (new OrderSerialReportCollection($order_serial))
+                    ->downloadExcel(
+                        'OrderSerialReport.xlsx',
+                        $writerType = null,
+                        $headings = true
+                    );
+            }
+
+        return view('maintenance::reports.orderSerial', compact('order_serial' , 'order_paper_serial'));
+
     }
 
 
