@@ -26,7 +26,7 @@ class CreateAttachmentTypesTable extends Migration
             $table->integer('System')->nullable();
             $table->integer('IsNavigationFormTask')->nullable();
             $table->integer('IsNavigationFormSearch')->nullable();
-            $table->integer('NavigationFormCaption')->nullable();
+            $table->string('NavigationFormCaption')->nullable();
             $table->integer('ParentSystemObjectID')->nullable();
             $table->integer('NotificationOnInsert')->nullable();
             $table->integer('NotificationOnUpdate')->nullable();

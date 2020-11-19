@@ -19,6 +19,7 @@ class CreateAttachmentsTable extends Migration
             $table->integer('SystemObjectID');
             $table->integer('SystemObjectKey')->nullable();
             $table->string('Name')->nullable();
+            $table->string('real_name')->nullable();
             $table->string('attachment_path')->nullable();
             $table->integer('system')->nullable();
             $table->timestamps();

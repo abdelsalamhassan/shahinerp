@@ -3,11 +3,14 @@
 namespace Modules\Strumis\Console;
 
 
+use App\Employee;
 use Illuminate\Console\Command;
+use Illuminate\Support\Facades\DB;
 use Modules\Strumis\Entities\SystemObject;
 use Modules\Strumis\Entities\AttachmentType;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Input\InputArgument;
+use Modules\Strumis\Entities\SystemObjectAttachment;
 
 class AttachmentTypeConsume extends Command
 {
@@ -43,6 +46,8 @@ class AttachmentTypeConsume extends Command
     public function handle()
     {
         
+        // Test database connection
+        try {
         $attachmentTypes = SystemObject::all();
         $attachmentTypesChunks=$attachmentTypes->chunk(5);
         $attachmentTypesChunks->each(function ($chunk) {
@@ -59,14 +64,19 @@ class AttachmentTypeConsume extends Command
                 $newType->System = $type->System;
                 $newType->IsNavigationFormTask = $type->IsNavigationFormTask;
                 $newType->IsNavigationFormSearch = $type->IsNavigationFormSearch;
-                $newType->NavigationFormCaption = $type->NavigationFormCaption;
-                $newType->ParentSystemObjectI = $type->ParentSystemObjectI;
+                $newType->NavigationFormCaption = $type->NavigationFormCaption == ("")?null :$type->NavigationFormCaption ;
+                $newType->ParentSystemObjectID = $type->ParentSystemObjectID;
                 $newType->NotificationOnInsert = $type->NotificationOnInsert;
                 $newType->NotificationOnUpdate = $type->NotificationOnUpdate;
                 $newType->NotificationOnDelete = $type->NotificationOnDelete;
                 $newType->save();
             });
-        });
+        });  
+        echo "Type Consumed Successfully";
+        } catch (\Exception $e) {
+            die("Could not connect to the database.  Please check your configuration. error:" . $e );
+        }
+       
     }
     
 

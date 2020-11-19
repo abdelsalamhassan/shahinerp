@@ -22,9 +22,13 @@ class StrumisController extends Controller
      */
     public function index()
     {
+        ini_set("memory_limit", "-1");
+        set_time_limit(0);
+        $sqlServerAttachments = SystemObjectAttachment::paginate(1);
+        dd($sqlServerAttachments);
         // $attachments = SystemObjectAttachment::with('SystemObject')->orderBy('AttachmentID','desc')->limit(100)->select('AttachmentID','SystemObjectID','SystemObjectKey','Name','System')->get();
-        $attachments = SystemObjectAttachment::paginate(5);
-        $attachmentType = SystemObject::find(1);
+        $attachments = SystemObjectAttachment::/*orderBy('AttachmentID','desc')->*/paginate(1);
+        // $attachmentType = SystemObject::pluck('NavigationFormCaption');
         // dd($attachments,$attachmentType);
         return view('strumis::index',compact(['attachments']));
     }
@@ -47,9 +51,13 @@ class StrumisController extends Controller
      */
     public function store(SystemObjectAttachment $attachment)
     {
-        dd($attachment);
-        $path = Storage::putFile('strumis', New File(base64_decode($attachment->FileImage)));
-        echo $path;
+        // dd($attachment);
+        // $path = Storage::put('public/strumis/'.$attachment->name,base64_decode($attachment->FileImage));
+               $path = Storage::put('public/strumis/'.$attachment->Name,base64_decode($attachment->FileImage));
+
+        dd($path);
+
+
     }
 
     /**
