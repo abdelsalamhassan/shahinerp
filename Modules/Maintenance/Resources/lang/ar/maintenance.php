@@ -143,6 +143,8 @@ return [
     'issue_order_must_saved' => 'غير معرف يجب حفظ امر الصرف',
     'agree_issue_order' => ' هل توافق على امر اخراج الكميات ؟',
     'order_paper_serial' => 'رقم سند الاخراج',
+    'totalIssuesPrice' => 'إجمالى سعر الأخراجات',
+    'Issues_Order_Serial_Items' => 'مواد الأخراج',
 
 
     //Invoices

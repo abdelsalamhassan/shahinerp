@@ -8,6 +8,7 @@
         <tr>
             <th colspan="3" class="head_table" style="text-align:center;">
                 <p style="font-size:12px;font-family:Droidkufi;">  رقم إذن الصرف  -- {{ $order_paper_serial }}</p>
+                <p style="font-size:12px;font-family:Droidkufi;">  قيمة  إذن الصرف  -- {{ $order_serial->sum('total_price')}}</p>
                 <p style="font-size:12px;margin-top:-10px;"> </p>
             </th>
         </tr>

@@ -52,7 +52,7 @@
                    aria-expanded="false">الأداره </a>
             </li>
             <li role="presentation" class="nav-item">
-                <a data-toggle="tab" id="profile_tab_14" class="nav-link" role="tab" href="#profile_18"
+                <a data-toggle="tab" id="profile_tab_18" class="nav-link" role="tab" href="#profile_18"
                    aria-expanded="false">الجرد الفعلي </a>
             </li>
             <li role="presentation" class="nav-item">
@@ -903,15 +903,6 @@
                                                 @endforeach
                                             </select><br><br>
 
-                                            <button
-                                                    class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
-                                                <span class="btn-text"> طلب تقرير للمخرجات اليوميه بإذن الصرف </span>
-                                                <span class="fa fa-file-text"></span>
-                                            </button>
-                                            <br><br>
-                                            <!------------------------  Pick date   --------------------------->
-
-
 
                                             <div class="form-group">
                                                 <div class='col-sm-12'>
@@ -923,7 +914,12 @@
                                                     </div>
                                                 </div>
                                             </div>
-                                            <br>
+                                            <br><br>
+                                            <button
+                                                    class="btn btn-primary btn-lable-wrap left-label btn-icon-anim btn_create_new_request">
+                                                <span class="btn-text"> طلب تقرير للمخرجات اليوميه بإذن الصرف </span>
+                                                <span class="fa fa-file-text"></span>
+                                            </button>
                                             <!-- ------------------------------------------------------->
                                         </form>
                                     </div>
