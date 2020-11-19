@@ -16,4 +16,14 @@ class MaintenanceUnit extends Model
     {
        return $this->hasMany(MaintenanceItem::class);
     }
+
+    public function itemPrimaryUnit()
+    {
+        return $this->hasMany(MaintenanceItem::class , 'item_primary_unit_id');
+    }
+    public function itemSecondaryUnit()
+    {
+        return $this->hasMany(MaintenanceItem::class , 'item_secondary_unit_id');
+    }
+
 }

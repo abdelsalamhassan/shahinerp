@@ -30,7 +30,7 @@ class AuthorizationExpiration extends Notification implements ShouldQueue
      */
     public function via($notifiable)
     {
-        return ['database'];//'mail',
+        return ['database'];//,'mail'
     }
 
     /**
@@ -42,11 +42,12 @@ class AuthorizationExpiration extends Notification implements ShouldQueue
     public function toMail($notifiable)
     {
         return (new MailMessage)
-                    ->line('،،،السادة المحترمين')
-                    ->line('التفويض على المركبة "'.$this->authorization->vehicle->plate_number.'" للسائق "'.$this->authorization->driver->employee_id.'-'.$this->authorization->driver->employee_name_ar.'" ينتهى بتاريخ "'.$this->authorization->end_date.'"')
+            ->subject('إنتهاء تفويض سائق مركبة')
+            ->greeting('،،،السادة المحترمين')
+            ->line('التفويض على المركبة "'.$this->authorization->vehicle->plate_number.'" للسائق "'.$this->authorization->driver->employee_id.'-'.$this->authorization->driver->employee_name_ar.'" ينتهى بتاريخ "'.$this->authorization->end_date.'"')
 //                    ->action('Notification Action', 'https://laravel.com')
-                    ->line('،،،مع وافر التحية')
-                    ->line('نظام إدارة المركبات');
+            ->line('،،،مع وافر التحية')
+            ->line('نظام إدارة المركبات');
     }
 
     /**

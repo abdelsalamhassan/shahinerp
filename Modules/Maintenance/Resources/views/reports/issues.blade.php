@@ -81,13 +81,14 @@
                     <td class="tbl_td">{{$loop->iteration}}</td>
                     <td class="tbl_td">{{ $issue->item->item_name_en }}</td>
                     <td class="tbl_td">{{ $issue->item->item_description }}</td>
+
                     @if(!$is_totals_report)
                         <td class="tbl_td">{{ $issue->secondary_quantity}} </td>
                         <td class="tbl_td">{{ $issue->primary_quantity}} </td>
                         <td class="tbl_td">{{ $issue->total_price}} </td>
-                        <td class="tbl_td">{{ $issue->item->code_alpha}} </td>
+                        <td class="tbl_td">{{ $issue->item->alpha_code}} </td>
                         <td class="tbl_td">{{ $issue->created_at}} </td>
-                        <td class="tbl_td">{{ $issue->issueOrder->number}} </td>
+                        <td class="tbl_td">{{ $issue->order_paper_serial}} </td>
                         <td class="tbl_td">{{ @$issue->issueOrder->user->name}} </td>
                         <td class="tbl_td">{{ @$issue->receivedBy->employee_name}} </td>
                         <td class="tbl_td">

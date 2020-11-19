@@ -13,10 +13,11 @@ class MaintenanceShelve extends Model
 
     public function entries()
     {
-        return $this->hasMany(MaintenanceEntries::class,'shelve_id');
+        return $this->hasMany(MaintenanceEntry::class , 'shelve_id');
     }
     public function storages()
     {
-        return $this->belongsTo(MaintenanceStorage::class,'maintenance_storage_id');
+        return $this->belongsTo(MaintenanceStorage::class, 'maintenance_storage_id');
     }
+
 }

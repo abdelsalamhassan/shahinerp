@@ -8,6 +8,7 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Modules\Maintenance\Entities\MaintenanceEntry;
+use Modules\Maintenance\Entities\MaintenanceIssue;
 use Modules\Maintenance\Entities\MaintenanceIssueOrder;
 use Modules\Maintenance\Entities\maintenanceJobOrder;
 use Modules\Maintenance\Entities\MaintenanceRequest;
@@ -151,5 +152,22 @@ class MaintenanceIssueOrdersController extends Controller
         } else {
             return back()->withErrors(['error_msg' => 'لا يمكن حذف أمر الصرف المحفوظ']);
         }
+    }
+
+
+    public function orderPaperSerial()
+    {
+        $pageTitle = __('maintenance::maintenance.order_paper_serial');
+        $order_paper_serial = MaintenanceIssue::distinct('order_paper_serial')->pluck('order_paper_serial');
+        $order_serial = MaintenanceIssue::get()->groupBy(['order_paper_serial']);
+
+        return view('maintenance::issues.orderPaperSerial' , compact('pageTitle','order_paper_serial','order_serial'));
+    }
+    public function orderPaperSerialItem($serial)
+    {
+        $pageTitle = __('maintenance::maintenance.Issues_Order_Serial_Items');
+        $order_serial = MaintenanceIssue::where('order_paper_serial' , $serial )->with('item')->get();
+
+        return view('maintenance::issues.serialItems' , compact('pageTitle','order_serial'));
     }
 }

@@ -123,6 +123,13 @@ class UnitController extends Controller
         if(!Auth::user()->hasPermission('Maintenance Store Item Units','Delete')){
             abort(403);
         }
+
+     $unit = $unit->load('itemPrimaryUnit' , 'itemSecondaryUnit');
+
+        if (count( $unit->itemPrimaryUnit ) > 0 || count( $unit->itemSecondaryUnit ) > 0 )
+        {
+            return back()->withErrors(['error_msg' => ' Can Not Delete This Unit , It Used In Another Table']);
+        }
         if($unit->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
         }else{

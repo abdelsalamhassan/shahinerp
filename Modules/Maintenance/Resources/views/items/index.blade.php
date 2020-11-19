@@ -145,7 +145,7 @@
                 <div class="panel-body">
                     <div class="table-wrap">
                         <div class="table-responsive">
-                            <table  class="table example table-hover  pb-30 table-condensed table-hover table-bordered display txt-center" >
+                            <table  class="table  table-hover  pb-30 table-condensed table-hover table-bordered display txt-center" >
                                 <thead class="bg-primary txt-light">
                                 <tr>
                                     <th>#</th>
@@ -171,11 +171,7 @@
                                         <td>{{$item->alpha_code}}</td>
                                         <td>{{$item->item_description}}</td>
                                         <td>
-                                            <div class="col-md-6 offset-md-3 book-desc">
-                                                <div class="card" style="transform: scale(1.2);">
-                                                    <img class="card-img-top" src="{{ url(Storage::url($item->item_image)) }}" class="img-thumbnail" style="width: 80px;height:80px;" loading=lazy>
-                                                </div>
-                                            </div>
+                                            <img src="{{ url(Storage::url($item->item_image)) }}" class="img-responsive img-rounded" style="width: 80px;height:80px;" loading=lazy>
                                         </td>
                                         <td>{{$item->itemPrimaryUnit->unit_name_en}}</td>
                                         <td>{{$item->itemSecondaryUnit->unit_name_en}}</td>
@@ -202,6 +198,9 @@
                                 @endforelse
                                 </tbody>
                             </table>
+                            <div class="d-flex justify-content-center">
+
+                            </div>
                         </div>
                     </div>
                 </div>

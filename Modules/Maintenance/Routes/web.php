@@ -149,6 +149,10 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     Route::get('IssueOrders/{issueOrder}', 'MaintenanceIssueOrdersController@show');
     Route::get('IssueOrders/{issueOrder}/download', 'MaintenanceIssueOrdersController@downloadOrderAttachment');
     Route::delete('IssueOrders/{issueOrder}', 'MaintenanceIssueOrdersController@destroy');
+
+
+    Route::get('orderPaperSerial', 'MaintenanceIssueOrdersController@orderPaperSerial');
+    Route::get('orderPaperSerialItems/{serial}', 'MaintenanceIssueOrdersController@orderPaperSerialItem');
     //</editor-fold>
 
     /* Store Items Quantities */
@@ -196,6 +200,7 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     Route::post('/machine_report', 'MaintenanceReportsController@machineReport');
     Route::post('/location_report', 'MaintenanceReportsController@locationReport');
     Route::post('/audit_report', 'MaintenanceReportsController@auditReport');
+    Route::post('/order_paper_serial_report', 'MaintenanceReportsController@orderpaperSerialReport');
 
     
 
