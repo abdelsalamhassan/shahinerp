@@ -145,6 +145,9 @@ return [
     'issue_order_must_saved' => 'Unkown Issue Order Must Be Saved',
     'agree_issue_order' => ' Did You Accept Issue Order Quantity ',
     'order_paper_serial' => 'Issue Paper Serial',
+    'totalIssuesPrice' => 'Total Issues Price',
+    'Issues_Based_On_Order_Serial' => 'Issues Order Serial',
+    'Issues_Order_Serial_Items' => 'Issues Order Serial Items',
 
     //Invoices
     'invoices' => 'Invoices',

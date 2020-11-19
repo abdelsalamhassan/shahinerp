@@ -52,4 +52,9 @@ class MaintenanceIssue extends Model
     {
         return $this->belongsTo(Employee::class, 'received_by');
     }
+
+    public function orderPaperSerial()
+    {
+        return $this->hasMany(MaintenanceIssue::class , 'order_paper_order');
+    }
 }

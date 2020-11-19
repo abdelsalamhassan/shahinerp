@@ -153,6 +153,7 @@ class ItemController extends Controller
 
     public function destroy(MaintenanceItem $item)
     {
+//        dd('fff55');
         if (!Auth::user()->hasPermission('Maintenance Store Items', 'Delete')) {
             abort(403);
         }

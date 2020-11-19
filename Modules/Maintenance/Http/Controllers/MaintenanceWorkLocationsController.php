@@ -17,9 +17,9 @@ class MaintenanceWorkLocationsController extends Controller
      */
     public function index()
     {
-         if(!Auth::user()->hasPermission('Maintenance Work Locations','Read') && !Auth::user()->hasPermission('Maintenance Work Locations','Create')){
-             abort(403);
-         }
+        if (!Auth::user()->hasPermission('Maintenance Work Locations', 'Read') && !Auth::user()->hasPermission('Maintenance Work Locations', 'Create')) {
+            abort(403);
+        }
         $pageTitle = 'Maintenance Locations';
         $locations = MaintenanceWorkLocation::all();
 
@@ -35,7 +35,7 @@ class MaintenanceWorkLocationsController extends Controller
      */
     public function store(Request $request)
     {
-        if(!Auth::user()->hasPermission('Maintenance Work Locations','Create')){
+        if (!Auth::user()->hasPermission('Maintenance Work Locations', 'Create')) {
             abort(403);
         }
         $request->validate([
@@ -65,7 +65,7 @@ class MaintenanceWorkLocationsController extends Controller
      */
     public function edit(MaintenanceWorkLocation $location)
     {
-        if(!Auth::user()->hasPermission('Maintenance Work Locations','Update')){
+        if (!Auth::user()->hasPermission('Maintenance Work Locations', 'Update')) {
             abort(403);
         }
         $pageTitle = 'Edit Maintenance Locations';
@@ -77,19 +77,19 @@ class MaintenanceWorkLocationsController extends Controller
      * Update the specified resource in storage.
      *
      * @param Request $request
-     * @param int     $id
+     * @param int $id
      *
      * @return Response
      */
     public function update(Request $request, MaintenanceWorkLocation $location)
     {
-        if(!Auth::user()->hasPermission('Maintenance Work Locations','Update')){
+        if (!Auth::user()->hasPermission('Maintenance Work Locations', 'Update')) {
             abort(403);
         }
         $request->validate([
-            'ar_name' => 'required|string|unique:maintenance_work_locations,ar_name,'.$location->id,
-            'en_name' => 'required|string|unique:maintenance_work_locations,en_name,'.$location->id,
-            'code' => 'nullable|string|unique:maintenance_work_locations,code,'.$location->id,
+            'ar_name' => 'required|string|unique:maintenance_work_locations,ar_name,' . $location->id,
+            'en_name' => 'required|string|unique:maintenance_work_locations,en_name,' . $location->id,
+            'code' => 'nullable|string|unique:maintenance_work_locations,code,' . $location->id,
         ]);
         $location->ar_name = $request->ar_name;
         $location->en_name = $request->en_name;
@@ -112,8 +112,13 @@ class MaintenanceWorkLocationsController extends Controller
      */
     public function destroy(MaintenanceWorkLocation $location)
     {
-        if(!Auth::user()->hasPermission('Maintenance Work Locations','Delete')){
+        if (!Auth::user()->hasPermission('Maintenance Work Locations', 'Delete')) {
             abort(403);
+        }
+        $location = $location->load(['machines']);
+
+        if (count($location->machines) > 0) {
+            return back()->withErrors(['error_msg' => 'This Work Location Is Used In Another Table']);
         }
         if ($location->delete()) {
             return back()->with('success_msg', 'تمت عملية الحذف بنجاح');

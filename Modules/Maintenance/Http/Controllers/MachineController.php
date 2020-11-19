@@ -163,7 +163,12 @@ class MachineController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Machines', 'Delete')) {
             abort(403);
         }
-        
+
+        $machine = $machine->load(['items' , 'maintenanceRequests' ]);
+        if (count($machine->items ) > 0  ||  count($machine->maintenanceRequests ) > 0 ) {
+            return back()->withErrors(['error_msg' => ' Can Not Delete This Storage , It Used In Another Table']);
+        }
+
         if ($machine->delete()) {
             Storage::delete($machine->machine_photo);
 
