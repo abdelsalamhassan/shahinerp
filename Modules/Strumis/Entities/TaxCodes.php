@@ -4,7 +4,7 @@ namespace Modules\Strumis\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 
-class CustomerAddress extends Model
+class taxCodes extends Model
 {
     protected $fillable = [];
 }

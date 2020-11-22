@@ -6,8 +6,9 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 
-class AttachmentType extends Model
+class currencies extends Model
 {
     use SoftDeletes;
     protected $guard = [];
+    protected $fillable = [];
 }

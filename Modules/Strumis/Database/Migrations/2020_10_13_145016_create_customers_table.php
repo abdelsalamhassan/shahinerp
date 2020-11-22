@@ -14,9 +14,28 @@ class CreateCustomersTable extends Migration
     public function up()
     {
         Schema::create('customers', function (Blueprint $table) {
-            $table->increments('id');
-
-            $table->timestamps();
+            $table->increments('CustomerID');
+            $table->string('Name');
+            $table->integer('CustomerTypeID');
+            $table->string('Contact')->nullable()->default(null);
+            $table->string('Telephone')->nullable()->default(null);
+            $table->string('Fax')->nullable()->default(null);
+            $table->string('Mobile')->nullable()->default(null);
+            $table->string('Email')->nullable()->default(null);
+            $table->dateTime('UpdatedOn')->nullable()->default(null);
+            $table->string('UpdatedBy')->nullable()->default(null);
+            $table->dateTime('CreatedOn')->nullable()->default(null);
+            $table->string('CreatedBy')->nullable()->default(null);
+            $table->integer('Version');
+            $table->string('ExternalReference')->nullable()->default(null);
+            $table->integer('CurrencyID');
+            $table->integer('TaxCodeID')->nullable()->default(null);
+            $table->integer('PaymentTermsID')->nullable()->default(null);
+            $table->integer('EDIFileFormat')->nullable()->default(null);
+            $table->string('EDIReference')->nullable()->default(null);
+            $table->string('EDIEMail')->nullable()->default(null);
+            $table->string('EDISubjectHeaderSuffix')->nullable()->default(null);
+//            $table->timestamps();
         });
     }
 
