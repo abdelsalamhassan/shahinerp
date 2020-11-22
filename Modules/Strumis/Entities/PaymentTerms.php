@@ -4,7 +4,7 @@ namespace Modules\Strumis\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 
-class AttachmentType extends Model
+class paymentTerms extends Model
 {
-    protected $guard = [];
+    protected $fillable = [];
 }
