@@ -163,9 +163,9 @@ class MaintenanceEntriesController extends Controller
             return back()->withErrors(['error_msg' => 'You Can Not Delete Saved Invoice']);
 
         }
-            $invoiceItem->maintenanceInvoice->total_amount -= $invoiceItem->total_price;
+            $invoiceItem->maintenanceInvoice->total_amount   -= $invoiceItem->total_price;
             $invoiceItem->maintenanceInvoice->price_discount -= $invoiceItem->price_discount;
-            $invoiceItem->maintenanceInvoice->vat_amount -= $invoiceItem->vat_amount;
+            $invoiceItem->maintenanceInvoice->vat_amount     -= $invoiceItem->vat_amount;
             $invoiceItem->maintenanceInvoice->vat_percentage -= $invoiceItem->vat_percentage;
             $invoiceItem->maintenanceInvoice->price_with_vat -= $invoiceItem->price_with_taxes;
         try {
