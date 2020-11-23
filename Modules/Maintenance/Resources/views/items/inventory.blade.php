@@ -66,11 +66,7 @@
                                         <td>{{$item->itemSecondaryUnit->unit_name_en}} </td>
                                         <td>{{$item->item_description}}</td>
                                         <td>
-                                            <div class="col-md-6 offset-md-3 book-desc">
-                                                    <div class="card" style="transform: scale(1.2);">
-                                                        <img class="card-img-top" src="{{ url(Storage::url($item->item_image)) }}" class="img-thumbnail" style="width: 80px;height:80px;" loading=lazy>
-                                                    </div>
-                                            </div>
+                                            <img src="{{ url(Storage::url($item->item_image)) }}" class="img-responsive img-rounded" style="width: 80px;height:80px;" loading=lazy>
                                         </td>
 
                                         <td>{{$item->entries()->sum('secondary_unit_quantity')}} </td>

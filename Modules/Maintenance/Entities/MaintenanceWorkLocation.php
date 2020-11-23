@@ -15,6 +15,6 @@ class MaintenanceWorkLocation extends Model
 
     public function machines()
     {
-        return $this->hasMany(MaintenanceMachine::class,'maintenance_machine_id');
+        return $this->hasMany(MaintenanceMachine::class,'maintenance_work_location_id');
     }
 }

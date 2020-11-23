@@ -11,14 +11,15 @@ class MaintenanceStorage extends Model
     use SoftDeletes ;
     protected $guarded = [];
 
-   
+
     public function shelves()
     {
-        return $this->hasMany(MaintenanceShelve::class,'storage_id');
+        return $this->hasMany(MaintenanceShelve::class, 'maintenance_storage_id');
     }
+
     public function entries()
     {
-        return $this->hasMany(MaintenanceEntries::class,'storage_id');
+        return $this->hasMany(MaintenanceEntry::class,'storage_id');
     }
 
     public function storeUsers()

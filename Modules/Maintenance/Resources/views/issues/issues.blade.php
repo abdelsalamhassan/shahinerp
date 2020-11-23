@@ -42,7 +42,7 @@
                                         <td>{{$issue->item->item_description }}</td>
                                         <td>{{$issue->secondary_quantity }}--{{$issue->item->itemSecondaryUnit->unit_name_ar}}</td>
                                         @if($storeIssues->type == 'maintenanceDaily')
-                                        <td>{{$issue->receivedBy->employee_name}}</td>
+                                        <td>{{@$issue->receivedBy->employee_name}}</td>
                                         @endif
                                         <td>{{$issue->total_price}}</td>
                                         <td>{{$issue->order_paper_serial }}</td>
