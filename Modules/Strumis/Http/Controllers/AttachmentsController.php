@@ -5,6 +5,7 @@ namespace Modules\Strumis\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Modules\Strumis\Entities\Attachment;
 
 class AttachmentsController extends Controller
 {
@@ -17,14 +18,6 @@ class AttachmentsController extends Controller
         return view('strumis::index');
     }
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
-    public function create()
-    {
-        return view('strumis::create');
-    }
 
     /**
      * Store a newly created resource in storage.
@@ -33,7 +26,24 @@ class AttachmentsController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        // dd($request->all());
+        // if (!Auth::user()->hasPermission('Strumis Attachment', 'Create')) {
+        //     abort(403);
+        // }
+
+        // $request->validate([
+        //     'attachment_name' => 'required|date',
+        //     'attachment_type' => 'required',
+        //     'customer_attachment' => 'required|required',
+        //    
+        // ]);
+        
+
+        if (true) {
+            return back()->with('success_msg', 'Attachment Created Successfully');
+        } else {
+            return back()->withErrors(['error_msg' => 'Attachment Creation Process Failed']);
+        }
     }
 
     /**
@@ -41,38 +51,19 @@ class AttachmentsController extends Controller
      * @param int $id
      * @return Response
      */
-    public function show($id)
+    public function show(Attachment $attachment)
     {
         return view('strumis::show');
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Response
-     */
-    public function edit($id)
-    {
-        return view('strumis::edit');
-    }
-
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Response
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
+ 
 
     /**
      * Remove the specified resource from storage.
      * @param int $id
      * @return Response
      */
-    public function destroy($id)
+    public function destroy(Attachment $attachment)
     {
         //
     }

@@ -27,17 +27,19 @@
                         <form action="{{url('/strumis/enquiries')}}" method="POST">
                             @csrf
                             @method('POST')
-
-                            <div class="form-group col-md-6">
-                                <label for="">Enquiry ID </label>
-                                <input type="number" name="enquiry_id" class="form-control input-sm"
-                                       value="{{old('enquiry_id')}}">
-                            </div>
-                            <div class="form-group col-md-6">
-                                <label for="">Status</label>
-                                <input type="text" name="status" class="form-control input-sm"
-                                       value="{{old('status')}}">
-                            </div>
+                        <div class="row">
+                                <div class="form-group col-md-6">
+                                    <label for="">Enquiry ID </label>
+                                    <input type="number" name="enquiry_id" class="form-control input-sm"
+                                        value="{{old('enquiry_id')}}">
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label for="">Status</label>
+                                    <input type="text" name="status" class="form-control input-sm"
+                                        value="{{old('status')}}">
+                                </div>
+                        </div>
+                        <div class="row">
                             <div class="form-group col-md-6">
                                 <label for="">Enquiry</label>
                                 <input type="text" name="enquiry" class="form-control input-sm"
@@ -50,8 +52,9 @@
                                     {{--<option value="{{$enquiry}}" >{{$enquiry}}</option>--}}
                                     {{--@endforeach--}}
                                 </select>
-
                             </div>
+                        </div>
+                        <div class="row">    
                             <div class="form-group col-md-6">
                                 <label for="">Contact</label>
                                 <input type="text" name="contact" class="form-control input-sm"
@@ -63,6 +66,8 @@
                                     <option value=""></option>
                                 </select>
                             </div>
+                        </div>
+                        <div class="row">
                             <div class="form-group col-md-6">
                                 <label for="">Telephone</label>
                                 <input type="number" name="telephone" class="form-control input-sm"
@@ -72,6 +77,8 @@
                                 <label for="">Fax</label>
                                 <input type="text" name="fax" class="form-control input-sm" value="{{old('fax')}}">
                             </div>
+                        </div>
+                        <div class="row">
                             <div class="form-group col-md-6">
                                 <label for="">Cell/Mobile</label>
                                 <input type="number" name="mobile" class="form-control input-sm"
@@ -81,6 +88,8 @@
                                 <label for="">Email</label>
                                 <input type="email" name="email" class="form-control input-sm" value="{{old('email')}}">
                             </div>
+                        </div>
+                        <div class="row">
                             <div class="form-group col-md-6" >
                                 <label for="">Zip Code</label>
                                 <input type="number" name="zip_code" class="form-control input-sm"
@@ -92,6 +101,8 @@
                                     <option value=""></option>
                                 </select>
                             </div>
+                        </div>
+                        <div class="row">
                             <div class="form-group col-md-6">
                                 <label for="">Parent Category</label>
                                 <select class="select2 form-control demoselect" id="" name="">
@@ -104,86 +115,101 @@
                                     <option value=""></option>
                                 </select>
                             </div>
+                        </div>
+                        <div class="row">
                             <div class="form-group col-md-6">
                                 <label for="">Project</label>
                                 <input type="text" name="" class="form-control input-sm" value="">
                             </div>
                             <div class="form-group col-md-6">
-                                        <label for="">Enquiry Received</label>
-                                        <div class="input-group datetimepicker1">
-                                            <input type="text" name="" class="form-control" placeholder="">
-                                            <span class="input-group-addon">
-                                                               <span class="glyphicon glyphicon-calendar"></span>
-                                                            </span>
-                                        </div>
-                                    </div>
-                            <div class="form-group col-md-6 ">
-                                        <label for="">Sales Area</label>
-                                        <select class="select2 form-control demoselect" id="" name="">
-                                            <option value=""></option>
-                                        </select>
-                                    </div>
-                            <div class="form-group col-md-6">
-                                        <label for="">Tender Return Date</label>
-                                        <div class="input-group datetimepicker1">
-                                            <input type="text" name="" class="form-control"
-                                                   placeholder="">
-                                            <span class="input-group-addon">
-                                                              <span class="glyphicon glyphicon-calendar"></span>
-                                                            </span>
-                                        </div>
-                                    </div>
-                            <div class="form-group col-md-6 ">
-                                        <label for="">Sales Area</label>
-                                        <select class="select2 form-control demoselect" id="" name="">
-                                            <option value=""></option>
-                                        </select>
-                                    </div>
-                            <div class="form-group col-md-6">
-                                        <label for="">Date Deadlined</label>
-                                        <div class="input-group datetimepicker1">
-                                            <input type="text" name="" class="form-control" placeholder="">
-                                            <span class="input-group-addon">
-                                                              <span class="glyphicon glyphicon-calendar"></span>
-                                                            </span>
-                                        </div>
-                                    </div>
-                            <div class="form-group col-md-6 ">
-                                        <label for="">Building Type</label>
-                                        <select class="select2 form-control demoselect" id="" name="">
-                                            <option value=""></option>
-                                        </select>
-                                    </div>
-                            <div class="form-group col-md-6">
-                                        <label for="">Order State Date</label>
-                                        <div class="input-group datetimepicker1">
-                                            <input type="text" name="" class="form-control" placeholder="">
-                                            <span class="input-group-addon">
-                                                              <span class="glyphicon glyphicon-calendar"></span>
-                                                            </span>
-
-                                        </div>
-                                    </div>
-                            <div class="form-group col-md-6 ">
-                                        <label for="">Enquiry Size</label>
-                                        <input type="number" name="" class="form-control" placeholder="" >
-                                    </div>
-                            <div class="form-group col-md-6">
-                                        <label for="">Steel Start Date</label>
-                                        <div class="input-group datetimepicker1">
-                                            <input type="text" name="" class="form-control" placeholder="">
-                                            <span class="input-group-addon">
-                                                              <span class="glyphicon glyphicon-calendar"></span>
-                                                            </span>
-                                        </div>
-                                    </div>
-                            <div class="form-group col-md-6 ">
-                                        <label for="">Enquiry Weight</label>
-                                        <input type="number" name="" class="form-control" placeholder="" >
-                                    </div>
-                            <div class="form-group pt-15 col-md-2">
-                                <button type="submit" class="glyphicon glyphicon-plus btn btn-primary "> Add</button>
+                                <label for="">Enquiry Received</label>
+                                <div class="input-group datetimepicker1">
+                                    <input type="text" name="" class="form-control" placeholder="">
+                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                </div>
                             </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-6 ">
+                                <label for="">Sales Area</label>
+                                <select class="select2 form-control demoselect" id="" name="">
+                                    <option value=""></option>
+                                </select>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="">Tender Return Date</label>
+                                <div class="input-group datetimepicker1">
+                                    <input type="text" name="" class="form-control"
+                                            placeholder="">
+                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-6 ">
+                                <label for="">Sales Area</label>
+                                <select class="select2 form-control demoselect" id="" name="">
+                                    <option value=""></option>
+                                </select>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="">Date Deadlined</label>
+                                <div class="input-group datetimepicker1">
+                                    <input type="text" name="" class="form-control" placeholder="">
+                                    <span class="input-group-addon">
+                                                        <span class="glyphicon glyphicon-calendar"></span>
+                                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-6 ">
+                                <label for="">Building Type</label>
+                                <select class="select2 form-control demoselect" id="" name="">
+                                    <option value=""></option>
+                                </select>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="">Order State Date</label>
+                                <div class="input-group datetimepicker1">
+                                    <input type="text" name="" class="form-control" placeholder="">
+                                    <span class="input-group-addon">
+                                                        <span class="glyphicon glyphicon-calendar"></span>
+                                                    </span>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-md-4 ">
+                                <label for="">Enquiry Size</label>
+                                <input type="number" name="" class="form-control" placeholder="" >
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label for="">Steel Start Date</label>
+                                <div class="input-group datetimepicker1">
+                                    <input type="text" name="" class="form-control" placeholder="">
+                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="form-group col-md-4">
+                                <label for="">Enquiry Weight</label>
+                                <input type="number" name="" class="form-control" placeholder="" >
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                          
+                            <div class="form-group pt-15 col-md-2">
+                                <button type="submit" class="glyphicon glyphicon-plus btn btn-primary"> Add</button>
+                            </div>
+                        </div>
 
                         </form>
 
@@ -191,11 +217,12 @@
                 </div>
             </div>
         </div>
-    <div class="col-sm-12">
+    </div>
+    <div class="col-md-12">
         <div class="panel panel-default border-panel card-view">
             <div class="panel-heading">
                 <div class="pull-left">
-                    <h6 class="panel-title txt-dark"></h6>
+                    <h6 class="panel-title txt-dark">Enquiries</h6>
                 </div>
                 <div class="clearfix"></div>
             </div>
@@ -226,14 +253,14 @@
                                     <th> Project </th>
                                     <th> Enquiry Received </th>
                                     <th> Sales Area </th>
-                                    <th> Tender Return Date </th>
+                                    {{-- <th> Tender Return Date </th>
                                     <th> Sales Area </th>
                                     <th> Date Deadlined </th>
                                     <th> Building Type </th>
                                     <th> Order State Date </th>
                                     <th> Enquiry Size </th>
                                     <th> Steel Start Date </th>
-                                    <th> Enquiry Weight </th>
+                                    <th> Enquiry Weight </th> --}}
 
                                     <th>Options</th>
                                 </tr>
