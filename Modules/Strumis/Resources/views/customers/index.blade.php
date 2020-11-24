@@ -1,11 +1,6 @@
 @extends('layouts.main')
 
 @section('pageContent')
-
-   
-
-
-            
             <div class="col-md-12">
                 <div class="panel panel-default card-view border-panel">
                     <div class="refresh-container">
@@ -133,7 +128,7 @@
                                             <th>Options</th>
                                         </tr>
                                         </thead>
-        
+
                                         <tbody>
                                         {{--@forelse($customers as $customer)--}}
                                             {{--<tr>--}}
@@ -150,7 +145,7 @@
                                                 {{--<td>{{$customer-> fax}}</td>--}}
                                                 {{--<td>{{$customer-> mobile}}</td>--}}
                                                 {{--<td>{{$customer-> email}}</td>--}}
-        
+
                                                 {{--<td>--}}
                                                     {{--<a href="{{url('/customers')}}/{{$customer->id}}/edit">--}}
                                                         {{--<button class="btn btn-success btn-icon-anim btn-square btn-xsm"><i class="fa fa-pencil"></i></button>--}}
@@ -176,12 +171,12 @@
                     </div>
                 </div>
             </div>
-            
-        
-  
-    
 
-    
+
+
+
+
+
 
 @endsection
 

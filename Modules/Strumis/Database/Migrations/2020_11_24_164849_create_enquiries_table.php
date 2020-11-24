@@ -13,10 +13,10 @@ class CreateEnquiriesTable extends Migration
      */
     public function up()
     {
-        Schema::create('enquiries', function (Blueprint $table) {
+        Schema::create('Enquiry', function (Blueprint $table) {
             $table->increments('EnquiryID');
             $table->string('Name');
-            $table->integer('CustomerID');
+            $table->integer('CustomerID')->unsigned();
             $table->string('Contact')->nullable()->default(null);
             $table->string('Telephone')->nullable()->default(null);
             $table->string('Fax')->nullable()->default(null);
@@ -44,7 +44,7 @@ class CreateEnquiriesTable extends Migration
             $table->integer('QuantitySurveyorID')->nullable()->default(null);
             $table->dateTime('DesignStartDate')->nullable()->default(null);
             $table->dateTime('DesignFinishDate')->nullable()->default(null);
-            $table->integer('StatusID');
+            $table->integer('StatusID')->default(3);
             $table->dateTime('BidDate')->nullable()->default(null);
             $table->dateTime('DateWon')->nullable()->default(null);
             $table->integer('ContractID')->nullable()->default(null);
@@ -62,24 +62,26 @@ class CreateEnquiriesTable extends Migration
             $table->string('UpdatedBy')->nullable()->default(null);
             $table->dateTime('CreatedOn')->nullable()->default(null);
             $table->string('CreatedBy')->nullable()->default(null);
-            $table->integer('Version');
-            $table->tinyInteger('System')->nullable()->default(null);
-            $table->integer('EnquiryStatusID');
+            $table->integer('Version')->default(1);
+            $table->tinyInteger('System')->nullable()->default(0);
+            $table->integer('EnquiryStatusID')->default(1);
             $table->text('TermsAndConditions')->nullable()->default(null);
-            $table->tinyInteger('IncludeTermsAndConditions');
+            $table->tinyInteger('IncludeTermsAndConditions')->default(0);
             $table->text('ScopeOfWork')->nullable()->default(null);
-            $table->tinyInteger('IncludeScopeOfWork');
+            $table->tinyInteger('IncludeScopeOfWork')->default(0);
             $table->text('Includes')->nullable()->default(null);
-            $table->tinyInteger('IncludeIncludes');
+            $table->tinyInteger('IncludeIncludes')->default(0);
             $table->text('Excludes')->nullable()->default(null);
-            $table->tinyInteger('IncludeExcludes');
-            $table->tinyInteger('UseFinalWeight');
-            $table->float('AdjustedWeight');
-            $table->tinyInteger('UseFinalValue');
-            $table->float('AdjustedValue');
+            $table->tinyInteger('IncludeExcludes')->default(0);
+            $table->tinyInteger('UseFinalWeight')->default(0);
+            $table->float('AdjustedWeight')->default(0);
+            $table->tinyInteger('UseFinalValue')->default(0);
+            $table->float('AdjustedValue')->default(0);
             $table->integer('ContactID')->nullable()->default(null);
-            $table->tinyInteger('IncludeBreakdown');
-            $table->timestamps();
+            $table->tinyInteger('IncludeBreakdown')->default(0);
+            $table->softDeletes();
+
+            $table->foreign('CustomerID')->references('CustomerID')->on('Customer');
         });
     }
 
@@ -90,6 +92,8 @@ class CreateEnquiriesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('enquiries');
+        Schema::disableForeignKeyConstraints();
+        Schema::dropIfExists('Enquiry');
+        Schema::enableForeignKeyConstraints();
     }
 }

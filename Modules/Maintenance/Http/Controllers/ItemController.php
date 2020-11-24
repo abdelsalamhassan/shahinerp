@@ -79,13 +79,13 @@ class ItemController extends Controller
     public function show(MaintenanceItem $item)
     {
         abort(404);
-        //  if(!Auth::user()->hasPermission('Maintenance Store Items','Read')){// && !Auth::user()->hasPermission('Maintenance Store Items','Create')
-        //      abort(403);
-        //  }
-        // $pageTitle = 'تفاصيل المادة';
-        // $items = $item->load(['itemPrimaryUnit', 'itemSecondaryUnit' 'machines', 'types', 'users', 'issues', 'entries']);
-
-        // return view('maintenance::items.show', compact(['pageTitle', 'items']));
+//          if(!Auth::user()->hasPermission('Maintenance Store Items','Read')){// && !Auth::user()->hasPermission('Maintenance Store Items','Create')
+//              abort(403);
+//          }
+//         $pageTitle = 'تفاصيل المادة';
+//         $items = $item->load(['itemPrimaryUnit', 'itemSecondaryUnit', 'machines', 'types', 'users', 'issues', 'entries']);
+//
+//         return view('maintenance::items.show', compact(['pageTitle', 'items']));
     }
 
     public function edit(MaintenanceItem $item)
@@ -142,7 +142,7 @@ class ItemController extends Controller
 
     public function inventory()
     {
-        if(!Auth::user()->hasPermission('Maintenance Store Items','Read')){
+        if(!Auth::user()->hasPermission('Maintenance Stock','Read')){
              abort(403);
         }
         $pageTitle = 'حصر المواد';

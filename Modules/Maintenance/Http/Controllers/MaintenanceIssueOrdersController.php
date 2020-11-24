@@ -157,6 +157,9 @@ class MaintenanceIssueOrdersController extends Controller
 
     public function orderPaperSerial()
     {
+        if (!Auth::user()->hasPermission('Maintenance Issue Notes', 'Read')) {
+            abort(403);
+        }
         $pageTitle = __('maintenance::maintenance.order_paper_serial');
         $order_paper_serial = MaintenanceIssue::distinct('order_paper_serial')->pluck('order_paper_serial');
         $order_serial = MaintenanceIssue::get()->groupBy(['order_paper_serial']);
@@ -165,6 +168,9 @@ class MaintenanceIssueOrdersController extends Controller
     }
     public function orderPaperSerialItem($serial)
     {
+        if (!Auth::user()->hasPermission('Maintenance Issue Notes', 'Read')) {
+            abort(403);
+        }
         $pageTitle = __('maintenance::maintenance.Issues_Order_Serial_Items');
         $order_serial = MaintenanceIssue::where('order_paper_serial' , $serial )->with('item')->get();
 
