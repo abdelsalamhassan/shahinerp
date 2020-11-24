@@ -33,10 +33,12 @@ Route::prefix('industrySales')->middleware(['auth', 'isActive'])->group(function
     Route::delete('/address /{customer_address}  ','AddressController@destory');
 
     Route::get('/enquiries','EnquiryController@index');
-    Route::post('/enquiries','EnquiryController@store');
-    Route::get('/enquiries/{enquiry}/edit','EnquiryController@edit');
-    Route::put('/enquiries/{enquiry}','EnquiryController@update');
-    Route::delete('/enquiries/{enquiry}','EnquiryController@destory');
+    Route::post('/enquiry','EnquiryController@store');
+    Route::post('/enquiry/details/{enquiry}','EnquiryController@enquiryDetails');
+    Route::get('/enquiry/{enquiry}/edit','EnquiryController@edit');
+    Route::get('/enquiry/{enquiry}','EnquiryController@show');
+    Route::put('/enquiry/{enquiry}','EnquiryController@update');
+    Route::delete('/enquiry/{enquiry}','EnquiryController@destory');
 
     Route::get('/contracts','ContractController@index');
     Route::get('/contracts/create','ContractController@create');

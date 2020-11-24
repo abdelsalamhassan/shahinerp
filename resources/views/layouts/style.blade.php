@@ -145,6 +145,5 @@
         }
         
 </style>
-/* add additional Css */
 @yield('addCustomCss')
 
