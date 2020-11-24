@@ -15,10 +15,8 @@ class CreateAddressesTable extends Migration
     {
         Schema::create('addresses', function (Blueprint $table) {
             $table->increments('AddressID');
-
-            $table->integer('AddressSourceTypeID');
-            $table->integer('SourceKey');
-            $table->integer('Version');
+            $table->integer('AddressSourceTypeID')->default(1);
+            $table->integer('SourceKey')->default(0);
             $table->string('Name')->nullable()->default(null);
             $table->string('Line1')->nullable()->default(null);
             $table->string('Line2')->nullable()->default(null);
@@ -30,7 +28,6 @@ class CreateAddressesTable extends Migration
             $table->string('Fax')->nullable()->default(null);
             $table->string('Mobile')->nullable()->default(null);
             $table->string('Email')->nullable()->default(null);
-
             $table->timestamps();
         });
     }

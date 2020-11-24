@@ -15,11 +15,10 @@ class CreateContractsTable extends Migration
     {
         Schema::create('contracts', function (Blueprint $table) {
             $table->increments('ContractID');
-
             $table->string('Name');
             $table->string('Description')->nullable()->default(null);
             $table->integer('ProjectID')->nullable()->default(null);
-            $table->integer('StatusID');
+            $table->integer('StatusID')->default(1);
             $table->integer('EnquiryID')->nullable()->default(null);
             $table->integer('CustomerID');
             $table->string('Contact')->nullable()->default(null);
@@ -37,8 +36,8 @@ class CreateContractsTable extends Migration
             $table->integer('ContractCategoryID')->nullable()->default(null);
             $table->integer('DefaultGradeID')->nullable()->default(null);
             $table->string('DefaultPaintFinish')->nullable()->default(null);
-            $table->float('Weight');
-            $table->float('Area');
+            $table->float('Weight')->default(0);
+            $table->float('Area')->default(0);
             $table->dateTime('ProductionStartDate')->nullable()->default(null);
             $table->dateTime('ProductionDispatchDate')->nullable()->default(null);
             $table->dateTime('SiteDeliveryDate')->nullable()->default(null);
@@ -46,9 +45,9 @@ class CreateContractsTable extends Migration
             $table->string('CadPath')->nullable()->default(null);
             $table->string('CamPath')->nullable()->default(null);
             $table->string('StruWalkerPath')->nullable()->default(null);
-            $table->tinyInteger('AddOffcutValue');
-            $table->tinyInteger('AddScrapValue');
-            $table->tinyInteger('OffcutAllocationToContract');
+            $table->tinyInteger('AddOffcutValue')->default(0);
+            $table->tinyInteger('AddScrapValue')->default(0);
+            $table->tinyInteger('OffcutAllocationToContract')->default(1);
             $table->string('StruCADPhaseAttributeName')->nullable()->default(null);
             $table->string('StruCADLotAttributeName')->nullable()->default(null);
             $table->string('StruCADDescriptionAttributeName')->nullable()->default(null);
@@ -61,24 +60,26 @@ class CreateContractsTable extends Migration
             $table->dateTime('CreatedOn')->nullable()->default(null);
             $table->string('UpdatedBy')->nullable()->default(null);
             $table->dateTime('UpdatedOn')->nullable()->default(null);
-            $table->integer('Version');
-            $table->tinyInteger('IndividualMarkTracking');
-            $table->tinyInteger('IndividualMarkItemTracking');
+            $table->integer('Version')->default(1);
+            $table->tinyInteger('IndividualMarkTracking')->default(1);
+            $table->tinyInteger('IndividualMarkItemTracking')->default(1);
             $table->string('CustomerReference')->nullable()->default(null);
-            $table->integer('ContractTypeID');
-            $table->integer('CurrencyID');
+            $table->integer('ContractTypeID')->default(1);
+            $table->integer('CurrencyID')->default(1);
             $table->dateTime('ExchangeRateDate')->nullable()->default(null);
-            $table->float('ExchangeRate');
-            $table->float('ContractValue');
-            $table->float('ContractOriginalValue');
-            $table->float('ContractInvoicedValue');
-            $table->float('ContractOriginalInvoicedValue');
-            $table->tinyInteger('CadUseDocumentManagement');
-            $table->tinyInteger('CamUseDocumentManagement');
-            $table->tinyInteger('StruWalkerUseDocumentManagement');
-            $table->integer('Priority')->nullable()->default(null);
+            $table->float('ExchangeRate')->default(1);
+            $table->float('ContractValue')->default(0);
+            $table->float('ContractOriginalValue')->default(0);
+            $table->float('ContractInvoicedValue')->default(0);
+            $table->float('ContractOriginalInvoicedValue')->default(1);
+            $table->tinyInteger('CadUseDocumentManagement')->default(0);
+            $table->tinyInteger('CamUseDocumentManagement')->default(0);
+            $table->tinyInteger('StruWalkerUseDocumentManagement')->default(0);
+            $table->integer('Priority')->nullable()->default(1);
 
-            $table->timestamps();
+            $table->foreign('CustomerID')->references('CustomerID')->on('customers');
+            $table->foreign('LocationID')->references('ItemLocationID')->on('item_locations');
+            $table->foreign('ProjectID')->references('ProjectID')->on('projects');
         });
     }
 

@@ -15,14 +15,14 @@ class CreateSystemObjectAttachmentsTable extends Migration
     {
         Schema::create('system_object_attachments', function (Blueprint $table) {
             $table->increments('AttachmentID');
-
             $table->integer('SystemObjectID');
             $table->integer('SystemObjectKey');
             $table->string('Name')->nullable()->default(null);
             $table->text('FileImage')->nullable()->default(null);
-            $table->integer('System');
-
+            $table->integer('System')->default(0);;
             $table->timestamps();
+
+            $table->foreign('SystemObjectID')->references('SystemObjectID')->on('system_objects');
         });
     }
 

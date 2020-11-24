@@ -7,13 +7,33 @@ use MichaelAChrisco\ReadOnly\ReadOnlyTrait;
 
 class SystemObject extends Model
 {
-    protected $connection = 'sqlsrv';
+/*    protected $connection = 'sqlsrv';
     protected $table = 'SystemObject';
     protected $primaryKey = 'SystemObjectID';
-//    public $timestamps = false;
-//    protected $fillable = [];
+//    public $timestamps = false;*/
 
-    public function attachments(){
+    protected $table = "system_objects";
+    protected $primaryKey = "SystemObjectID";
+    protected $fillable = [
+        'SystemObjectID',
+        'Name',
+        'Active',
+        'MenuName',
+        'SearchFormName',
+        'DialogFormName',
+        'Searchable',
+        'Sort',
+        'System',
+        'IsNavigationFormTask',
+        'IsNavigationFormSearch',
+        'NavigationFormCaption',
+        'ParentSystemObjectID',
+        'NotificationOnInsert',
+        'NotificationOnUpdate',
+        'NotificationOnDelete',
+    ];
+
+/*    public function attachments(){
         return $this->hasMany(SystemObjectAttachment::class,'SystemObjectID','SystemObjectID');
-    }
+    }*/
 }

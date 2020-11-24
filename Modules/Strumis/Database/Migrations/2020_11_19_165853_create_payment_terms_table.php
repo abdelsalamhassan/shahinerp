@@ -22,9 +22,7 @@ class CreatePaymentTermsTable extends Migration
             $table->dateTime('CreatedOn')->nullable()->default(null);
             $table->string('UpdatedBy')->nullable()->default(null);
             $table->dateTime('UpdatedOn')->nullable()->default(null);
-            $table->integer('Version');
-
-            $table->timestamps();
+            $table->integer('Version')->default(1);
         });
     }
 

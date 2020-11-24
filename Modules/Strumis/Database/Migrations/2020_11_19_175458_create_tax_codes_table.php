@@ -17,15 +17,13 @@ class CreateTaxCodesTable extends Migration
             $table->increments('TaxCodeID');
             $table->string('Name')->nullable()->default(null);
             $table->string('Description')->nullable()->default(null);
-            $table->float('TaxPercentage')->nullable()->default(null);
+            $table->float('TaxPercentage')->nullable()->default(0);
             $table->string('CreatedBy')->nullable()->default(null);
             $table->dateTime('CreatedOn')->nullable()->default(null);
             $table->string('UpdatedBy')->nullable()->default(null);
             $table->dateTime('UpdatedOn')->nullable()->default(null);
-            $table->integer('Version');
+            $table->integer('Version')->default(1);
             $table->string('ExternalReference')->nullable()->default(null);
-
-            $table->timestamps();
         });
     }
 

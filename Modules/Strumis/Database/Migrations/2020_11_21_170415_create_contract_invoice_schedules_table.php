@@ -16,14 +16,16 @@ class CreateContractInvoiceSchedulesTable extends Migration
         Schema::create('contract_invoice_schedules', function (Blueprint $table) {
             $table->increments('ContractInvoiceScheduleID');
 
-            $table->integer('ContractID');
+            $table->integer('ContractID')->default(0);
             $table->string('Name')->nullable()->default(null);
             $table->dateTime('ExpectedInvoiceDate');
-            $table->float('ExpectedInvoiceValue');
-            $table->integer('CostCodeID');
-            $table->float('ActualInvoiceValue');
-
+            $table->float('ExpectedInvoiceValue')->default(0);
+            $table->integer('CostCodeID')->default(1);
+            $table->float('ActualInvoiceValue')->default(0);
             $table->timestamps();
+
+
+            $table->foreign('ContractID')->references('ContractID')->on('contracts');
         });
     }
 

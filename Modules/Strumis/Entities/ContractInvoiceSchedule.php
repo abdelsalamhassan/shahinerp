@@ -6,5 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class ContractInvoiceSchedule extends Model
 {
-    protected $fillable = [];
+    protected $table = "contract_invoice_schedules";
+    protected $primaryKey = "ContractInvoiceScheduleID";
+    protected $fillable = [
+        'ContractInvoiceScheduleID',
+        'ContractID',
+        'Name',
+        'ExpectedInvoiceDate',
+        'ExpectedInvoiceValue',
+        'CostCodeID',
+        'ActualInvoiceValue',
+    ];
 }

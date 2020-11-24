@@ -22,17 +22,16 @@ class CreateSystemObjectsTable extends Migration
             $table->string('MenuName')->nullable()->default(null);
             $table->string('SearchFormName')->nullable()->default(null);
             $table->string('DialogFormName')->nullable()->default(null);
-            $table->integer('Searchable');
+            $table->integer('Searchable')->default(1);
             $table->integer('Sort')->nullable()->default(null);
-            $table->tinyInteger('System');
-            $table->tinyInteger('IsNavigationFormTask');
-            $table->tinyInteger('IsNavigationFormSearch');
+            $table->tinyInteger('System')->default(1);
+            $table->tinyInteger('IsNavigationFormTask')->default(0);
+            $table->tinyInteger('IsNavigationFormSearch')->default(0);
             $table->string('NavigationFormCaption')->nullable()->default(null);
             $table->integer('ParentSystemObjectID')->nullable()->default(null);
-            $table->tinyInteger('NotificationOnInsert');
-            $table->tinyInteger('NotificationOnUpdate');
-            $table->tinyInteger('NotificationOnDelete');
-
+            $table->tinyInteger('NotificationOnInsert')->default(0);
+            $table->tinyInteger('NotificationOnUpdate')->default(0);
+            $table->tinyInteger('NotificationOnDelete')->default(0);
             $table->timestamps();
         });
     }
