@@ -5,6 +5,7 @@ namespace Modules\Strumis\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Modules\Strumis\Entities\Customer;
 
 class CustomerController extends Controller
@@ -36,9 +37,33 @@ class CustomerController extends Controller
      */
     public function store(Request $request)
     {
-        dd($request->all());
-    }
+        // dd($request->all());
+        // if (!Auth::user()->hasPermission('Strumis Customer', 'Create')) {
+        //     abort(403);
+        // }
 
+        // $request->validate([
+        //     'customer_name' => 'required|string',
+        //     'customer_type' => 'required|date',
+        //     'customer_currency' => 'required',
+        //     'external_reference' => 'required|required',
+        //     'default_payment_terms' => 'required|nullable',
+        //     'default_tax_code' => 'string|nullable',
+        //     'contact' => 'string|nullable',
+        //     'telephone' => 'string|nullable',
+        //     'fax' => 'string|nullable',
+        //     'mobile' => 'string|nullable',
+        //     'email' => 'string|nullable',
+        // ]);
+        
+
+        if (true) {
+            return redirect(url('/industrySales/customer/1'))->with('success_msg', 'Customer Created Successfully');
+        } else {
+            return back()->withErrors(['error_msg' => 'Customer Creation Process Failed']);
+        }
+        
+    }
     /**
      * Show the specified resource.
      * @param int $id
@@ -46,7 +71,9 @@ class CustomerController extends Controller
      */
     public function show($id)
     {
-        return view('strumis::customers.edit');
+
+        $pageTitle = 'Customer Name';
+        return view('strumis::customers.show',compact('pageTitle'));
     }
 
     /**

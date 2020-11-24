@@ -37,6 +37,8 @@
 
     <!-- Jasny-bootstrap CSS -->
     <link href="{{asset('vendors/bower_components/jasny-bootstrap/dist/css/jasny-bootstrap.min.css')}}" rel="stylesheet" type="text/css"/>
+
+
 	<!-- Custom CSS -->
         @if((app()->getLocale() == 'en' && (Illuminate\Support\Facades\Cookie::get('style') == '6'))  )
             <link href="{{ asset('dist/css/styleD.css' )}}" rel="stylesheet" type="text/css">
@@ -141,4 +143,8 @@
             font-size: 19px;
             font-weight: bold;
         }
+        
 </style>
+/* add additional Css */
+@yield('addCustomCss')
+

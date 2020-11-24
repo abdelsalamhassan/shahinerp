@@ -16,21 +16,38 @@ use Modules\Strumis\Entities\SystemObjectAttachment;
 
 class StrumisController extends Controller
 {
+
     /**
      * Display a listing of the resource.
      * @return Response
      */
     public function index()
     {
-        ini_set("memory_limit", "-1");
-        set_time_limit(0);
-        $sqlServerAttachments = SystemObjectAttachment::paginate(1);
-        dd($sqlServerAttachments);
+        $pageTitle = "Industrial Sales";
+        return view('strumis::index',compact(['pageTitle']));
+    }
+
+    /**
+     * Display a listing of the resource.
+     * @return Response
+     */
+    public function wizard()
+    {
+        // for Test Propose Only 
+        $pageTitle = "Wizard Page";
+        return view('strumis::wizard',compact(['pageTitle']));
+    }
+
+    /**
+     * Display a listing of the resource.
+     * @return Response
+     */
+    public function testData()
+    {
         // $attachments = SystemObjectAttachment::with('SystemObject')->orderBy('AttachmentID','desc')->limit(100)->select('AttachmentID','SystemObjectID','SystemObjectKey','Name','System')->get();
-        $attachments = SystemObjectAttachment::/*orderBy('AttachmentID','desc')->*/paginate(1);
-        // $attachmentType = SystemObject::pluck('NavigationFormCaption');
-        // dd($attachments,$attachmentType);
-        return view('strumis::index',compact(['attachments']));
+        $attachments = SystemObjectAttachment::orderBy('AttachmentID','desc')->paginate(1);
+        dd($attachments);
+        return view('strumis::testData',compact(['attachments']));
     }
 
     /**

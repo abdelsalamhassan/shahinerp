@@ -85,7 +85,7 @@
 
 
 
-    <div class="col-sm-12">
+    <div class="col-md-12">
         <div class="panel panel-default border-panel card-view">
             <div class="panel-heading">
                 <div class="pull-left">

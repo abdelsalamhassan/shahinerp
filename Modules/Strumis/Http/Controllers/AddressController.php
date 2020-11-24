@@ -7,7 +7,7 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Modules\Strumis\Entities\CustomerAddress;
 
-class CustomerAddressController extends Controller
+class AddressController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -15,8 +15,8 @@ class CustomerAddressController extends Controller
      */
     public function index()
     {
-        $pageTitle = 'Customer Address';
-        return view('strumis::customerAddress.index',compact('pageTitle'));
+        $pageTitle = 'Address';
+        return view('strumis::addresses.index',compact('pageTitle'));
     }
 
     /**
@@ -36,6 +36,30 @@ class CustomerAddressController extends Controller
     public function store(Request $request)
     {
         dd($request->all());
+        // if (!Auth::user()->hasPermission('Strumis Address', 'Create')) {
+        //     abort(403);
+        // }
+
+        // $request->validate([
+        //     'address_type' => 'required|string',
+        //     'line1' => 'required|date',
+        //     'line2' => 'required',
+        //     'line3' => 'required|required',
+        //     'line4' => 'required|nullable',
+        //     'zip_code' => 'string|nullable',
+        //     'contact' => 'string|nullable',
+        //     'telephone' => 'string|nullable',
+        //     'fax' => 'string|nullable',
+        //     'mobile' => 'string|nullable',
+        //     'email' => 'string|nullable',
+        // ]);
+        
+
+        if (true) {
+            return back()->with('success_msg', 'Address Created Successfully');
+        } else {
+            return back()->withErrors(['error_msg' => 'Address Creation Process Failed']);
+        }
     }
 
     /**
@@ -55,8 +79,8 @@ class CustomerAddressController extends Controller
      */
     public function edit(CustomerAddress $customer_address)
     {
-        $pageTitle = 'Customer Address';
-        return view('strumis::customerAddress.edit',compact('pageTitle'));
+        $pageTitle = 'Edit Address';
+        return view('strumis::addresses.edit',compact('pageTitle'));
     }
 
     /**

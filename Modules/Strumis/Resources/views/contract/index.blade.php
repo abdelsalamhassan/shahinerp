@@ -87,8 +87,8 @@
 
         <div class="panel panel-default border-panel card-view">
             <div class="panel-heading">
-                <div class="glyphicon glyphicon-plus btn btn-success btn-icon-anim">
-                    <a href="{{url('/strumis/contracts/create')}}" >Add New Contract</a>
+                <div class="glyphicon glyphicon-plus btn btn-primary btn-icon-anim">
+                    <a href="{{url('/industrySales/contracts/create')}}" >New Contract</a>
                 </div>
                 <div class="pull-left">
                     <h6 class="panel-title txt-dark"></h6>
