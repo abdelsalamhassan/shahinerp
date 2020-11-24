@@ -3,7 +3,7 @@
 @section('pageContent')
 
 <div class="tab-struct custom-tab-1 mt-40">
-    <ul role="tablist" class="nav nav-tabs" id="myTabs_15">
+    <ul role="tablist" class="nav nav-tabs" id="cutomerTabs">
         <li class="active" role="presentation"><a aria-expanded="false" data-toggle="tab" role="tab" id="home_tab_15" href="#Customer">Customer</a></li>
         <li role="presentation" class=""><a data-toggle="tab" id="profile_tab_15" role="tab" href="#Addresses" aria-expanded="true">Addresses</a></li>
         <li role="presentation" class=""><a data-toggle="tab" id="profile_tab_15" role="tab" href="#Attachments" aria-expanded="true">Attachments</a></li>
@@ -369,18 +369,18 @@
                             <div  class="panel-body">
                                 <div class="form-wrap">
             
-                                    <form action="{{url('/industrySales/customer_address')}}" method="POST" >
+                                    <form action="{{url('/industrySales/attachment')}}" method="POST" >
                                         @csrf
                                         @method('POST')
             
                                         <div class="row">
                                             <div class="form-group col-md-6">
                                                 <label for="">Attachment Name</label>
-                                                <input type="text" name="customer_name"  class="form-control input-sm" value="{{old('customer_name')}}">
+                                                <input type="text" name="attachment_name"  class="form-control input-sm" value="{{old('attachment_name')}}">
                                             </div>
                                             <div class="form-group col-md-6">
                                                 <label for="">Attachment Type</label>
-                                                <input type="text" name="customer_type"  class="form-control input-sm" value="{{old('customer_type')}}">
+                                                <input type="text" name="attachment_type"  class="form-control input-sm" value="{{old('attachment_type')}}">
                                             </div>
                                         </div>
                                         <div class="row">
@@ -486,8 +486,9 @@
                 localStorage.setItem('activeTab', $(e.target).attr('href'));
             });
             var activeTab = localStorage.getItem('activeTab');
+            
             if(activeTab){
-                $('#myTab a[href="' + activeTab + '"]').tab('show');
+                $('#cutomerTabs a[href="' + activeTab + '"]').tab('show');
             }
 
             $('button.frm_del_vClassification_submit').click(function(){

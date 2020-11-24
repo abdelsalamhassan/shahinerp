@@ -26,15 +26,15 @@ class AttachmentsController extends Controller
      */
     public function store(Request $request)
     {
-        dd($request->all());
+        // dd($request->all());
         // if (!Auth::user()->hasPermission('Strumis Attachment', 'Create')) {
         //     abort(403);
         // }
 
         // $request->validate([
-        //     'line1' => 'required|date',
-        //     'line2' => 'required',
-        //     'line3' => 'required|required',
+        //     'attachment_name' => 'required|date',
+        //     'attachment_type' => 'required',
+        //     'customer_attachment' => 'required|required',
         //    
         // ]);
         
