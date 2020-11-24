@@ -13,19 +13,23 @@ class CreateContractInvoiceSchedulesTable extends Migration
      */
     public function up()
     {
-        Schema::create('contract_invoice_schedules', function (Blueprint $table) {
+        Schema::create('ContractInvoiceSchedule', function (Blueprint $table) {
             $table->increments('ContractInvoiceScheduleID');
 
-            $table->integer('ContractID')->default(0);
+            $table->integer('ContractID')->default(0)->unsigned();
             $table->string('Name')->nullable()->default(null);
             $table->dateTime('ExpectedInvoiceDate');
             $table->float('ExpectedInvoiceValue')->default(0);
             $table->integer('CostCodeID')->default(1);
             $table->float('ActualInvoiceValue')->default(0);
-            $table->timestamps();
+            $table->dateTime('UpdatedOn')->nullable()->default(null);
+            $table->string('UpdatedBy')->nullable()->default(null);
+            $table->dateTime('CreatedOn')->nullable()->default(null);
+            $table->string('CreatedBy')->nullable()->default(null);
+            $table->softDeletes();
 
 
-            $table->foreign('ContractID')->references('ContractID')->on('contracts');
+            $table->foreign('ContractID')->references('ContractID')->on('Contract');
         });
     }
 
@@ -36,6 +40,8 @@ class CreateContractInvoiceSchedulesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('contract_invoice_schedules');
+        Schema::disableForeignKeyConstraints();
+        Schema::dropIfExists('ContractInvoiceSchedule');
+        Schema::enableForeignKeyConstraints();
     }
 }

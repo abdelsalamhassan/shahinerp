@@ -13,10 +13,8 @@ class CreateSystemObjectsTable extends Migration
      */
     public function up()
     {
-        Schema::create('system_objects', function (Blueprint $table) {
+        Schema::create('SystemObject', function (Blueprint $table) {
             $table->increments('SystemObjectID');
-
-
             $table->string('Name');
             $table->tinyInteger('Active')->nullable()->default(null);
             $table->string('MenuName')->nullable()->default(null);
@@ -32,7 +30,11 @@ class CreateSystemObjectsTable extends Migration
             $table->tinyInteger('NotificationOnInsert')->default(0);
             $table->tinyInteger('NotificationOnUpdate')->default(0);
             $table->tinyInteger('NotificationOnDelete')->default(0);
-            $table->timestamps();
+            $table->dateTime('UpdatedOn')->nullable()->default(null);
+            $table->string('UpdatedBy')->nullable()->default(null);
+            $table->dateTime('CreatedOn')->nullable()->default(null);
+            $table->string('CreatedBy')->nullable()->default(null);
+            $table->softDeletes();
         });
     }
 
@@ -43,6 +45,8 @@ class CreateSystemObjectsTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('system_objects');
+        Schema::disableForeignKeyConstraints();
+        Schema::dropIfExists('SystemObject');
+        Schema::enableForeignKeyConstraints();
     }
 }

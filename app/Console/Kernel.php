@@ -20,7 +20,6 @@ class Kernel extends ConsoleKernel
      */
     protected $commands = [
         RequestExpire::class,
-        SendAuthorizationExpirationEmail::class,
         AttachmentTypeConsume::class,
         ConsumeAttachments::class,
         AuthorizationNotify::class

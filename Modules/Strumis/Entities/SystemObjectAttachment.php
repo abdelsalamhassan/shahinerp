@@ -3,6 +3,7 @@
 namespace Modules\Strumis\Entities;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use MichaelAChrisco\ReadOnly\ReadOnlyTrait;
 
 class SystemObjectAttachment extends Model
@@ -12,8 +13,11 @@ class SystemObjectAttachment extends Model
     protected $table = 'SystemObjectAttachment';
     protected $primaryKey = 'AttachmentID';
 //    public $timestamps = false;*/
-    protected $table = "system_object_attachments";
+    use SoftDeletes;
+    protected $table = "SystemObjectAttachment";
     protected $primaryKey = "AttachmentID";
+    const CREATED_AT = "CreatedOn";
+    const UPDATED_AT = "UpdatedOn";
     protected $fillable = [
         'AttachmentID',
         'SystemObjectID',
@@ -21,9 +25,13 @@ class SystemObjectAttachment extends Model
         'Name',
         'FileImage',
         'System',
+        'UpdatedOn',
+        'UpdatedBy',
+        'CreatedOn',
+        'CreatedBy',
     ];
 
-    /*public function SystemObject(){
+    public function systemObject(){
         return $this->belongsTo(SystemObject::class,'SystemObjectID','SystemObjectID');
-    }*/
+    }
 }

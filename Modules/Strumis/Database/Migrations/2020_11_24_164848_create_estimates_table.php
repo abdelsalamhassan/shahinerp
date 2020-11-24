@@ -13,7 +13,7 @@ class CreateEstimatesTable extends Migration
      */
     public function up()
     {
-        Schema::create('estimates', function (Blueprint $table) {
+        Schema::create('Estimate', function (Blueprint $table) {
             $table->increments('EstimateID');
             $table->string('Name');
             $table->string('Description')->nullable()->default(null);
@@ -47,6 +47,7 @@ class CreateEstimatesTable extends Migration
             $table->text('CadPath')->nullable()->default(null);
             $table->text('CamPath')->nullable()->default(null);
             $table->text('StruWalkerPath')->nullable()->default(null);
+            $table->softDeletes();
 
         });
     }
@@ -58,6 +59,8 @@ class CreateEstimatesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('estimates');
+        Schema::disableForeignKeyConstraints();
+        Schema::dropIfExists('Estimate');
+        Schema::enableForeignKeyConstraints();
     }
 }

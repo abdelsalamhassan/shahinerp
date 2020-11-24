@@ -13,10 +13,10 @@ class CreateEnquiriesTable extends Migration
      */
     public function up()
     {
-        Schema::create('enquiries', function (Blueprint $table) {
+        Schema::create('Enquiry', function (Blueprint $table) {
             $table->increments('EnquiryID');
             $table->string('Name');
-            $table->integer('CustomerID');
+            $table->integer('CustomerID')->unsigned();
             $table->string('Contact')->nullable()->default(null);
             $table->string('Telephone')->nullable()->default(null);
             $table->string('Fax')->nullable()->default(null);
@@ -79,8 +79,9 @@ class CreateEnquiriesTable extends Migration
             $table->float('AdjustedValue')->default(0);
             $table->integer('ContactID')->nullable()->default(null);
             $table->tinyInteger('IncludeBreakdown')->default(0);
+            $table->softDeletes();
 
-            $table->foreign('CustomerID')->references('CustomerID')->on('customers');
+            $table->foreign('CustomerID')->references('CustomerID')->on('Customer');
         });
     }
 
@@ -91,6 +92,8 @@ class CreateEnquiriesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('enquiries');
+        Schema::disableForeignKeyConstraints();
+        Schema::dropIfExists('Enquiry');
+        Schema::enableForeignKeyConstraints();
     }
 }

@@ -3,10 +3,12 @@
 namespace Modules\Strumis\Entities;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class TaxCode extends Model
 {
-    protected $table = "tax_codes";
+    use SoftDeletes;
+    protected $table = "TaxCode";
     protected $primaryKey = "TaxCodeID";
     const CREATED_AT = "CreatedOn";
     const UPDATED_AT = "UpdatedOn";

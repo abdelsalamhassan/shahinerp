@@ -3,10 +3,12 @@
 namespace Modules\Strumis\Entities;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Currency extends Model
 {
-    protected $table = "currencies";
+    use SoftDeletes;
+    protected $table = "Currency";
     protected $primaryKey = "CurrencyID";
     const CREATED_AT = "CreatedOn";
     const UPDATED_AT = "UpdatedOn";

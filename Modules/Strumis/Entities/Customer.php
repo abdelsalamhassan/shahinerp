@@ -3,10 +3,12 @@
 namespace Modules\Strumis\Entities;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Customer extends Model
 {
-    protected $table = "customers";
+    use SoftDeletes;
+    protected $table = "Customer";
     protected $primaryKey = "CustomerID";
     const CREATED_AT = "CreatedOn";
     const UPDATED_AT = "UpdatedOn";
@@ -61,5 +63,18 @@ class Customer extends Model
 
     public function taxCode(){
         return $this->belongsTo(TaxCode::class,'TaxCodeID','TaxCodeID');
+    }
+
+    public function attachments(){
+        return $this->hasMany(SystemObjectAttachment::class,'SystemObjectKey','CustomerID')->whereHas('systemObject',function ($query){
+            $query->where('Name','=','Customer');
+        });
+    }
+
+    public function customerType(){
+
+        return $this->belongsTo(LookupValue::class,'CustomerTypeID','LookupValueKey')->whereHas('systemObject',function ($query){
+            $query->where('Name','=','CUSTOMERTYPE');
+        });
     }
 }

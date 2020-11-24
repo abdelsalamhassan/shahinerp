@@ -13,7 +13,7 @@ class CreateAddressesTable extends Migration
      */
     public function up()
     {
-        Schema::create('addresses', function (Blueprint $table) {
+        Schema::create('Address', function (Blueprint $table) {
             $table->increments('AddressID');
             $table->integer('AddressSourceTypeID')->default(1);
             $table->integer('SourceKey')->default(0);
@@ -28,7 +28,11 @@ class CreateAddressesTable extends Migration
             $table->string('Fax')->nullable()->default(null);
             $table->string('Mobile')->nullable()->default(null);
             $table->string('Email')->nullable()->default(null);
-            $table->timestamps();
+            $table->dateTime('UpdatedOn')->nullable()->default(null);
+            $table->string('UpdatedBy')->nullable()->default(null);
+            $table->dateTime('CreatedOn')->nullable()->default(null);
+            $table->string('CreatedBy')->nullable()->default(null);
+            $table->softDeletes();
         });
     }
 
@@ -39,6 +43,8 @@ class CreateAddressesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('addresses');
+        Schema::disableForeignKeyConstraints();
+        Schema::dropIfExists('Address');
+        Schema::enableForeignKeyConstraints();
     }
 }

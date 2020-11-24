@@ -13,7 +13,7 @@ class CreateCustomersTable extends Migration
      */
     public function up()
     {
-        Schema::create('customers', function (Blueprint $table) {
+        Schema::create('Customer', function (Blueprint $table) {
             $table->increments('CustomerID');
             $table->string('Name');
             $table->integer('CustomerTypeID');
@@ -29,17 +29,18 @@ class CreateCustomersTable extends Migration
             $table->integer('Version')->default(1);
             $table->tinyInteger('System')->nullable()->default(0);
             $table->string('ExternalReference')->nullable()->default(null);
-            $table->integer('CurrencyID')->default(1);
-            $table->integer('TaxCodeID')->nullable()->default(null);
-            $table->integer('PaymentTermsID')->nullable()->default(null);
+            $table->integer('CurrencyID')->default(1)->unsigned();
+            $table->integer('TaxCodeID')->nullable()->default(null)->unsigned();
+            $table->integer('PaymentTermsID')->nullable()->default(null)->unsigned();
             $table->integer('EDIFileFormat')->nullable()->default(null);
             $table->string('EDIReference')->nullable()->default(null);
             $table->string('EDIEMail')->nullable()->default(null);
             $table->string('EDISubjectHeaderSuffix')->nullable()->default(null);
+            $table->softDeletes();
 
-            $table->foreign('CurrencyID')->references('CurrencyID')->on('currencies');
-            $table->foreign('PaymentTermsID')->references('PaymentTermsID')->on('payment_terms');
-            $table->foreign('TaxCodeID')->references('TaxCodeID')->on('tax_codes');
+            $table->foreign('CurrencyID')->references('CurrencyID')->on('Currency');
+            $table->foreign('PaymentTermsID')->references('PaymentTermsID')->on('PaymentTerms');
+            $table->foreign('TaxCodeID')->references('TaxCodeID')->on('TaxCode');
         });
     }
 
@@ -50,6 +51,8 @@ class CreateCustomersTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('customers');
+        Schema::disableForeignKeyConstraints();
+        Schema::dropIfExists('Customer');
+        Schema::enableForeignKeyConstraints();
     }
 }

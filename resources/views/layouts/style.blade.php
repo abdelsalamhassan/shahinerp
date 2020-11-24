@@ -143,8 +143,7 @@
             font-size: 19px;
             font-weight: bold;
         }
-        
+
 </style>
-/* add additional Css */
 @yield('addCustomCss')
 

@@ -3,10 +3,12 @@
 namespace Modules\Strumis\Entities;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Project extends Model
 {
-    protected $table = "projects";
+    use SoftDeletes;
+    protected $table = "Project";
     protected $primaryKey = "ProjectID";
     const CREATED_AT = "CreatedOn";
     const UPDATED_AT = "UpdatedOn";

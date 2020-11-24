@@ -3,11 +3,15 @@
 namespace Modules\Strumis\Entities;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Address extends Model
 {
-    protected $table = "addresses";
+    use SoftDeletes;
+    protected $table = "Address";
     protected $primaryKey = "AddressID";
+    const CREATED_AT = "CreatedOn";
+    const UPDATED_AT = "UpdatedOn";
     protected $fillable = [
         'AddressID',
         'AddressSourceTypeID',
@@ -23,5 +27,9 @@ class Address extends Model
         'Fax',
         'Mobile',
         'Email',
+        'UpdatedOn',
+        'UpdatedBy',
+        'CreatedOn',
+        'CreatedBy',
     ];
 }

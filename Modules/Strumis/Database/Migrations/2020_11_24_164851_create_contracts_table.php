@@ -13,16 +13,16 @@ class CreateContractsTable extends Migration
      */
     public function up()
     {
-        Schema::create('contracts', function (Blueprint $table) {
+        Schema::create('Contract', function (Blueprint $table) {
             $table->increments('ContractID');
             $table->string('Name');
             $table->string('Description')->nullable()->default(null);
-            $table->integer('ProjectID')->nullable()->default(null);
+            $table->integer('ProjectID')->nullable()->default(null)->unsigned();
             $table->integer('StatusID')->default(1);
             $table->integer('EnquiryID')->nullable()->default(null);
-            $table->integer('CustomerID');
+            $table->integer('CustomerID')->unsigned();
             $table->string('Contact')->nullable()->default(null);
-            $table->integer('LocationID')->nullable()->default(null);
+            $table->integer('LocationID')->nullable()->default(null)->unsigned();
             $table->string('Telephone')->nullable()->default(null);
             $table->string('Fax')->nullable()->default(null);
             $table->string('Mobile')->nullable()->default(null);
@@ -76,10 +76,11 @@ class CreateContractsTable extends Migration
             $table->tinyInteger('CamUseDocumentManagement')->default(0);
             $table->tinyInteger('StruWalkerUseDocumentManagement')->default(0);
             $table->integer('Priority')->nullable()->default(1);
+            $table->softDeletes();
 
-            $table->foreign('CustomerID')->references('CustomerID')->on('customers');
-            $table->foreign('LocationID')->references('ItemLocationID')->on('item_locations');
-            $table->foreign('ProjectID')->references('ProjectID')->on('projects');
+            $table->foreign('CustomerID')->references('CustomerID')->on('Customer');
+            $table->foreign('LocationID')->references('ItemLocationID')->on('ItemLocation');
+            $table->foreign('ProjectID')->references('ProjectID')->on('Project');
         });
     }
 
@@ -90,6 +91,8 @@ class CreateContractsTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('contracts');
+        Schema::disableForeignKeyConstraints();
+        Schema::dropIfExists('Contract');
+        Schema::enableForeignKeyConstraints();
     }
 }

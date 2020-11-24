@@ -13,7 +13,7 @@ class CreateContactsTable extends Migration
      */
     public function up()
     {
-        Schema::create('contacts', function (Blueprint $table) {
+        Schema::create('Contact', function (Blueprint $table) {
             $table->increments('ContactID');
             $table->string('Name')->nullable()->default(null);
             $table->string('Title');
@@ -45,6 +45,7 @@ class CreateContactsTable extends Migration
             $table->text('Signature')->nullable()->default(null);
             $table->string('Password')->nullable()->default(null);
             $table->string('Login')->nullable()->default(null);
+            $table->softDeletes();
 
         });
     }
@@ -56,6 +57,8 @@ class CreateContactsTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('contacts');
+        Schema::disableForeignKeyConstraints();
+        Schema::dropIfExists('Contact');
+        Schema::enableForeignKeyConstraints();
     }
 }

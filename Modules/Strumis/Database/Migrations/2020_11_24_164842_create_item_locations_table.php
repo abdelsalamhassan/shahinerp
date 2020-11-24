@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateProjectsTable extends Migration
+class CreateItemLocationsTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,15 +13,19 @@ class CreateProjectsTable extends Migration
      */
     public function up()
     {
-        Schema::create('projects', function (Blueprint $table) {
-            $table->increments('ProjectID');
+        Schema::create('ItemLocation', function (Blueprint $table) {
+            $table->increments('ItemLocationID');
             $table->string('Name');
             $table->string('Description')->nullable()->default(null);
+            $table->integer('ItemLocationTypeID')->default(1);
+            $table->tinyInteger('ShowinOrdering')->default(1);
             $table->string('CreatedBy')->nullable()->default(null);
             $table->dateTime('CreatedOn')->nullable()->default(null);
             $table->string('UpdatedBy')->nullable()->default(null);
             $table->dateTime('UpdatedOn')->nullable()->default(null);
             $table->integer('Version')->default(1);
+            $table->tinyInteger('System')->default(0);
+            $table->softDeletes();
         });
     }
 
@@ -32,6 +36,8 @@ class CreateProjectsTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('projects');
+        Schema::disableForeignKeyConstraints();
+        Schema::dropIfExists('ItemLocation');
+        Schema::enableForeignKeyConstraints();
     }
 }

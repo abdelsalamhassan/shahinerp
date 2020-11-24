@@ -3,11 +3,15 @@
 namespace Modules\Strumis\Entities;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class ContractInvoiceSchedule extends Model
 {
-    protected $table = "contract_invoice_schedules";
+    use SoftDeletes;
+    protected $table = "ContractInvoiceSchedule";
     protected $primaryKey = "ContractInvoiceScheduleID";
+    const CREATED_AT = "CreatedOn";
+    const UPDATED_AT = "UpdatedOn";
     protected $fillable = [
         'ContractInvoiceScheduleID',
         'ContractID',
@@ -16,5 +20,9 @@ class ContractInvoiceSchedule extends Model
         'ExpectedInvoiceValue',
         'CostCodeID',
         'ActualInvoiceValue',
+        'UpdatedOn',
+        'UpdatedBy',
+        'CreatedOn',
+        'CreatedBy',
     ];
 }
