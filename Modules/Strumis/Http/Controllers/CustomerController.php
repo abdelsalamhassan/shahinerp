@@ -164,4 +164,15 @@ class CustomerController extends Controller
             return back()->withErrors(['error_msg' => 'Failed To Delete Attachment']);
         }
     }
+
+    /**
+     * Show the specified resource.
+     * @param obj $customer
+     * @return Response
+     */
+    public function customerAddresses(Request $request, Customer $customer)
+    {
+
+        return response()->json(200);
+    }
 }

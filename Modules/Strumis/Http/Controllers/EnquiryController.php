@@ -35,7 +35,57 @@ class EnquiryController extends Controller
      */
     public function store(Request $request)
     {
+        // dd($request->all());
+        // if (!Auth::user()->hasPermission('Strumis enquiry', 'Create')) {
+        //     abort(403);
+        // }
+
+
+        if (true) {
+            return redirect(url('/industrySales/enquiry/1'))->with('success_msg', 'Enquiry Created Successfully');
+        } else {
+            return back()->withErrors(['error_msg' => 'Enquiry Creation Process Failed']);
+        }
+    }
+
+     /**
+     * Store a newly created resource in storage.
+     * @param Request $request
+     * @return Response
+     */
+    public function enquiryDetails(Request $request,Enquiry $enquiry)
+    {
+        // dd($request->all());
+        // if (!Auth::user()->hasPermission('Strumis enquiry', 'Create')) {
+        //     abort(403);
+        // }
+
+
+        if (true) {
+            return back()->with('success_msg', 'Enquiry updated Successfully');
+        } else {
+            return back()->withErrors(['error_msg' => 'Enquiry updated Process Failed']);
+        }
+    }
+
+     /**
+     * Store a newly created resource in storage.
+     * @param Request $request
+     * @return Response
+     */
+    public function finalDetails(Request $request)
+    {
         dd($request->all());
+        // if (!Auth::user()->hasPermission('Strumis enquiry', 'Create')) {
+        //     abort(403);
+        // }
+
+
+        if (true) {
+            return back()->with('success_msg', 'Enquiry updated Successfully');
+        } else {
+            return back()->withErrors(['error_msg' => 'Enquiry updated Process Failed']);
+        }
     }
 
     /**
@@ -43,9 +93,11 @@ class EnquiryController extends Controller
      * @param int $id
      * @return Response
      */
-    public function show($id)
+    public function show($enquiry)
     {
-        return view('strumis::show');
+        $pageTitle = 'Enquiry Details';
+
+        return view('strumis::enquiry.show',compact('pageTitle'));
     }
 
     /**

@@ -20,6 +20,7 @@ Route::prefix('industrySales')->middleware(['auth', 'isActive'])->group(function
     Route::get('/transfer/{attachment}', 'StrumisController@store');
 
     Route::get('/customers','CustomerController@index');
+    Route::get('/customer_addresses','CustomerController@customerAddresses');
     Route::post('/customer','CustomerController@store');
     Route::get('/customer/{customer}','CustomerController@show');
 //    Route::get('/customer/{customer}/edit','CustomerController@edit');
@@ -27,23 +28,27 @@ Route::prefix('industrySales')->middleware(['auth', 'isActive'])->group(function
     Route::delete('/customer/{customer}','CustomerController@destroy');
 
 //    Route::get('/addresses','AddressController@index');
+    Route::get('/find_address','AddressController@findAddress');
     Route::post('/address','AddressController@store');
 //    Route::put('/address/{customer_address}/edit','AddressController@edit');
 //    Route::get('/address/{customer_address}','AddressController@update');
     Route::delete('/address/{address}','AddressController@destroy');
 
     Route::get('/enquiries','EnquiryController@index');
-    Route::post('/enquiries','EnquiryController@store');
-    Route::get('/enquiries/{enquiry}/edit','EnquiryController@edit');
-    Route::put('/enquiries/{enquiry}','EnquiryController@update');
-    Route::delete('/enquiries/{enquiry}','EnquiryController@destory');
+    Route::post('/enquiry','EnquiryController@store');
+    Route::post('/enquiry/details/{enquiry}','EnquiryController@enquiryDetails');
+    Route::put('/enquiry/final_details','EnquiryController@finalDetails');
+    Route::get('/enquiry/{enquiry}/edit','EnquiryController@edit');
+    Route::get('/enquiry/{enquiry}','EnquiryController@show');
+    Route::put('/enquiry/{enquiry}','EnquiryController@update');
+    Route::delete('/enquiry/{enquiry}','EnquiryController@destroy');
 
     Route::get('/contracts','ContractController@index');
     Route::get('/contracts/create','ContractController@create');
     Route::post('/contracts','ContractController@store');
     Route::get('/contracts/{contract}/edit','ContractController@edit');
     Route::put('/contracts/{contract}','ContractController@update');
-    Route::delete('/contracts/{contract}','ContractController@destory');
+    Route::delete('/contracts/{contract}','ContractController@destroy');
 
 //    Route::get('/attachments','AttachmentsController@index');
     Route::get('/attachment/{attachment}/download','AttachmentsController@download');

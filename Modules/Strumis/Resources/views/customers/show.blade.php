@@ -5,8 +5,8 @@
 <div class="tab-struct custom-tab-1 mt-40">
     <ul role="tablist" class="nav nav-tabs" id="cutomerTabs">
         <li class="active" role="presentation"><a aria-expanded="false" data-toggle="tab" role="tab" id="home_tab_15" href="#Customer">Customer</a></li>
-        <li role="presentation" class=""><a data-toggle="tab" id="profile_tab_15" role="tab" href="#Addresses" aria-expanded="true">Addresses</a></li>
-        <li role="presentation" class=""><a data-toggle="tab" id="profile_tab_15" role="tab" href="#Attachments" aria-expanded="true">Attachments</a></li>
+        <li role="presentation" class=""><a data-toggle="tab" id="profile_tab_1" role="tab" href="#Addresses" aria-expanded="true">Addresses</a></li>
+        <li role="presentation" class=""><a data-toggle="tab" id="profile_tab_2" role="tab" href="#Attachments" aria-expanded="true">Attachments</a></li>
     </ul>
 
 
