@@ -284,14 +284,14 @@
                                 <h6 class="panel-title txt-dark">Update Enquiry Final Details</h6>
                             </div>
                             <div class="pull-right">
-                                <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
+                                <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_2" aria-expanded="true">
                                     <i class="zmdi zmdi-chevron-down"></i>
                                     <i class="zmdi zmdi-chevron-up"></i>
                                 </a>
                             </div>
                             <div class="clearfix"></div>
                         </div>
-                        <div  id="collapse_1" class="panel-wrapper collapse in">
+                        <div  id="collapse_2" class="panel-wrapper collapse in">
                             <div  class="panel-body">
                                 <div class="form-wrap">
             
@@ -435,14 +435,14 @@
                                 <h6 class="panel-title txt-dark">Create Enquiry Attachments</h6>
                             </div>
                             <div class="pull-right">
-                                <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
+                                <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_3" aria-expanded="true">
                                     <i class="zmdi zmdi-chevron-down"></i>
                                     <i class="zmdi zmdi-chevron-up"></i>
                                 </a>
                             </div>
                             <div class="clearfix"></div>
                         </div>
-                        <div  id="collapse_1" class="panel-wrapper collapse in">
+                        <div  id="collapse_3" class="panel-wrapper collapse in">
                             <div  class="panel-body">
                                 <div class="form-wrap">
             
@@ -560,14 +560,14 @@
                             <h6 class="panel-title txt-dark">Enquiry Information</h6>
                         </div>
                         <div class="pull-right">
-                            <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
+                            <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_4" aria-expanded="true">
                                 <i class="zmdi zmdi-chevron-down"></i>
                                 <i class="zmdi zmdi-chevron-up"></i>
                             </a>
                         </div>
                         <div class="clearfix"></div>
                     </div>
-                    <div  id="collapse_1" class="panel-wrapper collapse in">
+                    <div  id="collapse_4" class="panel-wrapper collapse in">
                         <div  class="panel-body">
 
                             <div class="row">
