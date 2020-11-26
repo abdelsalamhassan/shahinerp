@@ -4,10 +4,14 @@
 
 <div class="tab-struct custom-tab-1 mt-40">
     <ul role="tablist" class="nav nav-tabs" id="cutomerTabs">
-        <li role="presentation" class=""><a data-toggle="tab" id="profile_tab_15" role="tab" href="#MakeEnquiry" aria-expanded="true">Make Enquiry</a></li>
-        <li role="presentation" class=""><a data-toggle="tab" id="profile_tab_15" role="tab" href="#Addresses" aria-expanded="true">Addresses</a></li>
-        <li role="presentation" class=""><a data-toggle="tab" id="profile_tab_15" role="tab" href="#Attachments" aria-expanded="true">Attachments</a></li>
-        <li class="active" role="presentation"><a aria-expanded="false" data-toggle="tab" role="tab" id="home_tab_15" href="#details">Enquiry Details</a></li>
+        <li role="presentation" class=""><a data-toggle="tab" id="profile_tab_1" role="tab" href="#MakeEnquiry" aria-expanded="true">Update Enquiry</a></li>
+        <li role="presentation" class=""><a  id="profile_tab_2" role="tab" href="#DesignDetails" aria-expanded="true">Design Details</a></li>
+        <li role="presentation" class=""><a data-toggle="tab" id="profile_tab_2" role="tab" href="#FinalDetails" aria-expanded="true">Final Details</a></li>
+        <li role="presentation" class=""><a  id="profile_tab_3" role="tab" href="#QuotationDetails" aria-expanded="true">Quotation Details</a></li>
+        <li role="presentation" class=""><a  id="profile_tab_4" role="tab" href="#Notes" aria-expanded="true">Notes</a></li>
+        <li role="presentation" class=""><a  id="profile_tab_5" role="tab" href="#CustomFieldes" aria-expanded="true">Custom Fieldes</a></li>
+        <li role="presentation" class=""><a data-toggle="tab" id="profile_tab_6" role="tab" href="#Attachments" aria-expanded="true">Attachments</a></li>
+        <li class="active" role="presentation"><a aria-expanded="false" data-toggle="tab" role="tab" id="home_tab_15" href="#EnquiryDetails">Enquiry Details</a></li>
 
     </ul>
 
@@ -22,7 +26,7 @@
                     </div>
                     <div class="panel-heading">
                         <div class="pull-left">
-                            <h6 class="panel-title txt-dark">Enquiry</h6>
+                            <h6 class="panel-title txt-dark">Enquiry Details</h6>
                         </div>
                         <div class="pull-right">
                             <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1"
@@ -42,106 +46,135 @@
                                     @method('POST')
                                 <div class="row">
                                         <div class="form-group col-md-2">
-                                            <label for="">Enquiry ID </label>
-                                            <input type="number" name="enquiry_id" class="form-control input-sm"
-                                                value="{{old('enquiry_id')}}" disabled>
+                                            <label for="EnquiryID">Enquiry ID</label>
+                                            <input type="number" name="EnquiryID" class="form-control input-sm"
+                                                value="{{old('EnquiryID')}}" disabled>
                                         </div>
                                         <div class="form-group col-md-6">
-                                            <label for="">Enquiry</label>
-                                            <input type="text" name="enquiry" class="form-control input-sm"
-                                                   value="{{old('enquiry')}}" disabled>
+                                            <label for="Name">Enquiry</label>
+                                            <input type="text" name="Name" class="form-control input-sm" value="{{old('Name')}}" disabled>
                                         </div>
                                         <div class="form-group col-md-4">
-                                            <label for="">Status</label>
+                                            <label for="status">Status</label>
                                                 <select name="status" id="status" class="select2 " style="direction: ltr" >        
-                                                    <option value="" >Choose Status</option>
-                                                    <option value="0" >Open</option>
-                                                    <option value="1" >Closed</option>      
+                                                    <option value="">Choose Status</option>
+                                                    <option value="0">Open</option>
+                                                    <option value="1">Closed</option>      
                                                 </select>
                                         </div>
                                 </div>
                                 <div class="row">
                                    
                                     <div class="form-group col-md-6">
-                                        <label for="">Customers</label>
-                                        <select name="Customer" id="Customer" class="select2 " style="direction: ltr">
+                                        <label for="CustomerID">Customers</label>
+                                        <select name="CustomerID" id="CustomerID" class="select2 " style="direction: ltr">
                                             <option value="" >Choose Customer</option>
                                             <option value="1" >Zicoo</option>
                                             <option value="2" >El-Zingaaaaaaaaaaaawy</option> 
                                         </select>
                                     </div>
-                                </div>
-                                <div class="row">    
-                                    <div class="form-group col-md-6">
-                                        <label for="">Contact</label>
-                                        <input type="text" name="contact" class="form-control input-sm"
-                                               value="{{old('contact')}}">
-                                    </div>
                                     <div class="form-group col-md-6">
                                         <label for="">Address</label>
-                                        <select class="select2 form-control demoselect" id="" name="">
-                                            <option value=""></option>
+                                        <select class="select2 form-control demoselect" id="AddressID" name="AddressID" 
+                                            <option value="">Choose Customer First</option>
+                                            <option value="1">10 شارع الزناجوة عند البريبئ اللي هناك</option>
+                                            <option value="2">شارع الخمسيين عند ال شاهين المتهاكين</option>      
                                         </select>
                                     </div>
+
                                 </div>
-                                <div class="row">
+                               
+                                <div class="row hide" id="customerData">
                                     <div class="form-group col-md-6">
-                                        <label for="">Telephone</label>
-                                        <input type="number" name="telephone" class="form-control input-sm"
-                                               value="{{old('telephone')}}">
+                                        <div class="form-group col-md-12" >
+                                            <label for="Contact">Contact</label>
+                                            <input type="text" name="Contact" id="Contact" class="form-control input-sm" value="{{old('Contact')}}" readonly>
+                                        </div>
+                                        <div class="form-group col-md-12">
+                                            <label for="Telephone">Telephone</label>
+                                            <input type="number" name="Telephone" id="Telephone" class="form-control input-sm" value="{{old('Telephone')}}" readonly>
+                                        </div>
+                                        <div class="form-group col-md-12">
+                                            <label for="Fax">Fax</label>
+                                            <input type="text" name="Fax" id="Fax" class="form-control input-sm" value="{{old('Fax')}}" readonly>
+                                        </div>
+                                        <div class="form-group col-md-12">
+                                            <label for="Mobile">Cell/Mobile</label>
+                                            <input type="number" name="Mobile" id="Mobile" class="form-control input-sm" value="{{old('Mobile')}}" readonly>
+                                        </div>
+                                        <div class="form-group col-md-12">
+                                            <label for="Email">Email</label>
+                                            <input type="email" name="Email" id="Email" class="form-control input-sm" value="{{old('Email')}}" readonly>
+                                        </div>
+                                        
                                     </div>
                                     <div class="form-group col-md-6">
-                                        <label for="">Fax</label>
-                                        <input type="text" name="fax" class="form-control input-sm" value="{{old('fax')}}">
+                                        <div class="form-group col-md-12">
+                                            <label for="Line1">Line1</label>
+                                            <input type="text" name="Line1" id="Line1" class="form-control input-sm" value="{{old('Line1')}}" readonly>
+                                        </div>
+                                        <div class="form-group col-md-12">
+                                            <label for="Line2">Line2</label>
+                                            <input type="text" name="Line2" id="Line2" class="form-control input-sm" value="{{old('Line2')}}" readonly>
+                                        </div>
+                                        <div class="form-group col-md-12">
+                                            <label for="Line3">Line3</label>
+                                            <input type="text" name="Line3" id="Line3" class="form-control input-sm" value="{{old('Line3')}}" readonly>
+                                        </div>
+                                        <div class="form-group col-md-12">
+                                            <label for="Line4">Line4</label>
+                                            <input type="email" name="Line4" id="Line4" class="form-control input-sm" value="{{old('Line4')}}" readonly>
+                                        </div>
+                                        <div class="form-group col-md-12" >
+                                            <label for="Postcode">Postal Code</label>
+                                            <input type="number" name="Postcode" id="Postcode" class="form-control input-sm" value="{{old('Postcode')}}" readonly>
+                                        </div>
                                     </div>
+                                    
                                 </div>
+                               
                                 <div class="row">
-                                    <div class="form-group col-md-6">
-                                        <label for="">Cell/Mobile</label>
-                                        <input type="number" name="mobile" class="form-control input-sm"
-                                               value="{{old('mobile')}}">
-                                    </div>
-                                    <div class="form-group col-md-6">
-                                        <label for="">Email</label>
-                                        <input type="email" name="email" class="form-control input-sm" value="{{old('email')}}">
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="form-group col-md-6" >
-                                        <label for="">Zip Code</label>
-                                        <input type="number" name="zip_code" class="form-control input-sm"
-                                               value="{{old('zip_code')}}">
-                                    </div>
                                     <div class="form-group col-md-6 ">
                                         <label for="">Parent Enquiry</label>
-                                        <select class="select2 form-control demoselect" id="" name="">
+                                        <select class="select2 form-control demoselect" id="EnquiryCategoryID" name="EnquiryCategoryID">
+                                            <option value=""></option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label for="">Enquiry Category</label>
+                                        <select class="select2 form-control demoselect" id="AsQuoteID" name="AsQuoteID">
                                             <option value=""></option>
                                         </select>
                                     </div>
                                 </div>
                                 <div class="row">
-                                    <div class="form-group col-md-6">
-                                        <label for="">Parent Category</label>
-                                        <select class="select2 form-control demoselect" id="" name="">
-                                            <option value=""></option>
-                                        </select>
-                                    </div>
+                                    
                                     <div class="form-group col-md-6 ">
                                         <label for="">Link To Estimate</label>
-                                        <select class="select2 form-control demoselect" id="" name="">
+                                        <select class="select2 form-control demoselect" id="EstimateID" name="EstimateID">
                                             <option value=""></option>
                                         </select>
                                     </div>
-                                </div>
-                                <div class="row">
                                     <div class="form-group col-md-6">
                                         <label for="">Project</label>
-                                        <input type="text" name="" class="form-control input-sm" value="">
+                                        <input type="text" name="Project" id="Project" class="form-control input-sm" value="">
                                     </div>
+                                </div>
+                                <div class="row">
+                                   
                                     <div class="form-group col-md-6">
                                         <label for="">Enquiry Received</label>
-                                        <div class="input-group datetimepicker1">
-                                            <input type="text" name="" class="form-control" placeholder="">
+                                        <div class="input-group datepicker">
+                                            <input type="text" name="EnquiryReceived" id="EnquiryReceived" class="form-control" placeholder="">
+                                            <span class="input-group-addon">
+                                                <span class="glyphicon glyphicon-calendar"></span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label for="Location">Location</label>
+                                        <div class="input-group datepicker">
+                                            <input type="text" name="Location" id="Location" class="form-control" placeholder="">
                                             <span class="input-group-addon">
                                                 <span class="glyphicon glyphicon-calendar"></span>
                                             </span>
@@ -149,82 +182,79 @@
                                     </div>
                                 </div>
                                 <div class="row">
-                                    <div class="form-group col-md-6 ">
-                                        <label for="">Sales Area</label>
-                                        <select class="select2 form-control demoselect" id="" name="">
-                                            <option value=""></option>
-                                        </select>
-                                    </div>
                                     <div class="form-group col-md-6">
                                         <label for="">Tender Return Date</label>
-                                        <div class="input-group datetimepicker1">
-                                            <input type="text" name="tenderReturnDate" class="form-control"
+                                        <div class="input-group datepicker">
+                                            <input type="text" name="tenderReturnDate" id="tenderReturnDate" class="form-control"
                                                     placeholder="Tender Return Date">
                                             <span class="input-group-addon">
                                                 <span class="glyphicon glyphicon-calendar"></span>
                                             </span>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="row">
                                     <div class="form-group col-md-6 ">
-                                        <label for="">Sales Area</label>
-                                        <select class="select2 form-control demoselect" id="" name="">
-                                            <option value=""></option>
+                                        <label for="SalesAreaID">Sales Area</label>
+                                        <select class="select2 form-control demoselect" id="SalesAreaID" name="SalesAreaID">
+                                            <option value="">Choose Sales Area</option>
                                         </select>
                                     </div>
+                                    
+                                </div>
+                                <div class="row">
+                                    
                                     <div class="form-group col-md-6">
-                                        <label for="">Date Deadlined</label>
-                                        <div class="input-group datetimepicker1">
-                                            <input type="text" name="" class="form-control" placeholder="">
+                                        <label for="DeclinedDate">Declined Date</label>
+                                        <div class="input-group datepicker">
+                                            <input type="text" name="DeclinedDate" id="DeclinedDate" class="form-control" placeholder="">
                                             <span class="input-group-addon">
                                                                 <span class="glyphicon glyphicon-calendar"></span>
                                                             </span>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="row">
                                     <div class="form-group col-md-6 ">
-                                        <label for="">Building Type</label>
-                                        <select class="select2 form-control demoselect" id="" name="">
+                                        <label for="BuildingTypeID">Building Type</label>
+                                        <select class="select2 form-control demoselect" id="BuildingTypeID" name="BuildingTypeID">
                                             <option value=""></option>
                                         </select>
                                     </div>
+                                </div>
+                                <div class="row">
+                                    
                                     <div class="form-group col-md-6">
-                                        <label for="">Order State Date</label>
-                                        <div class="input-group datetimepicker1">
-                                            <input type="text" name="" class="form-control" placeholder="">
+                                        <label for="OrderStartDate">Order Start Date</label>
+                                        <div class="input-group datepicker">
+                                            <input type="text" name="OrderStartDate" id="OrderStartDate" class="form-control" placeholder="">
                                             <span class="input-group-addon">
                                                                 <span class="glyphicon glyphicon-calendar"></span>
                                                             </span>
         
                                         </div>
                                     </div>
+                                    <div class="form-group col-md-6 ">
+                                        <label for="EnquirySize">Enquiry Size</label>
+                                        <input type="number" name="EnquirySize" class="form-control" placeholder="EnquirySize" >
+                                    </div>
                                 </div>
                                 <div class="row">
-                                    <div class="form-group col-md-4 ">
-                                        <label for="">Enquiry Size</label>
-                                        <input type="number" name="" class="form-control" placeholder="" >
-                                    </div>
-                                    <div class="form-group col-md-4">
-                                        <label for="">Steel Start Date</label>
-                                        <div class="input-group datetimepicker1">
-                                            <input type="text" name="" class="form-control" placeholder="">
+                                   
+                                    <div class="form-group col-md-6">
+                                        <label for="SteelStartDate">Steel Start Date</label>
+                                        <div class="input-group datepicker">
+                                            <input type="text" name="SteelStartDate" id="SteelStartDate" class="form-control" placeholder="">
                                             <span class="input-group-addon">
                                                 <span class="glyphicon glyphicon-calendar"></span>
                                             </span>
                                         </div>
                                     </div>
-                                    <div class="form-group col-md-4">
-                                        <label for="">Enquiry Weight</label>
-                                        <input type="number" name="" class="form-control" placeholder="" >
+                                    <div class="form-group col-md-6">
+                                        <label for="EnquiryWeight">Enquiry Weight</label>
+                                        <input type="number" name="EnquiryWeight" id="EnquiryWeight" class="form-control" placeholder="Enquiry Weight" >
                                     </div>
                                 </div>
                                 
                                 <div class="row">
-                                  
                                     <div class="form-group pt-15 col-md-2">
-                                        <button type="submit" class="glyphicon glyphicon-plus btn btn-primary"> Add</button>
+                                        <button type="submit" class="glyphicon glyphicon-plus btn btn-primary">Update Enquiry</button>
                                     </div>
                                 </div>
         
@@ -237,7 +267,12 @@
             </div>
         </div>
 
-        <div id="Addresses" class="tab-pane fade  " role="tabpanel">
+        <div id="DesignDetails" class="tab-pane fade  " role="tabpane2">
+
+        </div>  
+
+        <div id="FinalDetails" class="tab-pane fade  " role="tabpane3">
+
             <div class="row">
                 <div class="col-md-12">
                     <div class="panel panel-default card-view border-panel">
@@ -246,7 +281,7 @@
                         </div>
                         <div class="panel-heading">
                             <div class="pull-left">
-                                <h6 class="panel-title txt-dark">Create Customer Address</h6>
+                                <h6 class="panel-title txt-dark">Update Enquiry Final Details</h6>
                             </div>
                             <div class="pull-right">
                                 <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -260,70 +295,111 @@
                             <div  class="panel-body">
                                 <div class="form-wrap">
             
-                                    <form action="{{url('/industrySales/address')}}" method="POST" >
-                                        @csrf
-                                        @method('POST')
+                                    <form action="{{url('/industrySales/enquiry/final_details/')}}" method="POST" >
+                                            @csrf
+                                            @method('PUT')
                                         <div class="row">
-                                            <div class="form-group  col-md-12">
-                                                <label for="">Address Type</label>
-                                                <input type="text" name="address_type" class="form-control input-sm" value="{{old('address_type')}}" >
+
+                                            <div class="col-md-6">
+
+                                                <div class="form-group">
+                                                    <label for="StatusID" class="col-sm-2 control-label">Bid Status</label>
+                                                    <div class="col-sm-6">
+                                                        <div class="input-group">
+                                                            <div class="input-group-addon"><i class="fa fa-tachometer"></i></div>
+                                                            <input type="text" name="StatusID" class="form-control input-sm" value="{{old('StatusID')}}">
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            <br>
+                                            <br>
+                                                <div class="form-group">
+                                                        <label for="BidDate" class="col-sm-2 control-label">Bid Date</label>
+
+                                                        <div class="col-sm-6">
+                                                            <div class="input-group datepicker">
+                                                                
+                                                                    <div class="input-group-addon"><i class="glyphicon glyphicon-calendar"></i></div>
+                                                                    <input type="text" name="BidDate" class="form-control input-sm" value="{{old('BidDate')}}">
+                                                                  
+                                                            
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <br>
+                                                    <br>
+                                                    <div class="form-group">
+                                                        <label for="DateWon" class="col-sm-2 control-label">Date Won</label>
+
+                                                        <div class="col-sm-6">
+                                                            <div class="input-group datepicker">
+                                                                <div class="input-group-addon"><i class="glyphicon glyphicon-calendar"></i></div>
+                                                                <input type="text" name="DateWon" class="form-control input-sm" value="{{old('DateWon')}}">
+                                                                
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <br>
+                                                    <br>
+                                                    <div class="form-group">
+                                                        <label for="FinalWeight" class="col-sm-2 control-label">Final Weight (ton)</label>
+
+                                                        <div class="col-sm-6">
+                                                            <div class="input-group">
+                                                                <div class="input-group-addon"><i class="fa fa-info"></i></div>
+                                                                <input type="number" name="FinalWeight" class="form-control input-sm" value="{{old('FinalWeight')}}" readonly>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <br>
+                                                    <br>
+                                                    <div class="form-group">
+                                                        <label for="FinalArea" class="col-sm-2 control-label">Final Area (ft2)</label>
+
+
+                                                        <div class="col-sm-6">
+                                                            <div class="input-group">
+                                                                <div class="input-group-addon"><i class="fa fa-info"></i></div>
+                                                                <input type="number" name="FinalArea" class="form-control input-sm" value="{{old('FinalArea')}}" readonly>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <br>
+                                                    <br>
+                                                    <div class="form-group">
+                                                        <label for="FinalValue" class="col-sm-2 control-label">Final Value</label>
+
+                                                        <div class="col-sm-6">
+                                                            <div class="input-group">
+                                                                <div class="input-group-addon"><i class="fa fa-bank (alias)"></i></div>
+                                                                <input type="number" name="FinalValue" class="form-control input-sm" value="{{old('FinalValue')}}" readonly>
+
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <br>
+                                                    <br>
+                                                    <div class="form-group">
+                                                        <label for="PercentReturn" class="col-sm-2 control-label">Percent Return</label>
+
+                                                        <div class="col-sm-6">
+                                                            <div class="input-group">
+                                                                <div class="input-group-addon"><i class="fa fa-percent"></i></div>
+                                                                <input type="number" name="PercentReturn" class="form-control input-sm" value="{{old('PercentReturn')}}">
+                                                            </div>
+                                                        </div>
+                                                    </div>
                                             </div>
                                         </div>
-                                        <div class="row">
-                                            <div class="form-group col-md-6">
-                                                <label for="">Line1</label>
-                                                <input type="text" name="line1"  class="form-control input-sm" value="{{old('line1')}}">
-                                            </div>
-                                            <div class="form-group  col-md-6">
-                                                <label for="">Line2</label>
-                                                <input type="text" name="line2"  class="form-control input-sm" value="{{old('line2')}}">
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="form-group  col-md-6">
-                                                <label for="">Line3</label>
-                                                <input type="text" name="line3"  class="form-control input-sm" value="{{old('line3')}}">
-                                            </div>
-                                            <div class="form-group  col-md-6">
-                                                <label for="">Line4</label>
-                                                <input type="text" name="line4"  class="form-control input-sm" value="{{old('line4')}}">
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="form-group  col-md-6">
-                                                <label for="">Zip Code</label>
-                                                <input type="number" name="zip_code"  class="form-control input-sm" value="{{old('zip_code')}}">
-                                            </div>
-                                            <div class="form-group  col-md-6">
-                                                <label for="">Contact</label>
-                                                <input type="text" name="contact"  class="form-control input-sm" value="{{old('contact')}}">
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="form-group  col-md-6">
-                                                <label for="">Telephone</label>
-                                                <input type="number" name="telephone"  class="form-control input-sm" value="{{old('telephone')}}">
-                                            </div>
-                                            <div class="form-group  col-md-6">
-                                                <label for="">Fax</label>
-                                                <input type="text" name="fax"  class="form-control input-sm" value="{{old('fax')}}">
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="form-group  col-md-6">
-                                                <label for="">Cell/Mobile</label>
-                                                <input type="number" name="mobile"  class="form-control input-sm" value="{{old('mobile')}}">
-                                            </div>
-                                            <div class="form-group  col-md-6">
-                                                <label for="">Email</label>
-                                                <input type="email" name="email"  class="form-control input-sm" value="{{old('email')}}">
-                                            </div>
-                                        </div>
+
                                         <div class="row">
                                             <div class="form-group pt-30 col-md-2">
-                                                <button type="submit" class="glyphicon glyphicon-plus btn btn-primary ">Add</button>
+                                                <button type="submit" class=" btn btn-primary btn-animate">Update Final Details</button>
                                             </div>
                                         </div>
+            
                                     </form>
             
                                 </div>
@@ -332,85 +408,22 @@
                     </div>
                 </div>
             </div>
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="panel panel-default border-panel card-view">
-                        <div class="panel-heading">
-                            <div class="pull-left">
-                                <h6 class="panel-title txt-dark">Customer Addresses</h6>
-                            </div>
-                            <div class="clearfix"></div>
-                        </div>
-                        <br>
-                        <div class="panel-wrapper collapse in">
-                            <div class="panel-body">
-                                <div class="table-wrap">
-                                    <div class="table-responsive">
-                                        <table id="datable_1"
-                                            class="table table-condensed table-hover table-bordered display txt-center">
-                                            <thead class="bg-primary txt-light">
-                                            <tr>
-                                                <th>#</th>
-                                                <th>address_type</th>
-                                                <th>Line1</th>
-                                                <th>Line2</th>
-                                                <th>Line3</th>
-                                                <th>Line4</th>
-                                                <th>zip_code</th>
-                                                <th>Contact</th>
-                                                <th>Telephone </th>
-                                                <th>Fax </th>
-                                                <th>Cell/Mobile </th>
-                                                <th>Email </th>
-                                                <th>Options</th>
-                                            </tr>
-                                            </thead>
-            
-                                            <tbody>
-                                            {{--@forelse($customers_address as $customer)--}}
-                                                {{--<tr>--}}
-                                                    {{--<td>{{$loop->iteration}}</td>--}}
-                                                    {{--<td>{{$customer->address_type }}</td>--}}
-                                                    {{--<td>{{$customer-> line1}}</td>--}}
-                                                    {{--<td>{{$customer->line2}}</td>--}}
-                                                    {{--<td>{{$customer->line3 }}</td>--}}
-                                                    {{--<td>{{$customer->line4 }}</td>--}}
-                                                    {{--<td>{{$customer-> zip_code}}</td>--}}
-                                                    {{--<td>{{$customer->contact }}</td>--}}
-                                                    {{--<td>{{$customer-> telephone}}</td>--}}
-                                                    {{--<td>{{$customer-> fax}}</td>--}}
-                                                    {{--<td>{{$customer-> mobile}}</td>--}}
-                                                    {{--<td>{{$customer-> email}}</td>--}}
-            
-                                                    {{--<td>--}}
-                                                        {{--<a href="{{url('/customer_address')}}/{{$customer->id}}/edit">--}}
-                                                            {{--<button class="btn btn-success btn-icon-anim btn-square btn-xsm"><i class="fa fa-pencil"></i></button>--}}
-                                                        {{--</a>--}}
-                                                        {{--<form class="inline-block frm_del_vClassification" method="post"--}}
-                                                            {{--action="{{url('/customer_address')}}/{{$customer->id}}">--}}
-                                                            {{--@csrf--}}
-                                                            {{--@method('DELETE')--}}
-                                                            {{--<button type="button"--}}
-                                                                    {{--class="btn btn-danger btn-icon-anim btn-square btn-xsm result">--}}
-                                                                {{--<i class="fa fa-trash"></i>--}}
-                                                            {{--</button>--}}
-                                                        {{--</form>--}}
-                                                    {{--</td>--}}
-                                                {{--</tr>--}}
-                                            {{--@empty--}}
-                                            {{--@endforelse--}}
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>    
+                
+        </div>  
+        
+        <div id="QuotationDetails" class="tab-pane fade  " role="tabpane4" >
+
+        </div>  
+
+        <div id="Notes" class="tab-pane fade  " role="tabpane5" >
+
+        </div>  
+
+        <div id="CustomFieldes" class="tab-pane fade  " role="tabpane6">
+             
         </div>
 
-        <div id="Attachments" class="tab-pane fade  " role="tabpanel">
+        <div id="Attachments" class="tab-pane fade  " role="tabpane7">
             <div class="row">
                 <div class="col-md-12">
                     <div class="panel panel-default card-view border-panel">
@@ -419,7 +432,7 @@
                         </div>
                         <div class="panel-heading">
                             <div class="pull-left">
-                                <h6 class="panel-title txt-dark">Create Customer Attachment</h6>
+                                <h6 class="panel-title txt-dark">Create Enquiry Attachments</h6>
                             </div>
                             <div class="pull-right">
                                 <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -454,7 +467,7 @@
                                                 <div class="fileinput fileinput-new input-group" data-provides="fileinput">
                                                     <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
                                                     <span class="input-group-addon fileupload btn btn-default btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">{{__('vms::vehicle.choose_file')}}</span> <span class="fileinput-exists btn-text">{{__('vms::vehicle.change')}}</span>
-                                                        <input type="file" name="customer_attachment" id="customer_attachment" />
+                                                        <input type="file" name="attachment" id="attachment" />
                                                     </span><a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text">{{__('vms::vehicle.delete')}}</span></a>
                                                 </div>
                                             </div>
@@ -479,7 +492,7 @@
                     <div class="panel panel-default border-panel card-view">
                         <div class="panel-heading">
                             <div class="pull-left">
-                                <h6 class="panel-title txt-dark">Customer Attachments</h6>
+                                <h6 class="panel-title txt-dark">Enquiry Attachments</h6>
                             </div>
                             <div class="clearfix"></div>
                         </div>
@@ -535,7 +548,7 @@
             </div>    
         </div>
 
-        <div id="details" class="tab-pane fade active in" role="tabpanel">
+        <div id="EnquiryDetails" class="tab-pane fade active in" role="tabpane8">
             
             <div class="col-md-12">
                 <div class="panel panel-default card-view border-panel">
@@ -544,7 +557,7 @@
                     </div>
                     <div class="panel-heading">
                         <div class="pull-left">
-                            <h6 class="panel-title txt-dark">Customer Information</h6>
+                            <h6 class="panel-title txt-dark">Enquiry Information</h6>
                         </div>
                         <div class="pull-right">
                             <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -566,124 +579,47 @@
                                                 <hr class="light-grey-hr">
                                                 <div class="row">
                                                     <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="control-label col-md-3">Customer ID:</label>
-                                                            <div class="col-md-9">
-                                                                <p class="form-control-static"> 11545237 </p>
+                                                        <div class="col-md-12">
+                                                            <div class="form-group">
+                                                                <label class="control-label col-md-3">Created BY:</label>
+                                                                <div class="col-md-9">
+                                                                    <p class="form-control-static"> Ali Doe </p>
+                                                                </div>
                                                             </div>
                                                         </div>
-                                                    </div>
-                                                    <!--/span-->
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="control-label col-md-3">Customer Name:</label>
-                                                            <div class="col-md-9">
-                                                                <p class="form-control-static">Ali Doe </p>
+                                                        <!--/span-->
+                                                        <div class="col-md-12">
+                                                            <div class="form-group">
+                                                                <label class="control-label col-md-3">Created ON:</label>
+                                                                <div class="col-md-9">
+                                                                    <p class="form-control-static">{{date('Y-m-d h-s-i')}}</p>
+                                                                </div>
                                                             </div>
                                                         </div>
-                                                    </div>
-                                                    <!--/span-->
-                                                </div>
-                                                <!-- /Row -->
-                                                <div class="row">
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="control-label col-md-3">Customer Type:</label>
-                                                            <div class="col-md-9">
-                                                                <p class="form-control-static"> Cash </p>
+                                                        <!--/span-->
+                                                    
+                                                    <!-- /Row -->
+                                                        <div class="col-md-12">
+                                                            <div class="form-group">
+                                                                <label class="control-label col-md-3">Last Updated By:</label>
+                                                                <div class="col-md-9">
+                                                                    <p class="form-control-static"> El-Zengaaaaaaaaaaaaawy </p>
+                                                                </div>
                                                             </div>
                                                         </div>
-                                                    </div>
-                                                    <!--/span-->
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="control-label col-md-3">Customer Currency:</label>
-                                                            <div class="col-md-9">
-                                                                <p class="form-control-static"> $$ </p>
+                                                        <!--/span-->
+                                                        <div class="col-md-12">
+                                                            <div class="form-group">
+                                                                <label class="control-label col-md-3">Last Updated On:</label>
+                                                                <div class="col-md-9">
+                                                                    <p class="form-control-static">{{date('Y-m-d h-s-i')}}</p>
+                                                                </div>
                                                             </div>
                                                         </div>
-                                                    </div>
-                                                    <!--/span-->
-                                                </div>
-                                                <!-- /Row -->
-                                                <div class="row">
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="control-label col-md-3">Telephone:</label>
-                                                            <div class="col-md-9">
-                                                                <p class="form-control-static"> 54687215 </p>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!--/span-->
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="control-label col-md-3">Cell/Mobile:</label>
-                                                            <div class="col-md-9">
-                                                                <p class="form-control-static"> 9663175559845 </p>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!--/span-->
-                                                </div>
-                                                <!-- /Row -->
-                                                
-                                                <div class="seprator-block"></div>
-                                                
-                                                <h6 class="txt-dark capitalize-font"><i class="zmdi zmdi-account-box mr-10"></i>External Reference</h6>
-                                                <hr class="light-grey-hr">
-                                                <div class="row">
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="control-label col-md-3">External Reference:</label>
-                                                            <div class="col-md-9">
-                                                                <p class="form-control-static"> 827 Deerfield Ave. 
-                                                                Greenwood</p>
-                                                            </div>
-                                                        </div>
+                                                        <!--/span-->
                                                     </div>
                                                 </div>
-                                                <div class="row">
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="control-label col-md-3">Default Payment Terms:</label>
-                                                            <div class="col-md-9">
-                                                                <p class="form-control-static"> Quarter </p>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!--/span-->
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="control-label col-md-3">Contact:</label>
-                                                            <div class="col-md-9">
-                                                                <p class="form-control-static"> California</p>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!--/span-->
-                                                </div>
-                                                <!-- /Row -->
-                                                <div class="row">
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="control-label col-md-3">Fax:</label>
-                                                            <div class="col-md-9">
-                                                                <p class="form-control-static"> 457890 </p>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!--/span-->
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="control-label col-md-3">Email:</label>
-                                                            <div class="col-md-9">
-                                                                <p class="form-control-static"> USA@dada.sa </p>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!--/span-->
-                                                </div>
+                                               
                                             </div>
                                            
                                         </form>
@@ -700,13 +636,18 @@
 </div>
     
 
-    
-
 @endsection
 
 @section('addCustomScripts')
     <script>
+        var today = new Date();
+        today.setDate(today.getDate());
+        $('div.datepicker input,div.datetimepickerDate input').datetimepicker({
+            format: 'YYYY-MM-DD',
+            maxDate: today
+        });
         $(document).ready(function(){
+            
 
             $('a[data-toggle="tab"]').on('show.bs.tab', function(e) {
                 localStorage.setItem('activeTab', $(e.target).attr('href'));
@@ -737,6 +678,76 @@
                 });
             });
         });
+
+        $(document).on('change', '#CustomerID', function () {
+                var customer = $('#CustomerID').val();
+                $('#AddressID').attr('disabled');
+                $("#AddressID").empty();
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: sys_base_url+'/industrySales/customer_address',
+                    dataType: 'json',
+                    type: 'GET',
+                    data: {
+                        customer: customer,
+                    },
+                        success: function (response) {
+                            $.each(response, function (i, member) {
+                                console.log(member.Name);
+                                $('#AddressID').append($("<option />").val(response.AddressID).text(response.Name))
+                            });
+                            $("#AddressID").select2()
+                            $('#AddressID').removeAttr('disabled');
+
+                        },
+                        error: function (){
+
+                        }
+                });
+            });
+
+            $(document).on('change', '#AddressID', function () {
+                var address = $('#address').val();
+                $('#CustomerID').attr('disabled');
+                $('#customerData').removeClass('hide');
+                $('#customerData >>> input').val("");
+
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: sys_base_url+'/industrySales/find_address',
+                    dataType: 'json',
+                    type: 'GET',
+                    data: {
+                        address: address,
+                    },
+                    success: function (response) {
+                        $('#customerData').removeClass('hide');
+                            $.each(response, function (key, value) {
+                                console.log(key);
+                            $("#"+key).val(response.key),
+                        });
+                        $("#Contact").val(response.Contact);
+                        $("#Telephone").val(response.Telephone);
+                        $("#Fax").val(response.Fax);
+                        $("#Mobile").val(response.Mobile);
+                        $("#Email").val(response.Email);
+                        $("#Line1").val(response.Line1);
+                        $("#Line2").val(response.Line2);
+                        $("#Line3").val(response.Line3);
+                        $("#Line4").val(response.Line4);
+                        $("#Postcode").val(response.Postcode);
+                        $("#CustomerID").select2();
+                        $('#CustomerID').removeAttr('disabled');
+                    },
+                    error: function (){
+                        $('#CustomerID').removeAttr('disabled');
+                    }
+                });
+            });
     </script>
   
 @endsection

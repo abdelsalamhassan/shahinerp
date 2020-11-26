@@ -68,12 +68,32 @@ class EnquiryController extends Controller
         }
     }
 
+     /**
+     * Store a newly created resource in storage.
+     * @param Request $request
+     * @return Response
+     */
+    public function finalDetails(Request $request)
+    {
+        dd($request->all());
+        // if (!Auth::user()->hasPermission('Strumis enquiry', 'Create')) {
+        //     abort(403);
+        // }
+
+
+        if (true) {
+            return back()->with('success_msg', 'Enquiry updated Successfully');
+        } else {
+            return back()->withErrors(['error_msg' => 'Enquiry updated Process Failed']);
+        }
+    }
+
     /**
      * Show the specified resource.
      * @param int $id
      * @return Response
      */
-    public function show($id)
+    public function show($enquiry)
     {
         $pageTitle = 'Enquiry Details';
 

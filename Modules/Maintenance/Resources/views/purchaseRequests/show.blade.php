@@ -473,25 +473,7 @@
                 });
             });
 
-            // $(document).on('change', '#store_item_id', function () {
-            //         var item = $('#store_item_id').val();
-            //         $.ajax({
-            //             headers: {
-            //                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            //             },
-            //             url: sys_base_url+'/maintenance/purchase_requests/get_last_entry',
-            //             dataType: 'json',
-            //             type: 'POST',
-            //             data: {
-            //                 last_entries: item,
-            //             },
-            //             success: function (response) {
-            //             },
-            //             error: function (){
-            //
-            //             }
-            //         });
-            // });
+            
         });
     </script>
 @endsection

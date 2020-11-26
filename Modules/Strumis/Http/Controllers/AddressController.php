@@ -73,6 +73,16 @@ class AddressController extends Controller
     }
 
     /**
+     * Show the specified resource.
+     * @param Request $request
+     * @return Response
+     */
+    public function findAddress(Request $request)
+    {
+        return response()->json(200);
+    }
+
+    /**
      * Show the form for editing the specified resource.
      * @param int $id
      * @return Response
