@@ -2,10 +2,15 @@
 
 namespace Modules\Strumis\Http\Controllers;
 
+use function dd;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use Modules\Strumis\Entities\Attachment;
+use Modules\Strumis\Entities\Customer;
+use Modules\Strumis\Entities\SystemObjectAttachment;
 
 class AttachmentsController extends Controller
 {
@@ -13,10 +18,10 @@ class AttachmentsController extends Controller
      * Display a listing of the resource.
      * @return Response
      */
-    public function index()
+    /*public function index()
     {
         return view('strumis::index');
-    }
+    }*/
 
 
     /**
@@ -26,23 +31,46 @@ class AttachmentsController extends Controller
      */
     public function store(Request $request)
     {
-        // dd($request->all());
-        // if (!Auth::user()->hasPermission('Strumis Attachment', 'Create')) {
-        //     abort(403);
-        // }
+         if (!Auth::user()->hasPermission('Strumis Attachment', 'Create')) {
+             abort(403);
+         }
 
-        // $request->validate([
-        //     'attachment_name' => 'required|date',
-        //     'attachment_type' => 'required',
-        //     'customer_attachment' => 'required|required',
-        //    
-        // ]);
-        
+         $request->validate([
+             'SystemObjectID' => 'required|integer|exists:SystemObject',
+             'SystemObjectKey' => [
+                 'required',
+                 'integer',
+                 function ($attribute, $value, $fail) use($request) {
+                     if($request->SystemObjectID == 9){
+                         $customer = Customer::find($value);
+                         if(!$customer){
+                             $fail($attribute.' Invalid Customer Information');
+                         }
+                     }else{
+                         $fail($attribute.' Invalid Attachment Related System Object');
+                     }
+                 }
+             ],
+             'attachment'       => 'required|file',
 
-        if (true) {
-            return back()->with('success_msg', 'Attachment Created Successfully');
+         ]);
+        $fileName   = $request->file('attachment')->getClientOriginalName();
+        $path       = Storage::putFile('strumis', $request->file('attachment'));
+        if(!$path){
+            return back()->withErrors(['error_msg' => 'Failed To Upload File']);
+        }
+        $attachment = new SystemObjectAttachment([
+            'SystemObjectID'    => $request->SystemObjectID,
+            'SystemObjectKey'   => $request->SystemObjectKey,
+            'Name'              => $fileName,
+            'FileImage'         => $path,
+            'CreatedBy'         => auth()->user()->name
+        ]);
+
+        if ($attachment->save()) {
+            return back()->with('success_msg', 'Attachment Added Successfully');
         } else {
-            return back()->withErrors(['error_msg' => 'Attachment Creation Process Failed']);
+            return back()->withErrors(['error_msg' => 'Failed To Add Attachment']);
         }
     }
 
@@ -51,20 +79,40 @@ class AttachmentsController extends Controller
      * @param int $id
      * @return Response
      */
-    public function show(Attachment $attachment)
+    public function download(SystemObjectAttachment $attachment)
     {
-        return view('strumis::show');
+        if (!Auth::user()->hasPermission('Strumis Attachment', 'Read')) {
+            abort(403);
+        }
+        return Storage::download($attachment->FileImage,$attachment->Name);
     }
 
- 
+    /**
+     * Show the specified resource.
+     * @param int $id
+     * @return Response
+     */
+/*    public function show(Attachment $attachment)
+    {
+        return view('strumis::show');
+    }*/
+
+
 
     /**
      * Remove the specified resource from storage.
      * @param int $id
      * @return Response
      */
-    public function destroy(Attachment $attachment)
+    public function destroy(SystemObjectAttachment $attachment)
     {
-        //
+        if (!Auth::user()->hasPermission('Strumis Attachment', 'Delete')) {
+            abort(403);
+        }
+        if ($attachment->delete()) {
+            return back()->with('success_msg', 'Attachment Deleted Successfully');
+        } else {
+            return back()->withErrors(['error_msg' => 'Failed To Delete Attachment']);
+        }
     }
 }

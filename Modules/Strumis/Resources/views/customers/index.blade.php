@@ -27,61 +27,80 @@
                                     <div class="row">
                                         <div class="form-group col-md-6">
                                             <label for="">Customer Name</label>
-                                            <input type="text" name="customer_name"  class="form-control input-sm" value="{{old('customer_name')}}">
+                                            <input type="text" name="Name"  class="form-control input-sm" value="{{old('Name')}}" required>
                                         </div>
                                         <div class="form-group col-md-6">
                                             <label for="">Customer Type</label>
-                                            <input type="text" name="customer_type"  class="form-control input-sm" value="{{old('customer_type')}}">
+
+                                            <select class="optional form-control demoselect" name="CustomerTypeID" id="CustomerTypeID">
+                                                <option></option>
+                                                @forelse($customerTypes as $customerType)
+                                                    <option value="{{$customerType->LookupValueKey}}" @if(old('CustomerTypeID') == $customerType->LookupValueKey || $customerType->default) selected @endif>{{$customerType->Name}}</option>
+                                                    @empty
+                                                @endforelse
+                                            </select>
                                         </div>
                                     </div>
                                     <div class="row">
                                         <div class="form-group col-md-6">
                                             <label for="">Customer Currency</label>
-                                            <select class="select2 form-control demoselect" name="customer_currency" id="customer_currency" value="{{old('customer_currency')}}">
-                                                <option value=""></option>
+                                            <select class="optional form-control demoselect" name="CurrencyID" id="CurrencyID" required>
+                                                <option></option>
+                                                @forelse($currencies as $currency)
+                                                    <option value="{{$currency->CurrencyID}}" @if($currency->CurrencyID == old('CurrencyID') || $currency->Name =="SAR") selected @endif>{{$currency->Name}}</option>
+                                                @empty
+                                                @endforelse
                                             </select>
                                         </div>
                                         <div class="form-group col-md-6">
                                             <label for=""> External Reference</label>
-                                            <input type="text" name="external_reference"  class="form-control input-sm" value="{{old('external_reference')}}">
+                                            <input type="text" name="ExternalReference"  class="form-control input-sm" value="{{old('ExternalReference')}}">
                                         </div>
                                     </div>
                                     <div class="row">
                                         <div class="form-group col-md-6">
                                             <label for="">Default Payment Terms</label>
-                                            <select class="select2 form-control demoselect" name="default_payment_terms" id="default_payment_terms" value="{{old('default_payment_terms')}}">
-                                                <option value=""></option>
+                                            <select class="optional form-control demoselect" name="PaymentTermsID" id="PaymentTermsID">
+                                                <option></option>
+                                                @forelse($paymentTerms as $paymentTerm)
+                                                    <option value="{{$paymentTerm->PaymentTermsID}}" @if($paymentTerm->PaymentTermsID == old('PaymentTermsID')) selected @endif>{{$paymentTerm->Name}}</option>
+                                                @empty
+                                                @endforelse
                                             </select>
                                         </div>
                                         <div class="form-group col-md-6">
                                             <label for="">Default Tax Code</label>
-                                            <select class="select2 form-control demoselect" name="default_tax_code" id="default_tax_code" value="{{old('default_tax_code')}}">
-                                                <option value=""></option>
+                                            <select class="optional form-control demoselect" name="TaxCodeID" id="TaxCodeID">
+                                                <option></option>
+                                                @forelse($taxCodes as $taxCode)
+                                                    <option value="{{$taxCode->TaxCodeID}}" @if($taxCode->TaxCodeID == old('TaxCodeID')) selected @endif>{{$taxCode->Name}}</option>
+                                                @empty
+                                                @endforelse
                                             </select>
                                         </div>
                                     </div>
                                     <div class="row">
                                         <div class="form-group col-md-6">
                                             <label for="">Contact</label>
-                                            <input type="text" name="contact"  class="form-control input-sm" value="{{old('contact')}}">
+                                            <input type="text" name="Contact"  class="form-control input-sm" value="{{old('Contact')}}" required>
                                         </div>
                                         <div class="form-group col-md-6">
                                             <label for="">Telephone</label>
-                                            <input type="number" name="telephone"  class="form-control input-sm" value="{{old('telephone')}}">
+                                            <input type="number" name="Telephone"  class="form-control input-sm" value="{{old('Telephone')}}">
                                         </div>
                                     </div>
                                     <div class="row">
                                         <div class="form-group col-md-4">
                                             <label for="">Fax</label>
-                                            <input type="text" name="fax"  class="form-control input-sm" value="{{old('fax')}}">
+                                            <input type="text" name="Fax"  class="form-control input-sm" value="{{old('Fax')}}">
                                         </div>
                                         <div class="form-group col-md-4">
                                             <label for="">Cell/Mobile</label>
-                                            <input type="number" name="mobile"  class="form-control input-sm" value="{{old('mobile')}}">
+                                            <input type="number" name="Mobile"  class="form-control input-sm" value="{{old('Mobile')}}">
                                         </div>
                                         <div class="form-group col-md-4">
                                             <label for="">Email</label>
-                                            <input type="email" name="email"  class="form-control input-sm" value="{{old('email')}}">
+                                            <input type="email" name="Email"  class="form-control input-sm" value="{{old('Email')}}">
                                         </div>
                                     </div>
                                     <div class="row">
@@ -117,10 +136,10 @@
                                             <th>Customer Name</th>
                                             <th>Customer Type</th>
                                             <th>Customer Currency</th>
-                                            <th>External Reference </th>
+                                            {{--<th>External Reference </th>--}}
                                             {{-- <th>Default Payment Terms </th> --}}
                                             {{-- <th>Default Tax Code </th> --}}
-                                            {{-- <th>Contact</th> --}}
+                                            <th>Contact</th>
                                             <th>Telephone </th>
                                             {{-- <th>Fax </th> --}}
                                             <th>Cell/Mobile </th>
@@ -130,39 +149,43 @@
                                         </thead>
 
                                         <tbody>
-                                        {{--@forelse($customers as $customer)--}}
-                                            {{--<tr>--}}
-                                                {{--<td>{{$loop->iteration}}</td>--}}
+                                        @forelse($customers as $customer)
+                                            <tr>
+                                                <td>{{$loop->iteration}}</td>
                                                 {{--<td>{{$customer->customer_id }}</td>--}}
-                                                {{--<td>{{$customer-> customer_name}}</td>--}}
-                                                {{--<td>{{$customer->customer_type }}</td>--}}
-                                                {{--<td>{{$customer->customer_currency }}</td>--}}
-                                                {{--<td>{{$customer->external_reference }}</td>--}}
-                                                {{--<td>{{$customer-> default_payment_terms}}</td>--}}
-                                                {{--<td>{{$customer->default_tax_code }}</td>--}}
-                                                {{--<td>{{$customer-> contact}}</td>--}}
-                                                {{--<td>{{$customer-> telephone}}</td>--}}
+                                                <td>{{$customer->Name}}</td>
+                                                <td>@if($customer->customerType){{$customer->customerType->Name}}@endif</td>
+                                                <td>@if($customer->currency){{$customer->currency->Name}}@endif</td>
+                                                {{--<td>@if($customer->currency){{$customer->currency->Name}}@endif</td>--}}
+                                                {{--<td>{{$customer->customer_currency }}</td>
+                                                <td>{{$customer->external_reference }}</td>
+                                                <td>{{$customer-> default_payment_terms}}</td>
+                                                <td>{{$customer->default_tax_code }}</td>--}}
+                                                <td>{{$customer->Contact}}</td>
+                                                <td>{{$customer->Telephone}}</td>
                                                 {{--<td>{{$customer-> fax}}</td>--}}
-                                                {{--<td>{{$customer-> mobile}}</td>--}}
-                                                {{--<td>{{$customer-> email}}</td>--}}
-
-                                                {{--<td>--}}
-                                                    {{--<a href="{{url('/customers')}}/{{$customer->id}}/edit">--}}
-                                                        {{--<button class="btn btn-success btn-icon-anim btn-square btn-xsm"><i class="fa fa-pencil"></i></button>--}}
-                                                    {{--</a>--}}
-                                                    {{--<form class="inline-block frm_del_vClassification" method="post"--}}
-                                                          {{--action="{{url('/customers')}}/{{$customer->id}}">--}}
-                                                        {{--@csrf--}}
-                                                        {{--@method('DELETE')--}}
-                                                        {{--<button type="button"--}}
-                                                                {{--class="btn btn-danger btn-icon-anim btn-square btn-xsm result">--}}
-                                                            {{--<i class="fa fa-trash"></i>--}}
-                                                        {{--</button>--}}
-                                                    {{--</form>--}}
-                                                {{--</td>--}}
-                                            {{--</tr>--}}
-                                        {{--@empty--}}
-                                        {{--@endforelse--}}
+                                                <td>{{$customer->Mobile}}</td>
+                                                <td>{{$customer->Email}}</td>
+                                                <td>
+                                                    <a href="{{url('/industrySales/customer')}}/{{$customer->CustomerID}}">
+                                                        <button class="btn btn-primary btn-icon-anim btn-square btn-xsm"><i class="fa fa-folder-open"></i></button>
+                                                    </a>
+                                                    <form class="inline-block" method="post"
+                                                          action="{{url('/industrySales/customer')}}/{{$customer->CustomerID}}">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="button"
+                                                                class="btn btn-danger btn-icon-anim btn-square btn-xsm result btn-delete-item">
+                                                            <i class="fa fa-trash"></i>
+                                                        </button>
+                                                    </form>
+                                                   {{-- <a href="{{url('/customers')}}/{{$customer->id}}/edit">
+                                                        <button class="btn btn-success btn-icon-anim btn-square btn-xsm"><i class="fa fa-pencil"></i></button>
+                                                    </a>--}}
+                                                </td>
+                                            </tr>
+                                        @empty
+                                        @endforelse
                                         </tbody>
                                     </table>
                                 </div>
