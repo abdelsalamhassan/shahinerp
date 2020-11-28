@@ -72,7 +72,6 @@ class Customer extends Model
     }
 
     public function customerType(){
-
         return $this->belongsTo(LookupValue::class,'CustomerTypeID','LookupValueKey')->whereHas('lookup',function ($query){
             $query->where('Name','=','CUSTOMERTYPE');
         });

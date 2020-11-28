@@ -170,9 +170,9 @@ class CustomerController extends Controller
      * @param obj $customer
      * @return Response
      */
-    public function customerAddresses(Request $request, Customer $customer)
+    public function customerAddresses(Customer $customer)
     {
 
-        return response()->json(200);
+        return response()->json($customer->addresses);
     }
 }

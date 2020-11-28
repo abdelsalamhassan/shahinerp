@@ -17,7 +17,7 @@
 
 
     <div class="tab-content" id="myTabContent_15">
-       
+
         <div id="MakeEnquiry" class="tab-pane fade  " role="tabpanel">
             <div class="col-md-12">
                 <div class="panel panel-default card-view border-panel">
@@ -40,115 +40,121 @@
                     <div id="collapse_1" class="panel-wrapper collapse in">
                         <div class="panel-body">
                             <div class="form-wrap">
-        
-                                <form action="{{url('/strumis/enquiry/details')}}" method="POST">
+
+                                <form action="{{url('/industrySales/enquiry/details/'.$enquiry->EnquiryID)}}" method="POST" name="frmEnquiry" id="frmEnquiry">
                                     @csrf
-                                    @method('POST')
-                                <div class="row">
-                                        <div class="form-group col-md-2">
-                                            <label for="EnquiryID">Enquiry ID</label>
-                                            <input type="number" name="EnquiryID" class="form-control input-sm"
-                                                value="{{old('EnquiryID')}}" disabled>
+                                    @method('PUT')
+
+                                    <input type="hidden" name="EnquiryID" class="form-control input-sm" value="{{old('EnquiryID')}}" >
+                                    <div class="row">
+                                            <div class="form-group col-md-2">
+                                                <label for="EnquiryID">Enquiry ID</label>
+                                                <input type="number" name="EnquiryShowID" class="form-control input-sm" value="{{$enquiry->EnquiryID}}" disabled>
+                                            </div>
+                                            <div class="form-group col-md-6">
+                                                <label for="Name">Enquiry</label>
+                                                <input type="text" name="Name" class="form-control input-sm" value="{{$enquiry->Name}}" disabled>
+                                            </div>
+                                            <div class="form-group col-md-4">
+                                                <label for="status">Status</label>
+                                                    <select name="EnquiryStatusID" id="EnquiryStatusID" class="select2 " style="direction: ltr" >
+                                                        @forelse($openStatuses as $openStatus)
+                                                            <option value="{{$openStatus->LookupValueKey}}" @if(old('EnquiryStatusID') == $openStatus->LookupValueKey || $enquiry->EnquiryStatusID == $openStatus->LookupValueKey || $openStatus->Default) selected @endif>{{$openStatus->Name}}</option>
+                                                        @empty
+                                                        @endforelse
+                                                    </select>
+                                            </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="form-group col-md-6">
+                                            <label for="CustomerID">Customers</label>
+                                            <select name="CustomerID" id="CustomerID" class="optional" style="direction: ltr">
+                                                <option></option>
+                                                @forelse($customers as $customer)
+                                                    <option value="{{$customer->CustomerID}}" @if(old('CustomerID') == $customer->CustomerID || $enquiry->CustomerID == $customer->CustomerID) selected @endif>{{$customer->Name}}</option>
+                                                @empty
+                                                @endforelse
+                                            </select>
                                         </div>
                                         <div class="form-group col-md-6">
-                                            <label for="Name">Enquiry</label>
-                                            <input type="text" name="Name" class="form-control input-sm" value="{{old('Name')}}" disabled>
+                                            <label for="">Address</label>
+                                            <select class="select2 form-control demoselect" id="AddressID" name="AddressID">
+                                                @forelse($addresses as $address)
+                                                    <option value="{{$address->AddressID}}" @if(old('AddressID') == $address->AddressID || $enquiry->AddressID == $address->AddressID) selected @endif>@if($address->Name){{$address->Name}}@else{{'--'}}@endif</option>
+                                                @empty
+                                                @endforelse
+                                            </select>
                                         </div>
-                                        <div class="form-group col-md-4">
-                                            <label for="status">Status</label>
-                                                <select name="status" id="status" class="select2 " style="direction: ltr" >        
-                                                    <option value="">Choose Status</option>
-                                                    <option value="0">Open</option>
-                                                    <option value="1">Closed</option>      
-                                                </select>
-                                        </div>
-                                </div>
-                                <div class="row">
-                                   
-                                    <div class="form-group col-md-6">
-                                        <label for="CustomerID">Customers</label>
-                                        <select name="CustomerID" id="CustomerID" class="select2 " style="direction: ltr">
-                                            <option value="" >Choose Customer</option>
-                                            <option value="1" >Zicoo</option>
-                                            <option value="2" >El-Zingaaaaaaaaaaaawy</option> 
-                                        </select>
-                                    </div>
-                                    <div class="form-group col-md-6">
-                                        <label for="">Address</label>
-                                        <select class="select2 form-control demoselect" id="AddressID" name="AddressID" 
-                                            <option value="">Choose Customer First</option>
-                                            <option value="1">10 شارع الزناجوة عند البريبئ اللي هناك</option>
-                                            <option value="2">شارع الخمسيين عند ال شاهين المتهاكين</option>      
-                                        </select>
                                     </div>
 
-                                </div>
-                               
-                                <div class="row hide" id="customerData">
+                                <div class="row" id="customerData">
                                     <div class="form-group col-md-6">
                                         <div class="form-group col-md-12" >
                                             <label for="Contact">Contact</label>
-                                            <input type="text" name="Contact" id="Contact" class="form-control input-sm" value="{{old('Contact')}}" readonly>
+                                            <input type="text" name="Contact" id="Contact" class="form-control input-sm" value="@if(old('Contact')){{old('Contact')}}@else{{$enquiry->Contact}}@endif" >
                                         </div>
                                         <div class="form-group col-md-12">
                                             <label for="Telephone">Telephone</label>
-                                            <input type="number" name="Telephone" id="Telephone" class="form-control input-sm" value="{{old('Telephone')}}" readonly>
+                                            <input type="number" name="Telephone" id="Telephone" class="form-control input-sm" value="@if(old('Telephone')){{old('Telephone')}}@else{{$enquiry->Telephone}}@endif" >
                                         </div>
                                         <div class="form-group col-md-12">
                                             <label for="Fax">Fax</label>
-                                            <input type="text" name="Fax" id="Fax" class="form-control input-sm" value="{{old('Fax')}}" readonly>
+                                            <input type="text" name="Fax" id="Fax" class="form-control input-sm" value="@if(old('Fax')){{old('Fax')}}@else{{$enquiry->Fax}}@endif" >
                                         </div>
                                         <div class="form-group col-md-12">
                                             <label for="Mobile">Cell/Mobile</label>
-                                            <input type="number" name="Mobile" id="Mobile" class="form-control input-sm" value="{{old('Mobile')}}" readonly>
+                                            <input type="number" name="Mobile" id="Mobile" class="form-control input-sm" value="@if(old('Mobile')){{old('Mobile')}}@else{{$enquiry->Mobile}}@endif" >
                                         </div>
                                         <div class="form-group col-md-12">
                                             <label for="Email">Email</label>
-                                            <input type="email" name="Email" id="Email" class="form-control input-sm" value="{{old('Email')}}" readonly>
+                                            <input type="email" name="Email" id="Email" class="form-control input-sm" value="@if(old('Email')){{old('Email')}}@else{{$enquiry->Email}}@endif" >
                                         </div>
-                                        
+
                                     </div>
                                     <div class="form-group col-md-6">
                                         <div class="form-group col-md-12">
                                             <label for="Line1">Line1</label>
-                                            <input type="text" name="Line1" id="Line1" class="form-control input-sm" value="{{old('Line1')}}" readonly>
+                                            <input type="text" name="Line1" id="Line1" class="form-control input-sm" value="@if(old('Line1')){{old('Line1')}}@else{{$enquiry->Line1}}@endif" >
                                         </div>
                                         <div class="form-group col-md-12">
                                             <label for="Line2">Line2</label>
-                                            <input type="text" name="Line2" id="Line2" class="form-control input-sm" value="{{old('Line2')}}" readonly>
+                                            <input type="text" name="Line2" id="Line2" class="form-control input-sm" value="@if(old('Line2')){{old('Line2')}}@else{{$enquiry->Line2}}@endif" >
                                         </div>
                                         <div class="form-group col-md-12">
                                             <label for="Line3">Line3</label>
-                                            <input type="text" name="Line3" id="Line3" class="form-control input-sm" value="{{old('Line3')}}" readonly>
+                                            <input type="text" name="Line3" id="Line3" class="form-control input-sm" value="@if(old('Line3')){{old('Line3')}}@else{{$enquiry->Line3}}@endif" >
                                         </div>
                                         <div class="form-group col-md-12">
                                             <label for="Line4">Line4</label>
-                                            <input type="email" name="Line4" id="Line4" class="form-control input-sm" value="{{old('Line4')}}" readonly>
+                                            <input type="email" name="Line4" id="Line4" class="form-control input-sm" value="@if(old('Line4')){{old('Line4')}}@else{{$enquiry->Line4}}@endif" >
                                         </div>
                                         <div class="form-group col-md-12" >
                                             <label for="Postcode">Postal Code</label>
-                                            <input type="number" name="Postcode" id="Postcode" class="form-control input-sm" value="{{old('Postcode')}}" readonly>
+                                            <input type="number" name="Postcode" id="Postcode" class="form-control input-sm" value="@if(old('Postcode')){{old('Postcode')}}@else{{$enquiry->Postcode}}@endif" >
                                         </div>
                                     </div>
-                                    
+
                                 </div>
-                               
+
                                 <div class="row">
                                     <div class="form-group col-md-6 ">
                                         <label for="">Parent Enquiry</label>
-                                        <select class="select2 form-control demoselect" id="EnquiryCategoryID" name="EnquiryCategoryID">
-                                            <option value=""></option>
+                                        <select class="optional form-control demoselect" id="" name="">
+                                            <option></option>
                                         </select>
                                     </div>
                                     <div class="form-group col-md-6">
                                         <label for="">Enquiry Category</label>
-                                        <select class="select2 form-control demoselect" id="AsQuoteID" name="AsQuoteID">
-                                            <option value=""></option>
+                                        <select class="select2 form-control demoselect" id="EnquiryCategoryID" name="EnquiryCategoryID">
+                                            @forelse($categories as $category)
+                                                <option value="{{$category->LookupValueKey}}" @if((old('EnquiryCategoryID') && old('EnquiryCategoryID') == $category->LookupValueKey) || $enquiry->EnquiryCategoryID == $category->LookupValueKey || $category->Default) selected @endif>{{$category->Name}}</option>
+                                            @empty
+                                            @endforelse
                                         </select>
                                     </div>
                                 </div>
                                 <div class="row">
-                                    
+
                                     <div class="form-group col-md-6 ">
                                         <label for="">Link To Estimate</label>
                                         <select class="select2 form-control demoselect" id="EstimateID" name="EstimateID">
@@ -161,7 +167,7 @@
                                     </div>
                                 </div>
                                 <div class="row">
-                                   
+
                                     <div class="form-group col-md-6">
                                         <label for="">Enquiry Received</label>
                                         <div class="input-group datepicker">
@@ -173,11 +179,9 @@
                                     </div>
                                     <div class="form-group col-md-6">
                                         <label for="Location">Location</label>
-                                        <div class="input-group datepicker">
+                                        <div class="input-group ">
                                             <input type="text" name="Location" id="Location" class="form-control" placeholder="">
-                                            <span class="input-group-addon">
-                                                <span class="glyphicon glyphicon-calendar"></span>
-                                            </span>
+
                                         </div>
                                     </div>
                                 </div>
@@ -195,13 +199,16 @@
                                     <div class="form-group col-md-6 ">
                                         <label for="SalesAreaID">Sales Area</label>
                                         <select class="select2 form-control demoselect" id="SalesAreaID" name="SalesAreaID">
-                                            <option value="">Choose Sales Area</option>
+                                            @forelse($salesAreas as $salesArea)
+                                                <option value="{{$salesArea->LookupValueKey}}" @if(old('SalesAreaID') == $salesArea->LookupValueKey || $enquiry->SalesAreaID == $salesArea->LookupValueKey || $salesArea->Default) selected @endif>{{$salesArea->Name}}</option>
+                                            @empty
+                                            @endforelse
                                         </select>
                                     </div>
-                                    
+
                                 </div>
                                 <div class="row">
-                                    
+
                                     <div class="form-group col-md-6">
                                         <label for="DeclinedDate">Declined Date</label>
                                         <div class="input-group datepicker">
@@ -214,12 +221,15 @@
                                     <div class="form-group col-md-6 ">
                                         <label for="BuildingTypeID">Building Type</label>
                                         <select class="select2 form-control demoselect" id="BuildingTypeID" name="BuildingTypeID">
-                                            <option value=""></option>
+                                            @forelse($buildingTypes as $buildingType)
+                                                <option value="{{$buildingType->LookupValueKey}}" @if(old('BuildingTypeID') == $buildingType->LookupValueKey || $enquiry->BuildingTypeID == $buildingType->LookupValueKey || $buildingType->Default) selected @endif>{{$buildingType->Name}}</option>
+                                            @empty
+                                            @endforelse
                                         </select>
                                     </div>
                                 </div>
                                 <div class="row">
-                                    
+
                                     <div class="form-group col-md-6">
                                         <label for="OrderStartDate">Order Start Date</label>
                                         <div class="input-group datepicker">
@@ -227,7 +237,7 @@
                                             <span class="input-group-addon">
                                                                 <span class="glyphicon glyphicon-calendar"></span>
                                                             </span>
-        
+
                                         </div>
                                     </div>
                                     <div class="form-group col-md-6 ">
@@ -236,7 +246,7 @@
                                     </div>
                                 </div>
                                 <div class="row">
-                                   
+
                                     <div class="form-group col-md-6">
                                         <label for="SteelStartDate">Steel Start Date</label>
                                         <div class="input-group datepicker">
@@ -251,15 +261,21 @@
                                         <input type="number" name="EnquiryWeight" id="EnquiryWeight" class="form-control" placeholder="Enquiry Weight" >
                                     </div>
                                 </div>
-                                
+
+                                </form>
                                 <div class="row">
-                                    <div class="form-group pt-15 col-md-2">
-                                        <button type="submit" class="glyphicon glyphicon-plus btn btn-primary">Update Enquiry</button>
+                                    <div class="col-md-4 pa-25">
+                                        <button type="submit" class="glyphicon glyphicon-plus btn btn-primary" form="frmEnquiry"> Update Enquiry</button>
+                                        @if(!$enquiry->CustomerID)
+                                            <form class="form-inline inline-block" method="post" action="{{url('/industrySales/enquiry')}}/{{$enquiry->EnquiryID}}">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="button" class="glyphicon glyphicon-trash btn btn-danger btn-delete-item"> Delete Enquiry</button>
+                                            </form>
+                                        @endif
                                     </div>
                                 </div>
-        
-                                </form>
-        
+
                             </div>
                         </div>
                     </div>
@@ -269,7 +285,7 @@
 
         <div id="DesignDetails" class="tab-pane fade  " role="tabpane2">
 
-        </div>  
+        </div>
 
         <div id="FinalDetails" class="tab-pane fade  " role="tabpane3">
 
@@ -294,7 +310,7 @@
                         <div  id="collapse_2" class="panel-wrapper collapse in">
                             <div  class="panel-body">
                                 <div class="form-wrap">
-            
+
                                     <form action="{{url('/industrySales/enquiry/final_details/')}}" method="POST" >
                                             @csrf
                                             @method('PUT')
@@ -319,11 +335,11 @@
 
                                                         <div class="col-sm-6">
                                                             <div class="input-group datepicker">
-                                                                
+
                                                                     <div class="input-group-addon"><i class="glyphicon glyphicon-calendar"></i></div>
                                                                     <input type="text" name="BidDate" class="form-control input-sm" value="{{old('BidDate')}}">
-                                                                  
-                                                            
+
+
                                                             </div>
                                                         </div>
                                                     </div>
@@ -336,7 +352,7 @@
                                                             <div class="input-group datepicker">
                                                                 <div class="input-group-addon"><i class="glyphicon glyphicon-calendar"></i></div>
                                                                 <input type="text" name="DateWon" class="form-control input-sm" value="{{old('DateWon')}}">
-                                                                
+
                                                             </div>
                                                         </div>
                                                     </div>
@@ -399,28 +415,28 @@
                                                 <button type="submit" class=" btn btn-primary btn-animate">Update Final Details</button>
                                             </div>
                                         </div>
-            
+
                                     </form>
-            
+
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
-                
-        </div>  
-        
+
+        </div>
+
         <div id="QuotationDetails" class="tab-pane fade  " role="tabpane4" >
 
-        </div>  
+        </div>
 
         <div id="Notes" class="tab-pane fade  " role="tabpane5" >
 
-        </div>  
+        </div>
 
         <div id="CustomFieldes" class="tab-pane fade  " role="tabpane6">
-             
+
         </div>
 
         <div id="Attachments" class="tab-pane fade  " role="tabpane7">
@@ -445,11 +461,11 @@
                         <div  id="collapse_3" class="panel-wrapper collapse in">
                             <div  class="panel-body">
                                 <div class="form-wrap">
-            
+
                                     <form action="{{url('/industrySales/attachment')}}" method="POST" >
                                         @csrf
                                         @method('POST')
-            
+
                                         <div class="row">
                                             <div class="form-group col-md-6">
                                                 <label for="">Attachment Name</label>
@@ -461,7 +477,7 @@
                                             </div>
                                         </div>
                                         <div class="row">
-                                            
+
                                             <div class="form-group col-md-12">
                                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.attachment')}}</label>
                                                 <div class="fileinput fileinput-new input-group" data-provides="fileinput">
@@ -471,16 +487,16 @@
                                                     </span><a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text">{{__('vms::vehicle.delete')}}</span></a>
                                                 </div>
                                             </div>
-                                            
+
                                         </div>
                                         <div class="row">
                                             <div class="form-group pt-30 col-md-2">
                                                 <button type="submit" class="glyphicon glyphicon-upload btn btn-primary ">Upload</button>
                                             </div>
                                         </div>
-            
+
                                     </form>
-            
+
                                 </div>
                             </div>
                         </div>
@@ -511,15 +527,15 @@
                                                 <th>Options</th>
                                             </tr>
                                             </thead>
-            
+
                                             <tbody>
                                             {{--@forelse($customers_address as $customer)--}}
                                                 {{--<tr>--}}
                                                     {{--<td>{{$loop->iteration}}</td>--}}
                                                     {{--<td>{{$customer->address_type }}</td>--}}
                                                     {{--<td>{{$customer-> line1}}</td>--}}
-                                           
-            
+
+
                                                     {{--<td>--}}
                                                         {{--<a href="{{url('/customer_address')}}/{{$customer->id}}/edit">--}}
                                                             {{--<button class="btn btn-success btn-icon-anim btn-square btn-xsm"><i class="fa fa-pencil"></i></button>--}}
@@ -545,11 +561,11 @@
                         </div>
                     </div>
                 </div>
-            </div>    
+            </div>
         </div>
 
         <div id="EnquiryDetails" class="tab-pane fade active in" role="tabpane8">
-            
+
             <div class="col-md-12">
                 <div class="panel panel-default card-view border-panel">
                     <div class="refresh-container">
@@ -597,7 +613,7 @@
                                                             </div>
                                                         </div>
                                                         <!--/span-->
-                                                    
+
                                                     <!-- /Row -->
                                                         <div class="col-md-12">
                                                             <div class="form-group">
@@ -619,9 +635,9 @@
                                                         <!--/span-->
                                                     </div>
                                                 </div>
-                                               
+
                                             </div>
-                                           
+
                                         </form>
                                     </div>
                                 </div>
@@ -630,11 +646,11 @@
                     </div>
                 </div>
             </div>
-            
+
         </div>
     </div>
 </div>
-    
+
 
 @endsection
 
@@ -647,13 +663,13 @@
             maxDate: today
         });
         $(document).ready(function(){
-            
+
 
             $('a[data-toggle="tab"]').on('show.bs.tab', function(e) {
                 localStorage.setItem('activeTab', $(e.target).attr('href'));
             });
             var activeTab = localStorage.getItem('activeTab');
-            
+
             if(activeTab){
                 $('#cutomerTabs a[href="' + activeTab + '"]').tab('show');
             }
@@ -687,29 +703,28 @@
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
-                    url: sys_base_url+'/industrySales/customer_address',
+                    url: sys_base_url+'/industrySales/customer_addresses/'+customer,
                     dataType: 'json',
-                    type: 'GET',
+                    type: 'GET',/*
                     data: {
                         customer: customer,
+                    },*/
+                    success: function (response) {
+                        $.each(response, function (i, member) {
+                            $('#AddressID').append($("<option />").val(member.AddressID).text((member.Name)?member.Name:'--'))
+                        });
+                        $("#AddressID").select2().trigger('change');
+                        $('#AddressID').removeAttr('disabled');
+
                     },
-                        success: function (response) {
-                            $.each(response, function (i, member) {
-                                console.log(member.Name);
-                                $('#AddressID').append($("<option />").val(response.AddressID).text(response.Name))
-                            });
-                            $("#AddressID").select2()
-                            $('#AddressID').removeAttr('disabled');
+                    error: function (){
 
-                        },
-                        error: function (){
-
-                        }
+                    }
                 });
             });
 
             $(document).on('change', '#AddressID', function () {
-                var address = $('#address').val();
+                var address = $('#AddressID').val();
                 $('#CustomerID').attr('disabled');
                 $('#customerData').removeClass('hide');
                 $('#customerData >>> input').val("");
@@ -726,10 +741,10 @@
                     },
                     success: function (response) {
                         $('#customerData').removeClass('hide');
-                            $.each(response, function (key, value) {
-                                console.log(key);
+                        /*$.each(response, function (key, value) {
+                            console.log(key);
                             $("#"+key).val(response.key),
-                        });
+                        });*/
                         $("#Contact").val(response.Contact);
                         $("#Telephone").val(response.Telephone);
                         $("#Fax").val(response.Fax);
@@ -749,6 +764,6 @@
                 });
             });
     </script>
-  
+
 @endsection
 

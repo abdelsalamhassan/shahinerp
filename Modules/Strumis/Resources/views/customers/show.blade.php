@@ -45,7 +45,7 @@
                                                         <div class="form-group">
                                                             <label class="control-label col-md-3">Customer ID:</label>
                                                             <div class="col-md-9">
-                                                                <p class="form-control-static"> 11545237 </p>
+                                                                <p class="form-control-static">{{$customer->CustomerID}}</p>
                                                             </div>
                                                         </div>
                                                     </div>
