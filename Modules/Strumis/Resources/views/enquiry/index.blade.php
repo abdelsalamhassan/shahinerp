@@ -27,23 +27,23 @@
                                 <thead class="bg-primary txt-light">
                                 <tr>
                                     <th>#</th>
-                                    <th> Enquiry ID </th>
-                                    <th>Status  </th>
+                                    {{--<th> Enquiry ID </th>--}}
+                                    {{--<th>Status  </th>--}}
                                     <th> Enquiry </th>
                                     <th> Customers </th>
                                     <th> Contact </th>
-                                    <th> Address </th>
+                                    {{--<th> Address </th>--}}
                                     <th> Telephone </th>
                                     <th> Fax </th>
                                     <th> Cell/Mobile</th>
                                     <th> Email </th>
-                                    <th> Zip Code </th>
-                                    <th> Parent Enquiry </th>
-                                    <th> Parent Category </th>
-                                    <th> Link To Estimate </th>
-                                    <th> Project </th>
-                                    <th> Enquiry Received </th>
-                                    <th> Sales Area </th>
+                                    {{--<th> Zip Code </th>--}}
+                                    {{--<th> Parent Enquiry </th>--}}
+                                    {{--<th> Parent Category </th>--}}
+                                    {{--<th> Link To Estimate </th>--}}
+                                    {{--<th> Project </th>--}}
+                                    {{--<th> Enquiry Received </th>--}}
+                                    {{--<th> Sales Area </th>--}}
                                     {{-- <th> Tender Return Date </th>
                                     <th> Sales Area </th>
                                     <th> Date Deadlined </th>
@@ -58,40 +58,40 @@
                                 </thead>
 
                                 <tbody>
-                                {{--@forelse($enquiries as $enquiry)--}}
-                                    {{--<tr>--}}
-                                        {{--<td>{{$loop->iteration}}</td>--}}
-                                        {{--<td>{{$enquiry-> }}</td>--}}
-                                        {{--<td>{{$enquiry-> }}</td>--}}
-                                        {{--<td>{{$enquiry-> }}</td>--}}
-                                        {{--<td>{{$enquiry-> }}</td>--}}
-                                        {{--<td>{{$enquiry-> }}</td>--}}
-                                        {{--<td>{{$enquiry-> }}</td>--}}
-                                        {{--<td>{{$enquiry-> }}</td>--}}
+                                @forelse($enquiries as $enquiry)
+                                    <tr>
+                                        <td>{{$loop->iteration}}</td>
+                                        <td>{{$enquiry->Name}}</td>
+                                        <td>{{$enquiry->customer->Name}}</td>
+                                        <td>{{$enquiry->Contact}}</td>
+                                        <td>{{$enquiry->Telephone}}</td>
+                                        <td>{{$enquiry->Fax}}</td>
+                                        <td>{{$enquiry->Mobile}}</td>
+                                        <td>{{$enquiry->Email}}</td>
                                         {{--<td>{{$enquiry-> }}</td>--}}
                                         {{--<td>{{$enquiry-> }}</td>--}}
                                         {{--<td>{{$enquiry-> }}</td>--}}
                                         {{--<td>{{$enquiry-> }}</td>--}}
                                         {{--<td>{{$enquiry-> }}</td>--}}
 
-                                        {{--<td>--}}
-                                            {{--<a href="{{url('/customers')}}/{{$enquiry->id}}/edit">--}}
-                                                {{--<button class="btn btn-success btn-icon-anim btn-square btn-xsm"><i--}}
-                                                            {{--class="fa fa-pencil"></i></button>--}}
-                                            {{--</a>--}}
-                                            {{--<form class="inline-block frm_del_vClassification" method="post"--}}
-                                                  {{--action="{{url('/customers')}}/{{$enquiry->id}}">--}}
-                                                {{--@csrf--}}
-                                                {{--@method('DELETE')--}}
-                                                {{--<button type="button"--}}
-                                                        {{--class="btn btn-danger btn-icon-anim btn-square btn-xsm result">--}}
-                                                    {{--<i class="fa fa-trash"></i>--}}
-                                                {{--</button>--}}
-                                            {{--</form>--}}
-                                        {{--</td>--}}
-                                    {{--</tr>--}}
-                                {{--@empty--}}
-                                {{--@endforelse--}}
+                                        <td>
+                                            <a href="{{url('/industrySales/enquiry')}}/{{$enquiry->EnquiryID}}/edit">
+                                                <button class="btn btn-success btn-icon-anim btn-square btn-xsm"><i
+                                                            class="fa fa-pencil"></i></button>
+                                            </a>
+                                            <form class="inline-block" method="post"
+                                                  action="{{url('/industrySales/enquiry')}}/{{$enquiry->EnquiryID}}">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="button"
+                                                        class="btn btn-danger btn-icon-anim btn-square btn-xsm result btn-delete-item">
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                @empty
+                                @endforelse
                                 </tbody>
                             </table>
                         </div>

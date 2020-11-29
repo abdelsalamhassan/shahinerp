@@ -2,8 +2,12 @@
 
 namespace Modules\Strumis\Entities;
 
+use function dd;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\DB;
+use function intval;
+use function substr;
 
 class Enquiry extends Model
 {
@@ -80,6 +84,10 @@ class Enquiry extends Model
         'IncludeBreakdown',
     ];
 
+    public function estimate(){
+        return false;
+    }
+
     public function customer(){
         return $this->belongsTo(Customer::class,'CustomerID','CustomerID');
     }
@@ -92,5 +100,42 @@ class Enquiry extends Model
         return $this->hasOne(Address::class,'AddressID','AddressID');
     }
 
+    public static function nextName(){///*'B6238-00'*/
+        $last = self::withTrashed()->latest()->first();
+        if($last){
+            return 'B'.(intval(substr($last->Name,1))+1);
+        }
+        return 'B5000';
+    }
+
+    public function category(){
+        return $this->belongsTo(LookupValue::class,'EnquiryCategoryID','LookupValueKey')->whereHas('lookup',function ($query){
+            $query->where('Name','=','ENQUIRYCATEGORY');
+        });
+    }
+
+    public function bidStatus(){
+        return $this->belongsTo(LookupValue::class,'StatusID','LookupValueKey')->whereHas('lookup',function ($query){
+            $query->where('Name','=','ENQUIRYSTATUS');
+        });
+    }
+
+    public function status(){
+        return $this->belongsTo(LookupValue::class,'EnquiryStatusID','LookupValueKey')->whereHas('lookup',function ($query){
+            $query->where('Name','=','ENQUIRYOPENCLOSED');
+        });
+    }
+
+    public function salesArea(){
+        return $this->belongsTo(LookupValue::class,'SalesAreaID','LookupValueKey')->whereHas('lookup',function ($query){
+            $query->where('Name','=','SALESAREA');
+        });
+    }
+
+    public function buildingType(){
+        return $this->belongsTo(LookupValue::class,'BuildingTypeID','LookupValueKey')->whereHas('lookup',function ($query){
+            $query->where('Name','=','BUILDINGTYPE');
+        });
+    }
 
 }

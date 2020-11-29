@@ -20,7 +20,7 @@ Route::prefix('industrySales')->middleware(['auth', 'isActive'])->group(function
     Route::get('/transfer/{attachment}', 'StrumisController@store');
 
     Route::get('/customers','CustomerController@index');
-    Route::get('/customer_addresses','CustomerController@customerAddresses');
+    Route::get('/customer_addresses/{customer}','CustomerController@customerAddresses');
     Route::post('/customer','CustomerController@store');
     Route::get('/customer/{customer}','CustomerController@show');
 //    Route::get('/customer/{customer}/edit','CustomerController@edit');
@@ -36,7 +36,7 @@ Route::prefix('industrySales')->middleware(['auth', 'isActive'])->group(function
 
     Route::get('/enquiries','EnquiryController@index');
     Route::post('/enquiry','EnquiryController@store');
-    Route::post('/enquiry/details/{enquiry}','EnquiryController@enquiryDetails');
+    Route::put('/enquiry/details/{enquiry}','EnquiryController@enquiryDetails');
     Route::put('/enquiry/final_details','EnquiryController@finalDetails');
     Route::get('/enquiry/{enquiry}/edit','EnquiryController@edit');
     Route::get('/enquiry/{enquiry}','EnquiryController@show');

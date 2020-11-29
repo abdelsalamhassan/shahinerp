@@ -15,8 +15,8 @@ class CreateEnquiriesTable extends Migration
     {
         Schema::create('Enquiry', function (Blueprint $table) {
             $table->increments('EnquiryID');
-            $table->string('Name');
-            $table->integer('CustomerID')->unsigned();
+            $table->string('Name')->unique();
+            $table->integer('CustomerID')->unsigned()->nullable()->default(null);
             $table->string('Contact')->nullable()->default(null);
             $table->string('Telephone')->nullable()->default(null);
             $table->string('Fax')->nullable()->default(null);
