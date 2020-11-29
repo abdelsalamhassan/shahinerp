@@ -44,11 +44,11 @@ Route::prefix('industrySales')->middleware(['auth', 'isActive'])->group(function
     Route::delete('/enquiry/{enquiry}','EnquiryController@destroy');
 
     Route::get('/contracts','ContractController@index');
-    Route::get('/contracts/create','ContractController@create');
-    Route::post('/contracts','ContractController@store');
-    Route::get('/contracts/{contract}/edit','ContractController@edit');
-    Route::put('/contracts/{contract}','ContractController@update');
-    Route::delete('/contracts/{contract}','ContractController@destroy');
+    Route::get('/contract/create','ContractController@create');
+    Route::post('/contract','ContractController@store');
+    Route::get('/contract/{contract}/edit','ContractController@edit');
+    Route::put('/contract/{contract}','ContractController@update');
+    Route::delete('/contract/{contract}','ContractController@destroy');
 
 //    Route::get('/attachments','AttachmentsController@index');
     Route::get('/attachment/{attachment}/download','AttachmentsController@download');
