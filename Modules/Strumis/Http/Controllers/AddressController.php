@@ -39,6 +39,7 @@ class AddressController extends Controller
      */
     public function store(Request $request)
     {
+        
          if (!Auth::user()->hasPermission('Strumis Address', 'Create')) {
              abort(403);
          }

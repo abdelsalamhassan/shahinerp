@@ -44,10 +44,9 @@ Route::prefix('industrySales')->middleware(['auth', 'isActive'])->group(function
     Route::delete('/enquiry/{enquiry}','EnquiryController@destroy');
 
     Route::get('/contracts','ContractController@index');
-    Route::get('/contract/create','ContractController@create');
+    Route::get('/contract/{contract}','ContractController@show');
     Route::post('/contract','ContractController@store');
-    Route::get('/contract/{contract}/edit','ContractController@edit');
-    Route::put('/contract/{contract}','ContractController@update');
+    Route::put('/contract/details/{contract}','ContractController@contractDetails');
     Route::delete('/contract/{contract}','ContractController@destroy');
 
 //    Route::get('/attachments','AttachmentsController@index');

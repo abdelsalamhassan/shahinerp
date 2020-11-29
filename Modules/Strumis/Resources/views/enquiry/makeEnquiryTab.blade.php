@@ -125,7 +125,7 @@
                             </div>
                             <div class="form-group col-md-12">
                                 <label for="Line4">Line4</label>
-                                <input type="email" name="Line4" id="Line4" class="form-control input-sm" value="@if(old('Line4')){{old('Line4')}}@else{{$enquiry->Line4}}@endif" >
+                                <input type="text" name="Line4" id="Line4" class="form-control input-sm" value="@if(old('Line4')){{old('Line4')}}@else{{$enquiry->Line4}}@endif" >
                             </div>
                             
                         </div>
@@ -185,8 +185,8 @@
                             <div class="input-group datepicker">
                                 <input type="text" name="DeclinedDate" id="DeclinedDate" class="form-control" placeholder="">
                                 <span class="input-group-addon">
-                                                    <span class="glyphicon glyphicon-calendar"></span>
-                                                </span>
+                                    <span class="glyphicon glyphicon-calendar"></span>
+                                </span>
                             </div>
                         </div>
                         <div class="form-group col-md-3 ">
@@ -208,8 +208,8 @@
                             <div class="input-group datepicker">
                                 <input type="text" name="OrderStartDate" id="OrderStartDate" class="form-control" placeholder="">
                                 <span class="input-group-addon">
-                                                    <span class="glyphicon glyphicon-calendar"></span>
-                                                </span>
+                                    <span class="glyphicon glyphicon-calendar"></span>
+                                </span>
 
                             </div>
                         </div>
