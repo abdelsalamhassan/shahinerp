@@ -17,7 +17,6 @@
 
 
     <div class="tab-content" id="myTabContent_15">
-
         <div id="MakeEnquiry" class="tab-pane fade  active in" role="tabpanel">
             @include('strumis::enquiry.makeEnquiryTab')
         </div>
@@ -27,9 +26,7 @@
         </div>
 
         <div id="FinalDetails" class="tab-pane fade  " role="tabpane3">
-
             @include('strumis::enquiry.finalDetailsTab')
-
         </div>
 
         <div id="QuotationDetails" class="tab-pane fade  " role="tabpane4" >
