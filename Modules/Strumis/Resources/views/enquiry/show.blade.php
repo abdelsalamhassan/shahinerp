@@ -28,7 +28,7 @@
 
         <div id="FinalDetails" class="tab-pane fade  " role="tabpane3">
 
-            @include('strumis::enquiry.finalDetails')
+            @include('strumis::enquiry.finalDetailsTab')
 
         </div>
 
@@ -45,11 +45,11 @@
         </div>
 
         <div id="Attachments" class="tab-pane fade  " role="tabpane7">
-            @include('strumis::enquiry.attachments')
+            @include('strumis::enquiry.attachmentsTab')
         </div>
 
         <div id="EnquiryDetails" class="tab-pane fade " role="tabpane8">
-            @include('strumis::enquiry.enquiryDetails')
+            @include('strumis::enquiry.enquiryDetailsTab')
         </div>
     </div>
 </div>
