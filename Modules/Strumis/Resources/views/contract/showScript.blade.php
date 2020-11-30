@@ -90,6 +90,53 @@
                     }
                 }  
     });
+
+    /////////////////////////////////////////////ADD Row///////////////////////////////////
+    $(document).on('click', '#add_row', function () {
+            $(this).attr('disabled', true);
+            $('#save_po').prop('disabled', true);
+            $('.edit_row').prop('disabled', true);
+            $('.delete_row').prop('disabled', true);
+            var table = $(this).closest('.row').siblings('.table').attr('id');
+                    var row = '<tr class= "added_now" >' 
+                    + '<td td_type="input">' 
+                    + '<input type="text" id="Name" class="form-control  Name" name="Name">'
+                    +'</td>'
+                    + '<td td_type="date">'
+                    + '<div class="input-group date">'
+                    + '<input type="text" id="ExpectedInvoiceDate" class="form-control date ExpectedInvoiceDate" name="ExpectedInvoiceDate">'
+                    + '<div class="input-group-addon">'
+                    + '<i class="fa fa-calendar">'
+                    + '</i>'
+                    + '</div>'
+                    + '</div>'
+                    + '</td>'
+                    + '<td td_type="input">'
+                    + '<div class="input-group-addon">'
+                    + '<i class="fa  fa-spin fa-money"></i>'
+                    + '<input class="value row_data pull-left form-control required " value="10" min="1"  onkeypress="return (event.charCode == 8 || event.charCode == 1) ? null : event.charCode >= 48 && event.charCode <= 57 ||  event.charCode == 46" data-role="input" type="number"  placeholder="0"/></td>'
+                    + '<div class="input-group-addon">'
+                    + '<i class="fa fa-calendar">'
+                    + '</i>'
+                    + '</div>'
+                    + '</div>'
+                    + '</td>'
+                    + '<td td_type="input">'
+                    + '<input class="ExpectedInvoiceValue row_data pull-left form-control required " value="0" min="1"  onkeypress="return (event.charCode == 8 || event.charCode == 1) ? null : event.charCode >= 48 && event.charCode <= 57 ||  event.charCode == 46" data-role="input" type="number"  placeholder="0"/></td>'
+                    + '<td>'
+                    + '<input class="ActualInvoiceValue row_data pull-left form-control required " value="0" min="0"  onkeypress="return (event.charCode == 8 || event.charCode == 1) ? null : event.charCode >= 48 && event.charCode <= 57 ||  event.charCode == 46" data-role="input" type="number"  placeholder="0"/></td>'
+                    + '</td>'
+                    + '<td>'
+                    // + '<div class="col-md-4 ">'
+                    + '<button type="button" class="set_all_disabled btn btn-primary btn-xs Save_row"><span class="fa  fa-floppy-o"></span></button>'
+                    + '<button type="button" class="set_all_disabled btn btn-danger btn-xs delete_row"><span class="fa fa-trash"></span></button>'
+                    // + '</div>'
+                    + '</td>'
+                    + '</tr>';
+                    $("#allow_table").prepend(row);
+                    $(".date").datetimepicker({format: 'dd-MM-yyyy', maxDate: today});
+                    $(".js-example-disabled-results").select2();
+        });
         
        
 </script>
