@@ -81,7 +81,6 @@ class ContractController extends Controller
         $openStatuses = LookupValue::whereHas('lookup',function ($query){
             $query->where('Name','=','ENQUIRYOPENCLOSED');
         })->get();
-        $customers = Customer::latest()->get();
         $enquiries = Enquiry::latest()->get();
         $projects = Project::latest()->get();
         $addresses = /*($contract->CustomerID)?$contract->customer->addresses:*/[];

@@ -95,12 +95,8 @@
                             </div>
                             <div class="form-group col-md-6">
                                 <label for="CustomerID">Customer</label>
-                                    <select name="CustomerID" id="CustomerID" class="optional" style="direction: ltr" readonly>
-                                        <option></option>
-                                        @forelse($customers as $customer)
-                                            <option value="{{$customer->CustomerID}}" @if(old('CustomerID') == $customer->CustomerID || $contract->CustomerID == $customer->CustomerID) selected @endif>{{$customer->Name}}</option>
-                                        @empty
-                                        @endforelse
+                                    <select name="CustomerID" id="CustomerID" class="select2" style="direction: ltr" readonly>
+                                        <option value="">Choose Enquiry First</option>
                                     </select>
                             </div>
                         
@@ -130,7 +126,7 @@
                                 </div>
                                 <div class="form-group col-md-6">
                                     <label for="ContractFax">Contract Fax</label>
-                                    <input type="text" min="0" name="ContractFax" id="ContractFax" class="form-control input-sm" value="@if(old('ContractFax')){{old('ContractFax')}}@else{{$contract->ContractFax}}@endif" >
+                                    <input type="number" min="0" name="ContractFax" id="ContractFax" class="form-control input-sm" value="@if(old('ContractFax')){{old('ContractFax')}}@else{{$contract->ContractFax}}@endif" >
                                 </div>
                                 <div class="form-group col-md-6">
                                     <label for="ContractMobile">Contract Cell/Mobile</label>

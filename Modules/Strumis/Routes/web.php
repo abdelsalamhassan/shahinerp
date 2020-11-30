@@ -42,6 +42,7 @@ Route::prefix('industrySales')->middleware(['auth', 'isActive'])->group(function
     Route::get('/enquiry/{enquiry}','EnquiryController@show');
     Route::put('/enquiry/{enquiry}','EnquiryController@update');
     Route::delete('/enquiry/{enquiry}','EnquiryController@destroy');
+    Route::get('/enquiry_info/{enquiry}','EnquiryController@enquiryInfo');
 
     Route::get('/contracts','ContractController@index');
     Route::get('/contract/{contract}','ContractController@show');

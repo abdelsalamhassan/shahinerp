@@ -84,6 +84,7 @@ class Enquiry extends Model
         'IncludeBreakdown',
     ];
 
+
     public function estimate(){
         return false;
     }

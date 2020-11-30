@@ -42,53 +42,53 @@
 
     $(document).on('change', '#EnquiryID', function () {
             var EnquiryID = $('#EnquiryID').val();
-            $('#customerData').removeClass('hide');
             $('#customerData >>> input').not('#CustomerReference').val("");
-
+        if(EnquiryID){
             $.ajax({
-                url: sys_base_url+'/industrySales/find_address',
+                url: /*sys_base_url+*/'/industrySales/enquiry_info/'+EnquiryID,
                 dataType: 'json',
                 type: 'GET',
                 success: function (response) {
-                    $.each(response, function (i, cutomer) {
-                        $('#CustomerID').append($("<option />").val(cutomer.CustomerID).text((cutomer.Name)))
-                    });
-                    var addresses = response.address ; 
-                    localStorage.setItem('customerAddress', addresses);
-                    $.each(, function (i, address) {
-                        $('#AddressID').append($("<option />").val(address.AddressID).text((address.Name)?member.Name:'--'))
-                    });
-                    $("#AddressID").select2().trigger('change');
-                    $('#AddressID').removeAttr('disabled');
+                    if(response){
+                        $('#CustomerID,#AddressID').empty();
+                        $('#CustomerID').append($("<option />").val(response.CustomerID).text((response.Name)))
+                        
+                        response.addresses.forEach(address => {
+                            $('#AddressID').append($("<option />").val(address.AddressID).text((address.Name)?address.Name:'--'))
+                        });
+                       
+                        localStorage.setItem('customerAddress', JSON.stringify(response.addresses));
+                        $("#AddressID").val($("#AddressID option:first").val());
+                        $("#AddressID").select2().trigger('change');
+                        $('#AddressID').removeAttr('disabled');
+                    }
                 },
                 error: function (){
-                    $('#CustomerID').removeAttr('disabled');
+
                 }
             });
-        });
+        }    
+    });
 
     $(document).on('change', '#AddressID', function () {
-            var address = $('#AddressID').val();
+            var addressID = $('#AddressID').val();
             $('#customerData >>> input').not('#CustomerReference').val("");
-
-            var addressInfo = localStorage.getItem('customerAddress');
-            
-                    /*$.each(response, function (key, value) {
-                        console.log(key);
-                        $("#"+key).val(response.key),
-                    });*/
-
-                    $("#ContractContact").val(response.Contact);
-                    $("#ContractTelephone").val(response.Telephone);
-                    $("#ContractFax").val(response.Fax);
-                    $("#ContractMobile").val(response.Mobile);
-                    $("#ContractEmail").val(response.Email);
-                    $("#ContractLine1").val(response.Line1);
-                    $("#ContractLine2").val(response.Line2);
-                    $("#ContractLine3").val(response.Line3);
-                    $("#ContractLine4").val(response.Line4);
-                    $("#ContractPostcode").val(response.Postcode);
-               
+            var addressInfo = JSON.parse(localStorage.getItem('customerAddress'));
+                if(addressInfo){
+                    const address = addressInfo.find( ({ AddressID }) => AddressID == addressID );
+                    if(address){
+                        $("#ContractContact").val(address.Contact);
+                        $("#ContractTelephone").val(address.Telephone);
+                        $("#ContractFax").val(address.Fax);
+                        $("#ContractMobile").val(address.Mobile);
+                        $("#ContractEmail").val(address.Email);
+                        $("#ContractLine1").val(address.Line1);
+                        $("#ContractLine2").val(address.Line2);
+                        $("#ContractLine3").val(address.Line3);
+                        $("#ContractLine4").val(address.Line4);
+                        $("#ContractPostcode").val(address.Postcode);
+                    }
+                }  
     });
         
        

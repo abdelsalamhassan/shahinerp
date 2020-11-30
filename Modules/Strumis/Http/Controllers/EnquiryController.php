@@ -183,4 +183,16 @@ class EnquiryController extends Controller
             return back()->withErrors(['error_msg' => 'Failed To Delete Attachment']);
         }
     }
+
+    /**
+     * Display a listing of the resource.
+     * @return Response
+     */
+    public function enquiryInfo(Enquiry $enquiry)
+    {
+        $enquiry->load(['customer.addresses']);
+        return response()->json($enquiry->customer);
+    }
+
+    
 }
