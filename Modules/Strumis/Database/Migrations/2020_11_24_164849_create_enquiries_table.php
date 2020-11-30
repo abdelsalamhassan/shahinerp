@@ -35,8 +35,8 @@ class CreateEnquiriesTable extends Migration
             $table->string('Location')->nullable()->default(null);
             $table->integer('SalesAreaID')->nullable()->default(null);
             $table->integer('BuildingTypeID')->nullable()->default(null);
-            $table->float('EnquirySize')->nullable()->default(null);
-            $table->float('EnquiryWeight')->nullable()->default(null);
+            $table->float('EnquirySize',10,3)->nullable()->default(null);
+            $table->float('EnquiryWeight',10,3)->nullable()->default(null);
             $table->integer('DesignTypeID')->nullable()->default(null);
             $table->integer('DesignerID')->nullable()->default(null);
             $table->integer('ArchitectID')->nullable()->default(null);
@@ -48,10 +48,10 @@ class CreateEnquiriesTable extends Migration
             $table->dateTime('BidDate')->nullable()->default(null);
             $table->dateTime('DateWon')->nullable()->default(null);
             $table->integer('ContractID')->nullable()->default(null);
-            $table->float('FinalWeight')->nullable()->default(null);
-            $table->float('FinalArea')->nullable()->default(null);
-            $table->float('FinalValue')->nullable()->default(null);
-            $table->float('PercentReturn')->nullable()->default(null);
+            $table->float('FinalWeight',10,3)->nullable()->default(null);
+            $table->float('FinalArea',10,3)->nullable()->default(null);
+            $table->float('FinalValue',10,3)->nullable()->default(null);
+            $table->float('PercentReturn',10,3)->nullable()->default(null);
             $table->dateTime('EnquiryReceived')->nullable()->default(null);
             $table->dateTime('TenderReturnDate')->nullable()->default(null);
             $table->dateTime('DeclinedDate')->nullable()->default(null);
@@ -74,9 +74,9 @@ class CreateEnquiriesTable extends Migration
             $table->text('Excludes')->nullable()->default(null);
             $table->tinyInteger('IncludeExcludes')->default(0);
             $table->tinyInteger('UseFinalWeight')->default(0);
-            $table->float('AdjustedWeight')->default(0);
+            $table->float('AdjustedWeight',10,3)->default(0);
             $table->tinyInteger('UseFinalValue')->default(0);
-            $table->float('AdjustedValue')->default(0);
+            $table->float('AdjustedValue',10,3)->default(0);
             $table->integer('ContactID')->nullable()->default(null);
             $table->tinyInteger('IncludeBreakdown')->default(0);
             $table->softDeletes();

@@ -62,7 +62,7 @@
                                     <tr>
                                         <td>{{$loop->iteration}}</td>
                                         <td>{{$enquiry->Name}}</td>
-                                        <td>{{$enquiry->customer->Name}}</td>
+                                        <td>@if($enquiry->customer){{$enquiry->customer->Name}}@else{{'New'}}@endif</td>
                                         <td>{{$enquiry->Contact}}</td>
                                         <td>{{$enquiry->Telephone}}</td>
                                         <td>{{$enquiry->Fax}}</td>

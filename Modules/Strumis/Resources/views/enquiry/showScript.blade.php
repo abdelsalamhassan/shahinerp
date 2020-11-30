@@ -1,12 +1,14 @@
 <script>
     var today = new Date();
+
     today.setDate(today.getDate());
+
     $('div.datepicker input,div.datetimepickerDate input').datetimepicker({
         format: 'YYYY-MM-DD',
         maxDate: today
     });
-    $(document).ready(function(){
 
+    $(document).ready(function(){
 
         $('a[data-toggle="tab"]').on('show.bs.tab', function(e) {
             localStorage.setItem('activeTab', $(e.target).attr('href'));
@@ -66,24 +68,24 @@
             });
         });
 
-        $(document).on('change', '#AddressID', function () {
+    $(document).on('change', '#AddressID', function () {
             var address = $('#AddressID').val();
             $('#CustomerID').attr('disabled');
-            $('#customerData').removeClass('hide');
+            // $('#customerData').removeClass('hide');
             $('#customerData >>> input').val("");
 
             $.ajax({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
-                url: sys_base_url+'/industrySales/find_address',
+                url: sys_base_url+'/industrySales/find_address/'+address,
                 dataType: 'json',
                 type: 'GET',
-                data: {
-                    address: address,
-                },
+                // data: {
+                //     address: address,
+                // },
                 success: function (response) {
-                    $('#customerData').removeClass('hide');
+                    // $('#customerData').removeClass('hide');
                     /*$.each(response, function (key, value) {
                         console.log(key);
                         $("#"+key).val(response.key),
@@ -98,11 +100,11 @@
                     $("#Line3").val(response.Line3);
                     $("#Line4").val(response.Line4);
                     $("#Postcode").val(response.Postcode);
-                    $("#CustomerID").select2();
-                    $('#CustomerID').removeAttr('disabled');
+                    // $("#CustomerID").select2();
+                    // $('#CustomerID').removeAttr('disabled');
                 },
                 error: function (){
-                    $('#CustomerID').removeAttr('disabled');
+                    // $('#CustomerID').removeAttr('disabled');
                 }
             });
         });

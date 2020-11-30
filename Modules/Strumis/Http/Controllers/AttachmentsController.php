@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Modules\Strumis\Entities\Attachment;
 use Modules\Strumis\Entities\Customer;
+use Modules\Strumis\Entities\Enquiry;
 use Modules\Strumis\Entities\SystemObjectAttachment;
 
 class AttachmentsController extends Controller
@@ -45,6 +46,11 @@ class AttachmentsController extends Controller
                          $customer = Customer::find($value);
                          if(!$customer){
                              $fail($attribute.' Invalid Customer Information');
+                         }
+                     }else if($request->SystemObjectID == 8){
+                         $enquiry = Enquiry::find($value);
+                         if(!$enquiry){
+                             $fail($attribute.' Invalid Enquiry Information');
                          }
                      }else{
                          $fail($attribute.' Invalid Attachment Related System Object');

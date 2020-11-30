@@ -84,6 +84,14 @@ class Enquiry extends Model
         'IncludeBreakdown',
     ];
 
+
+    public function attachments(){
+        return $this->hasMany(SystemObjectAttachment::class,'SystemObjectKey','EnquiryID')->whereHas('systemObject',function ($query){
+            $query->where('Name','=','Enquiry');
+        });
+    }
+
+
     public function estimate(){
         return false;
     }
