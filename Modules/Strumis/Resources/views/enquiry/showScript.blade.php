@@ -40,72 +40,54 @@
         });
     });
 
-    $(document).on('change', '#CustomerID', function () {
-            var customer = $('#CustomerID').val();
-            $('#AddressID').attr('disabled');
-            $("#AddressID").empty();
-            $.ajax({
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                url: sys_base_url+'/industrySales/customer_addresses/'+customer,
-                dataType: 'json',
-                type: 'GET',/*
-                data: {
-                    customer: customer,
-                },*/
-                success: function (response) {
-                    $.each(response, function (i, member) {
-                        $('#AddressID').append($("<option />").val(member.AddressID).text((member.Name)?member.Name:'--'))
-                    });
-                    $("#AddressID").select2().trigger('change');
-                    $('#AddressID').removeAttr('disabled');
+        $(document).on('change', '#CustomerID', function () {
+                var customer = $('#CustomerID').val();
+                $('#AddressID').attr('disabled');
+                $("#AddressID").empty();
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: sys_base_url+'/industrySales/customer_addresses/'+customer,
+                    dataType: 'json',
+                    type: 'GET',
+                    success: function (response) {
+                        $.each(response, function (i, member) {
+                            $('#AddressID').append($("<option />").val(member.AddressID).text((member.Name)?member.Name:'--'))
+                        });
+                        localStorage.setItem('Addresses', JSON.stringify(response));
+                        $("#AddressID").val($("#AddressID option:first").val());
+                        $("#AddressID").select2().trigger('change');
+                        $('#AddressID').removeAttr('disabled');
 
-                },
-                error: function (){
+                    },
+                    error: function (){
 
+                    }
+                });
+            });
+
+            $(document).on('change', '#AddressID', function () {
+                var addressID = $('#AddressID').val();
+                $('#CustomerID').attr('disabled');
+                $('#customerData').removeClass('hide');
+                $('#customerData >>> input').val("");
+
+                var addressInfo = JSON.parse(localStorage.getItem('Addresses'));
+                if(addressInfo){
+                    const address = addressInfo.find( ({ AddressID }) => AddressID == addressID );
+                    if(address){
+                        $("#Contact").val(address.Contact);
+                        $("#Telephone").val(address.Telephone);
+                        $("#Fax").val(address.Fax);
+                        $("#Mobile").val(address.Mobile);
+                        $("#Email").val(address.Email);
+                        $("#Line1").val(address.Line1);
+                        $("#Line2").val(address.Line2);
+                        $("#Line3").val(address.Line3);
+                        $("#Line4").val(address.Line4);
+                        $("#Postcode").val(address.Postcode);
+                    }
                 }
             });
-        });
-
-    $(document).on('change', '#AddressID', function () {
-            var address = $('#AddressID').val();
-            $('#CustomerID').attr('disabled');
-            // $('#customerData').removeClass('hide');
-            $('#customerData >>> input').val("");
-
-            $.ajax({
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                url: sys_base_url+'/industrySales/find_address/'+address,
-                dataType: 'json',
-                type: 'GET',
-                // data: {
-                //     address: address,
-                // },
-                success: function (response) {
-                    // $('#customerData').removeClass('hide');
-                    /*$.each(response, function (key, value) {
-                        console.log(key);
-                        $("#"+key).val(response.key),
-                    });*/
-                    $("#Contact").val(response.Contact);
-                    $("#Telephone").val(response.Telephone);
-                    $("#Fax").val(response.Fax);
-                    $("#Mobile").val(response.Mobile);
-                    $("#Email").val(response.Email);
-                    $("#Line1").val(response.Line1);
-                    $("#Line2").val(response.Line2);
-                    $("#Line3").val(response.Line3);
-                    $("#Line4").val(response.Line4);
-                    $("#Postcode").val(response.Postcode);
-                    // $("#CustomerID").select2();
-                    // $('#CustomerID').removeAttr('disabled');
-                },
-                error: function (){
-                    // $('#CustomerID').removeAttr('disabled');
-                }
-            });
-        });
-</script>
+    </script>

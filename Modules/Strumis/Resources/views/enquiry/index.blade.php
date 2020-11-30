@@ -75,9 +75,9 @@
                                         {{--<td>{{$enquiry-> }}</td>--}}
 
                                         <td>
-                                            <a href="{{url('/industrySales/enquiry')}}/{{$enquiry->EnquiryID}}/edit">
+                                            <a href="{{url('/industrySales/enquiry')}}/{{$enquiry->EnquiryID}}">
                                                 <button class="btn btn-success btn-icon-anim btn-square btn-xsm"><i
-                                                            class="fa fa-pencil"></i></button>
+                                                            class="fa fa-folder-open"></i></button>
                                             </a>
                                             <form class="inline-block" method="post"
                                                   action="{{url('/industrySales/enquiry')}}/{{$enquiry->EnquiryID}}">
@@ -111,13 +111,14 @@
             $('button.result').click(function () {
                 var clickedButton = $(this);
                 swal({
-                    title: "هل تريد حقا حذف العنصر ؟",
-                    text: "سيتم حذف العنصر نهائيا من النظام",
+                    title: '{{__('vms::vehicle.delete_query')}}',
+                    text: '{{__('vms::vehicle.delete_body')}}',
                     type: "warning",
                     showCancelButton: true,
                     dangerMode: true,
-                    confirmButtonText: "حذف العنصر",
-                    cancelButtonText: "إلغاء",
+                    confirmButtonText: '{{__('vms::vehicle.delete_element')}}',
+                    confirmButtonColor: "red",
+                    cancelButtonText: '{{__('vms::vehicle.cancel')}}',
                     closeOnConfirm: false
                 }, function (isConfirmed) {
                     if (isConfirmed) {

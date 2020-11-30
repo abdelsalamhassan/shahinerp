@@ -42,17 +42,22 @@ Route::prefix('industrySales')->middleware(['auth', 'isActive'])->group(function
     Route::get('/enquiry/{enquiry}','EnquiryController@show');
     Route::put('/enquiry/{enquiry}','EnquiryController@update');
     Route::delete('/enquiry/{enquiry}','EnquiryController@destroy');
+    Route::get('/enquiry_info/{enquiry}','EnquiryController@enquiryInfo');
 
     Route::get('/contracts','ContractController@index');
-    Route::get('/contract/create','ContractController@create');
+    Route::get('/contract/{contract}','ContractController@show');
     Route::post('/contract','ContractController@store');
-    Route::get('/contract/{contract}/edit','ContractController@edit');
-    Route::put('/contract/{contract}','ContractController@update');
+    Route::put('/contract/details/{contract}','ContractController@contractDetails');
     Route::delete('/contract/{contract}','ContractController@destroy');
+
 
 //    Route::get('/attachments','AttachmentsController@index');
     Route::get('/attachment/{attachment}/download','AttachmentsController@download');
     Route::post('/attachment','AttachmentsController@store');
     Route::delete('/attachment/{attachment}','AttachmentsController@destroy');
+
+    Route::post('/invoice/detail','InvoingContractController@addInvoicing');
+    Route::put('/invoice/detail/{invoice}','InvoingContractController@editInvoicing'); 
+    Route::delete('/invoice/{invoice}','InvoingContractController@destroy');
 
 });

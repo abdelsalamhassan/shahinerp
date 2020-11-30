@@ -91,7 +91,6 @@ class Enquiry extends Model
         });
     }
 
-
     public function estimate(){
         return false;
     }

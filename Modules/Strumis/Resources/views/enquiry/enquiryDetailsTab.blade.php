@@ -23,7 +23,7 @@
                         <div class="form-wrap">
                             <form class="form-horizontal" role="form">
                                 <div class="form-body">
-                                    <h6 class="txt-dark capitalize-font"><i class="zmdi zmdi-account mr-10"></i>Person's Info</h6>
+                                    <h6 class="txt-dark capitalize-font"><i class="glyphicon glyphicon-file mr-10"></i>Enquiry's Info</h6>
                                     <hr class="light-grey-hr">
                                     <div class="row">
                                         <div class="col-md-6">

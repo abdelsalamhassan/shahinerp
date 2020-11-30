@@ -15,7 +15,6 @@
 
     </ul>
 
-
     <div class="tab-content" id="myTabContent_15">
         <div id="MakeEnquiry" class="tab-pane fade  active in" role="tabpanel">
             @include('strumis::enquiry.makeEnquiryTab')
