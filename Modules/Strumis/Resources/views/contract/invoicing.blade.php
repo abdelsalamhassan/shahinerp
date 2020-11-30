@@ -89,7 +89,6 @@
                     <table class="table table-bordred table-striped table-bordered table-striped table-hover table-condensed table-responsive "id="allow_table">
                         <thead>
                         <th>Details</th>
-                        <th>Expected Invoice Data</th>
                         <th>Expected Invoice Date</th>
                         <th>Expected Invoice Value</th>
                         <th>Actual Invoice Sent/Posted</th>
@@ -98,9 +97,9 @@
                         <tbody>
                             @forelse($invoicing as $invoice)
                             <tr class="" id="{{$invoice->ContractInvoiceScheduleID}}">
-                                <td td_type="search" class="allow_name_v" current_value="{{$invoice->Name}}">{{$invoice->Name}}</td>
+                                <td td_type="input" class="allow_name_v" current_value="{{$invoice->Name}}">{{$invoice->Name}}</td>
                                 <td td_type="date" class="from_date_v" current_value="{{$invoice->ExpectedInvoiceDate}}">{{$invoice->ExpectedInvoiceDate}}</td>
-                                <td td_type="date" class="to_date_v" current_value="{{$invoice->ExpectedInvoiceValue}}">{{$invoice->ExpectedInvoiceValue}}</td>
+                                <td td_type="input" class="to_date_v" current_value="{{$invoice->ExpectedInvoiceValue}}">{{$invoice->ExpectedInvoiceValue}}</td>
                                 <td td_type="input" class="value_v" current_value="{{$invoice->ActualInvoiceValue}}">{{$invoice->ActualInvoiceValue}}</td>
                                 <td>
                                     <button type="button" class="set_all_disabled btn btn-primary btn-xs edit_row">Edit</button>
