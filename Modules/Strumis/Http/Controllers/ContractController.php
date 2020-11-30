@@ -82,13 +82,9 @@ class ContractController extends Controller
             $query->where('Name','=','ENQUIRYOPENCLOSED');
         })->get();
         $enquiries = Enquiry::latest()->get();
-        $projects = Project::latest()->get();
-        $addresses = /*($contract->CustomerID)?$contract->customer->addresses:*/[];
-
-
-
-        
-        return view('strumis::contract.show',compact('contract','pageTitle','openStatuses','customers','enquiries','projects','addresses'));
+        $projects = Project::latest()->get();        
+        $invoicing = [];        
+        return view('strumis::contract.show',compact('contract','pageTitle','openStatuses','customers','enquiries','projects','invoicing'));
     }
 
     /**
@@ -129,4 +125,7 @@ class ContractController extends Controller
             return back()->withErrors(['error_msg' => 'Failed To Delete Contract']);
         }
     }
+
+    
+
 }
