@@ -28,7 +28,7 @@ Route::prefix('industrySales')->middleware(['auth', 'isActive'])->group(function
     Route::delete('/customer/{customer}','CustomerController@destroy');
 
 //    Route::get('/addresses','AddressController@index');
-    Route::get('/find_address','AddressController@findAddress');
+    Route::get('/find_address/{address}','AddressController@findAddress');
     Route::post('/address','AddressController@store');
 //    Route::put('/address/{customer_address}/edit','AddressController@edit');
 //    Route::get('/address/{customer_address}','AddressController@update');
@@ -37,7 +37,7 @@ Route::prefix('industrySales')->middleware(['auth', 'isActive'])->group(function
     Route::get('/enquiries','EnquiryController@index');
     Route::post('/enquiry','EnquiryController@store');
     Route::put('/enquiry/details/{enquiry}','EnquiryController@enquiryDetails');
-    Route::put('/enquiry/final_details','EnquiryController@finalDetails');
+    Route::put('/enquiry/final_details/{enquiry}','EnquiryController@finalDetails');
     Route::get('/enquiry/{enquiry}/edit','EnquiryController@edit');
     Route::get('/enquiry/{enquiry}','EnquiryController@show');
     Route::put('/enquiry/{enquiry}','EnquiryController@update');

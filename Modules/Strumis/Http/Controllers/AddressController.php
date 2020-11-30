@@ -137,9 +137,9 @@ class AddressController extends Controller
      * @param Request $request
      * @return Response
      */
-    public function findAddress(Request $request)
+    public function findAddress(Address $address)
     {
-        return response()->json(200);
+        return response()->json($address);
     }
 
     /**

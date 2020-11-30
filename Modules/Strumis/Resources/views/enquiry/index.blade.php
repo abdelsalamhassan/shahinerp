@@ -62,7 +62,7 @@
                                     <tr>
                                         <td>{{$loop->iteration}}</td>
                                         <td>{{$enquiry->Name}}</td>
-                                        <td>{{$enquiry->customer->Name}}</td>
+                                        <td>@if($enquiry->customer){{$enquiry->customer->Name}}@else{{'New'}}@endif</td>
                                         <td>{{$enquiry->Contact}}</td>
                                         <td>{{$enquiry->Telephone}}</td>
                                         <td>{{$enquiry->Fax}}</td>
@@ -75,9 +75,9 @@
                                         {{--<td>{{$enquiry-> }}</td>--}}
 
                                         <td>
-                                            <a href="{{url('/industrySales/enquiry')}}/{{$enquiry->EnquiryID}}/edit">
+                                            <a href="{{url('/industrySales/enquiry')}}/{{$enquiry->EnquiryID}}">
                                                 <button class="btn btn-success btn-icon-anim btn-square btn-xsm"><i
-                                                            class="fa fa-pencil"></i></button>
+                                                            class="fa fa-folder-open"></i></button>
                                             </a>
                                             <form class="inline-block" method="post"
                                                   action="{{url('/industrySales/enquiry')}}/{{$enquiry->EnquiryID}}">

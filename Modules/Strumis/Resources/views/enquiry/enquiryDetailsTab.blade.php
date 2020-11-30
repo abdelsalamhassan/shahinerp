@@ -31,7 +31,7 @@
                                                 <div class="form-group">
                                                     <label class="control-label col-md-3">Created BY:</label>
                                                     <div class="col-md-9">
-                                                        <p class="form-control-static"> Ali Doe </p>
+                                                        <p class="form-control-static"> {{$enquiry->CreatedBy}} </p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -40,7 +40,7 @@
                                                 <div class="form-group">
                                                     <label class="control-label col-md-3">Created ON:</label>
                                                     <div class="col-md-9">
-                                                        <p class="form-control-static">{{date('Y-m-d h-s-i')}}</p>
+                                                        <p class="form-control-static">{{$enquiry->CreatedOn}}</p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -51,7 +51,7 @@
                                                 <div class="form-group">
                                                     <label class="control-label col-md-3">Last Updated By:</label>
                                                     <div class="col-md-9">
-                                                        <p class="form-control-static"> El-Zengaaaaaaaaaaaaawy </p>
+                                                        <p class="form-control-static"> {{$enquiry->UpdatedBy}} </p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -60,7 +60,7 @@
                                                 <div class="form-group">
                                                     <label class="control-label col-md-3">Last Updated On:</label>
                                                     <div class="col-md-9">
-                                                        <p class="form-control-static">{{date('Y-m-d h-s-i')}}</p>
+                                                        <p class="form-control-static">{{$enquiry->UpdatedOn}}</p>
                                                     </div>
                                                 </div>
                                             </div>

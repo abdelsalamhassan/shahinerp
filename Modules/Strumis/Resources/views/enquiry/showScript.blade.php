@@ -1,42 +1,44 @@
- <script>
-        var today = new Date();
-        today.setDate(today.getDate());
-        $('div.datepicker input,div.datetimepickerDate input').datetimepicker({
-            format: 'YYYY-MM-DD',
-            maxDate: today
+<script>
+    var today = new Date();
+
+    today.setDate(today.getDate());
+
+    $('div.datepicker input,div.datetimepickerDate input').datetimepicker({
+        format: 'YYYY-MM-DD',
+        maxDate: today
+    });
+
+    $(document).ready(function(){
+
+        $('a[data-toggle="tab"]').on('show.bs.tab', function(e) {
+            localStorage.setItem('activeTab', $(e.target).attr('href'));
         });
-        $(document).ready(function(){
+        var activeTab = localStorage.getItem('activeTab');
 
+        if(activeTab){
+            $('#cutomerTabs a[href="' + activeTab + '"]').tab('show');
+        }
 
-            $('a[data-toggle="tab"]').on('show.bs.tab', function(e) {
-                localStorage.setItem('activeTab', $(e.target).attr('href'));
-            });
-            var activeTab = localStorage.getItem('activeTab');
-
-            if(activeTab){
-                $('#cutomerTabs a[href="' + activeTab + '"]').tab('show');
-            }
-
-            $('button.frm_del_vClassification_submit').click(function(){
-                var clickedButton = $(this);
-                swal({
-                    title: '{{__('vms::vehicle.delete_query')}}',
-                    text: '{{__('vms::vehicle.delete_body')}}',
-                    type: "warning",
-                    showCancelButton: true,
-                    dangerMode: true,
-                    confirmButtonText: '{{__('vms::vehicle.delete_element')}}',
-                    cancelButtonText: '{{__('vms::vehicle.cancel')}}',
-                    closeOnConfirm: false
-                }, function(isConfirmed){
-                    if(isConfirmed){
-                        clickedButton.closest('form').submit();
-                    }else{
-                        return false;
-                    }
-                });
+        $('button.frm_del_vClassification_submit').click(function(){
+            var clickedButton = $(this);
+            swal({
+                title: '{{__('vms::vehicle.delete_query')}}',
+                text: '{{__('vms::vehicle.delete_body')}}',
+                type: "warning",
+                showCancelButton: true,
+                dangerMode: true,
+                confirmButtonText: '{{__('vms::vehicle.delete_element')}}',
+                cancelButtonText: '{{__('vms::vehicle.cancel')}}',
+                closeOnConfirm: false
+            }, function(isConfirmed){
+                if(isConfirmed){
+                    clickedButton.closest('form').submit();
+                }else{
+                    return false;
+                }
             });
         });
+    });
 
         $(document).on('change', '#CustomerID', function () {
                 var customer = $('#CustomerID').val();
@@ -75,17 +77,17 @@
                 if(addressInfo){
                     const address = addressInfo.find( ({ AddressID }) => AddressID == addressID );
                     if(address){
-                        $("#ContractContact").val(address.Contact);
-                        $("#ContractTelephone").val(address.Telephone);
-                        $("#ContractFax").val(address.Fax);
-                        $("#ContractMobile").val(address.Mobile);
-                        $("#ContractEmail").val(address.Email);
-                        $("#ContractLine1").val(address.Line1);
-                        $("#ContractLine2").val(address.Line2);
-                        $("#ContractLine3").val(address.Line3);
-                        $("#ContractLine4").val(address.Line4);
-                        $("#ContractPostcode").val(address.Postcode);
+                        $("#Contact").val(address.Contact);
+                        $("#Telephone").val(address.Telephone);
+                        $("#Fax").val(address.Fax);
+                        $("#Mobile").val(address.Mobile);
+                        $("#Email").val(address.Email);
+                        $("#Line1").val(address.Line1);
+                        $("#Line2").val(address.Line2);
+                        $("#Line3").val(address.Line3);
+                        $("#Line4").val(address.Line4);
+                        $("#Postcode").val(address.Postcode);
                     }
-                }  
+                }
             });
     </script>

@@ -21,7 +21,7 @@ class EnquiryController extends Controller
     {
 //        dd(Enquiry::nextName());
         $pageTitle = 'Enquiry';
-        $enquiries = Enquiry::with(['customer','category','bidStatus','status'])->whereNotNull('CustomerID')->latest()->get();
+        $enquiries = Enquiry::with(['customer','category','bidStatus','status'])->latest()->get();
 //        dd($enquiries);
         return view('strumis::enquiry.index',compact(['pageTitle','enquiries']));
     }
@@ -72,16 +72,120 @@ class EnquiryController extends Controller
      */
     public function enquiryDetails(Request $request,Enquiry $enquiry)
     {
-        // dd($request->all());
-        // if (!Auth::user()->hasPermission('Strumis enquiry', 'Create')) {
-        //     abort(403);
-        // }
+//        dd($request->all());
+        if (!(Auth::user()->hasPermission('Strumis enquiry', 'Create') || ($enquiry->CustomerID && Auth::user()->hasPermission('Strumis enquiry', 'Update')))) {
+            abort(403);
+        }
+        $request->validate([
+//            'Name'                 => 'required|string',
+            'EnquiryStatusID'      => [
+                'required',
+                'integer',
+                function ($attribute, $value, $fail) {
+                    $enquiryOpenStatus  = LookupValue::whereHas('lookup',function ($query){
+                        $query->where('Name','=','ENQUIRYOPENCLOSED');
+                    })->where('LookupValueKey','=',$value)->get();
+                    if (count($enquiryOpenStatus) !== 1) {
+                        $fail($attribute.' Invalid Enquiry Open Status');
+                    }
+                }
+            ],
+            'CustomerID'            => 'required|integer|exists:Customer,CustomerID',
+            'AddressID'             => 'nullable|integer|exists:Address,AddressID',
+            'Contact'              => 'string|nullable',
+            'Telephone'            => 'string|nullable',
+            'Fax'                  => 'string|nullable',
+            'Mobile'               => 'string|nullable',
+            'Email'                => 'string|nullable',
+            'Postcode'             => 'string|nullable',
+            'Line1'                => 'string|nullable',
+            'Line2'                => 'string|nullable',
+            'Line3'                => 'string|nullable',
+            'Line4'                => 'string|nullable',
+            'ParentEnquiryID'      => 'integer|nullable',
+            'EnquiryCategoryID'    => [
+                'required',
+                'integer',
+                function ($attribute, $value, $fail) {
+                    $enquiryCategory  = LookupValue::whereHas('lookup',function ($query){
+                        $query->where('Name','=','ENQUIRYCATEGORY');
+                    })->where('LookupValueKey','=',$value)->get();
+                    if (count($enquiryCategory) !== 1) {
+                        $fail($attribute.' Invalid Enquiry Category');
+                    }
+                }
+            ],
+            'EstimateID'           => 'integer|nullable',
+            'Project'              => 'string|nullable',
+            'Location'             => 'string|nullable',
+            'SalesAreaID'    => [
+                'required',
+                'integer',
+                function ($attribute, $value, $fail) {
+                    $salesArea  = LookupValue::whereHas('lookup',function ($query){
+                        $query->where('Name','=','SALESAREA');
+                    })->where('LookupValueKey','=',$value)->get();
+                    if (count($salesArea) !== 1) {
+                        $fail($attribute.' Invalid Enquiry Category');
+                    }
+                }
+            ],
+            'BuildingTypeID'    => [
+                'required',
+                'integer',
+                function ($attribute, $value, $fail) {
+                    $buildingType  = LookupValue::whereHas('lookup',function ($query){
+                        $query->where('Name','=','BUILDINGTYPE');
+                    })->where('LookupValueKey','=',$value)->get();
+                    if (count($buildingType) !== 1) {
+                        $fail($attribute.' Invalid Enquiry Category');
+                    }
+                }
+            ],
+            'EnquiryReceived'   => 'nullable|date',
+            'TenderReturnDate'  => 'nullable|date',
+            'DeclinedDate'      => 'nullable|date',
+            'OrderStartDate'    => 'nullable|date',
+            'SteelStartDate'    => 'nullable|date',
+            'EnquirySize'       => 'nullable|numeric',
+            'EnquiryWeight'     => 'nullable|numeric'
+        ]);
+        if($enquiry->CustomerID){
+            $enquiry->UpdatedBy = auth()->user()->name;
+        }
+//        $enquiry->Name              	= $request->Name;
+        $enquiry->EnquiryStatusID   	= $request->EnquiryStatusID;
+        $enquiry->CustomerID        	= $request->CustomerID;
+        $enquiry->AddressID         	= $request->AddressID;
+        $enquiry->Contact           	= $request->Contact;
+        $enquiry->Telephone         	= $request->Telephone;
+        $enquiry->Fax               	= $request->Fax;
+        $enquiry->Mobile            	= $request->Mobile;
+        $enquiry->Email             	= $request->Email;
+        $enquiry->Postcode          	= $request->Postcode;
+        $enquiry->Line1             	= $request->Line1;
+        $enquiry->Line2             	= $request->Line2;
+        $enquiry->Line3             	= $request->Line3;
+        $enquiry->Line4             	= $request->Line4;
+//        $enquiry->ParentEnquiryID   	= $request->ParentEnquiryID;
+        $enquiry->EnquiryCategoryID     = $request->EnquiryCategoryID;
+//        $enquiry->EstimateID        	= $request->EstimateID;
+        $enquiry->Project           	= $request->Project;
+        $enquiry->Location          	= $request->Location;
+        $enquiry->SalesAreaID       	= $request->SalesAreaID;
+        $enquiry->BuildingTypeID    	= $request->BuildingTypeID;
+        $enquiry->EnquiryReceived   	= $request->EnquiryReceived;
+        $enquiry->TenderReturnDate  	= $request->TenderReturnDate;
+        $enquiry->DeclinedDate      	= $request->DeclinedDate;
+        $enquiry->OrderStartDate    	= $request->OrderStartDate;
+        $enquiry->SteelStartDate    	= $request->SteelStartDate;
+        $enquiry->EnquirySize       	= $request->EnquirySize;
+        $enquiry->EnquiryWeight     	= $request->EnquiryWeight;
 
-
-        if (true) {
-            return back()->with('success_msg', 'Enquiry updated Successfully');
+        if ($enquiry->save()) {
+            return redirect(url('/industrySales/enquiry/'.$enquiry->EnquiryID))->with('success_msg', 'Enquiry Data Has Been Saved Successfully');
         } else {
-            return back()->withErrors(['error_msg' => 'Enquiry updated Process Failed']);
+            return back()->withErrors(['error_msg' => 'Enquiry Save Process Failed'])->withInput();
         }
     }
 
@@ -90,18 +194,46 @@ class EnquiryController extends Controller
      * @param Request $request
      * @return Response
      */
-    public function finalDetails(Request $request)
+    public function finalDetails(Request $request, Enquiry $enquiry)
     {
-        dd($request->all());
-        // if (!Auth::user()->hasPermission('Strumis enquiry', 'Create')) {
-        //     abort(403);
-        // }
+//        dd($request->all());
+        if (!Auth::user()->hasPermission('Strumis enquiry', 'Update')) {
+            abort(403);
+        }
 
+        $request->validate([
+            'StatusID'      => [
+                'required',
+                'integer',
+                function ($attribute, $value, $fail) {
+                    $bidStatus  = LookupValue::whereHas('lookup',function ($query){
+                        $query->where('Name','=','ENQUIRYSTATUS');
+                    })->where('LookupValueKey','=',$value)->get();
+                    if (count($bidStatus) !== 1) {
+                        $fail($attribute.' Invalid Enquiry Bid Status');
+                    }
+                }
+            ],
+            'BidDate'       => 'nullable|date',
+            'DateWon'       => 'nullable|date',
+            'FinalWeight'   => 'nullable|numeric',
+            'FinalArea'     => 'nullable|numeric',
+            'FinalValue'    => 'nullable|numeric',
+            'PercentReturn' => 'nullable|numeric'
+        ]);
+        $enquiry->StatusID      = $request->StatusID;
+        $enquiry->BidDate       = $request->BidDate;
+        $enquiry->DateWon       = $request->DateWon;
+        $enquiry->FinalWeight   = $request->FinalWeight;
+        $enquiry->FinalArea     = $request->FinalArea;
+        $enquiry->FinalValue    = $request->FinalValue;
+        $enquiry->PercentReturn = $request->PercentReturn;
+        $enquiry->UpdatedBy     = auth()->user()->name;
 
-        if (true) {
-            return back()->with('success_msg', 'Enquiry updated Successfully');
+        if ($enquiry->save()) {
+            return redirect(url('/industrySales/enquiry/'.$enquiry->EnquiryID))->with('success_msg', 'Enquiry Data Has Been Saved Successfully');
         } else {
-            return back()->withErrors(['error_msg' => 'Enquiry updated Process Failed']);
+            return back()->withErrors(['error_msg' => 'Enquiry Save Process Failed'])->withInput();
         }
     }
 
