@@ -27,7 +27,7 @@
                         <div class="row">
                             <div class="form-group col-md-3">
                                 <label for="">Contract ID</label>
-                                <input type="number" name="ContractID" class="form-control input-sm" value="{{$contract->ContractID}}" disabled>
+                                <input type="number" name="ContractID" id="ContractID" class="form-control input-sm" value="{{$contract->ContractID}}" disabled>
                             </div>
 
                             <div class="form-group col-md-3">
