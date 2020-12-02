@@ -15,7 +15,7 @@ class CreateProjectsTable extends Migration
     {
         Schema::create('Project', function (Blueprint $table) {
             $table->increments('ProjectID');
-            $table->string('Name');
+            $table->string('Name')->unique();
             $table->string('Description')->nullable()->default(null);
             $table->string('CreatedBy')->nullable()->default(null);
             $table->dateTime('CreatedOn')->nullable()->default(null);

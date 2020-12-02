@@ -22,17 +22,18 @@ class ContractController extends Controller
     {
 
         $pageTitle = 'Contract Managment';
-        return view('strumis::contract.index',compact('pageTitle'));
+        $contracts = Contract::with(['customer','enquiry','project','attachments','siteDetails','status','phaseSource','lotSource'])->latest()->get();
+        return view('strumis::contract.index',compact(['pageTitle','contracts']));
     }
 
     /**
      * Show the form for creating a new resource.
      * @return Response
      */
-    public function create()
+/*    public function create()
     {
         return view('strumis::contract.create');
-    }
+    }*/
 
     /**
      * Store a newly created resource in storage.
@@ -43,10 +44,22 @@ class ContractController extends Controller
     {
         // dd($request->all());
 
-        if ($request->all()) {
-            return redirect(url('/industrySales/contract/1'/*$contract->EnquiryID*/))->with('success_msg', 'Contract Created Successfully');
+        $contract = Contract::whereNull('customerID')->where('CreatedBy', auth()->user()->name)->latest()->first();
+        if ($contract) {
+            return redirect(url('/industrySales/contract/'.$contract->ContractID))->with('success_msg', 'You already have a new Contract');
+        }
+
+        $contract  = new Contract([
+            'Name'             => Contract::nextName(),
+//             'StatusID'         => null,
+//             'EnquiryStatusID'  => null,
+            'CreatedBy'        => auth()->user()->name
+        ]);
+
+        if ($contract->save()) {
+            return redirect(url('/industrySales/contract/'.$contract->ContractID))->with('success_msg', 'Contract Created Successfully');
         } else {
-            return back()->withErrors(['error_msg' => 'Contract Creation Process Failed']);
+            return back()->withErrors(['error_msg' => 'Contract Creation Process Failed'])->withInput();
         }
     }
 
@@ -61,7 +74,6 @@ class ContractController extends Controller
         if (!Auth::user()->hasPermission('Strumis Contract', 'Create')) {
             abort(403);
         }
-
 
         if (true) {
             return back()->with('success_msg', 'Contract Updated Successfully');
@@ -78,13 +90,17 @@ class ContractController extends Controller
     public function show(Contract $contract)
     {
         $pageTitle = 'Contract Procedure';
+        $contract->load(['customer','enquiry','project','attachments','siteDetails','status','phaseSource','lotSource','invoicingDetails']);
         $openStatuses = LookupValue::whereHas('lookup',function ($query){
             $query->where('Name','=','ENQUIRYOPENCLOSED');
         })->get();
-        $enquiries = Enquiry::latest()->get();
-        $projects = Project::latest()->get();        
-        $invoicing = [];        
-        return view('strumis::contract.show',compact('contract','pageTitle','openStatuses','customers','enquiries','projects','invoicing'));
+        $enquiries  = Enquiry::latest()->get();
+        $projects   = Project::latest()->get();
+        $customers  = Customer::latest()->get();
+        $phaseSources = LookupValue::whereHas('lookup',function ($query){
+            $query->where('Name','=','ENQUIRYCATEGORY');
+        })->get();
+        return view('strumis::contract.show',compact(['contract','pageTitle','openStatuses','customers','enquiries','projects','phaseSources']));
     }
 
     /**
@@ -119,13 +135,13 @@ class ContractController extends Controller
         if (!Auth::user()->hasPermission('Strumis Contract', 'Delete')) {
             abort(403);
         }
-        if ($contract) {
-            return back()->with('success_msg', 'Contract Deleted Successfully');
+        if ($contract->delete()) {
+            return redirect(url('/industrySales/contracts/'))->with('success_msg', 'Contract Deleted Successfully');
         } else {
             return back()->withErrors(['error_msg' => 'Failed To Delete Contract']);
         }
     }
 
-    
+
 
 }

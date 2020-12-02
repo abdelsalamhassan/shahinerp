@@ -31,7 +31,7 @@
                                                 <div class="form-group">
                                                     <label class="control-label col-md-3">Created BY:</label>
                                                     <div class="col-md-9">
-                                                        <p class="form-control-static"> AL-Amir Doe </p>
+                                                        <p class="form-control-static"> {{$contract->CreatedBy}} </p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -40,7 +40,7 @@
                                                 <div class="form-group">
                                                     <label class="control-label col-md-3">Created ON:</label>
                                                     <div class="col-md-9">
-                                                        <p class="form-control-static">{{date('Y-m-d h-s-i')}}</p>
+                                                        <p class="form-control-static">{{$contract->CreatedOn}}</p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -51,7 +51,7 @@
                                                 <div class="form-group">
                                                     <label class="control-label col-md-3">Last Updated By:</label>
                                                     <div class="col-md-9">
-                                                        <p class="form-control-static"> El-Zingaaaaaaaaaaaaawy </p>
+                                                        <p class="form-control-static"> {{$contract->UpdatedBy}} </p>
                                                     </div>
                                                 </div>
                                             </div>
@@ -60,7 +60,7 @@
                                                 <div class="form-group">
                                                     <label class="control-label col-md-3">Last Updated On:</label>
                                                     <div class="col-md-9">
-                                                        <p class="form-control-static">{{date('Y-m-d h-s-i')}}</p>
+                                                        <p class="form-control-static">{{$contract->UpdatedOn}}</p>
                                                     </div>
                                                 </div>
                                             </div>

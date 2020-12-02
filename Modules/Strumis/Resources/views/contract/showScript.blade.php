@@ -36,9 +36,56 @@
                 }
             });
         });
+
+
+        $('i#add_project_modal_btn').click(function () {
+            $('div#modal_add_project').modal();
+        });
+
+        $('button#modal_add_project_btn').click(function(){
+            var formAction  = $(this).closest('form').attr('action');
+            var name        = $.trim($('input#project_name').val());
+            var desc        = $.trim($('input#project_description').val());
+            if(name.length < 1){
+
+                showError('Error','Please Enter Project Name');
+            }else
+            $.ajax({
+                url:formAction,
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                data: {
+                    project_ame: name,
+                    project_description: desc
+                },
+                dataType: 'json',
+                type: 'POST',
+                success:function(response){
+                    if(typeof(response.status) != "undefined" && response.status && typeof(response.project)!=="undefined" && response.project != null){
+                        $('#ProjectID').prepend($("<option />").val(response.project.ProjectID).text((response.project.Name)?response.project.Name:'--'))
+                        /*response.projects.forEach(project => {
+                        });*/
+                        $('input#project_name').val('');
+                        $('input#project_description').val('');
+                        $('div#modal_add_project').modal('hide');
+                    }else if(typeof(response.status) != "undefined" && !response.status){
+                        var message ='';
+                        for (var key in  response.errors) {
+                            message+= response.errors[key][0]+',';
+                        }
+                        showError('Error',message);
+                    }
+
+                },
+                error:function(reqObject,errStatus,errThrown){
+                    showError('Unexpected Error','Code('+errStatus+') : '+errThrown+', Please Contact System Admin.');
+                }
+            });
+        });
     });
 
-    
+
 
     $(document).on('change', '#EnquiryID', function () {
             var EnquiryID = $('#EnquiryID').val();
@@ -52,11 +99,11 @@
                     if(response){
                         $('#CustomerID,#AddressID').empty();
                         $('#CustomerID').append($("<option />").val(response.CustomerID).text((response.Name)))
-                        
+
                         response.addresses.forEach(address => {
                             $('#AddressID').append($("<option />").val(address.AddressID).text((address.Name)?address.Name:'--'))
                         });
-                       
+
                         localStorage.setItem('customerAddress', JSON.stringify(response.addresses));
                         $("#AddressID").val($("#AddressID option:first").val());
                         $("#AddressID").select2().trigger('change');
@@ -67,7 +114,7 @@
 
                 }
             });
-        }    
+        }
     });
 
     $(document).on('change', '#AddressID', function () {
@@ -88,8 +135,8 @@
                         $("#ContractLine4").val(address.Line4);
                         $("#ContractPostcode").val(address.Postcode);
                     }
-                }  
+                }
     });
-        
-       
+
+
 </script>

@@ -21,7 +21,7 @@ class EnquiryController extends Controller
     {
 //        dd(Enquiry::nextName());
         $pageTitle = 'Enquiry';
-        $enquiries = Enquiry::with(['customer','category','bidStatus','status'])->latest()->get();
+        $enquiries = Enquiry::with(['customer','category','bidStatus','status','attachments','address','salesArea','buildingType'])->latest()->get();
 //        dd($enquiries);
         return view('strumis::enquiry.index',compact(['pageTitle','enquiries']));
     }
@@ -310,9 +310,9 @@ class EnquiryController extends Controller
             abort(403);
         }
         if ($enquiry->delete()) {
-            return back()->with('success_msg', 'Attachment Deleted Successfully');
+            return redirect(url('/industrySales/enquiries/'))->with('success_msg', 'Enquiry Deleted Successfully');
         } else {
-            return back()->withErrors(['error_msg' => 'Failed To Delete Attachment']);
+            return back()->withErrors(['error_msg' => 'Failed To Delete Enquiry']);
         }
     }
 
@@ -326,5 +326,5 @@ class EnquiryController extends Controller
         return response()->json($enquiry->customer);
     }
 
-    
+
 }
