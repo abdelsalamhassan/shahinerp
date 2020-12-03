@@ -110,13 +110,16 @@ class CustomerController extends Controller
      * @param int $id
      * @return Response
      */
-    public function show(Customer $customer)
+    public function show(Request $request,Customer $customer)
     {
         if (!Auth::user()->hasPermission('Strumis Customer', 'Read')) {
             abort(403);
         }
         $pageTitle = 'Customer Info';
         $customer->load(['customerType','currency','addresses','paymentTerms','taxCode','attachments']);
+        if($request->ajax()){
+            return \response()->json(['customer'=>$customer,'status'=>1]);
+        }
         return view('strumis::customers.show',compact(['pageTitle','customer']));
     }
 

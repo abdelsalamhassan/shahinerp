@@ -42,12 +42,26 @@
             $('div#modal_add_project').modal();
         });
 
+        $('form:has("a.cancel_edit_lnk") input, form:has("a.cancel_edit_lnk") select').on('change',function () {
+            $('a.cancel_edit_lnk').removeClass('disabled');
+        });
+
+        $('select#PhaseSource').change(function(){
+            if($(this).val()==1){
+                $('select#LotSource').val(1);
+                $('select#LotSource option[value="2"]').attr("disabled",true);
+            }else{
+                $('select#LotSource option[value="2"]').attr("disabled",false);
+            }
+            $('select#LotSource').select2().trigger('change');
+        });
+
+        $('select#PhaseSource').trigger('change');
         $('button#modal_add_project_btn').click(function(){
             var formAction  = $(this).closest('form').attr('action');
             var name        = $.trim($('input#project_name').val());
             var desc        = $.trim($('input#project_description').val());
             if(name.length < 1){
-
                 showError('Error','Please Enter Project Name');
             }else
             $.ajax({
@@ -56,16 +70,15 @@
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
                 data: {
-                    project_ame: name,
+                    project_name: name,
                     project_description: desc
                 },
                 dataType: 'json',
                 type: 'POST',
                 success:function(response){
                     if(typeof(response.status) != "undefined" && response.status && typeof(response.project)!=="undefined" && response.project != null){
-                        $('#ProjectID').prepend($("<option />").val(response.project.ProjectID).text((response.project.Name)?response.project.Name:'--'))
-                        /*response.projects.forEach(project => {
-                        });*/
+                        $('#ProjectID option:first').after($("<option />").val(response.project.ProjectID).text((response.project.Name)?response.project.Name:'--'))
+                        $('#ProjectID').val(response.project.ProjectID).trigger('change');
                         $('input#project_name').val('');
                         $('input#project_description').val('');
                         $('div#modal_add_project').modal('hide');
@@ -76,7 +89,6 @@
                         }
                         showError('Error',message);
                     }
-
                 },
                 error:function(reqObject,errStatus,errThrown){
                     showError('Unexpected Error','Code('+errStatus+') : '+errThrown+', Please Contact System Admin.');
@@ -88,8 +100,8 @@
 
 
     $(document).on('change', '#EnquiryID', function () {
-            var EnquiryID = $('#EnquiryID').val();
-            $('#customerData >>> input').not('#CustomerReference').val("");
+        var EnquiryID = $('#EnquiryID').val();
+        // $('#customerData >>> input').not('#CustomerReference').val("");
         if(EnquiryID){
             $.ajax({
                 url: /*sys_base_url+*/'/industrySales/enquiry_info/'+EnquiryID,
@@ -108,6 +120,34 @@
                         $("#AddressID").val($("#AddressID option:first").val());
                         $("#AddressID").select2().trigger('change');
                         $('#AddressID').removeAttr('disabled');
+                    }
+                },
+                error: function (){
+
+                }
+            });
+        }
+    });
+
+    $(document).on('change', '#CustomerID', function () {
+        var CustomerID = parseInt($('#CustomerID').val());
+        // $('#customerData >>> input').not('#CustomerReference').val("");
+        if(!isNaN(CustomerID)){
+            $.ajax({
+                url: sys_base_url+'/industrySales/customer/'+CustomerID,
+                dataType: 'json',
+                type: 'GET',
+                success: function (response) {
+                    if(typeof(response.status!="undefined" && response.status)){
+                        $('#AddressID').empty();
+
+                        localStorage.setItem('customerAddress', JSON.stringify(response.customer.addresses));
+                        if(response.customer.addresses){
+                            response.customer.addresses.forEach(address => {
+                                    $('#AddressID').append($("<option />").val(address.AddressID).text((address.Name)?address.Name:'--'))
+                            });
+                            $("#AddressID").val($("#AddressID option:first").val()).trigger('change');;
+                        }
                     }
                 },
                 error: function (){

@@ -55,10 +55,10 @@
                                     <td>{{$contract-> weight}}</td>--}}
 
                                     <td>
-                                        <a href="{{url('/contract')}}/{{$contract->id}}">
+                                        <a href="{{url('/industrySales/contract')}}/{{$contract->ContractID}}">
                                             <button class="btn btn-success btn-icon-anim btn-square btn-xsm"><i class="fa fa-folder-open"></i></button>
                                         </a>
-                                        <form class="inline-block frm_del_vClassification" method="post" action="{{url('/contract')}}/{{$contract->id}}">
+                                        <form class="inline-block frm_del_vClassification" method="post" action="{{url('/industrySales/contract')}}/{{$contract->ContractID}}">
                                             @csrf
                                             @method('DELETE')
                                             <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm result">

@@ -20,7 +20,7 @@ class CreateContractsTable extends Migration
             $table->integer('ProjectID')->nullable()->default(null)->unsigned();
             $table->integer('StatusID')->default(1);
             $table->integer('EnquiryID')->nullable()->default(null);
-            $table->integer('CustomerID')->unsigned()->nullable()->default(null);;
+            $table->integer('CustomerID')->unsigned()->nullable()->default(null);
             $table->string('Contact')->nullable()->default(null);
             $table->integer('LocationID')->nullable()->default(null)->unsigned();
             $table->string('Telephone')->nullable()->default(null);
@@ -53,8 +53,8 @@ class CreateContractsTable extends Migration
             $table->string('StruCADDescriptionAttributeName')->nullable()->default(null);
             $table->string('StruCADPaintFinishAttributeName')->nullable()->default(null);
             $table->string('StruCADPrelimAttributeName')->nullable()->default(null);
-            $table->tinyInteger('PhaseSource')->nullable()->default(null);;
-            $table->tinyInteger('LotSource')->nullable()->default(null);;
+            $table->tinyInteger('PhaseSource')->nullable()->default(null);
+            $table->tinyInteger('LotSource')->nullable()->default(null);
             $table->string('Notes')->nullable()->default(null);
             $table->string('CreatedBy')->nullable()->default(null);
             $table->dateTime('CreatedOn')->nullable()->default(null);

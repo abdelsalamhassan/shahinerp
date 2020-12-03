@@ -41,7 +41,7 @@ class ProjectController extends Controller
             abort(403);
         }
         $validator = Validator::make($request->all(),[
-            'project_ame'           => 'required|string|unique:Project,Name',
+            'project_name'          => 'required|string|unique:Project,Name',
             'project_description'   => 'nullable|string'
         ]);
         if($validator->fails()){
@@ -49,7 +49,7 @@ class ProjectController extends Controller
         }
 
         $project = new Project([
-            'Name'          => $request->project_ame,
+            'Name'          => $request->project_name,
             'Description'   => $request->project_description,
             'CreatedBy'     => auth()->user()->name
         ]);
