@@ -15,7 +15,6 @@ class CreateContractInvoiceSchedulesTable extends Migration
     {
         Schema::create('ContractInvoiceSchedule', function (Blueprint $table) {
             $table->increments('ContractInvoiceScheduleID');
-
             $table->integer('ContractID')->default(0)->unsigned();
             $table->string('Name')->nullable()->default(null);
             $table->dateTime('ExpectedInvoiceDate');
@@ -27,8 +26,6 @@ class CreateContractInvoiceSchedulesTable extends Migration
             $table->dateTime('CreatedOn')->nullable()->default(null);
             $table->string('CreatedBy')->nullable()->default(null);
             $table->softDeletes();
-
-
             $table->foreign('ContractID')->references('ContractID')->on('Contract');
         });
     }

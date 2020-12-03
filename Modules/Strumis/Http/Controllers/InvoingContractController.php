@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
+use Modules\Strumis\Entities\ContractInvoiceSchedule;
 
 class InvoingContractController extends Controller
 {
@@ -14,24 +15,29 @@ class InvoingContractController extends Controller
      * @param Request $request
      * @return Response
      */
-    public function addInvoicing(Request $request,Contract $contract)
+    public function addInvoicing(Request $request)
     {
-        dd($request->all(),$contract);
         if (!Auth::user()->hasPermission('Strumis Contract', 'Create')) {
             abort(403);
         }
-            $invoiceDetail = new ContractInvoiceSchedule([
-                'ContractID' =>$contract->ContractID,
-                'Name' =>$request->Name,
-                'ExpectedInvoiceDate' =>$request->ExpectedInvoiceDate,
-                'ExpectedInvoiceValue' =>$request->ExpectedInvoiceValue,
-                'CostCodeID' =>$request->CostCodeID,
-                'ActualInvoiceValue' =>$request->ActualInvoiceValue,
-                'CreatedBy' =>Auth::id(),
-            ]);
 
+        $request->validate([
+            'ContractID'                 => 'required|integer|exists:contract,ContractID',
+            'Name'                       => 'required|string',
+            'ExpectedInvoiceDate'        => 'required|date',
+            'ExpectedInvoiceValue'       => 'required|numeric|min:0',
+            'ActualInvoiceValue'         => 'required|numeric|min:0',
+        ]);
+        $invoiceDetail = new ContractInvoiceSchedule([
+            'ContractID' =>$request->ContractID,
+            'Name' =>$request->Name,
+            'ExpectedInvoiceDate' =>date('Y-m-d h:i:s',$request->ExpectedInvoiceDate),
+            'ExpectedInvoiceValue' =>$request->ExpectedInvoiceValue,
+            'ActualInvoiceValue' =>$request->ActualInvoiceValue,
+            'CreatedBy' =>Auth::id(),
+        ]);
 
-        if ($invoiceDetail->save) {
+        if ($invoiceDetail->save()) {
             return response()->json(["data"=>$invoiceDetail,"message"=>"Invoicing Detail Saved Successfully"]);
         } else {
             return response()->json(['message' => 'Invoicing Detail Creation Process Failed']);

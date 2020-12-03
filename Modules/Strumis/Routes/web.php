@@ -56,8 +56,8 @@ Route::prefix('industrySales')->middleware(['auth', 'isActive'])->group(function
     Route::post('/attachment','AttachmentsController@store');
     Route::delete('/attachment/{attachment}','AttachmentsController@destroy');
 
-    Route::post('/invoice/detail','InvoingContractController@addInvoicing');
-    Route::put('/invoice/detail/{invoice}','InvoingContractController@editInvoicing'); 
+    Route::post('/invoice','InvoingContractController@addInvoicing');
+    Route::put('/invoice/{invoice}','InvoingContractController@editInvoicing'); 
     Route::delete('/invoice/{invoice}','InvoingContractController@destroy');
 
 });

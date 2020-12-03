@@ -59,6 +59,10 @@
 
 <script src="{{asset('vendors/bower_components/jasny-bootstrap/dist/js/jasny-bootstrap.min.js')}}"></script>
 
+<!-- Toast JavaScript -->
+<script src="{{asset('vendors/bower_components/jquery-toast-plugin/dist/jquery.toast.min.js')}}"></script>
+
+
 
 
 <!-- add additional JS files -->

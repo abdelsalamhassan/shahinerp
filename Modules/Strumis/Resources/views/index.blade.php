@@ -147,9 +147,7 @@
     {{-- <script src="{{asset('vendors/bower_components/echarts/dist/echarts-en.min.js')}}"></script>
     <script src="{{asset('vendors/echarts-liquidfill.min.js')}}"></script> --}}
 
-        <!-- Toast JavaScript -->
-    {{-- <script src="{{asset('vendors/bower_components/jquery-toast-plugin/dist/jquery.toast.min.js')}}"></script> --}}
-
+    
     {{-- //////////////// --}}
     <!-- Counter Animation JavaScript -->
 	<script src="{{asset('vendors/bower_components/waypoints/lib/jquery.waypoints.min.js')}}"></script>
