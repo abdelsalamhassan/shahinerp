@@ -51,6 +51,8 @@ Route::prefix('industrySales')->middleware(['auth', 'isActive'])->group(function
     Route::delete('/contract/{contract}','ContractController@destroy');
 
 
+    Route::post('/project','ProjectController@store');
+
 //    Route::get('/attachments','AttachmentsController@index');
     Route::get('/attachment/{attachment}/download','AttachmentsController@download');
     Route::post('/attachment','AttachmentsController@store');

@@ -15,7 +15,7 @@ class CreateEstimatesTable extends Migration
     {
         Schema::create('Estimate', function (Blueprint $table) {
             $table->increments('EstimateID');
-            $table->string('Name');
+            $table->string('Name')->unique();
             $table->string('Description')->nullable()->default(null);
             $table->integer('EstimateType')->default(1);
             $table->tinyInteger('UsageEnabled')->default(0);

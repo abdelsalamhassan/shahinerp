@@ -32,9 +32,9 @@
                                         @csrf
                                         @method('PUT')
                                         <div class="row">
-            
+
                                             <div class="col-md-6">
-                                                    
+
                                                     <div class="form-group">
                                                         <label for="ContractValue" class="col-sm-3 control-label">Expected Invoice Value:</label>
                                                         <div class="col-sm-5">
@@ -49,7 +49,7 @@
                                                     <br>
                                                     <div class="form-group">
                                                         <label for="ContractOriginalValue" class="col-sm-3 control-label">Actual Milestone Invoice Sent/Posted:</label>
-            
+
                                                         <div class="col-sm-5">
                                                             <div class="input-group">
                                                                 <div class="input-group-addon"><i class="fa fa-spin fa-money"></i></div>
@@ -62,7 +62,7 @@
                                                     </div>
                                                     <br>
                                                     <br>
-                                                
+
                                                     <div class="form-group">
                                                         <label for="ContractInvoicedValue" class="col-sm-3 control-label">Total Invoiced For The Contract:</label>
                                                         <div class="col-sm-5">
@@ -75,49 +75,51 @@
                                                     </div>
                                             </div>
                                         </div>
-        
-                                      
-        
+
+                                        <div class="row">
+                                            <div class="form-group pt-30 col-md-2">
+                                                <button type="submit" class=" btn btn-primary btn-animate">Update Final Details</button>
+                                            </div>
+                                        </div>
+
                                 </div>
                             </form>
                         </div>
                     </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-12">
-                    <table class="table table-bordred table-striped table-bordered table-striped table-hover table-condensed table-responsive "id="invoicing_table">
-                        <thead>
-                        <th>Details</th>
-                        <th>Expected Invoice Date</th>
-                        <th>Expected Invoice Value</th>
-                        <th>Actual Invoice Sent/Posted</th>
-                        <th>Option</th>
-                        </thead>
-                        <tbody>
-                            @forelse($invoicing as $invoice)
-                            <tr class="" id="{{$invoice->ContractInvoiceScheduleID}}">
-                                <td td_type="input" class="Name_v" current_value="{{$invoice->Name}}">{{$invoice->Name}}</td>
-                                <td td_type="date"  class="ExpectedInvoiceDate_v" current_value="{{$invoice->ExpectedInvoiceDate}}">{{$invoice->ExpectedInvoiceDate}}</td>
-                                <td td_type="input" class="ExpectedInvoiceValue_v" current_value="{{$invoice->ExpectedInvoiceValue}}">{{$invoice->ExpectedInvoiceValue}}</td>
-                                <td td_type="input" class="ActualInvoiceValue_v" current_value="{{$invoice->ActualInvoiceValue}}">{{$invoice->ActualInvoiceValue}}</td>
-                                <td>
-                                    <button type="button" class="set_all_disabled btn btn-primary  editRow"> 
-                                        <span class="fa fa-pen"></span>
-                                    </button>
-                                    <button type="button" class="set_all_disabled btn btn-danger deleteRow">
-                                        <span class="fa fa-trash"></span>
-                                    </button>
-                                </td>
-                            </tr>
-                            @empty
-                            @endforelse
-                        </tbody>
-                    </table>
-            
-                        <div class="row">
-                            <div class="col-md-4 col-lg-2">
-                                <button type="button"  class="btn btn-primary btn-animate add_row set_all_disabled" id="add_row">Add Invoicing</button>
+
+                    <div class="col-md-12">
+                        <table class="table table-bordred table-striped table-bordered table-striped table-hover table-condensed table-responsive "id="allow_table">
+                            <thead>
+                            <th>Details</th>
+                            <th>Expected Invoice Data</th>
+                            <th>Cost Code</th>
+                            <th>Expected Invoice Value</th>
+                            <th>Actual Invoice Sent/Posted</th>
+                            <th>Option</th>
+                            </thead>
+                            <tbody>
+                                @forelse($contract->invoicingDetails as $invoice)
+                                <tr class="" id="{{$invoice->id}}">
+                                    <td td_type="search" class="allow_name_v" current_value="{{$invoice->allow_id}}">{{$invoice->allow_name}}</td>
+                                    <td td_type="date" class="from_date_v" current_value="{{$invoice->from_date}}">{{$invoice->from_date}}</td>
+                                    <td td_type="date" class="to_date_v" current_value="{{$invoice->to_date}}">{{$invoice->to_date}}</td>
+                                    <td td_type="input" class="value_v" current_value="{{$invoice->value}}">{{$invoice->value}}</td>
+                                    <td>
+                                        <button type="button" class="set_all_disabled btn btn-primary btn-xs edit_row">Edit</button>
+
+                                        <button type="button" class="set_all_disabled btn btn-danger btn-xs delete_row">
+                                            <span class="lnr lnr-trash"></span>
+                                        </button>
+                                    </td>
+                                </tr>
+                                @empty
+                                @endforelse
+                            </tbody>
+                        </table>
+                            <div class="row">
+                                <div class="col-md-4 col-lg-4 ">
+                                    <button type="button"  class="btn btn-primary add_row set_all_disabled" id="add_row">Add Row</button>
+                                </div>
                             </div>
                         </div>
                       
@@ -127,6 +129,4 @@
             <br>
         </div>
     </div>
-    
 </div>
-

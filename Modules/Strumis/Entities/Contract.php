@@ -79,19 +79,51 @@ class Contract extends Model
 
 
 
-    public function enquiry(){
+    public function attachments(){
+        return $this->hasMany(SystemObjectAttachment::class,'SystemObjectKey','ContractID')->whereHas('systemObject',function ($query){
+            $query->where('Name','=','Contract');
+        });
+    }
 
+    public function enquiry(){
+        return $this->belongsTo(Enquiry::class,'EnquiryID','EnquiryID');
     }
 
     public function customer(){
-
+        return $this->belongsTo(Customer::class,'CustomerID','CustomerID');
     }
 
     public function project(){
-
+        return $this->belongsTo(Project::class,'ProjectID','ProjectID');
     }
 
-    public function address(){
+    public function siteDetails(){
+        return $this->hasOne(Address::class,'Name','Name');
+    }
 
+    public function invoicingDetails(){
+        return $this->hasMany(ContractInvoiceSchedule::class,'ContractID','ContractID');
+    }
+
+    public function status(){
+        return $this->belongsTo(LookupValue::class,'StatusID','LookupValueKey')->whereHas('lookup',function ($query){
+            $query->where('Name','=','ENQUIRYOPENCLOSED');
+        });
+    }
+
+    public function phaseSource(){
+        return $this->belongsTo(LookupValue::class,'PhaseSource','LookupValueKey')->whereHas('lookup',function ($query){
+            $query->where('Name','=','PHASELOTSOURCE');
+        });
+    }
+
+    public function lotSource(){
+        return $this->belongsTo(LookupValue::class,'LotSource','LookupValueKey')->whereHas('lookup',function ($query){
+            $query->where('Name','=','PHASELOTSOURCE');
+        });
+    }
+
+    public static function nextName(){
+        return 'Contract_'.(self::withTrashed()->count()+1);
     }
 }

@@ -10,7 +10,6 @@
                     @csrf
                     @method('POST')
                         <button type="submit" class="glyphicon glyphicon-plus btn btn-primary ">New Contract</button>
-
                 </form>
                 <div class="pull-left">
                     <h6 class="panel-title txt-dark"></h6>
@@ -34,44 +33,42 @@
                                     <th>Contract Customer</th>
                                     <th>Project</th>
                                     <th>Enquiry </th>
-                                    <th>Estimate </th>
-                                    <th>State </th>
-                                    <th>Weight </th>
+                                    {{--<th>Estimate </th>--}}
+                                    {{--<th>State </th>
+                                    <th>Weight </th>--}}
                                     <th>Options</th>
                                 </tr>
                                 </thead>
 
                                 <tbody>
-                                {{--@forelse($contracts as $contract)--}}
-                                {{--<tr>--}}
-                                {{--<td>{{$loop->iteration}}</td>--}}
-                                {{--<td>{{$contract->contract_id }}</td>--}}
-                                {{--<td>{{$contract-> contract_name}}</td>--}}
-                                {{--<td>{{$contract->contract_description }}</td>--}}
-                                {{--<td>{{$contract->customer->}}</td>--}}
-                                {{--<td>{{$contract->project }}</td>--}}
-                                {{--<td>{{$contract-> enquiry->}}</td>--}}
-                                {{--<td>{{$contract->estimate }}</td>--}}
-                                {{--<td>{{$contract-> state}}</td>--}}
-                                {{--<td>{{$contract-> weight}}</td>--}}
+                                @forelse($contracts as $contract)
+                                <tr>
+                                    <td>{{$loop->iteration}}</td>
+                                    <td>{{$contract->ContractID }}</td>
+                                    <td>@if($contract->customer){{$contract->Name}}@else{{'New Contract'}}@endif</td>
+                                    <td>{{$contract->Description }}</td>
+                                    <td>@if($contract->customer){{$contract->customer->Name}}@endif</td>
+                                    <td>@if($contract->project){{$contract->project->Name }}@endif</td>
+                                    <td>@if($contract->enquiry){{$contract->enquiry->Name}}@endif</td>
+                                    {{--<td>@if($contract->customer){{$contract->estimate }}@endif</td>--}}
+                                    {{--<td>{{$contract-> state}}</td>
+                                    <td>{{$contract-> weight}}</td>--}}
 
-                                {{--<td>--}}
-                                {{--<a href="{{url('/contracts')}}/{{$contract->id}}/edit">--}}
-                                {{--<button class="btn btn-success btn-icon-anim btn-square btn-xsm"><i class="fa fa-pencil"></i></button>--}}
-                                {{--</a>--}}
-                                {{--<form class="inline-block frm_del_vClassification" method="post"--}}
-                                {{--action="{{url('/contracts')}}/{{$contract->id}}">--}}
-                                {{--@csrf--}}
-                                {{--@method('DELETE')--}}
-                                {{--<button type="button"--}}
-                                {{--class="btn btn-danger btn-icon-anim btn-square btn-xsm result">--}}
-                                {{--<i class="fa fa-trash"></i>--}}
-                                {{--</button>--}}
-                                {{--</form>--}}
-                                {{--</td>--}}
-                                {{--</tr>--}}
-                                {{--@empty--}}
-                                {{--@endforelse--}}
+                                    <td>
+                                        <a href="{{url('/industrySales/contract')}}/{{$contract->ContractID}}">
+                                            <button class="btn btn-success btn-icon-anim btn-square btn-xsm"><i class="fa fa-folder-open"></i></button>
+                                        </a>
+                                        <form class="inline-block frm_del_vClassification" method="post" action="{{url('/industrySales/contract')}}/{{$contract->ContractID}}">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm result">
+                                                <i class="fa fa-trash"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                                @empty
+                                @endforelse
                                 </tbody>
                             </table>
                         </div>
