@@ -86,26 +86,26 @@
                     <div class="col-md-12">
                         <table class="table table-bordred table-striped table-bordered table-striped table-hover table-condensed table-responsive "id="invoicing_table">
                             <thead>
-                            <th>#</th>
-                            <th>Details</th>
-                            <th>Expected Invoice Data</th>
-                            <th>Expected Invoice Value</th>
-                            <th>Actual Invoice Sent/Posted</th>
-                            <th>Option</th>
+                                <th>#</th>
+                                <th>Details</th>
+                                <th>Expected Invoice Data</th>
+                                <th>Expected Invoice Value</th>
+                                <th>Actual Invoice Sent/Posted</th>
+                                <th>Option</th>
                             </thead>
                             <tbody>
                                 @forelse($contract->invoicingDetails as $invoice)
                                     <tr class="" id="{{$invoice->ContractInvoiceScheduleID}}">
                                         <td class="ID" current_value="{{$invoice->ContractInvoiceScheduleID}}">{{$invoice->ContractInvoiceScheduleID}}</td>
-                                        <td td_type="input" class="Name_v " current_value="{{$invoice->Name}}">{{$invoice->Name}}</td>
-                                        <td td_type="date"  class="ExpectedInvoiceDate_v " current_value="{{$invoice->ExpectedInvoiceDate}}">{{$invoice->ExpectedInvoiceDate}}</td>
-                                        <td td_type="input" class="ExpectedInvoiceValue_v " current_value="{{$invoice->ExpectedInvoiceValue}}">{{$invoice->ExpectedInvoiceValue}}</td>
-                                        <td td_type="input" class="ActualInvoiceValue_v " current_value="{{$invoice->ActualInvoiceValue}}">{{$invoice->ActualInvoiceValue}}</td>
-                                        <td>
-                                            <button type="button" class="disable_on_save  btn btn-primary  editRow">
+                                        <td td_type="text"   class="Name">{{$invoice->Name}}</td>
+                                        <td td_type="date"   class="ExpectedInvoiceDate">{{date("Y-m-d",strtotime($invoice->ExpectedInvoiceDate))}}</td>
+                                        <td td_type="number" class="ExpectedInvoiceValue">{{$invoice->ExpectedInvoiceValue}}</td>
+                                        <td td_type="number" class="ActualInvoiceValue">{{$invoice->ActualInvoiceValue}}</td>
+                                        <td td_type="option">
+                                            <button type="button" class="disable_on_save btn btn-primary editRow">
                                                 <span class="fa fa-edit"></span>
                                             </button>
-                                            <button type="button" class="disable_on_save btn btn-danger  deleteRow">
+                                            <button type="button" class="disable_on_save btn btn-danger deleteRow">
                                                 <span class="fa fa-trash"></span>
                                             </button>
                                         </td>

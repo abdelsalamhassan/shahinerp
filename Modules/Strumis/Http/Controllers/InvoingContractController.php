@@ -50,7 +50,7 @@ class InvoingContractController extends Controller
             return response()->json(["data"=>$invoiceDetail->load(['contract']),"message"=>"Invoicing Detail Saved Successfully"]);
         } catch (Exception $e){
             DB::rollBack();
-            return response()->json(['message' => 'Invoicing Detail Creation Process Failed']);
+            return response()->json(['message' => 'Invoicing Detail Creation Process Failed'],500);
         }
     }
 
@@ -61,7 +61,6 @@ class InvoingContractController extends Controller
      */
     public function editInvoicing(Request $request,ContractInvoiceSchedule $invoiceDetail)
     {
-        dd($request->all(),$contract,$invoiceDetail);
         if (!Auth::user()->hasPermission('Strumis Contract', 'Create')) {
             abort(403);
         }
@@ -76,32 +75,31 @@ class InvoingContractController extends Controller
             ///////// calculation begin //////////
             DB::beginTransaction();
 
-            //remove old invoice value from total contract 
-            $invoiceDetail->contract->ContractValue -=  $invoiceDetail->ExpectedInvoiceValue ; 
-            $invoiceDetail->contract->ContractOriginalValue -= $invoiceDetail->ActualInvoiceValue  ; 
-            $invoiceDetail->contract->ContractInvoicedValue = $invoiceDetail->contract->ContractValue - $invoiceDetail->contract->ContractOriginalValue ; 
-            $invoiceDetail->contract->save();
+                //remove old invoice value from total contract 
+                $invoiceDetail->contract->ContractValue -=  $invoiceDetail->ExpectedInvoiceValue ; 
+                $invoiceDetail->contract->ContractOriginalValue -= $invoiceDetail->ActualInvoiceValue  ; 
+                $invoiceDetail->contract->ContractInvoicedValue = $invoiceDetail->contract->ContractValue - $invoiceDetail->contract->ContractOriginalValue ; 
+                $invoiceDetail->contract->save();
 
-            //Edit invoice values 
-            $invoiceDetail->Name = $request->Name;
-            $invoiceDetail->ExpectedInvoiceDate = Carbon::parse($request->ExpectedInvoiceDate);
-            $invoiceDetail->ExpectedInvoiceValue = $request->ExpectedInvoiceValue;
-            $invoiceDetail->CostCodeID = $request->CostCodeID;
-            $invoiceDetail->ActualInvoiceValue = $request->ActualInvoiceValue;
-            $invoiceDetail->CreatedBy = Auth::user()->name;
-            $invoiceDetail->save();
+                //Edit invoice values 
+                $invoiceDetail->Name = $request->Name;
+                $invoiceDetail->ExpectedInvoiceDate = Carbon::parse($request->ExpectedInvoiceDate);
+                $invoiceDetail->ExpectedInvoiceValue = $request->ExpectedInvoiceValue;
+                $invoiceDetail->ActualInvoiceValue = $request->ActualInvoiceValue;
+                $invoiceDetail->UpdatedBy = Auth::user()->name;
+                $invoiceDetail->save();
 
-            //Add New Invoice Value For total contract 
-            $invoiceDetail->contract->ContractValue +=  $invoiceDetail->ExpectedInvoiceValue ; 
-            $invoiceDetail->contract->ContractOriginalValue += $invoiceDetail->ActualInvoiceValue  ; 
-            $invoiceDetail->contract->ContractInvoicedValue = $invoiceDetail->contract->ContractValue - $invoiceDetail->contract->ContractOriginalValue ; 
-            $invoiceDetail->contract->save();
-
+                //Add New Invoice Value For total contract 
+                $invoiceDetail->contract->ContractValue +=  $invoiceDetail->ExpectedInvoiceValue ; 
+                $invoiceDetail->contract->ContractOriginalValue += $invoiceDetail->ActualInvoiceValue  ; 
+                $invoiceDetail->contract->ContractInvoicedValue = $invoiceDetail->contract->ContractValue - $invoiceDetail->contract->ContractOriginalValue ; 
+                $invoiceDetail->contract->save();
+            
             DB::commit();
             return response()->json(["data"=>$invoiceDetail->load(['contract']),"message"=>"Invoicing Detail Updated Successfully"]);
         }  catch (Exception $e){
             DB::rollBack();
-            return response()->json(['message' => 'Invoicing Detail Updating Process Failed']);
+            return response()->json(['message' => 'Invoicing Detail Updating Process Failed'],500);
         }
     }
 
@@ -132,7 +130,7 @@ class InvoingContractController extends Controller
             return response()->json(["data"=>$contract,'message', 'Invoice Detail Successfully Deleted']);
         }catch (Exception $e){
             DB::rollBack();
-            return response()->json(['message' => 'Failed To Delete Invoice Detail']);
+            return response()->json(['message' => 'Failed To Delete Invoice Detail'],500);
         }
     }
 }
