@@ -25,4 +25,7 @@ class ContractInvoiceSchedule extends Model
         'CreatedOn',
         'CreatedBy',
     ];
+    public function contract(){
+        return $this->belongsTo(Contract::class,'ContractID','ContractID');
+    }
 }

@@ -184,13 +184,15 @@
             $('.editRow').prop('disabled', true);
             $('.deleteRow').prop('disabled', true);
             var table = $(this).closest('.row').siblings('.table').attr('id');
-                    var row = '<tr class= "added_now" >' 
+                    var row = '<tr class= "loading">' 
+                    + '<td class="ID">' 
+                    + '</td>'
                     + '<td td_type="input">' 
-                    + '<input type="text" id="Name" class="form-control  Name" name="Name">'
+                    + '<input type="text" class="form-control  Name" name="Name">'
                     + '</td>'
                     + '<td td_type="date">'
                     + '<div class="input-group date">'
-                    + '<input type="text" id="ExpectedInvoiceDate" class="form-control date ExpectedInvoiceDate" name="ExpectedInvoiceDate">'
+                    + '<input type="text"  class="form-control date ExpectedInvoiceDate" name="ExpectedInvoiceDate">'
                     + '<div class="input-group-addon">'
                     + '<i class="fa fa-calendar">'
                     + '</i>'
@@ -232,9 +234,7 @@
 
             $(this).parents("tr").find(".has-error").first().focus();
 
-
             if (!empty) {
-                $(this).prop('disabled', true);
                 $('.disable_on_save').prop('disabled', true);
                 var contractID = $('#showContractID').val();
                 var name = $(this).parents("tr").find('.Name').val();
@@ -245,139 +245,122 @@
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
-                    url: '/industrySales/invoice/',
+                    url: '/industrySales/'+contractID+'/invoice/',
                     dataType: 'json',
                     type: 'POST',
                     data: {
-                        ContractID: contractID,
                         Name: name,
                         ExpectedInvoiceDate: expectedInvoiceDate,
                         ExpectedInvoiceValue: expectedInvoiceValue,
                         ActualInvoiceValue: actualInvoiceValue,
                     },
                     success: function (response) {
-                            /*--------- all input  ------------------*/
-                            var input_array = ['Name_v', 'ExpectedInvoiceDate_v', 'ExpectedInvoiceValue_v','ActualInvoiceValue_v'];
-                            var all_input = $(this).parents("tr").find('input[type="text"],[type="number"]');
-                            var i = 0;
-                            all_input.each(function () {
-                                var value_select = $(this).val();
-                                $(this).parents("td").addClass(input_array[i]).attr('current_value', value_select).html(value_select);
-                                i++;
-                            });
-                            /*--------------------------*/
-                            if ($(this).parents("tr").hasClass('added_now')) {
-                                $(this).parents("tr").removeClass('added_now');
-                            }
-                            if ($(this).parents("tr").hasClass('edited_now')) {
-                                $(this).parents("tr").removeClass('edited_now');
-                            }
-                            $(this).parents("tr").attr('id', response.data.ContractInvoiceScheduleID);
-                            $(this).empty();
-                            // $(this).append('<span class="fa fa-edit"></span>');
-                            $(this).removeClass('saveRow');
-                            $(this).addClass('editRow');
-                            $(this).prop('disabled', false);
-                            $('#addRow').prop('disabled', false);
-                            $('.deleteRow').prop('disabled', false);
-                            $('.editRow').prop('disabled', false);
-                        
+                        /*--------- all input  ------------------*/
+                        var input_array = ['Name_v', 'ExpectedInvoiceDate_v', 'ExpectedInvoiceValue_v','ActualInvoiceValue_v'];
+                        var inputs = $(".loading").find('input');
+                        var i = 0;
+                        inputs.each(function () {
+                            var value_select = $(this).val();
+                            $(this).parents("td").addClass(input_array[i]).attr('current_value', value_select).html(value_select);
+                            i++;
+                        });
+                        /*--------------------------*/
+                        $(".loading > td.ID").text(response.data.ContractInvoiceScheduleID).attr("current_value",response.data.ContractInvoiceScheduleID);
+                        $('#ContractValue').val(response.data.contract.ContractValue);
+                        $('#ContractOriginalValue').val(response.data.contract.ContractOriginalValue);
+                        $('#ContractInvoicedValue').val(response.data.contract.ContractValue -response.data.contract.ContractOriginalValue);
+                        $(".loading").attr('id', response.data.ContractInvoiceScheduleID);
+                        var saveButton = $(".loading").find(".saveRow");
+                        saveButton.html('<span class="fa fa-edit"></span>');
+                        saveButton.removeClass('saveRow');
+                        saveButton.addClass('editRow');
+                        saveButton.prop('disabled', false);
+                        $('.disable_on_save').prop('disabled', false);
+                        $(".loading").removeClass('loading');
                     },
                     error: function (response){
-                        console.log(response.responseJSON.errors)
-                            $.each(response.responseJSON.errors, function (key, val) {
-                                $.toast({
-                                    heading: key,
-                                    text: val,
-                                    position:  "{{ app()->getLocale() == 'ar' ?  "top-left": "top-right" }}",
-                                    icon: "error",
-                                    loaderBg: "#e3c94b",
-                                });
-                            })
-                            $('#save_details').removeAttr('disabled');
-                            $('.disable_on_save').prop('disabled', false);
-                            $(this).prop('disabled', false);
-                        }
-
+                        $.each(response.responseJSON.errors, function (key, val) {
+                            $.toast({
+                                heading: key,
+                                text: val,
+                                position:  "{{ app()->getLocale() == 'ar' ?  "top-left": "top-right" }}",
+                                icon: "error",
+                                loaderBg: "#e3c94b",
+                            });
+                        })
+                        $('.disable_on_save').prop('disabled', false);
+                    }
                 });
             }
-        });
+    });
         
         // {{--------End   save  row  --------------}}
 
-        // {{--------delete row in table  --------------}}
-        $(document).on('click', '.deleteRow', function () {
-            $('.addRow').prop('disabled', true);
-            $('.editRow').prop('disabled', true);
-            $(this).siblings().hide();
-            $(this).hide(function () {
-                $(this).closest('td').append('<button class="btn btn-danger set_all_disabled" type="button" id="yes" style="display: none;">Yes</button>' +
-                    '<button class="btn btn-default set_all_disabled" type="button" id="no" style="display: none;">No</button>');
-                $(this).closest('td').find("#yes").show('slow').delay(1000);
-                $(this).closest('td').find("#no").show('slow').delay(1000);
-            });
-           
+    // {{--------delete row in table  --------------}}
+    $(document).on('click', '.deleteRow', function () {
+        $('.disable_on_save').prop('disabled', true);
+        $(this).parents("tr").addClass("loading");
+        $(this).siblings().hide();
+        $(this).hide(function () {
+            $(this).closest('td').append('<button class="btn btn-danger set_all_disabled" type="button" id="yes" style="display: none;">Yes</button>' +
+                '<button class="btn btn-default set_all_disabled" type="button" id="no" style="display: none;">No</button>');
+            $(this).closest('td').find("#yes").show('slow').delay(1000);
+            $(this).closest('td').find("#no").show('slow').delay(1000);
         });
-        $(document).on('click', '#yes', function () {
-            /////////delete request here//////////////
-            var invoice = $(this).parents("tr").attr('id');
-            // $.ajax({
-            //     headers: {
-            //         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            //     },
-            //     url: '/industrySales/invoice/'+invoice,
-            //     dataType: 'json',
-            //     type: 'DELETE',
-            //     success: function (response) {
-            //         if (response['error']) {
-            //             $('.errorMessage').addClass('hide');
-            //             $.each(response['error'], function (key, val) {
-            //                 notification('glyphicon glyphicon-warning-sign','warning',val,'danger');
-            //             });
-            //             $('#save_details').removeAttr('disabled');
-            //             $('.disable_on_save').prop('disabled', false);
-            //         }
-            //         else if (response['Not Valid']){
-            //             notification('glyphicon glyphicon-warning-sign','warning','{{__('admin.This_Row_Had_Been_Used_in_Salary_Calculation')}}','danger');
-            //             $('#save_details').removeAttr('disabled');
-            //             $('.disable_on_save').prop('disabled', false);
-            //             // deleted.closest('td').find(".deleteRow").show('slow').delay(1000);
-            //             deleted.closest('td').find("#yes").hide('slow').delay(1000).remove();
-            //             deleted.closest('td').find("#no").hide('slow').delay(1000).remove();
-            //         }
-            //         else {
-            //             notification('glyphicon glyphicon-success-sign','Congratulations','Your Row Has Been Deleted')','success');
-            //             deleted.parents('tr').remove();
-            //             $(".add_row").removeAttr("disabled");
-            //             $('.add_row').prop('disabled', false);
-            //             $('.editRow').prop('disabled', false);
-            //         }
-            //     }
-            // });
-            $.toast({
-                heading: "",
-                text:"Your Row Has Been Deleted",
-                position:  "{{ app()->getLocale() == 'ar' ?  "top-left": "top-right" }}",
-                icon: "success",
-                loaderBg: "#e3c94b",
-                hideAfter: 3500,
-                stack: 6,
+        
+    });
+    $(document).on('click', '#yes', function () {
+        /////////delete request here//////////////
+        var invoice = $(this).parents("tr").attr('id');
+        $(this).prop('disabled', true);
+        if(invoice)
+        {
+            $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                url: '/industrySales/invoice/'+invoice,
+                dataType: 'json',
+                type: 'DELETE',
+                success: function (response) {
+                    $('tr.loading').remove();
+                    $('#ContractValue').val(response.data.ContractValue);
+                    $('#ContractOriginalValue').val(response.data.ContractOriginalValue);
+                    $('#ContractInvoicedValue').val(response.data.ContractValue -response.data.ContractOriginalValue);
+                    $.toast({
+                        heading: "",
+                        text:"Your Row Has Been Deleted",
+                        position:  "{{ app()->getLocale() == 'ar' ?  "top-left": "top-right" }}",
+                        icon: "success",
+                        loaderBg: "#e3c94b",
+                        hideAfter: 3500,
+                        stack: 6,
+                    });
+                },
+                error: function (response){
+                    $.each(response.responseJSON.errors, function (key, val) {
+                        $.toast({
+                            heading: key,
+                            text: val,
+                            position:  "{{ app()->getLocale() == 'ar' ?  "top-left": "top-right" }}",
+                            icon: "error",
+                            loaderBg: "#e3c94b",
+                        });
+                    })
+                    $('.disable_on_save').prop('disabled', false);
+                }
+                
             });
+        }else{
             $(this).parents('tr').remove();
-            $('.add_row').prop('disabled', false);
-            $('.editRow').prop('disabled', false);
-        });
-        $(document).on('click', '#no', function () {
-            $(this).closest('td').find(".deleteRow").show('slow').delay(1000);
-            $(this).closest('td').find(".saveRow").show('slow').delay(1000);
-            $(this).closest('td').find("#yes").hide('slow').delay(1000).remove();
-            $(this).closest('td').find("#no").hide('slow').delay(1000).remove();
-            $('.add_row').prop('disabled', false);
-            $('.editRow').prop('disabled', false);
-        });
+        } 
+    });
+    $(document).on('click', '#no', function () {
+        $(this).closest('td').find(".deleteRow").show('slow').delay(1000);
+        $(this).closest('td').find(".editRow, .saveRow").show('slow').delay(1000);
+        $(this).closest('td').find("#yes").hide('slow').delay(1000).remove();
+        $(this).closest('td').find("#no").hide('slow').delay(1000).remove();
+        $('.disable_on_save').prop('disabled', false);
+    });
 
-
-
-
-       
 </script>
