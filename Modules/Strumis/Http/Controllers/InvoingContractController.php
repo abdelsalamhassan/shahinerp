@@ -2,6 +2,7 @@
 
 namespace Modules\Strumis\Http\Controllers;
 
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
@@ -31,10 +32,10 @@ class InvoingContractController extends Controller
         $invoiceDetail = new ContractInvoiceSchedule([
             'ContractID' =>$request->ContractID,
             'Name' =>$request->Name,
-            'ExpectedInvoiceDate' =>date('Y-m-d h:i:s',$request->ExpectedInvoiceDate),
+            'ExpectedInvoiceDate' =>Carbon::parse($request->ExpectedInvoiceDate),
             'ExpectedInvoiceValue' =>$request->ExpectedInvoiceValue,
             'ActualInvoiceValue' =>$request->ActualInvoiceValue,
-            'CreatedBy' =>Auth::id(),
+            'CreatedBy' =>Auth::user()->name,
         ]);
 
         if ($invoiceDetail->save()) {
@@ -56,11 +57,11 @@ class InvoingContractController extends Controller
             abort(403);
         }
                 $invoiceDetail->Name = $request->Name;
-                $invoiceDetail->ExpectedInvoiceDate = $request->ExpectedInvoiceDate;
+                $invoiceDetail->ExpectedInvoiceDate = Carbon::parse($request->ExpectedInvoiceDate);
                 $invoiceDetail->ExpectedInvoiceValue = $request->ExpectedInvoiceValue;
                 $invoiceDetail->CostCodeID = $request->CostCodeID;
                 $invoiceDetail->ActualInvoiceValue = $request->ActualInvoiceValue;
-                $invoiceDetail->CreatedBy = Auth::id();
+                $invoiceDetail->CreatedBy = Auth::user()->name;
 
         if ($invoiceDetail->save) {
             return response()->json(["data"=>$invoiceDetail,"message"=>"Invoicing Detail Updated Successfully"]);

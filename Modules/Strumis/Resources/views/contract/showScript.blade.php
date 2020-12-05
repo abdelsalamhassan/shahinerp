@@ -179,9 +179,8 @@
     });
 
     /////////////////////////////////////////////ADD Row///////////////////////////////////
-    $(document).on('click', '#add_row', function () {
+    $(document).on('click', '#addRow', function () {
             $(this).attr('disabled', true);
-            $('#save_po').prop('disabled', true);
             $('.editRow').prop('disabled', true);
             $('.deleteRow').prop('disabled', true);
             var table = $(this).closest('.row').siblings('.table').attr('id');
@@ -210,7 +209,7 @@
                     // + '</div>'
                     + '</td>'
                     + '</tr>';
-                    $("#invoicing_table").prepend(row);
+                    $("#invoicing_table").append(row);
                     $(".date").datetimepicker({format: 'DD-MM-YYYY', maxDate: today});
         });
         // {{--------  End ADD  row  --------------}}
@@ -237,7 +236,7 @@
             if (!empty) {
                 $(this).prop('disabled', true);
                 $('.disable_on_save').prop('disabled', true);
-                var contractID = $('#ContractID').val();
+                var contractID = $('#showContractID').val();
                 var name = $(this).parents("tr").find('.Name').val();
                 var expectedInvoiceDate = $(this).parents("tr").find('.ExpectedInvoiceDate').val();
                 var expectedInvoiceValue = $(this).parents("tr").find('.ExpectedInvoiceValue').val();
@@ -257,7 +256,6 @@
                         ActualInvoiceValue: actualInvoiceValue,
                     },
                     success: function (response) {
-                        alert("Bingo!!")
                             /*--------- all input  ------------------*/
                             var input_array = ['Name_v', 'ExpectedInvoiceDate_v', 'ExpectedInvoiceValue_v','ActualInvoiceValue_v'];
                             var all_input = $(this).parents("tr").find('input[type="text"],[type="number"]');
@@ -274,20 +272,18 @@
                             if ($(this).parents("tr").hasClass('edited_now')) {
                                 $(this).parents("tr").removeClass('edited_now');
                             }
-                            $(this).parents("tr").attr('id', response.invoice.id);
-                            $('#save_po').prop('disabled', false);
-                            $('.add_row').prop('disabled', false);
-                            $('.deleteRow').prop('disabled', false);
-                            $('.editRow').prop('disabled', false);
-                            $(this).text(Edit);
+                            $(this).parents("tr").attr('id', response.data.ContractInvoiceScheduleID);
+                            $(this).empty();
+                            // $(this).append('<span class="fa fa-edit"></span>');
                             $(this).removeClass('saveRow');
                             $(this).addClass('editRow');
                             $(this).prop('disabled', false);
-                            $(".errorTableMessage").hide();
+                            $('#addRow').prop('disabled', false);
+                            $('.deleteRow').prop('disabled', false);
+                            $('.editRow').prop('disabled', false);
                         
                     },
                     error: function (response){
-                        alert("a7a!!")
                         console.log(response.responseJSON.errors)
                             $.each(response.responseJSON.errors, function (key, val) {
                                 $.toast({
@@ -311,8 +307,7 @@
 
         // {{--------delete row in table  --------------}}
         $(document).on('click', '.deleteRow', function () {
-            $('#save_po').prop('disabled', true);
-            $('.add_row').prop('disabled', true);
+            $('.addRow').prop('disabled', true);
             $('.editRow').prop('disabled', true);
             $(this).siblings().hide();
             $(this).hide(function () {
@@ -354,7 +349,6 @@
             //             notification('glyphicon glyphicon-success-sign','Congratulations','Your Row Has Been Deleted')','success');
             //             deleted.parents('tr').remove();
             //             $(".add_row").removeAttr("disabled");
-            //             $('#save_po').prop('disabled', false);
             //             $('.add_row').prop('disabled', false);
             //             $('.editRow').prop('disabled', false);
             //         }
