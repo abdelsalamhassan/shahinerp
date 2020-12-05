@@ -88,30 +88,29 @@
                                 </thead>
 
                                 <tbody>
-                                {{--@forelse($attachments as $customer)--}}
-                                    {{--<tr>--}}
-                                        {{--<td>{{$loop->iteration}}</td>--}}
-                                        {{--<td>{{$customer->address_type }}</td>--}}
+                                @forelse($contract->attachments as $attachment)
+                                    <tr>
+                                        <td>{{$loop->iteration}}</td>
+                                        <td>{{$attachment->Name }}</td>
                                         {{--<td>{{$customer-> line1}}</td>--}}
 
-
-                                        {{--<td>--}}
-                                            {{--<a href="{{url('/customer_address')}}/{{$customer->id}}/edit">--}}
-                                                {{--<button class="btn btn-success btn-icon-anim btn-square btn-xsm"><i class="fa fa-pencil"></i></button>--}}
-                                            {{--</a>--}}
-                                            {{--<form class="inline-block frm_del_vClassification" method="post"--}}
-                                                {{--action="{{url('/customer_address')}}/{{$customer->id}}">--}}
-                                                {{--@csrf--}}
-                                                {{--@method('DELETE')--}}
-                                                {{--<button type="button"--}}
-                                                        {{--class="btn btn-danger btn-icon-anim btn-square btn-xsm result">--}}
-                                                    {{--<i class="fa fa-trash"></i>--}}
-                                                {{--</button>--}}
-                                            {{--</form>--}}
-                                        {{--</td>--}}
-                                    {{--</tr>--}}
-                                {{--@empty--}}
-                                {{--@endforelse--}}
+                                        <td>
+                                            <a href="{{url('/industrySales/attachment')}}/{{$attachment->AttachmentID}}/download" target="_blank">
+                                                <button class="btn btn-success btn-icon-anim btn-square btn-xsm"><i class="fa fa-download"></i></button>
+                                            </a>
+                                            <form class="inline-block" method="post"
+                                                  action="{{url('/industrySales/attachment')}}/{{$attachment->AttachmentID}}">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="button"
+                                                        class="btn btn-danger btn-icon-anim btn-square btn-xsm result btn-delete-item">
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                @empty
+                                @endforelse
                                 </tbody>
                             </table>
                         </div>

@@ -49,6 +49,7 @@ Route::prefix('industrySales')->middleware(['auth', 'isActive'])->group(function
     Route::post('/contract','ContractController@store');
     Route::put('/contract/details/{contract}','ContractController@contractDetails');
     Route::delete('/contract/{contract}','ContractController@destroy');
+    Route::post('/contractSiteDetails/{contract}','ContractController@siteDetails');
 
 
     Route::post('/project','ProjectController@store');
@@ -59,7 +60,7 @@ Route::prefix('industrySales')->middleware(['auth', 'isActive'])->group(function
     Route::delete('/attachment/{attachment}','AttachmentsController@destroy');
 
     Route::post('/invoice','InvoingContractController@addInvoicing');
-    Route::put('/invoice/{invoice}','InvoingContractController@editInvoicing'); 
+    Route::put('/invoice/{invoice}','InvoingContractController@editInvoicing');
     Route::delete('/invoice/{invoice}','InvoingContractController@destroy');
 
 });
