@@ -304,7 +304,7 @@
     // {{--------Delete row in table  --------------}}
     $(document).on('click', '.deleteRow', function () {
         $('.disable_on_save').prop('disabled', true);
-        $(this).parents("tr").addClass("loading");
+        $(this).parents("tr").addClass("deleting");
         $(this).siblings().hide();
         $(this).hide(function () {
             $(this).closest('td').append('<button class="btn btn-danger disable_on_save" type="button" id="yes" style="display: none;">Yes</button>' +
@@ -329,7 +329,7 @@
                 dataType: 'json',
                 type: 'DELETE',
                 success: function (response) {
-                    $('tr.loading').remove();
+                    $('tr.deleting').remove();
                     $('#ContractValue').val(response.data.ContractValue);
                     $('#ContractOriginalValue').val(response.data.ContractOriginalValue);
                     $('#ContractInvoicedValue').val(response.data.ContractValue - response.data.ContractOriginalValue);
@@ -365,6 +365,7 @@
     });
 
     $(document).on('click', '#no', function () {
+        $(this).parents('tr').removeClass('deleting');
         $(this).closest('td').find(".deleteRow").show('slow').delay(1000);
         $(this).closest('td').find(".editRow, .saveRow").show('slow').delay(1000);
         $(this).closest('td').find("#yes").hide('slow').delay(1000).remove();
@@ -390,7 +391,6 @@
                 optionTd.find("#cancel").show('slow').delay(1000);
         });
         $(this).siblings().hide();
-
         $(this).parents("tr").addClass('loading');
         $(this).parents("tr").find("td:not(:last-child,:first-child)").each(function () {
             if ($(this).attr('td_type') == 'number') {
@@ -414,6 +414,7 @@
     });
 
     $(document).on('click', '#cancel', function () {
+        $(this).parents('tr').removeClass('loading');
         let optionTd= $(this).closest('td');
             optionTd.find(".deleteRow").show('slow').delay(1000);
             optionTd.find(".saveRow").addClass('editRow');
@@ -427,6 +428,7 @@
         inputs.each(function () {
             $(this).parents("td").html($(this).val());
         });
+        
     });
 
 </script>
