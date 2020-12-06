@@ -94,7 +94,7 @@ class InvoingContractController extends Controller
                 $invoiceDetail->contract->ContractOriginalValue += $invoiceDetail->ActualInvoiceValue  ; 
                 $invoiceDetail->contract->ContractInvoicedValue = $invoiceDetail->contract->ContractValue - $invoiceDetail->contract->ContractOriginalValue ; 
                 $invoiceDetail->contract->save();
-            
+
             DB::commit();
             return response()->json(["data"=>$invoiceDetail->load(['contract']),"message"=>"Invoicing Detail Updated Successfully"]);
         }  catch (Exception $e){

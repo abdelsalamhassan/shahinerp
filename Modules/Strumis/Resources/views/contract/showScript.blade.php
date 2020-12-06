@@ -275,7 +275,7 @@
                     saveButton.prop('disabled', false);
                     $('.disable_on_save').prop('disabled', false);
                     $(".loading").find("#cancel").hide('slow').delay(1000).remove();
-                    $(".loading").find(".deleteRow").show('slow').delay(1000).remove();
+                    $(".loading").find(".deleteRow").show('slow').delay(1000);
                     $(".loading").removeClass('loading');
                     $.toast({
                             text: response.message,
