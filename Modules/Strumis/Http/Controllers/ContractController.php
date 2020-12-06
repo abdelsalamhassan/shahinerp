@@ -3,11 +3,15 @@
 namespace Modules\Strumis\Http\Controllers;
 
 use function dd;
+use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Modules\Strumis\Entities\Enquiry;
+use Modules\Strumis\Entities\Address;
+use Modules\Strumis\Entities\ItemLocation;
 use Modules\Strumis\Entities\Project;
 use Modules\Strumis\Entities\Contract;
 use Modules\Strumis\Entities\Customer;
@@ -23,7 +27,7 @@ class ContractController extends Controller
     {
 
         $pageTitle = 'Contract Managment';
-        $contracts = Contract::with(['customer','enquiry','project','attachments','siteDetails','status','phaseSource','lotSource'])->latest()->get();
+        $contracts = Contract::with(['customer','enquiry','project','attachments','itemLocation.address','status','phaseSource','lotSource'])->latest()->get();
         return view('strumis::contract.index',compact(['pageTitle','contracts']));
     }
 
@@ -135,11 +139,11 @@ class ContractController extends Controller
             'ContractLine3'     => 'string|nullable',
             'ContractLine4'     => 'string|nullable'
         ]);
+
         if($contract->CustomerID){
             $contract->UpdatedBy = auth()->user()->name;
         }
         $contract->StatusID         = $request->StatusID;
-        $contract->Name             = $request->Name;
         $contract->Description   	= $request->Description;
         $contract->ProjectID        = $request->ProjectID;
         $contract->PhaseSource      = $request->PhaseSource;
@@ -158,11 +162,84 @@ class ContractController extends Controller
         $contract->ContractLine2    = $request->ContractLine2;
         $contract->ContractLine3    = $request->ContractLine3;
         $contract->ContractLine4    = $request->ContractLine4;
-
-        if ($contract->save()) {
-            return redirect(url('/industrySales/contract/'.$contract->ContractID))->with('success_msg', 'Contract Data Has Been Saved Successfully');
-        } else {
+        DB::beginTransaction();
+        try{
+            if($contract->itemLocation && $contract->Name != $request->Name){
+                $contract->itemLocation->address->Name  = $request->Name;
+                $contract->itemLocation->address->save();
+                $contract->itemLocation->Name           = $request->Name;
+                $contract->itemLocation->save();
+            }
+            $contract->Name = $request->Name;
+            $contract->save();
+            DB::commit();
+            return back()->with('success_msg', 'Contract Data Has Been Saved Successfully');
+        } catch (Exception $e) {
+            DB::rollBack();
+            dd($e);
             return back()->withErrors(['error_msg' => 'Contract Save Process Failed'])->withInput();
+        }
+
+        /*if($contract->push()){
+            return back()->with('success_msg', 'Contract Data Has Been Saved Successfully');
+        }else{
+            return back()->withErrors(['error_msg' => 'Contract Save Process Failed'])->withInput();
+        }*/
+    }
+
+    public function siteDetails(Request $request,Contract $contract)
+    {
+//        dd($request->input());
+        if (!(Auth::user()->hasPermission('Strumis Contract', 'Create') || ($contract->CustomerID && Auth::user()->hasPermission('Strumis Contract', 'Update')))) {
+            abort(403);
+        }
+
+        $request->validate([
+            'siteContact'   => 'string|nullable',
+            'siteTelephone' => 'string|nullable',
+            'siteFax'       => 'string|nullable',
+            'siteMobile'    => 'string|nullable',
+            'siteEmail'     => 'string|nullable',
+            'sitePostCode'  => 'string|nullable',
+            'siteLine1'     => 'string|nullable|required_without_all:siteLine2,siteLine3,siteLine4',
+            'siteLine2'     => 'string|nullable|required_without_all:siteLine1,siteLine3,siteLine4',
+            'siteLine3'     => 'string|nullable|required_without_all:siteLine1,siteLine2,siteLine4',
+            'siteLine4'     => 'string|nullable|required_without_all:siteLine1,siteLine2,siteLine3',
+            'siteOrdering'  => 'boolean|nullable'
+        ]);
+        $location                       = $contract->itemLocation?:new ItemLocation([]);
+        $location->Name                 = $contract->Name;
+        $location->ItemLocationTypeID   = 4;
+        $location->CreatedBy            = ($location->CreatedBy)?:auth()->user()->name;
+        $location->UpdatedBy            = ($contract->itemLocation)?auth()->user()->name:null;
+        $location->ShowinOrdering       = $request->siteOrdering?:0;
+
+        $address = ($location->address)?:new Address([]);
+
+        $address->AddressSourceTypeID  = 4;
+        $address->Name                 = $contract->Name;
+        $address->Line1                = $request->siteLine1;
+        $address->Line2                = $request->siteLine2;
+        $address->Line3                = $request->siteLine3 ;
+        $address->Line4                = $request->siteLine4;
+        $address->Postcode             = $request->sitePostcode;
+        $address->Contact              = $request->siteContact;
+        $address->Telephone            = $request->siteTelephone;
+        $address->Fax                  = $request->siteFax;
+        $address->Mobile               = $request->siteMobile;
+        $address->Email                = $request->siteEmail;
+        $address->UpdatedBy            = ($address->CreatedBy)?auth()->user()->name:null;
+        $address->CreatedBy            = ($address->CreatedBy)?:auth()->user()->name;
+        DB::beginTransaction();
+        try{
+            $location->save();
+            $location->address()->save($address);
+            DB::commit();
+            return redirect(url('/industrySales/contract/'.$contract->ContractID))->with('success_msg', 'Site Details Has Been Saved Successfully');
+        } catch (Exception $e) {
+            DB::rollBack();
+            dd($e);
+            return back()->withErrors(['error_msg' => 'Site Details  Save Process Failed'])->withInput();
         }
     }
 
@@ -174,7 +251,7 @@ class ContractController extends Controller
     public function show(Contract $contract)
     {
         $pageTitle = 'Contract Procedure';
-        $contract->load(['customer.addresses','enquiry','project','attachments','siteDetails','status','phaseSource','lotSource','invoicingDetails']);
+        $contract->load(['customer.addresses','enquiry','project','attachments','itemLocation.address','status','phaseSource','lotSource','invoicingDetails']);
         $openStatuses   = LookupValue::whereHas('lookup',function ($query){
             $query->where('Name','=','ENQUIRYOPENCLOSED');
         })->get();

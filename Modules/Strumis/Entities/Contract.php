@@ -97,9 +97,13 @@ class Contract extends Model
         return $this->belongsTo(Project::class,'ProjectID','ProjectID');
     }
 
-    public function siteDetails(){
-        return $this->hasOne(Address::class,'Name','Name');
-    }
+/*    public function siteDetails(){
+//        return $this->hasOne(Address::class,'Name','Name');
+        if($this->itemLocation){
+            return $this->itemLocation->address;
+        }
+        return $this->itemLocation()->address();
+    }*/
 
     public function invoicingDetails(){
         return $this->hasMany(ContractInvoiceSchedule::class,'ContractID','ContractID');
@@ -125,5 +129,9 @@ class Contract extends Model
 
     public static function nextName(){
         return 'Contract_'.(self::withTrashed()->count()+1);
+    }
+
+    public function itemLocation(){
+        return $this->hasOne(ItemLocation::class,'Name','Name')->where('ItemLocationTypeID','=',4);
     }
 }

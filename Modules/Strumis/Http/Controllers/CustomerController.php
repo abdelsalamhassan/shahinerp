@@ -175,7 +175,6 @@ class CustomerController extends Controller
      */
     public function customerAddresses(Customer $customer)
     {
-
         return response()->json($customer->addresses);
     }
 }
