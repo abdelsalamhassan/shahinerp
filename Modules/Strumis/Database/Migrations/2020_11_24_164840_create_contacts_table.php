@@ -41,8 +41,8 @@ class CreateContactsTable extends Migration
             $table->integer('DocumentTransmittalReasonID')->nullable()->default(null);
             $table->integer('Copies')->nullable()->default(1);
             $table->integer('PriorityID')->nullable()->default(3);
-            $table->float('MaxEmailSize')->default(0);
-            $table->text('Signature')->nullable()->default(null);
+            $table->float('MaxEmailSize',13,2)->default(0);
+            $table->longText('Signature')->nullable()->default(null);
             $table->string('Password')->nullable()->default(null);
             $table->string('Login')->nullable()->default(null);
             $table->softDeletes();

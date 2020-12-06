@@ -128,8 +128,7 @@
                         <div class="panel-body">
                             <div class="table-wrap">
                                 <div class="table-responsive">
-                                    <table id="datable_1"
-                                           class="table table-condensed table-hover table-bordered display txt-center">
+                                    <table id="CustomersTable" class="table table-condensed table-hover table-bordered display txt-center">
                                         <thead class="bg-primary txt-light">
                                         <tr>
                                             <th>#</th>
@@ -144,11 +143,14 @@
                                             {{-- <th>Fax </th> --}}
                                             <th>Cell/Mobile </th>
                                             <th>Email </th>
-                                            <th>Options</th>
+                                            {{--<th>Options</th>--}}
                                         </tr>
                                         </thead>
 
                                         <tbody>
+                                        @php
+                                        /*
+                                        @endphp
                                         @forelse($customers as $customer)
                                             <tr>
                                                 <td>{{$loop->iteration}}</td>
@@ -186,6 +188,9 @@
                                             </tr>
                                         @empty
                                         @endforelse
+                                        @php
+                                        */
+                                        @endphp
                                         </tbody>
                                     </table>
                                 </div>
@@ -224,6 +229,98 @@
                         return false;
                     }
                 });
+            });
+
+            $('table#CustomersTable').dataTable( {
+
+                dom: 'Blfrtip',
+                buttons: [
+                    //Copy Table
+                    {
+                        extend:    'copyHtml5',
+                        text:      '<i class="fa fa-copy"></i>',
+                        titleAttr: 'Copy'
+                    },
+                    //EXCEl Sheet
+                    {
+                        extend:    'excelHtml5',
+                        text:      '<i class="fa fa-file-excel-o"></i>',
+                        titleAttr: 'Excel'
+                    },
+                    //CSV Sheet
+                    //     {
+                    //         extend:    'csvHtml5',
+                    //         text:      '<i class="fa fa-file-o"></i>',
+                    //         titleAttr: 'CSV'
+                    //     },
+                    //PDF FILE
+                    // {
+                    //     extend:    'pdfHtml5',
+                    //     text:      '<i class="fa fa-file-pdf-o"></i>',
+                    //     titleAttr: 'PDF',
+                    //     orientation: 'landscape',
+                    //     pageSize: 'LEGAL',
+                    //     image: 'http://al-shahin.lo/img/logo.png',
+                    //     width: 150,
+                    //     opacity: 0.5,
+                    //     messageTop: 'PDF created by Buttons for DataTables.',
+                    //     filename: 'Data export',
+                    //     defaultStyle: {
+                    //        font: 'ArefRuqaa'
+                    //     }
+                    // },
+                    //PRINT Table
+                    {
+                        extend: 'print',
+                        text: '<i class="fa fa-print"></i>',
+                        exportOptions: {
+                            columns: ':visible'
+                        },
+                        customize: function ( win ) {
+                            $(win.document.body)
+                                .css( 'font-size', '10pt' )
+                        }
+                    },
+                    //JSON Collection
+                    {
+                        text: '<i class="fa fa-file-code-o"></i>',
+                        titleAttr: 'JSON Collection',
+                        action: function ( e, dt, button, config ) {
+                            var data = dt.buttons.exportData();
+
+                            $.fn.dataTable.fileSave(
+                                new Blob( [ JSON.stringify( data ) ] ),
+                                'Export.json'
+                            );
+                        }
+                    },
+                    //HIDE Colmuns
+                    {
+                        extend:    'colvis',
+                        colvis: 'Change columns',
+                        columnText: function ( dt, idx, title ) {
+                            return (idx+1)+': '+title;
+                        },
+                        text:      '<i class="fa fa-spin fa-eye-slash"></i>',
+                        titleAttr: 'Column visibility'
+                    },
+
+                ],
+                stateSave: true,
+                lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
+                processing: true,
+                serverSide: true,
+                ajax: sys_base_url+'/industrySales/customers',
+                columns: [
+                    {data: 'DT_RowIndex ', name: 'DT_RowIndex ' },
+                    {data: 'Name', name: 'Name'},
+                    {data: 'customer_Type.Name', name: 'customerType.Name'},
+                    {data: 'currency.Name', name: 'currency.Name'},
+                    {data: 'Contact', name: 'Contact'},
+                    {data: 'Telephone', name: 'Telephone'},
+                    {data: 'Mobile', name: 'Mobile'},
+                    {data: 'Email', name: 'Email'}
+                ]
             });
         });
     </script>

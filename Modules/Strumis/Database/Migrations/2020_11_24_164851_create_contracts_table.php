@@ -36,8 +36,8 @@ class CreateContractsTable extends Migration
             $table->integer('ContractCategoryID')->nullable()->default(null);
             $table->integer('DefaultGradeID')->nullable()->default(null);
             $table->string('DefaultPaintFinish')->nullable()->default(null);
-            $table->float('Weight')->default(0);
-            $table->float('Area')->default(0);
+            $table->float('Weight',13,2)->default(0);
+            $table->float('Area',13,2)->default(0);
             $table->dateTime('ProductionStartDate')->nullable()->default(null);
             $table->dateTime('ProductionDispatchDate')->nullable()->default(null);
             $table->dateTime('SiteDeliveryDate')->nullable()->default(null);
@@ -55,7 +55,7 @@ class CreateContractsTable extends Migration
             $table->string('StruCADPrelimAttributeName')->nullable()->default(null);
             $table->tinyInteger('PhaseSource')->nullable()->default(null);
             $table->tinyInteger('LotSource')->nullable()->default(null);
-            $table->string('Notes')->nullable()->default(null);
+            $table->text('Notes')->nullable()->default(null);
             $table->string('CreatedBy')->nullable()->default(null);
             $table->dateTime('CreatedOn')->nullable()->default(null);
             $table->string('UpdatedBy')->nullable()->default(null);
@@ -67,11 +67,11 @@ class CreateContractsTable extends Migration
             $table->integer('ContractTypeID')->default(1);
             $table->integer('CurrencyID')->default(1);
             $table->dateTime('ExchangeRateDate')->nullable()->default(null);
-            $table->float('ExchangeRate')->default(1);
-            $table->float('ContractValue')->default(0);
-            $table->float('ContractOriginalValue')->default(0);
-            $table->float('ContractInvoicedValue')->default(0);
-            $table->float('ContractOriginalInvoicedValue')->default(1);
+            $table->float('ExchangeRate',13,2)->default(1);
+            $table->float('ContractValue',13,2)->default(0);
+            $table->float('ContractOriginalValue',13,2)->default(0);
+            $table->float('ContractInvoicedValue',13,2)->default(0);
+            $table->float('ContractOriginalInvoicedValue',13,2)->default(1);
             $table->tinyInteger('CadUseDocumentManagement')->default(0);
             $table->tinyInteger('CamUseDocumentManagement')->default(0);
             $table->tinyInteger('StruWalkerUseDocumentManagement')->default(0);

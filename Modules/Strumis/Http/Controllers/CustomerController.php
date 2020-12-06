@@ -12,6 +12,7 @@ use Modules\Strumis\Entities\Customer;
 use Modules\Strumis\Entities\LookupValue;
 use Modules\Strumis\Entities\PaymentTerm;
 use Modules\Strumis\Entities\TaxCode;
+use Yajra\DataTables\Facades\DataTables;
 
 class CustomerController extends Controller
 {
@@ -35,6 +36,11 @@ class CustomerController extends Controller
 //        dd(
 //            compact(['pageTitle','customerTypes','currencies','paymentTerms','taxCodes','customers'])
 //        );
+        if(request()->ajax()){
+            return DataTables::of($customers)
+                ->addIndexColumn()
+                ->make(true);
+        }
         return view('strumis::customers.index',compact(['pageTitle','customerTypes','currencies','paymentTerms','taxCodes','customers']));
     }
 

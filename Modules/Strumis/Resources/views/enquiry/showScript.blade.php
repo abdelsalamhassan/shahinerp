@@ -48,7 +48,7 @@
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
-                    url: /*sys_base_url+*/'/industrySales/customer_addresses/'+customer,
+                    url: sys_base_url+'/industrySales/customer_addresses/'+customer,
                     dataType: 'json',
                     type: 'GET',
                     success: function (response) {

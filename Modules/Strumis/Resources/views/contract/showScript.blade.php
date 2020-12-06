@@ -5,7 +5,7 @@
         format: 'YYYY-MM-DD',
         maxDate: today
     });
-    
+
     $(document).ready(function(){
 
         $('a[data-toggle="tab"]').on('show.bs.tab', function(e) {
@@ -104,7 +104,7 @@
         // $('#customerData >>> input').not('#CustomerReference').val("");
         if(EnquiryID){
             $.ajax({
-                url: /*sys_base_url+*/'/industrySales/enquiry_info/'+EnquiryID,
+                url: sys_base_url+'/industrySales/enquiry_info/'+EnquiryID,
                 dataType: 'json',
                 type: 'GET',
                 success: function (response) {
@@ -183,10 +183,10 @@
         $(this).attr('disabled', true);
         $('.disable_on_save').prop('disabled', true);
         var table = $(this).closest('.row').siblings('.table').attr('id');
-            var row = '<tr class= "loading">' 
-            + '<td class="ID">' 
+            var row = '<tr class= "loading">'
+            + '<td class="ID">'
             + '</td>'
-            + '<td class="Name" td_type="text">' 
+            + '<td class="Name" td_type="text">'
             + '<input type="text" class="Name form-control">'
             + '</td>'
             + '<td  class="ExpectedInvoiceDate" td_type="date">'
@@ -235,7 +235,7 @@
         if (!empty) {
             $('.disable_on_save').prop('disabled', true);
             var contractID           = $('#showContractID').val();
-            var inputs               = $(this).parents("tr").find('input'); 
+            var inputs               = $(this).parents("tr").find('input');
             var invoiceID            = $(this).parents("tr").attr('id');
             var name                 = inputs.filter('.Name').val();
             var expectedInvoiceDate  = inputs.filter('.ExpectedInvoiceDate').val();
@@ -245,7 +245,7 @@
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
-                url: invoiceID ?  '/industrySales/invoice/'+invoiceID  :'/industrySales/'+contractID+'/invoice/',
+                url: invoiceID ?  sys_base_url+'/industrySales/invoice/'+invoiceID  :sys_base_url+'/industrySales/'+contractID+'/invoice/',
                 dataType: 'json',
                 type:invoiceID ? 'PUT' :'POST',
                 data: {
@@ -312,7 +312,7 @@
             $(this).closest('td').find("#yes").show('slow').delay(1000);
             $(this).closest('td').find("#no").show('slow').delay(1000);
         });
-        
+
     });
 
     $(document).on('click', '#yes', function () {
@@ -325,7 +325,7 @@
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
-                url: '/industrySales/invoice/'+invoice,
+                url: sys_base_url+'/industrySales/invoice/'+invoice,
                 dataType: 'json',
                 type: 'DELETE',
                 success: function (response) {
@@ -342,7 +342,7 @@
                         hideAfter: 3500,
                         stack: 6,
                     });
-                    
+
                 },
                 error: function (response){
                     var errors =  response.responseJSON.errors ;
@@ -356,12 +356,12 @@
                         });
                     })
                 }
-                
+
             });
         }else{
             $(this).parents('tr').remove();
         }
-        $('.disable_on_save').prop('disabled', false); 
+        $('.disable_on_save').prop('disabled', false);
     });
 
     $(document).on('click', '#no', function () {
@@ -410,7 +410,7 @@
             }
         });
         $(this).prop('disabled', false)
-        
+
     });
 
     $(document).on('click', '#cancel', function () {
@@ -428,7 +428,7 @@
         inputs.each(function () {
             $(this).parents("td").html($(this).val());
         });
-        
+
     });
 
 </script>

@@ -15,7 +15,7 @@ class CreateCustomersTable extends Migration
     {
         Schema::create('Customer', function (Blueprint $table) {
             $table->increments('CustomerID');
-            $table->string('Name')->unique();
+            $table->string('Name')/*->unique()*/;
             $table->integer('CustomerTypeID')->nullable()->default(null);
             $table->string('Contact')->nullable()->default(null);
             $table->string('Telephone')->nullable()->default(null);
