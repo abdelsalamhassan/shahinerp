@@ -125,13 +125,14 @@
                     </div>
                     <br>
                     <div class="panel-wrapper collapse in">
-                        <div class="panel-body">
+                        <div class="panel-body" style="min-height: 300px;">
                             <div class="table-wrap">
                                 <div class="table-responsive">
-                                    <table id="CustomersTable" class="table table-condensed table-hover table-bordered display txt-center">
+                                    <table id="CustomersTable" class="table table-condensed table-hover table-bordered display txt-center" style="width: 100%;height:100%;">
                                         <thead class="bg-primary txt-light">
                                         <tr>
                                             <th>#</th>
+                                            <th>ID</th>
                                             <th>Customer Name</th>
                                             <th>Customer Type</th>
                                             <th>Customer Currency</th>
@@ -143,7 +144,7 @@
                                             {{-- <th>Fax </th> --}}
                                             <th>Cell/Mobile </th>
                                             <th>Email </th>
-                                            {{--<th>Options</th>--}}
+                                            <th>Options</th>
                                         </tr>
                                         </thead>
 
@@ -154,7 +155,7 @@
                                         @forelse($customers as $customer)
                                             <tr>
                                                 <td>{{$loop->iteration}}</td>
-                                                {{--<td>{{$customer->customer_id }}</td>--}}
+                                                <td>{{$customer->customer_id }}</td>
                                                 <td>{{$customer->Name}}</td>
                                                 <td>@if($customer->customerType){{$customer->customerType->Name}}@endif</td>
                                                 <td>@if($customer->currency){{$customer->currency->Name}}@endif</td>
@@ -310,16 +311,18 @@
                 lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
                 processing: true,
                 serverSide: true,
-                ajax: sys_base_url+'/industrySales/customers',
+                ajax: window.location.href,//sys_base_url+'/industrySales/customers',
                 columns: [
-                    {data: 'DT_RowIndex ', name: 'DT_RowIndex ' },
+                    {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData:1, searchable:false },
+                    {data: 'CustomerID', name: 'CustomerID',visible:false},
                     {data: 'Name', name: 'Name'},
-                    {data: 'customer_Type.Name', name: 'customerType.Name'},
+                    {data: 'customerType.Name', name: 'customerType.Name'},
                     {data: 'currency.Name', name: 'currency.Name'},
                     {data: 'Contact', name: 'Contact'},
                     {data: 'Telephone', name: 'Telephone'},
                     {data: 'Mobile', name: 'Mobile'},
-                    {data: 'Email', name: 'Email'}
+                    {data: 'Email', name: 'Email'},
+                    {data: 'tbl_options', name: 'tbl_options'}
                 ]
             });
         });

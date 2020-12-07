@@ -2,11 +2,13 @@
 
 namespace Modules\Strumis\Http\Controllers;
 
+use function csrf_field;
 use function dd;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
+use function method_field;
 use Modules\Strumis\Entities\Currency;
 use Modules\Strumis\Entities\Customer;
 use Modules\Strumis\Entities\LookupValue;
@@ -29,18 +31,40 @@ class CustomerController extends Controller
         $currencies     = Currency::all();
         $paymentTerms   = PaymentTerm::all();
         $taxCodes       = TaxCode::all();
-        $customers      = Customer::with(['customerType','currency'])->latest()->get();
+        $customers      = Customer::with(['customerType','currency'])->latest()/*->select('Customer.*')*/->get();//->get();
         $customerTypes  = LookupValue::whereHas('lookup',function ($query){
             $query->where('Name','=','CUSTOMERTYPE');
         })->get();
 //        dd(
 //            compact(['pageTitle','customerTypes','currencies','paymentTerms','taxCodes','customers'])
 //        );
+
         if(request()->ajax()){
             return DataTables::of($customers)
+                ->editColumn('customerType.Name', function($customer){
+                    if($customer->customerType){
+                        return $customer->customerType->Name;
+                    }
+                    return '';
+                })
+                ->addColumn('tbl_options', function ($customer) {
+                    return '
+                        <a href="'.url('/industrySales/customer').'/'.$customer->CustomerID.'">
+                            <button class="btn btn-primary btn-icon-anim btn-square btn-xsm"><i class="fa fa-folder-open"></i></button>
+                        </a>
+                        <form class="inline-block" method="post" action="'.url('/industrySales/customer').'/'.$customer->CustomerID.'">'
+                            .csrf_field()
+                            .method_field('Delete').'
+                            <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm result btn-delete-item">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </form>';
+                })
+                ->rawColumns(['tbl_options'])
                 ->addIndexColumn()
                 ->make(true);
         }
+//        $customers = $customers->get();
         return view('strumis::customers.index',compact(['pageTitle','customerTypes','currencies','paymentTerms','taxCodes','customers']));
     }
 
