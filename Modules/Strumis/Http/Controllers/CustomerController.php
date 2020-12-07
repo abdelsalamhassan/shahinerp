@@ -31,13 +31,10 @@ class CustomerController extends Controller
         $currencies     = Currency::all();
         $paymentTerms   = PaymentTerm::all();
         $taxCodes       = TaxCode::all();
-        $customers      = Customer::with(['customerType','currency'])->latest()/*->select('Customer.*')*/->get();//->get();
+        $customers      = Customer::with(['customerType','currency']);
         $customerTypes  = LookupValue::whereHas('lookup',function ($query){
             $query->where('Name','=','CUSTOMERTYPE');
         })->get();
-//        dd(
-//            compact(['pageTitle','customerTypes','currencies','paymentTerms','taxCodes','customers'])
-//        );
 
         if(request()->ajax()){
             return DataTables::of($customers)
@@ -64,18 +61,9 @@ class CustomerController extends Controller
                 ->addIndexColumn()
                 ->make(true);
         }
-//        $customers = $customers->get();
-        return view('strumis::customers.index',compact(['pageTitle','customerTypes','currencies','paymentTerms','taxCodes','customers']));
+        return view('strumis::customers.index',compact(['pageTitle','customerTypes','currencies','paymentTerms','taxCodes']));//,'customers'
     }
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
-//    public function create()
-//    {
-//        return view('strumis::create');
-//    }
 
     /**
      * Store a newly created resource in storage.
@@ -84,7 +72,6 @@ class CustomerController extends Controller
      */
     public function store(Request $request)
     {
-//         dd($request->all());
          if (!Auth::user()->hasPermission('Strumis Customer', 'Create')) {
              abort(403);
          }
@@ -148,7 +135,7 @@ class CustomerController extends Controller
         $pageTitle = 'Customer Info';
         $customer->load(['customerType','currency','addresses','paymentTerms','taxCode','attachments']);
         if($request->ajax()){
-            return \response()->json(['customer'=>$customer,'status'=>1]);
+            return response()->json(['customer'=>$customer,'status'=>1]);
         }
         return view('strumis::customers.show',compact(['pageTitle','customer']));
     }

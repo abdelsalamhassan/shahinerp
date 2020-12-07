@@ -22,8 +22,7 @@
                 <div class="panel-body">
                     <div class="table-wrap">
                         <div class="table-responsive">
-                            <table id="datable_1"
-                                   class="table table-condensed table-hover table-bordered display txt-center">
+                            <table id="ContractsTable" class="table table-condensed table-hover table-bordered display txt-center">
                                 <thead class="bg-primary txt-light">
                                 <tr>
                                     <th>#</th>
@@ -41,6 +40,9 @@
                                 </thead>
 
                                 <tbody>
+                                @php
+                                    /*
+                                @endphp
                                 @forelse($contracts as $contract)
                                 <tr>
                                     <td>{{$loop->iteration}}</td>
@@ -69,6 +71,9 @@
                                 </tr>
                                 @empty
                                 @endforelse
+                                @php
+                                    */
+                                @endphp
                                 </tbody>
                             </table>
                         </div>
@@ -102,6 +107,98 @@
                         return false;
                     }
                 });
+            });
+
+            $('table#ContractsTable').dataTable( {
+                dom: 'Blfrtip',
+                buttons: [
+                    //Copy Table
+                    {
+                        extend:    'copyHtml5',
+                        text:      '<i class="fa fa-copy"></i>',
+                        titleAttr: 'Copy'
+                    },
+                    //EXCEl Sheet
+                    {
+                        extend:    'excelHtml5',
+                        text:      '<i class="fa fa-file-excel-o"></i>',
+                        titleAttr: 'Excel'
+                    },
+                    //CSV Sheet
+                    //     {
+                    //         extend:    'csvHtml5',
+                    //         text:      '<i class="fa fa-file-o"></i>',
+                    //         titleAttr: 'CSV'
+                    //     },
+                    //PDF FILE
+                    // {
+                    //     extend:    'pdfHtml5',
+                    //     text:      '<i class="fa fa-file-pdf-o"></i>',
+                    //     titleAttr: 'PDF',
+                    //     orientation: 'landscape',
+                    //     pageSize: 'LEGAL',
+                    //     image: 'http://al-shahin.lo/img/logo.png',
+                    //     width: 150,
+                    //     opacity: 0.5,
+                    //     messageTop: 'PDF created by Buttons for DataTables.',
+                    //     filename: 'Data export',
+                    //     defaultStyle: {
+                    //        font: 'ArefRuqaa'
+                    //     }
+                    // },
+                    //PRINT Table
+                    {
+                        extend: 'print',
+                        text: '<i class="fa fa-print"></i>',
+                        exportOptions: {
+                            columns: ':visible'
+                        },
+                        customize: function ( win ) {
+                            $(win.document.body)
+                                .css( 'font-size', '10pt' )
+                        }
+                    },
+                    //JSON Collection
+                    {
+                        text: '<i class="fa fa-file-code-o"></i>',
+                        titleAttr: 'JSON Collection',
+                        action: function ( e, dt, button, config ) {
+                            var data = dt.buttons.exportData();
+
+                            $.fn.dataTable.fileSave(
+                                new Blob( [ JSON.stringify( data ) ] ),
+                                'Export.json'
+                            );
+                        }
+                    },
+                    //HIDE Colmuns
+                    {
+                        extend:    'colvis',
+                        colvis: 'Change columns',
+                        columnText: function ( dt, idx, title ) {
+                            return (idx+1)+': '+title;
+                        },
+                        text:      '<i class="fa fa-spin fa-eye-slash"></i>',
+                        titleAttr: 'Column visibility'
+                    },
+
+                ],
+                stateSave: true,
+                lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
+                processing: true,
+                serverSide: true,
+                ajax: window.location.href,
+                columns: [
+                    {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData:1, searchable:false },
+                    {data: 'ContractID', name: 'ContractID',visible:false},
+                    {data: 'Name', name: 'Name'},
+                    {data: 'Description', name: 'Description'},
+                    {data: 'customer.Name', name: 'customer.Name'},
+                    {data: 'project.Name', name: 'project.Name'},
+                    {data: 'enquiry.Name', name: 'enquiry.Name'},
+                    {data: 'tbl_options', name: 'tbl_options'}
+                ],
+                order: [[ 1, "desc" ]]
             });
         });
     </script>

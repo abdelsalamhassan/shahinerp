@@ -323,7 +323,8 @@
                     {data: 'Mobile', name: 'Mobile'},
                     {data: 'Email', name: 'Email'},
                     {data: 'tbl_options', name: 'tbl_options'}
-                ]
+                ],
+                order: [[ 1, "desc" ]]
             });
         });
     </script>

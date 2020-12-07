@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Auth;
 use Modules\Strumis\Entities\Customer;
 use Modules\Strumis\Entities\Enquiry;
 use Modules\Strumis\Entities\LookupValue;
+use Yajra\DataTables\Facades\DataTables;
 
 class EnquiryController extends Controller
 {
@@ -19,21 +20,39 @@ class EnquiryController extends Controller
      */
     public function index()
     {
-//        dd(Enquiry::nextName());
         $pageTitle = 'Enquiry';
-        $enquiries = Enquiry::with(['customer','category','bidStatus','status','attachments','address','salesArea','buildingType'])->latest()->get();
-//        dd($enquiries);
-        return view('strumis::enquiry.index',compact(['pageTitle','enquiries']));
+        $enquiries = Enquiry::with(['customer']);
+//        $enquiries = Enquiry::with(['customer','category','bidStatus','status','attachments','address','salesArea','buildingType'])->latest()->get();
+        if(request()->ajax()){
+            return DataTables::of($enquiries)
+                ->editColumn('customer.Name', function($enquiry){
+                    if($enquiry->customer){
+                        return $enquiry->customer->Name;
+                    }
+                    return 'New Enquiry';
+                })
+                ->addColumn('tbl_options', function ($enquiry) {
+                    return '
+                    <a href="'.url('/industrySales/enquiry').'/'.$enquiry->EnquiryID.'">
+                        <button class="btn btn-success btn-icon-anim btn-square btn-xsm"><i
+                                    class="fa fa-folder-open"></i></button>
+                    </a>
+                    <form class="inline-block" method="post" action="'.url('/industrySales/enquiry').'/'.$enquiry->EnquiryID.'"> '
+                        .csrf_field()
+                        .method_field('Delete').'
+                        <button type="button"
+                                class="btn btn-danger btn-icon-anim btn-square btn-xsm result btn-delete-item">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                    </form>';
+                })
+                ->rawColumns(['tbl_options'])
+                ->addIndexColumn()
+                ->make(true);
+        }
+        return view('strumis::enquiry.index',compact(['pageTitle']));//,'enquiries'
     }
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
-//    public function create()
-//    {
-//        return view('strumis::create');
-//    }
 
     /**
      * Store a newly created resource in storage.
@@ -42,7 +61,6 @@ class EnquiryController extends Controller
      */
     public function store(Request $request)
     {
-//         dd($request->all());
          if (!Auth::user()->hasPermission('Strumis enquiry', 'Create')) {
              abort(403);
          }
@@ -72,7 +90,6 @@ class EnquiryController extends Controller
      */
     public function enquiryDetails(Request $request,Enquiry $enquiry)
     {
-//        dd($request->all());
         if (!(Auth::user()->hasPermission('Strumis enquiry', 'Create') || ($enquiry->CustomerID && Auth::user()->hasPermission('Strumis enquiry', 'Update')))) {
             abort(403);
         }
@@ -273,7 +290,6 @@ class EnquiryController extends Controller
         $customers = Customer::latest()->get();
         $addresses = ($enquiry->CustomerID)?$enquiry->customer->addresses:[];
 
-//        dd(compact(['pageTitle','enquiry','categories','bidStatuses','openStatuses','salesAreas','buildingTypes','customers','addresses']));
         return view('strumis::enquiry.show',compact(['pageTitle','enquiry','categories','bidStatuses','openStatuses','salesAreas','buildingTypes','customers','addresses']));
     }
 

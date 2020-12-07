@@ -16,6 +16,7 @@ use Modules\Strumis\Entities\Project;
 use Modules\Strumis\Entities\Contract;
 use Modules\Strumis\Entities\Customer;
 use Modules\Strumis\Entities\LookupValue;
+use Yajra\DataTables\Facades\DataTables;
 
 class ContractController extends Controller
 {
@@ -27,8 +28,52 @@ class ContractController extends Controller
     {
 
         $pageTitle = 'Contract Managment';
-        $contracts = Contract::with(['customer','enquiry','project','attachments','itemLocation.address','status','phaseSource','lotSource'])->latest()->get();
-        return view('strumis::contract.index',compact(['pageTitle','contracts']));
+//        $contracts = Contract::with(['customer','enquiry','project','attachments','itemLocation.address','status','phaseSource','lotSource'])->latest()->get();
+        $contracts = Contract::with(['customer','enquiry','project']);
+
+        if(request()->ajax()){
+            return DataTables::of($contracts)
+                ->editColumn('Name', function($contract){
+                    return $contract->customer?$contract->Name:"New Contract";
+                })
+                ->editColumn('customer.Name', function($contract){
+                    if($contract->customer){
+                        return $contract->customer->Name;
+                    }
+                    return '';
+                })
+                ->editColumn('project.Name', function($contract){
+                    if($contract->project){
+                        return $contract->project->Name;
+                    }
+                    return '';
+                })
+                ->editColumn('enquiry.Name', function($contract){
+                    if($contract->enquiry){
+                        return $contract->enquiry->Name;
+                    }
+                    return '';
+                })
+                ->addColumn('tbl_options', function ($contract) {
+                    return '
+                        <a href="'.url('/industrySales/contract').'/'.$contract->ContractID.'">
+                            <button class="btn btn-success btn-icon-anim btn-square btn-xsm"><i class="fa fa-folder-open"></i></button>
+                        </a>
+                        <form class="inline-block frm_del_vClassification" method="post" action="'.url('/industrySales/contract').'/'.$contract->ContractID.'">'
+                            .csrf_field()
+                            .method_field('Delete').'
+                            <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm result">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </form>';
+
+
+                })
+                ->rawColumns(['tbl_options'])
+                ->addIndexColumn()
+                ->make(true);
+        }
+        return view('strumis::contract.index',compact(['pageTitle']));//,'contracts'
     }
 
     /**
