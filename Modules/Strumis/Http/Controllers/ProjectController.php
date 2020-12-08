@@ -22,15 +22,6 @@ class ProjectController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
-    public function create()
-    {
-        return view('strumis::create');
-    }
-
-    /**
      * Store a newly created resource in storage.
      * @param Request $request
      * @return Response
@@ -55,9 +46,9 @@ class ProjectController extends Controller
         ]);
 
         if($project->save()){
-            return \response()->json(['status'=>1,'project'=>$project,'message'=>'Project Added Successfully']);
+            return response()->json(['status'=>1,'project'=>$project,'message'=>'Project Added Successfully']);
         }else{
-            return \response()->json(['status'=>0,'message'=>'Failed To Add Project']);
+            return response()->json(['status'=>0,'message'=>'Failed To Add Project']);
         }
     }
 

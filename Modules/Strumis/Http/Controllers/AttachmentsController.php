@@ -17,16 +17,6 @@ use Modules\Strumis\Entities\SystemObjectAttachment;
 class AttachmentsController extends Controller
 {
     /**
-     * Display a listing of the resource.
-     * @return Response
-     */
-    /*public function index()
-    {
-        return view('strumis::index');
-    }*/
-
-
-    /**
      * Store a newly created resource in storage.
      * @param Request $request
      * @return Response
@@ -63,7 +53,7 @@ class AttachmentsController extends Controller
                      }
                  }
              ],
-             'attachment'       => 'required|file',
+             'attachment'       => 'required|file|max:2048',
 
          ]);
         $fileName   = $request->file('attachment')->getClientOriginalName();
@@ -98,18 +88,6 @@ class AttachmentsController extends Controller
         }
         return Storage::download($attachment->FileImage,$attachment->Name);
     }
-
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Response
-     */
-/*    public function show(Attachment $attachment)
-    {
-        return view('strumis::show');
-    }*/
-
-
 
     /**
      * Remove the specified resource from storage.

@@ -14,10 +14,10 @@
 Route::prefix('industrySales')->middleware(['auth', 'isActive'])->group(function() {
 
     Route::get('/', 'StrumisController@index');
-    Route::get('/wizard', 'StrumisController@wizard');
+   /* Route::get('/wizard', 'StrumisController@wizard');
     Route::get('/testdata', 'StrumisController@testData');
     Route::get('/download/{attachment}', 'StrumisController@create');
-    Route::get('/transfer/{attachment}', 'StrumisController@store');
+    Route::get('/transfer/{attachment}', 'StrumisController@store');*/
 
     Route::get('/customers','CustomerController@index');
     Route::get('/customer_addresses/{customer}','CustomerController@customerAddresses');

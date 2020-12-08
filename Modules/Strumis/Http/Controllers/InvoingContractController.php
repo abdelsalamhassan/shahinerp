@@ -21,7 +21,7 @@ class InvoingContractController extends Controller
      */
     public function addInvoicing(Request $request ,Contract $contract)
     {
-        if (!Auth::user()->hasPermission('Strumis Contract', 'Create')) {
+        if(!(Auth::user()->hasPermission('Strumis Contract', 'Create') || Auth::user()->hasPermission('Strumis Contract', 'Update'))) {
             abort(403);
         }
         $request->validate([
@@ -42,9 +42,9 @@ class InvoingContractController extends Controller
                     'CreatedBy' =>Auth::user()->name,
                 ]);
                 $invoiceDetail->save();
-                $contract->ContractValue +=  $invoiceDetail->ExpectedInvoiceValue ; 
-                $contract->ContractOriginalValue += $invoiceDetail->ActualInvoiceValue  ; 
-                $contract->ContractInvoicedValue = $contract->ContractValue - $contract->ContractOriginalValue ; 
+                $contract->ContractValue +=  $invoiceDetail->ExpectedInvoiceValue ;
+                $contract->ContractOriginalValue += $invoiceDetail->ActualInvoiceValue  ;
+                $contract->ContractInvoicedValue = $contract->ContractValue - $contract->ContractOriginalValue ;
                 $contract->save();
             DB::commit();
             return response()->json(["data"=>$invoiceDetail->load(['contract']),"message"=>"Invoicing Detail Saved Successfully"]);
@@ -61,7 +61,7 @@ class InvoingContractController extends Controller
      */
     public function editInvoicing(Request $request,ContractInvoiceSchedule $invoiceDetail)
     {
-        if (!Auth::user()->hasPermission('Strumis Contract', 'Create')) {
+        if(!(Auth::user()->hasPermission('Strumis Contract', 'Create') || Auth::user()->hasPermission('Strumis Contract', 'Update'))) {
             abort(403);
         }
         $request->validate([
@@ -70,18 +70,18 @@ class InvoingContractController extends Controller
             'ExpectedInvoiceValue'       => 'required|numeric|min:0',
             'ActualInvoiceValue'         => 'required|numeric|min:0',
         ]);
-        
+
         try {
             ///////// calculation begin //////////
             DB::beginTransaction();
 
-                //remove old invoice value from total contract 
-                $invoiceDetail->contract->ContractValue -=  $invoiceDetail->ExpectedInvoiceValue ; 
-                $invoiceDetail->contract->ContractOriginalValue -= $invoiceDetail->ActualInvoiceValue  ; 
-                $invoiceDetail->contract->ContractInvoicedValue = $invoiceDetail->contract->ContractValue - $invoiceDetail->contract->ContractOriginalValue ; 
+                //remove old invoice value from total contract
+                $invoiceDetail->contract->ContractValue -=  $invoiceDetail->ExpectedInvoiceValue ;
+                $invoiceDetail->contract->ContractOriginalValue -= $invoiceDetail->ActualInvoiceValue  ;
+                $invoiceDetail->contract->ContractInvoicedValue = $invoiceDetail->contract->ContractValue - $invoiceDetail->contract->ContractOriginalValue ;
                 $invoiceDetail->contract->save();
 
-                //Edit invoice values 
+                //Edit invoice values
                 $invoiceDetail->Name = $request->Name;
                 $invoiceDetail->ExpectedInvoiceDate = Carbon::parse($request->ExpectedInvoiceDate);
                 $invoiceDetail->ExpectedInvoiceValue = $request->ExpectedInvoiceValue;
@@ -89,10 +89,10 @@ class InvoingContractController extends Controller
                 $invoiceDetail->UpdatedBy = Auth::user()->name;
                 $invoiceDetail->save();
 
-                //Add New Invoice Value For total contract 
-                $invoiceDetail->contract->ContractValue +=  $invoiceDetail->ExpectedInvoiceValue ; 
-                $invoiceDetail->contract->ContractOriginalValue += $invoiceDetail->ActualInvoiceValue  ; 
-                $invoiceDetail->contract->ContractInvoicedValue = $invoiceDetail->contract->ContractValue - $invoiceDetail->contract->ContractOriginalValue ; 
+                //Add New Invoice Value For total contract
+                $invoiceDetail->contract->ContractValue +=  $invoiceDetail->ExpectedInvoiceValue ;
+                $invoiceDetail->contract->ContractOriginalValue += $invoiceDetail->ActualInvoiceValue  ;
+                $invoiceDetail->contract->ContractInvoicedValue = $invoiceDetail->contract->ContractValue - $invoiceDetail->contract->ContractOriginalValue ;
                 $invoiceDetail->contract->save();
 
             DB::commit();
@@ -110,7 +110,7 @@ class InvoingContractController extends Controller
      */
     public function destroy(ContractInvoiceSchedule $invoiceDetail)
     {
-        if (!Auth::user()->hasPermission('Strumis Contract', 'Delete')) {
+        if(!(Auth::user()->hasPermission('Strumis Contract', 'Delete') || Auth::user()->hasPermission('Strumis Contract', 'Update'))) {
             abort(403);
         }
         $invoiceDetail->load(['contract']);
@@ -118,12 +118,12 @@ class InvoingContractController extends Controller
             ///////// calculation begin //////////
             DB::beginTransaction();
 
-              //remove Invoice Value For total contract 
-              $invoiceDetail->contract->ContractValue -=  $invoiceDetail->ExpectedInvoiceValue ; 
-              $invoiceDetail->contract->ContractOriginalValue -= $invoiceDetail->ActualInvoiceValue  ; 
-              $invoiceDetail->contract->ContractInvoicedValue = $invoiceDetail->contract->ContractValue - $invoiceDetail->contract->ContractOriginalValue ; 
+              //remove Invoice Value For total contract
+              $invoiceDetail->contract->ContractValue -=  $invoiceDetail->ExpectedInvoiceValue ;
+              $invoiceDetail->contract->ContractOriginalValue -= $invoiceDetail->ActualInvoiceValue  ;
+              $invoiceDetail->contract->ContractInvoicedValue = $invoiceDetail->contract->ContractValue - $invoiceDetail->contract->ContractOriginalValue ;
               $invoiceDetail->contract->save();
-              $contract = $invoiceDetail->contract ; 
+              $contract = $invoiceDetail->contract ;
               $invoiceDetail->delete();
 
             DB::commit();

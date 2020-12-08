@@ -20,6 +20,9 @@ class EnquiryController extends Controller
      */
     public function index()
     {
+        if (!(Auth::user()->hasPermission('Strumis Enquiry', 'Create') || Auth::user()->hasPermission('Strumis Enquiry', 'Read'))) {
+            abort(403);
+        }
         $pageTitle = 'Enquiry';
         $enquiries = Enquiry::with(['customer']);
 //        $enquiries = Enquiry::with(['customer','category','bidStatus','status','attachments','address','salesArea','buildingType'])->latest()->get();
@@ -261,7 +264,9 @@ class EnquiryController extends Controller
      */
     public function show(Enquiry $enquiry)
     {
-
+        if (!(Auth::user()->hasPermission('Strumis Enquiry', 'Create') || Auth::user()->hasPermission('Strumis Enquiry', 'Read') || Auth::user()->hasPermission('Strumis Enquiry', 'Update'))) {
+            abort(403);
+        }
         $pageTitle  = 'Enquiry Details';
         $categories = LookupValue::whereHas('lookup',function ($query){
             $query->where('Name','=','ENQUIRYCATEGORY');
@@ -294,35 +299,13 @@ class EnquiryController extends Controller
     }
 
     /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Response
-     */
-    public function edit(Enquiry $enquiry)
-    {
-        $pageTitle = 'Edit Enquiry';
-        return view('strumis::enquiry.edit',compact('pageTitle'));
-    }
-
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Response
-     */
-    public function update(Request $request, Enquiry $enquiry)
-    {
-        dd($request->all());
-    }
-
-    /**
      * Remove the specified resource from storage.
      * @param int $id
      * @return Response
      */
     public function destroy(Enquiry $enquiry)
     {
-        if (!Auth::user()->hasPermission('Strumis enquiry', 'Delete')) {
+        if (!Auth::user()->hasPermission('Strumis Enquiry', 'Delete')) {
             abort(403);
         }
         if ($enquiry->delete()) {

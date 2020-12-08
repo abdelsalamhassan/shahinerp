@@ -14,32 +14,13 @@ use Modules\Strumis\Entities\Customer;
 class AddressController extends Controller
 {
     /**
-     * Display a listing of the resource.
-     * @return Response
-     */
-//    public function index()
-//    {
-//        $pageTitle = 'Address';
-//        return view('strumis::addresses.index',compact('pageTitle'));
-//    }
-
-    /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
-//    public function create()
-//    {
-//        return view('strumis::create');
-//    }
-
-    /**
      * Store a newly created resource in storage.
      * @param Request $request
      * @return Response
      */
     public function store(Request $request)
     {
-        
+
          if (!Auth::user()->hasPermission('Strumis Address', 'Create')) {
              abort(403);
          }
@@ -122,15 +103,6 @@ class AddressController extends Controller
         }
     }
 
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Response
-     */
-//    public function show($id)
-//    {
-//        return view('strumis::show');
-//    }
 
     /**
      * Show the specified resource.
@@ -141,28 +113,6 @@ class AddressController extends Controller
     {
         return response()->json($address);
     }
-
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Response
-     */
-//    public function edit(CustomerAddress $customer_address)
-//    {
-//        $pageTitle = 'Edit Address';
-//        return view('strumis::addresses.edit',compact('pageTitle'));
-//    }
-
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Response
-     */
-//    public function update(Request $request , CustomerAddress $customer_address)
-//    {
-//        dd($request->all());
-//    }
 
     /**
      * Remove the specified resource from storage.

@@ -26,7 +26,9 @@ class ContractController extends Controller
      */
     public function index()
     {
-
+        if (!(Auth::user()->hasPermission('Strumis Contract', 'Create') || Auth::user()->hasPermission('Strumis Contract', 'Read'))) {
+            abort(403);
+        }
         $pageTitle = 'Contract Managment';
 //        $contracts = Contract::with(['customer','enquiry','project','attachments','itemLocation.address','status','phaseSource','lotSource'])->latest()->get();
         $contracts = Contract::with(['customer','enquiry','project']);
@@ -77,23 +79,15 @@ class ContractController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
-/*    public function create()
-    {
-        return view('strumis::contract.create');
-    }*/
-
-    /**
      * Store a newly created resource in storage.
      * @param Request $request
      * @return Response
      */
     public function store(Request $request)
     {
-        // dd($request->all());
-
+        if (!Auth::user()->hasPermission('Strumis Contract', 'Create')) {
+            abort(403);
+        }
         $contract = Contract::whereNull('customerID')->where('CreatedBy', auth()->user()->name)->latest()->first();
         if ($contract) {
             return redirect(url('/industrySales/contract/'.$contract->ContractID))->with('success_msg', 'You already have a new Contract');
@@ -120,7 +114,6 @@ class ContractController extends Controller
      */
     public function contractDetails(Request $request,Contract $contract)
     {
-//        dd($request->input());
         if (!(Auth::user()->hasPermission('Strumis Contract', 'Create') || ($contract->CustomerID && Auth::user()->hasPermission('Strumis Contract', 'Update')))) {
             abort(403);
         }
@@ -221,20 +214,12 @@ class ContractController extends Controller
             return back()->with('success_msg', 'Contract Data Has Been Saved Successfully');
         } catch (Exception $e) {
             DB::rollBack();
-            dd($e);
             return back()->withErrors(['error_msg' => 'Contract Save Process Failed'])->withInput();
         }
-
-        /*if($contract->push()){
-            return back()->with('success_msg', 'Contract Data Has Been Saved Successfully');
-        }else{
-            return back()->withErrors(['error_msg' => 'Contract Save Process Failed'])->withInput();
-        }*/
     }
 
     public function siteDetails(Request $request,Contract $contract)
     {
-//        dd($request->input());
         if (!(Auth::user()->hasPermission('Strumis Contract', 'Create') || ($contract->CustomerID && Auth::user()->hasPermission('Strumis Contract', 'Update')))) {
             abort(403);
         }
@@ -283,7 +268,6 @@ class ContractController extends Controller
             return redirect(url('/industrySales/contract/'.$contract->ContractID))->with('success_msg', 'Site Details Has Been Saved Successfully');
         } catch (Exception $e) {
             DB::rollBack();
-            dd($e);
             return back()->withErrors(['error_msg' => 'Site Details  Save Process Failed'])->withInput();
         }
     }
@@ -295,6 +279,9 @@ class ContractController extends Controller
      */
     public function show(Contract $contract)
     {
+        if (!Auth::user()->hasPermission('Strumis Contract', 'Read')) {
+            abort(403);
+        }
         $pageTitle = 'Contract Procedure';
         $contract->load(['customer.addresses','enquiry','project','attachments','itemLocation.address','status','phaseSource','lotSource','invoicingDetails']);
         $openStatuses   = LookupValue::whereHas('lookup',function ($query){
@@ -307,28 +294,6 @@ class ContractController extends Controller
             $query->where('Name','=','PHASELOTSOURCE');
         })->get();
         return view('strumis::contract.show',compact(['contract','pageTitle','openStatuses','customers','enquiries','projects','phaseSources']));
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Response
-     */
-    public function edit()
-    {
-        $pageTitle = 'Edit Contract';
-        return view('strumis::contract.edit',compact('pageTitle'));
-    }
-
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Response
-     */
-    public function update(Request $request, $id)
-    {
-        //
     }
 
     /**
