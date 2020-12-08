@@ -24,7 +24,7 @@ Route::prefix('industrySales')->middleware(['auth', 'isActive'])->group(function
     Route::post('/customer','CustomerController@store');
     Route::get('/customer/{customer}','CustomerController@show');
 //    Route::get('/customer/{customer}/edit','CustomerController@edit');
-//    Route::put('/customer/{customer}','CustomerController@update');
+    Route::put('/customer/{customer}','CustomerController@update');
     Route::delete('/customer/{customer}','CustomerController@destroy');
 
 //    Route::get('/addresses','AddressController@index');

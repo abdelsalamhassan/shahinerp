@@ -77,14 +77,14 @@ class CustomerController extends Controller
          }
 
          $request->validate([
-             'Name'                 => 'required|string',
+             'Name'                 => 'required|string|unique:Customer',
              'CustomerTypeID'       => [
                  'nullable',
                  'integer',
                  function ($attribute, $value, $fail) {
                      $customerType  = LookupValue::whereHas('lookup',function ($query){
                          $query->where('Name','=','CUSTOMERTYPE');
-                     })->where('LookupValueKey','=',$value);
+                     })->where('LookupValueKey','=',$value)->get();
                      if (count($customerType) !== 1) {
                          $fail($attribute.' Invalid Customer Type');
                      }
@@ -132,26 +132,18 @@ class CustomerController extends Controller
         if (!Auth::user()->hasPermission('Strumis Customer', 'Read')) {
             abort(403);
         }
-        $pageTitle = 'Customer Info';
+        $pageTitle      = 'Customer Info';
+        $currencies     = Currency::all();
+        $paymentTerms   = PaymentTerm::all();
+        $taxCodes       = TaxCode::all();
+        $customerTypes  = LookupValue::whereHas('lookup',function ($query){
+            $query->where('Name','=','CUSTOMERTYPE');
+        })->get();
         $customer->load(['customerType','currency','addresses','paymentTerms','taxCode','attachments']);
         if($request->ajax()){
             return response()->json(['customer'=>$customer,'status'=>1]);
         }
-        return view('strumis::customers.show',compact(['pageTitle','customer']));
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Response
-     */
-    public function edit(Customer $customer)
-    {
-        if (!Auth::user()->hasPermission('Strumis Customer', 'Update')) {
-            abort(403);
-        }
-        $pageTitle = 'Edit Customers';
-        return view('strumis::customers.edit' , compact('pageTitle'));
+        return view('strumis::customers.show',compact(['pageTitle','customer','customerTypes','currencies','paymentTerms','taxCodes']));
     }
 
     /**
@@ -165,7 +157,48 @@ class CustomerController extends Controller
         if (!Auth::user()->hasPermission('Strumis Customer', 'Update')) {
             abort(403);
         }
-        dd($request->all());
+        $request->validate([
+            'Name'                 => 'required|string|unique:Customer,Name,'.$customer->CustomerID.',CustomerID',
+            'CustomerTypeID'       => [
+                'nullable',
+                'integer',
+                function ($attribute, $value, $fail) {
+                    $customerType  = LookupValue::whereHas('lookup',function ($query){
+                        $query->where('Name','=','CUSTOMERTYPE');
+                    })->where('LookupValueKey','=',$value)->get();
+                    if (count($customerType) !== 1) {
+                        $fail($attribute.' Invalid Customer Type');
+                    }
+                }
+            ],
+            'CurrencyID'           => 'required|integer|exists:Currency,CurrencyID',
+            'ExternalReference'    => 'nullable|string',
+            'PaymentTermsID'       => 'nullable|integer|exists:PaymentTerms,PaymentTermsID',
+            'TaxCodeID'            => 'string|nullable|exists:TaxCode,TaxCodeID',
+            'Contact'              => 'string|nullable',
+            'Telephone'            => 'string|nullable',
+            'Fax'                  => 'string|nullable',
+            'Mobile'               => 'string|nullable',
+            'Email'                => 'string|nullable',
+        ]);
+        $customer->Name                 = $request->Name;
+        $customer->CustomerTypeID       = $request->CustomerTypeID;
+        $customer->CurrencyID           = $request->CurrencyID;
+        $customer->ExternalReference    = $request->ExternalReference;
+        $customer->PaymentTermsID       = $request->PaymentTermsID;
+        $customer->TaxCodeID            = $request->TaxCodeID;
+        $customer->Contact              = $request->Contact;
+        $customer->Telephone            = $request->Telephone;
+        $customer->Fax                  = $request->Fax;
+        $customer->Mobile               = $request->Mobile;
+        $customer->Email                = $request->Email;
+        $customer->UpdatedBy            = auth()->user()->name;
+
+        if ($customer->save()) {
+            return back()->with('success_msg', 'Customer Created Successfully');
+        } else {
+            return back()->withErrors(['error_msg' => 'Customer Creation Process Failed'])->withInput($request->input());
+        }
     }
 
     /**

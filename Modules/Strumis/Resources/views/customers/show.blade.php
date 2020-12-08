@@ -36,133 +36,137 @@
                             <div class="row">
                                 <div class="col-md-12">
                                     <div class="form-wrap">
-                                        <form class="form-horizontal" role="form">
-                                            <div class="form-body">
-                                                <h6 class="txt-dark capitalize-font"><i class="zmdi zmdi-account mr-10"></i>Person's Info</h6>
-                                                <hr class="light-grey-hr">
-                                                <div class="row">
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="control-label col-md-3">Customer ID:</label>
-                                                            <div class="col-md-9">
-                                                                <p class="form-control-static">{{$customer->CustomerID}}</p>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!--/span-->
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="control-label col-md-3">Customer Name:</label>
-                                                            <div class="col-md-9">
-                                                                <p class="form-control-static">{{$customer->Name}}</p>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!--/span-->
-                                                </div>
-                                                <!-- /Row -->
-                                                <div class="row">
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="control-label col-md-3">Customer Type:</label>
-                                                            <div class="col-md-9">
-                                                                <p class="form-control-static">@if($customer->customerType){{$customer->customerType->Name}}@endif</p>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!--/span-->
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="control-label col-md-3">Customer Currency:</label>
-                                                            <div class="col-md-9">
-                                                                <p class="form-control-static">@if($customer->currency){{$customer->currency->Name}}@endif</p>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!--/span-->
-                                                </div>
-                                                <!-- /Row -->
-                                                <div class="row">
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="control-label col-md-3">Telephone:</label>
-                                                            <div class="col-md-9">
-                                                                <p class="form-control-static">{{$customer->Telephone}}</p>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!--/span-->
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="control-label col-md-3">Cell/Mobile:</label>
-                                                            <div class="col-md-9">
-                                                                <p class="form-control-static">{{$customer->Mobile}}</p>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!--/span-->
-                                                </div>
-                                                <!-- /Row -->
+                                        <form action="{{url('/industrySales/customer')}}/{{$customer->CustomerID}}" method="POST" >
+                                            @csrf
+                                            @method('PUT')
 
-                                                <div class="seprator-block"></div>
-
-                                                <h6 class="txt-dark capitalize-font"><i class="zmdi zmdi-account-box mr-10"></i>External Reference</h6>
-                                                <hr class="light-grey-hr">
-                                                <div class="row">
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="control-label col-md-3">External Reference:</label>
-                                                            <div class="col-md-9">
-                                                                <p class="form-control-static">{{$customer->ExternalReference}}</p>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="control-label col-md-3">Default Payment Terms:</label>
-                                                            <div class="col-md-9">
-                                                                <p class="form-control-static">@if($customer->paymentTerms){{$customer->paymentTerms->Name}}@endif</p>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!--/span-->
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="control-label col-md-3">Contact:</label>
-                                                            <div class="col-md-9">
-                                                                <p class="form-control-static">{{$customer->Contact}}</p>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!--/span-->
-                                                </div>
-                                                <!-- /Row -->
-                                                <div class="row">
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="control-label col-md-3">Fax:</label>
-                                                            <div class="col-md-9">
-                                                                <p class="form-control-static">{{$customer->Fax}}</p>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!--/span-->
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="control-label col-md-3">Email:</label>
-                                                            <div class="col-md-9">
-                                                                <p class="form-control-static">{{$customer->Email}}</p>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!--/span-->
-                                                </div>
-                                            </div>
-
+                                            @include('strumis::customers.customerForm')
                                         </form>
                                     </div>
+                                    {{--<div class="form-body">
+										<h6 class="txt-dark capitalize-font"><i class="zmdi zmdi-account mr-10"></i>Person's Info</h6>
+										<hr class="light-grey-hr">
+										<div class="row">
+											<div class="col-md-6">
+												<div class="form-group">
+													<label class="control-label col-md-3">Customer ID:</label>
+													<div class="col-md-9">
+														<p class="form-control-static">{{$customer->CustomerID}}</p>
+													</div>
+												</div>
+											</div>
+											<!--/span-->
+											<div class="col-md-6">
+												<div class="form-group">
+													<label class="control-label col-md-3">Customer Name:</label>
+													<div class="col-md-9">
+														<p class="form-control-static">{{$customer->Name}}</p>
+													</div>
+												</div>
+											</div>
+											<!--/span-->
+										</div>
+										<!-- /Row -->
+										<div class="row">
+											<div class="col-md-6">
+												<div class="form-group">
+													<label class="control-label col-md-3">Customer Type:</label>
+													<div class="col-md-9">
+														<p class="form-control-static">@if($customer->customerType){{$customer->customerType->Name}}@endif</p>
+													</div>
+												</div>
+											</div>
+											<!--/span-->
+											<div class="col-md-6">
+												<div class="form-group">
+													<label class="control-label col-md-3">Customer Currency:</label>
+													<div class="col-md-9">
+														<p class="form-control-static">@if($customer->currency){{$customer->currency->Name}}@endif</p>
+													</div>
+												</div>
+											</div>
+											<!--/span-->
+										</div>
+										<!-- /Row -->
+										<div class="row">
+											<div class="col-md-6">
+												<div class="form-group">
+													<label class="control-label col-md-3">Telephone:</label>
+													<div class="col-md-9">
+														<p class="form-control-static">{{$customer->Telephone}}</p>
+													</div>
+												</div>
+											</div>
+											<!--/span-->
+											<div class="col-md-6">
+												<div class="form-group">
+													<label class="control-label col-md-3">Cell/Mobile:</label>
+													<div class="col-md-9">
+														<p class="form-control-static">{{$customer->Mobile}}</p>
+													</div>
+												</div>
+											</div>
+											<!--/span-->
+										</div>
+										<!-- /Row -->
+
+										<div class="seprator-block"></div>
+
+										<h6 class="txt-dark capitalize-font"><i class="zmdi zmdi-account-box mr-10"></i>External Reference</h6>
+										<hr class="light-grey-hr">
+										<div class="row">
+											<div class="col-md-6">
+												<div class="form-group">
+													<label class="control-label col-md-3">External Reference:</label>
+													<div class="col-md-9">
+														<p class="form-control-static">{{$customer->ExternalReference}}</p>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="row">
+											<div class="col-md-6">
+												<div class="form-group">
+													<label class="control-label col-md-3">Default Payment Terms:</label>
+													<div class="col-md-9">
+														<p class="form-control-static">@if($customer->paymentTerms){{$customer->paymentTerms->Name}}@endif</p>
+													</div>
+												</div>
+											</div>
+											<!--/span-->
+											<div class="col-md-6">
+												<div class="form-group">
+													<label class="control-label col-md-3">Contact:</label>
+													<div class="col-md-9">
+														<p class="form-control-static">{{$customer->Contact}}</p>
+													</div>
+												</div>
+											</div>
+											<!--/span-->
+										</div>
+										<!-- /Row -->
+										<div class="row">
+											<div class="col-md-6">
+												<div class="form-group">
+													<label class="control-label col-md-3">Fax:</label>
+													<div class="col-md-9">
+														<p class="form-control-static">{{$customer->Fax}}</p>
+													</div>
+												</div>
+											</div>
+											<!--/span-->
+											<div class="col-md-6">
+												<div class="form-group">
+													<label class="control-label col-md-3">Email:</label>
+													<div class="col-md-9">
+														<p class="form-control-static">{{$customer->Email}}</p>
+													</div>
+												</div>
+											</div>
+											<!--/span-->
+										</div>
+									</div>
+--}}
                                 </div>
                             </div>
                         </div>

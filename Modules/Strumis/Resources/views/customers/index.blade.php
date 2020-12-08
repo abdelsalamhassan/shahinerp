@@ -20,96 +20,15 @@
                     </div>
                     <div  id="collapse_1" class="panel-wrapper collapse in">
                         <div  class="panel-body">
+
                             <div class="form-wrap">
                                 <form action="{{url('/industrySales/customer')}}" method="POST" >
                                     @csrf
                                     @method('POST')
-                                    <div class="row">
-                                        <div class="form-group col-md-6">
-                                            <label for="">Customer Name</label>
-                                            <input type="text" name="Name"  class="form-control input-sm" value="{{old('Name')}}" required>
-                                        </div>
-                                        <div class="form-group col-md-6">
-                                            <label for="">Customer Type</label>
-
-                                            <select class="optional form-control demoselect" name="CustomerTypeID" id="CustomerTypeID">
-                                                <option></option>
-                                                @forelse($customerTypes as $customerType)
-                                                    <option value="{{$customerType->LookupValueKey}}" @if(old('CustomerTypeID') == $customerType->LookupValueKey || $customerType->default) selected @endif>{{$customerType->Name}}</option>
-                                                    @empty
-                                                @endforelse
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="form-group col-md-6">
-                                            <label for="">Customer Currency</label>
-                                            <select class="optional form-control demoselect" name="CurrencyID" id="CurrencyID" required>
-                                                <option></option>
-                                                @forelse($currencies as $currency)
-                                                    <option value="{{$currency->CurrencyID}}" @if($currency->CurrencyID == old('CurrencyID') || $currency->Name =="SAR") selected @endif>{{$currency->Name}}</option>
-                                                @empty
-                                                @endforelse
-                                            </select>
-                                        </div>
-                                        <div class="form-group col-md-6">
-                                            <label for=""> External Reference</label>
-                                            <input type="text" name="ExternalReference"  class="form-control input-sm" value="{{old('ExternalReference')}}">
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="form-group col-md-6">
-                                            <label for="">Default Payment Terms</label>
-                                            <select class="optional form-control demoselect" name="PaymentTermsID" id="PaymentTermsID">
-                                                <option></option>
-                                                @forelse($paymentTerms as $paymentTerm)
-                                                    <option value="{{$paymentTerm->PaymentTermsID}}" @if($paymentTerm->PaymentTermsID == old('PaymentTermsID')) selected @endif>{{$paymentTerm->Name}}</option>
-                                                @empty
-                                                @endforelse
-                                            </select>
-                                        </div>
-                                        <div class="form-group col-md-6">
-                                            <label for="">Default Tax Code</label>
-                                            <select class="optional form-control demoselect" name="TaxCodeID" id="TaxCodeID">
-                                                <option></option>
-                                                @forelse($taxCodes as $taxCode)
-                                                    <option value="{{$taxCode->TaxCodeID}}" @if($taxCode->TaxCodeID == old('TaxCodeID')) selected @endif>{{$taxCode->Name}}</option>
-                                                @empty
-                                                @endforelse
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="form-group col-md-6">
-                                            <label for="">Contact</label>
-                                            <input type="text" name="Contact"  class="form-control input-sm" value="{{old('Contact')}}" required>
-                                        </div>
-                                        <div class="form-group col-md-6">
-                                            <label for="">Telephone</label>
-                                            <input type="number" name="Telephone"  class="form-control input-sm" value="{{old('Telephone')}}">
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="form-group col-md-4">
-                                            <label for="">Fax</label>
-                                            <input type="text" name="Fax"  class="form-control input-sm" value="{{old('Fax')}}">
-                                        </div>
-                                        <div class="form-group col-md-4">
-                                            <label for="">Cell/Mobile</label>
-                                            <input type="number" name="Mobile"  class="form-control input-sm" value="{{old('Mobile')}}">
-                                        </div>
-                                        <div class="form-group col-md-4">
-                                            <label for="">Email</label>
-                                            <input type="email" name="Email"  class="form-control input-sm" value="{{old('Email')}}">
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="form-group pt-30 col-md-2">
-                                            <button type="submit" class="glyphicon glyphicon-plus btn btn-primary ">Add</button>
-                                        </div>
-                                    </div>
+                                    @include('strumis::customers.customerForm')
                                 </form>
                             </div>
+
                         </div>
                     </div>
                 </div>
