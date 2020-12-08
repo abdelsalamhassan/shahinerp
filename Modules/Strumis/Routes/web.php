@@ -52,7 +52,9 @@ Route::prefix('industrySales')->middleware(['auth', 'isActive'])->group(function
     Route::post('/contractSiteDetails/{contract}','ContractController@siteDetails');
 
 
+    Route::get('/projects','ProjectController@index');
     Route::post('/project','ProjectController@store');
+    Route::delete('/project/{project}','ProjectController@destroy');
 
 //    Route::get('/attachments','AttachmentsController@index');
     Route::get('/attachment/{attachment}/download','AttachmentsController@download');

@@ -40,8 +40,8 @@
                                                         <div class="col-sm-5">
                                                             <div class="input-group">
                                                                 <div class="input-group-addon"><i class="fa  fa-spin fa-money"></i></div>
-                                                                <input type="number" min="0" name="ContractValue" id="ContractValue" class="form-control col-md-6" value="{{old('ContractValue',$contract->ContractValue)}}" readonly>
-                                                                <div class="input-group-addon">SAR</i></div>
+                                                                <input type="number" min="0" name="ContractValue" id="ContractValue" class="form-control col-md-6" value="{{$contract->invoicingDetails()->sum('ExpectedInvoiceValue')/*old('ContractValue',$contract->ContractValue)*/}}" readonly>
+                                                                <div class="input-group-addon">SAR</div>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -53,8 +53,8 @@
                                                         <div class="col-sm-5">
                                                             <div class="input-group">
                                                                 <div class="input-group-addon"><i class="fa fa-spin fa-money"></i></div>
-                                                                <input type="number" min="0" name="ContractOriginalValue" id="ContractOriginalValue" class="form-control input-sm" value="{{old('ContractOriginalValue',$contract->ContractOriginalValue)}}" readonly>
-                                                                <div class="input-group-addon">SAR</i></div>
+                                                                <input type="number" min="0" name="ContractOriginalValue" id="ContractOriginalValue" class="form-control input-sm" value="{{$contract->invoicingDetails()->sum('ActualInvoiceValue')/*old('ContractOriginalValue',$contract->ContractOriginalValue)*/}}" readonly>
+                                                                <div class="input-group-addon">SAR</div>
 
                                                             </div>
                                                         </div>
@@ -69,14 +69,14 @@
                                                             <div class="input-group">
                                                                 <div class="input-group-addon"><i class="fa fa-spin fa-money"></i></div>
                                                                 <input type="number" min="0" name="ContractInvoicedValue" id="ContractInvoicedValue" class="form-control input-sm" value="{{old('ContractInvoicedValue',$contract->ContractInvoicedValue)}}" readonly>
-                                                                <div class="input-group-addon">SAR</i></div>
+                                                                <div class="input-group-addon">SAR</div>
                                                             </div>
                                                         </div>
                                                     </div>
                                             </div>
                                         </div>
 
-                                        <hr class="light-grey-hr">  
+                                        <hr class="light-grey-hr">
 
                                 </div>
                             </form>
@@ -120,7 +120,7 @@
                                 </div>
                             </div>
                         </div>
-                      
+
                 </div>
             </div>
             <br>

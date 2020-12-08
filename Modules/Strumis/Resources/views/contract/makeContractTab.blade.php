@@ -202,19 +202,7 @@
             </div>
             <div class="modal-body">
                 <div class="form-wrap">
-                    <form action="{{url('/industrySales/project/')}}" method="post">
-                        <div class="form-group">
-                            <label class="control-label mb-10 text-left">Name</label>
-                            <input name="project_name" id="project_name" type="text" class="form-control input-sm" value="" required>
-                        </div>
-                        <div class="form-group">
-                            <label class="control-label mb-10 text-left">Description</label>
-                            <input name="project_description" id="project_description" type="text" class="form-control input-sm" value="" required>
-                        </div>
-                        <div class="form-group mb-0">
-                            <button type="button" id="modal_add_project_btn" class="btn btn-primary btn-icon-anim">Save</button>
-                        </div>
-                    </form>
+                    @include('strumis::projects.projectForm')
                 </div>
             </div>
             <div class="modal-footer">

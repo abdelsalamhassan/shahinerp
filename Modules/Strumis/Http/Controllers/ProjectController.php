@@ -3,12 +3,15 @@
 namespace Modules\Strumis\Http\Controllers;
 
 use function auth;
+use function back;
+use function compact;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Validator;
 use Modules\Strumis\Entities\Project;
+use Yajra\DataTables\Facades\DataTables;
 
 class ProjectController extends Controller
 {
@@ -18,7 +21,32 @@ class ProjectController extends Controller
      */
     public function index()
     {
-        return view('strumis::index');
+        if (!(Auth::user()->hasPermission('Strumis Project', 'Read') || Auth::user()->hasPermission('Strumis Project', 'Create'))) {
+            abort(403);
+        }
+        $pageTitle  = 'Projects';
+        $projects   = Project::latest()->get();
+        if(request()->ajax()){
+            return DataTables::of($projects)
+                ->addColumn('tbl_options', function ($project) {
+                    return '
+                        <form class="inline-block" method="post" action="'.url('/industrySales/project').'/'.$project->ProjectID.'">'
+                        .csrf_field()
+                        .method_field('Delete').'
+                            <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm result btn-delete-item">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </form>';
+                    /*return '
+                        <a href="'.url('/industrySales/customer').'/'.$customer->CustomerID.'">
+                            <button class="btn btn-primary btn-icon-anim btn-square btn-xsm"><i class="fa fa-folder-open"></i></button>
+                        </a>';*/
+                })
+                ->rawColumns(['tbl_options'])
+                ->addIndexColumn()
+                ->make(true);
+        }
+        return view('strumis::projects.index',compact(['pageTitle','projects']));
     }
 
     /**
@@ -36,7 +64,11 @@ class ProjectController extends Controller
             'project_description'   => 'nullable|string'
         ]);
         if($validator->fails()){
-            return response()->json(['status'=>0,'message'=>'Invalid Input Data','errors'=>$validator->errors()]);
+            if($request->ajax()){
+                return response()->json(['status'=>0,'message'=>'Invalid Input Data','errors'=>$validator->errors()]);
+            }else{
+                return back()->withErrors($validator->errors())->withInput($request->input());
+            }
         }
 
         $project = new Project([
@@ -46,9 +78,17 @@ class ProjectController extends Controller
         ]);
 
         if($project->save()){
-            return response()->json(['status'=>1,'project'=>$project,'message'=>'Project Added Successfully']);
+            if($request->ajax()){
+                return response()->json(['status'=>1,'project'=>$project,'message'=>'Project Added Successfully']);
+            }else{
+                return back()->with('success_msg', 'Project Added  Successfully');
+            }
         }else{
-            return response()->json(['status'=>0,'message'=>'Failed To Add Project']);
+            if($request->ajax()){
+                return response()->json(['status'=>0,'message'=>'Failed To Add Project']);
+            }else{
+                return back()->withErrors(['error_msg' => 'Failed To Add Project'])->withInput($request->input());
+            }
         }
     }
 
@@ -88,8 +128,15 @@ class ProjectController extends Controller
      * @param int $id
      * @return Response
      */
-    public function destroy($id)
+    public function destroy(Project $project)
     {
-        //
+        if (!Auth::user()->hasPermission('Strumis Project', 'Delete')) {
+            abort(403);
+        }
+        if($project->delete()) {
+            return back()->with('success_msg', 'Project Deleted Successfully');
+        } else {
+            return back()->withErrors(['error_msg' => 'Failed To Delete Project']);
+        }
     }
 }
