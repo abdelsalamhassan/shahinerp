@@ -205,7 +205,7 @@ class EnquiryController extends Controller
         if ($enquiry->save()) {
             return redirect(url('/industrySales/enquiry/'.$enquiry->EnquiryID))->with('success_msg', 'Enquiry Data Has Been Saved Successfully');
         } else {
-            return back()->withErrors(['error_msg' => 'Enquiry Save Process Failed'])->withInput();
+            return back()->withErrors(['error_msg' => 'Enquiry Save Process Failed'])->withInput($request->input());
         }
     }
 
@@ -253,7 +253,7 @@ class EnquiryController extends Controller
         if ($enquiry->save()) {
             return redirect(url('/industrySales/enquiry/'.$enquiry->EnquiryID))->with('success_msg', 'Enquiry Data Has Been Saved Successfully');
         } else {
-            return back()->withErrors(['error_msg' => 'Enquiry Save Process Failed'])->withInput();
+            return back()->withErrors(['error_msg' => 'Enquiry Save Process Failed'])->withInput($request->input());
         }
     }
 

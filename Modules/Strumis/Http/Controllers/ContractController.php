@@ -103,7 +103,7 @@ class ContractController extends Controller
         if ($contract->save()) {
             return redirect(url('/industrySales/contract/'.$contract->ContractID))->with('success_msg', 'Contract Created Successfully');
         } else {
-            return back()->withErrors(['error_msg' => 'Contract Creation Process Failed'])->withInput();
+            return back()->withErrors(['error_msg' => 'Contract Creation Process Failed'])->withInput($request->input());
         }
     }
 
@@ -214,7 +214,7 @@ class ContractController extends Controller
             return back()->with('success_msg', 'Contract Data Has Been Saved Successfully');
         } catch (Exception $e) {
             DB::rollBack();
-            return back()->withErrors(['error_msg' => 'Contract Save Process Failed'])->withInput();
+            return back()->withErrors(['error_msg' => 'Contract Save Process Failed'])->withInput($request->input());
         }
     }
 
@@ -268,7 +268,7 @@ class ContractController extends Controller
             return redirect(url('/industrySales/contract/'.$contract->ContractID))->with('success_msg', 'Site Details Has Been Saved Successfully');
         } catch (Exception $e) {
             DB::rollBack();
-            return back()->withErrors(['error_msg' => 'Site Details  Save Process Failed'])->withInput();
+            return back()->withErrors(['error_msg' => 'Site Details  Save Process Failed'])->withInput($request->input());
         }
     }
 
