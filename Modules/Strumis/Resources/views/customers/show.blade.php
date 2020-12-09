@@ -36,7 +36,7 @@
                             <div class="row">
                                 <div class="col-md-12">
                                     <div class="form-wrap">
-                                        <form action="{{url('/industrySales/customer')}}/{{$customer->CustomerID}}" method="POST" >
+                                        <form action="{{url('/strumis/customer')}}/{{$customer->CustomerID}}" method="POST" >
                                             @csrf
                                             @method('PUT')
 
@@ -199,7 +199,7 @@
                             <div  class="panel-body">
                                 <div class="form-wrap">
 
-                                    <form action="{{url('/industrySales/address')}}" method="POST" >
+                                    <form action="{{url('/strumis/address')}}" method="POST" >
                                         @csrf
                                         @method('POST')
                                         <input type="hidden" name="SourceKey" value="{{$customer->CustomerID}}" />
@@ -325,7 +325,7 @@
 
                                                     <td>
                                                         <form class="inline-block" method="post"
-                                                              action="{{url('/industrySales/address')}}/{{$address->AddressID}}">
+                                                              action="{{url('/strumis/address')}}/{{$address->AddressID}}">
                                                             @csrf
                                                             @method('DELETE')
                                                             <button type="button"
@@ -374,7 +374,7 @@
                             <div  class="panel-body">
                                 <div class="form-wrap">
 
-                                    <form action="{{url('/industrySales/attachment')}}" method="POST" enctype="multipart/form-data" >
+                                    <form action="{{url('/strumis/attachment')}}" method="POST" enctype="multipart/form-data" >
                                         @csrf
                                         @method('POST')
                                         <input type="hidden" name="SystemObjectID" value="9" />
@@ -449,11 +449,11 @@
                                                     {{--<td>{{$customer-> line1}}</td>--}}
 
                                                     <td>
-                                                        <a href="{{url('/industrySales/attachment')}}/{{$attachment->AttachmentID}}/download" target="_blank">
+                                                        <a href="{{url('/strumis/attachment')}}/{{$attachment->AttachmentID}}/download" target="_blank">
                                                             <button class="btn btn-success btn-icon-anim btn-square btn-xsm"><i class="fa fa-download"></i></button>
                                                         </a>
                                                         <form class="inline-block" method="post"
-                                                            action="{{url('/industrySales/attachment')}}/{{$attachment->AttachmentID}}">
+                                                            action="{{url('/strumis/attachment')}}/{{$attachment->AttachmentID}}">
                                                             @csrf
                                                             @method('DELETE')
                                                             <button type="button"

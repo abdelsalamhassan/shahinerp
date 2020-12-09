@@ -20,7 +20,7 @@
             <div class="panel-body">
                 <div class="form-wrap">
 
-                    <form action="{{url('/industrySales/enquiry/details/'.$enquiry->EnquiryID)}}" method="POST" name="frmEnquiry" id="frmEnquiry">
+                    <form action="{{url('/strumis/enquiry/details/'.$enquiry->EnquiryID)}}" method="POST" name="frmEnquiry" id="frmEnquiry">
                         @csrf
                         @method('PUT')
 
@@ -237,7 +237,7 @@
                         <div class="col-md-4 pa-25">
                             <button type="submit" class="glyphicon glyphicon-plus btn btn-primary" form="frmEnquiry"> Update Enquiry</button>
                             @if(!$enquiry->CustomerID)
-                                <form class="form-inline inline-block" method="post" action="{{url('/industrySales/enquiry')}}/{{$enquiry->EnquiryID}}">
+                                <form class="form-inline inline-block" method="post" action="{{url('/strumis/enquiry')}}/{{$enquiry->EnquiryID}}">
                                     @csrf
                                     @method('DELETE')
                                     <button type="button" class="glyphicon glyphicon-trash btn btn-danger btn-delete-item"> Delete Enquiry</button>

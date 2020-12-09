@@ -104,7 +104,7 @@
         // $('#customerData >>> input').not('#CustomerReference').val("");
         if(EnquiryID){
             $.ajax({
-                url: sys_base_url+'/industrySales/enquiry_info/'+EnquiryID,
+                url: sys_base_url+'/strumis/enquiry_info/'+EnquiryID,
                 dataType: 'json',
                 type: 'GET',
                 success: function (response) {
@@ -134,7 +134,7 @@
         // $('#customerData >>> input').not('#CustomerReference').val("");
         if(!isNaN(CustomerID)){
             $.ajax({
-                url: sys_base_url+'/industrySales/customer/'+CustomerID,
+                url: sys_base_url+'/strumis/customer/'+CustomerID,
                 dataType: 'json',
                 type: 'GET',
                 success: function (response) {
@@ -245,7 +245,7 @@
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
-                url: (!isNaN(invoiceID)) ?  sys_base_url+'/industrySales/invoice/'+invoiceID  :sys_base_url+'/industrySales/'+contractID+'/invoice',
+                url: (!isNaN(invoiceID)) ?  sys_base_url+'/strumis/invoice/'+invoiceID  :sys_base_url+'/strumis/'+contractID+'/invoice',
                 dataType: 'json',
                 type:(!isNaN(invoiceID)) ? 'PUT' :'POST',
                 data: {
@@ -326,7 +326,7 @@
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
-                url: sys_base_url+'/industrySales/invoice/'+invoice,
+                url: sys_base_url+'/strumis/invoice/'+invoice,
                 dataType: 'json',
                 type: 'DELETE',
                 success: function (response) {

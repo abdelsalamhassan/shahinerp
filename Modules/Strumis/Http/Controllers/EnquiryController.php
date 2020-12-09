@@ -36,11 +36,11 @@ class EnquiryController extends Controller
                 })
                 ->addColumn('tbl_options', function ($enquiry) {
                     return '
-                    <a href="'.url('/industrySales/enquiry').'/'.$enquiry->EnquiryID.'">
+                    <a href="'.url('/strumis/enquiry').'/'.$enquiry->EnquiryID.'">
                         <button class="btn btn-success btn-icon-anim btn-square btn-xsm"><i
                                     class="fa fa-folder-open"></i></button>
                     </a>
-                    <form class="inline-block" method="post" action="'.url('/industrySales/enquiry').'/'.$enquiry->EnquiryID.'"> '
+                    <form class="inline-block" method="post" action="'.url('/strumis/enquiry').'/'.$enquiry->EnquiryID.'"> '
                         .csrf_field()
                         .method_field('Delete').'
                         <button type="button"
@@ -69,7 +69,7 @@ class EnquiryController extends Controller
          }
          $enquiry = Enquiry::whereNull('customerID')->where('CreatedBy', auth()->user()->name)->latest()->first();
          if ($enquiry) {
-             return redirect(url('/industrySales/enquiry/'.$enquiry->EnquiryID))->with('success_msg', 'You already have a new enquiry');
+             return redirect(url('/strumis/enquiry/'.$enquiry->EnquiryID))->with('success_msg', 'You already have a new enquiry');
          }
 
          $enquiry  = new Enquiry([
@@ -80,7 +80,7 @@ class EnquiryController extends Controller
          ]);
 
         if ($enquiry->save()) {
-            return redirect(url('/industrySales/enquiry/'.$enquiry->EnquiryID))->with('success_msg', 'Enquiry Created Successfully');
+            return redirect(url('/strumis/enquiry/'.$enquiry->EnquiryID))->with('success_msg', 'Enquiry Created Successfully');
         } else {
             return back()->withErrors(['error_msg' => 'Enquiry Creation Process Failed']);
         }
@@ -203,7 +203,7 @@ class EnquiryController extends Controller
         $enquiry->EnquiryWeight     	= $request->EnquiryWeight;
 
         if ($enquiry->save()) {
-            return redirect(url('/industrySales/enquiry/'.$enquiry->EnquiryID))->with('success_msg', 'Enquiry Data Has Been Saved Successfully');
+            return redirect(url('/strumis/enquiry/'.$enquiry->EnquiryID))->with('success_msg', 'Enquiry Data Has Been Saved Successfully');
         } else {
             return back()->withErrors(['error_msg' => 'Enquiry Save Process Failed'])->withInput($request->input());
         }
@@ -251,7 +251,7 @@ class EnquiryController extends Controller
         $enquiry->UpdatedBy     = auth()->user()->name;
 
         if ($enquiry->save()) {
-            return redirect(url('/industrySales/enquiry/'.$enquiry->EnquiryID))->with('success_msg', 'Enquiry Data Has Been Saved Successfully');
+            return redirect(url('/strumis/enquiry/'.$enquiry->EnquiryID))->with('success_msg', 'Enquiry Data Has Been Saved Successfully');
         } else {
             return back()->withErrors(['error_msg' => 'Enquiry Save Process Failed'])->withInput($request->input());
         }
@@ -309,7 +309,7 @@ class EnquiryController extends Controller
             abort(403);
         }
         if ($enquiry->delete()) {
-            return redirect(url('/industrySales/enquiries/'))->with('success_msg', 'Enquiry Deleted Successfully');
+            return redirect(url('/strumis/enquiries/'))->with('success_msg', 'Enquiry Deleted Successfully');
         } else {
             return back()->withErrors(['error_msg' => 'Failed To Delete Enquiry']);
         }
