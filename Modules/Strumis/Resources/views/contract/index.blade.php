@@ -6,7 +6,7 @@
 
         <div class="panel panel-default border-panel card-view">
             <div class="panel-heading">
-                <form action="{{url('/industrySales/contract')}}" method="POST" >
+                <form action="{{url('/strumis/contract')}}" method="POST" >
                     @csrf
                     @method('POST')
                         <button type="submit" class="btn btn-primary btn-icon-anim"><i class="fa fa-plus"></i> New Contract</button>
@@ -57,10 +57,10 @@
                                     <td>{{$contract-> weight}}</td>--}}
 
                                     <td>
-                                        <a href="{{url('/industrySales/contract')}}/{{$contract->ContractID}}">
+                                        <a href="{{url('/strumis/contract')}}/{{$contract->ContractID}}">
                                             <button class="btn btn-success btn-icon-anim btn-square btn-xsm"><i class="fa fa-folder-open"></i></button>
                                         </a>
-                                        <form class="inline-block frm_del_vClassification" method="post" action="{{url('/industrySales/contract')}}/{{$contract->ContractID}}">
+                                        <form class="inline-block frm_del_vClassification" method="post" action="{{url('/strumis/contract')}}/{{$contract->ContractID}}">
                                             @csrf
                                             @method('DELETE')
                                             <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm result">

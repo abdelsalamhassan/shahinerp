@@ -65,11 +65,11 @@
                                                 <td>{{$project->Name}}</td>
                                                 <td>{{$project->Description}}</td>
                                                 <td>
-                                                    {{--<a href="{{url('/industrySales/project')}}/{{$customer->CustomerID}}">
+                                                    {{--<a href="{{url('/strumis/project')}}/{{$customer->CustomerID}}">
                                                         <button class="btn btn-primary btn-icon-anim btn-square btn-xsm"><i class="fa fa-folder-open"></i></button>
                                                     </a>
                                                     <form class="inline-block" method="post"
-                                                          action="{{url('/industrySales/customer')}}/{{$customer->CustomerID}}">
+                                                          action="{{url('/strumis/customer')}}/{{$customer->CustomerID}}">
                                                         @csrf
                                                         @method('DELETE')
                                                         <button type="button"
@@ -206,7 +206,7 @@
                 lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
                 processing: true,
                 serverSide: true,
-                ajax: window.location.href,//sys_base_url+'/industrySales/customers',
+                ajax: window.location.href,//sys_base_url+'/strumis/customers',
                 columns: [
                     {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData:1, searchable:false },
                     {data: 'ProjectID', name: 'ProjectID',visible:false},

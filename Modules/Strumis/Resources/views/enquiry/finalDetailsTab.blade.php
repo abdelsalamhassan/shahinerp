@@ -20,7 +20,7 @@
                 <div  class="panel-body">
                     <div class="form-wrap">
 
-                        <form action="{{url('/industrySales/enquiry/final_details/')}}/{{$enquiry->EnquiryID}}" method="POST" >
+                        <form action="{{url('/strumis/enquiry/final_details/')}}/{{$enquiry->EnquiryID}}" method="POST" >
                                 @csrf
                                 @method('PUT')
                             <div class="row">

@@ -3,7 +3,7 @@
 @section('pageContent')
 
 
-    <ul id="dashboard_industrySales" class="collapse-level-1 collapse in" aria-expanded="true" style="">
+    <ul id="dashboard_strumis" class="collapse-level-1 collapse in" aria-expanded="true" style="">
 
         {{--/////////////////////////////////////1st//////////////////////////////////////////////////--}}
         <li>
@@ -14,7 +14,7 @@
                             <div class="sm-data-box">
                                 <div class="container-fluid">
                                     <div class="row">
-                                        <a href="{{url('/industrySales')}}/customers">
+                                        <a href="{{url('/strumis')}}/customers">
 
                                             <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
                                                 <span class="txt-light block counter"><span class=""></span></span>
@@ -43,7 +43,7 @@
                             <div class="sm-data-box">
                                 <div class="container-fluid">
                                     <div class="row">
-                                        <a href="{{url('/industrySales')}}/enquiries">
+                                        <a href="{{url('/strumis')}}/enquiries">
                                             <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
                                                 <span class="txt-light block counter"><span
                                                             class=""></span></span>
@@ -72,7 +72,7 @@
                             <div class="sm-data-box">
                                 <div class="container-fluid">
                                     <div class="row">
-                                        <a href="{{url('/industrySales')}}/contracts">
+                                        <a href="{{url('/strumis')}}/contracts">
                                             <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
                                                 <span class="txt-light block counter"><span class=""></span></span>
                                                 <span class="weight-500 uppercase-font block txt-light">Contracts</span>
@@ -100,8 +100,8 @@
                             <div class="sm-data-box">
                                 <div class="container-fluid">
                                     <div class="row">
-                                        
-                                        <a href="{{url('/industrySales')}}/addresses">
+
+                                        <a href="{{url('/strumis')}}/addresses">
 
                                             <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
                                                 <span class="txt-light block counter"><span class=""></span></span>
@@ -132,29 +132,29 @@
 	<!-- Counter Animation JavaScript -->
 	{{-- <script src="{{asset('vendors/bower_components/waypoints/lib/jquery.waypoints.min.js')}}"></script>
 	<script src="{{asset('vendors/bower_components/jquery.counterup/jquery.counterup.min.js')}}"></script> --}}
-	
+
 	<!-- Owl JavaScript -->
 	{{-- <script src="{{asset('vendors/bower_components/owl.carousel/dist/owl.carousel.min.js')}}"></script> --}}
-	
+
 	<!-- Switchery JavaScript -->
 	{{-- <script src="{{asset('vendors/bower_components/switchery/dist/switchery.min.js')}}"></script> --}}
-	
+
 	<!-- Sparkline JavaScript -->
 	{{-- <script src="{{asset('vendors/jquery.sparkline/dist/jquery.sparkline.min.js')}}"></script> --}}
-	
+
 
 	<!-- EChartJS JavaScript -->
     {{-- <script src="{{asset('vendors/bower_components/echarts/dist/echarts-en.min.js')}}"></script>
     <script src="{{asset('vendors/echarts-liquidfill.min.js')}}"></script> --}}
 
-    
+
     {{-- //////////////// --}}
     <!-- Counter Animation JavaScript -->
 	<script src="{{asset('vendors/bower_components/waypoints/lib/jquery.waypoints.min.js')}}"></script>
 	<script src="{{asset('vendors/bower_components/jquery.counterup/jquery.counterup.min.js')}}"></script>
-	
-	
-	
+
+
+
 
 @endsection
 

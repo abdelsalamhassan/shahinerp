@@ -58,10 +58,10 @@ class ContractController extends Controller
                 })
                 ->addColumn('tbl_options', function ($contract) {
                     return '
-                        <a href="'.url('/industrySales/contract').'/'.$contract->ContractID.'">
+                        <a href="'.url('/strumis/contract').'/'.$contract->ContractID.'">
                             <button class="btn btn-success btn-icon-anim btn-square btn-xsm"><i class="fa fa-folder-open"></i></button>
                         </a>
-                        <form class="inline-block frm_del_vClassification" method="post" action="'.url('/industrySales/contract').'/'.$contract->ContractID.'">'
+                        <form class="inline-block frm_del_vClassification" method="post" action="'.url('/strumis/contract').'/'.$contract->ContractID.'">'
                             .csrf_field()
                             .method_field('Delete').'
                             <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm result">
@@ -90,7 +90,7 @@ class ContractController extends Controller
         }
         $contract = Contract::whereNull('customerID')->where('CreatedBy', auth()->user()->name)->latest()->first();
         if ($contract) {
-            return redirect(url('/industrySales/contract/'.$contract->ContractID))->with('success_msg', 'You already have a new Contract');
+            return redirect(url('/strumis/contract/'.$contract->ContractID))->with('success_msg', 'You already have a new Contract');
         }
 
         $contract  = new Contract([
@@ -101,7 +101,7 @@ class ContractController extends Controller
         ]);
 
         if ($contract->save()) {
-            return redirect(url('/industrySales/contract/'.$contract->ContractID))->with('success_msg', 'Contract Created Successfully');
+            return redirect(url('/strumis/contract/'.$contract->ContractID))->with('success_msg', 'Contract Created Successfully');
         } else {
             return back()->withErrors(['error_msg' => 'Contract Creation Process Failed'])->withInput($request->input());
         }
@@ -265,7 +265,7 @@ class ContractController extends Controller
             $location->save();
             $location->address()->save($address);
             DB::commit();
-            return redirect(url('/industrySales/contract/'.$contract->ContractID))->with('success_msg', 'Site Details Has Been Saved Successfully');
+            return redirect(url('/strumis/contract/'.$contract->ContractID))->with('success_msg', 'Site Details Has Been Saved Successfully');
         } catch (Exception $e) {
             DB::rollBack();
             return back()->withErrors(['error_msg' => 'Site Details  Save Process Failed'])->withInput($request->input());
@@ -307,7 +307,7 @@ class ContractController extends Controller
             abort(403);
         }
         if ($contract->delete()) {
-            return redirect(url('/industrySales/contracts/'))->with('success_msg', 'Contract Deleted Successfully');
+            return redirect(url('/strumis/contracts/'))->with('success_msg', 'Contract Deleted Successfully');
         } else {
             return back()->withErrors(['error_msg' => 'Failed To Delete Contract']);
         }

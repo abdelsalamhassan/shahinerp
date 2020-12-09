@@ -20,7 +20,7 @@
             <div class="panel-body">
                 <div class="form-wrap">
 
-                    <form action="{{url('/industrySales/contract/details/'.$contract->ContractID)}}" method="POST" name="formContract" id="formContract">
+                    <form action="{{url('/strumis/contract/details/'.$contract->ContractID)}}" method="POST" name="formContract" id="formContract">
                         @csrf
                         @method('PUT')
                         <div class="row">
@@ -164,7 +164,7 @@
                         <div class="row">
                             <div class="col-md-2 col-md-offset-6 pt-20">
                                 <button type="submit" class="btn btn-primary btn-icon-anim"><i class="fa fa-floppy-o"></i> Save Contract</button>
-                                <a class="btn btn-default btn-icon-anim cancel_edit_lnk" href="{{url('/industrySales/contracts')}}"><i class="fa fa-times"></i> Cancel</a>
+                                <a class="btn btn-default btn-icon-anim cancel_edit_lnk" href="{{url('/strumis/contracts')}}"><i class="fa fa-times"></i> Cancel</a>
                             </div>
                             <div class="form-group col-md-4">
                                 <label for="ContractLine4">Contract Line4</label>
@@ -175,7 +175,7 @@
                     <div class="row" style="margin-top:">
                         <div class="col-md-4 pl-15">
                              @if(!$contract->CustomerID)
-                                <form class="form-inline inline-block" method="post" action="{{url('/industrySales/contract')}}/{{$contract->ContractID}}">
+                                <form class="form-inline inline-block" method="post" action="{{url('/strumis/contract')}}/{{$contract->ContractID}}">
                                     @csrf
                                     @method('DELETE')
                                     <button type="button" class="btn btn-danger btn-delete-item"><i class="fa fa-trash"></i> Delete Contract</button>

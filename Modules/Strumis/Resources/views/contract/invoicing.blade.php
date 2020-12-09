@@ -25,7 +25,7 @@
                 <div class="row">
                     <div class="col-md-12">
                         <div class="form-wrap">
-                            <form action="{{url('/industrySales/enquiry/final_details/')}}" method="POST" >
+                            <form action="{{url('/strumis/enquiry/final_details/')}}" method="POST" >
 
                                 <div class="form-body">
                                     <h6 class="txt-dark capitalize-font"><i class=" mr-10"></i></h6>

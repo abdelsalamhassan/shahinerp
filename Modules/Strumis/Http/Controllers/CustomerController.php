@@ -46,10 +46,10 @@ class CustomerController extends Controller
                 })
                 ->addColumn('tbl_options', function ($customer) {
                     return '
-                        <a href="'.url('/industrySales/customer').'/'.$customer->CustomerID.'">
+                        <a href="'.url('/strumis/customer').'/'.$customer->CustomerID.'">
                             <button class="btn btn-primary btn-icon-anim btn-square btn-xsm"><i class="fa fa-folder-open"></i></button>
                         </a>
-                        <form class="inline-block" method="post" action="'.url('/industrySales/customer').'/'.$customer->CustomerID.'">'
+                        <form class="inline-block" method="post" action="'.url('/strumis/customer').'/'.$customer->CustomerID.'">'
                             .csrf_field()
                             .method_field('Delete').'
                             <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm result btn-delete-item">
@@ -116,7 +116,7 @@ class CustomerController extends Controller
          ]);
 
         if ($customer->save()) {
-            return redirect(url('/industrySales/customer/'.$customer->CustomerID))->with('success_msg', 'Customer Created Successfully');
+            return redirect(url('/strumis/customer/'.$customer->CustomerID))->with('success_msg', 'Customer Created Successfully');
         } else {
             return back()->withErrors(['error_msg' => 'Customer Creation Process Failed'])->withInput($request->input());
         }

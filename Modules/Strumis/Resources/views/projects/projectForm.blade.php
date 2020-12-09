@@ -1,5 +1,5 @@
 
-<form action="{{url('/industrySales/project/')}}" method="post">
+<form action="{{url('/strumis/project/')}}" method="post">
     @csrf
     <div class="form-group">
         <label class="control-label mb-10 text-left">Name</label>

@@ -11,7 +11,7 @@
 |
 */
 
-Route::prefix('industrySales')->middleware(['auth', 'isActive'])->group(function() {
+Route::prefix('strumis')->middleware(['auth', 'isActive'])->group(function() {
 
     Route::get('/', 'StrumisController@index');
    /* Route::get('/wizard', 'StrumisController@wizard');

@@ -30,7 +30,7 @@ class ProjectController extends Controller
             return DataTables::of($projects)
                 ->addColumn('tbl_options', function ($project) {
                     return '
-                        <form class="inline-block" method="post" action="'.url('/industrySales/project').'/'.$project->ProjectID.'">'
+                        <form class="inline-block" method="post" action="'.url('/strumis/project').'/'.$project->ProjectID.'">'
                         .csrf_field()
                         .method_field('Delete').'
                             <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm result btn-delete-item">
@@ -38,7 +38,7 @@ class ProjectController extends Controller
                             </button>
                         </form>';
                     /*return '
-                        <a href="'.url('/industrySales/customer').'/'.$customer->CustomerID.'">
+                        <a href="'.url('/strumis/customer').'/'.$customer->CustomerID.'">
                             <button class="btn btn-primary btn-icon-anim btn-square btn-xsm"><i class="fa fa-folder-open"></i></button>
                         </a>';*/
                 })
