@@ -5,6 +5,7 @@ namespace Modules\Strumis\Providers;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Factory;
 
+
 class StrumisServiceProvider extends ServiceProvider
 {
     /**
@@ -26,6 +27,10 @@ class StrumisServiceProvider extends ServiceProvider
         $this->registerViews();
         $this->registerFactories();
         $this->loadMigrationsFrom(__DIR__ . '/../Database/Migrations');
+        
+       
+
+
     }
 
     /**

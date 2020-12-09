@@ -2,96 +2,41 @@
 
 namespace Modules\Strumis\Http\Controllers;
 
-use function base64_decode;
+use function abort;
 use function compact;
-use function dd;
-use Illuminate\Http\File;
+use Exception;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+use function base64_decode;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Storage;
+use Modules\Strumis\Entities\SystemObject;
 use Modules\Strumis\Entities\SystemObjectAttachment;
-use function phpinfo;
+use Illuminate\Support\Facades\File;
 
 class StrumisController extends Controller
 {
+
     /**
      * Display a listing of the resource.
      * @return Response
      */
     public function index()
     {
-        $attachments = SystemObjectAttachment::with('SystemObject')->orderBy('AttachmentID','desc')->limit(100)->select('AttachmentID','SystemObjectID','SystemObjectKey','Name','System')->get();
-//        dd($attchments);
-//        echo phpinfo();
-//        die();
-        return view('strumis::index',compact(['attachments']));
+        $pageTitle = "Industrial Sales";
+        return view('strumis::index',compact(['pageTitle']));
     }
 
     /**
-     * Show the form for creating a new resource.
+     * Display a listing of the resource.
      * @return Response
      */
-    public function create(SystemObjectAttachment $attachment)
+    /*public function wizard()
     {
-        return response()->streamDownload(function () use($attachment) {
-            echo base64_decode($attachment->FileImage);
-        }, $attachment->Name);
-//        dd($attachment);
-//        return view('strumis::create');
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Response
-     */
-    public function store(SystemObjectAttachment $attachment)
-    {
-        //
-//        $path = Storage::put('strumis/'.$attachment->Name,base64_decode($attachment->FileImage));
-        $path = Storage::putFile('strumis', New File(base64_decode($attachment->FileImage)));
-        echo $path;
-    }
-
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Response
-     */
-    public function show($id)
-    {
-        return view('strumis::show');
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Response
-     */
-    public function edit($id)
-    {
-        return view('strumis::edit');
-    }
-
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Response
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Response
-     */
-    public function destroy($id)
-    {
-        //
-    }
+        // for Test Propose Only
+        $pageTitle = "Wizard Page";
+        return view('strumis::wizard',compact(['pageTitle']));
+    }*/
 }

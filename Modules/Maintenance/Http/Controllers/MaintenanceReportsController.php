@@ -175,7 +175,6 @@ class MaintenanceReportsController extends Controller
             }
         }
 
-//        dd($issues);
         return view('maintenance::reports.issues', compact('issues', 'is_totals_report'));
 
     }
@@ -389,7 +388,6 @@ class MaintenanceReportsController extends Controller
         return view('maintenance::reports.location',compact('location_job_order','location','is_totals_report'));
     }
 
-
     public function finantialReport(Request $request)
     {
         if (!Auth::user()->hasPermission('Maintenance Reports', 'Read')) {
@@ -437,9 +435,8 @@ class MaintenanceReportsController extends Controller
 
 
        
-        $audit = MaintenanceItem::with(['units'])->get();
+        $audit = MaintenanceItem::with(['itemPrimaryUnit', 'itemSecondaryUnit'])->get();
         $date=$request->date;
-        // dd($audit[0]->secondary_quantity_by_date);
 
         if ($request->export_xls) {
             return (new MaintenanceAuditReportCollection($audit))
@@ -464,7 +461,6 @@ class MaintenanceReportsController extends Controller
 
         $order_paper_serial = $request->order_paper_serial;
        $order_serial = MaintenanceIssue::where('order_paper_serial' , $order_paper_serial )->with('item')->get();
-//       dd($order_serial);
         if ($request->export_xls) {
                 return (new OrderSerialReportCollection($order_serial))
                     ->downloadExcel(

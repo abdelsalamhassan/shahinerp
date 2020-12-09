@@ -19,7 +19,9 @@
         "maatwebsite/excel": "^3.1",
         "michaelachrisco/readonly": "^0.33.0",
         "nwidart/laravel-modules": "^4.0",
-        "predis/predis": "^1.1"
+        "predis/predis": "^1.1",
+        "yajra/laravel-datatables": "1.5",
+        "yajra/laravel-datatables-oracle": "~9.0"
     },
     "require-dev": {
         "beyondcode/laravel-dump-server": "^1.0",

@@ -2,198 +2,16 @@
 
 @section('pageContent')
 
+
     <div class="col-md-12">
-        <div class="panel panel-default card-view border-panel">
-            <div class="refresh-container">
-                <div class="la-anim-1"></div>
-            </div>
-            <div class="panel-heading">
-                <div class="pull-left">
-                    <h6 class="panel-title txt-dark">Enquiry</h6>
-                </div>
-                <div class="pull-right">
-                    <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1"
-                       aria-expanded="true">
-                        <i class="zmdi zmdi-chevron-down"></i>
-                        <i class="zmdi zmdi-chevron-up"></i>
-                    </a>
-                </div>
-                <div class="clearfix"></div>
-            </div>
-            <div id="collapse_1" class="panel-wrapper collapse in">
-                <div class="panel-body">
-                    <div class="form-wrap">
-
-                        <form action="{{url('/strumis/enquiries')}}" method="POST">
-                            @csrf
-                            @method('POST')
-
-                            <div class="form-group col-md-6">
-                                <label for="">Enquiry ID </label>
-                                <input type="number" name="enquiry_id" class="form-control input-sm"
-                                       value="{{old('enquiry_id')}}">
-                            </div>
-                            <div class="form-group col-md-6">
-                                <label for="">Status</label>
-                                <input type="text" name="status" class="form-control input-sm"
-                                       value="{{old('status')}}">
-                            </div>
-                            <div class="form-group col-md-6">
-                                <label for="">Enquiry</label>
-                                <input type="text" name="enquiry" class="form-control input-sm"
-                                       value="{{old('enquiry')}}">
-                            </div>
-                            <div class="form-group col-md-6">
-                                <label for="">Customers</label>
-                                <select name="" id="" class="select2 " style="direction: ltr">
-                                    {{--@foreach($enquirys as  $enquiry )--}}
-                                    {{--<option value="{{$enquiry}}" >{{$enquiry}}</option>--}}
-                                    {{--@endforeach--}}
-                                </select>
-
-                            </div>
-                            <div class="form-group col-md-6">
-                                <label for="">Contact</label>
-                                <input type="text" name="contact" class="form-control input-sm"
-                                       value="{{old('contact')}}">
-                            </div>
-                            <div class="form-group col-md-6">
-                                <label for="">Address</label>
-                                <select class="select2 form-control demoselect" id="" name="">
-                                    <option value=""></option>
-                                </select>
-                            </div>
-                            <div class="form-group col-md-6">
-                                <label for="">Telephone</label>
-                                <input type="number" name="telephone" class="form-control input-sm"
-                                       value="{{old('telephone')}}">
-                            </div>
-                            <div class="form-group col-md-6">
-                                <label for="">Fax</label>
-                                <input type="text" name="fax" class="form-control input-sm" value="{{old('fax')}}">
-                            </div>
-                            <div class="form-group col-md-6">
-                                <label for="">Cell/Mobile</label>
-                                <input type="number" name="mobile" class="form-control input-sm"
-                                       value="{{old('mobile')}}">
-                            </div>
-                            <div class="form-group col-md-6">
-                                <label for="">Email</label>
-                                <input type="email" name="email" class="form-control input-sm" value="{{old('email')}}">
-                            </div>
-                            <div class="form-group col-md-6" >
-                                <label for="">Zip Code</label>
-                                <input type="number" name="zip_code" class="form-control input-sm"
-                                       value="{{old('zip_code')}}">
-                            </div>
-                            <div class="form-group col-md-6 ">
-                                <label for="">Parent Enquiry</label>
-                                <select class="select2 form-control demoselect" id="" name="">
-                                    <option value=""></option>
-                                </select>
-                            </div>
-                            <div class="form-group col-md-6">
-                                <label for="">Parent Category</label>
-                                <select class="select2 form-control demoselect" id="" name="">
-                                    <option value=""></option>
-                                </select>
-                            </div>
-                            <div class="form-group col-md-6 ">
-                                <label for="">Link To Estimate</label>
-                                <select class="select2 form-control demoselect" id="" name="">
-                                    <option value=""></option>
-                                </select>
-                            </div>
-                            <div class="form-group col-md-6">
-                                <label for="">Project</label>
-                                <input type="text" name="" class="form-control input-sm" value="">
-                            </div>
-                            <div class="form-group col-md-6">
-                                        <label for="">Enquiry Received</label>
-                                        <div class="input-group datetimepicker1">
-                                            <input type="text" name="" class="form-control" placeholder="">
-                                            <span class="input-group-addon">
-                                                               <span class="glyphicon glyphicon-calendar"></span>
-                                                            </span>
-                                        </div>
-                                    </div>
-                            <div class="form-group col-md-6 ">
-                                        <label for="">Sales Area</label>
-                                        <select class="select2 form-control demoselect" id="" name="">
-                                            <option value=""></option>
-                                        </select>
-                                    </div>
-                            <div class="form-group col-md-6">
-                                        <label for="">Tender Return Date</label>
-                                        <div class="input-group datetimepicker1">
-                                            <input type="text" name="" class="form-control"
-                                                   placeholder="">
-                                            <span class="input-group-addon">
-                                                              <span class="glyphicon glyphicon-calendar"></span>
-                                                            </span>
-                                        </div>
-                                    </div>
-                            <div class="form-group col-md-6 ">
-                                        <label for="">Sales Area</label>
-                                        <select class="select2 form-control demoselect" id="" name="">
-                                            <option value=""></option>
-                                        </select>
-                                    </div>
-                            <div class="form-group col-md-6">
-                                        <label for="">Date Deadlined</label>
-                                        <div class="input-group datetimepicker1">
-                                            <input type="text" name="" class="form-control" placeholder="">
-                                            <span class="input-group-addon">
-                                                              <span class="glyphicon glyphicon-calendar"></span>
-                                                            </span>
-                                        </div>
-                                    </div>
-                            <div class="form-group col-md-6 ">
-                                        <label for="">Building Type</label>
-                                        <select class="select2 form-control demoselect" id="" name="">
-                                            <option value=""></option>
-                                        </select>
-                                    </div>
-                            <div class="form-group col-md-6">
-                                        <label for="">Order State Date</label>
-                                        <div class="input-group datetimepicker1">
-                                            <input type="text" name="" class="form-control" placeholder="">
-                                            <span class="input-group-addon">
-                                                              <span class="glyphicon glyphicon-calendar"></span>
-                                                            </span>
-
-                                        </div>
-                                    </div>
-                            <div class="form-group col-md-6 ">
-                                        <label for="">Enquiry Size</label>
-                                        <input type="number" name="" class="form-control" placeholder="" >
-                                    </div>
-                            <div class="form-group col-md-6">
-                                        <label for="">Steel Start Date</label>
-                                        <div class="input-group datetimepicker1">
-                                            <input type="text" name="" class="form-control" placeholder="">
-                                            <span class="input-group-addon">
-                                                              <span class="glyphicon glyphicon-calendar"></span>
-                                                            </span>
-                                        </div>
-                                    </div>
-                            <div class="form-group col-md-6 ">
-                                        <label for="">Enquiry Weight</label>
-                                        <input type="number" name="" class="form-control" placeholder="" >
-                                    </div>
-                            <div class="form-group pt-15 col-md-2">
-                                <button type="submit" class="glyphicon glyphicon-plus btn btn-primary "> Add</button>
-                            </div>
-
-                        </form>
-
-                    </div>
-                </div>
-            </div>
-        </div>
-    <div class="col-sm-12">
         <div class="panel panel-default border-panel card-view">
             <div class="panel-heading">
+                <form action="{{url('/industrySales/enquiry')}}" method="POST" >
+                    @csrf
+                    @method('POST')
+                        <button type="submit" class="btn btn-primary btn-icon-anim"><i class="fa fa-plus"></i> Create Enquiry</button>
+
+                </form>
                 <div class="pull-left">
                     <h6 class="panel-title txt-dark"></h6>
                 </div>
@@ -204,76 +22,81 @@
                 <div class="panel-body">
                     <div class="table-wrap">
                         <div class="table-responsive">
-                            <table id="datable_1"
-                                   class="table table-condensed table-hover table-bordered display txt-center">
+                            <table id="EnquiriesTable" class="table table-condensed table-hover table-bordered display txt-center" style="width: 100%;">
                                 <thead class="bg-primary txt-light">
                                 <tr>
                                     <th>#</th>
                                     <th> Enquiry ID </th>
-                                    <th>Status  </th>
+                                    {{--<th>Status  </th>--}}
                                     <th> Enquiry </th>
                                     <th> Customers </th>
                                     <th> Contact </th>
-                                    <th> Address </th>
+                                    {{--<th> Address </th>--}}
                                     <th> Telephone </th>
                                     <th> Fax </th>
                                     <th> Cell/Mobile</th>
                                     <th> Email </th>
-                                    <th> Zip Code </th>
-                                    <th> Parent Enquiry </th>
-                                    <th> Parent Category </th>
-                                    <th> Link To Estimate </th>
-                                    <th> Project </th>
-                                    <th> Enquiry Received </th>
-                                    <th> Sales Area </th>
-                                    <th> Tender Return Date </th>
+                                    {{--<th> Zip Code </th>--}}
+                                    {{--<th> Parent Enquiry </th>--}}
+                                    {{--<th> Parent Category </th>--}}
+                                    {{--<th> Link To Estimate </th>--}}
+                                    {{--<th> Project </th>--}}
+                                    {{--<th> Enquiry Received </th>--}}
+                                    {{--<th> Sales Area </th>--}}
+                                    {{-- <th> Tender Return Date </th>
                                     <th> Sales Area </th>
                                     <th> Date Deadlined </th>
                                     <th> Building Type </th>
                                     <th> Order State Date </th>
                                     <th> Enquiry Size </th>
                                     <th> Steel Start Date </th>
-                                    <th> Enquiry Weight </th>
+                                    <th> Enquiry Weight </th> --}}
 
                                     <th>Options</th>
                                 </tr>
                                 </thead>
 
                                 <tbody>
-                                {{--@forelse($enquiries as $enquiry)--}}
-                                    {{--<tr>--}}
-                                        {{--<td>{{$loop->iteration}}</td>--}}
-                                        {{--<td>{{$enquiry-> }}</td>--}}
-                                        {{--<td>{{$enquiry-> }}</td>--}}
-                                        {{--<td>{{$enquiry-> }}</td>--}}
-                                        {{--<td>{{$enquiry-> }}</td>--}}
-                                        {{--<td>{{$enquiry-> }}</td>--}}
-                                        {{--<td>{{$enquiry-> }}</td>--}}
-                                        {{--<td>{{$enquiry-> }}</td>--}}
+                                @php
+                                    /*
+                                @endphp
+                                @forelse($enquiries as $enquiry)
+                                    <tr>
+                                        <td>{{$loop->iteration}}</td>
+                                        <td>{{$enquiry->Name}}</td>
+                                        <td>@if($enquiry->customer){{$enquiry->customer->Name}}@else{{'New'}}@endif</td>
+                                        <td>{{$enquiry->Contact}}</td>
+                                        <td>{{$enquiry->Telephone}}</td>
+                                        <td>{{$enquiry->Fax}}</td>
+                                        <td>{{$enquiry->Mobile}}</td>
+                                        <td>{{$enquiry->Email}}</td>
                                         {{--<td>{{$enquiry-> }}</td>--}}
                                         {{--<td>{{$enquiry-> }}</td>--}}
                                         {{--<td>{{$enquiry-> }}</td>--}}
                                         {{--<td>{{$enquiry-> }}</td>--}}
                                         {{--<td>{{$enquiry-> }}</td>--}}
 
-                                        {{--<td>--}}
-                                            {{--<a href="{{url('/customers')}}/{{$enquiry->id}}/edit">--}}
-                                                {{--<button class="btn btn-success btn-icon-anim btn-square btn-xsm"><i--}}
-                                                            {{--class="fa fa-pencil"></i></button>--}}
-                                            {{--</a>--}}
-                                            {{--<form class="inline-block frm_del_vClassification" method="post"--}}
-                                                  {{--action="{{url('/customers')}}/{{$enquiry->id}}">--}}
-                                                {{--@csrf--}}
-                                                {{--@method('DELETE')--}}
-                                                {{--<button type="button"--}}
-                                                        {{--class="btn btn-danger btn-icon-anim btn-square btn-xsm result">--}}
-                                                    {{--<i class="fa fa-trash"></i>--}}
-                                                {{--</button>--}}
-                                            {{--</form>--}}
-                                        {{--</td>--}}
-                                    {{--</tr>--}}
-                                {{--@empty--}}
-                                {{--@endforelse--}}
+                                        <td>
+                                            <a href="{{url('/industrySales/enquiry')}}/{{$enquiry->EnquiryID}}">
+                                                <button class="btn btn-success btn-icon-anim btn-square btn-xsm"><i
+                                                            class="fa fa-folder-open"></i></button>
+                                            </a>
+                                            <form class="inline-block" method="post"
+                                                  action="{{url('/industrySales/enquiry')}}/{{$enquiry->EnquiryID}}">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="button"
+                                                        class="btn btn-danger btn-icon-anim btn-square btn-xsm result btn-delete-item">
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
+                                            </form>
+                                        </td>
+                                    </tr>
+                                @empty
+                                @endforelse
+                                @php
+                                    */
+                                @endphp
                                 </tbody>
                             </table>
                         </div>
@@ -293,13 +116,14 @@
             $('button.result').click(function () {
                 var clickedButton = $(this);
                 swal({
-                    title: "هل تريد حقا حذف العنصر ؟",
-                    text: "سيتم حذف العنصر نهائيا من النظام",
+                    title: '{{__('vms::vehicle.delete_query')}}',
+                    text: '{{__('vms::vehicle.delete_body')}}',
                     type: "warning",
                     showCancelButton: true,
                     dangerMode: true,
-                    confirmButtonText: "حذف العنصر",
-                    cancelButtonText: "إلغاء",
+                    confirmButtonText: '{{__('vms::vehicle.delete_element')}}',
+                    confirmButtonColor: "red",
+                    cancelButtonText: '{{__('vms::vehicle.cancel')}}',
                     closeOnConfirm: false
                 }, function (isConfirmed) {
                     if (isConfirmed) {
@@ -327,6 +151,102 @@
                 } else {
                     $(this).siblings("div.row").hide();
                 }
+            });
+
+
+
+            $('table#EnquiriesTable').dataTable( {
+                dom: 'Blfrtip',
+                buttons: [
+                    //Copy Table
+                    {
+                        extend:    'copyHtml5',
+                        text:      '<i class="fa fa-copy"></i>',
+                        titleAttr: 'Copy'
+                    },
+                    //EXCEl Sheet
+                    {
+                        extend:    'excelHtml5',
+                        text:      '<i class="fa fa-file-excel-o"></i>',
+                        titleAttr: 'Excel'
+                    },
+                    //CSV Sheet
+                    //     {
+                    //         extend:    'csvHtml5',
+                    //         text:      '<i class="fa fa-file-o"></i>',
+                    //         titleAttr: 'CSV'
+                    //     },
+                    //PDF FILE
+                    // {
+                    //     extend:    'pdfHtml5',
+                    //     text:      '<i class="fa fa-file-pdf-o"></i>',
+                    //     titleAttr: 'PDF',
+                    //     orientation: 'landscape',
+                    //     pageSize: 'LEGAL',
+                    //     image: 'http://al-shahin.lo/img/logo.png',
+                    //     width: 150,
+                    //     opacity: 0.5,
+                    //     messageTop: 'PDF created by Buttons for DataTables.',
+                    //     filename: 'Data export',
+                    //     defaultStyle: {
+                    //        font: 'ArefRuqaa'
+                    //     }
+                    // },
+                    //PRINT Table
+                    {
+                        extend: 'print',
+                        text: '<i class="fa fa-print"></i>',
+                        exportOptions: {
+                            columns: ':visible'
+                        },
+                        customize: function ( win ) {
+                            $(win.document.body)
+                                .css( 'font-size', '10pt' )
+                        }
+                    },
+                    //JSON Collection
+                    {
+                        text: '<i class="fa fa-file-code-o"></i>',
+                        titleAttr: 'JSON Collection',
+                        action: function ( e, dt, button, config ) {
+                            var data = dt.buttons.exportData();
+
+                            $.fn.dataTable.fileSave(
+                                new Blob( [ JSON.stringify( data ) ] ),
+                                'Export.json'
+                            );
+                        }
+                    },
+                    //HIDE Colmuns
+                    {
+                        extend:    'colvis',
+                        colvis: 'Change columns',
+                        columnText: function ( dt, idx, title ) {
+                            return (idx+1)+': '+title;
+                        },
+                        text:      '<i class="fa fa-spin fa-eye-slash"></i>',
+                        titleAttr: 'Column visibility'
+                    },
+
+                ],
+                stateSave: true,
+                lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
+                processing: true,
+                serverSide: true,
+                ajax: window.location.href,
+                columns: [
+                    {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData:1, searchable:false },
+                    {data: 'EnquiryID', name: 'EnquiryID',visible:false},
+                    {data: 'Name', name: 'Name'},
+                    {data: 'customer.Name', name: 'customer.Name'},
+                    {data: 'Contact', name: 'Contact'},
+                    {data: 'Telephone', name: 'Telephone'},
+                    {data: 'Fax', name: 'Fax'},
+                    {data: 'Mobile', name: 'Mobile'},
+                    {data: 'Email', name: 'Email'},
+                    {data: 'tbl_options', name: 'tbl_options'}
+                ],
+                order: [[ 1, "desc" ]]
             });
         });
     </script>

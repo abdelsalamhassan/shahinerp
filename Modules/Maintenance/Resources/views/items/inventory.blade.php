@@ -45,7 +45,6 @@
                                     <th>{{__('maintenance::maintenance.unit')}} </th>
                                     <th>{{__('maintenance::maintenance.item_description')}} </th>
                                     <th>{{__('maintenance::maintenance.photo')}} </th>
-
                                     <th>{{__('maintenance::maintenance.entriesQuantity')}}  </th>
                                     <th>{{__('maintenance::maintenance.entryPrice')}}  </th>
                                     <th>{{__('maintenance::maintenance.issuesQuantity')}}  </th>
@@ -68,7 +67,6 @@
                                         <td>
                                             <img src="{{ url(Storage::url($item->item_image)) }}" class="img-responsive img-rounded" style="width: 80px;height:80px;" loading=lazy>
                                         </td>
-
                                         <td>{{$item->entries()->sum('secondary_unit_quantity')}} </td>
                                         <td>{{$item->total_entry_price}} </td>
                                         <td>{{$item->issues()->sum('secondary_quantity')}} </td>

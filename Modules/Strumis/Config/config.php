@@ -1,5 +1,5 @@
 <?php
 
 return [
-    'name' => 'Strumis'
+    'name' => 'Industry Sales'
 ];
