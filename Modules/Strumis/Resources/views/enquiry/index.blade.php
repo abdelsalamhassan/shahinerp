@@ -9,7 +9,7 @@
                 <form action="{{url('/industrySales/enquiry')}}" method="POST" >
                     @csrf
                     @method('POST')
-                        <button type="submit" class="glyphicon glyphicon-plus btn btn-primary ">Create Enquiry</button>
+                        <button type="submit" class="btn btn-primary btn-icon-anim"><i class="fa fa-plus"></i> Create Enquiry</button>
 
                 </form>
                 <div class="pull-left">

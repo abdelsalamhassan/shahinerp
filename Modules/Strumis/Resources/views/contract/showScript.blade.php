@@ -236,7 +236,7 @@
             $('.disable_on_save').prop('disabled', true);
             var contractID           = $('#showContractID').val();
             var inputs               = $(this).parents("tr").find('input');
-            var invoiceID            = $(this).parents("tr").attr('id');
+            var invoiceID            = parseInt($(this).parents("tr").attr('id'));
             var name                 = inputs.filter('.Name').val();
             var expectedInvoiceDate  = inputs.filter('.ExpectedInvoiceDate').val();
             var expectedInvoiceValue = inputs.filter('.ExpectedInvoiceValue').val();
@@ -245,9 +245,9 @@
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
-                url: invoiceID ?  sys_base_url+'/industrySales/invoice/'+invoiceID  :sys_base_url+'/industrySales/'+contractID+'/invoice/',
+                url: (!isNaN(invoiceID)) ?  sys_base_url+'/industrySales/invoice/'+invoiceID  :sys_base_url+'/industrySales/'+contractID+'/invoice',
                 dataType: 'json',
-                type:invoiceID ? 'PUT' :'POST',
+                type:(!isNaN(invoiceID)) ? 'PUT' :'POST',
                 data: {
                     Name: name,
                     ExpectedInvoiceDate: expectedInvoiceDate,
@@ -262,9 +262,10 @@
                     });
                     /*--------------------------*/
                     $(".loading > td.ID").text(response.data.ContractInvoiceScheduleID).attr("current_value",response.data.ContractInvoiceScheduleID);
-                    $('#ContractValue').val(response.data.contract.ContractValue);
-                    $('#ContractOriginalValue').val(response.data.contract.ContractOriginalValue);
-                    $('#ContractInvoicedValue').val(response.data.contract.ContractValue - response.data.contract.ContractOriginalValue);
+                    $('#ContractValue').val(response.data.contract.expected_invoicing);
+                    $('#ContractOriginalValue').val(response.data.contract.actual_invoicing);
+                    // $('#ContractInvoicedValue').val(response.data.contract.ContractValue - response.data.contract.ContractOriginalValue);
+                    $('#ContractInvoicedValue').val(response.data.contract.ContractInvoicedValue);
                     $(".loading").attr('id', response.data.ContractInvoiceScheduleID);
                     var saveButton = $(".loading").find(".saveRow");
                     saveButton.html('<span class="fa fa-edit"></span>');
@@ -330,9 +331,10 @@
                 type: 'DELETE',
                 success: function (response) {
                     $('tr.deleting').remove();
-                    $('#ContractValue').val(response.data.ContractValue);
-                    $('#ContractOriginalValue').val(response.data.ContractOriginalValue);
-                    $('#ContractInvoicedValue').val(response.data.ContractValue - response.data.ContractOriginalValue);
+                    $('#ContractValue').val(response.data.expected_invoicing);
+                    $('#ContractOriginalValue').val(response.data.actual_invoicing);
+                    // $('#ContractInvoicedValue').val(response.data.ContractValue - response.data.ContractOriginalValue);
+                    $('#ContractInvoicedValue').val(response.data.ContractInvoicedValue);
                     $.toast({
                         heading: "",
                         text:"Your Row Has Been Deleted",

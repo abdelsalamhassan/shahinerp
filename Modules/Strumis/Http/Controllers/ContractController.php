@@ -131,7 +131,7 @@ class ContractController extends Controller
                     }
                 }
             ],
-            'Name'              => 'required|string',
+            'Name'              => 'required|string|unique:Contract,Name,'.$contract->ContractID.',ContractID',
             'Description'       => 'string|nullable',
             'ProjectID'         => 'nullable|integer|exists:Project,ProjectID',
             'PhaseSource'       => [

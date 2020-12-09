@@ -9,9 +9,10 @@ class Contract extends Model
 {
     use SoftDeletes;
     protected $table = "Contract";
-    protected $primaryKey = "ContractID";
-    const CREATED_AT = "CreatedOn";
-    const UPDATED_AT = "UpdatedOn";
+    protected $primaryKey   = "ContractID";
+    const CREATED_AT        = "CreatedOn";
+    const UPDATED_AT        = "UpdatedOn";
+    protected $appends      = ["expected_invoicing","actual_invoicing"];
     protected $fillable = [
         'ContractID',
         'Name',
@@ -134,4 +135,14 @@ class Contract extends Model
     public function itemLocation(){
         return $this->hasOne(ItemLocation::class,'Name','Name')->where('ItemLocationTypeID','=',4);
     }
+
+    public function getExpectedInvoicingAttribute(){
+        return $this->invoicingDetails()->sum('ExpectedInvoiceValue');
+    }
+
+    public function getActualInvoicingAttribute(){
+        return $this->invoicingDetails()->sum('ActualInvoiceValue');
+    }
+
+
 }

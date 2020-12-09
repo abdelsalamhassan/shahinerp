@@ -2,6 +2,7 @@
 
 namespace Modules\Strumis\Http\Controllers;
 
+use function dd;
 use Exception;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -12,7 +13,7 @@ use Illuminate\Support\Facades\Auth;
 use Modules\Strumis\Entities\Contract;
 use Modules\Strumis\Entities\ContractInvoiceSchedule;
 
-class InvoingContractController extends Controller
+class InvoicingContractController extends Controller
 {
     /**
      * Store a newly created resource in storage.
@@ -25,11 +26,27 @@ class InvoingContractController extends Controller
             abort(403);
         }
         $request->validate([
-            'Name'                       => 'required|string',
-            'ExpectedInvoiceDate'        => 'required|date',
-            'ExpectedInvoiceValue'       => 'required|numeric|min:0',
-            'ActualInvoiceValue'         => 'required|numeric|min:0',
+            'Name'                  => 'required|string',
+            'ExpectedInvoiceDate'   => 'required|date',
+            'ExpectedInvoiceValue'  => 'required|numeric|min:0',
+            'ActualInvoiceValue'    => 'required|numeric|min:0',
         ]);
+
+        $invoiceDetail = new ContractInvoiceSchedule([
+            'ContractID'            => $contract->ContractID,
+            'Name'                  => $request->Name,
+            'ExpectedInvoiceDate'   => Carbon::parse($request->ExpectedInvoiceDate),
+            'ExpectedInvoiceValue'  => $request->ExpectedInvoiceValue,
+            'ActualInvoiceValue'    => $request->ActualInvoiceValue,
+            'CreatedBy'             => Auth::user()->name,
+        ]);
+
+        if($invoiceDetail->save()) {
+            return response()->json(["data"=>$invoiceDetail->load(['contract.invoicingDetails']),"message"=>"Invoicing Detail Saved Successfully"]);
+        }else{
+            return response()->json(['message' => 'Invoicing Detail Creation Process Failed'],500);
+        }
+        /*
         try {
             ///////// calculation begin //////////
             DB::beginTransaction();
@@ -51,7 +68,7 @@ class InvoingContractController extends Controller
         } catch (Exception $e){
             DB::rollBack();
             return response()->json(['message' => 'Invoicing Detail Creation Process Failed'],500);
-        }
+        }*/
     }
 
     /**
@@ -65,12 +82,25 @@ class InvoingContractController extends Controller
             abort(403);
         }
         $request->validate([
-            'Name'                       => 'required|string',
-            'ExpectedInvoiceDate'        => 'required|date',
-            'ExpectedInvoiceValue'       => 'required|numeric|min:0',
-            'ActualInvoiceValue'         => 'required|numeric|min:0',
+            'Name'                  => 'required|string',
+            'ExpectedInvoiceDate'   => 'required|date',
+            'ExpectedInvoiceValue'  => 'required|numeric|min:0',
+            'ActualInvoiceValue'    => 'required|numeric|min:0',
         ]);
 
+        //Edit invoice values
+        $invoiceDetail->Name                    = $request->Name;
+        $invoiceDetail->ExpectedInvoiceDate     = Carbon::parse($request->ExpectedInvoiceDate);
+        $invoiceDetail->ExpectedInvoiceValue    = $request->ExpectedInvoiceValue;
+        $invoiceDetail->ActualInvoiceValue      = $request->ActualInvoiceValue;
+        $invoiceDetail->UpdatedBy               = Auth::user()->name;
+
+        if($invoiceDetail->save()) {
+            return response()->json(["data"=>$invoiceDetail->load(['contract.invoicingDetails']),"message"=>"Invoicing Detail Updated Successfully"]);
+        }else{
+            return response()->json(['message' => 'Invoicing Detail Updating Process Failed'],500);
+        }
+/*
         try {
             ///////// calculation begin //////////
             DB::beginTransaction();
@@ -100,7 +130,7 @@ class InvoingContractController extends Controller
         }  catch (Exception $e){
             DB::rollBack();
             return response()->json(['message' => 'Invoicing Detail Updating Process Failed'],500);
-        }
+        }*/
     }
 
      /**
@@ -113,6 +143,13 @@ class InvoingContractController extends Controller
         if(!(Auth::user()->hasPermission('Strumis Contract', 'Delete') || Auth::user()->hasPermission('Strumis Contract', 'Update'))) {
             abort(403);
         }
+        $contract = Contract::with(['invoicingDetails'])->findOrFail($invoiceDetail->ContractID);
+        if($invoiceDetail->delete()){
+            return response()->json(["data"=>$contract,'message', 'Invoice Detail Successfully Deleted']);
+        }else{
+            return response()->json(['message' => 'Failed To Delete Invoice Detail'],500);
+        }
+        /*
         $invoiceDetail->load(['contract']);
         try {
             ///////// calculation begin //////////
@@ -131,6 +168,6 @@ class InvoingContractController extends Controller
         }catch (Exception $e){
             DB::rollBack();
             return response()->json(['message' => 'Failed To Delete Invoice Detail'],500);
-        }
+        }*/
     }
 }

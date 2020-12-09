@@ -79,6 +79,6 @@
 </div>
 <div class="row">
     <div class="form-group pt-30 col-md-2">
-        <button type="submit" class=" btn btn-primary "><i class="fa fa-floppy-o"></i> Save Customer</button>
+        <button type="submit" class="btn btn-primary btn-icon-anim"><i class="fa fa-floppy-o"></i> Save Customer</button>
     </div>
 </div>

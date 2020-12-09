@@ -40,7 +40,7 @@
                                                         <div class="col-sm-5">
                                                             <div class="input-group">
                                                                 <div class="input-group-addon"><i class="fa  fa-spin fa-money"></i></div>
-                                                                <input type="number" min="0" name="ContractValue" id="ContractValue" class="form-control col-md-6" value="{{$contract->invoicingDetails()->sum('ExpectedInvoiceValue')/*old('ContractValue',$contract->ContractValue)*/}}" readonly>
+                                                                <input type="number" min="0" name="ContractValue" id="ContractValue" class="form-control col-md-6" value="{{$contract->expected_invoicing/*old('ContractValue',$contract->ContractValue)*/}}" readonly>
                                                                 <div class="input-group-addon">SAR</div>
                                                             </div>
                                                         </div>
@@ -53,7 +53,7 @@
                                                         <div class="col-sm-5">
                                                             <div class="input-group">
                                                                 <div class="input-group-addon"><i class="fa fa-spin fa-money"></i></div>
-                                                                <input type="number" min="0" name="ContractOriginalValue" id="ContractOriginalValue" class="form-control input-sm" value="{{$contract->invoicingDetails()->sum('ActualInvoiceValue')/*old('ContractOriginalValue',$contract->ContractOriginalValue)*/}}" readonly>
+                                                                <input type="number" min="0" name="ContractOriginalValue" id="ContractOriginalValue" class="form-control input-sm" value="{{$contract->actual_invoicing/*old('ContractOriginalValue',$contract->ContractOriginalValue)*/}}" readonly>
                                                                 <div class="input-group-addon">SAR</div>
 
                                                             </div>

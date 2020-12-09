@@ -9,7 +9,7 @@
                 <form action="{{url('/industrySales/contract')}}" method="POST" >
                     @csrf
                     @method('POST')
-                        <button type="submit" class="glyphicon glyphicon-plus btn btn-primary ">New Contract</button>
+                        <button type="submit" class="btn btn-primary btn-icon-anim"><i class="fa fa-plus"></i> New Contract</button>
                 </form>
                 <div class="pull-left">
                     <h6 class="panel-title txt-dark"></h6>
@@ -22,7 +22,7 @@
                 <div class="panel-body">
                     <div class="table-wrap">
                         <div class="table-responsive">
-                            <table id="ContractsTable" class="table table-condensed table-hover table-bordered display txt-center">
+                            <table id="ContractsTable" class="table table-condensed table-hover table-bordered display txt-center" style="width: 100%;">
                                 <thead class="bg-primary txt-light">
                                 <tr>
                                     <th>#</th>
