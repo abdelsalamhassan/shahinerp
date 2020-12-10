@@ -1,17 +1,16 @@
 @extends('layouts.main')
 
 @section('pageContent')
-
-
     <div class="col-md-12">
         <div class="panel panel-default border-panel card-view">
             <div class="panel-heading">
-                <form action="{{url('/strumis/enquiry')}}" method="POST" >
-                    @csrf
-                    @method('POST')
+                @if(Auth::user()->hasPermission('Strumis enquiry', 'Create'))
+                    <form action="{{url('/strumis/enquiry')}}" method="POST" >
+                        @csrf
+                        @method('POST')
                         <button type="submit" class="btn btn-primary btn-icon-anim"><i class="fa fa-plus"></i> Create Enquiry</button>
-
-                </form>
+                    </form>
+                @endif
                 <div class="pull-left">
                     <h6 class="panel-title txt-dark"></h6>
                 </div>
@@ -51,52 +50,15 @@
                                     <th> Enquiry Size </th>
                                     <th> Steel Start Date </th>
                                     <th> Enquiry Weight </th> --}}
-
+                                    <th>Created On</th>
+                                    <th>Created By</th>
+                                    <th>Updated On</th>
+                                    <th>Updated By</th>
                                     <th>Options</th>
                                 </tr>
                                 </thead>
 
                                 <tbody>
-                                @php
-                                    /*
-                                @endphp
-                                @forelse($enquiries as $enquiry)
-                                    <tr>
-                                        <td>{{$loop->iteration}}</td>
-                                        <td>{{$enquiry->Name}}</td>
-                                        <td>@if($enquiry->customer){{$enquiry->customer->Name}}@else{{'New'}}@endif</td>
-                                        <td>{{$enquiry->Contact}}</td>
-                                        <td>{{$enquiry->Telephone}}</td>
-                                        <td>{{$enquiry->Fax}}</td>
-                                        <td>{{$enquiry->Mobile}}</td>
-                                        <td>{{$enquiry->Email}}</td>
-                                        {{--<td>{{$enquiry-> }}</td>--}}
-                                        {{--<td>{{$enquiry-> }}</td>--}}
-                                        {{--<td>{{$enquiry-> }}</td>--}}
-                                        {{--<td>{{$enquiry-> }}</td>--}}
-                                        {{--<td>{{$enquiry-> }}</td>--}}
-
-                                        <td>
-                                            <a href="{{url('/strumis/enquiry')}}/{{$enquiry->EnquiryID}}">
-                                                <button class="btn btn-success btn-icon-anim btn-square btn-xsm"><i
-                                                            class="fa fa-folder-open"></i></button>
-                                            </a>
-                                            <form class="inline-block" method="post"
-                                                  action="{{url('/strumis/enquiry')}}/{{$enquiry->EnquiryID}}">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="button"
-                                                        class="btn btn-danger btn-icon-anim btn-square btn-xsm result btn-delete-item">
-                                                    <i class="fa fa-trash"></i>
-                                                </button>
-                                            </form>
-                                        </td>
-                                    </tr>
-                                @empty
-                                @endforelse
-                                @php
-                                    */
-                                @endphp
                                 </tbody>
                             </table>
                         </div>
@@ -105,9 +67,6 @@
             </div>
         </div>
     </div>
-    </div>
-
-
 @endsection
 
 @section('addCustomScripts')
@@ -152,8 +111,6 @@
                     $(this).siblings("div.row").hide();
                 }
             });
-
-
 
             $('table#EnquiriesTable').dataTable( {
                 dom: 'Blfrtip',
@@ -244,12 +201,15 @@
                     {data: 'Fax', name: 'Fax'},
                     {data: 'Mobile', name: 'Mobile'},
                     {data: 'Email', name: 'Email'},
+                    {data: 'CreatedOn', name: 'CreatedOn'},
+                    {data: 'CreatedBy', name: 'CreatedBy'},
+                    {data: 'UpdatedOn', name: 'UpdatedOn'},
+                    {data: 'UpdatedBy', name: 'UpdatedBy'},
                     {data: 'tbl_options', name: 'tbl_options'}
                 ],
                 order: [[ 1, "desc" ]]
             });
         });
     </script>
-
 @endsection
 

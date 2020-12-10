@@ -48,7 +48,7 @@
                                 </div>
                                 <div class="form-group">
                                     <label class="control-label mb-10 text-left">Page URL</label>
-                                    <input name="page_url" type="text" class="form-control input-sm" value="{{ $page->page_url }}" placeholder="/module/page" required>
+                                    <input name="page_url" type="text" class="form-control input-sm" value="{{ $page->page_url }}" placeholder="/module/page">
                                 </div>
                                 <div class="form-group mb-0">
                                     <button type="submit" class="btn btn-primary btn-icon-anim">Save Data</button>

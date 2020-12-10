@@ -1,16 +1,16 @@
 @extends('layouts.main')
 
 @section('pageContent')
-
     <div class="col-md-12">
-
         <div class="panel panel-default border-panel card-view">
             <div class="panel-heading">
-                <form action="{{url('/strumis/contract')}}" method="POST" >
-                    @csrf
-                    @method('POST')
+                @if(Auth::user()->hasPermission('Strumis Contract', 'Create'))
+                    <form action="{{url('/strumis/contract')}}" method="POST" >
+                        @csrf
+                        @method('POST')
                         <button type="submit" class="btn btn-primary btn-icon-anim"><i class="fa fa-plus"></i> New Contract</button>
-                </form>
+                    </form>
+                @endif
                 <div class="pull-left">
                     <h6 class="panel-title txt-dark"></h6>
                 </div>
@@ -26,54 +26,24 @@
                                 <thead class="bg-primary txt-light">
                                 <tr>
                                     <th>#</th>
-                                    <th>Contract ID</th>
-                                    <th>Contract Name</th>
-                                    <th>Contract Description</th>
-                                    <th>Contract Customer</th>
+                                    <th>ID</th>
+                                    <th>Name</th>
+                                    <th>Description</th>
+                                    <th>Customer</th>
                                     <th>Project</th>
                                     <th>Enquiry </th>
                                     {{--<th>Estimate </th>--}}
                                     {{--<th>State </th>
                                     <th>Weight </th>--}}
+                                    <th>Created On</th>
+                                    <th>Created By</th>
+                                    <th>Updated On</th>
+                                    <th>Updated By</th>
                                     <th>Options</th>
                                 </tr>
                                 </thead>
 
                                 <tbody>
-                                @php
-                                    /*
-                                @endphp
-                                @forelse($contracts as $contract)
-                                <tr>
-                                    <td>{{$loop->iteration}}</td>
-                                    <td>{{$contract->ContractID }}</td>
-                                    <td>@if($contract->customer){{$contract->Name}}@else{{'New Contract'}}@endif</td>
-                                    <td>{{$contract->Description }}</td>
-                                    <td>@if($contract->customer){{$contract->customer->Name}}@endif</td>
-                                    <td>@if($contract->project){{$contract->project->Name }}@endif</td>
-                                    <td>@if($contract->enquiry){{$contract->enquiry->Name}}@endif</td>
-                                    {{--<td>@if($contract->customer){{$contract->estimate }}@endif</td>--}}
-                                    {{--<td>{{$contract-> state}}</td>
-                                    <td>{{$contract-> weight}}</td>--}}
-
-                                    <td>
-                                        <a href="{{url('/strumis/contract')}}/{{$contract->ContractID}}">
-                                            <button class="btn btn-success btn-icon-anim btn-square btn-xsm"><i class="fa fa-folder-open"></i></button>
-                                        </a>
-                                        <form class="inline-block frm_del_vClassification" method="post" action="{{url('/strumis/contract')}}/{{$contract->ContractID}}">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm result">
-                                                <i class="fa fa-trash"></i>
-                                            </button>
-                                        </form>
-                                    </td>
-                                </tr>
-                                @empty
-                                @endforelse
-                                @php
-                                    */
-                                @endphp
                                 </tbody>
                             </table>
                         </div>
@@ -82,7 +52,6 @@
             </div>
         </div>
     </div>
-
 @endsection
 
 @section('addCustomScripts')
@@ -196,6 +165,10 @@
                     {data: 'customer.Name', name: 'customer.Name'},
                     {data: 'project.Name', name: 'project.Name'},
                     {data: 'enquiry.Name', name: 'enquiry.Name'},
+                    {data: 'CreatedOn', name: 'CreatedOn'},
+                    {data: 'CreatedBy', name: 'CreatedBy'},
+                    {data: 'UpdatedOn', name: 'UpdatedOn'},
+                    {data: 'UpdatedBy', name: 'UpdatedBy'},
                     {data: 'tbl_options', name: 'tbl_options'}
                 ],
                 order: [[ 1, "desc" ]]
