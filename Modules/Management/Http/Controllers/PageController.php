@@ -50,7 +50,8 @@ class PageController extends Controller
             'unit_id'   => 'required|integer|exists:units,id',
             'page_name' => 'required|unique:pages|max:190',
             'page_url' => [
-                'required',
+                'nullable',
+                'string',
                 'unique:pages',
                 'max:190',
                 function($attribute, $value, $fail) {
@@ -110,7 +111,8 @@ class PageController extends Controller
                 Rule::unique('pages')->ignore($page->id)
             ],
             'page_url' => [
-                'required',
+                'nullable',
+                'string',
                 'max:190',
                 Rule::unique('pages')->ignore($page->id),
                 function($attribute, $value, $fail) {

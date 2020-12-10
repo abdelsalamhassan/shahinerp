@@ -1,131 +1,87 @@
 @extends('layouts.main')
 
 @section('pageContent')
-            <div class="col-md-12">
-                <div class="panel panel-default card-view border-panel">
-                    <div class="refresh-container">
-                        <div class="la-anim-1"></div>
+    @if (Auth::user()->hasPermission('Strumis Customer', 'Create'))
+        <div class="col-md-12">
+            <div class="panel panel-default card-view border-panel">
+                <div class="refresh-container">
+                    <div class="la-anim-1"></div>
+                </div>
+                <div class="panel-heading">
+                    <div class="pull-left">
+                        <h6 class="panel-title txt-dark">Add New Customer</h6>
                     </div>
-                    <div class="panel-heading">
-                        <div class="pull-left">
-                            <h6 class="panel-title txt-dark">Add New Customer</h6>
-                        </div>
-                        <div class="pull-right">
-                            <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
-                                <i class="zmdi zmdi-chevron-down"></i>
-                                <i class="zmdi zmdi-chevron-up"></i>
-                            </a>
-                        </div>
-                        <div class="clearfix"></div>
+                    <div class="pull-right">
+                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
+                            <i class="zmdi zmdi-chevron-down"></i>
+                            <i class="zmdi zmdi-chevron-up"></i>
+                        </a>
                     </div>
-                    <div  id="collapse_1" class="panel-wrapper collapse in">
-                        <div  class="panel-body">
+                    <div class="clearfix"></div>
+                </div>
+                <div  id="collapse_1" class="panel-wrapper collapse in">
+                    <div  class="panel-body">
 
-                            <div class="form-wrap">
-                                <form action="{{url('/strumis/customer')}}" method="POST" >
-                                    @csrf
-                                    @method('POST')
-                                    @include('strumis::customers.customerForm')
-                                </form>
-                            </div>
+                        <div class="form-wrap">
+                            <form action="{{url('/strumis/customer')}}" method="POST" >
+                                @csrf
+                                @method('POST')
+                                @include('strumis::customers.customerForm')
+                            </form>
+                        </div>
 
+                    </div>
+                </div>
+            </div>
+        </div>
+    @endif
+
+    <div class="col-sm-12">
+        <div class="panel panel-default border-panel card-view">
+            <div class="panel-heading">
+                <div class="pull-left">
+                    <h6 class="panel-title txt-dark">Customers</h6>
+                </div>
+                <div class="clearfix"></div>
+            </div>
+            <br>
+            <div class="panel-wrapper collapse in">
+                <div class="panel-body" style="min-height: 300px;">
+                    <div class="table-wrap">
+                        <div class="table-responsive">
+                            <table id="CustomersTable" class="table table-condensed table-hover table-bordered display txt-center" style="width: 100%;height:100%;">
+                                <thead class="bg-primary txt-light">
+                                <tr>
+                                    <th>#</th>
+                                    <th>ID</th>
+                                    <th>Customer Name</th>
+                                    <th>Customer Type</th>
+                                    <th>Customer Currency</th>
+                                    {{--<th>External Reference </th>--}}
+                                    {{-- <th>Default Payment Terms </th> --}}
+                                    {{-- <th>Default Tax Code </th> --}}
+                                    <th>Contact</th>
+                                    <th>Telephone </th>
+                                    {{-- <th>Fax </th> --}}
+                                    <th>Cell/Mobile </th>
+                                    <th>Email </th>
+                                    <th>Created On</th>
+                                    <th>Created By</th>
+                                    <th>Updated On</th>
+                                    <th>Updated By</th>
+                                    <th>Options</th>
+                                </tr>
+                                </thead>
+
+                                <tbody>
+                                </tbody>
+                            </table>
                         </div>
                     </div>
                 </div>
             </div>
-
-            <div class="col-sm-12">
-                <div class="panel panel-default border-panel card-view">
-                    <div class="panel-heading">
-                        <div class="pull-left">
-                            <h6 class="panel-title txt-dark">Customers</h6>
-                        </div>
-                        <div class="clearfix"></div>
-                    </div>
-                    <br>
-                    <div class="panel-wrapper collapse in">
-                        <div class="panel-body" style="min-height: 300px;">
-                            <div class="table-wrap">
-                                <div class="table-responsive">
-                                    <table id="CustomersTable" class="table table-condensed table-hover table-bordered display txt-center" style="width: 100%;height:100%;">
-                                        <thead class="bg-primary txt-light">
-                                        <tr>
-                                            <th>#</th>
-                                            <th>ID</th>
-                                            <th>Customer Name</th>
-                                            <th>Customer Type</th>
-                                            <th>Customer Currency</th>
-                                            {{--<th>External Reference </th>--}}
-                                            {{-- <th>Default Payment Terms </th> --}}
-                                            {{-- <th>Default Tax Code </th> --}}
-                                            <th>Contact</th>
-                                            <th>Telephone </th>
-                                            {{-- <th>Fax </th> --}}
-                                            <th>Cell/Mobile </th>
-                                            <th>Email </th>
-                                            <th>Options</th>
-                                        </tr>
-                                        </thead>
-
-                                        <tbody>
-                                        @php
-                                        /*
-                                        @endphp
-                                        @forelse($customers as $customer)
-                                            <tr>
-                                                <td>{{$loop->iteration}}</td>
-                                                <td>{{$customer->customer_id }}</td>
-                                                <td>{{$customer->Name}}</td>
-                                                <td>@if($customer->customerType){{$customer->customerType->Name}}@endif</td>
-                                                <td>@if($customer->currency){{$customer->currency->Name}}@endif</td>
-                                                {{--<td>@if($customer->currency){{$customer->currency->Name}}@endif</td>--}}
-                                                {{--<td>{{$customer->customer_currency }}</td>
-                                                <td>{{$customer->external_reference }}</td>
-                                                <td>{{$customer-> default_payment_terms}}</td>
-                                                <td>{{$customer->default_tax_code }}</td>--}}
-                                                <td>{{$customer->Contact}}</td>
-                                                <td>{{$customer->Telephone}}</td>
-                                                {{--<td>{{$customer-> fax}}</td>--}}
-                                                <td>{{$customer->Mobile}}</td>
-                                                <td>{{$customer->Email}}</td>
-                                                <td>
-                                                    <a href="{{url('/strumis/customer')}}/{{$customer->CustomerID}}">
-                                                        <button class="btn btn-primary btn-icon-anim btn-square btn-xsm"><i class="fa fa-folder-open"></i></button>
-                                                    </a>
-                                                    <form class="inline-block" method="post"
-                                                          action="{{url('/strumis/customer')}}/{{$customer->CustomerID}}">
-                                                        @csrf
-                                                        @method('DELETE')
-                                                        <button type="button"
-                                                                class="btn btn-danger btn-icon-anim btn-square btn-xsm result btn-delete-item">
-                                                            <i class="fa fa-trash"></i>
-                                                        </button>
-                                                    </form>
-                                                   {{-- <a href="{{url('/customers')}}/{{$customer->id}}/edit">
-                                                        <button class="btn btn-success btn-icon-anim btn-square btn-xsm"><i class="fa fa-pencil"></i></button>
-                                                    </a>--}}
-                                                </td>
-                                            </tr>
-                                        @empty
-                                        @endforelse
-                                        @php
-                                        */
-                                        @endphp
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-
-
-
-
-
-
+        </div>
+    </div>
 @endsection
 
 @section('addCustomScripts')
@@ -241,6 +197,10 @@
                     {data: 'Telephone', name: 'Telephone'},
                     {data: 'Mobile', name: 'Mobile'},
                     {data: 'Email', name: 'Email'},
+                    {data: 'CreatedOn', name: 'CreatedOn'},
+                    {data: 'CreatedBy', name: 'CreatedBy'},
+                    {data: 'UpdatedOn', name: 'UpdatedOn'},
+                    {data: 'UpdatedBy', name: 'UpdatedBy'},
                     {data: 'tbl_options', name: 'tbl_options'}
                 ],
                 order: [[ 1, "desc" ]]
