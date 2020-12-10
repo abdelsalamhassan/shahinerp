@@ -43,8 +43,7 @@ class EnquiryController extends Controller
                     <form class="inline-block" method="post" action="'.url('/strumis/enquiry').'/'.$enquiry->EnquiryID.'"> '
                         .csrf_field()
                         .method_field('Delete').'
-                        <button type="button"
-                                class="btn btn-danger btn-icon-anim btn-square btn-xsm result btn-delete-item">
+                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm btn-delete-item">
                             <i class="fa fa-trash"></i>
                         </button>
                     </form>';

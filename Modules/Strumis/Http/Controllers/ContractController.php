@@ -64,7 +64,7 @@ class ContractController extends Controller
                         <form class="inline-block frm_del_vClassification" method="post" action="'.url('/strumis/contract').'/'.$contract->ContractID.'">'
                             .csrf_field()
                             .method_field('Delete').'
-                            <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm result">
+                            <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm btn-delete-item">
                                 <i class="fa fa-trash"></i>
                             </button>
                         </form>';
