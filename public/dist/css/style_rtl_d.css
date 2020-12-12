@@ -908,8 +908,8 @@ th {
   float: left; }
 
 .input-group-addon:first-child {
-  border-left: 0 none;
-  border-right: 1px solid #dedede; }
+  /*border-left: 0 none;*/
+  border-right: 1px solid rgba(255, 255, 255, 0.1); }
 .input-group-addon:last-child {
   border-left: 1px solid #dedede;
   border-right: 0 none; }
@@ -4217,8 +4217,8 @@ ul.wysihtml5-toolbar a.btn.wysihtml5-command-active, ul.wysihtml5-toolbar .wizar
   padding-left: 0;
   padding-right: 15px; }
 
-.nav-tabs {
-  border-bottom: 1px solid #dedede; }
+/*.nav-tabs {
+  border-bottom: 1px solid #dedede; }*/
   .nav-tabs > li {
     margin-right: 0; }
     .nav-tabs > li > a {
@@ -4237,7 +4237,7 @@ ul.wysihtml5-toolbar a.btn.wysihtml5-command-active, ul.wysihtml5-toolbar .wizar
         color: #212121; }
     .nav-tabs > li.active > a, .nav-tabs > li.open > a {
       background: #fff;
-      color: #212121;
+      color: #FFF;
       border-color: transparent; }
       .nav-tabs > li.active > a:active, .nav-tabs > li.active > a:focus, .nav-tabs > li.active > a:hover, .nav-tabs > li.open > a:active, .nav-tabs > li.open > a:focus, .nav-tabs > li.open > a:hover {
         background: #fff;
@@ -7904,7 +7904,7 @@ ul.inbox-nav li a:hover, ul.inbox-nav li.active a, ul.inbox-nav li a:focus {
 }
 .fixed-sidebar-left .side-nav li .user-profile .dropdown-menu {
     background: #212121;
-   
+
 }
 .list-group-item:last-child {
     background-color: #2121;
@@ -7912,3 +7912,19 @@ ul.inbox-nav li a:hover, ul.inbox-nav li.active a, ul.inbox-nav li a:focus {
 }
 
 /*# sourceMappingURL=style.css.map */
+
+.nav-tabs {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-tabs>li.active>a, .nav-tabs>li.active>a:focus, .nav-tabs>li.active>a:hover {
+    color: #FFF;
+    cursor: default;
+}
+
+.nav-tabs > li > a:active, .nav-tabs > li > a:focus, .nav-tabs > li > a:hover {
+    color: #fff;
+}
+.dropdown-menu .divider {
+    background-color: rgba(255, 255, 255, 0.1);
+}
