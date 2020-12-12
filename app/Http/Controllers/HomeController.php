@@ -47,11 +47,18 @@ class HomeController extends Controller
     }
 
     public function setLocale(){
-    	if(session()->has('locale') && session('locale') == 'ar'){
+        $locale = Cookie::get('locale');
+
+    	if($locale == 'ar'){
+            Cookie::queue(Cookie::forever('locale', 'en'));
+		}else{
+            Cookie::queue(Cookie::forever('locale', 'ar'));
+		}
+/*    	if(session()->has('locale') && session('locale') == 'ar'){
     		session(['locale'=>'en']);
 		}else{
 			session(['locale'=>'ar']);
-		}
+		}*/
 		return back();
 	}
 

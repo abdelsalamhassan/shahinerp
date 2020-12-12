@@ -266,23 +266,22 @@ class EnquiryController extends Controller
         if (!(Auth::user()->hasPermission('Strumis Enquiry', 'Create') || Auth::user()->hasPermission('Strumis Enquiry', 'Read') || Auth::user()->hasPermission('Strumis Enquiry', 'Update'))) {
             abort(403);
         }
-        $pageTitle  = 'Enquiry Details';
-        $categories = LookupValue::whereHas('lookup',function ($query){
+        $pageTitle          = 'Enquiry Details';
+        $categories         = LookupValue::whereHas('lookup',function ($query){
             $query->where('Name','=','ENQUIRYCATEGORY');
         })->get();
-        $bidStatuses = LookupValue::whereHas('lookup',function ($query){
+        $bidStatuses        = LookupValue::whereHas('lookup',function ($query){
             $query->where('Name','=','ENQUIRYSTATUS');
         })->get();
-        $openStatuses = LookupValue::whereHas('lookup',function ($query){
+        $openStatuses       = LookupValue::whereHas('lookup',function ($query){
             $query->where('Name','=','ENQUIRYOPENCLOSED');
         })->get();
-        $salesAreas = LookupValue::whereHas('lookup',function ($query){
+        $salesAreas         = LookupValue::whereHas('lookup',function ($query){
             $query->where('Name','=','SALESAREA');
         })->get();
-        $buildingTypes = LookupValue::whereHas('lookup',function ($query){
+        $buildingTypes      = LookupValue::whereHas('lookup',function ($query){
             $query->where('Name','=','BUILDINGTYPE');
         })->get();
-
         $enquiry->load([
             'customer.addresses',
             'address',
@@ -290,11 +289,15 @@ class EnquiryController extends Controller
             'bidStatus',
             'salesArea',
             'buildingType',
+            'attachments'
         ]);
-        $customers = Customer::latest()->get();
-        $addresses = ($enquiry->CustomerID)?$enquiry->customer->addresses:[];
+        $customers          = Customer::latest()->get();
+        $addresses          = ($enquiry->CustomerID)?$enquiry->customer->addresses:[];
+        $SystemObjectID     = 8;
+        $SystemObjectKey    = $enquiry->EnquiryID;
+        $attachments        = $enquiry->attachments;
 
-        return view('strumis::enquiry.show',compact(['pageTitle','enquiry','categories','bidStatuses','openStatuses','salesAreas','buildingTypes','customers','addresses']));
+        return view('strumis::enquiry.show',compact(['pageTitle','enquiry','categories','bidStatuses','openStatuses','salesAreas','buildingTypes','customers','addresses','SystemObjectID','SystemObjectKey','attachments']));
     }
 
     /**

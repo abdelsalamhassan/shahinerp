@@ -127,7 +127,7 @@
 
                             <div class="row">
                                 <div class="form-group pt-30 col-md-2">
-                                    <button type="submit" class=" btn btn-primary btn-animate">Update Final Details</button>
+                                    <button type="submit" class=" btn btn-primary btn-icon-anim"><i class="fa fa-save"></i> Save Final Details</button>
                                 </div>
                             </div>
 

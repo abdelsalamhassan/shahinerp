@@ -116,7 +116,7 @@
                         </table>
                             <div class="row">
                                 <div class="col-md-4 col-lg-4 ">
-                                    <button type="button"  class="btn btn-primary addRow disable_on_save" id="addRow">Add Row</button>
+                                    <button type="button"  class="btn btn-primary btn-icon-anim addRow disable_on_save" id="addRow"><i class="fa fa-plus"></i> Add Invoicing Data</button>
                                 </div>
                             </div>
                         </div>

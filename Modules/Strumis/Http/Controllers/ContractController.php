@@ -282,18 +282,21 @@ class ContractController extends Controller
         if (!Auth::user()->hasPermission('Strumis Contract', 'Read')) {
             abort(403);
         }
-        $pageTitle = 'Contract Procedure';
+        $pageTitle          = 'Contract Procedure';
         $contract->load(['customer.addresses','enquiry','project','attachments','itemLocation.address','status','phaseSource','lotSource','invoicingDetails']);
-        $openStatuses   = LookupValue::whereHas('lookup',function ($query){
+        $openStatuses       = LookupValue::whereHas('lookup',function ($query){
             $query->where('Name','=','ENQUIRYOPENCLOSED');
         })->get();
-        $enquiries      = Enquiry::latest()->get();
-        $projects       = Project::latest()->get();
-        $customers      = Customer::latest()->get();
-        $phaseSources   = LookupValue::whereHas('lookup',function ($query){
+        $enquiries          = Enquiry::latest()->get();
+        $projects           = Project::latest()->get();
+        $customers          = Customer::latest()->get();
+        $phaseSources       = LookupValue::whereHas('lookup',function ($query){
             $query->where('Name','=','PHASELOTSOURCE');
         })->get();
-        return view('strumis::contract.show',compact(['contract','pageTitle','openStatuses','customers','enquiries','projects','phaseSources']));
+        $SystemObjectID     = 41;
+        $SystemObjectKey    = $contract->ContractID;
+        $attachments        = $contract->attachments;
+        return view('strumis::contract.show',compact(['contract','pageTitle','openStatuses','customers','enquiries','projects','phaseSources','SystemObjectID','SystemObjectKey','attachments']));
     }
 
     /**

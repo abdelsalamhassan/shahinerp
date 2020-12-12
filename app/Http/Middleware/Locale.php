@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use function app;
 use Closure;
+use Illuminate\Support\Facades\Cookie;
 use function session;
 
 class Locale
@@ -17,10 +18,15 @@ class Locale
      */
     public function handle($request, Closure $next)
     {
-		if (session()->has('locale')) {
-			app()->setLocale(session('locale'));
+        if(session('locale')){
+            Cookie::queue(Cookie::forever('locale', session('locale')));
+            $request->session()->forget('locale');
+        }
+        $locale = Cookie::get('locale');
+		if ($locale) {
+			app()->setLocale($locale);
 		}else{
-			session(['locale'=>app()->getLocale()]);
+            Cookie::queue(Cookie::forever('locale', app()->getLocale()));
 		}
         return $next($request);
     }
