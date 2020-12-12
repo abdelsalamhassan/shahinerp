@@ -235,12 +235,12 @@
 
                     <div class="row">
                         <div class="col-md-4 pa-25">
-                            <button type="submit" class="glyphicon glyphicon-plus btn btn-primary" form="frmEnquiry"> Update Enquiry</button>
+                            <button type="submit" class="btn btn-primary btn-icon-anim" form="frmEnquiry"><i class="fa fa-save"></i> Save Enquiry</button>
                             @if(!$enquiry->CustomerID)
                                 <form class="form-inline inline-block" method="post" action="{{url('/strumis/enquiry')}}/{{$enquiry->EnquiryID}}">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="button" class="glyphicon glyphicon-trash btn btn-danger btn-delete-item"> Delete Enquiry</button>
+                                    <button type="button" class="btn btn-danger btn-icon-anim btn-delete-item"><i class="fa fa-trash"></i> Delete Enquiry</button>
                                 </form>
                             @endif
                         </div>

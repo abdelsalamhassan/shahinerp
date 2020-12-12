@@ -132,18 +132,21 @@ class CustomerController extends Controller
         if (!Auth::user()->hasPermission('Strumis Customer', 'Read')) {
             abort(403);
         }
-        $pageTitle      = 'Customer Info';
-        $currencies     = Currency::all();
-        $paymentTerms   = PaymentTerm::all();
-        $taxCodes       = TaxCode::all();
-        $customerTypes  = LookupValue::whereHas('lookup',function ($query){
+        $pageTitle          = 'Customer Info';
+        $currencies         = Currency::all();
+        $paymentTerms       = PaymentTerm::all();
+        $taxCodes           = TaxCode::all();
+        $customerTypes      = LookupValue::whereHas('lookup',function ($query){
             $query->where('Name','=','CUSTOMERTYPE');
         })->get();
         $customer->load(['customerType','currency','addresses','paymentTerms','taxCode','attachments']);
+        $SystemObjectID     = 9;
+        $SystemObjectKey    = $customer->CustomerID;
+        $attachments        = $customer->attachments;
         if($request->ajax()){
             return response()->json(['customer'=>$customer,'status'=>1]);
         }
-        return view('strumis::customers.show',compact(['pageTitle','customer','customerTypes','currencies','paymentTerms','taxCodes']));
+        return view('strumis::customers.show',compact(['pageTitle','customer','customerTypes','currencies','paymentTerms','taxCodes','SystemObjectID','SystemObjectKey','attachments']));
     }
 
     /**

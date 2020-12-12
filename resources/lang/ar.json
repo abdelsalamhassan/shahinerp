@@ -73,6 +73,13 @@
     "Maintenance Issue Orders":"أوامر الصرف",
     "Maintenance Requests":"أوامر الصيانة",
     "Maintenance Machines":"الماكينات",
-    "Maintenance Machine users":"مسؤولى الماكينات"
+    "Maintenance Machine users":"مسؤولى الماكينات",
+
+    "Strumis Customer":"Customers",
+    "Strumis Enquiry":"Enquiries",
+    "Strumis Contract":"Contracts",
+    "Strumis Project":"Projects",
+    "Strumis Address":"Addresses",
+    "Strumis Attachment":"Attachments"
 
 }
