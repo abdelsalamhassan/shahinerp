@@ -53,7 +53,7 @@ class AttachmentsController extends Controller
                      }
                  }
              ],
-             'attachment'       => 'required|file|max:2048',
+             'attachment'       => 'required|file|max:15360',
 
          ]);
         $fileName   = $request->file('attachment')->getClientOriginalName();

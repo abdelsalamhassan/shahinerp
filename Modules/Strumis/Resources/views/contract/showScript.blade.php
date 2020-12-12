@@ -416,7 +416,6 @@
     });
 
     $(document).on('click', '#cancel', function () {
-        $(this).parents('tr').removeClass('loading');
         let optionTd= $(this).closest('td');
             optionTd.find(".deleteRow").show('slow').delay(1000);
             optionTd.find(".saveRow").addClass('editRow');
@@ -430,7 +429,7 @@
         inputs.each(function () {
             $(this).parents("td").html($(this).val());
         });
-
+        $(this).parents('tr').removeClass('loading');
     });
 
 </script>
