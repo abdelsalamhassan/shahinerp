@@ -100,7 +100,7 @@
                                                 </optgroup>
                                                 @empty
                                                 @endforelse
-                                                
+                                        </div>
                                             </select>
                                         </div>
                                     </div>

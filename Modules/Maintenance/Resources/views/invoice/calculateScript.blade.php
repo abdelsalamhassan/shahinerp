@@ -159,7 +159,7 @@
                 // End Changing of Discount
 
 
-
+           // --------------------------------         Items           -------------------------------//
             $('#primary_unit_quantity,#primary_unit_price,#unit_quantity_coefficient').change(function(){
                 var pquantity   = parseFloat($('#primary_unit_quantity').val());
                 var coefficient = parseFloat($('#unit_quantity_coefficient').val());
@@ -196,6 +196,49 @@
                     $('#primary_unit_price').val(pprice);
                     $('#total_price').val(tprice);
                     $('#total_with_discount').val(tprice);
+
+                    calculate()
+                }
+            });
+
+
+           // --------------------------------         Services          -------------------------------//
+            $('#primary_unit_quantity2,#primary_unit_price2,#unit_quantity_coefficient2').change(function(){
+                var pquantity   = parseFloat($('#primary_unit_quantity2').val());
+                var coefficient = parseFloat($('#unit_quantity_coefficient2').val());
+                var pprice      = parseFloat($('#primary_unit_price2').val());
+                if(isNaN(pquantity)|| isNaN(coefficient)|| isNaN(pprice)|| pquantity <= 0 || coefficient <= 0  || pprice <= 0){
+                    showError('{{__('vms::vehicle.error')}}','{{__('vms::vehicle.data_error')}}');
+                }else{
+                    var squantity   = parseFloat(pquantity * coefficient);
+                    var sprice      = parseFloat(pquantity * pprice / squantity);
+                    var tprice      = pprice * pquantity;
+                    $('#secondary_unit_quantity2').val(squantity);
+                    $('#secondary_unit_price2').val(sprice);
+                    $('#total_price2').val(tprice);
+                    $('#total_with_discount2').val(tprice);
+
+                    calculate()
+
+
+                }
+            });
+
+            $('#secondary_unit_quantity2,#secondary_unit_price2').change(function(){
+
+                var coefficient = parseFloat($('#unit_quantity_coefficient2').val());
+                var squantity   = parseFloat($('#secondary_unit_quantity2').val());
+                var sprice      = parseFloat($('#secondary_unit_price2').val());
+                if(isNaN(squantity)||isNaN(coefficient)||isNaN(sprice) || squantity <= 0 || coefficient <= 0 || sprice <= 0){
+                    showError('{{__('vms::vehicle.error')}}','{{__('vms::vehicle.data_error')}}');
+                }else{
+                    var pquantity   = parseFloat(squantity / coefficient);
+                    var pprice      = parseFloat(sprice * coefficient);
+                    var tprice      = squantity * sprice;
+                    $('#primary_unit_quantity2').val(pquantity);
+                    $('#primary_unit_price2').val(pprice);
+                    $('#total_price2').val(tprice);
+                    $('#total_with_discount2').val(tprice);
 
                     calculate()
                 }

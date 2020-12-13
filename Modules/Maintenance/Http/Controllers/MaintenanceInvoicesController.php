@@ -145,6 +145,7 @@ class MaintenanceInvoicesController extends Controller
             'entryItems.item.itemPrimaryUnit',
             'entryItems.item.itemSecondaryUnit',
             'entryItems.PurchaseRequest',
+            'service'
         ]);
 
         return view('maintenance::invoice.show', compact(['pageTitle', 'purchaseInvoice', 'storeItems', 'requests','storages','taxes']));
@@ -300,15 +301,14 @@ class MaintenanceInvoicesController extends Controller
 
     public function savePurchaseInvoice(Request $request, MaintenanceInvoice $purchaseInvoice)
     {
-        // dd("Save Vat && Discount First",$request->all());
-
+//         dd("Save Vat && Discount First",$request->all());
         if (!Auth::user()->hasPermission('Maintenance Invoices', 'Create')) {
             abort(403);
         }
         $request->validate([
             'invoice_notes' => 'string|nullable',
         ]);
-        if (count($purchaseInvoice->entryItems) < 1) {
+        if ( ( count($purchaseInvoice->entryItems) < 1 ) && ( count($purchaseInvoice->service) < 1 ) ) {
             return back()->withErrors(['error_msg' => 'لم تتم إضافة أى أصناف للفاتورة']);
         }
         if (Auth::user()->id == $purchaseInvoice->user->id) {
@@ -318,12 +318,14 @@ class MaintenanceInvoicesController extends Controller
             try {
                 DB::beginTransaction();
 
-                $purchaseInvoice->load(['entryItems','invoiceTaxes']);
+                $purchaseInvoice->load(['entryItems','invoiceTaxes' , 'service']);
                 $entries = $purchaseInvoice->entryItems;
-
+                $services = $purchaseInvoice->service;
+//             dd($services);
                 if($purchaseInvoice->discount > 0 ){
                     //// In case Invoice Have total Discount Distribute it on all entries,Calculate finally when we Save Invoice 
                     $this->calculate($entries,$purchaseInvoice,'saving');
+//                    $this->calculate($services,$purchaseInvoice,'saving');
                 }
                 $purchaseInvoice->is_saved = true;
                 $purchaseInvoice->is_finance_approved = null;
@@ -412,6 +414,7 @@ class MaintenanceInvoicesController extends Controller
             'entryItems.item.itemPrimaryUnit',
             'entryItems.item.itemSecondaryUnit',
             'entryItems.PurchaseRequest',
+            'service'
         ]);
 
         return view('maintenance::invoice.print', compact('pageTitle','reportTitle_en','reportTitle','purchaseInvoice'));

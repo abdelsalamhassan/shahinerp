@@ -10,8 +10,10 @@ use Illuminate\Support\Facades\Storage;
 use Modules\Maintenance\Entities\MaintenanceEntry;
 use Modules\Maintenance\Entities\MaintenanceItem;
 use Modules\Maintenance\Entities\maintenanceJobOrder;
+use Modules\Maintenance\Entities\MaintenanceMachine;
 use Modules\Maintenance\Entities\MaintenancePurchaseRequest;
 use Modules\Maintenance\Entities\MaintenanceRequest;
+use Modules\Maintenance\Entities\MaintenanceServices;
 use Modules\Management\Entities\User;
 
 class MaintenancePurchaseRequestController extends Controller
@@ -89,11 +91,16 @@ class MaintenancePurchaseRequestController extends Controller
             // 'items.maintenanceItem.entries.MaintenanceInvoice.supplier',
             // 'items.maintenanceItem.lastEntries',
             'items.entryItems',
+            'services.services',
+            'services.machines',
         ]);
-        // dd($maintenancePurchaseRequest->items);
-        $itemGrouped = $this->itemHistory($maintenancePurchaseRequest);
 
-        return view('maintenance::purchaseRequests.show', compact(['pageTitle', 'maintenancePurchaseRequest', 'storeItems', 'jobOrders', 'maintenanceRequests', 'itemGrouped']));
+//         dd($maintenancePurchaseRequest);
+        $itemGrouped = $this->itemHistory($maintenancePurchaseRequest);
+        $machines = MaintenanceMachine::all();
+        $services = MaintenanceServices::all();
+//        dd($services);
+        return view('maintenance::purchaseRequests.show', compact(['pageTitle', 'services','maintenancePurchaseRequest', 'storeItems', 'jobOrders', 'maintenanceRequests', 'itemGrouped','machines']));
     }
 
     /**

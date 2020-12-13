@@ -48,7 +48,7 @@
                                                         <td>{{ $entry->available_secondary_quantity." ".$entry->item->itemSecondaryUnit->unit_name_ar."/".$entry->item->itemSecondaryUnit->unit_name_en }}</td>
                                                         <td>{{ $entry->secondary_unit_quantity." ".$entry->item->itemSecondaryUnit->unit_name_ar."/".$entry->item->itemSecondaryUnit->unit_name_en }}</td>
                                                         <td>{{ $entry->price_discount }}</td>
-                                                        <td>{{ $entry->storage->storage_name_en ."/". $entry->shelve->shelve_name_en }}</td>
+                                                        <td>{{ $entry->storage->storage_name_en ."/". @$entry->shelve->shelve_name_en }}</td>
                                                         <td>{{ $entry->MaintenanceInvoice->invoice_number }}</td>
                                                         <td>
 

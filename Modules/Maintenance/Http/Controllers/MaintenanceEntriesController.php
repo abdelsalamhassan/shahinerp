@@ -10,6 +10,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Modules\Maintenance\Entities\MaintenanceItem;
 use Modules\Maintenance\Entities\MaintenanceEntry;
+use Modules\Maintenance\Entities\MaintenancePurchaseRequest;
+use Modules\Maintenance\Entities\MaintenanceServices;
 use Modules\Maintenance\Entities\MaintenanceShelve;
 use Modules\Maintenance\Entities\MaintenanceInvoice;
 use Modules\Maintenance\Entities\MaintenanceRequest;
@@ -36,7 +38,9 @@ class MaintenanceEntriesController extends Controller
         )->with(['item', 'PurchaseRequest', 'MaintenanceInvoice'])->get();
         $maintenance_requests = MaintenanceRequest::with(['machine'])->get();
 
-        return view('maintenance::entries.index', compact('pageTitle', 'entries', 'maintenance_requests'));
+        $services = MaintenanceServices::all();
+
+        return view('maintenance::entries.index', compact('pageTitle', 'entries', 'maintenance_requests', 'services'));
     }
 
     /**
@@ -53,6 +57,7 @@ class MaintenanceEntriesController extends Controller
         }
         $pageTitle = 'Entry Transactions';
         $entry = $entry->load(['issues', 'allocations']);
+
 
         return view('maintenance::entries.details', compact('pageTitle', 'entry'));
     }
@@ -148,6 +153,96 @@ class MaintenanceEntriesController extends Controller
         
     }
 
+    public function addInvoiceService(Request $request,MaintenanceInvoice $purchaseInvoice)
+    {
+
+        $request->validate([
+            'service_description'       => 'required|string',
+            'request_id'                => 'nullable|integer|exists:purchase_requests,id',//required
+            'primary_unit_quantity' => 'required|numeric|min:0.0001',
+            ////////////////////////////////  item Convertion Rate for Units  /////////////////////
+            'unit_quantity_coefficient' => [
+                'required',
+                'numeric',
+                'min:0.0001',
+                function ($attribute, $value, $fail) use ($request) {
+                    if ($value <= 1 && ($request->item_primary_unit_id != $request->item_secondary_unit_id)) {
+                        $fail('Unit Quantity Coefficient Must Be Greater than  One Due to Units of Item Not Equal && معامل التحويل يجب أن يكون أكبر من 1 لأن وحدات التخزين مختلفة');
+                    }else if($value != 1 && ($request->item_primary_unit_id == $request->item_secondary_unit_id))
+                    {
+                        $fail('Unit Quantity Coefficient Must Be Equal One Due to Units of Item Equals && معامل التحويل يجب أن تساوى 1 لأن وحدات التخزين متطابقة');
+                    }
+                },
+            ],
+            ////////////////////////////////  Secondary Unit Quantity Convertion Rate for Units  /////////////////////
+            'secondary_unit_quantity' => [
+                'required',
+                'numeric',
+                'min:0.0001',
+                'required_with:primary_unit_quantity,unit_quantity_coefficient',
+                function ($attribute, $value, $fail) use ($request) {
+                    if ($value != ($request->primary_unit_quantity * $request->unit_quantity_coefficient)) {
+                        $fail('Secondary Unit Quantity is not correct');
+                    }
+                },
+            ],
+            'primary_unit_price' => 'required|numeric|min:0.0001',
+            ////////////////////////////////  Secondary Unit Price Convertion Rate for Units  /////////////////////
+            'secondary_unit_price' => [
+                'required',
+                'numeric',
+                'min:0.0001',
+                'required_with:primary_unit_quantity,primary_unit_price,secondary_unit_quantity',
+                function ($attribute, $value, $fail) use ($request) {
+                    if ($value != ($request->primary_unit_quantity * $request->primary_unit_price / $request->secondary_unit_quantity)) {
+                        $fail('Secondary Unit Price is not correct');
+                    }
+                },
+            ],
+            ////////////////////////////////  Total Price Convertion Rate for Units  ////////////////////////////
+            'total_price' => [
+                'required',
+                'numeric',
+                'min:0.0001',
+                'required_with:primary_unit_quantity,primary_unit_price',
+                function ($attribute, $value, $fail) use ($request) {
+                    if ($value != ($request->primary_unit_quantity * $request->primary_unit_price)) {
+                        $fail('Total Price Not Correct');
+                    }
+                },
+            ],
+            'entry_notes' => 'string|nullable',
+
+        ]);
+
+        $service = new MaintenanceServices();
+        $service->request_id = $request->request_id;
+        $service->service_description = $request->service_description;
+        $service->pr_paper_serial = $request->pr_paper_serial;
+        $service->invoice_id = $purchaseInvoice->id;
+        $service->primary_unit_quantity = $request->primary_unit_quantity;
+        $service->unit_quantity_coefficient = $request->unit_quantity_coefficient;
+        $service->secondary_unit_quantity = $request->secondary_unit_quantity;
+        $service->primary_unit_price = $request->primary_unit_price;
+        $service->secondary_unit_price = $request->secondary_unit_price;
+        $service->total_price = $request->total_price;
+        $service->service_notes = $request->service_notes;
+        $service->added_by = Auth::user()->id;
+
+
+        try{
+            DB::beginTransaction();
+            $service->save();
+            $purchaseInvoice->save();
+            DB::commit();
+
+            return back()->with('success_msg','تمت عملية إضافة الخدمة بنجاح');
+        }catch (Exception $e){
+            DB::rollBack();
+            return back()->withErrors(['error_msg'=>'فشلت عملية إضافة الخدمة'])->withInput($request->input());
+        }
+    }
+
     /**
      * Remove the specified resource from storage.
      *
@@ -180,6 +275,37 @@ class MaintenanceEntriesController extends Controller
 
             return back()->withErrors(['error_msg' => 'فشلت عملية حذف العنصر']);
         }
+    }
+
+
+    public function deleteInvoiceService(MaintenanceServices $invoiceService)
+    {
+        if (!(Auth::user()->hasPermission('Maintenance Invoice Items', 'Delete'))) {
+            abort(403);
+        } else if ($invoiceService->maintenanceInvoice->is_saved) {
+
+            return back()->withErrors(['error_msg' => 'You Can Not Delete Saved Invoice']);
+
+        }
+
+//        $invoiceService->maintenanceInvoice->total_amount   -= $invoiceService->total_price;
+//        $invoiceService->maintenanceInvoice->price_discount -= $invoiceService->price_discount;
+//        $invoiceService->maintenanceInvoice->vat_amount     -= $invoiceService->vat_amount;
+//        $invoiceService->maintenanceInvoice->vat_percentage -= $invoiceService->vat_percentage;
+//        $invoiceService->maintenanceInvoice->price_with_vat -= $invoiceService->price_with_taxes;
+        try {
+            DB::beginTransaction();
+//            $invoiceService->maintenanceInvoice->save();
+            $invoiceService->delete();
+            DB::commit();
+
+            return back()->with('success_msg', 'تمت عملية الحذف بنجاح');
+        } catch (Exception $e) {
+            DB::rollBack();
+
+            return back()->withErrors(['error_msg' => 'فشلت عملية حذف العنصر']);
+        }
+
     }
 
     public function getByStorage(Request $request)

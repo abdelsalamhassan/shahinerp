@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
+use Modules\Maintenance\Entities\MaintenancePurchaseRequest;
 use Modules\Maintenance\Entities\MaintenancePurchaseRequestItem;
 
 class MaintenancePurchaseRequestItemsController extends Controller
@@ -15,7 +16,7 @@ class MaintenancePurchaseRequestItemsController extends Controller
      *
      * @return Response
      */
-    public function addPurchaseRequestItem(Request $request, $id)
+    public function addPurchaseRequestItem(Request $request, $id )
     {
         if (!Auth::user()->hasPermission('Maintenance Purchase Request Items', 'Create')) {
             abort(403);
@@ -36,15 +37,15 @@ class MaintenancePurchaseRequestItemsController extends Controller
         }
 
         switch ($request->PRType) {
-            case'maintenanceRequest':
-             $type = $request->requestNumber;
+        case'maintenanceRequest':
+            $type = $request->requestNumber;
             break;
-            case'maintenancejobOrder':
-             $type = $request->jobNumber;
+        case'maintenancejobOrder':
+            $type = $request->jobNumber;
             break;
-            default:
-             $type = null;
-        }
+        default:
+            $type = null;
+    }
 
         $items = new MaintenancePurchaseRequestItem();
         $items->request_id = $id;

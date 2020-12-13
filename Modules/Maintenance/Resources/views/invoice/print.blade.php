@@ -178,6 +178,59 @@
         @endforelse
         </tbody>
     </table>
+    <br>
+    <table style="width:100%;font-family:tahoma;font-size:12px;" cellpadding="0" cellspacing="0" border="0">
+        <thead>
+        <tr>
+            <th colspan="8" class="head_table" style="text-align:center;"><p style="font-size:12px;font-family:Droidkufi;"> Contents of the Service purchase invoice</p><p style="font-size:12px;margin-top:-10px;"></p></th>
+        </tr>
+        <tr style="background:#eee;">
+            <th class="second_head_table" style="text-align:center;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">م</p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">S</p>
+            </th>
+            <th class="second_head_table" style="text-align:center;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> Service Description </p>
+            </th>
+            <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> {{__('maintenance::maintenance.QuantitySecondaryUnit')}}</p>
+            </th>
+            <th class="second_head_table" style="text-align:center;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> {{__('maintenance::maintenance.PriceSecondaryUnit')}}</p>
+            </th>
+            <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">  {{__('maintenance::maintenance.QuantityPrimaryUnit')}}</p>
+            </th>
+            <th class="second_head_table" style="text-align:center;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> {{__('maintenance::maintenance.PricePrimaryUnit')}}</p>
+            </th>
+            <th class="second_head_table" style="text-align:center;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> {{__('maintenance::maintenance.PurchaseOrderNumber')}} </p>
+            </th>
+            <th class="second_head_table" style="text-align:center;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> {{__('maintenance::maintenance.total_price')}} </p>
+            </th>
+        </tr>
+        </thead>
+        <tbody>
+        @forelse($purchaseInvoice->service as $invoice)
+            <tr>
+                <td class="tbl_td">{{$loop->iteration}}</td>
+                <td class="tbl_td">{{ $invoice->service_description}} </td>
+                <td class="tbl_td">{{ $invoice->secondary_unit_quantity }}</td>
+                <td class="tbl_td">{{ $invoice->secondary_unit_price }}</td>
+                <td class="tbl_td">{{ $invoice->primary_unit_quantity }}</td>
+                <td class="tbl_td">{{ $invoice->primary_unit_price }}</td>
+                .  <td class="tbl_td">{{ @$invoice->PurchaseRequest->request_number }}</td>
+                <td class="tbl_td">{{ $invoice->total_price }}</td>
+
+            </tr>
+        @empty
+        @endforelse
+        </tbody>
+    </table>
+
+
     <div style="width:1024px;margin:auto;margin-top:-4px; border: 1px solid darkred;">
         <table style="width:100%;font-family:tahoma;font-size:12px;" cellpadding="0" cellspacing="0" border="2">
             <thead>
@@ -188,6 +241,9 @@
                         @foreach($purchaseInvoice->entryItems as $invoice)
                                 @php($invoice_total_price += $invoice->total_price)
                             {{--{{ $invoice->total_amount}}--}}
+                        @endforeach
+                        @foreach($purchaseInvoice->service as $invoice)
+                                @php($invoice_total_price += $invoice->total_price)
                         @endforeach
                         {{$invoice_total_price}}
 

@@ -40,4 +40,8 @@ class MaintenanceMachine extends Model
     {
         return $this->belongsTo(MaintenanceWorkLocation::class,'maintenance_work_location_id');
     }
+    public function purchaseService()
+    {
+        return $this->hasMany(MaintenancePurchaseRequestService::class , 'machine_id');
+    }
 }
