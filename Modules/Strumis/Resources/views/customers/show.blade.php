@@ -36,133 +36,137 @@
                             <div class="row">
                                 <div class="col-md-12">
                                     <div class="form-wrap">
-                                        <form class="form-horizontal" role="form">
-                                            <div class="form-body">
-                                                <h6 class="txt-dark capitalize-font"><i class="zmdi zmdi-account mr-10"></i>Person's Info</h6>
-                                                <hr class="light-grey-hr">
-                                                <div class="row">
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="control-label col-md-3">Customer ID:</label>
-                                                            <div class="col-md-9">
-                                                                <p class="form-control-static">{{$customer->CustomerID}}</p>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!--/span-->
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="control-label col-md-3">Customer Name:</label>
-                                                            <div class="col-md-9">
-                                                                <p class="form-control-static">{{$customer->Name}}</p>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!--/span-->
-                                                </div>
-                                                <!-- /Row -->
-                                                <div class="row">
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="control-label col-md-3">Customer Type:</label>
-                                                            <div class="col-md-9">
-                                                                <p class="form-control-static">@if($customer->customerType){{$customer->customerType->Name}}@endif</p>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!--/span-->
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="control-label col-md-3">Customer Currency:</label>
-                                                            <div class="col-md-9">
-                                                                <p class="form-control-static">@if($customer->currency){{$customer->currency->Name}}@endif</p>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!--/span-->
-                                                </div>
-                                                <!-- /Row -->
-                                                <div class="row">
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="control-label col-md-3">Telephone:</label>
-                                                            <div class="col-md-9">
-                                                                <p class="form-control-static">{{$customer->Telephone}}</p>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!--/span-->
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="control-label col-md-3">Cell/Mobile:</label>
-                                                            <div class="col-md-9">
-                                                                <p class="form-control-static">{{$customer->Mobile}}</p>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!--/span-->
-                                                </div>
-                                                <!-- /Row -->
+                                        <form action="{{url('/strumis/customer')}}/{{$customer->CustomerID}}" method="POST" >
+                                            @csrf
+                                            @method('PUT')
 
-                                                <div class="seprator-block"></div>
-
-                                                <h6 class="txt-dark capitalize-font"><i class="zmdi zmdi-account-box mr-10"></i>External Reference</h6>
-                                                <hr class="light-grey-hr">
-                                                <div class="row">
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="control-label col-md-3">External Reference:</label>
-                                                            <div class="col-md-9">
-                                                                <p class="form-control-static">{{$customer->ExternalReference}}</p>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="control-label col-md-3">Default Payment Terms:</label>
-                                                            <div class="col-md-9">
-                                                                <p class="form-control-static">@if($customer->paymentTerms){{$customer->paymentTerms->Name}}@endif</p>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!--/span-->
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="control-label col-md-3">Contact:</label>
-                                                            <div class="col-md-9">
-                                                                <p class="form-control-static">{{$customer->Contact}}</p>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!--/span-->
-                                                </div>
-                                                <!-- /Row -->
-                                                <div class="row">
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="control-label col-md-3">Fax:</label>
-                                                            <div class="col-md-9">
-                                                                <p class="form-control-static">{{$customer->Fax}}</p>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!--/span-->
-                                                    <div class="col-md-6">
-                                                        <div class="form-group">
-                                                            <label class="control-label col-md-3">Email:</label>
-                                                            <div class="col-md-9">
-                                                                <p class="form-control-static">{{$customer->Email}}</p>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <!--/span-->
-                                                </div>
-                                            </div>
-
+                                            @include('strumis::customers.customerForm')
                                         </form>
                                     </div>
+                                    {{--<div class="form-body">
+										<h6 class="txt-dark capitalize-font"><i class="zmdi zmdi-account mr-10"></i>Person's Info</h6>
+										<hr class="light-grey-hr">
+										<div class="row">
+											<div class="col-md-6">
+												<div class="form-group">
+													<label class="control-label col-md-3">Customer ID:</label>
+													<div class="col-md-9">
+														<p class="form-control-static">{{$customer->CustomerID}}</p>
+													</div>
+												</div>
+											</div>
+											<!--/span-->
+											<div class="col-md-6">
+												<div class="form-group">
+													<label class="control-label col-md-3">Customer Name:</label>
+													<div class="col-md-9">
+														<p class="form-control-static">{{$customer->Name}}</p>
+													</div>
+												</div>
+											</div>
+											<!--/span-->
+										</div>
+										<!-- /Row -->
+										<div class="row">
+											<div class="col-md-6">
+												<div class="form-group">
+													<label class="control-label col-md-3">Customer Type:</label>
+													<div class="col-md-9">
+														<p class="form-control-static">@if($customer->customerType){{$customer->customerType->Name}}@endif</p>
+													</div>
+												</div>
+											</div>
+											<!--/span-->
+											<div class="col-md-6">
+												<div class="form-group">
+													<label class="control-label col-md-3">Customer Currency:</label>
+													<div class="col-md-9">
+														<p class="form-control-static">@if($customer->currency){{$customer->currency->Name}}@endif</p>
+													</div>
+												</div>
+											</div>
+											<!--/span-->
+										</div>
+										<!-- /Row -->
+										<div class="row">
+											<div class="col-md-6">
+												<div class="form-group">
+													<label class="control-label col-md-3">Telephone:</label>
+													<div class="col-md-9">
+														<p class="form-control-static">{{$customer->Telephone}}</p>
+													</div>
+												</div>
+											</div>
+											<!--/span-->
+											<div class="col-md-6">
+												<div class="form-group">
+													<label class="control-label col-md-3">Cell/Mobile:</label>
+													<div class="col-md-9">
+														<p class="form-control-static">{{$customer->Mobile}}</p>
+													</div>
+												</div>
+											</div>
+											<!--/span-->
+										</div>
+										<!-- /Row -->
+
+										<div class="seprator-block"></div>
+
+										<h6 class="txt-dark capitalize-font"><i class="zmdi zmdi-account-box mr-10"></i>External Reference</h6>
+										<hr class="light-grey-hr">
+										<div class="row">
+											<div class="col-md-6">
+												<div class="form-group">
+													<label class="control-label col-md-3">External Reference:</label>
+													<div class="col-md-9">
+														<p class="form-control-static">{{$customer->ExternalReference}}</p>
+													</div>
+												</div>
+											</div>
+										</div>
+										<div class="row">
+											<div class="col-md-6">
+												<div class="form-group">
+													<label class="control-label col-md-3">Default Payment Terms:</label>
+													<div class="col-md-9">
+														<p class="form-control-static">@if($customer->paymentTerms){{$customer->paymentTerms->Name}}@endif</p>
+													</div>
+												</div>
+											</div>
+											<!--/span-->
+											<div class="col-md-6">
+												<div class="form-group">
+													<label class="control-label col-md-3">Contact:</label>
+													<div class="col-md-9">
+														<p class="form-control-static">{{$customer->Contact}}</p>
+													</div>
+												</div>
+											</div>
+											<!--/span-->
+										</div>
+										<!-- /Row -->
+										<div class="row">
+											<div class="col-md-6">
+												<div class="form-group">
+													<label class="control-label col-md-3">Fax:</label>
+													<div class="col-md-9">
+														<p class="form-control-static">{{$customer->Fax}}</p>
+													</div>
+												</div>
+											</div>
+											<!--/span-->
+											<div class="col-md-6">
+												<div class="form-group">
+													<label class="control-label col-md-3">Email:</label>
+													<div class="col-md-9">
+														<p class="form-control-static">{{$customer->Email}}</p>
+													</div>
+												</div>
+											</div>
+											<!--/span-->
+										</div>
+									</div>
+--}}
                                 </div>
                             </div>
                         </div>
@@ -195,7 +199,7 @@
                             <div  class="panel-body">
                                 <div class="form-wrap">
 
-                                    <form action="{{url('/industrySales/address')}}" method="POST" >
+                                    <form action="{{url('/strumis/address')}}" method="POST" >
                                         @csrf
                                         @method('POST')
                                         <input type="hidden" name="SourceKey" value="{{$customer->CustomerID}}" />
@@ -258,7 +262,7 @@
                                         </div>
                                         <div class="row">
                                             <div class="form-group pt-30 col-md-2">
-                                                <button type="submit" class="glyphicon glyphicon-plus btn btn-primary ">Add</button>
+                                                <button type="submit" class="btn btn-primary btn-icon-anim"><i class="fa fa-plus"></i> Add</button>
                                             </div>
                                         </div>
                                     </form>
@@ -321,7 +325,7 @@
 
                                                     <td>
                                                         <form class="inline-block" method="post"
-                                                              action="{{url('/industrySales/address')}}/{{$address->AddressID}}">
+                                                              action="{{url('/strumis/address')}}/{{$address->AddressID}}">
                                                             @csrf
                                                             @method('DELETE')
                                                             <button type="button"
@@ -366,47 +370,9 @@
                             </div>
                             <div class="clearfix"></div>
                         </div>
-                        <div  id="collapse_3" class="panel-wrapper collapse in">
+                        <div  id="collapse_3" class="panel-wrapper collapse">
                             <div  class="panel-body">
-                                <div class="form-wrap">
-
-                                    <form action="{{url('/industrySales/attachment')}}" method="POST" enctype="multipart/form-data" >
-                                        @csrf
-                                        @method('POST')
-                                        <input type="hidden" name="SystemObjectID" value="9" />
-                                        <input type="hidden" name="SystemObjectKey" value="{{$customer->CustomerID}}" />
-                                        {{--<div class="row">
-                                            <div class="form-group col-md-6">
-                                                <label for="">Attachment Name</label>
-                                                <input type="text" name="attachment_name"  class="form-control input-sm" value="{{old('attachment_name')}}">
-                                            </div>
-                                            <div class="form-group col-md-6">
-                                                <label for="">Attachment Type</label>
-                                                <input type="text" name="attachment_type"  class="form-control input-sm" value="{{old('attachment_type')}}">
-                                            </div>
-                                        </div>--}}
-                                        <div class="row">
-
-                                            <div class="form-group col-md-6">
-                                                <label class="control-label mb-10 text-left">{{__('vms::vehicle.attachment')}}</label>
-                                                <div class="fileinput fileinput-new input-group" data-provides="fileinput">
-                                                    <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
-                                                    <span class="input-group-addon fileupload btn btn-default btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">{{__('vms::vehicle.choose_file')}}</span> <span class="fileinput-exists btn-text">{{__('vms::vehicle.change')}}</span>
-                                                        <input type="file" name="attachment" id="attachment" />
-                                                    </span><a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text">{{__('vms::vehicle.delete')}}</span></a>
-                                                </div>
-                                            </div>
-
-                                        </div>
-                                        <div class="row">
-                                            <div class="form-group pt-30 col-md-2">
-                                                <button type="submit" class="glyphicon glyphicon-upload btn btn-primary ">Upload</button>
-                                            </div>
-                                        </div>
-
-                                    </form>
-
-                                </div>
+                                @include('strumis::attachment.form')
                             </div>
                         </div>
                     </div>
@@ -424,47 +390,7 @@
                         <br>
                         <div class="panel-wrapper collapse in">
                             <div class="panel-body">
-                                <div class="table-wrap">
-                                    <div class="table-responsive">
-                                        <table id="datable_1"
-                                            class="table table-condensed table-hover table-bordered display txt-center">
-                                            <thead class="bg-primary txt-light">
-                                            <tr>
-                                                <th>#</th>
-                                                <th>Name</th>
-                                                {{--<th>Attachment Type</th>--}}
-                                                <th>Options</th>
-                                            </tr>
-                                            </thead>
-
-                                            <tbody>
-                                            @forelse($customer->attachments as $attachment)
-                                                <tr>
-                                                    <td>{{$loop->iteration}}</td>
-                                                    <td>{{$attachment->Name }}</td>
-                                                    {{--<td>{{$customer-> line1}}</td>--}}
-
-                                                    <td>
-                                                        <a href="{{url('/industrySales/attachment')}}/{{$attachment->AttachmentID}}/download" target="_blank">
-                                                            <button class="btn btn-success btn-icon-anim btn-square btn-xsm"><i class="fa fa-download"></i></button>
-                                                        </a>
-                                                        <form class="inline-block" method="post"
-                                                            action="{{url('/industrySales/attachment')}}/{{$attachment->AttachmentID}}">
-                                                            @csrf
-                                                            @method('DELETE')
-                                                            <button type="button"
-                                                                    class="btn btn-danger btn-icon-anim btn-square btn-xsm result btn-delete-item">
-                                                                <i class="fa fa-trash"></i>
-                                                            </button>
-                                                        </form>
-                                                    </td>
-                                                </tr>
-                                            @empty
-                                            @endforelse
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                </div>
+                                @include('strumis::attachment.table')
                             </div>
                         </div>
                     </div>

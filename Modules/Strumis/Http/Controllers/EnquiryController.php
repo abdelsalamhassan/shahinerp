@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\Auth;
 use Modules\Strumis\Entities\Customer;
 use Modules\Strumis\Entities\Enquiry;
 use Modules\Strumis\Entities\LookupValue;
+use Yajra\DataTables\Facades\DataTables;
 
 class EnquiryController extends Controller
 {
@@ -19,21 +20,41 @@ class EnquiryController extends Controller
      */
     public function index()
     {
-//        dd(Enquiry::nextName());
+        if (!(Auth::user()->hasPermission('Strumis Enquiry', 'Create') || Auth::user()->hasPermission('Strumis Enquiry', 'Read'))) {
+            abort(403);
+        }
         $pageTitle = 'Enquiry';
-        $enquiries = Enquiry::with(['customer','category','bidStatus','status'])->latest()->get();
-//        dd($enquiries);
-        return view('strumis::enquiry.index',compact(['pageTitle','enquiries']));
+        $enquiries = Enquiry::with(['customer']);
+//        $enquiries = Enquiry::with(['customer','category','bidStatus','status','attachments','address','salesArea','buildingType'])->latest()->get();
+        if(request()->ajax()){
+            return DataTables::of($enquiries)
+                ->editColumn('customer.Name', function($enquiry){
+                    if($enquiry->customer){
+                        return $enquiry->customer->Name;
+                    }
+                    return 'New Enquiry';
+                })
+                ->addColumn('tbl_options', function ($enquiry) {
+                    return '
+                    <a href="'.url('/strumis/enquiry').'/'.$enquiry->EnquiryID.'">
+                        <button class="btn btn-success btn-icon-anim btn-square btn-xsm"><i
+                                    class="fa fa-folder-open"></i></button>
+                    </a>
+                    <form class="inline-block" method="post" action="'.url('/strumis/enquiry').'/'.$enquiry->EnquiryID.'"> '
+                        .csrf_field()
+                        .method_field('Delete').'
+                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm btn-delete-item">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                    </form>';
+                })
+                ->rawColumns(['tbl_options'])
+                ->addIndexColumn()
+                ->make(true);
+        }
+        return view('strumis::enquiry.index',compact(['pageTitle']));//,'enquiries'
     }
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
-//    public function create()
-//    {
-//        return view('strumis::create');
-//    }
 
     /**
      * Store a newly created resource in storage.
@@ -42,13 +63,12 @@ class EnquiryController extends Controller
      */
     public function store(Request $request)
     {
-//         dd($request->all());
          if (!Auth::user()->hasPermission('Strumis enquiry', 'Create')) {
              abort(403);
          }
          $enquiry = Enquiry::whereNull('customerID')->where('CreatedBy', auth()->user()->name)->latest()->first();
          if ($enquiry) {
-             return redirect(url('/industrySales/enquiry/'.$enquiry->EnquiryID))->with('success_msg', 'You already have a new enquiry');
+             return redirect(url('/strumis/enquiry/'.$enquiry->EnquiryID))->with('success_msg', 'You already have a new enquiry');
          }
 
          $enquiry  = new Enquiry([
@@ -59,7 +79,7 @@ class EnquiryController extends Controller
          ]);
 
         if ($enquiry->save()) {
-            return redirect(url('/industrySales/enquiry/'.$enquiry->EnquiryID))->with('success_msg', 'Enquiry Created Successfully');
+            return redirect(url('/strumis/enquiry/'.$enquiry->EnquiryID))->with('success_msg', 'Enquiry Created Successfully');
         } else {
             return back()->withErrors(['error_msg' => 'Enquiry Creation Process Failed']);
         }
@@ -72,7 +92,6 @@ class EnquiryController extends Controller
      */
     public function enquiryDetails(Request $request,Enquiry $enquiry)
     {
-//        dd($request->all());
         if (!(Auth::user()->hasPermission('Strumis enquiry', 'Create') || ($enquiry->CustomerID && Auth::user()->hasPermission('Strumis enquiry', 'Update')))) {
             abort(403);
         }
@@ -183,9 +202,9 @@ class EnquiryController extends Controller
         $enquiry->EnquiryWeight     	= $request->EnquiryWeight;
 
         if ($enquiry->save()) {
-            return redirect(url('/industrySales/enquiry/'.$enquiry->EnquiryID))->with('success_msg', 'Enquiry Data Has Been Saved Successfully');
+            return redirect(url('/strumis/enquiry/'.$enquiry->EnquiryID))->with('success_msg', 'Enquiry Data Has Been Saved Successfully');
         } else {
-            return back()->withErrors(['error_msg' => 'Enquiry Save Process Failed'])->withInput();
+            return back()->withErrors(['error_msg' => 'Enquiry Save Process Failed'])->withInput($request->input());
         }
     }
 
@@ -231,9 +250,9 @@ class EnquiryController extends Controller
         $enquiry->UpdatedBy     = auth()->user()->name;
 
         if ($enquiry->save()) {
-            return redirect(url('/industrySales/enquiry/'.$enquiry->EnquiryID))->with('success_msg', 'Enquiry Data Has Been Saved Successfully');
+            return redirect(url('/strumis/enquiry/'.$enquiry->EnquiryID))->with('success_msg', 'Enquiry Data Has Been Saved Successfully');
         } else {
-            return back()->withErrors(['error_msg' => 'Enquiry Save Process Failed'])->withInput();
+            return back()->withErrors(['error_msg' => 'Enquiry Save Process Failed'])->withInput($request->input());
         }
     }
 
@@ -244,24 +263,25 @@ class EnquiryController extends Controller
      */
     public function show(Enquiry $enquiry)
     {
-
-        $pageTitle  = 'Enquiry Details';
-        $categories = LookupValue::whereHas('lookup',function ($query){
+        if (!(Auth::user()->hasPermission('Strumis Enquiry', 'Create') || Auth::user()->hasPermission('Strumis Enquiry', 'Read') || Auth::user()->hasPermission('Strumis Enquiry', 'Update'))) {
+            abort(403);
+        }
+        $pageTitle          = 'Enquiry Details';
+        $categories         = LookupValue::whereHas('lookup',function ($query){
             $query->where('Name','=','ENQUIRYCATEGORY');
         })->get();
-        $bidStatuses = LookupValue::whereHas('lookup',function ($query){
+        $bidStatuses        = LookupValue::whereHas('lookup',function ($query){
             $query->where('Name','=','ENQUIRYSTATUS');
         })->get();
-        $openStatuses = LookupValue::whereHas('lookup',function ($query){
+        $openStatuses       = LookupValue::whereHas('lookup',function ($query){
             $query->where('Name','=','ENQUIRYOPENCLOSED');
         })->get();
-        $salesAreas = LookupValue::whereHas('lookup',function ($query){
+        $salesAreas         = LookupValue::whereHas('lookup',function ($query){
             $query->where('Name','=','SALESAREA');
         })->get();
-        $buildingTypes = LookupValue::whereHas('lookup',function ($query){
+        $buildingTypes      = LookupValue::whereHas('lookup',function ($query){
             $query->where('Name','=','BUILDINGTYPE');
         })->get();
-
         $enquiry->load([
             'customer.addresses',
             'address',
@@ -269,34 +289,15 @@ class EnquiryController extends Controller
             'bidStatus',
             'salesArea',
             'buildingType',
+            'attachments'
         ]);
-        $customers = Customer::latest()->get();
-        $addresses = ($enquiry->CustomerID)?$enquiry->customer->addresses:[];
+        $customers          = Customer::latest()->get();
+        $addresses          = ($enquiry->CustomerID)?$enquiry->customer->addresses:[];
+        $SystemObjectID     = 8;
+        $SystemObjectKey    = $enquiry->EnquiryID;
+        $attachments        = $enquiry->attachments;
 
-//        dd(compact(['pageTitle','enquiry','categories','bidStatuses','openStatuses','salesAreas','buildingTypes','customers','addresses']));
-        return view('strumis::enquiry.show',compact(['pageTitle','enquiry','categories','bidStatuses','openStatuses','salesAreas','buildingTypes','customers','addresses']));
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Response
-     */
-    public function edit(Enquiry $enquiry)
-    {
-        $pageTitle = 'Edit Enquiry';
-        return view('strumis::enquiry.edit',compact('pageTitle'));
-    }
-
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Response
-     */
-    public function update(Request $request, Enquiry $enquiry)
-    {
-        dd($request->all());
+        return view('strumis::enquiry.show',compact(['pageTitle','enquiry','categories','bidStatuses','openStatuses','salesAreas','buildingTypes','customers','addresses','SystemObjectID','SystemObjectKey','attachments']));
     }
 
     /**
@@ -306,13 +307,13 @@ class EnquiryController extends Controller
      */
     public function destroy(Enquiry $enquiry)
     {
-        if (!Auth::user()->hasPermission('Strumis enquiry', 'Delete')) {
+        if (!Auth::user()->hasPermission('Strumis Enquiry', 'Delete')) {
             abort(403);
         }
         if ($enquiry->delete()) {
-            return back()->with('success_msg', 'Attachment Deleted Successfully');
+            return redirect(url('/strumis/enquiries/'))->with('success_msg', 'Enquiry Deleted Successfully');
         } else {
-            return back()->withErrors(['error_msg' => 'Failed To Delete Attachment']);
+            return back()->withErrors(['error_msg' => 'Failed To Delete Enquiry']);
         }
     }
 
@@ -326,5 +327,5 @@ class EnquiryController extends Controller
         return response()->json($enquiry->customer);
     }
 
-    
+
 }

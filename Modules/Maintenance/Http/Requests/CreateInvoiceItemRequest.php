@@ -28,8 +28,8 @@ class CreateInvoiceItemRequest extends FormRequest
     {
         
         /////// Request Segment to Retrive invoice ID due to we Can't to adapt with Dependency Injection Auto wiring here  
-        $purchaseInvoice =MaintenanceInvoice::findOrFail((intval(Request::segment(3))>0)?Request::segment(3):Request::segment(4));
-
+        // $purchaseInvoice =MaintenanceInvoice::findOrFail((intval(Request::segment(3))>0)?Request::segment(3):Request::segment(4)); //testing propose only 
+        $purchaseInvoice = $this->purchaseInvoice ; 
         $item = MaintenanceItem::find($request->item_id);
         $purchaseItems = MaintenancePurchaseRequestItem::where(['request_id' => $request->request_id,'item_id' => $request->item_id])->get();
         $itemExists = count($purchaseInvoice->entryItems()->where('item_id', '=', $request->item_id)->get());

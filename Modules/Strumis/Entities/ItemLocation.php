@@ -25,4 +25,14 @@ class ItemLocation extends Model
         'Version',
         'System',
     ];
+
+    public function locationType(){
+        return $this->belongsTo(LookupValue::class,'ItemLocationTypeID','LookupValueKey')->whereHas('lookup',function ($query){
+            $query->where('Name','=','LOCATIONTYPE');
+        });
+    }
+
+    public function address(){
+        return $this->hasOne(Address::class,'SourceKey','ItemLocationID')->where('AddressSourceTypeID','=',4);
+    }
 }

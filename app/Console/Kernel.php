@@ -6,6 +6,7 @@ use App\Console\Commands\RequestExpire;
 use Illuminate\Console\Scheduling\Schedule;
 use Modules\Strumis\Console\ConsumeAttachments;
 use Modules\Strumis\Console\AttachmentTypeConsume;
+use Modules\Strumis\Console\TransferStrumisData;
 use Modules\Vms\Console\SendAuthorizationExpirationEmail;
 use Illuminate\Foundation\Console\Kernel as ConsoleKernel;
 use Modules\Vms\Console\AuthorizationNotify;
@@ -22,7 +23,8 @@ class Kernel extends ConsoleKernel
         RequestExpire::class,
         AttachmentTypeConsume::class,
         ConsumeAttachments::class,
-        AuthorizationNotify::class
+        AuthorizationNotify::class,
+        TransferStrumisData::class
     ];
 
     /**

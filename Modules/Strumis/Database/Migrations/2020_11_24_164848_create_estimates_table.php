@@ -15,19 +15,19 @@ class CreateEstimatesTable extends Migration
     {
         Schema::create('Estimate', function (Blueprint $table) {
             $table->increments('EstimateID');
-            $table->string('Name');
+            $table->string('Name')->unique();
             $table->string('Description')->nullable()->default(null);
             $table->integer('EstimateType')->default(1);
             $table->tinyInteger('UsageEnabled')->default(0);
             $table->integer('FittingsMode')->default(1);
-            $table->float('FittingsPerWeight')->nullable()->default(0);
-            $table->float('RatePerWeightValue')->nullable()->default(0);
-            $table->float('HoursPerWeightValue')->nullable()->default(0);
-            $table->float('FabricationRatePerHour')->nullable()->default(0);
+            $table->float('FittingsPerWeight',13,2)->nullable()->default(0);
+            $table->float('RatePerWeightValue',13,2)->nullable()->default(0);
+            $table->float('HoursPerWeightValue',13,2)->nullable()->default(0);
+            $table->float('FabricationRatePerHour',13,2)->nullable()->default(0);
             $table->integer('DefaultGradeID')->nullable()->default(null);
-            $table->float('Weight')->default(0);
-            $table->float('Value')->default(0);
-            $table->float('Area')->default(0);
+            $table->float('Weight',13,2)->default(0);
+            $table->float('Value',13,2)->default(0);
+            $table->float('Area',13,2)->default(0);
             $table->string('User1')->nullable()->default(null);
             $table->string('User2')->nullable()->default(null);
             $table->string('User3')->nullable()->default(null);

@@ -161,7 +161,7 @@
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
                                             <td>{{$invoice->invoice_number}} </td>
-                                            <td>{{$invoice->supplier->supplier_name_en}}</td>
+                                            <td>{{$invoice->supplier->supplier_name_ar}}</td>
                                             <td>{{$invoice->invoice_date}}</td>
                                             <td>{{$invoice->price_with_vat}}</td>
                                             <td>

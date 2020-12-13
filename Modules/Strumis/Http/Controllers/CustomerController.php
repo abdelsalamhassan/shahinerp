@@ -2,16 +2,19 @@
 
 namespace Modules\Strumis\Http\Controllers;
 
+use function csrf_field;
 use function dd;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
+use function method_field;
 use Modules\Strumis\Entities\Currency;
 use Modules\Strumis\Entities\Customer;
 use Modules\Strumis\Entities\LookupValue;
 use Modules\Strumis\Entities\PaymentTerm;
 use Modules\Strumis\Entities\TaxCode;
+use Yajra\DataTables\Facades\DataTables;
 
 class CustomerController extends Controller
 {
@@ -28,24 +31,39 @@ class CustomerController extends Controller
         $currencies     = Currency::all();
         $paymentTerms   = PaymentTerm::all();
         $taxCodes       = TaxCode::all();
-        $customers      = Customer::with(['customerType','currency'])->latest()->get();
+        $customers      = Customer::with(['customerType','currency']);
         $customerTypes  = LookupValue::whereHas('lookup',function ($query){
             $query->where('Name','=','CUSTOMERTYPE');
         })->get();
-//        dd(
-//            compact(['pageTitle','customerTypes','currencies','paymentTerms','taxCodes','customers'])
-//        );
-        return view('strumis::customers.index',compact(['pageTitle','customerTypes','currencies','paymentTerms','taxCodes','customers']));
+
+        if(request()->ajax()){
+            return DataTables::of($customers)
+                ->editColumn('customerType.Name', function($customer){
+                    if($customer->customerType){
+                        return $customer->customerType->Name;
+                    }
+                    return '';
+                })
+                ->addColumn('tbl_options', function ($customer) {
+                    return '
+                        <a href="'.url('/strumis/customer').'/'.$customer->CustomerID.'">
+                            <button class="btn btn-primary btn-icon-anim btn-square btn-xsm"><i class="fa fa-folder-open"></i></button>
+                        </a>
+                        <form class="inline-block" method="post" action="'.url('/strumis/customer').'/'.$customer->CustomerID.'">'
+                            .csrf_field()
+                            .method_field('Delete').'
+                            <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm btn-delete-item">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </form>';
+                })
+                ->rawColumns(['tbl_options'])
+                ->addIndexColumn()
+                ->make(true);
+        }
+        return view('strumis::customers.index',compact(['pageTitle','customerTypes','currencies','paymentTerms','taxCodes']));//,'customers'
     }
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
-//    public function create()
-//    {
-//        return view('strumis::create');
-//    }
 
     /**
      * Store a newly created resource in storage.
@@ -54,20 +72,19 @@ class CustomerController extends Controller
      */
     public function store(Request $request)
     {
-//         dd($request->all());
          if (!Auth::user()->hasPermission('Strumis Customer', 'Create')) {
              abort(403);
          }
 
          $request->validate([
-             'Name'                 => 'required|string',
+             'Name'                 => 'required|string|unique:Customer',
              'CustomerTypeID'       => [
                  'nullable',
                  'integer',
                  function ($attribute, $value, $fail) {
                      $customerType  = LookupValue::whereHas('lookup',function ($query){
                          $query->where('Name','=','CUSTOMERTYPE');
-                     })->where('LookupValueKey','=',$value);
+                     })->where('LookupValueKey','=',$value)->get();
                      if (count($customerType) !== 1) {
                          $fail($attribute.' Invalid Customer Type');
                      }
@@ -99,7 +116,7 @@ class CustomerController extends Controller
          ]);
 
         if ($customer->save()) {
-            return redirect(url('/industrySales/customer/'.$customer->CustomerID))->with('success_msg', 'Customer Created Successfully');
+            return redirect(url('/strumis/customer/'.$customer->CustomerID))->with('success_msg', 'Customer Created Successfully');
         } else {
             return back()->withErrors(['error_msg' => 'Customer Creation Process Failed'])->withInput($request->input());
         }
@@ -110,28 +127,26 @@ class CustomerController extends Controller
      * @param int $id
      * @return Response
      */
-    public function show(Customer $customer)
+    public function show(Request $request,Customer $customer)
     {
         if (!Auth::user()->hasPermission('Strumis Customer', 'Read')) {
             abort(403);
         }
-        $pageTitle = 'Customer Info';
+        $pageTitle          = 'Customer Info';
+        $currencies         = Currency::all();
+        $paymentTerms       = PaymentTerm::all();
+        $taxCodes           = TaxCode::all();
+        $customerTypes      = LookupValue::whereHas('lookup',function ($query){
+            $query->where('Name','=','CUSTOMERTYPE');
+        })->get();
         $customer->load(['customerType','currency','addresses','paymentTerms','taxCode','attachments']);
-        return view('strumis::customers.show',compact(['pageTitle','customer']));
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Response
-     */
-    public function edit(Customer $customer)
-    {
-        if (!Auth::user()->hasPermission('Strumis Customer', 'Update')) {
-            abort(403);
+        $SystemObjectID     = 9;
+        $SystemObjectKey    = $customer->CustomerID;
+        $attachments        = $customer->attachments;
+        if($request->ajax()){
+            return response()->json(['customer'=>$customer,'status'=>1]);
         }
-        $pageTitle = 'Edit Customers';
-        return view('strumis::customers.edit' , compact('pageTitle'));
+        return view('strumis::customers.show',compact(['pageTitle','customer','customerTypes','currencies','paymentTerms','taxCodes','SystemObjectID','SystemObjectKey','attachments']));
     }
 
     /**
@@ -145,7 +160,48 @@ class CustomerController extends Controller
         if (!Auth::user()->hasPermission('Strumis Customer', 'Update')) {
             abort(403);
         }
-        dd($request->all());
+        $request->validate([
+            'Name'                 => 'required|string|unique:Customer,Name,'.$customer->CustomerID.',CustomerID',
+            'CustomerTypeID'       => [
+                'nullable',
+                'integer',
+                function ($attribute, $value, $fail) {
+                    $customerType  = LookupValue::whereHas('lookup',function ($query){
+                        $query->where('Name','=','CUSTOMERTYPE');
+                    })->where('LookupValueKey','=',$value)->get();
+                    if (count($customerType) !== 1) {
+                        $fail($attribute.' Invalid Customer Type');
+                    }
+                }
+            ],
+            'CurrencyID'           => 'required|integer|exists:Currency,CurrencyID',
+            'ExternalReference'    => 'nullable|string',
+            'PaymentTermsID'       => 'nullable|integer|exists:PaymentTerms,PaymentTermsID',
+            'TaxCodeID'            => 'string|nullable|exists:TaxCode,TaxCodeID',
+            'Contact'              => 'string|nullable',
+            'Telephone'            => 'string|nullable',
+            'Fax'                  => 'string|nullable',
+            'Mobile'               => 'string|nullable',
+            'Email'                => 'string|nullable',
+        ]);
+        $customer->Name                 = $request->Name;
+        $customer->CustomerTypeID       = $request->CustomerTypeID;
+        $customer->CurrencyID           = $request->CurrencyID;
+        $customer->ExternalReference    = $request->ExternalReference;
+        $customer->PaymentTermsID       = $request->PaymentTermsID;
+        $customer->TaxCodeID            = $request->TaxCodeID;
+        $customer->Contact              = $request->Contact;
+        $customer->Telephone            = $request->Telephone;
+        $customer->Fax                  = $request->Fax;
+        $customer->Mobile               = $request->Mobile;
+        $customer->Email                = $request->Email;
+        $customer->UpdatedBy            = auth()->user()->name;
+
+        if ($customer->save()) {
+            return back()->with('success_msg', 'Customer Created Successfully');
+        } else {
+            return back()->withErrors(['error_msg' => 'Customer Creation Process Failed'])->withInput($request->input());
+        }
     }
 
     /**
@@ -172,7 +228,6 @@ class CustomerController extends Controller
      */
     public function customerAddresses(Customer $customer)
     {
-
         return response()->json($customer->addresses);
     }
 }

@@ -9,22 +9,13 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Modules\Strumis\Entities\Attachment;
+use Modules\Strumis\Entities\Contract;
 use Modules\Strumis\Entities\Customer;
 use Modules\Strumis\Entities\Enquiry;
 use Modules\Strumis\Entities\SystemObjectAttachment;
 
 class AttachmentsController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     * @return Response
-     */
-    /*public function index()
-    {
-        return view('strumis::index');
-    }*/
-
-
     /**
      * Store a newly created resource in storage.
      * @param Request $request
@@ -52,12 +43,17 @@ class AttachmentsController extends Controller
                          if(!$enquiry){
                              $fail($attribute.' Invalid Enquiry Information');
                          }
+                     }else if($request->SystemObjectID == 41){
+                         $contract = Contract::find($value);
+                         if(!$contract){
+                             $fail($attribute.' Invalid Contract Information');
+                         }
                      }else{
                          $fail($attribute.' Invalid Attachment Related System Object');
                      }
                  }
              ],
-             'attachment'       => 'required|file',
+             'attachment'       => 'required|file|max:15360',
 
          ]);
         $fileName   = $request->file('attachment')->getClientOriginalName();
@@ -92,18 +88,6 @@ class AttachmentsController extends Controller
         }
         return Storage::download($attachment->FileImage,$attachment->Name);
     }
-
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Response
-     */
-/*    public function show(Attachment $attachment)
-    {
-        return view('strumis::show');
-    }*/
-
-
 
     /**
      * Remove the specified resource from storage.

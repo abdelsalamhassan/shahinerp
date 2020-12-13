@@ -80,7 +80,6 @@ class ConsumeAttachments extends Command
                             }
                         }
                     }
-                    
                 }
                 $offset+=100;
                 // sleep(1);

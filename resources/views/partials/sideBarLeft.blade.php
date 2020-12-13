@@ -74,7 +74,7 @@
                             @if(count($unit->pages) == 1)
                                 @if(count($unit->pages->first()->sections()->whereHas('groups',function($query){
                                     $query->whereIn('group_id',Auth::user()->groupsIds());
-                                })->get()))
+                                })->get()) && ! empty($unit->pages->first()->page_url))
                                     <li>
                                         <a href="{{(empty($unit->pages->first()->page_url))?'#':url($unit->pages->first()->page_url)}}">@lang($unit->pages->first()->page_name){{--{{$unit->pages->first()->page_name}}--}}</a>
                                     </li>
@@ -86,7 +86,7 @@
                                         @foreach($unit->pages as $page)
                                             @if(count($page->sections()->whereHas('groups',function($query){
                                                 $query->whereIn('group_id',Auth::user()->groupsIds());
-                                            })->get()))
+                                            })->get()) && !empty($page->page_url))
                                             <li>
                                                 <a href="{{(empty($page->page_url))?'#':url($page->page_url)}}">@lang($page->page_name){{--{{$page->page_name}}--}}</a>
                                             </li>

@@ -17,7 +17,7 @@ class CreateTaxCodesTable extends Migration
             $table->increments('TaxCodeID');
             $table->string('Name')->nullable()->default(null);
             $table->string('Description')->nullable()->default(null);
-            $table->float('TaxPercentage')->nullable()->default(0);
+            $table->float('TaxPercentage',13,2)->nullable()->default(0);
             $table->string('CreatedBy')->nullable()->default(null);
             $table->dateTime('CreatedOn')->nullable()->default(null);
             $table->string('UpdatedBy')->nullable()->default(null);

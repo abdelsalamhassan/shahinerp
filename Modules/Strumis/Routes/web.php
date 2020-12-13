@@ -11,20 +11,20 @@
 |
 */
 
-Route::prefix('industrySales')->middleware(['auth', 'isActive'])->group(function() {
+Route::prefix('strumis')->middleware(['auth', 'isActive'])->group(function() {
 
     Route::get('/', 'StrumisController@index');
-    Route::get('/wizard', 'StrumisController@wizard');
+   /* Route::get('/wizard', 'StrumisController@wizard');
     Route::get('/testdata', 'StrumisController@testData');
     Route::get('/download/{attachment}', 'StrumisController@create');
-    Route::get('/transfer/{attachment}', 'StrumisController@store');
+    Route::get('/transfer/{attachment}', 'StrumisController@store');*/
 
     Route::get('/customers','CustomerController@index');
     Route::get('/customer_addresses/{customer}','CustomerController@customerAddresses');
     Route::post('/customer','CustomerController@store');
     Route::get('/customer/{customer}','CustomerController@show');
 //    Route::get('/customer/{customer}/edit','CustomerController@edit');
-//    Route::put('/customer/{customer}','CustomerController@update');
+    Route::put('/customer/{customer}','CustomerController@update');
     Route::delete('/customer/{customer}','CustomerController@destroy');
 
 //    Route::get('/addresses','AddressController@index');
@@ -49,15 +49,20 @@ Route::prefix('industrySales')->middleware(['auth', 'isActive'])->group(function
     Route::post('/contract','ContractController@store');
     Route::put('/contract/details/{contract}','ContractController@contractDetails');
     Route::delete('/contract/{contract}','ContractController@destroy');
+    Route::post('/contractSiteDetails/{contract}','ContractController@siteDetails');
 
+
+    Route::get('/projects','ProjectController@index');
+    Route::post('/project','ProjectController@store');
+    Route::delete('/project/{project}','ProjectController@destroy');
 
 //    Route::get('/attachments','AttachmentsController@index');
     Route::get('/attachment/{attachment}/download','AttachmentsController@download');
     Route::post('/attachment','AttachmentsController@store');
     Route::delete('/attachment/{attachment}','AttachmentsController@destroy');
 
-    Route::post('/invoice/detail','InvoingContractController@addInvoicing');
-    Route::put('/invoice/detail/{invoice}','InvoingContractController@editInvoicing'); 
-    Route::delete('/invoice/{invoice}','InvoingContractController@destroy');
+    Route::post('{contract}/invoice','InvoicingContractController@addInvoicing');
+    Route::put('invoice/{invoiceDetail}','InvoicingContractController@editInvoicing');
+    Route::delete('/invoice/{invoiceDetail}','InvoicingContractController@destroy');
 
 });

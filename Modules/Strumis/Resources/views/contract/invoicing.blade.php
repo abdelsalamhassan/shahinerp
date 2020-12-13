@@ -25,23 +25,23 @@
                 <div class="row">
                     <div class="col-md-12">
                         <div class="form-wrap">
-                            <form action="{{url('/industrySales/enquiry/final_details/')}}" method="POST" >
+                            <form action="{{url('/strumis/enquiry/final_details/')}}" method="POST" >
 
                                 <div class="form-body">
                                     <h6 class="txt-dark capitalize-font"><i class=" mr-10"></i></h6>
                                         @csrf
                                         @method('PUT')
                                         <div class="row">
-            
+
                                             <div class="col-md-6">
-                                                    
+
                                                     <div class="form-group">
                                                         <label for="ContractValue" class="col-sm-3 control-label">Expected Invoice Value:</label>
                                                         <div class="col-sm-5">
                                                             <div class="input-group">
                                                                 <div class="input-group-addon"><i class="fa  fa-spin fa-money"></i></div>
-                                                                <input type="number" min="0" name="ContractValue" id="ContractValue" class="form-control col-md-6" value="{{old('ContractValue',$contract->ContractValue)}}" readonly>
-                                                                <div class="input-group-addon">SAR</i></div>
+                                                                <input type="number" min="0" name="ContractValue" id="ContractValue" class="form-control col-md-6" value="{{$contract->expected_invoicing/*old('ContractValue',$contract->ContractValue)*/}}" readonly>
+                                                                <div class="input-group-addon">SAR</div>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -49,12 +49,12 @@
                                                     <br>
                                                     <div class="form-group">
                                                         <label for="ContractOriginalValue" class="col-sm-3 control-label">Actual Milestone Invoice Sent/Posted:</label>
-            
+
                                                         <div class="col-sm-5">
                                                             <div class="input-group">
                                                                 <div class="input-group-addon"><i class="fa fa-spin fa-money"></i></div>
-                                                                <input type="number" min="0" name="ContractOriginalValue" id="ContractOriginalValue" class="form-control input-sm" value="{{old('ContractOriginalValue',$contract->ContractOriginalValue)}}" readonly>
-                                                                <div class="input-group-addon">SAR</i></div>
+                                                                <input type="number" min="0" name="ContractOriginalValue" id="ContractOriginalValue" class="form-control input-sm" value="{{$contract->actual_invoicing/*old('ContractOriginalValue',$contract->ContractOriginalValue)*/}}" readonly>
+                                                                <div class="input-group-addon">SAR</div>
 
                                                             </div>
                                                         </div>
@@ -62,70 +62,69 @@
                                                     </div>
                                                     <br>
                                                     <br>
-                                                
+
                                                     <div class="form-group">
                                                         <label for="ContractInvoicedValue" class="col-sm-3 control-label">Total Invoiced For The Contract:</label>
                                                         <div class="col-sm-5">
                                                             <div class="input-group">
                                                                 <div class="input-group-addon"><i class="fa fa-spin fa-money"></i></div>
                                                                 <input type="number" min="0" name="ContractInvoicedValue" id="ContractInvoicedValue" class="form-control input-sm" value="{{old('ContractInvoicedValue',$contract->ContractInvoicedValue)}}" readonly>
-                                                                <div class="input-group-addon">SAR</i></div>
+                                                                <div class="input-group-addon">SAR</div>
                                                             </div>
                                                         </div>
                                                     </div>
                                             </div>
                                         </div>
-        
-                                      
-        
+
+                                        <hr class="light-grey-hr">
+
                                 </div>
                             </form>
                         </div>
                     </div>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-12">
-                    <table class="table table-bordred table-striped table-bordered table-striped table-hover table-condensed table-responsive "id="invoicing_table">
-                        <thead>
-                        <th>Details</th>
-                        <th>Expected Invoice Date</th>
-                        <th>Expected Invoice Value</th>
-                        <th>Actual Invoice Sent/Posted</th>
-                        <th>Option</th>
-                        </thead>
-                        <tbody>
-                            @forelse($invoicing as $invoice)
-                            <tr class="" id="{{$invoice->ContractInvoiceScheduleID}}">
-                                <td td_type="input" class="Name_v" current_value="{{$invoice->Name}}">{{$invoice->Name}}</td>
-                                <td td_type="date" class="ExpectedInvoiceDate_v" current_value="{{$invoice->ExpectedInvoiceDate}}">{{$invoice->ExpectedInvoiceDate}}</td>
-                                <td td_type="input" class="ExpectedInvoiceValue_v" current_value="{{$invoice->ExpectedInvoiceValue}}">{{$invoice->ExpectedInvoiceValue}}</td>
-                                <td td_type="input" class="ActualInvoiceValue_v" current_value="{{$invoice->ActualInvoiceValue}}">{{$invoice->ActualInvoiceValue}}</td>
-                                <td>
-                                    <button type="button" class="set_all_disabled btn btn-primary btn-xs edit_row">Edit</button>
-            
-                                    <button type="button" class="set_all_disabled btn btn-danger btn-xs delete_row">
-                                        <span class="lnr lnr-trash"></span>
-                                    </button>
-                                </td>
-                            </tr>
-                            @empty
-                            @endforelse
-                        </tbody>
-                    </table>
-            
-                        <div class="row">
-                            <div class=" col-md-4 col-lg-2 ">
-                                <button type="button"  class="btn btn-primary btn-animate add_row set_all_disabled" id="add_row">Add Row</button>
+
+                    <div class="col-md-12">
+                        <table class="table table-bordred table-striped table-bordered table-striped table-hover table-condensed table-responsive "id="invoicing_table">
+                            <thead>
+                                <th>#</th>
+                                <th>Details</th>
+                                <th>Expected Invoice Data</th>
+                                <th>Expected Invoice Value</th>
+                                <th>Actual Invoice Sent/Posted</th>
+                                <th>Option</th>
+                            </thead>
+                            <tbody>
+                                @forelse($contract->invoicingDetails as $invoice)
+                                    <tr class="" id="{{$invoice->ContractInvoiceScheduleID}}">
+                                        <td class="ID" current_value="{{$invoice->ContractInvoiceScheduleID}}">{{$invoice->ContractInvoiceScheduleID}}</td>
+                                        <td td_type="text"   class="Name">{{$invoice->Name}}</td>
+                                        <td td_type="date"   class="ExpectedInvoiceDate">{{date("Y-m-d",strtotime($invoice->ExpectedInvoiceDate))}}</td>
+                                        <td td_type="number" class="ExpectedInvoiceValue">{{$invoice->ExpectedInvoiceValue}}</td>
+                                        <td td_type="number" class="ActualInvoiceValue">{{$invoice->ActualInvoiceValue}}</td>
+                                        <td td_type="option">
+                                            <button type="button" class="disable_on_save btn btn-primary editRow">
+                                                <span class="fa fa-edit"></span>
+                                            </button>
+                                            <button type="button" class="disable_on_save btn btn-danger deleteRow">
+                                                <span class="fa fa-trash"></span>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                @empty
+                                @endforelse
+                            </tbody>
+                        </table>
+                            <div class="row">
+                                <div class="col-md-4 col-lg-4 ">
+                                    <button type="button"  class="btn btn-primary btn-icon-anim addRow disable_on_save" id="addRow"><i class="fa fa-plus"></i> Add Invoicing Data</button>
+                                </div>
                             </div>
                         </div>
-                      
+
                 </div>
             </div>
             <br>
             <br>
         </div>
     </div>
-    
 </div>
-

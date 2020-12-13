@@ -20,7 +20,7 @@
                 <div  class="panel-body">
                     <div class="form-wrap">
 
-                        <form action="{{url('/industrySales/enquiry/final_details/')}}/{{$enquiry->EnquiryID}}" method="POST" >
+                        <form action="{{url('/strumis/enquiry/final_details/')}}/{{$enquiry->EnquiryID}}" method="POST" >
                                 @csrf
                                 @method('PUT')
                             <div class="row">
@@ -127,7 +127,7 @@
 
                             <div class="row">
                                 <div class="form-group pt-30 col-md-2">
-                                    <button type="submit" class=" btn btn-primary btn-animate">Update Final Details</button>
+                                    <button type="submit" class=" btn btn-primary btn-icon-anim"><i class="fa fa-save"></i> Save Final Details</button>
                                 </div>
                             </div>
 

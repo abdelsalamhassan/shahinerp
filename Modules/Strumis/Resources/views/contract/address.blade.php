@@ -21,20 +21,19 @@
                 <div class="row">
                     <div class="col-md-12">
                         <div class="form-wrap">
-                            <form action="{{url('/industrySales/address')}}" method="POST" >
+                            <form action="{{url('/strumis/contractSiteDetails')}}/{{$contract->ContractID}}" method="POST" >
                                 @csrf
-                                @method('POST')
                                 <div class="form-body">
                                     <h6 class="txt-dark capitalize-font"><i class=" mr-10"></i></h6>
                                         <div class="row">
                                             <div class="col-md-6">
-                                                    
+
                                                     <div class="form-group">
                                                         <label for="Line1" class="col-sm-3 control-label">Address Line1</label>
                                                         <div class="col-sm-7">
                                                             <div class="input-group">
                                                                 <div class="input-group-addon"><i class="icon icon-map"></i></div>
-                                                                <input type="text"  name="Line1" id="Line1" class="form-control col-md-6" value="{{old('Line1')}}">
+                                                                <input type="text"  name="siteLine1" id="siteLine1" class="form-control col-md-6" value="{{old('siteLine1',($contract->itemLocation && $contract->itemLocation->address)?$contract->itemLocation->address->Line1:'')}}">
                                                             </div>
                                                         </div>
                                                     </div>
@@ -45,7 +44,7 @@
                                                         <div class="col-sm-7">
                                                             <div class="input-group">
                                                                 <div class="input-group-addon"><i class="fa  fa-location-arrow"></i></div>
-                                                                <input type="text"  name="Line2" id="Line2" class="form-control col-md-6" value="{{old('Line2')}}">
+                                                                <input type="text"  name="siteLine2" id="siteLine2" class="form-control col-md-6" value="{{old('siteLine2',($contract->itemLocation && $contract->itemLocation->address)?$contract->itemLocation->address->Line2:'')}}">
                                                             </div>
                                                         </div>
                                                     </div>
@@ -56,7 +55,7 @@
                                                         <div class="col-sm-7">
                                                             <div class="input-group">
                                                                 <div class="input-group-addon"><i class="ti ti-map-alt"></i></div>
-                                                                <input type="text"  name="Line3" id="Line3" class="form-control col-md-6" value="{{old('Line3')}}">
+                                                                <input type="text"  name="siteLine3" id="siteLine3" class="form-control col-md-6" value="{{old('siteLine3',($contract->itemLocation && $contract->itemLocation->address)?$contract->itemLocation->address->Line3:'')}}">
                                                             </div>
                                                         </div>
                                                     </div>
@@ -67,7 +66,7 @@
                                                         <div class="col-sm-7">
                                                             <div class="input-group">
                                                                 <div class="input-group-addon"><i class="fa   icon icon-location-pin"></i></div>
-                                                                <input type="text"  name="Line4" id="Line4" class="form-control col-md-6" value="{{old('Line4')}}">
+                                                                <input type="text"  name="siteLine4" id="siteLine4" class="form-control col-md-6" value="{{old('siteLine4',($contract->itemLocation && $contract->itemLocation->address)?$contract->itemLocation->address->Line4:'')}}">
                                                             </div>
                                                         </div>
                                                     </div>
@@ -78,27 +77,27 @@
                                                         <div class="col-sm-3">
                                                             <div class="input-group">
                                                                 <div class="input-group-addon"><i class="fa   fa-hashtag"></i></div>
-                                                                <input type="text"  name="Postcode" id="Postcode" class="form-control col-md-6" value="{{old('Postcode')}}">
+                                                                <input type="text"  name="sitePostcode" id="sitePostcode" class="form-control col-md-6" value="{{old('sitePostcode',($contract->itemLocation && $contract->itemLocation->address)?$contract->itemLocation->address->Postcode:'')}}">
                                                             </div>
                                                         </div>
-                                                        <label for="Ordering" class="col-sm-3 control-label">Show in Ordering</label>
-                                                        <div class="col-sm-1">
-                                                            
-                                                                <input type="checkbox"  name="Ordering" id="Ordering" class="form-control col-md-6" value="{{old('Ordering')}}">
+                                                    </div>
+                                                    <div class="form-group">
+                                                        <div class="col-sm-4 checkbox checkbox-primary" style="padding-left: 129px;">
+                                                            <input type="checkbox"  name="siteOrdering" id="siteOrdering" class="form-control" value="1" @if(old('siteOrdering') || ($contract->siteDetails && $contract->siteDetails->Ordering))checked @endif>
+                                                            <label for="siteOrdering" class="control-label">Show in Ordering</label>
                                                         </div>
                                                     </div>
                                                     <br>
                                                     <br>
-                                                   
+
                                             </div>
                                             <div class="col-md-6">
-                                                    
                                                 <div class="form-group">
                                                     <label for="Contact" class="col-sm-3 control-label">Contact</label>
                                                     <div class="col-sm-7">
                                                         <div class="input-group">
                                                             <div class="input-group-addon"><i class="glyphicon glyphicon-user"></i></div>
-                                                            <input type="text"  name="Contact" id="Contact" class="form-control col-md-6" value="{{old('Contact')}}">
+                                                            <input type="text"  name="siteContact" id="siteContact" class="form-control col-md-6" value="{{old('siteContact',($contract->itemLocation && $contract->itemLocation->address)?$contract->itemLocation->address->Contact:'')}}">
                                                         </div>
                                                     </div>
                                                 </div>
@@ -109,7 +108,7 @@
                                                     <div class="col-sm-7">
                                                         <div class="input-group">
                                                             <div class="input-group-addon"><i class="fa fa-phone-square"></i></div>
-                                                            <input type="number" min="0" name="Telephone" id="Telephone" class="form-control col-md-6" value="{{old('Telephone')}}">
+                                                            <input type="number" min="0" name="siteTelephone" id="siteTelephone" class="form-control col-md-6" value="{{old('siteTelephone',($contract->itemLocation && $contract->itemLocation->address)?$contract->itemLocation->address->Telephone:'')}}">
                                                         </div>
                                                     </div>
                                                 </div>
@@ -120,7 +119,7 @@
                                                     <div class="col-sm-7">
                                                         <div class="input-group">
                                                             <div class="input-group-addon"><i class="ti ti-mobile"></i></div>
-                                                            <input type="number" min="0"  name="Mobile" id="Mobile" class="form-control col-md-6" value="{{old('Mobile')}}">
+                                                            <input type="number" min="0"  name="siteMobile" id="siteMobile" class="form-control col-md-6" value="{{old('siteMobile',($contract->itemLocation && $contract->itemLocation->address)?$contract->itemLocation->address->Mobile:'')}}">
                                                         </div>
                                                     </div>
                                                 </div>
@@ -131,7 +130,7 @@
                                                     <div class="col-sm-7">
                                                         <div class="input-group">
                                                             <div class="input-group-addon"><i class="fa  fa-fax"></i></div>
-                                                            <input type="number"  min="0" name="Fax" id="Fax" class="form-control col-md-6" value="{{old('Fax')}}">
+                                                            <input type="number"  min="0" name="siteFax" id="siteFax" class="form-control col-md-6" value="{{old('siteFax',($contract->itemLocation && $contract->itemLocation->address)?$contract->itemLocation->address->Fax:'')}}">
                                                         </div>
                                                     </div>
                                                 </div>
@@ -142,22 +141,22 @@
                                                     <div class="col-sm-7">
                                                         <div class="input-group">
                                                             <div class="input-group-addon"><i class="ti ti-email"></i></div>
-                                                            <input type="email"  name="Email" id="Email" class="form-control col-md-6" value="{{old('Email')}}">
+                                                            <input type="email"  name="siteEmail" id="siteEmail" class="form-control col-md-6" value="{{old('siteEmail',($contract->itemLocation && $contract->itemLocation->address)?$contract->itemLocation->address->Email:'')}}">
                                                         </div>
                                                     </div>
                                                 </div>
                                                 <br>
                                                 <br>
-                                               
+
                                         </div>
                                         </div>
-        
+
                                         <div class="row">
                                             <div class="form-group pt-30 col-md-2">
                                                 <button type="submit" class=" btn btn-primary btn-animate">Update Site Details</button>
                                             </div>
                                         </div>
-        
+
                                 </div>
 
                             </form>

@@ -15,12 +15,12 @@ class CreateContractsTable extends Migration
     {
         Schema::create('Contract', function (Blueprint $table) {
             $table->increments('ContractID');
-            $table->string('Name');
+            $table->string('Name')->unique();
             $table->string('Description')->nullable()->default(null);
             $table->integer('ProjectID')->nullable()->default(null)->unsigned();
             $table->integer('StatusID')->default(1);
             $table->integer('EnquiryID')->nullable()->default(null);
-            $table->integer('CustomerID')->unsigned();
+            $table->integer('CustomerID')->unsigned()->nullable()->default(null);
             $table->string('Contact')->nullable()->default(null);
             $table->integer('LocationID')->nullable()->default(null)->unsigned();
             $table->string('Telephone')->nullable()->default(null);
@@ -36,8 +36,8 @@ class CreateContractsTable extends Migration
             $table->integer('ContractCategoryID')->nullable()->default(null);
             $table->integer('DefaultGradeID')->nullable()->default(null);
             $table->string('DefaultPaintFinish')->nullable()->default(null);
-            $table->float('Weight')->default(0);
-            $table->float('Area')->default(0);
+            $table->float('Weight',13,2)->default(0);
+            $table->float('Area',13,2)->default(0);
             $table->dateTime('ProductionStartDate')->nullable()->default(null);
             $table->dateTime('ProductionDispatchDate')->nullable()->default(null);
             $table->dateTime('SiteDeliveryDate')->nullable()->default(null);
@@ -53,9 +53,9 @@ class CreateContractsTable extends Migration
             $table->string('StruCADDescriptionAttributeName')->nullable()->default(null);
             $table->string('StruCADPaintFinishAttributeName')->nullable()->default(null);
             $table->string('StruCADPrelimAttributeName')->nullable()->default(null);
-            $table->tinyInteger('PhaseSource');
-            $table->tinyInteger('LotSource');
-            $table->string('Notes')->nullable()->default(null);
+            $table->tinyInteger('PhaseSource')->nullable()->default(null);
+            $table->tinyInteger('LotSource')->nullable()->default(null);
+            $table->text('Notes')->nullable()->default(null);
             $table->string('CreatedBy')->nullable()->default(null);
             $table->dateTime('CreatedOn')->nullable()->default(null);
             $table->string('UpdatedBy')->nullable()->default(null);
@@ -67,11 +67,11 @@ class CreateContractsTable extends Migration
             $table->integer('ContractTypeID')->default(1);
             $table->integer('CurrencyID')->default(1);
             $table->dateTime('ExchangeRateDate')->nullable()->default(null);
-            $table->float('ExchangeRate')->default(1);
-            $table->float('ContractValue')->default(0);
-            $table->float('ContractOriginalValue')->default(0);
-            $table->float('ContractInvoicedValue')->default(0);
-            $table->float('ContractOriginalInvoicedValue')->default(1);
+            $table->float('ExchangeRate',13,2)->default(1);
+            $table->float('ContractValue',13,2)->default(0);
+            $table->float('ContractOriginalValue',13,2)->default(0);
+            $table->float('ContractInvoicedValue',13,2)->default(0);
+            $table->float('ContractOriginalInvoicedValue',13,2)->default(1);
             $table->tinyInteger('CadUseDocumentManagement')->default(0);
             $table->tinyInteger('CamUseDocumentManagement')->default(0);
             $table->tinyInteger('StruWalkerUseDocumentManagement')->default(0);

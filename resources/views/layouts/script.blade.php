@@ -59,6 +59,10 @@
 
 <script src="{{asset('vendors/bower_components/jasny-bootstrap/dist/js/jasny-bootstrap.min.js')}}"></script>
 
+<!-- Toast JavaScript -->
+<script src="{{asset('vendors/bower_components/jquery-toast-plugin/dist/jquery.toast.min.js')}}"></script>
+
+
 
 
 <!-- add additional JS files -->
@@ -140,7 +144,7 @@
     $(document).ready(function(){
         $(".select2").select2();
 
-        $('button.btn-delete-item').click(function (e) {
+        $('body').on('click','button.btn-delete-item',function (e) {
             e.preventDefault();
             confirm($(this), 'Are you sure you want to delete the record ?', 'The record will be permanently deleted from system.')
         });

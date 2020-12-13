@@ -83,8 +83,7 @@ class MaintenancePurchaseRequestController extends Controller
 
         $storeItems = MaintenanceItem::with(['itemPrimaryUnit', 'itemSecondaryUnit'])->get();
         $jobOrders = maintenanceJobOrder::where('is_closed', 0)->get();
-        $maintenanceRequests = MaintenanceRequest::where('is_closed', 0)->get();
-
+        $maintenanceRequests = MaintenanceRequest::whereNull('is_closed')->get();
         $maintenancePurchaseRequest->load([
             // 'items.maintenanceItem.itemPrimaryUnit',
             // 'items.maintenanceItem.itemSecondaryUnit',
