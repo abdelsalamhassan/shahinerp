@@ -41,17 +41,17 @@
                                         <label for="machine_id" class="control-label mb-10 text-left"> Machines </label>
                                         <select name="machine_id"  class="select2 machine_id" id="machine_id"
                                                 style="direction: ltr">
-                                            <option></option>
-                                            @forelse($machines as $machine)
-                                                <option value="{{$machine->id}}"
-                                                        @if($machine->id == old('machine_id')) selected @endif>{{$machine->machine_name_en }}</option>
-                                            @empty
-                                            @endforelse
+                                            {{--<option></option>--}}
+                                            {{--@forelse($machines as $machine)--}}
+                                                {{--<option value="{{$machine->id}}"--}}
+                                                        {{--@if($machine->id == old('machine_id')) selected @endif>{{$machine->machine_name_en }}</option>--}}
+                                            {{--@empty--}}
+                                            {{--@endforelse--}}
                                         </select>
                                     </div>
                                     <div class="form-group col-md-2">
                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.required_quantity')}}</label>
-                                        <input name="quantity" id="quantity" type="number" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
+                                        <input name="quantity" id="quantity2" type="number" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
                                     </div>
                                 </div>
                                 <div class="row">

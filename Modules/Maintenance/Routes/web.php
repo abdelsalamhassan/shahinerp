@@ -110,7 +110,7 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
 
     Route::post('purchase_requests/{maintenancePurchaseRequest}/addService', 'MaintenancePurchaseRequestServicesController@addPurchaseRequestService');
     Route::delete('PurchaseRequestService/{maintenance_request_service}', 'MaintenancePurchaseRequestServicesController@deleteService');
-    Route::get('get_request_machine' , 'MaintenancePurchaseRequestServicesController@getRequestMachine');
+    Route::get('get_request_machine/{request}' , 'MaintenancePurchaseRequestServicesController@getRequestMachine');
     //</editor-fold>
 
     /* Purchase Invoices */
