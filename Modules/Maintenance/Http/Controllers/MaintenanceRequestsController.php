@@ -296,7 +296,7 @@ class MaintenanceRequestsController extends Controller
             abort(403);
         }
         
-        if ($maintenanceRequest->issueOrder ? $maintenanceRequest->issueOrder->is_saved :  false ) {
+        if (@$maintenanceRequest->issueOrder->is_saved) {
             return back()->withInput($request->input())->withErrors(['error_msg' => 'Failure In Finishing Request,You Must Close IssueOrder First']);
         }
 
