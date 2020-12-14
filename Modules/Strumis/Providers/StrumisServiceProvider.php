@@ -27,8 +27,8 @@ class StrumisServiceProvider extends ServiceProvider
         $this->registerViews();
         $this->registerFactories();
         $this->loadMigrationsFrom(__DIR__ . '/../Database/Migrations');
-        
-       
+
+
 
 
     }
@@ -73,9 +73,11 @@ class StrumisServiceProvider extends ServiceProvider
             $sourcePath => $viewPath
         ],'views');
 
-        $this->loadViewsFrom(array_merge(array_map(function ($path) {
+        $this->loadViewsFrom(array_filter(array_merge(array_map(function ($path) {
             return $path . '/modules/strumis';
-        }, \Config::get('view.paths')), [$sourcePath]), 'strumis');
+        }, \Config::get('view.paths')), [$sourcePath]),function($path){
+            return file_exists($path);
+        }), 'strumis');
     }
 
     /**
@@ -96,7 +98,7 @@ class StrumisServiceProvider extends ServiceProvider
 
     /**
      * Register an additional directory of factories.
-     * 
+     *
      * @return void
      */
     public function registerFactories()
