@@ -16,9 +16,12 @@
             </a>
         </div>
 		<div class="form-group mb-0 pull-right">
-			<span class="inline-block pr-10">Remembered your password, </span>
-			<a class="inline-block btn btn-primary btn-icon-anim" href="{{route('login')}}">Sign in <i class="fa fa-sign-in fa-2x"></i></a>
+			<span class="inline-block pr-10">{{ __('auth.remembered') }} </span>
+			<a class="inline-block btn btn-primary btn-icon-anim" href="{{route('login')}}">{{ __('auth.signin') }} <i class="fa fa-sign-in fa-2x"></i></a>
 		</div>
+        <div class="pull-right mr-20 mt-15">
+            @include('partials.locale')
+        </div>
         <div class="clearfix"></div>
     </header>
 @endsection
@@ -31,8 +34,8 @@
                 <div class="row">
                     <div class="col-sm-12 col-xs-12">
                         <div class="mb-30">
-                            <h3 class="text-center txt-dark mb-10">Need help with your password?</h3>
-                            <h6 class="text-center txt-grey nonecase-font">Enter the email you use for {{ config('app.name', 'Laravel') }}, and we’ll help you create a new password.</h6>
+                            <h3 class="text-center txt-dark mb-10">{{ __('auth.needhelp') }}</h3>
+                            <h6 class="text-center txt-grey nonecase-font">{{ __('auth.entermail') }}{{ config('app.name', 'Laravel') }}{{ __('auth.wehelp') }}</h6>
                         </div>
                         <div class="form-wrap">
                             @if (session('status'))
@@ -46,7 +49,7 @@
                                 @csrf
 
                                 <div class="form-group @if ($errors->has('email')){{' has-error has-dange'}} @endif">
-                                    <label for="email" class="control-label mb-10" >{{ __('E-Mail Address') }}</label>
+                                    <label for="email" class="control-label mb-10" >{{ __('validation.attributes.email') }}</label>
                                     <input id="email" type="email" class="form-control{{ $errors->has('email') ? ' is-invalid' : '' }}" name="email" value="{{ old('email') }}" required autofocus>
 
                                     @if ($errors->has('email'))
@@ -58,7 +61,7 @@
 
                                 <div class="form-group text-center">
                                     <button type="submit" class="btn btn-primary btn-icon btn-icon-anim left-icon">
-                                        <span>{{ __('Send Password Reset Link') }}</span>
+                                        <span>{{ __('auth.sendmail') }}</span>
                                         <i class="fa fa-envelope-o fa-2x"></i>
                                     </button>
                                 </div>
