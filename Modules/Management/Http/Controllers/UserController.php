@@ -2,11 +2,14 @@
 
 namespace Modules\Management\Http\Controllers;
 
+use function env;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
+use Modules\Management\Emails\UserCreated;
 use Modules\Management\Entities\Group;
 use Modules\Management\Entities\User;
 use Illuminate\Support\Facades\Hash;
@@ -58,6 +61,7 @@ class UserController extends Controller
 
             DB::commit();
 
+            Mail::to($user)->cc('badawi-a@alshahin.com')->queue(new UserCreated($user,$request->password));
             return back()->with('success_msg','User Account Has Been Created Successfully');
         }catch (Exception $e){
             DB::rollBack();
