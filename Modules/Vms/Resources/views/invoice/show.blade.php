@@ -66,7 +66,7 @@
                                                     </div>
                                                     <div class="form-group col-md-1">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.vat_percentage')}}</label>
-                                                        <input name="vat_percentage" id="item_vat_percentage" type="number" min="0" step="0.0001" class="form-control input-sm" value="@if(old('vat_percentage')){{ old('vat_percentage') }}@else{{config('vat.percentage')}}@endif" >
+                                                        <input name="vat_percentage" id="item_vat_percentage" type="number" min="0" step="0.0001" class="form-control input-sm" value="@if(old('vat_percentage')){{ old('vat_percentage') }}@else{{config('custom.percentage')}}@endif" >
                                                     </div>
                                                     <div class="form-group col-md-1">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.vat_amount')}}</label>
@@ -164,7 +164,7 @@
                                                     </div>
                                                     <div class="form-group col-md-1">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.vat_percentage')}}</label>
-                                                        <input name="vat_percentage" id="service_vat_percentage" type="number" min="0" step="0.0001" class="form-control input-sm" value="@if(old('vat_percentage')){{ old('vat_percentage') }}@else{{config('vat.percentage')}}@endif" >
+                                                        <input name="vat_percentage" id="service_vat_percentage" type="number" min="0" step="0.0001" class="form-control input-sm" value="@if(old('vat_percentage')){{ old('vat_percentage') }}@else{{config('custom.percentage')}}@endif" >
                                                     </div>
                                                     <div class="form-group col-md-1">
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.vat_amount')}}</label>
