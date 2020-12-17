@@ -319,7 +319,7 @@ class MaintenanceRequestsController extends Controller
 
             // $time = Carbon::now()->floatDiffInHours(Carbon::parse($maintenanceRequest->accepted_at)); //Deduction hours
             $days = Carbon::now()->floatDiffInDays(Carbon::parse($maintenanceRequest->accepted_at));
-            $workingTime = $days * config('vat.shiftHours');  /////
+            $workingTime = $days * config('custom.shiftHours');  /////
 
             $employeeTime = $maintenanceRequest->works()->get()->filter(function ($employee) use ($workingTime) {
                 return ($employee->work_hours + $employee->work_minutes / 60) > $workingTime;
