@@ -66,9 +66,9 @@ class MaintenanceInvoice extends Model
     {
         return $this->hasMany(MaintenanceEntry::class, 'invoice_id');
     }
-    public function service()
+    public function services()
     {
-        return $this->hasMany(MaintenanceServices::class, 'invoice_id');
+        return $this->hasMany(MaintenanceServiceInvoice::class,'s_invoice_id');
     }
 
     public function invoiceTaxes()

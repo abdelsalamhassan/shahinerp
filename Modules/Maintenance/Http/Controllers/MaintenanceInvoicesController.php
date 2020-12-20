@@ -10,6 +10,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Modules\Maintenance\Entities\MaintenanceItem;
+use Modules\Maintenance\Entities\MaintenanceMachine;
+use Modules\Maintenance\Entities\MaintenanceServices;
 use Modules\Maintenance\Entities\MaintenanceUnit;
 use Modules\Maintenance\Entities\MaintenanceInvoice;
 use Modules\Maintenance\Entities\MaintenanceStorage;
@@ -139,16 +141,21 @@ class MaintenanceInvoicesController extends Controller
         $pageTitle = __('maintenance::maintenance.Contents of the purchase invoice');
         $storeItems = MaintenanceItem::with(['itemPrimaryUnit', 'itemSecondaryUnit'])->get();
         $requests = MaintenancePurchaseRequest::where('is_closed',null)->where('is_approved', '1')->latest()->get();
+        $services = MaintenanceServices::all();
+        $machines = MaintenanceMachine::all();
         $taxes = Tax::get()->groupBy('tax_type');
         $storages = Auth()->user()->storeUsers;
         $purchaseInvoice->load([
             'entryItems.item.itemPrimaryUnit',
             'entryItems.item.itemSecondaryUnit',
             'entryItems.PurchaseRequest',
-            'service'
+//            'entryItems.PurchaseRequest.services',
+           'services.PurchaseRequest',
+           'services.service',
         ]);
+//        dd($purchaseInvoice->services->);
 
-        return view('maintenance::invoice.show', compact(['pageTitle', 'purchaseInvoice', 'storeItems', 'requests','storages','taxes']));
+        return view('maintenance::invoice.show', compact(['pageTitle','services','machines', 'purchaseInvoice', 'storeItems', 'requests','storages','taxes']));
     }
 
     /**
@@ -276,6 +283,9 @@ class MaintenanceInvoicesController extends Controller
                 foreach ($purchaseInvoice->entryItems as $entry) {
                     $entry->delete();
                 }
+                foreach ($purchaseInvoice->services as $service) {
+                    $service->delete();
+                }
                 $purchaseInvoice->delete();
                 DB::commit();
 
@@ -308,7 +318,7 @@ class MaintenanceInvoicesController extends Controller
         $request->validate([
             'invoice_notes' => 'string|nullable',
         ]);
-        if ( ( count($purchaseInvoice->entryItems) < 1 ) && ( count($purchaseInvoice->service) < 1 ) ) {
+        if ( ( count($purchaseInvoice->entryItems) < 1 ) && ( count($purchaseInvoice->services) < 1 ) ) {
             return back()->withErrors(['error_msg' => 'لم تتم إضافة أى أصناف للفاتورة']);
         }
         if (Auth::user()->id == $purchaseInvoice->user->id) {
@@ -318,9 +328,9 @@ class MaintenanceInvoicesController extends Controller
             try {
                 DB::beginTransaction();
 
-                $purchaseInvoice->load(['entryItems','invoiceTaxes' , 'service']);
+                $purchaseInvoice->load(['entryItems','invoiceTaxes' , 'services']);
                 $entries = $purchaseInvoice->entryItems;
-                $services = $purchaseInvoice->service;
+                $services = $purchaseInvoice->services;
 //             dd($services);
                 if($purchaseInvoice->discount > 0 ){
                     //// In case Invoice Have total Discount Distribute it on all entries,Calculate finally when we Save Invoice 
@@ -414,7 +424,8 @@ class MaintenanceInvoicesController extends Controller
             'entryItems.item.itemPrimaryUnit',
             'entryItems.item.itemSecondaryUnit',
             'entryItems.PurchaseRequest',
-            'service'
+            'services.PurchaseRequest',
+            'services'
         ]);
 
         return view('maintenance::invoice.print', compact('pageTitle','reportTitle_en','reportTitle','purchaseInvoice'));
@@ -423,6 +434,7 @@ class MaintenanceInvoicesController extends Controller
     private function calculate($entries,$purchaseInvoice,$case)
     {
         $invoiceTax = $purchaseInvoice->invoiceTaxes;
+        dd($invoiceTax);
         foreach($entries as $entry){
             $entry->load(['entryTaxes']);
             $entryTax = $entry->entryTaxes;
@@ -476,6 +488,7 @@ class MaintenanceInvoicesController extends Controller
         $purchaseInvoice->vat_percentage =$purchaseInvoice->price_discount > 0 ?  $purchaseInvoice->vat_amount / $purchaseInvoice->price_discount * 100 : 0 ;
         $purchaseInvoice->save(); 
     }
+
 
     
 }

@@ -64,10 +64,7 @@ class MaintenancePurchaseRequestServicesController extends Controller
 
     public function getRequestMachine(MaintenanceRequest $request){
 
-    $machine = $request->machine ;
-//        $request_id = MaintenanceRequest::pluck('maintenance_machine_id');
-//        $machine = MaintenanceMachine::where('id' , $request_id)->get();
-//        dd($request_id);
+        $machine = $request->machine;
         return response()->json($machine);
     }
 

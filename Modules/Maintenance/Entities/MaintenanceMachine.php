@@ -44,4 +44,8 @@ class MaintenanceMachine extends Model
     {
         return $this->hasMany(MaintenancePurchaseRequestService::class , 'machine_id');
     }
+    public function invoiceService()
+    {
+        return $this->hasMany(MaintenanceServiceInvoices::class , 'maintenance_machine_id');
+    }
 }

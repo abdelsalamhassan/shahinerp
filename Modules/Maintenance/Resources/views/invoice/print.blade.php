@@ -189,40 +189,42 @@
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">م</p>
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">S</p>
             </th>
-            <th class="second_head_table" style="text-align:center;">
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> Service Description </p>
+            <th class="second_head_table" style="text-align:center; border-left:2px solid #ccc;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:12px;font-family:Droidkufi;"> Service Name </p>
+            </th>
+            <th class="second_head_table" style="text-align:center; border-left:2px solid #ccc;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> PR Paper Serial</p>
+            </th>
+
+            <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> Quantity</p>
             </th>
             <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> {{__('maintenance::maintenance.QuantitySecondaryUnit')}}</p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> Unit Price</p>
             </th>
-            <th class="second_head_table" style="text-align:center;">
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> {{__('maintenance::maintenance.PriceSecondaryUnit')}}</p>
+
+            <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">Purchase Request </p>
             </th>
             <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">  {{__('maintenance::maintenance.QuantityPrimaryUnit')}}</p>
-            </th>
-            <th class="second_head_table" style="text-align:center;">
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> {{__('maintenance::maintenance.PricePrimaryUnit')}}</p>
-            </th>
-            <th class="second_head_table" style="text-align:center;">
-                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> {{__('maintenance::maintenance.PurchaseOrderNumber')}} </p>
-            </th>
-            <th class="second_head_table" style="text-align:center;">
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> {{__('maintenance::maintenance.total_price')}} </p>
+            </th>
+            <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> Total With Vat </p>
             </th>
         </tr>
         </thead>
         <tbody>
-        @forelse($purchaseInvoice->service as $invoice)
+        @forelse($purchaseInvoice->services as $invoice)
             <tr>
                 <td class="tbl_td">{{$loop->iteration}}</td>
-                <td class="tbl_td">{{ $invoice->service_description}} </td>
-                <td class="tbl_td">{{ $invoice->secondary_unit_quantity }}</td>
-                <td class="tbl_td">{{ $invoice->secondary_unit_price }}</td>
-                <td class="tbl_td">{{ $invoice->primary_unit_quantity }}</td>
-                <td class="tbl_td">{{ $invoice->primary_unit_price }}</td>
-                .  <td class="tbl_td">{{ @$invoice->PurchaseRequest->request_number }}</td>
-                <td class="tbl_td">{{ $invoice->total_price }}</td>
+                <td class="tbl_td">{{ $invoice->service->service_name}} </td>
+                <td class="tbl_td">{{ $invoice->s_pr_paper_serial}} </td>
+                <td class="tbl_td">{{ $invoice->s_unit_quantity }}</td>
+                <td class="tbl_td">{{ $invoice->s_unit_quantity_price }}</td>
+                <td class="tbl_td">{{ $invoice->s_total_price }}</td>
+              <td class="tbl_td">{{ @$invoice->PurchaseRequest->request_number }}</td>
+                <td class="tbl_td">{{ $invoice->s_vat_total_price }}</td>
 
             </tr>
         @empty
@@ -242,8 +244,8 @@
                                 @php($invoice_total_price += $invoice->total_price)
                             {{--{{ $invoice->total_amount}}--}}
                         @endforeach
-                        @foreach($purchaseInvoice->service as $invoice)
-                                @php($invoice_total_price += $invoice->total_price)
+                        @foreach($purchaseInvoice->services as $invoice)
+                                @php($invoice_total_price += $invoice->s_vat_total_price)
                         @endforeach
                         {{$invoice_total_price}}
 

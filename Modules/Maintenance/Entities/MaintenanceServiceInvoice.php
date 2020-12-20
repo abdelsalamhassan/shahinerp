@@ -1,0 +1,36 @@
+<?php
+
+namespace Modules\Maintenance\Entities;
+
+use App\Tax;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+class MaintenanceServiceInvoice extends Model
+{
+//    protected $table = 'maintenance_service_invoices';
+use SoftDeletes;
+    protected $guarded = [];
+
+    public function service()
+    {
+        return $this->belongsTo(MaintenanceServices::class, 'service_id');
+  }
+    public function PurchaseRequest()
+    {
+        return $this->belongsTo(MaintenancePurchaseRequest::class, 'request_id');
+    }
+    public function MaintenanceInvoice()
+    {
+        return $this->belongsTo(MaintenanceInvoice::class, 's_invoice_id');
+    }
+    public function supplier()
+    {
+        return $this->belongsTo(MaintenanceSupplier::class , 'supplier_id');
+    }
+    public function user()
+    {
+        return $this->belongsTo(User::class, 'added_by');
+    }
+
+}
