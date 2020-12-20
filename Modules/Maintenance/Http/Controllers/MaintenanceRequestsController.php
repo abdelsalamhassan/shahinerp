@@ -256,9 +256,9 @@ class MaintenanceRequestsController extends Controller
 
             $maintenanceRequest->save();
             if ($maintenanceRequest->is_accepted == 1) {
-                return back()->with('success_msg', ' Maintenance Request Is Accepted');
+                return back()->with('success_msg', 'Maintenance Request Is Accepted');
             } elseif ($maintenanceRequest->is_accepted == 0) {
-                return back()->with('success_msg', ' Maintenance Request Is Rejected');
+                return back()->with('success_msg', 'Maintenance Request Is Rejected');
             }
         } else {
             return back()->withErrors(['error_msg' => 'Failure In Updating Closed Maintenance Request Create New One']);
@@ -295,10 +295,11 @@ class MaintenanceRequestsController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Request Finish', 'Update')) {
             abort(403);
         }
-        // dd($maintenanceRequest->issueOrder);
-        if (!$maintenanceRequest->issueOrder->is_saved) {
+        
+        if (@$maintenanceRequest->issueOrder->is_saved) {
             return back()->withInput($request->input())->withErrors(['error_msg' => 'Failure In Finishing Request,You Must Close IssueOrder First']);
         }
+
         $request->validate([
             'work_performed' => 'string|required',
             'inspection_after_work' => 'string|required',
