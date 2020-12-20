@@ -66,13 +66,13 @@ class MaintenanceInvoicesController extends Controller
                 'string',
                 //Handling Invoice Existanse 
                 function ($attribute, $value, $fail) use ($request) {
-                    if (count( MaintenanceInvoice::where(['invoice_number' => $request->invoice_number,'supplier_id' => $request->supplier_id,])->get())) {
+                    if (count( MaintenanceInvoice::where(['invoice_number' => $request->invoice_number,'supplier_id' => $request->supplier_id])->get())) {
                         $fail('Dublicated Entry , This Invoice Had Been Created && تمت إضافة هذة الفاتورة مسبقا');
                     }
                 },
 
             ],
-            'invoice_date' => 'required|date',
+            'invoice_date' => 'required|date|before:tomorrow',
             'supplier_id' => 'required|integer|exists:maintenance_suppliers,id',
             'invoice_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
             'invoice_notes' => 'string|nullable',
@@ -207,7 +207,7 @@ class MaintenanceInvoicesController extends Controller
                 },
 
             ],
-            'invoice_date' => 'required|date',
+            'invoice_date' => 'required|date|before:tomorrow',
             'supplier_id' => 'required|integer|exists:maintenance_suppliers,id',
             'invoice_attachment' => 'sometimes|required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
             'invoice_notes' => 'string|nullable',
