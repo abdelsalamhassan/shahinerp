@@ -146,7 +146,7 @@
 
 
             $("div.div_read_all_notifications").css({"display":"inline-block","float":"left"});
-            $("div.div_read_all_notifications").html('<a class="btn btn-primary btn-xs lnk_read_all_sys_notifications" title="Read All"  href="{{url('/management')}}/notifications/read"><i class="icon-envelope-open"></i></a>');
+            $("div.div_read_all_notifications").html('<a class="btn btn-primary btn-xs lnk_read_all_sys_notifications" title="Read All"  href="{{url('/management')}}/notifications/read" style="display: block; height: 29px; margin-left: 9px;"><i class="icon-envelope-open"></i></a>');
         });
     </script>
 @endsection

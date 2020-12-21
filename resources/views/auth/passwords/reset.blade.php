@@ -17,7 +17,7 @@
         </div>
 		<div class="form-group mb-0 pull-right">
 			<span class="inline-block pr-10">Remembered your password, </span>
-			<a class="inline-block btn btn-primary  btn-rounded" href="{{route('login')}}">Sign in</a>
+			<a class="inline-block btn btn-primary  btn-rounded" href="{{route('login')}}">س</a>
 		</div>
         <div class="clearfix"></div>
     </header>

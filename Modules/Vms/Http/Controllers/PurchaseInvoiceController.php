@@ -60,7 +60,7 @@ class PurchaseInvoiceController extends Controller
         }
         $request->validate([
             'invoice_number'        => 'required|string',
-            'invoice_date'          => 'required|date',
+            'invoice_date'          => 'required|date|before:tomorrow',
             'supplier_id'           => 'required|integer|exists:store_suppliers,id',
             'invoice_attachment'    => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
             'invoice_notes'         => 'string|nullable'
@@ -420,7 +420,7 @@ class PurchaseInvoiceController extends Controller
         }
         $request->validate([
             'invoice_number'        => 'required|string',
-            'invoice_date'          => 'required|date',
+            'invoice_date'          => 'required|date|before:tomorrow',
             'supplier_id'           => 'required|integer|exists:store_suppliers,id',
             'invoice_attachment'    => 'sometimes|required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
             'invoice_notes'         => 'string|nullable'
