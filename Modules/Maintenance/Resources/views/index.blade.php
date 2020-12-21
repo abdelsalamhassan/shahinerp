@@ -177,9 +177,6 @@
 
         {{--/////////////////////////////////////3th//////////////////////////////////////////////////--}}
 
-      
-
-
         <li>
             <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
                 <div class="panel panel-default card-view pa-0 bg-gradient3">
@@ -419,7 +416,7 @@
                             <div class="sm-data-box">
                                 <div class="container-fluid">
                                     <div class="row">
-                                        <a href="{{url('/maintenance')}}/items/inventory">
+                                        <a href="{{url('/maintenance')}}/inventory">
                                             <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
                                                 <span class="txt-light block counter"><span class=""></span></span>
                                                 <span class="weight-500 uppercase-font block txt-light">Inventory</span>
@@ -537,7 +534,7 @@
                                         <a href="{{url('/maintenance')}}/manufacturers">
                                         <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
                                                 <span class="txt-light block counter"><span class=""></span></span>
-                                                <span class="weight-500 uppercase-font block txt-light">manufacturers</span>
+                                                <span class="weight-500 uppercase-font block txt-light">Manufacturers</span>
                                             </div>
                                             <div class="col-xs-6 text-center  pl-0 pr-0 data-wrap-right">
                                                 <i class="ti-wand data-right-rep-icon txt-light"></i>
@@ -579,6 +576,121 @@
                 </div>
             </div>
         </li>
+
+           {{--/////////////////////////////////////1st//////////////////////////////////////////////////--}}
+
+           <li>
+            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+                <div class="panel panel-default card-view pa-0 bg-gradient">
+                    <div class="panel-wrapper collapse in">
+                        <div class="panel-body pa-0">
+                            <div class="sm-data-box">
+                                <div class="container-fluid">
+                                    <div class="row">
+                                        <a href="{{url('/maintenance')}}/services">
+                                            <div class="col-xs-6 text-center pl-0 pr-0 txt-light data-wrap-left">
+                                                <span class="block counter"><span class=""></span></span>
+                                                <span class="weight-500 uppercase-font block">Maintenance Services</span>
+                                            </div>
+                                            <div class="col-xs-6 text-center  pl-0 pr-0 txt-light data-wrap-right">
+                                                <i class="fa  fa-fire data-right-rep-icon txt-light"></i>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </li>
+
+        {{--/////////////////////////////////////2nd//////////////////////////////////////////////////--}}
+
+        <li>
+            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+                <div class="panel panel-default card-view pa-0 bg-gradient1">
+                    <div class="panel-wrapper collapse in">
+                        <div class="panel-body pa-0">
+                            <div class="sm-data-box">
+                                <div class="container-fluid">
+                                    <div class="row">
+                                        <a href="{{url('/maintenance')}}/reports">
+                                            <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
+                                                <span class="txt-light block counter"><span class=""></span></span>
+                                                <span class="weight-500 uppercase-font block txt-light">Reports</span>
+                                            </div>
+                                            <div class="col-xs-6 text-center  pl-0 pr-0 data-wrap-right">
+                                                <i class="fa fa-clipboard data-right-rep-icon txt-light"></i>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </li>
+
+        {{--/////////////////////////////////////3rd//////////////////////////////////////////////////--}}
+
+
+
+
+        {{-- <li>
+            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+                <div class="panel panel-default card-view pa-0 bg-gradient3">
+                    <div class="panel-wrapper collapse in">
+                        <div class="panel-body pa-0">
+                            <div class="sm-data-box">
+                                <div class="container-fluid">
+                                    <div class="row">
+                                        <a href="{{url('/maintenance')}}/manufacturers">
+                                        <div class="col-xs-6 text-center pl-0 pr-0 data-wrap-left">
+                                                <span class="txt-light block counter"><span class=""></span></span>
+                                                <span class="weight-500 uppercase-font block txt-light">manufacturers</span>
+                                            </div>
+                                            <div class="col-xs-6 text-center  pl-0 pr-0 data-wrap-right">
+                                                <i class="ti-wand data-right-rep-icon txt-light"></i>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </li>  --}}
+
+        {{--/////////////////////////////////////4th//////////////////////////////////////////////////--}}
+
+     {{-- <li>
+            <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
+                <div class="panel panel-default card-view pa-0 bg-gradient2">
+                    <div class="panel-wrapper collapse in">
+                        <div class="panel-body pa-0">
+                            <div class="sm-data-box">
+                                <div class="container-fluid">
+                                    <div class="row">
+                                        <a href="{{url('/maintenance')}}/store_users">
+                                            <div class="col-xs-6 text-center pl-0 pr-0 txt-light data-wrap-left">
+                                                <span class="block counter"><span class=""></span></span>
+                                                <span class="weight-500 uppercase-font block">User Stores</span>
+                                            </div>
+                                            <div class="col-xs-6 text-center  pl-0 pr-0 txt-light data-wrap-right">
+                                                <i class="fa  data-right-rep-icon txt-light fa-users"></i>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </li> --}}
 
 
     </ul>
