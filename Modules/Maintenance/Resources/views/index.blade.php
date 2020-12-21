@@ -21,7 +21,7 @@
                                                 <span class="weight-500 uppercase-font block font-13 txt-light">storages</span>
                                             </div>
                                             <div class="col-xs-6 text-center  pl-0 pr-0 data-wrap-right">
-                                                <i class=" icon-social-dropbox data-right-rep-icon txt-light"></i>
+                                                <i class="icon-social-dropbox data-right-rep-icon txt-light"></i>
                                             </div>
                                         </a>
                                     </div>
@@ -50,7 +50,7 @@
                                                 <span class="weight-500 uppercase-font block txt-light">Shelves</span>
                                             </div>
                                             <div class="col-xs-6 text-center  pl-0 pr-0 data-wrap-right">
-                                                <i class="  icon-layers  data-right-rep-icon txt-light"></i>
+                                                <i class="icon-layers  data-right-rep-icon txt-light"></i>
                                             </div>
                                         </a>
                                     </div>
@@ -79,7 +79,7 @@
                                             <span class="weight-500 uppercase-font block txt-light">Item Units</span>
                                         </div>
                                         <div class="col-xs-6 text-center  pl-0 pr-0 data-wrap-right">
-                                            <i class="  icon-options-vertical data-right-rep-icon txt-light"></i>
+                                            <i class="icon-options-vertical data-right-rep-icon txt-light"></i>
                                         </div>
                                         </a>
                                     </div>
@@ -163,7 +163,7 @@
                                                 <span class="weight-500 uppercase-font block txt-light">Items</span>
                                             </div>
                                             <div class="col-xs-6 text-center  pl-0 pr-0 data-wrap-right">
-                                                <i class=" icon-grid data-right-rep-icon txt-light"></i>
+                                                <i class="icon-grid data-right-rep-icon txt-light"></i>
                                             </div>
                                         </a>
                                     </div>
@@ -191,7 +191,7 @@
                                                 <span class="weight-500 uppercase-font block txt-light">Request maintenance</span>
                                             </div>
                                             <div class="col-xs-6 text-center  pl-0 pr-0 data-wrap-right">
-                                                <i class=" fa fa-wrench data-right-rep-icon txt-light"></i>
+                                                <i class="fa fa-wrench data-right-rep-icon txt-light"></i>
                                             </div>
                                         </a>
                                     </div>
@@ -219,7 +219,7 @@
                                                 <span class="weight-500 uppercase-font block">Suppliers</span>
                                             </div>
                                             <div class="col-xs-6 text-center  pl-0 pr-0 txt-light data-wrap-right">
-                                                <i class=" icon-people data-right-rep-icon"></i>
+                                                <i class="icon-people data-right-rep-icon"></i>
                                             </div>
                                         </a>
                                     </div>
@@ -247,7 +247,7 @@
                                                 <span class="weight-500 uppercase-font block">Machine Formers</span>
                                             </div>
                                             <div class="col-xs-6 text-center  pl-0 pr-0 txt-light data-wrap-right">
-                                                <i class=" icon-mustache  data-right-rep-icon txt-light"></i>
+                                                <i class="icon-mustache  data-right-rep-icon txt-light"></i>
                                             </div>
                                         </a>
                                     </div>
@@ -275,7 +275,7 @@
                                                 <span class="weight-500 uppercase-font block txt-light">Purchase Requests</span>
                                             </div>
                                             <div class="col-xs-6 text-center  pl-0 pr-0 data-wrap-right">
-                                                <i class=" icon-basket data-right-rep-icon txt-light"></i>
+                                                <i class="icon-basket data-right-rep-icon txt-light"></i>
                                             </div>
                                         </a>
                                     </div>
@@ -306,7 +306,7 @@
                                                 <span class="weight-500 uppercase-font block txt-light">Invoices</span>
                                             </div>
                                             <div class="col-xs-6 text-center  pl-0 pr-0 data-wrap-right">
-                                                <i class=" fa fa-file-text-o data-right-rep-icon txt-light"></i>
+                                                <i class="fa fa-file-text-o data-right-rep-icon txt-light"></i>
                                             </div>
                                         </a>
                                     </div>
@@ -334,7 +334,7 @@
                                                 <span class="weight-500 uppercase-font block">Issue Orders</span>
                                             </div>
                                             <div class="col-xs-6 text-center  pl-0 pr-0 txt-light data-wrap-right">
-                                                <i class=" fa fa-exchange data-right-rep-icon"></i>
+                                                <i class="fa fa-exchange data-right-rep-icon"></i>
                                             </div>
                                         </a>
                                     </div>
@@ -363,7 +363,7 @@
                                                 <span class="weight-500 uppercase-font block">Entries</span>
                                             </div>
                                             <div class="col-xs-6 text-center  pl-0 pr-0 txt-light data-wrap-right">
-                                                <i class=" icon-basket-loaded  data-right-rep-icon txt-light"></i>
+                                                <i class="icon-basket-loaded  data-right-rep-icon txt-light"></i>
                                             </div>
                                         </a>
                                     </div>
@@ -391,7 +391,7 @@
                                                 <span class="weight-500 uppercase-font block txt-light">Allocations</span>
                                             </div>
                                             <div class="col-xs-6 text-center  pl-0 pr-0 data-wrap-right">
-                                                <i class=" icon-lock data-right-rep-icon txt-light"></i>
+                                                <i class="icon-lock data-right-rep-icon txt-light"></i>
                                             </div>
                                         </a>
                                     </div>
@@ -404,9 +404,6 @@
         </li>
 
         {{--/////////////////////////////////////3rd//////////////////////////////////////////////////--}}
-
-
-
 
         <li>
             <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
@@ -436,7 +433,7 @@
 
         {{--/////////////////////////////////////4th//////////////////////////////////////////////////--}}
 
-     <li>
+        <li>
             <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
                 <div class="panel panel-default card-view pa-0 bg-gradient2">
                     <div class="panel-wrapper collapse in">
@@ -520,9 +517,6 @@
 
         {{--/////////////////////////////////////3rd//////////////////////////////////////////////////--}}
 
-
-
-
         <li>
             <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
                 <div class="panel panel-default card-view pa-0 bg-gradient3">
@@ -551,7 +545,7 @@
 
         {{--/////////////////////////////////////4th//////////////////////////////////////////////////--}}
 
-     <li>
+        <li>
             <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
                 <div class="panel panel-default card-view pa-0 bg-gradient2">
                     <div class="panel-wrapper collapse in">
@@ -579,7 +573,7 @@
 
            {{--/////////////////////////////////////1st//////////////////////////////////////////////////--}}
 
-           <li>
+        <li>
             <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
                 <div class="panel panel-default card-view pa-0 bg-gradient">
                     <div class="panel-wrapper collapse in">
@@ -634,9 +628,6 @@
         </li>
 
         {{--/////////////////////////////////////3rd//////////////////////////////////////////////////--}}
-
-
-
 
         {{-- <li>
             <div class="col-lg-3 col-md-6 col-sm-6 col-xs-12">
@@ -697,7 +688,6 @@
 
         {{-- @include('maintenance::DashboardAnalysies') --}}
 
-
 @endsection
 
 @section('addScripts')
@@ -720,8 +710,7 @@
     {{-- <script src="{{asset('vendors/bower_components/echarts/dist/echarts-en.min.js')}}"></script>
     <script src="{{asset('vendors/echarts-liquidfill.min.js')}}"></script> --}}
 
-        <!-- Toast JavaScript -->
-    {{-- <script src="{{asset('vendors/bower_components/jquery-toast-plugin/dist/jquery.toast.min.js')}}"></script> --}}
+       
 
     {{-- //////////////// --}}
     <!-- Counter Animation JavaScript -->
