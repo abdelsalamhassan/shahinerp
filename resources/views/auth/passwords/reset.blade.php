@@ -15,10 +15,13 @@
                 <img class="brand-img mr-10" src="{{asset('img/logo.jpg')}}" alt="brand"/>
             </a>
         </div>
-		<div class="form-group mb-0 pull-right">
-			<span class="inline-block pr-10">Remembered your password, </span>
-			<a class="inline-block btn btn-primary  btn-rounded" href="{{route('login')}}">س</a>
-		</div>
+        <div class="form-group mb-0 pull-right">
+            <span class="inline-block pr-10">{{ __('auth.remembered') }} </span>
+            <a class="inline-block btn btn-primary btn-icon-anim" href="{{route('login')}}">{{ __('auth.signin') }} <i class="fa fa-sign-in fa-2x"></i></a>
+        </div>
+        <div class="pull-right mr-20 mt-15">
+            @include('partials.locale')
+        </div>
         <div class="clearfix"></div>
     </header>
 @endsection
@@ -31,7 +34,7 @@
                 <div class="row">
                     <div class="col-sm-12 col-xs-12">
                         <div class="mb-30">
-                            <h3 class="text-center txt-dark mb-10">Reset Password</h3>
+                            <h3 class="text-center txt-dark mb-10">{{ __('auth.resetpass') }}</h3>
                         </div>
                         <div class="form-wrap">
                             <form method="POST" action="{{ route('password.update') }}">
@@ -40,7 +43,7 @@
 								<input type="hidden" name="token" value="{{ $token }}">
 
                                 <div class="form-group @if ($errors->has('email')){{' has-error has-dange'}} @endif">
-                                    <label for="email" class="control-label mb-10" >{{ __('E-Mail Address') }}</label>
+                                    <label for="email" class="control-label mb-10" >{{ __('validation.attributes.email') }}</label>
                                     <input id="email" type="email" class="form-control{{ $errors->has('email') ? ' is-invalid' : '' }}" name="email" value="{{ old('email') }}" required autofocus>
 
                                     @if ($errors->has('email'))
@@ -51,7 +54,7 @@
                                 </div>
 
                                 <div class="form-group @if ($errors->has('password')){{' has-error has-dange'}} @endif">
-                                    <label for="password" class="pull-left control-label mb-10">{{ __('Password') }}</label>
+                                    <label for="password" class="pull-left control-label mb-10">{{ __('validation.attributes.password') }} <i class="fa fa-info-circle" style="cursor: pointer;" data-toggle="tooltip" data-placement="top" data-original-title="Password Must Contain At Least A Capital Letter, A Small Letter, One Digit And One Special Charcter like ({{htmlspecialchars('#?!@$%^*-').'&'}})"></i></label>
                                     <input id="password" type="password" class="form-control{{ $errors->has('password') ? ' is-invalid' : '' }}" name="password" required>
 
                                     @if ($errors->has('password'))
@@ -62,12 +65,12 @@
                                 </div>
 
                                 <div class="form-group">
-                                    <label for="password-confirm" class="pull-left control-label mb-10">{{ __('Confirm Password') }}</label>
+                                    <label for="password-confirm" class="pull-left control-label mb-10">{{ __('validation.attributes.password_confirmation') }}</label>
 									<input id="password-confirm" type="password" class="form-control" name="password_confirmation" required>
                                 </div>
 
                                 <div class="form-group text-center">
-                                    <button type="submit" class="btn btn-primary  btn-rounded">{{ __('Reset Password') }}</button>
+                                    <button type="submit" class="btn btn-primary  btn-rounded">{{ __('auth.resetpass') }}</button>
                                 </div>
                             </form>
                         </div>
