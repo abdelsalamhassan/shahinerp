@@ -42,7 +42,6 @@ class MaintenanceItem extends Model
         return $this->belongsTo(MaintenanceType::class, 'maintenance_type_id'); //item can be in many type
     }
 
-
     public function itemPrimaryUnit()
     {
         return $this->belongsTo(MaintenanceUnit::class, 'item_primary_unit_id');
@@ -60,15 +59,10 @@ class MaintenanceItem extends Model
 
     public function entries()
     {
-        return $this->hasMany(MaintenanceEntry::class, 'item_id')->where('is_approved', 1)->latest();
-        
+        return $this->hasMany(MaintenanceEntry::class, 'item_id')->where('is_approved', 1)->latest();      
     }
 
-    // public function lastEntries($num = 3)
-    // {
-    //     return $this->entries()->limit($num);
-    // }
-
+    
     public function issues()
     {
         return $this->hasMany(MaintenanceIssue::class, 'item_id')
@@ -171,7 +165,7 @@ class MaintenanceItem extends Model
             return doubleval($this->issuesByDate()->sum('total_price'));
         }
     }   
-    ///////////// End Issues By Issue Order Date ////////////
+    ///////////////////// End Issues By Issue Order Date ////////////////////////////
     ////////////////////////End Reports Date Collections/////////////////////////////
-
+   
 }

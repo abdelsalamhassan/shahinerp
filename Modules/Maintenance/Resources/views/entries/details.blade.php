@@ -127,7 +127,3 @@
 @endif
 
 @endsection
-
-@section('addCustomScripts')
-
-@endsection

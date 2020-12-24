@@ -83,16 +83,16 @@ class MaintenancePurchaseRequestController extends Controller
         $jobOrders = maintenanceJobOrder::where('is_closed', 0)->get();
         $maintenanceRequests = MaintenanceRequest::whereNull('is_closed')->get();
         $maintenancePurchaseRequest->load([
-            // 'items.maintenanceItem.itemPrimaryUnit',
-            // 'items.maintenanceItem.itemSecondaryUnit',
-            // 'items.maintenanceItem.entries.MaintenanceInvoice.supplier',
-            // 'items.maintenanceItem.lastEntries',
-            'items.entryItems',
+            'items.maintenanceItem.itemPrimaryUnit',
+            'items.maintenanceItem.itemSecondaryUnit',
+            'items.maintenanceItem.entries.MaintenanceInvoice.supplier',
         ]);
         // dd($maintenancePurchaseRequest->items);
-        $itemGrouped = $this->itemHistory($maintenancePurchaseRequest);
+        // $itemGrouped = $this->itemHistory($maintenancePurchaseRequest);
 
-        return view('maintenance::purchaseRequests.show', compact(['pageTitle', 'maintenancePurchaseRequest', 'storeItems', 'jobOrders', 'maintenanceRequests', 'itemGrouped']));
+        // $itemGrouped = 
+
+        return view('maintenance::purchaseRequests.show', compact(['pageTitle', 'maintenancePurchaseRequest', 'storeItems', 'jobOrders', 'maintenanceRequests']));
     }
 
     /**
@@ -312,32 +312,5 @@ class MaintenancePurchaseRequestController extends Controller
         }
     }
 
-    private function itemHistory($maintenancePurchaseRequest)
-    {
-        $itemsPurchased = $maintenancePurchaseRequest->items()->pluck('id');
-        $itemHistories = MaintenanceEntry::with(['MaintenanceInvoice.supplier', 'item'])->whereHas('MaintenanceInvoice', function ($query) {
-            $query->where('is_finance_approved', 1);
-        })->whereIn('item_id', $itemsPurchased)->latest()->get()->groupBy('item_id');
-        $data = [];
-        foreach ($itemHistories as $itemHistory) {
-            $steps = count($itemHistory) >= 3 ? 3 : count($itemHistory);
-            for ($itration = 0; $itration < $steps; ++$itration) {
-                array_push($data, (object) [
-                                'entry_id' => $itemHistory[$itration]->id,
-                                'supplierName' => $itemHistory[$itration]->MaintenanceInvoice->supplier->supplier_name_en.'/'.$itemHistory[$itration]->MaintenanceInvoice->supplier->supplier_name_ar,
-                                'itemName' => $itemHistory[$itration]->item->item_name_en.'/'.$itemHistory[$itration]->item->item_name_ar,
-                                'primaryPrice' => $itemHistory[$itration]->primary_unit_price,
-                                'secondaryPrice' => $itemHistory[$itration]->secondary_unit_price,
-                                'totalPrice' => $itemHistory[$itration]->total_price,
-                                'invoiceDate' => $itemHistory[$itration]->MaintenanceInvoice->invoice_date,
-                ]);
-            }
-        }
-        $collectionUnique = collect($data)->unique(function ($item) {
-            return $item->supplierName.$item->itemName;
-        });
-        $itemGrouped = $collectionUnique->groupBy('itemName');
-
-        return $itemGrouped;
-    }
+   
 }
