@@ -89,16 +89,16 @@
                                 </div>
                                 <div class="form-group col-md-4 s_discount hide">
                                     <label class="control-label mb-6">{{__('maintenance::maintenance.discount')}}</label>
-                                    <input name="s_discount" id="s_discount" type="text" step="0.0001"
+                                    <input name="s_discount" id="s_discount" type="number" step="0.0001"
                                            class="form-control input-sm"
-                                           value="" placeholder="0">
+                                           value=" " >
                                 </div>
                                 <div class="form-group col-md-4 s_discount hide">
                                     <label class="control-label mb-6 text-left">{{__('maintenance::maintenance.total_with_discount')}}</label>
                                     <input name="s_total_with_discount" readonly
                                            id="s_total_with_discount" type="text" step="0.0001"
                                            required class="form-control input-sm"
-                                           value="@if(old('s_total_with_discount'))@else{{'1'}}@endif">
+                                           value="@if(old('s_total_with_discount')){{ old('s_total_with_discount') }}@else{{'1'}}@endif">
                                 </div>
                             </div>
 
@@ -126,7 +126,7 @@
                                             <optgroup label="{{$key}}">
                                                 @forelse($value as $tax)
                                                     <option value="{{$tax->id}}" tax="{{$tax->tax}}"
-                                                            type="{{$tax->tax_type}}" {{ collect(old('tax'))->contains($tax->id) ? 'selected':'' }} {{ $purchaseInvoice->invoiceTaxes->contains($tax->id) ? 'selected disabled':'' }}>{{$tax->tax}}{{$key == "Percentage" ? "%" : "SAR"}}
+                                                            type="{{$tax->tax_type}}" {{ collect(old('s_tax'))->contains($tax->id) ? 'selected':'' }} {{ $purchaseInvoice->invoiceTaxes->contains($tax->id) ? 'selected disabled':'' }}>{{$tax->tax}}{{$key == "Percentage" ? "%" : "SAR"}}
                                                         -{{$tax->ar_name}}
                                                         -{{$tax->en_name}}</option>
 

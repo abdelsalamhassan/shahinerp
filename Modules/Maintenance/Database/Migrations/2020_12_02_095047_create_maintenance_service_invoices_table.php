@@ -23,22 +23,15 @@ class CreateMaintenanceServiceInvoicesTable extends Migration
             $table->decimal('s_unit_quantity_price', 19, 4);
             $table->decimal('s_total_price', 19, 4);// total price = unit  quantity * unit price
 
-            $table->decimal('s_discount', 19, 4);
-            $table->decimal('s_total_with_discount', 19, 4);
-
-//            $table->decimal('s_price_with_taxes', 19, 4);
-//            $table->decimal('s_vat_percentage', 19, 4);
-//            $table->decimal('s_vat_amount', 19, 4);
-//            $table->decimal('s_price_discount', 19, 4);
-
-
+            $table->decimal('s_discount', 19, 4)->default(0);
+            $table->decimal('s_total_with_discount', 19, 4)->default(0);
             $table->decimal('s_price_with_vat', 19, 4);
-            $table->decimal('s_vat_price', 19, 4);
-            $table->decimal('s_vat_total_price', 19, 4);
-            $table->decimal('vat_percentage', 19, 4)->nullable();
+            $table->decimal('s_vat_price', 19, 4)->default(0);
+            $table->decimal('s_vat_total_price', 19, 4)->default(0);
+            $table->decimal('vat_percentage', 19, 4)->default(0);
 
             $table->decimal('s_available_quantity', 19, 4)->nullable();
-            $table->decimal('s_invoice_discount', 19, 4)->nullable();
+            $table->decimal('s_invoice_discount', 19, 4)->default(0);
             $table->boolean('s_is_approved')->default(false);
 
             $table->integer('s_request_id')->unsigned()->nullable();

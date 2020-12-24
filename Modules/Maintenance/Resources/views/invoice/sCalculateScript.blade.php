@@ -8,10 +8,12 @@
                 sCalculateVat();
             }
 
-            // if($('#s_discounted').is(':checked'))
-            // {
-            //     $('.s_discount').removeClass('hide');
-            // }
+            if($('#s_discounted').is(':checked'))
+            {
+                $('.s_discount').removeClass('hide');
+                $('#s_discount').val(0);
+            }
+
 
             $('#s_discounted').change(function(){
                 if($('#s_discounted').is(':checked'))
@@ -19,6 +21,7 @@
                     $('.s_discount').removeClass('hide');
                     var sTotalPrice = $('#s_total_price').val();
                     $('#s_total_with_discount').val(sTotalPrice);
+                    // $('#s_discount').val(0);
 
                 }
                 else{
@@ -27,18 +30,18 @@
                 }
             });
 
-            // $('#s_taxed').change(function(){
-            //     if($('#s_taxed').is(':checked'))
-            //     {
-            //         $('.s_tax').removeClass('hide');
-            //     }
-            //     else{
-            //         $('.s_tax').addClass('hide');
-            //         $('#s_tax').val('');
-            //         $(".select2-selection__choice").remove();
-            //
-            //     }
-            // });
+            $('#s_taxed').change(function(){
+                if($('#s_taxed').is(':checked'))
+                {
+                    $('.s_tax').removeClass('hide');
+                }
+                else{
+                    $('.s_tax').addClass('hide');
+                    $('#s_tax').val('');
+                    $(".select2-selection__choice").remove();
+
+                }
+            });
 
             // End Of Initialize Section
 

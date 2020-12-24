@@ -170,7 +170,7 @@
                                                         <label class="control-label mb-6">{{__('maintenance::maintenance.discount')}}</label>
                                                         <input name="discount" id="discount" type="text" step="0.0001"
                                                                class="form-control input-sm"
-                                                               value="" placeholder="0">
+                                                               value=" @if(old('discount')){{ old('discount') }}@else{{'0'}}@endif" placeholder="0">
                                                     </div>
 
                                                     <div class="form-group col-md-3 discount hide">

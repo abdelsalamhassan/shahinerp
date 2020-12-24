@@ -94,7 +94,7 @@ class MaintenanceEntriesController extends Controller
         $vatTotalPercentage = $request->total_with_discount ?  $vatTotalAmount/$request->total_with_discount*100 : 0 ; 
         //Caculate Total Price With Vat
         $totalWithVat = $vatTotalAmount + $request->total_with_discount ; 
-
+//dd($percentageTaxes);
         //// Begain DB Game 
         $entry = new MaintenanceEntry();
         $entry->code = $code;

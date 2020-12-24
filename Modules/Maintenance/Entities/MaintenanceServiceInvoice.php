@@ -6,6 +6,7 @@ use App\Tax;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
+
 class MaintenanceServiceInvoice extends Model
 {
 //    protected $table = 'maintenance_service_invoices';
@@ -31,6 +32,11 @@ use SoftDeletes;
     public function user()
     {
         return $this->belongsTo(User::class, 'added_by');
+    }
+
+    public function serviceTaxes()
+    {
+        return $this->belongsToMany(Tax::class,'maintenance_service_taxes', 'service_id','tax_id');
     }
 
 }

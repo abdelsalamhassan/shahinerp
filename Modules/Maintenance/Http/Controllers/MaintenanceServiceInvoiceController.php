@@ -22,7 +22,7 @@ class MaintenanceServiceInvoiceController extends Controller
 
         //////////////////////////// Taxes Filtration //////////////////////////////////////////
         $invoiceTax = $purchaseInvoice->invoiceTaxes;
-        $serviceTax = Tax::find($request->tax);
+        $serviceTax = Tax::find($request->s_tax);
         $taxes = $serviceTax ?  $invoiceTax->merge($serviceTax)->groupBy('tax_type') : $invoiceTax->groupBy('tax_type') ;
 
 
@@ -40,6 +40,8 @@ class MaintenanceServiceInvoiceController extends Controller
         //Caculate Total Price With Vat
         $totalWithVat = $vatTotalAmount + $request->s_total_with_discount ;
 
+//        dd($percentageTaxes );
+
         $request->validate([
 //            'service_id' => 'required|integer',
             'request_id' => 'nullable|integer|exists:purchase_requests,id',//required
@@ -48,8 +50,6 @@ class MaintenanceServiceInvoiceController extends Controller
             's_unit_quantity' => 'required|numeric|min:0.0001',
             's_unit_quantity_price' => 'required|numeric|min:0.0001',
 //            's_total_price' => 'required|numeric|min:0.0001',
-            's_discount' => 'nullable|numeric|min:0.0001',
-            's_total_with_discount' => 'nullable|numeric|min:0.0001',
             's_total_price' => [
                 'required',
                 'numeric',
@@ -58,6 +58,17 @@ class MaintenanceServiceInvoiceController extends Controller
                 function ($attribute, $value, $fail) use ($request) {
                     if ($value != ($request->s_unit_quantity * $request->s_unit_quantity_price)) {
                         $fail('Total Price Not Correct');
+                    }
+                },
+            ],
+            's_discount' => 'required_with:s_discounted|numeric|min:0',
+            's_total_with_discount' =>[
+                'required_with:s_discount,s_total_price',
+                'numeric',
+                'min:0',
+                function ($attribute, $value, $fail) use ($request) {
+                    if ($value != ($request->s_total_price - $request->s_discount)) {
+                        $fail('Total Price With Discount Is Not Correct');
                     }
                 },
             ],
@@ -74,12 +85,10 @@ class MaintenanceServiceInvoiceController extends Controller
                     }
                 },
             ],
-
-
             'entry_notes' => 'string|nullable',
 
         ]);
-//dd($purchaseInvoice->id);
+
         $service = new MaintenanceServiceInvoice();
 //        $service->request_id = $request->request_id;
         $service->service_id = $request->service_id;
@@ -91,12 +100,13 @@ class MaintenanceServiceInvoiceController extends Controller
         $service->s_total_price = $request->s_total_price;
         $service->s_discount = $request->s_discount;
         $service->s_total_with_discount = $request->s_total_with_discount;
-        $service->s_price_with_vat = $request->s_price_with_vat;
+//        $service->s_price_with_vat = $request->s_price_with_vat;
 //        $service->s_vat_price = $request->s_vat_price;
         $service->s_vat_total_price = $request->s_vat_total_price;
         $service->service_notes = $request->service_notes;
         $service->s_vat_price = $vatTotalAmount;
         $service->vat_percentage = $vatTotalPercentage;
+        $service->s_price_with_vat = $totalWithVat;
 
         $service->added_by = Auth::user()->id;
 
@@ -111,9 +121,15 @@ class MaintenanceServiceInvoiceController extends Controller
 
 
 
+
+
         try {
             DB::beginTransaction();
             $service->save();
+            if($request->s_tax)
+            {
+                $service->serviceTaxes()->attach($request->s_tax);
+            }
             $purchaseInvoice->save();
 
             DB::commit();
@@ -141,7 +157,10 @@ class MaintenanceServiceInvoiceController extends Controller
         $invoiceService->MaintenanceInvoice->vat_amount     -= $invoiceService->s_vat_price;
         $invoiceService->MaintenanceInvoice->vat_percentage -= $invoiceService->vat_percentage;
         $invoiceService->MaintenanceInvoice->price_with_vat -= $invoiceService->s_vat_total_price;
-//        dd( $invoiceService->vat_percentage);
+
+        
+//        dd(  $invoiceService->MaintenanceInvoice->price_with_vat);
+
         try {
             DB::beginTransaction();
             $invoiceService->MaintenanceInvoice->save();
