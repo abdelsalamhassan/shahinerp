@@ -227,8 +227,11 @@
     <script>
         $(document).ready(function(){
 
+            var today = new Date();
+            today.setDate(today.getDate());
             $('input.txt_date_input').datetimepicker({
-                format: 'YYYY-MM-DD'
+                format: 'YYYY-MM-DD',
+                maxDate: today
             });
 
             $('.js-switch-1').each(function() {

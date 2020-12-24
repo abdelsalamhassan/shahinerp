@@ -23,6 +23,10 @@ class Locale
             $request->session()->forget('locale');
         }
         $locale = Cookie::get('locale');
+        $theme  = Cookie::get('style');
+        if(!$theme){
+            Cookie::queue(Cookie::forever('style', '5'));
+        }
 		if ($locale) {
 			app()->setLocale($locale);
 		}else{

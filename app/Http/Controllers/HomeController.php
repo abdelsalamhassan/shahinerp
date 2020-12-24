@@ -25,7 +25,7 @@ class HomeController extends Controller
      */
     public function __construct()
     {
-        $this->middleware('auth')->except('setLocale');
+        $this->middleware('auth')->except(['setLocale','getStyle']);
     }
 
     /**
@@ -64,10 +64,9 @@ class HomeController extends Controller
 
     public function getStyle(Request $request )
     {
-//        $minutes = 60;
         $cookie = Cookie::get('style');
 
-        if ( $cookie == "6" || $cookie == "1")
+        if ( $cookie == "6")
         {
             Cookie::queue(Cookie::forever('style', '5'));
         }
@@ -79,28 +78,28 @@ class HomeController extends Controller
         return back();
     }
 
-    public function getStyle2(Request $request )
-    {
+    /*
 
-        $cookie = Cookie::get('style');
-        if ( $cookie == "6" || $cookie == "5")
-        {
-            Cookie::queue(Cookie::make('style', '1'));
-        }
-        else
-        {
-            Cookie::queue(Cookie::make('style', '6'));
-        }
+		public function getStyle2(Request $request )
+		{
 
-        return back();
-    }
+			$cookie = Cookie::get('style');
+			if ( $cookie == "6" || $cookie == "5")
+			{
+				Cookie::queue(Cookie::make('style', '1'));
+			}
+			else
+			{
+				Cookie::queue(Cookie::make('style', '6'));
+			}
 
+			return back();
+		}
+		public function setStyle(Request $request)
+		{
+		   $minutes = 120;
+		   $cookie =   Cookie::queue(Cookie::make('style', '6', $minutes));
 
-	public function setStyle(Request $request)
-    {
-       $minutes = 120;
-       $cookie =   Cookie::queue(Cookie::make('style', '6', $minutes));
-
-        return redirect('/getStyle');
-    }
+			return redirect('/getStyle');
+		}*/
 }

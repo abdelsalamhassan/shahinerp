@@ -1279,13 +1279,7 @@
     <script>
         var today = new Date();
         today.setDate(today.getDate());
-        /*$('.datetimepicker1').datetimepicker({
-            maxDate: today
-        });
-        $('.datetimepickerDate').datetimepicker({
-            format: 'YYYY-MM-DD',
-            maxDate: today
-        });*/
+       
         $('div.datetimepicker1 input,div.datetimepickerDate input').datetimepicker({
             format: 'YYYY-MM-DD',
             maxDate: today

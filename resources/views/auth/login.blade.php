@@ -41,16 +41,16 @@
 					</div>
 					@endif
                     <div class="mb-30">
-                        <h3 class="text-center txt-dark mb-10">Sign in to {{ config('app.name', 'Laravel') }}</h3>
-                        <h6 class="text-center nonecase-font txt-grey">Enter your details below</h6>
+                        <h3 class="text-center txt-dark mb-10">{{__('auth.signinhead')}} {{ config('app.name', 'Laravel') }}</h3>
+                        <h6 class="text-center nonecase-font txt-grey">{{__('auth.details')}}</h6>
                     </div>
                     <div class="form-wrap">
                         <form method="POST" action="{{ route('login') }}">
                             @csrf
 
                             <div class="form-group @if ($errors->has('email')){{' has-error has-dange'}} @endif">
-                                <label for="email" class="control-label mb-10" >{{ __('E-Mail Address') }}</label>
-                                <input id="email" type="email" class="form-control{{ $errors->has('email') ? ' is-invalid' : '' }}" name="email" value="{{ old('email') }}" required autofocus>
+                                <label for="email" class="control-label mb-10" >{{ __('validation.attributes.email') }}</label>
+                                <input id="email" type="email" class="form-control{{ $errors->has('email') ? ' is-invalid' : '' }}" name="email" value="{{ old('email') }}" required autofocus tabindex="1">
 
                                 @if ($errors->has('email'))
                                     <div class="help-block with-errors">
@@ -60,10 +60,10 @@
                             </div>
 
                             <div class="form-group @if ($errors->has('password')){{' has-error has-dange'}} @endif">
-                                <label for="password" class="pull-left control-label mb-10">{{ __('Password') }}</label>
-                                <a class="capitalize-font txt-primary block mb-10 pull-right font-12" href="{{ route('password.request') }}">{{ __('Forgot Your Password?') }}</a>
+                                <label for="password" class="pull-left control-label mb-10">{{ __('validation.attributes.password') }}</label>
+                                <a class="capitalize-font txt-primary block mb-10 pull-right font-12" href="{{ route('password.request') }}">{{ __('auth.forgot') }}</a>
                                 <div class="clearfix"></div>
-                                <input id="password" type="password" class="form-control{{ $errors->has('password') ? ' is-invalid' : '' }}" name="password" required>
+                                <input id="password" type="password" class="form-control{{ $errors->has('password') ? ' is-invalid' : '' }}" name="password" required tabindex="2">
 
                                 @if ($errors->has('password'))
                                     <div class="help-block with-errors">
@@ -74,15 +74,15 @@
 
                             <div class="form-group">
                                 <div class="checkbox checkbox-primary pr-10 pull-left">
-                                    <input class="form-check-input" type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }}>
-                                    <label for="remember">{{ __('Keep me logged in') }}</label>
+                                    <input class="form-check-input" type="checkbox" name="remember" id="remember" {{ old('remember') ? 'checked' : '' }} tabindex="3" />
+                                    <label for="remember">{{ __('auth.keep') }}</label>
                                 </div>
                                 <div class="clearfix"></div>
                             </div>
 
                             <div class="form-group text-center">
                                 <button type="submit" class="btn btn-primary btn-icon btn-icon-anim left-icon">
-                                    <span>{{ __('sign in') }}</span>
+                                    <span>{{ __('auth.signin') }}</span>
                                     <i class="fa fa-sign-in fa-2x"></i>
                                 </button>
                             </div>
