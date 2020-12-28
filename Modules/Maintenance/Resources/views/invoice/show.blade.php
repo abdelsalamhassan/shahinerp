@@ -447,7 +447,7 @@
                             </tr>
                             <tr>
                                 <td>{{__('vms::vehicle.discount_val')}} @if($purchaseInvoice->is_discounted && !$purchaseInvoice->is_saved)(Pending : {{floatval($purchaseInvoice->discount)}})@endif</td>
-                                    <td class="text-center">{{floatval($purchaseInvoice->entryItems->sum('discount')+floatval($purchaseInvoice->services->sum('s_discount')+$purchaseInvoice->entryItems->sum('invoice_discount'))) }}</td>
+                                    <td class="text-center">{{floatval($purchaseInvoice->entryItems->sum('discount') + floatval($purchaseInvoice->services->sum('s_discount') + $purchaseInvoice->entryItems->sum('invoice_discount'))) }}</td>
                                 <td>{{__('vms::vehicle.sar')}}</td>
                             </tr>
                             <tr>
