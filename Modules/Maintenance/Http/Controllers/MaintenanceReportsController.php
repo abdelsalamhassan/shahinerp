@@ -460,7 +460,7 @@ class MaintenanceReportsController extends Controller
         ]);
 
         $order_paper_serial = $request->order_paper_serial;
-       $order_serial = MaintenanceIssue::where('order_paper_serial' , $order_paper_serial )->with('item')->get();
+        $order_serial = MaintenanceIssue::where('order_paper_serial' , $order_paper_serial )->with('item')->get();
         if ($request->export_xls) {
                 return (new OrderSerialReportCollection($order_serial))
                     ->downloadExcel(

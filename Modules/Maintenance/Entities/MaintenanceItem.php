@@ -62,6 +62,13 @@ class MaintenanceItem extends Model
         return $this->hasMany(MaintenanceEntry::class, 'item_id')->where('is_approved', 1)->latest();      
     }
 
+    public function entrySupplier()
+    {
+        return $this->hasMany(MaintenanceEntry::class, 'item_id')->latest()/*->whereHas('MaintenanceInvoice', function ($query) {
+            $query->distinct('supplier_id');
+        })*/;   
+    }
+
     
     public function issues()
     {

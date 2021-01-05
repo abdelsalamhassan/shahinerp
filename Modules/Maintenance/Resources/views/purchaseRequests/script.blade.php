@@ -2,17 +2,17 @@
 
   <script>
     $(document).ready(function(){
-        console.log($('td.hide'))
+        // console.log($('td.hide'))
 
-        localStorage.setItem('customerAddress', JSON.stringify(response.customer.addresses));
-                        if(response.customer.addresses){
-                            response.customer.addresses.forEach(address => {
-                                    $('#AddressID').append($("<option />").val(address.AddressID).text((address.Name)?address.Name:'--'))
-                            });
-                            $("#AddressID").val($("#AddressID option:first").val()).trigger('change');;
-                        }
+        // localStorage.setItem('customerAddress', JSON.stringify(response.customer.addresses));
+        //                 if(response.customer.addresses){
+        //                     response.customer.addresses.forEach(address => {
+        //                             $('#AddressID').append($("<option />").val(address.AddressID).text((address.Name)?address.Name:'--'))
+        //                     });
+        //                     $("#AddressID").val($("#AddressID option:first").val()).trigger('change');;
+        //                 }
 
-        localStorage.setItem('Addresses', JSON.stringify(response));
+        // localStorage.setItem('Addresses', JSON.stringify(response));
 
         $('button#btn_purchase_attachment').click(function () {
             $('div#purchase_attachment_modal').modal();
@@ -172,8 +172,8 @@
         $('table.purchaseItem tbody').on('click', 'button.purchaseItemHistory', function () {
             var tr =  $(this).closest('tr');
             var row = $(this).closest('table.purchaseItem').DataTable().row( tr );
-            var addressInfo = JSON.parse(localStorage.getItem('customerAddress'));
-            const address = addressInfo.find( ({ AddressID }) => AddressID == addressID );
+            // var addressInfo = JSON.parse(localStorage.getItem('customerAddress'));
+            // const address = addressInfo.find( ({ AddressID }) => AddressID == addressID );
 
 
             if ( row.child.isShown() ) {

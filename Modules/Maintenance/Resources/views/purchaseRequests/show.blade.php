@@ -184,7 +184,7 @@
                         </div>
 
 
-                        {{-- @forelse($maintenancePurchaseRequest->items as $purchaseItem)
+                        @forelse($maintenancePurchaseRequest->items as $purchaseItem)
                         <div class="row col-md-12">
                             <div class="table-wrap mt-40">
                                 <div class="table-responsive">
@@ -207,7 +207,7 @@
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            @forelse($purchaseItem->maintenanceItem->entries->take(-3) as $entry)
+                                            @forelse($purchaseItem->maintenanceItem->entrySupplier as $entry)
 
                                                 <tr class="info">
                                                     <td>{{$entry->MaintenanceInvoice->supplier->supplier_name_en}}</td>
@@ -215,6 +215,7 @@
                                                     <td>{{$entry->secondary_unit_price}}</td>
                                                     <td>{{$entry->total_price}}</td>
                                                     <td>{{$entry->MaintenanceInvoice->invoice_date}}</td>
+                                                    <td>{{$entry->created_at}}</td>
                                                 </tr>
                                             @empty
                                             @endforelse
@@ -224,7 +225,7 @@
                             </div>
                         </div>
                         @empty
-                        @endforelse --}}
+                        @endforelse
 
 
                         <hr class="light-grey-hr" />
