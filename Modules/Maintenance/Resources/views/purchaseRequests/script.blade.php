@@ -186,8 +186,8 @@
 
                     success : function (response) {
                         $('#machine_id').empty();
-                        $('#machine_id').append($("<option />").val(response.id).text(response.machine_description)),
-                            $('#machine_id').select2()
+                        $('#machine_id').append($("<option />").val(response.id).text(response.machine_description));
+                        $('#machine_id').select2();
 
                         // if(response)
                         // {
