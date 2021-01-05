@@ -153,7 +153,7 @@ class MaintenanceInvoicesController extends Controller
            'services.PurchaseRequest',
            'services.service',
         ]);
-//        dd($purchaseInvoice->services->);
+//        dd($purchaseInvoice->services , $purchaseInvoice->entryItems);
 
         return view('maintenance::invoice.show', compact(['pageTitle','services','machines', 'purchaseInvoice', 'storeItems', 'requests','storages','taxes']));
     }
@@ -331,14 +331,10 @@ class MaintenanceInvoicesController extends Controller
                 $purchaseInvoice->load(['entryItems','invoiceTaxes','services']);
                 $entries = $purchaseInvoice->entryItems;
                 $services = $purchaseInvoice->services;
-//             dd($services);
                 if($purchaseInvoice->discount > 0 ){
                     //// In case Invoice Have total Discount Distribute it on all entries,Calculate finally when we Save Invoice 
                     $this->calculate($entries,$services,$purchaseInvoice,'saving');
-
-//                    $this->sCalculate($services,$purchaseInvoice,'saving');
                 }
-//                dd($request->all());
                 $purchaseInvoice->is_saved = true;
                 $purchaseInvoice->is_finance_approved = null;
                 $purchaseInvoice->saved_by = Auth::user()->id;
@@ -396,7 +392,6 @@ class MaintenanceInvoicesController extends Controller
                         $entry->save();
                     }
                     foreach ($services as $service) {
-//                        dd($service->s_is_approved);
                         $service->s_is_approved = $request->is_approved;
                         $service->save();
                     }
@@ -453,11 +448,8 @@ class MaintenanceInvoicesController extends Controller
 
             switch ($case) {
                 case 'saving':
-
                     //Separate Discount Via Entry Total Price Percentage
-                    // Invoice have total 5000, discount 1500 $serves 1000 $items 4000
                     $entry->invoice_discount = $purchaseInvoice->discount * ($entry->total_price/$purchaseInvoice->total_amount);
-//                    $s->s_invoice_discount = $purchaseInvoice->discount * ($s->total_price/$purchaseInvoice->total_amount);
                     break;
 
                 case 'reCalcualte':
@@ -488,7 +480,11 @@ class MaintenanceInvoicesController extends Controller
             $entry->save();
         }
 
+
+
         foreach($services as $service){
+
+
             $service->load(['serviceTaxes']);
             $serviceTax = $service->serviceTaxes;
             $taxes = $serviceTax ?  $invoiceTax->merge($serviceTax)->groupBy('tax_type') : $invoiceTax->groupBy('tax_type');
@@ -499,23 +495,20 @@ class MaintenanceInvoicesController extends Controller
 
             switch ($case) {
                 case 'saving':
-
                     //Separate Discount Via Entry Total Price Percentage
                     // Invoice have total 5000, discount 1500 $serves 1000 $items 4000
-//                    $entry->invoice_discount = $purchaseInvoice->discount * ($entry->total_price/$purchaseInvoice->total_amount);
                     $service->s_invoice_discount = $purchaseInvoice->discount * ($service->s_total_price/$purchaseInvoice->total_amount);
                     break;
-
                 case 'reCalcualte':
-
                     //Set Discount Via Entry To Zero
                     $service->s_invoice_discount = 0;
                     break;
             }
 
+
+
             ////  Calculate VAT And Discount For one Entry which in normal type  ////
             $service->s_total_with_discount = $service->s_total_price > ($service->s_discount + $service->s_invoice_discount) ? $service->s_total_price - ($service->s_discount + $service->s_invoice_discount) : 0;
-
             ///  Caculate Amont Of Percentage Vat  ///
             $vatPercentageAmount =  $service->s_total_with_discount * $percentageTaxes / 100 ;
 
@@ -523,7 +516,7 @@ class MaintenanceInvoicesController extends Controller
             $vatTotalAmount = $vatPercentageAmount + $fixedTaxes ;
 
             ///  Caculate Percentage Of All Vat  ///
-            $vatTotalPercentage =$service->s_total_with_discount ?  $vatTotalAmount/$service->s_total_with_discount*100 : 0  ;
+            $vatTotalPercentage = $service->s_total_with_discount ?  $vatTotalAmount/$service->s_total_with_discount*100 : 0  ;
 
             // Caculate Total Price With Vat //
             $totalWithVat = $vatTotalAmount + $service->s_total_with_discount ;
@@ -533,83 +526,25 @@ class MaintenanceInvoicesController extends Controller
             $service->s_vat_total_price =  $totalWithVat;
             $service->save();
         }
-
+//        dd( $services->sum('s_invoice_discount') , $services->sum('s_discount'));
         /////  recalculate Invoice Price After Deduction  ////
-        $purchaseInvoice->total_amount =  $entries->sum('total_price') +$services->sum('s_total_price');;
-        $purchaseInvoice->price_with_vat =  $entries->sum('price_with_taxes')+$services->sum('s_vat_total_price');
+        $purchaseInvoice->total_amount =  $entries->sum('total_price') + $services->sum('s_total_price');
+        $purchaseInvoice->price_with_vat =  $entries->sum('price_with_taxes') + $services->sum('s_vat_total_price');
+//        $purchaseInvoice->discount = $entries->sum('discount') +$services->sum('s_discount') ;
 
-        $purchaseInvoice->entries_discount =  $entries->sum('discount') +$services->sum('s_discount'); // entries and service discount
-
-        $purchaseInvoice->price_discount =  $entries->sum('price_discount') +$services->sum('s_total_with_discount') ;
+        $purchaseInvoice->entries_discount =  $entries->sum('discount') + $services->sum('s_discount'); // entries and service discount
+        $purchaseInvoice->price_discount =  $entries->sum('price_discount') + $services->sum('s_total_with_discount') ;
         $purchaseInvoice->vat_amount =  $entries->sum('vat_amount') + $services->sum('s_vat_price');
         $purchaseInvoice->vat_percentage =$purchaseInvoice->price_discount > 0 ?  $purchaseInvoice->vat_amount / $purchaseInvoice->price_discount * 100 : 0 ;
         $purchaseInvoice->save();
 
-//        dd($entries->sum('discount') ,$services->sum('s_total_with_discount')  , $purchaseInvoice->price_discount);
-//        dd($purchaseInvoice->vat_amount / $purchaseInvoice->price_discount * 100  );
+//        dd($purchaseInvoice->price_discount ,  $entries->sum('price_discount') , $services->sum('s_total_with_discount') );
+//        dd($entries->sum('discount') +$services->sum('s_discount')  + $purchaseInvoice->discount);
+//        dd(  $purchaseInvoice->price_discount , $entries->sum('price_discount') , $services->sum('s_total_with_discount')  );
 
     }
 
-    public function sCalculate($services,$purchaseInvoice,$case)
-    {
-//        $invoiceTax = $purchaseInvoice->invoiceTaxes;
-//
-//        foreach($services as $service){
-//            $service->load(['serviceTaxes']);
-//            $serviceTax = $service->serviceTaxes;
-//            $taxes = $serviceTax ?  $invoiceTax->merge($serviceTax)->groupBy('tax_type') : $invoiceTax->groupBy('tax_type');
-//
-//            //////////////////////////// Taxes Calculations //////////////////////////////////////////
-//            $percentageTaxes = @$taxes['Percentage'] ? $taxes['Percentage']->sum('tax') : 0 ;
-//            $fixedTaxes= @$taxes['Fixed'] ? $taxes['Fixed']->sum('tax') : 0 ;
-//
-//            switch ($case) {
-//                case 'saving':
-//
-//                    //Separate Discount Via Entry Total Price Percentage
-//                    // Invoice have total 5000, discount 1500 $serves 1000 $items 4000
-////                    $entry->invoice_discount = $purchaseInvoice->discount * ($entry->total_price/$purchaseInvoice->total_amount);
-//                    $service->s_invoice_discount = $purchaseInvoice->discount * ($service->s_total_price/$purchaseInvoice->total_amount);
-//                    break;
-//
-//                case 'reCalcualte':
-//
-//                    //Set Discount Via Entry To Zero
-//                    $service->s_invoice_discount = 0;
-//                    break;
-//            }
-//
-//            ////  Calculate VAT And Discount For one Entry which in normal type  ////
-//            $service->s_total_with_discount = $service->s_total_price > ($service->s_discount + $service->s_invoice_discount) ? $service->s_total_price - ($service->s_discount + $service->s_invoice_discount) : 0;
-//
-//            ///  Caculate Amont Of Percentage Vat  ///
-//            $vatPercentageAmount =  $service->s_total_with_discount * $percentageTaxes / 100 ;
-//
-//            ///  Caculate Cost Of All Vat  ///
-//            $vatTotalAmount = $vatPercentageAmount + $fixedTaxes ;
-//
-//            ///  Caculate Percentage Of All Vat  ///
-//            $vatTotalPercentage =$service->s_total_with_discount ?  $vatTotalAmount/$service->s_total_with_discount*100 : 0  ;
-//
-//            // Caculate Total Price With Vat //
-//            $totalWithVat = $vatTotalAmount + $service->s_total_with_discount ;
-//
-//            $service->s_vat_price = $vatTotalAmount;
-//            $service->vat_percentage = $vatTotalPercentage;
-//            $service->s_vat_total_price =  $totalWithVat;
-//            $service->save();
-//        }
-//        /////  recalculate Invoice Price After Deduction  ////
-//        $purchaseInvoice->total_amount +=  $services->sum('s_total_price');
-//        $purchaseInvoice->price_with_vat +=  $services->sum('s_vat_total_price');
-//
-//        $purchaseInvoice->entries_discount +=  $services->sum('s_discount') ; // entries and service discount
-//
-//        $purchaseInvoice->price_discount +=   $services->sum('s_total_with_discount');
-//        $purchaseInvoice->vat_amount +=   $services->sum('s_vat_price');
-//        $purchaseInvoice->vat_percentage +=$purchaseInvoice->price_discount > 0 ?  $purchaseInvoice->vat_amount / $purchaseInvoice->price_discount * 100 : 0 ;
-//        $purchaseInvoice->save();
-    }
+
 
     
 }

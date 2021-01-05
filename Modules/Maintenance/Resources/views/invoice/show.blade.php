@@ -28,7 +28,7 @@
 
                 <div id="collapse_1" class="panel-wrapper collapse in">
                     <div class="panel-body">
-                        <div class="pills-struct">
+                        <div class="pills-struct " id="Tab">
                             <ul role="tablist" class="nav nav-pills nav-pills-rounded">
                                 <li @if(!old('service_description')) class="active" @endif role="presentation"><a
                                             aria-expanded="true" data-toggle="tab" role="tab" id="tab_add_request_item"
@@ -384,6 +384,7 @@
                                         <th>{{__('maintenance::maintenance.total_price')}}</th>
 
                                         <th>{{__('maintenance::maintenance.discount')}}</th>
+                                        <th>{{__('maintenance::maintenance.invoiceTotalDiscount')}}</th>
                                         <th>{{__('maintenance::maintenance.total_with_discount')}}</th>
                                         <th>{{__('vms::vehicle.vat_amount')}}</th>
                                         {{--<th>{{__('vms::vehicle.vat_percentage')}}</th>--}}
@@ -405,6 +406,7 @@
                                             <td>{{ $service->s_total_price }}</td>
 
                                             <td>{{ $service->s_discount }}</td>
+                                            <td>{{ $service->s_invoice_discount}}</td>
                                             <td>{{ $service->s_total_with_discount }}</td>
                                             <td>{{ $service->s_vat_price }}</td>
                                             {{--<td>{{ $service->vat_percentage }}</td>--}}
@@ -447,7 +449,7 @@
                             </tr>
                             <tr>
                                 <td>{{__('vms::vehicle.discount_val')}} @if($purchaseInvoice->is_discounted && !$purchaseInvoice->is_saved)(Pending : {{floatval($purchaseInvoice->discount)}})@endif</td>
-                                    <td class="text-center">{{floatval($purchaseInvoice->entryItems->sum('discount') + floatval($purchaseInvoice->services->sum('s_discount') + $purchaseInvoice->entryItems->sum('invoice_discount'))) }}</td>
+                                <td class="text-center">{{floatval($purchaseInvoice->entryItems->sum('discount') + $purchaseInvoice->services->sum('s_discount')  + $purchaseInvoice->entryItems->sum('invoice_discount')+ $purchaseInvoice->services->sum('s_invoice_discount') )}}</td>
                                 <td>{{__('vms::vehicle.sar')}}</td>
                             </tr>
                             <tr>
@@ -550,6 +552,7 @@
 
 @section('addCustomScripts')
     <script>
+
         $(document).ready(function(){
 
             // Start OF Initialize Section
@@ -591,9 +594,22 @@
                 });
             });
 
+            var date = new Date();
+            var currentYear = date.getFullYear();
+            var currentMonth = date.getMonth();
+            var currentDate = date.getDate();
+            // var today = new Date();
+            // today.setDate(today.getDate());
+
             $('input#expiry_date').datetimepicker({
-                format: 'YYYY-MM-DD'
+                format: 'YYYY-MM-DD',
+                minDate: new Date(currentYear, currentMonth, currentDate),
+                // minDate : today,
+
+
             });
+
+
 
 
             $('button.frm_del_vClassification_submit').click(function(){
@@ -618,7 +634,21 @@
             });
         });
 
+        $(document).ready(function(){
+            $('a[data-toggle="tab"]').on('show.bs.tab', function(e) {
+                localStorage.setItem('activeTab', $(e.target).attr('href'));
+            });
+            var activeTab = localStorage.getItem('activeTab');
+            if(activeTab){
+                $('#Tab a[href="' + activeTab + '"]').tab('show');
+            }
+        });
+
     </script>
+
+
+
+
     @include('maintenance::invoice.sCalculateScript')
     @include('maintenance::invoice.calculateScript')
 

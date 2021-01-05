@@ -11,7 +11,7 @@
             if($('#s_discounted').is(':checked'))
             {
                 $('.s_discount').removeClass('hide');
-                $('#s_discount').val(0);
+                // $('#s_discount').val(0);
             }
 
 
@@ -21,7 +21,6 @@
                     $('.s_discount').removeClass('hide');
                     var sTotalPrice = $('#s_total_price').val();
                     $('#s_total_with_discount').val(sTotalPrice);
-                    // $('#s_discount').val(0);
 
                 }
                 else{
@@ -82,16 +81,16 @@
                 });
 
 
-                if($('#s_discounted').is(':checked'))
-                {
-                    //Caculate Vat To Item After Discount
-                    var s_totalWithDiscount =  Number($('#s_total_with_discount').val());
-                }
-                else
-                {
-                     // discount in this case on all items on Total price of invoice
-                     var s_totalWithDiscount =  Number($('#s_total_price').val());
-                }
+
+
+                    if ($('#s_discounted').is(':checked')) {
+                        //Caculate Vat To Item After Discount
+                        var s_totalWithDiscount = Number($('#s_total_with_discount').val());
+                    }
+                    else {
+                        // discount in this case on all items on Total price of invoice
+                        var s_totalWithDiscount = Number($('#s_total_price').val());
+                    }
 
 
                 //Calculate Amount Of Percentage Vat
@@ -134,7 +133,6 @@
 
             // Start Changing of Vat
             $('#s_tax').change(function(){
-
                 sCalculateVat();
 
             });
@@ -142,7 +140,6 @@
 
                 // Start Changing of Discount
                 $('#s_discount').change(function(){
-
                     sCalculateDiscount();
                     if($('#s_taxed').is(':checked'))
                     {
@@ -152,6 +149,12 @@
                 });
                 // End Changing of Discount
 
+    $('#s_discounted').change(function () {
+        sCalculateDiscount();
+        if ($('#s_taxed').is(':checked')) {
+            sCalculateVat();
+        }
+    });
 
            // --------------------------------         Services           -------------------------------//
 
@@ -170,6 +173,7 @@
                     $('#s_total_with_discount').val(sTotalPrice);
 
                     sCalculate();
+
                 }
             });
 

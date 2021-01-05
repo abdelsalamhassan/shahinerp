@@ -89,9 +89,9 @@
                                 </div>
                                 <div class="form-group col-md-4 s_discount hide">
                                     <label class="control-label mb-6">{{__('maintenance::maintenance.discount')}}</label>
-                                    <input name="s_discount" id="s_discount" type="number" step="0.0001"
+                                    <input name="s_discount" id="s_discount" type="text" step="0.0001"
                                            class="form-control input-sm"
-                                           value=" " >
+                                           value=" @if(old('s_discount')){{ old('s_discount') }}@else{{'0'}}@endif" placeholder="0">
                                 </div>
                                 <div class="form-group col-md-4 s_discount hide">
                                     <label class="control-label mb-6 text-left">{{__('maintenance::maintenance.total_with_discount')}}</label>

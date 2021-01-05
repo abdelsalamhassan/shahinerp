@@ -9,6 +9,7 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Modules\Maintenance\Entities\MaintenanceInvoice;
+use Modules\Maintenance\Entities\MaintenancePurchaseRequestService;
 use Modules\Maintenance\Entities\MaintenanceServiceInvoice;
 use Modules\Maintenance\Entities\MaintenanceServiceInvoices;
 use Modules\Maintenance\Entities\MaintenanceServices;
@@ -40,12 +41,21 @@ class MaintenanceServiceInvoiceController extends Controller
         //Caculate Total Price With Vat
         $totalWithVat = $vatTotalAmount + $request->s_total_with_discount ;
 
-//        dd($percentageTaxes );
+        $serviceExists = count($purchaseInvoice->services()->where('service_id', '=', $request->service_id)->get());
 
         $request->validate([
-//            'service_id' => 'required|integer',
             'request_id' => 'nullable|integer|exists:purchase_requests,id',//required
-            'service_id' => 'integer|exists:maintenance_services,id',//required
+//            'service_id' => 'integer|exists:maintenance_services,id',//required
+            'service_id' => [
+                'required',
+                'integer',
+                'exists:maintenance_services,id',
+                function ($attribute, $value, $fail) use ($serviceExists) {
+                    if($serviceExists){
+                        $fail('Service Dublicated in Same Invoice  && هذه الخدمه موجود مسبقا فى الفاتورة');
+                    }
+                },
+            ],
             's_pr_paper_serial' => 'required',
             's_unit_quantity' => 'required|numeric|min:0.0001',
             's_unit_quantity_price' => 'required|numeric|min:0.0001',

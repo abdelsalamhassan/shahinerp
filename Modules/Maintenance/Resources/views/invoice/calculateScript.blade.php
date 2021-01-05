@@ -147,6 +147,12 @@
     });
     // End Changing of Discount
 
+    $('#discounted').change(function () {
+        calculateDiscount();
+        if ($('#s_taxed').is(':checked')) {
+            calculateVat();
+        }
+    });
 
     $('#primary_unit_quantity,#primary_unit_price,#unit_quantity_coefficient').change(function () {
         var pquantity = parseFloat($('#primary_unit_quantity').val());
