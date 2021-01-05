@@ -2,6 +2,7 @@
 
 namespace Modules\Maintenance\Http\Controllers;
 
+use function dd;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
@@ -15,7 +16,7 @@ use Modules\Maintenance\Entities\MaintenanceUnit;
 use Modules\Maintenance\Http\Requests\StoreItemRequest;
 use Modules\Maintenance\Http\Requests\UpdateItemRequest;
 use Modules\Management\Entities\User;
-
+use Yajra\DataTables\Facades\DataTables;
 //use Sabberworm\CSS\Rule\Rule;
 
 class ItemController extends Controller
@@ -30,11 +31,57 @@ class ItemController extends Controller
         $machines = MaintenanceMachine::all();
         $types = MaintenanceType::all();
         $users = User::all();
-        $items = MaintenanceItem::with(['itemPrimaryUnit', 'itemSecondaryUnit','machines', 'types', 'users'])->get();
+        $items = MaintenanceItem::with(['itemPrimaryUnit', 'itemSecondaryUnit','machines', 'types', 'users']);
         $lifeSpans = ['0' => 'Short', '1' => 'Long', '' => 'Not Specified'];
         $spacifications = ['G' => 'General', 'M' => 'Machine', 'PL' => 'Plumper'];
 
-        return view('maintenance::items.index', compact(['pageTitle', 'items', 'units', 'machines', 'types', 'users', 'lifeSpans', 'spacifications']));
+        if(request()->ajax()){
+            return DataTables::of($items)
+                ->editColumn('itemPrimaryUnit.unit_name_en', function($item){
+                    if($item->itemPrimaryUnit){
+                        return $item->itemPrimaryUnit->unit_name_en;
+                    }
+                    return '';
+                })
+                ->editColumn('itemSecondaryUnit.unit_name_en', function($item){
+                    if($item->itemSecondaryUnit){
+                        return $item->itemSecondaryUnit->unit_name_en;
+                    }
+                    return '';
+                })
+                ->editColumn('types.type_name_ar', function($item){
+                    if($item->types){
+                        return $item->types->type_name_ar;
+                    }
+                    return '';
+                })
+                ->editColumn('machines.machine_name_ar', function($item){
+                    if($item->machines){
+                        return $item->machines->machine_name_ar;
+                    }
+                    return '';
+                })
+                ->editColumn('item_image', function($item){
+                    return '<img src="'. url(Storage::url($item->item_image)).'" class="img-responsive img-rounded" style="width: 80px;height:80px;" loading=lazy>';
+                })
+                ->addColumn('tbl_options', function ($item) {
+                    return '
+                        <a href="'.url('/maintenance/items').'/'.$item->id.'/edit">
+                            <button class="btn btn-primary btn-icon-anim btn-square btn-xsm"><i class="fa fa-pencil"></i></button>
+                        </a>
+                        <form class="inline-block" method="post" action="'.url('/maintenance/items').'/'.$item->id.'">'
+                        .csrf_field()
+                        .method_field('Delete').'
+                            <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm btn-delete-item">
+                                <i class="fa fa-trash"></i>
+                            </button>
+                        </form>';
+                })
+                ->rawColumns(['item_image','tbl_options'])
+                ->addIndexColumn()
+                ->make(true);
+        }
+        return view('maintenance::items.index', compact(['pageTitle', 'units', 'machines', 'types', 'users', 'lifeSpans', 'spacifications']));
     }
 
     //End Of index function
@@ -146,9 +193,33 @@ class ItemController extends Controller
              abort(403);
         }
         $pageTitle = 'حصر المواد';
-        $items = MaintenanceItem::with(['itemPrimaryUnit', 'itemSecondaryUnit', 'machines', 'types', 'users', 'issues', 'entries'])->get();
+        $items = MaintenanceItem::with(['itemPrimaryUnit', 'itemSecondaryUnit', 'machines', 'types', 'users', 'issues', 'entries']);
 
-        return view('maintenance::items.inventory', compact(['pageTitle', 'items']));
+        if(request()->ajax()){
+            return DataTables::of($items)
+                ->editColumn('item_name', function($item){
+                    return $item->item_name_ar.' / '.$item->item_name_en;
+                })
+                ->editColumn('itemSecondaryUnit.unit_name_en', function($item){
+                    if($item->itemSecondaryUnit){
+                        return $item->itemSecondaryUnit->unit_name_en;
+                    }
+                    return '';
+                })
+                ->editColumn('entryQty', function($item){
+                    return $item->entries()->sum('secondary_unit_quantity');
+                })
+                ->editColumn('issueQty', function($item){
+                    return $item->issues()->sum('secondary_quantity');
+                })
+                ->editColumn('item_image', function($item){
+                    return '<img src="'. url(Storage::url($item->item_image)).'" class="img-responsive img-rounded" style="width: 80px;height:80px;" loading=lazy>';
+                })
+                ->rawColumns(['item_image'])
+                ->addIndexColumn()
+                ->make(true);
+        }
+        return view('maintenance::items.inventory', compact(['pageTitle']));
     }
 
     public function destroy(MaintenanceItem $item)
