@@ -43,8 +43,8 @@
                                                 style="direction: ltr">
                                             {{--<option></option>--}}
                                             {{--@forelse($machines as $machine)--}}
-                                                {{--<option value="{{$machine->id}}"--}}
-                                                        {{--@if($machine->id == old('machine_id')) selected @endif>{{$machine->machine_name_en }}</option>--}}
+                                            {{--<option value="{{$machine->id}}"--}}
+                                            {{--@if($machine->id == old('machine_id')) selected @endif>{{$machine->machine_name_en }}</option>--}}
                                             {{--@empty--}}
                                             {{--@endforelse--}}
                                         </select>
@@ -56,13 +56,13 @@
                                 </div>
                                 <div class="row">
                                     {{--<div class="form-group col-md-6">--}}
-                                        {{--<label class="control-label mb-10 text-left">{{__('vms::vehicle.service_description')}}</label>--}}
-                                        {{--<input type="text" name="service_description" id="service_description" class="form-control input-sm" />--}}
+                                    {{--<label class="control-label mb-10 text-left">{{__('vms::vehicle.service_description')}}</label>--}}
+                                    {{--<input type="text" name="service_description" id="service_description" class="form-control input-sm" />--}}
                                     {{--</div>--}}
                                     {{--<div class="form-group col-md-2">--}}
-                                        {{--<label class="control-label mb-10 text-left"> {{__('maintenance::maintenance.unit')}}</label>--}}
-                                        {{--<select name="units" id="units" required class="select2" style="direction: ltr" disabled>--}}
-                                        {{--</select>--}}
+                                    {{--<label class="control-label mb-10 text-left"> {{__('maintenance::maintenance.unit')}}</label>--}}
+                                    {{--<select name="units" id="units" required class="select2" style="direction: ltr" disabled>--}}
+                                    {{--</select>--}}
                                     {{--</div>--}}
 
                                 </div>

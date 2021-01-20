@@ -354,4 +354,55 @@ return [
     'Light' => ' Light Mood',
     'Dark' => ' Dark Mood ',
     'DarkLight' => 'Normal Mood',
+
+    //      Reports
+
+    'daily_entry' => 'Daily Entries',
+    'daily_issues' => 'Daily Issues',
+    'supplier' => 'Supplier' ,
+    'store_keeper' => 'Store keeper',
+    'machine_report' => 'Machine Report',
+    'location_report' => 'Location Report',
+    'financial_management' => 'Financial Management',
+    'actual_inventory' => 'Actual Inventory',
+
+    'issues_with_issue_order' => ' Issues With Issue Order',
+    'daily_entry_report' => 'Daily Entry Report',
+    'daily_issues_report' => 'Daily Issues Report',
+
+    'report_start_date' => 'Start Report Date',
+    'report_end_date' => 'End Report Date',
+    'excel' => 'Excel',
+    'total_report' => 'Total Report',
+
+    'supplier_report' => 'Supplier Report',
+    'all' => 'All' ,
+    'specific_period' => 'Specific Period',
+    'total_supplier_invoices' => 'Total Supplier Invoices',
+    'store_keeper_report' => 'Store Keeper Report',
+    'machines' => 'Machines',
+    'machine_report' => 'Machine Report',
+
+    'locations' => 'Locations',
+    'location_report' => 'Location Report',
+    'location_name' => 'Location Names',
+
+    'the_manager_report_approving_the_invoice' => 'The Manager Report Approving The Invoice',
+    'financial_manager' => 'Financial Manager',
+    'financial_management_report' => 'Financial Management Report',
+    'actual_inventory_report_with_date' => 'Actual Inventory Report With Date',
+    'report_date' => 'Report Date',
+    'material_report' => 'Material Report',
+    'issue_order_number' => 'Issue Order Number',
+    'issues_with_issue_order_number' => 'With Issue With Issue Order Number',
+
+    'all_items' => 'All Items',
+
+
+
+
+
+
+
+
 ];

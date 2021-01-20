@@ -25,10 +25,10 @@ use SoftDeletes;
     {
         return $this->belongsTo(MaintenanceInvoice::class, 's_invoice_id');
     }
-    public function supplier()
-    {
-        return $this->belongsTo(MaintenanceSupplier::class , 'supplier_id');
-    }
+//    public function supplier()
+//    {
+//        return $this->belongsTo(MaintenanceSupplier::class , 'supplier_id');
+//    }
     public function user()
     {
         return $this->belongsTo(User::class, 'added_by');

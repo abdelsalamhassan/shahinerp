@@ -16,13 +16,12 @@
             <div class="panel-wrapper collapse in">
                 <div class="panel-body">
 
-                    <div class="pills-struct">
-                        <ul role="tablist" class="nav nav-pills nav-pills-rounded">
+                    <div class="pills-struct" id="Tab2">
+                        <ul role="tablist" class="nav nav-pills nav-pills-rounded" >
                             <li @if(!old('service_description')) class="active" @endif role="presentation"><a aria-expanded="true" data-toggle="tab" role="tab" id="tab_requerst_items" href="#tab_items">Items</a>
                             </li>
                             <li role="presentation" @if(old('service_description')) class="active" @endif><a data-toggle="tab" id="tab_request_service" role="tab" href="#tab_services" aria-expanded="false">Services</a></li>
                         </ul>
-
                         <div class="tab-content">
 
                             <div id="tab_items" class="tab-pane fade @if(!old('service_description')) active in @endif" role="tabpanel">
@@ -108,7 +107,7 @@
                                                 <thead>
                                                 <tr>
                                                     <th>Supplier</th>
-                                                    {{--<th>Item</th>--}}
+                                                    <th>Item</th>
                                                     <th>Primary Price</th>
                                                     <th>Secondary Price</th>
                                                     <th>Total Price</th>
@@ -119,7 +118,7 @@
                                                     <tbody>
                                                     <tr>
                                                         <td>{{$item->supplierName}}</td>
-                                                        {{--<td>{{$item->itemName}}</td>--}}
+                                                        <td>{{$item->itemName}}</td>
                                                         <td>{{$item->primaryPrice}}</td>
                                                         <td>{{$item->secondaryPrice}}</td>
                                                         <td>{{$item->totalPrice}}</td>
@@ -134,8 +133,6 @@
                                 @empty
                                 @endforelse
                             </div>
-
-                            <br><br>
 
                             <div id="tab_services" class="tab-pane fade @if(old('service_description')) active in @endif" role="tabpanel">
                                 <div class="col-md-12">
@@ -169,22 +166,6 @@
                                                         <td>{{ $service->created_at }}</td>
                                                         <td>{{ $service->service_notes }}</td>
 
-                                                        <td>
-                                                            @if( !($maintenancePurchaseRequest->is_saved))
-                                                                <form class="inline-block frm_del_vClassification"
-                                                                      method="post"
-                                                                      action="{{url('/maintenance')}}/PurchaseRequestService/{{ @$service->id }}">
-                                                                    @csrf
-                                                                    @method('delete')
-                                                                    <button type="button"
-                                                                            class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
-                                                                        <i class="fa fa-trash"></i>
-                                                                    </button>
-                                                                </form>
-                                                            @else
-                                                                {{'--'}}
-                                                            @endif
-                                                        </td>
                                                     </tr>
                                                 @empty
                                                 @endforelse
@@ -194,44 +175,46 @@
                                         </div>
                                     </div>
                                 </div>
-                               {{--@forelse($serviceGrouped as $key=>$services)--}}
-                                    {{--<div class="table-wrap mt-40">--}}
-                                        {{--<div class="table-responsive">--}}
-                                            {{--<table class="table table-condensed table-hover table-bordered display txt-center">--}}
-                                                {{--<thead>--}}
-                                                {{--<tr>--}}
-                                                    {{--<th class="second_head_table" colspan="6" style="text-align:center;border-left:2px solid #ccc;" >--}}
-                                                        {{--<b>{{$key}}</b>--}}
-                                                    {{--</th>--}}
-                                                {{--</tr>--}}
-                                                {{--</thead>--}}
-                                                {{--<thead>--}}
-                                                {{--<tr>--}}
-                                                    {{--<th>Supplier</th>--}}
-                                                    {{--<th>Primary Price</th>--}}
-                                                    {{--<th>Secondary Price</th>--}}
-                                                    {{--<th>Total Price</th>--}}
-                                                    {{--<th>Invoice Date</th>--}}
-                                                {{--</tr>--}}
-                                                {{--</thead>--}}
-                                                {{--@forelse($services as $service)--}}
-                                                    {{--<tbody>--}}
-                                                    {{--<tr>--}}
-                                                        {{--<td>{{$service->supplierName}}</td>--}}
-                                                        {{--<td>{{$service->serviceName}}</td>--}}
-                                                        {{--<td>{{$service->primaryPrice}}</td>--}}
-                                                        {{--<td>{{$service->secondaryPrice}}</td>--}}
-                                                        {{--<td>{{$service->totalPrice}}</td>--}}
-                                                        {{--<td>{{$service->invoiceDate}}</td>--}}
-                                                    {{--</tr>--}}
-                                                    {{--</tbody>--}}
-                                                {{--@empty--}}
-                                                {{--@endforelse--}}
-                                            {{--</table>--}}
-                                        {{--</div>--}}
-                                    {{--</div>--}}
-                                {{--@empty--}}
-                                {{--@endforelse--}}
+                               @forelse($serviceGrouped as $key=>$services)
+                                    <div class="table-wrap mt-40">
+                                        <div class="table-responsive">
+                                            <table class="table table-condensed table-hover table-bordered display txt-center">
+                                                <thead>
+                                                <tr>
+                                                    <th class="second_head_table" colspan="6" style="text-align:center;border-left:2px solid #ccc;" >
+                                                        <b>{{$key}}</b>
+                                                    </th>
+                                                </tr>
+                                                </thead>
+                                                <thead>
+                                                <tr>
+                                                    <th>Supplier</th>
+                                                    <th>Service Name</th>
+                                                    <th>Quantity</th>
+                                                    <th>Unit Price</th>
+                                                    <th>Total Price</th>
+                                                    <th>Invoice Date</th>
+                                                </tr>
+                                                </thead>
+                                                @forelse($services as $service)
+                                                    <tbody>
+                                                    <tr>
+                                                        <td>{{$service->supplierName}}</td>
+                                                        <td>{{$service->serviceName}}</td>
+                                                        <td>{{$service->Quantity}}</td>
+                                                        <td>{{$service->UnitPrice}}</td>
+                                                        <td>{{$service->totalPrice}}</td>
+                                                        <td>{{$service->invoiceDate}}</td>
+
+                                                    </tr>
+                                                    </tbody>
+                                                @empty
+                                                @endforelse
+                                            </table>
+                                        </div>
+                                    </div>
+                                @empty
+                                @endforelse
                             </div>
                         </div>
                     </div>
