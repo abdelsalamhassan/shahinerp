@@ -14,4 +14,8 @@ class MaintenanceSupplier extends Model
     {
         return $this->hasMany(MaintenanceInvoice::class,'supplier_id');
     }
+    public function serviceInvoice()
+    {
+        return $this->hasMany(MaintenanceServiceInvoices::class , 'supplier_id');
+    }
 }

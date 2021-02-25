@@ -10,8 +10,10 @@ use Illuminate\Support\Facades\Storage;
 use Modules\Maintenance\Entities\MaintenanceEntry;
 use Modules\Maintenance\Entities\MaintenanceItem;
 use Modules\Maintenance\Entities\maintenanceJobOrder;
+use Modules\Maintenance\Entities\MaintenanceMachine;
 use Modules\Maintenance\Entities\MaintenancePurchaseRequest;
 use Modules\Maintenance\Entities\MaintenanceRequest;
+use Modules\Maintenance\Entities\MaintenanceServices;
 use Modules\Management\Entities\User;
 
 class MaintenancePurchaseRequestController extends Controller
@@ -83,6 +85,7 @@ class MaintenancePurchaseRequestController extends Controller
         $jobOrders = maintenanceJobOrder::where('is_closed', 0)->get();
         $maintenanceRequests = MaintenanceRequest::whereNull('is_closed')->get();
         $maintenancePurchaseRequest->load([
+<<<<<<< HEAD
             'items.maintenanceItem.itemPrimaryUnit',
             'items.maintenanceItem.itemSecondaryUnit',
             'items.maintenanceItem.entries.MaintenanceInvoice.supplier',
@@ -93,6 +96,24 @@ class MaintenancePurchaseRequestController extends Controller
         // $itemGrouped = 
 
         return view('maintenance::purchaseRequests.show', compact(['pageTitle', 'maintenancePurchaseRequest', 'storeItems', 'jobOrders', 'maintenanceRequests']));
+=======
+            // 'items.maintenanceItem.itemPrimaryUnit',
+            // 'items.maintenanceItem.itemSecondaryUnit',
+            // 'items.maintenanceItem.entries.MaintenanceInvoice.supplier',
+            // 'items.maintenanceItem.lastEntries',
+            'items.entryItems',
+            'services.services',
+            'services.machines',
+        ]);
+
+//         dd($maintenancePurchaseRequest);
+        $itemGrouped = $this->itemHistory($maintenancePurchaseRequest);
+        $serviceGrouped = $this->serviceHistory($maintenancePurchaseRequest);
+        $machines = MaintenanceMachine::all();
+        $services = MaintenanceServices::all();
+//        dd($services);
+        return view('maintenance::purchaseRequests.show', compact(['pageTitle', 'services','serviceGrouped','maintenancePurchaseRequest', 'storeItems', 'jobOrders', 'maintenanceRequests', 'itemGrouped','machines']));
+>>>>>>> waleeed
     }
 
     /**
@@ -312,5 +333,64 @@ class MaintenancePurchaseRequestController extends Controller
         }
     }
 
+<<<<<<< HEAD
    
+=======
+    private function itemHistory($maintenancePurchaseRequest)
+    {
+        $itemsPurchased = $maintenancePurchaseRequest->items()->pluck('id');
+        $itemHistories = MaintenanceEntry::with(['MaintenanceInvoice.supplier', 'item'])->whereHas('MaintenanceInvoice', function ($query) {
+            $query->where('is_finance_approved', 1);
+        })->whereIn('item_id', $itemsPurchased)->latest()->get()->groupBy('item_id');
+        $data = [];
+        foreach ($itemHistories as $itemHistory) {
+            $steps = count($itemHistory) >= 3 ? 3 : count($itemHistory);
+            for ($itration = 0; $itration < $steps; ++$itration) {
+                array_push($data, (object) [
+                                'entry_id' => $itemHistory[$itration]->id,
+                                'supplierName' => $itemHistory[$itration]->MaintenanceInvoice->supplier->supplier_name_en.'/'.$itemHistory[$itration]->MaintenanceInvoice->supplier->supplier_name_ar,
+                                'itemName' => $itemHistory[$itration]->item->item_name_en.'/'.$itemHistory[$itration]->item->item_name_ar,
+                                'primaryPrice' => $itemHistory[$itration]->primary_unit_price,
+                                'secondaryPrice' => $itemHistory[$itration]->secondary_unit_price,
+                                'totalPrice' => $itemHistory[$itration]->total_price,
+                                'invoiceDate' => $itemHistory[$itration]->MaintenanceInvoice->invoice_date,
+                ]);
+            }
+        }
+        $collectionUnique = collect($data)->unique(function ($item) {
+            return $item->supplierName.$item->itemName;
+        });
+        $itemGrouped = $collectionUnique->groupBy('itemName');
+
+        return $itemGrouped;
+    }
+    private function serviceHistory($maintenancePurchaseRequest)
+    {
+//        $servicePurchased = $maintenancePurchaseRequest->services()->pluck('id');
+//        $serviceHistories = MaintenanceEntry::with(['MaintenanceInvoice.supplier', 'service'])->whereHas('MaintenanceInvoice', function ($query) {
+//            $query->where('is_finance_approved', 1);
+//        })->whereIn('service_id', $servicePurchased)->latest()->get()->groupBy('service_id');
+//        $data = [];
+//        foreach ($serviceHistories as $serviceHistory) {
+//            $steps = count($serviceHistory) >= 3 ? 3 : count($serviceHistory);
+//            for ($itration = 0; $itration < $steps; ++$itration) {
+//                array_push($data, (object) [
+//                                'entry_id' => $serviceHistory[$itration]->id,
+//                                'supplierName' => $serviceHistory[$itration]->MaintenanceInvoice->supplier->supplier_name_en.'/'.$serviceHistory[$itration]->MaintenanceInvoice->supplier->supplier_name_ar,
+//                                'serviceName' => $serviceHistory[$itration]->service->service_name,
+//                                'primaryPrice' => $serviceHistory[$itration]->primary_unit_price,
+//                                'secondaryPrice' => $serviceHistory[$itration]->secondary_unit_price,
+//                                'totalPrice' => $serviceHistory[$itration]->total_price,
+//                                'invoiceDate' => $serviceHistory[$itration]->MaintenanceInvoice->invoice_date,
+//                ]);
+//            }
+//        }
+//        $collectionUnique = collect($data)->unique(function ($item) {
+//            return $item->supplierName.$item->serviceName;
+//        });
+//        $serviceGrouped = $collectionUnique->groupBy('itemName');
+//
+//        return $serviceGrouped;
+    }
+>>>>>>> waleeed
 }

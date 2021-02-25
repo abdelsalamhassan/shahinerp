@@ -25,186 +25,258 @@
                     </div>
                     <div class="clearfix"></div>
                 </div>
-                <div  id="collapse_1" class="panel-wrapper collapse in">
-                    <div  class="panel-body">
-                        <div class="form-wrap">
-                            <form action="{{url('/maintenance')}}/Invoices/{{$purchaseInvoice->id}}/addItem" method="post">
-                                @csrf
 
-                                <div class="form-body col-md-12">
-                                    <div class="row">
-                                        <div class="form-group col-md-5">
-                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.item_name')}}</label>
-                                            <select name="item_id" id="item_id" required class="select2" style="direction: ltr">
-                                                @forelse($storeItems as $storeItem)
-                                                    <option value="{{$storeItem->id}}" @if($storeItem->id == old('store_item_id')) selected @endif>
-                                                        {{ $storeItem->item_description }} - ({{ $storeItem->itemPrimaryUnit->unit_name_en }} : {{ $storeItem->itemSecondaryUnit->unit_name_en }})
-                                                        </option>
-                                                    @empty
-                                                @endforelse
-                                            </select>
-                                        </div>
+                <div id="collapse_1" class="panel-wrapper collapse in">
+                    <div class="panel-body">
+                        <div class="pills-struct " id="Tab">
+                            <ul role="tablist" class="nav nav-pills nav-pills-rounded">
+                                <li @if(!old('service_description')) class="active" @endif role="presentation"><a
+                                            aria-expanded="true" data-toggle="tab" role="tab" id="tab_add_request_item"
+                                            href="#tab_add_item">{{__('vms::vehicle.add_items')}}</a></li>
+                                <li role="presentation" @if(old('service_description')) class="active" @endif><a
+                                            data-toggle="tab" id="tab_add_request_service" role="tab"
+                                            href="#tab_add_service"
+                                            aria-expanded="false">{{__('vms::vehicle.add_services')}}</a></li>
+                            </ul>
+                            <div class="tab-content">
+                                {{-- Start Add Items --}}
+                                <div id="tab_add_item" class="tab-pane fade @if(!old('service_description')) active in @endif" role="tabpanel">
+                                    <div class="form-wrap">
+                                        <form action="{{url('/maintenance')}}/Invoices/{{$purchaseInvoice->id}}/addItem"
+                                              method="post">
+                                            @csrf
 
-                                        <div class="form-group col-md-4">
-                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.request_number')}}</label>
-                                            <input name="pr_paper_serial" id="pr_paper_serial" type="number" min="0" step="1" class="form-control input-sm txt_date_input" value="{{ old('pr_paper_serial') }}">
+                                            <div class="form-body col-md-12">
+                                                <div class="row">
+                                                    <div class="form-group col-md-5">
+                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.item_name')}}</label>
+                                                        <select name="item_id" id="item_id" required class="select2"
+                                                                style="direction: ltr">
+                                                            @forelse($storeItems as $storeItem)
+                                                                <option value="{{$storeItem->id}}"
+                                                                        @if($storeItem->id == old('store_item_id')) selected @endif>
+                                                                    {{ $storeItem->item_description }} -
+                                                                    ({{ $storeItem->itemPrimaryUnit->unit_name_en }}
+                                                                    : {{ $storeItem->itemSecondaryUnit->unit_name_en }})
+                                                                </option>
+                                                            @empty
+                                                            @endforelse
+                                                        </select>
+                                                    </div>
+                                                    <div class="form-group col-md-4">
+                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.request_number')}}</label>
+                                                        <input name="pr_paper_serial" id="pr_paper_serial" type="number"
+                                                               min="0" step="1"
+                                                               class="form-control input-sm txt_date_input"
+                                                               value="{{ old('pr_paper_serial') }}">
 
-                                            {{--<select name="request_id" name="request_id" class="select2 form-control" >--}}
-                                                {{--<option value="">Choose {{__('vms::vehicle.request_number')}}</option>--}}
-                                                {{--@forelse($requests as $request)--}}
-                                                    {{--<option value="{{$request->id}}" @if($request->id == old('purchase_request_id')) selected @endif>{{$request->request_number }}</option>--}}
-                                                {{--@empty--}}
-                                                {{--@endforelse--}}
-                                            {{--</select>--}}
+                                                        {{--<select name="request_id" name="request_id" class="select2 form-control" >--}}
+                                                        {{--<option value="">Choose {{__('vms::vehicle.request_number')}}</option>--}}
+                                                        {{--@forelse($requests as $request)--}}
+                                                        {{--<option value="{{$request->id}}" @if($request->id == old('purchase_request_id')) selected @endif>{{$request->request_number }}</option>--}}
+                                                        {{--@empty--}}
+                                                        {{--@endforelse--}}
+                                                        {{--</select>--}}
 
-                                        </div>
-                                        <div class="form-group col-md-3">
-                                            <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.ExpirationDate')}}</label>
-                                            <input name="expiry_date" id="expiry_date" type="text" class="form-control input-sm txt_date_input" value="{{ old('invoice_date') }}">
-                                        </div>
+                                                    </div>
+                                                    <div class="form-group col-md-3">
+                                                        <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.ExpirationDate')}}</label>
+                                                        <input name="expiry_date" id="expiry_date" type="text"
+                                                               class="form-control input-sm txt_date_input"
+                                                               value="{{ old('invoice_date') }}">
+                                                    </div>
+                                                </div>
+
+                                                <div class="row">
+                                                    <div class="form-group col-md-6">
+                                                        <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.storage')}}  </label>
+                                                        <select name="storage" id="storage" required class="select2"
+                                                                style="direction: ltr">
+                                                            <option>     {{__('maintenance::maintenance.choose')}}  </option>
+                                                            @forelse($storages as $storage)
+                                                                <option value="{{$storage->id}}">{{$storage->storage_name_en}}</option>
+                                                            @empty
+                                                            @endforelse
+                                                        </select>
+                                                    </div>
+                                                    {{--           End of Item Storage       --}}
+                                                    <div class="form-group col-md-6">
+                                                        <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.shelve')}}  </label>
+                                                        <select name="shelve" id="shelve" required class="select2"
+                                                                style="direction: ltr">
+                                                            <option>     {{__('maintenance::maintenance.choose')}}  </option>
+                                                        </select>
+                                                    </div>
+                                                    {{--           End of Item Shelve       --}}
+                                                </div>
+
+                                                <div class="row">
+                                                    <div class="form-group col-md-2">
+                                                        <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.QuantityPrimaryUnit')}}</label>
+                                                        <input name="primary_unit_quantity" id="primary_unit_quantity"
+                                                               type="text" step="0.0001" required
+                                                               class="form-control input-sm"
+                                                               value="@if(old('primary_unit_quantity')){{ old('primary_unit_quantity') }}@else{{'1'}}@endif">
+                                                    </div>
+                                                    <div class="form-group col-md-2">
+                                                        <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.ConversionFactor')}}</label>
+                                                        <input name="unit_quantity_coefficient"
+                                                               id="unit_quantity_coefficient" type="text" step="0.0001"
+                                                               required class="form-control input-sm"
+                                                               value="@if(old('unit_quantity_coefficient')){{ old('unit_quantity_coefficient') }}@else{{'1'}}@endif">
+                                                    </div>
+                                                    <div class="form-group col-md-2">
+                                                        <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.QuantitySecondaryUnit')}}</label>
+                                                        <input name="secondary_unit_quantity"
+                                                               id="secondary_unit_quantity" type="text" step="0.0001"
+                                                               required class="form-control input-sm"
+                                                               value="@if(old('secondary_unit_quantity')){{ old('secondary_unit_quantity') }}@else{{'1'}}@endif">
+                                                    </div>
+                                                    <div class="form-group col-md-2">
+                                                        <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.PricePrimaryUnit')}}</label>
+                                                        <input name="primary_unit_price" id="primary_unit_price"
+                                                               type="text" step="0.0001" required
+                                                               class="form-control input-sm"
+                                                               value="@if(old('primary_unit_price')){{ old('primary_unit_price') }}@else{{'1.00'}}@endif">
+                                                    </div>
+                                                    <div class="form-group col-md-2">
+                                                        <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.PriceSecondaryUnit')}}</label>
+                                                        <input name="secondary_unit_price" id="secondary_unit_price"
+                                                               type="text" step="0.0001" required
+                                                               class="form-control input-sm"
+                                                               value="@if(old('secondary_unit_price')){{ old('secondary_unit_price') }}@else{{'1.00'}}@endif">
+                                                    </div>
+                                                    <div class="form-group col-md-2">
+                                                        <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.total_price')}}</label>
+                                                        <input name="total_price" readonly id="total_price" type="text"
+                                                               step="0.0001" required class="form-control input-sm"
+                                                               value="@if(old('total_price')){{ old('total_price') }}@else{{'1.00'}}@endif">
+                                                    </div>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="form-group col-md-6 pull-left">
+                                                        <label class="form-group  mb-20 pull-left col-sm-3 control-label"> {{__('maintenance::maintenance.discounted')}}</label>
+                                                        <div class="form-group  pull-left"
+                                                             style="direction:rtl !important; ">
+                                                            <label for="discounted"> {{__('maintenance::maintenance.hasDiscount')}}  </label>
+                                                            <input name="discounted" id="discounted" type="checkbox"
+                                                                   value="1" class="js-switch js-switch-1"
+                                                                   data-color="#76c880"/>
+                                                            <label for="discounted">{{__('maintenance::maintenance.noDiscount')}} </label>
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group col-md-3 discount hide">
+                                                        <label class="control-label mb-6">{{__('maintenance::maintenance.discount')}}</label>
+                                                        <input name="discount" id="discount" type="text" step="0.0001"
+                                                               class="form-control input-sm"
+                                                               value=" @if(old('discount')){{ old('discount') }}@else{{'0'}}@endif" placeholder="0">
+                                                    </div>
+
+                                                    <div class="form-group col-md-3 discount hide">
+                                                        <label class="control-label mb-6 text-left">{{__('maintenance::maintenance.total_with_discount')}}</label>
+                                                        <input name="total_with_discount" readonly
+                                                               id="total_with_discount" type="text" step="0.0001"
+                                                               required class="form-control input-sm"
+                                                               value="@if(old('total_with_discount')){{ old('total_with_discount') }}@else{{'1'}}@endif">
+                                                    </div>
+                                                </div>
 
 
-                                    </div>
+                                                <div class="row">
+                                                    <div class="form-group col-md-6 pull-left">
+                                                        <label class="form-group  mb-20 pull-left col-sm-3 control-label"> {{__('maintenance::maintenance.taxed')}}</label>
+                                                        <div class="form-group  pull-left"
+                                                             style="direction:rtl !important; ">
+                                                            <label for="taxed"> {{__('maintenance::maintenance.hasTaxes')}}  </label>
+                                                            <input name="taxed" id="taxed" type="checkbox" value="1"
+                                                                   class="js-switch js-switch-1"
+                                                                   data-color="#76c880" {{ $purchaseInvoice->is_vated ? 'checked' : ''}} {{ $purchaseInvoice->is_vated  ? 'readonly': ""}}/>
+                                                            <label for="taxed">{{__('maintenance::maintenance.noTaxes')}} </label>
+                                                        </div>
+                                                    </div>
 
-                                    <div class="row">
-                                        <div class="form-group col-md-6">
-                                            <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.storage')}}  </label>
-                                            <select name="storage" id="storage" required class="select2" style="direction: ltr" >
-                                                <option>     {{__('maintenance::maintenance.choose')}}  </option>
-                                                @forelse($storages as $storage)
-                                                    <option value="{{$storage->id}}" >{{$storage->storage_name_en}}</option>
-                                                @empty
-                                                @endforelse
-                                            </select>
-                                        </div>
-                                        {{--           End of Item Storage       --}}
-                                        <div class="form-group col-md-6">
-                                            <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.shelve')}}  </label>
-                                            <select name="shelve" id="shelve" required class="select2" style="direction: ltr"   >
-                                            <option>     {{__('maintenance::maintenance.choose')}}  </option>
-                                            </select>
-                                        </div>
-                                        {{--           End of Item Shelve       --}}
-                                    </div>
+                                                    <div class="form-group col-md-6 tax hide">
+                                                        <label class="control-label mb-6">{{__('maintenance::maintenance.taxes')}}</label>
+                                                        <select name="tax[]" id="tax"
+                                                                class="select2 select2-multiple hide"
+                                                                multiple="multiple" data-placeholder="Choose">
+                                                            @forelse($taxes as $key=>$value)
 
-                                    <div class="row">
-                                        <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.QuantityPrimaryUnit')}}</label>
-                                            <input name="primary_unit_quantity" id="primary_unit_quantity" type="text" step="0.0001" required class="form-control input-sm" value="@if(old('primary_unit_quantity')){{ old('primary_unit_quantity') }}@else{{'1'}}@endif" >
-                                        </div>
-                                        <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.ConversionFactor')}}</label>
-                                            <input name="unit_quantity_coefficient" id="unit_quantity_coefficient" type="text" step="0.0001" required class="form-control input-sm" value="@if(old('unit_quantity_coefficient')){{ old('unit_quantity_coefficient') }}@else{{'1'}}@endif" >
-                                        </div>
-                                        <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.QuantitySecondaryUnit')}}</label>
-                                            <input name="secondary_unit_quantity" id="secondary_unit_quantity" type="text"  step="0.0001" required  class="form-control input-sm" value="@if(old('secondary_unit_quantity')){{ old('secondary_unit_quantity') }}@else{{'1'}}@endif" >
-                                        </div>
-                                        <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.PricePrimaryUnit')}}</label>
-                                            <input name="primary_unit_price" id="primary_unit_price" type="text" step="0.0001" required class="form-control input-sm" value="@if(old('primary_unit_price')){{ old('primary_unit_price') }}@else{{'1.00'}}@endif" >
-                                        </div>
-                                        <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.PriceSecondaryUnit')}}</label>
-                                            <input name="secondary_unit_price" id="secondary_unit_price" type="text" step="0.0001" required  class="form-control input-sm" value="@if(old('secondary_unit_price')){{ old('secondary_unit_price') }}@else{{'1.00'}}@endif" >
-                                        </div>
-                                        <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.total_price')}}</label>
-                                            <input name="total_price" readonly id="total_price" type="text" step="0.0001" required class="form-control input-sm" value="@if(old('total_price')){{ old('total_price') }}@else{{'1.00'}}@endif" >
-                                        </div>
-                                    </div>
+                                                                <optgroup label="{{$key}}">
+                                                                    @forelse($value as $tax)
+                                                                        <option value="{{$tax->id}}" tax="{{$tax->tax}}"
+                                                                                type="{{$tax->tax_type}}" {{ collect(old('tax'))->contains($tax->id) ? 'selected':'' }} {{ $purchaseInvoice->invoiceTaxes->contains($tax->id) ? 'selected disabled':'' }}>{{$tax->tax}}{{$key == "Percentage" ? "%" : "SAR"}}
+                                                                            -{{$tax->ar_name}}
+                                                                            -{{$tax->en_name}}</option>
 
+                                                                    @empty
+                                                                    @endforelse
+                                                                </optgroup>
+                                                            @empty
+                                                            @endforelse
 
-                                    <div class="row">
-                                        <div class="form-group col-md-6 pull-left">
-                                            <label class="form-group  mb-20 pull-left col-sm-3 control-label" > {{__('maintenance::maintenance.discounted')}}</label>
-                                            <div class="form-group  pull-left" style="direction:rtl !important; ">
-                                                <label for="discounted"> {{__('maintenance::maintenance.hasDiscount')}}  </label>
-                                                <input name="discounted" id="discounted" type="checkbox"  value ="1" class="js-switch js-switch-1"  data-color="#76c880" />
-                                                <label for="discounted">{{__('maintenance::maintenance.noDiscount')}} </label>
+                                                        </select>
+                                                    </div>
+                                                </div>
+
+                                                <div class="row">
+                                                    <div class="form-group col-md-3 tax hide">
+                                                        <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.primary_price_with_vat')}}</label>
+                                                        <input name="primary_price_with_vat" readonly
+                                                               id="primary_price_with_vat" type="number" min="0.0001"
+                                                               step="0.0001" class="form-control input-sm"
+                                                               value="@if(old('primary_price_with_vat')){{ old('primary_price_with_vat') }}@else{{'1'}}@endif">
+                                                    </div>
+
+                                                    <div class="form-group col-md-3 tax hide">
+                                                        <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.secondary_price_with_vat')}}</label>
+                                                        <input name="secondary_price_with_vat" readonly
+                                                               id="secondary_price_with_vat" type="number" min="0.0001"
+                                                               step="0.0001" class="form-control input-sm"
+                                                               value="@if(old('secondary_price_with_vat')){{ old('secondary_price_with_vat') }}@else{{'1'}}@endif">
+                                                    </div>
+
+                                                    <div class="form-group col-md-3 tax hide">
+                                                        <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.vat_amount')}}</label>
+                                                        <input name="vat_price" readonly id="vat_price" type="number"
+                                                               min="0.0001" step="0.0001" class="form-control input-sm"
+                                                               value="@if(old('vat_price')){{ old('vat_price') }}@else{{'1'}}@endif">
+                                                    </div>
+
+                                                    <div class="form-group col-md-3 tax hide">
+                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.total_with_vat')}}</label>
+                                                        <input name="vat_total_price" id="vat_total_price" readonly
+                                                               type="number" min="0.0001" step="0.0001"
+                                                               class="form-control input-sm"
+                                                               value="@if(old('vat_total_price')){{ old('vat_total_price') }}@else{{'1'}}@endif">
+                                                    </div>
+                                                </div>
+
+                                                <div class="row">
+                                                    <div class="form-group col-md-12">
+                                                        <label class="control-label mb-10 text-left">{{__('vms::vehicle.notes')}}</label>
+                                                        <textarea name="entry_notes" id="entry_notes"
+                                                                  class="form-control" rows="3"
+                                                                  style="resize: none;">@if(old('entry_notes')){{ old('entry_notes') }}@endif</textarea>
+                                                    </div>
+                                                </div>
+
                                             </div>
-                                        </div>
-
-                                        <div class="form-group col-md-3 discount hide">
-                                            <label class="control-label mb-6">{{__('maintenance::maintenance.discount')}}</label>
-                                            <input name="discount" id="discount" type="text" step="0.0001"  class="form-control input-sm" value="@if(old('discount')){{ old('discount') }}@else{{'0'}}@endif">
-                                        </div>
-
-                                        <div class="form-group col-md-3 discount hide">
-                                            <label class="control-label mb-6 text-left">{{__('maintenance::maintenance.total_with_discount')}}</label>
-                                            <input name="total_with_discount" readonly id="total_with_discount" type="text" step="0.0001" required class="form-control input-sm" value="@if(old('total_with_discount')){{ old('total_with_discount') }}@else{{'1'}}@endif" >
-                                        </div>
-                                    </div>
-
-
-
-                                    <div class="row">
-                                        <div class="form-group col-md-6 pull-left">
-                                            <label class="form-group  mb-20 pull-left col-sm-3 control-label" > {{__('maintenance::maintenance.taxed')}}</label>
-                                            <div class="form-group  pull-left" style="direction:rtl !important; ">
-                                                <label for="taxed"> {{__('maintenance::maintenance.hasTaxes')}}  </label>
-                                                <input name="taxed" id="taxed" type="checkbox"  value ="1" class="js-switch js-switch-1"  data-color="#76c880" {{ $purchaseInvoice->is_vated ? 'checked' : ''}} {{ $purchaseInvoice->is_vated  ? 'readonly': ""}}/>
-                                                <label for="taxed">{{__('maintenance::maintenance.noTaxes')}} </label>
+                                            <div class="form-group mb-0">
+                                                <button type="submit" class="btn btn-primary btn-icon btn-icon-anim">
+                                                    <span>{{__('vms::vehicle.add_item_to_invoice')}}</span>
+                                                    <i class="fa fa-plus"></i>
+                                                </button>
                                             </div>
-                                        </div>
-
-                                        <div class="form-group col-md-6 tax hide">
-                                            <label class="control-label mb-6">{{__('maintenance::maintenance.taxes')}}</label>
-                                            <select name="tax[]" id="tax" class="select2 select2-multiple hide" multiple="multiple" data-placeholder="Choose">
-                                                @forelse($taxes as $key=>$value)
-
-                                                <optgroup label="{{$key}}">
-                                                    @forelse($value as $tax)
-                                                <option value="{{$tax->id}}" tax="{{$tax->tax}}" type="{{$tax->tax_type}}" {{ collect(old('tax'))->contains($tax->id) ? 'selected':'' }} {{ $purchaseInvoice->invoiceTaxes->contains($tax->id) ? 'selected disabled':'' }}>{{$tax->tax}}{{$key == "Percentage" ? "%" : "SAR"}}-{{$tax->ar_name}}-{{$tax->en_name}}</option>
-
-                                                    @empty
-                                                    @endforelse
-                                                </optgroup>
-                                                @empty
-                                                @endforelse
-
-                                            </select>
-                                        </div>
+                                        </form>
                                     </div>
-
-                                    <div class="row">
-                                        <div class="form-group col-md-3 tax hide">
-                                            <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.primary_price_with_vat')}}</label>
-                                            <input name="primary_price_with_vat" readonly id="primary_price_with_vat" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('primary_price_with_vat')){{ old('primary_price_with_vat') }}@else{{'1'}}@endif" >
-                                        </div>
-
-                                        <div class="form-group col-md-3 tax hide">
-                                            <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.secondary_price_with_vat')}}</label>
-                                            <input name="secondary_price_with_vat" readonly id="secondary_price_with_vat" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('secondary_price_with_vat')){{ old('secondary_price_with_vat') }}@else{{'1'}}@endif" >
-                                        </div>
-
-                                        <div class="form-group col-md-3 tax hide">
-                                            <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.vat_amount')}}</label>
-                                            <input name="vat_price" readonly id="vat_price" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('vat_price')){{ old('vat_price') }}@else{{'1'}}@endif" >
-                                        </div>
-
-                                        <div class="form-group col-md-3 tax hide">
-                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.total_with_vat')}}</label>
-                                            <input name="vat_total_price" id="vat_total_price" readonly type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('vat_total_price')){{ old('vat_total_price') }}@else{{'1'}}@endif" >
-                                        </div>
-                                    </div>
-
-                                    <div class="row">
-                                        <div class="form-group col-md-12">
-                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.notes')}}</label>
-                                            <textarea name="entry_notes" id="entry_notes" class="form-control" rows="3" style="resize: none;">@if(old('entry_notes')){{ old('entry_notes') }}@endif</textarea>
-                                        </div>
-                                    </div>
-
                                 </div>
-                                <div class="form-group mb-0">
-                                    <button type="submit" class="btn btn-primary btn-icon btn-icon-anim">
-                                        <span>{{__('vms::vehicle.add_item_to_invoice')}}</span>
-                                        <i class="fa fa-plus"></i>
-                                    </button>
-                                </div>
-                            </form>
-                        </div>
+                                {{--End Added Items--}}
+
+                              @include('maintenance::invoice.service')
+
+                            </div>
                     </div>
                 </div>
             </div>
@@ -212,6 +284,11 @@
     </div>
     <!-- /Form Row -->
     @endif
+
+
+
+
+
 
     <!-- DataTable Row -->
     <div class="row">
@@ -225,6 +302,7 @@
                 </div>
                 <div class="panel-wrapper collapse in">
                     <div class="panel-body">
+
                         <div class="table-wrap">
                             <div class="table-responsive">
                                 <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
@@ -293,8 +371,71 @@
                                     </tbody>
                                 </table>
                             </div>
+                                <br><br>
+                            <div class="table-responsive">
+                                <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
+                                    <thead class="bg-primary txt-light">
+                                    <tr>
+                                        <th>#</th>
+                                        <th> Service Description </th>
+                                        <th>{{__('maintenance::maintenance.PurchaseOrderNumber')}}</th>
+                                        <th>Quantity</th>
+                                        <th>Unit Quantity Price</th>
+                                        <th>{{__('maintenance::maintenance.total_price')}}</th>
+
+                                        <th>{{__('maintenance::maintenance.discount')}}</th>
+                                        <th>{{__('maintenance::maintenance.invoiceTotalDiscount')}}</th>
+                                        <th>{{__('maintenance::maintenance.total_with_discount')}}</th>
+                                        <th>{{__('vms::vehicle.vat_amount')}}</th>
+                                        {{--<th>{{__('vms::vehicle.vat_percentage')}}</th>--}}
+                                        <th>{{__('vms::vehicle.total_with_vat')}}</th>
+                                        @if(! $purchaseInvoice->is_saved)
+                                            <th>{{__('vms::vehicle.options')}}</th>
+                                        @endif
+                                    </tr>
+                                    </thead>
+
+                                    <tbody>
+                                    @forelse($purchaseInvoice->services as $service)
+                                        <tr>
+                                            <td>{{$loop->iteration}}</td>
+                                            <td>{{ $service->service->service_name}}</td>
+                                            <td>{{ $service->s_pr_paper_serial }}</td>
+                                            <td>{{ $service->s_unit_quantity }}</td>
+                                            <td>{{ $service->s_unit_quantity_price }} </td>
+                                            <td>{{ $service->s_total_price }}</td>
+
+                                            <td>{{ $service->s_discount }}</td>
+                                            <td>{{ $service->s_invoice_discount}}</td>
+                                            <td>{{ $service->s_total_with_discount }}</td>
+                                            <td>{{ $service->s_vat_price }}</td>
+                                            {{--<td>{{ $service->vat_percentage }}</td>--}}
+                                            <td>{{ $service->s_vat_total_price }}</td>
+                                            @if(! $purchaseInvoice->is_saved)
+                                                <td>
+                                                    <form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/Invoices/{{$service->id}}/deleteService">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
+                                                            <i class="fa fa-trash"></i>
+                                                        </button>
+                                                    </form>
+                                                </td>
+                                            @endif
+
+                                        </tr>
+                                    @empty
+                                    @endforelse
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
+
+
+
                         <hr class="light-grey-hr" />
+
+
                         <h6>{{__('maintenance::maintenance.The total value of the invoice')}}</h6>
                         {{-- <h6>{{__('maintenance::maintenance.The total value of the invoice')}} {{$purchaseInvoice->total_amount}}  {{__('vms::vehicle.sar')}}</h6> --}}
                         <hr class="light-grey-hr" />
@@ -303,12 +444,12 @@
                         <table class="table table-condensed table-bordered align-center" style="width: 30%;">
                             <tr>
                                 <td style="width: 65%">{{__('vms::vehicle.total_price')}}</td>
-                                <td style="width: 25%" class="text-center">{{floatval($purchaseInvoice->total_amount)}}</td>
+                                <td style="width: 25%" class="text-center">{{floatval($purchaseInvoice->total_amount )}}</td>
                                 <td style="width: 10%">{{__('vms::vehicle.sar')}}</td>
                             </tr>
                             <tr>
                                 <td>{{__('vms::vehicle.discount_val')}} @if($purchaseInvoice->is_discounted && !$purchaseInvoice->is_saved)(Pending : {{floatval($purchaseInvoice->discount)}})@endif</td>
-                                    <td class="text-center">{{floatval($purchaseInvoice->entryItems->sum('discount')+$purchaseInvoice->entryItems->sum('invoice_discount'))}}</td>
+                                <td class="text-center">{{floatval($purchaseInvoice->entryItems->sum('discount') + $purchaseInvoice->services->sum('s_discount')  + $purchaseInvoice->entryItems->sum('invoice_discount')+ $purchaseInvoice->services->sum('s_invoice_discount') )}}</td>
                                 <td>{{__('vms::vehicle.sar')}}</td>
                             </tr>
                             <tr>
@@ -403,16 +544,25 @@
         </div>
     </div>
     <!-- /DataTable Row -->
+
+    </div>
+
 @endsection
 
 
 @section('addCustomScripts')
     <script>
+
         $(document).ready(function(){
 
             // Start OF Initialize Section
 
             $('.js-switch-1').each(function() {
+                new Switchery($(this)[0], {
+                    color: '#7c8bc7', jackColor: '#9decff' ,disabled:false
+                });
+            });
+            $('.js-switch-2').each(function() {
                 new Switchery($(this)[0], {
                     color: '#7c8bc7', jackColor: '#9decff' ,disabled:false
                 });
@@ -444,9 +594,22 @@
                 });
             });
 
+            var date = new Date();
+            var currentYear = date.getFullYear();
+            var currentMonth = date.getMonth();
+            var currentDate = date.getDate();
+            // var today = new Date();
+            // today.setDate(today.getDate());
+
             $('input#expiry_date').datetimepicker({
-                format: 'YYYY-MM-DD'
+                format: 'YYYY-MM-DD',
+                minDate: new Date(currentYear, currentMonth, currentDate),
+                // minDate : today,
+
+
             });
+
+
 
 
             $('button.frm_del_vClassification_submit').click(function(){
@@ -471,7 +634,23 @@
             });
         });
 
+        $(document).ready(function(){
+            $('a[data-toggle="tab"]').on('show.bs.tab', function(e) {
+                localStorage.setItem('activeTab', $(e.target).attr('href'));
+            });
+            var activeTab = localStorage.getItem('activeTab');
+            if(activeTab){
+                $('#Tab a[href="' + activeTab + '"]').tab('show');
+            }
+        });
+
     </script>
+
+
+
+
+    @include('maintenance::invoice.sCalculateScript')
     @include('maintenance::invoice.calculateScript')
+
 @endsection
 

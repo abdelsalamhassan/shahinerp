@@ -10,6 +10,8 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Modules\Maintenance\Entities\MaintenanceItem;
 use Modules\Maintenance\Entities\MaintenanceEntry;
+use Modules\Maintenance\Entities\MaintenancePurchaseRequest;
+use Modules\Maintenance\Entities\MaintenanceServices;
 use Modules\Maintenance\Entities\MaintenanceShelve;
 use Modules\Maintenance\Entities\MaintenanceInvoice;
 use Modules\Maintenance\Entities\MaintenanceRequest;
@@ -36,7 +38,9 @@ class MaintenanceEntriesController extends Controller
         )->with(['item', 'PurchaseRequest', 'MaintenanceInvoice'])->get();
         $maintenance_requests = MaintenanceRequest::with(['machine'])->get();
 
-        return view('maintenance::entries.index', compact('pageTitle', 'entries', 'maintenance_requests'));
+        $services = MaintenanceServices::all();
+
+        return view('maintenance::entries.index', compact('pageTitle', 'entries', 'maintenance_requests', 'services'));
     }
 
     /**
@@ -53,6 +57,7 @@ class MaintenanceEntriesController extends Controller
         }
         $pageTitle = 'Entry Transactions';
         $entry = $entry->load(['issues', 'allocations']);
+
 
         return view('maintenance::entries.details', compact('pageTitle', 'entry'));
     }
@@ -89,7 +94,7 @@ class MaintenanceEntriesController extends Controller
         $vatTotalPercentage = $request->total_with_discount ?  $vatTotalAmount/$request->total_with_discount*100 : 0 ; 
         //Caculate Total Price With Vat
         $totalWithVat = $vatTotalAmount + $request->total_with_discount ; 
-
+//dd($percentageTaxes);
         //// Begain DB Game 
         $entry = new MaintenanceEntry();
         $entry->code = $code;
@@ -148,13 +153,6 @@ class MaintenanceEntriesController extends Controller
         
     }
 
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param int $id
-     *
-     * @return Response
-     */
     public function deleteInvoiceItem(MaintenanceEntry $invoiceItem)
     {
         if (!(Auth::user()->hasPermission('Maintenance Invoice Items', 'Delete'))) {
@@ -181,6 +179,7 @@ class MaintenanceEntriesController extends Controller
             return back()->withErrors(['error_msg' => 'فشلت عملية حذف العنصر']);
         }
     }
+
 
     public function getByStorage(Request $request)
     {
