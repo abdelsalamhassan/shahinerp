@@ -20,6 +20,10 @@ Route::prefix('urgent')->group(function() {
 
 
     Route::get('downloadExcel' , 'CoronaVacationController@reportExcel');
+
+    Route::get('attendance', 'AttendanceCollectionController@index');
+    Route::post('attendance', 'AttendanceCollectionController@store');
+    Route::post('attendanceData', 'AttendanceCollectionController@upload');
    // Route::get('downloadAttachement' , 'CoronaVacationController@downloadAttachement');
 
 });
