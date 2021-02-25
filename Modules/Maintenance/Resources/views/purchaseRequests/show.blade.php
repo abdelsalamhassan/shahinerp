@@ -28,7 +28,7 @@
                 </div>
                 <div id="collapse_1" class="panel-wrapper collapse in">
                     <div class="panel-body">
-                        <div class="pills-struct">
+                        <div class="pills-struct" id="Tab">
                             <ul role="tablist" class="nav nav-pills nav-pills-rounded">
                                 <li @if(!old('service_description')) class="active" @endif role="presentation"><a
                                             aria-expanded="true" data-toggle="tab" role="tab"

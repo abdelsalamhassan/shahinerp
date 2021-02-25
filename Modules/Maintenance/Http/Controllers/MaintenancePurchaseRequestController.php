@@ -12,7 +12,9 @@ use Modules\Maintenance\Entities\MaintenanceItem;
 use Modules\Maintenance\Entities\maintenanceJobOrder;
 use Modules\Maintenance\Entities\MaintenanceMachine;
 use Modules\Maintenance\Entities\MaintenancePurchaseRequest;
+use Modules\Maintenance\Entities\MaintenancePurchaseRequestService;
 use Modules\Maintenance\Entities\MaintenanceRequest;
+use Modules\Maintenance\Entities\MaintenanceServiceInvoice;
 use Modules\Maintenance\Entities\MaintenanceServices;
 use Modules\Management\Entities\User;
 
@@ -111,7 +113,7 @@ class MaintenancePurchaseRequestController extends Controller
         $serviceGrouped = $this->serviceHistory($maintenancePurchaseRequest);
         $machines = MaintenanceMachine::all();
         $services = MaintenanceServices::all();
-//        dd($services);
+
         return view('maintenance::purchaseRequests.show', compact(['pageTitle', 'services','serviceGrouped','maintenancePurchaseRequest', 'storeItems', 'jobOrders', 'maintenanceRequests', 'itemGrouped','machines']));
 >>>>>>> waleeed
     }
@@ -338,10 +340,13 @@ class MaintenancePurchaseRequestController extends Controller
 =======
     private function itemHistory($maintenancePurchaseRequest)
     {
-        $itemsPurchased = $maintenancePurchaseRequest->items()->pluck('id');
+        $itemsPurchased = $maintenancePurchaseRequest->items()->pluck('item_id');
+
         $itemHistories = MaintenanceEntry::with(['MaintenanceInvoice.supplier', 'item'])->whereHas('MaintenanceInvoice', function ($query) {
             $query->where('is_finance_approved', 1);
         })->whereIn('item_id', $itemsPurchased)->latest()->get()->groupBy('item_id');
+
+//        dd($itemsPurchased ,$itemHistories );
         $data = [];
         foreach ($itemHistories as $itemHistory) {
             $steps = count($itemHistory) >= 3 ? 3 : count($itemHistory);
@@ -361,36 +366,38 @@ class MaintenancePurchaseRequestController extends Controller
             return $item->supplierName.$item->itemName;
         });
         $itemGrouped = $collectionUnique->groupBy('itemName');
-
         return $itemGrouped;
     }
     private function serviceHistory($maintenancePurchaseRequest)
     {
-//        $servicePurchased = $maintenancePurchaseRequest->services()->pluck('id');
-//        $serviceHistories = MaintenanceEntry::with(['MaintenanceInvoice.supplier', 'service'])->whereHas('MaintenanceInvoice', function ($query) {
-//            $query->where('is_finance_approved', 1);
-//        })->whereIn('service_id', $servicePurchased)->latest()->get()->groupBy('service_id');
-//        $data = [];
-//        foreach ($serviceHistories as $serviceHistory) {
-//            $steps = count($serviceHistory) >= 3 ? 3 : count($serviceHistory);
-//            for ($itration = 0; $itration < $steps; ++$itration) {
-//                array_push($data, (object) [
-//                                'entry_id' => $serviceHistory[$itration]->id,
-//                                'supplierName' => $serviceHistory[$itration]->MaintenanceInvoice->supplier->supplier_name_en.'/'.$serviceHistory[$itration]->MaintenanceInvoice->supplier->supplier_name_ar,
-//                                'serviceName' => $serviceHistory[$itration]->service->service_name,
-//                                'primaryPrice' => $serviceHistory[$itration]->primary_unit_price,
-//                                'secondaryPrice' => $serviceHistory[$itration]->secondary_unit_price,
-//                                'totalPrice' => $serviceHistory[$itration]->total_price,
-//                                'invoiceDate' => $serviceHistory[$itration]->MaintenanceInvoice->invoice_date,
-//                ]);
-//            }
-//        }
-//        $collectionUnique = collect($data)->unique(function ($item) {
-//            return $item->supplierName.$item->serviceName;
-//        });
-//        $serviceGrouped = $collectionUnique->groupBy('itemName');
-//
-//        return $serviceGrouped;
+        $servicePurchased = $maintenancePurchaseRequest->services()->pluck('service_id');
+//        dd($servicePurchased);
+        $serviceHistories = MaintenanceServiceInvoice::whereIn('service_id', $servicePurchased)->with(['MaintenanceInvoice.supplier', 'service'])->whereHas('MaintenanceInvoice', function ($query) {
+            $query->where('is_finance_approved', 1);
+        })->latest()->get()->groupBy('service_id');
+//        dd($servicePurchased , $serviceHistories );
+        $data = [];
+        foreach ($serviceHistories as $serviceHistory) {
+            $steps = count($serviceHistory) >= 3 ? 3 : count($serviceHistory);
+            for ($itration = 0; $itration < $steps; ++$itration) {
+                array_push($data, (object) [
+                                'service_id' => $serviceHistory[$itration]->id,
+                                'supplierName' => $serviceHistory[$itration]->MaintenanceInvoice->supplier->supplier_name_en.'/'.$serviceHistory[$itration]->MaintenanceInvoice->supplier->supplier_name_ar,
+                                'serviceName' => $serviceHistory[$itration]->service->service_name,
+                                'Quantity' => $serviceHistory[$itration]->s_unit_quantity,
+                                'UnitPrice' => $serviceHistory[$itration]->s_unit_quantity_price,
+                                'totalPrice' => $serviceHistory[$itration]->s_total_price,
+                                'invoiceDate' => $serviceHistory[$itration]->MaintenanceInvoice->invoice_date,
+                ]);
+            }
+        }
+        $collectionUnique = collect($data)->unique(function ($item) {
+            return $item->supplierName.$item->serviceName;
+        });
+        $serviceGrouped = $collectionUnique->groupBy('serviceName');
+//        dd($collectionUnique);
+
+        return $serviceGrouped;
     }
 >>>>>>> waleeed
 }

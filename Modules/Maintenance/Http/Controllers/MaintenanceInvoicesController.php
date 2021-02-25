@@ -526,7 +526,6 @@ class MaintenanceInvoicesController extends Controller
             $service->s_vat_total_price =  $totalWithVat;
             $service->save();
         }
-//        dd( $services->sum('s_invoice_discount') , $services->sum('s_discount'));
         /////  recalculate Invoice Price After Deduction  ////
         $purchaseInvoice->total_amount =  $entries->sum('total_price') + $services->sum('s_total_price');
         $purchaseInvoice->price_with_vat =  $entries->sum('price_with_taxes') + $services->sum('s_vat_total_price');

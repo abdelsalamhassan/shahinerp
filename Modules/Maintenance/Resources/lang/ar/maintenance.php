@@ -349,5 +349,49 @@ return [
     'entriesQuantity' => 'كمية الادخالات',
     'Light' => 'الوضع النهارى',
     'Dark' => ' الوضع الليلى ',
-    'DarkLight' => 'الوضع العادي'
+    'DarkLight' => 'الوضع العادي',
+
+    //     reports
+    'daily_entry' => 'المدخلات اليوميه',
+    'daily_issues' => 'المخرجات اليوميه',
+    'supplier' => 'الموردين',
+    'store_keeper' => 'أمين المستودع',
+    'machine_report' => 'تقرير ماكينه',
+    'location_report' => 'تقرير موقع',
+    'financial_management' => 'الأداره الماليه',
+    'actual_inventory' => 'الجرد الفعلى',
+    'issues_with_permission_exchange' => 'تقرير المخرجات بإذن الصرف',
+
+    'daily_entry_report' => 'تقرير المدخلات اليوميه',
+    'daily_issues_report' => 'تقرير المخرجات اليوميه',
+
+    'report_start_date' => 'تاريخ بداية التقرير',
+    'report_end_date' => 'تاريخ نهاية التقرير',
+    'excel' => 'إكسيل',
+    'total_report' => 'تقرير إجمالى',
+
+    'supplier_report' => 'تقرير مورد ',
+    'all' => 'الكـــــل' ,
+    'specific_period' => 'مدة محددة',
+    'total_supplier_invoices' => 'إجمالى فواتير مورد',
+    'store_keeper_report' => 'تقرير أمين المستودع ',
+    'machines' => 'الماكينات',
+    'machine_report' => 'تقرير ماكينه',
+
+    'locations' => 'المواقع',
+    'location_report' => 'تقرير موقع',
+    'location_name' => 'أسماء المواقع',
+
+    'the_manager_report_approving_the_invoice' => 'تقرير المدير الموافق على الفاتورة',
+    'financial_manager' => 'المدير المالى ',
+    'financial_management_report' => 'تقرير الأداره الماليه',
+    'actual_inventory_report_with_date' => 'الجرد الفعلى بالتاريخ',
+    'report_date' => 'تاريخ التقرير ',
+    'material_report' => 'تقرير المواد',
+    'issue_order_number' => 'رقم إذن الصرف ',
+    'issues_with_issue_order_number' => 'تقرير المخرجات بإذن الصرف',
+
+      'all_items' => 'كل الأصناف',
+
+
 ];

@@ -263,6 +263,9 @@
 
             if($(this).val()=="maintenancejobOrder")
             {
+
+
+
                 $('#TypeSelect2').empty();
                 $('#TypeSelect2').append(
                     '<label class="control-label mb-10 text-left">  {{__('maintenance::maintenance.JobNumber')}} </label>'+
@@ -274,7 +277,7 @@
                     '@endforelse'+
                     '</select>'
                 )
-                $('#jobNumber').select2();
+                $('#jobNumber2').select2();
             }
             else if($(this).val()=="maintenanceRequest")
             {
@@ -350,5 +353,16 @@
 
 
 >>>>>>> waleeed
+    });
+
+    $(document).ready(function(){
+        $('a[data-toggle="tab"]').on('show.bs.tab', function(e) {
+            localStorage.setItem('activeTab', $(e.target).attr('href'));
+        });
+        var activeTab = localStorage.getItem('activeTab');
+        if(activeTab){
+            $('#Tab a[href="' + activeTab + '"]').tab('show');
+            $('#Tab2 a[href="' + activeTab + '"]').tab('show');
+        }
     });
 </script>

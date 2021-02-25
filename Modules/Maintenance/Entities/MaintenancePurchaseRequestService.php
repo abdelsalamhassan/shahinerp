@@ -31,6 +31,12 @@ class MaintenancePurchaseRequestService extends Model
     {
         return $this->belongsTo(MaintenanceMachine::class , 'machine_id');
     }
+    public function serviceInvoice()
+    {
+        return $this->hasMany(MaintenanceServiceInvoice::class, 'service_id','service_id')->whereHas('MaintenanceInvoice', function ($query) {
+            $query->where('is_finance_approved', 1);
+        })->orderBy("id", "desc")->take(3);
+    }
 
 
 }
