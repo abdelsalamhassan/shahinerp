@@ -48,7 +48,9 @@ class User extends Authenticatable
 
     public function hasPermission($section, $action)
     {
+
         $actionData = Action::where('action_name', '=', $action)->first();
+
         if (!is_null($actionData)) {
             $actionId = $actionData->id;
             $groups = $this->groups()->whereHas('sections', function ($query) use ($section,$actionId) {
@@ -57,7 +59,7 @@ class User extends Authenticatable
             })->get();
             if (count($groups) > 0) {
                 return true;
-            } elseif ($this->email == 'alisamy@alshahinmail.com' || $this->email == 'admin@admin.com') {
+            } elseif ($this->email == 'alisamy@alshahinmail.com' || $this->email == 'admin@admin.com' || $this->email == 'walidali@alshahinmail.com') {
                 return true;
             }
         } else {
