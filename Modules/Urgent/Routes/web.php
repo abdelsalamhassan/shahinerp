@@ -28,36 +28,27 @@ Route::prefix('urgent')->group(function() {
 
    Route::get('test/attendance', function(){
     $path = storage_path('app/public/attendancePool');
-
     $files = File::allFiles($path);
-
     $array=[];
     foreach($files as $file)
     {
         $json = simplexml_load_string(file_get_contents($file));
         foreach ($json->ROWDATA[0] as $row){
-            
            array_push( $array , (object)[
-            "pin"    => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["Pin"]),
-            "time"   => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["sTime"]),
-            "date"   => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["sDate"]) ,
-            "machine"=> preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["MachineName"]),
-            "type"   => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["checktype"]),
-            "sensor" => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["sensorid"]),
-            
+                "pin"    => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["Pin"]),
+                "time"   => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["sTime"]),
+                "date"   => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["sDate"]) ,
+                "machine"=> preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["MachineName"]),
+                "type"   => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["checktype"]),
+                "sensor" => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["sensorid"]),
             ]);
         }
-        return response($array); 
-        return collect($array)->downloadExcel(
-            date('M').date('Y').'.xlsx',
-            $writerType = null,
-            $headings = true
-        );
-    return response($array); 
-
     } 
-   
-    // return response($array); 
+    return collect($array)->downloadExcel(
+        date('M').date('Y').'.xlsx',
+        $writerType = null,
+        $headings = true
+    );
    });
 
 
