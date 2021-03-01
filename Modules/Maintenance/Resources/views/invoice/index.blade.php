@@ -184,7 +184,7 @@
                                                         <i class="fa fa-folder-open"></i>
                                                     </button>
                                                 </a>
-                                                @if(!$invoice->is_saved && count($invoice->entryItems) == 0 )
+                                                @if(!$invoice->is_saved && count($invoice->entryItems) == 0  && count($invoice->services) == 0 )
                                                 <a href="{{url('/maintenance')}}/Invoices/{{$invoice->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
