@@ -17,8 +17,9 @@ class AttendanceCollectionController extends Controller
     {
         $path = storage_path('app/public/attendancePool');
         $files = File::allFiles($path);
+        $pageTitle = 'Import Punch Files';
         
-        return view('urgent::attendance.index',compact('files'));
+        return view('urgent::attendance.index',compact('files','pageTitle'));
     }
 
     /**
@@ -37,7 +38,12 @@ class AttendanceCollectionController extends Controller
      */
     public function store(Request $request)
     {
+        $request->validate([
+            'file' => 'required|file|mimes:xml|max:4096',
+        ]);
         dd($request->all());
+
+        
     }
 
      /**

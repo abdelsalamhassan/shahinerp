@@ -68,7 +68,7 @@
                                             <form class="inline-block frm_del_vClassification" method="post" action="{{url('/urgent')}}/attendanceData">
                                                 @csrf
                                                 @method('POST')
-                                                <input type="hidden" value="{{$file->getRealPath()}}">
+                                                <input type="hidden" name="attendanceFile" value="{{$file->getRealPath()}}">
                                                 <button type="button" class="btn btn-info btn-icon-anim btn-square btn-xsm result">
                                                     <i class="fa fa-upload"></i>
                                                 </button>
