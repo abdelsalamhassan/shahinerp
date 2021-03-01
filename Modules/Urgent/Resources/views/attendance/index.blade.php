@@ -1,78 +1,49 @@
 @extends('layouts.main')
+@section('addStyles')
+    <!-- Bootstrap Dropzone CSS-->
+    <link href="{{ asset('vendors/bower_components/dropzone/dist/dropzone.css') }}" rel="stylesheet" type="text/css">
+@endsection
 
 @section('pageContent')
 
-   {{--@include('maintenance::layouts._error')--}}
-    {{--Create New Unit --}}
-    <div class="col-md-12">
-        <div class="panel panel-default card-view border-panel">
-            <div class="refresh-container">
-                <div class="la-anim-1"></div>
-            </div>
-            <div class="panel-heading">
-                <div class="pull-left">
-                    <h6 class="panel-title txt-dark"> Upload Files</h6>
-                </div>
-                <div class="pull-right">
-                    <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
-                        <i class="zmdi zmdi-chevron-down"></i>
-                        <i class="zmdi zmdi-chevron-up"></i>
-                    </a>
-                </div>
-                <div class="clearfix"></div>
-            </div>
-            <div  id="collapse_1" class="panel-wrapper collapse in">
-                <div  class="panel-body">
-                    <div class="form-wrap">
-                        <form action="{{url('/urgent')}}/attendance/store" method="POST" enctype='multipart/form-data'>
-                            @csrf
-                            @method('POST')
+  
 
-                            <div class="form-group col-md-12 verify">
-                                <label class="control-label mb-10ext-right"></label>
-                                <div class="fileinput fileinput-new input-group" data-provides="fileinput">
-                                    <div class="form-control" data-trigger="fileinput"><i
-                                            class="glyphicon glyphicon-file fileinput-exists"></i> <span
-                                            class="fileinput-filename"></span></div>
-                                    <span class="input-group-addon fileupload btn btn-danger btn-anim btn-file"><i
-                                            class="fa fa-upload"></i> <span class="fileinput-new btn-text">Choose File </span>
-                                    <input type="file" name="file[]" multiple>
-                                    </span> 
-                                        <a href="#"
-                                           class="input-group-addon btn btn-danger btn-anim fileinput-exists"
-                                           data-dismiss="fileinput"><i class="fa fa-trash"></i><span
-                                           class="btn-text"> Remove</span>
-                                        </a>
+    <!-- Row -->
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="panel panel-default card-view">
+                <div class="panel-heading">
+                    <div class="pull-left">
+                        <h6 class="panel-title txt-dark">Upload Files</h6>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="panel-wrapper collapse in">
+                    <div class="panel-body">
+                        <div class="">
+                            <form action="attendance" class="dropzone" id="my-awesome-dropzone">
+                                @csrf
+                                @method('POST')
+                                <div class="fallback">
+                                    <input  name="file" type="file" multiple />
                                 </div>
-                                
-                            </div>
-                            <input type="file" name="file[]" id="file" multiple>
-
-
-                            <div class="form-group pt-30 col-md-2">
-                                <input type='submit' name='submit' value='Upload'>
-
-                                <button type="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button" value='Upload'> {{__('maintenance::maintenance.add')}}</button>
-                            </div>
-
-                        </form>
+                            </form>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+    <!-- /Row -->
                                  {{--Start Unit Index --}}
     <div class="col-sm-12">
         <div class="panel panel-default border-panel card-view">
             <div class="panel-heading">
                 <div class="pull-left">
-                    <h6 class="panel-title txt-dark">{{__('maintenance::maintenance.units')}}</h6>
+                    <h6 class="panel-title txt-dark">Attendance Files</h6>
                 </div>
                 <div class="clearfix"></div>
             </div><br>
-            {{--<div>--}}
-            {{--<button class="btn btn-primary "><a href="units/create">Add new unit</a></button>--}}
-            {{--</div>--}}
             <div class="panel-wrapper collapse in">
                 <div class="panel-body">
                     <div class="table-wrap">
@@ -119,6 +90,10 @@
 
 @endsection
 
+@section('addScripts')
+    <script src="{{asset('vendors/bower_components/dropzone/dist/dropzone.js')}}"></script>
+    <script src="{{asset('dist/js/dropzone-data.js')}}"></script>
+@endsection
 @section('addScripts')
     <script>
         $(document).ready(function(){

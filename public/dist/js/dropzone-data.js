@@ -4,7 +4,8 @@ $(function(){
 	Dropzone.options.myAwesomeDropzone = {
 		addRemoveLinks: true,
 		dictResponseError: 'Server not Configured',
-		acceptedFiles: ".png,.jpg,.jpeg,.gif,.bmp,.zip",
+		// acceptedFiles: "xml",
+		maxFilesize: 6 //MB
 	};
 });
 

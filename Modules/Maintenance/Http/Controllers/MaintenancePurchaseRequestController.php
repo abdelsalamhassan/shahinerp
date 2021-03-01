@@ -87,18 +87,6 @@ class MaintenancePurchaseRequestController extends Controller
         $jobOrders = maintenanceJobOrder::where('is_closed', 0)->get();
         $maintenanceRequests = MaintenanceRequest::whereNull('is_closed')->get();
         $maintenancePurchaseRequest->load([
-<<<<<<< HEAD
-            'items.maintenanceItem.itemPrimaryUnit',
-            'items.maintenanceItem.itemSecondaryUnit',
-            'items.maintenanceItem.entries.MaintenanceInvoice.supplier',
-        ]);
-        // dd($maintenancePurchaseRequest->items);
-        // $itemGrouped = $this->itemHistory($maintenancePurchaseRequest);
-
-        // $itemGrouped = 
-
-        return view('maintenance::purchaseRequests.show', compact(['pageTitle', 'maintenancePurchaseRequest', 'storeItems', 'jobOrders', 'maintenanceRequests']));
-=======
             // 'items.maintenanceItem.itemPrimaryUnit',
             // 'items.maintenanceItem.itemSecondaryUnit',
             // 'items.maintenanceItem.entries.MaintenanceInvoice.supplier',
@@ -115,7 +103,6 @@ class MaintenancePurchaseRequestController extends Controller
         $services = MaintenanceServices::all();
 
         return view('maintenance::purchaseRequests.show', compact(['pageTitle', 'services','serviceGrouped','maintenancePurchaseRequest', 'storeItems', 'jobOrders', 'maintenanceRequests', 'itemGrouped','machines']));
->>>>>>> waleeed
     }
 
     /**
@@ -335,9 +322,7 @@ class MaintenancePurchaseRequestController extends Controller
         }
     }
 
-<<<<<<< HEAD
    
-=======
     private function itemHistory($maintenancePurchaseRequest)
     {
         $itemsPurchased = $maintenancePurchaseRequest->items()->pluck('item_id');
@@ -395,9 +380,8 @@ class MaintenancePurchaseRequestController extends Controller
             return $item->supplierName.$item->serviceName;
         });
         $serviceGrouped = $collectionUnique->groupBy('serviceName');
-//        dd($collectionUnique);
+    //dd($collectionUnique);
 
         return $serviceGrouped;
     }
->>>>>>> waleeed
 }
