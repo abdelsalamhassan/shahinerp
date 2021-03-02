@@ -41,7 +41,7 @@ class AttendanceCollectionController extends Controller
         $request->validate([
             'file' => 'required|file|mimes:xml|max:4096',
         ]);
-        $xmlFile = $request->file->store('public/attendance');
+        $xmlFile = $request->file->store('public/attendancePool');
         dd($xmlFile);
 
         

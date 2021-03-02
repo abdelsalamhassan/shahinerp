@@ -1,5 +1,7 @@
 <?php
 
+use Illuminate\Support\Facades\Storage;
+
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -34,21 +36,27 @@ Route::prefix('urgent')->group(function() {
     {
         $json = simplexml_load_string(file_get_contents($file));
         foreach ($json->ROWDATA[0] as $row){
-           array_push( $array , (object)[
+            $array[] = (object)[
                 "pin"    => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["Pin"]),
                 "time"   => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["sTime"]),
                 "date"   => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["sDate"]) ,
                 "machine"=> preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["MachineName"]),
                 "type"   => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["checktype"]),
                 "sensor" => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["sensorid"]),
-            ]);
+            ];
         }
-    } 
-    return collect($array)->downloadExcel(
-        date('M').date('Y').'.xlsx',
-        $writerType = null,
-        $headings = true
-    );
+        unlink($file->getRealPath());
+    }
+    dd($array);
+    // Storage::put(date('M').date('Y').'.json',json_encode($array))->store('public/attendance');
+    Storage::disk('public/attendance')->put(date('M').date('Y').'.json', json_encode($array));
+
+    return "true"; 
+    // return collect($array)->downloadExcel(
+    //     date('M').date('Y').'.xlsx',
+    //     $writerType = null,
+    //     $headings = true
+    // );
    });
 
 
