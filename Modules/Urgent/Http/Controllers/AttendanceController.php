@@ -7,7 +7,7 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\File;
 
-class AttendanceCollectionController extends Controller
+class AttendanceController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -15,7 +15,7 @@ class AttendanceCollectionController extends Controller
      */
     public function index()
     {
-        $path = storage_path('app/public/attendancePool');
+        $path = storage_path('app/public/attendance');
         $files = File::allFiles($path);
         $pageTitle = 'Import Punch Files';
         
@@ -42,7 +42,7 @@ class AttendanceCollectionController extends Controller
             'file' => 'required|file|mimes:xml|max:4096',
         ]);
         $xmlFile = $request->file->store('public/attendancePool');
-        dd($xmlFile);
+        return response()->json(200);
 
         
     }
@@ -52,9 +52,28 @@ class AttendanceCollectionController extends Controller
      * @param Request $request
      * @return Response
      */
-    public function upload(Request $request)
+    public function processing(Request $request)
     {
-        dd($request->all());
+        $path = storage_path('app/public/attendancePool');
+        $files = File::allFiles($path);
+        $array=[];
+        foreach($files as $file)
+        {
+            $json = simplexml_load_string(file_get_contents($file));
+            foreach ($json->ROWDATA[0] as $row){
+                $array[] = (object)[
+                    "pin"    => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["Pin"]),
+                    "time"   => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["sTime"]),
+                    "date"   => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["sDate"]) ,
+                    "machine"=> preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["MachineName"]),
+                    "type"   => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["checktype"]),
+                    "sensor" => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["sensorid"]),
+                ];
+            }
+            unlink($file->getRealPath());
+        }
+        Storage::put('public/attendance/'.date('M').date('Y').'.json',  json_encode($array));
+        return back(); 
     }
 
     /**
