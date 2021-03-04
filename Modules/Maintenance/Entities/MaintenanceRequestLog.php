@@ -5,9 +5,10 @@ namespace Modules\Maintenance\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
+
 class MaintenanceRequestLog extends Model
 {
-    use SoftDelets ; 
+    use SoftDeletes; 
     protected $fillable = [];
 
     

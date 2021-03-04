@@ -245,6 +245,7 @@ return [
     'choose_emp' => 'Choose Receiver Employee',
     'recived_by' => 'Recieved BY',
     'received_by' => 'Recieved BY',
+    'received_at' => 'Recieved At',
     'received' => 'Recieved',
     'closed_at' => 'Closed At',
     'closed_by' => 'Closed By',
