@@ -258,7 +258,7 @@ class MaintenanceRequestsController extends Controller
             if ($maintenanceRequest->is_accepted == 1) {
                 return back()->with('success_msg', 'Maintenance Request Is Accepted');
             } elseif ($maintenanceRequest->is_accepted == 0) {
-                return redirect()->route('maintenance/requests')->with('success_msg', 'Maintenance Request Is Rejected');
+                return redirect('maintenance/requests')->with('success_msg', 'Maintenance Request Is Rejected');
             }
         } else {
             return back()->withErrors(['error_msg' => 'Failure In Updating Closed Maintenance Request Create New One']);
