@@ -30,7 +30,8 @@ class IssuesReport extends Resource
                     ? $this->issued_for->plate_number
                     : $this->issued_for->vehicle->plate_number
 
-                :__('vms::vehicle.workshop')
+                :__('vms::vehicle.workshop'),
+            "Notes"             => $this->issue_notes
         ];
     }
 }
