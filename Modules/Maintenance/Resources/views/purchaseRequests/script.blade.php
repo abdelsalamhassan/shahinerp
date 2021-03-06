@@ -137,7 +137,7 @@
                                     <thead class="bg-warning txt-light">\
                                         <tr>\
                                             <th class="second_head_table" colspan="6">\
-                                                <strong>{{$item->maintenanceItem->item_name_en}}</strong>\
+                                                <strong>{{$purchaseItem->maintenanceItem->item_name_en}}</strong>\
                                             </th>\
                                         </tr>\
                                     </thead>\
@@ -151,7 +151,7 @@
                                         </tr>\
                                     </thead>\
                                     <tbody>\
-                                        @forelse($item->maintenanceItem->entries->take(-3) as $entry)\
+                                        @forelse($purchaseItem->maintenanceItem->entries->take(-3) as $entry)\
                                             <tr class="info">\
                                                 <td>{{$entry->MaintenanceInvoice->supplier->supplier_name_en}}</td>\
                                                 <td>{{$entry->primary_unit_price}}</td>\
@@ -173,6 +173,7 @@
         $('table.purchaseItem tbody').on('click', 'button.purchaseItemHistory', function () {
             var tr =  $(this).closest('tr');
             var row = $(this).closest('table.purchaseItem').DataTable().row( tr );
+            
             // var addressInfo = JSON.parse(localStorage.getItem('customerAddress'));
             // const address = addressInfo.find( ({ AddressID }) => AddressID == addressID );
 
