@@ -85,8 +85,8 @@ class AreasController extends Controller
     public function edit(Area $area)
     {
         $pageTitle = 'Edit Area';
-
-        return view('management::areas.edit' , compact('pageTitle'));
+        $factories = Factory::all();
+        return view('management::areas.edit' , compact('pageTitle','area','factories'));
     }
 
     /**
