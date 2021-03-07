@@ -2,7 +2,6 @@
 
 namespace Modules\Maintenance\Http\Controllers;
 
-use App\Tax;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
@@ -16,6 +15,7 @@ use Modules\Maintenance\Entities\MaintenanceUnit;
 use Modules\Maintenance\Entities\MaintenanceInvoice;
 use Modules\Maintenance\Entities\MaintenanceStorage;
 use Modules\Maintenance\Entities\MaintenanceSupplier;
+use Modules\Management\Entities\Tax;
 use Modules\Maintenance\Entities\MaintenanceInvoiceTax;
 use Modules\Maintenance\Entities\MaintenancePurchaseRequest;
 

@@ -2,7 +2,7 @@
 
 namespace Modules\Maintenance\Entities;
 
-use App\Tax;
+use Modules\Management\Entities\Tax;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 

@@ -2,7 +2,7 @@
 
 namespace Modules\Maintenance\Http\Controllers;
 
-use App\Tax;
+use Modules\Management\Entities\Tax;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;

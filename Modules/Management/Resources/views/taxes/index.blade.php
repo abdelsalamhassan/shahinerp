@@ -23,7 +23,7 @@
                     <div  class="panel-body">
                         <div class="form-wrap">
 
-                            <form action="{{url('/taxes')}}" method="POST" >
+                            <form action="{{url('/management')}}/taxes" method="POST" >
                                 @csrf
                                 @method('POST')
 
@@ -97,12 +97,12 @@
                                             <td>{{$tax->tax_type}}</td>
                                         <td>{{$tax->tax}}</td>
                                         <td>
-                                            <a href="{{url('/taxes')}}/{{$tax->id}}/edit">
+                                            <a href="{{url('/management')}}/taxes/{{$tax->id}}/edit">
                                                 <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                     <i class="fa fa-pencil"></i>
                                                 </button>
                                             </a>
-                                            <form class="inline-block frm_del_vClassification" method="post" action="{{url('/taxes')}}/{{$tax->id}}">
+                                            <form class="inline-block frm_del_vClassification" method="post" action="{{url('/management')}}/taxes/{{$tax->id}}">
                                                 @csrf
                                                 @method('DELETE')
                                                 <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm result">

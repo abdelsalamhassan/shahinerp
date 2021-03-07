@@ -5,7 +5,7 @@ namespace Modules\Maintenance\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Management\Entities\User;
-use App\Tax;
+use Modules\Management\Entities\Tax;
 
 
 class MaintenanceEntry extends Model
