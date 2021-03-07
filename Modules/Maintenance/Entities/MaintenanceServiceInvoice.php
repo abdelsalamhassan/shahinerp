@@ -13,6 +13,15 @@ class MaintenanceServiceInvoice extends Model
 use SoftDeletes;
     protected $guarded = [];
 
+    public function issues()
+    {
+        return $this->hasMany(MaintenanceServiceIssue::class, 'service_invoice_id');
+    }
+    public function allocations()
+    {
+        return $this->hasMany(MaintenanceAllocation::class, 'service_invoice_id')->where('s_available_quantity', '<>', '0');
+    }
+
     public function service()
     {
         return $this->belongsTo(MaintenanceServices::class, 'service_id');

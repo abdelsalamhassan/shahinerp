@@ -357,6 +357,7 @@ class MaintenanceInvoicesController extends Controller
 
     public function approveMaintenanceInvoice(Request $request, MaintenanceInvoice $purchaseInvoice)
     {
+
         if(!(
                  $purchaseInvoice->is_saved && (
                  ((!$purchaseInvoice->is_finance_approved) && Auth::user()->hasPermission('Maintenance Invoice Finance Approval', 'Update'))
@@ -386,13 +387,16 @@ class MaintenanceInvoicesController extends Controller
                 /// Make Item Transaction If Approval == True 
                 if ($request->is_approved) {
                     foreach ($entries as $entry) {
+
                         $entry->is_approved = $request->is_approved;
                         $entry->available_primary_quantity = $entry->primary_unit_quantity;
                         $entry->available_secondary_quantity = $entry->secondary_unit_quantity;
                         $entry->save();
                     }
                     foreach ($services as $service) {
+
                         $service->s_is_approved = $request->is_approved;
+                        $service->s_available_quantity = $service->s_unit_quantity;
                         $service->save();
                     }
                     

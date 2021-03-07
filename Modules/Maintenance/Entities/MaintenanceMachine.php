@@ -12,6 +12,10 @@ class MaintenanceMachine extends Model
     use SoftDeletes ; 
     protected $guarded = [];
 
+    public function serviceIssue()
+    {
+        return $this->belongsTo(MaintenanceServiceIssue::class,'service_invoice_id');
+    }
     public function items()
     {
         return $this->hasMany(MaintenanceItem::class);

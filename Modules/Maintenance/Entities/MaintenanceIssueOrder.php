@@ -24,6 +24,10 @@ class MaintenanceIssueOrder extends Model
     {
         return $this->hasMany(MaintenanceIssue::class,'issue_order_id');
     }
+    public function serviceIssues()
+    {
+        return $this->hasMany(MaintenanceServiceIssue::class,'issue_order_id');
+    }
 
     public function dailyIssues()
     {

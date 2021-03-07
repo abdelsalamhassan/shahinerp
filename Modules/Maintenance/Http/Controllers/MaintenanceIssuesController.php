@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\DB;
 use Modules\Maintenance\Entities\MaintenanceEntry;
 use Modules\Maintenance\Entities\MaintenanceIssue;
 use Modules\Maintenance\Entities\MaintenanceIssueOrder;
+use Modules\Maintenance\Entities\MaintenanceServiceIssue;
 
 //use Carbon\Carbon;
 
@@ -92,6 +93,7 @@ class MaintenanceIssuesController extends Controller
             $issueOrder->saved_by = Auth::id();
             $issueOrder->saved_at = Carbon::now();
         }
+           dd($issueOrder->price);
         if ($issueOrder->save()) {
             return back()->with('success_msg', 'تمت عملية حفظ المخرجات بنجاح');
         } else {
