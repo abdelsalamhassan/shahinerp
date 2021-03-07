@@ -23,16 +23,15 @@
                             <li role="presentation" @if(old('service_description')) class="active" @endif><a data-toggle="tab" id="tab_request_service" role="tab" href="#tab_services" aria-expanded="false">Services</a></li>
                         </ul>
                         <div class="tab-content">
-
                             <div id="tab_items" class="tab-pane fade @if(!old('service_description')) active in @endif" role="tabpanel">
                                 <div class="col-md-12">
                                     <div class="table-wrap">
                                         <div class="table-responsive">
-                                            <table id="datable_1"
-                                                   class="table table-condensed table-hover table-bordered display txt-center">
+                                            <table id="datable_1" class="table purchaseItem table-condensed table-hover table-bordered display txt-center" >
                                                 <thead class="bg-primary txt-light">
                                                 <tr>
                                                     <th>#</th>
+                                                    <th>{{__('maintenance::maintenance.alpha_code')}}</th>
                                                     <th>{{__('maintenance::maintenance.item')}}</th>
                                                     <th>{{__('maintenance::maintenance.photo')}}</th>
                                                     <th>{{__('maintenance::maintenance.quantity')}}</th>
@@ -42,23 +41,18 @@
                                                     <th>{{__('maintenance::maintenance.added_at')}} </th>
                                                     <th>{{__('maintenance::maintenance.notes')}}</th>
                                                     <th>{{__('maintenance::maintenance.options')}}</th>
+                                                    <th class="hide">{{__('maintenance::maintenance.options')}}</th>
                                                 </tr>
                                                 </thead>
-
+                
                                                 <tbody>
                                                 @forelse($maintenancePurchaseRequest->items as $item)
                                                     <tr>
                                                         <td>{{$loop->iteration}}</td>
+                                                        <td>{{ $item->maintenanceItem->alpha_code}}</td>
                                                         <td>{{ $item->maintenanceItem->item_name_en}}</td>
                                                         <td>
-                                                            <div class="col-md-6 offset-md-3 book-desc">
-                                                                <div class="card" style="transform: scale(1.2);">
-                                                                    <img class="card-img-top"
-                                                                         src="{{ url(Storage::url($item->MaintenanceItem->item_image)) }}"
-                                                                         class="img-thumbnail"
-                                                                         style="width: 80px;hight:80px;">
-                                                                </div>
-                                                            </div>
+                                                            <img src="{{ url(Storage::url($item->MaintenanceItem->item_image)) }}" class="img-responsive img-rounded" style="width: 80px;height:80px;" loading=lazy>
                                                         </td>
                                                         <td>{{ $item->quantity }}</td>
                                                         <td>{{ $item->stock_quantity }}</td>
@@ -66,68 +60,70 @@
                                                         <td>{{ $item->user->name }}</td>
                                                         <td>{{ $item->created_at }}</td>
                                                         <td>{{ $item->item_notes }}</td>
-
                                                         <td>
                                                             @if( !($maintenancePurchaseRequest->is_saved))
-                                                                <form class="inline-block frm_del_vClassification"
-                                                                      method="post"
-                                                                      action="{{url('/maintenance')}}/PurchaseRequestItem/{{ @$item->id }}">
+                                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/PurchaseRequestItem/{{ @$item->id }}">
                                                                     @csrf
                                                                     @method('delete')
-                                                                    <button type="button"
-                                                                            class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
+                                                                    <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
                                                                         <i class="fa fa-trash"></i>
                                                                     </button>
                                                                 </form>
                                                             @else
                                                                 {{'--'}}
                                                             @endif
+                                                            <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm purchaseItemHistory">
+                                                                <i class="fa fa-spin fa-bars"></i>
+                                                            </button>
                                                         </td>
+                                                        <td class="hide" id="{{$item->maintenanceItem->alpha_code}}">{{ $item->maintenanceItem->entries->take(-3) }}</td>
                                                     </tr>
                                                 @empty
                                                 @endforelse
-
+                
                                                 </tbody>
                                             </table>
                                         </div>
                                     </div>
                                 </div>
-                                @forelse($itemGrouped as $key=>$items)
-                                    <div class="table-wrap mt-40">
-                                        <div class="table-responsive">
-                                            <table class="table table-condensed table-hover table-bordered display txt-center">
-                                                <thead>
-                                                <tr>
-                                                    <th class="second_head_table" colspan="6" style="text-align:center;border-left:2px solid #ccc;" >
-                                                        <b>{{$key}}</b>
-
-                                                    </th>
-                                                </tr>
-                                                </thead>
-                                                <thead>
-                                                <tr>
-                                                    <th>Supplier</th>
-                                                    <th>Item</th>
-                                                    <th>Primary Price</th>
-                                                    <th>Secondary Price</th>
-                                                    <th>Total Price</th>
-                                                    <th>Invoice Date</th>
-                                                </tr>
-                                                </thead>
-                                                @forelse($items as $item)
+                                @forelse($maintenancePurchaseRequest->items as $purchaseItem)
+                                    <div class="row col-md-12">
+                                        <div class="table-wrap mt-40">
+                                            <div class="table-responsive">
+                                                <table class="table table-condensed table-hover table-bordered display txt-center">
+                                                    <thead class="bg-success txt-light">
+                                                        <tr>
+                                                            <th class="second_head_table" colspan="6">
+                                                                <strong>{{$purchaseItem->maintenanceItem->item_name_en}}</strong>
+                                                            </th>
+                                                        
+                                                        </tr>
+                                                    </thead>
+                                                    <thead>
+                                                        <tr>
+                                                            <th>Supplier</th>
+                                                            <th>Primary Price</th>
+                                                            <th>Secondary Price</th>
+                                                            <th>Total Price</th>
+                                                            <th>Invoice Date</th>
+                                                        </tr>
+                                                    </thead>
                                                     <tbody>
-                                                    <tr>
-                                                        <td>{{$item->supplierName}}</td>
-                                                        <td>{{$item->itemName}}</td>
-                                                        <td>{{$item->primaryPrice}}</td>
-                                                        <td>{{$item->secondaryPrice}}</td>
-                                                        <td>{{$item->totalPrice}}</td>
-                                                        <td>{{$item->invoiceDate}}</td>
-                                                    </tr>
+                                                        @forelse($purchaseItem->maintenanceItem->entrySupplier as $entry)
+
+                                                            <tr class="info">
+                                                                <td>{{$entry->MaintenanceInvoice->supplier->supplier_name_en}}</td>
+                                                                <td>{{$entry->primary_unit_price}}</td>
+                                                                <td>{{$entry->secondary_unit_price}}</td>
+                                                                <td>{{$entry->total_price}}</td>
+                                                                <td>{{$entry->MaintenanceInvoice->invoice_date}}</td>
+                                                                <td>{{$entry->created_at}}</td>
+                                                            </tr>
+                                                        @empty
+                                                        @endforelse
                                                     </tbody>
-                                                @empty
-                                                @endforelse
-                                            </table>
+                                                </table>
+                                            </div>
                                         </div>
                                     </div>
                                 @empty
@@ -218,8 +214,6 @@
                             </div>
                         </div>
                     </div>
-
-
 
                     <hr class="light-grey-hr" />
                     <div class="row">

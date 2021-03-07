@@ -1,13 +1,12 @@
 <?php
 
-namespace Modules\Urgent\Http\Controllers;
+namespace Modules\Management\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\File;
 
-class AttendanceCollectionController extends Controller
+class FactoriesController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -15,11 +14,7 @@ class AttendanceCollectionController extends Controller
      */
     public function index()
     {
-        $path = storage_path('app/public/attendancePool');
-        $files = File::allFiles($path);
-        $pageTitle = 'Import Punch Files';
-        
-        return view('urgent::attendance.index',compact('files','pageTitle'));
+        return view('management::index');
     }
 
     /**
@@ -28,7 +23,7 @@ class AttendanceCollectionController extends Controller
      */
     public function create()
     {
-        return view('urgent::create');
+        return view('management::create');
     }
 
     /**
@@ -38,22 +33,7 @@ class AttendanceCollectionController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
-            'file' => 'required|file|mimes:xml|max:4096',
-        ]);
-        dd($request->all());
-
-        
-    }
-
-     /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Response
-     */
-    public function upload(Request $request)
-    {
-        dd($request->all());
+        //
     }
 
     /**
@@ -63,7 +43,7 @@ class AttendanceCollectionController extends Controller
      */
     public function show($id)
     {
-        return view('urgent::show');
+        return view('management::show');
     }
 
     /**
@@ -73,7 +53,7 @@ class AttendanceCollectionController extends Controller
      */
     public function edit($id)
     {
-        return view('urgent::edit');
+        return view('management::edit');
     }
 
     /**

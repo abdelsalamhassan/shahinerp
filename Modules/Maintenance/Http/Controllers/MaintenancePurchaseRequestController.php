@@ -82,7 +82,6 @@ class MaintenancePurchaseRequestController extends Controller
             abort(403);
         }
         $pageTitle = __('maintenance::maintenance.PRItems');
-
         $storeItems = MaintenanceItem::with(['itemPrimaryUnit', 'itemSecondaryUnit'])->get();
         $jobOrders = maintenanceJobOrder::where('is_closed', 0)->get();
         $maintenanceRequests = MaintenanceRequest::whereNull('is_closed')->get();
@@ -91,11 +90,10 @@ class MaintenancePurchaseRequestController extends Controller
             // 'items.maintenanceItem.itemSecondaryUnit',
             // 'items.maintenanceItem.entries.MaintenanceInvoice.supplier',
             // 'items.maintenanceItem.lastEntries',
-            'items.entryItems',
+            'items.MaintenanceItem',
             'services.services',
             'services.machines',
         ]);
-
 //         dd($maintenancePurchaseRequest);
         $itemGrouped = $this->itemHistory($maintenancePurchaseRequest);
         $serviceGrouped = $this->serviceHistory($maintenancePurchaseRequest);

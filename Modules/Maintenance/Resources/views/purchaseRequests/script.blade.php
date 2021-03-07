@@ -1,4 +1,3 @@
-<<<<<<< HEAD
   {{----------------------  delete department ------------------------------------}}
 
   <script>
@@ -14,11 +13,6 @@
         //                 }
 
         // localStorage.setItem('Addresses', JSON.stringify(response));
-=======
-<script>
-    $(document).ready(function(){
-
->>>>>>> waleeed
 
         $('button#btn_purchase_attachment').click(function () {
             $('div#purchase_attachment_modal').modal();
@@ -66,47 +60,6 @@
         });
 
         // Select PR Item Type
-<<<<<<< HEAD
-            $('#PRType').on('change',function(){
-
-                if($(this).val()=="maintenancejobOrder")
-                {
-                    $('#TypeSelect').empty();
-                    $('#TypeSelect').append(
-                                                '<label class="control-label mb-10 text-left">  {{__('maintenance::maintenance.JobNumber')}} </label>'+
-                                                '<select name="jobNumber" id="jobNumber" class="select2 form-control">'+
-                                                '<option value="">{{__('maintenance::maintenance.ChooseJobOrder')}}</option>'+
-                                                '@forelse($jobOrders as $job)'+
-                                                '<option value="{{$job->id}}">{{$job->job_order_number." ".$job->location->ar_name.' '.$job->location->en_name }}</option>'+
-                                                '@empty'+
-                                                '@endforelse'+
-                                                '</select>'
-                                            )
-                    $('#jobNumber').select2();
-                }
-                else if($(this).val()=="maintenanceRequest")
-                {
-                    $('#TypeSelect').empty();
-                    $('#TypeSelect').append(
-                                                '<label class="control-label mb-10 text-left">  {{__('maintenance::maintenance.RequestNumber')}} </label>'+
-                                                '<select name="requestNumber" id="requestNumber" class="select2 form-control">'+
-                                                '<option value="">{{__('maintenance::maintenance.ChooseMaintenanceRequests')}}</option>'+
-                                                '@forelse($maintenanceRequests as $request)'+
-                                                '<option value="{{$request->id}}">{{ $request->request_number }}</option>'+
-                                                '@empty'+
-                                                '@endforelse'+
-                                                '</select>'
-                                            )
-                    $('#requestNumber').select2();
-                }
-                else
-                {
-                    $('#TypeSelect').empty();
-                }
-            });
-        // END Select  PR Item Type
-
-=======
         $('#PRType').on('change',function(){
 
             if($(this).val()=="maintenancejobOrder")
@@ -147,7 +100,6 @@
 
         });
         // END Select  PR Item Type
->>>>>>> waleeed
         $(document).on('change', '#store_item_id', function () {
             var item = $('#store_item_id').val();
             $('#units').attr('disabled');
@@ -164,18 +116,10 @@
                 },
                 success: function (response) {
                     $("#stock_quantity").val(response.secondary_quantity),
-<<<<<<< HEAD
                     $("#units").removeAttr('disabled');
                     $('#units').append($("<option />").val(response.item_primary_unit.unit_name_en).text(response.item_primary_unit.unit_name_en)),
                     $('#units').append($("<option />").val(response.item_secondary_unit.unit_name_en).text(response.item_secondary_unit.unit_name_en)),
                     $("#units").select2()
-=======
-                        $("#units").removeAttr('disabled');
-                    $('#units').append($("<option />").val(response.item_primary_unit.unit_name_en).text(response.item_primary_unit.unit_name_en)),
-                        $('#units').append($("<option />").val(response.item_secondary_unit.unit_name_en).text(response.item_secondary_unit.unit_name_en)),
-                        $("#units").select2()
-
->>>>>>> waleeed
                 },
                 error: function (){
 
@@ -183,7 +127,6 @@
             });
         });
 
-<<<<<<< HEAD
         
         function historyTable () {         
             var itemHistory =  
@@ -194,7 +137,7 @@
                                     <thead class="bg-warning txt-light">\
                                         <tr>\
                                             <th class="second_head_table" colspan="6">\
-                                                <strong>{{$item->maintenanceItem->item_name_en}}</strong>\
+                                                <strong>{{$purchaseItem->maintenanceItem->item_name_en}}</strong>\
                                             </th>\
                                         </tr>\
                                     </thead>\
@@ -208,7 +151,7 @@
                                         </tr>\
                                     </thead>\
                                     <tbody>\
-                                        @forelse($item->maintenanceItem->entries->take(-3) as $entry)\
+                                        @forelse($purchaseItem->maintenanceItem->entries->take(-3) as $entry)\
                                             <tr class="info">\
                                                 <td>{{$entry->MaintenanceInvoice->supplier->supplier_name_en}}</td>\
                                                 <td>{{$entry->primary_unit_price}}</td>\
@@ -230,6 +173,7 @@
         $('table.purchaseItem tbody').on('click', 'button.purchaseItemHistory', function () {
             var tr =  $(this).closest('tr');
             var row = $(this).closest('table.purchaseItem').DataTable().row( tr );
+            
             // var addressInfo = JSON.parse(localStorage.getItem('customerAddress'));
             // const address = addressInfo.find( ({ AddressID }) => AddressID == addressID );
 
@@ -253,7 +197,6 @@
     //////end of fa45a///////////
 
         
-=======
 
         //-----------------------------------------       Service Script                   -----------------------------------------------//
         $('#machine').hide();
@@ -352,7 +295,6 @@
         })
 
 
->>>>>>> waleeed
     });
 
     $(document).ready(function(){
