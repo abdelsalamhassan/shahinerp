@@ -2,9 +2,11 @@
 
 namespace Modules\Management\Http\Controllers;
 
+use Illuminate\Validation\Rule;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Modules\Management\Entities\Factory;
 
 class FactoriesController extends Controller
 {
@@ -14,7 +16,10 @@ class FactoriesController extends Controller
      */
     public function index()
     {
-        return view('management::index');
+        $pageTitle = 'Factory';
+        $factories = Factory::all();
+//        dd($pageTitle);
+        return view('management::factories.index', compact(['pageTitle','factories']));
     }
 
     /**
@@ -23,7 +28,8 @@ class FactoriesController extends Controller
      */
     public function create()
     {
-        return view('management::create');
+        $pageTitle = 'Create Factory';
+        return view('management::factories.create', compact('pageTitle'));
     }
 
     /**
@@ -33,7 +39,27 @@ class FactoriesController extends Controller
      */
     public function store(Request $request)
     {
-        //
+
+        $request->validate([
+             'ar_name' => 'required|string|unique:factories',
+             'en_name' => 'required|string|unique:factories',
+             'code' => 'required|string|unique:factories',
+        ]);
+
+        $factory = new Factory();
+
+        $factory->ar_name = $request->ar_name;
+        $factory->en_name = $request->en_name;
+        $factory->code = $request->code;
+        $factory->note = $request->note;
+        if ($factory->save()){
+            return redirect('/management/factories')->with('success_msg','تمت عملية الأضافه بنجاح');
+        }else
+        {
+            return back()->withErrors(['error_msg' => 'Failed Added Factory'])->withInput($request->all());
+        }
+
+
     }
 
     /**
@@ -51,9 +77,11 @@ class FactoriesController extends Controller
      * @param int $id
      * @return Response
      */
-    public function edit($id)
+    public function edit(Factory $factory)
     {
-        return view('management::edit');
+
+        $pageTitle = 'Edit Factory';
+        return view('management::factories.edit' , compact('pageTitle','factory'));
     }
 
     /**
@@ -62,9 +90,42 @@ class FactoriesController extends Controller
      * @param int $id
      * @return Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, Factory $factory)
     {
-        //
+        $request->validate([
+            'ar_name' => [
+                'required',
+                'string',
+                Rule::unique('factories')->ignore($factory->id),
+            ],
+            'en_name' => [
+                'required',
+                'string',
+                Rule::unique('factories')->ignore($factory->id),
+            ],
+            'code' => [
+                'required',
+                'string',
+                Rule::unique('factories')->ignore($factory->id),
+            ],
+        ]);
+
+        $factory-> ar_name = $request-> ar_name ;
+        $factory-> en_name = $request-> en_name ;
+        $factory-> code    = $request-> code ;
+        $factory-> note    = $request-> note ;
+
+        if ($factory->save())
+        {
+            return redirect(url('/management/factories'))->with('success_msg','تمت عملية التعديل بنجاح');
+        }
+        else
+        {
+            return back()->withErrors('error_msg','فشلت عملية التعديل')->withErrors($request->input());
+        }
+
+
+
     }
 
     /**
@@ -72,8 +133,13 @@ class FactoriesController extends Controller
      * @param int $id
      * @return Response
      */
-    public function destroy($id)
+    public function destroy(Factory $factory)
     {
-        //
+        if($factory->delete()){
+            return back()->with('success_msg','تمت عملية الحذف بنجاح');
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+        }
+
     }
 }

@@ -84,4 +84,21 @@ Route::prefix('management')->middleware(['auth','isActive'])->group(function() {
     Route::get('/taxes/{tax}/edit', 'TaxController@edit');
     Route::put('/taxes/{tax}', 'TaxController@update');
     Route::delete('/taxes/{tax}','TaxController@destroy');
+    /*        Begin Factories Routes               */
+    Route::get('/factories' , 'FactoriesController@index');
+    Route::post('/factories' , 'FactoriesController@store');
+    Route::get('/factories/create' , 'FactoriesController@create');
+    Route::get('/factories/{factory}/edit' , 'FactoriesController@edit');
+    Route::put('/factories/{factory}' , 'FactoriesController@update');
+    Route::delete('/factories/{factory}' , 'FactoriesController@destroy');
+    /*        End Factories Routes                 */
+
+    /*        Begin Areas Routes                   */
+    Route::get('/areas' , 'AreasController@index');
+    Route::post('/areas' , 'AreasController@store');
+    Route::get('/areas/create' , 'AreasController@create');
+    Route::get('/areas/{area}/edit' , 'AreasController@edit');
+    Route::put('/areas/{area}' , 'AreasController@update');
+    Route::delete('/areas/{area}' , 'AreasController@destroy');
+    /*        End Areas Routes                     */
 });
