@@ -32,6 +32,19 @@
                 $('div#modal_issue_free_qty').modal();
             }
         });
+        $('body').on('click','button.btn_s_issue_free_qty',function () {
+            var service_invoice_id = parseInt($(this).parent().find('input.hid_service_id').val());
+            var s_qty = parseFloat($(this).parent().find('input.s_hid_free_qty').val());
+            if (isNaN(service_invoice_id) || isNaN(s_qty) || service_invoice_id < 0.0001 || s_qty < 0.0001) {
+                showError('خطا', 'خطا فى بيانات الخدمه ')
+            } else {
+                $('select#service_invoice_id option').attr('disabled', true);
+                $("select#service_invoice_id option[value='" + service_invoice_id + "']").attr('disabled', false);
+                $('select#service_invoice_id').val(service_invoice_id).select2().trigger('change');
+                $('input#service_quantity').attr('max', s_qty).val(s_qty);
+                $('div#modal_s_issue_free_qty').modal();
+            }
+        });
 
 
         $('body').on('click','button.btn_return_qty',function () {

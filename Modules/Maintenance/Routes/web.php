@@ -167,8 +167,11 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     /* Store Items Issues */
     //<editor-fold>
     Route::post('issueFreeMaterial/{issueOrder}', 'MaintenanceIssuesController@issueTransactions');
+    Route::post('serviceIssueFreeMaterial/{issueOrder}', 'MaintenanceServiceIssueController@serviceissueTransactions');
+
     Route::post('issueOrders/{issueOrder}/save', 'MaintenanceIssuesController@issuesSaved');
     Route::delete('issueFreeMaterial/{issue}', 'MaintenanceIssuesController@removeIssue');
+    Route::delete('issueFreeService/{issue}', 'MaintenanceServiceIssueController@removeServiceIssue');
     //</editor-fold>
 
     /* Store Items Allocation  */
