@@ -54,7 +54,7 @@
                                                 @if($maintenanceRequest->is_received)
                                                     <tr>
                                                         <th style="width:10%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.received_by')}}</th>
-                                                        <td style="width:15%;direction: ltr !important;" >{{$maintenanceRequest->formanReceive->name }}</td>
+                                                        <td style="width:15%;direction: ltr !important;" >{{$maintenanceRequest->formanReceiver->name }}</td>
                                                         <th style="width:10%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.received_at')}}</th>
                                                         <td style="width:15%;direction: ltr !important;" >{{$maintenanceRequest->received_at }}</td>
                                                         @if($maintenanceRequest->is_closed)

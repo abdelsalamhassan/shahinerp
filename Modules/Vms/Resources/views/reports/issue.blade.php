@@ -6,7 +6,7 @@
         <table style="width:100%;font-family:tahoma;font-size:12px;" cellpadding="0" cellspacing="0" border="0">
             <thead>
             <tr>
-                <th colspan="10" class="head_table" style="text-align:center;">
+                <th colspan="11" class="head_table" style="text-align:center;">
                     <p style="font-size:12px;font-family:Droidkufi;">تقرير مخرجات مستودع المركبات اليوميه</p>
                     <p style="font-size:12px;margin-top:-10px; color: #1b4b72">
                         فى الفترة من : {{ $start_date}} إلى : {{$end_date}}
@@ -60,6 +60,10 @@
                         <p style="margin-top:1px;margin-bottom:3px;font-size:11px;font-family:Droidkufi;direction:rtl;">صرف إلى</p>
                         <p style="margin-top:1px;margin-bottom:3px;font-size:12px;"></p>
                     </th>
+                    <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
+                        <p style="margin-top:1px;margin-bottom:3px;font-size:11px;font-family:Droidkufi;direction:rtl;">الملاحظات</p>
+                        <p style="margin-top:1px;margin-bottom:3px;font-size:12px;"></p>
+                    </th>
                     @endif
                 </tr>
             </thead>
@@ -86,6 +90,7 @@
                                 {{__('vms::vehicle.workshop')}}
                             @endif
                         </td>
+                        <td class="tbl_td">{{ $issue->issue_notes}} </td>
                     @else
                     {{--@if($is_totals_report)--}}
                         <td class="tbl_td">{{ $issue->tot_quantity }}</td>
