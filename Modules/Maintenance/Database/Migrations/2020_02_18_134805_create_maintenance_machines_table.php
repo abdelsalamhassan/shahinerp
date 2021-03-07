@@ -20,9 +20,9 @@ class CreateMaintenanceMachinesTable extends Migration
             $table->string('machine_photo')->nullable();
             $table->string('machine_description');
             $table->integer('maintenance_work_location_id')->unsigned()->nullable();
-            $table->foreign('maintenance_work_location_id')->references('id')->on('maintenance_work_locations')->onDelete('set null');
+            $table->foreign('maintenance_work_location_id')->references('id')->on('maintenance_work_locations');
             $table->integer('manufacturer_id')->unsigned()->nullable();
-            $table->foreign('manufacturer_id')->references('id')->on('machine_manufacturers')->onDelete('set null');
+            $table->foreign('manufacturer_id')->references('id')->on('machine_manufacturers');
             $table->timestamps();
             $table->softDeletes();
         });
