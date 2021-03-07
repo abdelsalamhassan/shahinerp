@@ -26,21 +26,25 @@
                             <form action="{{url('/management')}}/factories/{{$factory->id}}" method="post">
                                 @csrf
                                 @method('PUT')
-                                <div class="form-group">
+                                <div class="row">
+                                    <div class="form-group col-md-6">
                                     <label class="control-label mb-10 text-left">Factory Name Arabic</label>
                                     <input type="text" name="ar_name" class="form-control" value="{{$factory->ar_name}}">
                                 </div>
-                                <div class="form-group">
+                                <div class="form-group col-md-6">
                                     <label class="control-label mb-10 text-left">Factory Name English</label>
                                     <input type="text" name="en_name" class="form-control" value="{{$factory->en_name}}">
                                 </div>
-                                <div class="form-group">
+                                </div>
+                                <div class="row">
+                                    <div class="form-group col-md-6">
                                     <label class="control-label mb-10 text-left">Factory Code</label>
                                     <input name="code" type="text" class="form-control input-sm" value="{{ $factory->code}}" >
                                 </div>
-                                <div class="form-group">
+                                <div class="form-group col-md-6">
                                     <label class="control-label mb-10 text-left">Note</label>
                                     <textarea name="note" type="text" class="form-control input-sm" >{{$factory->note}}</textarea>
+                                </div>
                                 </div>
                                 <div class="form-group mb-0">
                                     <button type="submit" class="btn btn-primary btn-icon-anim">Edit</button>

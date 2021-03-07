@@ -25,34 +25,42 @@
                         <div class="form-wrap">
                             <form action="{{url('/management')}}/areas" method="post">
                                 @csrf
-                                <div class="form-group">
-                                    <label class="control-label mb-10 text-left">Area Name Arabic</label>
-                                    <input type="text" name="ar_name" class="form-control" value="{{old('ar_name')}}">
+                                <div class="row">
+                                    <div class="form-group col-md-6">
+                                        <label class="control-label mb-10 text-left">Area Name Arabic</label>
+                                        <input type="text" name="ar_name" class="form-control" value="{{old('ar_name')}}">
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label class="control-label mb-10 text-left">Area Name English</label>
+                                        <input type="text" name="en_name" class="form-control" value="{{old('en_name')}}">
+                                    </div>
                                 </div>
-                                <div class="form-group">
-                                    <label class="control-label mb-10 text-left">Area Name English</label>
-                                    <input type="text" name="en_name" class="form-control" value="{{old('en_name')}}">
-                                </div>
-                                <div class="form-group">
+                                <div class="row">
+                                <div class="form-group col-md-6">
                                     <label class="control-label mb-10 text-left">Area Code</label>
                                     <input name="code" type="text" class="form-control input-sm" value="{{ old('code') }}" >
                                 </div>
-                                <div class="form-group">
-                                    <label class="control-label mb-10 text-left">Note</label>
-                                    <textarea name="note" type="text" class="form-control input-sm" value="{{ old('note') }}" ></textarea>
+                                    <div class="form-group col-md-6">
+                                        <label class="control-label mb-10 text-left">Note</label>
+                                        <select name="factory_id" id="" class="select2" style="direction: ltr">
+                                            <option value="">{{__('maintenance::maintenance.choose')}}</option>
+                                            @foreach($factories as $factory)
+                                                <option value="{{$factory->id}}" {{old(('factory_id') == $factory->id ? 'selected' : '')}}>{{$factory->en_name}}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+
                                 </div>
-                                <div class="form-group">
-                                    <label class="control-label mb-10 text-left">Note</label>
-                                    <select name="factory_id" id="" class="select2" style="direction: ltr">
-                                        <option value="">{{__('maintenance::maintenance.choose')}}</option>
-                                        @foreach($factories as $factory)
-                                            <option value="{{$factory->id}}" {{old(('factory_id') == $factory->id ? 'selected' : '')}}>{{$factory->en_name}}</option>
-                                        @endforeach
-                                    </select>
+                                <div class="row">
+                                    <div class="form-group col-md-6">
+                                        <label class="control-label mb-10 text-left">Note</label>
+                                        <textarea name="note" type="text" class="form-control input-sm" value="{{ old('note') }}" ></textarea>
+                                    </div>
+                                    <div class="form-group col-md-6" style="padding-top: 35px;">
+                                        <button type="submit" class="btn btn-primary btn-icon-anim ">Save</button>
+                                    </div>
                                 </div>
-                                <div class="form-group mb-0">
-                                    <button type="submit" class="btn btn-primary btn-icon-anim">Save</button>
-                                </div>
+
                             </form>
                         </div>
                     </div>

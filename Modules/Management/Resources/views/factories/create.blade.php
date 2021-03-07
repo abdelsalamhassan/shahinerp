@@ -25,21 +25,25 @@
                         <div class="form-wrap">
                             <form action="{{url('/management')}}/factories" method="post">
                                 @csrf
-                                <div class="form-group">
-                                    <label class="control-label mb-10 text-left">Factory Name Arabic</label>
-                                    <input type="text" name="ar_name" class="form-control" value="{{old('ar_name')}}">
+                                <div class="row">
+                                    <div class="form-group col-md-6">
+                                        <label class="control-label mb-10 text-left">Factory Name Arabic</label>
+                                        <input type="text" name="ar_name" class="form-control" value="{{old('ar_name')}}">
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label class="control-label mb-10 text-left">Factory Name English</label>
+                                        <input type="text" name="en_name" class="form-control" value="{{old('en_name')}}">
+                                    </div>
                                 </div>
-                                <div class="form-group">
-                                    <label class="control-label mb-10 text-left">Factory Name English</label>
-                                    <input type="text" name="en_name" class="form-control" value="{{old('en_name')}}">
-                                </div>
-                                <div class="form-group">
+                                <div class="row">
+                                <div class="form-group col-md-6">
                                     <label class="control-label mb-10 text-left">Factory Code</label>
                                     <input name="code" type="text" class="form-control input-sm" value="{{ old('code') }}" >
                                 </div>
-                                <div class="form-group">
+                                <div class="form-group col-md-6">
                                     <label class="control-label mb-10 text-left">Note</label>
                                     <textarea name="note" type="text" class="form-control input-sm" value="{{ old('note') }}" ></textarea>
+                                </div>
                                 </div>
                                 <div class="form-group mb-0">
                                     <button type="submit" class="btn btn-primary btn-icon-anim">Save</button>
