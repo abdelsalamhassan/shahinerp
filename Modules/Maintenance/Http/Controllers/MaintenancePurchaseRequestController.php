@@ -86,21 +86,19 @@ class MaintenancePurchaseRequestController extends Controller
         $jobOrders = maintenanceJobOrder::where('is_closed', 0)->get();
         $maintenanceRequests = MaintenanceRequest::whereNull('is_closed')->get();
         $maintenancePurchaseRequest->load([
-            // 'items.maintenanceItem.itemPrimaryUnit',
-            // 'items.maintenanceItem.itemSecondaryUnit',
-            // 'items.maintenanceItem.entries.MaintenanceInvoice.supplier',
-            // 'items.maintenanceItem.lastEntries',
+            'items.maintenanceItem.itemPrimaryUnit',
+            'items.maintenanceItem.itemSecondaryUnit',
             'items.MaintenanceItem',
             'services.services',
             'services.machines',
         ]);
 //         dd($maintenancePurchaseRequest);
-        $itemGrouped = $this->itemHistory($maintenancePurchaseRequest);
-        $serviceGrouped = $this->serviceHistory($maintenancePurchaseRequest);
+        // $itemGrouped = $this->itemHistory($maintenancePurchaseRequest);
+        // $serviceGrouped = $this->serviceHistory($maintenancePurchaseRequest);
         $machines = MaintenanceMachine::all();
         $services = MaintenanceServices::all();
 
-        return view('maintenance::purchaseRequests.show', compact(['pageTitle', 'services','serviceGrouped','maintenancePurchaseRequest', 'storeItems', 'jobOrders', 'maintenanceRequests', 'itemGrouped','machines']));
+        return view('maintenance::purchaseRequests.show', compact(['pageTitle', 'services','serviceGrouped','maintenancePurchaseRequest', 'storeItems', 'jobOrders', 'maintenanceRequests','machines']));
     }
 
     /**
@@ -329,7 +327,7 @@ class MaintenancePurchaseRequestController extends Controller
             $query->where('is_finance_approved', 1);
         })->whereIn('item_id', $itemsPurchased)->latest()->get()->groupBy('item_id');
 
-//        dd($itemsPurchased ,$itemHistories );
+        //        dd($itemsPurchased ,$itemHistories );
         $data = [];
         foreach ($itemHistories as $itemHistory) {
             $steps = count($itemHistory) >= 3 ? 3 : count($itemHistory);
@@ -351,14 +349,15 @@ class MaintenancePurchaseRequestController extends Controller
         $itemGrouped = $collectionUnique->groupBy('itemName');
         return $itemGrouped;
     }
+
     private function serviceHistory($maintenancePurchaseRequest)
     {
         $servicePurchased = $maintenancePurchaseRequest->services()->pluck('service_id');
-//        dd($servicePurchased);
+     //        dd($servicePurchased);
         $serviceHistories = MaintenanceServiceInvoice::whereIn('service_id', $servicePurchased)->with(['MaintenanceInvoice.supplier', 'service'])->whereHas('MaintenanceInvoice', function ($query) {
             $query->where('is_finance_approved', 1);
         })->latest()->get()->groupBy('service_id');
-//        dd($servicePurchased , $serviceHistories );
+     //        dd($servicePurchased , $serviceHistories );
         $data = [];
         foreach ($serviceHistories as $serviceHistory) {
             $steps = count($serviceHistory) >= 3 ? 3 : count($serviceHistory);
@@ -378,7 +377,6 @@ class MaintenancePurchaseRequestController extends Controller
             return $item->supplierName.$item->serviceName;
         });
         $serviceGrouped = $collectionUnique->groupBy('serviceName');
-    //dd($collectionUnique);
 
         return $serviceGrouped;
     }

@@ -41,7 +41,6 @@
                                                     <th>{{__('maintenance::maintenance.added_at')}} </th>
                                                     <th>{{__('maintenance::maintenance.notes')}}</th>
                                                     <th>{{__('maintenance::maintenance.options')}}</th>
-                                                    <th class="hide">{{__('maintenance::maintenance.options')}}</th>
                                                 </tr>
                                                 </thead>
                 
@@ -76,7 +75,6 @@
                                                                 <i class="fa fa-spin fa-bars"></i>
                                                             </button>
                                                         </td>
-                                                        <td class="hide" id="{{$item->maintenanceItem->alpha_code}}">{{ $item->maintenanceItem->entries->take(-3) }}</td>
                                                     </tr>
                                                 @empty
                                                 @endforelse
@@ -86,55 +84,13 @@
                                         </div>
                                     </div>
                                 </div>
-                                @forelse($maintenancePurchaseRequest->items as $purchaseItem)
-                                    <div class="row col-md-12">
-                                        <div class="table-wrap mt-40">
-                                            <div class="table-responsive">
-                                                <table class="table table-condensed table-hover table-bordered display txt-center">
-                                                    <thead class="bg-success txt-light">
-                                                        <tr>
-                                                            <th class="second_head_table" colspan="6">
-                                                                <strong>{{$purchaseItem->maintenanceItem->item_name_en}}</strong>
-                                                            </th>
-                                                        
-                                                        </tr>
-                                                    </thead>
-                                                    <thead>
-                                                        <tr>
-                                                            <th>Supplier</th>
-                                                            <th>Primary Price</th>
-                                                            <th>Secondary Price</th>
-                                                            <th>Total Price</th>
-                                                            <th>Invoice Date</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                        @forelse($purchaseItem->maintenanceItem->entrySupplier as $entry)
-
-                                                            <tr class="info">
-                                                                <td>{{$entry->MaintenanceInvoice->supplier->supplier_name_en}}</td>
-                                                                <td>{{$entry->primary_unit_price}}</td>
-                                                                <td>{{$entry->secondary_unit_price}}</td>
-                                                                <td>{{$entry->total_price}}</td>
-                                                                <td>{{$entry->MaintenanceInvoice->invoice_date}}</td>
-                                                                <td>{{$entry->created_at}}</td>
-                                                            </tr>
-                                                        @empty
-                                                        @endforelse
-                                                    </tbody>
-                                                </table>
-                                            </div>
-                                        </div>
-                                    </div>
-                                @empty
-                                @endforelse
                             </div>
 
                             <div id="tab_services" class="tab-pane fade @if(old('service_description')) active in @endif" role="tabpanel">
                                 <div class="col-md-12">
                                     <div class="table-wrap">
                                         <div class="table-responsive">
-                                            <table id="datable_1"
+                                            <table id="datable_2"
                                                    class="table table-condensed table-hover table-bordered display txt-center">
                                                 <thead class="bg-primary txt-light">
                                                 <tr>
@@ -171,46 +127,6 @@
                                         </div>
                                     </div>
                                 </div>
-                               @forelse($serviceGrouped as $key=>$services)
-                                    <div class="table-wrap mt-40">
-                                        <div class="table-responsive">
-                                            <table class="table table-condensed table-hover table-bordered display txt-center">
-                                                <thead>
-                                                <tr>
-                                                    <th class="second_head_table" colspan="6" style="text-align:center;border-left:2px solid #ccc;" >
-                                                        <b>{{$key}}</b>
-                                                    </th>
-                                                </tr>
-                                                </thead>
-                                                <thead>
-                                                <tr>
-                                                    <th>Supplier</th>
-                                                    <th>Service Name</th>
-                                                    <th>Quantity</th>
-                                                    <th>Unit Price</th>
-                                                    <th>Total Price</th>
-                                                    <th>Invoice Date</th>
-                                                </tr>
-                                                </thead>
-                                                @forelse($services as $service)
-                                                    <tbody>
-                                                    <tr>
-                                                        <td>{{$service->supplierName}}</td>
-                                                        <td>{{$service->serviceName}}</td>
-                                                        <td>{{$service->Quantity}}</td>
-                                                        <td>{{$service->UnitPrice}}</td>
-                                                        <td>{{$service->totalPrice}}</td>
-                                                        <td>{{$service->invoiceDate}}</td>
-
-                                                    </tr>
-                                                    </tbody>
-                                                @empty
-                                                @endforelse
-                                            </table>
-                                        </div>
-                                    </div>
-                                @empty
-                                @endforelse
                             </div>
                         </div>
                     </div>
