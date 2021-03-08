@@ -2,17 +2,6 @@
 
   <script>
     $(document).ready(function(){
-        // console.log($('td.hide'))
-
-        // localStorage.setItem('customerAddress', JSON.stringify(response.customer.addresses));
-        //           if(response.customer.addresses){
-        //                response.customer.addresses.forEach(address => {
-        //                   $('#AddressID').append($("<option />").val(address.AddressID).text((address.Name)?address.Name:'--'))
-        //                });
-        //                   $("#AddressID").val($("#AddressID option:first").val()).trigger('change');
-        //           }
-
-        // localStorage.setItem('Addresses', JSON.stringify(response));
 
         $('button#btn_purchase_attachment').click(function () {
             $('div#purchase_attachment_modal').modal();
@@ -108,12 +97,9 @@
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
-                url: sys_base_url+'/maintenance/item_details',
+                url: sys_base_url+'/maintenance/item_details/'+item,
                 dataType: 'json',
-                type: 'POST',
-                data: {
-                    item: item,
-                },
+                type: 'GET',
                 success: function (response) {
                     $("#stock_quantity").val(response.secondary_quantity),
                     $("#units").removeAttr('disabled');
@@ -164,28 +150,38 @@
         // Add event listener for opening and closing details
         $('table.purchaseItem tbody').on('click', 'button.purchaseItemHistory', function () {
             var tr =  $(this).closest('tr');
+            var item =  $(this).closest('tr').children().attr('value');
+            console.log(item);
+            alert(item);
+
             var row = $(this).closest('table.purchaseItem').DataTable().row( tr );
-
-            
-            
-            // var addressInfo = JSON.parse(localStorage.getItem('customerAddress'));
-            // const address = addressInfo.find( ({ AddressID }) => AddressID == addressID );
-
-
             if ( row.child.isShown() ) {
-                // This row is already open - close it
-                $('div.itemHistory', row.child()).slideUp( function () {
-                    row.child.hide();
-                    tr.removeClass('shown');
-                } );
-            }
+                            // This row is already open - close it
+                            $('div.itemHistory', row.child()).slideUp( function () {
+                                row.child.hide();
+                                tr.removeClass('shown');
+                            } );
+                        }
             else {
-                row.child( historyTable() ).show();
-                tr.addClass('shown');
-                $('div.itemHistory', row.child()).slideDown();
-            }
-        } );
+                $.ajax({
+                        headers:{
+                            'X-CSRF-TOKEN' : $('meta[name="csrf-token"]').attr('content')
+                        },
+                        url : sys_base_url + '/maintenance/itemHistory/'+item,
+                        dataType : 'json',
+                        type : 'GET' ,
+                        success : function (response) {
+                        
+                                row.child( historyTable(response)).show();
+                                tr.addClass('shown');
+                                $('div.itemHistory', row.child()).slideDown();
+                        },
+                        error:function () {
 
+                        }
+                })
+            }
+        });
 
 
     //////end of fa45a///////////
@@ -200,9 +196,6 @@
 
             if($(this).val()=="maintenancejobOrder")
             {
-
-
-
                 $('#TypeSelect2').empty();
                 $('#TypeSelect2').append(
                     '<label class="control-label mb-10 text-left">  {{__('maintenance::maintenance.JobNumber')}} </label>'+
