@@ -1,10 +1,13 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace Modules\Management\Http\Controllers;
 
-use App\Tax;
-use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Illuminate\Routing\Controller;
+use Modules\Management\Entities\Tax;
+
 
 class TaxController extends Controller
 {
@@ -14,7 +17,7 @@ class TaxController extends Controller
         $taxes = Tax::all();
         $tax_type = ['Fixed', 'Percentage'];
 
-        return view('taxes.index', compact('pageTitle', 'taxes', 'tax_type'));
+        return view('management::taxes.index', compact('pageTitle', 'taxes', 'tax_type'));
     }
 
     public function store(Request $request)
@@ -46,7 +49,7 @@ class TaxController extends Controller
         $pageTitle = 'Edit Tax';
         $tax_type = ['Fixed', 'Percentage'];
 
-        return view('taxes.edit', compact('pageTitle', 'tax_type', 'tax'));
+        return view('management::taxes.edit', compact('pageTitle', 'tax_type', 'tax'));
     }
 
     public function update(Request $request, Tax $tax)
@@ -71,9 +74,9 @@ class TaxController extends Controller
 
 
         if ($tax->save()) {
-            return redirect('/taxes')->with('success_msg', 'Tax Updated Successfully');
+            return redirect('/management/taxes')->with('success_msg', 'Tax Updated Successfully');
         } else {
-            return redirect('/taxes')->withErrors(['error_msg' => 'Can Not Add Tax']);
+            return redirect('/management/taxes')->withErrors(['error_msg' => 'Can Not Add Tax']);
         }
 
     }

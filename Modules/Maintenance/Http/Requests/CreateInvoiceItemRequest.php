@@ -2,7 +2,7 @@
 
 namespace Modules\Maintenance\Http\Requests;
 
-use App\Tax;
+use Modules\Management\Entities\Tax;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\URL;

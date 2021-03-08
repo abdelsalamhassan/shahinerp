@@ -79,6 +79,11 @@ Route::prefix('management')->middleware(['auth','isActive'])->group(function() {
     Route::post('notifications/{notification}/read','NotificationsController@readNotification');
     Route::post('notifications/read','NotificationsController@readAllNotifications');
 
+    Route::get('/taxes' , 'TaxController@index');
+    Route::post('/taxes' , 'TaxController@store');
+    Route::get('/taxes/{tax}/edit', 'TaxController@edit');
+    Route::put('/taxes/{tax}', 'TaxController@update');
+    Route::delete('/taxes/{tax}','TaxController@destroy');
     /*        Begin Factories Routes               */
     Route::get('/factories' , 'FactoriesController@index');
     Route::post('/factories' , 'FactoriesController@store');
