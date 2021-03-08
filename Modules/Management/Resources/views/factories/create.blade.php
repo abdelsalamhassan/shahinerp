@@ -10,7 +10,7 @@
                 </div>
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">Add New Factory</h6>
+                        <h6 class="panel-title txt-dark">{{__('management::management.add_factory')}}</h6>
                     </div>
                     <div class="pull-right">
                         <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -27,26 +27,26 @@
                                 @csrf
                                 <div class="row">
                                     <div class="form-group col-md-6">
-                                        <label class="control-label mb-10 text-left">Factory Name Arabic</label>
+                                        <label class="control-label mb-10 text-left">{{__('management::management.ar_name')}}</label>
                                         <input type="text" name="ar_name" class="form-control" value="{{old('ar_name')}}">
                                     </div>
                                     <div class="form-group col-md-6">
-                                        <label class="control-label mb-10 text-left">Factory Name English</label>
+                                        <label class="control-label mb-10 text-left">{{__('management::management.en_name')}}</label>
                                         <input type="text" name="en_name" class="form-control" value="{{old('en_name')}}">
                                     </div>
                                 </div>
                                 <div class="row">
                                 <div class="form-group col-md-6">
-                                    <label class="control-label mb-10 text-left">Factory Code</label>
+                                    <label class="control-label mb-10 text-left">{{__('management::management.code')}}</label>
                                     <input name="code" type="text" class="form-control input-sm" value="{{ old('code') }}" >
                                 </div>
                                 <div class="form-group col-md-6">
-                                    <label class="control-label mb-10 text-left">Note</label>
+                                    <label class="control-label mb-10 text-left">{{__('management::management.note')}}</label>
                                     <textarea name="note" type="text" class="form-control input-sm" value="{{ old('note') }}" ></textarea>
                                 </div>
                                 </div>
                                 <div class="form-group mb-0">
-                                    <button type="submit" class="btn btn-primary btn-icon-anim">Save</button>
+                                    <button type="submit" class="btn btn-primary btn-icon-anim">{{__('management::management.save')}}</button>
                                 </div>
                             </form>
                         </div>

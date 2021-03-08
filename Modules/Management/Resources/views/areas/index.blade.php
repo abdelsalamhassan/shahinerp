@@ -10,7 +10,7 @@
                         <h6 class="panel-title txt-dark">Areas</h6>
                     </div>
                     <div class="pull-right">
-                        <a href="{{url('management/areas/create')}}" class="btn btn-primary">Add Area</a>
+                        <a href="{{url('management/areas/create')}}" class="btn btn-primary">{{__('management::management.add_area')}}</a>
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -22,12 +22,13 @@
                                     <thead class="bg-primary txt-light">
                                     <tr>
                                         <th>#</th>
-                                        <th>Area Name Arabic</th>
-                                        <th>Area Name English</th>
-                                        <th>Area Code</th>
-                                        <th>Area Note</th>
-                                        <th>Area Factory</th>
-                                        <th>Options</th>
+                                        <th>{{__('management::management.ar_name')}}</th>
+                                        <th>{{__('management::management.en_name')}}</th>
+                                        <th> {{__('management::management.code')}}</th>
+                                        <th> {{__('management::management.note')}}</th>
+                                        <th> {{__('management::management.add_area')}}</th>
+                                        <th> {{__('management::management.options')}}</th>
+
                                     </tr>
                                     </thead>
 

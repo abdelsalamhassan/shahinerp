@@ -28,21 +28,21 @@
                                 @method('PUT')
                                 <div class="row">
                                 <div class="form-group col-md-6">
-                                    <label class="control-label mb-10 text-left">Area Name Arabic</label>
+                                    <label class="control-label mb-10 text-left">{{__('management::management.ar_name')}}</label>
                                     <input type="text" name="ar_name" class="form-control" value="{{$area->ar_name}}">
                                 </div>
                                 <div class="form-group col-md-6">
-                                    <label class="control-label mb-10 text-left">Area Name English</label>
+                                    <label class="control-label mb-10 text-left">{{__('management::management.en_name')}}</label>
                                     <input type="text" name="en_name" class="form-control" value="{{$area->en_name}}">
                                 </div>
                                 </div>
                                 <div class="row">
                                     <div class="form-group col-md-6">
-                                    <label class="control-label mb-10 text-left">Area Code</label>
+                                    <label class="control-label mb-10 text-left">{{__('management::management.code')}}</label>
                                     <input name="code" type="text" class="form-control input-sm" value="{{ $area -> code}}" >
                                 </div>
                                     <div class="form-group col-md-6">
-                                        <label class="control-label mb-10 text-left">Area Factory</label>
+                                        <label class="control-label mb-10 text-left">{{__('management::management.factories')}}</label>
                                         <select name="factory_id" id="" class="select2" style="direction: ltr">
                                             <option value="">{{__('maintenance::maintenance.choose')}}</option>
                                             @foreach($factories as $factory)
@@ -54,11 +54,11 @@
                                 <div class="row">
 
                                     <div class="form-group col-md-6">
-                                        <label class="control-label mb-10 text-left">Note</label>
+                                        <label class="control-label mb-10 text-left">{{__('management::management.note')}}</label>
                                         <textarea name="note" type="text" class="form-control input-sm" >{{ $area -> note }}</textarea>
                                     </div>
                                 <div class="form-group col-md-6" style="padding-top: 35px;">
-                                    <button type="submit" class="btn btn-primary btn-icon-anim">Save</button>
+                                    <button type="submit" class="btn btn-primary btn-icon-anim">{{__('management::management.edit')}}</button>
                                 </div>
                                 </div>
                             </form>

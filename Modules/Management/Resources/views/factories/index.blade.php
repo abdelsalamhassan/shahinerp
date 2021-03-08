@@ -10,7 +10,7 @@
                     <h6 class="panel-title txt-dark">Factories</h6>
                 </div>
                 <div class="pull-right">
-                    <a href="{{url('management/factories/create')}}" class="btn btn-primary">Add factory</a>
+                    <a href="{{url('management/factories/create')}}" class="btn btn-primary"><th>{{__('management::management.add_factory')}}</th></a>
                 </div>
                 <div class="clearfix"></div>
             </div>
@@ -22,11 +22,12 @@
                                 <thead class="bg-primary txt-light">
                                 <tr>
                                     <th>#</th>
-                                    <th>Factory Name Arabic</th>
-                                    <th>Factory Name English</th>
-                                    <th>Factory Code</th>
-                                    <th>Factory Note</th>
-                                    <th>Options</th>
+                                    <th>{{__('management::management.ar_name')}}</th>
+                                    <th>{{__('management::management.en_name')}}</th>
+                                    <th>{{__('management::management.code')}}</th>
+                                    <th>{{__('management::management.note')}}</th>
+                                    <th>{{__('management::management.options')}}</th>
+
                                 </tr>
                                 </thead>
 
@@ -36,8 +37,8 @@
                                         <td>{{$loop->iteration}}</td>
                                         <td>{{$factory->ar_name}}</td>
                                         <td>{{$factory->en_name}}</td>
-                                        <td>{{$factory->note}}</td>
                                         <td>{{$factory->code}}</td>
+                                        <td>{{$factory->note}}</td>
                                         <td>
                                             <a href="{{url('/management')}}/factories/{{$factory->id}}/edit">
                                                 <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
