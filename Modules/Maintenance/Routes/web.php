@@ -163,7 +163,7 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     Route::delete('delete/allocation/{allocation}', 'MaintenanceAllocationsController@removeAllocation');
 
     /* AJAX Requests */
-    Route::get('item_details/{item}', 'MaintenancePurchaseRequestItemsController@itemDetails');
+    Route::get('item_details/{item}', 'ItemController@itemDetails');
     Route::get('itemHistory/{item}', 'MaintenancePurchaseRequestItemsController@itemHistory');
 
     /* Reports Requests */

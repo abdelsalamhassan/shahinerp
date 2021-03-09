@@ -81,22 +81,9 @@ class MaintenancePurchaseRequestItemsController extends Controller
         }
     }
 
+    
      /**
-     * Ajax Request Get specified resource from Items.
-     *
-     * @return Response
-     */
-    public function itemDetails(Request $request,MaintenanceItem $item)
-    {
-        if (!Auth::user()->hasPermission('Maintenance Purchase Requests', 'Read')) {
-            abort(403);
-        }
-        $item = $item->load(['itemPrimaryUnit', 'itemSecondaryUnit']);
-
-        return response()->json($item);
-    }
-     /**
-     * Ajax Request Get specified resource from Items.
+     * Ajax Request Get specified resource from Pr Items.
      *
      * @return Response
      */
