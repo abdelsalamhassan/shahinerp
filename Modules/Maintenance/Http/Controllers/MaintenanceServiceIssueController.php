@@ -16,37 +16,38 @@ class MaintenanceServiceIssueController extends Controller
     public function serviceIssueTransactions(Request $request, MaintenanceIssueOrder $issueOrder)
     {
         $request->validate([
-           'service_invoice_id'     => 'required|integer|exists:maintenance_service_invoices,id',
-            'service_quantity'      => 'required|numeric|min:0.0001|max:'.MaintenanceServiceInvoice::find($request->service_invoice_id)->s_available_quantity,
-            'maintenance_machine_id'=>  'required|integer|exists:maintenance_machines,id',
-            's_order_paper_serial'    => 'required|numeric',
+            'service_invoice_id' => 'required|integer|exists:maintenance_service_invoices,id',
+            'service_quantity' => 'required|numeric|min:0.0001|max:' . MaintenanceServiceInvoice::find($request->service_invoice_id)->s_available_quantity,
+            'maintenance_machine_id' => 'nullable|integer|exists:maintenance_machines,id',
+            's_order_paper_serial' => 'required|numeric',
+            's_receiver' => 'required|numeric',
         ]);
 
         $service = MaintenanceServiceInvoice::find($request->service_invoice_id);
 
-        if (!$issueOrder->is_saved)
-        {
-            try{
+        if (!$issueOrder->is_saved) {
+            try {
 
                 DB::beginTransaction();
                 $service->s_available_quantity -= $request->service_quantity;
                 $service->save();
 
                 $issue = new MaintenanceServiceIssue();
-                $issue ->service_id = $service->service_id;
+                $issue->service_id = $service->service_id;
                 $issue->service_invoice_id = $service->id;
                 $issue->issue_order_id = $issueOrder->id;
                 $issue->maintenance_machine_id = $request->maintenance_machine_id;
                 $issue->service_quantity = $request->service_quantity;
                 $issue->s_total_price = $request->service_quantity * ($service->s_vat_total_price);
                 $issue->order_paper_serial = $request->s_order_paper_serial;
-                $issue->service_notes=$request->service_notes;
+                $issue->service_notes = $request->service_notes;
+                $issue->received_by = $request->s_receiver;
                 $issue->save();
 
                 DB::commit();
                 return back()->with(['success' => 'تم اخراج الخدمه بنجاح']);
 
-            }catch (Exception $e){
+            } catch (Exception $e) {
                 DB::rollBack();
                 return back()->withErrors(['error_msg' => 'فشلت عملية اخراج الخدمه']);
             }
@@ -54,4 +55,24 @@ class MaintenanceServiceIssueController extends Controller
 
     }
 
+    public function removeServiceIssue(MaintenanceServiceIssue $issue)
+    {
+
+        try {
+            DB::beginTransaction();
+            ///////////////////////////////retrieve quantity////////////////////////////////
+            $issue->serviceInvoice->s_available_quantity += $issue->service_quantity;
+            $issue->serviceInvoice->save();
+            /////////////Delete Issue//////////////
+            $issue->delete();
+            DB::commit();
+
+            return back()->with('success_msg', 'تم حذف العملية بنجاح');
+        } catch (Exception $e) {
+            DB::rollBack();
+
+            return back()->withErrors(['error_msg' => 'فشلت عملية الحذف']);
+        }
+        dd($issue);
+    }
 }

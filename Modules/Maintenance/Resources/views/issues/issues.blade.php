@@ -37,9 +37,9 @@
                                                         <th>{{__('maintenance::maintenance.alpha_code')}}</th>
                                                         <th>{{__('vms::vehicle.store_item_name')}}</th>
                                                         <th>{{__('vms::vehicle.quantity')}}</th>
-                                                        @if($storeIssues->type == 'maintenanceDaily')
+                                                        {{--@if($storeIssues->type == 'maintenanceDaily')--}}
                                                             <th>{{__('maintenance::maintenance.received_by')}}</th>
-                                                        @endif
+                                                        {{--@endif--}}
                                                         <th>{{__('maintenance::maintenance.total_price')}} </th>
                                                         <th>{{__('maintenance::maintenance.order_paper_serial')}} </th>
                                                         @if(!$storeIssues->is_saved)
@@ -56,9 +56,7 @@
                                                             <td>{{$issue->item->alpha_code }}</td>
                                                             <td>{{$issue->item->item_description }}</td>
                                                             <td>{{$issue->secondary_quantity }}--{{$issue->item->itemSecondaryUnit->unit_name_ar}}</td>
-                                                            @if($storeIssues->type == 'maintenanceDaily')
-                                                                <td>{{@$issue->receivedBy->employee_name}}</td>
-                                                            @endif
+                                                            <td>{{@$issue->receivedBy->employee_name}}</td>
                                                             <td>{{$issue->total_price}}</td>
                                                             <td>{{$issue->order_paper_serial }}</td>
 
@@ -98,7 +96,7 @@
                                                         <th>Quantity</th>
                                                         {{--<th>{{__('vms::vehicle.quantity')}}</th>--}}
                                                         {{--@if($storeIssues->type == 'maintenanceDaily')--}}
-                                                            {{--<th>{{__('maintenance::maintenance.received_by')}}</th>--}}
+                                                            <th>{{__('maintenance::maintenance.received_by')}}</th>
                                                         {{--@endif--}}
                                                         <th>{{__('maintenance::maintenance.total_price')}} </th>
                                                         <th>{{__('maintenance::maintenance.order_paper_serial')}} </th>
@@ -115,9 +113,8 @@
                                                             <td>{{$loop->iteration}}</td>
                                                             <td>{{$issue->service->service_name }}</td>
                                                             <td>{{$issue->service_quantity }}</td>
-                                                            {{--@if($storeIssues->type == 'maintenanceDaily')--}}
-                                                                {{--<td>{{@$issue->receivedBy->employee_name}}</td>--}}
-                                                            {{--@endif--}}
+                                                            <td>{{@$issue->receivedBy->employee_name}}</td>
+
                                                             <td>{{$issue->s_total_price}}</td>
                                                             <td>{{$issue->order_paper_serial }}</td>
 
@@ -151,7 +148,7 @@
 
 
             <hr class="light-grey-hr" />
-            <h6>{{__('maintenance::maintenance.totalIssues')}}  <strong style="color:red">{{$storeIssues->price}}  {{__('vms::vehicle.sar')}}</strong></h6>
+            <h6>{{__('maintenance::maintenance.totalIssues')}}  <strong style="color:red">{{$storeIssues->price + $storeIssues->serviceprice}}  {{__('vms::vehicle.sar')}}</strong></h6>
             <hr class="light-grey-hr" />
         <!-- Issue Table -->
 

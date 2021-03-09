@@ -2,6 +2,7 @@
 
 namespace Modules\Maintenance\Entities;
 
+use App\Employee;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
@@ -28,9 +29,9 @@ class MaintenanceServiceIssue extends Model
         return $this->hasMany(MaintenanceMachine::class, 'maintenance_machine_id');
     }
 
-//    public function receivedBy()
-//    {
-//        return $this->belongsTo(Employee::class, 'received_by');
-//    }
+    public function receivedBy()
+{
+    return $this->belongsTo(Employee::class, 'received_by');
+}
 
 }

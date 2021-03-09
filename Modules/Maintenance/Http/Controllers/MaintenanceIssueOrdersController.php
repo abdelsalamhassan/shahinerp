@@ -104,6 +104,7 @@ class MaintenanceIssueOrdersController extends Controller
                 $query->where('is_finance_approved', 1);
             }
         )->with(['item.itemSecondaryUnit'])->get();
+
         $services = MaintenanceServiceInvoice::where('s_available_quantity', '<>', 0)
             ->whereHas('MaintenanceInvoice', function ($query) {
             $query->where('is_finance_approved', 1); }

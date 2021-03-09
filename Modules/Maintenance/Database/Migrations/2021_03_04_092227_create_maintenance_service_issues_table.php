@@ -19,6 +19,7 @@ class CreateMaintenanceServiceIssuesTable extends Migration
             $table->integer('service_invoice_id')->unsigned();
             $table->integer('issue_order_id')->unsigned();
             $table->integer('maintenance_machine_id')->unsigned()->nullable();
+            $table->integer('received_by')->unsigned()->nullable();
 
             $table->decimal('service_quantity', 19, 4);
             $table->decimal('s_total_price', 19, 4);

@@ -130,16 +130,16 @@
                                        value="@if(old('s_order_paper_serial')){{ old('s_order_paper_serial') }}@endif" required>
                             </div>
                             {{--@if(@$storeIssues->type == 'maintenanceDaily')--}}
-                                {{--<div class="form-group col-md-6">--}}
-                                    {{--<label class="control-label mb-10 text-left">{{__('maintenance::maintenance.recived_by')}}</label>--}}
-                                    {{--<select name="s_receiver" id="s_receiver" class="form-control select2"  required>--}}
-                                        {{--<option value="">{{__('maintenance::maintenance.choose_emp')}}</option>--}}
-                                        {{--@forelse($employees as $employee)--}}
-                                            {{--<option value="{{$employee->id}}">{{ $employee->employee_number }} -- {{ $employee->employee_name }}</option>--}}
-                                        {{--@empty--}}
-                                        {{--@endforelse--}}
-                                    {{--</select>--}}
-                                {{--</div>--}}
+                                <div class="form-group col-md-6">
+                                    <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.recived_by')}}</label>
+                                    <select name="s_receiver" id="s_receiver" class="form-control select2"  required>
+                                        <option value="">{{__('maintenance::maintenance.choose_emp')}}</option>
+                                        @forelse($employees as $employee)
+                                            <option value="{{$employee->id}}">{{ $employee->employee_number }} -- {{ $employee->employee_name }}</option>
+                                        @empty
+                                        @endforelse
+                                    </select>
+                                </div>
                             {{--@endif--}}
                         </div>
 
@@ -158,7 +158,7 @@
 
                             <div class="form-group col-md-8">
                                 <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.notes')}}</label>
-                                <textarea name="service_notes" id="service_notes" class="form-control" rows="3" style="resize: none;">@if(old('service_notes')){{ old('service_notes') }}@endif</textarea>
+                                <textarea name="service_notes" id="service_notes" class="form-control" style="resize: none;">@if(old('service_notes')){{ old('service_notes') }}@endif</textarea>
                             </div>
                         </div>
 
