@@ -114,7 +114,7 @@
         });
 
         
-        function historyTable (entries) {         
+        function historyTable (entry) {         
             var itemHistory =  
                     '<div class="row col-md-12 itemHistory">\
                         <div class="table-wrap mt-40">\
@@ -123,7 +123,7 @@
                                     <thead class="bg-warning txt-light">\
                                         <tr>\
                                             <th class="second_head_table" colspan="6">\
-                                                <strong>'+entries[0].item.item_name_en+'</strong>\
+                                                <strong>'+entry.item.item_name_en+'</strong>\
                                             </th>\
                                         </tr>\
                                     </thead>\
@@ -167,7 +167,7 @@
                         type : 'GET' ,
                         success : function (entries) {
                         
-                                row.child( historyTable(entries)).show();
+                                row.child( historyTable(entries[0])).show();
                                 tr.addClass('shown');
                                 entries.forEach(entry => {
                                     $('div.itemHistory', row.child()).children().find('tbody').append(
