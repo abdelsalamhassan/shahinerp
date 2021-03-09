@@ -107,7 +107,7 @@ class MaintenancePurchaseRequestItemsController extends Controller
         }
         $itemHistory = json_decode($item->item_history) ; 
         if ($itemHistory) {
-            $entries = MaintenanceEntry::find($itemHistory)->load(['MaintenanceInvoice.supplier','item.itemPrimaryUnit','item.itemSecondaryUnit']);
+            $entries = MaintenanceEntry::find($itemHistory)->load(['MaintenanceInvoice.supplier','item']);
             return response()->json($entries);
         }
         else{

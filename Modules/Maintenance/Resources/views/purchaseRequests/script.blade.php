@@ -114,7 +114,7 @@
         });
 
         
-        function historyTable () {         
+        function historyTable (entries) {         
             var itemHistory =  
                     '<div class="row col-md-12 itemHistory">\
                         <div class="table-wrap mt-40">\
@@ -123,7 +123,7 @@
                                     <thead class="bg-warning txt-light">\
                                         <tr>\
                                             <th class="second_head_table" colspan="6">\
-                                                <strong>Item Name</strong>\
+                                                <strong>'+entries[0].item.item_name_en+'</strong>\
                                             </th>\
                                         </tr>\
                                     </thead>\
@@ -137,8 +137,6 @@
                                         </tr>\
                                     </thead>\
                                     <tbody>\
-                                            <tr class="info">\
-                                            </tr>\
                                     </tbody>\
                                 </table>\
                             </div>\
@@ -151,9 +149,6 @@
         $('table.purchaseItem tbody').on('click', 'button.purchaseItemHistory', function () {
             var tr =  $(this).closest('tr');
             var item =  $(this).closest('tr').children().attr('value');
-            console.log(item);
-            alert(item);
-
             var row = $(this).closest('table.purchaseItem').DataTable().row( tr );
             if ( row.child.isShown() ) {
                             // This row is already open - close it
@@ -170,10 +165,21 @@
                         url : sys_base_url + '/maintenance/itemHistory/'+item,
                         dataType : 'json',
                         type : 'GET' ,
-                        success : function (response) {
+                        success : function (entries) {
                         
-                                row.child( historyTable(response)).show();
+                                row.child( historyTable(entries)).show();
                                 tr.addClass('shown');
+                                entries.forEach(entry => {
+                                    $('div.itemHistory', row.child()).children().find('tbody').append(
+                                        '<tr class="info">\
+                                            <td>'+entry.maintenance_invoice.supplier.supplier_name_en+'</td>\
+                                            <td>'+entry.primary_unit_price+'</td>\
+                                            <td>'+entry.secondary_unit_price+'</td>\
+                                            <td>'+entry.price_discount+'</td>\
+                                            <td>'+entry.maintenance_invoice.invoice_date+'</td>\
+                                        </tr>'
+                                    )
+                                });
                                 $('div.itemHistory', row.child()).slideDown();
                         },
                         error:function () {
