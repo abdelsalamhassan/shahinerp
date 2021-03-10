@@ -180,7 +180,9 @@
                                                         <label class="control-label mb-10 text-left">{{__('vms::vehicle.vehicle_owner_id')}}</label>
                                                         <select name="vehicle_owner_id" id="vehicle_owner_id" class="select2" required>
                                                             @forelse($vehicleOwners as $vehicleOwner)
-                                                                <option value="{{$vehicleOwner->id}}" @if($vehicleOwner->id == old('vehicle_owner_id')) selected @endif>{{ $vehicleOwner->vehicle_owner_name_ar }}</option>
+                                                                {{-- <option value="{{$vehicleOwner->id}}" @if($vehicleOwner->id == old('vehicle_owner_id')) selected @endif>{{ $vehicleOwner->vehicle_owner_name_ar }}</option> --}}
+                                                                <option value="{{$vehicleOwner->id}}" @if($vehicleOwner->id == old('vehicle_owner_id')) selected @endif>{{ $vehicleOwner->vehicle_owner_name_ar }} -- {{$vehicleOwner->vehicle_owner_identity}}</option>
+
                                                             @empty
                                                             @endforelse
                                                         </select>
@@ -603,6 +605,7 @@
                                                         <td>{{$vehicle->vehicle_license_end_date}}</td>
                                                         <td>{{$vehicle->vehicle_periodic_inspection_end_date}}</td>
                                                         <td>@if($vehicle->vehicleDriver){{$vehicle->vehicleDriver->employee_name_ar}}@endif</td>
+                                                        {{-- <td>{{$vehicle->vehicleOwner->vehicle_owner_name_ar}}</td> --}}
                                                         <td>{{$vehicle->vehicleOwner->vehicle_owner_name_ar}} <br> <strong>{{$vehicle->vehicleOwner->vehicle_owner_identity}}</strong></td>
                                                         <td>{{$vehicle->serviceLocation->vehicle_service_location_ar}}</td>
                                                         <td><i class="fa fa-power-off fa-lg" style="color:@if($vehicle->vehicle_working_status) green @else red @endif;"></i></td>
@@ -740,7 +743,8 @@
                                                         <td>{{$vehicle->vehicle_license_end_date}}</td>
                                                         <td>{{$vehicle->vehicle_periodic_inspection_end_date}}</td>
                                                         <td>@if($vehicle->vehicleDriver){{$vehicle->vehicleDriver->employee_name_ar}}@endif</td>
-                                                        <td>{{$vehicle->vehicleOwner->vehicle_owner_name_ar}}</td>
+                                                        {{-- <td>{{$vehicle->vehicleOwner->vehicle_owner_name_ar}}</td> --}}
+                                                        <td>{{$vehicle->vehicleOwner->vehicle_owner_name_ar}} <br> <strong>{{$vehicle->vehicleOwner->vehicle_owner_identity}}</strong></td>
                                                         <td>{{$vehicle->serviceLocation->vehicle_service_location_ar}}</td>
                                                         <td><i class="fa fa-power-off fa-lg" style="color:@if($vehicle->vehicle_working_status) green @else red @endif;"></i></td>
                                                         <td>{{$vehicle->vehicle_GPS_serial}}</td>
@@ -874,7 +878,8 @@
                                                         <td>{{$vehicle->vehicle_license_end_date}}</td>
                                                         <td>{{$vehicle->vehicle_periodic_inspection_end_date}}</td>
                                                         <td>@if($vehicle->vehicleDriver){{$vehicle->vehicleDriver->employee_name_ar}}@endif</td>
-                                                        <td>{{$vehicle->vehicleOwner->vehicle_owner_name_ar}}</td>
+                                                        {{-- <td>{{$vehicle->vehicleOwner->vehicle_owner_name_ar}}</td> --}}
+                                                        <td>{{$vehicle->vehicleOwner->vehicle_owner_name_ar}} <br> <strong>{{$vehicle->vehicleOwner->vehicle_owner_identity}}</strong></td>
                                                         <td>{{$vehicle->serviceLocation->vehicle_service_location_ar}}</td>
                                                         <td><i class="fa fa-power-off fa-lg" style="color:@if($vehicle->vehicle_working_status) green @else red @endif;"></i></td>
                                                         <td>{{$vehicle->vehicle_GPS_serial}}</td>
