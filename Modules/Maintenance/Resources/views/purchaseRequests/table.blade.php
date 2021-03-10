@@ -47,7 +47,7 @@
                                                 <tbody>
                                                 @forelse($maintenancePurchaseRequest->items as $item)
                                                     <tr>
-                                                        <td>{{$loop->iteration}}</td>
+                                                        <td class="itration" value="{{$item->id}}">{{$loop->iteration}}</td>
                                                         <td>{{ $item->maintenanceItem->alpha_code}}</td>
                                                         <td>{{ $item->maintenanceItem->item_name_en}}</td>
                                                         <td>

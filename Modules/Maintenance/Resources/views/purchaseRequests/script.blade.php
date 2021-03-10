@@ -2,17 +2,6 @@
 
   <script>
     $(document).ready(function(){
-        // console.log($('td.hide'))
-
-        // localStorage.setItem('customerAddress', JSON.stringify(response.customer.addresses));
-        //           if(response.customer.addresses){
-        //                response.customer.addresses.forEach(address => {
-        //                   $('#AddressID').append($("<option />").val(address.AddressID).text((address.Name)?address.Name:'--'))
-        //                });
-        //                   $("#AddressID").val($("#AddressID option:first").val()).trigger('change');
-        //           }
-
-        // localStorage.setItem('Addresses', JSON.stringify(response));
 
         $('button#btn_purchase_attachment').click(function () {
             $('div#purchase_attachment_modal').modal();
@@ -108,12 +97,9 @@
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
-                url: sys_base_url+'/maintenance/item_details',
+                url: sys_base_url+'/maintenance/item_details/'+item,
                 dataType: 'json',
-                type: 'POST',
-                data: {
-                    item: item,
-                },
+                type: 'GET',
                 success: function (response) {
                     $("#stock_quantity").val(response.secondary_quantity),
                     $("#units").removeAttr('disabled');
@@ -128,7 +114,7 @@
         });
 
         
-        function historyTable () {         
+        function historyTable (entry) {         
             var itemHistory =  
                     '<div class="row col-md-12 itemHistory">\
                         <div class="table-wrap mt-40">\
@@ -137,7 +123,7 @@
                                     <thead class="bg-warning txt-light">\
                                         <tr>\
                                             <th class="second_head_table" colspan="6">\
-                                                <strong>Item Name</strong>\
+                                                <strong>'+entry.item.item_name_en+'</strong>\
                                             </th>\
                                         </tr>\
                                     </thead>\
@@ -151,8 +137,6 @@
                                         </tr>\
                                     </thead>\
                                     <tbody>\
-                                            <tr class="info">\
-                                            </tr>\
                                     </tbody>\
                                 </table>\
                             </div>\
@@ -164,28 +148,46 @@
         // Add event listener for opening and closing details
         $('table.purchaseItem tbody').on('click', 'button.purchaseItemHistory', function () {
             var tr =  $(this).closest('tr');
+            var item =  $(this).closest('tr').children().attr('value');
             var row = $(this).closest('table.purchaseItem').DataTable().row( tr );
-
-            
-            
-            // var addressInfo = JSON.parse(localStorage.getItem('customerAddress'));
-            // const address = addressInfo.find( ({ AddressID }) => AddressID == addressID );
-
-
             if ( row.child.isShown() ) {
-                // This row is already open - close it
-                $('div.itemHistory', row.child()).slideUp( function () {
-                    row.child.hide();
-                    tr.removeClass('shown');
-                } );
-            }
+                            // This row is already open - close it
+                            $('div.itemHistory', row.child()).slideUp( function () {
+                                row.child.hide();
+                                tr.removeClass('shown');
+                            } );
+                        }
             else {
-                row.child( historyTable() ).show();
-                tr.addClass('shown');
-                $('div.itemHistory', row.child()).slideDown();
-            }
-        } );
+                $.ajax({
+                        headers:{
+                            'X-CSRF-TOKEN' : $('meta[name="csrf-token"]').attr('content')
+                        },
+                        url : sys_base_url + '/maintenance/itemHistory/'+item,
+                        dataType : 'json',
+                        type : 'GET' ,
+                        success : function (entries) {
+                        
+                                row.child( historyTable(entries[0])).show();
+                                tr.addClass('shown');
+                                entries.forEach(entry => {
+                                    $('div.itemHistory', row.child()).children().find('tbody').append(
+                                        '<tr class="info">\
+                                            <td>'+entry.maintenance_invoice.supplier.supplier_name_en+'</td>\
+                                            <td>'+entry.primary_unit_price+'</td>\
+                                            <td>'+entry.secondary_unit_price+'</td>\
+                                            <td>'+entry.price_discount+'</td>\
+                                            <td>'+entry.maintenance_invoice.invoice_date+'</td>\
+                                        </tr>'
+                                    )
+                                });
+                                $('div.itemHistory', row.child()).slideDown();
+                        },
+                        error:function () {
 
+                        }
+                })
+            }
+        });
 
 
     //////end of fa45a///////////
@@ -200,9 +202,6 @@
 
             if($(this).val()=="maintenancejobOrder")
             {
-
-
-
                 $('#TypeSelect2').empty();
                 $('#TypeSelect2').append(
                     '<label class="control-label mb-10 text-left">  {{__('maintenance::maintenance.JobNumber')}} </label>'+

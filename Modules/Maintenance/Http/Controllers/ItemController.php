@@ -83,7 +83,6 @@ class ItemController extends Controller
         }
         return view('maintenance::items.index', compact(['pageTitle', 'units', 'machines', 'types', 'users', 'lifeSpans', 'spacifications']));
     }
-
     //End Of index function
 
     public function store(StoreItemRequest $request)
@@ -120,19 +119,18 @@ class ItemController extends Controller
             return back()->withErrors('error_msg', 'فشلت عملية الاضافه')->withInput($request->input());
         }
     }
-
     //End Of Store function
 
     public function show(MaintenanceItem $item)
     {
         abort(404);
-//          if(!Auth::user()->hasPermission('Maintenance Store Items','Read')){// && !Auth::user()->hasPermission('Maintenance Store Items','Create')
-//              abort(403);
-//          }
-//         $pageTitle = 'تفاصيل المادة';
-//         $items = $item->load(['itemPrimaryUnit', 'itemSecondaryUnit', 'machines', 'types', 'users', 'issues', 'entries']);
-//
-//         return view('maintenance::items.show', compact(['pageTitle', 'items']));
+        //          if(!Auth::user()->hasPermission('Maintenance Store Items','Read')){// && !Auth::user()->hasPermission('Maintenance Store Items','Create')
+        //              abort(403);
+        //          }
+        //         $pageTitle = 'تفاصيل المادة';
+        //         $items = $item->load(['itemPrimaryUnit', 'itemSecondaryUnit', 'machines', 'types', 'users', 'issues', 'entries']);
+        //
+        //         return view('maintenance::items.show', compact(['pageTitle', 'items']));
     }
 
     public function edit(MaintenanceItem $item)
@@ -149,7 +147,6 @@ class ItemController extends Controller
 
         return view('maintenance::items.edit', compact('pageTitle', 'item', 'units', 'types', 'machines', 'lifeSpans', 'spacifications'));
     }
-
     //End Of edit Function
 
     public function update(UpdateItemRequest $request, MaintenanceItem $item)
@@ -184,7 +181,6 @@ class ItemController extends Controller
             return back()->withErrors('error_msg', 'فشلت عملية التعديل');
         }
     }
-
     //End Of update Function
 
     public function inventory()
@@ -224,7 +220,7 @@ class ItemController extends Controller
 
     public function destroy(MaintenanceItem $item)
     {
-//        dd('fff55');
+        //        dd('fff55');
         if (!Auth::user()->hasPermission('Maintenance Store Items', 'Delete')) {
             abort(403);
         }
@@ -240,4 +236,19 @@ class ItemController extends Controller
         }
     }
     //End Of destroy function
+
+    /**
+     * Ajax Request Get specified resource from Items.
+     *
+     * @return Response
+     */
+    public function itemDetails(Request $request,MaintenanceItem $item)
+    {
+        if (!Auth::user()->hasPermission('Maintenance Purchase Requests', 'Read')) {
+            abort(403);
+        }
+        $item = $item->load(['itemPrimaryUnit', 'itemSecondaryUnit']);
+
+        return response()->json($item);
+    }
 }
