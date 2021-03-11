@@ -208,16 +208,12 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     Route::post('/order_paper_serial_report', 'MaintenanceReportsController@orderpaperSerialReport');
 
 
-
-
-
     Route::post('/items_report', 'MaintenanceReportsController@itemsReport');
     Route::post('/store_report', 'MaintenanceReportsController@storeReport');
     Route::post('/salesmen_report', 'MaintenanceReportsController@salesMenReport');
     Route::post('/quantity_report', 'MaintenanceReportsController@quantityDateReport');
 
     /* Job Order */
-    //<editor-fold>
     Route::get('JobOrders', 'MaintenanceJobOrdersController@index');
     Route::post('JobOrders', 'MaintenanceJobOrdersController@store');
     Route::get('JobOrders/{card}', 'MaintenanceJobOrdersController@show');
@@ -231,7 +227,6 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     Route::post('JobOrders/{card}/upload', 'MaintenanceJobOrdersController@uploadJobOrderAttachment');
     Route::delete('JobOrders/{card}', 'MaintenanceJobOrdersController@destroy');
     Route::post('JobOrders/{card}/print', 'MaintenanceJobOrdersController@printJobOrder');
-    //</editor-fold>
 
     //Maintenance request
     Route::get('/requests', 'MaintenanceRequestsController@index');
@@ -256,26 +251,22 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
 
 
     /* Work Locations */
-    //<editor-fold>
     Route::get('/locations', 'MaintenanceWorkLocationsController@index');
     Route::post('/location', 'MaintenanceWorkLocationsController@store');
     Route::get('/location/{location}/edit', 'MaintenanceWorkLocationsController@edit');
     Route::put('/location/{location}', 'MaintenanceWorkLocationsController@update');
     Route::delete('/location/{location}', 'MaintenanceWorkLocationsController@destroy');
-    //</editor-fold>
 
     // Store User
-
     Route::get('/store_users', 'StoreUserController@index');
     Route::post('/store_users', 'StoreUserController@store');
     Route::delete('/store_users/{store_user}', 'StoreUserController@destroy');
-
     Route::get('/user_store_check', 'StoreUserController@StoreUserCheck');
 
 
-   Route::get('/services' , 'MaintenanceServiceController@index');
-   Route::get('/services/create' , 'MaintenanceServiceController@create');
-   Route::post('/services' , 'MaintenanceServiceController@store');
+    Route::get('/services' , 'MaintenanceServiceController@index');
+    Route::get('/services/create' , 'MaintenanceServiceController@create');
+    Route::post('/services' , 'MaintenanceServiceController@store');
     Route::get('/services/{service}', 'MaintenanceServiceController@show');
     Route::get('/services/{service}/edit' , 'MaintenanceServiceController@edit');
     Route::put('/services/{service}' , 'MaintenanceServiceController@update');

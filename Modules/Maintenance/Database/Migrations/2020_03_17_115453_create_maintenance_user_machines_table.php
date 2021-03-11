@@ -16,11 +16,11 @@ class CreateMaintenanceUserMachinesTable extends Migration
         Schema::create('maintenance_user_machines', function (Blueprint $table) {
             $table->increments('id');
 
-            $table->integer('user_id')->unsigned()->nullable();
-            $table->foreign('user_id')->references('id')->on('users')->onDelete('set null'); //users foreign key
+            $table->integer('user_id')->unsigned();
+            $table->foreign('user_id')->references('id')->on('users'); //users foreign key
 
-            $table->integer('maintenance_machine_id')->unsigned()->nullable();
-            $table->foreign('maintenance_machine_id')->references('id')->on('maintenance_machines')->onDelete('set null'); //machines foreign key
+            $table->integer('maintenance_machine_id')->unsigned();
+            $table->foreign('maintenance_machine_id')->references('id')->on('maintenance_machines'); //machines foreign key
 
             $table->timestamps();
             $table->softDeletes();
