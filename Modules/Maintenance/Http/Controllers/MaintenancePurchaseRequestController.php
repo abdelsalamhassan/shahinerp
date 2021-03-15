@@ -88,7 +88,6 @@ class MaintenancePurchaseRequestController extends Controller
         $maintenancePurchaseRequest->load([
             'items.maintenanceItem.itemPrimaryUnit',
             'items.maintenanceItem.itemSecondaryUnit',
-            'items.MaintenanceItem',
             'services.services',
             'services.machines',
         ]);
