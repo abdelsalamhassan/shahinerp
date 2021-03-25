@@ -5,8 +5,6 @@
 @endsection
 
 @section('pageContent')
-
-
     <!-- Row -->
     <div class="row">
         <div class="col-sm-12">
@@ -47,32 +45,15 @@
                                                                         </form>
                                                                     </div>
                                                                 </div>
-                                                                <div class="pl-15 mb-30">
-                                                                    <a href="#" class="file-control active">All</a>
-                                                                    <a href="#" class="file-control">Documents</a>
-                                                                    <a href="#" class="file-control">Audio</a>
-                                                                    <a href="#" class="file-control">Images</a>
-                                                                </div>	
-                                                                
                                                                 <h6 class="mb-10 pl-15">Folders</h6>
                                                                 <ul class="folder-list mb-30">
-                                                                    <li class="active"><a href=""><i class="zmdi zmdi-folder"></i> Files</a></li>
-                                                                    <li><a href=""><i class="zmdi zmdi-folder"></i> Pictures</a></li>
-                                                                    <li><a href=""><i class="zmdi zmdi-folder"></i> Web pages</a></li>
-                                                                    <li><a href=""><i class="zmdi zmdi-folder"></i> Illustrations</a></li>
-                                                                    <li><a href=""><i class="zmdi zmdi-folder"></i> Films</a></li>
-                                                                    <li><a href=""><i class="zmdi zmdi-folder"></i> Books</a></li>
+                                                                    <li class="active"><a href=""><i class="zmdi zmdi-folder"></i>Attendance JSON</a></li>
+                                                                    <li><a href=""><i class="zmdi zmdi-folder"></i>Attendance XML</a></li>
                                                                 </ul>
                                                                 <h6 class="pl-15 mb-10">Tags</h6>
                                                                 <ul class="tag-list pl-15 pr-15">
-                                                                    <li><a href="">Family</a></li>
-                                                                    <li><a href="">Work</a></li>
-                                                                    <li><a href="">Home</a></li>
-                                                                    <li><a href="">Children</a></li>
-                                                                    <li><a href="">Holidays</a></li>
-                                                                    <li><a href="">Music</a></li>
-                                                                    <li><a href="">Photography</a></li>
-                                                                    <li><a href="">Film</a></li>
+                                                                    <li><a href="">JSON</a></li>
+                                                                    <li><a href="">XML</a></li>
                                                                 </ul>
                                                                 <div class="clearfix"></div>
                                                             </div>
@@ -83,23 +64,23 @@
                                                     <div class="row">
                                                         <div class="col-lg-12">
                                                             <div class="row">
-                                                                
-                                                                <div class="col-lg-3 col-md-4 col-sm-6 col-xs-12  file-box">
-                                                                    <a href="#">
-                                                                        <div class="file">
-                                                                            
-                                                                            <div class="icon">
-                                                                                <i class="zmdi zmdi-chart"></i>
+                                                                @forelse($attendanceFiles as $attendance)
+                                                                    <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12  file-box">
+                                                                        <a href="#">
+                                                                            <div class="file">
+                                                                                <div class="icon">
+                                                                                    <i class="zmdi zmdi-chart"></i>
+                                                                                </div>
+                                                                                <div class="file-name">
+                                                                                    {{$attendance->getFileName()}}
+                                                                                    <br>
+                                                                                    <span>Added: {{date('h d-m-Y',$attendance->getCTime())}}</span>
+                                                                                </div>
                                                                             </div>
-                                                                            <div class="file-name">
-                                                                                Annual report 2016.xls
-                                                                                <br>
-                                                                                <span>Added: Fab 22, 2016</span>
-                                                                            </div>
-                                                                        </div>
-                                                                    </a>
-                                                                </div>
-                                                                
+                                                                        </a>
+                                                                    </div>
+                                                                @empty
+                                                                @endforelse
                                                             </div>
                                                         </div>
                                                     </div>
@@ -140,7 +121,7 @@
                                     </thead>
 
                                     <tbody>
-                                    @forelse($files as $file)
+                                    @forelse($attendanceFiles as $file)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
                                             <td>{{$file->getFileName()}}</td>
@@ -166,9 +147,6 @@
             </div>
         </div>
     {{--End Of unit Index--}}
-
-   
-
 
 @endsection
 

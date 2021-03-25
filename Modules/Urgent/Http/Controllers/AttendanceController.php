@@ -15,11 +15,13 @@ class AttendanceController extends Controller
      */
     public function index()
     {
-        $path = storage_path('app/public/attendance');
-        $files = File::allFiles($path);
+        
+        $jsonFiles = File::allFiles(storage_path('app/public/attendance'));
+        $attendanceFiles = File::allFiles(storage_path('app/public/attendancePool'));
+        // dd($attendanceFiles[0]);
         $pageTitle = 'Import Punch Files';
         
-        return view('urgent::attendance.index',compact('files','pageTitle'));
+        return view('urgent::attendance.index',compact('jsonFiles','attendanceFiles','pageTitle'));
     }
 
     /**
