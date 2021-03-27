@@ -36,7 +36,7 @@
                                                             <div class="file-manager">
                                                                 <div class="mt-20 mb-20 ml-15 mr-15">
                                                                     <div class="">
-                                                                        <form action="attendance" class="dropzone" id="my-awesome-dropzone">
+                                                                        <form action="attendance" method="POST" class="dropzone" id="my-awesome-dropzone">
                                                                             @csrf
                                                                             @method('POST')
                                                                             <div class="fallback">
@@ -46,14 +46,14 @@
                                                                     </div>
                                                                 </div>
                                                                 <h6 class="mb-10 pl-15">Folders</h6>
-                                                                <ul class="folder-list mb-30">
-                                                                    <li class="active"><a href=""><i class="zmdi zmdi-folder"></i>Attendance JSON</a></li>
-                                                                    <li><a href=""><i class="zmdi zmdi-folder"></i>Attendance XML</a></li>
+                                                                <ul role="tablist" class="folder-list mb-30">
+                                                                    <li class="active" role="presentation"><a aria-expanded="true" class="nav-link active" data-toggle="tab" role="tab" id="XMLTab" href="#XML"><i class="zmdi zmdi-folder"></i>Attendance XML</a></li>
+                                                                    <li><a  data-toggle="tab" id="JSONTab" class="nav-link" role="tab" href="#JSON" aria-expanded="false"><i class="zmdi zmdi-folder"></i>Attendance JSON</a></li>
                                                                 </ul>
                                                                 <h6 class="pl-15 mb-10">Tags</h6>
                                                                 <ul class="tag-list pl-15 pr-15">
-                                                                    <li><a href="">JSON</a></li>
-                                                                    <li><a href="">XML</a></li>
+                                                                    <li><a class="nav-link" data-toggle="tab" role="tab" id="XMLTag" href="#XML">XML</a></li>
+                                                                    <li><a  data-toggle="tab" id="JSONTag" class="nav-link" role="tab" href="#JSON" aria-expanded="false">JSON</a></li>
                                                                 </ul>
                                                                 <div class="clearfix"></div>
                                                             </div>
@@ -62,25 +62,80 @@
                                                 </div>
                                                 <div class="col-lg-9 col-md-8 file-sec pt-20">
                                                     <div class="row">
-                                                        <div class="col-lg-12">
-                                                            <div class="row">
-                                                                @forelse($attendanceFiles as $attendance)
-                                                                    <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12  file-box">
-                                                                        <a href="#">
-                                                                            <div class="file">
-                                                                                <div class="icon">
-                                                                                    <i class="zmdi zmdi-chart"></i>
+                                                        <div class="tab-content" id="myTabContent_10">
+                                                            <div id="XML" class="tab-pane fade active in" role="tabpanel">
+                                                                <div class="row">
+                                                                    @if(count($attendanceFiles))
+                                                                    <div class="col-md-12">
+                                                                        <div class="row">
+                                                                            <form action="processing" method="post" class="" id="">
+                                                                                @csrf
+                                                                                @method('POST')
+                                                                                <div class="col-sm-4 col-xs-12 mt-15 col-md-offset-4">
+                                                                                    <button class="btn btn-primary btn-rounded btn-block btn-anim"><i class="fa fa-retweet"></i><span class="btn-text">Consume Attendance Data</span></button>
                                                                                 </div>
-                                                                                <div class="file-name">
-                                                                                    {{$attendance->getFileName()}}
-                                                                                    <br>
-                                                                                    <span>Added: {{date('h d-m-Y',$attendance->getCTime())}}</span>
-                                                                                </div>
-                                                                            </div>
-                                                                        </a>
+                                                                            </form>
+                                                                        </div>
                                                                     </div>
-                                                                @empty
-                                                                @endforelse
+                                                                    @endif
+                                                                </div>
+                                                                <br>
+                                                                <div class="row">
+                                                                    <div class="col-lg-12">
+                                                                        <div class="row">
+                                                                            @forelse($attendanceFiles as $attendance)
+                                                                                <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12  file-box">
+                                                                                    <a href="#">
+                                                                                        <div class="file">
+                                                                                            <div class="icon">
+                                                                                                <i class="zmdi zmdi-chart"></i>
+                                                                                            </div>
+                                                                                            <div class="file-name">
+                                                                                                {{$attendance->getFileName()}}
+                                                                                                <br>
+                                                                                                <span>Added: {{date('h d-m-Y',$attendance->getCTime())}}</span>
+                                                                                            </div>
+                                                                                        </div>
+                                                                                    </a>
+                                                                                </div>
+                                                                            @empty
+                                                                            @endforelse
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div id="JSON" class="tab-pane fade" role="tabpanel">
+                                                                <div class="row">
+                                                                    <div class="col-lg-12">
+                                                                        <div class="row">
+                                                                            @forelse($jsonFiles as $file)
+                                                                                <div class="col-lg-4 col-md-4 col-sm-6 col-xs-12  file-box">
+                                                                                    <a href="#">
+                                                                                        <div class="file">
+                                                                                            <div class="icon">
+                                                                                                <i class="fa fa-file-code-o"></i>
+                                                                                            </div>
+                                                                                            <div class="file-name">
+                                                                                                {{$file->getFileName()}}
+                                                                                                <form action="export_excel" method="POST">
+                                                                                                    @csrf
+                                                                                                    @method('POST')
+                                                                                                    <input type="hidden" name="jsonFile" value="{{$file->getFileName()}}">
+                                                                                                    <button class="btn btn-default btn-rounded btn-icon left-icon pull-right"> <i class="fa fa-file-excel-o"></i> <span>Export Excel</span></button>
+                                                                                                </form>
+                                                                                                <br>
+                                                                                                <span>Added: {{date('h d-m-Y',$file->getCTime())}}
+                                                                                                </span>
+                                                                                            </div>
+                                                                                            
+                                                                                        </div>
+                                                                                    </a>
+                                                                                </div>
+                                                                            @empty
+                                                                            @endforelse
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
                                                             </div>
                                                         </div>
                                                     </div>
@@ -99,7 +154,7 @@
     </div>
     <!-- /Row -->
     {{--Start Unit Index --}}
-        <div class="col-sm-12">
+        {{-- <div class="col-sm-12">
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
@@ -145,7 +200,7 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div> --}}
     {{--End Of unit Index--}}
 
 @endsection

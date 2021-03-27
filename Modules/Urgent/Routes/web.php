@@ -26,6 +26,7 @@ Route::prefix('urgent')->group(function() {
     Route::get('attendance', 'AttendanceController@index');
     Route::post('attendance', 'AttendanceController@store');
     Route::post('processing', 'AttendanceController@processing');
+    Route::post('export_excel', 'AttendanceController@exportExcel');
     Route::get('attendanc/excel' , 'CoronaVacationController@downloadAttachement');
 
     Route::get('test/attendance', function(){

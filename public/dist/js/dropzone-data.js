@@ -5,6 +5,7 @@ $(function(){
 		init: function() {
 			this.on("queuecomplete", function(file) { 
 					swal("Good job!", "Uploading Finished !", "success");
+					window.location.reload();
 			});
 		},
 		addRemoveLinks: true,

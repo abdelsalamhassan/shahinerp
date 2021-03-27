@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 
 class AttendanceController extends Controller
 {
@@ -18,7 +19,6 @@ class AttendanceController extends Controller
         
         $jsonFiles = File::allFiles(storage_path('app/public/attendance'));
         $attendanceFiles = File::allFiles(storage_path('app/public/attendancePool'));
-        // dd($attendanceFiles[0]);
         $pageTitle = 'Import Punch Files';
         
         return view('urgent::attendance.index',compact('jsonFiles','attendanceFiles','pageTitle'));
@@ -49,11 +49,11 @@ class AttendanceController extends Controller
         
     }
 
-     /**
+    /**
      * Store a newly created resource in storage.
      * @param Request $request
      * @return Response
-     */
+    */
     public function processing(Request $request)
     {
         $path = storage_path('app/public/attendancePool');
@@ -76,6 +76,24 @@ class AttendanceController extends Controller
         }
         Storage::put('public/attendance/'.date('M').date('Y').'.json',  json_encode($array));
         return back(); 
+    }
+
+     /**
+     * Store a newly created resource in storage.
+     * @param Request $request
+     * @return Response
+    */
+    public function exportExcel(Request $request)
+    {
+        $request->validate([
+            'jsonFile' => 'required|string',
+        ]);
+        $attendanceData = json_decode(Storage::get('public/attendance/'.$request->jsonFile));
+        return collect($attendanceData)->downloadExcel(
+            date('M').date('Y').'.xlsx',
+            $writerType = null,
+            $headings = true
+        );
     }
 
     /**
