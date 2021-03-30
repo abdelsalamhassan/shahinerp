@@ -29,14 +29,5 @@ Route::prefix('urgent')->group(function() {
     Route::post('export_excel', 'AttendanceController@exportExcel');
     Route::get('attendanc/excel' , 'CoronaVacationController@downloadAttachement');
 
-    Route::get('test/attendance', function(){
-        
-        // return collect($array)->downloadExcel(
-        //     date('M').date('Y').'.xlsx',
-        //     $writerType = null,
-        //     $headings = true
-        // );
-    });
-
 
 });

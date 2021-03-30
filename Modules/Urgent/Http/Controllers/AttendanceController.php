@@ -45,7 +45,6 @@ class AttendanceController extends Controller
         ]);
         $xmlFile = $request->file->store('public/attendancePool');
         return response()->json(200);
-
         
     }
 
@@ -74,7 +73,7 @@ class AttendanceController extends Controller
             }
             unlink($file->getRealPath());
         }
-        Storage::put('public/attendance/'.date('M').date('Y').'.json',  json_encode($array));
+        Storage::put('public/attendance/'.date('d').date('M').date('Y').'.json',  json_encode($array));
         return back(); 
     }
 
@@ -90,7 +89,7 @@ class AttendanceController extends Controller
         ]);
         $attendanceData = json_decode(Storage::get('public/attendance/'.$request->jsonFile));
         return collect($attendanceData)->downloadExcel(
-            date('M').date('Y').'.xlsx',
+            date('d').date('M').date('Y').'.xlsx',
             $writerType = null,
             $headings = true
         );
