@@ -32,12 +32,8 @@ class UserMachineController extends Controller
 
     public function UserMachineCheck(Request $request)
     {
-//      $user_machine_id = MaintenanceUserMachine::select('maintenance_machine_id','user_id')->where($request->user , 'user_id')->get();
         $user_id = MaintenanceUserMachine::where('user_id',$request->user_id)->select('maintenance_machine_id')->get();
-
-       // dd($user_id);
-
-      return response()->json($user_id);
+        return response()->json($user_id);
     }
 
 
@@ -50,19 +46,6 @@ class UserMachineController extends Controller
            'maintenance_machine_id' => 'required|exists:maintenance_machines,id',
             'user_id' => 'required|exists:users,id',
         ]);
-//        foreach ($request->input("maintenance_machine_id") as $key => $value) {
-//            if (count(MaintenanceUserMachine::where('maintenance_machine_id', $value)->where('user_id', $request->user_id)->get()))
-//                {
-//                    continue;
-//                }
-//                else
-//                {
-//                    $user_machines = new MaintenanceUserMachine;
-//                    $user_machines->maintenance_machine_id = $value;
-//                    $user_machines->user_id = $request->user_id;
-//                    $user_machines->save();
-//                }
-//            }
 
         $user_machine =User::find($request->user_id);
 
@@ -73,51 +56,5 @@ class UserMachineController extends Controller
        }
     }
 
-    /*public function show($id)
-    {
-        return view('maintenance::show');
-    }*/
 
-    public function edit(MaintenanceUserMachine $user_machine)
-    {
-        if (!Auth::user()->hasPermission('Maintenance Machine users', 'Update')) {
-            abort(403);
-        }
-        $pageTitle = 'Edit Forman Machine';
-        $machines = MaintenanceMachine::all();
-        $users = User::all();
-
-        return view('maintenance::user_machine.edit', compact('pageTitle', 'machines', 'users', 'user_machine'));
-    }
-
-    public function update(Request $request, MaintenanceUserMachine $user_machine)
-    {
-        if (!Auth::user()->hasPermission('Maintenance Machine users', 'Update')) {
-            abort(403);
-        }
-        $request->validate([
-            'maintenance_machine_id' => 'required|exists:maintenance_machines,id',
-            'user_id' => 'required|exists:users,id',
-        ]);
-        $user_machine->maintenance_machine_id = $request->maintenance_machine_id;
-        $user_machine->user_id = $request->user_id;
-
-        if ($user_machine->save()) {
-            return redirect(config('app.url').'/maintenance/user_machines')->with('success_msg', 'updated successfully');
-        } else {
-            return back()->withErrors('error_msg', 'failed to update');
-        }
-    }
-
-    public function destroy(MaintenanceUserMachine $user_machine)
-    {
-        if (!Auth::user()->hasPermission('Maintenance Machine users', 'Delete')) {
-            abort(403);
-        }
-        if ($user_machine->delete()) {
-            return back()->with('success_msg', 'تمت عملية الحذف بنجاح');
-        } else {
-            return back()->withErrors('error_msg', 'فشلت عملية الحذف');
-        }
-    }
 }
