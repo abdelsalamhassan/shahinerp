@@ -26,9 +26,6 @@ class UserMachineController extends Controller
 
         $machines = MaintenanceMachine::all();
         $users = User::all();
-        $user_machines = MaintenanceUserMachine::all();
-//        dd($user_machine_id);
-
 
         return view('maintenance::user_machine.index', compact('pageTitle', 'machines', 'users', 'user_machines'));
     }

@@ -104,62 +104,6 @@
     </div>
     {{--        End of create request         --}}
 
-
-    {{--      *******************************************         --}}
-    <div class="col-sm-12">
-        <div class="panel panel-default border-panel card-view">
-            <div class="panel-heading">
-                <div class="pull-left">
-                    <h6 class="panel-title txt-dark"> # </h6>
-                </div>
-                <div class="clearfix"></div>
-            </div><br>
-            <div class="panel-wrapper collapse in">
-                <div class="panel-body">
-                    <div class="table-wrap">
-                        <div class="table-responsive">
-                            <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
-                                <thead class="bg-primary txt-light">
-                                <tr>
-                                    <th>#</th>
-                                    <th>{{__('maintenance::maintenance.machine_supervisor')}}</th>
-                                    <th>{{__('maintenance::maintenance.machine')}}  </th>
-                                    {{--<th> {{__('maintenance::maintenance.options')}}  </th>--}}
-
-                                </tr>
-                                </thead>
-                                <tbody>
-                                @forelse( $user_machines as $user_machine )
-                                    <tr>
-                                            <td>{{$loop->iteration}}</td>
-                                            <td>{{$user_machine->users->name}}</td>
-                                            <td>{{$user_machine->machine->machine_description}}</td>
-                                        {{--<td>--}}
-                                            {{--<a href="{{url('/maintenance')}}/user_machines/{{$user_machine->id}}/edit">--}}
-                                                {{--<button class="btn btn-success btn-icon-anim btn-square btn-xsm">--}}
-                                                    {{--<i class="fa fa-pencil"></i>--}}
-                                                {{--</button>--}}
-                                            {{--</a>--}}
-                                            {{--<form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/user_machines/{{$user_machine->id}}">--}}
-                                                {{--@csrf--}}
-                                                {{--@method('DELETE')--}}
-                                                {{--<button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm result">--}}
-                                                    {{--<i class="fa fa-trash"></i>--}}
-                                                {{--</button>--}}
-                                            {{--</form>--}}
-
-                                        {{--</td>--}}
-                                    </tr>
-                                @empty
-                                @endforelse
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
 @endsection
 
 
