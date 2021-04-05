@@ -91,7 +91,7 @@
                                             <label class="control-label mb-6">{{__('maintenance::maintenance.taxes')}}</label>
                                             <select name="tax[]" id="tax" class="select2 select2-multiple hide" multiple="multiple" data-placeholder="Choose"   data-color="#76c880"">
                                                 @forelse($taxes as $key=>$value)
-                                                
+
                                                 <optgroup label="{{$key}}">
                                                     @forelse($value as $tax)
                                                 <option value="{{$tax->id}}" tax="{{$tax->tax}}" type="{{$tax->tax_type}}" {{ (collect(old('tax'))->contains($tax->id)) ? 'selected':'' }}>{{$tax->tax}}{{$key == "Percentage" ? "%" : "SAR"}}-{{$tax->ar_name}}-{{$tax->en_name}}</option>
@@ -100,12 +100,11 @@
                                                 </optgroup>
                                                 @empty
                                                 @endforelse
-                                        </div>
                                             </select>
                                         </div>
                                     </div>
-                                    
-                                    
+
+
                                     <div class="row">
                                         <div class="form-group col-md-12">
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.notes')}}</label>
@@ -245,12 +244,12 @@
                 $('.tax').removeClass('hide');
             }
 
-            $('#taxed').change(function(){    
+            $('#taxed').change(function(){
                 if($('#taxed').is(':checked'))
                 {
                     $('.tax').removeClass('hide');
-                    
-                   
+
+
                 }
                 else{
                     $('.tax').addClass('hide');
@@ -264,12 +263,12 @@
                 $('.discount').removeClass('hide');
             }
 
-            $('#discounted').change(function(){    
+            $('#discounted').change(function(){
                 if($('#discounted').is(':checked'))
                 {
                     $('.discount').removeClass('hide');
-                    
-                   
+
+
                 }
                 else{
                     $('.discount').addClass('hide');
@@ -299,7 +298,7 @@
                 });
             });
 
-            $('button.frm_del_vClassification_submit').click(function(){
+            $('body').on('click','button.frm_del_vClassification_submit',function () {
                 var clickedButton = $(this);
                 swal({
                     title: '{{__('vms::vehicle.delete_query')}}',

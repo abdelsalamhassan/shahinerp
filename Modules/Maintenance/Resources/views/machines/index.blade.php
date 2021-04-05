@@ -132,7 +132,7 @@
                                             <form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/machines/{{$machine->id}}">
                                                 @csrf
                                                 @method('DELETE')
-                                                <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm result">
+                                                <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm destroy">
                                                     <i class="fa fa-trash"></i>
                                                 </button>
                                             </form>
@@ -155,7 +155,7 @@
 @section('addScripts')
     <script>
         $(document).ready(function(){
-            $('button.result').click(function(){
+            $('body').on('click','button.destroy',function () {
                 var clickedButton = $(this);
                 swal({
                     title: "{{__('maintenance::maintenance.delete_element')}}",

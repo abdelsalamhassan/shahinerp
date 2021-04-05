@@ -159,7 +159,7 @@
                                         </select>
                                     </div>
 
-                                    <div class="form-group col-md-6" id="TypeSelect"> 
+                                    <div class="form-group col-md-6" id="TypeSelect">
                                     </div>
 
                             </div>
@@ -191,15 +191,15 @@
 
             $('input.orderDatePicker').datetimepicker({
                 format: 'YYYY-MM-DD',
-                maxDate: today 
+                maxDate: today
             });
-      
+
             $('#createOrder').click(function () {
                 $('div#modal_issue_order').modal();
             });
 
 
-        // Select Issue Order Type 
+        // Select Issue Order Type
 
             $('#IssueType').on('change',function(){
 
@@ -247,12 +247,11 @@
                 {
                     $('#TypeSelect').empty();
                 }
-                
+
             });
 
-        // END Select Issue Order Type 
-
-            $('button.frm_del_vClassification_submit').click(function () {
+        // END Select Issue Order Type
+        $('body').on('click','button.frm_del_vClassification_submit',function () {
                 var clickedButton = $(this);
                 swal({
                     title: "هل تريد حقا حذف العنصر ؟",

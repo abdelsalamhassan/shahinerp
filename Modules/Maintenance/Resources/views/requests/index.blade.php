@@ -17,7 +17,7 @@
                             <th style="width:12%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.noRequests')}}</th>
                             <td style="width:13%;">{{count($requests)}}</td>
                         </tr>
-                        
+
                     </tbody>
                 </table>
             </div>
@@ -57,24 +57,24 @@
                                             </option>
                                         @endforeach
                                     </select>
-                                </div>     
+                                </div>
 
                                 <div class="form-group col-md-6">
                                     <label class="control-label mb-10ext-right"> {{__('maintenance::maintenance.attachment')}}  </label>
                                     <div class="fileinput fileinput-new input-group" data-provides="fileinput">
-                                        <div class="form-control" data-trigger="fileinput"><i class="glyphicon glyphicon-file fileinput-exists"></i> 
+                                        <div class="form-control" data-trigger="fileinput"><i class="glyphicon glyphicon-file fileinput-exists"></i>
                                             <span class="fileinput-filename"></span>
                                         </div>
                                         <span class="input-group-addon fileupload btn btn-info btn-anim btn-file"><i class="fa fa-upload"></i>
                                         <span class="fileinput-new btn-text">{{__('maintenance::maintenance.choose')}} </span>
                                             <input type="file" name="request_attachment"  value="{{old('requet_attachment')}}">
-                                        </span> 
+                                        </span>
                                         <a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput">
                                             <i class="fa fa-trash"></i><span class="btn-text"> {{__('maintenance::maintenance.remove')}} </span>
                                         </a>
                                     </div>
                                 </div>
- 
+
                             </div>
                             <div class="row">
                                 <div class="form-group col-md-12">
@@ -152,14 +152,14 @@
                                         </td>
                                         <td>
                                             <div class="col-md-6 offset-md-3 book-desc">
-                                                <div class="card">                                    
+                                                <div class="card">
                                                         <img class="card-img-top"
                                                             src="{{ config('app.url').Storage::url(@$request->machine->machine_photo) }}"
                                                             class="img-thumbnail" style="width: 80px;">
                                                 </div>
                                             </div>
                                         </td>
-                                   
+
                                         <td>
                                             @if(!$request->is_closed == 1 && ( $request->is_received  ||  $request->is_finished))
                                                 <form class="btn-group" method="post" action="{{url('/maintenance')}}/request/reopen/{{$request->id}}">
@@ -183,10 +183,10 @@
                                                         </button>
                                                     </div>
                                                 </form>
-                                            @endif  
+                                            @endif
 
                                         </td>
-                                      
+
                                         <td>{{$request->formanCreator->name}}</td>
                                         <td>{{$request->created_at}}</td>
                                         <td>
@@ -201,7 +201,7 @@
                                                     <i class="fa fa-pencil"></i>
                                                 </button>
                                             </a>
-                                            
+
                                             <form class="inline-block frm_del_vClassification" method="post"
                                                   action="{{url('/maintenance')}}/request/{{$request->id}}/">
                                                 @csrf
@@ -285,8 +285,7 @@
 @section('addCustomScripts')
     <script>
         $(document).ready(function () {
-
-            $('button.result').click(function () {
+            $('body').on('click','button.result',function () {
                 var clickedButton = $(this);
                 swal({
                     title: "هل تريد حقا حذف العنصر ؟",
@@ -306,7 +305,7 @@
                 });//end of swal notification
             });
 
-            $('button.reOpen').click(function () {
+            $('body').on('click','button.reOpen',function () {
                 var clickedButton = $(this);
                 swal({
                     title: "Open Problem Policy",
@@ -326,7 +325,7 @@
                 });//end of swal notification
             });
 
-            $('button.received').click(function () {
+            $('body').on('click','button.received',function () {
                 var clickedButton = $(this);
                 swal({
                     title: "Receive Problem Solved",
