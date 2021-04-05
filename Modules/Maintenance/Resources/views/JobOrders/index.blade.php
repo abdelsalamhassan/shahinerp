@@ -31,7 +31,7 @@
                                 @csrf
                                 <div class="form-body">
                                     <div class="row">
-                                         
+
                                         <div class="form-group col-md-4">
                                             <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.job_location')}}</label>
                                             <select name="location_id" id="location_id" required class="select2" style="direction: ltr">
@@ -42,7 +42,7 @@
                                                 @endforelse
                                             </select>
                                         </div>
-                                       
+
                                         <div class="form-group col-md-4">
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.attachment')}}</label>
                                             <div class="fileinput fileinput-new input-group" data-provides="fileinput">
@@ -53,7 +53,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                 
+
                                 </div>
                                 <div class="form-group mb-0">
                                     <button type="submit" class="btn btn-primary btn-icon-anim"><span>{{__('vms::vehicle.add')}}</span> <i class="fa fa-plus"></i> </button>
@@ -119,7 +119,7 @@
                                                         <i class="fa fa-folder-open"></i>
                                                     </button>
                                                 </a>
-                                              
+
                                                 @if($card->job_order_attachment)
                                                     <a href="{{url('/maintenance')}}/JobOrders/{{$card->id}}/download" target="_blank">
                                                         <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
@@ -136,7 +136,7 @@
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
-                                                </a>    
+                                                </a>
                                                 <form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/JobOrders/{{$card->id}}">
                                                     @csrf
                                                     @method('DELETE')
@@ -236,7 +236,7 @@
                 });
             });
 
-            $('button.frm_del_vClassification_submit').click(function(){
+            $('body').on('click','button.frm_del_vClassification_submit',function () {
                 var clickedButton = $(this);
                 swal({
                     title: '{{__('vms::vehicle.delete_query')}}',

@@ -46,7 +46,7 @@
                                             <th> {{__('maintenance::maintenance.added_by')}}</th>
                                             <th> {{__('maintenance::maintenance.notes')}}</th>
 
-                                            
+
                                             <th>{{__('maintenance::maintenance.options')}}</th>
                                         </tr>
                                     </thead>
@@ -94,7 +94,7 @@
                                             <td>{{$request->user->name}}</td>
                                             <td>{{$request->request_notes}}</td>
 
-                                            
+
                                             <td>
                                                 <a href="{{url('/maintenance')}}/purchase_requests/{{$request->id}}" target="_blank">
                                                     <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
@@ -108,7 +108,7 @@
                                                             <i class="fa fa-download"></i>
                                                         </button>
                                                     </a>
-                                                @endif 
+                                                @endif
                                                 @if(!$request->is_saved)
                                                 <form class="inline-block frm_del_vClassification" method="post" action="{{url('/maintenance')}}/purchase_requests/{{$request->id}}">
                                                     @csrf
@@ -145,16 +145,16 @@
                 <div class="modal-body">
                     <form id="prType" method="post" action="{{url('/maintenance')}}/purchase_requests">
                         @csrf
-                        <div class="col-md-3"></div>   
+                        <div class="col-md-3"></div>
                         <div class="form-group col-md-6 pull-left" style="direction:rtl !important; ">
                             <label for="urgent">{{__('maintenance::maintenance.urgent')}} </label>
                             <input name="urgent" id="urgent" value="1" type="checkbox"  class="js-switch js-switch-1" data-size="large" data-color="#d2252b"/>
                             <label for="urgent"> {{__('maintenance::maintenance.normal')}}  </label>
                         </div>
-                         
-                       
+
+
                         <div class="col-md-3"></div>
-                        
+
                     </form>
                     <div class="clearfix"></div>
                 </div>
@@ -173,7 +173,7 @@
     <!-- /PR Type Modal -->
 
 
-    
+
 
 
 @endsection
@@ -190,7 +190,7 @@
                 $('div#PRCreate').modal();
             });
 
-            $('button.frm_del_vClassification_submit').click(function(){
+            $('body').on('click','button.frm_del_vClassification_submit',function () {
                 var clickedButton = $(this);
                 swal({
                     title: "{{__('maintenance::maintenance.delete_element')}} ",
@@ -210,7 +210,6 @@
                     }
                 });
             });
-           
 
         });
     </script>
