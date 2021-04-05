@@ -238,9 +238,8 @@ class MaintenancePurchaseRequestController extends Controller
             'items.maintenanceItem.itemSecondaryUnit',
         ]);
 
-        $itemGrouped = $this->itemHistory($maintenancePurchaseRequest);
 
-        return view('maintenance::purchaseRequests.print', compact(['pageTitle', 'maintenancePurchaseRequest', 'reportTitle_en', 'reportTitle', 'itemGrouped']));
+        return view('maintenance::purchaseRequests.print', compact(['pageTitle', 'maintenancePurchaseRequest', 'reportTitle_en', 'reportTitle']));
     }
 
     /**
