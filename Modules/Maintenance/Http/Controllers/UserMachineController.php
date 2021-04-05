@@ -27,7 +27,7 @@ class UserMachineController extends Controller
         $machines = MaintenanceMachine::all();
         $users = User::all();
 
-        return view('maintenance::user_machine.index', compact('pageTitle', 'machines', 'users', 'user_machines'));
+        return view('maintenance::user_machine.index', compact('pageTitle', 'machines', 'users'));
     }
 
     public function UserMachineCheck(Request $request)

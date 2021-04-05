@@ -259,7 +259,5 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
 
     Route::get('/store_users', 'StoreUserController@index');
     Route::post('/store_users', 'StoreUserController@store');
-    Route::delete('/store_users/{store_user}', 'StoreUserController@destroy');
-
     Route::get('/user_store_check', 'StoreUserController@StoreUserCheck');
 });

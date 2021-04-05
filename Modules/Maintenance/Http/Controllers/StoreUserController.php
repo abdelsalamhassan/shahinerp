@@ -16,9 +16,8 @@ class StoreUserController extends Controller
         $pageTitle = 'Store User';
         $users = User::all();
         $storages = MaintenanceStorage::all();
-        $storage_users = StoreUser::all();
 
-        return view('maintenance::storeUsers.index',compact('pageTitle','users','storages','storage_users'));
+        return view('maintenance::storeUsers.index',compact('pageTitle','users','storages'));
     }
 
     public function StoreUserCheck(Request $request)
@@ -35,7 +34,6 @@ class StoreUserController extends Controller
             'maintenance_storage_id'=>"required|exists:maintenance_storages,id"
         ]);
         $store_users = User::find($request->user_id);
-//        dd($request->maintenance_storage_id);
 
         if ($store_users->storeUsers()->sync($request->maintenance_storage_id))
         {
@@ -46,23 +44,4 @@ class StoreUserController extends Controller
     }
 
 
-    public function show($id)
-    {
-        return view('maintenance::show');
-    }
-
-    public function edit($id)
-    {
-        return view('maintenance::edit');
-    }
-
-    public function update(Request $request, $id)
-    {
-        //
-    }
-
-    public function destroy($id)
-    {
-        //
-    }
 }
