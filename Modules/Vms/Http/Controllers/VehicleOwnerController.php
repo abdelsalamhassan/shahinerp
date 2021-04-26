@@ -38,7 +38,8 @@ class VehicleOwnerController extends Controller
         $request->validate([
             'vehicle_owner_name_ar'      =>'required|unique:vehicle_owners|max:190',
             'vehicle_owner_name_en'      =>'required|unique:vehicle_owners|max:190',
-            'vehicle_owner_identity'         =>'required|numeric|digits:10|unique:vehicle_owners'
+            // 'vehicle_owner_identity'         =>'required|numeric|digits:10|unique:vehicle_owners',
+            'vehicle_owner_identity'         =>'required|numeric|digits:10'
         ]);
 
         $vOwner = new VehicleOwner([
@@ -92,8 +93,8 @@ class VehicleOwnerController extends Controller
             'vehicle_owner_identity' => [
                 'required',
                 'numeric',
-                'digits:10',
-                Rule::unique('vehicle_owners')->ignore($vehicleOwner->id)
+                'digits:10'
+                // Rule::unique('vehicle_owners')->ignore($vehicleOwner->id)
             ]
         ]);
         $vehicleOwner->vehicle_owner_name_ar    = $request->vehicle_owner_name_ar;

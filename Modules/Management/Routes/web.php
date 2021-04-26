@@ -73,17 +73,21 @@ Route::prefix('management')->middleware(['auth','isActive'])->group(function() {
     Route::post('changePicture','ProfileController@changePicture');
 
 
-    /* Notifications Routes*/
+    /* Begin Notifications Routes*/
     Route::get('notifications','NotificationsController@index');
     Route::post('notifications','NotificationsController@readAllNotifications');
     Route::post('notifications/{notification}/read','NotificationsController@readNotification');
     Route::post('notifications/read','NotificationsController@readAllNotifications');
+    /*        End Notifications Routes                 */
 
+    /*        Begin Taxes Routes               */
     Route::get('/taxes' , 'TaxController@index');
     Route::post('/taxes' , 'TaxController@store');
     Route::get('/taxes/{tax}/edit', 'TaxController@edit');
     Route::put('/taxes/{tax}', 'TaxController@update');
     Route::delete('/taxes/{tax}','TaxController@destroy');
+    /*        End Taxes Routes                 */
+
     /*        Begin Factories Routes               */
     Route::get('/factories' , 'FactoriesController@index');
     Route::post('/factories' , 'FactoriesController@store');

@@ -201,52 +201,6 @@
 </div>
 <br><br>
 
-@forelse($itemGrouped as $key=>$items)
-    <div class="panel-wrapper collapse in"  style="width:1024px;margin:auto;margin-top:-4px;">
-        <div class="panel-body">
-
-            <div class="table-wrap mt-40">
-                <div class="table-responsive">
-                    <table class="table table-condensed table-hover table-bordered display txt-center" style="width:100%;font-family:tahoma;font-size:12px;" cellpadding="0" cellspacing="0" border="0">
-                        <thead>
-                        <tr>
-                            <th class="second_head_table" colspan="6"
-                                style="text-align:center;border-left:2px solid #ccc;">
-                               <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;background-color:#98e1b7">{{$key}} </p>
-                            </th>
-                        </tr>
-                        </thead>
-                        <br><br>
-                        <thead>
-                        <tr>
-                            <th style="text-align:center;border-left:2px solid #ccc;">Supplier</th>
-                            {{--<th style="text-align:center;border-left:2px solid #ccc;">Item</th>--}}
-                            <th style="text-align:center;border-left:2px solid #ccc;">Primary Price</th>
-                            <th style="text-align:center;border-left:2px solid #ccc;">Secondary Price</th>
-                            <th style="text-align:center;border-left:2px solid #ccc;">Total Price</th>
-                            <th style="text-align:center;border-left:2px solid #ccc;">Invoice Date</th>
-                        </tr>
-                        </thead>
-                        @forelse($items as $item)
-                            <tbody>
-                            <tr>
-                                <td class="tbl_td">{{$item->supplierName}}</td>
-                                {{--<td class="tbl_td">{{$item->itemName}}</td>--}}
-                                <td class="tbl_td">{{$item->primaryPrice}}</td>
-                                <td class="tbl_td">{{$item->secondaryPrice}}</td>
-                                <td class="tbl_td">{{$item->totalPrice}}</td>
-                                <td class="tbl_td">{{$item->invoiceDate}}</td>
-                            </tr>
-                            </tbody>
-                        @empty
-                        @endforelse
-                    </table>
-                </div>
-            </div>
-        </div>
-    </div>
-@empty
-@endforelse
 
 
 <br>

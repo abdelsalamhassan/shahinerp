@@ -88,7 +88,6 @@ class MaintenancePurchaseRequestController extends Controller
         $maintenancePurchaseRequest->load([
             'items.maintenanceItem.itemPrimaryUnit',
             'items.maintenanceItem.itemSecondaryUnit',
-            'items.MaintenanceItem',
             'services.services',
             'services.machines',
         ]);
@@ -239,9 +238,8 @@ class MaintenancePurchaseRequestController extends Controller
             'items.maintenanceItem.itemSecondaryUnit',
         ]);
 
-        $itemGrouped = $this->itemHistory($maintenancePurchaseRequest);
 
-        return view('maintenance::purchaseRequests.print', compact(['pageTitle', 'maintenancePurchaseRequest', 'reportTitle_en', 'reportTitle', 'itemGrouped']));
+        return view('maintenance::purchaseRequests.print', compact(['pageTitle', 'maintenancePurchaseRequest', 'reportTitle_en', 'reportTitle']));
     }
 
     /**
@@ -281,20 +279,7 @@ class MaintenancePurchaseRequestController extends Controller
         }
     }
 
-    /**
-     * Ajax Request Get specified resource from Items.
-     *
-     * @return Response
-     */
-    public function getItemDetails(Request $request)
-    {
-        if (!Auth::user()->hasPermission('Maintenance Purchase Requests', 'Read')) {
-            abort(403);
-        }
-        $item = MaintenanceItem::findorfail($request->item)->load(['itemPrimaryUnit', 'itemSecondaryUnit']);
-
-        return response()->json($item);
-    }
+   
 
     public function closePurchaseRequest(Request $request, MaintenancePurchaseRequest $maintenancePurchaseRequest)
     {
