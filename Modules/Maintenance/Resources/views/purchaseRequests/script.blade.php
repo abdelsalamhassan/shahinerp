@@ -151,12 +151,12 @@
             var item =  $(this).closest('tr').children().attr('value');
             var row = $(this).closest('table.purchaseItem').DataTable().row( tr );
             if ( row.child.isShown() ) {
-                            // This row is already open - close it
-                            $('div.itemHistory', row.child()).slideUp( function () {
-                                row.child.hide();
-                                tr.removeClass('shown');
-                            } );
-                        }
+                // This row is already open - close it
+                $('div.itemHistory', row.child()).slideUp( function () {
+                    row.child.hide();
+                    tr.removeClass('shown');
+                } );
+            }
             else {
                 $.ajax({
                         headers:{
@@ -166,21 +166,20 @@
                         dataType : 'json',
                         type : 'GET' ,
                         success : function (entries) {
-                        
-                                row.child( historyTable(entries[0])).show();
-                                tr.addClass('shown');
-                                entries.forEach(entry => {
-                                    $('div.itemHistory', row.child()).children().find('tbody').append(
-                                        '<tr class="info">\
-                                            <td>'+entry.maintenance_invoice.supplier.supplier_name_en+'</td>\
-                                            <td>'+entry.primary_unit_price+'</td>\
-                                            <td>'+entry.secondary_unit_price+'</td>\
-                                            <td>'+entry.price_discount+'</td>\
-                                            <td>'+entry.maintenance_invoice.invoice_date+'</td>\
-                                        </tr>'
-                                    )
-                                });
-                                $('div.itemHistory', row.child()).slideDown();
+                            row.child( historyTable(entries[0])).show();
+                            tr.addClass('shown');
+                            entries.forEach(entry => {
+                                $('div.itemHistory', row.child()).children().find('tbody').append(
+                                    '<tr class="info">\
+                                        <td>'+entry.maintenance_invoice.supplier.supplier_name_en+'</td>\
+                                        <td>'+entry.primary_unit_price+'</td>\
+                                        <td>'+entry.secondary_unit_price+'</td>\
+                                        <td>'+entry.price_discount+'</td>\
+                                        <td>'+entry.maintenance_invoice.invoice_date+'</td>\
+                                    </tr>'
+                                )
+                            });
+                            $('div.itemHistory', row.child()).slideDown();
                         },
                         error:function () {
 
