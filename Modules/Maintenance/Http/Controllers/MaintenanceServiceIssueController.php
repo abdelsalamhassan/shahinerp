@@ -25,6 +25,11 @@ class MaintenanceServiceIssueController extends Controller
 
         $service = MaintenanceServiceInvoice::find($request->service_invoice_id);
 
+        $service_exists = MaintenanceServiceIssue::where('service_invoice_id', $request->service_invoice_id)->where('issue_order_id', $issueOrder->id)->first();
+        if ($service_exists) {
+            return back()->withErrors(['error_msg' => 'تمت إضافة الخدمه مسبقا'])->withInput($request->input());
+        }
+
         if (!$issueOrder->is_saved) {
             try {
 

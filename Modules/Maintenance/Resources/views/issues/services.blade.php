@@ -11,13 +11,13 @@
             <div class="panel-wrapper collapse in">
                 <div class="panel-body">
                     <div class="pills-struct">
-                        <ul role="tablist" class="nav nav-pills nav-pills-rounded" id="store_s_quantities_tab_menu">
-                            <li class="active" role="presentation">
-                                <a aria-expanded="true" data-toggle="tab"
-                                   role="tab" id="free_quantities_tab_lnk"
-                                   href="#free_ٍs_quantities_table_tab">الخدمات </a>
-                            </li>
-                        </ul>
+                        {{--<ul role="tablist" class="nav nav-pills nav-pills-rounded" id="store_s_quantities_tab_menu">--}}
+                            {{--<li class="active" role="presentation">--}}
+                                {{--<a aria-expanded="true" data-toggle="tab"--}}
+                                   {{--role="tab" id="free_quantities_tab_lnk"--}}
+                                   {{--href="#free_ٍs_quantities_table_tab">الخدمات </a>--}}
+                            {{--</li>--}}
+                        {{--</ul>--}}
                         <div class="tab-content" id="store_s_quantities_tab">
                             <div id="free_ٍs_quantities_table_tab" class="tab-pane fade active in" role="tabpanel">
                                 <div class="table-wrap">

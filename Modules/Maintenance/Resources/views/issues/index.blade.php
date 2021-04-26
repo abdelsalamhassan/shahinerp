@@ -2,6 +2,8 @@
 @section('pageContent')
 
     @if(!$storeIssues->is_saved)
+        {{--<div class="col-sm-12">--}}
+            {{--<div class="panel panel-default border-panel card-view">--}}
         <div id="collapse_1" class="panel-wrapper collapse in">
             <div class="panel-body">
                 <div class="pills-struct " id="Tab">
@@ -31,6 +33,9 @@
                 </div>
             </div>
         </div>
+
+            {{--</div>--}}
+        {{--</div>--}}
     @endif
 
         @if(count($storeIssues->issues) || count($storeIssues->serviceIssues))

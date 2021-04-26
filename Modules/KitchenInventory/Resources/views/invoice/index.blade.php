@@ -17,44 +17,66 @@
                         <h6 class="panel-title txt-dark">{{__('vms::vehicle.add_invoice_elements')}}</h6>
                     </div>
                     <div class="pull-right">
-                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
+                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1"
+                           aria-expanded="true">
                             <i class="zmdi zmdi-chevron-down"></i>
                             <i class="zmdi zmdi-chevron-up"></i>
                         </a>
                     </div>
                     <div class="clearfix"></div>
                 </div>
-                <div  id="collapse_1" class="panel-wrapper collapse in">
-                    <div  class="panel-body">
+                <div id="collapse_1" class="panel-wrapper collapse in">
+                    <div class="panel-body">
                         <div class="form-wrap">
-                            <form action="{{url('/kitcheninventory')}}/Invoices" method="post" enctype="multipart/form-data">
+                            <form action="{{url('/kitcheninventory')}}/Invoices" method="post"
+                                  enctype="multipart/form-data">
                                 @csrf
                                 <div class="form-body">
                                     <div class="row">
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.invoice_number')}}</label>
-                                            <input name="invoice_number" id="invoice_number" type="text" class="form-control input-sm" value="{{ old('invoice_number') }}" required>
+                                            <label
+                                                class="control-label mb-10 text-left">{{__('vms::vehicle.invoice_number')}}</label>
+                                            <input name="invoice_number" id="invoice_number" type="text"
+                                                   class="form-control input-sm" value="{{ old('invoice_number') }}"
+                                                   required>
                                         </div>
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.invoice_date')}}</label>
-                                            <input name="invoice_date" id="invoice_date" type="text" class="form-control input-sm txt_date_input" value="{{ old('invoice_date') }}" required>
+                                            <label
+                                                class="control-label mb-10 text-left">{{__('vms::vehicle.invoice_date')}}</label>
+                                            <input name="invoice_date" id="invoice_date" type="text"
+                                                   class="form-control input-sm txt_date_input"
+                                                   value="{{ old('invoice_date') }}" required>
                                         </div>
                                         <div class="form-group col-md-2">
-                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.supplier')}}</label>
-                                            <select name="supplier_id" id="supplier_id" required class="select2" style="direction: ltr">
+                                            <label
+                                                class="control-label mb-10 text-left">{{__('vms::vehicle.supplier')}}</label>
+                                            <select name="supplier_id" id="supplier_id" required class="select2"
+                                                    style="direction: ltr">
                                                 @forelse($suppliers as $supplier)
-                                                    <option value="{{$supplier->id}}" @if($supplier->id == old('supplier_id')) selected @endif>{{$supplier->supplier_name_ar}}</option>
+                                                    <option value="{{$supplier->id}}"
+                                                            @if($supplier->id == old('supplier_id')) selected @endif>{{$supplier->supplier_name_ar}}</option>
                                                 @empty
                                                 @endforelse
                                             </select>
                                         </div>
                                         <div class="form-group col-md-3">
-                                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.invoice_attachment')}}</label>
+                                            <label
+                                                class="control-label mb-10 text-left">{{__('vms::vehicle.invoice_attachment')}}</label>
                                             <div class="fileinput fileinput-new input-group" data-provides="fileinput">
-                                                <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
-                                                <span class="input-group-addon fileupload btn btn-default btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">{{__('vms::vehicle.choose_file')}}</span> <span class="fileinput-exists btn-text">{{__('vms::vehicle.change')}}</span>
-                                                    <input type="file" name="invoice_attachment" id="invoice_attachment" required>
-                                                </span><a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text">{{__('vms::vehicle.delete')}}</span></a>
+                                                <div class="form-control" data-trigger="fileinput"><i
+                                                        class="glyphicon glyphicon-file fileinput-exists"></i> <span
+                                                        class="fileinput-filename"></span></div>
+                                                <span
+                                                    class="input-group-addon fileupload btn btn-default btn-anim btn-file"><i
+                                                        class="fa fa-upload"></i> <span
+                                                        class="fileinput-new btn-text">{{__('vms::vehicle.choose_file')}}</span> <span
+                                                        class="fileinput-exists btn-text">{{__('vms::vehicle.change')}}</span>
+                                                    <input type="file" name="invoice_attachment" id="invoice_attachment"
+                                                           required>
+                                                </span><a href="#"
+                                                          class="input-group-addon btn btn-danger btn-anim fileinput-exists"
+                                                          data-dismiss="fileinput"><i class="fa fa-trash"></i><span
+                                                        class="btn-text">{{__('vms::vehicle.delete')}}</span></a>
                                             </div>
                                         </div>
                                     </div>
@@ -62,12 +84,15 @@
                                         <div class="form-group col-md-4">
                                             <label class="control-label mb-10 text-left">{{__('الملاحظات')}}</label>
 
-                                            <textarea name="invoice_notes" id="invoice_notes" class="form-control" rows="3" style="resize: none;">{{ old('invoice_notes') }}</textarea>
+                                            <textarea name="invoice_notes" id="invoice_notes" class="form-control"
+                                                      rows="3"
+                                                      style="resize: none;">{{ old('invoice_notes') }}</textarea>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="form-group mb-0">
-                                    <button type="submit" class="btn btn-primary btn-icon-anim"><span>{{__('vms::vehicle.add')}}</span> <i class="fa fa-plus"></i> </button>
+                                    <button type="submit" class="btn btn-primary btn-icon-anim">
+                                        <span>{{__('vms::vehicle.add')}}</span> <i class="fa fa-plus"></i></button>
                                 </div>
                             </form>
                         </div>
@@ -92,20 +117,21 @@
                     <div class="panel-body">
                         <div class="table-wrap">
                             <div class="table-responsive">
-                                <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
+                                <table id="datable_1"
+                                       class="table table-condensed table-hover table-bordered display txt-center">
                                     <thead class="bg-primary txt-light">
-                                        <tr>
-                                            <th>#</th>
-                                            <th>{{__('vms::vehicle.invoice_number')}}</th>
-                                            <th>{{__('vms::vehicle.supplier')}}</th>
-                                            <th>{{__('vms::vehicle.invoice_date')}}</th>
-                                            <th>{{__('vms::vehicle.invoice_cost')}}</th>
-                                            <th>{{__('vms::vehicle.invoice_status')}}</th>
-                                            <th>{{__('vms::vehicle.notes')}}</th>
-                                            <th>{{__('vms::vehicle.added_by')}}</th>
-                                            <th>{{__('vms::vehicle.added_date')}}</th>
-                                            <th>{{__('vms::vehicle.options')}}</th>
-                                        </tr>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>{{__('vms::vehicle.invoice_number')}}</th>
+                                        <th>{{__('vms::vehicle.supplier')}}</th>
+                                        <th>{{__('vms::vehicle.invoice_date')}}</th>
+                                        <th>{{__('vms::vehicle.invoice_cost')}}</th>
+                                        <th>{{__('vms::vehicle.invoice_status')}}</th>
+                                        <th>{{__('vms::vehicle.notes')}}</th>
+                                        <th>{{__('vms::vehicle.added_by')}}</th>
+                                        <th>{{__('vms::vehicle.added_date')}}</th>
+                                        <th>{{__('vms::vehicle.options')}}</th>
+                                    </tr>
                                     </thead>
 
                                     <tbody>
@@ -118,20 +144,25 @@
                                             <td>{{$invoice->total_amount}}</td>
                                             <td>
                                                 @if(!$invoice->is_saved)
-                                                    <span class="label label-default font-15 bold">{{__('vms::vehicle.under_construction')}}</span>
+                                                    <span
+                                                        class="label label-default font-15 bold">{{__('vms::vehicle.under_construction')}}</span>
                                                 @elseif($invoice->is_finance_approved === null)
-                                                    <span class="label label-primary font-15 bold">{{__('vms::vehicle.inv_wait_fin_mng')}}</span>
+                                                    <span
+                                                        class="label label-primary font-15 bold">{{__('vms::vehicle.inv_wait_fin_mng')}}</span>
                                                 @elseif(!$invoice->is_finance_approved)
-                                                    <span class="label label-danger font-15 bold">{{__('vms::vehicle.inv_fin_mng_rej')}}</span>
+                                                    <span
+                                                        class="label label-danger font-15 bold">{{__('vms::vehicle.inv_fin_mng_rej')}}</span>
                                                 @elseif($invoice->is_finance_approved)
-                                                    <span class="label label-success font-15 bold">{{__('vms::vehicle.inv_fin_mng_aprv')}}</span>
+                                                    <span
+                                                        class="label label-success font-15 bold">{{__('vms::vehicle.inv_fin_mng_aprv')}}</span>
                                                 @endif
                                             </td>
                                             <td>{{$invoice->invoice_notes}}</td>
                                             <td>{{$invoice->user->name}}</td>
                                             <td>{{$invoice->created_at}}</td>
                                             <td>
-                                                <a href="{{url('/kitcheninventory')}}/Invoices/{{$invoice->id}}" target="_blank">
+                                                <a href="{{url('/kitcheninventory')}}/Invoices/{{$invoice->id}}"
+                                                   target="_blank">
                                                     <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-folder-open"></i>
                                                     </button>
@@ -141,21 +172,24 @@
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
-                                                <a href="{{url('/kitcheninventory')}}/Invoices/{{$invoice->id}}/download" target="_blank">
+                                                <a href="{{url('/kitcheninventory')}}/Invoices/{{$invoice->id}}/download"
+                                                   target="_blank">
                                                     <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-download"></i>
                                                     </button>
                                                 </a>
-                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/kitcheninventory')}}/Invoices/{{$invoice->id}}">
+                                                <form class="inline-block frm_del_vClassification" method="post"
+                                                      action="{{url('/kitcheninventory')}}/Invoices/{{$invoice->id}}">
                                                     @csrf
                                                     @method('DELETE')
-                                                    <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
+                                                    <button type="button"
+                                                            class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
                                                         <i class="fa fa-trash"></i>
                                                     </button>
                                                 </form>
                                             </td>
                                         </tr>
-                                        @empty
+                                    @empty
                                     @endforelse
                                     </tbody>
                                 </table>
@@ -173,7 +207,7 @@
 
 @section('addScripts')
     <script>
-        $(document).ready(function(){
+        $(document).ready(function () {
 
             var today = new Date();
             today.setDate(today.getDate());
@@ -181,9 +215,9 @@
                 format: 'YYYY-MM-DD',
                 maxDate: today
             });
-           
 
-            $('a.btn_canthel_auth').click(function(e){
+
+            $('a.btn_canthel_auth').click(function (e) {
                 e.preventDefault();
                 var href = $(this).attr('href');
                 swal({
@@ -196,16 +230,16 @@
                     confirmButtonColor: "red",
                     cancelButtonText: '{{__('vms::vehicle.cancel')}}',
                     closeOnConfirm: false
-                }, function(isConfirmed){
-                    if(isConfirmed){
-                        window.location.href=href;
-                    }else{
+                }, function (isConfirmed) {
+                    if (isConfirmed) {
+                        window.location.href = href;
+                    } else {
                         return false;
                     }
                 });
             });
 
-            $('button.frm_del_vClassification_submit').click(function(){
+            $('button.frm_del_vClassification_submit').click(function () {
                 var clickedButton = $(this);
                 swal({
                     title: '{{__('vms::vehicle.delete_query')}}',
@@ -216,10 +250,10 @@
                     confirmButtonText: '{{__('vms::vehicle.delete_element')}}',
                     cancelButtonText: '{{__('vms::vehicle.cancel')}}',
                     closeOnConfirm: false
-                }, function(isConfirmed){
-                    if(isConfirmed){
+                }, function (isConfirmed) {
+                    if (isConfirmed) {
                         clickedButton.closest('form').submit();
-                    }else{
+                    } else {
                         return false;
                     }
                 });

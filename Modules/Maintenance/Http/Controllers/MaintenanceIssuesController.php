@@ -32,10 +32,14 @@ class MaintenanceIssuesController extends Controller
         $request->validate([
             'entry_id' => 'required|integer|exists:maintenance_entries,id',
             'quantity' => 'required|numeric|min:0.0001|max:'.MaintenanceEntry::find($request->entry_id)->available_secondary_quantity,
-            'receiver' => 'required_if:' , // .$issueOrder->type.',maintenanceDaily|integer',
+            'receiver' => 'required' , // .$issueOrder->type.',maintenanceDaily|integer',
             'order_paper_serial' =>'required|numeric',
         ]);
         $entry = MaintenanceEntry::find($request->entry_id);
+        $item_exists = MaintenanceIssue::where('entry_id', $request->entry_id)->where('issue_order_id', $issueOrder->id)->first();
+        if ($item_exists) {
+            return back()->withErrors(['error_msg' => 'تمت إضافة الصنف مسبقا'])->withInput($request->input());
+        }
 
         if (!$issueOrder->is_saved) {
             try {
