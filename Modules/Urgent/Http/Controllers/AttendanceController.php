@@ -10,6 +10,33 @@ use Illuminate\Support\Facades\Storage;
 
 class AttendanceController extends Controller
 {
+
+    protected $xmlHeader ;
+
+    protected $xmlFooter ;
+
+
+    public function __construct()
+    {
+        $this->xmlHeader = '<?xml version="1.0" encoding="utf-8" standalone="yes"?>'."\n".
+        '<DATAPACKET Version="2.0">'."\n".
+        '<METADATA>'."\n".
+        '<FIELDS>'."\n".
+        '<FIELD FieldName="Pin" DisplayLabel="Pin" FieldType="String" FieldClass="TField"/>'."\n".
+        '<FIELD FieldName="sTime" DisplayLabel="sTime" FieldType="DateTime" FieldClass="TField"/>'."\n".
+        '<FIELD FieldName="MachineName" DisplayLabel="MachineName" FieldType="String" FieldClass="TField"/>'."\n".
+        '<FIELD FieldName="checktype" DisplayLabel="checktype" FieldType="String" FieldClass="TField"/>'."\n".
+        '<FIELD FieldName="sensorid" DisplayLabel="sensorid" FieldType="String" FieldClass="TField"/>'."\n".
+        '<FIELD FieldName="sDate" DisplayLabel="sDate" FieldType="Date" FieldClass="TField"/>'."\n".
+        '</FIELDS>'."\n".
+        '</METADATA>'."\n".
+        '<ROWDATA>'."\n" ;
+
+        $this->xmlFooter  ="</ROWDATA>"."\n"."</DATAPACKET>";
+
+    }
+
+
     /**
      * Display a listing of the resource.
      * @return Response
@@ -24,14 +51,7 @@ class AttendanceController extends Controller
         return view('urgent::attendance.index',compact('jsonFiles','attendanceFiles','pageTitle'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
-    public function create()
-    {
-        return view('urgent::create');
-    }
+   
 
     /**
      * Store a newly created resource in storage.
@@ -96,43 +116,78 @@ class AttendanceController extends Controller
     }
 
     /**
-     * Show the specified resource.
-     * @param int $id
+     * Display a listing of the resource.
      * @return Response
      */
-    public function show($id)
+    public function csvFile()
     {
-        return view('urgent::show');
+          // dd(file_exists('data.csv'));
+        if (file_exists('data.csv')) {
+            $file = fopen('data.csv', 'r');
+            $rows = [];
+            while (($line = fgetcsv($file)) !== FALSE) {
+                list($Pin, $sTime, $MachineName, $checktype, $sensorid, $sDate) = $line;
+                array_push($rows,
+                    (object)[
+                        "Pin" => $Pin,
+                        "sTime" => $sTime,
+                        "MachineName" => $MachineName,
+                        "checktype" => $checktype,
+                        "sensorid" => $sensorid,
+                        "sDate" => $sDate
+                    ]);
+            };
+            fclose($file);
+            $data = fopen("RowData.xml", "w");
+            fwrite($data, $this->xmlHeader);
+            foreach($rows as $row){
+                $txt = '<ROW Pin="'.$row->Pin.'" sTime="'.$row->sTime.'" MachineName="RNR-Sulay" checktype="I" sensorid="'.$row->sensorid.'" sDate="'.$row->sDate.'"/>'."\n";
+                fwrite($data, $txt);
+            }
+            
+            fwrite($data, $this->xmlFooter);
+            fclose($data);
+        };
+        return response()->json(200);
     }
 
     /**
-     * Show the form for editing the specified resource.
-     * @param int $id
+     * Display a listing of the resource.
      * @return Response
      */
-    public function edit($id)
+    public function datFile()
     {
-        return view('urgent::edit');
+        if (file_exists('data.dat')) {
+            $file = fopen('data.dat', 'r');
+            $rows = [];
+            while (($line = fgets($file)) !== FALSE) {
+            
+            list($Pin, $dateTime, $MachineName, $checktype, $sensorid) = explode("\t", $line);
+            array_push($rows,
+                (object)[
+                    "Pin" => intVal($Pin),
+                    "sTime" => date('h:i:s',strtotime($dateTime)),
+                    "MachineName" => $MachineName,
+                    "checktype" => $checktype,
+                    "sensorid" => $sensorid,
+                    "sDate" => date('Y-m-d',strtotime($dateTime)),
+                ]);
+        };
+        fclose($file);
+        $data = fopen("RowDat.xml", "w");
+        fwrite($data, $this->xmlHeader);
+        foreach($rows as $row){
+            $txt = '<ROW Pin="'.$row->Pin.'" sTime="'.$row->sTime.'" MachineName="RNR-Sulay" checktype="I" sensorid="'.$row->sensorid.'" sDate="'.$row->sDate.'"/>'."\n";
+            fwrite($data, $txt);
+        }
+        fwrite($data, $this->xmlFooter);
+        fclose($data);
+        return response()->json(200);
+    };
+        return response()->json(200);
     }
 
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Response
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
 
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Response
-     */
-    public function destroy($id)
-    {
-        //
-    }
+
+   
 }
