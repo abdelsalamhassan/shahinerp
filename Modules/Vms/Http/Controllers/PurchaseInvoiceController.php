@@ -377,9 +377,7 @@ class PurchaseInvoiceController extends Controller
             'services.vehicle'
         ]);
 
-//        dd($purchaseRequest->items);
 
-//        dd($purchaseRequest);
         return view('vms::invoice.show',compact(['pageTitle','purchaseInvoice','storeItems','vehicles','requesters','requests','units','itemTypes','itemClassifications']));
     }
 
@@ -403,7 +401,7 @@ class PurchaseInvoiceController extends Controller
         }
         $pageTitle  = 'تعديل بيانات فاتورة مشتريات';
         $storeItems = StoreItem::with(['itemType.itemClassification','itemTrademark','itemUnit'])->get();
-        $suppliers          = StoreSupplier::all();
+        $suppliers  = StoreSupplier::all();
         return view('vms::invoice.edit',compact(['pageTitle','purchaseInvoice','suppliers']));
     }
 
