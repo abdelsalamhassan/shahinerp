@@ -43,15 +43,15 @@ class AttendanceController extends Controller
      */
     public function index()
     {
-        
+
         $jsonFiles = File::allFiles(storage_path('app/public/attendance'));
         $attendanceFiles = File::allFiles(storage_path('app/public/attendancePool'));
         $pageTitle = 'Import Punch Files';
-        
+
         return view('urgent::attendance.index',compact('jsonFiles','attendanceFiles','pageTitle'));
     }
 
-   
+
 
     /**
      * Store a newly created resource in storage.
@@ -65,7 +65,7 @@ class AttendanceController extends Controller
         ]);
         $xmlFile = $request->file->store('public/attendancePool');
         return response()->json(200);
-        
+
     }
 
     /**
@@ -73,29 +73,29 @@ class AttendanceController extends Controller
      * @param Request $request
      * @return Response
     */
-    public function processing(Request $request)
-    {
-        $path = storage_path('app/public/attendancePool');
-        $files = File::allFiles($path);
-        $array=[];
-        foreach($files as $file)
-        {
-            $json = simplexml_load_string(file_get_contents($file));
-            foreach ($json->ROWDATA[0] as $row){
-                $array[] = (object)[
-                    "pin"    => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["Pin"]),
-                    "time"   => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["sTime"]),
-                    "date"   => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["sDate"]) ,
-                    "machine"=> preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["MachineName"]),
-                    "type"   => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["checktype"]),
-                    "sensor" => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["sensorid"]),
-                ];
-            }
-            unlink($file->getRealPath());
-        }
-        Storage::put('public/attendance/'.date('d').date('M').date('Y').'.json',  json_encode($array));
-        return back(); 
-    }
+    // public function processing(Request $request)
+    // {
+    //     $path = storage_path('app/public/attendancePool');
+    //     $files = File::allFiles($path);
+    //     $array=[];
+    //     foreach($files as $file)
+    //     {
+    //         $json = simplexml_load_string(file_get_contents($file));
+    //         foreach ($json->ROWDATA[0] as $row){
+    //             $array[] = (object)[
+    //                 "pin"    => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["Pin"]),
+    //                 "time"   => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["sTime"]),
+    //                 "date"   => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["sDate"]) ,
+    //                 "machine"=> preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["MachineName"]),
+    //                 "type"   => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["checktype"]),
+    //                 "sensor" => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["sensorid"]),
+    //             ];
+    //         }
+    //         unlink($file->getRealPath());
+    //     }
+    //     Storage::put('public/attendance/'.date('d').date('M').date('Y').'.json',  json_encode($array));
+    //     return back();
+    // }
 
      /**
      * Store a newly created resource in storage.
@@ -144,7 +144,7 @@ class AttendanceController extends Controller
                 $txt = '<ROW Pin="'.$row->Pin.'" sTime="'.$row->sTime.'" MachineName="RNR-Sulay" checktype="I" sensorid="'.$row->sensorid.'" sDate="'.$row->sDate.'"/>'."\n";
                 fwrite($data, $txt);
             }
-            
+
             fwrite($data, $this->xmlFooter);
             fclose($data);
         };
@@ -161,7 +161,7 @@ class AttendanceController extends Controller
             $file = fopen('data.dat', 'r');
             $rows = [];
             while (($line = fgets($file)) !== FALSE) {
-            
+
             list($Pin, $dateTime, $MachineName, $checktype, $sensorid) = explode("\t", $line);
             array_push($rows,
                 (object)[
@@ -189,5 +189,5 @@ class AttendanceController extends Controller
 
 
 
-   
+
 }
