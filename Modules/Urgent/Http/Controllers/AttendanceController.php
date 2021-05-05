@@ -121,12 +121,11 @@ class AttendanceController extends Controller
      */
     public function csvFile()
     {
-          // dd(file_exists('data.csv'));
         if (file_exists('data.csv')) {
             $file = fopen('data.csv', 'r');
             $rows = [];
             while (($line = fgetcsv($file)) !== FALSE) {
-                list($Pin, $sTime, $MachineName, $checktype, $sensorid, $sDate) = $line;
+                list($Pin, $sDate, $MachineName, $checktype, $sensorid, $sTime) = $line;
                 array_push($rows,
                     (object)[
                         "Pin" => $Pin,
@@ -170,8 +169,9 @@ class AttendanceController extends Controller
                     "MachineName" => $MachineName,
                     "checktype" => $checktype,
                     "sensorid" => $sensorid,
-                    "sDate" => date('Y-m-d',strtotime($dateTime)),
+                    "sDate" => date('Y/m/d',strtotime($dateTime)),
                 ]);
+
         };
         fclose($file);
         $data = fopen("RowDat.xml", "w");
