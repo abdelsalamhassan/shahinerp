@@ -165,11 +165,11 @@ class AttendanceController extends Controller
             array_push($rows,
                 (object)[
                     "Pin" => intVal($Pin),
-                    "sTime" => date('h:i:s',strtotime($dateTime)),
+                    "sTime" => date('H:i',strtotime($dateTime)),
                     "MachineName" => $MachineName,
                     "checktype" => $checktype,
                     "sensorid" => $sensorid,
-                    "sDate" => date('Y/m/d',strtotime($dateTime)),
+                    "sDate" => date('d/m/Y',strtotime($dateTime)),
                 ]);
 
         };
