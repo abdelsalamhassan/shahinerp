@@ -47,7 +47,7 @@ class MaintenancePurchaseRequestItemsController extends Controller
             default:
                     $type = null;
         }
-        
+
         $itemHistory = json_encode(MaintenanceItem::find($request->store_item_id)->entries()->take(-5)->pluck('id'));
 
         $items = new MaintenancePurchaseRequestItem();
@@ -70,8 +70,8 @@ class MaintenancePurchaseRequestItemsController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Purchase Request Items', 'Delete')) {
             abort(403);
         }
-        if (!$maintenance_request_item->purchaseRequest->is_saved) {
-            if ($maintenance_request_item->delete()) {
+        if (!$item->purchaseRequest->is_saved) {
+            if ($item->delete()) {
                 return back()->with('success_msg', 'تمت عملية الحذف بنجاح');
             } else {
                 return back()->withErrors(['error_msg' => 'فشلت عملية حذف عنصر أمر الشراء']);
@@ -81,7 +81,7 @@ class MaintenancePurchaseRequestItemsController extends Controller
         }
     }
 
-    
+
      /**
      * Ajax Request Get specified resource from Pr Items.
      *
@@ -92,7 +92,7 @@ class MaintenancePurchaseRequestItemsController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Purchase Requests', 'Read')) {
             abort(403);
         }
-        $itemHistory = json_decode($item->item_history) ; 
+        $itemHistory = json_decode($item->item_history) ;
         if ($itemHistory) {
             $entries = MaintenanceEntry::find($itemHistory)->load(['MaintenanceInvoice.supplier','item']);
             return response()->json($entries);
