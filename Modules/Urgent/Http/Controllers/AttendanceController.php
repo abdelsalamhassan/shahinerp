@@ -73,29 +73,29 @@ class AttendanceController extends Controller
      * @param Request $request
      * @return Response
     */
-    // public function processing(Request $request)
-    // {
-    //     $path = storage_path('app/public/attendancePool');
-    //     $files = File::allFiles($path);
-    //     $array=[];
-    //     foreach($files as $file)
-    //     {
-    //         $json = simplexml_load_string(file_get_contents($file));
-    //         foreach ($json->ROWDATA[0] as $row){
-    //             $array[] = (object)[
-    //                 "pin"    => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["Pin"]),
-    //                 "time"   => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["sTime"]),
-    //                 "date"   => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["sDate"]) ,
-    //                 "machine"=> preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["MachineName"]),
-    //                 "type"   => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["checktype"]),
-    //                 "sensor" => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["sensorid"]),
-    //             ];
-    //         }
-    //         unlink($file->getRealPath());
-    //     }
-    //     Storage::put('public/attendance/'.date('d').date('M').date('Y').'.json',  json_encode($array));
-    //     return back();
-    // }
+    public function processing(Request $request)
+    {
+        $path = storage_path('app/public/attendancePool');
+        $files = File::allFiles($path);
+        $array=[];
+        foreach($files as $file)
+        {
+            $json = simplexml_load_string(file_get_contents($file));
+            foreach ($json->ROWDATA[0] as $row){
+                $array[] = (object)[
+                    "pin"    => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["Pin"]),
+                    "time"   => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["sTime"]),
+                    "date"   => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["sDate"]) ,
+                    "machine"=> preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["MachineName"]),
+                    "type"   => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["checktype"]),
+                    "sensor" => preg_replace('/[\x00-\x1F\x80-\xFF]/', '', $row["sensorid"]),
+                ];
+            }
+            unlink($file->getRealPath());
+        }
+        Storage::put('public/attendance/'.date('d').date('M').date('Y').'.json',  json_encode($array));
+        return back();
+    }
 
      /**
      * Store a newly created resource in storage.
