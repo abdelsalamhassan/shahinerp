@@ -9,10 +9,10 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Modules\Maintenance\Entities\MaintenanceEntry;
 use Modules\Maintenance\Entities\MaintenanceIssue;
-use Modules\Maintenance\Entities\MaintenanceIssueOrder;
-use Modules\Maintenance\Entities\maintenanceJobOrder;
 use Modules\Maintenance\Entities\MaintenanceMachine;
 use Modules\Maintenance\Entities\MaintenanceRequest;
+use Modules\Maintenance\Entities\maintenanceJobOrder;
+use Modules\Maintenance\Entities\MaintenanceIssueOrder;
 use Modules\Maintenance\Entities\MaintenanceServiceInvoice;
 
 class MaintenanceIssueOrdersController extends Controller
@@ -54,31 +54,31 @@ class MaintenanceIssueOrdersController extends Controller
         ]);
 
         switch ($request->issueType) {
-            case'maintenanceRequest':
-             $type = $request->requestNumber;
-            break;
-            case'maintenanceJobOrder':
-             $type = $request->jobNumber;
-            break;
+            case 'maintenanceRequest':
+                $type = $request->requestNumber;
+                break;
+            case 'maintenanceJobOrder':
+                $type = $request->jobNumber;
+                break;
             default:
-            $type = null;
+                $type = null;
         }
 
-        $orders = MaintenanceIssueOrder::where('type_id', $type)->where('type', $request->issueType)->where('date',$request->orderDate)->where('is_saved',false)->get();
+        $orders = MaintenanceIssueOrder::where('type_id', $type)->where('type', $request->issueType)->where('date', $request->orderDate)->where('is_saved', false)->get();
         if (count($orders) > 0) {
             return back()->withErrors(['error_msg' => '  أمر صرف مواد متكرر ']);
         }
-        $orderNumber = date('Y').date('m').str_pad(1 + MaintenanceIssueOrder::withTrashed()->where('created_at', 'like', date('Y-m').'-%')->count(), 4, '0', STR_PAD_LEFT);
+        $orderNumber = date('Y') . date('m') . str_pad(1 + MaintenanceIssueOrder::withTrashed()->where('created_at', 'like', date('Y-m') . '-%')->count(), 4, '0', STR_PAD_LEFT);
         $issueOrder = new MaintenanceIssueOrder();
         $issueOrder->number = $orderNumber;
         $issueOrder->type_id = $type;
         $issueOrder->type = $request->issueType;
-        $issueOrder->date = $request->orderDate ;
+        $issueOrder->date = $request->orderDate;
         $issueOrder->total_price = 0.00;
         $issueOrder->added_by = Auth::user()->id;
 
         if ($issueOrder->save()) {
-            return redirect(url('/maintenance/IssueOrders/'.$issueOrder->id))->with('success_msg', 'تم إنشاء أمر الصرف بنجاح');
+            return redirect(url('/maintenance/IssueOrders/' . $issueOrder->id))->with('success_msg', 'تم إنشاء أمر الصرف بنجاح');
         } else {
             return back()->withErrors(['error_msg' => 'فشلت عملية إنشاء أمر الصرف']);
         }
@@ -93,6 +93,25 @@ class MaintenanceIssueOrdersController extends Controller
      */
     public function show(MaintenanceIssueOrder $issueOrder)
     {
+        // if (!Auth::user()->hasPermission('Maintenance Issue Orders', 'Read')) {
+        //     abort(403);
+        // }
+        // $pageTitle = __('maintenance::maintenance.inventory');
+        // $userStorage = count(Auth()->user()->storeUsers) ? Auth()->user()->storeUsers()->pluck('maintenance_storage_id') : [];
+        // // dd($userStorage);
+        // $entries = MaintenanceEntry::whereIn('storage_id', $userStorage)->where('available_secondary_quantity', '<>', 0)
+        //     ->whereHas('MaintenanceInvoice', function ($query) {
+        //         $query->where('is_finance_approved', 1);
+        //     }
+        // )->with(['item.itemSecondaryUnit'])->get();
+        // $maintenance_requests = MaintenanceRequest::with(['machine'])->get();
+        // $storeIssues = $issueOrder->load('issues');
+        // $employees = Employee::where([
+        //     'current_state' => 1,
+        //     'emp_on_job' => true,
+        // ])->orderBy('employee_number', 'ASC')->get();
+
+        // return view('maintenance::issues.index', compact(['pageTitle', 'entries', 'storeIssues', 'maintenance_requests', 'employees']));
         if (!Auth::user()->hasPermission('Maintenance Issue Orders', 'Read')) {
             abort(403);
         }
@@ -103,23 +122,26 @@ class MaintenanceIssueOrdersController extends Controller
             ->whereHas('MaintenanceInvoice', function ($query) {
                 $query->where('is_finance_approved', 1);
             }
-        )->with(['item.itemSecondaryUnit'])->get();
+            )->with(['item.itemSecondaryUnit'])->get();
 
         $services = MaintenanceServiceInvoice::where('s_available_quantity', '<>', 0)
             ->whereHas('MaintenanceInvoice', function ($query) {
-            $query->where('is_finance_approved', 1); }
-        )->with(['service'])->get();
-//        dd($services);
+                $query->where('is_finance_approved', 1);}
+            )->with(['service'])->get();
+        // dd($services);
         $maintenance_requests = MaintenanceRequest::with(['machine'])->get();
-        $storeIssues = $issueOrder->load('issues' , 'serviceIssues');
-//        dd($storeIssues);
+        $storeIssues = $issueOrder->load('issues', 'serviceIssues');
+                //  dd($maintenance_requests);
         $machines = MaintenanceMachine::all();
+        dd($machines);
+
         $employees = Employee::where([
             'current_state' => 1,
             'emp_on_job' => true,
         ])->orderBy('employee_number', 'ASC')->get();
 
-        return view('maintenance::issues.index', compact(['pageTitle', 'entries','services', 'storeIssues', 'maintenance_requests','machines', 'employees']));
+        return view('maintenance::issues.index', compact(['pageTitle', 'entries', 'services', 'storeIssues', 'maintenance_requests', 'machines', 'employees']));
+
     }
 
     public function downloadOrderAttachment(MaintenanceIssueOrder $issueOrder)
@@ -164,7 +186,6 @@ class MaintenanceIssueOrdersController extends Controller
         }
     }
 
-
     public function orderPaperSerial()
     {
         if (!Auth::user()->hasPermission('Maintenance Issue Notes', 'Read')) {
@@ -174,7 +195,7 @@ class MaintenanceIssueOrdersController extends Controller
         $order_paper_serial = MaintenanceIssue::distinct('order_paper_serial')->pluck('order_paper_serial');
         $order_serial = MaintenanceIssue::get()->groupBy(['order_paper_serial']);
 
-        return view('maintenance::issues.orderPaperSerial' , compact('pageTitle','order_paper_serial','order_serial'));
+        return view('maintenance::issues.orderPaperSerial', compact('pageTitle', 'order_paper_serial', 'order_serial'));
     }
     public function orderPaperSerialItem($serial)
     {
@@ -182,8 +203,8 @@ class MaintenanceIssueOrdersController extends Controller
             abort(403);
         }
         $pageTitle = __('maintenance::maintenance.Issues_Order_Serial_Items');
-        $order_serial = MaintenanceIssue::where('order_paper_serial' , $serial )->with('item')->get();
+        $order_serial = MaintenanceIssue::where('order_paper_serial', $serial)->with('item')->get();
 
-        return view('maintenance::issues.serialItems' , compact('pageTitle','order_serial'));
+        return view('maintenance::issues.serialItems', compact('pageTitle', 'order_serial'));
     }
 }
