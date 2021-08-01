@@ -152,7 +152,7 @@ class MaintenanceRequestsController extends Controller
         $works = $maintenanceRequest->works()->with(['employee', 'user'])->get();
         $problemHistory = MaintenanceRequest::where('id', '<>', $maintenanceRequest->id)->where('is_finished', true)->where('maintenance_machine_id', $maintenanceRequest->maintenance_machine_id)->get();
         $storeIssues = $maintenanceRequest->issueOrder ? $maintenanceRequest->issueOrder->load(['issues.entry', 'issues.item.itemSecondaryUnit']) : $maintenanceRequest->issueOrder;
-
+        dd($maintenanceRequest->issueOrder);
         return view('maintenance::requests.show', compact(['pageTitle', 'maintenanceRequest', 'employees', 'works', 'problemHistory', 'storeIssues']));
     }
 
@@ -258,7 +258,7 @@ class MaintenanceRequestsController extends Controller
             if ($maintenanceRequest->is_accepted == 1) {
                 return back()->with('success_msg', 'Maintenance Request Is Accepted');
             } elseif ($maintenanceRequest->is_accepted == 0) {
-                return redirect('maintenance/requests')->with('success_msg', 'Maintenance Request Is Rejected');
+                return back()->with('success_msg', 'Maintenance Request Is Rejected');
             }
         } else {
             return back()->withErrors(['error_msg' => 'Failure In Updating Closed Maintenance Request Create New One']);
@@ -295,8 +295,8 @@ class MaintenanceRequestsController extends Controller
         if (!Auth::user()->hasPermission('Maintenance Request Finish', 'Update')) {
             abort(403);
         }
-        
-        if ($maintenanceRequest->issueOrder ? !$maintenanceRequest->issueOrder->is_saved : false) {
+
+        if (@$maintenanceRequest->issueOrder->is_saved) {
             return back()->withInput($request->input())->withErrors(['error_msg' => 'Failure In Finishing Request,You Must Close IssueOrder First']);
         }
 
@@ -309,7 +309,8 @@ class MaintenanceRequestsController extends Controller
             return back()->withErrors(['error_msg' => 'Please fill all job information and make sure job order is not closed']);
         }
 
-            //if request is finish or received you can reopen request
+        //if request is finish or received you can reopen request
+        if ($maintenanceRequest->issueOrder->is_saved) {
             /////////reset Request Record to Add Jobs, Workers and manage Maintenance again //////////
 
             $total_cost = ($maintenanceRequest->issueOrder ? doubleval($maintenanceRequest->issueOrder->total_price) : 0) + doubleval($maintenanceRequest->works()->sum('total_work_cost'));
@@ -334,13 +335,16 @@ class MaintenanceRequestsController extends Controller
             $maintenanceRequest->is_finished = true;
             $maintenanceRequest->finished_by = Auth::id();
             $maintenanceRequest->finished_at = Carbon::now();
+
             $maintenanceRequest->work_performed = $request->work_performed;
             $maintenanceRequest->inspection_after_work = $request->inspection_after_work;
 
             $maintenanceRequest->save();
 
             return back()->with('success_msg', ' Maintenance Request Work Is Finished');
-       
+        } else {
+            return back()->withInput($request->input())->withErrors(['error_msg' => 'Failure In Finishing Request,You Must Close IssueOrder First']);
+        }
     }
 
     //end of Finished method

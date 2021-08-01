@@ -133,7 +133,7 @@ class MaintenanceIssueOrdersController extends Controller
         $storeIssues = $issueOrder->load('issues', 'serviceIssues');
                 //  dd($maintenance_requests);
         $machines = MaintenanceMachine::all();
-        dd($machines);
+        // dd($machines);
 
         $employees = Employee::where([
             'current_state' => 1,
@@ -168,11 +168,20 @@ class MaintenanceIssueOrdersController extends Controller
 
         if (!$issueOrder->is_saved) {
             $issues = $issueOrder->issues;
+            $serviceIssues = $issueOrder->serviceIssues;
+
             foreach ($issues as $issue) {
                 ///////////////////////////////retrieve quantity////////////////////////////////
                 $issue->entry->available_primary_quantity += $issue->primary_quantity;
                 $issue->entry->available_secondary_quantity += $issue->secondary_quantity;
                 $issue->entry->save();
+                /////////////Delete Issue//////////////
+                $issue->delete();
+            }
+            foreach ($serviceIssues as $issue) {
+                ///////////////////////////////retrieve quantity////////////////////////////////
+                $issue->serviceInvoice->s_available_quantity += $issue->service_quantity;
+                $issue->serviceInvoice->save();
                 /////////////Delete Issue//////////////
                 $issue->delete();
             }
