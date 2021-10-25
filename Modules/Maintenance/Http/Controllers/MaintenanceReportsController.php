@@ -162,6 +162,12 @@ class MaintenanceReportsController extends Controller
                 $issues = MaintenanceIssue::whereHas('issueOrder',function($q){
                     $q->whereBetween('date', [Carbon::parse(request()->start_date), Carbon::parse(request()->end_date)]);//->endOfDay()
                 })->groupBy(['item_id'])->selectRaw('item_id,sum(secondary_quantity) as tot_quantity , sum(total_price) as tot_price')->with('item', 'issueOrder')->get();
+            $issues = MaintenanceIssue:: whereBetween('created_at', [Carbon::parse(request()->start_date), Carbon::parse(request()->end_date) ])
+            // whereHas('issueOrder',function($q){ $q->whereBetween('date', [Carbon::parse(request()->start_date), Carbon::parse(request()->end_date)]);//->endOfDay() })
+           -> whereHas('issueOrder',function($q){ $q->where('is_saved' , 1);//->endOfDay()
+         })
+
+            ->groupBy(['item_id'])->selectRaw('item_id,sum(secondary_quantity) as tot_quantity , sum(total_price) as tot_price')->with('item', 'issueOrder')->get();
 
             }
             else {
@@ -481,7 +487,7 @@ class MaintenanceReportsController extends Controller
         ]);
 
 
-       
+
         $audit = MaintenanceItem::with(['itemPrimaryUnit', 'itemSecondaryUnit'])->get();
         $date=$request->date;
 

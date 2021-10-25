@@ -45,8 +45,12 @@
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
             </th>
             @if(!$is_totals_report)
-            <th class="second_head_table" style="text-align:center;">
+            {{-- <th class="second_head_table" style="text-align:center;">
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> تاريخ الخروج </p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"> </p>
+            </th> --}}
+            <th class="second_head_table" style="text-align:center;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> تاريخ أمر الصرف </p>
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"> </p>
             </th>
             @endif
@@ -63,7 +67,8 @@
               @if(!$is_totals_report)
             <td class="tbl_td">{{$issue->total_secondary_quantity}}</td>
             <td class="tbl_td">{{$issue->total_price}}</td>
-            <td class="tbl_td">{{$issue->created_at}}</td>
+            {{-- <td class="tbl_td">{{$issue->created_at}}</td> --}}
+            <td class="tbl_td">{{$issue->issueOrder->date}}</td>
               @else
                   <td class="tbl_td">{{$issue->tot_quantity}}</td>
                   <td class="tbl_td">{{$issue->tot_price}}</td>
