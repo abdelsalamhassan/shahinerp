@@ -382,7 +382,7 @@
                 allowClear:true
             });
 
-            $('select#purchase_invoice_id').change(function(){
+            $('select#purchase_invoice_id').off('change').on('change',function(){
                 var invoiceID   = $(this).val();
                 var vehicleId   = $('#vehicle_id').val();
                 var csrf        = $('meta[name="csrf-token"]').attr('content');
