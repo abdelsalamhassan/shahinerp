@@ -33,6 +33,7 @@ class MaintenanceIssue extends Model
         return $this->belongsTo(MaintenanceEntry::class, 'entry_id');
     }
 
+
     public function item()
     {
         return $this->belongsTo(MaintenanceItem::class, 'item_id');

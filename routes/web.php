@@ -34,13 +34,6 @@ Route::get('/getStyle2', 'HomeController@getStyle2');
 Route::get('/changeStyle', 'HomeController@setStyle');
 
 
-Route::get('/taxes' , 'TaxController@index');
-Route::post('/taxes' , 'TaxController@store');
-Route::get('/taxes/{tax}/edit', 'TaxController@edit');
-Route::put('/taxes/{tax}', 'TaxController@update');
-Route::delete('/taxes/{tax}','TaxController@destroy');
-
-
 
 /*Route::get('/strumis',function (){
     return view('strumis.customerAddress')->with(['pageTitle' => 'Strumis']);

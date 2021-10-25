@@ -21,7 +21,7 @@
                     </div>
                 @endif
 
-                @if(!$storeIssues->is_saved && count($storeIssues->issues))
+                @if(!$storeIssues->is_saved && count($storeIssues->issues)|| ( !$storeIssues->is_saved && count($storeIssues->serviceIssues)))
                     <div class="form-group">
                         <button type="button" class="btn btn-success btn-icon btn-icon-anim IssueSaveBtn">
                         <span>  {{__('maintenance::maintenance.agree_issue_order')}} </span>

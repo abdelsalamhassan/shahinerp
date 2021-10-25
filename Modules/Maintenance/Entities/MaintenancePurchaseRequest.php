@@ -2,9 +2,9 @@
 
 namespace Modules\Maintenance\Entities;
 
+use Modules\Management\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Modules\Management\Entities\User;
 
 class MaintenancePurchaseRequest extends Model
 {
@@ -64,6 +64,12 @@ class MaintenancePurchaseRequest extends Model
     {
         return $this->hasMany(MaintenancePurchaseRequestItem::class, 'request_id');
     }
+    public function services()
+    {
+        return $this->hasMany(MaintenancePurchaseRequestService::class,'request_id');
+    }
+
+   
 
     
 }

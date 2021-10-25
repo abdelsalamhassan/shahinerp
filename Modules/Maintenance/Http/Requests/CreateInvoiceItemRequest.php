@@ -2,8 +2,9 @@
 
 namespace Modules\Maintenance\Http\Requests;
 
-use App\Tax;
+use Modules\Management\Entities\Tax;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Foundation\Http\FormRequest;
@@ -33,8 +34,8 @@ class CreateInvoiceItemRequest extends FormRequest
         $item = MaintenanceItem::find($request->item_id);
         $purchaseItems = MaintenancePurchaseRequestItem::where(['request_id' => $request->request_id,'item_id' => $request->item_id])->get();
         $itemExists = count($purchaseInvoice->entryItems()->where('item_id', '=', $request->item_id)->get());
-    
-       
+
+
         return [
                 'item_id' => [
                     'required',
@@ -100,9 +101,9 @@ class CreateInvoiceItemRequest extends FormRequest
                         }
                     },
                 ],
-                'expiry_date' => 'date|nullable',
+                'expiry_date' => 'date|nullable|after_or_equal:today',
 
-                ////////////////////////////////  Total Price Convertion Rate for Units  ////////////////////////////
+            ////////////////////////////////  Total Price Convertion Rate for Units  ////////////////////////////
                 'total_price' => [
                     'required',
                     'numeric',

@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\DB;
 use Modules\Maintenance\Entities\MaintenanceEntry;
 use Modules\Maintenance\Entities\MaintenanceIssue;
 use Modules\Maintenance\Entities\MaintenanceIssueOrder;
+use Modules\Maintenance\Entities\MaintenanceServiceIssue;
 
 //use Carbon\Carbon;
 
@@ -31,7 +32,7 @@ class MaintenanceIssuesController extends Controller
         $request->validate([
             'entry_id' => 'required|integer|exists:maintenance_entries,id',
             'quantity' => 'required|numeric|min:0.0001|max:'.MaintenanceEntry::find($request->entry_id)->available_secondary_quantity,
-            'receiver' => 'required_if:'.$issueOrder->type.',maintenanceDaily|integer',
+            'receiver' => 'required_if:' , // .$issueOrder->type.',maintenanceDaily|integer',
             'order_paper_serial' =>'required|numeric',
         ]);
         $entry = MaintenanceEntry::find($request->entry_id);
@@ -79,6 +80,7 @@ class MaintenanceIssuesController extends Controller
      */
     public function issuesSaved(MaintenanceIssueOrder $issueOrder)
     {
+
         if (!Auth::user()->hasPermission('Maintenance Issue Orders', 'Create')) {
             abort(403);
         }
@@ -87,11 +89,12 @@ class MaintenanceIssuesController extends Controller
             return back()->withErrors(['error_msg' => 'فشلت حفظ المخرجات بنجاح']);
         } else {
             ///////////// set total price for issue order calculation by relation //////////////
-            $issueOrder->total_price = $issueOrder->price; /////////////////relation
+            $issueOrder->total_price = $issueOrder->price + $issueOrder -> serviceprice; /////////////////relation
             $issueOrder->is_saved = 1;
             $issueOrder->saved_by = Auth::id();
             $issueOrder->saved_at = Carbon::now();
         }
+
         if ($issueOrder->save()) {
             return back()->with('success_msg', 'تمت عملية حفظ المخرجات بنجاح');
         } else {

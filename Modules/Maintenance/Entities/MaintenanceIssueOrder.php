@@ -13,7 +13,7 @@ class MaintenanceIssueOrder extends Model
     use SoftDeletes;
 
     protected $appends = [
-        'price' 
+        'price' , 'serviceprice'
     ];
 
     public function user()
@@ -23,6 +23,10 @@ class MaintenanceIssueOrder extends Model
     public function issues()
     {
         return $this->hasMany(MaintenanceIssue::class,'issue_order_id');
+    }
+    public function serviceIssues()
+    {
+        return $this->hasMany(MaintenanceServiceIssue::class,'issue_order_id');
     }
 
     public function dailyIssues()
@@ -59,6 +63,12 @@ class MaintenanceIssueOrder extends Model
     {
         return floatval($this->issues()
             ->sum('total_price')
+        );
+    }
+    public function getServicePriceAttribute()
+    {
+        return floatval($this->serviceIssues()
+            ->sum('s_total_price')
         );
     }
 }

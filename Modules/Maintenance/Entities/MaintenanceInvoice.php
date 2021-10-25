@@ -5,7 +5,7 @@ namespace Modules\Maintenance\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Management\Entities\User;
-use App\Tax;
+use Modules\Management\Entities\Tax;
 
 class MaintenanceInvoice extends Model
 {
@@ -65,6 +65,10 @@ class MaintenanceInvoice extends Model
     public function entryItems()
     {
         return $this->hasMany(MaintenanceEntry::class, 'invoice_id');
+    }
+    public function services()
+    {
+        return $this->hasMany(MaintenanceServiceInvoice::class,'s_invoice_id');
     }
 
     public function invoiceTaxes()

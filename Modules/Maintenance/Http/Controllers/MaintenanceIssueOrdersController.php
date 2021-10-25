@@ -11,7 +11,9 @@ use Modules\Maintenance\Entities\MaintenanceEntry;
 use Modules\Maintenance\Entities\MaintenanceIssue;
 use Modules\Maintenance\Entities\MaintenanceIssueOrder;
 use Modules\Maintenance\Entities\maintenanceJobOrder;
+use Modules\Maintenance\Entities\MaintenanceMachine;
 use Modules\Maintenance\Entities\MaintenanceRequest;
+use Modules\Maintenance\Entities\MaintenanceServiceInvoice;
 
 class MaintenanceIssueOrdersController extends Controller
 {
@@ -102,14 +104,22 @@ class MaintenanceIssueOrdersController extends Controller
                 $query->where('is_finance_approved', 1);
             }
         )->with(['item.itemSecondaryUnit'])->get();
+
+        $services = MaintenanceServiceInvoice::where('s_available_quantity', '<>', 0)
+            ->whereHas('MaintenanceInvoice', function ($query) {
+            $query->where('is_finance_approved', 1); }
+        )->with(['service'])->get();
+//        dd($services);
         $maintenance_requests = MaintenanceRequest::with(['machine'])->get();
-        $storeIssues = $issueOrder->load('issues');
+        $storeIssues = $issueOrder->load('issues' , 'serviceIssues');
+//        dd($storeIssues);
+        $machines = MaintenanceMachine::all();
         $employees = Employee::where([
             'current_state' => 1,
             'emp_on_job' => true,
         ])->orderBy('employee_number', 'ASC')->get();
 
-        return view('maintenance::issues.index', compact(['pageTitle', 'entries', 'storeIssues', 'maintenance_requests', 'employees']));
+        return view('maintenance::issues.index', compact(['pageTitle', 'entries','services', 'storeIssues', 'maintenance_requests','machines', 'employees']));
     }
 
     public function downloadOrderAttachment(MaintenanceIssueOrder $issueOrder)

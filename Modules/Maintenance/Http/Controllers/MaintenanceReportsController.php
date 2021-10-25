@@ -50,9 +50,11 @@ class MaintenanceReportsController extends Controller
         $machines = MaintenanceMachine::all();
         $locations = MaintenanceWorkLocation::all();
 
+        $items = MaintenanceItem::all();
+
         $order_paper_serial = MaintenanceIssue::distinct('order_paper_serial')->pluck('order_paper_serial');
 
-        return view('maintenance::reports.index', compact('pageTitle', 'suppliers', 'stores', 'accountings', 'finances','machines','locations','order_paper_serial'));
+        return view('maintenance::reports.index', compact('pageTitle', 'suppliers', 'stores', 'accountings', 'finances','machines','locations','items','order_paper_serial'));
     }
 
     public function entryReport(Request $request)
@@ -65,18 +67,42 @@ class MaintenanceReportsController extends Controller
             'end_date' => 'required|date|after:start_date',
         ]);
         $is_totals_report = $request->chck_total_entries;
+//        $item = $request->item;
 
-        if ($is_totals_report) {
-            $entries = MaintenanceEntry::where('is_approved', 1)->with(['item', 'item.itemSecondaryUnit', 'MaintenanceInvoice'])
-                ->whereHas('MaintenanceInvoice', function ($query) use ($request) {
-                    $query->whereBetween('invoice_date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
-                })->groupBy(['item_id'])->selectRaw('item_id,sum(primary_unit_quantity) as tot_primary_quantity,sum(secondary_unit_quantity) as tot_quantity , sum(price_with_taxes) as tot_price')->get();
-        } else {
-            $entries = MaintenanceEntry::where('is_approved', 1)->with('item', 'item.itemPrimaryUnit', 'item.itemSecondaryUnit', 'MaintenanceInvoice', 'user')
-                ->whereHas('MaintenanceInvoice', function ($query) use ($request) {
-                    $query->whereBetween('invoice_date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
-                })->get();
+        if ($request->item == null )
+        {
+            if ($is_totals_report) {
+                $entries = MaintenanceEntry::where('is_approved', 1)->with(['item', 'item.itemSecondaryUnit', 'MaintenanceInvoice'])
+                    ->whereHas('MaintenanceInvoice', function ($query) use ($request) {
+                        $query->whereBetween('invoice_date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
+                    })->groupBy(['item_id'])->selectRaw('item_id,sum(primary_unit_quantity) as tot_primary_quantity,sum(secondary_unit_quantity) as tot_quantity , sum(price_with_taxes) as tot_price')->get();
+            }
+
+            else {
+                $entries = MaintenanceEntry::where('is_approved', 1)->with('item', 'item.itemPrimaryUnit', 'item.itemSecondaryUnit', 'MaintenanceInvoice', 'user')
+                    ->whereHas('MaintenanceInvoice', function ($query) use ($request) {
+                        $query->whereBetween('invoice_date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
+                    })->get();
+            }
         }
+        else
+        {
+            if ($is_totals_report) {
+                $entries = MaintenanceEntry::where('is_approved', 1)->where('item_id' , $request->item)->with(['item', 'item.itemSecondaryUnit', 'MaintenanceInvoice'])
+                    ->whereHas('MaintenanceInvoice', function ($query) use ($request) {
+                        $query->whereBetween('invoice_date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
+                    })->groupBy(['item_id'])->selectRaw('item_id,sum(primary_unit_quantity) as tot_primary_quantity,sum(secondary_unit_quantity) as tot_quantity , sum(price_with_taxes) as tot_price')->get();
+            }
+
+            else {
+                $entries = MaintenanceEntry::where('is_approved', 1)->where('item_id' , $request->item)->with('item', 'item.itemPrimaryUnit', 'item.itemSecondaryUnit', 'MaintenanceInvoice', 'user')
+                    ->whereHas('MaintenanceInvoice', function ($query) use ($request) {
+                        $query->whereBetween('invoice_date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
+                    })->get();
+            }
+        }
+
+
         //  dd($entries);
         if ($request->export_xls) {
                 if (!$is_totals_report) {
@@ -128,19 +154,40 @@ class MaintenanceReportsController extends Controller
             'end_date' => 'required|date|after:start_date',
         ]);
         $is_totals_report = $request->chck_total_issues;
-        if ($is_totals_report)
-        {
-            $issues = MaintenanceIssue::whereHas('issueOrder',function($q){
-               $q->whereBetween('date', [Carbon::parse(request()->start_date), Carbon::parse(request()->end_date)]);//->endOfDay()
-            })->groupBy(['item_id'])->selectRaw('item_id,sum(secondary_quantity) as tot_quantity , sum(total_price) as tot_price')->with('item', 'issueOrder')->get();
 
+        if ($request->item == null )
+        {
+            if ($is_totals_report)
+            {
+                $issues = MaintenanceIssue::whereHas('issueOrder',function($q){
+                    $q->whereBetween('date', [Carbon::parse(request()->start_date), Carbon::parse(request()->end_date)]);//->endOfDay()
+                })->groupBy(['item_id'])->selectRaw('item_id,sum(secondary_quantity) as tot_quantity , sum(total_price) as tot_price')->with('item', 'issueOrder')->get();
+
+            }
+            else {
+                $issues = MaintenanceIssue::whereHas('issueOrder',function($q){
+                    $q->whereBetween('date', [Carbon::parse(request()->start_date), Carbon::parse(request()->end_date)]);
+                })//->endOfDay()
+                ->with('receivedBy','item', 'issueOrder')->get();
+            }
         }
-        else {
-            $issues = MaintenanceIssue::whereHas('issueOrder',function($q){
-                $q->whereBetween('date', [Carbon::parse(request()->start_date), Carbon::parse(request()->end_date)]);
-            })//->endOfDay()
-            ->with('receivedBy','item', 'issueOrder')->get();
-      }
+        else
+        {
+            if ($is_totals_report)
+            {
+                $issues = MaintenanceIssue::where('item_id' , $request->item)->whereHas('issueOrder',function($q){
+                    $q->whereBetween('date', [Carbon::parse(request()->start_date), Carbon::parse(request()->end_date)]);//->endOfDay()
+                })->groupBy(['item_id'])->selectRaw('item_id,sum(secondary_quantity) as tot_quantity , sum(total_price) as tot_price')->with('item', 'issueOrder')->get();
+
+            }
+            else {
+                $issues = MaintenanceIssue::where('item_id' , $request->item)->whereHas('issueOrder',function($q){
+                    $q->whereBetween('date', [Carbon::parse(request()->start_date), Carbon::parse(request()->end_date)]);
+                })//->endOfDay()
+                ->with('receivedBy','item', 'issueOrder')->get();
+            }
+        }
+
         if ($request->export_xls) {
             if (!$is_totals_report) {
                 return (new IssuesReportCollection($issues))
@@ -460,7 +507,7 @@ class MaintenanceReportsController extends Controller
         ]);
 
         $order_paper_serial = $request->order_paper_serial;
-       $order_serial = MaintenanceIssue::where('order_paper_serial' , $order_paper_serial )->with('item')->get();
+        $order_serial = MaintenanceIssue::where('order_paper_serial' , $order_paper_serial )->with('item')->get();
         if ($request->export_xls) {
                 return (new OrderSerialReportCollection($order_serial))
                     ->downloadExcel(

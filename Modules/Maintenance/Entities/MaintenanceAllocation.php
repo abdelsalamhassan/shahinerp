@@ -23,6 +23,10 @@ class MaintenanceAllocation extends Model
     {
         return $this->belongsTo(MaintenanceEntry::class, 'entry_id');
     }
+    public function service()
+    {
+        return $this->belongsTo(MaintenanceServiceInvoice::class, 'service_id');
+    }
 
     public function user()
     {

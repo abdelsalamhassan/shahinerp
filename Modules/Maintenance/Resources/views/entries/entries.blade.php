@@ -48,7 +48,7 @@
                                                         <td>{{ $entry->available_secondary_quantity." ".$entry->item->itemSecondaryUnit->unit_name_ar."/".$entry->item->itemSecondaryUnit->unit_name_en }}</td>
                                                         <td>{{ $entry->secondary_unit_quantity." ".$entry->item->itemSecondaryUnit->unit_name_ar."/".$entry->item->itemSecondaryUnit->unit_name_en }}</td>
                                                         <td>{{ $entry->price_discount }}</td>
-                                                        <td>{{ $entry->storage->storage_name_en ."/". $entry->shelve->shelve_name_en }}</td>
+                                                        <td>{{ $entry->storage->storage_name_en ."/". @$entry->shelve->shelve_name_en }}</td>
                                                         <td>{{ $entry->MaintenanceInvoice->invoice_number }}</td>
                                                         <td>
 
@@ -220,7 +220,7 @@
                                            class="form-control input-sm"
                                            value="@if(old('order_paper_serial')){{ old('order_paper_serial') }}@endif" required>
                                 </div>
-                                @if(@$storeIssues->type == 'maintenanceDaily')
+                                {{--@if(@$storeIssues->type == 'maintenanceDaily')--}}
                                 <div class="form-group col-md-6">
                                     <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.recived_by')}}</label>
                                     <select name="receiver" id="receiver" class="form-control select2"  required>
@@ -231,7 +231,7 @@
                                         @endforelse
                                     </select>
                                 </div>
-                                @endif
+                                {{--@endif--}}
                             </div>
                             
                             <div class="row">

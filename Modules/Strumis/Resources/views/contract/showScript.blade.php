@@ -146,7 +146,7 @@
                             response.customer.addresses.forEach(address => {
                                     $('#AddressID').append($("<option />").val(address.AddressID).text((address.Name)?address.Name:'--'))
                             });
-                            $("#AddressID").val($("#AddressID option:first").val()).trigger('change');;
+                            $("#AddressID").val($("#AddressID option:first").val()).trigger('change');
                         }
                     }
                 },

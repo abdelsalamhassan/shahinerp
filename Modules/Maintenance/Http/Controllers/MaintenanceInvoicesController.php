@@ -2,7 +2,6 @@
 
 namespace Modules\Maintenance\Http\Controllers;
 
-use App\Tax;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
@@ -10,10 +9,13 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Modules\Maintenance\Entities\MaintenanceItem;
+use Modules\Maintenance\Entities\MaintenanceMachine;
+use Modules\Maintenance\Entities\MaintenanceServices;
 use Modules\Maintenance\Entities\MaintenanceUnit;
 use Modules\Maintenance\Entities\MaintenanceInvoice;
 use Modules\Maintenance\Entities\MaintenanceStorage;
 use Modules\Maintenance\Entities\MaintenanceSupplier;
+use Modules\Management\Entities\Tax;
 use Modules\Maintenance\Entities\MaintenanceInvoiceTax;
 use Modules\Maintenance\Entities\MaintenancePurchaseRequest;
 
@@ -139,15 +141,21 @@ class MaintenanceInvoicesController extends Controller
         $pageTitle = __('maintenance::maintenance.Contents of the purchase invoice');
         $storeItems = MaintenanceItem::with(['itemPrimaryUnit', 'itemSecondaryUnit'])->get();
         $requests = MaintenancePurchaseRequest::where('is_closed',null)->where('is_approved', '1')->latest()->get();
+        $services = MaintenanceServices::all();
+        $machines = MaintenanceMachine::all();
         $taxes = Tax::get()->groupBy('tax_type');
         $storages = Auth()->user()->storeUsers;
         $purchaseInvoice->load([
             'entryItems.item.itemPrimaryUnit',
             'entryItems.item.itemSecondaryUnit',
             'entryItems.PurchaseRequest',
+//            'entryItems.PurchaseRequest.services',
+           'services.PurchaseRequest',
+           'services.service',
         ]);
+//        dd($purchaseInvoice->services , $purchaseInvoice->entryItems);
 
-        return view('maintenance::invoice.show', compact(['pageTitle', 'purchaseInvoice', 'storeItems', 'requests','storages','taxes']));
+        return view('maintenance::invoice.show', compact(['pageTitle','services','machines', 'purchaseInvoice', 'storeItems', 'requests','storages','taxes']));
     }
 
     /**
@@ -275,6 +283,9 @@ class MaintenanceInvoicesController extends Controller
                 foreach ($purchaseInvoice->entryItems as $entry) {
                     $entry->delete();
                 }
+                foreach ($purchaseInvoice->services as $service) {
+                    $service->delete();
+                }
                 $purchaseInvoice->delete();
                 DB::commit();
 
@@ -300,15 +311,14 @@ class MaintenanceInvoicesController extends Controller
 
     public function savePurchaseInvoice(Request $request, MaintenanceInvoice $purchaseInvoice)
     {
-        // dd("Save Vat && Discount First",$request->all());
-
+//         dd("Save Vat && Discount First",$request->all());
         if (!Auth::user()->hasPermission('Maintenance Invoices', 'Create')) {
             abort(403);
         }
         $request->validate([
             'invoice_notes' => 'string|nullable',
         ]);
-        if (count($purchaseInvoice->entryItems) < 1) {
+        if ( ( count($purchaseInvoice->entryItems) < 1 ) && ( count($purchaseInvoice->services) < 1 ) ) {
             return back()->withErrors(['error_msg' => 'لم تتم إضافة أى أصناف للفاتورة']);
         }
         if (Auth::user()->id == $purchaseInvoice->user->id) {
@@ -318,12 +328,12 @@ class MaintenanceInvoicesController extends Controller
             try {
                 DB::beginTransaction();
 
-                $purchaseInvoice->load(['entryItems','invoiceTaxes']);
+                $purchaseInvoice->load(['entryItems','invoiceTaxes','services']);
                 $entries = $purchaseInvoice->entryItems;
-
+                $services = $purchaseInvoice->services;
                 if($purchaseInvoice->discount > 0 ){
                     //// In case Invoice Have total Discount Distribute it on all entries,Calculate finally when we Save Invoice 
-                    $this->calculate($entries,$purchaseInvoice,'saving');
+                    $this->calculate($entries,$services,$purchaseInvoice,'saving');
                 }
                 $purchaseInvoice->is_saved = true;
                 $purchaseInvoice->is_finance_approved = null;
@@ -347,6 +357,7 @@ class MaintenanceInvoicesController extends Controller
 
     public function approveMaintenanceInvoice(Request $request, MaintenanceInvoice $purchaseInvoice)
     {
+
         if(!(
                  $purchaseInvoice->is_saved && (
                  ((!$purchaseInvoice->is_finance_approved) && Auth::user()->hasPermission('Maintenance Invoice Finance Approval', 'Update'))
@@ -366,6 +377,7 @@ class MaintenanceInvoicesController extends Controller
             {
                 //Load Maintenace Entries 
                 $entries = $purchaseInvoice->load(['entryItems','invoiceTaxes'])->entryItems;
+                $services = $purchaseInvoice->load(['services','invoiceTaxes'])->services;
 
                 //Insert Approval Status 
                 $purchaseInvoice->is_finance_approved = $request->is_approved;
@@ -375,17 +387,24 @@ class MaintenanceInvoicesController extends Controller
                 /// Make Item Transaction If Approval == True 
                 if ($request->is_approved) {
                     foreach ($entries as $entry) {
+
                         $entry->is_approved = $request->is_approved;
                         $entry->available_primary_quantity = $entry->primary_unit_quantity;
                         $entry->available_secondary_quantity = $entry->secondary_unit_quantity;
                         $entry->save();
+                    }
+                    foreach ($services as $service) {
+
+                        $service->s_is_approved = $request->is_approved;
+                        $service->s_available_quantity = $service->s_unit_quantity;
+                        $service->save();
                     }
                     
                 }else{
                 
                 /// Make Calculation Only on entry it self not total Invoice 
                     $purchaseInvoice->is_saved = false;
-                    $this->calculate($entries,$purchaseInvoice,'reCalcualte');
+                    $this->calculate($entries,$services,$purchaseInvoice,'reCalcualte');
 
                 }
                 $purchaseInvoice->save();
@@ -412,12 +431,14 @@ class MaintenanceInvoicesController extends Controller
             'entryItems.item.itemPrimaryUnit',
             'entryItems.item.itemSecondaryUnit',
             'entryItems.PurchaseRequest',
+            'services.PurchaseRequest',
+            'services'
         ]);
 
         return view('maintenance::invoice.print', compact('pageTitle','reportTitle_en','reportTitle','purchaseInvoice'));
     }
 
-    private function calculate($entries,$purchaseInvoice,$case)
+    private function calculate($entries,$services,$purchaseInvoice,$case)
     {
         $invoiceTax = $purchaseInvoice->invoiceTaxes;
         foreach($entries as $entry){
@@ -431,14 +452,13 @@ class MaintenanceInvoicesController extends Controller
 
             switch ($case) {
                 case 'saving':
-
                     //Separate Discount Via Entry Total Price Percentage
                     $entry->invoice_discount = $purchaseInvoice->discount * ($entry->total_price/$purchaseInvoice->total_amount);
                     break;
 
                 case 'reCalcualte':
 
-                    //Set Discount Via Entry To Zero 
+                    //Set Discount Via Entry To Zero
                     $entry->invoice_discount = 0;
                     break;
             }
@@ -461,18 +481,72 @@ class MaintenanceInvoicesController extends Controller
             $entry->vat_amount = $vatTotalAmount;
             $entry->vat_percentage = $vatTotalPercentage;
             $entry->price_with_taxes =  $totalWithVat;
-            $entry->save(); 
+            $entry->save();
         }
 
+
+
+        foreach($services as $service){
+
+
+            $service->load(['serviceTaxes']);
+            $serviceTax = $service->serviceTaxes;
+            $taxes = $serviceTax ?  $invoiceTax->merge($serviceTax)->groupBy('tax_type') : $invoiceTax->groupBy('tax_type');
+
+            //////////////////////////// Taxes Calculations //////////////////////////////////////////
+            $percentageTaxes = @$taxes['Percentage'] ? $taxes['Percentage']->sum('tax') : 0 ;
+            $fixedTaxes= @$taxes['Fixed'] ? $taxes['Fixed']->sum('tax') : 0 ;
+
+            switch ($case) {
+                case 'saving':
+                    //Separate Discount Via Entry Total Price Percentage
+                    // Invoice have total 5000, discount 1500 $serves 1000 $items 4000
+                    $service->s_invoice_discount = $purchaseInvoice->discount * ($service->s_total_price/$purchaseInvoice->total_amount);
+                    break;
+                case 'reCalcualte':
+                    //Set Discount Via Entry To Zero
+                    $service->s_invoice_discount = 0;
+                    break;
+            }
+
+
+
+            ////  Calculate VAT And Discount For one Entry which in normal type  ////
+            $service->s_total_with_discount = $service->s_total_price > ($service->s_discount + $service->s_invoice_discount) ? $service->s_total_price - ($service->s_discount + $service->s_invoice_discount) : 0;
+            ///  Caculate Amont Of Percentage Vat  ///
+            $vatPercentageAmount =  $service->s_total_with_discount * $percentageTaxes / 100 ;
+
+            ///  Caculate Cost Of All Vat  ///
+            $vatTotalAmount = $vatPercentageAmount + $fixedTaxes ;
+
+            ///  Caculate Percentage Of All Vat  ///
+            $vatTotalPercentage = $service->s_total_with_discount ?  $vatTotalAmount/$service->s_total_with_discount*100 : 0  ;
+
+            // Caculate Total Price With Vat //
+            $totalWithVat = $vatTotalAmount + $service->s_total_with_discount ;
+
+            $service->s_vat_price = $vatTotalAmount;
+            $service->vat_percentage = $vatTotalPercentage;
+            $service->s_vat_total_price =  $totalWithVat;
+            $service->save();
+        }
         /////  recalculate Invoice Price After Deduction  ////
-        $purchaseInvoice->total_amount =  $entries->sum('total_price');
-        $purchaseInvoice->price_with_vat =  $entries->sum('price_with_taxes');
-        $purchaseInvoice->entries_discount =  $entries->sum('discount') ;
-        $purchaseInvoice->price_discount =  $entries->sum('price_discount');
-        $purchaseInvoice->vat_amount =  $entries->sum('vat_amount');
+        $purchaseInvoice->total_amount =  $entries->sum('total_price') + $services->sum('s_total_price');
+        $purchaseInvoice->price_with_vat =  $entries->sum('price_with_taxes') + $services->sum('s_vat_total_price');
+//        $purchaseInvoice->discount = $entries->sum('discount') +$services->sum('s_discount') ;
+
+        $purchaseInvoice->entries_discount =  $entries->sum('discount') + $services->sum('s_discount'); // entries and service discount
+        $purchaseInvoice->price_discount =  $entries->sum('price_discount') + $services->sum('s_total_with_discount') ;
+        $purchaseInvoice->vat_amount =  $entries->sum('vat_amount') + $services->sum('s_vat_price');
         $purchaseInvoice->vat_percentage =$purchaseInvoice->price_discount > 0 ?  $purchaseInvoice->vat_amount / $purchaseInvoice->price_discount * 100 : 0 ;
-        $purchaseInvoice->save(); 
+        $purchaseInvoice->save();
+
+//        dd($purchaseInvoice->price_discount ,  $entries->sum('price_discount') , $services->sum('s_total_with_discount') );
+//        dd($entries->sum('discount') +$services->sum('s_discount')  + $purchaseInvoice->discount);
+//        dd(  $purchaseInvoice->price_discount , $entries->sum('price_discount') , $services->sum('s_total_with_discount')  );
+
     }
+
 
     
 }

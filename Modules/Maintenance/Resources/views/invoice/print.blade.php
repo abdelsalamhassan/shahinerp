@@ -178,6 +178,61 @@
         @endforelse
         </tbody>
     </table>
+    <br>
+    <table style="width:100%;font-family:tahoma;font-size:12px;" cellpadding="0" cellspacing="0" border="0">
+        <thead>
+        <tr>
+            <th colspan="8" class="head_table" style="text-align:center;"><p style="font-size:12px;font-family:Droidkufi;"> Contents of the Service purchase invoice</p><p style="font-size:12px;margin-top:-10px;"></p></th>
+        </tr>
+        <tr style="background:#eee;">
+            <th class="second_head_table" style="text-align:center;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;">م</p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;">S</p>
+            </th>
+            <th class="second_head_table" style="text-align:center; border-left:2px solid #ccc;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:12px;font-family:Droidkufi;"> Service Name </p>
+            </th>
+            <th class="second_head_table" style="text-align:center; border-left:2px solid #ccc;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> PR Paper Serial</p>
+            </th>
+
+            <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> Quantity</p>
+            </th>
+            <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> Unit Price</p>
+            </th>
+
+            <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;">Purchase Request </p>
+            </th>
+            <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> {{__('maintenance::maintenance.total_price')}} </p>
+            </th>
+            <th class="second_head_table" style="text-align:center;border-left:2px solid #ccc;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;direction:rtl;"> Total With Vat </p>
+            </th>
+        </tr>
+        </thead>
+        <tbody>
+        @forelse($purchaseInvoice->services as $invoice)
+            <tr>
+                <td class="tbl_td">{{$loop->iteration}}</td>
+                <td class="tbl_td">{{ $invoice->service->service_name}} </td>
+                <td class="tbl_td">{{ $invoice->s_pr_paper_serial}} </td>
+                <td class="tbl_td">{{ $invoice->s_unit_quantity }}</td>
+                <td class="tbl_td">{{ $invoice->s_unit_quantity_price }}</td>
+                <td class="tbl_td">{{ $invoice->s_total_price }}</td>
+              <td class="tbl_td">{{ @$invoice->PurchaseRequest->request_number }}</td>
+                <td class="tbl_td">{{ $invoice->s_vat_total_price }}</td>
+
+            </tr>
+        @empty
+        @endforelse
+        </tbody>
+    </table>
+
+
     <div style="width:1024px;margin:auto;margin-top:-4px; border: 1px solid darkred;">
         <table style="width:100%;font-family:tahoma;font-size:12px;" cellpadding="0" cellspacing="0" border="2">
             <thead>
@@ -188,6 +243,9 @@
                         @foreach($purchaseInvoice->entryItems as $invoice)
                                 @php($invoice_total_price += $invoice->total_price)
                             {{--{{ $invoice->total_amount}}--}}
+                        @endforeach
+                        @foreach($purchaseInvoice->services as $invoice)
+                                @php($invoice_total_price += $invoice->s_vat_total_price)
                         @endforeach
                         {{$invoice_total_price}}
 
