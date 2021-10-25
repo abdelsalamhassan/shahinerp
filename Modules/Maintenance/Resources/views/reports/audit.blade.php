@@ -88,11 +88,11 @@
                     </td> --}}
                     <td class="tbl_td">{{$item->itemSecondaryUnit->unit_name_en."/".$item->itemSecondaryUnit->unit_name_ar}}</td>
                     <td class="tbl_td">{{$item->entries_quantity_by_date}}</td>
-                    <td class="tbl_td">{{round($item->total_entry_price_by_date,4)}}</td>
+                    <td class="tbl_td">{{round($item->total_entry_price_by_date,2)}}</td>
                     <td class="tbl_td">{{$item->issue_quantity_by_date}}</td>
-                    <td class="tbl_td">{{round($item->total_issue_price_by_date,4)}}</td>
+                    <td class="tbl_td">{{round($item->total_issue_price_by_date,2)}}</td>
                     <td class="tbl_td">{{$item->entries_quantity_by_date - $item->issue_quantity_by_date }}</td>
-                    <td class="tbl_td">{{ round($item->total_entry_price_by_date,4)-round($item->total_issue_price_by_date,4) }}</td>
+                    <td class="tbl_td">{{ round($item->total_entry_price_by_date)-round($item->total_issue_price_by_date) }}</td>
                 </tr>
             @empty
             @endforelse

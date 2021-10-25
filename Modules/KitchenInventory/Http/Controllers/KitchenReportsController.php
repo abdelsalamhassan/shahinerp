@@ -140,6 +140,7 @@ class KitchenReportsController extends Controller
      */
     public function issueReport(Request $request)
     {
+
         $request->validate([
             'start_date' => 'required|date|before_or_equal:end_date',
             'end_date' => 'required|date|after_or_equal:start_date',
@@ -150,18 +151,27 @@ class KitchenReportsController extends Controller
         $employee_cost = $request->employee_cost;
         $day_number =( strtotime($end_date) - strtotime($start_date) )/ 86400  ;
 
-
+// dd('Sorry , We are doing some maintenance');
         if ($is_totals_report) {
             $issues = KitchenIssue::whereHas('issueOrder', function ($query) use ($request) {
-                $query->whereBetween('date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
+                $query->whereBetween('date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])->where('is_saved' , 1);
             })
+            // $issues = KitchenIssue::whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
+            // ->whereHas('issueOrder', function ($query) use ($request) {
+            //     $query->where('is_saved' , 1);
+            // })
                 ->with(['issueOrder', 'item.itemSecondaryUnit'])
                 ->groupBy(['item_id'])
                 ->selectRaw('item_id,sum(total_secondary_quantity) as tot_quantity,sum(total_price) as tot_price')
                 ->get();
         } else {
-            $issues = KitchenIssue::whereHas('issueOrder', function ($query) use ($request) {
-                $query->whereBetween('date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)]);
+            $issues = KitchenIssue::
+            // whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
+            // ->whereHas('issueOrder', function ($query) use ($request) {
+            //     $query->where('is_saved' , 1);
+            // })
+            whereHas('issueOrder', function ($query) use ($request) {
+                $query->whereBetween('date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])->where('is_saved' , 1);
             })
             //whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)])
                 ->with(['issueOrder', 'item', 'issueQuantities'])
@@ -514,21 +524,57 @@ class KitchenReportsController extends Controller
      */
     public function quantityDateReport(Request $request)
     {
+        // $request->validate([
+        //     'reportDate' => 'required:date|date|before:tomorrow',
+        // ]);
+
+        // $date = $request->reportDate;
+        // $data = [];
+        // $items = KitchenItem::with(['itemsIssues', 'itemsEntries', 'itemSecondaryUnit'])->get();
+        // foreach ($items as $item) {
+        //     array_push($data, (object) ([
+        //             'item' => $item->item_description_ar.'/'.$item->item_description_en,
+        //             'itemUnit' => $item->itemSecondaryUnit->item_unit_ar.'/'.$item->itemSecondaryUnit->item_unit_en,
+        //             'issuePrice' => $item->itemsIssues->where('order_date', '<=', $date)->sum('total_price'),
+        //             'issueQuantity' => $item->itemsIssues->where('order_date', '<=', $date)->sum('total_secondary_quantity'),
+        //             'entryPrice' => $item->itemsEntries->where('invoice_date', '<=', $date)->sum('total_price'),
+        //             'entryQuantity' => $item->itemsEntries->where('invoice_date', '<=', $date)->sum('secondary_unit_quantity'),
+        //         ])
+        //     );
+        // }
+
         $request->validate([
             'reportDate' => 'required:date|date|before:tomorrow',
         ]);
 
         $date = $request->reportDate;
         $data = [];
-        $items = KitchenItem::with(['itemsIssues', 'itemsEntries', 'itemSecondaryUnit'])->get();
+       $items = KitchenItem::
+        with([
+            'itemsIssues' => function ($query) use($date) {
+            $query->whereHas('issueOrder', function ($query2) use($date) {
+                $query2->where('date', '<=', $date);
+
+            });
+           },
+        'itemsEntries' => function ($query)use($date) {
+            $query->whereHas('kitchenInvoice' , function($query2) use($date) {
+                $query2 -> where('invoice_date', '<=', $date);
+            });
+        },'itemSecondaryUnit'
+        ])
+
+       ->get();
+
+        // dd($items);
         foreach ($items as $item) {
             array_push($data, (object) ([
                     'item' => $item->item_description_ar.'/'.$item->item_description_en,
                     'itemUnit' => $item->itemSecondaryUnit->item_unit_ar.'/'.$item->itemSecondaryUnit->item_unit_en,
-                    'issuePrice' => $item->itemsIssues->where('order_date', '<=', $date)->sum('total_price'),
-                    'issueQuantity' => $item->itemsIssues->where('order_date', '<=', $date)->sum('total_secondary_quantity'),
-                    'entryPrice' => $item->itemsEntries->where('invoice_date', '<=', $date)->sum('total_price'),
-                    'entryQuantity' => $item->itemsEntries->where('invoice_date', '<=', $date)->sum('secondary_unit_quantity'),
+                    'issuePrice' => $item->itemsIssues->sum('total_price'),
+                    'issueQuantity' => $item->itemsIssues->sum('total_secondary_quantity'),
+                    'entryPrice' => $item->itemsEntries->sum('total_price'),
+                    'entryQuantity' => $item->itemsEntries->sum('secondary_unit_quantity'),
                 ])
             );
         }
