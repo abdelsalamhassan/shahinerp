@@ -52,9 +52,12 @@ class MaintenanceEntriesController extends Controller
      */
     public function show(MaintenanceEntry $entry)
     {
-        if (!Auth::user()->hasPermission('Maintenance Store Entries', 'Read')) {
+        if (!Auth::user()->hasPermission('Maintenance Store Entries', 'Update')) {
             abort(403);
         }
+        // if (!Auth::user()->hasPermission('Maintenance Store Entries Details', 'Read')) {
+        //     abort(403);
+        // }
         $pageTitle = 'Entry Transactions';
         $entry = $entry->load(['issues', 'allocations']);
 
@@ -80,22 +83,22 @@ class MaintenanceEntriesController extends Controller
         $entryTax = Tax::find($request->tax);
         $taxes = $entryTax ?  $invoiceTax->merge($entryTax)->groupBy('tax_type') : $invoiceTax->groupBy('tax_type') ;
 
-        
+
           //////////////////////////// Taxes Total Type Calculations //////////////////////////////////////////
         $percentageTaxes= @$taxes['Percentage'] ? $taxes['Percentage']->sum('tax') : 0 ;
         $fixedTaxes = @$taxes['Fixed'] ? $taxes['Fixed']->sum('tax') : 0 ;
 
         //Caculate Amont Of Percentage Vat
-        $vatPercentageAmount =    $request->total_with_discount*$percentageTaxes/100 ; 
+        $vatPercentageAmount =    $request->total_with_discount*$percentageTaxes/100 ;
         //Caculate Cost Of All Vat
-        $vatTotalAmount = $vatPercentageAmount + $fixedTaxes ; 
+        $vatTotalAmount = $vatPercentageAmount + $fixedTaxes ;
 
         //Caculate Percentage Of All Vat
-        $vatTotalPercentage = $request->total_with_discount ?  $vatTotalAmount/$request->total_with_discount*100 : 0 ; 
+        $vatTotalPercentage = $request->total_with_discount ?  $vatTotalAmount/$request->total_with_discount*100 : 0 ;
         //Caculate Total Price With Vat
-        $totalWithVat = $vatTotalAmount + $request->total_with_discount ; 
-//dd($percentageTaxes);
-        //// Begain DB Game 
+        $totalWithVat = $vatTotalAmount + $request->total_with_discount ;
+
+        //// Begain DB Game
         $entry = new MaintenanceEntry();
         $entry->code = $code;
         $entry->entry_code = $item_description.' '.$code;
@@ -123,15 +126,15 @@ class MaintenanceEntriesController extends Controller
         $entry->vat_amount = $vatTotalAmount;
         $entry->vat_percentage = $vatTotalPercentage;
         $entry->price_with_taxes =  $totalWithVat;
-       
-        
+
+
         //// Calculate VAT And Discount To INCREASE amounts in Invoices which in Invoice type Scale
         $purchaseInvoice->total_amount +=  $request->total_price;
         $purchaseInvoice->price_discount += $request->total_with_discount;
         $purchaseInvoice->vat_amount +=  $vatTotalAmount;
         $purchaseInvoice->price_with_vat +=  $totalWithVat;
         $purchaseInvoice->vat_percentage = $purchaseInvoice->vat_amount/$purchaseInvoice->price_discount *100;
-      
+
 
         try {
             DB::beginTransaction();
@@ -150,7 +153,7 @@ class MaintenanceEntriesController extends Controller
             return back()->withErrors(['error_msg' => 'فشلت عملية إضافة الصنف'])->withInput($request->input());
         }
 
-        
+
     }
 
     public function deleteInvoiceItem(MaintenanceEntry $invoiceItem)
@@ -187,6 +190,6 @@ class MaintenanceEntriesController extends Controller
         return response()->json($shelves);
     }
 
-   
-    
+
+
 }
