@@ -19,6 +19,9 @@ class MaintenanceServiceController extends Controller
 
     public function index()
     {
+        if(!Auth::user()->hasPermission('Maintenance Service','Read')){
+            abort(403);
+        }
         $pageTitle = 'Services';
         $services = MaintenanceServices::with('purchaseRequestService')->get();
 //        dd($services);
@@ -28,6 +31,9 @@ class MaintenanceServiceController extends Controller
     // return view to create new service
     public function create()
     {
+        if(!Auth::user()->hasPermission('Maintenance Service','Create')){
+            abort(403);
+        }
         $pageTitle = 'Add New Services';
         $purchase_requests = MaintenancePurchaseRequest::all();
 
@@ -37,6 +43,9 @@ class MaintenanceServiceController extends Controller
     // save service detail
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Maintenance Service','Create')){
+            abort(403);
+        }
         $request->validate([
             'service_name' => 'required',
             'service_description' => 'required',
@@ -60,6 +69,9 @@ class MaintenanceServiceController extends Controller
     // add invoice to service
     public function show(MaintenanceServices $service)
     {
+        if(!Auth::user()->hasPermission('Maintenance Service','Read')){
+            abort(403);
+        }
         $pageTitle = 'Maintenance Service Invoice';
         $suppliers = MaintenanceSupplier::all();
         $invoices = MaintenanceServiceInvoices::
@@ -73,6 +85,9 @@ class MaintenanceServiceController extends Controller
     // return view to edit service
     public function edit(MaintenanceServices $service)
     {
+        if(!Auth::user()->hasPermission('Maintenance Service','Update')){
+            abort(403);
+        }
         $pageTitle = 'Edit Service';
 //        $purchase_requests = MaintenancePurchaseRequest::all();
         return view('maintenance::services.edit', compact('pageTitle', 'service'));
@@ -81,6 +96,9 @@ class MaintenanceServiceController extends Controller
     // update service
     public function update(Request $request, MaintenanceServices $service)
     {
+        if(!Auth::user()->hasPermission('Maintenance Service','Update')){
+            abort(403);
+        }
         $request->validate([
             'service_name' => 'required',
             'service_description' => 'required',
@@ -100,6 +118,9 @@ class MaintenanceServiceController extends Controller
     // delete service
     public function destroy(MaintenanceServices $service)
     {
+        if(!Auth::user()->hasPermission('Maintenance Service','Delete')){
+            abort(403);
+        }
         if ($service->delete()) {
             return back()->with('success_msg', 'تمت عملية الحذف بنجاح ');
         } else {
