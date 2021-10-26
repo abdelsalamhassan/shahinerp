@@ -3,18 +3,22 @@
 namespace Modules\Maintenance\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 use Modules\Maintenance\Entities\MaintenanceIssueOrder;
-use Modules\Maintenance\Entities\MaintenanceServiceInvoice;
 use Modules\Maintenance\Entities\MaintenanceServiceIssue;
+use Modules\Maintenance\Entities\MaintenanceServiceInvoice;
 
 class MaintenanceServiceIssueController extends Controller
 {
 
     public function serviceIssueTransactions(Request $request, MaintenanceIssueOrder $issueOrder)
     {
+        if (!Auth::user()->hasPermission('Maintenance Service Issues', 'Create')) {
+            abort(403);
+        }
+
         $request->validate([
             'service_invoice_id' => 'required|integer|exists:maintenance_service_invoices,id',
             'service_quantity' => 'required|numeric|min:0.0001|max:' . MaintenanceServiceInvoice::find($request->service_invoice_id)->s_available_quantity,
@@ -62,6 +66,9 @@ class MaintenanceServiceIssueController extends Controller
 
     public function removeServiceIssue(MaintenanceServiceIssue $issue)
     {
+        if (!Auth::user()->hasPermission('Maintenance Service Issues', 'Delete')) {
+            abort(403);
+        }
 
         try {
             DB::beginTransaction();
@@ -78,6 +85,6 @@ class MaintenanceServiceIssueController extends Controller
 
             return back()->withErrors(['error_msg' => 'فشلت عملية الحذف']);
         }
-        dd($issue);
+
     }
 }

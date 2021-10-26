@@ -152,7 +152,7 @@ class MaintenanceRequestsController extends Controller
         $works = $maintenanceRequest->works()->with(['employee', 'user'])->get();
         $problemHistory = MaintenanceRequest::where('id', '<>', $maintenanceRequest->id)->where('is_finished', true)->where('maintenance_machine_id', $maintenanceRequest->maintenance_machine_id)->get();
         $storeIssues = $maintenanceRequest->issueOrder ? $maintenanceRequest->issueOrder->load(['issues.entry', 'issues.item.itemSecondaryUnit']) : $maintenanceRequest->issueOrder;
-        dd($maintenanceRequest->issueOrder);
+        // dd($maintenanceRequest->issueOrder);
         return view('maintenance::requests.show', compact(['pageTitle', 'maintenanceRequest', 'employees', 'works', 'problemHistory', 'storeIssues']));
     }
 
