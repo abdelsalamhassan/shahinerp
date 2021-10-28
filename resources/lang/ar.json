@@ -80,6 +80,12 @@
     "Strumis Contract":"Contracts",
     "Strumis Project":"Projects",
     "Strumis Address":"Addresses",
-    "Strumis Attachment":"Attachments"
+    "Strumis Attachment":"Attachments",
+    "Maintenance Reports" : "تقارير مستودع الصيانه",
+    "Maintenance Job Orders" : " أوامر العمل",
+    "Maintenance Stock" : "مستوى المخزون",
+    "Maintenance Issue Notes" : "سندات الأخراج"
+
+
 
 }

@@ -15,7 +15,7 @@ class MaintenanceServiceInvoiceController extends Controller
 
     public function addInvoiceService(Request $request, MaintenanceInvoice $purchaseInvoice)
     {
-        if (!Auth::user()->hasPermission('Maintenance Purchase Request Service', 'Create')) {
+        if (!Auth::user()->hasPermission('Maintenance Invoice Services', 'Create')) {
             abort(403);
         }
 
@@ -143,11 +143,8 @@ class MaintenanceServiceInvoiceController extends Controller
 
     public function deleteInvoiceService(MaintenanceServiceInvoice $invoiceService)
     {
-        if (!Auth::user()->hasPermission('Maintenance Purchase Request Service', 'Delete')) {
-    abort(403);
-}
 
-        if (!(Auth::user()->hasPermission('Maintenance Invoice Items', 'Delete'))) {
+        if (!(Auth::user()->hasPermission('Maintenance Invoice Services', 'Delete'))) {
             abort(403);
         } else if ($invoiceService->maintenanceInvoice->is_saved) {
 

@@ -187,6 +187,18 @@
                                                 <span class="fa fa-file-text"></span>
                                             </button>
                                             <br><br>
+                                            <div class="row">
+                                                <div class="col-md-12">
+
+                                                    <select class="select2 form-control" name="item_issue">
+                                                         <option value=""> كل الأصناف </option>
+                                                        @foreach ($items as $item)
+                                                             <option value="{{$item->id}}">{{$item->item_description_ar}}</option>
+                                                        @endforeach
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <br><br>
                                             <!------------------------  Pick date   --------------------------->
 
                                             <div class="row">
