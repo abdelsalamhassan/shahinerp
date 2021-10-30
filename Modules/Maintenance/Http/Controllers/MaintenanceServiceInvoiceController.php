@@ -42,7 +42,7 @@ class MaintenanceServiceInvoiceController extends Controller
 
         $request->validate([
             'request_id' => 'nullable|integer|exists:purchase_requests,id', //required
-            //            'service_id' => 'integer|exists:maintenance_services,id',//required
+             'maintenance_machine_id' => 'nullable|integer|exists:maintenance_machines,id', //required
             'service_id' => [
                 'required',
                 'integer',

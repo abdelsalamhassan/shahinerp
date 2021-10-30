@@ -111,9 +111,9 @@
     </table>
 </div>
 <div>
-   
+
     <fieldset style="direction: ltr;margin-top: 5px;text-align: center;">
-        <legend style="font-size: 21px;font-weight: bold">{{__('maintenance::maintenance.JODetails')}}</legend>
+        <legend style="font-size: 21px;font-weight: bold">Maintenance Request Details</legend>
 
         <table align="center" style="width:100%;direction: ltr !important;font-size: large;" border="1">
             <tbody>
@@ -130,12 +130,12 @@
 
             @if($maintenanceRequest->is_accepted !== null)
                 <tr>
-                    
+
                     <th style="width:10%;"  class="bg-primary txt-light">{{$maintenanceRequest->is_accepted ? __('maintenance::maintenance.accepted_by') : __('maintenance::maintenance.rejected_by') }}</th>
                     <td style="width:15%;direction: ltr !important;" >{{$maintenanceRequest->maintenanceLabor->name }}</td>
                     <th style="width:10%;"  class="bg-primary txt-light">{{$maintenanceRequest->is_accepted ? __('maintenance::maintenance.accepted_at') : __('maintenance::maintenance.rejected_at') }}</th>
                     <td style="width:15%;">{{ $maintenanceRequest->accepted_at }}</td>
-                    
+
                     @if($maintenanceRequest->is_finished)
                     <th style="width:10%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.finished_by')}}</th>
                     <td style="width:15%;direction: ltr !important;" >{{$maintenanceRequest->maintenanceEngineer->name }}</td>
@@ -171,7 +171,7 @@
             </tbody>
         </table>
     </fieldset>
-    
+
     @if($storeIssues)
     <fieldset style="direction: rtl;margin-top: 15px;text-align: center;">
         <legend style="font-size: 21px;font-weight: bold">{{__('maintenance::maintenance.itemPartsServices')}} : <strong style="color:red">{{doubleval($storeIssues->sum('total_price'))}}  {{__('vms::vehicle.sar')}}</strong></legend>
@@ -202,8 +202,36 @@
             @endforelse
             </tbody>
         </table>
-         
-    </fieldset>
+         {{-- <fieldset style="direction: rtl;margin-top: 15px;text-align: center;">
+        <legend style="font-size: 21px;font-weight: bold">{{__('maintenance::maintenance.itemPartsServices')}} : <strong style="color:red">{{doubleval($storeIssues->sum('total_price'))}}  {{__('vms::vehicle.sar')}}</strong></legend>
+
+        <table style="width: 100%;text-align:center;font-size:large;direction: rtl;" border="1" >
+            <thead class="bg-primary txt-light">
+            <tr>
+                <th>#</th>
+                <th>{{__('maintenance::maintenance.entry_code')}}</th>
+                <th>{{__('maintenance::maintenance.item_description')}}</th>
+                <th>{{__('vms::vehicle.item_type')}}</th>
+                <th>{{__('vms::vehicle.quantity')}}</th>
+                <th>{{__('vms::vehicle.total_price')}}</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            @forelse($serviceIssues as $issue )
+                <tr>
+                    <td>{{$loop->iteration }}</td>
+                    <td>{{ $issue->serviceIssue->service_name }}</td>
+                    <td>{{ $issue->service_quantity}}</td>
+                    <td>{{ $issue->s_total_price}}</td>
+                    <td>{{ $issue->total_price }}</td>
+                </tr>
+            @empty
+            @endforelse
+            </tbody>
+        </table>
+
+    </fieldset> --}}
     @endif
     @if(count($works)>0)
     <fieldset style="direction: rtl;margin-top: 15px;text-align: center;">
@@ -218,7 +246,7 @@
                 <th>{{__('maintenance::maintenance.workTime')}}</th>
                 <th>{{__('maintenance::maintenance.hourCost')}}</th>
                 <th>{{__('maintenance::maintenance.totalCost')}}</th>
-                                                                           
+
             </tr>
             </thead>
 
@@ -236,7 +264,7 @@
             @endforelse
             </tbody>
         </table>
-        
+
     </fieldset>
     @endif
     <fieldset style="direction: ltr;margin-top: 15px;margin-bottom: 15px;text-align: center;">
@@ -262,12 +290,12 @@
                 <th style="width:50%;" class="bg-primary txt-light">{{__('maintenance::maintenance.MRProblem')}}</th>
                 <th style="width:50%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.inspection_before_work')}}</th>
             </tr>
-                
+
                 <tr>
                      <td style="width:50%;">{{ $maintenanceRequest->problem }}</td>
                 <td style="width:50%;">{{ $maintenanceRequest->inspection_before_work }}</td>
             </tr>
-          
+
             </tbody>
         </table>
     </fieldset>
@@ -276,19 +304,19 @@
 
         <table class="JobOrder" align="center" style="width:100%;direction: rtl !important;font-size: large;" border="1">
             <tbody>
-          
+
            <tr>
               <th style="width:50%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.work_performed')}}</th>
                 <th style="width:50%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.inspection_after_work')}}</th></tr>
             <tr>
-               
+
                 <td style="width:50%;">{{ $maintenanceRequest->work_performed }}</td>
-                <td style="width:50%;">{{ $maintenanceRequest->inspection_after_work }}</td>        
+                <td style="width:50%;">{{ $maintenanceRequest->inspection_after_work }}</td>
             </tr>
             </tbody>
         </table>
     </fieldset>
-    
+
 </div>
 <div id="footer"></div>
 <script src="{{asset('vendors/bower_components/jquery/dist/jquery.min.js')}}"></script>

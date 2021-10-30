@@ -188,6 +188,8 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     Route::post('/salesmen_report', 'MaintenanceReportsController@salesMenReport');
     Route::post('/quantity_report', 'MaintenanceReportsController@quantityDateReport');
 
+    Route::post('/service_report', 'MaintenanceReportsController@serviceReport');
+
     /* Job Order */
     Route::get('JobOrders', 'MaintenanceJobOrdersController@index');
     Route::post('JobOrders', 'MaintenanceJobOrdersController@store');

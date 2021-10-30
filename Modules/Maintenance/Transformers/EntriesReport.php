@@ -38,6 +38,8 @@ class EntriesReport extends Resource
             'Alpha Code' => $this->item->alpha_code,
 
             'Invoice Number' => $this->MaintenanceInvoice->invoice_number,
+            'Invoice Date' => $this->MaintenanceInvoice->invoice_date,
+            'Order Paper Serial' => $this->pr_paper_serial,
 
 
 

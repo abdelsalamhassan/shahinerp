@@ -122,11 +122,13 @@ class MaintenanceReportsController extends Controller
                         'وحدة الصنف الفرعيه',
                         'كود ألفا',
                         'السعر',
+                        'تاريخ الفاتوره',
+                        'رقم طلب الشراء',
                     ]];
                 }
 
             $counter = 0;
-            foreach ($entries as $entry) {
+            foreach ($entries->MaintenanceInvoice as $entry) {
                 $exported_data[] = [
                     ++$counter,
                     $entry->item->item_name_ar,
@@ -134,6 +136,8 @@ class MaintenanceReportsController extends Controller
                     $entry->tot_quantity,$entry->item->itemSecondaryUnit->unit_name_en,
                     $entry->item->alpha_code,
                     $entry->tot_price,
+                    $entry->MaintenanceInvoice->invoice_date,
+                    $entry->pr_paper_serial,
 
                 ];
             }
@@ -526,7 +530,10 @@ class MaintenanceReportsController extends Controller
         return view('maintenance::reports.orderSerial', compact('order_serial' , 'order_paper_serial'));
 
     }
-
+ public function serviceReport(Request $request)
+   {
+       dd('Service Issue Report');
+   }
 
 
 }

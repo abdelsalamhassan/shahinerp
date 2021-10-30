@@ -296,7 +296,7 @@ class MaintenanceRequestsController extends Controller
             abort(403);
         }
 
-        if (@$maintenanceRequest->issueOrder->is_saved) {
+        if (!$maintenanceRequest->issueOrder->is_saved) {
             return back()->withInput($request->input())->withErrors(['error_msg' => 'Failure In Finishing Request,You Must Close IssueOrder First']);
         }
 
@@ -420,11 +420,13 @@ class MaintenanceRequestsController extends Controller
         $storeName = 'مستودع الصيانة';
         $reportTitle_en = 'Machine Maintenance Request';
         $storeName_en = 'Maintenance Store';
-        $storeIssues = $maintenanceRequest->issueOrder ? $maintenanceRequest->issueOrder->issues->load(['item']) : [];
+        $storeIssues = $maintenanceRequest->issueOrder ? $maintenanceRequest->issueOrder->issues->load(['item']): [];
+        $serviceIssues = $maintenanceRequest->issueOrder ? $maintenanceRequest->issueOrder->serviceIssues->load(['service']): [];
+        // dd($serviceIssues);
         $maintenanceRequest->load(['formanCreator', 'maintenanceLabor', 'formanReceiver', 'maintenanceEngineer', 'works.user', 'works.employee']);
         $works = $maintenanceRequest->works()->with(['employee', 'user'])->get();
 
-        return view('maintenance::requests.print', compact(['reportTitle', 'storeName', 'reportTitle_en', 'storeName_en', 'maintenanceRequest', 'storeIssues',  'works']));
+        return view('maintenance::requests.print', compact(['reportTitle', 'storeName', 'reportTitle_en', 'storeName_en', 'maintenanceRequest', 'storeIssues',  'works','serviceIssues']));
     }
 
     //complete Print Request
