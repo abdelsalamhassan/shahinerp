@@ -36,7 +36,7 @@ class MaintenanceIssuesController extends Controller
             'order_paper_serial' =>'required|numeric',
         ]);
         $entry = MaintenanceEntry::find($request->entry_id);
-        $item_exists = MaintenanceIssue::where('entry_id', $request->entry_id)->where('issue_order_id', $issueOrder->id)->first();
+        $item_exists = MaintenanceIssue::where('entry_id', $request->entry_id)->where('received_by' , $request->receiver)->where('issue_order_id', $issueOrder->id)->first();
         if ($item_exists) {
             return back()->withErrors(['error_msg' => 'تمت إضافة الصنف مسبقا'])->withInput($request->input());
         }
@@ -90,7 +90,7 @@ class MaintenanceIssuesController extends Controller
         }
 
         if ($issueOrder->is_saved) {
-            return back()->withErrors(['error_msg' => 'فشلت حفظ المخرجات بنجاح']);
+            return back()->withErrors(['error_msg' => 'فشلت حفظ المخرجات ']);
         } else {
             ///////////// set total price for issue order calculation by relation //////////////
             $issueOrder->total_price = $issueOrder->price + $issueOrder -> serviceprice; /////////////////relation
