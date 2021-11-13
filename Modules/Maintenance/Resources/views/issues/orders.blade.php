@@ -107,6 +107,19 @@
                                                         </button>
                                                     </form>
                                                 @endif
+                                                @if($issueOrder->is_saved)
+                                                <form class="btn-group" method="post" action="{{url('/maintenance')}}/IssueOrders/reopen/{{$issueOrder->id}}">
+                                                    @method('PUT')
+                                                    @csrf
+                                                    <div class="btn-group-sm">
+                                                        <button type="button" class="btn btn-danger  btn-anim submit_button reOpen txt-light" >
+                                                            <i class="glyphicon glyphicon-repeat"></i>
+                                                            <span class="btn-text">{{__('maintenance::maintenance.reopen')}}</span>
+                                                        </button>
+                                                    </div>
+                                                </form>
+                                            @endif
+
                                             </td>
                                         </tr>
                                     @empty
@@ -271,5 +284,25 @@
                 });
             });
         });
+
+        $('body').on('click','button.reOpen',function () {
+                var clickedButton = $(this);
+                swal({
+                    title: "Open Problem Policy",
+                    text: "Maintenance Work Will be Starting again !!",
+                    type: "error",
+                    showCancelButton: true,
+                    dangerMode: true,
+                    confirmButtonText: "ReOpen",
+                    cancelButtonText: "Cancel",
+                    closeOnConfirm: false
+                }, function (isConfirmed) {
+                    if (isConfirmed) {
+                        clickedButton.closest('form').submit();
+                    } else {
+                        return false;
+                    }
+                });//end of swal notification
+            });
     </script>
 @endsection

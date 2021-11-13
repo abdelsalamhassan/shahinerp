@@ -67,6 +67,7 @@
                                                                     <input type="hidden" class="entry_id" value="{{ $entry->id }}">
                                                                     <input type="hidden" class="entry_code" value="{{$entry->item->item_description}}">
                                                                     <input type="hidden" class="code" value="{{$entry->code}}">
+                                                                    {{-- <input type="hidden" class="code" value="{{$entry->item->alpha_code }}"> --}}
 
                                                                     <button class="btn btn-warning btn-icon-anim btn-square btn-xsm print" >
                                                                         <i class="glyphicon glyphicon-barcode"></i>
@@ -233,7 +234,7 @@
                                 </div>
                                 {{--@endif--}}
                             </div>
-                            
+
                             <div class="row">
                                 <div class="form-group col-md-12">
                                     <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.notes')}}</label>

@@ -6,6 +6,7 @@
 
 @section('pageContent')
     <!-- Form Row -->
+
     <div class="row">
         <div class="col-md-12">
             <div class="panel panel-default card-view border-panel">
@@ -13,7 +14,7 @@
                     <div  class="panel-body">
                         <div class="col-md-12">
                                 <div class="form-group">
-                                    <label class="control-label mb-10 text-left"> {{__('maintenance::maintenance.RDetails')}} </label> 
+                                    <label class="control-label mb-10 text-left"> {{__('maintenance::maintenance.RDetails')}} </label>
                                 </div>
                                 <div class="table-wrap">
                                     <div class="table-responsive">
@@ -32,12 +33,12 @@
 
                                                  @if($maintenanceRequest->is_accepted !== null)
                                                     <tr>
-                                                        
+
                                                         <th style="width:10%;"  class="bg-primary txt-light">{{$maintenanceRequest->is_accepted ? __('maintenance::maintenance.accepted_by') : __('maintenance::maintenance.rejected_by') }}</th>
                                                         <td style="width:15%;direction: ltr !important;" >{{$maintenanceRequest->maintenanceLabor->name }}</td>
                                                         <th style="width:10%;"  class="bg-primary txt-light">{{$maintenanceRequest->is_accepted ? __('maintenance::maintenance.accepted_at') : __('maintenance::maintenance.rejected_at') }}</th>
                                                         <td style="width:15%;">{{ $maintenanceRequest->accepted_at }}</td>
-                                                        
+
                                                         @if($maintenanceRequest->is_finished)
                                                         <th style="width:10%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.finished_by')}}</th>
                                                         <td style="width:15%;direction: ltr !important;" >{{$maintenanceRequest->maintenanceEngineer->name }}</td>
@@ -75,7 +76,7 @@
                                         </table>
                                     </div>
                                 </div>
-                                
+
                             <div class="row">
                                 <div class="form-group  col-md-12">
                                         <label class="control-label  mb-10 text-left">{{__('maintenance::maintenance.job_order_problem')}}</label>
@@ -84,17 +85,17 @@
                             </div>
                         </div>
 
-                        
+
 
                         @if( $maintenanceRequest->is_accepted === null )
                             <form  method="post" action="{{url('/maintenance')}}/request/accept/{{$maintenanceRequest->id}}" >
                                 @method('put')
-                                @csrf 
-                        @endif 
+                                @csrf
+                        @endif
                                 <div class="form-wrap">
                                     <div class="form-body">
                                         <div class="seprator-block"></div>
-                                        <div class="row">                                                                                                                                                  
+                                        <div class="row">
                                                 <div class="form-group col-md-6 pull-left">
                                                     <label class="form-group  mb-20 pull-left col-sm-3 control-label" > {{__('maintenance::maintenance.problem_condition')}}</label>
                                                     <div class="form-group  pull-left" style="direction:rtl !important; ">
@@ -103,7 +104,7 @@
                                                         <label for="problem_history">{{__('maintenance::maintenance.new')}} </label>
                                                     </div>
                                                 </div>
-                                
+
                                                 <div class="form-group col-md-6 selectOldProblem hide">
                                                     <label  class="form-group  mb-20 pull-left col-sm-3 control-label" for="oldProblem">{{__('maintenance::maintenance.history_problem')}} </label>
                                                     <select name="oldProblem" id="oldProblem"  data-style="btn-primary btn-outline" class="select2" style="direction: ltr" @if($maintenanceRequest->is_accepted !== null) disabled @endif>
@@ -136,31 +137,33 @@
                                                     </select>
                                             </div>
                                         </div>
-                                        
+
                                     @if( $maintenanceRequest->is_accepted === null )
                                         <div class="row">
                                             <input type="hidden" name="acceptRequest" id="acceptRequest" value="">
                                         </div>
-                                        <div class="row"> 
+                                        <div class="row">
                                             <div class="col-sm-12 mt-15">
-                                                <div class="mt-15 mr-10">      
+                                                <div class="mt-15 mr-10">
                                                     <button  type="button" class="accept btn btn-success btn-lg btn-anim submit_button btn-group" > <i class="glyphicon glyphicon-check"></i><span class="btn-text">{{__('maintenance::maintenance.acceptRequest')}}</span> </button><br>
                                                 </div>
 
-                                                <div class="mt-15 mr-10"> 
+                                                <div class="mt-15 mr-10">
                                                     <button type="button" class="reject btn btn-danger btn-lg btn-anim submit_button btn-group" > <i class="glyphicon glyphicon-remove"></i><span class="btn-text">{{__('maintenance::maintenance.rejectRequest')}}</span> </button><br>
                                                 </div>
                                             </div>
-                                        </div>  
-                                    @endif  
+                                        </div>
+                                    @endif
                                     </div>
                                 </div>
                         @if( $maintenanceRequest->is_accepted === null )
                             </form>
-                        @endif    
+                        @endif
                         @if($maintenanceRequest->is_accepted)
                                 @if(!$maintenanceRequest->is_finished)
-                                <div class="seprator-block"></div>                         
+
+
+                                <div class="seprator-block"></div>
                                 <h6>{{__('maintenance::maintenance.addService')}}</h6>
 
                                 <hr class="light-grey-hr" />
@@ -205,7 +208,7 @@
                                                 </form>
                                             </div>
                                         </div>
-                                        
+
                                     </div>
                                 </div>
                                 <div class="clearfix"></div>
@@ -213,17 +216,19 @@
                                 <div class="seprator-block"></div>
                                 <h6>{{__('maintenance::maintenance.itemPartsServices')}}</h6>
 
+
+
                                 <hr class="light-grey-hr" />
                                 <div  class="pills-struct">
                                     <ul role="tablist" class="nav nav-pills nav-pills-rounded" id="job_order_work_menu">
                                     <li class="active" role="presentation"><a  data-toggle="tab" id="human_work_table_lnk" role="tab" href="#human_work_table_table_tab" aria-expanded="true">{{__('maintenance::maintenance.workPerformed')}}</a></li>
-                                        @if($storeIssues) 
+                                        @if($storeIssues)
                                         <li role="presentation"><a aria-expanded="false"  data-toggle="tab" role="tab" id="issue_quantities_tab_lnk" href="#issue_quantities_table_tab">{{__('maintenance::maintenance.itemParts')}}</a></li>
                                         @endif
-                                        
+
                                     </ul>
                                     <div class="tab-content" id="job_order_work_tab">
-                                        
+
                                        <div id="human_work_table_table_tab" class="tab-pane fade  active in" role="tabpanel">
                                         <div class="row">
                                             <div class="col-sm-12">
@@ -283,7 +288,7 @@
                                                                 </div>
                                                             </div>
                                                         </div>
-                                                    </div>        
+                                                    </div>
                                                             <hr class="light-grey-hr" />
                                                                 <h6>{{__('maintenance::maintenance.workCost')}}  <strong style="color:red">{{doubleval($maintenanceRequest->works()->sum('total_work_cost'))}}  {{__('vms::vehicle.sar')}}</strong></h6>
                                                             <hr class="light-grey-hr" />
@@ -291,11 +296,15 @@
                                             </div>
                                         </div>
                                     </div>
+
                                         @if($storeIssues)
-                                        <div id="issue_quantities_table_tab" class="tab-pane fade " role="tabpanel"> 
+                                        <div id="issue_quantities_table_tab" class="tab-pane fade " role="tabpanel">
+                                            
                                         @include('maintenance::issues.issues')
+
                                         </div>
                                         @endif
+
 
                                     </div>
                                 </div>
@@ -321,8 +330,8 @@
                                         </div>
                                     @if(!$maintenanceRequest->is_finished&& ($maintenanceRequest->issueOrder || count($maintenanceRequest->works)>0 ))
                                         <div class="form-group mb-0 text-center">
-                                            
-                                            <button type="submit" class="btn btn-success btn-lg btn-anim submit_button" > 
+
+                                            <button type="submit" class="btn btn-success btn-lg btn-anim submit_button" >
                                                     <i class="glyphicon glyphicon-floppy-saved data-right-rep-icon txt-ligh"></i>
                                                     <span class="btn-text">{{__('maintenance::maintenance.finishMR')}}</span>
                                             </button>
@@ -333,8 +342,8 @@
                                             @csrf
                                             @method('get')
                                             <div class="form-group mb-0 text-center">
-                                              
-                                                <button type="submit" class="btn btn-primary btn-lg btn-anim submit_button " > 
+
+                                                <button type="submit" class="btn btn-primary btn-lg btn-anim submit_button " >
                                                     <i class="glyphicon glyphicon-print"></i>
                                                     <span class="btn-text">{{__('maintenance::maintenance.printMR')}}</span>
                                                  </button>
@@ -344,18 +353,21 @@
                                     @endif
                                 </div>
                             </div>
-                        @endif    
+
+
+                        @endif
                     </div>
                 </div>
             </div>
         </div>
     </div>
+
     <!-- /Form Row -->
 @endsection
 
 @section('addCustomScripts')
     <script>
-    
+
         $(document).ready(function(){
 
             $('.js-switch-1').each(function() {
@@ -393,20 +405,20 @@
 
             }
 
-            $('#problem_history').change(function(){    
+            $('#problem_history').change(function(){
                 if($('#problem_history').is(':checked'))
                 {
                     $('.selectOldProblem').removeClass('hide');
                     $('.historyDetails').removeClass('hide');
                     $('#historyDetails').text($(this).find('option:selected').attr('historyDetails'));
-                   
+
                 }
                 else{
                     $('.selectOldProblem').addClass('hide');
                     $('.historyDetails').addClass('hide');
                     $('#oldProblem option[value=""]').attr("selected",true);
                     $('#historyDetails').text($(this).find('option:selected').text());
-                   
+
                 }
             });
 
@@ -417,7 +429,7 @@
 
 
             $('button.reject').click(function () {
-                $('#acceptRequest').val(0); 
+                $('#acceptRequest').val(0);
                 var clickedButton = $(this);
                 swal({
                     title: "Reject Problem Policy",
@@ -438,7 +450,7 @@
             });
 
             $('button.accept').click(function () {
-                $('#acceptRequest').val(1); 
+                $('#acceptRequest').val(1);
                 var clickedButton = $(this);
                 swal({
                     title: "Accept Problem Policy",
@@ -461,7 +473,7 @@
             $('body').on('click','button.IssueSaveBtn',function () {
                 var clickedButton = $(this);
                 swal({
-                        title: 'امر اخراج الكميات', 
+                        title: 'امر اخراج الكميات',
                         text: 'هل متأكد من حفظ امر اخراج الكميات ؟',
                         type: "warning",
                         showCancelButton: true,
@@ -480,7 +492,7 @@
             });
 
         });
-        
+
     </script>
 @endsection
 

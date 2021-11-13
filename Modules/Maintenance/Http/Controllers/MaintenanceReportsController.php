@@ -122,22 +122,24 @@ class MaintenanceReportsController extends Controller
                         'وحدة الصنف الفرعيه',
                         'كود ألفا',
                         'السعر',
-                        'تاريخ الفاتوره',
-                        'رقم طلب الشراء',
+                        // 'تاريخ الفاتوره',
+                        // 'رقم طلب الشراء',
                     ]];
                 }
 
             $counter = 0;
-            foreach ($entries->MaintenanceInvoice as $entry) {
+            foreach ($entries as $entry) {
+
                 $exported_data[] = [
                     ++$counter,
                     $entry->item->item_name_ar,
                     $entry->tot_primary_quantity,$entry->item->itemPrimaryUnit->unit_name_en,
                     $entry->tot_quantity,$entry->item->itemSecondaryUnit->unit_name_en,
                     $entry->item->alpha_code,
+
                     $entry->tot_price,
-                    $entry->MaintenanceInvoice->invoice_date,
-                    $entry->pr_paper_serial,
+                    // $entry->MaintenanceInvoice->invoice_date,
+                    // $entry->pr_paper_serial,
 
                 ];
             }
