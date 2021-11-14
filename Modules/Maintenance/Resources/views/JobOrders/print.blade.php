@@ -110,7 +110,7 @@
     </table>
 </div>
 <div>
-   
+
     <fieldset style="direction: rtl;margin-top: 5px;text-align: center;">
         <legend style="font-size: 21px;font-weight: bold">{{__('maintenance::maintenance.JODetails')}}</legend>
 
@@ -124,7 +124,7 @@
                 <th style="width:11%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.received_by')}}</th>
                 <td>{{$card->receivedBy->employee_number }} - {{$card->receivedBy->employee_name }}</td>
             </tr>
-          
+
             <tr>
                 <th style="width:11%;"  class="bg-primary txt-light">{{__('vms::vehicle.added_by')}}</th>
                 <td>{{ $card->user->name }}</td>
@@ -136,7 +136,7 @@
             </tbody>
         </table>
     </fieldset>
-    
+
     @if($storeIssues)
     <fieldset style="direction: rtl;margin-top: 15px;text-align: center;">
         <legend style="font-size: 21px;font-weight: bold">{{__('maintenance::maintenance.itemPartsServices')}}</legend>
@@ -170,6 +170,35 @@
 
     </fieldset>
     @endif
+     @if($serviceIssues)
+    <fieldset style="direction: rtl;margin-top: 15px;text-align: center;">
+        {{-- <legend style="font-size: 21px;font-weight: bold">{{__('maintenance::maintenance.itemPartsServices')}}</legend> --}}
+        <table style="width: 100%;text-align:center;font-size:large;direction: rtl;" border="1" >
+            <thead class="bg-primary txt-light">
+            <tr>
+                <th>#</th>
+                <th>Service Name</th>
+                {{-- <th>Service Description</th> --}}
+                <th>{{__('vms::vehicle.quantity')}}</th>
+                <th>{{__('vms::vehicle.total_price')}}</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            @forelse($serviceIssues as $issue )
+                <tr>
+                    <td>{{$loop->iteration }}</td>
+                    <td>{{ $issue->service->service_name }}</td>
+                    <td>{{ $issue->service_quantity }}</td>
+                    <td>{{ $issue->s_total_price }}</td>
+                </tr>
+            @empty
+            @endforelse
+            </tbody>
+        </table>
+
+    </fieldset>
+    @endif
     @if(count($works)>0)
     <fieldset style="direction: rtl;margin-top: 15px;text-align: center;">
         <legend style="font-size: 21px;font-weight: bold">{{__('maintenance::maintenance.work_performed')}}</legend>
@@ -183,7 +212,7 @@
                 <th>{{__('maintenance::maintenance.workTime')}}</th>
                 <th>{{__('maintenance::maintenance.hourCost')}}</th>
                 <th>{{__('maintenance::maintenance.totalCost')}}</th>
-                                                                           
+
             </tr>
             </thead>
 
@@ -222,12 +251,12 @@
                 <th style="width:50%;" class="bg-primary txt-light">{{__('maintenance::maintenance.job_order_problem')}}</th>
                 <th style="width:50%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.inspection_before_work')}}</th>
             </tr>
-                
+
                 <tr>
                      <td style="width:50%;">{{ $card->job_order_problem }}</td>
                 <td style="width:50%;">{{ $card->inspection_before_work }}</td>
             </tr>
-          
+
             </tbody>
         </table>
     </fieldset>
@@ -236,19 +265,19 @@
 
         <table class="JobOrder" align="center" style="width:100%;direction: rtl !important;font-size: large;" border="1">
             <tbody>
-          
+
            <tr>
               <th style="width:50%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.work_performed')}}</th>
                 <th style="width:50%;"  class="bg-primary txt-light">{{__('maintenance::maintenance.inspection_after_work')}}</th></tr>
             <tr>
-               
+
                 <td style="width:50%;">{{ $card->work_performed }}</td>
-                <td style="width:50%;">{{ $card->inspection_after_work }}</td>        
+                <td style="width:50%;">{{ $card->inspection_after_work }}</td>
             </tr>
             </tbody>
         </table>
     </fieldset>
-    
+
 </div>
 <div id="footer"></div>
 <script src="{{asset('vendors/bower_components/jquery/dist/jquery.min.js')}}"></script>

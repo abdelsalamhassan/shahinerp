@@ -9,10 +9,10 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Modules\Maintenance\Entities\MaintenanceEntry;
 use Modules\Maintenance\Entities\MaintenanceIssue;
+use Modules\Maintenance\Entities\MaintenanceIssueOrder;
+use Modules\Maintenance\Entities\maintenanceJobOrder;
 use Modules\Maintenance\Entities\MaintenanceMachine;
 use Modules\Maintenance\Entities\MaintenanceRequest;
-use Modules\Maintenance\Entities\maintenanceJobOrder;
-use Modules\Maintenance\Entities\MaintenanceIssueOrder;
 use Modules\Maintenance\Entities\MaintenanceServiceInvoice;
 
 class MaintenanceIssueOrdersController extends Controller
@@ -64,7 +64,7 @@ class MaintenanceIssueOrdersController extends Controller
                 $type = null;
         }
 
-        $orders = MaintenanceIssueOrder::where('type_id', $type)->where('type', $request->issueType)/*->where('date', $request->orderDate)->where('is_saved', false)*/->get();
+        $orders = MaintenanceIssueOrder::where('type_id', $type)->where('type', $request->issueType) /*->where('date', $request->orderDate)->where('is_saved', false)*/->get();
         if (count($orders) > 0) {
             return back()->withErrors(['error_msg' => '  أمر صرف مواد متكرر ']);
         }
@@ -228,15 +228,12 @@ class MaintenanceIssueOrdersController extends Controller
         $issue = MaintenanceIssueOrder::where('id', $issue)->first();
         $request_closed = MaintenanceRequest::where('id', $issue->type_id)->first();
         $job_closed = MaintenanceJobOrder::where('id', $issue->type_id)->first();
+        // || $issue->type == 'maintenancejobOrder'
 
-        if ($issue->type == 'maintenanceRequest' || $issue->type == 'maintenancejobOrder') {
+        if ($issue->type == 'maintenanceRequest') {
             if (!($request_closed->is_closed == null)) {
 
                 return back()->withErrors(['error_msg' => ' لا يمكن إعادة فتح أمر الصرف لطلب صيانه منتهى']);
-
-            }else if (!($job_closed->is_closed == null)) {
-
-                return back()->withErrors(['error_msg' => ' لا يمكن إعادة فتح أمر الصرف لأمر عمل منتهى']);
 
             } else {
                 $issue->is_saved = 0;
@@ -246,7 +243,22 @@ class MaintenanceIssueOrdersController extends Controller
 
             }
 
-        } else {
+        }
+         elseif ($issue->type == 'maintenancejobOrder') {
+            if (!($job_closed->is_closed == null)) {
+
+                return back()->withErrors(['error_msg' => ' لا يمكن إعادة فتح أمر الصرف لأمر عمل  منتهى']);
+
+            } else {
+                $issue->is_saved = 0;
+                $issue->saved_by = null;
+                $issue->saved_at = null;
+                $issue->total_price = 0;
+
+            }
+
+        }
+         else {
             return back()->withErrors(['error_msg' => 'فشلت إعادة فتح أمر الصرف']);
 
         }
