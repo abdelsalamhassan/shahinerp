@@ -15,6 +15,10 @@ class CreateIndividualCustomersTable extends Migration
     {
         Schema::create('individual_customers', function (Blueprint $table) {
             $table->increments('id');
+            $table->integer('customer_id')->unsigned();
+            $table->string('identification_number')->nullable()->default(null)->comment('Iqama or Nat ID');
+            $table->string('job_title')->nullable()->default(null);
+            $table->string('work_place')->nullable()->default(null);
 
             $table->timestamps();
         });

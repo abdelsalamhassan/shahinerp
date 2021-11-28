@@ -15,6 +15,10 @@ class CreateServicesTable extends Migration
     {
         Schema::create('services', function (Blueprint $table) {
             $table->increments('id');
+            $table->integer('company_id')->unsigned();
+            $table->integer('code');
+            $table->string('name_ar');
+            $table->string('name_en');
 
             $table->timestamps();
         });

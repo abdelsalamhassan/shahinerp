@@ -15,7 +15,14 @@ class CreateBusinessCustomersTable extends Migration
     {
         Schema::create('business_customers', function (Blueprint $table) {
             $table->increments('id');
-
+            $table->integer('customer_id')->unsigned();
+            $table->string('cr_number')->comment('Commercial registration number');
+            $table->string('vat_no')->comment('Value added tax number');
+            $table->string('contact_person_name')->nullable()->default(null);
+            $table->string('contact_person_job')->nullable()->default(null);
+            $table->string('contact_person_phone')->nullable()->default(null);
+            $table->string('contact_person_email')->nullable()->default(null);
+            $table->softDeletes();
             $table->timestamps();
         });
     }

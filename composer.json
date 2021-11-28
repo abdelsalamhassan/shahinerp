@@ -18,8 +18,10 @@
         "laravel/tinker": "^1.0",
         "maatwebsite/excel": "^3.1",
         "michaelachrisco/readonly": "^0.33.0",
+        "mpdf/mpdf": "^8.0",
         "nwidart/laravel-modules": "^4.0",
         "predis/predis": "^1.1",
+        "simplesoftwareio/simple-qrcode": "~4",
         "yajra/laravel-datatables": "1.5",
         "yajra/laravel-datatables-oracle": "~9.0"
     },

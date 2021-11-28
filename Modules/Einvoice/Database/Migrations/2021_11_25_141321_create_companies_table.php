@@ -28,13 +28,11 @@ class CreateCompaniesTable extends Migration
             $table->string('full_logo')->nullable()->default(null);
             $table->string('invoice_template')->nullable()->default(null);
             $table->integer('invoice_serial_start')->default(1);
-            $table->string('company_name_ar');
-            $table->string('company_name_ar');
-            $table->string('company_name_ar');
-            $table->string('company_name_ar');
-            $table->string('company_name_ar');
-            $table->string('company_name_ar');
-
+            $table->integer('invoice_user')->unsigned();
+            $table->integer('created_by')->unsigned();
+            $table->integer('updated_by')->unsigned()->nullable()->default(null);
+            $table->foreign('created_by')->references('id')->on('users');
+            $table->foreign('closed_by')->references('id')->on('users');
             $table->softDeletes();
             $table->timestamps();
         });

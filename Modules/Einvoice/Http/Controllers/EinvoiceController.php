@@ -5,6 +5,9 @@ namespace Modules\Einvoice\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use PhpOffice\PhpSpreadsheet\Writer\Pdf\Tcpdf;
+
+use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 class EinvoiceController extends Controller
 {
@@ -14,7 +17,10 @@ class EinvoiceController extends Controller
      */
     public function index()
     {
-        return view('einvoice::index');
+                /*$qrData = QrCode::encoding('UTF-8')->generate('إسم العميل : الأمير محمود عبد العزيز
+                قيمة الفاتورة : 100000 ريال');
+                $qrData = QrCode::encoding('UTF-8')->generate('Name: Alamir 0x0A Value: 100000 USD');
+                return view('einvoice::index',compact('qrData'));*/
     }
 
     /**

@@ -15,7 +15,19 @@ class CreateCustomersTable extends Migration
     {
         Schema::create('customers', function (Blueprint $table) {
             $table->increments('id');
+            $table->integer('customer_type_id')->unsigned();
+            $table->integer('customer_code');
+            $table->string('name_ar');
+            $table->string('name_en');
+            $table->string('phone_number');
+            $table->string('email');
+		    $table->boolean('is_individual')->default(false);
 
+            $table->integer('created_by')->unsigned();
+            $table->integer('updated_by')->unsigned()->nullable()->default(null);
+            $table->foreign('created_by')->references('id')->on('users');
+            $table->foreign('closed_by')->references('id')->on('users');
+            $table->softDeletes();
             $table->timestamps();
         });
     }

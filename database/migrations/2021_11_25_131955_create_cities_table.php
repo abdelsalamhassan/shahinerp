@@ -19,6 +19,10 @@ class CreateCitiesTable extends Migration
             $table->string('city_name_ar');
             $table->string('city_name_en');
             $table->string('city_name_en');
+            $table->integer('created_by')->unsigned();
+            $table->integer('updated_by')->unsigned()->nullable()->default(null);
+            $table->foreign('created_by')->references('id')->on('users');
+            $table->foreign('closed_by')->references('id')->on('users');
             $table->softDeletes();
             $table->timestamps();
 

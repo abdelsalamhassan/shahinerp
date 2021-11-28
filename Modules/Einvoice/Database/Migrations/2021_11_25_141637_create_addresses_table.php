@@ -15,7 +15,17 @@ class CreateAddressesTable extends Migration
     {
         Schema::create('addresses', function (Blueprint $table) {
             $table->increments('id');
-
+            $table->integer('addressable_id')->unsigned();
+            $table->string('addressable_id');
+            $table->integer('country_id')->unsigned();
+            $table->integer('city_id')->unsigned();
+            $table->string('district_name');
+            $table->string('street_name');
+            $table->string('addressable_id');
+            $table->string('building_number');
+            $table->string('postal_code');
+            $table->string('po_box_number')->comment('Post office box Number');
+            $table->string('other_ref_id');
             $table->timestamps();
         });
     }
