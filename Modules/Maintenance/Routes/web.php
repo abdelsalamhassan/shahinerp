@@ -136,6 +136,7 @@ Route::prefix('maintenance')->middleware(['auth', 'isActive'])->group(function (
     Route::get('IssueOrders/{issueOrder}', 'MaintenanceIssueOrdersController@show');
     Route::get('IssueOrders/{issueOrder}/download', 'MaintenanceIssueOrdersController@downloadOrderAttachment');
     Route::delete('IssueOrders/{issueOrder}', 'MaintenanceIssueOrdersController@destroy');
+    Route::put('IssueOrders/reopen/{issue}', 'MaintenanceIssueOrdersController@reOpen');
 
 
     Route::get('orderPaperSerial', 'MaintenanceIssueOrdersController@orderPaperSerial');

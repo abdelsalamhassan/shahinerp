@@ -9,10 +9,10 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Modules\Maintenance\Entities\MaintenanceEntry;
 use Modules\Maintenance\Entities\MaintenanceIssue;
+use Modules\Maintenance\Entities\MaintenanceIssueOrder;
+use Modules\Maintenance\Entities\maintenanceJobOrder;
 use Modules\Maintenance\Entities\MaintenanceMachine;
 use Modules\Maintenance\Entities\MaintenanceRequest;
-use Modules\Maintenance\Entities\maintenanceJobOrder;
-use Modules\Maintenance\Entities\MaintenanceIssueOrder;
 use Modules\Maintenance\Entities\MaintenanceServiceInvoice;
 
 class MaintenanceIssueOrdersController extends Controller
@@ -64,7 +64,7 @@ class MaintenanceIssueOrdersController extends Controller
                 $type = null;
         }
 
-        $orders = MaintenanceIssueOrder::where('type_id', $type)->where('type', $request->issueType)->where('date', $request->orderDate)->where('is_saved', false)->get();
+        $orders = MaintenanceIssueOrder::where('type_id', $type)->where('type', $request->issueType) /*->where('date', $request->orderDate)->where('is_saved', false)*/->get();
         if (count($orders) > 0) {
             return back()->withErrors(['error_msg' => '  أمر صرف مواد متكرر ']);
         }
@@ -112,6 +112,7 @@ class MaintenanceIssueOrdersController extends Controller
         // ])->orderBy('employee_number', 'ASC')->get();
 
         // return view('maintenance::issues.index', compact(['pageTitle', 'entries', 'storeIssues', 'maintenance_requests', 'employees']));
+
         if (!Auth::user()->hasPermission('Maintenance Issue Orders', 'Read')) {
             abort(403);
         }
@@ -119,29 +120,31 @@ class MaintenanceIssueOrdersController extends Controller
         $userStorage = count(Auth()->user()->storeUsers) ? Auth()->user()->storeUsers()->pluck('maintenance_storage_id') : [];
         // dd($userStorage);
         $entries = MaintenanceEntry::whereIn('storage_id', $userStorage)->where('available_secondary_quantity', '<>', 0)
-            ->whereHas('MaintenanceInvoice', function ($query) {
-                $query->where('is_finance_approved', 1);
-            }
+            ->whereHas(
+                'MaintenanceInvoice',
+                function ($query) {
+                    $query->where('is_finance_approved', 1);
+                }
             )->with(['item.itemSecondaryUnit'])->get();
 
         $services = MaintenanceServiceInvoice::where('s_available_quantity', '<>', 0)
-            ->whereHas('MaintenanceInvoice', function ($query) {
-                $query->where('is_finance_approved', 1);}
+            ->whereHas(
+                'MaintenanceInvoice',
+                function ($query) {
+                    $query->where('is_finance_approved', 1);
+                }
             )->with(['service'])->get();
         // dd($services);
         $maintenance_requests = MaintenanceRequest::with(['machine'])->get();
         $storeIssues = $issueOrder->load('issues', 'serviceIssues');
-                //  dd($maintenance_requests);
-        $machines = MaintenanceMachine::all();
-        // dd($machines);
 
+        $machines = MaintenanceMachine::all();
         $employees = Employee::where([
             'current_state' => 1,
             'emp_on_job' => true,
         ])->orderBy('employee_number', 'ASC')->get();
 
         return view('maintenance::issues.index', compact(['pageTitle', 'entries', 'services', 'storeIssues', 'maintenance_requests', 'machines', 'employees']));
-
     }
 
     public function downloadOrderAttachment(MaintenanceIssueOrder $issueOrder)
@@ -215,5 +218,57 @@ class MaintenanceIssueOrdersController extends Controller
         $order_serial = MaintenanceIssue::where('order_paper_serial', $serial)->with('item')->get();
 
         return view('maintenance::issues.serialItems', compact('pageTitle', 'order_serial'));
+    }
+
+    public function reOpen($issue)
+    {
+        if (!Auth::user()->hasPermission('Maintenance Issue Orders', 'Update')) {
+            abort(403);
+        }
+        $issue = MaintenanceIssueOrder::where('id', $issue)->first();
+        $request_closed = MaintenanceRequest::where('id', $issue->type_id)->first();
+        $job_closed = MaintenanceJobOrder::where('id', $issue->type_id)->first();
+        // || $issue->type == 'maintenancejobOrder'
+
+        if ($issue->type == 'maintenanceRequest') {
+            if (!($request_closed->is_closed == null)) {
+
+                return back()->withErrors(['error_msg' => ' لا يمكن إعادة فتح أمر الصرف لطلب صيانه منتهى']);
+
+            } else {
+                $issue->is_saved = 0;
+                $issue->saved_by = null;
+                $issue->saved_at = null;
+                $issue->total_price = 0;
+
+            }
+
+        }
+         elseif ($issue->type == 'maintenancejobOrder') {
+            if (!($job_closed->is_closed == null)) {
+
+                return back()->withErrors(['error_msg' => ' لا يمكن إعادة فتح أمر الصرف لأمر عمل  منتهى']);
+
+            } else {
+                $issue->is_saved = 0;
+                $issue->saved_by = null;
+                $issue->saved_at = null;
+                $issue->total_price = 0;
+
+            }
+
+        }
+         else {
+            return back()->withErrors(['error_msg' => 'فشلت إعادة فتح أمر الصرف']);
+
+        }
+
+        if ($issue->save()) {
+            return back()->with('success_msg', 'تم إعادة فتح أمر الصرف');
+
+        } else {
+            return back()->withErrors(['error_msg' => 'فشلت إعادة فتح أمر الصرف']);
+        }
+
     }
 }

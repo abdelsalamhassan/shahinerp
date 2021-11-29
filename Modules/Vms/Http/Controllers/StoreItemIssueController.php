@@ -196,6 +196,7 @@ class StoreItemIssueController extends Controller
 
     public function issueReservedQuantity(Request $request)
     {
+        // dd($request->all());
         if(!Auth::user()->hasPermission('Store Issues','Create')){
             abort(403);
         }
@@ -217,16 +218,16 @@ class StoreItemIssueController extends Controller
         }else{
             switch ($request->issued_for_type){
                 case 'Vehicle':
-                    if ($request->issued_for_id != $storeItemQuantity->vehicle_id){
-                        return back()->withErrors(['error_msg'=>'لا يمكن صرف المواد على مركبة أخرى']);
-                    }
+                    // if ($request->issued_for_id != $storeItemQuantity->vehicle_id){
+                    //     return back()->withErrors(['error_msg'=>'لا يمكن صرف المواد على مركبة أخرى']);
+                    // }
                     $vehicle = Vehicle::findOrFail($request->issued_for_id);
                     break;
                 case 'JobOrder':
                     $jobOrder = VehicleMaintenanceJobOrder::findOrFail($request->issued_for_id);
-                    if ($jobOrder->vehicle->id != $storeItemQuantity->vehicle_id){
-                        return back()->withErrors(['error_msg'=>'لا يمكن صرف المواد على أمر عمل خاص بمركبة أخرى']);
-                    }
+                    // if ($jobOrder->vehicle->id != $storeItemQuantity->vehicle_id){
+                    //     return back()->withErrors(['error_msg'=>'لا يمكن صرف المواد على أمر عمل خاص بمركبة أخرى']);
+                    // }
                     if ($request->issue_date < $jobOrder->job_order_date ){
                         return back()->withErrors(['error_msg'=>'لا يمكن صرف المواد بتاريخ قبل تاريخ أمر العمل']);
                     }

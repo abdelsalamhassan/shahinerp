@@ -649,7 +649,7 @@
                                             <select name="machine" class="select2 form-control">
                                                 <option value="all">{{__('maintenance::maintenance.machines')}}</option>
                                                 @foreach($machines as $machine)
-                                                    <option value="{{$machine->id}}">{{$machine->machine_name_en}}</option>
+                                                    <option value="{{$machine->id}}">{{$machine->machine_description}}</option>
                                                 @endforeach
                                             </select><br><br>
 
@@ -1294,7 +1294,7 @@
     <script>
         var today = new Date();
         today.setDate(today.getDate());
-       
+
         $('div.datetimepicker1 input,div.datetimepickerDate input').datetimepicker({
             format: 'YYYY-MM-DD',
             maxDate: today

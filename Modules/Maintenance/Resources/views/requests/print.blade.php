@@ -174,7 +174,8 @@
 
     @if($storeIssues)
     <fieldset style="direction: rtl;margin-top: 15px;text-align: center;">
-        <legend style="font-size: 21px;font-weight: bold">{{__('maintenance::maintenance.itemPartsServices')}} : <strong style="color:red">{{doubleval($storeIssues->sum('total_price'))}}  {{__('vms::vehicle.sar')}}</strong></legend>
+        <legend style="font-size: 21px;font-weight: bold">{{__('maintenance::maintenance.itemPartsServices')}} :
+             <strong style="color:red">{{doubleval($storeIssues->sum('total_price'))}}  {{__('vms::vehicle.sar')}}</strong></legend>
 
         <table style="width: 100%;text-align:center;font-size:large;direction: rtl;" border="1" >
             <thead class="bg-primary txt-light">
@@ -202,16 +203,15 @@
             @endforelse
             </tbody>
         </table>
-         {{-- <fieldset style="direction: rtl;margin-top: 15px;text-align: center;">
-        <legend style="font-size: 21px;font-weight: bold">{{__('maintenance::maintenance.itemPartsServices')}} : <strong style="color:red">{{doubleval($storeIssues->sum('total_price'))}}  {{__('vms::vehicle.sar')}}</strong></legend>
+         <fieldset style="direction: rtl;margin-top: 15px;text-align: center;">
+        <legend style="font-size: 21px;font-weight: bold">{{__('maintenance::maintenance.itemPartsServices')}} :
+             <strong style="color:red">{{doubleval($serviceIssues->sum('s_total_price'))}}  {{__('vms::vehicle.sar')}}</strong></legend>
 
         <table style="width: 100%;text-align:center;font-size:large;direction: rtl;" border="1" >
             <thead class="bg-primary txt-light">
             <tr>
                 <th>#</th>
-                <th>{{__('maintenance::maintenance.entry_code')}}</th>
-                <th>{{__('maintenance::maintenance.item_description')}}</th>
-                <th>{{__('vms::vehicle.item_type')}}</th>
+                <th>Service Description</th>
                 <th>{{__('vms::vehicle.quantity')}}</th>
                 <th>{{__('vms::vehicle.total_price')}}</th>
             </tr>
@@ -221,17 +221,16 @@
             @forelse($serviceIssues as $issue )
                 <tr>
                     <td>{{$loop->iteration }}</td>
-                    <td>{{ $issue->serviceIssue->service_name }}</td>
+                    <td>{{ $issue->service->service_description }}</td>
                     <td>{{ $issue->service_quantity}}</td>
                     <td>{{ $issue->s_total_price}}</td>
-                    <td>{{ $issue->total_price }}</td>
                 </tr>
             @empty
             @endforelse
             </tbody>
         </table>
 
-    </fieldset> --}}
+    </fieldset>
     @endif
     @if(count($works)>0)
     <fieldset style="direction: rtl;margin-top: 15px;text-align: center;">

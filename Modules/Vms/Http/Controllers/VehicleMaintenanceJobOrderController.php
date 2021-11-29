@@ -109,7 +109,7 @@ class VehicleMaintenanceJobOrderController extends Controller
         $issued_for_type     = 'JobOrder';
         $storeIssues         = $card->issues()->with(['storeItem','issued_for','user'])->latest()->get();
         $itemsReservations   = StoreItem::whereHas('itemQuantities',function ($query) use ($card){
-            $query->where('vehicle_id', '=', $card->vehicle_id);
+            // $query->where('vehicle_id', '=', $card->vehicle_id);
             $query->where('available_quantity', '>', 0);
         })->with(['itemType.itemClassification','itemTrademark','itemUnit','itemReservedQuantities'])->get();
         $card->load(['vehicle.vehicleType','vehicle.vehicleModel','vehicle.serviceLocation','driver','user','works.user','works.employee']);

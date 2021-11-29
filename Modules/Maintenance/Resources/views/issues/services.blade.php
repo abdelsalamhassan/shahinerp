@@ -143,8 +143,9 @@
                             {{--@endif--}}
                         </div>
 
+                        @if($storeIssues->type == 'maintenanceDaily')
                         <div class="row">
-                            <div class="form-group col-md-4">
+                            <div class="form-group col-md-12">
                                 <label class="control-label mb-10 text-left">  Machine Name </label>
                                 <select name="maintenance_machine_id" id="maintenance_machine_id" class="select2 form-control">
                                     @forelse($machines as $machine)
@@ -155,8 +156,10 @@
                                     @endforelse
                                 </select>
                             </div>
-
-                            <div class="form-group col-md-8">
+                        </div>
+                        @endif
+                        <div class="row">
+                            <div class="form-group col-md-12">
                                 <label class="control-label mb-10 text-left">{{__('maintenance::maintenance.notes')}}</label>
                                 <textarea name="service_notes" id="service_notes" class="form-control" style="resize: none;">@if(old('service_notes')){{ old('service_notes') }}@endif</textarea>
                             </div>

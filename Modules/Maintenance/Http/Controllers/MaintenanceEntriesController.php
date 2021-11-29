@@ -2,19 +2,20 @@
 
 namespace Modules\Maintenance\Http\Controllers;
 
-use Modules\Management\Entities\Tax;
+use App\Employee;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use Modules\Management\Entities\Tax;
 use Modules\Maintenance\Entities\MaintenanceItem;
 use Modules\Maintenance\Entities\MaintenanceEntry;
-use Modules\Maintenance\Entities\MaintenancePurchaseRequest;
-use Modules\Maintenance\Entities\MaintenanceServices;
 use Modules\Maintenance\Entities\MaintenanceShelve;
 use Modules\Maintenance\Entities\MaintenanceInvoice;
 use Modules\Maintenance\Entities\MaintenanceRequest;
+use Modules\Maintenance\Entities\MaintenanceServices;
+use Modules\Maintenance\Entities\MaintenancePurchaseRequest;
 use Modules\Maintenance\Http\Requests\CreateInvoiceItemRequest;
 use Modules\Maintenance\Entities\MaintenancePurchaseRequestItem;
 
@@ -37,10 +38,12 @@ class MaintenanceEntriesController extends Controller
             }
         )->with(['item', 'PurchaseRequest', 'MaintenanceInvoice'])->get();
         $maintenance_requests = MaintenanceRequest::with(['machine'])->get();
+      $employees = Employee::where(['current_state' => 1, 'emp_on_job' => true,])->orderBy('employee_number', 'ASC')->get();
+
 
         $services = MaintenanceServices::all();
 
-        return view('maintenance::entries.index', compact('pageTitle', 'entries', 'maintenance_requests', 'services'));
+        return view('maintenance::entries.index', compact('pageTitle', 'entries', 'maintenance_requests', 'services','employees'));
     }
 
     /**

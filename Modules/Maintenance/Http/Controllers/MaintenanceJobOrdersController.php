@@ -392,11 +392,13 @@ class MaintenanceJobOrdersController extends Controller
         $reportTitle_en = 'Job Order';
         $storeName_en = 'Maintenance Store';
         $storeIssues = $card->issueOrder ? $card->issueOrder->issues->load(['item']) : [];
+        $serviceIssues = $card->issueOrder ? $card->issueOrder->serviceIssues->load(['service']) : [];
+        // dd($serviceIssues);
         $card->load(['location', 'user', 'receivedBy', 'works.user', 'works.employee']);
 
         $works = $card->works()->with(['employee', 'user'])->get();
         $total_cost = ($card->issueOrder ? doubleval($card->issueOrder->total_price) : 0) + doubleval($card->works()->sum('total_work_cost'));
 
-        return view('maintenance::JobOrders.print', compact(['reportTitle', 'storeName', 'reportTitle_en', 'storeName_en', 'card', 'storeIssues',  'works', 'total_cost']));
+        return view('maintenance::JobOrders.print', compact(['reportTitle', 'storeName', 'reportTitle_en', 'storeName_en', 'card', 'storeIssues','serviceIssues', 'works', 'total_cost']));
     }
 }
