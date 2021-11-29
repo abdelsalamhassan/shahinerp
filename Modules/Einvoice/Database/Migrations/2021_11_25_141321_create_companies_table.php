@@ -32,7 +32,7 @@ class CreateCompaniesTable extends Migration
             $table->integer('created_by')->unsigned();
             $table->integer('updated_by')->unsigned()->nullable()->default(null);
             $table->foreign('created_by')->references('id')->on('users');
-            $table->foreign('closed_by')->references('id')->on('users');
+            $table->foreign('updated_by')->references('id')->on('users');
             $table->softDeletes();
             $table->timestamps();
         });
@@ -45,6 +45,8 @@ class CreateCompaniesTable extends Migration
      */
     public function down()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('companies');
+        Schema::enableForeignKeyConstraints();
     }
 }

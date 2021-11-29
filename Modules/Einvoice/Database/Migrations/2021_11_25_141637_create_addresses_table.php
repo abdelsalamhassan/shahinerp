@@ -26,6 +26,11 @@ class CreateAddressesTable extends Migration
             $table->string('postal_code');
             $table->string('po_box_number')->comment('Post office box Number');
             $table->string('other_ref_id');
+            $table->integer('created_by')->unsigned();
+            $table->integer('updated_by')->unsigned()->nullable()->default(null);
+            $table->foreign('created_by')->references('id')->on('users');
+            $table->foreign('updated_by')->references('id')->on('users');
+            $table->softDeletes();
             $table->timestamps();
         });
     }
@@ -37,6 +42,8 @@ class CreateAddressesTable extends Migration
      */
     public function down()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('addresses');
+        Schema::enableForeignKeyConstraints();
     }
 }

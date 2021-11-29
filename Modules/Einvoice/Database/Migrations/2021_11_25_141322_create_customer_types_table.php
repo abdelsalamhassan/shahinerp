@@ -19,12 +19,12 @@ class CreateCustomerTypesTable extends Migration
             $table->integer('type_code');
             $table->string('type_name_ar');
             $table->string('type_name_en');
+            $table->unique(['company_id','type_code']);
+            $table->unique(['company_id','type_name_ar']);
             $table->integer('created_by')->unsigned();
             $table->integer('updated_by')->unsigned()->nullable()->default(null);
             $table->foreign('created_by')->references('id')->on('users');
-            $table->foreign('closed_by')->references('id')->on('users');
-            $table->unique(['company_id','type_code']);
-            $table->unique(['company_id','type_name_ar']);
+            $table->foreign('updated_by')->references('id')->on('users');
             $table->softDeletes();
             $table->timestamps();
         });
@@ -37,6 +37,8 @@ class CreateCustomerTypesTable extends Migration
      */
     public function down()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('customer_types');
+        Schema::enableForeignKeyConstraints();
     }
 }

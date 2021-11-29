@@ -22,12 +22,21 @@ class CreateNoticesTable extends Migration
             $table->decimal('total_amount',15,4);
             $table->decimal('total_discount',15,4);
             $table->decimal('total_amount_no_vat',15,4);
+            $table->integer('amount_currency_id')->unsigned();
             $table->decimal('vat_percentage',15,4);
             $table->decimal('vat_amount',15,4);
+            $table->integer('vat_currency_id')->unsigned();
+            $table->decimal('currency_rate',15,4);
             $table->decimal('total_amount_with_vat',15,4);
             $table->text('notes')->nullable()->default(null);
-
+            $table->integer('created_by')->unsigned();
+            $table->integer('saved_by')->unsigned()->nullable()->default(null);
+            $table->integer('updated_by')->unsigned()->nullable()->default(null);
+            $table->foreign('created_by')->references('id')->on('users');
+            $table->foreign('updated_by')->references('id')->on('users');
+            $table->softDeletes();
             $table->timestamps();
+            $table->dateTime('saved_at')->nullable()->default(null);
         });
     }
 
@@ -38,6 +47,8 @@ class CreateNoticesTable extends Migration
      */
     public function down()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('notices');
+        Schema::enableForeignKeyConstraints();
     }
 }

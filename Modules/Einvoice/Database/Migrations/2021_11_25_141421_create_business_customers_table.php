@@ -22,8 +22,6 @@ class CreateBusinessCustomersTable extends Migration
             $table->string('contact_person_job')->nullable()->default(null);
             $table->string('contact_person_phone')->nullable()->default(null);
             $table->string('contact_person_email')->nullable()->default(null);
-            $table->softDeletes();
-            $table->timestamps();
         });
     }
 
@@ -34,6 +32,8 @@ class CreateBusinessCustomersTable extends Migration
      */
     public function down()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('business_customers');
+        Schema::enableForeignKeyConstraints();
     }
 }

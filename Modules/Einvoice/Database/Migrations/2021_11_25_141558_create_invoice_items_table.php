@@ -17,16 +17,22 @@ class CreateInvoiceItemsTable extends Migration
             $table->increments('id');
             $table->integer('invoice_id')->unsigned();
             $table->integer('service_id')->unsigned();
-
             $table->decimal('quantity',15,4);
             $table->decimal('unit_price',15,4);
             $table->decimal('total_amount',15,4);
             $table->decimal('total_discount',15,4);
             $table->decimal('total_amount_no_vat',15,4);
+            $table->integer('amount_currency_id')->unsigned();
             $table->decimal('vat_percentage',15,4);
             $table->decimal('vat_amount',15,4);
+            $table->integer('vat_currency_id')->unsigned();
+            $table->decimal('currency_rate',15,4);
             $table->decimal('total_amount_with_vat',15,4);
-
+            $table->integer('created_by')->unsigned();
+            $table->integer('updated_by')->unsigned()->nullable()->default(null);
+            $table->foreign('created_by')->references('id')->on('users');
+            $table->foreign('updated_by')->references('id')->on('users');
+            $table->softDeletes();
             $table->timestamps();
         });
     }
@@ -38,6 +44,8 @@ class CreateInvoiceItemsTable extends Migration
      */
     public function down()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('invoice_items');
+        Schema::enableForeignKeyConstraints();
     }
 }

@@ -22,11 +22,10 @@ class CreateCustomersTable extends Migration
             $table->string('phone_number');
             $table->string('email');
 		    $table->boolean('is_individual')->default(false);
-
             $table->integer('created_by')->unsigned();
             $table->integer('updated_by')->unsigned()->nullable()->default(null);
             $table->foreign('created_by')->references('id')->on('users');
-            $table->foreign('closed_by')->references('id')->on('users');
+            $table->foreign('updated_by')->references('id')->on('users');
             $table->softDeletes();
             $table->timestamps();
         });
@@ -39,6 +38,8 @@ class CreateCustomersTable extends Migration
      */
     public function down()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('customers');
+        Schema::enableForeignKeyConstraints();
     }
 }
