@@ -17,6 +17,7 @@ class CreateInvoicesTable extends Migration
             $table->increments('id');
             $table->uuid('unique_id');
             $table->integer('serial_number');
+            $table->string('alpha_serial_number')->nullable()->default(null);
             $table->date('issue_date');
             $table->date('supply_date');
             $table->boolean('is_simplified');
@@ -33,6 +34,7 @@ class CreateInvoicesTable extends Migration
             $table->decimal('vat_percentage',15,4);
             $table->decimal('vat_amount',15,4);
             $table->decimal('total_amount_with_vat',15,4);
+            $table->text('notes')->nullable()->default(null);
             $table->string('qr_code_path');
             $table->string('xml_path');
             $table->string('e_invoice_path');
