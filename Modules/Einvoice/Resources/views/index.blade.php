@@ -1,12 +1,12 @@
-@extends('einvoice::layouts.master')
+@extends('layouts.main')
 
-@section('content')
+@section('pageContent')
     <h1>Hello World</h1>
 
     <p>
         This view is loaded from module: {!! config('einvoice.name') !!}
     </p>
     <p>
-        {!! $qrData !!}
+{{--        {!! $qrData !!}--}}
     </p>
 @stop

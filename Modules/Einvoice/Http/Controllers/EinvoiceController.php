@@ -21,6 +21,8 @@ class EinvoiceController extends Controller
                 قيمة الفاتورة : 100000 ريال');
                 $qrData = QrCode::encoding('UTF-8')->generate('Name: Alamir 0x0A Value: 100000 USD');
                 return view('einvoice::index',compact('qrData'));*/
+        $pageTitle = "الفواتير الإلكترونية";
+        return view('einvoice::index',compact('pageTitle'));
     }
 
     /**

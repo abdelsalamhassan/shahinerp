@@ -11,6 +11,16 @@
 |
 */
 
-Route::prefix('einvoice')->group(function() {
+Route::prefix('einvoice')->middleware(['auth','isActive'])->group(function() {
     Route::get('/', 'EinvoiceController@index');
+
+
+    /*Vehicles Types*/
+    //<editor-fold>
+    Route::get('Companies','VehicleTypeController@index');
+//    Route::post('VehicleTypes','VehicleTypeController@store');
+//    Route::get('VehicleTypes/{vehicleType}/edit','VehicleTypeController@edit');
+//    Route::put('VehicleTypes/{vehicleType}','VehicleTypeController@update');
+    //Route::delete('VehicleTypes/{vehicleType}','VehicleTypeController@destroy');
+    //</editor-fold>
 });
