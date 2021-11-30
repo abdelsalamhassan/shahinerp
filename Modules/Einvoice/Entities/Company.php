@@ -23,6 +23,7 @@ class Company extends Model
 		'website',
 		'logo',
 		'full_logo',
+		'watermark',
 		'invoice_template',
 		'invoice_serial_start',
 		'invoice_user',
@@ -30,11 +31,11 @@ class Company extends Model
 		'updated_by'
 	];
 
-	
+
     public function creator(){
         return $this->belongsTo(User::class,'created_by');
     }
-    
+
     public function updater(){
         return $this->belongsTo(User::class,'updated_by');
     }

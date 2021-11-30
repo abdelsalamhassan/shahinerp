@@ -26,6 +26,7 @@ class CreateCompaniesTable extends Migration
             $table->string('website');
             $table->string('logo')->nullable()->default(null);
             $table->string('full_logo')->nullable()->default(null);
+            $table->string('watermark')->nullable()->default(null);
             $table->string('invoice_template')->nullable()->default(null);
             $table->integer('invoice_serial_start')->default(1);
             $table->integer('invoice_user')->unsigned()->nullable()->default(null);
