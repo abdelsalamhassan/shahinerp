@@ -15,20 +15,15 @@ class CreateInvoicesTable extends Migration
     {
         Schema::create('invoices', function (Blueprint $table) {
             $table->increments('id');
-            $table->uuid('unique_id');
+            $table->uuid('unique_id')->unique();
             $table->integer('serial_number');
+            $table->integer('company_id')->unsigned();
+            $table->integer('customer_id')->unsigned();
+            $table->integer('salesman_id')->unsigned()->nullable()->default(null);
             $table->string('alpha_serial_number')->nullable()->default(null);
             $table->date('issue_date');
             $table->date('supply_date');
             $table->boolean('is_simplified');
-            $table->integer('company_id')->unsigned();
-            $table->string('company_name_ar');
-            $table->string('company_name_en');
-            $table->integer('customer_id')->unsigned();
-            $table->string('customer_name_ar');
-            $table->string('customer_name_en');
-            $table->string('customer_vat_number');
-            $table->integer('salesman_id')->unsigned()->nullable()->default(null);
             $table->decimal('total_amount',15,4);
             $table->decimal('total_discount',15,4);
             $table->decimal('total_amount_no_vat',15,4);
@@ -46,11 +41,19 @@ class CreateInvoicesTable extends Migration
             $table->integer('created_by')->unsigned();
             $table->integer('saved_by')->unsigned()->nullable()->default(null);
             $table->integer('updated_by')->unsigned()->nullable()->default(null);
-            $table->foreign('created_by')->references('id')->on('users');
-            $table->foreign('updated_by')->references('id')->on('users');
-            $table->softDeletes();
             $table->timestamps();
             $table->dateTime('saved_at')->nullable()->default(null);
+            $table->softDeletes();
+
+            $table->unique(['company_id','serial_number']);
+            $table->foreign('company_id')->references('id')->on('companies');
+            $table->foreign('customer_id')->references('id')->on('customers');
+            $table->foreign('salesman_id')->references('id')->on('salesmen');
+            $table->foreign('amount_currency_id')->references('id')->on('currencies');
+            $table->foreign('vat_currency_id')->references('id')->on('currencies');
+            $table->foreign('created_by')->references('id')->on('users');
+            $table->foreign('saved_by')->references('id')->on('users');
+            $table->foreign('updated_by')->references('id')->on('users');
         });
     }
 

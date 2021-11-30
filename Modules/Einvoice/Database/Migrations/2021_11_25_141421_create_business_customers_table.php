@@ -22,6 +22,8 @@ class CreateBusinessCustomersTable extends Migration
             $table->string('contact_person_job')->nullable()->default(null);
             $table->string('contact_person_phone')->nullable()->default(null);
             $table->string('contact_person_email')->nullable()->default(null);
+
+            $table->foreign('customer_id')->references('id')->on('customers');
         });
     }
 

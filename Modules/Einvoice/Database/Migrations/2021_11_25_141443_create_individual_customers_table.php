@@ -19,6 +19,8 @@ class CreateIndividualCustomersTable extends Migration
             $table->string('identification_number')->nullable()->default(null)->comment('Iqama or Nat ID');
             $table->string('job_title')->nullable()->default(null);
             $table->string('work_place')->nullable()->default(null);
+
+            $table->foreign('customer_id')->references('id')->on('customers');
         });
     }
 

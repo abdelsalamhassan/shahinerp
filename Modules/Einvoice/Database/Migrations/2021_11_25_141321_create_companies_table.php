@@ -15,9 +15,9 @@ class CreateCompaniesTable extends Migration
     {
         Schema::create('companies', function (Blueprint $table) {
             $table->increments('id');
-            $table->string('code');
-            $table->string('name_ar');
-            $table->string('name_en');
+            $table->string('code')->unique();
+            $table->string('name_ar')->unique();
+            $table->string('name_en')->unique();
             $table->string('cr_number')->comment('Commercial registration number');
             $table->string('vat_no')->comment('Value added tax number');
             $table->string('phone_number')->nullable()->default(null);
@@ -28,13 +28,15 @@ class CreateCompaniesTable extends Migration
             $table->string('full_logo')->nullable()->default(null);
             $table->string('invoice_template')->nullable()->default(null);
             $table->integer('invoice_serial_start')->default(1);
-            $table->integer('invoice_user')->unsigned();
+            $table->integer('invoice_user')->unsigned()->nullable()->default(null);
             $table->integer('created_by')->unsigned();
             $table->integer('updated_by')->unsigned()->nullable()->default(null);
+            $table->timestamps();
+            $table->softDeletes();
+
             $table->foreign('created_by')->references('id')->on('users');
             $table->foreign('updated_by')->references('id')->on('users');
-            $table->softDeletes();
-            $table->timestamps();
+            $table->foreign('invoice_user')->references('id')->on('users');
         });
     }
 

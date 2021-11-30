@@ -30,10 +30,15 @@ class CreateInvoiceItemsTable extends Migration
             $table->decimal('total_amount_with_vat',15,4);
             $table->integer('created_by')->unsigned();
             $table->integer('updated_by')->unsigned()->nullable()->default(null);
+            $table->timestamps();
+            $table->softDeletes();
+
+            $table->foreign('invoice_id')->references('id')->on('invoices');
+            $table->foreign('service_id')->references('id')->on('services');
+            $table->foreign('amount_currency_id')->references('id')->on('currencies');
+            $table->foreign('vat_currency_id')->references('id')->on('currencies');
             $table->foreign('created_by')->references('id')->on('users');
             $table->foreign('updated_by')->references('id')->on('users');
-            $table->softDeletes();
-            $table->timestamps();
         });
     }
 

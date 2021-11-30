@@ -16,15 +16,19 @@ class CreateServicesTable extends Migration
         Schema::create('services', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('company_id')->unsigned();
-            $table->integer('code');
+            $table->string('code');
             $table->string('name_ar');
             $table->string('name_en');
             $table->integer('created_by')->unsigned();
             $table->integer('updated_by')->unsigned()->nullable()->default(null);
+            $table->timestamps();
+            $table->softDeletes();
+
+            $table->unique(['company_id','code']);
+            $table->unique(['company_id','name_ar']);
             $table->foreign('created_by')->references('id')->on('users');
             $table->foreign('updated_by')->references('id')->on('users');
-            $table->softDeletes();
-            $table->timestamps();
+            $table->foreign('company_id')->references('id')->on('companies');
         });
     }
 
