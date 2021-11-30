@@ -40,6 +40,10 @@ class Company extends Model
         return $this->belongsTo(User::class,'updated_by');
     }
 
+    public function invoicer(){
+        return $this->belongsTo(User::class,'invoice_user');
+    }
+
 	public function customer_types()
 	{
 		return $this->hasMany(CustomerType::class);

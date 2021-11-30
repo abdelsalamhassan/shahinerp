@@ -25,16 +25,71 @@
                         <div class="form-wrap">
                             <form action="{{url('/einvoice')}}/Comapnies" method="post">
                                 @csrf
-                                <div class="form-group">
-                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.ItemClassificationAR')}}</label>
-                                    <input name="item_classification_ar" type="text" class="form-control input-sm" value="{{ old('item_classification_ar') }}" required>
+                                <div class="row">
+                                    <div class="form-group col-md-3">
+                                        <label class="control-label mb-10 text-left">كود الشركة</label>
+                                        <input name="code" type="number" class="form-control input-sm" value="{{ old('code') }}" required>
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label class="control-label mb-10 text-left">إسم الشركة بالعربية</label>
+                                        <input name="name_ar" type="text" class="form-control input-sm" value="{{ old('name_ar') }}" required>
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label class="control-label mb-10 text-left">إسم الشركة بالإنجليزية</label>
+                                        <input name="name_en" type="text" class="form-control input-sm" value="{{ old('name_en') }}" required>
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label class="control-label mb-10 text-left">سجل تجارى</label>
+                                        <input name="cr_number" type="text" class="form-control input-sm" value="{{ old('cr_number') }}" required>
+                                    </div>
                                 </div>
-                                <div class="form-group">
-                                    <label class="control-label mb-10 text-left">{{__('vms::vehicle.ItemClassificationEN')}}</label>
-                                    <input name="item_classification_en" type="text" class="form-control input-sm" value="{{ old('item_classification_en') }}" required>
+                                <div class="row">
+                                    <div class="form-group col-md-3">
+                                        <label class="control-label mb-10 text-left">رقم ضريبى</label>
+                                        <input name="vat_no" type="text" class="form-control input-sm" value="{{ old('vat_no') }}" required>
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label class="control-label mb-10 text-left">هاتف</label>
+                                        <input name="phone_number" type="tel" class="form-control input-sm" value="{{ old('phone_number') }}" required>
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label class="control-label mb-10 text-left">فاكس</label>
+                                        <input name="fax_number" type="text" class="form-control input-sm" value="{{ old('fax_number') }}" required>
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label class="control-label mb-10 text-left">موقع</label>
+                                        <input name="website" type="url" class="form-control input-sm" value="{{ old('website') }}" required>
+                                    </div>
                                 </div>
-                                <div class="form-group mb-0">
-                                    <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.save')}}</button>
+                                <div class="row">
+                                    <div class="form-group col-md-3">
+                                        <label class="control-label mb-10 text-left">إيميل</label>
+                                        <input name="email" type="email" class="form-control input-sm" value="{{ old('email') }}" required>
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label class="control-label mb-10 text-left">شعار كامل</label>
+                                        <input type="file" name="full_logo" id="full_logo" class="form-control">
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label class="control-label mb-10 text-left">شعار</label>
+                                        <input type="file" name="logo" id="logo" class="form-control">
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label class="control-label mb-10 text-left">علامة مائية</label>
+                                        <input type="file" name="watermark" id="watermark" class="form-control">
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="form-group col-md-3">
+                                        <label class="control-label mb-10 text-left">بداية مسلسل الفواتير</label>
+                                        <input name="invoice_serial_start" type="number" class="form-control input-sm" value="{{ old('invoice_serial_start') }}" required>
+                                    </div>
+                                    <div class="form-group mt-30 col-md-2">
+                                        <button type="submit" class="btn btn-primary btn-icon-anim">
+                                            <i class="fa fa-floppy-o"></i>
+                                            حفظ البيانات
+                                        </button>
+                                    </div>
                                 </div>
                             </form>
                         </div>
@@ -63,36 +118,49 @@
                                     <thead class="bg-primary txt-light">
                                     <tr>
                                         <th>#</th>
-                                        <th>{{__('vms::vehicle.ItemClassificationAR')}}</th>
-                                        <th>{{__('vms::vehicle.ItemClassificationEN')}}</th>
-                                        <th>{{__('vms::vehicle.added_by')}}</th>
-                                        <th>{{__('vms::vehicle.added_date')}}</th>
-                                        <th>{{__('vms::vehicle.options')}}</th>
+                                        <th>كود الشركة</th>
+                                        <th>إسم الشركة</th>
+                                        <th>سجل تجارى</th>
+                                        <th>رقم ضريبى</th>
+                                        <th>هاتف - فاكس</th>
+                                        <th>موقع - إيميل</th>
+                                        <th>شعار كامل</th>
+                                        <th>شعار رمز</th>
+                                        <th>علامة مائية</th>
+                                        <th>مسلل الفواتير</th>
+                                        <th>مسؤول الفوترة</th>
                                     </tr>
                                     </thead>
 
                                     <tbody>
-                                    @forelse($itemClassifications as $itemClassification)
+                                    @forelse($companies as $company)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
-                                            <td>{{$itemClassification->item_classification_ar}}</td>
-                                            <td>{{$itemClassification->item_classification_en}}</td>
-                                            <td>{{$itemClassification->user->name}}</td>
-                                            <td>{{$itemClassification->created_at}}</td>
-                                            <td>
-                                                <a href="{{url('/vms')}}/StoreItemClassifications/{{$itemClassification->id}}/edit">
+                                            <td>{{$company->code}}</td>
+                                            <td>{{$company->name_ar}}<br>{{$company->name_en}}</td>
+                                            <td>{{$company->cr_number}}</td>
+                                            <td>{{$company->vat_no}}</td>
+                                            <td>Tel:{{$company->phone_number}}<br>Fax:{{$company->fax_number}}</td>
+                                            <td><a href="{{$company->website}}">{{$company->website}}</a> <br> <a href="mailto:{{$company->email}}">{{$company->email}}</a></td>
+                                            <td>@if($company->full_logo) <img src="{{$company->full_logo}}" alt="">@endif</td>
+                                            <td>@if($company->logo) <img src="{{$company->logo}}" alt="">@endif</td>
+                                            <td>@if($company->watermark) <img src="{{$company->watermark}}" alt="">@endif</td>
+                                            <td>{{$company->invoice_serial_start}}</td>
+                                            <td>{{$company->invoicer->name}}</td>
+<!--                                            <td>
+                                                <a href="{{url('/vms')}}/StoreItemClassifications/{{$company->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
-                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/StoreItemClassifications/{{$itemClassification->id}}">
+                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/StoreItemClassifications/{{$company->id}}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
                                                         <i class="fa fa-trash"></i>
                                                     </button>
                                                 </form>
-                                            </td>
+                                            </td>-->
                                         </tr>
                                     @empty
                                     @endforelse

@@ -5,6 +5,7 @@ namespace Modules\Einvoice\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Modules\Einvoice\Entities\Company;
 
 class CompaniesController extends Controller
 {
@@ -14,7 +15,9 @@ class CompaniesController extends Controller
      */
     public function index()
     {
-        return view('einvoice::index');
+        $pageTitle = "الشركات المفوترة";
+        $companies = Company::with(['invoicer'])->get();
+        return view('einvoice::companies',compact('pageTitle','companies'));
     }
 
     /**
