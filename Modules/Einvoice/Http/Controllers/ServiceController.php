@@ -2,12 +2,14 @@
 
 namespace Modules\Einvoice\Http\Controllers;
 
+
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Modules\Einvoice\Entities\Company;
 use Modules\Einvoice\Entities\Service;
+use Illuminate\Database\Eloquent\Builder;
 
 class ServiceController extends Controller
 {
@@ -20,10 +22,13 @@ class ServiceController extends Controller
 
         $pageTitle = "Services";
 
-        $companies = Company::all();
-        $services = Service::all();
+        $companies = auth()->user()->companies; //Company::all();
+        $services = Service::whereHas('company', function (Builder $query) {
+            $query->where('invoice_user', Auth::id());
+        })->get();
 
-        return view('einvoice::services.index', compact('companies', 'pageTitle','services'));
+
+        return view('einvoice::services.index', compact('companies', 'pageTitle', 'services'));
     }
 
     /**
@@ -51,12 +56,11 @@ class ServiceController extends Controller
 
         $services = new Service();
 
-         $services-> company_id   = $request-> company_id;
-         $services->   code = $request-> code;
-         $services->   name_ar = $request->name_ar ;
-         $services->   name_en = $request->name_en ;
-         $services->  created_by  = Auth::id() ;
-
+        $services->company_id = $request->company_id;
+        $services->code = $request->code;
+        $services->name_ar = $request->name_ar;
+        $services->name_en = $request->name_en;
+        $services->created_by = Auth::id();
 
         if ($services->save()) {
             return back()->with('success_msg', 'تمت عملية الإضافة بنجاح');

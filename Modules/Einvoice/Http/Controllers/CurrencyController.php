@@ -19,10 +19,10 @@ class CurrencyController extends Controller
     {
         $pageTitle = "Currency";
 
-        $companies = Company::all();
+
         $currencies = Currency::all();
 
-        return view('einvoice::currencies.index', compact('companies', 'pageTitle','currencies'));
+        return view('einvoice::currencies.index', compact( 'pageTitle','currencies'));
 
     }
 

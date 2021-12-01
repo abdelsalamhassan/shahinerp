@@ -28,11 +28,11 @@ Route::prefix('einvoice')->middleware(['auth','isActive'])->group(function() {
     Route::delete('/services/{service}', 'ServiceController@destroy');
 
     // Customer Type Route
-    Route::get('/customers', 'CustomerController@index');
-    Route::post('/customers', 'CustomerController@store');
-    Route::get('/customers/{customer}/edit', 'CustomerController@edit');
-    Route::put('/customers/{customer}', 'CustomerController@update');
-    Route::delete('/customers/{customer}', 'CustomerController@destroy');
+    Route::get('/customersType', 'CustomerTypeController@index');
+    Route::post('/customersType', 'CustomerTypeController@store');
+    Route::get('/customersType/{customer}/edit', 'CustomerTypeController@edit');
+    Route::put('/customersType/{customer}', 'CustomerTypeController@update');
+    Route::delete('/customersType/{customer}', 'CustomerTypeController@destroy');
 
     // Currency Route
     Route::get('/currencies', 'CurrencyController@index');

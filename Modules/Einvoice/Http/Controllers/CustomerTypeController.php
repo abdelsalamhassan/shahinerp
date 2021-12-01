@@ -8,8 +8,10 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Modules\Einvoice\Entities\Company;
 use Modules\Einvoice\Entities\Customer;
+use Illuminate\Database\Eloquent\Builder;
+use Modules\Einvoice\Entities\CustomerType;
 
-class CustomerController extends Controller
+class CustomerTypeController extends Controller
 {
     /**
      * Display a listing of the resource.
@@ -19,10 +21,13 @@ class CustomerController extends Controller
     {
         $pageTitle = "Customer Type";
 
-        $companies = Company::all();
-         $customers = Customer::all();
+        $companies = auth()->user()->companies;
 
-        return view('einvoice::customers.index', compact('companies', 'pageTitle','customers'));
+         $customers = CustomerType::whereHas('company', function(Builder $query){
+             $query->where('invoice_user' , Auth::id());
+         })->get();
+
+        return view('einvoice::customersType.index', compact('companies', 'pageTitle','customers'));
 
     }
 
@@ -49,12 +54,12 @@ class CustomerController extends Controller
             'name_en' => 'required',
         ]);
 
-         $customers = new Customer();
+         $customers = new CustomerType();
          $customers-> company_id   = $request-> company_id;
          $customers->  code  = $request-> code;
          $customers->  name_ar  = $request->name_ar ;
          $customers->  name_en  = $request->name_en ;
-         $customers->added_by = Auth::id();
+         $customers->created_by = Auth::id();
 
 
 

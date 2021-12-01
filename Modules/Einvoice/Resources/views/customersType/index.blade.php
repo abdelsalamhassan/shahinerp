@@ -22,7 +22,7 @@
             <div id="collapse_1" class="panel-wrapper collapse in">
                 <div class="panel-body">
                     <div class="form-wrap">
-                        <form action="{{ url('/einvoice') }}/customers" method="POST">
+                        <form action="{{ url('/einvoice') }}/customersType" method="POST">
                             @csrf
                             @method('POST')
 
@@ -31,7 +31,7 @@
                                     <label>Choose Company</label>
                                     <select name="company_id" id="company_id" required class="select2"
                                         style="direction: ltr">
-                                        <option value="1">1</option>
+                                        <option value=""></option>
                                         @foreach ($companies as $company) {}
                                             <option value="{{ $company->id }}"
                                                 {{ old('company_id') == $company->id ? 'selected' : '' }}>
@@ -62,7 +62,7 @@
    </div>
 
 
-                                <div class="form-group pt-30 col-md-3">
+                                <div class="form-group pt-20 col-md-3">
                                     <button type="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button">
                                         Add
                                     </button>
@@ -94,11 +94,12 @@
                                 <thead class="bg-primary txt-light">
                                     <tr>
 
+                                        <th>#</th>
                                         <th>Company</th>
                                         <th>Code</th>
                                         <th> Arabic Name</th>
                                         <th> English Name</th>
-                                        <th>Added By</th>
+                                        {{-- <th>Added By</th> --}}
                                         <th>Options</th>
                                     </tr>
                                 </thead>
@@ -106,25 +107,22 @@
                                 <tbody>
                                     @forelse($customers as $customer)
                                         <tr>
-                                            {{-- <td>{{$loop->iteration}}</td> --}}
-                                            {{-- <td>{{$customer-> }}</td>
-                                        <td>{{$customer-> }}</td>
-                                        <td>{{$customer-> }}</td>
-                                        <td>{{$customer-> }}</td>
-                                        <td>{{$customer-> }}</td>
-                                        <td>{{$customer-> }}</td>
-                                        <td>{{$customer-> }}</td> --}}
-
+                                           <td>{{$loop->iteration}}</td>
+                                             <td>{{$customer->company->name_ar }}</td>
+                                        <td>{{$customer-> code}}</td>
+                                        <td>{{$customer-> name_ar}}</td>
+                                        <td>{{$customer-> name_en}}</td>
+                                        {{-- <td>{{$customer-> user->name}}</td> --}}
 
                                             <td>
 
-                                                <a href="{{ url('/einvoice') }}/customers/{{ $customer->id }}/edit">
+                                                <a href="{{ url('/einvoice') }}/customersType/{{ $customer->id }}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
                                                 <form class="inline-block frm_del_vClassification" method="post"
-                                                    action="{{ url('/einvoice') }}/customers/{{ $customer->id }}">
+                                                    action="{{ url('/einvoice') }}/customersType/{{ $customer->id }}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="button"

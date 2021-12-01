@@ -61,7 +61,7 @@
                                 </div>
 
                             </div>
-                            <div class="form-group pt-30 col-md-2">
+                            <div class="form-group pt-20 col-md-2">
                                 <button type="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button"> Add
                                 </button>
                             </div>
@@ -92,11 +92,12 @@
                                 <thead class="bg-primary txt-light">
                                     <tr>
 
+                                        <th>#</th>
                                         <th>Company</th>
                                         <th>Code</th>
                                         <th> Arabic Name</th>
                                         <th> English Name</th>
-                                        <th>Added By</th>
+                                        {{-- <th>Added By</th> --}}
                                         <th>Options</th>
                                     </tr>
                                 </thead>
@@ -104,14 +105,12 @@
                                 <tbody>
                                     @forelse($salesmen as $salesMen)
                                         <tr>
-                                            {{-- <td>{{$loop->iteration}}</td> --}}
-                                            {{-- <td>{{$salesMen-> }}</td>
-                                        <td>{{$salesMen-> }}</td>
-                                        <td>{{$salesMen-> }}</td>
-                                        <td>{{$salesMen-> }}</td>
-                                        <td>{{$salesMen-> }}</td>
-                                        <td>{{$salesMen-> }}</td>
-                                        <td>{{$salesMen-> }}</td> --}}
+                                             <td>{{$loop->iteration}}</td>
+                                             <td>{{$salesMen->company-> name_ar}}</td>
+                                        <td>{{$salesMen->code }}</td>
+                                        <td>{{$salesMen-> name_ar}}</td>
+                                        <td>{{$salesMen->name_en }}</td>
+                                        {{-- <td>{{$salesMen->user->name }}</td> --}}
 
 
                                             <td>

@@ -20,16 +20,20 @@ class Service extends Model
 		'updated_by'
 	];
 
+    // public function user()
+    // {
+    //     return $this->belongsTo(User::class, 'added_by');
+    // }
 	public function company()
 	{
 		return $this->belongsTo(Company::class);
 	}
 
-	
+
     public function creator(){
         return $this->belongsTo(User::class,'created_by');
     }
-    
+
     public function updater(){
         return $this->belongsTo(User::class,'updated_by');
     }

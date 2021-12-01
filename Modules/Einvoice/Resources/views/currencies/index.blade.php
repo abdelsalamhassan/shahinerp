@@ -66,7 +66,7 @@
 
                                 </select>
                             </div>
-                            <div class="form-group pt-30 col-md-2">
+                            <div class="form-group pt-20  col-md-2">
                                 <button type="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button"> Add
                                 </button>
                             </div>
@@ -102,12 +102,13 @@
                             <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
                                 <thead class="bg-primary txt-light">
                                 <tr>
+                                    <th>#</th>
                                     <th>Code Ar</th>
                                     <th>Code En</th>
                                     <th>Name Ar</th>
                                     <th>Name En</th>
                                     <th>Type</th>
-                                    <th>Added By</th>
+                                    {{-- <th>Added By</th> --}}
                                     <th>Options</th>
                                 </tr>
                                 </thead>
@@ -115,14 +116,19 @@
                                 <tbody>
                                 @forelse($currencies as $currency)
                                     <tr>
-                                        {{-- <td>{{$loop->iteration}}</td> --}}
-                                        {{-- <td>{{$currency-> }}</td>
-                                        <td>{{$currency-> }}</td>
-                                        <td>{{$currency-> }}</td>
-                                        <td>{{$currency-> }}</td>
-                                        <td>{{$currency-> }}</td>
-                                        <td>{{$currency-> }}</td>
-                                        <td>{{$currency-> }}</td> --}}
+                                        <td>{{$loop->iteration}}</td>
+                                       <td>{{$currency-> code_ar}}</td>
+                                        <td>{{$currency->code_en }}</td>
+                                        <td>{{$currency-> name_ar}}</td>
+                                        <td>{{$currency-> name_en}}</td>
+                                        <td>
+                                              @if ($currency->is_default == 1)
+                                                      {{"Default"}}
+                                                      @else
+                                                      {{"Not Default"}}
+                                              @endif
+                                        </td>
+                                        {{-- <td>{{$currency->user->name }}</td> --}}
 
 
                                         <td>

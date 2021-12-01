@@ -31,7 +31,7 @@
                                     <label>Choose Company</label>
                                     <select name="company_id" id="company_id" required class="select2"
                                         style="direction: ltr">
-                                        <option value="1">1</option>
+                                        <option value="1"></option>
                                         @foreach ($companies as $company) {}
                                             <option value="{{ $company->id }}"
                                                 {{ old('company_id') == $company->id ? 'selected' : '' }}>
@@ -61,7 +61,7 @@
 
 
 
-                            <div class="form-group pt-30 col-md-2">
+                            <div class="form-group pt-20 col-md-2">
                                 <button type="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button"> Add
                                 </button>
                             </div>
@@ -92,12 +92,12 @@
                                 class="table table-condensed table-hover table-bordered display txt-center">
                                 <thead class="bg-primary txt-light">
                                     <tr>
-
+                                        <th>#</th>
                                         <th>Company</th>
                                         <th>Code</th>
                                         <th> Arabic Name</th>
                                         <th> English Name</th>
-                                        <th>Added By</th>
+                                        {{-- <th>Added By</th> --}}
                                         <th>Options</th>
                                     </tr>
                                 </thead>
@@ -105,14 +105,13 @@
                                 <tbody>
                                     @forelse($services as $service)
                                         <tr>
-                                            {{-- <td>{{$loop->iteration}}</td> --}}
-                                            {{-- <td>{{$service-> }}</td>
-                                        <td>{{$service-> }}</td>
-                                        <td>{{$service-> }}</td>
-                                        <td>{{$service-> }}</td>
-                                        <td>{{$service-> }}</td>
-                                        <td>{{$service-> }}</td>
-                                        <td>{{$service-> }}</td> --}}
+                                            <td>{{$loop->iteration}}</td>
+                                            <td>{{$service->company-> name_ar}}</td>
+                                        <td>{{$service-> code}}</td>
+                                        <td>{{$service->name_ar }}</td>
+                                        <td>{{$service->name_en }}</td>
+                                          {{-- <td>{{$service->user->name}}</td> --}}
+
 
 
                                             <td>
