@@ -11,8 +11,43 @@
 |
 */
 
-Route::prefix('einvoice')->middleware(['auth','isActive'])->group(function() {
+Route::prefix('einvoice')->group(function() {
     Route::get('/', 'EinvoiceController@index');
+    // Salesmen Route
+    Route::get('/sales-men', 'SalesMenController@index');
+    Route::post('/sales-men', 'SalesMenController@store');
+    Route::get('/sales-men/{salesMen}/edit', 'SalesMenController@edit');
+    Route::put('/sales-men/{salesMen}', 'SalesMenController@update');
+    Route::delete('/sales-men/{salesMen}', 'SalesMenController@destroy');
+
+    // Services Route
+    Route::get('/services', 'ServiceController@index');
+    Route::post('/services', 'ServiceController@store');
+    Route::get('/services/{service}/edit', 'ServiceController@edit');
+    Route::put('/services/{service}', 'ServiceController@update');
+    Route::delete('/services/{service}', 'ServiceController@destroy');
+
+    // Customer Type Route
+    Route::get('/customers', 'CustomerController@index');
+    Route::post('/customers', 'CustomerController@store');
+    Route::get('/customers/{customer}/edit', 'CustomerController@edit');
+    Route::put('/customers/{customer}', 'CustomerController@update');
+    Route::delete('/customers/{customer}', 'CustomerController@destroy');
+
+    // Currency Route
+    Route::get('/currencies', 'CurrencyController@index');
+    Route::post('/currencies', 'CurrencyController@store');
+    Route::get('/currencies/{currency}/edit', 'CurrencyController@edit');
+    Route::put('/currencies/{currency}', 'CurrencyController@update');
+    Route::delete('/currencies/{currency}', 'CurrencyController@destroy');
+
+    // addresses Route
+    Route::get('/addresses', 'AddreseController@index');
+    Route::post('/addresses', 'AddreseController@store');
+    Route::get('/addresses/{addresse}/edit', 'AddreseController@edit');
+    Route::put('/addresses/{addresse}', 'AddreseController@update');
+    Route::delete('/addresses/{addresse}', 'AddreseController@destroy');
+
 
 
     /*Vehicles Types*/
