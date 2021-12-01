@@ -58,4 +58,11 @@ Route::prefix('einvoice')->group(function() {
 //    Route::put('VehicleTypes/{vehicleType}','VehicleTypeController@update');
     //Route::delete('VehicleTypes/{vehicleType}','VehicleTypeController@destroy');
     //</editor-fold>
+    // invoices Route
+    Route::get('/invoices', 'InvoiceController@index');
+    Route::post('/invoices', 'InvoiceController@store');
+    Route::get('/invoices/{invoice}/edit', 'InvoiceController@edit');
+    Route::put('/invoices/{invoice}', 'InvoiceController@update');
+    Route::delete('/invoices/{invoice}', 'InvoiceController@destroy');
+
 });
