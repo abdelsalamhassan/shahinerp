@@ -50,7 +50,7 @@ Route::prefix('einvoice')->middleware(['auth','isActive'])->group(function() {
 
 
 
-    /*Vehicles Types*/
+    /*Companies*/
     //<editor-fold>
     Route::get('Companies','CompaniesController@index');
     Route::post('Companies','CompaniesController@store');
@@ -58,6 +58,18 @@ Route::prefix('einvoice')->middleware(['auth','isActive'])->group(function() {
 //    Route::put('VehicleTypes/{vehicleType}','VehicleTypeController@update');
     //Route::delete('VehicleTypes/{vehicleType}','VehicleTypeController@destroy');
     //</editor-fold>
+
+
+    /*Customers*/
+    //<editor-fold>
+    Route::get('Customers','CustomersController@index');
+    Route::post('Customers','CustomersController@store');
+//    Route::get('VehicleTypes/{vehicleType}/edit','VehicleTypeController@edit');
+//    Route::put('VehicleTypes/{vehicleType}','VehicleTypeController@update');
+    //Route::delete('VehicleTypes/{vehicleType}','VehicleTypeController@destroy');
+    //</editor-fold>
+
+
     // invoices Route
     Route::get('/invoices', 'InvoiceController@index');
     Route::post('/invoices', 'InvoiceController@store');
