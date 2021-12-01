@@ -6,8 +6,9 @@ use App\Country;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
-use Modules\Einvoice\Entities\Salesman;
+use Illuminate\Support\Facades\Auth;
 use Modules\Einvoice\Entities\Company;
+use Modules\Einvoice\Entities\Salesman;
 
 
 class SalesMenController extends Controller
@@ -21,7 +22,8 @@ class SalesMenController extends Controller
         $companies = Company::all();
 
         $pageTitle = "Sales Men";
-        return view('einvoice::salesmen.index', compact('pageTitle', 'companies'));
+        $salesmen = Salesman::all();
+        return view('einvoice::salesmen.index', compact('pageTitle', 'companies','salesmen'));
 
     }
 
@@ -48,8 +50,13 @@ class SalesMenController extends Controller
             'name_en' => 'required',
         ]);
 
-        $salesmen = new Salesman($request->all());
-        // dd($request->all());
+        $salesmen = new Salesman();
+        $salesmen->  company_id = $request->  company_id ;
+        $salesmen->  code = $request->  code ;
+        $salesmen->  name_ar = $request->  name_ar ;
+        $salesmen-> name_en  = $request-> name_en  ;
+        $salesmen-> created_by  = Auth::id()  ;
+        dd($salesmen);
 
         if ($salesmen->save()) {
             return back()->with('success_msg', 'تمت عملية الإضافة بنجاح');

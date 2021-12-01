@@ -20,8 +20,9 @@ class CurrencyController extends Controller
         $pageTitle = "Currency";
 
         $companies = Company::all();
+        $currencies = Currency::all();
 
-        return view('einvoice::currencies.index', compact('companies', 'pageTitle'));
+        return view('einvoice::currencies.index', compact('companies', 'pageTitle','currencies'));
 
     }
 
@@ -56,7 +57,9 @@ class CurrencyController extends Controller
         $currencies->  code_ar  = $request->code_ar;
         $currencies->  name_ar  = $request->name_ar;
         $currencies->  name_en  = $request->name_en;
-        $currencies->added_by = Auth::id();
+        $currencies->created_by = Auth::id();
+
+
 
 
         if ($currencies->save()) {

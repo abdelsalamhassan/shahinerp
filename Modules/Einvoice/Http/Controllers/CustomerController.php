@@ -20,8 +20,9 @@ class CustomerController extends Controller
         $pageTitle = "Customer Type";
 
         $companies = Company::all();
+         $customers = Customer::all();
 
-        return view('einvoice::customers.index', compact('companies', 'pageTitle'));
+        return view('einvoice::customers.index', compact('companies', 'pageTitle','customers'));
 
     }
 

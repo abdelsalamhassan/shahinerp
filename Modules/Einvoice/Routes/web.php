@@ -35,12 +35,17 @@ Route::prefix('einvoice')->group(function () {
     Route::delete('/customers/{customer}', 'CustomerController@destroy');
 
     // Currency Route
-Route::get('/currencies', 'CurrencyController@index');
-Route::post('/currencies', 'CurrencyController@store');
-Route::get('/currencies/{currency}/edit', 'CurrencyController@edit');
-Route::put('/currencies/{currency}', 'CurrencyController@update');
-Route::delete('/currencies/{currency}', 'CurrencyController@destroy');
+    Route::get('/currencies', 'CurrencyController@index');
+    Route::post('/currencies', 'CurrencyController@store');
+    Route::get('/currencies/{currency}/edit', 'CurrencyController@edit');
+    Route::put('/currencies/{currency}', 'CurrencyController@update');
+    Route::delete('/currencies/{currency}', 'CurrencyController@destroy');
 
-
+    // addresses Route
+    Route::get('/addresses', 'AddreseController@index');
+    Route::post('/addresses', 'AddreseController@store');
+    Route::get('/addresses/{addresse}/edit', 'AddreseController@edit');
+    Route::put('/addresses/{addresse}', 'AddreseController@update');
+    Route::delete('/addresses/{addresse}', 'AddreseController@destroy');
 
 });
