@@ -22,8 +22,8 @@ class CreateCompaniesTable extends Migration
             $table->string('vat_no')->comment('Value added tax number');
             $table->string('phone_number')->nullable()->default(null);
             $table->string('fax_number')->nullable()->default(null);
-            $table->string('email');
-            $table->string('website');
+            $table->string('email')->nullable()->default(null);;
+            $table->string('website')->nullable()->default(null);;
             $table->string('logo')->nullable()->default(null);
             $table->string('full_logo')->nullable()->default(null);
             $table->string('watermark')->nullable()->default(null);

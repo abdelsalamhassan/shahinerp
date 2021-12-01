@@ -10,7 +10,7 @@
                 </div>
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">قائمة الشركات</h6>
+                        <h6 class="panel-title txt-dark">إضافة شركة</h6>
                     </div>
                     <div class="pull-right">
                         <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -23,7 +23,7 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form action="{{url('/einvoice')}}/Comapnies" method="post">
+                            <form action="{{url('/einvoice')}}/Companies" method="post" enctype="multipart/form-data">
                                 @csrf
                                 <div class="row">
                                     <div class="form-group col-md-3">
@@ -50,21 +50,21 @@
                                     </div>
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">هاتف</label>
-                                        <input name="phone_number" type="tel" class="form-control input-sm" value="{{ old('phone_number') }}" required>
+                                        <input name="phone_number" type="tel" class="form-control input-sm" value="{{ old('phone_number') }}" >
                                     </div>
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">فاكس</label>
-                                        <input name="fax_number" type="text" class="form-control input-sm" value="{{ old('fax_number') }}" required>
+                                        <input name="fax_number" type="text" class="form-control input-sm" value="{{ old('fax_number') }}" >
                                     </div>
                                     <div class="form-group col-md-3">
-                                        <label class="control-label mb-10 text-left">موقع</label>
-                                        <input name="website" type="url" class="form-control input-sm" value="{{ old('website') }}" required>
+                                        <label class="control-label mb-10 text-left">الموقع الإلكترونى</label>
+                                        <input name="website" type="url" class="form-control input-sm" value="{{ old('website') }}" >
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="form-group col-md-3">
-                                        <label class="control-label mb-10 text-left">إيميل</label>
-                                        <input name="email" type="email" class="form-control input-sm" value="{{ old('email') }}" required>
+                                        <label class="control-label mb-10 text-left">البريد الإلكترونى</label>
+                                        <input name="email" type="email" class="form-control input-sm" value="{{ old('email') }}" >
                                     </div>
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">شعار كامل</label>
@@ -83,6 +83,16 @@
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">بداية مسلسل الفواتير</label>
                                         <input name="invoice_serial_start" type="number" class="form-control input-sm" value="{{ old('invoice_serial_start') }}" required>
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label class="control-label mb-10 text-left">مسؤول الفوترة</label>
+                                        <select name="invoice_user" id="invoice_user" class="optional" >
+                                            <option value=""></option>
+                                            @forelse($users as $user)
+                                                <option value="{{$user->id}}" @if($user->id == old('invoice_user')) selected @endif>{{$user->name }}</option>
+                                            @empty
+                                            @endforelse
+                                        </select>
                                     </div>
                                     <div class="form-group mt-30 col-md-2">
                                         <button type="submit" class="btn btn-primary btn-icon-anim">
@@ -106,7 +116,7 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.ItemsClassification')}}</h6>
+                        <h6 class="panel-title txt-dark">قائمة الشركات</h6>
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -142,9 +152,9 @@
                                             <td>{{$company->vat_no}}</td>
                                             <td>Tel:{{$company->phone_number}}<br>Fax:{{$company->fax_number}}</td>
                                             <td><a href="{{$company->website}}">{{$company->website}}</a> <br> <a href="mailto:{{$company->email}}">{{$company->email}}</a></td>
-                                            <td>@if($company->full_logo) <img src="{{$company->full_logo}}" alt="">@endif</td>
-                                            <td>@if($company->logo) <img src="{{$company->logo}}" alt="">@endif</td>
-                                            <td>@if($company->watermark) <img src="{{$company->watermark}}" alt="">@endif</td>
+                                            <td>@if($company->full_logo) <img class="img-responsive img-rounded" src="{{url(Storage::url($company->full_logo))}}" alt="">@endif</td>
+                                            <td>@if($company->logo) <img class="img-responsive img-rounded"  src="{{Storage::url($company->logo)}}" alt="">@endif</td>
+                                            <td>@if($company->watermark) <img class="img-responsive img-rounded"  src="{{Storage::url($company->watermark)}}" alt="">@endif</td>
                                             <td>{{$company->invoice_serial_start}}</td>
                                             <td>{{$company->invoicer->name}}</td>
 <!--                                            <td>
@@ -178,7 +188,7 @@
 
 @section('addScripts')
     <script>
-        $(document).ready(function(){
+        /*$(document).ready(function(){
             $('button.frm_del_vClassification_submit').click(function(){
                 var clickedButton = $(this);
                 swal({
@@ -198,6 +208,6 @@
                     }
                 });
             });
-        });
+        });*/
     </script>
 @endsection

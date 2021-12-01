@@ -5,7 +5,9 @@ namespace Modules\Einvoice\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Storage;
 use Modules\Einvoice\Entities\Company;
+use Modules\Management\Entities\User;
 
 class CompaniesController extends Controller
 {
@@ -17,16 +19,8 @@ class CompaniesController extends Controller
     {
         $pageTitle = "الشركات المفوترة";
         $companies = Company::with(['invoicer'])->get();
-        return view('einvoice::companies',compact('pageTitle','companies'));
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
-    public function create()
-    {
-        return view('einvoice::create');
+        $users = User::where('is_active',true)->get();
+        return view('einvoice::companies',compact('pageTitle','companies','users'));
     }
 
     /**
@@ -36,7 +30,65 @@ class CompaniesController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        /*echo sys_get_temp_dir();
+        dd($_FILES);*/
+        $request->validate([
+            'code' => 'required|max:190',
+            'name_ar'           => 'required|max:190',
+            'name_en'           => 'required|max:190',
+            'cr_number'         => 'required|max:190',
+            'vat_no'            => 'required|max:190',
+            'phone_number'      => 'nullable|max:190',
+            'fax_number'        => 'nullable|max:190',
+            'email'             => 'nullable|email|max:190',
+            'website'           => 'nullable|url|max:190',
+            'full_logo'         => 'sometimes|file|mimes:jpeg,jpg,png,bmp,tiff,gif,svg|max:2048',
+            'logo'              => 'sometimes|file|mimes:jpeg,jpg,png,bmp,tiff,gif,svg|max:2048',
+            'watermark'         => 'sometimes|file|mimes:jpeg,jpg,png,bmp,tiff,gif,svg|max:2048',
+            'invoice_serial_start'  => 'required|numeric|integer|min:1',
+            'invoice_user'          => 'required|integer|exists:users,id',
+        ]);
+        $company = new Company([
+            'code'          => $request->code,
+            'name_ar'       => $request->name_ar,
+            'name_en'       => $request->name_en,
+            'cr_number'     => $request->cr_number,
+            'vat_no'        => $request->vat_no,
+            'phone_number'  => $request->phone_number,
+            'fax_number'    => $request->fax_number,
+            'email'         => $request->email,
+            'website'       => $request->website,
+            'invoice_serial_start'  => $request->invoice_serial_start,
+            'invoice_user'  => $request->invoice_user,
+            'created_by'    => auth()->user()->id,
+        ]);
+        if($request->hasFile('logo')){
+//            $filePath = Storage::putFile('einvoice/companies/logos', $request->file('logo'), 'public');
+            $filePath = $request->file('logo')->store('public/einvoice/companies/logos');
+            if($filePath){
+                $company->logo = $filePath;
+            }
+        }
+        if($request->hasFile('full_logo')){
+//            $filePath = Storage::putFile('einvoice/companies/logos', $request->file('full_logo'), 'public');
+            $filePath = $request->file('full_logo')->store('public/einvoice/companies/logos');
+            if($filePath){
+                $company->full_logo = $filePath;
+            }
+        }
+        if($request->hasFile('watermark')){
+//            $filePath = Storage::putFile('einvoice/companies/logos', $request->file('watermark'), 'public');
+            $filePath = $request->file('watermark')->store('public/einvoice/companies/logos');
+            if($filePath){
+                $company->watermark = $filePath;
+            }
+        }
+
+        if ($company->save()) {
+            return back()->with('success_msg', 'Company Added Successfully');
+        } else {
+            return back()->withErrors(['error_msg' => 'Failed To Add Company']);
+        }
     }
 
     /**

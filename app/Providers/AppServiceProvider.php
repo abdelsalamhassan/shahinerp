@@ -20,6 +20,8 @@ class AppServiceProvider extends ServiceProvider
         Relation::morphMap([
             'Vehicle' => 'Modules\Vms\Entities\Vehicle',
             'JobOrder' => 'Modules\Vms\Entities\VehicleMaintenanceJobOrder',
+            'Company' => 'Modules\Einvoice\Entities\Company',
+            'Customer' => 'Modules\Einvoice\Entities\Customer',
         ]);
     }
 
