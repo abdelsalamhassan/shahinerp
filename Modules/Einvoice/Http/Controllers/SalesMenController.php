@@ -3,6 +3,7 @@
 namespace Modules\Einvoice\Http\Controllers;
 
 use App\Country;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
@@ -19,10 +20,12 @@ class SalesMenController extends Controller
      */
     public function index()
     {
-        $companies = Company::all();
+        $companies = auth()->user()->companies;//Company::all();
 
         $pageTitle = "Sales Men";
-        $salesmen = Salesman::all();
+        $salesmen = Salesman::whereHas('company', function (Builder $query) {
+            $query->where('invoice_user', Auth::id());
+        })->get();
         return view('einvoice::salesmen.index', compact('pageTitle', 'companies','salesmen'));
 
     }
@@ -51,12 +54,12 @@ class SalesMenController extends Controller
         ]);
 
         $salesmen = new Salesman();
-        $salesmen->  company_id = $request->  company_id ;
-        $salesmen->  code = $request->  code ;
-        $salesmen->  name_ar = $request->  name_ar ;
-        $salesmen-> name_en  = $request-> name_en  ;
-        $salesmen-> created_by  = Auth::id()  ;
-        dd($salesmen);
+        $salesmen->company_id   = $request->  company_id ;
+        $salesmen->code         = $request->  code ;
+        $salesmen->name_ar      = $request->  name_ar ;
+        $salesmen->name_en      = $request-> name_en  ;
+        $salesmen->created_by   = Auth::id()  ;
+//        dd($salesmen);
 
         if ($salesmen->save()) {
             return back()->with('success_msg', 'تمت عملية الإضافة بنجاح');

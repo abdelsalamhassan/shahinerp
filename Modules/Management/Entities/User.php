@@ -10,6 +10,7 @@ use Modules\Maintenance\Entities\MaintenanceMachine;
 use Modules\Maintenance\Entities\MaintenanceStorage;
 use Modules\Maintenance\Entities\MaintenanceUserMachine;
 use Modules\Maintenance\Entities\MaintenanceRequest;
+use Modules\Einvoice\Entities\Company;
 
 
 
@@ -86,5 +87,8 @@ class User extends Authenticatable
     {
        return $this->hasMany(MaintenanceRequest::class,'added_by');
     }
-   
+
+    public function companies(){
+        return $this->hasMany(Company::class,'invoice_user');
+    }
 }

@@ -32,7 +32,6 @@
                                     <label>Choose Company</label>
                                     <select name="company_id" id="company_id" required class="select2"
                                         style="direction: ltr">
-                                        <option value="1">1</option>
                                         @foreach ($companies as $company) {}
                                             <option value="{{ $company->id }}"
                                                 {{ old('company_id') == $company->id ? 'selected' : '' }}>
@@ -79,7 +78,7 @@
         <div class="panel panel-default border-panel card-view">
             <div class="panel-heading">
                 <div class="pull-left">
-                    <h6 class="panel-title txt-dark">Salesmen </h6>
+                    <h6 class="panel-title txt-dark">Salesmen</h6>
                 </div>
                 <div class="clearfix"></div>
             </div><br>
