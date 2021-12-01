@@ -87,7 +87,7 @@ class CompaniesController extends Controller
         if ($company->save()) {
             return back()->with('success_msg', 'Company Added Successfully');
         } else {
-            return back()->withErrors(['error_msg' => 'Failed To Add Company']);
+            return back()->withErrors(['error_msg' => 'Failed To Add Company'])->withInput($request->input());
         }
     }
 
