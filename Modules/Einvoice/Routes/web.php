@@ -54,6 +54,7 @@ Route::prefix('einvoice')->middleware(['auth','isActive'])->group(function() {
     //<editor-fold>
     Route::get('Companies','CompaniesController@index');
     Route::post('Companies','CompaniesController@store');
+    Route::post('GetCompanyUserTypes','CompaniesController@getCompanyUserTypes');
 //    Route::get('VehicleTypes/{vehicleType}/edit','VehicleTypeController@edit');
 //    Route::put('VehicleTypes/{vehicleType}','VehicleTypeController@update');
     //Route::delete('VehicleTypes/{vehicleType}','VehicleTypeController@destroy');

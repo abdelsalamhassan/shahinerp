@@ -29,7 +29,7 @@
                             <div class="row">
                                 <div class="form-group col-md-3">
                                     <label>Choose Company</label>
-                                    <select name="company_id" id="company_id" required class="select2"
+                                    <select name="company_id" id="company_id" required class="optional"
                                         style="direction: ltr">
                                         <option value=""></option>
                                         @foreach ($companies as $company) {}

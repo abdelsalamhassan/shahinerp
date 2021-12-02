@@ -52,18 +52,6 @@
                                 </div>
                                 <div class="row">
                                     <div class="form-group col-md-3">
-                                        <label class="control-label mb-10 text-left">إسم العميل بالعربية</label>
-                                        <input name="name_ar" type="text" class="form-control input-sm" value="{{ old('name_ar') }}" required>
-                                    </div>
-                                    <div class="form-group col-md-3">
-                                        <label class="control-label mb-10 text-left">إسم العميل بالإنجليزية</label>
-                                        <input name="name_en" type="text" class="form-control input-sm" value="{{ old('name_en') }}" required>
-                                    </div>
-                                    <div class="form-group col-md-3">
-                                        <label class="control-label mb-10 text-left">هاتف</label>
-                                        <input name="phone_number" type="tel" class="form-control input-sm" value="{{ old('phone_number') }}" >
-                                    </div>
-                                    <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">نوع العميل</label>
                                         <div class="radio-list">
                                             <div class="radio-inline pl-0">
@@ -79,6 +67,18 @@
                                                 </span>
                                             </div>
                                         </div>
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label class="control-label mb-10 text-left">إسم العميل بالعربية</label>
+                                        <input name="name_ar" type="text" class="form-control input-sm" value="{{ old('name_ar') }}" required>
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label class="control-label mb-10 text-left">إسم العميل بالإنجليزية</label>
+                                        <input name="name_en" type="text" class="form-control input-sm" value="{{ old('name_en') }}" required>
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label class="control-label mb-10 text-left">هاتف</label>
+                                        <input name="phone_number" type="tel" class="form-control input-sm" value="{{ old('phone_number') }}" >
                                     </div>
                                 </div>
                                 <div class="row" id="div_individual_customer" >
@@ -98,11 +98,11 @@
                                 <div class="row hide" id="div_business_customer">
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">سجل تجارى</label>
-                                        <input name="cr_number" type="text" class="form-control input-sm" value="{{ old('cr_number') }}" required>
+                                        <input name="cr_number" id="cr_number" type="text" class="form-control input-sm" value="{{ old('cr_number') }}" required>
                                     </div>
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">رقم ضريبى</label>
-                                        <input name="vat_no" type="text" class="form-control input-sm" value="{{ old('vat_no') }}" required>
+                                        <input name="vat_no" id="vat_no" type="text" class="form-control input-sm" value="{{ old('vat_no') }}" required>
                                     </div>
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">شخص التواصل</label>
@@ -152,8 +152,8 @@
                     <div class="panel-body">
                         <div class="pills-struct mt-40">
                             <ul role="tablist" class="nav nav-pills" id="myTabs_6">
-                                <li class="" role="presentation"><a aria-expanded="false" data-toggle="tab" role="tab" id="individual_customers_tab_lnk" href="#individual_customers_tab">individual_customers</a></li>
-                                <li role="presentation" class="active"><a data-toggle="tab" id="business_customers_tab_lnk" role="tab" href="#business_customers_tab" aria-expanded="true">business_customers</a></li>
+                                <li class="" role="presentation"><a aria-expanded="false" data-toggle="tab" role="tab" id="individual_customers_tab_lnk" href="#individual_customers_tab">عملاء الأفراد</a></li>
+                                <li role="presentation" class="active"><a data-toggle="tab" id="business_customers_tab_lnk" role="tab" href="#business_customers_tab" aria-expanded="true">عملاء المنشآت</a></li>
                             </ul>
                             <div class="tab-content" id="customers_tab">
                                 <div id="individual_customers_tab" class="tab-pane fade" role="tabpanel">
@@ -164,49 +164,31 @@
                                                 <thead class="bg-primary txt-light">
                                                 <tr>
                                                     <th>#</th>
-                                                    <th>كود الشركة</th>
+                                                    <th>كود العميل</th>
+                                                    <th>إسم العميل</th>
+                                                    <th>تصنيف العميل</th>
                                                     <th>إسم الشركة</th>
-                                                    <th>سجل تجارى</th>
-                                                    <th>رقم ضريبى</th>
-                                                    <th>هاتف - فاكس</th>
-                                                    <th>موقع - إيميل</th>
-                                                    <th>شعار كامل</th>
-                                                    <th>شعار رمز</th>
-                                                    <th>علامة مائية</th>
-                                                    <th>مسلل الفواتير</th>
-                                                    <th>مسؤول الفوترة</th>
+                                                    <th>رقم الهاتف</th>
+                                                    <th>البريد الإلكترونى</th>
+                                                    <th>الإقامة أو الهوية</th>
+                                                    <th>الوظيفة</th>
+                                                    <th>محل العمل</th>
                                                 </tr>
                                                 </thead>
 
                                                 <tbody>
-                                                @forelse($companies as $company)
+                                                @forelse($iCustomers as $customer)
                                                     <tr>
                                                         <td>{{$loop->iteration}}</td>
-                                                        <td>{{$company->code}}</td>
-                                                        <td>{{$company->name_ar}}<br>{{$company->name_en}}</td>
-                                                        <td>{{$company->cr_number}}</td>
-                                                        <td>{{$company->vat_no}}</td>
-                                                        <td>Tel:{{$company->phone_number}}<br>Fax:{{$company->fax_number}}</td>
-                                                        <td><a href="{{$company->website}}">{{$company->website}}</a> <br> <a href="mailto:{{$company->email}}">{{$company->email}}</a></td>
-                                                        <td>@if($company->full_logo) <img class="img-responsive img-rounded" src="{{url(Storage::url($company->full_logo))}}" alt="">@endif</td>
-                                                        <td>@if($company->logo) <img class="img-responsive img-rounded"  src="{{Storage::url($company->logo)}}" alt="">@endif</td>
-                                                        <td>@if($company->watermark) <img class="img-responsive img-rounded"  src="{{Storage::url($company->watermark)}}" alt="">@endif</td>
-                                                        <td>{{$company->invoice_serial_start}}</td>
-                                                        <td>{{$company->invoicer->name}}</td>
-                                                    <!--                                            <td>
-                                                <a href="{{url('/vms')}}/StoreItemClassifications/{{$company->id}}/edit">
-                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-pencil"></i>
-                                                    </button>
-                                                </a>
-                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/StoreItemClassifications/{{$company->id}}">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
-                                                            <i class="fa fa-trash"></i>
-                                                        </button>
-                                                    </form>
-                                                </td>-->
+                                                        <td>{{$customer->code}}</td>
+                                                        <td>{{$customer->name_ar}}<br>{{$customer->name_en}}</td>
+                                                        <td>{{$customer->customer_type->name_ar}}<br>{{$customer->customer_type->name_en}}</td>
+                                                        <td>{{$customer->customer_type->company->name_ar}}<br>{{$customer->customer_type->company->name_en}}</td>
+                                                        <td>{{$customer->phone_number}}</td>
+                                                        <td><a href="mailto:{{$customer->email}}">{{$customer->email}}</a></td>
+                                                        <td>{{$customer->individual_customer->identification_number}}</td>
+                                                        <td>{{$customer->individual_customer->job_title}}</td>
+                                                        <td>{{$customer->individual_customer->work_place}}</td>
                                                     </tr>
                                                 @empty
                                                 @endforelse
@@ -223,49 +205,37 @@
                                                 <thead class="bg-primary txt-light">
                                                 <tr>
                                                     <th>#</th>
-                                                    <th>كود الشركة</th>
+                                                    <th>كود العميل</th>
+                                                    <th>إسم العميل</th>
+                                                    <th>تصنيف العميل</th>
                                                     <th>إسم الشركة</th>
+                                                    <th>رقم الهاتف</th>
+                                                    <th>البريد الإلكترونى</th>
                                                     <th>سجل تجارى</th>
                                                     <th>رقم ضريبى</th>
-                                                    <th>هاتف - فاكس</th>
-                                                    <th>موقع - إيميل</th>
-                                                    <th>شعار كامل</th>
-                                                    <th>شعار رمز</th>
-                                                    <th>علامة مائية</th>
-                                                    <th>مسلل الفواتير</th>
-                                                    <th>مسؤول الفوترة</th>
+                                                    <th>شخص التواصل</th>
+                                                    <th>الوظيفة</th>
+                                                    <th>رقم الهاتف</th>
+                                                    <th>البريد الإلكترونى</th>
                                                 </tr>
                                                 </thead>
 
                                                 <tbody>
-                                                @forelse($companies as $company)
+                                                @forelse($bCustomers as $customer)
                                                     <tr>
                                                         <td>{{$loop->iteration}}</td>
-                                                        <td>{{$company->code}}</td>
-                                                        <td>{{$company->name_ar}}<br>{{$company->name_en}}</td>
-                                                        <td>{{$company->cr_number}}</td>
-                                                        <td>{{$company->vat_no}}</td>
-                                                        <td>Tel:{{$company->phone_number}}<br>Fax:{{$company->fax_number}}</td>
-                                                        <td><a href="{{$company->website}}">{{$company->website}}</a> <br> <a href="mailto:{{$company->email}}">{{$company->email}}</a></td>
-                                                        <td>@if($company->full_logo) <img class="img-responsive img-rounded" src="{{url(Storage::url($company->full_logo))}}" alt="">@endif</td>
-                                                        <td>@if($company->logo) <img class="img-responsive img-rounded"  src="{{Storage::url($company->logo)}}" alt="">@endif</td>
-                                                        <td>@if($company->watermark) <img class="img-responsive img-rounded"  src="{{Storage::url($company->watermark)}}" alt="">@endif</td>
-                                                        <td>{{$company->invoice_serial_start}}</td>
-                                                        <td>{{$company->invoicer->name}}</td>
-                                                    <!--                                            <td>
-                                                <a href="{{url('/vms')}}/StoreItemClassifications/{{$company->id}}/edit">
-                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-pencil"></i>
-                                                    </button>
-                                                </a>
-                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/StoreItemClassifications/{{$company->id}}">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
-                                                            <i class="fa fa-trash"></i>
-                                                        </button>
-                                                    </form>
-                                                </td>-->
+                                                        <td>{{$customer->code}}</td>
+                                                        <td>{{$customer->name_ar}}<br>{{$customer->name_en}}</td>
+                                                        <td>{{$customer->customer_type->name_ar}}<br>{{$customer->customer_type->name_en}}</td>
+                                                        <td>{{$customer->customer_type->company->name_ar}}<br>{{$customer->customer_type->company->name_en}}</td>
+                                                        <td>{{$customer->phone_number}}</td>
+                                                        <td><a href="mailto:{{$customer->email}}">{{$customer->email}}</a></td>
+                                                        <td>{{$customer->business_customer->cr_number}}</td>
+                                                        <td>{{$customer->business_customer->vat_no}}</td>
+                                                        <td>{{$customer->business_customer->contact_person_name}}</td>
+                                                        <td>{{$customer->business_customer->contact_person_job}}</td>
+                                                        <td>{{$customer->business_customer->contact_person_phone}}</td>
+                                                        <td><a href="mailto:{{$customer->business_customer->contact_person_email}}">{{$customer->business_customer->contact_person_email}}</a></td>
                                                     </tr>
                                                 @empty
                                                 @endforelse
@@ -289,8 +259,58 @@
 
 @section('addScripts')
     <script>
-        /*$(document).ready(function(){
-            $('button.frm_del_vClassification_submit').click(function(){
+        $(document).ready(function(){
+            $('input[name="is_individual"][value="1"]').trigger('change');
+            $('input[name="is_individual"]').change(function(){
+                const isIndividual = $('input[name="is_individual"]:checked').val();
+                if(isIndividual==1){
+                    $('div#div_business_customer').slideUp().addClass('hide');
+                    $('div#div_business_customer input').attr('disabled',true);
+                    $('div#div_individual_customer').removeClass('hide').slideDown();
+                    $('div#div_individual_customer input').attr('disabled',false);
+                }else{
+                    $('div#div_individual_customer').slideUp('slow').addClass();
+                    $('div#div_individual_customer input').attr('disabled',true);
+                    $('div#div_business_customer').removeClass('hide').slideDown();
+                    $('div#div_business_customer input').attr('disabled',false);
+                }
+            });
+
+
+            $('select#company_id').change(function(){
+                const company   = $(this).val();
+                const csrf      = $('meta[name="csrf-token"]').attr('content');
+                const blockElm  = $(this).closest('div.form-wrap');
+                $('select#customer_type_id').empty();
+                $.ajax({
+                    url : sys_base_url+'/einvoice/GetCompanyUserTypes',
+                    type: 'POST',
+                    dataType: 'json',
+                    data: {
+                        _token      : csrf,
+                        company_id   : company
+                    },
+                    beforeSend: function() {
+                        blockElement(blockElm);
+                    },
+                    success: function(result){
+                        if(result.status){
+                            for(idx in result.customerTypes){
+                                $('select#customer_type_id').append('<option value="'+result.customerTypes[idx].id+'">'+result.customerTypes[idx].name_ar+'</option>');
+                            }
+                        }else{
+                            showError('Error',result.message);
+                        }
+                    },
+                    error:function(reqObject,errStatus,errThrown){
+                        showError('Unexpected Error','Code('+errStatus+') : '+errThrown+', Please Contact System Admin.');
+                    },
+                    complete:function(){
+                        $(blockElm).unblock();
+                    }
+                });
+            });
+            /*$('button.frm_del_vClassification_submit').click(function(){
                 var clickedButton = $(this);
                 swal({
                     title: "{{__('vms::vehicle.delete_query')}}",
@@ -308,7 +328,7 @@
                         return false;
                     }
                 });
-            });
-        });*/
+            });*/
+        });
     </script>
 @endsection

@@ -5,7 +5,9 @@ namespace Modules\Einvoice\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Validator;
 use Modules\Einvoice\Entities\Company;
 use Modules\Management\Entities\User;
 
@@ -88,6 +90,38 @@ class CompaniesController extends Controller
             return back()->with('success_msg', 'Company Added Successfully');
         } else {
             return back()->withErrors(['error_msg' => 'Failed To Add Company'])->withInput($request->input());
+        }
+    }
+
+
+    public function getCompanyUserTypes(Request $request){
+//        if(!Auth::user()->hasPermission('Units','Read')){
+//            abort(403);
+//        }
+        if($request->ajax()){
+            $status     = 0;
+            $message    = '';
+
+            $validator = Validator::make($request->all(), [
+                'company_id' => 'required|integer|exists:companies,id'
+            ]);
+            if($validator->fails()){
+                $message    = 'Invalid Input Data';
+                $errors     = $validator->errors();
+                return response()->json(compact(['status','message','errors']));
+            }
+
+            $company        = Company::findOrFail($request->company_id);
+            $customerTypes  = $company->customer_types;
+            if(count($customerTypes)){
+                $status  = 1;
+                $message = 'Data has been retrieved successfully';
+            }else{
+                $message = 'Data has not been found';
+            }
+            return response()->json(compact(['status','message','customerTypes']));
+        }else{
+            abort(404);
         }
     }
 

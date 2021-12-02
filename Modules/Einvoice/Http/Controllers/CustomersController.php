@@ -2,10 +2,16 @@
 
 namespace Modules\Einvoice\Http\Controllers;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Modules\Einvoice\Entities\Company;
+use Modules\Einvoice\Entities\Customer;
+use Modules\Einvoice\Entities\BusinessCustomer;
+use Modules\Einvoice\Entities\IndividualCustomer;
 
 class CustomersController extends Controller
 {
@@ -16,19 +22,15 @@ class CustomersController extends Controller
     public function index()
     {
         $pageTitle  ="";
-        $companies  = Company::all();
-        return view('einvoice::customers',compact('pageTitle','companies'));
+        $companies  = auth()->user()->companies;
+        $iCustomers = Customer::whereHas('customer_type.company', function (Builder $query) {
+            $query->where('invoice_user', Auth::id());
+        })->whereHas('individual_customer')->with(['customer_type.company','individual_customer'])->get();
+        $bCustomers = Customer::whereHas('customer_type.company', function (Builder $query) {
+            $query->where('invoice_user', Auth::id());
+        })->whereHas('business_customer')->with(['customer_type.company','business_customer'])->get();
+        return view('einvoice::customers',compact('pageTitle','companies','iCustomers','bCustomers'));
     }
-
-    /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
-    public function create()
-    {
-        return view('einvoice::create');
-    }
-
     /**
      * Store a newly created resource in storage.
      * @param Request $request
@@ -36,7 +38,68 @@ class CustomersController extends Controller
      */
     public function store(Request $request)
     {
-        //
+//        dd($request->all());
+        $request->validate([
+            'customer_type_id'  => 'required|integer|exists:customer_types,id',
+            'code'              => 'required|string|max:190',
+            'name_ar'           => 'required|string|max:190',
+            'name_en'           => 'required|string|max:190',
+            'phone_number'      => 'required|string|max:190',
+            'email'             => 'required|email|max:190',
+            'is_individual'     => 'required|boolean|max:190',
+
+            //Rules For Individual Customer
+            'identification_number' => 'required_if:is_individual,1|string|max:190',
+            'job_title'             => 'required_if:is_individual,1|string|max:190',
+            'work_place'            => 'required_if:is_individual,1|string|max:190',
+
+            //Rules For Business Customer
+            'cr_number'             => 'required_if:is_individual,0|string|max:190',
+            'vat_no'                => 'required_if:is_individual,0|string|max:190',
+            'contact_person_name'   => 'required_if:is_individual,0|string|max:190',
+            'contact_person_job'    => 'required_if:is_individual,0|string|max:190',
+            'contact_person_phone'  => 'required_if:is_individual,0|string|max:190',
+            'contact_person_email'  => 'required_if:is_individual,0|email|max:190',
+        ]);
+        $customer = new Customer([
+            'customer_type_id'  => $request->customer_type_id,
+            'code'              => $request->code,
+            'name_ar'           => $request->name_ar,
+            'name_en'           => $request->name_en,
+            'phone_number'      => $request->phone_number,
+            'email'             => $request->email,
+            'is_individual'     => $request->is_individual,
+            'created_by'        => auth()->user()->id,
+        ]);
+        try{
+            DB::beginTransaction();
+            $customer->save();
+
+            if(!$request->is_individual){
+                $customer->business_customer()->save(new BusinessCustomer([
+                    'cr_number'             => $request->cr_number,
+                    'vat_no'                => $request->vat_no,
+                    'contact_person_name'   => $request->contact_person_name,
+                    'contact_person_job'    => $request->contact_person_job,
+                    'contact_person_phone'  => $request->contact_person_phone,
+                    'contact_person_email'  => $request->contact_person_email
+                ]));
+
+            }else{
+                $customer->individual_customer()->save(new IndividualCustomer([
+                    'identification_number' => $request->identification_number,
+                    'job_title'             => $request->job_title,
+                    'work_place'            => $request->work_place,
+                ]));
+            }
+            DB::commit();
+
+            return back()->with('success_msg', 'Customer Added Successfully');
+        }catch (Exception $e){
+            DB::rollBack();
+            return back()->withErrors(['error_msg' => 'Failed To Add Customer'])->withInput($request->input());
+        }
+        return back()->withErrors(['error_msg' => 'Failed To Add Customer'])->withInput($request->input());
     }
 
     /**

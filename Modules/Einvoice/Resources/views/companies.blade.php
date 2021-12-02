@@ -157,20 +157,6 @@
                                             <td>@if($company->watermark) <img class="img-responsive img-rounded"  src="{{Storage::url($company->watermark)}}" alt="">@endif</td>
                                             <td>{{$company->invoice_serial_start}}</td>
                                             <td>{{$company->invoicer->name}}</td>
-<!--                                            <td>
-                                                <a href="{{url('/vms')}}/StoreItemClassifications/{{$company->id}}/edit">
-                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-pencil"></i>
-                                                    </button>
-                                                </a>
-                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/StoreItemClassifications/{{$company->id}}">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
-                                                        <i class="fa fa-trash"></i>
-                                                    </button>
-                                                </form>
-                                            </td>-->
                                         </tr>
                                     @empty
                                     @endforelse
