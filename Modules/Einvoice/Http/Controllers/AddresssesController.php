@@ -25,7 +25,7 @@ class AddresssesController extends Controller
         $countries = Country::all();
         $cities = City::all();
         $addresses = Address::with('country' , 'city','addressable')->get();
-        
+
         return view('einvoice::addresses.index', compact('countries', 'cities', 'pageTitle', 'addresses'));
     }
 
@@ -135,12 +135,10 @@ class AddresssesController extends Controller
             $addressable_type = Company:: where('invoice_user', Auth::id())->get();
 
         } elseif ($request->addressable_type == 0) {
-            // $addressable_type = Customer::whereHas('customer_type', function(Builder $builder){
-            //      $builder->whereHas('company' , function(Builder $query){
-            //          $query->where('invoice_user', Auth::id());
-            //      });
-            // });
-            $addressable_type = Customer::all();
+             $addressable_type = Customer::whereHas('customer_type.company', function(Builder $builder){
+                 $builder->where('invoice_user', Auth::id());
+             })->get();
+//            $addressable_type = Customer::all();
         }
 
         return response()->json($addressable_type);
