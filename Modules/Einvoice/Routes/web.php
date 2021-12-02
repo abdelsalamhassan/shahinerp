@@ -48,6 +48,9 @@ Route::prefix('einvoice')->middleware(['auth','isActive'])->group(function() {
     Route::put('/addresses/{addresse}', 'AddresssesController@update');
     Route::delete('/addresses/{addresse}', 'AddresssesController@destroy');
 
+    Route::post('/addresses/type', 'AddresssesController@addressType');
+    Route::post('/addresses//city/by/country', 'AddresssesController@cityByCountry');
+
 
 
 

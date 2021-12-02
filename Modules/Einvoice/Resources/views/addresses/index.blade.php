@@ -32,13 +32,14 @@
                                     <label>Choose Addrese Type</label>
                                     <select name="addressable_type" id="addressable_type" required class="select2"
                                         style="direction: ltr">
+                                        <option value=""></option>
                                         <option value="1">Company</option>
                                         <option value="0">Customer</option>
 
                                     </select>
                                 </div>
 
-                               <div class="form-group col-md-4">
+                                <div class="form-group col-md-4">
                                     <label>Choose Addressable</label>
                                     <select name="addressable_id" id="addressable_id" required class="select2"
                                         style="direction: ltr">
@@ -68,8 +69,8 @@
                                         <option value=""></option>
                                         @foreach ($cities as $city) {}
                                             <option value="{{ $city->id }}"
-                                                {{ old('country_id') == $city->id ? 'selected' : '' }}>
-                                                {{ $country->city_name_en }}</option>
+                                                {{ old('city_id') == $city->id ? 'selected' : '' }}>
+                                                {{ $city->city_name_en }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -99,8 +100,8 @@
 
                                 <div class="form-group col-md-4">
                                     <label for="po_box_number ">Post Office Box Number </label>
-                                    <input type="text" name="po_box_number " class="form-control input-sm"
-                                        value="{{ old('po_box_number ') }}">
+                                    <input type="text" name="po_box_number" class="form-control input-sm"
+                                        value="{{ old('po_box_number') }}">
                                 </div>
 
                                 <div class="form-group col-md-4">
@@ -117,8 +118,6 @@
                                 </div>
                             </div>
 
-
-
                     </div>
                     </form>
                 </div>
@@ -128,12 +127,12 @@
     </div>
 
 
-  <div class="col-sm-12">
+    <div class="col-sm-12">
 
         <div class="panel panel-default border-panel card-view">
             <div class="panel-heading">
                 <div class="pull-left">
-                    <h6 class="panel-title txt-dark">Addrese </h6>
+                    <h6 class="panel-title txt-dark">Addresses </h6>
                 </div>
                 <div class="clearfix"></div>
             </div><br>
@@ -142,58 +141,63 @@
                 <div class="panel-body">
                     <div class="table-wrap">
                         <div class="table-responsive">
-                            <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
+                            <table id="datable_1"
+                                class="table table-condensed table-hover table-bordered display txt-center">
                                 <thead class="bg-primary txt-light">
-                                <tr>
-                                    <th>Addressable</th>
-                                    <th>Addrese Type</th>
-                                    <th>Country</th>
-                                    <th>City</th>
-                                    <th>District Name</th>
-                                    <th>Street Name</th>
-                                    <th>Building Number</th>
-                                    <th>Postal Code</th>
-                                    <th>Post Office Box Number</th>
-                                    <th>Other Ref</th>
-                                    <th>Added By</th>
-                                    <th>Options</th>
-                                </tr>
+                                    <tr>
+                                        <th>#</th>
+
+                                        <th>
+                                           Company / Customer
+                                        </th>
+                                        <th>Country</th>
+                                        <th>City</th>
+                                        <th>District Name</th>
+                                        <th>Street Name</th>
+                                        <th>Building Number</th>
+                                        <th>Postal Code</th>
+                                        <th>Post Office Box Number</th>
+                                        <th>Other Ref</th>
+                                        {{-- <th>Added By</th> --}}
+                                        <th>Options</th>
+                                    </tr>
                                 </thead>
 
                                 <tbody>
-                                @forelse($addresses as $addrese)
-                                    <tr>
-                                        {{-- <td>{{$loop->iteration}}</td> --}}
-                                        {{-- <td>{{$addrese-> }}</td>
-                                        <td>{{$addrese-> }}</td>
-                                        <td>{{$addrese-> }}</td>
-                                        <td>{{$addrese-> }}</td>
-                                        <td>{{$addrese-> }}</td>
-                                        <td>{{$addrese-> }}</td>
-                                        <td>{{$addrese-> }}</td>
-                                        <td>{{$addrese-> }}</td>
-                                        <td>{{$addrese-> }}</td>
-                                        <td>{{$addrese-> }}</td> --}}
+                                    @forelse($addresses as $addrese)
+                                        <tr>
+                                       <td>{{$loop->iteration}}</td>
+                                       <td>{{$addrese->addressable->name_ar}}</td>
+                                        <td>{{$addrese->country->ar_country}}</td>
+                                        <td>{{$addrese->city->city_name_ar}}</td>
+                                        <td>{{$addrese-> district_name}}</td>
+                                        <td>{{$addrese-> street_name }}</td>
+                                        <td>{{$addrese-> building_number}}</td>
+                                        <td>{{$addrese-> postal_code}}</td>
+                                        <td>{{$addrese-> po_box_number}}</td>
+                                        <td>{{$addrese-> other_ref_id}}</td>
+                                        {{-- <td>{{$addrese->user->name}}</td> --}}
 
+                                            <td>
 
-                                        <td>
-
-                                            <a href="{{url('/einvoice')}}/addresses/{{$addrese->id}}/edit">
-                                                <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                                    <i class="fa fa-pencil"></i>
-                                                </button>
-                                            </a>
-                                            <form class="inline-block frm_del_vClassification" method="post" action="{{url('/einvoice')}}/addresses/{{$addrese->id}}">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm destroy">
-                                                    <i class="fa fa-trash"></i>
-                                                </button>
-                                            </form>
-                                        </td>
-                                    </tr>
-                                @empty
-                                @endforelse
+                                                <a href="{{ url('/einvoice') }}/addresses/{{ $addrese->id }}/edit">
+                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                                        <i class="fa fa-pencil"></i>
+                                                    </button>
+                                                </a>
+                                                <form class="inline-block frm_del_vClassification" method="post"
+                                                    action="{{ url('/einvoice') }}/addresses/{{ $addrese->id }}">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="button"
+                                                        class="btn btn-danger btn-icon-anim btn-square btn-xsm destroy">
+                                                        <i class="fa fa-trash"></i>
+                                                    </button>
+                                                </form>
+                                            </td>
+                                        </tr>
+                                    @empty
+                                    @endforelse
                                 </tbody>
                             </table>
                         </div>
@@ -209,13 +213,11 @@
 
 
 
-@endsection
-
 @section('addCustomScripts')
     <script>
-        $(document).ready(function(){
+        $(document).ready(function() {
 
-            $('body').on('click','button.destroy',function () {
+            $('body').on('click', 'button.destroy', function() {
                 var clickedButton = $(this);
                 swal({
                     title: "هل تريد حقا حذف العنصر ؟",
@@ -226,14 +228,51 @@
                     confirmButtonText: "حذف العنصر",
                     cancelButtonText: "إلغاء",
                     closeOnConfirm: false
-                }, function(isConfirmed){
-                    if(isConfirmed){
+                }, function(isConfirmed) {
+                    if (isConfirmed) {
                         clickedButton.closest('form').submit();
-                    }else{
+                    } else {
                         return false;
                     }
                 });
             });
         });
+
+
+
+
+          $(document).ready(function() {
+
+            $(document).on('change', '#addressable_type', function() {
+                var addressable_type = $("#addressable_type").val();
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{ url('/einvoice') }}/addresses/type",
+                    dataType: 'json',
+                    type: 'POST',
+                    data: {
+                        addressable_type: addressable_type,
+                    },
+                    success: function(res) {
+                        $("#addressable_id").empty();
+                        $.each(res, function(key, value) {
+                            $('#addressable_id').append($("<option/>", {
+                                value: value.id,
+                                text: value.name_ar,
+                            }));
+                        });
+                    },
+                    error: function() {
+
+                    }
+                });
+            });
+
+        });
+
+
+
     </script>
-    @stop
+@stop

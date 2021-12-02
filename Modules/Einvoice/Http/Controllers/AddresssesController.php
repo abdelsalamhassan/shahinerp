@@ -9,6 +9,9 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Modules\Einvoice\Entities\Address;
+use Modules\Einvoice\Entities\Company;
+use Modules\Einvoice\Entities\Customer;
+use Illuminate\Database\Eloquent\Builder;
 
 class AddresssesController extends Controller
 {
@@ -21,7 +24,8 @@ class AddresssesController extends Controller
         $pageTitle = 'Addresses';
         $countries = Country::all();
         $cities = City::all();
-        $addresses = Address::all();
+        $addresses = Address::with('country' , 'city','addressable')->get();
+        
         return view('einvoice::addresses.index', compact('countries', 'cities', 'pageTitle', 'addresses'));
     }
 
@@ -56,8 +60,9 @@ class AddresssesController extends Controller
         ]);
         $addresses = new Address();
 
+        // $addresses->addressable_type = $request->addressable_type;
         $addresses->addressable_id = $request->addressable_id;
-        $addresses->addressable_type = $request->addressable_type;
+
         $addresses->country_id = $request->country_id;
         $addresses->city_id = $request->city_id;
         $addresses->district_name = $request->district_name;
@@ -67,6 +72,12 @@ class AddresssesController extends Controller
         $addresses->po_box_number = $request->po_box_number;
         $addresses->other_ref_id = $request->other_ref_id;
         $addresses->created_by = Auth::id();
+
+        if ( $request->addressable_type== 1) {
+             $addresses->addressable_type = "Company";
+        } elseif ($addresses->addressable_type == 0) {
+            $addresses->addressable_type = "Customer";
+        }
 
         if ($addresses->save()) {
             return back()->with('success_msg', 'تمت عملية الإضافة بنجاح');
@@ -116,4 +127,24 @@ class AddresssesController extends Controller
     {
         //
     }
+
+    public function addressType(Request $request)
+    {
+
+        if ($request->addressable_type == 1) {
+            $addressable_type = Company:: where('invoice_user', Auth::id())->get();
+
+        } elseif ($request->addressable_type == 0) {
+            // $addressable_type = Customer::whereHas('customer_type', function(Builder $builder){
+            //      $builder->whereHas('company' , function(Builder $query){
+            //          $query->where('invoice_user', Auth::id());
+            //      });
+            // });
+            $addressable_type = Customer::all();
+        }
+
+        return response()->json($addressable_type);
+
+    }
+
 }

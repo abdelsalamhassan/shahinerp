@@ -2,9 +2,10 @@
 
 namespace Modules\Einvoice\Entities;
 
+use Modules\Management\Entities\User;
+use Modules\Einvoice\Entities\Address;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Modules\Management\Entities\User;
 
 class Company extends Model
 {
@@ -63,4 +64,11 @@ class Company extends Model
 	{
 		return $this->hasMany(Service::class);
 	}
+
+     public function addresses()
+    {
+        return $this->morphMany('Modules\Einvoice\Entities\Address','addressable');
+    }
+
+
 }
