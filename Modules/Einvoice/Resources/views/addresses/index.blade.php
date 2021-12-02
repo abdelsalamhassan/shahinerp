@@ -27,17 +27,20 @@
                             @method('POST')
 
                             <div class="row">
-                                <div class="form-group col-md-4">
-                                    <label>Choose Addressable</label>
-                                    <select name="addressable_id" id="addressable_id" required class="select2"
-                                        style="direction: ltr">
-                                        <option value=""></option>
 
-                                    </select>
-                                </div>
                                 <div class="form-group col-md-4">
                                     <label>Choose Addrese Type</label>
                                     <select name="addressable_type" id="addressable_type" required class="select2"
+                                        style="direction: ltr">
+                                        <option value="1">Company</option>
+                                        <option value="0">Customer</option>
+
+                                    </select>
+                                </div>
+
+                               <div class="form-group col-md-4">
+                                    <label>Choose Addressable</label>
+                                    <select name="addressable_id" id="addressable_id" required class="select2"
                                         style="direction: ltr">
                                         <option value=""></option>
 
@@ -56,9 +59,6 @@
                                         @endforeach
                                     </select>
                                 </div>
-
-                            </div>
-                            <div class="row">
 
 
                                 <div class="form-group col-md-4">
@@ -86,11 +86,6 @@
                                         value="{{ old('street_name') }}">
                                 </div>
 
-                            </div>
-
-
-
-                            <div class="row">
                                 <div class="form-group col-md-4">
                                     <label for="building_number">Building Number</label>
                                     <input type="text" name="building_number" class="form-control input-sm"
@@ -108,8 +103,6 @@
                                         value="{{ old('po_box_number ') }}">
                                 </div>
 
-                            </div>
-                            <div class="row">
                                 <div class="form-group col-md-4">
                                     <label for="other_ref_id">Other Ref</label>
                                     <input type="text" name="other_ref_id" class="form-control input-sm"
@@ -214,6 +207,9 @@
 
 @stop
 
+
+
+@endsection
 
 @section('addCustomScripts')
     <script>
