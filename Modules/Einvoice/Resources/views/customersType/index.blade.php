@@ -28,7 +28,7 @@
 
                             <div class="row">
                                 <div class="form-group col-md-3">
-                                    <label>Choose Company</label>
+                                    <label> {{ __('einvoice::einvoice.chooseCompany')}}</label>
                                     <select name="company_id" id="company_id" required class="optional"
                                         style="direction: ltr">
                                         <option value=""></option>
@@ -41,20 +41,20 @@
                                 </div>
 
                                 <div class="form-group col-md-3">
-                                    <label for="code">Code</label>
+                                    <label for="code"> {{ __('einvoice::einvoice.code')}}</label>
                                     <input type="text" name="code" class="form-control input-sm"
                                         value="{{ old('code') }}">
                                 </div>
 
                                 <div class="form-group col-md-3">
-                                    <label for="name_ar">Name Ar</label>
+                                    <label for="name_ar"> {{ __('einvoice::einvoice.nameAr')}}</label>
                                     <input type="text" name="name_ar" class="form-control input-sm"
                                         value="{{ old('name_ar') }}">
                                 </div>
 
 
                                 <div class="form-group col-md-3">
-                                    <label for="name_en">Name En</label>
+                                    <label for="name_en"> {{ __('einvoice::einvoice.nameEn')}}</label>
                                     <input type="text" name="name_en" class="form-control input-sm"
                                         value="{{ old('name_en') }}">
                                 </div>
@@ -64,7 +64,7 @@
 
                                 <div class="form-group pt-20 col-md-3">
                                     <button type="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button">
-                                        Add
+                                       {{ __('einvoice::einvoice.add')}}
                                     </button>
                                 </div>
 
@@ -80,7 +80,7 @@
         <div class="panel panel-default border-panel card-view">
             <div class="panel-heading">
                 <div class="pull-left">
-                    <h6 class="panel-title txt-dark">Customers </h6>
+                    <h6 class="panel-title txt-dark">{{ __('einvoice::einvoice.customersType')}} </h6>
                 </div>
                 <div class="clearfix"></div>
             </div><br>
@@ -95,12 +95,12 @@
                                     <tr>
 
                                         <th>#</th>
-                                        <th>Company</th>
-                                        <th>Code</th>
-                                        <th> Arabic Name</th>
-                                        <th> English Name</th>
+                                        <th> {{ __('einvoice::einvoice.company')}}</th>
+                                        <th> {{ __('einvoice::einvoice.code')}}</th>
+                                        <th>  {{ __('einvoice::einvoice.nameAr')}}</th>
+                                        <th>  {{ __('einvoice::einvoice.nameEn')}}</th>
                                         {{-- <th>Added By</th> --}}
-                                        <th>Options</th>
+                                        <th> {{ __('einvoice::einvoice.options')}}</th>
                                     </tr>
                                 </thead>
 

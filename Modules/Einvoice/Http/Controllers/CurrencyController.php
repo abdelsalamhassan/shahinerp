@@ -6,7 +6,6 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
-use Modules\Einvoice\Entities\Company;
 use Modules\Einvoice\Entities\Currency;
 
 class CurrencyController extends Controller
@@ -19,10 +18,9 @@ class CurrencyController extends Controller
     {
         $pageTitle = "Currency";
 
-
         $currencies = Currency::all();
 
-        return view('einvoice::currencies.index', compact( 'pageTitle','currencies'));
+        return view('einvoice::currencies.index', compact('pageTitle', 'currencies'));
 
     }
 
@@ -43,24 +41,28 @@ class CurrencyController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'is_default' => 'required',
+            'is_default' => '',
             'code_en' => 'required',
             'code_ar' => 'required',
             'name_ar' => 'required',
             'name_en' => 'required',
         ]);
 
-
         $currencies = new Currency();
-        $currencies-> is_default = $request->is_default;
-        $currencies->  code_en  = $request->code_en;
-        $currencies->  code_ar  = $request->code_ar;
-        $currencies->  name_ar  = $request->name_ar;
-        $currencies->  name_en  = $request->name_en;
+
+        $currencies->code_en = $request->code_en;
+        $currencies->code_ar = $request->code_ar;
+        $currencies->name_ar = $request->name_ar;
+        $currencies->name_en = $request->name_en;
         $currencies->created_by = Auth::id();
 
+        if ($request->has('is_default')) {
+           $currencies->is_default = true;
 
+        } else {
+          $currencies->is_default = false;
 
+        }
 
         if ($currencies->save()) {
             return back()->with('success_msg', 'تمت عملية الإضافة بنجاح');
