@@ -1,0 +1,249 @@
+@extends('layouts.main')
+
+@section('pageContent')
+    <!-- Form Row -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="panel panel-default card-view border-panel">
+                <div class="refresh-container">
+                    <div class="la-anim-1"></div>
+                </div>
+                <div class="panel-heading">
+                    <div class="pull-left">
+                        <h6 class="panel-title txt-dark">إضافة فاتورة</h6>
+                    </div>
+                    <div class="pull-right">
+                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
+                            <i class="zmdi zmdi-chevron-down"></i>
+                            <i class="zmdi zmdi-chevron-up"></i>
+                        </a>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                <div  id="collapse_1" class="panel-wrapper collapse in">
+                    <div  class="panel-body">
+                        <div class="form-wrap">
+                            <form action="{{url('/einvoice')}}/Invoices" method="post">
+                                @csrf
+                                <div class="row">
+                                    <div class="form-group col-md-3">
+                                        <label>إسم الشركة</label>
+                                        <select name="company_id" id="company_id" required class="optional" style="direction: ltr" required>
+                                            <option value=""></option>
+                                            @foreach ($companies as $company)
+                                            <option value="{{ $company->id }}" {{ old('company_id') == $company->id ? 'selected' : '' }}>{{ $company->name_ar }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label>تصنيف العميل</label>
+                                        <select name="customer_type_id" id="customer_type_id" required class="optional" style="direction: ltr">
+
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label>إسم العميل</label>
+                                        <select name="customer_id" id="customer_id" required class="optional" style="direction: ltr">
+
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label>إسم المندوب</label>
+                                        <select name="salesman_id" id="salesman_id" class="optional" style="direction: ltr">
+
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="form-group col-md-3">
+                                        <label class="control-label mb-10 text-left">رقم ألفا للفاتورة</label>
+                                        <input name="alpha_serial_number" type="text" class="form-control input-sm" value="{{ old('alpha_serial_number') }}" required>
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label class="control-label mb-10 text-left">تاريخ الإصدار</label>
+                                        <input name="issue_date" type="date" readonly class="form-control input-sm" value="{{ date('Y-m-d') }}" required>
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label class="control-label mb-10 text-left">تاريخ التوريد</label>
+                                        <input name="supply_date" type="date" class="form-control input-sm" value="{{ old('supply_date') }}" >
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="form-group mt-30 col-md-2">
+                                        <button type="submit" class="btn btn-primary btn-icon-anim">
+                                            <i class="fa fa-floppy-o"></i>
+                                            حفظ البيانات
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /Form Row -->
+
+    <!-- DataTable Row -->
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="panel panel-default border-panel card-view">
+                <div class="panel-heading">
+                    <div class="pull-left">
+                        <h6 class="panel-title txt-dark">قائمة الفواتير</h6>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+                <div class="panel-wrapper collapse in">
+                    <div class="panel-body">
+                        <div class="table-wrap">
+                            <div class="table-responsive">
+                                <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
+                                    <thead class="bg-primary txt-light">
+                                    <tr>
+                                        <th>#</th>
+                                        <th>مسلسل</th>
+                                        <th>إسم العميل</th>
+                                        <th>تصنيف العميل</th>
+                                        <th>إسم الشركة</th>
+                                        <th>رقم ألفا</th>
+                                        <th>تاريخ الفاتورة</th>
+                                        <th>تاريخ التوريد</th>
+                                        <th>قيمة الفاتورة</th>
+                                        <th>الخيارات</th>
+                                    </tr>
+                                    </thead>
+
+                                    <tbody>
+                                    @forelse($invoices as $invoice)
+                                        <tr>
+                                            <td>{{$loop->iteration}}</td>
+                                            <td>{{$invoice->serial_number}}</td>
+                                            <td>{{$invoice->customer->name_ar}}</td>
+                                            <td>{{$invoice->customer->customer_type->name_ar}}</td>
+                                            <td>{{$invoice->customer->customer_type->company->name_ar}}</td>
+                                            <td>{{$invoice->alpha_serial_number}}</td>
+                                            <td>{{$invoice->issue_date}}</td>
+                                            <td>{{$invoice->supply_date}}</td>
+                                            <td>{{$invoice->total_amount}}</td>
+                                            <td>
+                                                <a href="{{url('/einvoice')}}/Invoices/{{$invoice->id}}" target="_blank">
+                                                    <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
+                                                        <i class="fa fa-folder-open"></i>
+                                                    </button>
+                                                </a>
+                                            </td>
+                                        </tr>
+                                    @empty
+                                    @endforelse
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /DataTable Row -->
+@endsection
+
+@section('addScripts')
+    <script>
+        $(document).ready(function(){
+            $('select#company_id').change(function(){
+                const company   = $(this).val();
+                const csrf      = $('meta[name="csrf-token"]').attr('content');
+                const blockElm  = $(this).closest('div.form-wrap');
+                $('select#customer_type_id').empty();
+                $('select#customer_type_id').append('<option value=""></option>');
+                $('select#salesman_id').empty();
+                $('select#salesman_id').append('<option value=""></option>');
+                $.ajax({
+                    url : sys_base_url+'/einvoice/GetCompanyUserTypes',
+                    type: 'POST',
+                    dataType: 'json',
+                    data: {
+                        _token      : csrf,
+                        company_id   : company
+                    },
+                    beforeSend: function() {
+                        blockElement(blockElm);
+                    },
+                    success: function(result){
+                        if(result.status){
+                            for(idx in result.customerTypes){
+                                $('select#customer_type_id').append('<option value="'+result.customerTypes[idx].id+'">'+result.customerTypes[idx].name_ar+'</option>');
+                            }
+                            for(idx in result.salesmen){
+                                $('select#salesman_id').append('<option value="'+result.salesmen[idx].id+'">'+result.salesmen[idx].name_ar+'</option>');
+                            }
+                        }else{
+                            showError('Error',result.message);
+                        }
+                    },
+                    error:function(reqObject,errStatus,errThrown){
+                        showError('Unexpected Error','Code('+errStatus+') : '+errThrown+', Please Contact System Admin.');
+                    },
+                    complete:function(){
+                        $(blockElm).unblock();
+                    }
+                });
+            });
+            $('select#customer_type_id').change(function(){
+                const type      = $(this).val();
+                const csrf      = $('meta[name="csrf-token"]').attr('content');
+                const blockElm  = $(this).closest('div.form-wrap');
+                $('select#customer_id').empty();
+                $('select#customer_id').append('<option value=""></option>');
+                $.ajax({
+                    url : sys_base_url+'/einvoice/GetCustomers',
+                    type: 'POST',
+                    dataType: 'json',
+                    data: {
+                        _token  : csrf,
+                        type_id : type
+                    },
+                    beforeSend: function() {
+                        blockElement(blockElm);
+                    },
+                    success: function(result){
+                        if(result.status){
+                            for(idx in result.customers){
+                                $('select#customer_id').append('<option value="'+result.customers[idx].id+'">'+result.customers[idx].name_ar+'</option>');
+                            }
+                        }else{
+                            showError('Error',result.message);
+                        }
+                    },
+                    error:function(reqObject,errStatus,errThrown){
+                        showError('Unexpected Error','Code('+errStatus+') : '+errThrown+', Please Contact System Admin.');
+                    },
+                    complete:function(){
+                        $(blockElm).unblock();
+                    }
+                });
+            });
+            /*$('button.frm_del_vClassification_submit').click(function(){
+                var clickedButton = $(this);
+                swal({
+                    title: "{{__('vms::vehicle.delete_query')}}",
+                    text: "{{__('vms::vehicle.delete_body')}}",
+                    type: "warning",
+                    showCancelButton: true,
+                    dangerMode: true,
+                    confirmButtonText: "{{__('vms::vehicle.delete_element')}}",
+                    cancelButtonText: "{{__('vms::vehicle.cancel')}}",
+                    closeOnConfirm: false
+                }, function(isConfirmed){
+                    if(isConfirmed){
+                        clickedButton.closest('form').submit();
+                    }else{
+                        return false;
+                    }
+                });
+            });*/
+        });
+    </script>
+@endsection

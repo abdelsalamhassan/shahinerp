@@ -14,6 +14,7 @@ class InvoiceItem extends Model
 	protected $fillable = [
 		'invoice_id',
 		'service_id',
+		'service_description',
 		'quantity',
 		'unit_price',
 		'total_amount',
@@ -29,16 +30,21 @@ class InvoiceItem extends Model
 		'updated_by'
 	];
 
-	public function currency()
+	public function amountCurrency()
+	{
+		return $this->belongsTo(Currency::class, 'amount_currency_id');
+	}
+
+	public function vatCurrency()
 	{
 		return $this->belongsTo(Currency::class, 'vat_currency_id');
 	}
 
-	
+
     public function creator(){
         return $this->belongsTo(User::class,'created_by');
     }
-    
+
     public function updater(){
         return $this->belongsTo(User::class,'updated_by');
     }

@@ -8,9 +8,11 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Validator;
 use Modules\Einvoice\Entities\Company;
 use Modules\Einvoice\Entities\Customer;
 use Modules\Einvoice\Entities\BusinessCustomer;
+use Modules\Einvoice\Entities\CustomerType;
 use Modules\Einvoice\Entities\IndividualCustomer;
 
 class CustomersController extends Controller
@@ -100,6 +102,37 @@ class CustomersController extends Controller
             return back()->withErrors(['error_msg' => 'Failed To Add Customer'])->withInput($request->input());
         }
         return back()->withErrors(['error_msg' => 'Failed To Add Customer'])->withInput($request->input());
+    }
+
+    public function getCustomersByType(Request $request){
+//        if(!Auth::user()->hasPermission('Units','Read')){
+//            abort(403);
+//        }
+        if($request->ajax()){
+            $status     = 0;
+            $message    = '';
+
+            $validator = Validator::make($request->all(), [
+                'type_id' => 'required|integer|exists:customer_types,id'
+            ]);
+            if($validator->fails()){
+                $message    = 'Invalid Input Data';
+                $errors     = $validator->errors();
+                return response()->json(compact(['status','message','errors']));
+            }
+
+            $customerType   = CustomerType::findOrFail($request->type_id);
+            $customers      = $customerType->customers;
+            if(count($customers)){
+                $status  = 1;
+                $message = 'Data has been retrieved successfully';
+            }else{
+                $message = 'Data has not been found';
+            }
+            return response()->json(compact(['status','message','customers']));
+        }else{
+            abort(404);
+        }
     }
 
     /**
