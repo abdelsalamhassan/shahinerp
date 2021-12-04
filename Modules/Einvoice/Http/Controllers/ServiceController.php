@@ -48,7 +48,7 @@ class ServiceController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'company_id' => 'required',
+            'company_id' => 'required|exists:companies,id',
             'code' => 'required',
             'name_ar' => 'required',
             'name_en' => 'required',

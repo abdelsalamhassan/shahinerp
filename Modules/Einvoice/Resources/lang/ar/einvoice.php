@@ -3,6 +3,10 @@
 return [
     'addNewService' => 'اضافة خدمة',
     'chooseCompany' => 'اختر الشركة ',
+    'chooseCountry' => 'اختر بلد ',
+    'Country' => ' اسم البلد ',
+    'chooseCity' => 'اختر مدينة ',
+    'City' => ' إسم المدينة ',
     'serviceCode' => 'كود الخدمة  ',
     'nameAr' => 'الأسم  بالعربيه',
     'nameEn' => 'الأسم  بالإنجليزيه',
@@ -27,6 +31,20 @@ return [
      'currencyType' => ' نوع العملة   ',
      'currencyDefault' => '   عملة إفتراضيه ',
      'currencyNotDefault' => ' عملة فرعية ',
+
+      'addresses' => 'العناوين',
+      'addNewAddresses' => 'إضافة عنوان جديد',
+      'addressable_type' => 'نوع العنوان ',
+      'addressable_id' => 'مالك العنوان ',
+      'district_name' => 'إسم الحى',
+      'street_name' => 'إسم الشارع',
+      'building_number' => ' رقم المبنى',
+      'postal_code' => ' الرقم البريدى ',
+      'po_box_number' => ' رقم صندوق البريد ',
+      'other_ref_id' => ' معرف آخر  ',
+      'Company'   => 'شركة',
+      'Customer'  => 'عميل',
+
 
 
 
