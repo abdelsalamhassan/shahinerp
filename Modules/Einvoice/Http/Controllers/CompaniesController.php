@@ -113,13 +113,14 @@ class CompaniesController extends Controller
 
             $company        = Company::findOrFail($request->company_id);
             $customerTypes  = $company->customer_types;
+            $salesmen       = $company->salesmen;
             if(count($customerTypes)){
                 $status  = 1;
                 $message = 'Data has been retrieved successfully';
             }else{
                 $message = 'Data has not been found';
             }
-            return response()->json(compact(['status','message','customerTypes']));
+            return response()->json(compact(['status','message','customerTypes','salesmen']));
         }else{
             abort(404);
         }

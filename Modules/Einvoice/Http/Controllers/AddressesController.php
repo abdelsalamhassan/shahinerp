@@ -13,7 +13,7 @@ use Modules\Einvoice\Entities\Company;
 use Modules\Einvoice\Entities\Customer;
 use Illuminate\Database\Eloquent\Builder;
 
-class AddresssesController extends Controller
+class AddressesController extends Controller
 {
     /**
      * Display a listing of the resource.
