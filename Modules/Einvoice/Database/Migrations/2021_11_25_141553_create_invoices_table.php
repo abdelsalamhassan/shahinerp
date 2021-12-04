@@ -28,7 +28,7 @@ class CreateInvoicesTable extends Migration
             $table->decimal('total_discount',15,4)->default(0);
             $table->decimal('total_amount_no_vat',15,4)->default(0);
             $table->integer('amount_currency_id')->unsigned()->nullable()->default(null);
-            $table->decimal('vat_percentage',15,4)->default(0);
+//            $table->decimal('vat_percentage',15,4)->default(0);
             $table->decimal('vat_amount',15,4)->default(0);
             $table->integer('vat_currency_id')->unsigned()->nullable()->default(null);
             $table->decimal('currency_rate',15,4)->default(1);

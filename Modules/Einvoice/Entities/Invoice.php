@@ -25,7 +25,7 @@ class Invoice extends Model
 		'total_discount',
 		'total_amount_no_vat',
 		'amount_currency_id',
-		'vat_percentage',
+//		'vat_percentage',
 		'vat_amount',
 		'vat_currency_id',
 		'currency_rate',
@@ -51,11 +51,11 @@ class Invoice extends Model
 		return $this->belongsTo(Company::class);
 	}
 
-	
+
     public function creator(){
         return $this->belongsTo(User::class,'created_by');
     }
-    
+
     public function updater(){
         return $this->belongsTo(User::class,'updated_by');
     }

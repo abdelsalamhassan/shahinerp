@@ -13,6 +13,7 @@ use Modules\Einvoice\Entities\Company;
 use Modules\Einvoice\Entities\Currency;
 use Modules\Einvoice\Entities\Customer;
 use Modules\Einvoice\Entities\Invoice;
+use Modules\Einvoice\Entities\InvoiceItem;
 
 class InvoicesController extends Controller
 {
@@ -90,11 +91,11 @@ class InvoicesController extends Controller
 //        }
         $request->validate([
             'service_id'                => 'required|integer|exists:services,id',
-            'service_description'       => 'required|stirng|max:190',
+            'service_description'       => 'required|string|max:190',
             'quantity'                  => 'required|numeric|min:0.0001',
             'unit_price'                => 'required|numeric|min:0.0001',
             'total_amount'              => 'required|numeric|min:0.0001',
-            'total_discount'            => 'required|numeric|min:0.0001',
+            'total_discount'            => 'required|numeric|min:0',
             'total_amount_no_vat'       => 'required|numeric|min:0.0001',
             'amount_currency_id'        => 'required|integer|exists:currencies,id',
             'vat_percentage'            => 'required|numeric|min:0',
@@ -104,6 +105,10 @@ class InvoicesController extends Controller
             'total_amount_with_vat'     => 'required|numeric|min:0.0001'
         ]);
 
+        if($invoice->is_saved){
+            return back()->withErrors(['error_msg'=>'لايمكن إضافة أصناف للفاتورة المحفوظة'])->withInput($request->input());
+        }
+
         $is_vat_default_curr = Currency::where([
             'id'        =>$request->vat_currency_id,
             'is_default'=>true
@@ -111,11 +116,17 @@ class InvoicesController extends Controller
         if(count($is_vat_default_curr) !== 1){
             return back()->withErrors(['error_msg'=>'يجب أن تكون العملة المستخدمة للضريبة هى عملة البلد'])->withInput($request->input());
         }
-        $total_amount              = floatval($request->quantity * $request->unit_price);
-        $total_amount_no_vat       = floatval($total_amount - $request->discount);
-        $vat_amount_in_orig_curr   = floatval($total_amount_no_vat * $request->vatPercent / 100.00);
-        $vat_amount_in_vat_curr    = floatval($total_amount_no_vat * $request->vatPercent / 100.00 * $request->currencyRate);
-        $total_amount_with_vat     = floatval($total_amount_no_vat + $vat_amount_in_orig_curr);
+
+        $differentCurrencyItems = $invoice->invoice_items()->where('amount_currency_id','!=',$request->amount_currency_id)->get();
+        if(count($differentCurrencyItems) > 0){
+            return back()->withErrors(['error_msg'=>'لايمكن إضافة أصناف للفاتورة بعملات مختلفة'])->withInput($request->input());
+        }
+
+        $total_amount              = floatval(round($request->quantity * $request->unit_price,4));
+        $total_amount_no_vat       = floatval(round($total_amount - $request->discount,4));
+        $vat_amount_in_orig_curr   = floatval(round($total_amount_no_vat * $request->vat_percentage / 100.00,4));
+        $vat_amount_in_vat_curr    = floatval(round($total_amount_no_vat * $request->vat_percentage / 100.00 * $request->currency_rate,4));
+        $total_amount_with_vat     = floatval(round($total_amount_no_vat + $vat_amount_in_orig_curr,4));
 
         if(
             $total_amount           != $request->total_amount ||
@@ -123,6 +134,12 @@ class InvoicesController extends Controller
             $vat_amount_in_vat_curr != $request->vat_amount ||
             $total_amount_with_vat  != $request->total_amount_with_vat
         ){
+            dd([
+                'total_amount'=>$total_amount,
+                'total_amount_no_vat'=>$total_amount_no_vat,
+                'vat_amount_in_vat_curr'=>$vat_amount_in_vat_curr,
+                'total_amount_with_vat'=>$total_amount_with_vat
+            ]);
             return back()->withErrors(['error_msg'=>'خطأ فى حساب قيم العنصر'])->withInput($request->input());
         }
 
@@ -143,31 +160,26 @@ class InvoicesController extends Controller
             'total_amount_with_vat' => $request->total_amount_with_vat,
             'created_by'            => Auth::user()->id
         ]);
-        $invoice->total_amount          += $request->total_amount,
-		$invoice->total_discount        += $request->total_discount,
-		$invoice->total_amount_no_vat   += $request->total_amount_no_vat,
-		$invoice->amount_currency_id    = $request->amount_currency_id,
-//		$invoice->vat_percentage        += $request->vat_percentage,
-		$invoice->vat_amount            += $request->vat_amount,
-		$invoice->vat_currency_id       = $request->vat_currency_id,
-		$invoice->currency_rate         = $request->currency_rate,
-		$invoice->total_amount_with_vat += $request->total_amount_with_vat,
-
-//        $invoice->total_amount_without_vat  =  $invoice->total_amount_without_vat + round($request->quantity*$request->unit_price_without_vat,4);
-//        $invoice->total_amount              =  $invoice->total_amount + round($request->quantity*round($request->unit_price_without_vat + round($request->unit_price_without_vat*$request->vat_percentage/100.00,4),4),4);
-//        $invoice->vat_amount                =  $invoice->total_amount - $invoice->total_amount_without_vat;
-//        $invoice->vat_percentage            =  ($invoice->total_amount_without_vat > 0 )?round($invoice->vat_amount / $invoice->total_amount_without_vat * 100.00,4):0;
+        $invoice->total_amount          += $request->total_amount;
+		$invoice->total_discount        += $request->total_discount;
+		$invoice->total_amount_no_vat   += $request->total_amount_no_vat;
+		$invoice->amount_currency_id    = $request->amount_currency_id;
+//		$invoice->vat_percentage        += $request->vat_percentage;
+		$invoice->vat_amount            += $request->vat_amount;
+		$invoice->vat_currency_id       = $request->vat_currency_id;
+		$invoice->currency_rate         = $request->currency_rate;
+		$invoice->total_amount_with_vat += $request->total_amount_with_vat;
 
         try{
             DB::beginTransaction();
-            $item->save();
+            $invoice->invoice_items()->save($item);
             $invoice->save();
             DB::commit();
 
-            return back()->with('success_msg','تمت عملية إضافة الصنف بنجاح');
+            return back()->with('success_msg','تمت عملية إضافة العنصر بنجاح');
         }catch (Exception $e){
             DB::rollBack();
-            return back()->withErrors(['error_msg'=>'فشلت عملية إضافة الصنف'])->withInput($request->input());
+            return back()->withErrors(['error_msg'=>'فشلت عملية إضافة العنصر'])->withInput($request->input());
         }
     }
 

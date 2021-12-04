@@ -64,7 +64,7 @@
                                     </div>
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">{{__('إجمالى الخصم')}}</label>
-                                        <input name="total_discount" id="total_discount" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('unit_price_without_vat')){{ old('unit_price_without_vat') }}@else{{'0'}}@endif" >
+                                        <input name="total_discount" id="total_discount" type="number" min="0" step="0.0001" class="form-control input-sm" value="@if(old('unit_price_without_vat')){{ old('unit_price_without_vat') }}@else{{'0'}}@endif" >
                                     </div>
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">{{__('الإجمالى بدون ضريبة')}}</label>
@@ -97,9 +97,9 @@
                                         <label class="control-label mb-10 text-left">
                                             {{__('عملة الضريبة')}}
                                         </label>
-                                        <select name="vat_currency_id" id="vat_currency_id" required class="select2" style="direction: ltr" disabled="">
+                                        <select name="vat_currency_id" id="vat_currency_id" required class="select2" style="direction: ltr">
                                             @forelse($currencies as $currency)
-                                                <option value="{{$currency->id}}" @if($currency->is_default) selected @endif>
+                                                <option value="{{$currency->id}}" @if($currency->is_default) selected @else disabled @endif>
                                                     {{ $currency->name_ar }} ({{ $currency->code_ar }})
                                                 </option>
                                             @empty
@@ -182,19 +182,19 @@
                                     @forelse($invoice->invoice_items as $item)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
-                                            <td>{{ $item->storeItem->item_code }}</td>
-                                            <td>{{ $item->storeItem->itemType->item_type_name }}</td>
-                                            <td>{{ $item->storeItem->item_specifications }}</td>
-                                            <td>{{ $item->storeItem->itemUnit->item_unit_name }}</td>
-                                            <td>{{ floatval($item->quantity) }}</td>
-                                            <td>{{ floatval($item->unit_price_without_vat) }}</td>
-                                            <td>{{ floatval($item->vat_percentage) }}</td>
-                                            <td>{{ floatval($item->unit_price_vat_amount) }}</td>
-                                            <td>{{ floatval($item->unit_price) }}</td>
-                                            <td>{{ floatval($item->total_price_without_vat) }}</td>
-                                            <td>{{ floatval($item->total_price) }}</td>
-                                            <td>{{ $item->user->name }}</td>
-                                            <td>{{ $item->created_at }}</td>
+                                            <td>{{ $item->service->name_ar }}</td>
+                                            <td>{{ $item->service_description }}</td>
+                                            <td>{{ $item->quantity }}</td>
+                                            <td>{{ $item->unit_price }}</td>
+                                            <td>{{ $item->total_amount }}</td>
+                                            <td>{{ $item->total_discount }}</td>
+                                            <td>{{ $item->total_amount_no_vat }}</td>
+                                            <td>{{ $item->amountCurrency->name_ar }}</td>
+                                            <td>{{ $item->vat_percentage }}</td>
+                                            <td>{{ $item->vat_amount }}</td>
+                                            <td>{{ $item->vatCurrency->name_ar }}</td>
+                                            <td>{{ $item->currency_rate }}</td>
+                                            <td>{{ $item->total_amount_with_vat }}</td>
                                         </tr>
                                     @empty
                                     @endforelse
