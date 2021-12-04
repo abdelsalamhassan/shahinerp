@@ -50,25 +50,25 @@
                                     </div>
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">{{__('الكمية')}}</label>
-                                        <input name="quantity" id="item_quantity" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
+                                        <input name="quantity" id="quantity" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
                                     </div>
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">{{__('سعر الوحدة')}}</label>
-                                        <input name="unit_price" id="unit_price" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('unit_price_without_vat')){{ old('unit_price_without_vat') }}@else{{'0.01'}}@endif" >
+                                        <input name="unit_price" id="unit_price" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('unit_price_without_vat')){{ old('unit_price_without_vat') }}@else{{'0'}}@endif" >
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">{{__('الإجمالى قبل الخصم')}}</label>
-                                        <input name="total_amount" id="total_amount" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('unit_price_without_vat')){{ old('unit_price_without_vat') }}@else{{'0.01'}}@endif" >
+                                        <input name="total_amount" readonly id="total_amount" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('unit_price_without_vat')){{ old('unit_price_without_vat') }}@else{{'0'}}@endif" >
                                     </div>
                                     <div class="form-group col-md-3">
-                                        <label class="control-label mb-10 text-left">{{__('الخصم')}}</label>
-                                        <input name="total_discount" id="total_discount" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('unit_price_without_vat')){{ old('unit_price_without_vat') }}@else{{'0.01'}}@endif" >
+                                        <label class="control-label mb-10 text-left">{{__('إجمالى الخصم')}}</label>
+                                        <input name="total_discount" id="total_discount" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('unit_price_without_vat')){{ old('unit_price_without_vat') }}@else{{'0'}}@endif" >
                                     </div>
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">{{__('الإجمالى بدون ضريبة')}}</label>
-                                        <input name="total_amount_no_vat" id="total_amount_no_vat" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('unit_price_without_vat')){{ old('unit_price_without_vat') }}@else{{'0.01'}}@endif" >
+                                        <input name="total_amount_no_vat" readonly id="total_amount_no_vat" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('unit_price_without_vat')){{ old('unit_price_without_vat') }}@else{{'0'}}@endif" >
                                     </div>
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">
@@ -91,7 +91,7 @@
                                     </div>
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">{{__('قيمة الضريبة')}}</label>
-                                        <input name="vat_amount" id="vat_amount" type="number" min="0" step="0.0001" class="form-control input-sm" value="@if(old('vat_amount')){{ old('vat_amount') }}@else{{'0'}}@endif" >
+                                        <input name="vat_amount" readonly id="vat_amount" type="number" min="0" step="0.0001" class="form-control input-sm" value="@if(old('vat_amount')){{ old('vat_amount') }}@else{{'0'}}@endif" >
                                     </div>
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">
@@ -114,7 +114,7 @@
                                 <div class="row">
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">{{__('الإجمالى مع الضريبة')}}</label>
-                                        <input name="total_amount_with_vat" readonly id="total_amount_with_vat" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('total_amount_with_vat')){{ old('total_amount_with_vat') }}@else{{'1.00'}}@endif" >
+                                        <input name="total_amount_with_vat" readonly id="total_amount_with_vat" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('total_amount_with_vat')){{ old('total_amount_with_vat') }}@else{{'0'}}@endif" >
                                     </div>
                                     <div class="form-group mt-30 col-md-2">
                                         <button type="submit" class="btn btn-primary btn-icon-anim">
@@ -138,7 +138,7 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.items_invoice_number')}} {{$invoice->serial_number}}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{__('vms::vehicle.for_supplier')}} {{$invoice->customer->name_ar }}</h6>
+                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.items_invoice_number')}} {{$invoice->serial_number}}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{__('للعميل')}} {{$invoice->customer->name_ar }}</h6>
                     </div>
                     {{--<div class="pull-right">
                         <a href="{{url('/vms')}}/PurchaseInvoices/{{$invoice->id}}/print" title="طباعة طلب الشراء" target="_blank">
@@ -205,62 +205,55 @@
 
                         <hr class="light-grey-hr" />
 
-                        <table class="table table-condensed table-bordered align-center" style="width: 30%;">
+                        <table class="table table-condensed table-bordered align-center">
                             <tr>
-                                <td style="width: 40%">{{__('vms::vehicle.total_amount')}}</td>
-                                <td style="width: 35%" class="text-center">{{floatval($invoice->total_amount)}}</td>
-                                <td>{{__('vms::vehicle.sar')}}</td>
+                                <td class="bg-primary" style="width: 18%;">{{__('الإجمالى قبل الخصم')}}</td>
+                                <td class="text-center" style="width: 16%;">{{floatval($invoice->total_amount)}}</td>
+                                <td class="bg-primary" style="width: 17%;">{{__('إجمالى الخصم')}}</td>
+                                <td class="text-center" style="width: 16%;">{{floatval($invoice->total_discount)}}</td>
+                                <td class="bg-primary" style="width: 17%;">{{__('الإجمالى بدون ضريبة')}}</td>
+                                <td class="text-center" style="width: 16%;">{{floatval($invoice->total_amount_no_vat)}}</td>
                             </tr>
                             <tr>
-                                <td>{{__('vms::vehicle.discount_val')}}</td>
-                                <td class="text-center">{{floatval($invoice->total_discount)}}</td>
-                                <td>{{__('vms::vehicle.sar')}}</td>
-                            </tr>
-                            <tr>
-                                <td style="width: 40%">{{__('vms::vehicle.total_amount')}}</td>
-                                <td style="width: 35%" class="text-center">{{floatval($invoice->total_amount_no_vat)}}</td>
-                                <td>{{__('vms::vehicle.sar')}}</td>
-                            </tr>
-                            <tr>
-                                <td style="width: 40%">{{__('vms::vehicle.total_no_vat')}}</td>
-                                <td style="width: 35%" class="text-center">{{floatval($invoice->total_amount_without_vat)}}</td>
-                                <td>{{__('vms::vehicle.sar')}}</td>
-                            </tr>
-                            <tr>
-                                <td>{{__('vms::vehicle.vat_percentage')}}</td>
+                                <td class="bg-primary">{{__('vms::vehicle.total_no_vat')}}</td>
+                                <td class="text-center">{{floatval($invoice->total_amount_without_vat)}}</td>
+                                <td class="bg-primary">{{__('vms::vehicle.vat_percentage')}}</td>
                                 <td class="text-center">{{floatval($invoice->vat_percentage)}}</td>
-                                <td>{{__('vms::vehicle.sar')}}</td>
-                            </tr>
-                            <tr>
-                                <td>{{__('vms::vehicle.vat_amount')}}</td>
+                                <td class="bg-primary">{{__('vms::vehicle.vat_amount')}}</td>
                                 <td class="text-center">{{floatval($invoice->vat_amount)}}</td>
-                                <td>{{__('vms::vehicle.sar')}}</td>
                             </tr>
                             <tr>
-                                <td>{{__('vms::vehicle.total_with_vat')}}</td>
+                                <td class="bg-primary">{{__('vms::vehicle.total_with_vat')}}</td>
                                 <td class="text-center">{{floatval($invoice->total_amount)}}</td>
-                                <td>{{__('vms::vehicle.sar')}}</td>
+                                <td class="text-center" colspan="4"></td>
                             </tr>
                         </table>
                         <hr class="light-grey-hr" />
-                        <div class="row">
-                            <div class="col-sm-4">
+                        @if(!$invoice->is_saved)
+                        <form class="inline-block" style="width: 100%;" method="post" action="{{url('/einvoice')}}/Invoices/{{$invoice->id}}/save">
+                            @csrf
+                            @endif
+                            <div class="row">
+                                <div class="col-sm-4"></div>
+                                <div class="col-sm-4 text-center">
+                                    <div class="form-group col-md-3" style="text-align: center;">
+                                        <label class="control-label mb-10 text-left">{{__('الملاحظات')}}</label>
+                                        <textarea name="notes" id="notes" cols="60" rows="5" @if($invoice->is_saved) disabled @endif>{{$invoice->notes}}</textarea>
+                                    </div>
+                                </div>
+                                <div class="col-sm-4"></div>
                             </div>
-                            <div class="col-sm-4 text-center">
-                                @if(!$invoice->is_saved)
-                                    <form class="inline-block" style="width: 75%;" method="post" action="{{url('/einvoice')}}/Invoices/{{$invoice->id}}/save">
-                                        @csrf
-                                        <div class="form-group">
-                                            <button type="submit" class="btn btn-success btn-icon btn-icon-anim txt-dark">
-                                                <span>{{__('vms::vehicle.save_invoice_data')}}</span>
-                                                <i class="fa fa-save"></i>
-                                            </button>
-                                        </div>
-                                    </form>
-                                @endif
-
+                            @if(!$invoice->is_saved)
+                            <div class="col-sm-4"></div>
+                            <div class="form-group col-sm-4 center" style="text-align: center;">
+                                <button type="submit" class="btn btn-success btn-icon btn-icon-anim txt-dark">
+                                    <span>{{__('vms::vehicle.save_invoice_data')}}</span>
+                                    <i class="fa fa-save"></i>
+                                </button>
                             </div>
-                        </div>
+                            <div class="col-sm-4"></div>
+                        </form>
+                        @endif
                     </div>
                 </div>
             </div>
@@ -271,114 +264,37 @@
 @endsection
 
 @section('addCustomScripts')
-    <script src="{{asset('vendors/bower_components/barCode/JsBarcode.all.min.js')}}"></script>
-    <script src="{{Module::asset('Vms:js/vehicle.js')}}"></script>
     <script>
         $(document).ready(function(){
-            $('#item_quantity,#item_unit_price_without_vat,#item_vat_percentage').change(function(){
-                var quantity        = parseFloat($('#item_quantity').val());
-                var unitPriceNoVat  = parseFloat($('#item_unit_price_without_vat').val());//($(this).val()).toFixed(2)
-                var vatPercent      = parseFloat($('#item_vat_percentage').val());//($(this).val()).toFixed(2)
-                if(!isNaN(quantity) && !isNaN(unitPriceNoVat) && !isNaN(vatPercent) && quantity > 0 && unitPriceNoVat > 0 && vatPercent >= 0){
-                    $('#item_quantity').val(quantity.toFixed(4));
-                    $('#item_unit_price_without_vat').val(unitPriceNoVat.toFixed(4));
-                    $('#item_vat_percentage').val(vatPercent.toFixed(4));
-                    unit_price_vat_amount   = parseFloat(unitPriceNoVat*vatPercent/100.00).toFixed(4);
-                    $('#item_unit_price_vat_amount').val(unit_price_vat_amount);
-                    item_unit_price         = parseFloat(unitPriceNoVat+parseFloat(unit_price_vat_amount)).toFixed(4);
-                    $('#item_unit_price').val(item_unit_price);
-                    var totalNoVat  = parseFloat(quantity*unitPriceNoVat).toFixed(4);
-                    $('#item_total_price_without_vat').val(totalNoVat);
-                    var totalPrice  = parseFloat(quantity*parseFloat(item_unit_price)).toFixed(4);
-                    $('#item_total_price').val(totalPrice);
+            $('#quantity,#unit_price,#vat_percentage,#currency_rate,#total_discount').change(function(){
+                var quantity        = parseFloat($('#quantity').val());
+                var unitPriceNoVat  = parseFloat($('#unit_price').val());//($(this).val()).toFixed(2)
+                var vatPercent      = parseFloat($('#vat_percentage').val());//($(this).val()).toFixed(2)
+                var currencyRate    = parseFloat($('#currency_rate').val());//($(this).val()).toFixed(2)
+                var discount        = parseFloat($('#total_discount').val());//($(this).val()).toFixed(2)
+                if(!isNaN(quantity) && !isNaN(unitPriceNoVat) && !isNaN(vatPercent) && !isNaN(currencyRate) && !isNaN(discount) && quantity > 0 && unitPriceNoVat > 0 && vatPercent >= 0 && currencyRate >= 0 && discount >= 0){
+                    $('#quantity').val(quantity.toFixed(4));
+                    $('#unit_price').val(unitPriceNoVat.toFixed(4));
+                    $('#vat_percentage').val(vatPercent.toFixed(4));
+                    $('#currency_rate').val(currencyRate.toFixed(4));
+                    $('#total_discount').val(discount.toFixed(4));
+                    const total_amount              = parseFloat(quantity * unitPriceNoVat);
+                    const total_amount_no_vat       = parseFloat(total_amount - discount);
+                    const vat_amount_in_orig_curr   = parseFloat(total_amount_no_vat * vatPercent / 100.00);
+                    const vat_amount_in_vat_curr    = parseFloat(total_amount_no_vat * vatPercent / 100.00 * currencyRate);
+                    const total_amount_with_vat     = parseFloat(total_amount_no_vat + vat_amount_in_orig_curr);
+
+                    if(!(isNaN(total_amount) || isNaN(total_amount_no_vat) || isNaN(vat_amount_in_orig_curr) || isNaN(vat_amount_in_vat_curr) || isNaN(total_amount_with_vat))){
+                        $('#total_amount').val(total_amount.toFixed(4));
+                        $('#total_amount_no_vat').val(total_amount_no_vat.toFixed(4));
+                        $('#vat_amount').val(vat_amount_in_vat_curr.toFixed(4));
+                        $('#total_amount_with_vat').val(total_amount_with_vat.toFixed(4));
+                    }else{
+                        showError('{{__('vms::vehicle.error')}}','{{__('vms::vehicle.data_error')}}');
+                    }
                 }else{
                     showError('{{__('vms::vehicle.error')}}','{{__('vms::vehicle.data_error')}}')
                 }
-            });
-            $('#service_quantity,#service_unit_price_without_vat,#service_vat_percentage').change(function(){
-                var quantity        = parseInt($('#service_quantity').val());
-                var unitPriceNoVat  = parseFloat($('#service_unit_price_without_vat').val());//($(this).val()).toFixed(2)
-                var vatPercent      = parseFloat($('#service_vat_percentage').val());//($(this).val()).toFixed(2)
-                if(!isNaN(quantity) && !isNaN(unitPriceNoVat) && !isNaN(vatPercent) && quantity > 0 && unitPriceNoVat > 0 && vatPercent >= 0){
-                    $('#service_quantity').val(quantity);
-                    $('#service_unit_price_without_vat').val(unitPriceNoVat.toFixed(4));
-                    $('#service_vat_percentage').val(vatPercent.toFixed(4));
-                    unit_price_vat_amount   = parseFloat(unitPriceNoVat*vatPercent/100.00).toFixed(4);
-                    $('#service_unit_price_vat_amount').val(unit_price_vat_amount);
-                    item_unit_price         = parseFloat(unitPriceNoVat+parseFloat(unit_price_vat_amount)).toFixed(4);
-                    $('#service_unit_price').val(item_unit_price);
-                    var totalNoVat  = parseFloat(quantity*parseFloat(unitPriceNoVat)).toFixed(4);
-                    $('#service_total_price_without_vat').val(totalNoVat);
-                    var totalPrice  = parseFloat(quantity*parseFloat(item_unit_price)).toFixed(4);
-                    $('#service_total_price').val(totalPrice);
-                }else{
-                    showError('{{__('vms::vehicle.error')}}','{{__('vms::vehicle.data_error')}}')
-                }
-            });
-            $('button#btn_add_discount').click(function(){
-                $('div#modal_add_discount').modal();
-            });
-            $('a#del_discount_lnk').click(function(event){
-                event.preventDefault();
-                var del_discount_lnk=$(this).attr('href');
-                swal({
-                    title: '{{__('vms::vehicle.rmv_discount_conf')}}',
-                    text: '{{__('')}}',
-                    type: "warning",
-                    showCancelButton: true,
-                    dangerMode: true,
-                    confirmButtonText: '{{__('vms::vehicle.yes')}}',
-                    confirmButtonColor: "red",
-                    cancelButtonText: '{{__('vms::vehicle.cancel')}}',
-                    closeOnConfirm: false
-                }, function(isConfirmed){
-                    if(isConfirmed){
-                       window.location.href=del_discount_lnk;
-                    }else{
-                        return false;
-                    }
-                });
-            });
-            $('i#add_store_item_modal_btn').click(function () {
-                $('div#modal_add_store_item').modal();
-            });
-
-            $('select#item_type_id,select#item_trademark_id,input#item_specifications').change(function(){
-                var type        = $('select#item_type_id option:selected').text();
-                var trademark   = $('select#item_trademark_id option:selected').text();
-                var specs       = $.trim($('input#item_specifications').val());
-
-                var desc = [type,trademark,specs].join(' ');
-                $('input#item_desc').val(desc);
-            });
-
-            $('i#add_item_type_modal_btn').click(function () {
-                $('div#modal_add_item_type').modal();
-            });
-
-            $('select#item_type_id').select2({
-                dropdownParent: $('#modal_add_store_item')
-            });
-
-            $('button.frm_del_vClassification_submit').click(function(){
-                var clickedButton = $(this);
-                swal({
-                    title: '{{__('vms::vehicle.delete_query')}}',
-                    text: '{{__('vms::vehicle.delete_body')}}',
-                    type: "warning",
-                    showCancelButton: true,
-                    dangerMode: true,
-                    confirmButtonText: '{{__('vms::vehicle.delete_element')}}',
-                    confirmButtonColor: "red",
-                    cancelButtonText: '{{__('vms::vehicle.cancel')}}',
-                    closeOnConfirm: false
-                }, function(isConfirmed){
-                    if(isConfirmed){
-                        clickedButton.closest('form').submit();
-                    }else{
-                        return false;
-                    }
-                });
             });
         });
     </script>

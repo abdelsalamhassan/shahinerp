@@ -33,7 +33,7 @@ class CreateInvoicesTable extends Migration
             $table->integer('vat_currency_id')->unsigned()->nullable()->default(null);
             $table->decimal('currency_rate',15,4)->default(1);
             $table->decimal('total_amount_with_vat',15,4)->default(0);
-            $table->string('amount_in_wrods')->default('');
+            $table->string('amount_in_words')->default('');
             $table->text('notes')->nullable()->default(null);
             $table->string('qr_code_path')->nullable()->default(null);
             $table->string('xml_path')->nullable()->default(null);

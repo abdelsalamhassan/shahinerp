@@ -60,6 +60,7 @@ Route::prefix('einvoice')->middleware(['auth','isActive'])->group(function() {
     Route::get('Invoices', 'InvoicesController@index');
     Route::get('Invoices/{invoice}','InvoicesController@show');
     Route::post('Invoices', 'InvoicesController@store');
+    Route::post('Invoices/Items', 'InvoicesController@store');
     //</editor-fold>
 
 });
