@@ -9,7 +9,7 @@
             </div>
             <div class="panel-heading">
                 <div class="pull-left">
-                    <h6 class="panel-title txt-dark">Add New Addrese</h6>
+                    <h6 class="panel-title txt-dark">{{__('einvoice::einvoice.addNewAddresses')}}</h6>
                 </div>
                 <div class="pull-right">
                     <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -29,19 +29,19 @@
                             <div class="row">
 
                                 <div class="form-group col-md-4">
-                                    <label>Choose Addrese Type</label>
-                                    <select name="addressable_type" id="addressable_type" required class="select2"
+                                    <label>{{__('einvoice::einvoice.addressable_type')}}</label>
+                                    <select name="addressable_type" id="addressable_type"  class="select2"
                                         style="direction: ltr">
                                         <option value=""></option>
-                                        <option value="1">Company</option>
-                                        <option value="0">Customer</option>
+                                        <option value="1">{{__('einvoice::einvoice.Company')}}</option>
+                                        <option value="0">{{__('einvoice::einvoice.Customer')}}</option>
 
                                     </select>
                                 </div>
 
                                 <div class="form-group col-md-4">
-                                    <label>Choose Addressable</label>
-                                    <select name="addressable_id" id="addressable_id" required class="select2"
+                                    <label>{{__('einvoice::einvoice.addressable_id')}}</label>
+                                    <select name="addressable_id" id="addressable_id"  class="select2"
                                         style="direction: ltr">
                                         <option value=""></option>
 
@@ -49,7 +49,7 @@
                                 </div>
 
                                 <div class="form-group col-md-4">
-                                    <label>Choose Country</label>
+                                    <label>{{__('einvoice::einvoice.chooseCountry')}}</label>
                                     <select name="country_id" id="country_id" required class="select2"
                                         style="direction: ltr">
                                         <option value=""></option>
@@ -63,7 +63,7 @@
 
 
                                 <div class="form-group col-md-4">
-                                    <label>Choose City</label>
+                                    <label>{{__('einvoice::einvoice.chooseCity')}}</label>
                                     <select name="city_id" id="city_id" required class="select2"
                                         style="direction: ltr">
                                         <option value=""></option>
@@ -77,43 +77,43 @@
 
 
                                 <div class="form-group col-md-4">
-                                    <label for="district_name">District Name</label>
+                                    <label for="district_name">{{__('einvoice::einvoice.district_name')}}</label>
                                     <input type="text" name="district_name" class="form-control input-sm"
                                         value="{{ old('district_name') }}">
                                 </div>
                                 <div class="form-group col-md-4">
-                                    <label for="street_name">Street Name</label>
+                                    <label for="street_name">{{__('einvoice::einvoice.street_name')}}</label>
                                     <input type="text" name="street_name" class="form-control input-sm"
                                         value="{{ old('street_name') }}">
                                 </div>
 
                                 <div class="form-group col-md-4">
-                                    <label for="building_number">Building Number</label>
+                                    <label for="building_number">{{__('einvoice::einvoice.building_number')}}</label>
                                     <input type="text" name="building_number" class="form-control input-sm"
                                         value="{{ old('building_number') }}">
                                 </div>
                                 <div class="form-group col-md-4">
-                                    <label for="postal_code">Postal Code</label>
+                                    <label for="postal_code">{{__('einvoice::einvoice.postal_code')}}</label>
                                     <input type="text" name="postal_code" class="form-control input-sm"
                                         value="{{ old('postal_code') }}">
                                 </div>
 
                                 <div class="form-group col-md-4">
-                                    <label for="po_box_number ">Post Office Box Number </label>
+                                    <label for="po_box_number ">{{__('einvoice::einvoice.po_box_number')}} </label>
                                     <input type="text" name="po_box_number" class="form-control input-sm"
                                         value="{{ old('po_box_number') }}">
                                 </div>
 
                                 <div class="form-group col-md-4">
-                                    <label for="other_ref_id">Other Ref</label>
+                                    <label for="other_ref_id">{{__('einvoice::einvoice.other_ref_id')}}</label>
                                     <input type="text" name="other_ref_id" class="form-control input-sm"
                                         value="{{ old('other_ref_id') }}">
                                 </div>
 
-                                <div class="form-group pt-30 col-md-4">
+                                <div class="form-group pt-20 col-md-4">
 
                                     <button type="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button">
-                                        Add
+                                      {{__('einvoice::einvoice.add')}}
                                     </button>
                                 </div>
                             </div>
@@ -124,7 +124,7 @@
             </div>
         </div>
     </div>
-    </div>
+
 
 
     <div class="col-sm-12">
@@ -132,7 +132,7 @@
         <div class="panel panel-default border-panel card-view">
             <div class="panel-heading">
                 <div class="pull-left">
-                    <h6 class="panel-title txt-dark">Addresses </h6>
+                    <h6 class="panel-title txt-dark">{{__('einvoice::einvoice.addresses')}} </h6>
                 </div>
                 <div class="clearfix"></div>
             </div><br>
@@ -148,18 +148,19 @@
                                         <th>#</th>
 
                                         <th>
-                                           Company / Customer
+                                           {{__('einvoice::einvoice.Company')}}
+                                       /   {{__('einvoice::einvoice.Customer')}}
                                         </th>
-                                        <th>Country</th>
-                                        <th>City</th>
-                                        <th>District Name</th>
-                                        <th>Street Name</th>
-                                        <th>Building Number</th>
-                                        <th>Postal Code</th>
-                                        <th>Post Office Box Number</th>
-                                        <th>Other Ref</th>
+                                        <th> {{__('einvoice::einvoice.Country')}}</th>
+                                        <th> {{__('einvoice::einvoice.City')}}</th>
+                                        <th> {{__('einvoice::einvoice.district_name')}}</th>
+                                        <th> {{__('einvoice::einvoice.street_name')}}</th>
+                                        <th> {{__('einvoice::einvoice.building_number')}}</th>
+                                        <th> {{__('einvoice::einvoice.postal_code')}}</th>
+                                        <th> {{__('einvoice::einvoice.po_box_number')}}</th>
+                                        <th> {{__('einvoice::einvoice.other_ref_id')}}</th>
                                         {{-- <th>Added By</th> --}}
-                                        <th>Options</th>
+                                        <th> {{__('einvoice::einvoice.options')}}</th>
                                     </tr>
                                 </thead>
 

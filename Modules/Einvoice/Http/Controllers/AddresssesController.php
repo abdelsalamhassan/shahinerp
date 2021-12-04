@@ -7,6 +7,7 @@ use App\Country;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Modules\Einvoice\Entities\Address;
 use Modules\Einvoice\Entities\Company;
@@ -21,7 +22,7 @@ class AddresssesController extends Controller
      */
     public function index()
     {
-        $pageTitle = 'Addresses';
+        $pageTitle = __('einvoice::einvoice.addresses');
         $countries = Country::all();
         $cities = City::all();
         $addresses = Address::with('country' , 'city','addressable')->get();
@@ -46,10 +47,16 @@ class AddresssesController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'addressable_id' => 'required',
+            'addressable_id' => [ 'required',
+            function ($attribute, $value, $fail) {
+
+            if (!DB::table('companies')->where('id', $value)->exists() || !DB::table('customers')->where('id', $value)->exists()) {
+                return $fail("The provided $attribute is not valid.");
+            }
+        }],
             'addressable_type' => 'required',
-            'country_id' => 'required',
-            'city_id' => 'required',
+            'country_id' => 'required|exists:countries,id',
+            'city_id' => 'required|exists:cities,id',
             'district_name' => 'required',
             'street_name' => 'required',
             'building_number' => 'required',
