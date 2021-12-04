@@ -64,7 +64,7 @@ class MaintenanceIssueOrdersController extends Controller
                 $type = null;
         }
 
-        $orders = MaintenanceIssueOrder::where('type_id', $type)->where('type', $request->issueType) /*->where('date', $request->orderDate)->where('is_saved', false)*/->get();
+        $orders = MaintenanceIssueOrder::where('type_id', $type)->where('type', $request->issueType) ->where('date', $request->orderDate)->where('is_saved', false)->get();
         if (count($orders) > 0) {
             return back()->withErrors(['error_msg' => '  أمر صرف مواد متكرر ']);
         }

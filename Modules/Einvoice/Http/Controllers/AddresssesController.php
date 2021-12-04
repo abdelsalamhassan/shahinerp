@@ -25,7 +25,7 @@ class AddresssesController extends Controller
         $countries = Country::all();
         $cities = City::all();
         $addresses = Address::with('country' , 'city','addressable')->get();
-        
+
         return view('einvoice::addresses.index', compact('countries', 'cities', 'pageTitle', 'addresses'));
     }
 
