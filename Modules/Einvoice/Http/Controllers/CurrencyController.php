@@ -6,7 +6,9 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Input;
 use Modules\Einvoice\Entities\Currency;
+
 
 class CurrencyController extends Controller
 {
@@ -56,12 +58,17 @@ class CurrencyController extends Controller
         $currencies->name_en = $request->name_en;
         $currencies->created_by = Auth::id();
 
+        $exist = Currency::where('is_default', '=', 1)->first();
+
         if ($request->has('is_default')) {
-           $currencies->is_default = true;
+            if ($exist) {
+                return back()->withErrors(['error_msg' => 'يوجد عملة افتراضيه بالفعل'])->withInput($request->input());
+            } elseif (!$exist) {
+                $currencies->is_default = true;
+            }
 
         } else {
-          $currencies->is_default = false;
-
+            $currencies->is_default = false;
         }
 
         if ($currencies->save()) {

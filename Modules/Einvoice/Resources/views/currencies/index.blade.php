@@ -56,28 +56,15 @@
                                         value="{{ old('name_en') }}">
                                 </div>
 
-                                {{-- <div class="form-group col-md-4 pt-30 "> --}}
-                                {{-- <label>{{ __('einvoice::einvoice.currencyType')}}e</label>
-                                    <select name="is_default" id="is_default" required class="select2"
-                                        style="direction: ltr">
-                                        <option value="1">{{ __('einvoice::einvoice.currencyDefault')}}</option>
-                                        <option value="0">  {{ __('einvoice::einvoice.currencyNotDefault')}}</option>
-                                    </select> --}}
-
-                                {{-- <label> {{ __('einvoice::einvoice.currencyDefault') }} </label>
-                                    <input type="checkbox" name="is_default"">
-
-                                </div> --}}
+                              
 
                                 <div class="form-group col-md-2 pt-20 ">
                                     <label class="control-label text-right block pull-left">
                                         <ul>
                                             <li class="list-group-item node-permissions_treeview">
-                                                <input name="is_default" type="checkbox" value=""">
-                                                            <label for=" is_default"
-                                                    class="control-label text-right block pull-left">
+                                              <input name="is_default" type="checkbox" value="">
                                                 {{ __('einvoice::einvoice.currencyDefault') }}
-                                    </label>
+
                                     </li>
                                     </ul>
 
