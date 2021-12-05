@@ -14,6 +14,7 @@ use Modules\Einvoice\Entities\Currency;
 use Modules\Einvoice\Entities\Customer;
 use Modules\Einvoice\Entities\Invoice;
 use Modules\Einvoice\Entities\InvoiceItem;
+use NumberToWords\NumberToWords;
 
 class InvoicesController extends Controller
 {
@@ -42,7 +43,10 @@ class InvoicesController extends Controller
             'company_id'            => 'required|integer|exists:companies,id',
             'customer_id'           => 'required|integer|exists:customers,id',
             'salesman_id'           => 'nullable|integer|exists:salesmen,id',
+            'salesman2_id'          => 'nullable|integer|exists:salesmen,id',
             'alpha_serial_number'   => 'required|max:190',
+            'po_number'             => 'nullable|string|max:190',
+            'fabrication_number'    => 'nullable|string|max:190',
             'issue_date'            => 'required|date',
             'supply_date'           => 'required|date'
         ]);
@@ -51,7 +55,10 @@ class InvoicesController extends Controller
             'company_id'            => $request->company_id,
             'customer_id'           => $request->customer_id,
             'salesman_id'           => $request->salesman_id,
+            'salesman2_id'          => $request->salesman2_id,
             'alpha_serial_number'   => $request->alpha_serial_number,
+            'po_number'             => $request->po_number,
+            'fabrication_number'    => $request->fabrication_number,
             'issue_date'            => $request->issue_date,
             'supply_date'           => $request->supply_date,
             'created_by'            => auth()->user()->id,
@@ -81,7 +88,12 @@ class InvoicesController extends Controller
 //        dd($invoice);
         $services = $invoice->company->services;
         $currencies = Currency::all();
-        return view('einvoice::invoices.show',compact('invoice','services','currencies','pageTitle'));
+
+        // create the number to words "manager" class
+        $numberToWords          = new NumberToWords();
+        $currencyTransformer    = $numberToWords->getCurrencyTransformer('ar');
+        $amount_in_wrods        = $invoice->total_amount_with_vat>0?'فقط '.$currencyTransformer->toWords($invoice->total_amount_with_vat*100, $invoice->amountCurrency->code_en).' لا غير':'';
+        return view('einvoice::invoices.show',compact('invoice','services','currencies','pageTitle','amount_in_wrods'));
     }
 
     public function addInvoiceItem(Request $request,Invoice $invoice){
@@ -181,6 +193,53 @@ class InvoicesController extends Controller
             DB::rollBack();
             return back()->withErrors(['error_msg'=>'فشلت عملية إضافة العنصر'])->withInput($request->input());
         }
+    }
+
+
+    public function saveInvoice(Request $request,Invoice $invoice)
+    {
+//        if(!Auth::user()->hasPermission('Purchase Invoices','Update')){
+//            abort(403);
+//        }
+        $request->validate([
+            'notes'             => 'string|nullable',
+            'amount_in_words'   => 'string|required'
+        ]);
+        if(count($invoice->invoice_items) < 1){
+            return back()->withErrors(['error_msg'=>'لم تتم إضافة أى أصناف أو خدمات للفاتورة']);
+        }
+        if(Auth::user()->id == $invoice->creator->id){
+            if($invoice->saved_by){
+                return back()->withErrors(['error_msg'=>'تم حفظ الفاتورة مسبقا']);
+            }
+            $invoice->saved_by          = Auth::user()->id;
+            $invoice->saved_at          = date('Y-m-d H:i:s');
+            $invoice->amount_in_words   = $request->amount_in_words;
+            $invoice->notes             = $request->notes;
+
+            if($invoice->save()){
+                return back()->with('success_msg','تمت عملية حفظ الفاتورة بنجاح');
+            }else{
+                return back()->withErrors(['error_msg'=>'فشلت عملية حفظ الفاتورة']);
+            }
+        }else{
+            return back()->withErrors(['error_msg'=>'الفاتورة غير خاصة بك']);
+        }
+    }
+
+    public function printInvoice(Request $request)
+    {
+//        if(!Auth::user()->hasPermission('Purchase Invoices','Update')){
+//            abort(403);
+//        }
+        $request->validate([
+            'invoice_id' => 'required|integer|exists:invoices,id'
+        ]);
+        $invoice = Invoice::findOrFail($request->invoice_id);
+        if(!$invoice->saved_by){
+            return back()->withErrors(['error_msg'=>'يجب حفظ الفاتورة أولا']);
+        }
+        dd($invoice);
     }
 
     /**

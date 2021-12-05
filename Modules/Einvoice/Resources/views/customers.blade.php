@@ -98,27 +98,27 @@
                                 <div class="row hide" id="div_business_customer">
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">سجل تجارى</label>
-                                        <input name="cr_number" id="cr_number" type="text" class="form-control input-sm" value="{{ old('cr_number') }}" required>
+                                        <input name="cr_number" id="cr_number" type="text" class="form-control input-sm" value="{{ old('cr_number') }}" required disabled>
                                     </div>
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">رقم ضريبى</label>
-                                        <input name="vat_no" id="vat_no" type="text" class="form-control input-sm" value="{{ old('vat_no') }}" required>
+                                        <input name="vat_no" id="vat_no" type="text" class="form-control input-sm" value="{{ old('vat_no') }}" required disabled>
                                     </div>
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">شخص التواصل</label>
-                                        <input type="text" name="contact_person_name" id="contact_person_name" class="form-control input-sm" value="{{ old('contact_person_name') }}">
+                                        <input type="text" name="contact_person_name" id="contact_person_name" class="form-control input-sm" value="{{ old('contact_person_name') }}" disabled>
                                     </div>
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">الوظيفة</label>
-                                        <input type="text" name="contact_person_job" id="contact_person_job" class="form-control input-sm" value="{{ old('contact_person_job') }}">
+                                        <input type="text" name="contact_person_job" id="contact_person_job" class="form-control input-sm" value="{{ old('contact_person_job') }}" disabled>
                                     </div>
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">هاتف</label>
-                                        <input name="contact_person_phone" type="tel" class="form-control input-sm" value="{{ old('contact_person_phone') }}" >
+                                        <input name="contact_person_phone" type="tel" class="form-control input-sm" value="{{ old('contact_person_phone') }}" disabled>
                                     </div>
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">البريد الإلكترونى</label>
-                                        <input name="contact_person_email" type="email" class="form-control input-sm" value="{{ old('contact_person_email') }}" >
+                                        <input name="contact_person_email" type="email" class="form-control input-sm" value="{{ old('contact_person_email') }}" disabled>
                                     </div>
                                 </div>
                                 <div class="row">
@@ -260,7 +260,7 @@
 @section('addScripts')
     <script>
         $(document).ready(function(){
-            $('input[name="is_individual"][value="1"]').trigger('change');
+            $('#is_individual_true').trigger('change');
             $('input[name="is_individual"]').change(function(){
                 const isIndividual = $('input[name="is_individual"]:checked').val();
                 if(isIndividual==1){

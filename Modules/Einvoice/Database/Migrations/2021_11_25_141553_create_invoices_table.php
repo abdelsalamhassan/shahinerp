@@ -20,6 +20,9 @@ class CreateInvoicesTable extends Migration
             $table->integer('company_id')->unsigned();
             $table->integer('customer_id')->unsigned();
             $table->integer('salesman_id')->unsigned()->nullable()->default(null);
+            $table->integer('salesman2_id')->unsigned()->nullable()->default(null);
+            $table->string('po_number')->nullable()->default(null)->comment('Purchase Order Number');
+            $table->string('fabrication_number')->nullable()->default(null)->comment('Fabrication Order Number');
             $table->string('alpha_serial_number')->nullable()->default(null);
             $table->date('issue_date');
             $table->date('supply_date');

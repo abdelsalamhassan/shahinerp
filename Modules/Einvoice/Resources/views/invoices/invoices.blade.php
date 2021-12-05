@@ -67,8 +67,22 @@
                                         <label class="control-label mb-10 text-left">تاريخ التوريد</label>
                                         <input name="supply_date" type="date" class="form-control input-sm" value="{{ old('supply_date') }}" >
                                     </div>
+                                    <div class="form-group col-md-3">
+                                        <label>إسم البائع</label>
+                                        <select name="salesman2_id" id="salesman2_id" class="optional" style="direction: ltr">
+
+                                        </select>
+                                    </div>
                                 </div>
                                 <div class="row">
+                                    <div class="form-group col-md-3">
+                                        <label class="control-label mb-10 text-left">رقم أمر الشراء</label>
+                                        <input name="po_number" type="text" class="form-control input-sm" value="{{ old('po_number') }}" >
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label class="control-label mb-10 text-left">رقم أمر التصنيع</label>
+                                        <input name="fabrication_number" type="text" class="form-control input-sm" value="{{ old('fabrication_number') }}" >
+                                    </div>
                                     <div class="form-group mt-30 col-md-2">
                                         <button type="submit" class="btn btn-primary btn-icon-anim">
                                             <i class="fa fa-floppy-o"></i>
@@ -160,6 +174,8 @@
                 $('select#customer_type_id').append('<option value=""></option>');
                 $('select#salesman_id').empty();
                 $('select#salesman_id').append('<option value=""></option>');
+                $('select#salesman2_id').empty();
+                $('select#salesman2_id').append('<option value=""></option>');
                 $.ajax({
                     url : sys_base_url+'/einvoice/GetCompanyUserTypes',
                     type: 'POST',
@@ -178,6 +194,7 @@
                             }
                             for(idx in result.salesmen){
                                 $('select#salesman_id').append('<option value="'+result.salesmen[idx].id+'">'+result.salesmen[idx].name_ar+'</option>');
+                                $('select#salesman2_id').append('<option value="'+result.salesmen[idx].id+'">'+result.salesmen[idx].name_ar+'</option>');
                             }
                         }else{
                             showError('Error',result.message);

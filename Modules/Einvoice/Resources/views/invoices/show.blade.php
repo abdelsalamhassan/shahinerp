@@ -5,7 +5,7 @@
 @endsection
 
 @section('pageContent')
-    @if(!$invoice->is_saved)
+    @if(!$invoice->saved_by)
     <!-- Form Row -->
     <div class="row">
         <div class="col-md-12">
@@ -140,11 +140,6 @@
                     <div class="pull-left">
                         <h6 class="panel-title txt-dark">{{__('vms::vehicle.items_invoice_number')}} {{$invoice->serial_number}}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{__('للعميل')}} {{$invoice->customer->name_ar }}</h6>
                     </div>
-                    {{--<div class="pull-right">
-                        <a href="{{url('/vms')}}/PurchaseInvoices/{{$invoice->id}}/print" title="طباعة طلب الشراء" target="_blank">
-                            <i class="fa fa-print fa-2x"></i>
-                        </a>
-                    </div>--}}
                     <div class="clearfix"></div>
                 </div>
                 <div class="panel-wrapper collapse in">
@@ -215,44 +210,58 @@
                                 <td class="text-center" style="width: 16%;">{{floatval($invoice->total_amount_no_vat)}}</td>
                             </tr>
                             <tr>
-                                <td class="bg-primary">{{__('vms::vehicle.total_no_vat')}}</td>
-                                <td class="text-center">{{floatval($invoice->total_amount_without_vat)}}</td>
-                                <td class="bg-primary">{{__('vms::vehicle.vat_percentage')}}</td>
-                                <td class="text-center">{{floatval($invoice->vat_percentage)}}</td>
-                                <td class="bg-primary">{{__('vms::vehicle.vat_amount')}}</td>
+                                <td class="bg-primary">{{__('قيمة الضريبة')}}</td>
                                 <td class="text-center">{{floatval($invoice->vat_amount)}}</td>
-                            </tr>
-                            <tr>
-                                <td class="bg-primary">{{__('vms::vehicle.total_with_vat')}}</td>
+                                <td class="bg-primary">{{__('الإجمالى مع الضريبة')}}</td>
                                 <td class="text-center">{{floatval($invoice->total_amount)}}</td>
-                                <td class="text-center" colspan="4"></td>
+                                <td class="text-center" colspan="2">
+                                    <input name="amount_in_words" form="frm_save_invoice" id="amount_in_words" type="text" class="form-control" style="height: 27px !important;" value="@if(old('amount_in_wrods')){{ old('amount_in_wrods') }}@else{{$amount_in_wrods}}@endif" @if($invoice->saved_by) readonly @endif >
+                                </td>
                             </tr>
                         </table>
                         <hr class="light-grey-hr" />
-                        @if(!$invoice->is_saved)
-                        <form class="inline-block" style="width: 100%;" method="post" action="{{url('/einvoice')}}/Invoices/{{$invoice->id}}/save">
+                        @if(!$invoice->saved_by)
+                        <form class="inline-block" style="width: 100%;" id="frm_save_invoice" method="post" action="{{url('/einvoice')}}/Invoices/{{$invoice->id}}/save">
                             @csrf
-                            @endif
+                        @endif
                             <div class="row">
                                 <div class="col-sm-4"></div>
                                 <div class="col-sm-4 text-center">
                                     <div class="form-group col-md-3" style="text-align: center;">
                                         <label class="control-label mb-10 text-left">{{__('الملاحظات')}}</label>
-                                        <textarea name="notes" id="notes" cols="60" rows="5" @if($invoice->is_saved) disabled @endif>{{$invoice->notes}}</textarea>
+                                        <textarea name="notes" id="notes" cols="60" rows="5" @if($invoice->saved_by) disabled @endif>{{$invoice->notes}}</textarea>
                                     </div>
                                 </div>
                                 <div class="col-sm-4"></div>
                             </div>
-                            @if(!$invoice->is_saved)
-                            <div class="col-sm-4"></div>
-                            <div class="form-group col-sm-4 center" style="text-align: center;">
-                                <button type="submit" class="btn btn-success btn-icon btn-icon-anim txt-dark">
-                                    <span>{{__('vms::vehicle.save_invoice_data')}}</span>
-                                    <i class="fa fa-save"></i>
-                                </button>
+                        @if(!$invoice->saved_by)
+                            <div class="row">
+                                <div class="col-sm-4"></div>
+                                <div class="form-group col-sm-4 center" style="text-align: center;">
+                                    <button type="submit" class="btn btn-success btn-icon btn-icon-anim txt-dark">
+                                        <span>{{__('vms::vehicle.save_invoice_data')}}</span>
+                                        <i class="fa fa-save"></i>
+                                    </button>
+                                </div>
+                                <div class="col-sm-4"></div>
                             </div>
-                            <div class="col-sm-4"></div>
                         </form>
+                        @endif
+                        @if($invoice->saved_by)
+                            <form class="inline-block" style="width: 100%;" method="post" action="{{url('/einvoice')}}/Invoices/print">
+                                @csrf
+                                <input type="hidden" name="invoice_id" value="{{$invoice->id}}">
+                                <div class="row">
+                                    <div class="col-sm-4"></div>
+                                    <div class="form-group col-sm-4 center" style="text-align: center;">
+                                        <button type="submit" class="btn btn-success btn-icon btn-icon-anim txt-dark">
+                                            <span>{{__('طباعة الفاتورة')}}</span>
+                                            <i class="fa fa-print"></i>
+                                        </button>
+                                    </div>
+                                    <div class="col-sm-4"></div>
+                                </div>
+                            </form>
                         @endif
                     </div>
                 </div>

@@ -41,10 +41,17 @@ class Invoice extends Model
 		'saved_at'
 	];
 
-	public function currency()
-	{
-		return $this->belongsTo(Currency::class, 'vat_currency_id');
-	}
+
+    public function amountCurrency()
+    {
+        return $this->belongsTo(Currency::class, 'amount_currency_id');
+    }
+
+    public function vatCurrency()
+    {
+        return $this->belongsTo(Currency::class, 'vat_currency_id');
+    }
+
 
 	public function company()
 	{
