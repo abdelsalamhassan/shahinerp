@@ -62,4 +62,9 @@ Route::prefix('einvoice')->middleware(['auth','isActive'])->group(function() {
     Route::post('Invoices', 'InvoicesController@store');
     //</editor-fold>
 
+    Route::get('/print', function () {
+
+        return view('einvoice::print.alshahin');
+    });
+
 });
