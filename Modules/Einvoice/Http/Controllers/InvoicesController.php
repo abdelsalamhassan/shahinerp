@@ -15,6 +15,7 @@ use Modules\Einvoice\Entities\Customer;
 use Modules\Einvoice\Entities\Invoice;
 use Modules\Einvoice\Entities\InvoiceItem;
 use NumberToWords\NumberToWords;
+use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 class InvoicesController extends Controller
 {
@@ -236,10 +237,22 @@ class InvoicesController extends Controller
             'invoice_id' => 'required|integer|exists:invoices,id'
         ]);
         $invoice = Invoice::findOrFail($request->invoice_id);
+        $invoice->load([
+            'customer.customer_type.company',
+            'company',
+            'salesman',
+            'salesman2',
+            'invoice_items.service'
+        ]);
+        $qrString = 'إسم المورد 		: '.$invoice->company->name_ar.'
+رقم تسجيل الضريبة	: '.$invoice->company->vat_no.'
+تاريخ الإصدار		: '.$invoice->created_at.'
+إجمالى الضريبة		: '.$invoice->vat_amount.'
+الإجمالى مع الضريبة 	: '.$invoice->total_amount_with_vat;
         if(!$invoice->saved_by){
             return back()->withErrors(['error_msg'=>'يجب حفظ الفاتورة أولا']);
         }
-        dd($invoice);
+        return view('einvoice::print.'.$invoice->company->invoice_template,compact('invoice','qrString'));
     }
 
     /**

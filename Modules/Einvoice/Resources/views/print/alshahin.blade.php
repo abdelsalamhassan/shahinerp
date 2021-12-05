@@ -5,7 +5,7 @@
 <head>
     <meta charset="utf-8" />
     <title>AL-Shahin Invoice</title>
-    <style type="text/css">
+    <style>
         .center {
             margin: auto;
             width: 95%;
@@ -18,8 +18,8 @@
             display: block;
             margin-left: auto;
             margin-right: auto;
-            width: 400px;
-            height: 60px;
+            width: 350px;
+            height: 70px;
             float: right;
             position: relative;
             /* top: -0px; */
@@ -81,7 +81,7 @@
             border-radius: 5px;
             text-align: center;
             vertical-align: top;
-            height: 35px;
+            height: 35px!important;
         }
 
         .copy_right {
@@ -97,45 +97,76 @@
         td {
             position: relative;
         }
+        tr.first_item_tr td{
+            height: 20px;
+            border-top: 1px solid black;
+            border-right: 1px solid black;
+            border-left: 1px solid black;
+            border-radius: 5px 5px 0px 0px;
+        }
+        tr.item_tr td{
+            height: 20px;
+            border-right: 1px solid black;
+            border-left: 1px solid black;
 
+        }
+
+        tr.last_item_tr td{
+            height: 20px;
+            border-bottom: 1px solid black;
+            border-right: 1px solid black;
+            border-left: 1px solid black;
+            border-radius: 0px 0px 5px 5px;
+        }
+        tr.tfoot_tr td{
+            height: 30px;
+            border: 1px solid black;
+            border-radius: 5px;
+            font-size: large;
+        }
+        .topb{
+            border-top: 1px solid black;
+        }
+        .botb{
+            border-bottom: 1px solid black;
+        }
+        .bold{
+            font-weight: bold;
+        }
     </style>
-
-
 </head>
 
 <body>
 
     <div class="center">
         <div class="logo">
-            <img src="logo.jpg" class="img right" alt="Italian Trulli">
+            <img src="{{url(Storage::url($invoice->company->full_logo))}}" class="img right" alt="Company logo">
+            {!! QrCode::encoding('UTF-8')->size(110)->generate($qrString); !!}
         </div>
-        </br></br>
-        </br></br>
+        <div style="width:100%;">
+                <h4 style="float:left">Invoice NO: <span style="font-weight:bold;color: #b40a0a">{{$invoice->serial_number}}</span></h4>
 
-
-        <div style="position:relative;top:-10px;width:100%;">
-            <span style="float:left;padding-top: 15px;">
-                <h4>Invoice NO: </h4>
-            </span>
-            <span style="float:right;">
-                <h4 style="white-space:pre">
-                    20&nbsp;&nbsp;&nbsp;&nbsp; /&nbsp;&nbsp;&nbsp;&nbsp; /&nbsp;&nbsp;&nbsp;&nbsp; : التاريخ
+                <h4 style="float:right;">
+                    سماكات وعرض الحديد المورد خاضع للزيادة والنقصان حسب المعايير الدولية للحديد
+                    &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
+                    {{($invoice->is_simplified?'فاتورة ضريبية مبسطة':'فاتورة ضريبية')}}
+                    &nbsp&nbsp&nbsp&nbsp&nbsp&nbsp
+                    مبيعات مشاريع
                 </h4>
-            </span>
         </div>
-
-        <table style="position: relative; width:100%; top:-50px;">
+        <div style="float: none;clear: both;height:30px"></div>
+        <table style="position: relative; width:100%; top:-55px;">
             <tr style="height:60px;">
                 <div>
                     <th style=" border: 1px solid black;border-radius: 5px;vertical-align: top;">
                         <div style="text-align:right;"><span>رقم التسجيل الضريبى</span> </div><br>
-                        <div style="text-align:left;"> <span> Vat :</span></div>
+                        <div style="text-align:left;"> <span> Vat : {{$invoice->customer->vat_no}}</span></div>
                     </th>
                 </div>
                 <div>
                     <th style="border: 1px solid black;border-radius: 5px;vertical-align: top;">
                         <div style="text-align:right;"><span>رقم العميل </span> </div><br>
-                        <div style="text-align:left;"> <span> Cust NO:</span></div>
+                        <div style="text-align:left;"> <span> Cust NO: {{$invoice->customer->code}}</span></div>
                     </th>
                 </div>
 
@@ -144,14 +175,14 @@
                         <div style="text-align:right;">
                             <span class="customer_info">اسم العميل </span>
                         </div><br>
-                        <div style="text-align:left;"> <span> Cust Name:</span></div>
+                        <div style="text-align:left;"> <span> Cust Name: {{$invoice->customer->name_ar}}</span></div>
                     </th>
                 </div>
             </tr>
         </table>
-        <table border="1" style="position: relative;top:-50px;width: 100%; border-radius: 5px;">
+        <table style="position: relative;top:-49px;width: 100%; border-radius: 5px;background-color:#a9ccda;border-spacing: 0px;">
 
-            <tr style="height:30px;background-color:#a9ccda" class="customer_info">
+            <tr style="height:30px;" class="first_item_tr">
                 <th class="invoice_info" colspan="2">
                     <span style="word-spacing: 100px;"> salesman. المندوب </span>
                      <span style="word-spacing: 100px;margin-left: 310px;"> No. الرقم </span>
@@ -180,18 +211,18 @@
                     </div>
                 </th>
             </tr>
-            <tr style="height:20px">
-                <td class="invoice"> </td>
-                <td class="invoice"> </td>
-                <td class="invoice"> </td>
-                <td class="invoice"> </td>
-                <td class="invoice"> </td>
-                <td class="invoice"> </td>
+            <tr style="height:20px" class="last_item_tr">
+                <td class="invoice">{{$invoice->salesman?$invoice->salesman->name_ar:''}}</td>
+                <td class="invoice">{{$invoice->salesman?$invoice->salesman->code:''}}</td>
+                <td class="invoice">{{''}}</td>
+                <td class="invoice">{{$invoice->po_number}}</td>
+                <td class="invoice">{{$invoice->issue_date}}</td>
+                <td class="invoice">{{$invoice->alpha_serial_number}}</td>
             </tr>
         </table>
 
-        <table style="position: relative; width:100%;top:-50px;">
-            <thead>
+        <table style="position: relative; width:100%;top:-45px;border-spacing: 0px;text-align: center">
+            <thead style="">
                 <tr>
                     <th style="width:2%;" class="invoice_info"> م <br> S.N. </th>
                     <th style="width:5%;" class="invoice_info"> رقم الصنف <br> ITEM NO. </th>
@@ -205,142 +236,234 @@
                     <th style="width:7%;" class="invoice_info"> الصافى بعد الضريبه<br> NET AFTER VAT</th>
                 </tr>
             </thead>
-            <tbody>
-                <tr>
-                    <td class="invoice-data">
-
-                        <table>
-                            <tr>
-                                <td>1</td>
-                            </tr>
-                        </table>
-
-                    </td>
-                    <td class="invoice-data">
-                        <table>
-                            <tr>
-                                <td>2222222 </td>
-                            </tr>
-                        </table>
-
-                    </td>
-                    <td class="invoice-data">
-                        <table>
-                            <tr>3</tr>
-                        </table>
-                    </td>
-                    <td class="invoice-data">
-                        <table>
-                            <tr>
-                                <td>4</td>
-                            </tr>
-                        </table>
-                    </td>
-                    <td class="invoice-data">
-                        <table>
-                            <tr>
-                                <td>5</td>
-                            </tr>
-                        </table>
-                    </td>
-                    <td class="invoice-data">
-                        <table>
-                            <tr>
-                                <td>6</td>
-                            </tr>
-                        </table>
-                    </td>
-                    <td class="invoice-data-info">
-                        <table>
-                            <tr>
-                                <td>7</td>
-                            </tr>
-                        </table>
-
-                        <table style="position: absolute;bottom:-2px; width:100%;">
-                            <tr>
-                                <td style="height:25px;" class="invoice">A</td>
-                            </tr>
-                            <tr>
-                                <td style="height:50px;" class="invoice">B</td>
-                            </tr>
-
-                        </table>
-
-                    </td>
-                    <td class="invoice-data">
-                        <table>
-                            <tr>
-                                <td>8</td>
-                            </tr>
-                        </table>
-                    </td>
-                    <td class="invoice-data-info">
-                        <table>
-                            <tr>
-                                <td>9</td>
-                            </tr>
-                        </table>
-
-
-                        <table style="position: absolute;bottom:-2px; width:100%;">
-                            <tr>
-                                <td style="height:25px;" class="invoice"></td>
-                            </tr>
-                            <tr>
-                                <td style="height:25px;" class="invoice"></td>
-                            </tr>
-                        </table>
-
-                    </td>
-                    <td class="invoice-data-info">
-                        <table style="bottom:85px; width:100%;">
-                            <tr>
-                                <td>10</td>
-                            </tr>
-                        </table>
-
-                        <table style="position: absolute;bottom:-2px; width:100%;">
-                            <tr>
-                                <td style="height:25px;" class="invoice">الإجمالى قبل الضريبه</td>
-                            </tr>
-                            <tr>
-                                <td style="height:25px;" class="invoice">ضريبة القيمة المضافة</td>
-                            </tr>
-                            <tr>
-                                <td style="height:25px;" class="invoice"></td>
-                            </tr>
-                        </table>
-
-
-                    </td>
-
+            <tbody style="">
+            @foreach ($invoice->invoice_items as $item)
+                    <tr class="@if ($loop->first) first_item_tr @else item_tr @endif">
+                        <td>{{$loop->iteration}}</td>
+                        <td>{{$item->service->code}}</td>
+                        <td>{{$item->service_description}}</td>
+                        <td>{{$item->quantity}}</td>
+                        <td>{{$item->unit_price}}</td>
+                        <td>{{$item->total_discount}}</td>
+                        <td>{{$item->total_amount_no_vat}}</td>
+                        <td>{{$item->vat_percentage}} %</td>
+                        <td>{{$item->vat_amount}}</td>
+                        <td>{{$item->total_amount_with_vat}}</td>
+                    </tr>
+            @endforeach
+                <tr class="item_tr">
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr class="item_tr">
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr class="item_tr">
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr class="item_tr">
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr class="item_tr">
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr class="item_tr">
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr class="item_tr">
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr class="item_tr">
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr class="item_tr">
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr class="item_tr">
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr class="item_tr">
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr class="item_tr">
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                </tr>
+                <tr class="item_tr">
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="topb botb"></td>
+                    <td></td>
+                    <td>{{$invoice->total_amount_no_vat}}</td>
+                    <td class="topb bold">الإجمالى قبل الضريبة</td>
+                </tr>
+                <tr class="item_tr">
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="topb">{{$invoice->vat_amount}}</td>
+                    <td class="topb bold">ضريبة القيمة المضافة</td>
+                </tr>
+                <tr class="last_item_tr">
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td></td>
+                    <td class="topb"></td>
+                    <td class="topb"></td>
                 </tr>
             </tbody>
+            <tfoot>
+
+            <tr class="tfoot_tr">
+                <td colspan="8">{{$invoice->amount_in_words}}</td>
+                <td class="bold">الصافى</td>
+                <td><b>{{$invoice->total_amount_with_vat}}</b></td>
+            </tr>
+            </tfoot>
         </table>
 
 
-        <table style="position: relative;top:15px; width:100%;top:-50px;">
-            <tr style="height:40px">
-                <th class="invoice_info" style="width:100%;"></th>
-                <th style="width:95px;text-align: center;" class="invoice_info">الصافى</th>
-                <th class="invoice_info" style="width:10.5%;"></th>
-            </tr>
-        </table>
 
-
-        <table border="1" style="position: relative;top:-50px;width: 100%; border-radius: 5px;">
-            <tr style="height: 27px;" class="invoice_info">
-                <th colspan="2"> Fabricacion Order No.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; رقم أمر التصنيع</th>
-                <th colspan="2" style="word-spacing: 90px;"> Salesman البائع</th>
-                <th colspan="2">المستلم:استلمت البضاعه الموضحه أعلاه كاملة وسليمة</th>
+        <table style="position: relative;top:-45px;width: 100%; border-radius: 5px;background-color:#a9ccda;text-align: center;border-spacing: 0px;">
+            <tr style="height: 27px;" class="first_item_tr bold">
+                <td colspan="2"> Fabricacion Order No.&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; رقم أمر التصنيع</td>
+                <td colspan="2" style="word-spacing: 90px;"> Salesman البائع</td>
+                <td colspan="2">المستلم:استلمت البضاعه الموضحه أعلاه كاملة وسليمة</td>
             </tr>
-            <tr style="height:40px">
+            <tr style="height:40px" class="last_item_tr bold ">
                 <td class="invoice_sign">تاريخ</td>
-                <td class="invoice_sign">رقم</td>
+                <td class="invoice_sign">رقم
+                    <br>
+                    {{$invoice->fabrication_number}}
+                </td>
 
                 <td class="invoice_sign">التوقيع</td>
-                <td class="invoice_sign">الأسم</td>
+                <td class="invoice_sign">الأسم
+                    @if($invoice->salesman2)
+                    <br>
+                    {{$invoice->salesman2->name_ar}}
+                    @endif
+                </td>
 
                 <td class="invoice_sign">التوقيع</td>
                 <td class="invoice_sign">الأسم</td>
@@ -350,7 +473,7 @@
 
 
 
-        <table style="position: relative; top:15px; width:100%;top:-50px;">
+        <table style="position: relative;width:100%;top:-45px;">
             <tr style="height:30px">
                 <th style="width:70px;text-align: center;" class="invoice_info">
                     <span>SETTLEMENT NOT CONSIDERED OFFICE WITHHOUT CO.RECEIPT.</span>
@@ -369,15 +492,14 @@
             </tr>
 
         </table>
-        <br>
-
-
-
-
-
     </div>
 
-
+    <script>
+        window.print();
+        window.onafterprint = function(event) {
+            history.back();
+        };
+    </script>
 </body>
 
 </html>

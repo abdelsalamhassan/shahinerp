@@ -291,8 +291,8 @@
             });
         });
         $('select.optional').select2({
-            placeholder: ""/*,
-            allowClear: true*/
+            placeholder: "",
+            allowClear: true
         });
     })
 </script>

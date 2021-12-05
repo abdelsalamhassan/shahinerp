@@ -248,7 +248,7 @@
                         </form>
                         @endif
                         @if($invoice->saved_by)
-                            <form class="inline-block" style="width: 100%;" method="post" action="{{url('/einvoice')}}/Invoices/print">
+                            <form class="inline-block" style="width: 100%;" method="post" action="{{url('/einvoice')}}/Invoices/print" target="_blank">
                                 @csrf
                                 <input type="hidden" name="invoice_id" value="{{$invoice->id}}">
                                 <div class="row">

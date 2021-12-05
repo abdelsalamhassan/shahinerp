@@ -17,7 +17,10 @@ class Invoice extends Model
 		'company_id',
 		'customer_id',
 		'salesman_id',
+		'salesman2_id',
 		'alpha_serial_number',
+        'po_number',
+        'fabrication_number',
 		'issue_date',
 		'supply_date',
 		'is_simplified',
@@ -30,7 +33,7 @@ class Invoice extends Model
 		'vat_currency_id',
 		'currency_rate',
 		'total_amount_with_vat',
-		'amount_in_wrods',
+		'amount_in_words',
 		'notes',
 		'qr_code_path',
 		'xml_path',
@@ -75,6 +78,11 @@ class Invoice extends Model
 	public function salesman()
 	{
 		return $this->belongsTo(Salesman::class);
+	}
+
+	public function salesman2()
+	{
+		return $this->belongsTo(Salesman::class,'salesman2_id');
 	}
 
 	public function invoice_items()
