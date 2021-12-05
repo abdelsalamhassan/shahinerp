@@ -65,4 +65,10 @@ Route::prefix('einvoice')->middleware(['auth','isActive'])->group(function() {
     Route::post('Invoices/print','InvoicesController@printInvoice');
     //</editor-fold>
 
+    // notices Route
+    Route::get('/notices', 'NoticesController@index');
+    Route::post('/notices', 'NoticesController@store');
+    Route::post('/notices/getInvoice', 'NoticesController@getInvoice');
+    Route::post('/notices/{id}', 'NoticesController@show');
+
 });

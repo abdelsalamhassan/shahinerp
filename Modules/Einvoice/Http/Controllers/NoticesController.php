@@ -5,6 +5,7 @@ namespace Modules\Einvoice\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Modules\Einvoice\Entities\Invoice;
 
 class NoticesController extends Controller
 {
@@ -14,7 +15,9 @@ class NoticesController extends Controller
      */
     public function index()
     {
-        return view('einvoice::index');
+        $pageTitle = __('einvoice::einvoice.notices');
+        $invoices = Invoice::all();
+        return view('einvoice::notices.index',compact('invoices','pageTitle'));
     }
 
     /**
@@ -75,5 +78,13 @@ class NoticesController extends Controller
     public function destroy($id)
     {
         //
+    }
+
+    public function getInvoice( Request $request){
+        $serial_number = $request->serial_number;
+        $issue_date = $request->issue_date;
+         $invoice = Invoice::where('serial_number', $serial_number)->where('issue_date', $issue_date)->get();
+        return redirect(url('/einvice/Invoices/'.$invoice->id)->with([$invoice]));
+
     }
 }
