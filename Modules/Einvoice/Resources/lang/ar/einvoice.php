@@ -46,6 +46,13 @@ return [
       'Customer'  => 'عميل',
 
 
+      'notices' => ' الإشعارات   ',
+      'addNewnotice' => ' إضافة إشعار جديد ',
+      'chooseInvoice' => 'اختر رقم الفاتوره',
+      'issueDate' => 'تاريخ التوريد',
+      'serialNumber' => 'رقم الفاتورة '
+
+
 
 
 ];

@@ -9,9 +9,9 @@
 | routes are loaded by the RouteServiceProvider within a group which
 | contains the "web" middleware group. Now create something great!
 |
-*/
+ */
 
-Route::prefix('einvoice')->middleware(['auth','isActive'])->group(function() {
+Route::prefix('einvoice')->middleware(['auth', 'isActive'])->group(function () {
     Route::get('/', 'EinvoiceController@index');
     // Salesmen Route
     Route::get('/sales-men', 'SalesMenController@index');
@@ -36,29 +36,24 @@ Route::prefix('einvoice')->middleware(['auth','isActive'])->group(function() {
     Route::post('/addresses/type', 'AddressesController@addressType');
     Route::post('/addresses/city/by/country', 'AddressesController@cityByCountry');
 
-
-
-
     /*Companies*/
     //<editor-fold>
-    Route::get('Companies','CompaniesController@index');
-    Route::post('Companies','CompaniesController@store');
-    Route::post('GetCompanyUserTypes','CompaniesController@getCompanyUserTypes');
+    Route::get('Companies', 'CompaniesController@index');
+    Route::post('Companies', 'CompaniesController@store');
+    Route::post('GetCompanyUserTypes', 'CompaniesController@getCompanyUserTypes');
     //</editor-fold>
-
 
     /*Customers*/
     //<editor-fold>
-    Route::get('Customers','CustomersController@index');
-    Route::post('Customers','CustomersController@store');
-    Route::post('GetCustomers','CustomersController@getCustomersByType');
+    Route::get('Customers', 'CustomersController@index');
+    Route::post('Customers', 'CustomersController@store');
+    Route::post('GetCustomers', 'CustomersController@getCustomersByType');
     //</editor-fold>
-
 
     /*Invoices*/
     //<editor-fold>
     Route::get('Invoices', 'InvoicesController@index');
-    Route::get('Invoices/{invoice}','InvoicesController@show');
+    Route::get('Invoices/{invoice}', 'InvoicesController@show');
     Route::post('Invoices', 'InvoicesController@store');
     //</editor-fold>
 
@@ -66,5 +61,11 @@ Route::prefix('einvoice')->middleware(['auth','isActive'])->group(function() {
 
         return view('einvoice::print.alshahin');
     });
+
+    // notices Route
+    Route::get('/notices', 'NoticesController@index');
+    Route::post('/notices', 'NoticesController@store');
+    Route::post('/notices/getInvoice', 'NoticesController@getInvoice');
+    Route::post('/notices/{id}', 'NoticesController@show');
 
 });
