@@ -147,12 +147,6 @@ class InvoicesController extends Controller
             $vat_amount_in_vat_curr != $request->vat_amount ||
             $total_amount_with_vat  != $request->total_amount_with_vat
         ){
-//            dd([
-//                'total_amount'=>$total_amount,
-//                'total_amount_no_vat'=>$total_amount_no_vat,
-//                'vat_amount_in_vat_curr'=>$vat_amount_in_vat_curr,
-//                'total_amount_with_vat'=>$total_amount_with_vat
-//            ]);
             return back()->withErrors(['error_msg'=>'خطأ فى حساب قيم العنصر'])->withInput($request->input());
         }
 
@@ -239,7 +233,7 @@ class InvoicesController extends Controller
         $invoice = Invoice::findOrFail($request->invoice_id);
         $invoice->load([
             'customer.customer_type.company',
-            'company',
+            'company.address.city',
             'salesman',
             'salesman2',
             'invoice_items.service'
@@ -252,7 +246,8 @@ class InvoicesController extends Controller
         if(!$invoice->saved_by){
             return back()->withErrors(['error_msg'=>'يجب حفظ الفاتورة أولا']);
         }
-        return view('einvoice::print.'.$invoice->company->invoice_template,compact('invoice','qrString'));
+        return view('einvoice::print.'.($invoice->company->invoice_template?:'default'),compact('invoice','qrString'));
+
     }
 
     /**

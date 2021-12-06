@@ -65,9 +65,9 @@ class Company extends Model
 		return $this->hasMany(Service::class);
 	}
 
-     public function addresses()
+     public function address()
     {
-        return $this->morphMany('Modules\Einvoice\Entities\Address','addressable');
+        return $this->morphOne('Modules\Einvoice\Entities\Address','addressable');
     }
 
 

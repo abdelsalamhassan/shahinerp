@@ -23,11 +23,11 @@ class Customer extends Model
 		'updated_by'
 	];
 
-	
+
     public function creator(){
         return $this->belongsTo(User::class,'created_by');
     }
-    
+
     public function updater(){
         return $this->belongsTo(User::class,'updated_by');
     }
@@ -51,4 +51,9 @@ class Customer extends Model
 	{
 		return $this->hasMany(Invoice::class);
 	}
+
+    public function address()
+    {
+        return $this->morphOne('Modules\Einvoice\Entities\Address','addressable');
+    }
 }
