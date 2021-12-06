@@ -133,6 +133,40 @@
         .bold{
             font-weight: bold;
         }
+
+        @if($invoice->company->watermark)
+        body:before{
+            content: ' ';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background:  url({{url(Storage::url($invoice->company->watermark))}});
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            z-index: -1;
+            opacity: 0.2;
+        }
+
+        @media print {
+            body:before{
+                content: ' ';
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background:  url({{url(Storage::url($invoice->company->watermark))}});
+                background-position: center;
+                background-repeat: no-repeat;
+                background-attachment: fixed;
+                z-index: -1;
+                opacity: 0.2;
+            }
+        }
+        @endif
     </style>
 </head>
 
@@ -200,7 +234,7 @@
 
                 </th>
                 <th class="invoice_info" colspan="2">
-                    </br>
+                    <br>
                     <div>
                         <span style="word-spacing: 90px;"> Date: :التاريخ</span>
                         &nbsp;&nbsp;&nbsp;&nbsp;
@@ -251,6 +285,23 @@
                         <td>{{$item->total_amount_with_vat}}</td>
                     </tr>
             @endforeach
+
+            @if(count($invoice->invoice_items)<13)
+                @for ($i = 0; $i < 13-count($invoice->invoice_items); $i++)
+                    <tr class="item_tr">
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                        <td></td>
+                    </tr>
+                @endfor
+            @endif
                 <tr class="item_tr">
                     <td></td>
                     <td></td>
@@ -258,153 +309,9 @@
                     <td></td>
                     <td></td>
                     <td></td>
+                    <td class="topb botb">{{$invoice->total_amount_no_vat}}</td>
                     <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                </tr>
-                <tr class="item_tr">
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                </tr>
-                <tr class="item_tr">
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                </tr>
-                <tr class="item_tr">
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                </tr>
-                <tr class="item_tr">
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                </tr>
-                <tr class="item_tr">
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                </tr>
-                <tr class="item_tr">
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                </tr>
-                <tr class="item_tr">
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                </tr>
-                <tr class="item_tr">
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                </tr>
-                <tr class="item_tr">
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                </tr>
-                <tr class="item_tr">
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                </tr>
-                <tr class="item_tr">
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                </tr>
-                <tr class="item_tr">
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td class="topb botb"></td>
-                    <td></td>
-                    <td>{{$invoice->total_amount_no_vat}}</td>
+                    <td>0.00</td>
                     <td class="topb bold">الإجمالى قبل الضريبة</td>
                 </tr>
                 <tr class="item_tr">

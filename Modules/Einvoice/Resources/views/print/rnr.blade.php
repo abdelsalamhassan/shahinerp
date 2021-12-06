@@ -6,6 +6,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Invoice</title>
     <style>
+        @if($invoice->company->watermark)
+        body:before{
+            content: ' ';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background:  url({{url(Storage::url($invoice->company->watermark))}});
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            z-index: -1;
+            opacity: 0.2;
+        }
+        @endif
         body{
             padding: 0;
             margin: 0;
@@ -36,7 +52,7 @@
             font-size:12px;
             font-weight: bold;
         }
-        
+
         .tbl_full_width thead tr th{
             border: 1px solid black;
             text-align: center;
@@ -64,8 +80,13 @@
             font-family: Calibri, sans-serif;
         }
         #cologo{
-            width: 80px;
-            height: 80px;
+            display: block;
+            margin-top: 20px;
+            margin-right: 50px;
+            width: 350px;
+            height: 70px;
+            float: right;
+            position: relative;
         }
 
         .tbl_inv_title th{
@@ -159,7 +180,7 @@
         .fontgold{
             color: #806000;
         }
-        
+
         .fontorange{
             color: #c65911;
         }
@@ -201,9 +222,8 @@
         }
 
         .qrdiv{
-            width: 90px !important;
-            height: 90px !important;
-            /* border: 1px solid black; */
+            width: 110px !important;
+            height: 110px !important;
             float: left;
             margin-left: 120px;
         }
@@ -220,46 +240,50 @@
 <body>
     <div class="container">
         <div class="qrdiv" >
-            <img src="./qrcode_rnr.png" alt="Invoice QR Code">
+{{--            <img src="./qrcode_rnr.png" alt="Invoice QR Code">--}}
+            {!! QrCode::encoding('UTF-8')->size(110)->generate($qrString); !!}
         </div>
         <table id="company_table">
             <tr>
                 <td class="">
-                    <p class="compp calb bggreen">Riyadh National Recruitment</p>
-                    <p class="compp bggreen">شركة الرياض الوطنية للاستقدام</p>
-                    <p class="compp bggreen">(شركة مساهمة مقفلة)</p>
-                </td>
-                <td>
-                    <img src="./rnr_logo.png" alt="RNR Logo" id="cologo">
+                    @if($invoice->company->full_logo)
+                        <img src="{{url(Storage::url($invoice->company->full_logo))}}" id="cologo" alt="Company logo">
+                    @else
+                        <p class="compp calb {{--bggreen--}}">{{$invoice->company->name_en}}</p>
+                        <p class="compp bggreen">{{$invoice->company->name_ar}}</p>
+{{--                        <p class="compp bggreen">(شركة مساهمة مقفلة)</p>--}}
+                    @endif
                 </td>
             </tr>
         </table>
         <table class="tbl_full_width tbl_inv_title rtl">
             <tr>
                 <th class="width7per">التاريخ</th>
-                <th class="txtr">2021/04/30</th>
-                <th>200001</th>
-                <th>VAT INVOICE</th>
-                <th>فاتورة ضريبية</th>
-                <th>قطاع افراد</th>
+                <th class="txtr">{{date('Y/m/d',strtotime($invoice->issue_date))}}</th>
+                <th>{{$invoice->serial_number}}</th>
+                <th>{{($invoice->is_simplified?'VAT INVOICE SIMPLIFIED':'VAT INVOICE')}}</th>
+                <th>{{($invoice->is_simplified?'فاتورة ضريبية مبسطة':'فاتورة ضريبية')}}</th>
+                <th>{{$invoice->customer->customer_type->name_ar}}{{--قطاع افراد--}}</th>
             </tr>
         </table>
         <table class="tbl_full_width">
             <thead>
                 <tr>
-                    <th colspan="3" rowspan="2"></th>
-                    <th colspan="4" rowspan="2"></th>
-                    <th colspan="4" class="thsmall txtr nobottomb"><span>اسم العميل : </span>اااااا</th>
+                    <th colspan="3" class="thsmall txtr nobottomb"><span>رقم التسجيل الضريبي : </span> {{$invoice->customer->vat_no}}</th>
+                    <th colspan="3" class="thsmall txtr nobottomb"><span>رقم العميل : </span> {{$invoice->customer->code}}</th>
+                    <th colspan="4" class="thsmall txtr nobottomb"><span>اسم العميل : </span> {{$invoice->customer->name_ar}}</th>
                 </tr>
                 <tr>
-                    <th colspan="4" class="thsmall txtl notopb"><span>Cust. Name :</span> ssss</th>
+                    <th colspan="3" class="thsmall txtl notopb"><span>Vat :</span></th>
+                    <th colspan="3" class="thsmall txtl notopb"><span>Cust. No :</span> </th>
+                    <th colspan="4" class="thsmall txtl notopb"><span>Cust. Name :</span> </th>
                 </tr>
                 <tr>
                     <th class="width5per">م<br />S.N.</th>
                     <th class="width7per">نوع الخدمة<br />ITEM NO.</th>
                     <th class="width18per">وصف الخدمة<br />SERVICE DESCRIPTION</th>
                     <th class="width5per">العدد<br />QTY</th>
-                    <th class="width11per">السعر شامل الضريبة<br />PRICE</th>
+{{--                    <th class="width11per">السعر شامل الضريبة<br />PRICE</th>--}}
                     <th class="width9per">السعر بدون ضريبة<br />TOTAL WO VAT</th>
                     <th class="width7per">الخصم<br />DISCOUNT</th>
                     <th class="width13per">صافى المبلغ<br />NET</th>
@@ -269,45 +293,36 @@
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td>1</td>
-                    <td>11</td>
-                    <td>عقدجديد</td>
-                    <td>0.00</td>
-                    <td>10,500.00</td>
-                    <td>9,130.43</td>
-                    <td>0.00</td>
-                    <td>9,130.43</td>
-                    <td>15%</td>
-                    <td>1,369.57</td>
-                    <td>10,500.00</td>
-                </tr>
-                <tr>
-                    <td>2</td>
-                    <td>12</td>
-                    <td>تجديد عقد</td>
-                    <td>0.00</td>
-                    <td>3,500.00</td>
-                    <td>3,043.48</td>
-                    <td>0.00</td>
-                    <td>3,043.48</td>
-                    <td>15%</td>
-                    <td>456.52</td>
-                    <td>3,500.00</td>
-                </tr>
-                <tr>
-                    <td class="nobottomb notopb"></td>
-                    <td class="nobottomb notopb"></td>
-                    <td class="nobottomb notopb"></td>
-                    <td class="nobottomb notopb"></td>
-                    <td class="nobottomb notopb"></td>
-                    <td class="nobottomb notopb"></td>
-                    <td class="nobottomb notopb"></td>
-                    <td class="nobottomb notopb"></td>
-                    <td class="nobottomb notopb"></td>
-                    <td class="nobottomb notopb"></td>
-                    <td class="nobottomb notopb"></td>
-                </tr>
+                @foreach ($invoice->invoice_items as $item)
+                    <tr>
+                        <td>{{$loop->iteration}}</td>
+                        <td>{{$item->service->code}}</td>
+                        <td>{{$item->service_description}}</td>
+                        <td>{{$item->quantity}}</td>
+                        <td>{{$item->unit_price}}</td>
+                        <td>{{$item->total_discount}}</td>
+                        <td>{{$item->total_amount_no_vat}}</td>
+                        <td>{{$item->vat_percentage}} %</td>
+                        <td>{{$item->vat_amount}}</td>
+                        <td>{{$item->total_amount_with_vat}}</td>
+                    </tr>
+                @endforeach
+                @if(count($invoice->invoice_items)<13)
+                    @for ($i = 0; $i < 13-count($invoice->invoice_items); $i++)
+                        <tr>
+                            <td class="nobottomb notopb"></td>
+                            <td class="nobottomb notopb"></td>
+                            <td class="nobottomb notopb"></td>
+                            <td class="nobottomb notopb"></td>
+                            <td class="nobottomb notopb"></td>
+                            <td class="nobottomb notopb"></td>
+                            <td class="nobottomb notopb"></td>
+                            <td class="nobottomb notopb"></td>
+                            <td class="nobottomb notopb"></td>
+                            <td class="nobottomb notopb"></td>
+                        </tr>
+                    @endfor
+                @endif
                 <tr>
                     <td class="nobottomb notopb"></td>
                     <td class="nobottomb notopb"></td>
@@ -315,8 +330,7 @@
                     <td class="nobottomb notopb"></td>
                     <td class="nobottomb notopb"></td>
                     <td class="nobottomb notopb"></td>
-                    <td class="nobottomb notopb"></td>
-                    <td>12,173.91</td>
+                    <td>{{$invoice->total_amount_no_vat}}</td>
                     <td class="nobottomb notopb"></td>
                     <td>0.00</td>
                     <td>الاجمالى قبل الضريبة</td>
@@ -330,8 +344,7 @@
                     <td class="nobottomb notopb"></td>
                     <td class="nobottomb notopb"></td>
                     <td class="nobottomb notopb"></td>
-                    <td class="nobottomb notopb"></td>
-                    <td>1,826.09</td>
+                    <td>{{$invoice->vat_amount}}</td>
                     <td>ضريبة القيمة المضافة</td>
                 </tr>
                 <tr>
@@ -343,28 +356,26 @@
                     <td class="notopb"></td>
                     <td class="notopb"></td>
                     <td class="notopb"></td>
-                    <td class="notopb"></td>
                     <td></td>
                     <td></td>
                 </tr>
                 <tr>
-                    <td class="notopb txtr padright5" colspan="9">فقط مائة و خمسة عشرة الف و تسعمائة و عشرون ريال سعودى  لاغير</td>
+                    <td class="notopb txtr padright5" colspan="8">{{$invoice->amount_in_words}}</td>
                     <td>الاجمالى</td>
-                    <td>14,000.00</td>
+                    <td>{{$invoice->total_amount_with_vat}}</td>
                 </tr>
                 <tr class="noborder">
-                    <td class="noborder tdxsmall" colspan="11"></td>
+                    <td class="noborder tdxsmall" colspan="10"></td>
                 </tr>
                 <tr class="bgorange">
                     <td colspan="3">Financial Management الادارة المالية</td>
-                    <td colspan="5">ادارة العمليات Operation Management</td>
+                    <td colspan="4">ادارة العمليات Operation Management</td>
                     <td colspan="3">المستلم : استلمت الفاتورة</td>
                 </tr>
                 <tr class="bgorange">
                     <td class="txtr padright5" colspan="2">التوقيع</td>
                     <td class="txtr padright5">الاسم /</td>
                     <td class="txtr padright5" colspan="2">التوقيع</td>
-                    <td>&nbsp;</td>
                     <td class="txtr padright5" colspan="2">الاسم</td>
                     <td class="txtr padright5" colspan="2">التوقيع</td>
                     <td class="tdxlarge txtr padright5">الاسم</td>
@@ -390,14 +401,14 @@
         </table>
 
         <table class="tbl_full_width rtl margintop5">
-            <tbody>      
+            <tbody>
                 <tr>
                     <td class="nobottomb fontorange">المركز الرئيسى - العليا - طريق مكة المكرمة - ص.ب 99 - الرياض 11383 - تلفون : 2656565 - 4715574 - فاكس : 4715536 - س.ت : 1010428967 - الرقم الضريبي : 310059653300003</td>
                 </tr>
                 <tr>
                     <td class="notopb">P.O 99 - Riyadh 11383 - Tel : 2656565 - 4715574 - Fax : 4715536 - C.R. 1010428967 - VAT NO : 310059653300003</td>
                 </tr>
-            </tbody> 
+            </tbody>
         </table>
     </div>
 </body>
