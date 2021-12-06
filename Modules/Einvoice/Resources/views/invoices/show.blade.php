@@ -213,7 +213,7 @@
                                 <td class="bg-primary">{{__('قيمة الضريبة')}}</td>
                                 <td class="text-center">{{floatval($invoice->vat_amount)}}</td>
                                 <td class="bg-primary">{{__('الإجمالى مع الضريبة')}}</td>
-                                <td class="text-center">{{floatval($invoice->total_amount)}}</td>
+                                <td class="text-center">{{floatval($invoice->total_amount_with_vat)}}</td>
                                 <td class="text-center" colspan="2">
                                     <input name="amount_in_words" form="frm_save_invoice" id="amount_in_words" type="text" class="form-control" style="height: 27px !important;" value="@if(old('amount_in_wrods')){{ old('amount_in_wrods') }}@else{{$amount_in_wrods}}@endif" @if($invoice->saved_by) readonly @endif >
                                 </td>

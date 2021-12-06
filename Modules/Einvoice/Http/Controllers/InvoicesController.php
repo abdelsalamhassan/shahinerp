@@ -136,7 +136,7 @@ class InvoicesController extends Controller
         }
 
         $total_amount              = floatval(round($request->quantity * $request->unit_price,4));
-        $total_amount_no_vat       = floatval(round($total_amount - $request->discount,4));
+        $total_amount_no_vat       = floatval(round($total_amount - $request->total_discount,4));
         $vat_amount_in_orig_curr   = floatval(round($total_amount_no_vat * $request->vat_percentage / 100.00,4));
         $vat_amount_in_vat_curr    = floatval(round($total_amount_no_vat * $request->vat_percentage / 100.00 * $request->currency_rate,4));
         $total_amount_with_vat     = floatval(round($total_amount_no_vat + $vat_amount_in_orig_curr,4));
@@ -147,12 +147,12 @@ class InvoicesController extends Controller
             $vat_amount_in_vat_curr != $request->vat_amount ||
             $total_amount_with_vat  != $request->total_amount_with_vat
         ){
-            dd([
-                'total_amount'=>$total_amount,
-                'total_amount_no_vat'=>$total_amount_no_vat,
-                'vat_amount_in_vat_curr'=>$vat_amount_in_vat_curr,
-                'total_amount_with_vat'=>$total_amount_with_vat
-            ]);
+//            dd([
+//                'total_amount'=>$total_amount,
+//                'total_amount_no_vat'=>$total_amount_no_vat,
+//                'vat_amount_in_vat_curr'=>$vat_amount_in_vat_curr,
+//                'total_amount_with_vat'=>$total_amount_with_vat
+//            ]);
             return back()->withErrors(['error_msg'=>'خطأ فى حساب قيم العنصر'])->withInput($request->input());
         }
 
