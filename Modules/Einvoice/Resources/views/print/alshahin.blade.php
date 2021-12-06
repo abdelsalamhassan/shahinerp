@@ -143,9 +143,8 @@
             left: 0;
             right: 0;
             background:  url({{url(Storage::url($invoice->company->watermark))}});
-            background-position: center;
             background-repeat: no-repeat;
-            background-attachment: fixed;
+            background-position: center;
             z-index: -1;
             opacity: 0.2;
         }
