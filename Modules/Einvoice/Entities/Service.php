@@ -38,12 +38,12 @@ class Service extends Model
         return $this->belongsTo(User::class,'updated_by');
     }
 
-	public function invoice_items()
+	public function invoiceItems()
 	{
 		return $this->hasMany(InvoiceItem::class);
 	}
 
-	public function notice_items()
+	public function noticeItems()
 	{
 		return $this->hasMany(NoticeItem::class);
 	}

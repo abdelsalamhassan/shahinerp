@@ -38,7 +38,7 @@ class CreateInvoicesTable extends Migration
             $table->decimal('total_amount_with_vat',15,4)->default(0);
             $table->string('amount_in_words')->default('');
             $table->text('notes')->nullable()->default(null);
-            $table->string('qr_code_path')->nullable()->default(null);
+            $table->string('pdf_path')->nullable()->default(null);
             $table->string('xml_path')->nullable()->default(null);
             $table->string('e_invoice_path')->nullable()->default(null);
             $table->integer('created_by')->unsigned();

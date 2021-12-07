@@ -85,8 +85,18 @@
                                         <input name="invoice_serial_start" type="number" class="form-control input-sm" value="{{ old('invoice_serial_start') }}" required>
                                     </div>
                                     <div class="form-group col-md-3">
-                                        <label class="control-label mb-10 text-left">مسؤول الفوترة</label>
-                                        <select name="invoice_user" id="invoice_user" class="optional" >
+                                        <label class="control-label mb-10 text-left">مسؤولى الفوترة</label>
+                                        <select name="invoicers[]" id="invoicers" multiple class="optional" required >
+                                            <option value=""></option>
+                                            @forelse($users as $user)
+                                                <option value="{{$user->id}}" @if($user->id == old('invoice_user')) selected @endif>{{$user->name }}</option>
+                                            @empty
+                                            @endforelse
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label class="control-label mb-10 text-left">مسؤولى الشركة</label>
+                                        <select name="supervisors[]" id="supervisors" multiple class="optional" required>
                                             <option value=""></option>
                                             @forelse($users as $user)
                                                 <option value="{{$user->id}}" @if($user->id == old('invoice_user')) selected @endif>{{$user->name }}</option>
@@ -138,7 +148,8 @@
                                         <th>شعار رمز</th>
                                         <th>علامة مائية</th>
                                         <th>مسلل الفواتير</th>
-                                        <th>مسؤول الفوترة</th>
+                                        <th>مسؤولى الفوترة</th>
+                                        <th>مسؤولى الشركة</th>
                                     </tr>
                                     </thead>
 
@@ -156,7 +167,8 @@
                                             <td>@if($company->logo) <img class="img-responsive img-rounded"  src="{{Storage::url($company->logo)}}" alt="">@endif</td>
                                             <td>@if($company->watermark) <img class="img-responsive img-rounded"  src="{{Storage::url($company->watermark)}}" alt="">@endif</td>
                                             <td>{{$company->invoice_serial_start}}</td>
-                                            <td>{{$company->invoicer->name}}</td>
+                                            <td>{{$company->invoicers()->pluck('name')->implode(' - ')}}</td>
+                                            <td>{{$company->supervisors()->pluck('name')->implode(' - ')}}</td>
                                         </tr>
                                     @empty
                                     @endforelse

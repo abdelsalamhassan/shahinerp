@@ -55,12 +55,10 @@ class Invoice extends Model
         return $this->belongsTo(Currency::class, 'vat_currency_id');
     }
 
-
 	public function company()
 	{
 		return $this->belongsTo(Company::class);
 	}
-
 
     public function creator(){
         return $this->belongsTo(User::class,'created_by');
@@ -85,7 +83,7 @@ class Invoice extends Model
 		return $this->belongsTo(Salesman::class,'salesman2_id');
 	}
 
-	public function invoice_items()
+	public function invoiceItems()
 	{
 		return $this->hasMany(InvoiceItem::class);
 	}

@@ -29,7 +29,6 @@ class CreateCompaniesTable extends Migration
             $table->string('watermark')->nullable()->default(null);
             $table->string('invoice_template')->nullable()->default(null);
             $table->integer('invoice_serial_start')->default(1);
-            $table->integer('invoice_user')->unsigned()->nullable()->default(null);
             $table->integer('created_by')->unsigned();
             $table->integer('updated_by')->unsigned()->nullable()->default(null);
             $table->timestamps();
@@ -37,7 +36,6 @@ class CreateCompaniesTable extends Migration
 
             $table->foreign('created_by')->references('id')->on('users');
             $table->foreign('updated_by')->references('id')->on('users');
-            $table->foreign('invoice_user')->references('id')->on('users');
         });
     }
 

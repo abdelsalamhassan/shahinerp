@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 use Modules\Einvoice\Entities\Company;
@@ -20,7 +21,7 @@ class CompaniesController extends Controller
     public function index()
     {
         $pageTitle = "الشركات المفوترة";
-        $companies = Company::with(['invoicer'])->get();
+        $companies = Company::with(['invoicers','supervisors'])->get();
         $users = User::where('is_active',true)->get();
         return view('einvoice::companies',compact('pageTitle','companies','users'));
     }
@@ -32,8 +33,6 @@ class CompaniesController extends Controller
      */
     public function store(Request $request)
     {
-        /*echo sys_get_temp_dir();
-        dd($_FILES);*/
         $request->validate([
             'code' => 'required|max:190',
             'name_ar'           => 'required|max:190',
@@ -48,7 +47,10 @@ class CompaniesController extends Controller
             'logo'              => 'sometimes|file|mimes:jpeg,jpg,png,bmp,tiff,gif,svg|max:2048',
             'watermark'         => 'sometimes|file|mimes:jpeg,jpg,png,bmp,tiff,gif,svg|max:2048',
             'invoice_serial_start'  => 'required|numeric|integer|min:1',
-            'invoice_user'          => 'required|integer|exists:users,id',
+            'invoicers'         => 'required|array|min:1',
+            'invoicers.*'       => 'required|integer|exists:users,id',
+            'supervisors'       => 'required|array|min:1',
+            'supervisors.*'     => 'required|integer|exists:users,id',
         ]);
         $company = new Company([
             'code'          => $request->code,
@@ -61,7 +63,6 @@ class CompaniesController extends Controller
             'email'         => $request->email,
             'website'       => $request->website,
             'invoice_serial_start'  => $request->invoice_serial_start,
-            'invoice_user'  => $request->invoice_user,
             'created_by'    => auth()->user()->id,
         ]);
         if($request->hasFile('logo')){
@@ -86,10 +87,17 @@ class CompaniesController extends Controller
             }
         }
 
-        if ($company->save()) {
-            return back()->with('success_msg', 'Company Added Successfully');
-        } else {
-            return back()->withErrors(['error_msg' => 'Failed To Add Company'])->withInput($request->input());
+        try{
+            DB::beginTransaction();
+            $company->save();
+            $company->invoicers()->sync($request->invoicers);
+            $company->supervisors()->sync($request->supervisors);
+            DB::commit();
+
+            return back()->with('success_msg','تمت عملية إضافة الشركة بنجاح');
+        }catch (Exception $e){
+            DB::rollBack();
+            return back()->withErrors(['error_msg'=>'فشلت عملية إضافة الشركة'])->withInput($request->input());
         }
     }
 
@@ -124,16 +132,6 @@ class CompaniesController extends Controller
         }else{
             abort(404);
         }
-    }
-
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Response
-     */
-    public function show($id)
-    {
-        return view('einvoice::show');
     }
 
     /**

@@ -32,17 +32,17 @@ class Customer extends Model
         return $this->belongsTo(User::class,'updated_by');
     }
 
-	public function customer_type()
+	public function customerType()
 	{
 		return $this->belongsTo(CustomerType::class);
 	}
 
-	public function business_customer()
+	public function businessCustomer()
 	{
 		return $this->hasOne(BusinessCustomer::class);
 	}
 
-	public function individual_customer()
+	public function individualCustomer()
 	{
 		return $this->hasOne(IndividualCustomer::class);
 	}

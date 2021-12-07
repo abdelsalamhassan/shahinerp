@@ -16,8 +16,9 @@ class CreateNoticesTable extends Migration
         Schema::create('notices', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('invoice_id')->unsigned();
+            $table->boolean('is_credit')->comment('True Decreases and False Increases Invoice Amount');
             $table->date('issue_date');
-            $table->integer('serial_number');
+//            $table->integer('serial_number');
             $table->string('alpha_serial_number')->nullable()->default(null);
             $table->decimal('total_amount',15,4)->default(0);
             $table->decimal('total_discount',15,4)->default(0);

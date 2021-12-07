@@ -41,11 +41,15 @@ class Company extends Model
         return $this->belongsTo(User::class,'updated_by');
     }
 
-    public function invoicer(){
-        return $this->belongsTo(User::class,'invoice_user');
+    public function invoicers(){
+        return $this->belongsToMany(User::class,'company_invoicers','company_id','invoicer_id');
     }
 
-	public function customer_types()
+    public function supervisors(){
+        return $this->belongsToMany(User::class,'company_supervisors','company_id','supervisor_id');
+    }
+
+	public function customerTypes()
 	{
 		return $this->hasMany(CustomerType::class);
 	}

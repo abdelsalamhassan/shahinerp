@@ -88,7 +88,11 @@ class User extends Authenticatable
        return $this->hasMany(MaintenanceRequest::class,'added_by');
     }
 
-    public function companies(){
-        return $this->hasMany(Company::class,'invoice_user');
+    public function invoicedCompanies(){
+        return $this->belongsToMany(Company::class,'company_invoicers','invoicer_id','company_id');
+    }
+
+    public function supervisedCompanies(){
+        return $this->belongsToMany(Company::class,'company_supervisors','supervisor_id','company_id');
     }
 }

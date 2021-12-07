@@ -21,32 +21,12 @@ class Currency extends Model
 		'updated_by'
 	];
 
-	
+
     public function creator(){
         return $this->belongsTo(User::class,'created_by');
     }
-    
+
     public function updater(){
         return $this->belongsTo(User::class,'updated_by');
     }
-
-	public function invoice_items()
-	{
-		return $this->hasMany(InvoiceItem::class, 'vat_currency_id');
-	}
-
-	public function invoices()
-	{
-		return $this->hasMany(Invoice::class, 'vat_currency_id');
-	}
-
-	public function notice_items()
-	{
-		return $this->hasMany(NoticeItem::class, 'vat_currency_id');
-	}
-
-	public function notices()
-	{
-		return $this->hasMany(Notice::class, 'vat_currency_id');
-	}
 }

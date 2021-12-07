@@ -42,11 +42,11 @@ class Notice extends Model
 		return $this->belongsTo(Currency::class, 'vat_currency_id');
 	}
 
-	
+
     public function creator(){
         return $this->belongsTo(User::class,'created_by');
     }
-    
+
     public function updater(){
         return $this->belongsTo(User::class,'updated_by');
     }
@@ -56,7 +56,7 @@ class Notice extends Model
 		return $this->belongsTo(Invoice::class);
 	}
 
-	public function notice_items()
+	public function noticeItems()
 	{
 		return $this->hasMany(NoticeItem::class);
 	}
