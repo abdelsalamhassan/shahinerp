@@ -71,4 +71,10 @@ Route::prefix('einvoice')->middleware(['auth','isActive'])->group(function() {
     Route::post('/notices/getInvoice', 'NoticesController@getInvoice');
     Route::post('/notices/{id}', 'NoticesController@show');
 
+
+    Route::get('invoice_default', function () {
+
+         return view('einvoice::print.invoice_vat');
+    });
+
 });
