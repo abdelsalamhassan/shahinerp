@@ -15,7 +15,6 @@ use Modules\Einvoice\Entities\Customer;
 use Modules\Einvoice\Entities\Invoice;
 use Modules\Einvoice\Entities\InvoiceItem;
 use NumberToWords\NumberToWords;
-use SimpleSoftwareIO\QrCode\Facades\QrCode;
 
 class InvoicesController extends Controller
 {
@@ -25,12 +24,16 @@ class InvoicesController extends Controller
      */
     public function index()
     {
+        if (!Auth::user()->hasPermission('Einvoice Invoices ', 'Read') && !Auth::user()->hasPermission('Einvoice Invoices', 'Create')) {
+            abort(403);
+        }
+
         $pageTitle = "الفواتير";
         $companies = Auth::user()->companies;
         $invoices = Invoice::whereHas('customer.customer_type.company', function (Builder $query) {
             $query->where('invoice_user', Auth::id());
         })->with(['customer.customer_type.company'])->get();
-        return view('einvoice::invoices.invoices', compact('pageTitle','companies','invoices'));
+        return view('einvoice::invoices.invoices', compact('pageTitle', 'companies', 'invoices'));
     }
 
     /**
@@ -40,40 +43,43 @@ class InvoicesController extends Controller
      */
     public function store(Request $request)
     {
+        if (!Auth::user()->hasPermission('Einvoice Invoices', 'Create')) {
+            abort(403);
+        }
+
         $request->validate([
-            'company_id'            => 'required|integer|exists:companies,id',
-            'customer_id'           => 'required|integer|exists:customers,id',
-            'salesman_id'           => 'nullable|integer|exists:salesmen,id',
-            'salesman2_id'          => 'nullable|integer|exists:salesmen,id',
-            'alpha_serial_number'   => 'required|max:190',
-            'po_number'             => 'nullable|string|max:190',
-            'fabrication_number'    => 'nullable|string|max:190',
-            'issue_date'            => 'required|date',
-            'supply_date'           => 'required|date'
+            'company_id' => 'required|integer|exists:companies,id',
+            'customer_id' => 'required|integer|exists:customers,id',
+            'salesman_id' => 'nullable|integer|exists:salesmen,id',
+            'salesman2_id' => 'nullable|integer|exists:salesmen,id',
+            'alpha_serial_number' => 'required|max:190',
+            'po_number' => 'nullable|string|max:190',
+            'fabrication_number' => 'nullable|string|max:190',
+            'issue_date' => 'required|date',
+            'supply_date' => 'required|date',
         ]);
 
         $invoice = new Invoice([
-            'company_id'            => $request->company_id,
-            'customer_id'           => $request->customer_id,
-            'salesman_id'           => $request->salesman_id,
-            'salesman2_id'          => $request->salesman2_id,
-            'alpha_serial_number'   => $request->alpha_serial_number,
-            'po_number'             => $request->po_number,
-            'fabrication_number'    => $request->fabrication_number,
-            'issue_date'            => $request->issue_date,
-            'supply_date'           => $request->supply_date,
-            'created_by'            => auth()->user()->id,
+            'company_id' => $request->company_id,
+            'customer_id' => $request->customer_id,
+            'salesman_id' => $request->salesman_id,
+            'salesman2_id' => $request->salesman2_id,
+            'alpha_serial_number' => $request->alpha_serial_number,
+            'po_number' => $request->po_number,
+            'fabrication_number' => $request->fabrication_number,
+            'issue_date' => $request->issue_date,
+            'supply_date' => $request->supply_date,
+            'created_by' => auth()->user()->id,
         ]);
-        $company                = Company::select(['invoice_serial_start'])->withCount('invoices')->findOrFail($request->company_id);
-        $invoice->unique_id     = Str::uuid();
+        $company = Company::select(['invoice_serial_start'])->withCount('invoices')->findOrFail($request->company_id);
+        $invoice->unique_id = Str::uuid();
         $invoice->serial_number = $company->invoice_serial_start + $company->invoices_count;
         $invoice->is_simplified = Customer::findOrFail($request->customer_id)->is_individual;
 
-
-        if($invoice->save()){
-            return redirect(url('/einvoice/Invoices/'.$invoice->id))->with('success_msg','تمت عملية إنشاء الفاتورة بنجاح');
-        }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية إضافة الفاتورة']);
+        if ($invoice->save()) {
+            return redirect(url('/einvoice/Invoices/' . $invoice->id))->with('success_msg', 'تمت عملية إنشاء الفاتورة بنجاح');
+        } else {
+            return back()->withErrors(['error_msg' => 'فشلت عملية إضافة الفاتورة']);
         }
     }
 
@@ -84,151 +90,155 @@ class InvoicesController extends Controller
      */
     public function show(Invoice $invoice)
     {
+        if (!Auth::user()->hasPermission('Einvoice Invoices ', 'Read')) {
+            abort(403);
+        }
+
         $pageTitle = "تفاصيل الفاتورة";
-        $invoice->load('customer.customer_type.company.services','invoice_items.service','invoice_items.amountCurrency','invoice_items.vatCurrency','notices');
+        $invoice->load('customer.customer_type.company.services', 'invoice_items.service', 'invoice_items.amountCurrency', 'invoice_items.vatCurrency', 'notices');
 //        dd($invoice);
         $services = $invoice->company->services;
         $currencies = Currency::all();
 
         // create the number to words "manager" class
-        $numberToWords          = new NumberToWords();
-        $currencyTransformer    = $numberToWords->getCurrencyTransformer('ar');
-        $amount_in_wrods        = $invoice->total_amount_with_vat>0?'فقط '.$currencyTransformer->toWords($invoice->total_amount_with_vat*100, $invoice->amountCurrency->code_en).' لا غير':'';
-        return view('einvoice::invoices.show',compact('invoice','services','currencies','pageTitle','amount_in_wrods'));
+        $numberToWords = new NumberToWords();
+        $currencyTransformer = $numberToWords->getCurrencyTransformer('ar');
+        $amount_in_wrods = $invoice->total_amount_with_vat > 0 ? 'فقط ' . $currencyTransformer->toWords($invoice->total_amount_with_vat * 100, $invoice->amountCurrency->code_en) . ' لا غير' : '';
+        return view('einvoice::invoices.show', compact('invoice', 'services', 'currencies', 'pageTitle', 'amount_in_wrods'));
     }
 
-    public function addInvoiceItem(Request $request,Invoice $invoice){
+    public function addInvoiceItem(Request $request, Invoice $invoice)
+    {
 
-//        if(!Auth::user()->hasPermission('Purchase Invoices','Update')){
-//            abort(403);
-//        }
+        if (!Auth::user()->hasPermission('Einvoice Invoices', 'Update')) {
+            abort(403);
+        }
         $request->validate([
-            'service_id'                => 'required|integer|exists:services,id',
-            'service_description'       => 'required|string|max:190',
-            'quantity'                  => 'required|numeric|min:0.0001',
-            'unit_price'                => 'required|numeric|min:0.0001',
-            'total_amount'              => 'required|numeric|min:0.0001',
-            'total_discount'            => 'required|numeric|min:0',
-            'total_amount_no_vat'       => 'required|numeric|min:0.0001',
-            'amount_currency_id'        => 'required|integer|exists:currencies,id',
-            'vat_percentage'            => 'required|numeric|min:0',
-            'vat_amount'                => 'required|numeric|min:0',
-            'vat_currency_id'           => 'required|integer|exists:currencies,id',
-            'currency_rate'             => 'required|numeric|min:0.0001',
-            'total_amount_with_vat'     => 'required|numeric|min:0.0001'
+            'service_id' => 'required|integer|exists:services,id',
+            'service_description' => 'required|string|max:190',
+            'quantity' => 'required|numeric|min:0.0001',
+            'unit_price' => 'required|numeric|min:0.0001',
+            'total_amount' => 'required|numeric|min:0.0001',
+            'total_discount' => 'required|numeric|min:0',
+            'total_amount_no_vat' => 'required|numeric|min:0.0001',
+            'amount_currency_id' => 'required|integer|exists:currencies,id',
+            'vat_percentage' => 'required|numeric|min:0',
+            'vat_amount' => 'required|numeric|min:0',
+            'vat_currency_id' => 'required|integer|exists:currencies,id',
+            'currency_rate' => 'required|numeric|min:0.0001',
+            'total_amount_with_vat' => 'required|numeric|min:0.0001',
         ]);
 
-        if($invoice->is_saved){
-            return back()->withErrors(['error_msg'=>'لايمكن إضافة أصناف للفاتورة المحفوظة'])->withInput($request->input());
+        if ($invoice->is_saved) {
+            return back()->withErrors(['error_msg' => 'لايمكن إضافة أصناف للفاتورة المحفوظة'])->withInput($request->input());
         }
 
         $is_vat_default_curr = Currency::where([
-            'id'        =>$request->vat_currency_id,
-            'is_default'=>true
+            'id' => $request->vat_currency_id,
+            'is_default' => true,
         ])->get();
-        if(count($is_vat_default_curr) !== 1){
-            return back()->withErrors(['error_msg'=>'يجب أن تكون العملة المستخدمة للضريبة هى عملة البلد'])->withInput($request->input());
+        if (count($is_vat_default_curr) !== 1) {
+            return back()->withErrors(['error_msg' => 'يجب أن تكون العملة المستخدمة للضريبة هى عملة البلد'])->withInput($request->input());
         }
 
-        $differentCurrencyItems = $invoice->invoice_items()->where('amount_currency_id','!=',$request->amount_currency_id)->get();
-        if(count($differentCurrencyItems) > 0){
-            return back()->withErrors(['error_msg'=>'لايمكن إضافة أصناف للفاتورة بعملات مختلفة'])->withInput($request->input());
+        $differentCurrencyItems = $invoice->invoice_items()->where('amount_currency_id', '!=', $request->amount_currency_id)->get();
+        if (count($differentCurrencyItems) > 0) {
+            return back()->withErrors(['error_msg' => 'لايمكن إضافة أصناف للفاتورة بعملات مختلفة'])->withInput($request->input());
         }
 
-        $total_amount              = floatval(round($request->quantity * $request->unit_price,4));
-        $total_amount_no_vat       = floatval(round($total_amount - $request->total_discount,4));
-        $vat_amount_in_orig_curr   = floatval(round($total_amount_no_vat * $request->vat_percentage / 100.00,4));
-        $vat_amount_in_vat_curr    = floatval(round($total_amount_no_vat * $request->vat_percentage / 100.00 * $request->currency_rate,4));
-        $total_amount_with_vat     = floatval(round($total_amount_no_vat + $vat_amount_in_orig_curr,4));
+        $total_amount = floatval(round($request->quantity * $request->unit_price, 4));
+        $total_amount_no_vat = floatval(round($total_amount - $request->total_discount, 4));
+        $vat_amount_in_orig_curr = floatval(round($total_amount_no_vat * $request->vat_percentage / 100.00, 4));
+        $vat_amount_in_vat_curr = floatval(round($total_amount_no_vat * $request->vat_percentage / 100.00 * $request->currency_rate, 4));
+        $total_amount_with_vat = floatval(round($total_amount_no_vat + $vat_amount_in_orig_curr, 4));
 
-        if(
-            $total_amount           != $request->total_amount ||
-            $total_amount_no_vat    != $request->total_amount_no_vat ||
+        if (
+            $total_amount != $request->total_amount ||
+            $total_amount_no_vat != $request->total_amount_no_vat ||
             $vat_amount_in_vat_curr != $request->vat_amount ||
-            $total_amount_with_vat  != $request->total_amount_with_vat
-        ){
-            return back()->withErrors(['error_msg'=>'خطأ فى حساب قيم العنصر'])->withInput($request->input());
+            $total_amount_with_vat != $request->total_amount_with_vat
+        ) {
+            return back()->withErrors(['error_msg' => 'خطأ فى حساب قيم العنصر'])->withInput($request->input());
         }
 
         $item = new InvoiceItem([
-            'invoice_id'            => $invoice->id,
-            'service_id'            => $request->service_id,
-            'service_description'   => $request->service_description,
-            'quantity'              => $request->quantity,
-            'unit_price'            => $request->unit_price,
-            'total_amount'          => $request->total_amount,
-            'total_discount'        => $request->total_discount,
-            'total_amount_no_vat'   => $request->total_amount_no_vat,
-            'amount_currency_id'    => $request->amount_currency_id,
-            'vat_percentage'        => $request->vat_percentage,
-            'vat_amount'            => $request->vat_amount,
-            'vat_currency_id'       => $request->vat_currency_id,
-            'currency_rate'         => $request->currency_rate,
+            'invoice_id' => $invoice->id,
+            'service_id' => $request->service_id,
+            'service_description' => $request->service_description,
+            'quantity' => $request->quantity,
+            'unit_price' => $request->unit_price,
+            'total_amount' => $request->total_amount,
+            'total_discount' => $request->total_discount,
+            'total_amount_no_vat' => $request->total_amount_no_vat,
+            'amount_currency_id' => $request->amount_currency_id,
+            'vat_percentage' => $request->vat_percentage,
+            'vat_amount' => $request->vat_amount,
+            'vat_currency_id' => $request->vat_currency_id,
+            'currency_rate' => $request->currency_rate,
             'total_amount_with_vat' => $request->total_amount_with_vat,
-            'created_by'            => Auth::user()->id
+            'created_by' => Auth::user()->id,
         ]);
-        $invoice->total_amount          += $request->total_amount;
-		$invoice->total_discount        += $request->total_discount;
-		$invoice->total_amount_no_vat   += $request->total_amount_no_vat;
-		$invoice->amount_currency_id    = $request->amount_currency_id;
-//		$invoice->vat_percentage        += $request->vat_percentage;
-		$invoice->vat_amount            += $request->vat_amount;
-		$invoice->vat_currency_id       = $request->vat_currency_id;
-		$invoice->currency_rate         = $request->currency_rate;
-		$invoice->total_amount_with_vat += $request->total_amount_with_vat;
+        $invoice->total_amount += $request->total_amount;
+        $invoice->total_discount += $request->total_discount;
+        $invoice->total_amount_no_vat += $request->total_amount_no_vat;
+        $invoice->amount_currency_id = $request->amount_currency_id;
+//        $invoice->vat_percentage        += $request->vat_percentage;
+        $invoice->vat_amount += $request->vat_amount;
+        $invoice->vat_currency_id = $request->vat_currency_id;
+        $invoice->currency_rate = $request->currency_rate;
+        $invoice->total_amount_with_vat += $request->total_amount_with_vat;
 
-        try{
+        try {
             DB::beginTransaction();
             $invoice->invoice_items()->save($item);
             $invoice->save();
             DB::commit();
 
-            return back()->with('success_msg','تمت عملية إضافة العنصر بنجاح');
-        }catch (Exception $e){
+            return back()->with('success_msg', 'تمت عملية إضافة العنصر بنجاح');
+        } catch (Exception $e) {
             DB::rollBack();
-            return back()->withErrors(['error_msg'=>'فشلت عملية إضافة العنصر'])->withInput($request->input());
+            return back()->withErrors(['error_msg' => 'فشلت عملية إضافة العنصر'])->withInput($request->input());
         }
     }
 
-
-    public function saveInvoice(Request $request,Invoice $invoice)
+    public function saveInvoice(Request $request, Invoice $invoice)
     {
-//        if(!Auth::user()->hasPermission('Purchase Invoices','Update')){
-//            abort(403);
-//        }
-        $request->validate([
-            'notes'             => 'string|nullable',
-            'amount_in_words'   => 'string|required'
-        ]);
-        if(count($invoice->invoice_items) < 1){
-            return back()->withErrors(['error_msg'=>'لم تتم إضافة أى أصناف أو خدمات للفاتورة']);
+        if (!Auth::user()->hasPermission('Einvoice Invoices', 'Update')) {
+            abort(403);
         }
-        if(Auth::user()->id == $invoice->creator->id){
-            if($invoice->saved_by){
-                return back()->withErrors(['error_msg'=>'تم حفظ الفاتورة مسبقا']);
+        $request->validate([
+            'notes' => 'string|nullable',
+            'amount_in_words' => 'string|required',
+        ]);
+        if (count($invoice->invoice_items) < 1) {
+            return back()->withErrors(['error_msg' => 'لم تتم إضافة أى أصناف أو خدمات للفاتورة']);
+        }
+        if (Auth::user()->id == $invoice->creator->id) {
+            if ($invoice->saved_by) {
+                return back()->withErrors(['error_msg' => 'تم حفظ الفاتورة مسبقا']);
             }
-            $invoice->saved_by          = Auth::user()->id;
-            $invoice->saved_at          = date('Y-m-d H:i:s');
-            $invoice->amount_in_words   = $request->amount_in_words;
-            $invoice->notes             = $request->notes;
+            $invoice->saved_by = Auth::user()->id;
+            $invoice->saved_at = date('Y-m-d H:i:s');
+            $invoice->amount_in_words = $request->amount_in_words;
+            $invoice->notes = $request->notes;
 
-            if($invoice->save()){
-                return back()->with('success_msg','تمت عملية حفظ الفاتورة بنجاح');
-            }else{
-                return back()->withErrors(['error_msg'=>'فشلت عملية حفظ الفاتورة']);
+            if ($invoice->save()) {
+                return back()->with('success_msg', 'تمت عملية حفظ الفاتورة بنجاح');
+            } else {
+                return back()->withErrors(['error_msg' => 'فشلت عملية حفظ الفاتورة']);
             }
-        }else{
-            return back()->withErrors(['error_msg'=>'الفاتورة غير خاصة بك']);
+        } else {
+            return back()->withErrors(['error_msg' => 'الفاتورة غير خاصة بك']);
         }
     }
 
     public function printInvoice(Request $request)
     {
-//        if(!Auth::user()->hasPermission('Purchase Invoices','Update')){
-//            abort(403);
-//        }
+        if (!Auth::user()->hasPermission('Einvoice Invoices', 'Update')) {
+            abort(403);
+        }
         $request->validate([
-            'invoice_id' => 'required|integer|exists:invoices,id'
+            'invoice_id' => 'required|integer|exists:invoices,id',
         ]);
         $invoice = Invoice::findOrFail($request->invoice_id);
         $invoice->load([
@@ -236,17 +246,17 @@ class InvoicesController extends Controller
             'company.address.city',
             'salesman',
             'salesman2',
-            'invoice_items.service'
+            'invoice_items.service',
         ]);
-        $qrString = 'إسم المورد 		: '.$invoice->company->name_ar.'
-رقم تسجيل الضريبة	: '.$invoice->company->vat_no.'
-تاريخ الإصدار		: '.$invoice->created_at.'
-إجمالى الضريبة		: '.$invoice->vat_amount.'
-الإجمالى مع الضريبة 	: '.$invoice->total_amount_with_vat;
-        if(!$invoice->saved_by){
-            return back()->withErrors(['error_msg'=>'يجب حفظ الفاتورة أولا']);
+        $qrString = 'إسم المورد 		: ' . $invoice->company->name_ar . '
+رقم تسجيل الضريبة	: ' . $invoice->company->vat_no . '
+تاريخ الإصدار		: ' . $invoice->created_at . '
+إجمالى الضريبة		: ' . $invoice->vat_amount . '
+الإجمالى مع الضريبة 	: ' . $invoice->total_amount_with_vat;
+        if (!$invoice->saved_by) {
+            return back()->withErrors(['error_msg' => 'يجب حفظ الفاتورة أولا']);
         }
-        return view('einvoice::print.'.($invoice->company->invoice_template?:'default'),compact('invoice','qrString'));
+        return view('einvoice::print.' . ($invoice->company->invoice_template ?: 'default'), compact('invoice', 'qrString'));
 
     }
 

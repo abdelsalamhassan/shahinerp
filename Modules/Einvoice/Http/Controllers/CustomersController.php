@@ -23,6 +23,11 @@ class CustomersController extends Controller
      */
     public function index()
     {
+
+if (!Auth::user()->hasPermission('Einvoice Customers ', 'Read') && !Auth::user()->hasPermission('Einvoice Customers', 'Create')) {
+    abort(403);
+}
+
         $pageTitle  ="";
         $companies  = auth()->user()->companies;
         $iCustomers = Customer::whereHas('customer_type.company', function (Builder $query) {
@@ -40,6 +45,10 @@ class CustomersController extends Controller
      */
     public function store(Request $request)
     {
+        if (!Auth::user()->hasPermission('Einvoice Customers ', 'Create')) {
+    abort(403);
+}
+
 //        dd($request->all());
         $request->validate([
             'customer_type_id'  => 'required|integer|exists:customer_types,id',
@@ -105,9 +114,9 @@ class CustomersController extends Controller
     }
 
     public function getCustomersByType(Request $request){
-//        if(!Auth::user()->hasPermission('Units','Read')){
-//            abort(403);
-//        }
+       if(!Auth::user()->hasPermission('Einvoice Customers','Read')){
+           abort(403);
+       }
         if($request->ajax()){
             $status     = 0;
             $message    = '';

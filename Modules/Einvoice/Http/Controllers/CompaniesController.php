@@ -19,6 +19,10 @@ class CompaniesController extends Controller
      */
     public function index()
     {
+        if (!Auth::user()->hasPermission('Einvoice Companies ', 'Read') && !Auth::user()->hasPermission('Einvoice Companies', 'Create')) {
+    abort(403);
+}
+
         $pageTitle = "الشركات المفوترة";
         $companies = Company::with(['invoicer'])->get();
         $users = User::where('is_active',true)->get();
@@ -32,6 +36,10 @@ class CompaniesController extends Controller
      */
     public function store(Request $request)
     {
+        if ( !Auth::user()->hasPermission('Einvoice Companies', 'Create')) {
+    abort(403);
+}
+
         /*echo sys_get_temp_dir();
         dd($_FILES);*/
         $request->validate([
@@ -95,9 +103,9 @@ class CompaniesController extends Controller
 
 
     public function getCompanyUserTypes(Request $request){
-//        if(!Auth::user()->hasPermission('Units','Read')){
-//            abort(403);
-//        }
+       if(!Auth::user()->hasPermission('Einvoice Companies', 'Read')){
+           abort(403);
+       }
         if($request->ajax()){
             $status     = 0;
             $message    = '';

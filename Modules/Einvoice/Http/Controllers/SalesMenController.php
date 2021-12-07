@@ -2,15 +2,12 @@
 
 namespace Modules\Einvoice\Http\Controllers;
 
-use App\Country;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
-use Modules\Einvoice\Entities\Company;
 use Modules\Einvoice\Entities\Salesman;
-
 
 class SalesMenController extends Controller
 {
@@ -20,13 +17,18 @@ class SalesMenController extends Controller
      */
     public function index()
     {
-        $companies = auth()->user()->companies;//Company::all();
+
+        if (!Auth::user()->hasPermission('Einvoice SalesMen ', 'Read') && !Auth::user()->hasPermission('Einvoice SalesMen', 'Create')) {
+            abort(403);
+        }
+
+        $companies = auth()->user()->companies; //Company::all();
 
         $pageTitle = "Sales Men";
         $salesmen = Salesman::whereHas('company', function (Builder $query) {
             $query->where('invoice_user', Auth::id());
         })->get();
-        return view('einvoice::salesmen.index', compact('pageTitle', 'companies','salesmen'));
+        return view('einvoice::salesmen.index', compact('pageTitle', 'companies', 'salesmen'));
 
     }
 
@@ -46,6 +48,10 @@ class SalesMenController extends Controller
      */
     public function store(Request $request)
     {
+        if (!Auth::user()->hasPermission('Einvoice SalesMen ', 'Create')) {
+            abort(403);
+        }
+
         $request->validate([
             'company_id' => 'required|exists:companies,id',
             'code' => 'required',
@@ -54,11 +60,11 @@ class SalesMenController extends Controller
         ]);
 
         $salesmen = new Salesman();
-        $salesmen->company_id   = $request->  company_id ;
-        $salesmen->code         = $request->  code ;
-        $salesmen->name_ar      = $request->  name_ar ;
-        $salesmen->name_en      = $request-> name_en  ;
-        $salesmen->created_by   = Auth::id()  ;
+        $salesmen->company_id = $request->company_id;
+        $salesmen->code = $request->code;
+        $salesmen->name_ar = $request->name_ar;
+        $salesmen->name_en = $request->name_en;
+        $salesmen->created_by = Auth::id();
 //        dd($salesmen);
 
         if ($salesmen->save()) {

@@ -2,14 +2,12 @@
 
 namespace Modules\Einvoice\Http\Controllers;
 
-
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
-use Modules\Einvoice\Entities\Company;
 use Modules\Einvoice\Entities\Service;
-use Illuminate\Database\Eloquent\Builder;
 
 class ServiceController extends Controller
 {
@@ -20,13 +18,16 @@ class ServiceController extends Controller
     public function index()
     {
 
+        if (!Auth::user()->hasPermission('Einvoice Services ', 'Read') && !Auth::user()->hasPermission('Einvoice Service', 'Create')) {
+            abort(403);
+        }
+
         $pageTitle = "Services";
 
         $companies = auth()->user()->companies; //Company::all();
         $services = Service::whereHas('company', function (Builder $query) {
             $query->where('invoice_user', Auth::id());
         })->get();
-
 
         return view('einvoice::services.index', compact('companies', 'pageTitle', 'services'));
     }
@@ -47,6 +48,10 @@ class ServiceController extends Controller
      */
     public function store(Request $request)
     {
+        if (!Auth::user()->hasPermission('Einvoice Services ', 'Create')) {
+            abort(403);
+        }
+
         $request->validate([
             'company_id' => 'required|exists:companies,id',
             'code' => 'required',
