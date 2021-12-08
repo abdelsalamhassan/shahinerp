@@ -3,6 +3,7 @@
 
     <head>
         <meta charset="utf-8" />
+        <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
         <title>Invoice Vat </title>
     </head>
     <style type="text/css">
@@ -46,11 +47,13 @@
         display: block;
         margin-left: auto;
         margin-right: auto;
-        width: 300px;
-        height: 180px;
+        width: 190px;
+        height: 190px;
         float: right;
         position: relative;
          box-shadow: 0 0 2px 3px #888;
+            padding: 1px;
+            text-align: center;
 
       }
 
@@ -64,15 +67,15 @@
                 <h3>Tax Invoice</h3>
             </div>
 
-             <div>
-                <img src="logo.jpg" class="img"alt="Company logo">
+            <div class="img">
+                 {!! QrCode::encoding('UTF-8')->size(180)->generate($qrString); !!}
             </div>
 
-            <table style="width:60%;border-collapse:collapse;font-size:large">
+            <table style="width:60%;border-collapse:collapse;font-size:large;margin-top: 25px;">
                 <tr style="border:2px solid;" class="shadow">
                     <td class="info ">Invoice Number: </td>
-                    <td class="info">100</td>
-                    <td class="info txt_right">100</td>
+                    <td class="info">{{$invoice->serial_number}}</td>
+                    <td class="info txt_right">{{$invoice->serial_number}}</td>
                     <td class="info txt_right ">:رقم الفاتورة</td>
                 </tr>
 
@@ -80,15 +83,15 @@
 
                 <tr style="width:60%;border-collapse:collapse;height:40px;border:2px solid;box-shadow: 0px 00px 0px rgb(160, 160, 160), 0px -3px 1px #888;">
                     <td class="info ">Invoice Issue Date:</td>
-                    <td class="info"> AA</td>
-                    <td class="info txt_right">AA</td>
+                    <td class="info">{{date('Y/m/d',strtotime($invoice->issue_date))}}</td>
+                    <td class="info txt_right">{{date('Y/m/d',strtotime($invoice->issue_date))}}</td>
                     <td class="info txt_right ">:تاريخ إصدار الفاتورة</td>
 
                 </tr>
                 <tr style="width:60%;border-collapse:collapse;height:40px;border:2px solid;">
                     <td class="info ">Date Of Supply:</td>
-                    <td class="info">AAA</td>
-                    <td class="info txt_right">AAA</td>
+                    <td class="info">{{date('Y/m/d',strtotime($invoice->supply_date))}}</td>
+                    <td class="info txt_right">{{date('Y/m/d',strtotime($invoice->supply_date))}}</td>
                     <td class="info txt_right ">:تاريخ التوريد </td>
                 </tr>
                 <tr style="height:50px;"></tr>
@@ -113,12 +116,12 @@
                 <tbody style="font-size:large;">
                     <tr style="height:50px;">
                         <td class="info">Name:</td>
-                        <td class="info">TTT</td>
-                        <td class="info txt_right"> TTT</td>
+                        <td class="info">{{$invoice->company->name_en}}</td>
+                        <td class="info txt_right"> {{$invoice->company->name_ar}}</td>
                         <td class="info txt_right">:الإسم</td>
                         <td class="info">Name:</td>
-                        <td class="info">TTT</td>
-                        <td class="info txt_right">TTT</td>
+                        <td class="info">{{$invoice->customer->name_en}}</td>
+                        <td class="info txt_right">{{$invoice->customer->name_ar}}</td>
                         <td class="info txt_right">:الإسم</td>
 
                     </tr>

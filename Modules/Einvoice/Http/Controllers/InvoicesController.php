@@ -16,6 +16,7 @@ use Modules\Einvoice\Entities\Invoice;
 use Modules\Einvoice\Entities\InvoiceItem;
 use NumberToWords\NumberToWords;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
+use Barryvdh\DomPDF\Facade as PDF;
 
 class InvoicesController extends Controller
 {
@@ -256,6 +257,7 @@ class InvoicesController extends Controller
         $request->validate([
             'invoice_id' => 'required|integer|exists:invoices,id'
         ]);
+
         $invoice = Invoice::findOrFail($request->invoice_id);
         $invoice->load([
             'customer.customerType.company',
@@ -274,7 +276,9 @@ Total With VAT / الإجمالى مع الضريبة : '.$invoice->total_amount
         if(!$invoice->saved_by){
             return back()->withErrors(['error_msg'=>'يجب حفظ الفاتورة أولا']);
         }
-        return view('einvoice::print.'.($invoice->company->invoice_template?:'default'),compact('invoice','qrString'));
+        $pdf = PDF::loadView('einvoice::print.'.($invoice->is_simplified?'simple_invoice':'invoice_vat'), compact('invoice','qrString'));
+        return $pdf->download('invoice.pdf');
+//        return view('einvoice::print.'.($invoice->is_simplified?'simple_invoice':'invoice_vat'),compact('invoice','qrString'));
 
     }
 
