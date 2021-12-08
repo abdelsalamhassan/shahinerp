@@ -20,11 +20,16 @@ class SalesMenController extends Controller
      */
     public function index()
     {
-        $companies = auth()->user()->companies;//Company::all();
+        $companies = auth()->user()->invoicedCompanies;
 
         $pageTitle = "Sales Men";
         $salesmen = Salesman::whereHas('company', function (Builder $query) {
-            $query->where('invoice_user', Auth::id());
+            $query->whereHas('invoicers',function(Builder $filter){
+                $filter->where('invoicer_id',Auth::id());
+            });
+            $query->orWhereHas('supervisors',function(Builder $filter){
+                $filter->where('supervisor_id',Auth::id());
+            });
         })->get();
         return view('einvoice::salesmen.index', compact('pageTitle', 'companies','salesmen'));
 

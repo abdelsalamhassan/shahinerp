@@ -135,8 +135,8 @@
                                             <td>{{$loop->iteration}}</td>
                                             <td>{{$invoice->serial_number}}</td>
                                             <td>{{$invoice->customer->name_ar}}</td>
-                                            <td>{{$invoice->customer->customer_type->name_ar}}</td>
-                                            <td>{{$invoice->customer->customer_type->company->name_ar}}</td>
+                                            <td>{{$invoice->customer->customerType->name_ar}}</td>
+                                            <td>{{$invoice->customer->customerType->company->name_ar}}</td>
                                             <td>{{$invoice->alpha_serial_number}}</td>
                                             <td>{{$invoice->issue_date}}</td>
                                             <td>{{$invoice->supply_date}}</td>
@@ -176,37 +176,39 @@
                 $('select#salesman_id').append('<option value=""></option>');
                 $('select#salesman2_id').empty();
                 $('select#salesman2_id').append('<option value=""></option>');
-                $.ajax({
-                    url : sys_base_url+'/einvoice/GetCompanyUserTypes',
-                    type: 'POST',
-                    dataType: 'json',
-                    data: {
-                        _token      : csrf,
-                        company_id   : company
-                    },
-                    beforeSend: function() {
-                        blockElement(blockElm);
-                    },
-                    success: function(result){
-                        if(result.status){
-                            for(idx in result.customerTypes){
-                                $('select#customer_type_id').append('<option value="'+result.customerTypes[idx].id+'">'+result.customerTypes[idx].name_ar+'</option>');
+                if(company){
+                    $.ajax({
+                        url : sys_base_url+'/einvoice/GetCompanyUserTypes',
+                        type: 'POST',
+                        dataType: 'json',
+                        data: {
+                            _token      : csrf,
+                            company_id   : company
+                        },
+                        beforeSend: function() {
+                            blockElement(blockElm);
+                        },
+                        success: function(result){
+                            if(result.status){
+                                for(idx in result.customerTypes){
+                                    $('select#customer_type_id').append('<option value="'+result.customerTypes[idx].id+'">'+result.customerTypes[idx].name_ar+'</option>');
+                                }
+                                for(idx in result.salesmen){
+                                    $('select#salesman_id').append('<option value="'+result.salesmen[idx].id+'">'+result.salesmen[idx].name_ar+'</option>');
+                                    $('select#salesman2_id').append('<option value="'+result.salesmen[idx].id+'">'+result.salesmen[idx].name_ar+'</option>');
+                                }
+                            }else{
+                                showError('Error',result.message);
                             }
-                            for(idx in result.salesmen){
-                                $('select#salesman_id').append('<option value="'+result.salesmen[idx].id+'">'+result.salesmen[idx].name_ar+'</option>');
-                                $('select#salesman2_id').append('<option value="'+result.salesmen[idx].id+'">'+result.salesmen[idx].name_ar+'</option>');
-                            }
-                        }else{
-                            showError('Error',result.message);
+                        },
+                        error:function(reqObject,errStatus,errThrown){
+                            showError('Unexpected Error','Code('+errStatus+') : '+errThrown+', Please Contact System Admin.');
+                        },
+                        complete:function(){
+                            $(blockElm).unblock();
                         }
-                    },
-                    error:function(reqObject,errStatus,errThrown){
-                        showError('Unexpected Error','Code('+errStatus+') : '+errThrown+', Please Contact System Admin.');
-                    },
-                    complete:function(){
-                        $(blockElm).unblock();
-                    }
-                });
+                    });
+                }
             });
             $('select#customer_type_id').change(function(){
                 const type      = $(this).val();
@@ -214,53 +216,36 @@
                 const blockElm  = $(this).closest('div.form-wrap');
                 $('select#customer_id').empty();
                 $('select#customer_id').append('<option value=""></option>');
-                $.ajax({
-                    url : sys_base_url+'/einvoice/GetCustomers',
-                    type: 'POST',
-                    dataType: 'json',
-                    data: {
-                        _token  : csrf,
-                        type_id : type
-                    },
-                    beforeSend: function() {
-                        blockElement(blockElm);
-                    },
-                    success: function(result){
-                        if(result.status){
-                            for(idx in result.customers){
-                                $('select#customer_id').append('<option value="'+result.customers[idx].id+'">'+result.customers[idx].name_ar+'</option>');
+                if(type){
+                    $.ajax({
+                        url : sys_base_url+'/einvoice/GetCustomers',
+                        type: 'POST',
+                        dataType: 'json',
+                        data: {
+                            _token  : csrf,
+                            type_id : type
+                        },
+                        beforeSend: function() {
+                            blockElement(blockElm);
+                        },
+                        success: function(result){
+                            if(result.status){
+                                for(idx in result.customers){
+                                    $('select#customer_id').append('<option value="'+result.customers[idx].id+'">'+result.customers[idx].name_ar+'</option>');
+                                }
+                            }else{
+                                showError('Error',result.message);
                             }
-                        }else{
-                            showError('Error',result.message);
+                        },
+                        error:function(reqObject,errStatus,errThrown){
+                            showError('Unexpected Error','Code('+errStatus+') : '+errThrown+', Please Contact System Admin.');
+                        },
+                        complete:function(){
+                            $(blockElm).unblock();
                         }
-                    },
-                    error:function(reqObject,errStatus,errThrown){
-                        showError('Unexpected Error','Code('+errStatus+') : '+errThrown+', Please Contact System Admin.');
-                    },
-                    complete:function(){
-                        $(blockElm).unblock();
-                    }
-                });
+                    });
+                }
             });
-            /*$('button.frm_del_vClassification_submit').click(function(){
-                var clickedButton = $(this);
-                swal({
-                    title: "{{__('vms::vehicle.delete_query')}}",
-                    text: "{{__('vms::vehicle.delete_body')}}",
-                    type: "warning",
-                    showCancelButton: true,
-                    dangerMode: true,
-                    confirmButtonText: "{{__('vms::vehicle.delete_element')}}",
-                    cancelButtonText: "{{__('vms::vehicle.cancel')}}",
-                    closeOnConfirm: false
-                }, function(isConfirmed){
-                    if(isConfirmed){
-                        clickedButton.closest('form').submit();
-                    }else{
-                        return false;
-                    }
-                });
-            });*/
         });
     </script>
 @endsection

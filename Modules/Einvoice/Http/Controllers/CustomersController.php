@@ -24,13 +24,23 @@ class CustomersController extends Controller
     public function index()
     {
         $pageTitle  ="";
-        $companies  = auth()->user()->companies;
-        $iCustomers = Customer::whereHas('customer_type.company', function (Builder $query) {
-            $query->where('invoice_user', Auth::id());
-        })->whereHas('individual_customer')->with(['customer_type.company','individual_customer'])->get();
-        $bCustomers = Customer::whereHas('customer_type.company', function (Builder $query) {
-            $query->where('invoice_user', Auth::id());
-        })->whereHas('business_customer')->with(['customer_type.company','business_customer'])->get();
+        $companies  = auth()->user()->invoicedCompanies;
+        $iCustomers = Customer::whereHas('customerType.company', function (Builder $query) {
+            $query->whereHas('invoicers',function(Builder $filter){
+                $filter->where('invoicer_id',Auth::id());
+            });
+            $query->orWhereHas('supervisors',function(Builder $filter){
+                $filter->where('supervisor_id',Auth::id());
+            });
+        })->whereHas('individualCustomer')->with(['customerType.company','individualCustomer'])->get();
+        $bCustomers = Customer::whereHas('customerType.company', function (Builder $query) {
+            $query->whereHas('invoicers',function(Builder $filter){
+                $filter->where('invoicer_id',Auth::id());
+            });
+            $query->orWhereHas('supervisors',function(Builder $filter){
+                $filter->where('supervisor_id',Auth::id());
+            });
+        })->whereHas('businessCustomer')->with(['customerType.company','businessCustomer'])->get();
         return view('einvoice::customers',compact('pageTitle','companies','iCustomers','bCustomers'));
     }
     /**
@@ -78,7 +88,7 @@ class CustomersController extends Controller
             $customer->save();
 
             if(!$request->is_individual){
-                $customer->business_customer()->save(new BusinessCustomer([
+                $customer->businessCustomer()->save(new BusinessCustomer([
                     'cr_number'             => $request->cr_number,
                     'vat_no'                => $request->vat_no,
                     'contact_person_name'   => $request->contact_person_name,
@@ -88,7 +98,7 @@ class CustomersController extends Controller
                 ]));
 
             }else{
-                $customer->individual_customer()->save(new IndividualCustomer([
+                $customer->individualCustomer()->save(new IndividualCustomer([
                     'identification_number' => $request->identification_number,
                     'job_title'             => $request->job_title,
                     'work_place'            => $request->work_place,

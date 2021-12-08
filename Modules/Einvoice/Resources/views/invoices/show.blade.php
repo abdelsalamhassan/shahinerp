@@ -38,7 +38,7 @@
                                         <select name="service_id" id="service_id" required class="select2" style="direction: ltr">
                                             @forelse($services as $service)
                                                 <option value="{{$service->id}}" @if($service->id == old('service_id')) selected @endif>
-                                                    {{ $service->name_ar }}
+                                                    {{ $service->code }} - {{ $service->name_ar }}
                                                 </option>
                                             @empty
                                             @endforelse
@@ -138,26 +138,19 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.items_invoice_number')}} {{$invoice->serial_number}}&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;{{__('للعميل')}} {{$invoice->customer->name_ar }}</h6>
+                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.invoice_items')}}</h6>
                     </div>
                     <div class="clearfix"></div>
                 </div>
                 <div class="panel-wrapper collapse in">
                     <div class="panel-body">
-
-                        <div class="pull-left">
-                            <h6 class="panel-title txt-dark">{{__('vms::vehicle.invoice_items')}}</h6>
-                        </div>
-
-                        <div class="clearfix"></div>
-
                         <div class="table-wrap">
                             <div class="table-responsive">
                                 <table class="table table-condensed table-hover table-bordered display txt-center dataTable" >
                                     <thead class="bg-primary txt-light">
                                     <tr>
                                         <th>#</th>
-                                        <th>{{__('نوع الخدمة')}}</th>
+                                        <th>{{__('كود الخدمة')}}</th>
                                         <th>{{__('وصف الخدمة')}}</th>
                                         <th>{{__('الكمية')}}</th>
                                         <th>{{__('سعر الوحدة')}}</th>
@@ -174,10 +167,10 @@
                                     </thead>
 
                                     <tbody>
-                                    @forelse($invoice->invoice_items as $item)
+                                    @forelse($invoice->invoiceItems as $item)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
-                                            <td>{{ $item->service->name_ar }}</td>
+                                            <td>{{ $item->service->code }}</td>
                                             <td>{{ $item->service_description }}</td>
                                             <td>{{ $item->quantity }}</td>
                                             <td>{{ $item->unit_price }}</td>
@@ -201,6 +194,14 @@
                         <hr class="light-grey-hr" />
 
                         <table class="table table-condensed table-bordered align-center">
+                            <tr>
+                                <td class="bg-primary" style="width: 17%;">{{__('إسم العميل')}}</td>
+                                <td class="text-center" style="width: 16%;">{{$invoice->customer->name_ar}}</td>
+                                <td class="bg-primary" style="width: 17%;">{{__('رقم الفاتورة')}}</td>
+                                <td class="text-center" style="width: 16%;">{{$invoice->serial_number}}</td>
+                                <td class="bg-primary" style="width: 18%;">{{__('إسم المورد')}}</td>
+                                <td class="text-center" style="width: 16%;">{{$invoice->company->name_ar}}</td>
+                            </tr>
                             <tr>
                                 <td class="bg-primary" style="width: 18%;">{{__('الإجمالى قبل الخصم')}}</td>
                                 <td class="text-center" style="width: 16%;">{{floatval($invoice->total_amount)}}</td>

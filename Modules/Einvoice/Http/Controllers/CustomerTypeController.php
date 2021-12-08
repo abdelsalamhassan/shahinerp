@@ -21,10 +21,15 @@ class CustomerTypeController extends Controller
     {
         $pageTitle = "Customer Type";
 
-        $companies = auth()->user()->companies;
+        $companies = auth()->user()->invoicedCompanies;
 
          $customers = CustomerType::whereHas('company', function(Builder $query){
-             $query->where('invoice_user' , Auth::id());
+             $query->whereHas('invoicers',function(Builder $filter){
+                 $filter->where('invoicer_id',Auth::id());
+             });
+             $query->orWhereHas('supervisors',function(Builder $filter){
+                 $filter->where('supervisor_id',Auth::id());
+             });
          })->get();
 
         return view('einvoice::customersType.index', compact('companies', 'pageTitle','customers'));

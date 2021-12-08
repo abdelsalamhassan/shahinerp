@@ -14,6 +14,7 @@ class CompanySupervisors extends Migration
     public function up()
     {
         Schema::create('company_supervisors', function (Blueprint $table) {
+            $table->increments('id');
             $table->integer('company_id')->unsigned();
             $table->integer('supervisor_id')->unsigned();
 

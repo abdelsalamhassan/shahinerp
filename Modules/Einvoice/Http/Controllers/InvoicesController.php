@@ -26,10 +26,15 @@ class InvoicesController extends Controller
     public function index()
     {
         $pageTitle = "الفواتير";
-        $companies = Auth::user()->companies;
-        $invoices = Invoice::whereHas('customer.customer_type.company', function (Builder $query) {
-            $query->where('invoice_user', Auth::id());
-        })->with(['customer.customer_type.company'])->get();
+        $companies = Auth::user()->invoicedCompanies;
+        $invoices = Invoice::whereHas('customer.customerType.company', function (Builder $query) {
+            $query->whereHas('invoicers',function(Builder $filter){
+                $filter->where('invoicer_id',Auth::id());
+            });
+            $query->orWhereHas('supervisors',function(Builder $filter){
+                $filter->where('supervisor_id',Auth::id());
+            });
+        })->with(['customer.customerType.company'])->get();
         return view('einvoice::invoices.invoices', compact('pageTitle','companies','invoices'));
     }
 
@@ -85,7 +90,7 @@ class InvoicesController extends Controller
     public function show(Invoice $invoice)
     {
         $pageTitle = "تفاصيل الفاتورة";
-        $invoice->load('customer.customer_type.company.services','invoice_items.service','invoice_items.amountCurrency','invoice_items.vatCurrency','notices');
+        $invoice->load('customer.customerType.company.services','invoiceItems.service','invoiceItems.amountCurrency','invoiceItems.vatCurrency','notices');
 //        dd($invoice);
         $services = $invoice->company->services;
         $currencies = Currency::all();
@@ -118,19 +123,23 @@ class InvoicesController extends Controller
             'total_amount_with_vat'     => 'required|numeric|min:0.0001'
         ]);
 
-        if($invoice->is_saved){
+        if($invoice->saved_by){
             return back()->withErrors(['error_msg'=>'لايمكن إضافة أصناف للفاتورة المحفوظة'])->withInput($request->input());
         }
 
+        if($invoice->issue_date != date('Y-m-d')){
+            return back()->withErrors(['error_msg'=>'لايمكن إضافة أصناف للفاتورة بتاريخ أخر'])->withInput($request->input());
+        }
+
         $is_vat_default_curr = Currency::where([
-            'id'        =>$request->vat_currency_id,
-            'is_default'=>true
+            'id'        => $request->vat_currency_id,
+            'is_default'=> true
         ])->get();
         if(count($is_vat_default_curr) !== 1){
             return back()->withErrors(['error_msg'=>'يجب أن تكون العملة المستخدمة للضريبة هى عملة البلد'])->withInput($request->input());
         }
 
-        $differentCurrencyItems = $invoice->invoice_items()->where('amount_currency_id','!=',$request->amount_currency_id)->get();
+        $differentCurrencyItems = $invoice->invoiceItems()->where('amount_currency_id','!=',$request->amount_currency_id)->get();
         if(count($differentCurrencyItems) > 0){
             return back()->withErrors(['error_msg'=>'لايمكن إضافة أصناف للفاتورة بعملات مختلفة'])->withInput($request->input());
         }
@@ -179,7 +188,7 @@ class InvoicesController extends Controller
 
         try{
             DB::beginTransaction();
-            $invoice->invoice_items()->save($item);
+            $invoice->invoiceItems()->save($item);
             $invoice->save();
             DB::commit();
 
@@ -200,13 +209,19 @@ class InvoicesController extends Controller
             'notes'             => 'string|nullable',
             'amount_in_words'   => 'string|required'
         ]);
-        if(count($invoice->invoice_items) < 1){
+
+        if($invoice->saved_by){
+            return back()->withErrors(['error_msg'=>'تم حفظ الفاتورة مسبقا']);
+        }
+
+        if($invoice->issue_date != date('Y-m-d')){
+            return back()->withErrors(['error_msg'=>'لايمكن حفظ الفاتورة بتاريخ أخر'])->withInput($request->input());
+        }
+
+        if(count($invoice->invoiceItems) < 1){
             return back()->withErrors(['error_msg'=>'لم تتم إضافة أى أصناف أو خدمات للفاتورة']);
         }
         if(Auth::user()->id == $invoice->creator->id){
-            if($invoice->saved_by){
-                return back()->withErrors(['error_msg'=>'تم حفظ الفاتورة مسبقا']);
-            }
             $invoice->saved_by          = Auth::user()->id;
             $invoice->saved_at          = date('Y-m-d H:i:s');
             $invoice->amount_in_words   = $request->amount_in_words;
@@ -232,17 +247,19 @@ class InvoicesController extends Controller
         ]);
         $invoice = Invoice::findOrFail($request->invoice_id);
         $invoice->load([
-            'customer.customer_type.company',
+            'customer.customerType.company',
             'company.address.city',
             'salesman',
             'salesman2',
-            'invoice_items.service'
+            'invoiceItems.service'
         ]);
-        $qrString = 'إسم المورد 		: '.$invoice->company->name_ar.'
-رقم تسجيل الضريبة	: '.$invoice->company->vat_no.'
-تاريخ الإصدار		: '.$invoice->created_at.'
-إجمالى الضريبة		: '.$invoice->vat_amount.'
-الإجمالى مع الضريبة 	: '.$invoice->total_amount_with_vat;
+        $qrString = 'Supplier Name /إسم المورد 			:
+	'.$invoice->company->name_ar.'
+	'.$invoice->company->name_en.'
+VAT No. / رقم تسجيل الضريبة			: '.$invoice->company->vat_no.'
+Issue Date / تاريخ الإصدار			: '.$invoice->saved_at.'
+VAT Amount / إجمالى الضريبة			: '.$invoice->vat_amount.'
+Total With VAT / الإجمالى مع الضريبة : '.$invoice->total_amount_with_vat;
         if(!$invoice->saved_by){
             return back()->withErrors(['error_msg'=>'يجب حفظ الفاتورة أولا']);
         }

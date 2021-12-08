@@ -182,13 +182,13 @@
                                                         <td>{{$loop->iteration}}</td>
                                                         <td>{{$customer->code}}</td>
                                                         <td>{{$customer->name_ar}}<br>{{$customer->name_en}}</td>
-                                                        <td>{{$customer->customer_type->name_ar}}<br>{{$customer->customer_type->name_en}}</td>
-                                                        <td>{{$customer->customer_type->company->name_ar}}<br>{{$customer->customer_type->company->name_en}}</td>
+                                                        <td>{{$customer->customerType->name_ar}}<br>{{$customer->customerType->name_en}}</td>
+                                                        <td>{{$customer->customerType->company->name_ar}}<br>{{$customer->customerType->company->name_en}}</td>
                                                         <td>{{$customer->phone_number}}</td>
                                                         <td><a href="mailto:{{$customer->email}}">{{$customer->email}}</a></td>
-                                                        <td>{{$customer->individual_customer->identification_number}}</td>
-                                                        <td>{{$customer->individual_customer->job_title}}</td>
-                                                        <td>{{$customer->individual_customer->work_place}}</td>
+                                                        <td>{{$customer->individualCustomer->identification_number}}</td>
+                                                        <td>{{$customer->individualCustomer->job_title}}</td>
+                                                        <td>{{$customer->individualCustomer->work_place}}</td>
                                                     </tr>
                                                 @empty
                                                 @endforelse
@@ -226,16 +226,16 @@
                                                         <td>{{$loop->iteration}}</td>
                                                         <td>{{$customer->code}}</td>
                                                         <td>{{$customer->name_ar}}<br>{{$customer->name_en}}</td>
-                                                        <td>{{$customer->customer_type->name_ar}}<br>{{$customer->customer_type->name_en}}</td>
-                                                        <td>{{$customer->customer_type->company->name_ar}}<br>{{$customer->customer_type->company->name_en}}</td>
+                                                        <td>{{$customer->customerType->name_ar}}<br>{{$customer->customerType->name_en}}</td>
+                                                        <td>{{$customer->customerType->company->name_ar}}<br>{{$customer->customerType->company->name_en}}</td>
                                                         <td>{{$customer->phone_number}}</td>
                                                         <td><a href="mailto:{{$customer->email}}">{{$customer->email}}</a></td>
-                                                        <td>{{$customer->business_customer->cr_number}}</td>
-                                                        <td>{{$customer->business_customer->vat_no}}</td>
-                                                        <td>{{$customer->business_customer->contact_person_name}}</td>
-                                                        <td>{{$customer->business_customer->contact_person_job}}</td>
-                                                        <td>{{$customer->business_customer->contact_person_phone}}</td>
-                                                        <td><a href="mailto:{{$customer->business_customer->contact_person_email}}">{{$customer->business_customer->contact_person_email}}</a></td>
+                                                        <td>{{$customer->businessCustomer->cr_number}}</td>
+                                                        <td>{{$customer->businessCustomer->vat_no}}</td>
+                                                        <td>{{$customer->businessCustomer->contact_person_name}}</td>
+                                                        <td>{{$customer->businessCustomer->contact_person_job}}</td>
+                                                        <td>{{$customer->businessCustomer->contact_person_phone}}</td>
+                                                        <td><a href="mailto:{{$customer->businessCustomer->contact_person_email}}">{{$customer->businessCustomer->contact_person_email}}</a></td>
                                                     </tr>
                                                 @empty
                                                 @endforelse
@@ -282,33 +282,35 @@
                 const csrf      = $('meta[name="csrf-token"]').attr('content');
                 const blockElm  = $(this).closest('div.form-wrap');
                 $('select#customer_type_id').empty();
-                $.ajax({
-                    url : sys_base_url+'/einvoice/GetCompanyUserTypes',
-                    type: 'POST',
-                    dataType: 'json',
-                    data: {
-                        _token      : csrf,
-                        company_id   : company
-                    },
-                    beforeSend: function() {
-                        blockElement(blockElm);
-                    },
-                    success: function(result){
-                        if(result.status){
-                            for(idx in result.customerTypes){
-                                $('select#customer_type_id').append('<option value="'+result.customerTypes[idx].id+'">'+result.customerTypes[idx].name_ar+'</option>');
+                if(company){
+                    $.ajax({
+                        url : sys_base_url+'/einvoice/GetCompanyUserTypes',
+                        type: 'POST',
+                        dataType: 'json',
+                        data: {
+                            _token      : csrf,
+                            company_id   : company
+                        },
+                        beforeSend: function() {
+                            blockElement(blockElm);
+                        },
+                        success: function(result){
+                            if(result.status){
+                                for(idx in result.customerTypes){
+                                    $('select#customer_type_id').append('<option value="'+result.customerTypes[idx].id+'">'+result.customerTypes[idx].name_ar+'</option>');
+                                }
+                            }else{
+                                showError('Error',result.message);
                             }
-                        }else{
-                            showError('Error',result.message);
+                        },
+                        error:function(reqObject,errStatus,errThrown){
+                            showError('Unexpected Error','Code('+errStatus+') : '+errThrown+', Please Contact System Admin.');
+                        },
+                        complete:function(){
+                            $(blockElm).unblock();
                         }
-                    },
-                    error:function(reqObject,errStatus,errThrown){
-                        showError('Unexpected Error','Code('+errStatus+') : '+errThrown+', Please Contact System Admin.');
-                    },
-                    complete:function(){
-                        $(blockElm).unblock();
-                    }
-                });
+                    });
+                }
             });
             /*$('button.frm_del_vClassification_submit').click(function(){
                 var clickedButton = $(this);

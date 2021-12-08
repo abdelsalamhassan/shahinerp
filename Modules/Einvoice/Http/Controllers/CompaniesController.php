@@ -120,7 +120,7 @@ class CompaniesController extends Controller
             }
 
             $company        = Company::findOrFail($request->company_id);
-            $customerTypes  = $company->customer_types;
+            $customerTypes  = $company->customerTypes;
             $salesmen       = $company->salesmen;
             if(count($customerTypes)){
                 $status  = 1;
