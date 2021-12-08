@@ -76,5 +76,9 @@ Route::prefix('einvoice')->middleware(['auth','isActive'])->group(function() {
 
          return view('einvoice::print.invoice_vat');
     });
+    Route::get('invoice_default2', function () {
+
+         return view('einvoice::print.simple_invoice');
+    });
 
 });
