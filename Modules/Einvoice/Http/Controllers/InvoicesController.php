@@ -8,12 +8,14 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\View;
 use Illuminate\Support\Str;
 use Modules\Einvoice\Entities\Company;
 use Modules\Einvoice\Entities\Currency;
 use Modules\Einvoice\Entities\Customer;
 use Modules\Einvoice\Entities\Invoice;
 use Modules\Einvoice\Entities\InvoiceItem;
+use Mpdf\Mpdf;
 use NumberToWords\NumberToWords;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
 use Barryvdh\DomPDF\Facade as PDF;
@@ -266,19 +268,47 @@ class InvoicesController extends Controller
             'salesman2',
             'invoiceItems.service'
         ]);
-        $qrString = 'Supplier Name /إسم المورد 			:
+        $qrString = 'Supplier Name /إسم المورد :
 	'.$invoice->company->name_ar.'
 	'.$invoice->company->name_en.'
-VAT No. / رقم تسجيل الضريبة			: '.$invoice->company->vat_no.'
-Issue Date / تاريخ الإصدار			: '.$invoice->saved_at.'
-VAT Amount / إجمالى الضريبة			: '.$invoice->vat_amount.'
-Total With VAT / الإجمالى مع الضريبة : '.$invoice->total_amount_with_vat;
+====================================
+VAT No. / رقم تسجيل الضريبة :
+    '.$invoice->company->vat_no.'
+====================================
+Issue Date / تاريخ الإصدار :
+    '.$invoice->saved_at.'
+====================================
+VAT Amount / إجمالى الضريبة :
+    '.$invoice->vat_amount.'
+====================================
+Total With VAT / الإجمالى مع الضريبة :
+    '.$invoice->total_amount_with_vat.'
+====================================';
         if(!$invoice->saved_by){
             return back()->withErrors(['error_msg'=>'يجب حفظ الفاتورة أولا']);
         }
-        $pdf = PDF::loadView('einvoice::print.'.($invoice->is_simplified?'simple_invoice':'invoice_vat'), compact('invoice','qrString'));
-        return $pdf->download('invoice.pdf');
-//        return view('einvoice::print.'.($invoice->is_simplified?'simple_invoice':'invoice_vat'),compact('invoice','qrString'));
+
+
+        $html = View::make('einvoice::print.invoice_vat',compact('invoice','qrString'));
+        $html = str_replace('<?xml version="1.0" encoding="UTF-8"?>','',$html);
+        $mpdf = new \Mpdf\Mpdf([
+            'mode' => 'utf-8',
+            'format' => 'A4',
+            'default_font_size' => 8,
+            'margin_left' => 0,
+            'margin_right' => 0,
+            'margin_top' => -5,
+            'margin_bottom' => 0,
+            'margin_header' => 0,
+            'margin_footer' => 0,
+            'autoLangToFont'=>true,
+            'autoArabic'=>true,
+            'default_font' => 'Arial',
+            'orientation' => 'L'
+        ]);
+        $mpdf->WriteHTML($html);
+        $mpdf->Output();
+        return view('einvoice::print.'.($invoice->is_simplified?'invoice_vat':''),compact('invoice','qrString'));
 
     }
 
