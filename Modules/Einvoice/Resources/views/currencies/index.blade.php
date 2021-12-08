@@ -2,6 +2,9 @@
 
 @section('pageContent')
 
+
+@if ( Auth::user()->hasPermission('Einvoice Currencies', 'Create'))
+
     <div class="col-md-12">
         <div class="panel panel-default card-view border-panel">
             <div class="refresh-container">
@@ -74,7 +77,7 @@
         </div>
     </div>
 
-
+@endif
 
     <div class="col-sm-12">
 

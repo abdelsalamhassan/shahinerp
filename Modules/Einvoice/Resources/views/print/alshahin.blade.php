@@ -4,14 +4,21 @@
 
 <head>
     <meta charset="utf-8" />
+
     <title>AL-Shahin Invoice</title>
     <style>
-        .center {
-            margin: auto;
-            width: 95%;
-            height: 200%;
-            /* border: 3px solid rgb(218, 223, 218); */
-            padding: 10px;
+
+@media print {
+    body {
+
+    zoom: 75%  ;
+
+  }
+}
+.center {
+
+            width: 100%;
+
         }
 
         .img {
@@ -143,8 +150,9 @@
             left: 0;
             right: 0;
             background:  url({{url(Storage::url($invoice->company->watermark))}});
-            background-repeat: no-repeat;
             background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
             z-index: -1;
             opacity: 0.2;
         }
@@ -155,7 +163,7 @@
 
 <body>
 
-    <div class="center">
+    <div class="center ">
         <div class="logo">
             <img src="{{url(Storage::url($invoice->company->full_logo))}}" class="img right" alt="Company logo">
             {!! QrCode::encoding('UTF-8')->size(110)->generate($qrString); !!}

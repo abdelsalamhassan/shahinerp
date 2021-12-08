@@ -25,6 +25,10 @@ class InvoicesController extends Controller
      */
     public function index()
     {
+        if (!Auth::user()->hasPermission('Einvoice Invoices ', 'Read') && !Auth::user()->hasPermission('Einvoice Invoices', 'Create')) {
+            abort(403);
+        }
+
         $pageTitle = "الفواتير";
         $companies = Auth::user()->invoicedCompanies;
         $invoices = Invoice::whereHas('customer.customerType.company', function (Builder $query) {
@@ -45,6 +49,10 @@ class InvoicesController extends Controller
      */
     public function store(Request $request)
     {
+        if (!Auth::user()->hasPermission('Einvoice Invoices', 'Create')) {
+            abort(403);
+        }
+
         $request->validate([
             'company_id'            => 'required|integer|exists:companies,id',
             'customer_id'           => 'required|integer|exists:customers,id',
@@ -74,11 +82,10 @@ class InvoicesController extends Controller
         $invoice->serial_number = $company->invoice_serial_start + $company->invoices_count;
         $invoice->is_simplified = Customer::findOrFail($request->customer_id)->is_individual;
 
-
-        if($invoice->save()){
-            return redirect(url('/einvoice/Invoices/'.$invoice->id))->with('success_msg','تمت عملية إنشاء الفاتورة بنجاح');
-        }else{
-            return back()->withErrors(['error_msg'=>'فشلت عملية إضافة الفاتورة']);
+        if ($invoice->save()) {
+            return redirect(url('/einvoice/Invoices/' . $invoice->id))->with('success_msg', 'تمت عملية إنشاء الفاتورة بنجاح');
+        } else {
+            return back()->withErrors(['error_msg' => 'فشلت عملية إضافة الفاتورة']);
         }
     }
 
@@ -89,6 +96,10 @@ class InvoicesController extends Controller
      */
     public function show(Invoice $invoice)
     {
+        if (!Auth::user()->hasPermission('Einvoice Invoices ', 'Read')) {
+            abort(403);
+        }
+
         $pageTitle = "تفاصيل الفاتورة";
         $invoice->load('customer.customerType.company.services','invoiceItems.service','invoiceItems.amountCurrency','invoiceItems.vatCurrency','notices');
 //        dd($invoice);
@@ -102,11 +113,12 @@ class InvoicesController extends Controller
         return view('einvoice::invoices.show',compact('invoice','services','currencies','pageTitle','amount_in_wrods'));
     }
 
-    public function addInvoiceItem(Request $request,Invoice $invoice){
+    public function addInvoiceItem(Request $request, Invoice $invoice)
+    {
 
-//        if(!Auth::user()->hasPermission('Purchase Invoices','Update')){
-//            abort(403);
-//        }
+        if (!Auth::user()->hasPermission('Einvoice Invoices', 'Update')) {
+            abort(403);
+        }
         $request->validate([
             'service_id'                => 'required|integer|exists:services,id',
             'service_description'       => 'required|string|max:190',
@@ -199,12 +211,11 @@ class InvoicesController extends Controller
         }
     }
 
-
-    public function saveInvoice(Request $request,Invoice $invoice)
+    public function saveInvoice(Request $request, Invoice $invoice)
     {
-//        if(!Auth::user()->hasPermission('Purchase Invoices','Update')){
-//            abort(403);
-//        }
+        if (!Auth::user()->hasPermission('Einvoice Invoices', 'Update')) {
+            abort(403);
+        }
         $request->validate([
             'notes'             => 'string|nullable',
             'amount_in_words'   => 'string|required'
@@ -239,9 +250,9 @@ class InvoicesController extends Controller
 
     public function printInvoice(Request $request)
     {
-//        if(!Auth::user()->hasPermission('Purchase Invoices','Update')){
-//            abort(403);
-//        }
+        if (!Auth::user()->hasPermission('Einvoice Invoices', 'Update')) {
+            abort(403);
+        }
         $request->validate([
             'invoice_id' => 'required|integer|exists:invoices,id'
         ]);

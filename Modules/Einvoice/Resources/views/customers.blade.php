@@ -2,6 +2,7 @@
 
 @section('pageContent')
     <!-- Form Row -->
+     @if (Auth::user()->hasPermission('Einvoice Customers ', 'Create'))
     <div class="row">
         <div class="col-md-12">
             <div class="panel panel-default card-view border-panel">
@@ -137,6 +138,7 @@
         </div>
     </div>
     <!-- /Form Row -->
+    @endif
 
     <!-- DataTable Row -->
     <div class="row">

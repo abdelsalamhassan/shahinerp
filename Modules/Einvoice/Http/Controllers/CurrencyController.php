@@ -18,6 +18,10 @@ class CurrencyController extends Controller
      */
     public function index()
     {
+       if (!Auth::user()->hasPermission('Einvoice Currency ', 'Read') && !Auth::user()->hasPermission('Einvoice Currency', 'Create')){
+    abort(403);
+}
+
         $pageTitle = "Currency";
 
         $currencies = Currency::all();
@@ -42,6 +46,10 @@ class CurrencyController extends Controller
      */
     public function store(Request $request)
     {
+        if (!Auth::user()->hasPermission('Einvoice Currency', 'Create')) {
+    abort(403);
+}
+
         $request->validate([
             'is_default' => '',
             'code_en' => 'required',

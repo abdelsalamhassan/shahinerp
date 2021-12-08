@@ -19,6 +19,10 @@ class CustomerTypeController extends Controller
      */
     public function index()
     {
+        if (!Auth::user()->hasPermission('Einvoice CustomerType ', 'Read') && !Auth::user()->hasPermission('Einvoice CustomerType', 'Create')) {
+    abort(403);
+}
+
         $pageTitle = "Customer Type";
 
         $companies = auth()->user()->invoicedCompanies;
@@ -52,6 +56,10 @@ class CustomerTypeController extends Controller
      */
     public function store(Request $request)
     {
+        if (!Auth::user()->hasPermission('Einvoice CustomerType ', 'Create')) {
+    abort(403);
+}
+
         $request->validate([
             'company_id' => 'required|exists:companies,id',
             'code' => 'required',

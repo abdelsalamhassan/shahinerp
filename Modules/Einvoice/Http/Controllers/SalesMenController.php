@@ -20,6 +20,11 @@ class SalesMenController extends Controller
      */
     public function index()
     {
+
+        if (!Auth::user()->hasPermission('Einvoice SalesMen ', 'Read') && !Auth::user()->hasPermission('Einvoice SalesMen', 'Create')) {
+            abort(403);
+        }
+
         $companies = auth()->user()->invoicedCompanies;
 
         $pageTitle = "Sales Men";
@@ -51,6 +56,10 @@ class SalesMenController extends Controller
      */
     public function store(Request $request)
     {
+        if (!Auth::user()->hasPermission('Einvoice SalesMen ', 'Create')) {
+            abort(403);
+        }
+
         $request->validate([
             'company_id' => 'required|exists:companies,id',
             'code' => 'required',

@@ -2,6 +2,7 @@
 
 @section('pageContent')
 
+@if(Auth::user()->hasPermission('Einvoice SalesMen', 'Create'))
     <div class="col-md-12">
         <div class="panel panel-default card-view border-panel">
             <div class="refresh-container">
@@ -72,7 +73,7 @@
             </div>
         </div>
     </div>
-
+@endif
     <div class="col-sm-12">
 
         <div class="panel panel-default border-panel card-view">

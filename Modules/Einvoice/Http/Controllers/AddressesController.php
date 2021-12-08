@@ -22,6 +22,10 @@ class AddressesController extends Controller
      */
     public function index()
     {
+        if (!Auth::user()->hasPermission('Einvoice Addresses ', 'Read') && !Auth::user()->hasPermission('Einvoice Addresses', 'Create')) {
+    abort(403);
+}
+
         $pageTitle = __('einvoice::einvoice.addresses');
         $countries = Country::all();
         $cities = City::all();
@@ -46,6 +50,10 @@ class AddressesController extends Controller
      */
     public function store(Request $request)
     {
+        if ( !Auth::user()->hasPermission('Einvoice Addresses', 'Create')) {
+    abort(403);
+}
+
         $request->validate([
             'addressable_id' => [ 'required',
             function ($attribute, $value, $fail) {
@@ -137,6 +145,10 @@ class AddressesController extends Controller
 
     public function addressType(Request $request)
     {
+        if (!Auth::user()->hasPermission('Einvoice Addresses ', 'Read') && !Auth::user()->hasPermission('Einvoice Addresses', 'Create')) {
+    abort(403);
+}
+
 
         if ($request->addressable_type == 1) {
             $addressable_type = Company:: where('invoice_user', Auth::id())->get();

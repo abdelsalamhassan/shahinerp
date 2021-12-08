@@ -20,6 +20,10 @@ class CompaniesController extends Controller
      */
     public function index()
     {
+        if (!Auth::user()->hasPermission('Einvoice Companies ', 'Read') && !Auth::user()->hasPermission('Einvoice Companies', 'Create')) {
+    abort(403);
+}
+
         $pageTitle = "الشركات المفوترة";
         $companies = Company::with(['invoicers','supervisors'])->get();
         $users = User::where('is_active',true)->get();
@@ -33,6 +37,12 @@ class CompaniesController extends Controller
      */
     public function store(Request $request)
     {
+        if ( !Auth::user()->hasPermission('Einvoice Companies', 'Create')) {
+    abort(403);
+}
+
+        /*echo sys_get_temp_dir();
+        dd($_FILES);*/
         $request->validate([
             'code' => 'required|max:190',
             'name_ar'           => 'required|max:190',
@@ -103,9 +113,9 @@ class CompaniesController extends Controller
 
 
     public function getCompanyUserTypes(Request $request){
-//        if(!Auth::user()->hasPermission('Units','Read')){
-//            abort(403);
-//        }
+       if(!Auth::user()->hasPermission('Einvoice Companies', 'Read')){
+           abort(403);
+       }
         if($request->ajax()){
             $status     = 0;
             $message    = '';
@@ -132,6 +142,16 @@ class CompaniesController extends Controller
         }else{
             abort(404);
         }
+    }
+
+    /**
+     * Show the specified resource.
+     * @param int $id
+     * @return Response
+     */
+    public function show($id)
+    {
+        return view('einvoice::show');
     }
 
     /**

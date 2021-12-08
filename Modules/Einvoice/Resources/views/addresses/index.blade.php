@@ -2,6 +2,9 @@
 
 @section('pageContent')
 
+
+
+@if ( Auth::user()->hasPermission('Einvoice Addresses', 'Create')) 
     <div class="col-md-12">
         <div class="panel panel-default card-view border-panel">
             <div class="refresh-container">
@@ -124,6 +127,11 @@
             </div>
         </div>
     </div>
+
+
+@endif
+
+
 
 
 
