@@ -2,6 +2,9 @@
 
 @section('pageContent')
 
+
+@if ( Auth::user()->hasPermission('Einvoice Currencies', 'Create'))
+
     <div class="col-md-12">
         <div class="panel panel-default card-view border-panel">
             <div class="refresh-container">
@@ -56,7 +59,7 @@
                                         value="{{ old('name_en') }}">
                                 </div>
 
-                              
+
 
                                 <div class="form-group col-md-2 pt-20 ">
                                     <label class="control-label text-right block pull-left">
@@ -87,7 +90,7 @@
         </div>
     </div>
 
-
+@endif
 
     <div class="col-sm-12">
 

@@ -18,7 +18,7 @@ class CurrencyController extends Controller
      */
     public function index()
     {
-        if (!Auth::user()->hasPermission('Einvoice Currency ', 'Read') && !Auth::user()->hasPermission('Einvoice Currency', 'Create')) {
+       if (!Auth::user()->hasPermission('Einvoice Currency ', 'Read') && !Auth::user()->hasPermission('Einvoice Currency', 'Create')){
     abort(403);
 }
 
