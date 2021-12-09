@@ -23,6 +23,7 @@ class CreateAddressesTable extends Migration
             $table->string('street_name');
             $table->string('building_number');
             $table->string('postal_code');
+            $table->string('additional_no');
             $table->string('po_box_number')->comment('Post office box Number');
             $table->string('other_ref_id');
             $table->integer('created_by')->unsigned();

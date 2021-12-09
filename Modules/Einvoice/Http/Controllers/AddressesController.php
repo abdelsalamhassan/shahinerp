@@ -69,6 +69,7 @@ class AddressesController extends Controller
             'street_name' => 'required',
             'building_number' => 'required',
             'postal_code' => 'required',
+            'additional_no' => 'required',
             'po_box_number' => 'required',
             'other_ref_id' => 'required',
 
@@ -84,6 +85,7 @@ class AddressesController extends Controller
         $addresses->street_name = $request->street_name;
         $addresses->building_number = $request->building_number;
         $addresses->postal_code = $request->postal_code;
+        $addresses->additional_no = $request->additional_no;
         $addresses->po_box_number = $request->po_box_number;
         $addresses->other_ref_id = $request->other_ref_id;
         $addresses->created_by = Auth::id();
@@ -151,13 +153,16 @@ class AddressesController extends Controller
 
 
         if ($request->addressable_type == 1) {
-            $addressable_type = Company:: where('invoice_user', Auth::id())->get();
+            $addressable_type = Company::whereHas('invoicers',function(Builder $filter){
+                $filter->where('invoicer_id',Auth::id());
+            })->get();
 
         } elseif ($request->addressable_type == 0) {
-             $addressable_type = Customer::whereHas('customer_type.company', function(Builder $builder){
-                 $builder->where('invoice_user', Auth::id());
+             $addressable_type = Customer::whereHas('customerType.company', function(Builder $builder){
+                 $builder->whereHas('invoicers',function(Builder $filter){
+                     $filter->where('invoicer_id',Auth::id());
+                 });
              })->get();
-//            $addressable_type = Customer::all();
         }
 
         return response()->json($addressable_type);

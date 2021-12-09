@@ -4,7 +4,7 @@
 
 
 
-@if ( Auth::user()->hasPermission('Einvoice Addresses', 'Create')) 
+@if ( Auth::user()->hasPermission('Einvoice Addresses', 'Create'))
     <div class="col-md-12">
         <div class="panel panel-default card-view border-panel">
             <div class="refresh-container">
@@ -33,7 +33,7 @@
 
                                 <div class="form-group col-md-4">
                                     <label>{{__('einvoice::einvoice.addressable_type')}}</label>
-                                    <select name="addressable_type" id="addressable_type"  class="select2"
+                                    <select name="addressable_type" id="addressable_type"  class="optional"
                                         style="direction: ltr">
                                         <option value=""></option>
                                         <option value="1">{{__('einvoice::einvoice.Company')}}</option>
@@ -44,7 +44,7 @@
 
                                 <div class="form-group col-md-4">
                                     <label>{{__('einvoice::einvoice.addressable_id')}}</label>
-                                    <select name="addressable_id" id="addressable_id"  class="select2"
+                                    <select name="addressable_id" id="addressable_id"  class="optional"
                                         style="direction: ltr">
                                         <option value=""></option>
 
@@ -53,13 +53,13 @@
 
                                 <div class="form-group col-md-4">
                                     <label>{{__('einvoice::einvoice.chooseCountry')}}</label>
-                                    <select name="country_id" id="country_id" required class="select2"
+                                    <select name="country_id" id="country_id" required class="optional"
                                         style="direction: ltr">
                                         <option value=""></option>
                                         @foreach ($countries as $country) {}
                                             <option value="{{ $country->id }}"
                                                 {{ old('country_id') == $country->id ? 'selected' : '' }}>
-                                                {{ $country->en_country }}</option>
+                                                {{ $country->ar_country }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -67,13 +67,13 @@
 
                                 <div class="form-group col-md-4">
                                     <label>{{__('einvoice::einvoice.chooseCity')}}</label>
-                                    <select name="city_id" id="city_id" required class="select2"
+                                    <select name="city_id" id="city_id" required class="optional"
                                         style="direction: ltr">
                                         <option value=""></option>
                                         @foreach ($cities as $city) {}
                                             <option value="{{ $city->id }}"
                                                 {{ old('city_id') == $city->id ? 'selected' : '' }}>
-                                                {{ $city->city_name_en }}</option>
+                                                {{ $city->city_name_ar }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -99,6 +99,11 @@
                                     <label for="postal_code">{{__('einvoice::einvoice.postal_code')}}</label>
                                     <input type="text" name="postal_code" class="form-control input-sm"
                                         value="{{ old('postal_code') }}">
+                                </div>
+                                <div class="form-group col-md-4">
+                                    <label for="postal_code">{{__('الرقم الإضافى للعنوان')}}</label>
+                                    <input type="text" name="additional_no" class="form-control input-sm"
+                                        value="{{ old('additional_no') }}">
                                 </div>
 
                                 <div class="form-group col-md-4">

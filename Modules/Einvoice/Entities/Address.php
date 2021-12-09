@@ -22,6 +22,7 @@ class Address extends Model
         'street_name',
         'building_number',
         'postal_code',
+        'additional_no',
         'po_box_number',
         'other_ref_id',
         'created_by',
