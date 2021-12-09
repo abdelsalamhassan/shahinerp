@@ -298,7 +298,7 @@ Total With VAT / الإجمالى مع الضريبة :
         $mpdf = new \Mpdf\Mpdf([
             'mode' => 'utf-8',
             'format' => 'A4',
-            'default_font_size' => 7.5,
+            'default_font_size' => 8,
             'margin_left' => 0,
             'margin_right' => 0,
             'margin_top' => -5,
@@ -308,12 +308,11 @@ Total With VAT / الإجمالى مع الضريبة :
             'autoLangToFont'=>true,
             'autoArabic'=>true,
             'default_font' => 'Arial',
-            'orientation' => 'L'
+            'orientation' => ($invoice->is_simplified?'P':'L')
         ]);
         $mpdf->WriteHTML($html);
         $mpdf->Output();
 //        return view('einvoice::print.'.($invoice->is_simplified?'simple_invoice':'invoice_vat'),compact('invoice','qrString'));
-
     }
 
     /**
