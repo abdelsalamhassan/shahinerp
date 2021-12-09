@@ -263,7 +263,11 @@ class InvoicesController extends Controller
         $invoice = Invoice::findOrFail($request->invoice_id);
         $invoice->load([
             'customer.customerType.company',
+            'customer.address',
             'company.address.city',
+            'company.address.country',
+            'customer.address.city',
+            'customer.address.country',
             'salesman',
             'salesman2',
             'invoiceItems.service'
@@ -284,6 +288,9 @@ VAT Amount / إجمالى الضريبة :
 Total With VAT / الإجمالى مع الضريبة :
     '.$invoice->total_amount_with_vat.'
 ====================================';
+
+// dd($invoice);
+
         if(!$invoice->saved_by){
             return back()->withErrors(['error_msg'=>'يجب حفظ الفاتورة أولا']);
         }

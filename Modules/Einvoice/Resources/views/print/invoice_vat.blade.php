@@ -3,7 +3,7 @@
 
     <head>
         <meta charset="utf-8" />
-        <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+             <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
         <title>Invoice Vat </title>
     </head>
     <style type="text/css">
@@ -138,84 +138,84 @@
                     </tr>
                     <tr>
                         <td class="info">Street Name:</td>
-                        <td class="info">TTT</td>
-                        <td class="info txt_right">TTT</td>
+                        <td class="info">{{$invoice->company->address->street_name}}</td>
+                        <td class="info txt_right">{{$invoice->company->address->street_name}}</td>
                         <td class="info txt_right">:اسم الشارع</td>
                         <td class="info">Street Name:</td>
-                        <td class="info">TTT</td>
-                        <td class="info txt_right">TTT</td>
+                        <td class="info">{{$invoice->customer->address->street_name}}</td>
+                        <td class="info txt_right">{{$invoice->customer->address->street_name}}</td>
                         <td class="info txt_right">:اسم الشارع</td>
                     </tr>
                     <tr>
                         <td class="info">District:</td>
-                        <td class="info">TTT</td>
-                        <td class="info txt_right">TTT</td>
+                        <td class="info">{{$invoice->company->address->district_name}}</td>
+                        <td class="info txt_right">{{$invoice->company->address->district_name}}</td>
                         <td class="info txt_right">:الحى </td>
                         <td class="info">District:</td>
-                        <td class="info">TTT</td>
-                        <td class="info txt_right">TTT</td>
+                        <td class="info">{{$invoice->customer->address->district_name}}</td>
+                        <td class="info txt_right">{{$invoice->customer->address->district_name}}</td>
                         <td class="info txt_right">: الحى</td>
                     </tr>
                     <tr>
                         <td class="info"> City:</td>
-                        <td class="info">TTT</td>
-                        <td class="info txt_right">TTT</td>
+                        <td class="info">{{$invoice->company->address->city->city_name_en}}</td>
+                        <td class="info txt_right">{{$invoice->company->address->city->city_name_ar}}</td>
                         <td class="info txt_right">:المدينة</td>
                         <td class="info">City:</td>
-                        <td class="info">TTT</td>
-                        <td class="info txt_right">TTT</td>
+                        <td class="info">{{$invoice->customer->address->city->city_name_en}}</td>
+                        <td class="info txt_right">{{$invoice->customer->address->city->city_name_ar}}</td>
                         <td class="info txt_right">: المدينة</td>
                     </tr>
                     <tr>
                         <td class="info">Country:</td>
-                        <td class="info">TTT</td>
-                        <td class="info txt_right">TTT</td>
+                        <td class="info">{{$invoice->company->address->country->en_country}}</td>
+                        <td class="info txt_right">{{$invoice->company->address->country->ar_country}}</td>
                         <td class="info txt_right">:البلد </td>
                         <td class="info">Country:</td>
-                        <td class="info">TTT</td>
-                        <td class="info txt_right">TTT</td>
+                        <td class="info">{{$invoice->customer->address->country->en_country}}</td>
+                        <td class="info txt_right">{{$invoice->customer->address->country->ar_country}}</td>
                         <td class="info txt_right">: البلد</td>
                     </tr>
                     <tr>
                         <td class="info"> Postal Code:</td>
-                        <td class="info">TTT</td>
-                        <td class="info txt_right">TTT</td>
+                        <td class="info">{{$invoice->company->address->postal_code}}</td>
+                        <td class="info txt_right">{{$invoice->company->address->postal_code}}</td>
                         <td class="info txt_right">:الرمز البريدى </td>
                         <td class="info">Postal Code:</td>
-                        <td class="info">TTT</td>
-                        <td class="info txt_right">TTT</td>
+                        <td class="info">{{$invoice->customer->address->postal_code}}</td>
+                        <td class="info txt_right">{{$invoice->customer->address->postal_code}}</td>
                         <td class="info txt_right">: الرمز البريدى</td>
                     </tr>
                     <tr>
                         <td class="info"> Additional No:</td>
-                        <td class="info">TTT</td>
-                        <td class="info txt_right">TTT</td>
+                        <td class="info"></td>
+                        <td class="info txt_right"></td>
                         <td class="info txt_right">:الرقم الأضافى للعنوان </td>
                         <td class="info">Additional No:</td>
-                        <td class="info">TTT</td>
-                        <td class="info txt_right">TTT</td>
+                        <td class="info"></td>
+                        <td class="info txt_right"></td>
                         <td class="info txt_right">: الرقم الأضافى للعنوان</td>
                     </tr>
                     <tr>
                         <td class="info">VAT Number:</td>
-                        <td class="info">TTT</td>
-                        <td class="info txt_right">TTT</td>
+                        <td class="info">{{$invoice->company->vat_no}}</td>
+                        <td class="info txt_right">{{$invoice->company->vat_no}}</td>
                         <td class="info txt_right">: رقم تسجيل ضريبة القيمة المضافة
                         </td>
                         <td class="info">VAT Number:</td>
-                        <td class="info">TTT</td>
-                        <td class="info txt_right">TTT</td>
+                        <td class="info">{{$invoice->customer->vat_no}}</td>
+                        <td class="info txt_right">{{$invoice->customer->vat_no}}</td>
                         <td class="info txt_right">: رقم تسجيل ضريبة القيمة المضافة
                         </td>
                     </tr>
                     <tr style="height:50px;">
                         <td class="info"> Other Seller ID:</td>
-                        <td class="info">TTT</td>
-                        <td class="info txt_right">TTT</td>
+                        <td class="info">{{$invoice->company->address->other_ref_id}}</td>
+                        <td class="info txt_right">{{$invoice->company->address->other_ref_id}}</td>
                         <td class="info txt_right">: معرف آخر </td>
                         <td class="info">VAT Number:</td>
-                        <td class="info">TTT</td>
-                        <td class="info txt_right">TTT</td>
+                        <td class="info">{{$invoice->customer->address->other_ref_id}}</td>
+                        <td class="info txt_right">{{$invoice->customer->address->other_ref_id}}</td>
                         <td class="info txt_right" >: معرف آخر</td>
                     </tr>
 
@@ -299,12 +299,3 @@
                     <td><b> Total Amount Due</b></td>
                     <td class="txt_right"> <b>إجمالى المبلغ المستحق</b></td>
                     <td class="txt_right">{{$invoice->total_amount_with_vat}} {{$invoice->vatCurrency->code_en}} </td>
-
-                </tr>
-            </table>
-
-
-        </div>
-    </body>
-
-    </html>
