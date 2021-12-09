@@ -16,6 +16,7 @@ Route::prefix('einvoice')->middleware(['auth','isActive'])->group(function() {
     // Cities Route
     Route::get('/cities', 'CitiesController@index');
     Route::post('/cities', 'CitiesController@store');
+    Route::post('/cities/by/country', 'AddressesController@cityByCountry');
 
     // Salesmen Route
     Route::get('/sales-men', 'SalesMenController@index');
@@ -75,14 +76,5 @@ Route::prefix('einvoice')->middleware(['auth','isActive'])->group(function() {
     Route::post('/notices/getInvoice', 'NoticesController@getInvoice');
     Route::post('/notices/{id}', 'NoticesController@show');
 
-
-    Route::get('invoice_default', function () {
-
-         return view('einvoice::print.invoice_vat');
-    });
-    Route::get('invoice_default2', function () {
-
-         return view('einvoice::print.simple_invoice');
-    });
 
 });

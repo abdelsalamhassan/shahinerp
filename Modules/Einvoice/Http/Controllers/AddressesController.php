@@ -23,8 +23,8 @@ class AddressesController extends Controller
     public function index()
     {
         if (!Auth::user()->hasPermission('Einvoice Addresses ', 'Read') && !Auth::user()->hasPermission('Einvoice Addresses', 'Create')) {
-    abort(403);
-}
+            abort(403);
+        }
 
         $pageTitle = __('einvoice::einvoice.addresses');
         $countries = Country::all();
@@ -50,9 +50,9 @@ class AddressesController extends Controller
      */
     public function store(Request $request)
     {
-        if ( !Auth::user()->hasPermission('Einvoice Addresses', 'Create')) {
-    abort(403);
-}
+        if (!Auth::user()->hasPermission('Einvoice Addresses', 'Create')) {
+            abort(403);
+        }
 
         $request->validate([
             'addressable_id' => [ 'required',
@@ -90,8 +90,8 @@ class AddressesController extends Controller
         $addresses->other_ref_id = $request->other_ref_id;
         $addresses->created_by = Auth::id();
 
-        if ( $request->addressable_type== 1) {
-             $addresses->addressable_type = "Company";
+        if ($request->addressable_type == 1) {
+            $addresses->addressable_type = "Company";
         } elseif ($addresses->addressable_type == 0) {
             $addresses->addressable_type = "Customer";
         }
@@ -148,9 +148,8 @@ class AddressesController extends Controller
     public function addressType(Request $request)
     {
         if (!Auth::user()->hasPermission('Einvoice Addresses ', 'Read') && !Auth::user()->hasPermission('Einvoice Addresses', 'Create')) {
-    abort(403);
-}
-
+            abort(403);
+        }
 
         if ($request->addressable_type == 1) {
             $addressable_type = Company::whereHas('invoicers',function(Builder $filter){
@@ -166,6 +165,16 @@ class AddressesController extends Controller
         }
 
         return response()->json($addressable_type);
+
+    }
+    public function cityByCountry(Request $request)
+    {
+        if (!Auth::user()->hasPermission('Einvoice Addresses ', 'Read') && !Auth::user()->hasPermission('Einvoice Addresses', 'Create')) {
+            abort(403);
+        }
+
+        $city_id = City::where('country_id' , $request->country_id)->get());
+        return response()->json($city_id);
 
     }
 
