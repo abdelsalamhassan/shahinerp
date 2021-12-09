@@ -173,7 +173,7 @@ class AddressesController extends Controller
             abort(403);
         }
 
-        $city_id = City::where('country_id' , $request->country_id)->get());
+        $city_id = City::where('country_id' , $request->country_id)->get();
         return response()->json($city_id);
 
     }

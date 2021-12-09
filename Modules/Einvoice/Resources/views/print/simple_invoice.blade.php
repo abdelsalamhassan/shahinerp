@@ -32,10 +32,17 @@
             margin-right: auto;
             width: 230px;
             height: 150px;
-            float: center;
+            float: none;
             position: relative;
             box-shadow: 0 0 2px 3px #888;
 
+        }
+
+        .white{
+            color:#FFF;
+            font-size: 11px;
+            padding: 5px;
+            height: 70px;
         }
 
 
@@ -70,18 +77,18 @@
             <table style="width:100%; ">
 
                 <tr style="background-color:rgb(97, 95, 95);color:rgb(155, 72, 72)">
-                    <th style="width:30%">Nature of goods <br> or services <br>تفاصيل السلع أو الخدمات </th>
-                    <th style="width:20%">Unit price <br>سعر الوحدة</b></th>
-                    <th style="width:20%"> Quantity <br>الكمية</th>
-                    <th style="width:30%"> Item Subtotal <br>(Including VAT) <br>(شامل ضريبة القيمة المضافة)المجموع</th>
+                    <th style="width:50%" class="white">Nature of goods or services <br>تفاصيل السلع أو الخدمات </th>
+                    <th style="width:15%" class="white">Unit price <br>سعر الوحدة</th>
+                    <th style="width:15%" class="white">Quantity <br>الكمية</th>
+                    <th style="width:20%" class="white">Item Subtotal (Including VAT) <br><span style="direction: rtl">المجموع (شامل ضريبة القيمة المضافة)</span></th>
                 </tr>
 
                 @foreach ($invoice->invoiceItems as $item)
                 <tr>
                     <td><b> {{$item->service_description}} </b></td>
-                    <td class="txt_right"><b>{{$item->unit_price}} {{$invoice->amountCurrency->code_en}}</b></td>
-                    <td class="txt_right"><b>{{$item->quantity}}</b></td>
-                    <td class="txt_right"><b>{{$item->total_amount_with_vat}} {{$invoice->amountCurrency->code_en}}</b></td>
+                    <td class="txt_right"><b>{{number_format($item->unit_price,2,'.',',')}} {{$invoice->amountCurrency->code_en}}</b></td>
+                    <td class="txt_right"><b>{{number_format($item->quantity,2,'.',',')}}</b></td>
+                    <td class="txt_right"><b>{{number_format($item->total_amount_with_vat,2,'.',',')}} {{$invoice->amountCurrency->code_en}}</b></td>
 
                 </tr>
                 @endforeach
@@ -90,19 +97,19 @@
                <hr style=" height: 2px; background-color: rgb(122, 110, 110);">
             <table style="width:100%;padding-top:7px; ">
               <tr>
-                  <th style="width:30%; ">Total Taxable Amount <br>(Excluding VAT )</br></th>
-                  <th style="width:40%; ">الإجمالى الخاضع للضريبة<br> ( غير شامل ضريبة القيمة المضافة)</br></th>
-                  <td style="width:30%; " class="txt_right"><b>{{$invoice->total_amount_no_vat}} {{$invoice->amountCurrency->code_en}}</b></td>
+                  <th style="width:30%; ">Total Taxable Amount <br>(Excluding VAT )</th>
+                  <th style="width:40%;direction: rtl;">الإجمالى الخاضع للضريبة<br> ( غير شامل ضريبة القيمة المضافة)</th>
+                  <td style="width:30%; " class="txt_right"><b>{{number_format($invoice->total_amount_no_vat,2,'.',',')}} {{$invoice->amountCurrency->code_en}}</b></td>
               </tr>
                <tr>
                   <th>Total  VAT </th>
                   <th>مجموع ضريبة القيمة المضافة</th>
-                  <td class="txt_right"><b>{{$invoice->vat_amount}} {{$invoice->amountCurrency->code_en}}</b></td>
+                  <td class="txt_right"><b>{{number_format($invoice->vat_amount,2,'.',',')}} {{$invoice->vatCurrency->code_en}}</b></td>
               </tr>
                <tr>
                   <th>Total  Amount Due </th>
                   <th>  إجمالى المبلغ المستحق </th>
-                  <td class="txt_right"><b>{{$invoice->total_amount_with_vat}} {{$invoice->vatCurrency->code_en}}</b></td>
+                  <td class="txt_right"><b>{{number_format($invoice->total_amount_with_vat,2,'.',',')}} {{$invoice->amountCurrency->code_en}}</b></td>
               </tr>
                 <tr style="width:60%;border-collapse:collapse;height:10px;"></tr>
             </table>

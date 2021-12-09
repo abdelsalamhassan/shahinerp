@@ -237,15 +237,15 @@
                     <th style="border: none;"></th>
                     <th style="border: none;" class="txt_right white"><b>:توصيف السلعة أو الخدمة </b></th>
                 </tr>
-                <tr class="shadow invoice_item">
-                    <td style="width:35%" class="white center bold">Nature of goods or services <br>تفاصيل السلع أو الخدمات </td>
-                    <td style="width:7%" class="white center bold">Unit price <br>سعر الوحدة</td>
-                    <td style="width:7%" class="white center bold"> Quantity <br>الكمية</td>
-                    <td style="width:12%" class="white center bold">Taxable Amount <br>المبلغ الخاضع للضريبة</td>
-                    <td style="width:10%" class="white center bold"> Discount <br>خصومات </td>
-                    <td style="width:5%" class="white center bold"> Tax Rate <br>نسبة الضريبة</td>
-                    <td style="width:10%" class="white center bold"> Tax Amount <br>مبلغ الضريبة </td>
-                    <td style="width:25%" class="white center bold">Item Subtotal (Including VAT) <br>(شامل ضريبة القيمة المضافة)المجموع </td>
+                <tr class="shadow invoice_item" style="">
+                    <td style="width:35%;font-size:12px;" class="white center bold">Nature of goods or services <br>تفاصيل السلع أو الخدمات </td>
+                    <td style="width:7%;font-size:12px;" class="white center bold">Unit price <br>سعر الوحدة</td>
+                    <td style="width:7%;font-size:12px;" class="white center bold"> Quantity <br>الكمية</td>
+                    <td style="width:12%;font-size:12px;" class="white center bold">Taxable Amount <br>المبلغ الخاضع للضريبة</td>
+                    <td style="width:10%;font-size:12px;" class="white center bold"> Discount <br>خصومات </td>
+                    <td style="width:5%;font-size:12px;" class="white center bold"> Tax Rate <br>نسبة الضريبة</td>
+                    <td style="width:10%;font-size:12px;" class="white center bold"> Tax Amount <br>مبلغ الضريبة </td>
+                    <td style="width:25%;font-size:12px;" class="white center bold">Item Subtotal (Including VAT) <br>(شامل ضريبة القيمة المضافة)المجموع </td>
                 </tr>
 
                 @foreach ($invoice->invoiceItems as $item)
@@ -289,7 +289,7 @@
                     <td class="txt_right"> {{number_format($invoice->total_amount_no_vat,2,'.',',')}} {{$invoice->amountCurrency->code_en}}</td>
                 </tr>
                 <tr>
-                    <td> {{number_format($invoice->vat_amount,2,'.',',')}} {{$invoice->amountCurrency->code_en}}</td>
+                    <td> {{number_format($invoice->vat_amount,2,'.',',')}} {{$invoice->vatCurrency->code_en}}</td>
                     <td><b> Total VAT</b></td>
                     <td class="txt_right"> <b>مجموع ضريبة القيمة المضافة</b></td>
                     <td class="txt_right"> {{number_format($invoice->vat_amount,2,'.',',')}} {{$invoice->amountCurrency->code_en}}</td>
@@ -298,7 +298,7 @@
                     <td> {{number_format($invoice->total_amount_with_vat,2,'.',',')}} {{$invoice->amountCurrency->code_en}}</td>
                     <td><b> Total Amount Due</b></td>
                     <td class="txt_right"> <b>إجمالى المبلغ المستحق</b></td>
-                    <td class="txt_right">{{number_format($invoice->total_amount_with_vat,2,'.',',')}} {{$invoice->vatCurrency->code_en}} </td>
+                    <td class="txt_right">{{number_format($invoice->total_amount_with_vat,2,'.',',')}} {{$invoice->amountCurrency->code_en}} </td>
                 </tr>
             </table>
         </div>

@@ -19,9 +19,9 @@ class CitiesController extends Controller
     public function index()
     {
 
-//        if (!Auth::user()->hasPermission('Einvoice Services ', 'Read') && !Auth::user()->hasPermission('Einvoice Service', 'Create')) {
-//            abort(403);
-//        }
+        if (!Auth::user()->hasPermission('Einvoice Cities ', 'Read') && !Auth::user()->hasPermission('Einvoice Cities', 'Create')) {
+            abort(403);
+        }
 
         $pageTitle = "Cities";
 
@@ -38,7 +38,7 @@ class CitiesController extends Controller
      */
     public function store(Request $request)
     {
-        if (!Auth::user()->hasPermission('Einvoice Services ', 'Create')) {
+        if (!Auth::user()->hasPermission('Einvoice Cities ', 'Create')) {
             abort(403);
         }
 
