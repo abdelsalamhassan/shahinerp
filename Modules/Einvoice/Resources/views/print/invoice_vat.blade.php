@@ -1,4 +1,4 @@
-<DOCTYPE html>
+<!DOCTYPE html>
     <html>
 
     <head>
@@ -50,6 +50,7 @@
 
         .invoice_item {
             background-color: rgb(122, 121, 121);
+            color: rgb(241, 237, 237);
             border: 1px solid black;
             height: 25px;
             font-size: larger;
@@ -73,6 +74,7 @@
     </style>
 
     <body>
+
         <div class="container">
             <div style="width:100%;min-height:110px;height:115px;padding-top: 15px;">
                 <div style="width: 60%;float:left;">
