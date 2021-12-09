@@ -263,7 +263,11 @@ class InvoicesController extends Controller
         $invoice = Invoice::findOrFail($request->invoice_id);
         $invoice->load([
             'customer.customerType.company',
-            'company.address.city.country',
+            'customer.address',
+            'company.address.city',
+            'company.address.country',
+            'customer.address.city',
+            'customer.address.country',
             'salesman',
             'salesman2',
             'invoiceItems.service'
@@ -289,7 +293,7 @@ Total With VAT / الإجمالى مع الضريبة :
         }
 
 
-        $html = View::make('einvoice::print.invoice_vat',compact('invoice','qrString'));
+        $html = View::make('einvoice::print.'.($invoice->is_simplified?'simple_invoice':'invoice_vat'),compact('invoice','qrString'));
         $html = str_replace('<?xml version="1.0" encoding="UTF-8"?>','',$html);
         $mpdf = new \Mpdf\Mpdf([
             'mode' => 'utf-8',
@@ -308,7 +312,7 @@ Total With VAT / الإجمالى مع الضريبة :
         ]);
         $mpdf->WriteHTML($html);
         $mpdf->Output();
-        return view('einvoice::print.'.($invoice->is_simplified?'invoice_vat':'invoice_vat'),compact('invoice','qrString'));
+//        return view('einvoice::print.'.($invoice->is_simplified?'simple_invoice':'invoice_vat'),compact('invoice','qrString'));
 
     }
 
