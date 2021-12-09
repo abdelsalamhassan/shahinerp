@@ -1,6 +1,5 @@
-<DOCTYPE html>
+<!DOCTYPE html>
     <html>
-
     <head>
         <meta charset="utf-8" />
         <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
@@ -63,15 +62,9 @@
             padding: 1px;
             text-align: center;*/
         }
-
     </style>
-
     <body>
-
         <div class="container">
-
-
-
             <div style="width:100%;min-height:110px;height:115px;padding-top: 9px;">
                 <div style="width: 60%;float:left;">
                     <div style="text-align:right;padding-top:9px;padding-right:50px;color:rgb(85, 85, 85);">
@@ -123,7 +116,6 @@
                         <th style="width:15%" class="txt_right"> :العميل </th>
                     </tr>
                 </thead>
-
                 <tbody style="font-size:large;">
                     <tr style="height:50px;">
                         <td class="info">Name:</td>
@@ -218,12 +210,9 @@
                         <td class="info txt_right">TTT</td>
                         <td class="info txt_right" >: معرف آخر</td>
                     </tr>
-
                 </tbody>
-
             </table>
             <br />
-
             <table border="2" style="width:100%; border-collapse:collapse;">
                 <tr style="background-color:rgb(139, 138, 138);color:white">
                     <th style="text-align:left;border: none;"><b>Line Items:</b></th>
@@ -299,12 +288,8 @@
                     <td><b> Total Amount Due</b></td>
                     <td class="txt_right"> <b>إجمالى المبلغ المستحق</b></td>
                     <td class="txt_right">{{$invoice->total_amount_with_vat}} {{$invoice->vatCurrency->code_en}} </td>
-
                 </tr>
             </table>
-
-
         </div>
     </body>
-
-    </html>
+</html>
