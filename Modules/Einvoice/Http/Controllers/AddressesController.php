@@ -4,15 +4,15 @@ namespace Modules\Einvoice\Http\Controllers;
 
 use App\City;
 use App\Country;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Modules\Einvoice\Entities\Address;
 use Modules\Einvoice\Entities\Company;
 use Modules\Einvoice\Entities\Customer;
-use Illuminate\Database\Eloquent\Builder;
 
 class AddressesController extends Controller
 {
@@ -23,13 +23,13 @@ class AddressesController extends Controller
     public function index()
     {
         if (!Auth::user()->hasPermission('Einvoice Addresses ', 'Read') && !Auth::user()->hasPermission('Einvoice Addresses', 'Create')) {
-    abort(403);
-}
+            abort(403);
+        }
 
         $pageTitle = __('einvoice::einvoice.addresses');
         $countries = Country::all();
         $cities = City::all();
-        $addresses = Address::with('country' , 'city','addressable')->get();
+        $addresses = Address::with('country', 'city', 'addressable')->get();
 
         return view('einvoice::addresses.index', compact('countries', 'cities', 'pageTitle', 'addresses'));
     }
@@ -50,18 +50,18 @@ class AddressesController extends Controller
      */
     public function store(Request $request)
     {
-        if ( !Auth::user()->hasPermission('Einvoice Addresses', 'Create')) {
-    abort(403);
-}
+        if (!Auth::user()->hasPermission('Einvoice Addresses', 'Create')) {
+            abort(403);
+        }
 
         $request->validate([
-            'addressable_id' => [ 'required',
-            function ($attribute, $value, $fail) {
+            'addressable_id' => ['required',
+                function ($attribute, $value, $fail) {
 
-            if (!DB::table('companies')->where('id', $value)->exists() || !DB::table('customers')->where('id', $value)->exists()) {
-                return $fail("The provided $attribute is not valid.");
-            }
-        }],
+                    if (!DB::table('companies')->where('id', $value)->exists() || !DB::table('customers')->where('id', $value)->exists()) {
+                        return $fail("The provided $attribute is not valid.");
+                    }
+                }],
             'addressable_type' => 'required',
             'country_id' => 'required|exists:countries,id',
             'city_id' => 'required|exists:cities,id',
@@ -88,8 +88,8 @@ class AddressesController extends Controller
         $addresses->other_ref_id = $request->other_ref_id;
         $addresses->created_by = Auth::id();
 
-        if ( $request->addressable_type== 1) {
-             $addresses->addressable_type = "Company";
+        if ($request->addressable_type == 1) {
+            $addresses->addressable_type = "Company";
         } elseif ($addresses->addressable_type == 0) {
             $addresses->addressable_type = "Customer";
         }
@@ -146,21 +146,30 @@ class AddressesController extends Controller
     public function addressType(Request $request)
     {
         if (!Auth::user()->hasPermission('Einvoice Addresses ', 'Read') && !Auth::user()->hasPermission('Einvoice Addresses', 'Create')) {
-    abort(403);
-}
-
+            abort(403);
+        }
 
         if ($request->addressable_type == 1) {
-            $addressable_type = Company:: where('invoice_user', Auth::id())->get();
+            $addressable_type = Company::where('invoice_user', Auth::id())->get();
 
         } elseif ($request->addressable_type == 0) {
-             $addressable_type = Customer::whereHas('customer_type.company', function(Builder $builder){
-                 $builder->where('invoice_user', Auth::id());
-             })->get();
+            $addressable_type = Customer::whereHas('customer_type.company', function (Builder $builder) {
+                $builder->where('invoice_user', Auth::id());
+            })->get();
 //            $addressable_type = Customer::all();
         }
 
         return response()->json($addressable_type);
+
+    }
+    public function cityByCountry(Request $request)
+    {
+        if (!Auth::user()->hasPermission('Einvoice Addresses ', 'Read') && !Auth::user()->hasPermission('Einvoice Addresses', 'Create')) {
+            abort(403);
+        }
+
+        $city_id = City::where('country_id' , $request->country_id)->get());
+        return response()->json($city_id);
 
     }
 

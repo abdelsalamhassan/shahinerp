@@ -308,6 +308,7 @@ Total With VAT / الإجمالى مع الضريبة :
             'autoLangToFont'=>true,
             'autoArabic'=>true,
             'default_font' => 'Arial',
+            'font-family' => 'Arial',
             'orientation' => ($invoice->is_simplified?'P':'L')
         ]);
         $mpdf->WriteHTML($html);

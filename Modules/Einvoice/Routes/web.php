@@ -13,6 +13,11 @@
 
 Route::prefix('einvoice')->middleware(['auth','isActive'])->group(function() {
     Route::get('/', 'EinvoiceController@index');
+
+
+
+    Route::post('cities/by/country', 'AddressesController@cityByCountry');
+
     // Salesmen Route
     Route::get('/sales-men', 'SalesMenController@index');
     Route::post('/sales-men', 'SalesMenController@store');
