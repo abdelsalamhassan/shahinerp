@@ -31,7 +31,7 @@ class AddressesController extends Controller
         $cities = City::all();
         $addresses = Address::with('country' , 'city','addressable')->get();
 
-        return view('einvoice::addresses.index', compact('countries', 'cities', 'pageTitle', 'addresses'));
+        return view('einvoice::addresses.index', compact('countries',  'pageTitle', 'addresses'));
     }
 
     /**
@@ -169,12 +169,12 @@ class AddressesController extends Controller
     }
     public function cityByCountry(Request $request)
     {
-        if (!Auth::user()->hasPermission('Einvoice Addresses ', 'Read') && !Auth::user()->hasPermission('Einvoice Addresses', 'Create')) {
+        if (!Auth::user()->hasPermission('Einvoice Addresses ', 'Read')) {
             abort(403);
         }
 
-        $city_id = City::where('country_id' , $request->country_id)->get();
-        return response()->json($city_id);
+        $country_id = City::where('country_id' , $request->country_id)->get();
+        return response()->json($country_id);
 
     }
 

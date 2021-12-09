@@ -70,11 +70,7 @@
                                     <select name="city_id" id="city_id" required class="optional"
                                         style="direction: ltr">
                                         <option value=""></option>
-                                        @foreach ($cities as $city) {}
-                                            <option value="{{ $city->id }}"
-                                                {{ old('city_id') == $city->id ? 'selected' : '' }}>
-                                                {{ $city->city_name_ar }}</option>
-                                        @endforeach
+
                                     </select>
                                 </div>
 
@@ -275,6 +271,38 @@
                             $('#addressable_id').append($("<option/>", {
                                 value: value.id,
                                 text: value.name_ar,
+                            }));
+                        });
+                    },
+                    error: function() {
+
+                    }
+                });
+            });
+
+        });
+
+
+          $(document).ready(function() {
+
+            $(document).on('change', '#country_id', function() {
+                var country_id = $("#country_id").val();
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{ url('/einvoice') }}/addresses/city/by/country",
+                    dataType: 'json',
+                    type: 'POST',
+                    data: {
+                        country_id: country_id,
+                    },
+                    success: function(res) {
+                        $("#city_id").empty();
+                        $.each(res, function(key, value) {
+                            $('#city_id').append($("<option/>", {
+                                value: value.id,
+                                text: value.city_name_ar,
                             }));
                         });
                     },
