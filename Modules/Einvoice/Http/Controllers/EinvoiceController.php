@@ -18,9 +18,10 @@ class EinvoiceController extends Controller
      */
     public function index()
     {
-        if (!Auth::user()->hasPermission('Einvoice Einvoice', 'Read')) {
-            abort(403);
-        }
+//         if (!Auth::user()->hasPermission('Einvoice Einvoice', 'Read')) {
+//     abort(403);
+// }
+
         $pageTitle = "الفواتير الإلكترونية";
         return view('einvoice::index',compact('pageTitle'));
     }

@@ -119,7 +119,7 @@ class InvoicesController extends Controller
     public function addInvoiceItem(Request $request, Invoice $invoice)
     {
 
-        if (!Auth::user()->hasPermission('Einvoice Invoices', 'Update')) {
+        if (!Auth::user()->hasPermission('Einvoice Invoices', 'Create')) {
             abort(403);
         }
         $request->validate([
@@ -216,7 +216,7 @@ class InvoicesController extends Controller
 
     public function saveInvoice(Request $request, Invoice $invoice)
     {
-        if (!Auth::user()->hasPermission('Einvoice Invoices', 'Update')) {
+        if (!Auth::user()->hasPermission('Einvoice Invoices', 'Create')) {
             abort(403);
         }
         $request->validate([
@@ -253,7 +253,7 @@ class InvoicesController extends Controller
 
     public function printInvoice(Request $request)
     {
-        if (!Auth::user()->hasPermission('Einvoice Invoices', 'Update')) {
+        if (!Auth::user()->hasPermission('Einvoice Invoices', 'Read')) {
             abort(403);
         }
         $request->validate([
