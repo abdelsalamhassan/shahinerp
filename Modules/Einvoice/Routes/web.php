@@ -11,7 +11,7 @@
 |
 */
 
-Route::prefix('Einvoice')->middleware(['auth','isActive'])->group(function() {
+Route::prefix('einvoice')->middleware(['auth','isActive'])->group(function() {
     Route::get('/', 'EinvoiceController@index');
     // Cities Route
     Route::get('/cities', 'CitiesController@index');
