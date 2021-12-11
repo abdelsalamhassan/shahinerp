@@ -56,7 +56,7 @@
                     <h2 style="height:5px;"> فاتورة ضريبية مبسطة </h2>
                     <h2>Simplified Tax Invoice</h2>
                 </div>
-                <div style="float: left;width: 50%;text-align: center;padding-top: 15px;">
+                <div style="float: left;width: 50%;text-align: center;padding-top: 25px;">
                     @if($invoice->company->full_logo)
                     <img src="{{url(Storage::url($invoice->company->full_logo))}}" id="cologo" alt="Company logo" style="width:75%">
                     @endif
