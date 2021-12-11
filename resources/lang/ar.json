@@ -90,9 +90,9 @@
     "Currency" : "العملات ",
     "Invoices" : "الفواتير ",
     "Companies" : "الشركات ",
-    "CustomerTypes" : "أنواع العملاء ",
+    "CustomerType" : "أنواع العملاء ",
     "Customers" : " العملاء ",
-    "SalesMan" : " مندوب المبيعات ",
+    "SalesMen" : " مندوب المبيعات ",
     "Addresses" : "  العناوين ",
     "Services" : "  الخدمات "
 
