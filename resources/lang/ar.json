@@ -84,7 +84,17 @@
     "Maintenance Reports" : "تقارير مستودع الصيانه",
     "Maintenance Job Orders" : " أوامر العمل",
     "Maintenance Stock" : "مستوى المخزون",
-    "Maintenance Issue Notes" : "سندات الأخراج"
+    "Maintenance Issue Notes" : "سندات الأخراج",
+
+
+    "Currency" : "العملات ",
+    "Invoices" : "الفواتير ",
+    "Companies" : "الشركات ",
+    "CustomerTypes" : "أنواع العملاء ",
+    "Customers" : " العملاء ",
+    "SalesMan" : " مندوب المبيعات ",
+    "Addresses" : "  العناوين ",
+    "Services" : "  الخدمات "
 
 
 
