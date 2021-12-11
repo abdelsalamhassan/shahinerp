@@ -52,8 +52,13 @@
 
         <div class="container">
             <div style="text-align:center;padding-top:15px;color:rgb(85, 85, 85);">
-                <h2 style="height:5px;"> فاتورة ضريبية مبسطة </h2>
-                <h2>Simplified Tax Invoice</h2>
+                <div style="float: right;width: 50%">
+                    <h2 style="height:5px;"> فاتورة ضريبية مبسطة </h2>
+                    <h2>Simplified Tax Invoice</h2>
+                </div>
+                <div style="float: left;width: 50%;text-align: center;padding-top: 15px;">
+                    <img src="{{url(Storage::url($invoice->company->full_logo))}}" id="cologo" alt="Company logo" style="width:75%">
+                </div>
             </div>
             <hr style="border: none; height: 5px; background-color: rgb(122, 110, 110);">
 
