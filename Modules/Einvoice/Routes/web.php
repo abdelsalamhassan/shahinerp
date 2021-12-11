@@ -11,12 +11,12 @@
 |
 */
 
-Route::prefix('einvoice')->middleware(['auth','isActive'])->group(function() {
+Route::prefix('Einvoice')->middleware(['auth','isActive'])->group(function() {
     Route::get('/', 'EinvoiceController@index');
     // Cities Route
     Route::get('/cities', 'CitiesController@index');
     Route::post('/cities', 'CitiesController@store');
-   
+
 
     // Salesmen Route
     Route::get('/sales-men', 'SalesMenController@index');
