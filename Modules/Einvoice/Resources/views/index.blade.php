@@ -1,12 +1,10 @@
 @extends('layouts.main')
 
 @section('pageContent')
-    <h1>Hello World</h1>
+    <h3>مرحبا بكم</h3>
+    <h4>على نظام إصدار الفواتير الإلكترونية لمجموعة الشاهين القابضة</h4>
 
     <p>
-        This view is loaded from module: {!! config('einvoice.name') !!}
-    </p>
-    <p>
-{{--        {!! $qrData !!}--}}
+        <img src="{{asset('img/holding_logo.png')}}" style="width:700px;height:700px;" alt="Al Shahin Holding Logo">
     </p>
 @stop

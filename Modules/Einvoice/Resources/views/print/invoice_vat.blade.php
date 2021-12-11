@@ -79,8 +79,13 @@
             <div style="width:100%;min-height:110px;height:115px;padding-top: 15px;">
                 <div style="width: 60%;float:left;">
                     <div style="text-align:right;padding-top:7px;padding-right:50px;color:rgb(85, 85, 85);">
-                        <h2>فاتورة ضريبية</h2>
-                        <h2>Tax Invoice</h2>
+                        <div style="float: right;width: 40%">
+                            <h2>فاتورة ضريبية</h2>
+                            <h2>Tax Invoice</h2>
+                        </div>
+                        <div style="float: left;width: 60%;text-align: center;padding-top: 5px;">
+                            <img src="{{url(Storage::url($invoice->company->full_logo))}}" id="cologo" alt="Company logo" style="width:90%">
+                        </div>
                     </div>
                     <table style="width:100%;border-collapse:collapse;font-size:large;">
                         <tr style="border:2px solid;" class="shadow">
