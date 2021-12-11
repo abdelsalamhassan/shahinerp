@@ -49,6 +49,7 @@ class CreateInvoicesTable extends Migration
             $table->softDeletes();
 
             $table->unique(['company_id','serial_number']);
+            $table->unique(['company_id','alpha_serial_number']);
             $table->foreign('company_id')->references('id')->on('companies');
             $table->foreign('customer_id')->references('id')->on('customers');
             $table->foreign('salesman_id')->references('id')->on('salesmen');
