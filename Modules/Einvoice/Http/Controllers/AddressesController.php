@@ -147,7 +147,7 @@ class AddressesController extends Controller
 
     public function addressType(Request $request)
     {
-        if (!Auth::user()->hasPermission('Einvoice Addresses ', 'Read') && !Auth::user()->hasPermission('Einvoice Addresses', 'Create')) {
+        if (!Auth::user()->hasPermission('Einvoice Addresses ', 'Read')) {
             abort(403);
         }
 

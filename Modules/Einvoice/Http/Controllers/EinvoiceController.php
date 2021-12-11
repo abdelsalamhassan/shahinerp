@@ -18,9 +18,9 @@ class EinvoiceController extends Controller
      */
     public function index()
     {
-        if (!Auth::user()->hasPermission('Einvoice Einvoice', 'Read')) {
-    abort(403);
-}
+//         if (!Auth::user()->hasPermission('Einvoice Einvoice', 'Read')) {
+//     abort(403);
+// }
 
                 /*$qrData = QrCode::encoding('UTF-8')->generate('إسم العميل : الأمير محمود عبد العزيز
                 قيمة الفاتورة : 100000 ريال');
