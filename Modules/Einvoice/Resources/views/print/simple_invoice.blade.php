@@ -57,7 +57,9 @@
                     <h2>Simplified Tax Invoice</h2>
                 </div>
                 <div style="float: left;width: 50%;text-align: center;padding-top: 15px;">
+                    @if($invoice->company->full_logo)
                     <img src="{{url(Storage::url($invoice->company->full_logo))}}" id="cologo" alt="Company logo" style="width:75%">
+                    @endif
                 </div>
             </div>
             <hr style="border: none; height: 5px; background-color: rgb(122, 110, 110);">

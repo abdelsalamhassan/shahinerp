@@ -83,8 +83,10 @@
                             <h2>فاتورة ضريبية</h2>
                             <h2>Tax Invoice</h2>
                         </div>
-                        <div style="float: left;width: 60%;text-align: center;padding-top: 5px;">
+                        <div style="float: left;width: 60%;text-align: center;padding-top: 15px;">
+                            @if($invoice->company->full_logo)
                             <img src="{{url(Storage::url($invoice->company->full_logo))}}" id="cologo" alt="Company logo" style="width:90%">
+                            @endif
                         </div>
                     </div>
                     <table style="width:100%;border-collapse:collapse;font-size:large;">
