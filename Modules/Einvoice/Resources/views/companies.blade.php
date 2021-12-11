@@ -168,8 +168,8 @@
                                             <td>Tel:{{$company->phone_number}}<br>Fax:{{$company->fax_number}}</td>
                                             <td><a href="{{$company->website}}">{{$company->website}}</a> <br> <a href="mailto:{{$company->email}}">{{$company->email}}</a></td>
                                             <td>@if($company->full_logo) <img style="width:250px!important;height:59px;" src="{{url(Storage::url($company->full_logo))}}" alt="">@endif</td>
-                                            <td>@if($company->logo) <img style="width:45px!important;height:45px;"   src="{{Storage::url($company->logo)}}" alt="">@endif</td>
-                                            <td>@if($company->watermark) <img style="max-width:200px!important;max-height:150px;" src="{{Storage::url($company->watermark)}}" alt="">@endif</td>
+                                            <td>@if($company->logo) <img style="width:45px!important;height:45px;"   src="{{url(Storage::url($company->logo))}}" alt="">@endif</td>
+                                            <td>@if($company->watermark) <img style="max-width:200px!important;max-height:150px;" src="{{url(Storage::url($company->watermark))}}" alt="">@endif</td>
                                             <td>{{$company->invoice_serial_start}}</td>
                                             <td>{{$company->invoicers()->pluck('name')->implode(' - ')}}</td>
                                             <td>{{$company->supervisors()->pluck('name')->implode(' - ')}}</td>
