@@ -3,38 +3,6 @@
 @section('pageContent')
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     {{-- <div class="col-md-12">
         <div class="panel panel-default card-view border-panel">
             <div class="refresh-container">
@@ -69,15 +37,6 @@
                                     </label>
                                 </div>
 
-
-
-                                {{-- <div class="form-group pt-20 col-md-2">
-                                    <button type="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button">Get
-                                        Invoice
-                                    </button>
-                                </div> --}}
-
-                            </div>
                         </form>
                     </div>
                 </div>
@@ -85,7 +44,7 @@
         </div>
     </div> --}}
 
-    {{-- <div class="col-sm-12">
+    <div class="col-sm-12">
 
         <div class="panel panel-default border-panel card-view">
             <div class="panel-heading">
@@ -104,19 +63,35 @@
                                 <thead class="bg-primary txt-light">
                                     <tr>
                                         <th>#</th>
+                                        <th>Notice Serial Number</th>
+                                        <th>رقم ألفا الأشعار</th>
+                                        <th>Invoice Serial Number</th>
+                                        <th>قيمة الأشعار</th>
+                                        <th>تاريخ إصدار الأشعار</th>
+
+                                        <th>إسم العميل</th>
+                                        <th>إسم الشركة</th>
+                                        <th>{{__('einvoice::einvoice.options')}}</th>
+
 
                                     </tr>
                                 </thead>
 
                                 <tbody>
-                                    {{-- @forelse($notices as $notice)
+                                    @forelse($notices as $notice)
                                        <tr>
                                             <td>{{$loop->iteration}}</td>
-
-
+                                            <td>{{$notice->serial_number}}</td>
+                                            <td>{{$notice->alpha_serial_number}}</td>
+                                            <td>{{$notice->invoice->serial_number}}</td>
+                                            <td>{{$notice->total_amount_with_vat}}</td>
+                                            <td>{{$notice->issue_date}}</td>
+                                            <td>{{$notice->invoice->customer->name_ar}}</td>
+                                            <td>{{$notice->invoice->company->name_ar}}</td>
+                                           
                                             <td>
 
-                                                <a href="{{ url('/einvoice') }}/notices/{{ $notice->id }}/edit">
+                                                {{-- <a href="{{ url('/einvoice') }}/notices/{{ $notice->id }}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
@@ -129,11 +104,11 @@
                                                         class="btn btn-danger btn-icon-anim btn-square btn-xsm destroy">
                                                         <i class="fa fa-trash"></i>
                                                     </button>
-                                                </form>
+                                                </form> --}}
                                             </td>
                                         </tr>
                                     @empty
-                                    @endforelse --}}
+                                    @endforelse
                                 </tbody>
                             </table>
                         </div>
@@ -146,8 +121,8 @@
 
 
 
-{{--
-    <div id="modal_get_invoice" class="modal fade" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true"
+
+    {{-- <div id="modal_get_invoice" class="modal fade" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true"
         style="display: none;">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
@@ -188,7 +163,6 @@
         </div>
     </div> --}}
 
-
 @stop
 
 @section('addCustomScripts')
@@ -216,9 +190,9 @@
             });
         });
 
-        $('i#get_invoice').click(function() {
-            $('div#modal_get_invoice').modal();
-        });
+        // $('i#get_invoice').click(function() {
+        //     $('div#modal_get_invoice').modal();
+        // });
 
     </script>
 @stop
