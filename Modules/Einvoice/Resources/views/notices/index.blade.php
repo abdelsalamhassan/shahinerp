@@ -2,7 +2,40 @@
 
 @section('pageContent')
 
-    <div class="col-md-12">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    {{-- <div class="col-md-12">
         <div class="panel panel-default card-view border-panel">
             <div class="refresh-container">
                 <div class="la-anim-1"></div>
@@ -50,9 +83,9 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> --}}
 
-    <div class="col-sm-12">
+    {{-- <div class="col-sm-12">
 
         <div class="panel panel-default border-panel card-view">
             <div class="panel-heading">
@@ -108,12 +141,12 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> --}}
 
 
 
 
-
+{{--
     <div id="modal_get_invoice" class="modal fade" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true"
         style="display: none;">
         <div class="modal-dialog modal-lg">
@@ -153,7 +186,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> --}}
 
 
 @stop
