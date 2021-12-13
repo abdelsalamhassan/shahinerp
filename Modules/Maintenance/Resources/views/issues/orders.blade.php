@@ -107,9 +107,9 @@
                                                         </button>
                                                     </form>
                                                 @endif
-                                                @if(!$issueOrder->is_saved)
+                                                {{-- @if(!$issueOrder->is_saved) --}}
                                                    {{-- @if($issueOrder->is_saved) @endif  <!-- this is the right after check  --> --}}
-                                                <form class="btn-group" method="post" action="{{url('/maintenance')}}/IssueOrders/reopen/{{$issueOrder->id}}">
+                                                {{-- <form class="btn-group" method="post" action="{{url('/maintenance')}}/IssueOrders/reopen/{{$issueOrder->id}}">
                                                     @method('PUT')
                                                     @csrf
                                                     <div class="btn-group-sm">
@@ -118,8 +118,8 @@
                                                             <span class="btn-text">{{__('maintenance::maintenance.reopen')}}</span>
                                                         </button>
                                                     </div>
-                                                </form>
-                                            @endif
+                                                </form> --}}
+                                            {{-- @endif --}}
 
                                             </td>
                                         </tr>
