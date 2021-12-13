@@ -312,7 +312,7 @@ Total With VAT / الإجمالى مع الضريبة :
             'orientation' => ($invoice->is_simplified?'P':'L')
         ]);
         $mpdf->WriteHTML($html);
-        $mpdf->Output();
+        $mpdf->Output('einvoice_'.$invoice->company->code.'_'.$invoice->serial_number.'.pdfله','I');
 //        return view('einvoice::print.'.($invoice->is_simplified?'simple_invoice':'invoice_vat'),compact('invoice','qrString'));
     }
 
