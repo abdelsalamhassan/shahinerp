@@ -17,6 +17,7 @@
 
         .info {
             border: 1px solid;
+            font-size: 11px;
         }
 
         .bold {
@@ -127,14 +128,14 @@
 
                 <tbody style="font-size:large;">
                     <tr style="height:50px;">
-                        <td class="info">Name:</td>
-                        <td class="info">{{$invoice->company->name_en}}</td>
-                        <td class="info txt_right"> {{$invoice->company->name_ar}}</td>
-                        <td class="info txt_right">:الإسم</td>
-                        <td class="info">Name:</td>
-                        <td class="info">{{$invoice->customer->name_en}}</td>
-                        <td class="info txt_right">{{$invoice->customer->name_ar}}</td>
-                        <td class="info txt_right">:الإسم</td>
+                        <td class="info" style="width:9%;">Name:</td>
+                        <td class="info" style="width:13%;">{{$invoice->company->name_en}}</td>
+                        <td class="info txt_right" style="width:13%;"> {{$invoice->company->name_ar}}</td>
+                        <td class="info txt_right" style="width:13%;">:الإسم</td>
+                        <td class="info" style="width:9%;">Name:</td>
+                        <td class="info" style="width:13%;">{{$invoice->customer->name_en}}</td>
+                        <td class="info txt_right" style="width:13%;">{{$invoice->customer->name_ar}}</td>
+                        <td class="info txt_right" style="width:13%;">:الإسم</td>
 
                     </tr>
                     <tr>
