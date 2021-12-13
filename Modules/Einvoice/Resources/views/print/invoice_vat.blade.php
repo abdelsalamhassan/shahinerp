@@ -57,16 +57,8 @@
             text-align: center;
         }
         .img {
-            /*display: block;
-            margin-left: auto;
-            margin-right: auto;
-            width: 190px;
-            height: 190px;
-            float: right;
-            position: relative;
-            box-shadow: 0 0 2px 3px #888;
-            padding: 1px;
-            text-align: center;*/
+            width: 130px;
+            height: 130px;
         }
         .summary td{
             border: 1px solid black;
@@ -114,13 +106,11 @@
                         </tr>
                     </table>
                 </div>
-                <div style="width: 35%;float:right;text-align: center;padding-top:25px;">
-{{--                         <div class="img">--}}
-                             {!! QrCode::encoding('UTF-8')->size(130)->generate($qrString); !!}
-{{--                         </div>--}}
+                <div style="width: 35%;float:right;text-align: center;padding-top:20px;">
+                    <img src="{{$qrStringBase64}}" class="img" alt="QR Code" />
                 </div>
             </div>
-            <table style="width:100%;border-style: solid ;border-collapse:collapse;font-size:small;margin-top: 10px;">
+            <table style="width:100%;border-style: solid ;border-collapse:collapse;font-size:small;margin-top: 5px;">
                 <thead>
                     <tr style="height:40px;border:0px;background-color:rgb(136, 139, 139);">
 
