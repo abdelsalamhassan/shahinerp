@@ -16,10 +16,10 @@ use Modules\Einvoice\Entities\Currency;
 use Modules\Einvoice\Entities\Customer;
 use Modules\Einvoice\Entities\Invoice;
 use Modules\Einvoice\Entities\InvoiceItem;
+use Modules\Einvoice\Entities\Notice;
+use Modules\Einvoice\Entities\NoticeItem;
 use Mpdf\Mpdf;
 use NumberToWords\NumberToWords;
-use SimpleSoftwareIO\QrCode\Facades\QrCode;
-use Barryvdh\DomPDF\Facade as PDF;
 
 use Salla\ZATCA\GenerateQrCode;
 use Salla\ZATCA\Tags\InvoiceDate;
@@ -27,9 +27,6 @@ use Salla\ZATCA\Tags\InvoiceTaxAmount;
 use Salla\ZATCA\Tags\InvoiceTotalAmount;
 use Salla\ZATCA\Tags\Seller;
 use Salla\ZATCA\Tags\TaxNumber;
-
-use Prgayman\Zatca\Facades\Zatca;
-use Prgayman\Zatca\Utilis\QrCodeOptions;
 
 class InvoicesController extends Controller
 {

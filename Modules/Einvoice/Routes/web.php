@@ -9,14 +9,13 @@
 | routes are loaded by the RouteServiceProvider within a group which
 | contains the "web" middleware group. Now create something great!
 |
-*/
+ */
 
-Route::prefix('einvoice')->middleware(['auth','isActive'])->group(function() {
+Route::prefix('einvoice')->middleware(['auth', 'isActive'])->group(function () {
     Route::get('/', 'EinvoiceController@index');
     // Cities Route
     Route::get('/cities', 'CitiesController@index');
     Route::post('/cities', 'CitiesController@store');
-
 
     // Salesmen Route
     Route::get('/sales-men', 'SalesMenController@index');
@@ -41,40 +40,39 @@ Route::prefix('einvoice')->middleware(['auth','isActive'])->group(function() {
     Route::post('/addresses/type', 'AddressesController@addressType');
     Route::post('/addresses/city/by/country', 'AddressesController@cityByCountry');
 
-
-
-
     /*Companies*/
     //<editor-fold>
-    Route::get('Companies','CompaniesController@index');
-    Route::post('Companies','CompaniesController@store');
-    Route::post('GetCompanyUserTypes','CompaniesController@getCompanyUserTypes');
+    Route::get('Companies', 'CompaniesController@index');
+    Route::post('Companies', 'CompaniesController@store');
+    Route::post('GetCompanyUserTypes', 'CompaniesController@getCompanyUserTypes');
     //</editor-fold>
-
 
     /*Customers*/
     //<editor-fold>
-    Route::get('Customers','CustomersController@index');
-    Route::post('Customers','CustomersController@store');
-    Route::post('GetCustomers','CustomersController@getCustomersByType');
+    Route::get('Customers', 'CustomersController@index');
+    Route::post('Customers', 'CustomersController@store');
+    Route::post('GetCustomers', 'CustomersController@getCustomersByType');
     //</editor-fold>
-
 
     /*Invoices*/
     //<editor-fold>
     Route::get('Invoices', 'InvoicesController@index');
     Route::post('Invoices', 'InvoicesController@store');
-    Route::get('Invoices/{invoice}','InvoicesController@show');
-    Route::post('Invoices/{invoice}/addItem','InvoicesController@addInvoiceItem');
-    Route::post('Invoices/{invoice}/save','InvoicesController@saveInvoice');
-    Route::post('Invoices/print','InvoicesController@printInvoice');
+    Route::get('Invoices/{invoice}', 'InvoicesController@show');
+    Route::post('Invoices/{invoice}/addItem', 'InvoicesController@addInvoiceItem');
+    Route::post('Invoices/{invoice}/save', 'InvoicesController@saveInvoice');
+    Route::post('Invoices/print', 'InvoicesController@printInvoice');
+
     //</editor-fold>
 
     // notices Route
     Route::get('/notices', 'NoticesController@index');
-    Route::post('/notices', 'NoticesController@store');
-    Route::post('/notices/getInvoice', 'NoticesController@getInvoice');
-    Route::post('/notices/{id}', 'NoticesController@show');
+    Route::get('notices/{invoice}/create', 'NoticesController@create');
+    Route::post('notices/{invoice}', 'NoticesController@store');
+    Route::get('Invoices/{invoice}/notice/{notice}', 'NoticesController@show');
+    Route::post('notices/{notice}/addNoticeItem/', 'NoticesController@addInvoiceNotice');
+    Route::post('notices/{notice}/saveNotice', 'NoticesController@saveNotice');
+    Route::post('notices/print', 'NoticesController@printNotice');
 
 
 });

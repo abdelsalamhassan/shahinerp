@@ -2,9 +2,10 @@
 
 namespace Modules\Einvoice\Entities;
 
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Management\Entities\User;
+use Illuminate\Database\Eloquent\Model;
+use Modules\Einvoice\Entities\Currency;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Notice extends Model
 {
@@ -36,6 +37,12 @@ class Notice extends Model
 		'updated_by',
 		'saved_at'
 	];
+
+     public function amountCurrency()
+    {
+        return $this->belongsTo(Currency::class, 'amount_currency_id');
+    }
+
 
 	public function currency()
 	{
