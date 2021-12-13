@@ -4,11 +4,14 @@ namespace Modules\Einvoice\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
-use NumberToWords\NumberToWords;
 use Illuminate\Routing\Controller;
-use Modules\Einvoice\Entities\Notice;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Modules\Einvoice\Entities\Currency;
 use Modules\Einvoice\Entities\Invoice;
-use Modules\Einvoice\Entities\Service;
+use Modules\Einvoice\Entities\Notice;
+use Modules\Einvoice\Entities\NoticeItem;
+use NumberToWords\NumberToWords;
 
 class NoticesController extends Controller
 {
@@ -16,80 +19,226 @@ class NoticesController extends Controller
      * Display a listing of the resource.
      * @return Response
      */
-    public function index(Invoice $invoice)
+    public function index()
     {
+        if (!Auth::user()->hasPermission('Einvoice Notices', 'ٌRead') && !Auth::user()->hasPermission('Einvoice Notices', 'Create')) {
+            abort(403);
+        }
+
         $pageTitle = __('einvoice::einvoice.notices');
         $notices = Notice::with('invoice.customer', 'invoice.company', 'invoice.salesman', 'noticeItems', 'noticeItems.service', 'currency')->get();
         // dd($notices);
-        return view('einvoice::notices.index', compact('pageTitle','notices'));
+        return view('einvoice::notices.index', compact('pageTitle', 'notices'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
-    public function create()
+    public function create(Invoice $invoice)
     {
-        return view('einvoice::create');
-    }
+        if (!Auth::user()->hasPermission('Einvoice Notices', 'Create')) {
+            abort(403);
+        }
 
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Response
-     */
-    public function store(Request $request)
+        $pageTitle = 'Create New Notice';
+        $notices = Notice::with('invoice', 'noticeItems', 'noticeItems.service', 'currency');
+        return view('einvoice::notices.addNotice', compact('pageTitle', 'invoice'));
+
+    }
+    public function store(Request $request, Invoice $invoice)
     {
-        //
-    }
+        if (!Auth::user()->hasPermission('Einvoice Notices', 'Create')) {
+            abort(403);
+        }
 
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Response
-     */
-    public function show($id)
+
+        $request->validate([
+            'invoice_id' => 'required|integer|exists:invoices,id',
+            // 'serial_number' => 'required|max:190',
+            'alpha_serial_number' => 'required|max:190',
+        ]);
+
+        $notice = new Notice([
+            'invoice_id' => $invoice->id,
+            // 'serial_number' => $request->serial_number,
+            'alpha_serial_number' => $request->alpha_serial_number,
+            'issue_date' => date('Y-m-d H:i:s'),
+            'created_by' => auth()->user()->id,
+        ]);
+
+        $notice_count = count(Notice::all());
+        $notice->serial_number =$invoice->serial_number +    $notice_count + 1;
+      
+
+        if ($notice->save()) {
+            return redirect(url('/einvoice/Invoices/' . $invoice->id . '/notice' . '/' . $notice->id))->with('success_msg', 'تمت عملية إنشاء الإشعار بنجاح');
+        } else {
+            return back()->withErrors(['error_msg' => 'فشلت عملية إضافة الإشعار']);
+        }
+
+    }
+    public function show(Invoice $invoice, Notice $notice)
     {
-        return view('einvoice::show');
+
+        if (!Auth::user()->hasPermission('Einvoice Notices ', 'Read')) {
+            abort(403);
+        }
+        $pageTitle = " الإشعارات";
+        $notice->load('currency', 'noticeItems', 'noticeItems.service', 'invoice');
+        $services = $invoice->company->services;
+        $currencies = Currency::all();
+
+        // create the number to words "manager" class
+        $numberToWords = new NumberToWords();
+        $currencyTransformer = $numberToWords->getCurrencyTransformer('ar');
+        $amount_in_wrods = $notice->total_amount_with_vat > 0 ? 'فقط ' . $currencyTransformer->toWords($notice->total_amount_with_vat * 100, $notice->amountCurrency->code_en) . ' لا غير' : '';
+
+        return view('einvoice::notices.notice', compact('invoice', 'notice', 'services', 'currencies', 'pageTitle', 'amount_in_wrods'));
+
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Response
-     */
-    public function edit($id)
+    public function addInvoiceNotice(Request $request, Notice $notice)
     {
-        return view('einvoice::edit');
-    }
 
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Response
-     */
-    public function update(Request $request, $id)
+        if (!Auth::user()->hasPermission('Einvoice Notices', 'Create')) {
+            abort(403);
+        }
+
+        $request->validate([
+            'service_id' => 'required|integer|exists:services,id',
+            'service_description' => 'required|string|max:190',
+            'quantity' => 'required|numeric|min:0.0001',
+            'unit_price' => 'required|numeric|min:0.0001',
+            'total_amount' => 'required|numeric|min:0.0001',
+            'total_discount' => 'required|numeric|min:0',
+            'total_amount_no_vat' => 'required|numeric|min:0.0001',
+            'amount_currency_id' => 'required|integer|exists:currencies,id',
+            'vat_percentage' => 'required|numeric|min:0',
+            'vat_amount' => 'required|numeric|min:0',
+            'vat_currency_id' => 'required|integer|exists:currencies,id',
+            'currency_rate' => 'required|numeric|min:0.0001',
+            'total_amount_with_vat' => 'required|numeric|min:0.0001',
+        ]);
+
+        $is_vat_default_curr = Currency::where([
+            'id' => $request->vat_currency_id,
+            'is_default' => true,
+        ])->get();
+
+        if (count($is_vat_default_curr) !== 1) {
+            return back()->withErrors(['error_msg' => 'يجب أن تكون العملة المستخدمة للضريبة هى عملة البلد'])->withInput($request->input());
+        }
+
+        $differentCurrencyItems = $notice->noticeItems()->where('amount_currency_id', '!=', $request->amount_currency_id)->get();
+        if (count($differentCurrencyItems) > 0) {
+            return back()->withErrors(['error_msg' => 'لايمكن إضافة أصناف للإشعار بعملات مختلفة'])->withInput($request->input());
+        }
+
+        $total_amount = floatval(round($request->quantity * $request->unit_price, 4));
+        $total_amount_no_vat = floatval(round($total_amount - $request->total_discount, 4));
+        $vat_amount_in_orig_curr = floatval(round($total_amount_no_vat * $request->vat_percentage / 100.00, 4));
+        $vat_amount_in_vat_curr = floatval(round($total_amount_no_vat * $request->vat_percentage / 100.00 * $request->currency_rate, 4));
+        $total_amount_with_vat = floatval(round($total_amount_no_vat + $vat_amount_in_orig_curr, 4));
+        if (
+            $total_amount != $request->total_amount ||
+            $total_amount_no_vat != $request->total_amount_no_vat ||
+            $vat_amount_in_vat_curr != $request->vat_amount ||
+            $total_amount_with_vat != $request->total_amount_with_vat
+        ) {
+            return back()->withErrors(['error_msg' => 'خطأ فى حساب قيم العنصر'])->withInput($request->input());
+        }
+
+        $item = new NoticeItem([
+            'service_id' => $request->service_id,
+            'service_description' => $request->service_description,
+            'quantity' => $request->quantity,
+            'unit_price' => $request->unit_price,
+            'total_amount' => $request->total_amount,
+            'total_discount' => $request->total_discount,
+            'total_amount_no_vat' => $request->total_amount_no_vat,
+            'amount_currency_id' => $request->amount_currency_id,
+            'vat_percentage' => $request->vat_percentage,
+            'vat_amount' => $request->vat_amount,
+            'vat_currency_id' => $request->vat_currency_id,
+            'currency_rate' => $request->currency_rate,
+            'total_amount_with_vat' => $request->total_amount_with_vat,
+            'created_by' => Auth::user()->id,
+        ]);
+
+        $notice->total_amount += $request->total_amount;
+        $notice->total_discount += $request->total_discount;
+        $notice->total_amount_no_vat += $request->total_amount_no_vat;
+        $notice->amount_currency_id = $request->amount_currency_id;
+        $notice->vat_amount += $request->vat_amount;
+        $notice->vat_currency_id = $request->vat_currency_id;
+        $notice->currency_rate = $request->currency_rate;
+        $notice->total_amount_with_vat += $request->total_amount_with_vat;
+
+        try {
+            DB::beginTransaction();
+            $notice->noticeItems()->save($item);
+            $notice->save();
+            DB::commit();
+
+            return back()->with('success_msg', 'تمت عملية إضافة العنصر بنجاح');
+        } catch (Exception $e) {
+            DB::rollBack();
+            return back()->withErrors(['error_msg' => 'فشلت عملية إضافة العنصر'])->withInput($request->input());
+        }
+
+    }
+    public function saveNotice(Request $request, Notice $notice)
     {
-        //
+
+        if (!Auth::user()->hasPermission('Einvoice Notices', 'Create')) {
+            abort(403);
+        }
+
+        $request->validate([
+            'notes' => 'string|nullable',
+            'amount_in_words' => 'string|required',
+        ]);
+
+        if ($notice->saved_by) {
+            return back()->withErrors(['error_msg' => 'تم حفظ الإشعار مسبقا']);
+        }
+
+        // if ($notice->issue_date != date('Y-m-d')) {
+        //     return back()->withErrors(['error_msg' => 'لايمكن حفظ الإشعار بتاريخ أخر'])->withInput($request->input());
+        // }
+
+        if (count($notice->noticeItems) < 1) {
+            return back()->withErrors(['error_msg' => 'لم تتم إضافة أى أصناف أو خدمات للإشعار']);
+        }
+        if (Auth::user()->id == $notice->creator->id) {
+            $notice->saved_by = Auth::user()->id;
+            $notice->saved_at = date('Y-m-d H:i:s');
+            // $notice->amount_in_words = $request->amount_in_words;
+            $notice->notes = $request->notes;
+
+
+            if ($notice->save()) {
+                return back()->with('success_msg', 'تمت عملية حفظ الإشعار بنجاح');
+            } else {
+                return back()->withErrors(['error_msg' => 'فشلت عملية حفظ الإشعار']);
+            }
+        } else {
+            return back()->withErrors(['error_msg' => 'الإشعار غير خاص بك']);
+        }
     }
 
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Response
-     */
-    public function destroy($id)
+
+
+       public function printNotice(Request $request)
     {
-        //
+       dd('Not Yet');
     }
 
-    public function getInvoice(Request $request)
-    {
-        $serial_number = $request->serial_number;
-        $issue_date = $request->issue_date;
-        $invoice = Invoice::where('serial_number', $serial_number)->where('issue_date', $issue_date)->get();
-        return redirect(url('/einvice/Invoices/' . $invoice->id)->with([$invoice]));
 
-    }
+
+//     public function getInvoice(Request $request)
+//     {
+//         $serial_number = $request->serial_number;
+//         $issue_date = $request->issue_date;
+//         $invoice = Invoice::where('serial_number', $serial_number)->where('issue_date', $issue_date)->get();
+//         return redirect(url('/einvice/Invoices/' . $invoice->id)->with([$invoice]));
+//
+//     }
 }

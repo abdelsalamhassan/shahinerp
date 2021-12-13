@@ -69,7 +69,8 @@
                 </div>
                 <div id="collapse_1" class="panel-wrapper collapse in">
                     <div class="panel-body">
-                        <form action="{{ url('/einvoice') }}/Invoices/{{ $notice->id }}/addNotice/" method="post">
+
+                        <form action="{{ url('/einvoice') }}/notices/{{ $notice->id }}/addNoticeItem/" method="post">
                             @csrf
                             <div class="form-body">
 
@@ -237,12 +238,12 @@
                                             <td>{{ $noticeItem->total_discount }}</td>
                                             <td>{{ $noticeItem->total_amount_no_vat }}</td>
                                             <td>
-                                                {{-- {{ $notice->amountCurrency->name_ar }} --}}
+                                                {{ $notice->amountCurrency->name_ar }}
                                             </td>
                                             <td>{{ $noticeItem->vat_percentage }}</td>
                                             <td>{{ $noticeItem->vat_amount }}</td>
                                             <td>
-                                                {{-- {{ $notice->vat_currency_id->name_ar }} --}}
+                                                {{ $notice->currency->name_ar }}
                                             </td>
                                             <td>{{ $noticeItem->currency_rate }}</td>
                                             <td>{{ $noticeItem->total_amount_with_vat }}</td>
@@ -287,8 +288,7 @@
                         <hr class="light-grey-hr" />
 
                         @if(!$notice->saved_by)
-                        {{-- {{dd($notice->id)}} --}}
-                        <form class="inline-block" style="width: 100%;" id="frm_save_invoice" method="post" action="{{url('/einvoice')}}/Invoices/{{$notice->id}}/saveNotice">
+                        <form class="inline-block" style="width: 100%;" id="frm_save_invoice" method="post" action="{{url('/einvoice')}}/notices/{{$notice->id}}/saveNotice">
                             @csrf
                         @endif
                             <div class="row">
@@ -315,9 +315,10 @@
                         </form>
                         @endif
                         @if($notice->saved_by)
-                            {{-- <form class="inline-block" style="width: 100%;" method="post" action="{{url('/einvoice')}}/Invoices/print" target="_blank">
-                                @csrf --}}
-                                <input type="hidden" name="invoice_id" value="{{$notice->id}}">
+                            <form class="inline-block" style="width: 100%;" method="post" action="{{url('/einvoice')}}/notices/print" target="_blank">
+
+                                @csrf
+                                <input type="hidden" name="notice_id" value="{{$notice->id}}">
                                 <div class="row">
                                     <div class="col-sm-4"></div>
                                     <div class="form-group col-sm-4 center" style="text-align: center;">

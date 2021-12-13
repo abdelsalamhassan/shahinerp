@@ -170,7 +170,7 @@
                                                             <i class="fa fa-folder-open"></i>
                                                         </button>
                                                     </a>
-                                                    <a href="{{ url('/einvoice') }}/Invoices/{{ $invoice->id }}/createNotice"
+                                                    <a href="{{ url('/einvoice') }}/notices/{{ $invoice->id }}/create"
                                                         target="_blank">
                                                         <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                                             <i class="fa fa-plus bold text-success"></i>

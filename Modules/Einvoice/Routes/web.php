@@ -63,20 +63,16 @@ Route::prefix('einvoice')->middleware(['auth', 'isActive'])->group(function () {
     Route::post('Invoices/{invoice}/save', 'InvoicesController@saveInvoice');
     Route::post('Invoices/print', 'InvoicesController@printInvoice');
 
-    Route::get('Invoices/{invoice}/createNotice', 'InvoicesController@createNotice');
-    Route::get('Invoices/allNotices', 'InvoicesController@allNotices');
-    Route::post('Invoices/{invoice}/storeNewNotice', 'InvoicesController@storeNewNotice');
-
-    Route::get('Invoices/{invoice}/notice/{notice}', 'InvoicesController@notice');
-    Route::post('Invoices/{notice}/addNotice/', 'InvoicesController@addInvoiceNotice');
-    Route::post('Invoices/{notice}/saveNotice', 'InvoicesController@saveNotice');
-
     //</editor-fold>
 
     // notices Route
     Route::get('/notices', 'NoticesController@index');
-    Route::post('/notices', 'NoticesController@store');
-    Route::post('/notices/getInvoice', 'NoticesController@getInvoice');
-    // Route::post('/notices/{id}', 'NoticesController@show');
+    Route::get('notices/{invoice}/create', 'NoticesController@create');
+    Route::post('notices/{invoice}', 'NoticesController@store');
+    Route::get('Invoices/{invoice}/notice/{notice}', 'NoticesController@show');
+    Route::post('notices/{notice}/addNoticeItem/', 'NoticesController@addInvoiceNotice');
+    Route::post('notices/{notice}/saveNotice', 'NoticesController@saveNotice');
+    Route::post('notices/print', 'NoticesController@printNotice');
+
 
 });
