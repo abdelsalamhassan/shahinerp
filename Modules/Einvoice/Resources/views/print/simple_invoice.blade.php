@@ -27,15 +27,8 @@
         }
 
         .img {
-            display: block;
-            margin-left: auto;
-            margin-right: auto;
-            width: 230px;
+            width: 150px;
             height: 150px;
-            float: none;
-            position: relative;
-            box-shadow: 0 0 2px 3px #888;
-
         }
 
         .white{
@@ -125,7 +118,7 @@
 
 
                  <div style="width: 100%;text-align: center;padding-top:25px;">
-                       {!! QrCode::encoding('UTF-8')->size(130)->generate($qrString); !!}
+                     <img src="{{$qrStringBase64}}" class="img" alt="QR Code" />
                  </div>
 
 

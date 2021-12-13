@@ -2,6 +2,7 @@
 
 namespace Modules\Einvoice\Http\Controllers;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -19,6 +20,16 @@ use Mpdf\Mpdf;
 use NumberToWords\NumberToWords;
 use SimpleSoftwareIO\QrCode\Facades\QrCode;
 use Barryvdh\DomPDF\Facade as PDF;
+
+use Salla\ZATCA\GenerateQrCode;
+use Salla\ZATCA\Tags\InvoiceDate;
+use Salla\ZATCA\Tags\InvoiceTaxAmount;
+use Salla\ZATCA\Tags\InvoiceTotalAmount;
+use Salla\ZATCA\Tags\Seller;
+use Salla\ZATCA\Tags\TaxNumber;
+
+use Prgayman\Zatca\Facades\Zatca;
+use Prgayman\Zatca\Utilis\QrCodeOptions;
 
 class InvoicesController extends Controller
 {
@@ -272,29 +283,34 @@ class InvoicesController extends Controller
             'salesman2',
             'invoiceItems.service'
         ]);
-        $qrString = 'Supplier Name /إسم المورد :
-	'.$invoice->company->name_ar.'
-	'.$invoice->company->name_en.'
-====================================
-VAT No. / رقم تسجيل الضريبة :
-    '.$invoice->company->vat_no.'
-====================================
-Issue Date / تاريخ الإصدار :
-    '.$invoice->saved_at.'
-====================================
-VAT Amount / إجمالى الضريبة :
-    '.$invoice->vat_amount.'
-====================================
-Total With VAT / الإجمالى مع الضريبة :
-    '.$invoice->total_amount_with_vat.'
-====================================';
         if(!$invoice->saved_by){
             return back()->withErrors(['error_msg'=>'يجب حفظ الفاتورة أولا']);
         }
 
 
-        $html = View::make('einvoice::print.'.($invoice->is_simplified?'simple_invoice':'invoice_vat'),compact('invoice','qrString'));
-        $html = str_replace('<?xml version="1.0" encoding="UTF-8"?>','',$html);
+        //Salla Zatca
+        $qrStringBase64 = GenerateQrCode::fromArray([
+            new Seller($invoice->company->name_ar), // seller name
+            new TaxNumber($invoice->company->vat_no), // seller tax number
+            new InvoiceDate(Carbon::parse($invoice->saved_at)->toIso8601ZuluString()), // invoice date as Zulu ISO8601 @see https://en.wikipedia.org/wiki/ISO_8601
+            new InvoiceTotalAmount($invoice->total_amount_with_vat), // invoice total amount
+            new InvoiceTaxAmount($invoice->vat_amount) // invoice tax amount
+            // TODO :: Support others tags
+        ])->render();
+
+/*
+ * //pargayman Zatca
+ *         $zatca = Zatca::sellerName($invoice->company->name_ar)
+            ->vatRegistrationNumber($invoice->company->vat_no)
+            ->timestamp(Carbon::parse($invoice->saved_at)->toIso8601ZuluString())
+            ->totalWithVat($invoice->total_amount_with_vat)
+            ->vatTotal($invoice->vat_amount);
+        echo $b64 = $zatca->toBase64();
+        echo $tlv = $zatca->toTLV();
+        echo $qr  = $zatca->toQrCode();
+        return;*/
+        $html = View::make('einvoice::print.'.($invoice->is_simplified?'simple_invoice':'invoice_vat'),compact('invoice','qrStringBase64'));
+/*        $html = str_replace('<?xml version="1.0" encoding="UTF-8"?>','',$html);*/
         $mpdf = new \Mpdf\Mpdf([
             'mode' => 'utf-8',
             'format' => 'A4',
