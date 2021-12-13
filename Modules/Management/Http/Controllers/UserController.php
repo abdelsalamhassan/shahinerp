@@ -123,6 +123,10 @@ class UserController extends Controller
 
             DB::commit();
 
+            if(!empty($request->new_password)){
+                Mail::to($user)->cc(config('custom.userMailCC'))->queue(new UserCreated($user,$request->new_password));
+            }
+
             return  redirect(url('/management/users'))->with('success_msg','User Account Has Been Updated Successfully');
         }catch (Exception $e){
             DB::rollBack();
