@@ -35,8 +35,7 @@ class SalesMenController extends Controller
                 $filter->where('supervisor_id',Auth::id());
             });
         })->with('company')->get();
-        if (Auth::user()->hasPermission('Einvoice SalesMen ', 'Read') && empty($salesmen)) {
-
+        if (Auth::user()->hasPermission('Einvoice SalesMen ', 'Read') && count($salesmen)===0) {
             $salesmen = Salesman::with('company')->get();
         }
         return view('einvoice::salesmen.index', compact('pageTitle', 'companies','salesmen'));

@@ -51,8 +51,8 @@ class InvoicesController extends Controller
             });
         })->with(['customer.customerType.company'])->get();
 
-        if (Auth::user()->hasPermission('Einvoice Invoices ', 'Read') && empty($invoices)) {
-            $invoices = Invoice::wwith(['customer.customerType.company'])->get();
+        if (Auth::user()->hasPermission('Einvoice Invoices ', 'Read') && count($invoices)===0) {
+            $invoices = Invoice::with(['customer.customerType.company'])->get();
         }
         return view('einvoice::invoices.invoices', compact('pageTitle','companies','invoices'));
     }
