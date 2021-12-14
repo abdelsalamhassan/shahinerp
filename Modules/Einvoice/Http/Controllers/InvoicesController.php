@@ -49,7 +49,7 @@ class InvoicesController extends Controller
             $query->orWhereHas('supervisors',function(Builder $filter){
                 $filter->where('supervisor_id',Auth::id());
             });
-        })->with(['customer.customerType.company'])->get();
+        })->with(['customer.customerType.company','creator'])->get();
         return view('einvoice::invoices.invoices', compact('pageTitle','companies','invoices'));
     }
 

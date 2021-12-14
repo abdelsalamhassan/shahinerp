@@ -142,6 +142,8 @@
                                             <th>تاريخ الفاتورة</th>
                                             <th>تاريخ التوريد</th>
                                             <th>قيمة الفاتورة</th>
+                                            <th> أضيف بواسطة</th>
+
                                             <th>حالة الفاتورة</th>
                                             <th>الخيارات</th>
                                         </tr>
@@ -159,6 +161,8 @@
                                                 <td>{{ $invoice->issue_date }}</td>
                                                 <td>{{ $invoice->supply_date }}</td>
                                                 <td>{{ $invoice->total_amount }}</td>
+                                                <td>{{ $invoice->creator->name }}</td>
+
                                                 <td>
                                                     <span
                                                         class="{{ $invoice->saved_by ? 'txt-danger' : 'txt-success' }} font-weight-bold">{{ $invoice->saved_by ? 'مغلقة' : 'مفتوحة' }}</span>
