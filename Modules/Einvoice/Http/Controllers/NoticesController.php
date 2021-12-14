@@ -4,22 +4,22 @@ namespace Modules\Einvoice\Http\Controllers;
 
 use Carbon\Carbon;
 use Illuminate\Http\Request;
-use Salla\ZATCA\Tags\Seller;
 use Illuminate\Http\Response;
-use Salla\ZATCA\GenerateQrCode;
-use Salla\ZATCA\Tags\TaxNumber;
-use NumberToWords\NumberToWords;
-use Salla\ZATCA\Tags\InvoiceDate;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\View;
-use Modules\Einvoice\Entities\Notice;
-use Modules\Einvoice\Entities\Invoice;
-use Salla\ZATCA\Tags\InvoiceTaxAmount;
 use Modules\Einvoice\Entities\Currency;
-use Salla\ZATCA\Tags\InvoiceTotalAmount;
+use Modules\Einvoice\Entities\Invoice;
+use Modules\Einvoice\Entities\Notice;
 use Modules\Einvoice\Entities\NoticeItem;
+use NumberToWords\NumberToWords;
+use Salla\ZATCA\GenerateQrCode;
+use Salla\ZATCA\Tags\InvoiceDate;
+use Salla\ZATCA\Tags\InvoiceTaxAmount;
+use Salla\ZATCA\Tags\InvoiceTotalAmount;
+use Salla\ZATCA\Tags\Seller;
+use Salla\ZATCA\Tags\TaxNumber;
 
 class NoticesController extends Controller
 {
@@ -44,10 +44,17 @@ class NoticesController extends Controller
         if (!Auth::user()->hasPermission('Einvoice Notices', 'Create')) {
             abort(403);
         }
-
         $pageTitle = 'Create New Notice';
-        $notices = Notice::with('invoice', 'noticeItems', 'noticeItems.service', 'currency');
-        return view('einvoice::notices.addNotice', compact('pageTitle', 'invoice'));
+
+
+        if ($invoice->saved_by) {
+
+            $notices = Notice::with('invoice', 'noticeItems', 'noticeItems.service', 'currency');
+            return view('einvoice::notices.addNotice', compact('pageTitle', 'invoice'));
+
+        } else {
+            return back()->withErrors(['error_msg' => 'لا يمكن إضافة إشعار لفاتورة تحت الإنشاء']);
+        }
 
     }
     public function store(Request $request, Invoice $invoice)
@@ -254,7 +261,7 @@ class NoticesController extends Controller
             return back()->withErrors(['error_msg' => 'يجب حفظ الفاتورة أولا']);
         }
 
-         //Salla Zatca
+        //Salla Zatca
         $qrStringBase64 = GenerateQrCode::fromArray([
             new Seller($notice->invoice->company->name_ar), // seller name
             new TaxNumber($notice->invoice->company->vat_no), // seller tax number
@@ -263,9 +270,8 @@ class NoticesController extends Controller
             new InvoiceTaxAmount($notice->vat_amount), // notice tax amount
         ])->render();
 
-
         $html = View::make('einvoice::notices.' . ($notice->invoice->is_simplified ? 'simple_invoice' : 'invoice_vat'), compact('notice', 'qrStringBase64'));
-         /*     $html = str_replace('<?xml version="1.0" encoding="UTF-8"?>','',$html);*/
+        /*     $html = str_replace('<?xml version="1.0" encoding="UTF-8"?>','',$html);*/
         $mpdf = new \Mpdf\Mpdf([
             'mode' => 'utf-8',
             'format' => 'A4',
