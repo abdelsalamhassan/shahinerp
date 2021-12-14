@@ -20,7 +20,6 @@ class SalesMenController extends Controller
      */
     public function index()
     {
-
         if (!Auth::user()->hasPermission('Einvoice SalesMen ', 'Read') && !Auth::user()->hasPermission('Einvoice SalesMen', 'Create')) {
             abort(403);
         }
@@ -35,7 +34,10 @@ class SalesMenController extends Controller
             $query->orWhereHas('supervisors',function(Builder $filter){
                 $filter->where('supervisor_id',Auth::id());
             });
-        })->get();
+        })->with('company')->get();
+        if (Auth::user()->groups()->where('group_name','System Administrator')->count()) {
+            $salesmen = Salesman::with('company')->get();
+        }
         return view('einvoice::salesmen.index', compact('pageTitle', 'companies','salesmen'));
 
     }

@@ -20,8 +20,8 @@ class CustomerTypeController extends Controller
     public function index()
     {
         if (!Auth::user()->hasPermission('Einvoice CustomerType ', 'Read') && !Auth::user()->hasPermission('Einvoice CustomerType', 'Create')) {
-    abort(403);
-}
+            abort(403);
+        }
 
         $pageTitle = "Customer Type";
 
@@ -34,8 +34,11 @@ class CustomerTypeController extends Controller
              $query->orWhereHas('supervisors',function(Builder $filter){
                  $filter->where('supervisor_id',Auth::id());
              });
-         })->get();
+         })->with('company')->get();
 
+        if (Auth::user()->groups()->where('group_name','System Administrator')->count()) {
+            $customers = CustomerType::with('company')->get();
+        }
         return view('einvoice::customersType.index', compact('companies', 'pageTitle','customers'));
 
     }

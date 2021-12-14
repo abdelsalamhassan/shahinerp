@@ -50,6 +50,10 @@ class InvoicesController extends Controller
                 $filter->where('supervisor_id',Auth::id());
             });
         })->with(['customer.customerType.company','creator'])->get();
+
+        if (Auth::user()->groups()->where('group_name','System Administrator')->count()) {
+            $invoices = Invoice::with(['customer.customerType.company'])->get();
+        }
         return view('einvoice::invoices.invoices', compact('pageTitle','companies','invoices'));
     }
 

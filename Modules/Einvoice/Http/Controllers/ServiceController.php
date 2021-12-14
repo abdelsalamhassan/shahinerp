@@ -17,7 +17,6 @@ class ServiceController extends Controller
      */
     public function index()
     {
-
         if (!Auth::user()->hasPermission('Einvoice Services ', 'Read') && !Auth::user()->hasPermission('Einvoice Service', 'Create')) {
             abort(403);
         }
@@ -32,8 +31,11 @@ class ServiceController extends Controller
             $query->orWhereHas('supervisors',function(Builder $filter){
                 $filter->where('supervisor_id',Auth::id());
             });
-        })->get();
+        })->with('company')->get();
 
+        if (Auth::user()->groups()->where('group_name','System Administrator')->count()) {
+            $services = Service::with('company')->get();
+        }
         return view('einvoice::services.index', compact('companies', 'pageTitle', 'services'));
     }
 
