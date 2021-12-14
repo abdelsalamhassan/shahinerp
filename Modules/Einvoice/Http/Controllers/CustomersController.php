@@ -47,10 +47,10 @@ class CustomersController extends Controller
             });
         })->whereHas('businessCustomer')->with(['customerType.company','businessCustomer'])->get();
 
-        if (Auth::user()->hasPermission('Einvoice Customers ', 'Read') && !$iCustomers) {
+        if (Auth::user()->hasPermission('Einvoice Customers ', 'Read') && empty($iCustomers)) {
             $iCustomers = Customer::whereHas('individualCustomer')->with(['customerType.company','individualCustomer'])->get();
         }
-        if (Auth::user()->hasPermission('Einvoice Customers ', 'Read') && !$bCustomers) {
+        if (Auth::user()->hasPermission('Einvoice Customers ', 'Read') && empty($bCustomers)) {
             $bCustomers = Customer::whereHas('businessCustomer')->with(['customerType.company','businessCustomer'])->get();
         }
         return view('einvoice::customers',compact('pageTitle','companies','iCustomers','bCustomers'));
