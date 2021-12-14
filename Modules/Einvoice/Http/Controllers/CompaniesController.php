@@ -21,8 +21,8 @@ class CompaniesController extends Controller
     public function index()
     {
         if (!Auth::user()->hasPermission('Einvoice Companies ', 'Read') && !Auth::user()->hasPermission('Einvoice Companies', 'Create')) {
-    abort(403);
-}
+            abort(403);
+        }
 
         $pageTitle = "الشركات المفوترة";
         $companies = Company::with(['invoicers','supervisors'])->get();

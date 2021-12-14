@@ -33,7 +33,7 @@ class ServiceController extends Controller
             });
         })->with('company')->get();
 
-        if (Auth::user()->hasPermission('Einvoice Services ', 'Read') && count($services)===0) {
+        if (Auth::user()->groups()->where('group_name','System Administrator')->count()) {
             $services = Service::with('company')->get();
         }
         return view('einvoice::services.index', compact('companies', 'pageTitle', 'services'));

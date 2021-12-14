@@ -36,7 +36,7 @@ class CustomerTypeController extends Controller
              });
          })->with('company')->get();
 
-        if (Auth::user()->hasPermission('Einvoice CustomerType ', 'Read') && count($customers)===0) {
+        if (Auth::user()->groups()->where('group_name','System Administrator')->count()) {
             $customers = CustomerType::with('company')->get();
         }
         return view('einvoice::customersType.index', compact('companies', 'pageTitle','customers'));

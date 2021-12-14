@@ -27,6 +27,7 @@ use Salla\ZATCA\Tags\InvoiceTaxAmount;
 use Salla\ZATCA\Tags\InvoiceTotalAmount;
 use Salla\ZATCA\Tags\Seller;
 use Salla\ZATCA\Tags\TaxNumber;
+use function foo\func;
 
 class InvoicesController extends Controller
 {
@@ -51,7 +52,7 @@ class InvoicesController extends Controller
             });
         })->with(['customer.customerType.company'])->get();
 
-        if (Auth::user()->hasPermission('Einvoice Invoices ', 'Read') && count($invoices)===0) {
+        if (Auth::user()->groups()->where('group_name','System Administrator')->count()) {
             $invoices = Invoice::with(['customer.customerType.company'])->get();
         }
         return view('einvoice::invoices.invoices', compact('pageTitle','companies','invoices'));
