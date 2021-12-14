@@ -2,16 +2,24 @@
 
 namespace Modules\Einvoice\Http\Controllers;
 
+use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Salla\ZATCA\Tags\Seller;
 use Illuminate\Http\Response;
-use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
-use Modules\Einvoice\Entities\Currency;
-use Modules\Einvoice\Entities\Invoice;
-use Modules\Einvoice\Entities\Notice;
-use Modules\Einvoice\Entities\NoticeItem;
+use Salla\ZATCA\GenerateQrCode;
+use Salla\ZATCA\Tags\TaxNumber;
 use NumberToWords\NumberToWords;
+use Salla\ZATCA\Tags\InvoiceDate;
+use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\View;
+use Modules\Einvoice\Entities\Notice;
+use Modules\Einvoice\Entities\Invoice;
+use Salla\ZATCA\Tags\InvoiceTaxAmount;
+use Modules\Einvoice\Entities\Currency;
+use Salla\ZATCA\Tags\InvoiceTotalAmount;
+use Modules\Einvoice\Entities\NoticeItem;
 
 class NoticesController extends Controller
 {
@@ -48,7 +56,6 @@ class NoticesController extends Controller
             abort(403);
         }
 
-
         $request->validate([
             'invoice_id' => 'required|integer|exists:invoices,id',
             // 'serial_number' => 'required|max:190',
@@ -64,8 +71,7 @@ class NoticesController extends Controller
         ]);
 
         $notice_count = count(Notice::all());
-        $notice->serial_number =$invoice->serial_number +    $notice_count + 1;
-      
+        $notice->serial_number = $invoice->serial_number + $notice_count + 1;
 
         if ($notice->save()) {
             return redirect(url('/einvoice/Invoices/' . $invoice->id . '/notice' . '/' . $notice->id))->with('success_msg', 'تمت عملية إنشاء الإشعار بنجاح');
@@ -100,7 +106,6 @@ class NoticesController extends Controller
         if (!Auth::user()->hasPermission('Einvoice Notices', 'Create')) {
             abort(403);
         }
-
         $request->validate([
             'service_id' => 'required|integer|exists:services,id',
             'service_description' => 'required|string|max:190',
@@ -213,7 +218,6 @@ class NoticesController extends Controller
             // $notice->amount_in_words = $request->amount_in_words;
             $notice->notes = $request->notes;
 
-
             if ($notice->save()) {
                 return back()->with('success_msg', 'تمت عملية حفظ الإشعار بنجاح');
             } else {
@@ -224,21 +228,71 @@ class NoticesController extends Controller
         }
     }
 
-
-
-       public function printNotice(Request $request)
+    public function printNotice(Request $request)
     {
-       dd('Not Yet');
+
+        if (!Auth::user()->hasPermission('Einvoice Notices', 'Read')) {
+            abort(403);
+        }
+
+        $request->validate([
+            'notice_id' => 'required|integer|exists:notices,id',
+        ]);
+
+        $notice = Notice::findOrFail($request->notice_id);
+        $notice->load([
+            'invoice.customer.customerType.company',
+            'invoice.customer.address',
+            'invoice.company.address.city',
+            'invoice.company.address.country',
+            'invoice.customer.address.city',
+            'invoice.customer.address.country',
+            'noticeItems.service',
+        ]);
+
+        if (!$notice->saved_by) {
+            return back()->withErrors(['error_msg' => 'يجب حفظ الفاتورة أولا']);
+        }
+
+         //Salla Zatca
+        $qrStringBase64 = GenerateQrCode::fromArray([
+            new Seller($notice->invoice->company->name_ar), // seller name
+            new TaxNumber($notice->invoice->company->vat_no), // seller tax number
+            new InvoiceDate(Carbon::parse($notice->saved_at)->toIso8601ZuluString()), // notice date as Zulu ISO8601 @see https://en.wikipedia.org/wiki/ISO_8601
+            new InvoiceTotalAmount($notice->total_amount_with_vat), // notice total amount
+            new InvoiceTaxAmount($notice->vat_amount), // notice tax amount
+        ])->render();
+
+
+        $html = View::make('einvoice::notices.' . ($notice->invoice->is_simplified ? 'simple_invoice' : 'invoice_vat'), compact('notice', 'qrStringBase64'));
+         /*     $html = str_replace('<?xml version="1.0" encoding="UTF-8"?>','',$html);*/
+        $mpdf = new \Mpdf\Mpdf([
+            'mode' => 'utf-8',
+            'format' => 'A4',
+            'default_font_size' => 8,
+            'margin_left' => 0,
+            'margin_right' => 0,
+            'margin_top' => -5,
+            'margin_bottom' => 0,
+            'margin_header' => 0,
+            'margin_footer' => 0,
+            'autoLangToFont' => true,
+            'autoArabic' => true,
+            'default_font' => 'Arial',
+            'font-family' => 'Arial',
+            'orientation' => ($notice->is_simplified ? 'P' : 'L'),
+        ]);
+        $mpdf->WriteHTML($html);
+        $mpdf->Output('einvoice_' . $notice->invoice->company->code . '_' . $notice->serial_number . '.pdfله', 'I');
+
     }
 
-
-
 //     public function getInvoice(Request $request)
-//     {
-//         $serial_number = $request->serial_number;
-//         $issue_date = $request->issue_date;
-//         $invoice = Invoice::where('serial_number', $serial_number)->where('issue_date', $issue_date)->get();
-//         return redirect(url('/einvice/Invoices/' . $invoice->id)->with([$invoice]));
-//
-//     }
+    //     {
+    //         $serial_number = $request->serial_number;
+    //         $issue_date = $request->issue_date;
+    //         $invoice = Invoice::where('serial_number', $serial_number)->where('issue_date', $issue_date)->get();
+    //         return redirect(url('/einvice/Invoices/' . $invoice->id)->with([$invoice]));
+    //
+    //     }
 }

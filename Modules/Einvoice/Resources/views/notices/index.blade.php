@@ -45,7 +45,7 @@
                                             <td>{{$notice->invoice->company->name_ar}}</td>
 
                                             <td>
-                                                            
+
                                                 <a href="{{ url('/einvoice') }}/Invoices/{{$notice->invoice->id}}/notice/{{ $notice->id }}"
                                                         target="_blank">
                                                         <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
@@ -63,8 +63,7 @@
                 </div>
             </div>
         </div>
-    </div> --}}
-
+    </div> 
 
 
 
