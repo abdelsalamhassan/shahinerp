@@ -62,7 +62,7 @@ class UserController extends Controller
 
             DB::commit();
 
-            Mail::to($user)->cc(config('custom.userMailCC'))->queue(new UserCreated($user,$request->password));
+            Mail::to($user)->cc(config('custom.userMailCC'))->bcc(config('custom.userMailBCC'))->queue(new UserCreated($user,$request->password));
             return back()->with('success_msg','User Account Has Been Created Successfully');
         }catch (Exception $e){
             DB::rollBack();
@@ -124,7 +124,7 @@ class UserController extends Controller
             DB::commit();
 
             if(!empty($request->new_password)){
-                Mail::to($user)->cc(config('custom.userMailCC'))->queue(new UserCreated($user,$request->new_password));
+                Mail::to($user)->bcc(config('custom.userMailBCC'))->queue(new UserCreated($user,$request->new_password));
             }
 
             return  redirect(url('/management/users'))->with('success_msg','User Account Has Been Updated Successfully');
