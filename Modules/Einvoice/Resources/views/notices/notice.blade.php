@@ -27,7 +27,7 @@
                 <div id="collapse_1" class="panel-wrapper collapse in">
                     <div class="panel-body">
 
-                        <form action="{{ url('/einvoice') }}/notices/{{ $notice->id }}/addNoticeItem/" method="post">
+                        <form action="{{ url('/einvoice') }}/notices/{{ $notice->id }}/addNoticeItem" method="post">
                             @csrf
                             @method('POST')
                             <div class="form-body">

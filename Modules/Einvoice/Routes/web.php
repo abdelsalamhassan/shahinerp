@@ -70,7 +70,7 @@ Route::prefix('einvoice')->middleware(['auth', 'isActive'])->group(function () {
     Route::get('notices/{invoice}/create', 'NoticesController@create');
     Route::post('notices/{invoice}', 'NoticesController@store');
     Route::get('Invoices/{invoice}/notice/{notice}', 'NoticesController@show');
-    Route::post('notices/{notice}/addNoticeItem/', 'NoticesController@addInvoiceNotice');
+    Route::post('/notices/{notice}/addNoticeItem', 'NoticesController@addInvoiceNotice');
     Route::post('notices/{notice}/saveNotice', 'NoticesController@saveNotice');
     Route::post('print_notices/print', 'NoticesController@printNotice');
 

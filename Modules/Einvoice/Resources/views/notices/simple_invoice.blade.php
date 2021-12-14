@@ -4,7 +4,7 @@
     <head>
         <meta charset="utf-8" />
         <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-        <title>Invoice Vat </title>
+        <title>Notice Invoice Vat </title>
     </head>
     <style type="text/css">
         @media print {
@@ -46,7 +46,7 @@
         <div class="container">
             <div style="text-align:center;padding-top:15px;color:rgb(85, 85, 85);">
                 <div style="float: right;width: 50%">
-                    <h2 style="height:5px;"> فاتورة ضريبية مبسطة </h2>
+                    <h2 style="height:5px;"> إشعار فاتورة ضريبية مبسطة </h2>
                     <h2>Simplified Tax Notice Invoice</h2>
                 </div>
                 <div style="float: left;width: 50%;text-align: center;padding-top: 25px;">
@@ -83,7 +83,7 @@
                     <th style="width:20%" class="white">Item Subtotal (Including VAT) <br><span style="direction: rtl">المجموع (شامل ضريبة القيمة المضافة)</span></th>
                 </tr>
 
-                @foreach ($notice->invoiceItems as $item)
+                @foreach ($notice->noticeItems as $item)
                 <tr>
                     <td><b> {{$item->service_description}} </b></td>
                     <td class="txt_right"><b>{{number_format($item->unit_price,2,'.',',')}} {{$notice->amountCurrency->code_en}}</b></td>
