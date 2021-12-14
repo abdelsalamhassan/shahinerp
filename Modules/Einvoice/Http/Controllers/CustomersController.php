@@ -24,9 +24,9 @@ class CustomersController extends Controller
     public function index()
     {
 
-if (!Auth::user()->hasPermission('Einvoice Customers ', 'Read') && !Auth::user()->hasPermission('Einvoice Customers', 'Create')) {
-    abort(403);
-}
+        if (!Auth::user()->hasPermission('Einvoice Customers ', 'Read') && !Auth::user()->hasPermission('Einvoice Customers', 'Create')) {
+            abort(403);
+        }
 
         $pageTitle  ="";
         $companies  = auth()->user()->invoicedCompanies;
@@ -46,6 +46,13 @@ if (!Auth::user()->hasPermission('Einvoice Customers ', 'Read') && !Auth::user()
                 $filter->where('supervisor_id',Auth::id());
             });
         })->whereHas('businessCustomer')->with(['customerType.company','businessCustomer'])->get();
+
+        if (Auth::user()->hasPermission('Einvoice Customers ', 'Read') && !$iCustomers) {
+            $iCustomers = Customer::whereHas('individualCustomer')->with(['customerType.company','individualCustomer'])->get();
+        }
+        if (Auth::user()->hasPermission('Einvoice Customers ', 'Read') && !$bCustomers) {
+            $bCustomers = Customer::whereHas('businessCustomer')->with(['customerType.company','businessCustomer'])->get();
+        }
         return view('einvoice::customers',compact('pageTitle','companies','iCustomers','bCustomers'));
     }
     /**
@@ -56,8 +63,8 @@ if (!Auth::user()->hasPermission('Einvoice Customers ', 'Read') && !Auth::user()
     public function store(Request $request)
     {
         if (!Auth::user()->hasPermission('Einvoice Customers ', 'Create')) {
-    abort(403);
-}
+            abort(403);
+        }
 
 //        dd($request->all());
         $request->validate([
