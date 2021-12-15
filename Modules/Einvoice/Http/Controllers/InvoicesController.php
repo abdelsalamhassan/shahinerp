@@ -9,6 +9,8 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Str;
 use Modules\Einvoice\Entities\Company;
@@ -73,7 +75,7 @@ class InvoicesController extends Controller
             'customer_id'           => 'required|integer|exists:customers,id',
             'salesman_id'           => 'nullable|integer|exists:salesmen,id',
             'salesman2_id'          => 'nullable|integer|exists:salesmen,id',
-            'alpha_serial_number'   => 'required|max:190',
+            'alpha_serial_number'   => 'nullable|string|max:190',
             'po_number'             => 'nullable|string|max:190',
             'fabrication_number'    => 'nullable|string|max:190',
             'issue_date'            => 'required|date',
@@ -252,17 +254,81 @@ class InvoicesController extends Controller
             $invoice->saved_at          = date('Y-m-d H:i:s');
             $invoice->amount_in_words   = $request->amount_in_words;
             $invoice->notes             = $request->notes;
+            try{
+                DB::beginTransaction();
+                $invoice->save();
+                $pdfPath         = $this->generateInvoice($invoice);
+                if(!$pdfPath){
+                    throw new Exception('Failed to generate invoice file');
+                }
+                $invoice->pdf_path  = $pdfPath;
+                $invoice->save();
+                DB::commit();
 
-            if($invoice->save()){
                 return back()->with('success_msg','تمت عملية حفظ الفاتورة بنجاح');
-            }else{
-                return back()->withErrors(['error_msg'=>'فشلت عملية حفظ الفاتورة']);
+            }catch (Exception $e){
+                DB::rollBack();
+                return back()->withErrors(['error_msg'=>'فشلت عملية حفظ الفاتورة'])->withInput($request->input());
             }
         }else{
             return back()->withErrors(['error_msg'=>'الفاتورة غير خاصة بك']);
         }
     }
 
+    private function generateInvoice(Invoice $invoice){
+        $invoice->load([
+            'customer.customerType.company',
+            'customer.address',
+            'company.address.city',
+            'company.address.country',
+            'customer.address.city',
+            'customer.address.country',
+            'salesman',
+            'salesman2',
+            'invoiceItems.service'
+        ]);
+        //Salla Zatca
+        $qrStringBase64 = GenerateQrCode::fromArray([
+            new Seller($invoice->company->name_ar), // seller name
+            new TaxNumber($invoice->company->vat_no), // seller tax number
+            new InvoiceDate(Carbon::parse($invoice->saved_at)->toIso8601ZuluString()), // invoice date as Zulu ISO8601 @see https://en.wikipedia.org/wiki/ISO_8601
+            new InvoiceTotalAmount($invoice->total_amount_with_vat), // invoice total amount
+            new InvoiceTaxAmount($invoice->vat_amount) // invoice tax amount
+            // TODO :: Support others tags
+        ])->render();
+        $html = View::make('einvoice::print.'.($invoice->is_simplified?'simple_invoice':'invoice_vat'),compact('invoice','qrStringBase64'));
+
+        $mpdf = new \Mpdf\Mpdf([
+            'PDFA' => true,
+            'PDFAauto' => true,
+            'mode' => 'utf-8',
+            'format' => 'A4',
+            'default_font_size' => 8,
+            'margin_left' => 0,
+            'margin_right' => 0,
+            'margin_top' => -5,
+            'margin_bottom' => 0,
+            'margin_header' => 0,
+            'margin_footer' => 0,
+            'autoLangToFont'=>true,
+            'autoArabic'=>true,
+            'default_font' => 'Arial',
+            'font-family' => 'Arial',
+            'orientation' => ($invoice->is_simplified?'P':'L')
+        ]);
+        /*if($invoice->company->watermark){
+            $mpdf->SetWatermarkImage(url(Storage::url($invoice->company->watermark)),0.1,'D',$invoice->is_simplified?array(0,0):array(50,-40));
+            $mpdf->showWatermarkImage = true;
+        }*/
+        $mpdf->WriteHTML($html);
+        $content    =  $mpdf->Output('einvoice_'.$invoice->id.'_'.$invoice->serial_number.'.pdf','S');
+        $pdfPath    = 'einvoice/invoice/pdf/invoice_'.$invoice->id.'.pdf';
+        $is_saved   = Storage::put($pdfPath, $content);
+        if($is_saved){
+            return $pdfPath;
+        }
+        return false;
+    }
     public function printInvoice(Request $request)
     {
         if (!Auth::user()->hasPermission('Einvoice Invoices', 'Read')) {
@@ -288,7 +354,31 @@ class InvoicesController extends Controller
             return back()->withErrors(['error_msg'=>'يجب حفظ الفاتورة أولا']);
         }
 
+        if(!$invoice->pdf_path) {
+            try{
+//                DB::beginTransaction();
+                $pdfPath = $this->generateInvoice($invoice);
+                if(!$pdfPath){
+                    throw new Exception('Failed to generate invoice file');
+                }
+                $invoice->pdf_path = $pdfPath;
+                if(!$invoice->save()){
+                    throw new Exception('Failed to save invoice file data');
+                }
+//                DB::commit();
 
+//                return back()->with('success_msg','تمت عملية حفظ الفاتورة بنجاح');
+            }catch (Exception $e){
+//                DB::rollBack();
+                return back()->withErrors(['error_msg'=>'فشلت عملية حفظ الفاتورة'])->withInput($request->input());
+            }
+        }
+        if($invoice->pdf_path){
+            return Storage::download($invoice->pdf_path,'einvoice_'.$invoice->serial_number.'.pdf');
+        }
+        abort(404);
+
+/*
         //Salla Zatca
         $qrStringBase64 = GenerateQrCode::fromArray([
             new Seller($invoice->company->name_ar), // seller name
@@ -299,19 +389,8 @@ class InvoicesController extends Controller
             // TODO :: Support others tags
         ])->render();
 
-/*
- * //pargayman Zatca
- *         $zatca = Zatca::sellerName($invoice->company->name_ar)
-            ->vatRegistrationNumber($invoice->company->vat_no)
-            ->timestamp(Carbon::parse($invoice->saved_at)->toIso8601ZuluString())
-            ->totalWithVat($invoice->total_amount_with_vat)
-            ->vatTotal($invoice->vat_amount);
-        echo $b64 = $zatca->toBase64();
-        echo $tlv = $zatca->toTLV();
-        echo $qr  = $zatca->toQrCode();
-        return;*/
+
         $html = View::make('einvoice::print.'.($invoice->is_simplified?'simple_invoice':'invoice_vat'),compact('invoice','qrStringBase64'));
-/*        $html = str_replace('<?xml version="1.0" encoding="UTF-8"?>','',$html);*/
         $mpdf = new \Mpdf\Mpdf([
             'mode' => 'utf-8',
             'format' => 'A4',
@@ -328,9 +407,43 @@ class InvoicesController extends Controller
             'font-family' => 'Arial',
             'orientation' => ($invoice->is_simplified?'P':'L')
         ]);
+        if($invoice->company->watermark){
+            $mpdf->SetWatermarkImage(url(Storage::url($invoice->company->watermark)),0.1,'D',$invoice->is_simplified?array(0,0):array(50,-40));
+            $mpdf->showWatermarkImage = true;
+        }
         $mpdf->WriteHTML($html);
-        $mpdf->Output('einvoice_'.$invoice->company->code.'_'.$invoice->serial_number.'.pdfله','I');
-//        return view('einvoice::print.'.($invoice->is_simplified?'simple_invoice':'invoice_vat'),compact('invoice','qrString'));
+        $mpdf->Output('einvoice_'.$invoice->company->code.'_'.$invoice->serial_number.'.pdf','I');
+//        return view('einvoice::print.'.($invoice->is_simplified?'simple_invoice':'invoice_vat'),compact('invoice','qrString'));*/
+    }
+
+    public function sendInvoice(Request $request)
+    {
+        if (!Auth::user()->hasPermission('Einvoice Invoices', 'Create')) {
+            abort(403);
+        }
+        $request->validate([
+            'invoice_id' => 'required|integer|exists:invoices,id'
+        ]);
+
+        $invoice = Invoice::findOrFail($request->invoice_id);
+        $invoice->load([
+            'customer.customerType.company',
+            'customer.address',
+            'company.address.city',
+            'company.address.country',
+            'customer.address.city',
+            'customer.address.country',
+            'salesman',
+            'salesman2',
+            'invoiceItems.service'
+        ]);
+        if(!$invoice->saved_by){
+            return back()->withErrors(['error_msg'=>'يجب حفظ الفاتورة أولا']);
+        }
+
+        if(!$invoice->pdf_path) {
+            return back()->withErrors(['error_msg'=>'يجب طباعة الفاتورة أولا']);
+        }
     }
 
     /**

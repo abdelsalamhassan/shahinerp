@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use Modules\Management\Emails\UserCreated;
+use Modules\Management\Emails\PasswordReset;
 use Modules\Management\Entities\Group;
 use Modules\Management\Entities\User;
 use Illuminate\Support\Facades\Hash;
@@ -124,7 +125,7 @@ class UserController extends Controller
             DB::commit();
 
             if(!empty($request->new_password)){
-                Mail::to($user)->bcc(config('custom.userMailBCC'))->queue(new UserCreated($user,$request->new_password));
+                Mail::to($user)->bcc(config('custom.userMailBCC'))->queue(new PasswordReset($user,$request->new_password));
             }
 
             return  redirect(url('/management/users'))->with('success_msg','User Account Has Been Updated Successfully');

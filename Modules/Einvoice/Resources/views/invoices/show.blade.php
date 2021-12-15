@@ -263,6 +263,20 @@
                                     <div class="col-sm-4"></div>
                                 </div>
                             </form>
+                            <form class="inline-block" style="width: 100%;" method="post" action="{{url('/einvoice')}}/Invoices/send" target="_blank">
+                                @csrf
+                                <input type="hidden" name="invoice_id" value="{{$invoice->id}}">
+                                <div class="row">
+                                    <div class="col-sm-4"></div>
+                                    <div class="form-group col-sm-4 center" style="text-align: center;">
+                                        <button type="submit" class="btn btn-warning btn-icon btn-icon-anim txt-dark">
+                                            <span>{{__('إرسال إلى بريد العميل')}}</span>
+                                            <i class="fa fa-mail"></i>
+                                        </button>
+                                    </div>
+                                    <div class="col-sm-4"></div>
+                                </div>
+                            </form>
                         @endif
                     </div>
                 </div>
@@ -282,7 +296,7 @@
                 var vatPercent      = parseFloat($('#vat_percentage').val());//($(this).val()).toFixed(2)
                 var currencyRate    = parseFloat($('#currency_rate').val());//($(this).val()).toFixed(2)
                 var discount        = parseFloat($('#total_discount').val());//($(this).val()).toFixed(2)
-                if(!isNaN(quantity) && !isNaN(unitPriceNoVat) && !isNaN(vatPercent) && !isNaN(currencyRate) && !isNaN(discount) && quantity > 0 && unitPriceNoVat > 0 && vatPercent >= 0 && currencyRate >= 0 && discount >= 0){
+                if(!isNaN(quantity) && !isNaN(unitPriceNoVat) && !isNaN(vatPercent) && !isNaN(currencyRate) && !isNaN(discount) && quantity > 0 && unitPriceNoVat >= 0 && vatPercent >= 0 && currencyRate >= 0 && discount >= 0){
                     $('#quantity').val(quantity.toFixed(4));
                     $('#unit_price').val(unitPriceNoVat.toFixed(4));
                     $('#vat_percentage').val(vatPercent.toFixed(4));

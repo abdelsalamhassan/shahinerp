@@ -67,7 +67,7 @@
                                         <div class="form-group col-md-3">
                                             <label class="control-label mb-10 text-left">رقم ألفا للفاتورة</label>
                                             <input name="alpha_serial_number" type="text" class="form-control input-sm"
-                                                value="{{ old('alpha_serial_number') }}" required>
+                                                value="{{ old('alpha_serial_number') }}">
                                         </div>
                                         <div class="form-group col-md-3">
                                             <label class="control-label mb-10 text-left">تاريخ الإصدار</label>

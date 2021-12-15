@@ -11,14 +11,15 @@ class InvoiceIssued extends Mailable
 {
     use Queueable, SerializesModels;
 
+    public $invoice;
     /**
      * Create a new message instance.
      *
      * @return void
      */
-    public function __construct()
+    public function __construct($invoiceData)
     {
-        //
+        $this->invoice = $invoiceData;
     }
 
     /**
@@ -28,6 +29,9 @@ class InvoiceIssued extends Mailable
      */
     public function build()
     {
-        return $this->view('view.name');
+        return $this->view('einvoice::mails.invoiceIssued')
+            ->attachFromStorage($this->invoice->pdf_path, 'invoice.pdf', [
+                'mime' => 'application/pdf'
+            ]);
     }
 }

@@ -31,6 +31,6 @@ class PasswordReset extends Mailable
      */
     public function build()
     {
-        return $this->view('management::mails.userCreated');
+        return $this->view('management::mails.passwordChanged');
     }
 }
