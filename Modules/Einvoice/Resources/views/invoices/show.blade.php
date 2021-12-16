@@ -249,34 +249,32 @@
                         </form>
                         @endif
                         @if($invoice->saved_by)
-                            <form class="inline-block" style="width: 100%;" method="post" action="{{url('/einvoice')}}/Invoices/print" target="_blank">
-                                @csrf
-                                <input type="hidden" name="invoice_id" value="{{$invoice->id}}">
                                 <div class="row">
                                     <div class="col-sm-4"></div>
-                                    <div class="form-group col-sm-4 center" style="text-align: center;">
-                                        <button type="submit" class="btn btn-success btn-icon btn-icon-anim txt-dark">
-                                            <span>{{__('طباعة الفاتورة')}}</span>
-                                            <i class="fa fa-print"></i>
-                                        </button>
+                                    <div class="col-sm-4 center" style="text-align: center;">
+                                        <form class="form-inline" style="margin:5px;margin-right: 20%;float: right;" method="post" action="{{url('/einvoice')}}/Invoices/print" target="_blank">
+                                            @csrf
+                                            <input type="hidden" name="invoice_id" value="{{$invoice->id}}">
+                                            <div class="form-group center" style="text-align: center;">
+                                                <button type="submit" class="btn btn-success btn-icon btn-icon-anim txt-dark">
+                                                    <span>{{__('طباعة الفاتورة')}}</span>
+                                                    <i class="fa fa-print"></i>
+                                                </button>
+                                            </div>
+                                        </form>
+                                        <form class="form-inline" style="margin:5px;" method="post" action="{{url('/einvoice')}}/Invoices/send" target="_blank">
+                                            @csrf
+                                            <input type="hidden" name="invoice_id" value="{{$invoice->id}}">
+                                            <div class="form-group center" style="text-align: center;">
+                                                <button type="submit" class="btn btn-warning btn-icon btn-icon-anim txt-dark">
+                                                    <span>{{__('إرسال إلى بريد العميل')}}</span>
+                                                    <i class="fa fa-envelope"></i>
+                                                </button>
+                                            </div>
+                                        </form>
                                     </div>
                                     <div class="col-sm-4"></div>
                                 </div>
-                            </form>
-                            <form class="inline-block" style="width: 100%;" method="post" action="{{url('/einvoice')}}/Invoices/send" target="_blank">
-                                @csrf
-                                <input type="hidden" name="invoice_id" value="{{$invoice->id}}">
-                                <div class="row">
-                                    <div class="col-sm-4"></div>
-                                    <div class="form-group col-sm-4 center" style="text-align: center;">
-                                        <button type="submit" class="btn btn-warning btn-icon btn-icon-anim txt-dark">
-                                            <span>{{__('إرسال إلى بريد العميل')}}</span>
-                                            <i class="fa fa-mail"></i>
-                                        </button>
-                                    </div>
-                                    <div class="col-sm-4"></div>
-                                </div>
-                            </form>
                         @endif
                     </div>
                 </div>
