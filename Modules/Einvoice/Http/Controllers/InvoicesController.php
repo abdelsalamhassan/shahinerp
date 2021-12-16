@@ -10,6 +10,7 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Str;
@@ -22,6 +23,7 @@ use Modules\Einvoice\Entities\Notice;
 use Modules\Einvoice\Entities\NoticeItem;
 use Mpdf\Mpdf;
 use NumberToWords\NumberToWords;
+use Modules\Einvoice\Emails\InvoiceIssued;
 
 use Salla\ZATCA\GenerateQrCode;
 use Salla\ZATCA\Tags\InvoiceDate;
@@ -329,6 +331,7 @@ class InvoicesController extends Controller
         }
         return false;
     }
+
     public function printInvoice(Request $request)
     {
         if (!Auth::user()->hasPermission('Einvoice Invoices', 'Read')) {
@@ -443,6 +446,18 @@ class InvoicesController extends Controller
 
         if(!$invoice->pdf_path) {
             return back()->withErrors(['error_msg'=>'يجب طباعة الفاتورة أولا']);
+        }
+
+        if(!$invoice->customer->email) {
+            return back()->withErrors(['error_msg'=>'يجب إدخال البريد الإلكترونى للعميل']);
+        }
+        $isSent = Mail::to($invoice->customer->email)->bcc(config('custom.userMailBCC'))->queue(new InvoiceIssued($invoice));
+
+
+        if($isSent) {
+            return back()->with(['success_msg'=>'تم إرسال البريد الإلكترونى للعميل']);
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية إرسال البريد الإلكترونى للعميل']);
         }
     }
 
