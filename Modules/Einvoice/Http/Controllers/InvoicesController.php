@@ -454,11 +454,46 @@ class InvoicesController extends Controller
         $isSent = Mail::to($invoice->customer->email)->bcc(config('custom.userMailBCC'))->queue(new InvoiceIssued($invoice));
 
 
-        if($isSent) {
-            return back()->with(['success_msg'=>'تم إرسال البريد الإلكترونى للعميل']);
-        }else{
+        if(Mail::failures()) {
             return back()->withErrors(['error_msg'=>'فشلت عملية إرسال البريد الإلكترونى للعميل']);
         }
+        return back()->with(['success_msg'=>'تم إرسال البريد الإلكترونى للعميل']);
+    }
+
+    public function inject(Invoice $invoice){
+        $mpdf = new \Mpdf\Mpdf([
+            'PDFA' => true,
+            'PDFAauto' => true,
+            'mode' => 'utf-8',
+            'format' => 'A4',
+            'default_font_size' => 8,
+            'margin_left' => 0,
+            'margin_right' => 0,
+            'margin_top' => -5,
+            'margin_bottom' => 0,
+            'margin_header' => 0,
+            'margin_footer' => 0,
+            'autoLangToFont'=>true,
+            'autoArabic'=>true,
+            'default_font' => 'Arial',
+            'font-family' => 'Arial',
+            'orientation' => ($invoice->is_simplified?'P':'L')
+        ]);
+
+        $mpdf->SetDocTemplate(storage_path('app/'.$invoice->pdf_path),true);
+        $mpdf->SetAssociatedFiles([[
+            'name' => 'invoice.xml',
+            'mime' => 'text/xml',
+            'description' => 'some description',
+            'AFRelationship' => 'Alternative',
+            'path' => storage_path('app/'.$invoice->xml_path)
+        ]]);
+        $content    =  $mpdf->Output('einvoice_'.$invoice->id.'_'.$invoice->serial_number.'.pdf','S');
+        $pdfPath    = 'einvoice/invoice/mix/invoice_'.$invoice->id.'.pdf';
+        $is_saved   = Storage::put($pdfPath, $content);
+//        dd(storage_path('app/'.$invoice->xml_path));
+//        return Storage::download($invoice->pdf_path,'einvoice_'.$invoice->serial_number.'.pdf');
+//        return Storage::download($invoice->xml_path,'einvoice_'.$invoice->serial_number.'.xml');
     }
 
     /**

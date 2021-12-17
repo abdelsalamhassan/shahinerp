@@ -252,7 +252,7 @@
                                 <div class="row">
                                     <div class="col-sm-4"></div>
                                     <div class="col-sm-4 center" style="text-align: center;">
-                                        <form class="form-inline" style="margin:5px;margin-right: 20%;float: right;" method="post" action="{{url('/einvoice')}}/Invoices/print" target="_blank">
+                                        <form class="form-inline" style="margin:5px;margin-right: 20%;float: right;" method="post" action="{{url('/einvoice')}}/Invoices/print">
                                             @csrf
                                             <input type="hidden" name="invoice_id" value="{{$invoice->id}}">
                                             <div class="form-group center" style="text-align: center;">
@@ -262,7 +262,7 @@
                                                 </button>
                                             </div>
                                         </form>
-                                        <form class="form-inline" style="margin:5px;" method="post" action="{{url('/einvoice')}}/Invoices/send" target="_blank">
+                                        <form class="form-inline" style="margin:5px;" method="post" action="{{url('/einvoice')}}/Invoices/send">
                                             @csrf
                                             <input type="hidden" name="invoice_id" value="{{$invoice->id}}">
                                             <div class="form-group center" style="text-align: center;">
