@@ -11,5 +11,5 @@
 
 <p><strong>Regards,</strong></p>
 <strong>{{$invoice->company->name_en}}</strong>
-<img style="width: 300px;height: 90px;" src="{{ $message->embed($invoice->company->full_logo) }}" alt="Company Logo">
+<img style="width: 150px;height: 45px;" src="{{ $message->embed($invoice->company->full_logo) }}" alt="Company Logo">
 
