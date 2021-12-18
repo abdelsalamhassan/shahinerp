@@ -16,12 +16,15 @@ class CreateInvoiceItemsTable extends Migration
         Schema::create('invoice_items', function (Blueprint $table) {
             $table->increments('id');
             $table->integer('invoice_id')->unsigned();
-            $table->integer('service_id')->unsigned();
+            $table->integer('billable_id')->unsigned();
+            $table->integer('billable_type')->unsigned();
+//            $table->integer('service_id')->unsigned();
             $table->string('service_description');
             $table->decimal('quantity',15,4);
             $table->decimal('unit_price',15,4);
             $table->decimal('total_amount',15,4);
             $table->decimal('total_discount',15,4);
+            $table->decimal('discount_percentage',15,4)->default(0);
             $table->decimal('total_amount_no_vat',15,4);
             $table->integer('amount_currency_id')->unsigned();
             $table->decimal('vat_percentage',15,4);
@@ -29,6 +32,7 @@ class CreateInvoiceItemsTable extends Migration
             $table->integer('vat_currency_id')->unsigned();
             $table->decimal('currency_rate',15,4);
             $table->decimal('total_amount_with_vat',15,4);
+            $table->string('tax_code')->default('VAT');
             $table->integer('created_by')->unsigned();
             $table->integer('updated_by')->unsigned()->nullable()->default(null);
             $table->timestamps();

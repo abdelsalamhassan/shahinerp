@@ -54,8 +54,9 @@ class InvoiceItem extends Model
 		return $this->belongsTo(Invoice::class);
 	}
 
-	public function service()
-	{
-		return $this->belongsTo(Service::class);
-	}
+//	public function service()
+//	{
+//		return $this->belongsTo(Service::class);
+//	}
+
 }

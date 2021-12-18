@@ -83,10 +83,20 @@ class Invoice extends Model
 		return $this->belongsTo(Salesman::class,'salesman2_id');
 	}
 
-	public function invoiceItems()
-	{
-		return $this->hasMany(InvoiceItem::class);
-	}
+//	public function invoiceItems()
+//	{
+//		return $this->hasMany(InvoiceItem::class);
+//	}
+
+    public function services()
+    {
+        return $this->morphedByMany(Service::class,'billable','invoice_items');
+    }
+
+    public function products()
+    {
+        return $this->morphedByMany(Product::class,'billable','invoice_items');
+    }
 
 	public function notices()
 	{
