@@ -10,6 +10,5 @@
     </p>
 
 <p><strong>Regards,</strong></p>
-<strong>{{$invoice->company->name_en}}</strong>
 <img style="width: 150px;height: 45px;" src="{{ $message->embed(url(Storage::url($invoice->company->full_logo))) }}" alt="Company Logo">
 
