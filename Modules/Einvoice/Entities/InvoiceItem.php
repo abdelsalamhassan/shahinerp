@@ -54,6 +54,10 @@ class InvoiceItem extends Model
 		return $this->belongsTo(Invoice::class);
 	}
 
+    public function billable()
+    {
+        return $this->morphTo();
+    }
 //	public function service()
 //	{
 //		return $this->belongsTo(Service::class);

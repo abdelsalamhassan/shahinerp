@@ -25,7 +25,7 @@ class CreateAddressesTable extends Migration
             $table->string('postal_code');
             $table->string('additional_no');
             $table->string('po_box_number')->comment('Post office box Number');
-            $table->string('other_ref_id');
+//            $table->string('other_ref_id');
             $table->integer('created_by')->unsigned();
             $table->integer('updated_by')->unsigned()->nullable()->default(null);
             $table->timestamps();

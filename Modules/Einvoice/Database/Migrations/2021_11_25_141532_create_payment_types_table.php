@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateIssueTypesTable extends Migration
+class CreatePaymentTypesTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,10 +13,13 @@ class CreateIssueTypesTable extends Migration
      */
     public function up()
     {
-        Schema::create('issue_types', function (Blueprint $table) {
+        Schema::create('payment_types', function (Blueprint $table) {
             $table->increments('id');
-
+            $table->string('name_ar');
+            $table->string('name_en');
+            $table->integer('created_by')->unsigned();
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
@@ -27,6 +30,8 @@ class CreateIssueTypesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('issue_types');
+        Schema::disableForeignKeyConstraints();
+        Schema::dropIfExists('payment_methods');
+        Schema::enableForeignKeyConstraints();
     }
 }

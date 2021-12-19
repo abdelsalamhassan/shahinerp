@@ -120,9 +120,10 @@ class InvoicesController extends Controller
         }
 
         $pageTitle = "تفاصيل الفاتورة";
-        $invoice->load('customer.customerType.company.services','invoiceItems.service','invoiceItems.amountCurrency','invoiceItems.vatCurrency','notices');
-//        dd($invoice);
+        $invoice->load('customer.customerType.company.services','invoiceItems.billable','invoiceItems.amountCurrency','invoiceItems.vatCurrency','notices');
+//        dd($invoice->invoiceItems);
         $services = $invoice->company->services;
+        $products = $invoice->company->products;
         $currencies = Currency::all();
 
         // create the number to words "manager" class

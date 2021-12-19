@@ -170,7 +170,7 @@
                                     @forelse($invoice->invoiceItems as $item)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
-                                            <td>{{ $item->service->code }}</td>
+                                            <td>{{ $item->billable->code }}</td>
                                             <td>{{ $item->service_description }}</td>
                                             <td>{{ $item->quantity }}</td>
                                             <td>{{ $item->unit_price }}</td>

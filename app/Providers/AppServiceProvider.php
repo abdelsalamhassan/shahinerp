@@ -22,6 +22,8 @@ class AppServiceProvider extends ServiceProvider
             'JobOrder' => 'Modules\Vms\Entities\VehicleMaintenanceJobOrder',
             'Company' => 'Modules\Einvoice\Entities\Company',
             'Customer' => 'Modules\Einvoice\Entities\Customer',
+            'Service' => 'Modules\Einvoice\Entities\Service',
+            'Product' => 'Modules\Einvoice\Entities\Product'
         ]);
     }
 

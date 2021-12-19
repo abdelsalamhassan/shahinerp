@@ -15,8 +15,14 @@ class CreateBankAccountsTable extends Migration
     {
         Schema::create('bank_accounts', function (Blueprint $table) {
             $table->increments('id');
-
+            $table->integer('company_id')->unsigned();
+            $table->integer('bank_id')->unsigned();
+            $table->string('account_number');
+            $table->string('account_iban');
+            $table->integer('created_by')->unsigned();
+            $table->integer('updated_by')->unsigned()->nullable()->default(null);
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 
@@ -27,6 +33,8 @@ class CreateBankAccountsTable extends Migration
      */
     public function down()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('bank_accounts');
+        Schema::enableForeignKeyConstraints();
     }
 }

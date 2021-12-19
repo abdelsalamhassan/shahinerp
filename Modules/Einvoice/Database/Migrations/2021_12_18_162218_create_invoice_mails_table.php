@@ -15,7 +15,9 @@ class CreateInvoiceMailsTable extends Migration
     {
         Schema::create('invoice_mails', function (Blueprint $table) {
             $table->increments('id');
-
+            $table->integer('invoice_id')->unsigned();
+            $table->integer('created_by')->unsigned();
+            $table->string('recipient');
             $table->timestamps();
         });
     }
@@ -27,6 +29,8 @@ class CreateInvoiceMailsTable extends Migration
      */
     public function down()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('invoice_mails');
+        Schema::enableForeignKeyConstraints();
     }
 }
