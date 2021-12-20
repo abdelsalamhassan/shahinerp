@@ -54,6 +54,11 @@ class Customer extends Model
 
     public function address()
     {
-        return $this->morphOne('Modules\Einvoice\Entities\Address','addressable');
+        return $this->morphOne(Address::class,'addressable');
+    }
+
+    public function identifier()
+    {
+        return $this->morphOne(Identifier::class,'identifirable');
     }
 }

@@ -18,7 +18,6 @@ class CreateNoticeItemsTable extends Migration
             $table->integer('notice_id')->unsigned();
             $table->integer('billable_id')->unsigned();
             $table->integer('billable_type')->unsigned();
-//            $table->integer('service_id')->unsigned();
             $table->string('service_description');
             $table->decimal('quantity',15,4);
             $table->decimal('unit_price',15,4);
@@ -39,7 +38,6 @@ class CreateNoticeItemsTable extends Migration
             $table->softDeletes();
 
             $table->foreign('notice_id')->references('id')->on('notices');
-            $table->foreign('service_id')->references('id')->on('services');
             $table->foreign('amount_currency_id')->references('id')->on('currencies');
             $table->foreign('vat_currency_id')->references('id')->on('currencies');
             $table->foreign('created_by')->references('id')->on('users');

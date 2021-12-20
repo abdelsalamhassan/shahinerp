@@ -18,8 +18,12 @@ class CreatePaymentTypesTable extends Migration
             $table->string('name_ar');
             $table->string('name_en');
             $table->integer('created_by')->unsigned();
+            $table->integer('updated_by')->unsigned()->nullable()->default(null);
             $table->timestamps();
             $table->softDeletes();
+
+            $table->foreign('created_by')->references('id')->on('users');
+            $table->foreign('updated_by')->references('id')->on('users');
         });
     }
 
@@ -31,7 +35,7 @@ class CreatePaymentTypesTable extends Migration
     public function down()
     {
         Schema::disableForeignKeyConstraints();
-        Schema::dropIfExists('payment_methods');
+        Schema::dropIfExists('payment_types');
         Schema::enableForeignKeyConstraints();
     }
 }

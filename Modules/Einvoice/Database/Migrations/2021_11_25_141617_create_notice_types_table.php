@@ -15,8 +15,15 @@ class CreateNoticeTypesTable extends Migration
     {
         Schema::create('notice_types', function (Blueprint $table) {
             $table->increments('id');
-
+            $table->string('name_ar');
+            $table->string('name_en');
+            $table->integer('created_by')->unsigned();
+            $table->integer('updated_by')->unsigned()->nullable()->default(null);
             $table->timestamps();
+            $table->softDeletes();
+
+            $table->foreign('created_by')->references('id')->on('users');
+            $table->foreign('updated_by')->references('id')->on('users');
         });
     }
 
@@ -27,6 +34,8 @@ class CreateNoticeTypesTable extends Migration
      */
     public function down()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('notice_types');
+        Schema::enableForeignKeyConstraints();
     }
 }

@@ -18,6 +18,7 @@ class CreateBusinessCustomersTable extends Migration
             $table->integer('customer_id')->unsigned();
             $table->string('cr_number')->comment('Commercial registration number');
             $table->string('vat_no')->comment('Value added tax number');
+            $table->string('group_vat_no')->comment('Value added tax number for group')->nullable()->default(null);
             $table->string('contact_person_name')->nullable()->default(null);
             $table->string('contact_person_job')->nullable()->default(null);
             $table->string('contact_person_phone')->nullable()->default(null);

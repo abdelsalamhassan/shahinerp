@@ -6,5 +6,18 @@ use Illuminate\Database\Eloquent\Model;
 
 class InvoiceType extends Model
 {
-    protected $fillable = [];
+    protected $fillable = [
+        'name_ar',
+        'name_en',
+        'created_by',
+        'updated_by'
+    ];
+
+    public function creator(){
+        return $this->belongsTo(User::class,'created_by');
+    }
+
+    public function updater(){
+        return $this->belongsTo(User::class,'updated_by');
+    }
 }

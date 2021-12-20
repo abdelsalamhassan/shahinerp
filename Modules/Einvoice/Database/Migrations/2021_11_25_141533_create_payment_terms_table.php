@@ -15,12 +15,18 @@ class CreatePaymentTermsTable extends Migration
     {
         Schema::create('payment_terms', function (Blueprint $table) {
             $table->increments('id');
+            $table->integer('payment_type_id')->unsigned();
             $table->string('name_ar');
             $table->string('name_en');
+            $table->smallInteger('days');
             $table->integer('created_by')->unsigned();
             $table->integer('updated_by')->unsigned()->nullable()->default(null);
             $table->timestamps();
             $table->softDeletes();
+
+            $table->foreign('payment_type_id')->references('id')->on('payment_types');
+            $table->foreign('created_by')->references('id')->on('users');
+            $table->foreign('updated_by')->references('id')->on('users');
         });
     }
 

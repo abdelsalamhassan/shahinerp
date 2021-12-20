@@ -20,7 +20,7 @@ class CreateCompaniesTable extends Migration
             $table->string('name_en')->unique();
             $table->string('cr_number')->comment('Commercial registration number');
             $table->string('vat_no')->comment('Value added tax number');
-            $table->string('group_vat_no')->comment('Value added tax number for group');
+            $table->string('group_vat_no')->comment('Value added tax number for group')->nullable()->default(null);
             $table->string('phone_number')->nullable()->default(null);
             $table->string('fax_number')->nullable()->default(null);
             $table->string('email')->nullable()->default(null);;

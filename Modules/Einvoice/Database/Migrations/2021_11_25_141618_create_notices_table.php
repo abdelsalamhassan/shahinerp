@@ -19,6 +19,7 @@ class CreateNoticesTable extends Migration
             $table->integer('serial_number');
             $table->integer('invoice_id')->unsigned();
             $table->integer('notice_type_id')->unsigned();
+            $table->integer('credit_type_id')->unsigned();
             $table->boolean('is_credit')->comment('True Decreases and False Increases Invoice Amount');
             $table->date('issue_date');
             $table->text('issue_reason')->nullable()->default(null);
@@ -46,8 +47,8 @@ class CreateNoticesTable extends Migration
             $table->integer('payment_type_id')->unsigned()->nullable()->default(null);
             $table->integer('payment_term_id')->unsigned()->nullable()->default(null);
             $table->integer('company_bank_account_id')->unsigned()->nullable()->default(null);
-            $table->string('special_transaction_desc')->unsigned()->nullable()->default(null);
-            $table->string('crypto_stamp')->unsigned()->nullable()->default(null);
+            $table->string('special_transaction_desc')->nullable()->default(null);
+            $table->string('crypto_stamp')->nullable()->default(null);
             $table->integer('created_by')->unsigned();
             $table->integer('saved_by')->unsigned()->nullable()->default(null);
             $table->integer('updated_by')->unsigned()->nullable()->default(null);
@@ -62,6 +63,11 @@ class CreateNoticesTable extends Migration
             $table->foreign('created_by')->references('id')->on('users');
             $table->foreign('saved_by')->references('id')->on('users');
             $table->foreign('updated_by')->references('id')->on('users');
+            $table->foreign('notice_type_id')->references('id')->on('notice_types');
+            $table->foreign('credit_type_id')->references('id')->on('credit_types');
+            $table->foreign('payment_type_id')->references('id')->on('payment_types');
+            $table->foreign('payment_term_id')->references('id')->on('payment_terms');
+            $table->foreign('company_bank_account_id')->references('id')->on('bank_accounts');
         });
     }
 

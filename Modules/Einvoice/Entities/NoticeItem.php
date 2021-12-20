@@ -14,11 +14,13 @@ class NoticeItem extends Model
 
 	protected $fillable = [
 		'notice_id',
-		'service_id',
+        'billable_id',
+        'billable_type',
 		'quantity',
 		'unit_price',
 		'total_amount',
 		'total_discount',
+		'discount_percentage',
 		'total_amount_no_vat',
 		'amount_currency_id',
 		'vat_percentage',
@@ -26,20 +28,25 @@ class NoticeItem extends Model
 		'vat_currency_id',
 		'currency_rate',
 		'total_amount_with_vat',
+		'tax_code',
 		'created_by',
 		'updated_by'
 	];
 
-	public function currency()
-	{
-		return $this->belongsTo(Currency::class, 'vat_currency_id');
-	}
+    public function amountCurrency()
+    {
+        return $this->belongsTo(Currency::class, 'amount_currency_id');
+    }
 
-	
+    public function vatCurrency()
+    {
+        return $this->belongsTo(Currency::class, 'vat_currency_id');
+    }
+
     public function creator(){
         return $this->belongsTo(User::class,'created_by');
     }
-    
+
     public function updater(){
         return $this->belongsTo(User::class,'updated_by');
     }
@@ -49,8 +56,8 @@ class NoticeItem extends Model
 		return $this->belongsTo(Notice::class);
 	}
 
-	public function service()
-	{
-		return $this->belongsTo(Service::class);
-	}
+    public function billable()
+    {
+        return $this->morphTo();
+    }
 }

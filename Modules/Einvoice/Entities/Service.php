@@ -20,15 +20,10 @@ class Service extends Model
 		'updated_by'
 	];
 
-    // public function user()
-    // {
-    //     return $this->belongsTo(User::class, 'added_by');
-    // }
 	public function company()
 	{
 		return $this->belongsTo(Company::class);
 	}
-
 
     public function creator(){
         return $this->belongsTo(User::class,'created_by');
@@ -45,6 +40,6 @@ class Service extends Model
 
 	public function noticeItems()
 	{
-		return $this->hasMany(NoticeItem::class);
+		return $this->morphMany(NoticeItem::class,'billable');
 	}
 }

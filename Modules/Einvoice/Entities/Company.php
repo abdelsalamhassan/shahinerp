@@ -18,6 +18,7 @@ class Company extends Model
 		'name_en',
 		'cr_number',
 		'vat_no',
+		'group_vat_no',
 		'phone_number',
 		'fax_number',
 		'email',
@@ -76,7 +77,12 @@ class Company extends Model
 
      public function address()
     {
-        return $this->morphOne('Modules\Einvoice\Entities\Address','addressable');
+        return $this->morphOne(Address::class,'addressable');
+    }
+
+     public function identifier()
+    {
+        return $this->morphOne(Identifier::class,'identifirable');
     }
 
 

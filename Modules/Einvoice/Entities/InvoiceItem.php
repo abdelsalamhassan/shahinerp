@@ -13,12 +13,14 @@ class InvoiceItem extends Model
 
 	protected $fillable = [
 		'invoice_id',
-		'service_id',
+		'billable_id',
+		'billable_type',
 		'service_description',
 		'quantity',
 		'unit_price',
 		'total_amount',
 		'total_discount',
+		'discount_percentage',
 		'total_amount_no_vat',
 		'amount_currency_id',
 		'vat_percentage',
@@ -26,6 +28,7 @@ class InvoiceItem extends Model
 		'vat_currency_id',
 		'currency_rate',
 		'total_amount_with_vat',
+		'tax_code',
 		'created_by',
 		'updated_by'
 	];
@@ -39,7 +42,6 @@ class InvoiceItem extends Model
 	{
 		return $this->belongsTo(Currency::class, 'vat_currency_id');
 	}
-
 
     public function creator(){
         return $this->belongsTo(User::class,'created_by');
@@ -58,9 +60,5 @@ class InvoiceItem extends Model
     {
         return $this->morphTo();
     }
-//	public function service()
-//	{
-//		return $this->belongsTo(Service::class);
-//	}
 
 }

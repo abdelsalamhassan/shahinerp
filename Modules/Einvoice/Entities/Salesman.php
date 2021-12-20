@@ -25,11 +25,10 @@ class Salesman extends Model
 		return $this->belongsTo(Company::class);
 	}
 
-	
     public function creator(){
         return $this->belongsTo(User::class,'created_by');
     }
-    
+
     public function updater(){
         return $this->belongsTo(User::class,'updated_by');
     }

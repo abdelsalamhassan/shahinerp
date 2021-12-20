@@ -13,6 +13,7 @@ class BusinessCustomer extends Model
 		'customer_id',
 		'cr_number',
 		'vat_no',
+		'group_vat_no',
 		'contact_person_name',
 		'contact_person_job',
 		'contact_person_phone',

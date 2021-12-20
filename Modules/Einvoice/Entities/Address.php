@@ -24,7 +24,6 @@ class Address extends Model
         'postal_code',
         'additional_no',
         'po_box_number',
-        'other_ref_id',
         'created_by',
         'updated_by',
     ];
@@ -53,14 +52,4 @@ class Address extends Model
     {
         return $this->morphTo(__FUNCTION__, 'addressable_type', 'addressable_id');
     }
-
-     /* public function companies()
-    {
-
-    return $this->morphTo();
-
-
-    } */
-
-
 }

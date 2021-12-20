@@ -4,6 +4,7 @@ namespace Modules\Einvoice\Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Schema;
 use Modules\Einvoice\Entities\PaymentType;
 
 class PaymentTypesTableSeeder extends Seeder
@@ -17,8 +18,10 @@ class PaymentTypesTableSeeder extends Seeder
     {
         Model::unguard();
 
+        Schema::disableForeignKeyConstraints();
         PaymentType::truncate();
-        PaymentType::create([
+        Schema::enableForeignKeyConstraints();
+        $items=[
             [
                 'name_ar'=>'نقدى',
                 'name_en'=>'Cash',
@@ -39,7 +42,8 @@ class PaymentTypesTableSeeder extends Seeder
                 'name_en'=>'Credit Card',
                 'created_by'=>1
             ],
-        ]);
-        // $this->call("OthersTableSeeder");
+        ];
+        foreach ($items as $item)
+            PaymentType::create($item);
     }
 }

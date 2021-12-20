@@ -15,14 +15,17 @@ class CreateBankAccountsTable extends Migration
     {
         Schema::create('bank_accounts', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('company_id')->unsigned();
             $table->integer('bank_id')->unsigned();
+            $table->integer('company_id')->unsigned();
             $table->string('account_number');
             $table->string('account_iban');
             $table->integer('created_by')->unsigned();
             $table->integer('updated_by')->unsigned()->nullable()->default(null);
             $table->timestamps();
             $table->softDeletes();
+
+            $table->foreign('created_by')->references('id')->on('users');
+            $table->foreign('updated_by')->references('id')->on('users');
         });
     }
 

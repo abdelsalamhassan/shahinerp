@@ -93,4 +93,54 @@ class Invoice extends Model
 		return $this->hasMany(Notice::class);
 	}
 
+    public function customerAddress()
+    {
+        return $this->belongsTo(Address::class,'customer_address_id');
+    }
+
+    public function companyAddress()
+    {
+        return $this->belongsTo(Address::class,'company_address_id');
+    }
+
+    public function invoiceType()
+    {
+        return $this->belongsTo(InvoiceType::class,'invoice_type_id');
+    }
+
+
+
+    public function issueTypes(){
+        return $this->belongsToMany(IssueType::class,'invoice_issue_types','invoice_id','issue_type_id');
+    }
+
+    public function transactionTypes(){
+        return $this->belongsToMany(TransactionType::class,'invoice_transaction_types','invoice_id','transaction_type_id');
+    }
+
+    public function paymentType()
+    {
+        return $this->belongsTo(PaymentType::class,'payment_type_id');
+    }
+
+    public function paymentTerm()
+    {
+        return $this->belongsTo(paymentTerm::class,'payment_term_id');
+    }
+
+    public function companyBankAccount()
+    {
+        return $this->belongsTo(BankAccount::class,'company_bank_account_id');
+    }
+
+    public function companyIdentifier()
+    {
+        return $this->belongsTo(Identifier::class,'company_identifier_id');
+    }
+
+    public function csutomerIdentifier()
+    {
+        return $this->belongsTo(Identifier::class,'customer_identifier_id');
+    }
+
 }

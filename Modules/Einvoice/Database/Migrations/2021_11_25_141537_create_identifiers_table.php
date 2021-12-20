@@ -15,8 +15,17 @@ class CreateIdentifiersTable extends Migration
     {
         Schema::create('identifiers', function (Blueprint $table) {
             $table->increments('id');
-
+            $table->integer('identifier_type_id')->unsigned();
+            $table->integer('identifirable_id')->unsigned();
+            $table->string('identifirable_type');
+            $table->string('value');
+            $table->integer('created_by')->unsigned();
+            $table->integer('updated_by')->unsigned()->nullable()->default(null);
             $table->timestamps();
+            $table->softDeletes();
+
+            $table->foreign('created_by')->references('id')->on('users');
+            $table->foreign('updated_by')->references('id')->on('users');
         });
     }
 
@@ -27,6 +36,8 @@ class CreateIdentifiersTable extends Migration
      */
     public function down()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('identifiers');
+        Schema::enableForeignKeyConstraints();
     }
 }

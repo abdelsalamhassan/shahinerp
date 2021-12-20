@@ -4,6 +4,7 @@ namespace Modules\Einvoice\Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Schema;
 use Modules\Einvoice\Entities\InvoiceType;
 
 class InvoiceTypesTableSeeder extends Seeder
@@ -16,8 +17,10 @@ class InvoiceTypesTableSeeder extends Seeder
     public function run()
     {
         Model::unguard();
+        Schema::disableForeignKeyConstraints();
         InvoiceType::truncate();
-        InvoiceType::create([
+        Schema::enableForeignKeyConstraints();
+        $items=[
             [
                 'name_ar'=>'فاتورة ضريبية',
                 'name_en'=>'Vat Invoice',
@@ -28,7 +31,8 @@ class InvoiceTypesTableSeeder extends Seeder
                 'name_en'=>'Simplified Vat Invoice',
                 'created_by'=>1
             ]
-        ]);
-        // $this->call("OthersTableSeeder");
+        ];
+        foreach ($items as $item)
+            InvoiceType::create($item);
     }
 }

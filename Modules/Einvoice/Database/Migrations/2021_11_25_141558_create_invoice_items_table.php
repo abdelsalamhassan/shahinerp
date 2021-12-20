@@ -18,7 +18,6 @@ class CreateInvoiceItemsTable extends Migration
             $table->integer('invoice_id')->unsigned();
             $table->integer('billable_id')->unsigned();
             $table->integer('billable_type')->unsigned();
-//            $table->integer('service_id')->unsigned();
             $table->string('service_description');
             $table->decimal('quantity',15,4);
             $table->decimal('unit_price',15,4);
@@ -39,7 +38,6 @@ class CreateInvoiceItemsTable extends Migration
             $table->softDeletes();
 
             $table->foreign('invoice_id')->references('id')->on('invoices');
-            $table->foreign('service_id')->references('id')->on('services');
             $table->foreign('amount_currency_id')->references('id')->on('currencies');
             $table->foreign('vat_currency_id')->references('id')->on('currencies');
             $table->foreign('created_by')->references('id')->on('users');

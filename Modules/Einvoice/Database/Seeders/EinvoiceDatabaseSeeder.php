@@ -17,12 +17,16 @@ class EinvoiceDatabaseSeeder extends Seeder
         Model::unguard();
 
          $this->call([
+             CitiesTableSeeder::class,
+             CurrenciesTableSeeder::class,
+             BanksTableSeeder::class,
+             InvoiceTypesTableSeeder::class,
              PaymentTypesTableSeeder::class,
              PaymentTermsTableSeeder::class,
-             InvoiceTypesTableSeeder::class,
              IssueTypesTableSeeder::class,
              TransactionTypesTableSeeder::class,
-             NoticeTypesTableSeeder::class
+             NoticeTypesTableSeeder::class,
+             CreditTypeTableSeeder::class,
          ]);
     }
 }
