@@ -17,7 +17,7 @@ class ServiceController extends Controller
      */
     public function index()
     {
-        if (!Auth::user()->hasPermission('Einvoice Services ', 'Read') && !Auth::user()->hasPermission('Einvoice Service', 'Create')) {
+        if (!Auth::user()->hasPermission('Einvoice Services ', 'Read') && !Auth::user()->hasPermission('Einvoice Services', 'Create')) {
             abort(403);
         }
 
