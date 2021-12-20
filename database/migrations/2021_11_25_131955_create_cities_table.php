@@ -23,7 +23,7 @@ class CreateCitiesTable extends Migration
             $table->timestamps();
             $table->softDeletes();
 
-            $table->unique(['company_id','city_name_ar','city_name_en']);
+            $table->unique(['country_id','city_name_ar','city_name_en']);
             $table->foreign('country_id')->references('id')->on('countries');
             $table->foreign('created_by')->references('id')->on('users');
             $table->foreign('updated_by')->references('id')->on('users');
