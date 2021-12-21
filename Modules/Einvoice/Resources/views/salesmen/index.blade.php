@@ -36,7 +36,7 @@
                                         @foreach ($companies as $company) {}
                                             <option value="{{ $company->id }}"
                                                 {{ old('company_id') == $company->id ? 'selected' : '' }}>
-                                                {{ $company->name_en }}</option>
+                                                {{ $company->name_ar }}</option>
                                         @endforeach
                                     </select>
                                 </div>

@@ -50,7 +50,11 @@ return [
       'addNewnotice' => ' إضافة إشعار جديد ',
       'chooseInvoice' => 'اختر رقم الفاتوره',
       'issueDate' => 'تاريخ التوريد',
-      'serialNumber' => 'رقم الفاتورة '
+      'serialNumber' => 'رقم الفاتورة ',
+      'bank' => ' بنك ',
+      'chooseBank' => 'اختر بنك ',
+      'account_number' => ' رقم الحساب ',
+      'account_iban' => ' رقم الآيبان ',
 
 
 
