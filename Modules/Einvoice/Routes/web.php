@@ -80,4 +80,16 @@ Route::prefix('einvoice')->middleware(['auth', 'isActive'])->group(function () {
     Route::get('/bank-accounts', 'BankAccountController@index');
     Route::post('/bank-accounts', 'BankAccountController@store');
 
+    // Products Route
+    Route::get('/products', 'ProductController@index');
+    Route::post('/products', 'ProductController@store');
+
+    // IdentifierTypes Route
+    Route::get('/identifier-types', 'IdentifierTypeController@index');
+    Route::post('/identifier-types', 'IdentifierTypeController@store');
+
+ // Identifier Route
+    Route::get('/identifiers', 'IdentifierController@index');
+    Route::post('/identifiers', 'IdentifierController@store');
+
 });

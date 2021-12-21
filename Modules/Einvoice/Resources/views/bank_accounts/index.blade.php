@@ -3,7 +3,7 @@
 @section('pageContent')
 
 
-@if (Auth::user()->hasPermission('Einvoice Service', 'Create'))
+@if (Auth::user()->hasPermission('Einvoice BankAccounts', 'Create'))
     <div class="col-md-12">
         <div class="panel panel-default card-view border-panel">
             <div class="refresh-container">
@@ -32,7 +32,7 @@
                             <div class="row">
                                 <div class="form-group col-md-4">
                                     <label>{{__('einvoice::einvoice.chooseBank')}}</label>
-                                    <select name="bank_id" id="bank_id" required class="optional" required
+                                    <select name="bank_id" id="bank_id" required class="optional select2" required
                                         style="direction: ltr">
                                         <option value=""></option>
                                         @foreach ($banks as $bank) {}
@@ -44,7 +44,7 @@
                                 </div>
                                 <div class="form-group col-md-4">
                                     <label>{{__('einvoice::einvoice.chooseCompany')}}</label>
-                                    <select name="company_id" id="company_id" required class="optional" required
+                                    <select name="company_id" id="company_id" required class="optional select2" required
                                         style="direction: ltr">
                                         <option value=""></option>
                                         @foreach ($companies as $company) {}
@@ -85,7 +85,7 @@
         <div class="panel panel-default border-panel card-view">
             <div class="panel-heading">
                 <div class="pull-left">
-                    <h6 class="panel-title txt-dark">{{ __('einvoice::einvoice.bank')}} </h6>
+                    <h6 class="panel-title txt-dark">{{ __('einvoice::einvoice.banks')}} </h6>
                 </div>
                 <div class="clearfix"></div>
             </div><br>
@@ -101,8 +101,9 @@
                                         <th>#</th>
                                         <th>{{ __('einvoice::einvoice.bank')}} </th>
                                         <th>{{ __('einvoice::einvoice.company')}} </th>
-
-
+                                        <th>{{ __('einvoice::einvoice.account_number')}} </th>
+                                        <th>{{ __('einvoice::einvoice.account_iban')}} </th>
+                                        <th>{{ __('maintenance::maintenance.added_by')}} </th>
                                         <th>{{ __('einvoice::einvoice.options')}}</th>
                                     </tr>
                                 </thead>
@@ -111,11 +112,16 @@
                                     @forelse($bankAccounts as $bank)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
-                                            <td>{{$bank->company-> name_ar}}</td>
+                                            <td>{{$bank->bank->name_ar}}</td>
+                                            <td>{{$bank->company->name_ar}}</td>
+                                            <td>{{$bank->account_number}}</td>
+                                            <td>{{$bank->account_iban}}</td>
+                                            <td>{{$bank->creator->name}}</td>
+
 
                                             <td>
 
-                                                <a href="{{ url('/einvoice') }}/banck-accounts/{{ $bank->id }}/edit">
+                                               <a href="{{ url('/einvoice') }}/banck-accounts/{{ $bank->id }}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>

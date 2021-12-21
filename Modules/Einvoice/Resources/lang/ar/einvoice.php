@@ -52,9 +52,15 @@ return [
       'issueDate' => 'تاريخ التوريد',
       'serialNumber' => 'رقم الفاتورة ',
       'bank' => ' بنك ',
+      'banks' => ' البنوك ',
       'chooseBank' => 'اختر بنك ',
       'account_number' => ' رقم الحساب ',
       'account_iban' => ' رقم الآيبان ',
+
+      'addNewproduct' => 'إضافة منتج جديد',
+      'productCode' => 'كود المنتج ',
+      'products' => 'المنتجات',
+
 
 
 
