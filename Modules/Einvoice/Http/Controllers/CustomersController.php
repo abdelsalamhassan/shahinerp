@@ -51,7 +51,7 @@ class CustomersController extends Controller
             $iCustomers = Customer::whereHas('individualCustomer')->with(['customerType.company','individualCustomer'])->get();
             $bCustomers = Customer::whereHas('businessCustomer')->with(['customerType.company','businessCustomer'])->get();
         }
-        return view('einvoice::customers',compact('pageTitle','companies','iCustomers','bCustomers'));
+        return view('einvoice::customers.index',compact('pageTitle','companies','iCustomers','bCustomers'));
     }
     /**
      * Store a newly created resource in storage.
@@ -81,12 +81,38 @@ class CustomersController extends Controller
 
             //Rules For Business Customer
             'cr_number'             => 'required_if:is_individual,0|string|max:190',
-            'vat_no'                => 'required_if:is_individual,0|string|max:190',
+            'vat_no'                => [
+                'nullable',
+                function ($attribute, $value, $fail) use ($request) {
+                    if ((!$request->is_individual) && empty($request->vat_no) && empty($request->group_vat_no)) {
+                        $fail($attribute.' is required for business customers without group Vat No.');
+                    }
+                },
+                'string',
+                'max:190'
+            ],
+            'group_vat_no'          => [
+                'nullable',
+                function ($attribute, $value, $fail) use ($request) {
+                    if ((!$request->is_individual) && empty($request->group_vat_no) && empty($request->vat_no)) {
+                        $fail($attribute.' is required for business customers without Vat No.');
+                    }
+                },
+                'string',
+                'max:190'
+            ],
             'contact_person_name'   => 'required_if:is_individual,0|string|max:190',
             'contact_person_job'    => 'required_if:is_individual,0|string|max:190',
             'contact_person_phone'  => 'required_if:is_individual,0|string|max:190',
             'contact_person_email'  => 'required_if:is_individual,0|email|max:190',
         ]);
+        $is_dups = Customer::where([
+            'customer_type_id'  => $request->customer_type_id,
+            'code'              => $request->code,
+        ])->count();
+        if($is_dups){
+            return back()->withErrors(['error_msg' => 'تمت إضافة عميل بهذا الكود من قبل'])->withInput($request->input());
+        }
         $customer = new Customer([
             'customer_type_id'  => $request->customer_type_id,
             'code'              => $request->code,

@@ -57,13 +57,13 @@
                                         <div class="radio-list">
                                             <div class="radio-inline pl-0">
                                                 <span class="radio radio-primary">
-                                                    <input type="radio" name="is_individual" id="is_individual_true" value="1" checked>
+                                                    <input type="radio" class="radCustType" name="is_individual" id="is_individual_true" value="1" @if(is_null(old('is_individual')) || old('is_individual'))checked @endif>
                                                     <label for="is_individual_true">أفراد</label>
                                                 </span>
                                             </div>
                                             <div class="radio-inline">
                                                 <span class="radio radio-primary">
-                                                    <input type="radio" name="is_individual" id="is_individual_false" value="0">
+                                                    <input type="radio" class="radCustType" name="is_individual" id="is_individual_false" value="0" @if((!is_null(old('is_individual'))&&(!old('is_individual'))))checked @endif>
                                                     <label for="is_individual_false">منشآت</label>
                                                 </span>
                                             </div>
@@ -103,7 +103,11 @@
                                     </div>
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">رقم ضريبى</label>
-                                        <input name="vat_no" id="vat_no" type="text" class="form-control input-sm" value="{{ old('vat_no') }}" required disabled>
+                                        <input name="vat_no" id="vat_no" type="text" class="form-control input-sm" value="{{ old('vat_no') }}"  disabled>
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label class="control-label mb-10 text-left">رقم ضريبى للمجموعة</label>
+                                        <input name="group_vat_no" type="text" class="form-control input-sm" value="{{ old('group_vat_no') }}" disabled>
                                     </div>
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">شخص التواصل</label>
@@ -248,9 +252,6 @@
                                 </div>
                             </div>
                         </div>
-
-
-
                     </div>
                 </div>
             </div>
@@ -262,7 +263,12 @@
 @section('addScripts')
     <script>
         $(document).ready(function(){
-            $('#is_individual_true').trigger('change');
+            $('form').submit(function(e){
+                $(this).find('button[type="submit"]').attr('disabled',true);
+            });
+
+            $('input[name="is_individual"]:checked').trigger('change');
+
             $('input[name="is_individual"]').change(function(){
                 const isIndividual = $('input[name="is_individual"]:checked').val();
                 if(isIndividual==1){

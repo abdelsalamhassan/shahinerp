@@ -47,7 +47,11 @@
                                 <div class="row">
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">رقم ضريبى</label>
-                                        <input name="vat_no" type="text" class="form-control input-sm" value="{{ old('vat_no') }}" required>
+                                        <input name="vat_no" type="text" class="form-control input-sm" value="{{ old('vat_no') }}" >
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label class="control-label mb-10 text-left">رقم ضريبى للمجموعة</label>
+                                        <input name="group_vat_no" type="text" class="form-control input-sm" value="{{ old('group_vat_no') }}" >
                                     </div>
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">هاتف</label>
@@ -57,30 +61,16 @@
                                         <label class="control-label mb-10 text-left">فاكس</label>
                                         <input name="fax_number" type="text" class="form-control input-sm" value="{{ old('fax_number') }}" >
                                     </div>
+                                </div>
+                                <div class="row">
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">الموقع الإلكترونى</label>
                                         <input name="website" type="url" class="form-control input-sm" value="{{ old('website') }}" >
                                     </div>
-                                </div>
-                                <div class="row">
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">البريد الإلكترونى</label>
                                         <input name="email" type="email" class="form-control input-sm" value="{{ old('email') }}" >
                                     </div>
-                                    <div class="form-group col-md-3">
-                                        <label class="control-label mb-10 text-left">شعار كامل</label>
-                                        <input type="file" name="full_logo" id="full_logo" class="form-control">
-                                    </div>
-                                    <div class="form-group col-md-3">
-                                        <label class="control-label mb-10 text-left">شعار</label>
-                                        <input type="file" name="logo" id="logo" class="form-control">
-                                    </div>
-                                    <div class="form-group col-md-3">
-                                        <label class="control-label mb-10 text-left">علامة مائية</label>
-                                        <input type="file" name="watermark" id="watermark" class="form-control">
-                                    </div>
-                                </div>
-                                <div class="row">
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">بداية مسلسل الفواتير</label>
                                         <input name="invoice_serial_start" type="number" class="form-control input-sm" value="{{ old('invoice_serial_start') }}" required>
@@ -95,6 +85,20 @@
                                             @endforelse
                                         </select>
                                     </div>
+                                </div>
+                                <div class="row">
+                                    <div class="form-group col-md-3">
+                                        <label class="control-label mb-10 text-left">شعار كامل</label>
+                                        <input type="file" name="full_logo" id="full_logo" class="form-control">
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label class="control-label mb-10 text-left">شعار</label>
+                                        <input type="file" name="logo" id="logo" class="form-control">
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label class="control-label mb-10 text-left">علامة مائية</label>
+                                        <input type="file" name="watermark" id="watermark" class="form-control">
+                                    </div>
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">مسؤولى الشركة</label>
                                         <select name="supervisors[]" id="supervisors" multiple class="optional" required>
@@ -105,7 +109,9 @@
                                             @endforelse
                                         </select>
                                     </div>
-                                    <div class="form-group mt-30 col-md-2">
+                                </div>
+                                <div class="row">
+                                    <div class="form-group mt-30 col-md-3">
                                         <button type="submit" class="btn btn-primary btn-icon-anim">
                                             <i class="fa fa-floppy-o"></i>
                                             حفظ البيانات
@@ -146,6 +152,7 @@
                                         <th>إسم الشركة</th>
                                         <th>سجل تجارى</th>
                                         <th>رقم ضريبى</th>
+                                        <th>رقم ضريبى للمجموعة</th>
                                         <th>هاتف - فاكس</th>
                                         <th>موقع - إيميل</th>
                                         <th>شعار كامل</th>
@@ -165,8 +172,9 @@
                                             <td>{{$company->name_ar}}<br>{{$company->name_en}}</td>
                                             <td>{{$company->cr_number}}</td>
                                             <td>{{$company->vat_no}}</td>
-                                            <td>Tel:{{$company->phone_number}}<br>Fax:{{$company->fax_number}}</td>
-                                            <td><a href="{{$company->website}}">{{$company->website}}</a> <br> <a href="mailto:{{$company->email}}">{{$company->email}}</a></td>
+                                            <td>{{$company->group_vat_no}}</td>
+                                            <td>@if($company->phone_number)Tel : {{$company->phone_number}}<br>@endif @if($company->fax_number)Fax : {{$company->fax_number}}@endif</td>
+                                            <td>@if($company->website)<a href="{{$company->website}}">{{$company->website}}</a> <br>@endif @if($company->email)<a href="mailto:{{$company->email}}">{{$company->email}}</a>@endif</td>
                                             <td>@if($company->full_logo) <img style="width:250px!important;height:59px;" src="{{url(Storage::url($company->full_logo))}}" alt="">@endif</td>
                                             <td>@if($company->logo) <img style="width:45px!important;height:45px;"   src="{{url(Storage::url($company->logo))}}" alt="">@endif</td>
                                             <td>@if($company->watermark) <img style="max-width:200px!important;max-height:150px;" src="{{url(Storage::url($company->watermark))}}" alt="">@endif</td>
@@ -190,8 +198,11 @@
 
 @section('addScripts')
     <script>
-        /*$(document).ready(function(){
-            $('button.frm_del_vClassification_submit').click(function(){
+        $(document).ready(function(){
+            $('form').submit(function(e){
+                $(this).find('button[type="submit"]').attr('disabled',true);
+            });
+            /*$('button.frm_del_vClassification_submit').click(function(){
                 var clickedButton = $(this);
                 swal({
                     title: "{{__('vms::vehicle.delete_query')}}",
@@ -209,7 +220,7 @@
                         return false;
                     }
                 });
-            });
-        });*/
+            });*/
+        });
     </script>
 @endsection

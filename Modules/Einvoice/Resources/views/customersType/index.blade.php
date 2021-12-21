@@ -38,7 +38,7 @@
                                             @foreach ($companies as $company) {}
                                                 <option value="{{ $company->id }}"
                                                     {{ old('company_id') == $company->id ? 'selected' : '' }}>
-                                                    {{ $company->name_en }}</option>
+                                                    {{ $company->name_ar }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -103,8 +103,8 @@
                                         <th> {{ __('einvoice::einvoice.code') }}</th>
                                         <th> {{ __('einvoice::einvoice.nameAr') }}</th>
                                         <th> {{ __('einvoice::einvoice.nameEn') }}</th>
-                                        {{-- <th>Added By</th> --}}
-                                        <th> {{ __('einvoice::einvoice.options') }}</th>
+                                        <th>أضيف بواسطة</th>
+{{--                                        <th> {{ __('einvoice::einvoice.options') }}</th>--}}
                                     </tr>
                                 </thead>
 
@@ -116,9 +116,9 @@
                                             <td>{{ $customer->code }}</td>
                                             <td>{{ $customer->name_ar }}</td>
                                             <td>{{ $customer->name_en }}</td>
-                                            {{-- <td>{{$customer-> user->name}}</td> --}}
+                                             <td>{{$customer->creator->name}}</td>
 
-                                            <td>
+<!--                                            <td>
 
                                                 <a
                                                     href="{{ url('/einvoice') }}/customersType/{{ $customer->id }}/edit">
@@ -135,7 +135,7 @@
                                                         <i class="fa fa-trash"></i>
                                                     </button>
                                                 </form>
-                                            </td>
+                                            </td>-->
                                         </tr>
                                     @empty
                                     @endforelse
@@ -156,7 +156,10 @@
     <script>
         $(document).ready(function() {
 
-            $('body').on('click', 'button.destroy', function() {
+            $('form').submit(function(e){
+                $(this).find('button[type="submit"]').attr('disabled',true);
+            });
+            /*$('body').on('click', 'button.destroy', function() {
                 var clickedButton = $(this);
                 swal({
                     title: "هل تريد حقا حذف العنصر ؟",
@@ -174,7 +177,7 @@
                         return false;
                     }
                 });
-            });
+            });*/
         });
     </script>
 @stop

@@ -27,7 +27,7 @@ class CompaniesController extends Controller
         $pageTitle = "الشركات المفوترة";
         $companies = Company::with(['invoicers','supervisors'])->get();
         $users = User::where('is_active',true)->get();
-        return view('einvoice::companies',compact('pageTitle','companies','users'));
+        return view('einvoice::companies.index',compact('pageTitle','companies','users'));
     }
 
     /**
@@ -48,7 +48,8 @@ class CompaniesController extends Controller
             'name_ar'           => 'required|max:190',
             'name_en'           => 'required|max:190',
             'cr_number'         => 'required|max:190',
-            'vat_no'            => 'required|max:190',
+            'vat_no'            => 'required_without:group_vat_no|max:190',
+            'group_vat_no'      => 'required_without:vat_no|max:190',
             'phone_number'      => 'nullable|max:190',
             'fax_number'        => 'nullable|max:190',
             'email'             => 'nullable|email|max:190',
@@ -68,6 +69,7 @@ class CompaniesController extends Controller
             'name_en'       => $request->name_en,
             'cr_number'     => $request->cr_number,
             'vat_no'        => $request->vat_no,
+            'group_vat_no'  => $request->group_vat_no,
             'phone_number'  => $request->phone_number,
             'fax_number'    => $request->fax_number,
             'email'         => $request->email,
