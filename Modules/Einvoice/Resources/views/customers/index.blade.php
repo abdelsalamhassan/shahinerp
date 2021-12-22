@@ -267,7 +267,6 @@
                 $(this).find('button[type="submit"]').attr('disabled',true);
             });
 
-            $('input[name="is_individual"]:checked').trigger('change');
 
             $('input[name="is_individual"]').change(function(){
                 const isIndividual = $('input[name="is_individual"]:checked').val();
@@ -284,6 +283,7 @@
                 }
             });
 
+            $('input[name="is_individual"]:checked').trigger('change');
 
             $('select#company_id').change(function(){
                 const company   = $(this).val();

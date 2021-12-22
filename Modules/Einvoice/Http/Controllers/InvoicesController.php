@@ -21,6 +21,9 @@ use Modules\Einvoice\Entities\Invoice;
 use Modules\Einvoice\Entities\InvoiceItem;
 use Modules\Einvoice\Entities\Notice;
 use Modules\Einvoice\Entities\NoticeItem;
+use Modules\Einvoice\Entities\InvoiceType;
+use Modules\Einvoice\Entities\PaymentType;
+use Modules\Einvoice\Entities\PaymentTerm;
 use Mpdf\Mpdf;
 use NumberToWords\NumberToWords;
 use Modules\Einvoice\Emails\InvoiceIssued;
@@ -46,6 +49,9 @@ class InvoicesController extends Controller
 
         $pageTitle = "الفواتير";
         $companies = Auth::user()->invoicedCompanies;
+        $invTypes     = InvoiceType::all();
+        $payTypes     = PaymentType::all();
+        $payTerms     = PaymentTerm::all();
         $invoices = Invoice::whereHas('customer.customerType.company', function (Builder $query) {
             $query->whereHas('invoicers',function(Builder $filter){
                 $filter->where('invoicer_id',Auth::id());

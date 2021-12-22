@@ -113,8 +113,7 @@ class CompaniesController extends Controller
         }
     }
 
-
-    public function getCompanyUserTypes(Request $request){
+    public function getCompanyDetails(Request $request){
        if(!Auth::user()->hasPermission('Einvoice Companies', 'Read')){
            abort(403);
        }
@@ -134,13 +133,16 @@ class CompaniesController extends Controller
             $company        = Company::findOrFail($request->company_id);
             $customerTypes  = $company->customerTypes;
             $salesmen       = $company->salesmen;
+            $addresses      = $company->address;
+            $identifier     = $company->identifier;
+            $bankAccounts   = $company->bankAccounts;
             if(count($customerTypes)){
                 $status  = 1;
                 $message = 'Data has been retrieved successfully';
             }else{
                 $message = 'Data has not been found';
             }
-            return response()->json(compact(['status','message','customerTypes','salesmen']));
+            return response()->json(compact(['status','message','customerTypes','salesmen','addresses','identifier','bankAccounts']));
         }else{
             abort(404);
         }

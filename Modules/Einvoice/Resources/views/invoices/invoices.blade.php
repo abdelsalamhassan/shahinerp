@@ -30,6 +30,75 @@
                                     @csrf
                                     <div class="row">
                                         <div class="form-group col-md-3">
+                                            <label>عنوان الشركة</label>
+                                            <select name="company_address_id" id="company_address_id" required class="optional"
+                                                    style="direction: ltr" required>
+                                                <option value=""></option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-3">
+                                            <label>معرف أخر للشركة</label>
+                                            <select name="company_identifier_id" id="company_identifier_id" required class="optional"
+                                                    style="direction: ltr" required>
+                                                <option value=""></option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-3">
+                                            <label>نوع الفاتورة</label>
+                                            <select name="invoice_type_id" id="invoice_type_id" required class="optional"
+                                                    style="direction: ltr" required>
+                                                <option value=""></option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-3">
+                                            <label>عنوان العميل</label>
+                                            <select name="customer_address_id" id="customer_address_id" required class="optional"
+                                                    style="direction: ltr" required>
+                                                <option value=""></option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-3">
+                                            <label>إسم الشركة</label>
+                                            <select name="customer_identifier_id" id="customer_identifier_id" required class="optional"
+                                                    style="direction: ltr" required>
+                                                <option value=""></option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-3">
+                                            <label>إسم الشركة</label>
+                                            <select name="payment_type_id" id="payment_type_id" required class="optional"
+                                                    style="direction: ltr" required>
+                                                <option value=""></option>
+                                                @foreach ($payTypes as $payType)
+                                                    <option value="{{ $payType->id }}"
+                                                        {{ old('payment_type_id') == $payType->id ? 'selected' : '' }}>
+                                                        {{ $payType->name_ar }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-3">
+                                            <label>إسم الشركة</label>
+                                            <select name="payment_term_id" id="payment_term_id" required class="optional"
+                                                    style="direction: ltr" required>
+                                                <option value=""></option>
+                                                @foreach ($payTerms as $payTerm)
+                                                    <option value="{{ $payTerm->id }}"
+                                                        {{ old('payment_term_id') == $payTerm->id ? 'selected' : '' }}>
+                                                        {{ $payTerm->name_ar }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-3">
+                                            <label>إسم الشركة</label>
+                                            <select name="company_bank_account_id" id="company_bank_account_id" required class="optional"
+                                                    style="direction: ltr" required>
+                                                <option value=""></option>
+                                            </select>
+                                        </div>
+                                        <!-- *************************************************** -->
+                                        <!-- *************************************************** -->
+                                        <!-- *************************************************** -->
+                                        <div class="form-group col-md-3">
                                             <label>إسم الشركة</label>
                                             <select name="company_id" id="company_id" required class="optional"
                                                 style="direction: ltr" required>
@@ -143,7 +212,6 @@
                                             <th>تاريخ التوريد</th>
                                             <th>قيمة الفاتورة</th>
                                             <th> أضيف بواسطة</th>
-
                                             <th>حالة الفاتورة</th>
                                             <th>الخيارات</th>
                                         </tr>
@@ -258,7 +326,7 @@
                 $('select#salesman2_id').append('<option value=""></option>');
                 if (company) {
                     $.ajax({
-                        url: sys_base_url + '/einvoice/GetCompanyUserTypes',
+                        url: sys_base_url + '/einvoice/GetCompanyDetails',
                         type: 'POST',
                         dataType: 'json',
                         data: {
@@ -337,12 +405,6 @@
                 }
             });
         });
-
-
-        // $('i#add_notice').click(function() {
-        //     $('div#modal_add_notice').modal();
-        // });
-
     </script>
 
 

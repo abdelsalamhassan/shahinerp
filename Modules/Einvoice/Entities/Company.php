@@ -75,15 +75,18 @@ class Company extends Model
 		return $this->hasMany(Product::class);
 	}
 
-     public function address()
+    public function address()
     {
         return $this->morphOne(Address::class,'addressable');
     }
 
-     public function identifier()
+    public function identifier()
     {
         return $this->morphOne(Identifier::class,'identifirable');
     }
 
-
+    public function bankAccounts()
+    {
+        return $this->hasMany(BankAccount::class);
+    }
 }

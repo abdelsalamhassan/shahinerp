@@ -11,7 +11,7 @@
             </div>
             <div class="panel-heading">
                 <div class="pull-left">
-                    <h6 class="panel-title txt-dark">{{__('einvoice::einvoice.addNewService')}}</h6>
+                    <h6 class="panel-title txt-dark">{{__('إضافة مدينة جديدة')}}</h6>
                 </div>
                 <div class="pull-right">
                     <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -43,12 +43,12 @@
                                 </div>
 
                               <div class="form-group col-md-3">
-                                <label for="name_ar">{{ __('الإسم بالعربية')}}</label>
+                                <label for="name_ar">{{ __('إسم المدينة بالعربية')}}</label>
                                 <input type="text" name="city_name_ar" class="form-control input-sm" value="{{ old('city_name_ar') }}">
                               </div>
 
                                 <div class="form-group col-md-3">
-                                    <label for="name_en">{{ __('الإسم بالإنجليزية')}}</label>
+                                    <label for="name_en">{{ __('إسم المدينة بالإنجليزية')}}</label>
                                     <input type="text" name="city_name_en" class="form-control input-sm"
                                         value="{{ old('city_name_en') }}">
                                 </div>
@@ -88,6 +88,8 @@
                                         <th>{{ __('إسم البلد بالإنجليزية')}} </th>
                                         <th> {{ __('إسم المدينة بالعربية')}}</th>
                                         <th> {{ __('إسم المدينة بالإنجليزية')}}</th>
+                                        <th> {{ __('أضيف بواسطة')}}</th>
+                                        <th> {{ __('توقيت الإضافة')}}</th>
                                     </tr>
                                 </thead>
 
@@ -99,6 +101,8 @@
                                             <td>{{$city->country->en_country}}</td>
                                             <td>{{$city->city_name_ar}}</td>
                                             <td>{{$city->city_name_en}}</td>
+                                            <td>{{$city->creator->name}}</td>
+                                            <td style="direction: ltr;">{{$city->created_at}}</td>
                                         </tr>
                                     @empty
                                     @endforelse

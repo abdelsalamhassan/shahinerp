@@ -107,8 +107,11 @@ class CustomersController extends Controller
             'contact_person_email'  => 'required_if:is_individual,0|email|max:190',
         ]);
         $is_dups = Customer::where([
-            'customer_type_id'  => $request->customer_type_id,
             'code'              => $request->code,
+            'customer_type_id'  => $request->customer_type_id,
+        ])->orWhere([
+            'name_ar'           => $request->name_ar,
+            'customer_type_id'  => $request->customer_type_id,
         ])->count();
         if($is_dups){
             return back()->withErrors(['error_msg' => 'تمت إضافة عميل بهذا الكود من قبل'])->withInput($request->input());

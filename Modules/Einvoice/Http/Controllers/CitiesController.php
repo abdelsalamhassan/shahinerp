@@ -23,12 +23,12 @@ class CitiesController extends Controller
            abort(403);
        }
 
-        $pageTitle = "Cities";
+        $pageTitle = "المدن";
 
         $countries = Country::all();
         $cities = City::with('country')->get();
 
-        return view('einvoice::cities', compact('countries', 'pageTitle', 'cities'));
+        return view('einvoice::cities.index', compact('countries', 'pageTitle', 'cities'));
     }
 
     /**
