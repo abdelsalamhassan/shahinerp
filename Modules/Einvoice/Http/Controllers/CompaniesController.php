@@ -41,8 +41,6 @@ class CompaniesController extends Controller
     abort(403);
 }
 
-        /*echo sys_get_temp_dir();
-        dd($_FILES);*/
         $request->validate([
             'code' => 'required|max:190',
             'name_ar'           => 'required|max:190',
@@ -58,6 +56,7 @@ class CompaniesController extends Controller
             'logo'              => 'sometimes|file|mimes:jpeg,jpg,png,bmp,tiff,gif,svg|max:2048',
             'watermark'         => 'sometimes|file|mimes:jpeg,jpg,png,bmp,tiff,gif,svg|max:2048',
             'invoice_serial_start'  => 'required|numeric|integer|min:1',
+            'notice_serial_start'  => 'required|numeric|integer|min:1',
             'invoicers'         => 'required|array|min:1',
             'invoicers.*'       => 'required|integer|exists:users,id',
             'supervisors'       => 'required|array|min:1',
@@ -75,6 +74,7 @@ class CompaniesController extends Controller
             'email'         => $request->email,
             'website'       => $request->website,
             'invoice_serial_start'  => $request->invoice_serial_start,
+            'notice_serial_start'  => $request->notice_serial_start,
             'created_by'    => auth()->user()->id,
         ]);
         if($request->hasFile('logo')){
@@ -113,7 +113,7 @@ class CompaniesController extends Controller
         }
     }
 
-    public function getCompanyDetails(Request $request){
+    public function getCompanyData(Request $request){
        if(!Auth::user()->hasPermission('Einvoice Companies', 'Read')){
            abort(403);
        }
@@ -131,18 +131,20 @@ class CompaniesController extends Controller
             }
 
             $company        = Company::findOrFail($request->company_id);
-            $customerTypes  = $company->customerTypes;
-            $salesmen       = $company->salesmen;
-            $addresses      = $company->address;
-            $identifier     = $company->identifier;
-            $bankAccounts   = $company->bankAccounts;
-            if(count($customerTypes)){
+            $company->load([
+                'customerTypes.customers',
+                'salesmen',
+                'address.city.country',
+                'identifier.identifierType',
+                'bankAccounts.bank'
+            ]);
+            if($company){
                 $status  = 1;
                 $message = 'Data has been retrieved successfully';
             }else{
                 $message = 'Data has not been found';
             }
-            return response()->json(compact(['status','message','customerTypes','salesmen','addresses','identifier','bankAccounts']));
+            return response()->json(compact(['status','message','company']));//,'customerTypes','salesmen','addresses','identifier','bankAccounts'
         }else{
             abort(404);
         }

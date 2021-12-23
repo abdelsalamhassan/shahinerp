@@ -292,7 +292,7 @@
                 $('select#customer_type_id').empty();
                 if(company){
                     $.ajax({
-                        url : sys_base_url+'/einvoice/GetCompanyUserTypes',
+                        url : sys_base_url+'/einvoice/GetCompanyDetails',
                         type: 'POST',
                         dataType: 'json',
                         data: {

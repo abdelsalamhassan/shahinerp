@@ -29,72 +29,6 @@
                                 <form action="{{ url('/einvoice') }}/Invoices" method="post">
                                     @csrf
                                     <div class="row">
-                                        <div class="form-group col-md-3">
-                                            <label>عنوان الشركة</label>
-                                            <select name="company_address_id" id="company_address_id" required class="optional"
-                                                    style="direction: ltr" required>
-                                                <option value=""></option>
-                                            </select>
-                                        </div>
-                                        <div class="form-group col-md-3">
-                                            <label>معرف أخر للشركة</label>
-                                            <select name="company_identifier_id" id="company_identifier_id" required class="optional"
-                                                    style="direction: ltr" required>
-                                                <option value=""></option>
-                                            </select>
-                                        </div>
-                                        <div class="form-group col-md-3">
-                                            <label>نوع الفاتورة</label>
-                                            <select name="invoice_type_id" id="invoice_type_id" required class="optional"
-                                                    style="direction: ltr" required>
-                                                <option value=""></option>
-                                            </select>
-                                        </div>
-                                        <div class="form-group col-md-3">
-                                            <label>عنوان العميل</label>
-                                            <select name="customer_address_id" id="customer_address_id" required class="optional"
-                                                    style="direction: ltr" required>
-                                                <option value=""></option>
-                                            </select>
-                                        </div>
-                                        <div class="form-group col-md-3">
-                                            <label>إسم الشركة</label>
-                                            <select name="customer_identifier_id" id="customer_identifier_id" required class="optional"
-                                                    style="direction: ltr" required>
-                                                <option value=""></option>
-                                            </select>
-                                        </div>
-                                        <div class="form-group col-md-3">
-                                            <label>إسم الشركة</label>
-                                            <select name="payment_type_id" id="payment_type_id" required class="optional"
-                                                    style="direction: ltr" required>
-                                                <option value=""></option>
-                                                @foreach ($payTypes as $payType)
-                                                    <option value="{{ $payType->id }}"
-                                                        {{ old('payment_type_id') == $payType->id ? 'selected' : '' }}>
-                                                        {{ $payType->name_ar }}</option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-                                        <div class="form-group col-md-3">
-                                            <label>إسم الشركة</label>
-                                            <select name="payment_term_id" id="payment_term_id" required class="optional"
-                                                    style="direction: ltr" required>
-                                                <option value=""></option>
-                                                @foreach ($payTerms as $payTerm)
-                                                    <option value="{{ $payTerm->id }}"
-                                                        {{ old('payment_term_id') == $payTerm->id ? 'selected' : '' }}>
-                                                        {{ $payTerm->name_ar }}</option>
-                                                @endforeach
-                                            </select>
-                                        </div>
-                                        <div class="form-group col-md-3">
-                                            <label>إسم الشركة</label>
-                                            <select name="company_bank_account_id" id="company_bank_account_id" required class="optional"
-                                                    style="direction: ltr" required>
-                                                <option value=""></option>
-                                            </select>
-                                        </div>
                                         <!-- *************************************************** -->
                                         <!-- *************************************************** -->
                                         <!-- *************************************************** -->
@@ -158,12 +92,86 @@
                                     </div>
                                     <div class="row">
                                         <div class="form-group col-md-3">
+                                            <label>نوع الفاتورة</label>
+                                            <select name="invoice_type_id" id="invoice_type_id" required class="optional"
+                                                    style="direction: ltr" required>
+                                                <option value=""></option>
+                                                @foreach ($invTypes as $invType)
+                                                    <option value="{{ $invType->id }}"
+                                                        {{ old('invoice_type_id') == $invType->id ? 'selected' : '' }}>
+                                                        {{ $invType->name_ar }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-3">
+                                            <label>طريقة الدفع</label>
+                                            <select name="payment_type_id" id="payment_type_id" required class="optional"
+                                                    style="direction: ltr" required>
+                                                @foreach ($payTypes as $payType)
+                                                    <option value="{{ $payType->id }}"
+                                                        {{ old('payment_type_id') == $payType->id ? 'selected' : '' }}>
+                                                        {{ $payType->name_ar }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-3">
+                                            <label>شروط الدفع</label>
+                                            <select name="payment_term_id" id="payment_term_id" class="optional"
+                                                    style="direction: ltr" required>
+                                                <option value=""></option>
+                                                @foreach ($payTerms as $payTerm)
+                                                    <option value="{{ $payTerm->id }}"
+                                                        {{ old('payment_term_id') == $payTerm->id ? 'selected' : '' }}>
+                                                        {{ $payTerm->name_ar }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-3">
+                                            <label>بيانات الحساب البنكى للشركة</label>
+                                            <select name="company_bank_account_id" id="company_bank_account_id" required class="optional"
+                                                    style="direction: ltr" required>
+                                                <option value=""></option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="form-group col-md-3">
+                                            <label>عنوان الشركة</label>
+                                            <select name="company_address_id" id="company_address_id" required class="optional"
+                                                    style="direction: ltr" required>
+                                                <option value=""></option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-3">
+                                            <label>معرف أخر للشركة</label>
+                                            <select name="company_identifier_id" id="company_identifier_id" required class="optional"
+                                                    style="direction: ltr">
+                                                <option value=""></option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-3">
+                                            <label>عنوان العميل</label>
+                                            <select name="customer_address_id" id="customer_address_id" required class="optional"
+                                                    style="direction: ltr">
+                                                <option value=""></option>
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-3">
+                                            <label>معرف أخر للعميل</label>
+                                            <select name="customer_identifier_id" id="customer_identifier_id" required class="optional"
+                                                    style="direction: ltr">
+                                                <option value=""></option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="form-group col-md-3">
                                             <label class="control-label mb-10 text-left">رقم أمر الشراء</label>
                                             <input name="po_number" type="text" class="form-control input-sm"
                                                 value="{{ old('po_number') }}">
                                         </div>
                                         <div class="form-group col-md-3">
-                                            <label class="control-label mb-10 text-left">رقم أمر التصنيع</label>
+                                            <label class="control-label mb-10 text-left">رقم (العقد / أمر التصنيع)</label>
                                             <input name="fabrication_number" type="text" class="form-control input-sm"
                                                 value="{{ old('fabrication_number') }}">
                                         </div>
@@ -314,6 +322,39 @@
 @section('addScripts')
     <script>
         $(document).ready(function() {
+            $('form').submit(function(e){
+                $(this).find('button[type="submit"]').attr('disabled',true);
+            });
+
+            $('select#payment_type_id').change(function(){
+                const type = parseInt($(this).val());
+                console.log(type);
+                if(type !== 2){
+                    $('select#payment_term_id').val('');
+                    $('select#payment_term_id').attr('required',false);
+                    $('select#payment_term_id option').attr('disabled',true);
+                    $('select#payment_term_id').trigger('change');
+
+                    $('select#company_bank_account_id').val('');
+                    $('select#company_bank_account_id').attr('required',false);
+                    $('select#company_bank_account_id option').attr('disabled',true);
+                    $('select#company_bank_account_id').trigger('change');
+                }else{
+                    $('select#payment_term_id option').attr('disabled',false);
+                    $('select#payment_term_id').trigger('change');
+                    $('select#payment_term_id').val('');
+                    $('select#payment_term_id').attr('required',true);
+                    $('select#payment_term_id').trigger('change');
+
+                    $('select#company_bank_account_id option').attr('disabled',false);
+                    $('select#company_bank_account_id').trigger('change');
+                    $('select#company_bank_account_id').val('');
+                    $('select#company_bank_account_id').attr('required',true);
+                    $('select#company_bank_account_id').trigger('change');
+                }
+            });
+            $('select#payment_type_id').trigger('change');
+
             $('select#company_id').change(function() {
                 const company = $(this).val();
                 const csrf = $('meta[name="csrf-token"]').attr('content');
@@ -324,6 +365,18 @@
                 $('select#salesman_id').append('<option value=""></option>');
                 $('select#salesman2_id').empty();
                 $('select#salesman2_id').append('<option value=""></option>');
+
+                $('select#customer_id').empty();
+                $('select#customer_id').append('<option value=""></option>');
+
+                $('select#company_bank_account_id').empty();
+                $('select#company_bank_account_id').append('<option value=""></option>');
+
+                $('select#company_address_id').empty();
+                $('select#company_address_id').append('<option value=""></option>');
+
+                $('select#company_identifier_id').empty();
+                $('select#company_identifier_id').append('<option value=""></option>');
                 if (company) {
                     $.ajax({
                         url: sys_base_url + '/einvoice/GetCompanyDetails',
@@ -338,19 +391,58 @@
                         },
                         success: function(result) {
                             if (result.status) {
-                                for (idx in result.customerTypes) {
-                                    $('select#customer_type_id').append('<option value="' +
-                                        result.customerTypes[idx].id + '">' + result
-                                        .customerTypes[idx].name_ar + '</option>');
+                                for (idx in result.company.customer_types) {
+                                    $('select#customer_type_id').append('<option value="'
+                                        + result.company.customer_types[idx].id + '"'+ (idx===0?' selected':'')+ '>'
+                                        + result.company.customer_types[idx].name_ar
+                                        + '</option>');
                                 }
-                                for (idx in result.salesmen) {
-                                    $('select#salesman_id').append('<option value="' + result
-                                        .salesmen[idx].id + '">' + result.salesmen[idx]
-                                        .name_ar + '</option>');
-                                    $('select#salesman2_id').append('<option value="' + result
-                                        .salesmen[idx].id + '">' + result.salesmen[idx]
-                                        .name_ar + '</option>');
+                                if (typeof(result.company.customer_types[0])!= "undefined" && typeof(result.company.customer_types[0].customers)!= "undefined") {
+                                    for (idx in result.company.customer_types[0].customers) {
+                                        $('select#customer_id').append('<option value="'
+                                            + result.company.customer_types[0].customers[idx].id + '">'
+                                            + result.company.customer_types[0].customers[idx].name_ar
+                                            + '</option>');
+                                    }
                                 }
+                                for (idx in result.company.bank_accounts) {
+                                    $('select#company_bank_account_id').append('<option value="'
+                                        + result.company.bank_accounts[idx].id + '">'
+                                        + result.company.bank_accounts[idx].bank.name_ar + ' : '
+                                        + result.company.bank_accounts[idx].account_iban
+                                        + '</option>');
+                                }
+                                for (idx in result.company.salesmen) {
+                                    $('select#salesman_id').append('<option value="'
+                                        + result.company.salesmen[idx].id + '">'
+                                        + result.company.salesmen[idx].name_ar + '</option>');
+                                    $('select#salesman2_id').append('<option value="'
+                                        + result.company.salesmen[idx].id + '">'
+                                        + result.company.salesmen[idx].name_ar
+                                        + '</option>');
+                                }
+
+                                if (result.company.address ) {
+                                    $('select#company_address_id').append('<option value="' +
+                                        result.company.address.id + '">'
+                                        + result.company.address.po_box_number+ ' '
+                                        + result.company.address.city.city_name_ar+ ', '
+                                        + result.company.address.postal_code+ ' '
+                                        + result.company.address.district_name+ ', '
+                                        + result.company.address.street_name+ ', '
+                                        + result.company.address.building_number
+                                        + '</option>');
+                                }
+
+                                if (result.company.identifier) {
+                                    $('select#company_identifier_id').append('<option value="' +
+                                        result.company.identifier.id + '">'
+                                        + result.company.identifier.identifier_type.name_ar+ ' : '
+                                        + result.company.identifier.value
+                                        + '</option>');
+                                }
+
+                                $('select#payment_type_id').trigger('change');
                             } else {
                                 showError('Error', result.message);
                             }
@@ -365,6 +457,7 @@
                     });
                 }
             });
+
             $('select#customer_type_id').change(function() {
                 const type = $(this).val();
                 const csrf = $('meta[name="csrf-token"]').attr('content');
@@ -404,12 +497,78 @@
                     });
                 }
             });
+
+            $('select#customer_id').change(function() {
+                const customer = $(this).val();
+                const csrf = $('meta[name="csrf-token"]').attr('content');
+                const blockElm = $(this).closest('div.form-wrap');
+                $('select#customer_address_id').empty();
+                $('select#customer_address_id').append('<option value=""></option>');
+                $('select#customer_identifier_id').empty();
+                $('select#customer_identifier_id').append('<option value=""></option>');
+                if (customer) {
+                    $.ajax({
+                        url: sys_base_url + '/einvoice/GetCustomerDetails',
+                        type: 'POST',
+                        dataType: 'json',
+                        data: {
+                            _token: csrf,
+                            customer_id: customer
+                        },
+                        beforeSend: function() {
+                            blockElement(blockElm);
+                        },
+                        success: function(result) {
+                            if (result.status) {
+
+                                if (result.customer.address ) {
+                                    $('select#customer_address_id').append('<option value="' +
+                                        result.customer.address.id + '">'
+                                        + result.customer.address.po_box_number+ ' '
+                                        + result.customer.address.city.city_name_ar+ ', '
+                                        + result.customer.address.postal_code+ ' '
+                                        + result.customer.address.district_name+ ', '
+                                        + result.customer.address.street_name+ ', '
+                                        + result.customer.address.building_number
+                                        + '</option>');
+                                }
+
+                                if (result.customer.identifier) {
+                                    $('select#customer_identifier_id').append('<option value="' +
+                                        result.customer.identifier.id + '">'
+                                        + result.customer.identifier.identifier_type.name_ar+ ' : '
+                                        + result.customer.identifier.value
+                                        + '</option>');
+                                }
+
+                                $('select#invoice_type_id option').attr('selected',false);
+                                $('select#invoice_type_id').trigger('change');
+                                $('select#invoice_type_id option').attr('disabled',true);
+                                $('select#invoice_type_id').trigger('change');
+                                $('select#invoice_type_id option[value="'+(result.customer.is_individual?'2':'1')+'"]').attr('selected',true);
+                                $('select#invoice_type_id').trigger('change');
+                                $('select#invoice_type_id option[value="'+(result.customer.is_individual?'2':'1')+'"]').attr('disabled',false);
+                                $('select#invoice_type_id').trigger('change');
+                                if(!result.customer.is_individual){
+                                }else{
+                                    $('select#customer_address_id').attr('required',true);
+                                }
+                            } else {
+                                showError('Error', result.message);
+                            }
+                        },
+                        error: function(reqObject, errStatus, errThrown) {
+                            showError('Unexpected Error', 'Code(' + errStatus + ') : ' +
+                                errThrown + ', Please Contact System Admin.');
+                        },
+                        complete: function() {
+                            $(blockElm).unblock();
+                        }
+                    });
+                }
+            });
+
+
         });
     </script>
-
-
-
-
-
-
 @endsection

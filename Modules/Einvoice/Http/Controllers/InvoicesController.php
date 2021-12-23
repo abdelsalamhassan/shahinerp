@@ -47,12 +47,12 @@ class InvoicesController extends Controller
             abort(403);
         }
 
-        $pageTitle = "الفواتير";
-        $companies = Auth::user()->invoicedCompanies;
-        $invTypes     = InvoiceType::all();
-        $payTypes     = PaymentType::all();
-        $payTerms     = PaymentTerm::all();
-        $invoices = Invoice::whereHas('customer.customerType.company', function (Builder $query) {
+        $pageTitle  = "الفواتير";
+        $companies  = Auth::user()->invoicedCompanies;
+        $invTypes   = InvoiceType::all();
+        $payTypes   = PaymentType::all();
+        $payTerms   = PaymentTerm::all();
+        $invoices   = Invoice::whereHas('customer.customerType.company', function (Builder $query) {
             $query->whereHas('invoicers',function(Builder $filter){
                 $filter->where('invoicer_id',Auth::id());
             });
@@ -64,7 +64,7 @@ class InvoicesController extends Controller
         if (Auth::user()->groups()->where('group_name','System Administrator')->count()) {
             $invoices = Invoice::with(['customer.customerType.company'])->get();
         }
-        return view('einvoice::invoices.invoices', compact('pageTitle','companies','invoices'));
+        return view('einvoice::invoices.invoices', compact('pageTitle','companies','invoices','invTypes','payTypes','payTerms'));
     }
 
     /**
@@ -74,6 +74,7 @@ class InvoicesController extends Controller
      */
     public function store(Request $request)
     {
+        dd($request->all());
         if (!Auth::user()->hasPermission('Einvoice Invoices', 'Create')) {
             abort(403);
         }

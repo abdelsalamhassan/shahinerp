@@ -121,7 +121,9 @@
 @section('addCustomScripts')
     <script>
         $(document).ready(function() {
-
+            $('form').submit(function(e){
+                $(this).find('button[type="submit"]').attr('disabled',true);
+            });
         });
     </script>
 @stop

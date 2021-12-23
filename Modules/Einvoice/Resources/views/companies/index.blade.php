@@ -76,14 +76,8 @@
                                         <input name="invoice_serial_start" type="number" class="form-control input-sm" value="{{ old('invoice_serial_start') }}" required>
                                     </div>
                                     <div class="form-group col-md-3">
-                                        <label class="control-label mb-10 text-left">مسؤولى الفوترة</label>
-                                        <select name="invoicers[]" id="invoicers" multiple class="optional" required >
-                                            <option value=""></option>
-                                            @forelse($users as $user)
-                                                <option value="{{$user->id}}" @if($user->id == old('invoice_user')) selected @endif>{{$user->name }}</option>
-                                            @empty
-                                            @endforelse
-                                        </select>
+                                        <label class="control-label mb-10 text-left">بداية مسلسل الإشعارات</label>
+                                        <input name="notice_serial_start" type="number" class="form-control input-sm" value="{{ old('notice_serial_start') }}" required>
                                     </div>
                                 </div>
                                 <div class="row">
@@ -99,6 +93,18 @@
                                         <label class="control-label mb-10 text-left">علامة مائية</label>
                                         <input type="file" name="watermark" id="watermark" class="form-control">
                                     </div>
+                                </div>
+                                <div class="row">
+                                    <div class="form-group col-md-3">
+                                        <label class="control-label mb-10 text-left">مسؤولى الفوترة</label>
+                                        <select name="invoicers[]" id="invoicers" multiple class="optional" required >
+                                            <option value=""></option>
+                                            @forelse($users as $user)
+                                                <option value="{{$user->id}}" @if($user->id == old('invoice_user')) selected @endif>{{$user->name }}</option>
+                                            @empty
+                                            @endforelse
+                                        </select>
+                                    </div>
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">مسؤولى الشركة</label>
                                         <select name="supervisors[]" id="supervisors" multiple class="optional" required>
@@ -109,8 +115,6 @@
                                             @endforelse
                                         </select>
                                     </div>
-                                </div>
-                                <div class="row">
                                     <div class="form-group mt-30 col-md-3">
                                         <button type="submit" class="btn btn-primary btn-icon-anim">
                                             <i class="fa fa-floppy-o"></i>
@@ -159,6 +163,7 @@
                                         <th>شعار رمز</th>
                                         <th>علامة مائية</th>
                                         <th>مسلل الفواتير</th>
+                                        <th>مسلل الإشعارات</th>
                                         <th>مسؤولى الفوترة</th>
                                         <th>مسؤولى الشركة</th>
                                     </tr>
@@ -179,6 +184,7 @@
                                             <td>@if($company->logo) <img style="width:45px!important;height:45px;"   src="{{url(Storage::url($company->logo))}}" alt="">@endif</td>
                                             <td>@if($company->watermark) <img style="max-width:200px!important;max-height:150px;" src="{{url(Storage::url($company->watermark))}}" alt="">@endif</td>
                                             <td>{{$company->invoice_serial_start}}</td>
+                                            <td>{{$company->notice_serial_start}}</td>
                                             <td>{{$company->invoicers()->pluck('name')->implode(' - ')}}</td>
                                             <td>{{$company->supervisors()->pluck('name')->implode(' - ')}}</td>
                                         </tr>

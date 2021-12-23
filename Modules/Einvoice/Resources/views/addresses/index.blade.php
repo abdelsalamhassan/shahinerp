@@ -36,14 +36,19 @@
                                     <select name="addressable_type" id="addressable_type"  class="optional"
                                         style="direction: ltr">
                                         <option value=""></option>
-                                        <option value="1">{{__('einvoice::einvoice.Company')}}</option>
-                                        <option value="0">{{__('einvoice::einvoice.Customer')}}</option>
+
+                                        @if (Auth::user()->groups()->where('group_name','System Administrator')->count())
+                                            <option value="1">{{__('einvoice::einvoice.Company')}}</option>
+                                            <option value="0">{{__('einvoice::einvoice.Customer')}}</option>
+                                        @elseif(Auth::user()->invoicedCompanies)
+                                            <option value="0">{{__('einvoice::einvoice.Customer')}}</option>
+                                        @endif
 
                                     </select>
                                 </div>
 
                                 <div class="form-group col-md-4">
-                                    <label>{{__('einvoice::einvoice.addressable_id')}}</label>
+                                    <label>{{__('الجهة المعنونة')}}</label>
                                     <select name="addressable_id" id="addressable_id"  class="optional"
                                         style="direction: ltr">
                                         <option value=""></option>
@@ -101,21 +106,12 @@
                                     <input type="text" name="additional_no" class="form-control input-sm"
                                         value="{{ old('additional_no') }}">
                                 </div>
-
                                 <div class="form-group col-md-4">
                                     <label for="po_box_number ">{{__('einvoice::einvoice.po_box_number')}} </label>
                                     <input type="text" name="po_box_number" class="form-control input-sm"
                                         value="{{ old('po_box_number') }}">
                                 </div>
-
-                                <div class="form-group col-md-4">
-                                    <label for="other_ref_id">{{__('einvoice::einvoice.other_ref_id')}}</label>
-                                    <input type="text" name="other_ref_id" class="form-control input-sm"
-                                        value="{{ old('other_ref_id') }}">
-                                </div>
-
                                 <div class="form-group pt-20 col-md-4">
-
                                     <button type="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button">
                                       {{__('einvoice::einvoice.add')}}
                                     </button>
@@ -167,9 +163,9 @@
                                         <th> {{__('einvoice::einvoice.building_number')}}</th>
                                         <th> {{__('einvoice::einvoice.postal_code')}}</th>
                                         <th> {{__('einvoice::einvoice.po_box_number')}}</th>
-                                        <th> {{__('einvoice::einvoice.other_ref_id')}}</th>
-                                        {{-- <th>Added By</th> --}}
-                                        <th> {{__('einvoice::einvoice.options')}}</th>
+                                        <th> {{ __('أضيف بواسطة')}}</th>
+                                        <th> {{ __('توقيت الإضافة')}}</th>
+{{--                                        <th> {{__('einvoice::einvoice.options')}}</th>--}}
                                     </tr>
                                 </thead>
 
@@ -185,10 +181,10 @@
                                         <td>{{$addrese-> building_number}}</td>
                                         <td>{{$addrese-> postal_code}}</td>
                                         <td>{{$addrese-> po_box_number}}</td>
-                                        <td>{{$addrese-> other_ref_id}}</td>
-                                        {{-- <td>{{$addrese->user->name}}</td> --}}
+                                        <td>{{$addrese->creator->name}}</td>
+                                        <td style="direction: ltr;">{{$addrese->created_at}}</td>
 
-                                            <td>
+<!--                                            <td>
 
                                                 <a href="{{ url('/einvoice') }}/addresses/{{ $addrese->id }}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
@@ -204,7 +200,7 @@
                                                         <i class="fa fa-trash"></i>
                                                     </button>
                                                 </form>
-                                            </td>
+                                            </td>-->
                                         </tr>
                                     @empty
                                     @endforelse

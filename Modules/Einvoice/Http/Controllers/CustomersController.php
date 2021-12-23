@@ -106,15 +106,16 @@ class CustomersController extends Controller
             'contact_person_phone'  => 'required_if:is_individual,0|string|max:190',
             'contact_person_email'  => 'required_if:is_individual,0|email|max:190',
         ]);
-        $is_dups = Customer::where([
+        $is_code_dups = Customer::where([
             'code'              => $request->code,
             'customer_type_id'  => $request->customer_type_id,
-        ])->orWhere([
+        ])->count();
+        $is_name_dups = Customer::Where([
             'name_ar'           => $request->name_ar,
             'customer_type_id'  => $request->customer_type_id,
         ])->count();
-        if($is_dups){
-            return back()->withErrors(['error_msg' => 'تمت إضافة عميل بهذا الكود من قبل'])->withInput($request->input());
+        if($is_code_dups || $is_name_dups){
+            return back()->withErrors(['error_msg' => 'تمت إضافة هذا العميل من قبل'])->withInput($request->input());
         }
         $customer = new Customer([
             'customer_type_id'  => $request->customer_type_id,
@@ -183,6 +184,39 @@ class CustomersController extends Controller
                 $message = 'Data has not been found';
             }
             return response()->json(compact(['status','message','customers']));
+        }else{
+            abort(404);
+        }
+    }
+    public function getCustomerData(Request $request){
+       if(!Auth::user()->hasPermission('Einvoice Customers','Read')){
+           abort(403);
+       }
+        if($request->ajax()){
+            $status     = 0;
+            $message    = '';
+
+            $validator = Validator::make($request->all(), [
+                'customer_id' => 'required|integer|exists:customers,id'
+            ]);
+            if($validator->fails()){
+                $message    = 'Invalid Input Data';
+                $errors     = $validator->errors();
+                return response()->json(compact(['status','message','errors']));
+            }
+
+            $customer   = Customer::findOrFail($request->customer_id);
+            $customer->load([
+                'address.city.country',
+                'identifier.identifierType'
+            ]);
+            if($customer){
+                $status  = 1;
+                $message = 'Data has been retrieved successfully';
+            }else{
+                $message = 'Data has not been found';
+            }
+            return response()->json(compact(['status','message','customer']));
         }else{
             abort(404);
         }

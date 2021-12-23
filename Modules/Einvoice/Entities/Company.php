@@ -28,6 +28,7 @@ class Company extends Model
 		'watermark',
 		'invoice_template',
 		'invoice_serial_start',
+		'notice_serial_start',
 		'invoice_user',
 		'created_by',
 		'updated_by'

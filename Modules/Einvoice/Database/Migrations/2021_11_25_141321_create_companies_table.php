@@ -30,6 +30,7 @@ class CreateCompaniesTable extends Migration
             $table->string('watermark')->nullable()->default(null);
             $table->string('invoice_template')->nullable()->default(null);
             $table->integer('invoice_serial_start')->default(1);
+            $table->integer('notice_serial_start')->default(1);
             $table->integer('created_by')->unsigned();
             $table->integer('updated_by')->unsigned()->nullable()->default(null);
             $table->timestamps();

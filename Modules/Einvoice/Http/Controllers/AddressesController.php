@@ -56,12 +56,11 @@ class AddressesController extends Controller
 
         $request->validate([
             'addressable_id' => [ 'required',
-            function ($attribute, $value, $fail) {
-
-            if (!DB::table('companies')->where('id', $value)->exists() || !DB::table('customers')->where('id', $value)->exists()) {
-                return $fail("The provided $attribute is not valid.");
-            }
-        }],
+            function ($attribute, $value, $fail) use ($request) {
+                if (($request->addressable_type == 1 && !DB::table('companies')->where('id', $value)->exists()) || ($request->addressable_type == 10 && !DB::table('customers')->where('id', $value)->exists())) {
+                    return $fail("The provided $attribute is not valid.");
+                }
+            }],
             'addressable_type' => 'required',
             'country_id' => 'required|exists:countries,id',
             'city_id' => 'required|exists:cities,id',
@@ -70,8 +69,7 @@ class AddressesController extends Controller
             'building_number' => 'required',
             'postal_code' => 'required',
             'additional_no' => 'required',
-            'po_box_number' => 'required',
-            'other_ref_id' => 'required',
+            'po_box_number' => 'required'
 
         ]);
         $addresses = new Address();
@@ -87,13 +85,21 @@ class AddressesController extends Controller
         $addresses->postal_code = $request->postal_code;
         $addresses->additional_no = $request->additional_no;
         $addresses->po_box_number = $request->po_box_number;
-        $addresses->other_ref_id = $request->other_ref_id;
         $addresses->created_by = Auth::id();
 
         if ($request->addressable_type == 1) {
             $addresses->addressable_type = "Company";
         } elseif ($addresses->addressable_type == 0) {
             $addresses->addressable_type = "Customer";
+        }
+
+        $exists = Address::where([
+            'addressable_id'=>$addresses->addressable_id,
+            'addressable_type'=>$addresses->addressable_type,
+        ])->count();
+
+        if ($exists){
+            return back()->withErrors(['error_msg'=> 'تمت إضافة عنوان سابق للجهة المعنونة'])->withInput($request->input());
         }
 
         if ($addresses->save()) {
@@ -162,6 +168,9 @@ class AddressesController extends Controller
                      $filter->where('invoicer_id',Auth::id());
                  });
              })->get();
+        }
+        if (Auth::user()->groups()->where('group_name','System Administrator')->count()) {
+            $addressable_type = $request->addressable_type?Company::all():Customer::all();
         }
 
         return response()->json($addressable_type);

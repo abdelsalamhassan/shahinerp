@@ -44,7 +44,7 @@ Route::prefix('einvoice')->middleware(['auth', 'isActive'])->group(function () {
     //<editor-fold>
     Route::get('Companies', 'CompaniesController@index');
     Route::post('Companies', 'CompaniesController@store');
-    Route::post('GetCompanyDetails', 'CompaniesController@getCompanyDetails');
+    Route::post('GetCompanyDetails', 'CompaniesController@getCompanyData');
     //</editor-fold>
 
     /*Customers*/
@@ -52,6 +52,7 @@ Route::prefix('einvoice')->middleware(['auth', 'isActive'])->group(function () {
     Route::get('Customers', 'CustomersController@index');
     Route::post('Customers', 'CustomersController@store');
     Route::post('GetCustomers', 'CustomersController@getCustomersByType');
+    Route::post('GetCustomerDetails', 'CustomersController@getCustomerData');
     //</editor-fold>
 
     /*Invoices*/
