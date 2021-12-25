@@ -29,9 +29,6 @@
                                 <form action="{{ url('/einvoice') }}/Invoices" method="post">
                                     @csrf
                                     <div class="row">
-                                        <!-- *************************************************** -->
-                                        <!-- *************************************************** -->
-                                        <!-- *************************************************** -->
                                         <div class="form-group col-md-3">
                                             <label>إسم الشركة</label>
                                             <select name="company_id" id="company_id" required class="optional"
@@ -69,7 +66,7 @@
                                     <div class="row">
                                         <div class="form-group col-md-3">
                                             <label class="control-label mb-10 text-left">رقم ألفا للفاتورة</label>
-                                            <input name="alpha_serial_number" type="text" class="form-control input-sm"
+                                            <input name="alpha_serial_number" required type="text" class="form-control input-sm"
                                                 value="{{ old('alpha_serial_number') }}">
                                         </div>
                                         <div class="form-group col-md-3">
@@ -80,7 +77,7 @@
                                         <div class="form-group col-md-3">
                                             <label class="control-label mb-10 text-left">تاريخ التوريد</label>
                                             <input name="supply_date" type="date" class="form-control input-sm"
-                                                value="{{ old('supply_date') }}">
+                                                value="{{ old('supply_date')?:date('Y-m-d') }}">
                                         </div>
                                         <div class="form-group col-md-3">
                                             <label>إسم البائع</label>
@@ -92,9 +89,9 @@
                                     </div>
                                     <div class="row">
                                         <div class="form-group col-md-3">
-                                            <label>نوع الفاتورة</label>
+                                            <label>نوع الفاتورةالضريبى</label>
                                             <select name="invoice_type_id" id="invoice_type_id" required class="optional"
-                                                    style="direction: ltr" required>
+                                                    style="direction: ltr" disabled>
                                                 <option value=""></option>
                                                 @foreach ($invTypes as $invType)
                                                     <option value="{{ $invType->id }}"
@@ -128,9 +125,35 @@
                                         </div>
                                         <div class="form-group col-md-3">
                                             <label>بيانات الحساب البنكى للشركة</label>
-                                            <select name="company_bank_account_id" id="company_bank_account_id" required class="optional"
+                                            <select name="company_bank_account_id" id="company_bank_account_id" class="optional"
                                                     style="direction: ltr" required>
                                                 <option value=""></option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="form-group col-md-6">
+                                            <label>نوع الإصدار</label>
+                                            <select name="invoice_issue_types[]" id="invoice_issue_types" multiple class="optional"
+                                                    style="direction: ltr" >
+                                                <option value=""></option>
+                                                @foreach ($issTypes as $issType)
+                                                    <option value="{{ $issType->id }}"
+                                                        {{ old('invoice_issue_types') && in_array($issType->id, old('invoice_issue_types')) ? 'selected' : '' }}>
+                                                        {{ $issType->name_ar }}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-6">
+                                            <label>أنواع العمليات</label>
+                                            <select name="invoice_transaction_types[]" id="invoice_transaction_types" multiple class="optional"
+                                                    style="direction: ltr">
+                                                <option value=""></option>
+                                                @foreach ($transTypes as $transType)
+                                                    <option value="{{ $transType->id }}"
+                                                        {{ old('invoice_transaction_types') && in_array($transType->id,old('invoice_transaction_types')) ? 'selected' : '' }}>
+                                                        {{ $transType->name_ar }}</option>
+                                                @endforeach
                                             </select>
                                         </div>
                                     </div>
@@ -144,21 +167,21 @@
                                         </div>
                                         <div class="form-group col-md-3">
                                             <label>معرف أخر للشركة</label>
-                                            <select name="company_identifier_id" id="company_identifier_id" required class="optional"
+                                            <select name="company_identifier_id" id="company_identifier_id" class="optional"
                                                     style="direction: ltr">
                                                 <option value=""></option>
                                             </select>
                                         </div>
                                         <div class="form-group col-md-3">
                                             <label>عنوان العميل</label>
-                                            <select name="customer_address_id" id="customer_address_id" required class="optional"
+                                            <select name="customer_address_id" id="customer_address_id" class="optional"
                                                     style="direction: ltr">
                                                 <option value=""></option>
                                             </select>
                                         </div>
                                         <div class="form-group col-md-3">
                                             <label>معرف أخر للعميل</label>
-                                            <select name="customer_identifier_id" id="customer_identifier_id" required class="optional"
+                                            <select name="customer_identifier_id" id="customer_identifier_id" class="optional"
                                                     style="direction: ltr">
                                                 <option value=""></option>
                                             </select>
@@ -332,24 +355,22 @@
                 if(type !== 2){
                     $('select#payment_term_id').val('');
                     $('select#payment_term_id').attr('required',false);
-                    $('select#payment_term_id option').attr('disabled',true);
+                    $('select#payment_term_id').attr('disabled',true);
                     $('select#payment_term_id').trigger('change');
 
                     $('select#company_bank_account_id').val('');
                     $('select#company_bank_account_id').attr('required',false);
-                    $('select#company_bank_account_id option').attr('disabled',true);
+                    $('select#company_bank_account_id').attr('disabled',true);
                     $('select#company_bank_account_id').trigger('change');
                 }else{
-                    $('select#payment_term_id option').attr('disabled',false);
-                    $('select#payment_term_id').trigger('change');
-                    $('select#payment_term_id').val('');
                     $('select#payment_term_id').attr('required',true);
+                    $('select#payment_term_id').attr('disabled',false);
+                    $('select#payment_term_id').val('');
                     $('select#payment_term_id').trigger('change');
 
-                    $('select#company_bank_account_id option').attr('disabled',false);
-                    $('select#company_bank_account_id').trigger('change');
-                    $('select#company_bank_account_id').val('');
                     $('select#company_bank_account_id').attr('required',true);
+                    $('select#company_bank_account_id').attr('disabled',false);
+                    $('select#company_bank_account_id').val('');
                     $('select#company_bank_account_id').trigger('change');
                 }
             });
@@ -377,6 +398,9 @@
 
                 $('select#company_identifier_id').empty();
                 $('select#company_identifier_id').append('<option value=""></option>');
+
+                $('select#invoice_type_id').val('');
+                $('select#invoice_type_id').trigger('change');
                 if (company) {
                     $.ajax({
                         url: sys_base_url + '/einvoice/GetCompanyDetails',
@@ -464,6 +488,9 @@
                 const blockElm = $(this).closest('div.form-wrap');
                 $('select#customer_id').empty();
                 $('select#customer_id').append('<option value=""></option>');
+
+                $('select#invoice_type_id').val('');
+                $('select#invoice_type_id').trigger('change');
                 if (type) {
                     $.ajax({
                         url: sys_base_url + '/einvoice/GetCustomers',
@@ -541,16 +568,15 @@
                                         + '</option>');
                                 }
 
-                                $('select#invoice_type_id option').attr('selected',false);
-                                $('select#invoice_type_id').trigger('change');
-                                $('select#invoice_type_id option').attr('disabled',true);
-                                $('select#invoice_type_id').trigger('change');
-                                $('select#invoice_type_id option[value="'+(result.customer.is_individual?'2':'1')+'"]').attr('selected',true);
-                                $('select#invoice_type_id').trigger('change');
-                                $('select#invoice_type_id option[value="'+(result.customer.is_individual?'2':'1')+'"]').attr('disabled',false);
-                                $('select#invoice_type_id').trigger('change');
-                                if(!result.customer.is_individual){
+                                if(result.customer.is_individual){
+                                    $('select#invoice_type_id').val(2);
+                                    $('select#invoice_type_id').trigger('change');
+
+                                    $('select#customer_address_id').attr('required',false);
                                 }else{
+                                    $('select#invoice_type_id').val(1);
+                                    $('select#invoice_type_id').trigger('change');
+
                                     $('select#customer_address_id').attr('required',true);
                                 }
                             } else {

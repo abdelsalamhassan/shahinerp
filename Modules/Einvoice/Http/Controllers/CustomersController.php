@@ -50,6 +50,7 @@ class CustomersController extends Controller
         if (Auth::user()->groups()->where('group_name','System Administrator')->count()) {
             $iCustomers = Customer::whereHas('individualCustomer')->with(['customerType.company','individualCustomer'])->get();
             $bCustomers = Customer::whereHas('businessCustomer')->with(['customerType.company','businessCustomer'])->get();
+            $companies= Company::all();
         }
         return view('einvoice::customers.index',compact('pageTitle','companies','iCustomers','bCustomers'));
     }

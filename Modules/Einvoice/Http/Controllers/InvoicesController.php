@@ -3,6 +3,7 @@
 namespace Modules\Einvoice\Http\Controllers;
 
 use Carbon\Carbon;
+use chillerlan\QRCode\QRCode;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -14,16 +15,22 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 use Modules\Einvoice\Entities\Company;
 use Modules\Einvoice\Entities\Currency;
 use Modules\Einvoice\Entities\Customer;
 use Modules\Einvoice\Entities\Invoice;
 use Modules\Einvoice\Entities\InvoiceItem;
+use Modules\Einvoice\Entities\InvoiceMail;
+use Modules\Einvoice\Entities\IssueType;
 use Modules\Einvoice\Entities\Notice;
 use Modules\Einvoice\Entities\NoticeItem;
 use Modules\Einvoice\Entities\InvoiceType;
 use Modules\Einvoice\Entities\PaymentType;
 use Modules\Einvoice\Entities\PaymentTerm;
+use Modules\Einvoice\Entities\Product;
+use Modules\Einvoice\Entities\Service;
+use Modules\Einvoice\Entities\TransactionType;
 use Mpdf\Mpdf;
 use NumberToWords\NumberToWords;
 use Modules\Einvoice\Emails\InvoiceIssued;
@@ -50,6 +57,8 @@ class InvoicesController extends Controller
         $pageTitle  = "الفواتير";
         $companies  = Auth::user()->invoicedCompanies;
         $invTypes   = InvoiceType::all();
+        $issTypes   = IssueType::all();
+        $transTypes = TransactionType::all();
         $payTypes   = PaymentType::all();
         $payTerms   = PaymentTerm::all();
         $invoices   = Invoice::whereHas('customer.customerType.company', function (Builder $query) {
@@ -63,8 +72,9 @@ class InvoicesController extends Controller
 
         if (Auth::user()->groups()->where('group_name','System Administrator')->count()) {
             $invoices = Invoice::with(['customer.customerType.company'])->get();
+            $companies = Company::all();
         }
-        return view('einvoice::invoices.invoices', compact('pageTitle','companies','invoices','invTypes','payTypes','payTerms'));
+        return view('einvoice::invoices.invoices', compact('pageTitle','companies','invoices','invTypes','payTypes','payTerms','issTypes','transTypes'));
     }
 
     /**
@@ -74,44 +84,79 @@ class InvoicesController extends Controller
      */
     public function store(Request $request)
     {
-        dd($request->all());
+//        dd($request->all());
         if (!Auth::user()->hasPermission('Einvoice Invoices', 'Create')) {
             abort(403);
         }
 
         $request->validate([
-            'company_id'            => 'required|integer|exists:companies,id',
-            'customer_id'           => 'required|integer|exists:customers,id',
-            'salesman_id'           => 'nullable|integer|exists:salesmen,id',
-            'salesman2_id'          => 'nullable|integer|exists:salesmen,id',
-            'alpha_serial_number'   => 'nullable|string|max:190',
-            'po_number'             => 'nullable|string|max:190',
-            'fabrication_number'    => 'nullable|string|max:190',
-            'issue_date'            => 'required|date',
-            'supply_date'           => 'required|date'
+            'company_id'                => 'required|integer|exists:companies,id',
+            'customer_id'               => 'required|integer|exists:customers,id',
+            'salesman_id'               => 'nullable|integer|exists:salesmen,id',
+            'alpha_serial_number'       => 'required|string|max:190',
+            'issue_date'                => 'required|date',
+            'supply_date'               => 'nullable|date',
+            'salesman2_id'              => 'nullable|integer|exists:salesmen,id',
+            'payment_type_id'           => 'required|integer|exists:payment_types,id',
+            'payment_term_id'           => 'required_if:payment_type_id,2|integer|exists:payment_terms,id',
+            'company_bank_account_id'   => 'required_if:payment_type_id,2|integer|exists:bank_accounts,id',
+
+            'invoice_issue_types'           => 'nullable|array|min:1',
+            'invoice_issue_types.*'         => 'nullable|integer|exists:issue_types,id',
+            'invoice_transaction_types'     => 'nullable|array|min:1',
+            'invoice_transaction_types.*'   => 'nullable|integer|exists:transaction_types,id',
+
+            'company_address_id'        => 'required|integer|exists:addresses,id',
+            'company_identifier_id'     => 'nullable|integer|exists:identifiers,id',
+            'customer_address_id'       => [
+                'nullable',
+                Rule::requiredIf(function () use ($request) {
+                    return !(Customer::find($request->customer_id)->is_individual);
+                }),
+                'integer',
+                'exists:addresses,id',
+            ],
+            'customer_identifier_id'    => 'nullable|integer|exists:identifiers,id',
+            'po_number'                 => 'nullable|string|max:190',
+            'fabrication_number'        => 'nullable|string|max:190'
         ]);
 
         $invoice = new Invoice([
-            'company_id'            => $request->company_id,
-            'customer_id'           => $request->customer_id,
-            'salesman_id'           => $request->salesman_id,
-            'salesman2_id'          => $request->salesman2_id,
-            'alpha_serial_number'   => $request->alpha_serial_number,
-            'po_number'             => $request->po_number,
-            'fabrication_number'    => $request->fabrication_number,
-            'issue_date'            => $request->issue_date,
-            'supply_date'           => $request->supply_date,
-            'created_by'            => auth()->user()->id,
+            'company_id'                => $request->company_id,
+            'customer_id'               => $request->customer_id,
+            'salesman_id'               => $request->salesman_id,
+            'alpha_serial_number'       => $request->alpha_serial_number,
+            'issue_date'                => Carbon::now()->toDateString(),//$request->issue_date,
+            'supply_date'               => $request->supply_date?:Carbon::now()->toDateString(),
+            'salesman2_id'              => $request->salesman2_id,
+            'payment_type_id'           => $request->payment_type_id,
+            'payment_term_id'           => $request->payment_term_id,
+            'company_bank_account_id'   => $request->company_bank_account_id,
+            'company_address_id'        => $request->company_address_id,
+            'company_identifier_id'     => $request->company_identifier_id,
+            'customer_address_id'       => $request->customer_address_id,
+            'customer_identifier_id'    => $request->customer_identifier_id,
+            'po_number'                 => $request->po_number,
+            'fabrication_number'        => $request->fabrication_number,
+            'created_by'                => auth()->user()->id,
         ]);
         $company                = Company::select(['invoice_serial_start'])->withCount('invoices')->findOrFail($request->company_id);
         $invoice->unique_id     = Str::uuid();
         $invoice->serial_number = $company->invoice_serial_start + $company->invoices_count;
         $invoice->is_simplified = Customer::findOrFail($request->customer_id)->is_individual;
+        $invoice->invoice_type_id =$invoice->is_simplified?2:1;
 
-        if ($invoice->save()) {
+        try{
+            DB::beginTransaction();
+            $invoice->save();
+            $invoice->issueTypes()->attach($request->invoice_issue_types);
+            $invoice->transactionTypes()->attach($request->invoice_transaction_types);
+            DB::commit();
+
             return redirect(url('/einvoice/Invoices/' . $invoice->id))->with('success_msg', 'تمت عملية إنشاء الفاتورة بنجاح');
-        } else {
-            return back()->withErrors(['error_msg' => 'فشلت عملية إضافة الفاتورة']);
+        }catch (Exception $e){
+            DB::rollBack();
+            return back()->withErrors(['error_msg' => 'فشلت عملية إضافة الفاتورة'])->withInput($request->input());
         }
     }
 
@@ -137,7 +182,7 @@ class InvoicesController extends Controller
         $numberToWords          = new NumberToWords();
         $currencyTransformer    = $numberToWords->getCurrencyTransformer('ar');
         $amount_in_wrods        = $invoice->total_amount_with_vat>0?'فقط '.$currencyTransformer->toWords($invoice->total_amount_with_vat*100, $invoice->amountCurrency->code_en).' لا غير':'';
-        return view('einvoice::invoices.show',compact('invoice','services','currencies','pageTitle','amount_in_wrods'));
+        return view('einvoice::invoices.show',compact('invoice','services','products','currencies','pageTitle','amount_in_wrods'));
     }
 
     public function addInvoiceItem(Request $request, Invoice $invoice)
@@ -147,7 +192,17 @@ class InvoicesController extends Controller
             abort(403);
         }
         $request->validate([
-            'service_id'                => 'required|integer|exists:services,id',
+            'billable_type'             => 'required|string|in:Service,Product',
+            'billable_id'               => [
+                'required',
+                'integer',
+                function ($attribute, $value, $fail) use ($request) {
+                    $serviceExists = $request->billable_type=='Service'?Service::find($value):Product::find($value);
+                    if (!$serviceExists) {
+                        $fail('لم يتم التعرف على الصنف المختار');
+                    }
+                }
+            ],
             'service_description'       => 'required|string|max:190',
             'quantity'                  => 'required|numeric|min:0.0001',
             'unit_price'                => 'required|numeric|min:0.0001',
@@ -200,12 +255,14 @@ class InvoicesController extends Controller
 
         $item = new InvoiceItem([
             'invoice_id'            => $invoice->id,
-            'service_id'            => $request->service_id,
+            'billable_id'           => $request->billable_id,
+            'billable_type'         => $request->billable_type,
             'service_description'   => $request->service_description,
             'quantity'              => $request->quantity,
             'unit_price'            => $request->unit_price,
             'total_amount'          => $request->total_amount,
             'total_discount'        => $request->total_discount,
+            'discount_percentage'   => round($request->total_discount / $total_amount * 100.00,4),
             'total_amount_no_vat'   => $request->total_amount_no_vat,
             'amount_currency_id'    => $request->amount_currency_id,
             'vat_percentage'        => $request->vat_percentage,
@@ -217,13 +274,18 @@ class InvoicesController extends Controller
         ]);
         $invoice->total_amount          += $request->total_amount;
 		$invoice->total_discount        += $request->total_discount;
+		$invoice->discount_percentage   = round($invoice->total_discount / $invoice->total_amount * 100.00,4);
 		$invoice->total_amount_no_vat   += $request->total_amount_no_vat;
 		$invoice->amount_currency_id    = $request->amount_currency_id;
-//		$invoice->vat_percentage        += $request->vat_percentage;
 		$invoice->vat_amount            += $request->vat_amount;
 		$invoice->vat_currency_id       = $request->vat_currency_id;
 		$invoice->currency_rate         = $request->currency_rate;
 		$invoice->total_amount_with_vat += $request->total_amount_with_vat;
+
+		$invoice->vat_percentage        = round($invoice->vat_amount * 100.00 / $invoice->total_amount_no_vat,4);
+        /*
+         * vatAmount = totNoVat*vatPercentage/100;
+         * */
 
         try{
             DB::beginTransaction();
@@ -264,6 +326,14 @@ class InvoicesController extends Controller
             $invoice->saved_at          = date('Y-m-d H:i:s');
             $invoice->amount_in_words   = $request->amount_in_words;
             $invoice->notes             = $request->notes;
+            $invoice->qr_data           = GenerateQrCode::fromArray([
+                new Seller($invoice->company->name_ar), // seller name
+                new TaxNumber($invoice->company->vat_no), // seller tax number
+                new InvoiceDate(Carbon::parse($invoice->created_at)->toIso8601ZuluString()), // invoice date as Zulu ISO8601 @see https://en.wikipedia.org/wiki/ISO_8601
+                new InvoiceTotalAmount($invoice->total_amount_with_vat), // invoice total amount
+                new InvoiceTaxAmount($invoice->vat_amount) // invoice tax amount
+                // TODO :: Support others tags
+            ])->toBase64();
             try{
                 DB::beginTransaction();
                 $invoice->save();
@@ -295,17 +365,19 @@ class InvoicesController extends Controller
             'customer.address.country',
             'salesman',
             'salesman2',
-            'invoiceItems.service'
+            'invoiceItems.billable'
         ]);
         //Salla Zatca
-        $qrStringBase64 = GenerateQrCode::fromArray([
+        $qrStringBase64 = (new QRCode())->render($invoice->qr_data);
+        /*GenerateQrCode::fromArray([
             new Seller($invoice->company->name_ar), // seller name
             new TaxNumber($invoice->company->vat_no), // seller tax number
-            new InvoiceDate(Carbon::parse($invoice->saved_at)->toIso8601ZuluString()), // invoice date as Zulu ISO8601 @see https://en.wikipedia.org/wiki/ISO_8601
+            new InvoiceDate(Carbon::parse($invoice->created_at)->toIso8601ZuluString()), // invoice date as Zulu ISO8601 @see https://en.wikipedia.org/wiki/ISO_8601
             new InvoiceTotalAmount($invoice->total_amount_with_vat), // invoice total amount
             new InvoiceTaxAmount($invoice->vat_amount) // invoice tax amount
             // TODO :: Support others tags
-        ])->render();
+        ])->render();*/
+
         $html = View::make('einvoice::print.'.($invoice->is_simplified?'simple_invoice':'invoice_vat'),compact('invoice','qrStringBase64'));
 
         $mpdf = new \Mpdf\Mpdf([
@@ -353,19 +425,22 @@ class InvoicesController extends Controller
         $invoice->load([
             'customer.customerType.company',
             'customer.address',
+            'customer.businessCustomer',
+            'customer.individualCustomer',
+            'customer.address',
             'company.address.city',
             'company.address.country',
             'customer.address.city',
             'customer.address.country',
             'salesman',
             'salesman2',
-            'invoiceItems.service'
+            'invoiceItems.billable'
         ]);
         if(!$invoice->saved_by){
             return back()->withErrors(['error_msg'=>'يجب حفظ الفاتورة أولا']);
         }
 
-        if(!$invoice->pdf_path) {
+        /*if(!$invoice->pdf_path) {
             try{
 //                DB::beginTransaction();
                 $pdfPath = $this->generateInvoice($invoice);
@@ -383,7 +458,7 @@ class InvoicesController extends Controller
 //                DB::rollBack();
                 return back()->withErrors(['error_msg'=>'فشلت عملية حفظ الفاتورة'])->withInput($request->input());
             }
-        }
+        }*/
         if($invoice->pdf_path){
             return Storage::download($invoice->pdf_path,'einvoice_'.$invoice->serial_number.'.pdf');
         }
@@ -446,7 +521,7 @@ class InvoicesController extends Controller
             'customer.address.country',
             'salesman',
             'salesman2',
-            'invoiceItems.service'
+            'invoiceItems.billable'
         ]);
         if(!$invoice->saved_by){
             return back()->withErrors(['error_msg'=>'يجب حفظ الفاتورة أولا']);
@@ -459,12 +534,20 @@ class InvoicesController extends Controller
         if(!$invoice->customer->email) {
             return back()->withErrors(['error_msg'=>'يجب إدخال البريد الإلكترونى للعميل']);
         }
+        $invoiceMail = new InvoiceMail([
+            'invoice_id'    => $invoice->id,
+            'created_by'    => Auth::id(),
+            'recipient'     =>$invoice->customer->email
+        ]);
+        if($invoiceMail->save())
         $isSent = Mail::to($invoice->customer->email)->bcc(config('custom.userMailBCC'))->queue(new InvoiceIssued($invoice));
 
 
         if(Mail::failures()) {
             return back()->withErrors(['error_msg'=>'فشلت عملية إرسال البريد الإلكترونى للعميل']);
         }
+        $invoiceMail->is_successful = true;
+        $invoiceMail->save();
         return back()->with(['success_msg'=>'تم إرسال البريد الإلكترونى للعميل']);
     }
 

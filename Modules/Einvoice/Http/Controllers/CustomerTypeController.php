@@ -38,6 +38,7 @@ class CustomerTypeController extends Controller
 
         if (Auth::user()->groups()->where('group_name','System Administrator')->count()) {
             $customers = CustomerType::with('company')->get();
+            $companies = Company::all();
         }
         return view('einvoice::customersType.index', compact('companies', 'pageTitle','customers'));
 

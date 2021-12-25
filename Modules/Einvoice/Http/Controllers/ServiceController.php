@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
+use Modules\Einvoice\Entities\Company;
 use Modules\Einvoice\Entities\Service;
 
 class ServiceController extends Controller
@@ -35,6 +36,7 @@ class ServiceController extends Controller
 
         if (Auth::user()->groups()->where('group_name','System Administrator')->count()) {
             $services = Service::with('company')->get();
+            $companies= Company::all();
         }
         return view('einvoice::services.index', compact('companies', 'pageTitle', 'services'));
     }

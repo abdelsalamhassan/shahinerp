@@ -304,8 +304,8 @@
                         },
                         success: function(result){
                             if(result.status){
-                                for(idx in result.customerTypes){
-                                    $('select#customer_type_id').append('<option value="'+result.customerTypes[idx].id+'">'+result.customerTypes[idx].name_ar+'</option>');
+                                for(idx in result.company.customer_types){
+                                    $('select#customer_type_id').append('<option value="'+result.company.customer_types[idx].id+'">'+result.company.customer_types[idx].name_ar+'</option>');
                                 }
                             }else{
                                 showError('Error',result.message);

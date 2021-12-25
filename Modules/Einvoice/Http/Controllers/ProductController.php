@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
+use Modules\Einvoice\Entities\Company;
 use Modules\Einvoice\Entities\Product;
 
 class ProductController extends Controller
@@ -35,6 +36,7 @@ class ProductController extends Controller
 
         if (Auth::user()->groups()->where('group_name', 'System Administrator')->count()) {
             $products = Product::with('company','creator')->get();
+            $companies = Company::all();
         }
 
         return view('einvoice::products.index', compact('products', 'companies', 'pageTitle'));

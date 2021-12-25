@@ -212,13 +212,13 @@
                     </tr>
                     <tr style="height:50px;">
                         <td class="info"> Other Seller ID:</td>
-                        <td class="info">@if($invoice->company->address){{$invoice->company->address->other_ref_id}}@endif</td>
-                        <td class="info txt_right">@if($invoice->company->address){{$invoice->company->address->other_ref_id}}@endif</td>
-                        <td class="info txt_right">: معرف آخر </td>
-                        <td class="info">VAT Number:</td>
-                        <td class="info">@if($invoice->customer->address){{$invoice->customer->address->other_ref_id}}@endif</td>
-                        <td class="info txt_right">@if($invoice->customer->address){{$invoice->customer->address->other_ref_id}}@endif</td>
-                        <td class="info txt_right" >: معرف آخر</td>
+                        <td class="info">{{$invoice->company->identifier?$invoice->company->identifier->value:$invoice->company->cr_number}}</td>
+                        <td class="info txt_right">{{$invoice->company->identifier?$invoice->company->identifier->value:$invoice->company->cr_number}}</td>
+                        <td class="info txt_right">: معرف آخر للمورد </td>
+                        <td class="info">Other Buyer ID:</td>
+                        <td class="info">{{$invoice->customer->identifier?$invoice->customer->identifier->value:$invoice->customer->businessCustomer->cr_number}}</td>
+                        <td class="info txt_right">{{$invoice->customer->identifier?$invoice->customer->identifier->value:$invoice->customer->businessCustomer->cr_number}}</td>
+                        <td class="info txt_right" >: معرف آخر للعميل</td>
                     </tr>
 
                 </tbody>

@@ -23,7 +23,7 @@
             <div id="collapse_1" class="panel-wrapper collapse in">
                 <div class="panel-body">
                     <div class="form-wrap">
-                        <form action="{{ url('/einvoice') }}/sales-men" method="POST">
+                        <form action="{{ url('/einvoice') }}/salesmen" method="POST">
                             @csrf
                             @method('POST')
 

@@ -37,6 +37,7 @@ class SalesMenController extends Controller
         })->with('company')->get();
         if (Auth::user()->groups()->where('group_name','System Administrator')->count()) {
             $salesmen = Salesman::with('company')->get();
+            $companies = Company::all();
         }
         return view('einvoice::salesmen.index', compact('pageTitle', 'companies','salesmen'));
 

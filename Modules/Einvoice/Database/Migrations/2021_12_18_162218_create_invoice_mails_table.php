@@ -18,6 +18,7 @@ class CreateInvoiceMailsTable extends Migration
             $table->integer('invoice_id')->unsigned();
             $table->integer('created_by')->unsigned();
             $table->string('recipient');
+            $table->boolean('is_successful')->default(false);
             $table->timestamps();
 
             $table->foreign('invoice_id')->references('id')->on('invoices');

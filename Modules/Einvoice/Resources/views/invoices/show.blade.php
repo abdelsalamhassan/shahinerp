@@ -32,22 +32,59 @@
                             <div class="form-body">
                                 <div class="row">
                                     <div class="form-group col-md-3">
-                                        <label class="control-label mb-10 text-left">
-                                            {{__('نوع الخدمة')}}
-                                        </label>
-                                        <select name="service_id" id="service_id" required class="select2" style="direction: ltr">
-                                            @forelse($services as $service)
-                                                <option value="{{$service->id}}" @if($service->id == old('service_id')) selected @endif>
-                                                    {{ $service->code }} - {{ $service->name_ar }}
-                                                </option>
-                                            @empty
-                                            @endforelse
-                                        </select>
+                                        <label class="control-label mb-10 text-left">نوع الصنف</label>
+                                        <div class="radio-list">
+                                            <div class="radio-inline pl-0">
+                                                <span class="radio radio-primary">
+                                                    <input type="radio" class="radBillableType" name="billable_type" id="billable_type_service" value="Service" @if(is_null(old('billable_type')) || old('billable_type')=="Service")checked @endif>
+                                                    <label for="billable_type_service">خدمات</label>
+                                                </span>
+                                            </div>
+                                            <div class="radio-inline">
+                                                <span class="radio radio-primary">
+                                                    <input type="radio" class="radBillableType" name="billable_type" id="billable_type_product" value="Product" @if(old('billable_type')=="Product")checked @endif>
+                                                    <label for="billable_type_product">مواد خام أو منتجات</label>
+                                                </span>
+                                            </div>
+                                        </div>
                                     </div>
                                     <div class="form-group col-md-3">
-                                        <label class="control-label mb-10 text-left">{{__('وصف الخدمة')}}</label>
+                                        <label class="control-label mb-10 text-left">
+                                            {{__('إسم الصنف')}}
+                                        </label>
+                                        <div id="div_billable_service">
+                                            <select name="billable_id" id="billable_service_id" required
+                                                     class="select2"
+                                                     style="direction: ltr">
+                                                @forelse($services as $service)
+                                                    <option value="{{$service->id}}"
+                                                            @if($service->id == old('billable_id') && old('billable_type')=="Service") selected @endif>
+                                                        {{ $service->name_ar }}
+                                                    </option>
+                                                @empty
+                                                @endforelse
+                                            </select>
+                                        </div>
+                                        <div id="div_billable_product" class="{{is_null(old('billable_type')) || old('billable_type')=="Service"?'hide':''}}">
+                                            <select name="billable_id" id="billable_product_id" required
+                                                     class="select2"
+                                                     style="direction: ltr">
+                                                @forelse($products as $product)
+                                                    <option value="{{$product->id}}"
+                                                            @if($product->id == old('billable_id') && old('billable_type')=="Product") selected @endif>
+                                                        {{ $product->name_ar }}
+                                                    </option>
+                                                @empty
+                                                @endforelse
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <div class="form-group col-md-6">
+                                        <label class="control-label mb-10 text-left">{{__('وصف الصنف')}}</label>
                                         <input name="service_description" id="service_description" type="text" class="form-control input-sm" value="@if(old('service_description')){{ old('service_description') }}@endif" >
                                     </div>
+                                </div>
+                                <div class="row">
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">{{__('الكمية')}}</label>
                                         <input name="quantity" id="quantity" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" >
@@ -56,8 +93,6 @@
                                         <label class="control-label mb-10 text-left">{{__('سعر الوحدة')}}</label>
                                         <input name="unit_price" id="unit_price" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('unit_price_without_vat')){{ old('unit_price_without_vat') }}@else{{'0'}}@endif" >
                                     </div>
-                                </div>
-                                <div class="row">
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">{{__('الإجمالى قبل الخصم')}}</label>
                                         <input name="total_amount" readonly id="total_amount" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('unit_price_without_vat')){{ old('unit_price_without_vat') }}@else{{'0'}}@endif" >
@@ -66,6 +101,8 @@
                                         <label class="control-label mb-10 text-left">{{__('إجمالى الخصم')}}</label>
                                         <input name="total_discount" id="total_discount" type="number" min="0" step="0.0001" class="form-control input-sm" value="@if(old('unit_price_without_vat')){{ old('unit_price_without_vat') }}@else{{'0'}}@endif" >
                                     </div>
+                                </div>
+                                <div class="row">
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">{{__('الإجمالى بدون ضريبة')}}</label>
                                         <input name="total_amount_no_vat" readonly id="total_amount_no_vat" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('unit_price_without_vat')){{ old('unit_price_without_vat') }}@else{{'0'}}@endif" >
@@ -82,16 +119,6 @@
                                             @empty
                                             @endforelse
                                         </select>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="form-group col-md-3">
-                                        <label class="control-label mb-10 text-left">{{__('نسبة الضريبة')}}</label>
-                                        <input name="vat_percentage" id="vat_percentage" type="number" min="0" step="0.0001" class="form-control input-sm" value="@if(old('vat_percentage')){{ old('vat_percentage') }}@else{{config('custom.percentage')}}@endif" >
-                                    </div>
-                                    <div class="form-group col-md-3">
-                                        <label class="control-label mb-10 text-left">{{__('قيمة الضريبة')}}</label>
-                                        <input name="vat_amount" readonly id="vat_amount" type="number" min="0" step="0.0001" class="form-control input-sm" value="@if(old('vat_amount')){{ old('vat_amount') }}@else{{'0'}}@endif" >
                                     </div>
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">
@@ -112,6 +139,14 @@
                                     </div>
                                 </div>
                                 <div class="row">
+                                    <div class="form-group col-md-3">
+                                        <label class="control-label mb-10 text-left">{{__('نسبة الضريبة')}}</label>
+                                        <input name="vat_percentage" id="vat_percentage" type="number" min="0" step="0.0001" class="form-control input-sm" value="@if(old('vat_percentage')){{ old('vat_percentage') }}@else{{config('custom.percentage')}}@endif" >
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label class="control-label mb-10 text-left">{{__('قيمة الضريبة')}}</label>
+                                        <input name="vat_amount" readonly id="vat_amount" type="number" min="0" step="0.0001" class="form-control input-sm" value="@if(old('vat_amount')){{ old('vat_amount') }}@else{{'0'}}@endif" >
+                                    </div>
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">{{__('الإجمالى مع الضريبة')}}</label>
                                         <input name="total_amount_with_vat" readonly id="total_amount_with_vat" type="number" min="0.0001" step="0.0001" class="form-control input-sm" value="@if(old('total_amount_with_vat')){{ old('total_amount_with_vat') }}@else{{'0'}}@endif" >
@@ -150,8 +185,8 @@
                                     <thead class="bg-primary txt-light">
                                     <tr>
                                         <th>#</th>
-                                        <th>{{__('كود الخدمة')}}</th>
-                                        <th>{{__('وصف الخدمة')}}</th>
+                                        <th>{{__('كود الصنف')}}</th>
+                                        <th>{{__('وصف الصنف')}}</th>
                                         <th>{{__('الكمية')}}</th>
                                         <th>{{__('سعر الوحدة')}}</th>
                                         <th>{{__('الإجمالى قبل الخصم')}}</th>
@@ -288,6 +323,34 @@
 @section('addCustomScripts')
     <script>
         $(document).ready(function(){
+            $('form').submit(function(e){
+                $(this).find('button[type="submit"]').attr('disabled',true);
+            });
+
+            $('input[name="billable_type"]').change(function(){
+                const billable_type = $('input[name="billable_type"]:checked').val();
+                if(billable_type=='Service'){
+                    $('div#div_billable_product').slideUp().addClass('hide');
+                    $('select#billable_product_id ').attr('disabled',true);
+                    $('div#div_billable_service').removeClass('hide').slideDown();
+                    $('select#billable_service_id').attr('disabled',false);
+                    $('select#billable_service_id').trigger('change');
+                }else{
+                    $('div#div_billable_service').slideUp().addClass('hide');
+                    $('select#billable_servic_id ').attr('disabled',true);
+
+                    $('div#div_billable_product').removeClass('hide').slideDown();
+                    $('select#billable_product_id').attr('disabled',false);
+                    $('select#billable_product_id').trigger('change');
+                }
+            });
+            $('select[name="billable_id"]').change(function(){
+                const text = $.trim($(this).find('option:selected').text());
+                $('input#service_description').val(text);
+            })
+
+            $('input[name="billable_type"]:checked').trigger('change');
+
             $('#quantity,#unit_price,#vat_percentage,#currency_rate,#total_discount').change(function(){
                 var quantity        = parseFloat($('#quantity').val());
                 var unitPriceNoVat  = parseFloat($('#unit_price').val());//($(this).val()).toFixed(2)

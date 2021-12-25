@@ -9,7 +9,8 @@ class InvoiceMail extends Model
     protected $fillable = [
         'invoice_id',
         'created_by',
-        'recipient'
+        'recipient',
+        'is_successful'
     ];
 
     public function creator()

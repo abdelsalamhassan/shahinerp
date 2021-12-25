@@ -18,8 +18,8 @@ Route::prefix('einvoice')->middleware(['auth', 'isActive'])->group(function () {
     Route::post('/cities', 'CitiesController@store');
 
     // Salesmen Route
-    Route::get('/sales-men', 'SalesMenController@index');
-    Route::post('/sales-men', 'SalesMenController@store');
+    Route::get('/salesmen', 'SalesMenController@index');
+    Route::post('/salesmen', 'SalesMenController@store');
 
     // Services Route
     Route::get('/services', 'ServiceController@index');
