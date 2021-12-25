@@ -95,7 +95,11 @@
     "Customers" : " العملاء ",
     "SalesMen" : " مندوب المبيعات ",
     "Addresses" : "  العناوين ",
-    "Services" : "  الخدمات "
+    "Einvoice Services" : "  الخدمات ",
+    "Einvoice Products" : "  المنتجات ",
+    "Einvoice Bank Accounts" : "  الحسابات البنكية ",
+    "Einvoice IdentifierTypes" : "  أنواع المعرفات الإضافية ",
+    "Identifiers" : "  المعرفات الإضافية "
 
 
 
