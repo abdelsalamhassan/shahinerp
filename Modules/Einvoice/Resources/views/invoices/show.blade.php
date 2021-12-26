@@ -332,18 +332,24 @@
                 if(billable_type=='Service'){
                     $('div#div_billable_product').slideUp().addClass('hide');
                     $('select#billable_product_id ').attr('disabled',true);
+                    $('select#billable_product_id ').attr('required',false);
                     $('div#div_billable_service').removeClass('hide').slideDown();
                     $('select#billable_service_id').attr('disabled',false);
+                    $('select#billable_service_id ').attr('required',true);
                     $('select#billable_service_id').trigger('change');
                 }else{
                     $('div#div_billable_service').slideUp().addClass('hide');
                     $('select#billable_servic_id ').attr('disabled',true);
+                    $('select#billable_servic_id ').attr('required',false);
 
                     $('div#div_billable_product').removeClass('hide').slideDown();
                     $('select#billable_product_id').attr('disabled',false);
+                    $('select#billable_product_id ').attr('required',true);
                     $('select#billable_product_id').trigger('change');
                 }
             });
+            $('input[name="billable_type"]').trigger('change');
+
             $('select[name="billable_id"]').change(function(){
                 const text = $.trim($(this).find('option:selected').text());
                 $('input#service_description').val(text);
