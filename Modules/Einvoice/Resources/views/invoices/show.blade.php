@@ -53,7 +53,7 @@
                                             {{__('إسم الصنف')}}
                                         </label>
                                         <div id="div_billable_service">
-                                            <select name="billable_id" id="billable_service_id" required
+                                            <select name="billable_id" id="billable_service_id"
                                                      class="select2"
                                                      style="direction: ltr">
                                                 @forelse($services as $service)
@@ -66,7 +66,7 @@
                                             </select>
                                         </div>
                                         <div id="div_billable_product" class="{{is_null(old('billable_type')) || old('billable_type')=="Service"?'hide':''}}">
-                                            <select name="billable_id" id="billable_product_id" required
+                                            <select name="billable_id" id="billable_product_id"
                                                      class="select2"
                                                      style="direction: ltr">
                                                 @forelse($products as $product)
@@ -327,28 +327,30 @@
                 $(this).find('button[type="submit"]').attr('disabled',true);
             });
 
+            $('input[name="billable_type"]:checked').trigger('change');
             $('input[name="billable_type"]').change(function(){
                 const billable_type = $('input[name="billable_type"]:checked').val();
+                console
                 if(billable_type=='Service'){
                     $('div#div_billable_product').slideUp().addClass('hide');
-                    $('select#billable_product_id ').attr('disabled',true);
-                    $('select#billable_product_id ').attr('required',false);
+                    $('select#billable_product_id').attr('disabled',true);
+                    $('select#billable_product_id').attr('required',false);
+
                     $('div#div_billable_service').removeClass('hide').slideDown();
                     $('select#billable_service_id').attr('disabled',false);
-                    $('select#billable_service_id ').attr('required',true);
+                    $('select#billable_service_id').attr('required',true);
                     $('select#billable_service_id').trigger('change');
                 }else{
                     $('div#div_billable_service').slideUp().addClass('hide');
-                    $('select#billable_servic_id ').attr('disabled',true);
-                    $('select#billable_servic_id ').attr('required',false);
+                    $('select#billable_servic_id').attr('disabled',true);
+                    $('select#billable_servic_id').attr('required',false);
 
                     $('div#div_billable_product').removeClass('hide').slideDown();
                     $('select#billable_product_id').attr('disabled',false);
-                    $('select#billable_product_id ').attr('required',true);
+                    $('select#billable_product_id').attr('required',true);
                     $('select#billable_product_id').trigger('change');
                 }
             });
-            $('input[name="billable_type"]').trigger('change');
 
             $('select[name="billable_id"]').change(function(){
                 const text = $.trim($(this).find('option:selected').text());

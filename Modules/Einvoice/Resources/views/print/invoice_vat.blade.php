@@ -136,7 +136,6 @@
                         <td class="info" style="width:13%;">{{$invoice->customer->name_en}}</td>
                         <td class="info txt_right" style="width:13%;">{{$invoice->customer->name_ar}}</td>
                         <td class="info txt_right" style="width:13%;">:الإسم</td>
-
                     </tr>
                     <tr>
                         <td class="info">Street Name:</td>
@@ -205,8 +204,8 @@
                         <td class="info txt_right">: رقم تسجيل ضريبة القيمة المضافة
                         </td>
                         <td class="info">VAT Number:</td>
-                        <td class="info">{{$invoice->customer->vat_no}}</td>
-                        <td class="info txt_right">{{$invoice->customer->vat_no}}</td>
+                        <td class="info">{{$invoice->customer->businessCustomer->vat_no}}</td>
+                        <td class="info txt_right">{{$invoice->customer->businessCustomer->vat_no}}</td>
                         <td class="info txt_right">: رقم تسجيل ضريبة القيمة المضافة
                         </td>
                     </tr>
