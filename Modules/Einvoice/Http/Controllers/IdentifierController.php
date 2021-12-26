@@ -2,9 +2,14 @@
 
 namespace Modules\Einvoice\Http\Controllers;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
+use Modules\Einvoice\Entities\Company;
+use Modules\Einvoice\Entities\Customer;
+use Modules\Einvoice\Entities\IdentifierType;
 
 class IdentifierController extends Controller
 {
@@ -14,16 +19,24 @@ class IdentifierController extends Controller
      */
     public function index()
     {
-        return view('einvoice::index');
-    }
+        if (!Auth::user()->hasPermission('Einvoice Identifiers', 'Read') && !Auth::user()->hasPermission('Einvoice Identifiers', 'Create')) {
+            abort(403);
+        }
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
-    public function create()
-    {
-        return view('einvoice::create');
+        $pageTitle = __('المعرفات الإضافية');
+        $idTypes = IdentifierType::all();
+        $companies = Company::whereHas('invoicers',function(Builder $filter){
+            $filter->where('invoicer_id',Auth::id());
+        })->get();
+        $customers=Customer::whereHas('customerType.company', function(Builder $builder){
+            $builder->whereHas('invoicers',function(Builder $filter){
+                $filter->where('invoicer_id',Auth::id());
+            });
+        })->get();
+
+        $identifiers = Identifier::with('identifierType','identifirable')->get();
+
+        return view('einvoice::identifiers.index');
     }
 
     /**
