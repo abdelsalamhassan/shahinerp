@@ -334,17 +334,19 @@
                     $('select#billable_product_id').attr('required',false);
                     $('select#billable_product_id').attr('disabled',true);
 
-                    $('div#div_billable_service').removeClass('hide').slideDown();
                     $('select#billable_service_id').attr('disabled',false);
                     $('select#billable_service_id').attr('required',true);
+                    $('select#billable_service_id').trigger('change');
+                    $('div#div_billable_service').removeClass('hide').slideDown();
                 }else{
+                    $('div#div_billable_service').slideUp().addClass('hide');
                     $('select#billable_service_id').attr('required',false);
                     $('select#billable_service_id').attr('disabled',true);
-                    $('div#div_billable_service').slideUp().addClass('hide');
 
-                    $('div#div_billable_product').removeClass('hide').slideDown();
                     $('select#billable_product_id').attr('disabled',false);
                     $('select#billable_product_id').attr('required',true);
+                    $('select#billable_product_id').trigger('change');
+                    $('div#div_billable_product').removeClass('hide').slideDown();
                 }
             });
 
