@@ -267,22 +267,20 @@
                                                         class="{{ $invoice->saved_by ? 'txt-danger' : 'txt-success' }} font-weight-bold">{{ $invoice->saved_by ? 'مغلقة' : 'مفتوحة' }}</span>
                                                 </td>
                                                 <td>
-                                                    {{--@if ($invoice->saved_by)
                                                     <a href="{{ url('/einvoice') }}/Invoices/{{ $invoice->id }}"
                                                         target="_blank">
                                                         <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                                             <i class="fa fa-folder-open"></i>
                                                         </button>
                                                     </a>
-                                                    @endif--}}
-                                                    @if ($invoice->saved_by)
+                                                    {{--@if ($invoice->saved_by)
                                                          <a href="{{ url('/einvoice') }}/notices/{{ $invoice->id }}/create"
                                                         target="_blank">
                                                         <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                                             <i class="fa fa-plus bold text-success"></i>
                                                         </button>
                                                     </a>
-                                                    @endif
+                                                    @endif--}}
 
 
                                                         {{-- <lable> Add Notice

@@ -327,28 +327,24 @@
                 $(this).find('button[type="submit"]').attr('disabled',true);
             });
 
-            $('input[name="billable_type"]:checked').trigger('change');
             $('input[name="billable_type"]').change(function(){
                 const billable_type = $('input[name="billable_type"]:checked').val();
-                console
                 if(billable_type=='Service'){
                     $('div#div_billable_product').slideUp().addClass('hide');
-                    $('select#billable_product_id').attr('disabled',true);
                     $('select#billable_product_id').attr('required',false);
+                    $('select#billable_product_id').attr('disabled',true);
 
                     $('div#div_billable_service').removeClass('hide').slideDown();
                     $('select#billable_service_id').attr('disabled',false);
                     $('select#billable_service_id').attr('required',true);
-                    $('select#billable_service_id').trigger('change');
                 }else{
+                    $('select#billable_service_id').attr('required',false);
+                    $('select#billable_service_id').attr('disabled',true);
                     $('div#div_billable_service').slideUp().addClass('hide');
-                    $('select#billable_servic_id').attr('disabled',true);
-                    $('select#billable_servic_id').attr('required',false);
 
                     $('div#div_billable_product').removeClass('hide').slideDown();
                     $('select#billable_product_id').attr('disabled',false);
                     $('select#billable_product_id').attr('required',true);
-                    $('select#billable_product_id').trigger('change');
                 }
             });
 
