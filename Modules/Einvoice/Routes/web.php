@@ -93,4 +93,6 @@ Route::prefix('einvoice')->middleware(['auth', 'isActive'])->group(function () {
     Route::get('/identifiers', 'IdentifierController@index');
     Route::post('/identifiers', 'IdentifierController@store');
 
+    Route::post('/identifiers/type', 'IdentifierController@identifierType');
+
 });
