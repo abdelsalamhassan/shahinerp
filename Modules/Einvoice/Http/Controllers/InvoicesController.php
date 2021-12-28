@@ -84,7 +84,7 @@ class InvoicesController extends Controller
      */
     public function store(Request $request)
     {
-//        dd($request->all());
+        /*dd($request->all());*/
         if (!Auth::user()->hasPermission('Einvoice Invoices', 'Create')) {
             abort(403);
         }
@@ -140,6 +140,7 @@ class InvoicesController extends Controller
             'fabrication_number'        => $request->fabrication_number,
             'created_by'                => auth()->user()->id,
         ]);
+
         $company                = Company::select(['invoice_serial_start'])->withCount('invoices')->findOrFail($request->company_id);
         $invoice->unique_id     = Str::uuid();
         $invoice->serial_number = $company->invoice_serial_start + $company->invoices_count;
