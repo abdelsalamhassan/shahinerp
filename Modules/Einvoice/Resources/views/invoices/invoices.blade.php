@@ -95,18 +95,18 @@
                                                 <option value=""></option>
                                                 @foreach ($invTypes as $invType)
                                                     <option value="{{ $invType->id }}"
-                                                        {{ old('invoice_type_id') == $invType->id ? 'selected' : '' }}>
+                                                        {{ (old('invoice_type_id') == $invType->id || $invType->id==1) ? 'selected' : '' }}>
                                                         {{ $invType->name_ar }}</option>
                                                 @endforeach
                                             </select>
                                         </div>
                                         <div class="form-group col-md-3">
                                             <label>طريقة الدفع</label>
-                                            <select name="payment_type_id" id="payment_type_id" required class="optional"
+                                            <select name="payment_type_id[]" id="payment_type_id" required multiple class="optional"
                                                     style="direction: ltr" required>
                                                 @foreach ($payTypes as $payType)
                                                     <option value="{{ $payType->id }}"
-                                                        {{ old('payment_type_id') == $payType->id ? 'selected' : '' }}>
+                                                        {{ old('payment_type_id') == $payType->id || $payType->id==1 ? 'selected' : '' }}>
                                                         {{ $payType->name_ar }}</option>
                                                 @endforeach
                                             </select>
@@ -350,9 +350,9 @@
             });
 
             $('select#payment_type_id').change(function(){
-                const type = parseInt($(this).val());
-                console.log(type);
-                if(type !== 2){
+                const types = $(this).val();
+                console.log(types);
+                if($.inArray('2',types)==-1){
                     $('select#payment_term_id').val('');
                     $('select#payment_term_id').attr('required',false);
                     $('select#payment_term_id').attr('disabled',true);
