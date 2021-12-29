@@ -23,7 +23,7 @@ class CustomerTypeController extends Controller
             abort(403);
         }
 
-        $pageTitle = "Customer Type";
+        $pageTitle = __('einvoice::einvoice.customersType');
 
         $companies = auth()->user()->invoicedCompanies;
 

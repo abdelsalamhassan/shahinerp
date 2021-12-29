@@ -99,8 +99,10 @@
                                         <th>{{ __('einvoice::einvoice.serviceCode')}} </th>
                                         <th> {{ __('einvoice::einvoice.nameAr')}}</th>
                                         <th> {{ __('einvoice::einvoice.nameEn')}}</th>
-                                        {{-- <th>Added By</th> --}}
-                                        <th>{{ __('einvoice::einvoice.options')}}</th>
+                                        <th> {{ __('أضيف بواسطة')}}</th>
+                                        <th> {{ __('توقيت الإضافة')}}</th>
+                                   
+                                       
                                     </tr>
                                 </thead>
 
@@ -112,27 +114,9 @@
                                         <td>{{$service-> code}}</td>
                                         <td>{{$service->name_ar }}</td>
                                         <td>{{$service->name_en }}</td>
-                                          {{-- <td>{{$service->user->name}}</td> --}}
-
-
-
-                                            <td>
-
-                                                <a href="{{ url('/einvoice') }}/services/{{ $service->id }}/edit">
-                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-pencil"></i>
-                                                    </button>
-                                                </a>
-                                                <form class="inline-block frm_del_vClassification" method="post"
-                                                    action="{{ url('/einvoice') }}/services/{{ $service->id }}">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="button"
-                                                        class="btn btn-danger btn-icon-anim btn-square btn-xsm destroy">
-                                                        <i class="fa fa-trash"></i>
-                                                    </button>
-                                                </form>
-                                            </td>
+                                        <td>{{$service->creator->name}}</td>
+                                        <td style="direction: ltr;">{{$service->created_at}}</td>
+                                       
                                         </tr>
                                     @empty
                                     @endforelse

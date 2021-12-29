@@ -51,6 +51,7 @@ return [
       'chooseInvoice' => 'اختر رقم الفاتوره',
       'issueDate' => 'تاريخ التوريد',
       'serialNumber' => 'رقم الفاتورة ',
+      'addNewBank' => ' إضافة بنك جديد ',
       'bank' => ' بنك ',
       'banks' => ' البنوك ',
       'chooseBank' => 'اختر بنك ',
@@ -60,6 +61,11 @@ return [
       'addNewproduct' => 'إضافة منتج جديد',
       'productCode' => 'كود المنتج ',
       'products' => 'المنتجات',
+      'currencies' => 'العملات',
+      'addNewCustomerType' => 'إضافة نوع عميل جديد',
+      'addNewSalesMen' => 'إضافة  مندوب جديد',
+      'salesMen' => 'قائمة المناديب',
+    
 
 
 

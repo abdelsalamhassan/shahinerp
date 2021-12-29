@@ -22,7 +22,7 @@ class ServiceController extends Controller
             abort(403);
         }
 
-        $pageTitle = "Services";
+        $pageTitle = __('einvoice::einvoice.services');
 
         $companies = auth()->user()->invoicedCompanies?:Company::all();
         $services = Service::whereHas('company', function (Builder $query) {

@@ -22,7 +22,7 @@ class ProductController extends Controller
             abort(403);
         }
 
-        $pageTitle = "Products";
+        $pageTitle = __('einvoice::einvoice.products');
 
         $companies = auth()->user()->invoicedCompanies ?: Company::all();
         $products = Product::whereHas('company', function (Builder $query) {

@@ -22,7 +22,7 @@ class CurrencyController extends Controller
             abort(403);
         }
 
-        $pageTitle = "Currency";
+        $pageTitle =  __('einvoice::einvoice.currencies');
 
         $currencies = Currency::all();
 
