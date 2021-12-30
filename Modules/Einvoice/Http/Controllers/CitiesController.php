@@ -23,10 +23,10 @@ class CitiesController extends Controller
            abort(403);
        }
 
-        $pageTitle = "المدن";
+        $pageTitle  = "المدن";
 
-        $countries = Country::all();
-        $cities = City::with('country')->get();
+        $countries  = Country::all();
+        $cities     = City::with('country')->get();
 
         return view('einvoice::cities.index', compact('countries', 'pageTitle', 'cities'));
     }
@@ -43,16 +43,24 @@ class CitiesController extends Controller
         }
 
         $request->validate([
-            'country_id' => 'required|exists:countries,id',
-            'city_name_ar' => 'required|string|max:190',
-            'city_name_en' => 'required|string|max:190',
+            'country_id'    => 'required|exists:countries,id',
+            'city_name_ar'  => 'required|string|max:190|unique:cities',
+            'city_name_en'  => 'required|string|max:190|unique:cities',
         ]);
 
+        $exists = City::where([
+            'country_id'    => $request->country_id,
+            'city_name_ar'  => $request->city_name_ar
+        ])->count();
+
+        if($exists){
+            return back()->withErrors(['error_msg'=> 'تمت إضافة المدينة مسبقا'])->withInput($request->input());
+        }
         $city = new City();
 
         $city->country_id   = $request->country_id;
-        $city->city_name_ar      = $request->city_name_ar;
-        $city->city_name_en      = $request->city_name_en;
+        $city->city_name_ar = $request->city_name_ar;
+        $city->city_name_en = $request->city_name_en;
         $city->created_by   = Auth::id();
 
         if ($city->save()) {
