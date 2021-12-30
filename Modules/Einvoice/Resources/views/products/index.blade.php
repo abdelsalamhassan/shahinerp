@@ -100,8 +100,8 @@
                                         <th>{{ __('einvoice::einvoice.productCode') }} </th>
                                         <th> {{ __('einvoice::einvoice.nameAr') }}</th>
                                         <th> {{ __('einvoice::einvoice.nameEn') }}</th>
-                                        <th>{{ __('maintenance::maintenance.added_by') }} </th>
-                                        <th>{{ __('einvoice::einvoice.options') }}</th>
+                                        <th> {{ __('أضيف بواسطة')}}</th>
+                                        <th> {{ __('توقيت الإضافة')}}</th>
                                     </tr>
                                 </thead>
 
@@ -113,24 +113,10 @@
                                             <td>{{ $product->code }}</td>
                                             <td>{{ $product->name_ar }}</td>
                                             <td>{{ $product->name_en }}</td>
-                                            <td>{{ $product->creator->name }}</td>
-                                            <td>
+                                            <td>{{$product->creator->name}}</td>
+                                        <td style="direction: ltr;">{{$product->created_at}}</td>
 
-                                                <a href="{{ url('/einvoice') }}/products/{{ $product->id }}/edit">
-                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-pencil"></i>
-                                                    </button>
-                                                </a>
-                                                <form class="inline-block frm_del_vClassification" method="post"
-                                                    action="{{ url('/einvoice') }}/products/{{ $product->id }}">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="button"
-                                                        class="btn btn-danger btn-icon-anim btn-square btn-xsm destroy">
-                                                        <i class="fa fa-trash"></i>
-                                                    </button>
-                                                </form>
-                                            </td>
+                                           
                                         </tr>
                                     @empty
                                     @endforelse

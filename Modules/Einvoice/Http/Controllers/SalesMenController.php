@@ -26,7 +26,7 @@ class SalesMenController extends Controller
 
         $companies = auth()->user()->invoicedCompanies;
 
-        $pageTitle = "Sales Men";
+        $pageTitle = __('einvoice::einvoice.salesmen');
         $salesmen = Salesman::whereHas('company', function (Builder $query) {
             $query->whereHas('invoicers',function(Builder $filter){
                 $filter->where('invoicer_id',Auth::id());

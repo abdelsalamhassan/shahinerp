@@ -84,7 +84,7 @@
         <div class="panel panel-default border-panel card-view">
             <div class="panel-heading">
                 <div class="pull-left">
-                    <h6 class="panel-title txt-dark">Currencies </h6>
+                    <h6 class="panel-title txt-dark">{{ __('einvoice::einvoice.currencies') }} </h6>
                 </div>
                 <div class="clearfix"></div>
             </div><br>
@@ -103,8 +103,9 @@
                                         <th>{{ __('einvoice::einvoice.nameAr') }}</th>
                                         <th>{{ __('einvoice::einvoice.nameEn') }}</th>
                                         <th>{{ __('einvoice::einvoice.currencyType') }}</th>
-                                        {{-- <th>Added By</th> --}}
-                                        <th>{{ __('einvoice::einvoice.options') }}</th>
+                                        <th> {{ __('أضيف بواسطة')}}</th>
+                                        <th> {{ __('توقيت الإضافة')}}</th>
+                                   
                                     </tr>
                                 </thead>
 
@@ -123,25 +124,10 @@
                                                     {{ __('einvoice::einvoice.currencyNotDefault') }}
                                                 @endif
                                             </td>
-                                            {{-- <td>{{$currency->user->name }}</td> --}}
+                                            <td>{{$currency->creator->name}}</td>
+                                        <td style="direction: ltr;">{{$currency->created_at}}</td>
 
-                                            <td>
-
-                                                <a href="{{ url('/einvoice') }}/currencies/{{ $currency->id }}/edit">
-                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-pencil"></i>
-                                                    </button>
-                                                </a>
-                                                <form class="inline-block frm_del_vClassification" method="post"
-                                                    action="{{ url('/einvoice') }}/currencies/{{ $currency->id }}">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="button"
-                                                        class="btn btn-danger btn-icon-anim btn-square btn-xsm destroy">
-                                                        <i class="fa fa-trash"></i>
-                                                    </button>
-                                                </form>
-                                            </td>
+                                           
                                         </tr>
                                     @empty
                                     @endforelse

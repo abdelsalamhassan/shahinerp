@@ -11,7 +11,7 @@
                 </div>
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">Add New Customer Type</h6>
+                        <h6 class="panel-title txt-dark">{{ __('einvoice::einvoice.addNewCustomerType') }}</h6>
                     </div>
                     <div class="pull-right">
                         <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1"
@@ -103,8 +103,8 @@
                                         <th> {{ __('einvoice::einvoice.code') }}</th>
                                         <th> {{ __('einvoice::einvoice.nameAr') }}</th>
                                         <th> {{ __('einvoice::einvoice.nameEn') }}</th>
-                                        <th>أضيف بواسطة</th>
-{{--                                        <th> {{ __('einvoice::einvoice.options') }}</th>--}}
+                                        <th> {{ __('أضيف بواسطة')}}</th>
+                                        <th> {{ __('توقيت الإضافة')}}</th>
                                     </tr>
                                 </thead>
 
@@ -117,25 +117,7 @@
                                             <td>{{ $customer->name_ar }}</td>
                                             <td>{{ $customer->name_en }}</td>
                                              <td>{{$customer->creator->name}}</td>
-
-<!--                                            <td>
-
-                                                <a
-                                                    href="{{ url('/einvoice') }}/customersType/{{ $customer->id }}/edit">
-                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-pencil"></i>
-                                                    </button>
-                                                </a>
-                                                <form class="inline-block frm_del_vClassification" method="post"
-                                                    action="{{ url('/einvoice') }}/customersType/{{ $customer->id }}">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="button"
-                                                        class="btn btn-danger btn-icon-anim btn-square btn-xsm destroy">
-                                                        <i class="fa fa-trash"></i>
-                                                    </button>
-                                                </form>
-                                            </td>-->
+                                        <td style="direction: ltr;">{{$customer->created_at}}</td>
                                         </tr>
                                     @empty
                                     @endforelse

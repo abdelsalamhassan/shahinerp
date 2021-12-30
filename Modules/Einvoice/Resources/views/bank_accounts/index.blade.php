@@ -11,7 +11,7 @@
             </div>
             <div class="panel-heading">
                 <div class="pull-left">
-                    <h6 class="panel-title txt-dark">Add New Bank Account</h6>
+                    <h6 class="panel-title txt-dark">{{ __('einvoice::einvoice.addNewBank') }}</h6>
                 </div>
                 <div class="pull-right">
                     <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -103,8 +103,8 @@
                                         <th>{{ __('einvoice::einvoice.company')}} </th>
                                         <th>{{ __('einvoice::einvoice.account_number')}} </th>
                                         <th>{{ __('einvoice::einvoice.account_iban')}} </th>
-                                        <th>{{ __('maintenance::maintenance.added_by')}} </th>
-                                        <th>{{ __('einvoice::einvoice.options')}}</th>
+                                        <th> {{ __('أضيف بواسطة')}}</th>
+                                        <th> {{ __('توقيت الإضافة')}}</th>
                                     </tr>
                                 </thead>
 
@@ -117,25 +117,8 @@
                                             <td>{{$bank->account_number}}</td>
                                             <td>{{$bank->account_iban}}</td>
                                             <td>{{$bank->creator->name}}</td>
+                                        <td style="direction: ltr;">{{$bank->created_at}}</td>
 
-
-                                            <td>
-
-                                               <a href="{{ url('/einvoice') }}/banck-accounts/{{ $bank->id }}/edit">
-                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-pencil"></i>
-                                                    </button>
-                                                </a>
-                                                <form class="inline-block frm_del_vClassification" method="post"
-                                                    action="{{ url('/einvoice') }}/banck-accounts/{{ $bank->id }}">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="button"
-                                                        class="btn btn-danger btn-icon-anim btn-square btn-xsm destroy">
-                                                        <i class="fa fa-trash"></i>
-                                                    </button>
-                                                </form>
-                                            </td>
                                         </tr>
                                     @empty
                                     @endforelse

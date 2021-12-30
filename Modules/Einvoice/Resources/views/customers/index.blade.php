@@ -179,6 +179,8 @@
                                                     <th>الإقامة أو الهوية</th>
                                                     <th>الوظيفة</th>
                                                     <th>محل العمل</th>
+                                                    <th> {{ __('أضيف بواسطة')}}</th>
+                                                    <th> {{ __('توقيت الإضافة')}}</th>
                                                 </tr>
                                                 </thead>
 
@@ -195,6 +197,8 @@
                                                         <td>{{$customer->individualCustomer->identification_number}}</td>
                                                         <td>{{$customer->individualCustomer->job_title}}</td>
                                                         <td>{{$customer->individualCustomer->work_place}}</td>
+                                                        <td>{{$customer->creator->name}}</td>
+                                        <td style="direction: ltr;">{{$customer->created_at}}</td>
                                                     </tr>
                                                 @empty
                                                 @endforelse
@@ -223,6 +227,8 @@
                                                     <th>الوظيفة</th>
                                                     <th>رقم الهاتف</th>
                                                     <th>البريد الإلكترونى</th>
+                                                    <th> {{ __('أضيف بواسطة')}}</th>
+                                                    <th> {{ __('توقيت الإضافة')}}</th>
                                                 </tr>
                                                 </thead>
 
@@ -242,7 +248,10 @@
                                                         <td>{{$customer->businessCustomer->contact_person_job}}</td>
                                                         <td>{{$customer->businessCustomer->contact_person_phone}}</td>
                                                         <td><a href="mailto:{{$customer->businessCustomer->contact_person_email}}">{{$customer->businessCustomer->contact_person_email}}</a></td>
+                                                        <td>{{$customer->creator->name}}</td>
+                                                        <td style="direction: ltr;">{{$customer->created_at}}</td>
                                                     </tr>
+
                                                 @empty
                                                 @endforelse
                                                 </tbody>

@@ -23,7 +23,7 @@ class BankAccountController extends Controller
             abort(403);
         }
 
-        $pageTitle = 'Bank Account';
+        $pageTitle = __('einvoice::einvoice.banks');
         $banks = Bank::all();
         $companies = Company::all();
         $bankAccounts = BankAccount::with('company', 'bank', 'creator')->get();

@@ -10,7 +10,7 @@
             </div>
             <div class="panel-heading">
                 <div class="pull-left">
-                    <h6 class="panel-title txt-dark">Add New Salesmen</h6>
+                    <h6 class="panel-title txt-dark">{{ __('einvoice::einvoice.addNewSalesMen') }}</h6>
                 </div>
                 <div class="pull-right">
                     <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -79,7 +79,7 @@
         <div class="panel panel-default border-panel card-view">
             <div class="panel-heading">
                 <div class="pull-left">
-                    <h6 class="panel-title txt-dark">{{ __('einvoice::einvoice.salesmen')}}</h6>
+                    <h6 class="panel-title txt-dark">{{ __('einvoice::einvoice.salesMen')}}</h6>
                 </div>
                 <div class="clearfix"></div>
             </div><br>
@@ -98,8 +98,8 @@
                                         <th>{{ __('einvoice::einvoice.salesCode')}}</th>
                                         <th>{{ __('einvoice::einvoice.nameAr')}}</th>
                                         <th>{{ __('einvoice::einvoice.nameEn')}}</th>
-                                        {{-- <th>Added By</th> --}}
-                                         <th>{{ __('einvoice::einvoice.options')}}</th>
+                                        <th> {{ __('أضيف بواسطة')}}</th>
+                                        <th> {{ __('توقيت الإضافة')}}</th>
                                     </tr>
                                 </thead>
 
@@ -111,26 +111,8 @@
                                         <td>{{$salesMen->code }}</td>
                                         <td>{{$salesMen-> name_ar}}</td>
                                         <td>{{$salesMen->name_en }}</td>
-                                        {{-- <td>{{$salesMen->user->name }}</td> --}}
-
-
-                                            <td>
-
-                                                <a href="{{ url('/einvoice') }}/salesmen/{{ $salesMen->id }}/edit">
-                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-pencil"></i>
-                                                    </button>
-                                                </a>
-                                                <form class="inline-block frm_del_vClassification" method="post"
-                                                    action="{{ url('/einvoice') }}/salesmen/{{ $salesMen->id }}">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="button"
-                                                        class="btn btn-danger btn-icon-anim btn-square btn-xsm destroy">
-                                                        <i class="fa fa-trash"></i>
-                                                    </button>
-                                                </form>
-                                            </td>
+                                        <td>{{$salesMen->creator->name}}</td>
+                                        <td style="direction: ltr;">{{$salesMen->created_at}}</td>
                                         </tr>
                                     @empty
                                     @endforelse
