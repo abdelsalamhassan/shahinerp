@@ -53,11 +53,12 @@
                                         value="{{ old('city_name_en') }}">
                                 </div>
 
-                           </div>
+                         
                             <div class="form-group pt-20 col-md-2">
                                 <button type="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button">{{ __('einvoice::einvoice.add')}}
                                 </button>
                             </div>
+                        </div>
                     </form>
                 </div>
             </div>
