@@ -44,18 +44,10 @@ class CitiesController extends Controller
 
         $request->validate([
             'country_id'    => 'required|exists:countries,id',
-            'city_name_ar'  => 'required|string|max:190|unique:cities',
-            'city_name_en'  => 'required|string|max:190|unique:cities',
+            'city_name_ar'  => "required|string|max:190|unique:cities,city_name_ar,NULL,id,country_id,{$request['country_id']}",
+            'city_name_en'  => "required|string|max:190|unique:cities,city_name_en,NULL,id,country_id,{$request['country_id']}",
         ]);
 
-        $exists = City::where([
-            'country_id'    => $request->country_id,
-            'city_name_ar'  => $request->city_name_ar
-        ])->count();
-
-        if($exists){
-            return back()->withErrors(['error_msg'=> 'تمت إضافة المدينة مسبقا'])->withInput($request->input());
-        }
         $city = new City();
 
         $city->country_id   = $request->country_id;
