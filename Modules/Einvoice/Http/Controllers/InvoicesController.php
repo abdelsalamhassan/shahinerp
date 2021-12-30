@@ -201,8 +201,17 @@ class InvoicesController extends Controller
         }
 
         $pageTitle = "تفاصيل الفاتورة";
-        $invoice->load('customer.customerType.company.services','invoiceItems.billable','invoiceItems.amountCurrency','invoiceItems.vatCurrency','notices');
+        $invoice->load('customer.customerType.company.services','customer.customerType.company.invoicers','customer.customerType.company.supervisors','invoiceItems.billable','invoiceItems.amountCurrency','invoiceItems.vatCurrency','notices');
 //        dd($invoice->invoiceItems);
+
+        if(
+            ! ($invoice->customer->customerType->company->invoicers->contains('id',Auth::id()) && $invoice->created_by == Auth::id()) &&
+            ! $invoice->customer->customerType->company->supervisors->contains('id',Auth::id()) &&
+            ! Auth::user()->groups()->where('group_name','System Administrator')->count()
+        )
+        {
+            abort(404);
+        }
         $services = $invoice->company->services;
         $products = $invoice->company->products;
         $currencies = Currency::all();
