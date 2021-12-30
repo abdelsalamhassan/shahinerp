@@ -12,7 +12,7 @@
                 </div>
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">إضافة معرف أخر</h6>
+                        <h6 class="panel-title txt-dark">إضافة معرف آخر</h6>
                     </div>
                     <div class="pull-right">
                         <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1"
@@ -80,9 +80,8 @@
                                         </button>
                                     </div>
                                 </div>
-
+                            </form>
                         </div>
-                        </form>
                     </div>
                 </div>
             </div>
@@ -100,7 +99,7 @@
         <div class="panel panel-default border-panel card-view">
             <div class="panel-heading">
                 <div class="pull-left">
-                    <h6 class="panel-title txt-dark">{{ __('einvoice::einvoice.addresses') }} </h6>
+                    <h6 class="panel-title txt-dark">المعرفات الإضافية</h6>
                 </div>
                 <div class="clearfix"></div>
             </div><br>
@@ -121,7 +120,9 @@
                                             / {{ __('einvoice::einvoice.Customer') }}
                                         </th>
                                         <th> {{ __('أضيف بواسطة') }}</th>
-                                        {{-- <th> {{__('einvoice::einvoice.options')}}</th> --}}
+                                        <th> {{ __('توقيت الإضافة')}}</th>
+
+
                                     </tr>
                                 </thead>
 
@@ -133,7 +134,7 @@
                                             <td>{{ $identifier->identifirable_type }}</td>
                                             <td>{{ $identifier->identifirable->name_ar }}</td>
                                             <td>{{ $identifier->creator->name }}</td>
-                                            {{-- <td style="direction: ltr;">{{$identifier->created_at}}</td> --}}
+                                            <td style="direction: ltr;">{{$identifier->created_at}}</td>
                                         </tr>
                                     @empty
                                     @endforelse

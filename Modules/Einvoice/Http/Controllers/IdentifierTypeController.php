@@ -20,7 +20,7 @@ class IdentifierTypeController extends Controller
             abort(403);
         }
 
-        $pageTitle = " Identifier Types";
+        $pageTitle = __('einvoice::einvoice.identifier_Types');
         $identifierTypes = IdentifierType::with('creator')->get();
 
         return view('einvoice::IdentifierTypes.index',compact('identifierTypes','pageTitle'));
