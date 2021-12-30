@@ -11,7 +11,7 @@
                 </div>
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">Add New Identifier Type</h6>
+                        <h6 class="panel-title txt-dark">إضافة نوع معرف آخر</h6>
                     </div>
                     <div class="pull-right">
                         <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1"
@@ -61,7 +61,7 @@
         <div class="panel panel-default border-panel card-view">
             <div class="panel-heading">
                 <div class="pull-left">
-                    <h6 class="panel-title txt-dark">{{ __('einvoice::einvoice.identifiersType') }} </h6>
+                    <h6 class="panel-title txt-dark">{{ __('einvoice::einvoice.identifier_Types') }} </h6>
                 </div>
                 <div class="clearfix"></div>
             </div><br>
@@ -77,8 +77,9 @@
                                         <th>#</th>
                                         <th> {{ __('einvoice::einvoice.nameAr') }}</th>
                                         <th> {{ __('einvoice::einvoice.nameEn') }}</th>
-                                        <th> {{ __('maintenance::maintenance.added_by') }}</th>
-                                        <th> {{ __('einvoice::einvoice.options') }}</th>
+                                        <th> {{ __('أضيف بواسطة') }}</th>
+                                         <th> {{ __('توقيت الإضافة')}}</th>
+                                       
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -88,23 +89,7 @@
                                             <td>{{ $identifier->name_ar }}</td>
                                             <td>{{ $identifier->name_en }}</td>
                                             <td>{{$identifier-> creator->name}}</td>
-                                            <td>
-                                                <a
-                                                    href="{{ url('/einvoice') }}/identifiersType/{{ $identifier->id }}/edit">
-                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-pencil"></i>
-                                                    </button>
-                                                </a>
-                                                <form class="inline-block frm_del_vClassification" method="post"
-                                                    action="{{ url('/einvoice') }}/identifiersType/{{ $identifier->id }}">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="button"
-                                                        class="btn btn-danger btn-icon-anim btn-square btn-xsm destroy">
-                                                        <i class="fa fa-trash"></i>
-                                                    </button>
-                                                </form>
-                                            </td>
+                                            <td style="direction: ltr;">{{$identifier->created_at}}</td>
                                         </tr>
                                     @empty
                                     @endforelse

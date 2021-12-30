@@ -65,6 +65,7 @@ return [
       'addNewCustomerType' => 'إضافة نوع عميل جديد',
       'addNewSalesMen' => 'إضافة  مندوب جديد',
       'salesMen' => 'قائمة المناديب',
+      'identifier_Types' => ' نوع معرف آخر',
     
 
 
