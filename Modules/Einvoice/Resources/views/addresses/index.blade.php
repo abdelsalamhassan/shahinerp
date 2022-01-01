@@ -38,10 +38,10 @@
                                         <option value=""></option>
 
                                         @if (Auth::user()->groups()->where('group_name','System Administrator')->count())
-                                            <option value="1">{{__('einvoice::einvoice.Company')}}</option>
-                                            <option value="0">{{__('einvoice::einvoice.Customer')}}</option>
+                                            <option value="Company">{{__('einvoice::einvoice.Company')}}</option>
+                                            <option value="Customer">{{__('einvoice::einvoice.Customer')}}</option>
                                         @elseif(Auth::user()->invoicedCompanies)
-                                            <option value="0">{{__('einvoice::einvoice.Customer')}}</option>
+                                            <option value="Customer">{{__('einvoice::einvoice.Customer')}}</option>
                                         @endif
 
                                     </select>
@@ -205,7 +205,7 @@
     <script>
         $(document).ready(function() {
 
-            $('body').on('click', 'button.destroy', function() {
+            /*$('body').on('click', 'button.destroy', function() {
                 var clickedButton = $(this);
                 swal({
                     title: "هل تريد حقا حذف العنصر ؟",
@@ -223,7 +223,7 @@
                         return false;
                     }
                 });
-            });
+            });*/
         });
 
 

@@ -157,12 +157,12 @@ class AddressesController extends Controller
             abort(403);
         }
 
-        if ($request->addressable_type == 1) {
+        if ($request->addressable_type == 'Company') {
             $addressable_type = Company::whereHas('invoicers',function(Builder $filter){
                 $filter->where('invoicer_id',Auth::id());
             })->get();
 
-        } elseif ($request->addressable_type == 0) {
+        } elseif ($request->addressable_type == 'Customer') {
              $addressable_type = Customer::whereHas('customerType.company', function(Builder $builder){
                  $builder->whereHas('invoicers',function(Builder $filter){
                      $filter->where('invoicer_id',Auth::id());
@@ -170,7 +170,7 @@ class AddressesController extends Controller
              })->get();
         }
         if (Auth::user()->groups()->where('group_name','System Administrator')->count()) {
-            $addressable_type = $request->addressable_type?Company::all():Customer::all();
+            $addressable_type = $request->addressable_type=='Company'?Company::all():($request->addressable_type=='Customer'?Customer::all():[]);
         }
 
         return response()->json($addressable_type);

@@ -61,15 +61,18 @@ class InvoicesController extends Controller
         $transTypes = TransactionType::all();
         $payTypes   = PaymentType::all();
         $payTerms   = PaymentTerm::all();
-        $invoices   = Invoice::whereHas('customer.customerType.company', function (Builder $query) {
+        $invoicesQB = Invoice::whereHas('customer.customerType.company', function (Builder $query) {
             $query->whereHas('invoicers',function(Builder $filter){
                 $filter->where('invoicer_id',Auth::id());
             });
             $query->orWhereHas('supervisors',function(Builder $filter){
                 $filter->where('supervisor_id',Auth::id());
             });
-        })->with(['customer.customerType.company','creator'])->get();
-
+        })->with(['customer.customerType.company','creator']);
+        if (Auth::user()->groups()->where('group_name','Einvoice Invoicer')->count()) {
+            $invoicesQB->where('created_by',Auth::id());
+        }
+        $invoices =  $invoicesQB->get();
         if (Auth::user()->groups()->where('group_name','System Administrator')->count()) {
             $invoices = Invoice::with(['customer.customerType.company'])->get();
             $companies = Company::all();
@@ -84,7 +87,7 @@ class InvoicesController extends Controller
      */
     public function store(Request $request)
     {
-        /*dd($request->all());*/
+//        dd($request->all());
         if (!Auth::user()->hasPermission('Einvoice Invoices', 'Create')) {
             abort(403);
         }
@@ -97,9 +100,34 @@ class InvoicesController extends Controller
             'issue_date'                => 'required|date',
             'supply_date'               => 'nullable|date',
             'salesman2_id'              => 'nullable|integer|exists:salesmen,id',
-            'payment_type_id'           => 'required|integer|exists:payment_types,id',
-            'payment_term_id'           => 'required_if:payment_type_id,2|integer|exists:payment_terms,id',
-            'company_bank_account_id'   => 'required_if:payment_type_id,2|integer|exists:bank_accounts,id',
+
+            'payment_types'           => [
+                'bail',
+                'array',
+                'min:1',
+                function ($attribute, $value, $fail) {
+                    if (in_array(2,$value) && count($value) > 1) {
+                        $fail('لا يمكن إختيار نوع الدفع آجل مع أنواع الدفع الأخرى');
+                    }
+                },
+            ],
+            'payment_types.*'         => 'integer|exists:payment_types,id',
+
+            'payment_term_id'           => [
+                Rule::requiredIf(function () use ($request) {
+                    return (is_array($request->invoice_payment_types) && in_array(2,$request->invoice_payment_types));
+                }),
+                'integer',
+                'exists:payment_terms,id'
+
+            ],
+            'company_bank_account_id'   => [
+                Rule::requiredIf(function () use ($request) {
+                    return (is_array($request->invoice_payment_types) && in_array(2,$request->invoice_payment_types));
+                }),
+                'integer',
+                'exists:bank_accounts,id',
+            ],
 
             'invoice_issue_types'           => 'nullable|array|min:1',
             'invoice_issue_types.*'         => 'nullable|integer|exists:issue_types,id',
@@ -129,7 +157,6 @@ class InvoicesController extends Controller
             'issue_date'                => Carbon::now()->toDateString(),//$request->issue_date,
             'supply_date'               => $request->supply_date?:Carbon::now()->toDateString(),
             'salesman2_id'              => $request->salesman2_id,
-            'payment_type_id'           => $request->payment_type_id,
             'payment_term_id'           => $request->payment_term_id,
             'company_bank_account_id'   => $request->company_bank_account_id,
             'company_address_id'        => $request->company_address_id,
@@ -150,6 +177,7 @@ class InvoicesController extends Controller
         try{
             DB::beginTransaction();
             $invoice->save();
+            $invoice->paymentTypes()->attach($request->invoice_payment_types);
             $invoice->issueTypes()->attach($request->invoice_issue_types);
             $invoice->transactionTypes()->attach($request->invoice_transaction_types);
             DB::commit();
@@ -173,8 +201,17 @@ class InvoicesController extends Controller
         }
 
         $pageTitle = "تفاصيل الفاتورة";
-        $invoice->load('customer.customerType.company.services','invoiceItems.billable','invoiceItems.amountCurrency','invoiceItems.vatCurrency','notices');
+        $invoice->load('customer.customerType.company.services','customer.customerType.company.invoicers','customer.customerType.company.supervisors','invoiceItems.billable','invoiceItems.amountCurrency','invoiceItems.vatCurrency','notices');
 //        dd($invoice->invoiceItems);
+
+        if(
+            ! ($invoice->customer->customerType->company->invoicers->contains('id',Auth::id()) && $invoice->created_by == Auth::id()) &&
+            ! $invoice->customer->customerType->company->supervisors->contains('id',Auth::id()) &&
+            ! Auth::user()->groups()->where('group_name','System Administrator')->count()
+        )
+        {
+            abort(404);
+        }
         $services = $invoice->company->services;
         $products = $invoice->company->products;
         $currencies = Currency::all();

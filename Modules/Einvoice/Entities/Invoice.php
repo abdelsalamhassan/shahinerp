@@ -132,9 +132,9 @@ class Invoice extends Model
         return $this->belongsToMany(TransactionType::class,'invoice_transaction_types','invoice_id','transaction_type_id');
     }
 
-    public function paymentType()
+    public function paymentTypes()
     {
-        return $this->belongsTo(PaymentType::class,'payment_type_id');
+        return $this->belongsToMany(PaymentType::class,'invoice_payment_types','invoice_id','payment_type_id');
     }
 
     public function paymentTerm()

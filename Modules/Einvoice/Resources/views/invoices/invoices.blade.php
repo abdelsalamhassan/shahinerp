@@ -26,7 +26,7 @@
                     <div id="collapse_1" class="panel-wrapper collapse in">
                         <div class="panel-body">
                             <div class="form-wrap">
-                                <form action="{{ url('/einvoice') }}/Invoices" method="post">
+                                <form action="{{ url('/einvoice') }}/Invoices" method="post" class="formOnce">
                                     @csrf
                                     <div class="row">
                                         <div class="form-group col-md-3">
@@ -95,18 +95,18 @@
                                                 <option value=""></option>
                                                 @foreach ($invTypes as $invType)
                                                     <option value="{{ $invType->id }}"
-                                                        {{ old('invoice_type_id') == $invType->id ? 'selected' : '' }}>
+                                                        {{ (old('invoice_type_id') == $invType->id || $invType->id==1) ? 'selected' : '' }}>
                                                         {{ $invType->name_ar }}</option>
                                                 @endforeach
                                             </select>
                                         </div>
                                         <div class="form-group col-md-3">
                                             <label>طريقة الدفع</label>
-                                            <select name="payment_type_id" id="payment_type_id" required class="optional"
-                                                    style="direction: ltr" required>
+                                            <select name="invoice_payment_types[]" id="payment_type_id" required multiple class="optional"
+                                                    style="direction: ltr">
                                                 @foreach ($payTypes as $payType)
                                                     <option value="{{ $payType->id }}"
-                                                        {{ old('payment_type_id') == $payType->id ? 'selected' : '' }}>
+                                                        {{ (old('invoice_payment_types') && in_array($payType->id,old('invoice_payment_types'))) || $payType->id==1 ? 'selected' : '' }}>
                                                         {{ $payType->name_ar }}</option>
                                                 @endforeach
                                             </select>
@@ -242,7 +242,8 @@
                                             <th>تاريخ الفاتورة</th>
                                             <th>تاريخ التوريد</th>
                                             <th>قيمة الفاتورة</th>
-                                            <th> أضيف بواسطة</th>
+                                            <th>أضيف بواسطة</th>
+                                            <th>أضيف بتاريخ</th>
                                             <th>حالة الفاتورة</th>
                                             <th>الخيارات</th>
                                         </tr>
@@ -261,7 +262,7 @@
                                                 <td>{{ $invoice->supply_date }}</td>
                                                 <td>{{ $invoice->total_amount }}</td>
                                                 <td>{{ $invoice->creator->name }}</td>
-
+                                                <td>{{ $invoice->created_at }}</td>
                                                 <td>
                                                     <span
                                                         class="{{ $invoice->saved_by ? 'txt-danger' : 'txt-success' }} font-weight-bold">{{ $invoice->saved_by ? 'مغلقة' : 'مفتوحة' }}</span>
@@ -345,14 +346,20 @@
 @section('addScripts')
     <script>
         $(document).ready(function() {
-            $('form').submit(function(e){
-                $(this).find('button[type="submit"]').attr('disabled',true);
+            $('.formOnce').submit(function(e){
+                e.preventDefault();
+                const types =  $('select#payment_type_id').val();
+                if($.inArray('2',types) > -1 && types.length>1){
+                    showError('خطأ', 'لا يمكن إختيار نوع الدفع آجل مع أنواع دفع أخرى');
+                }else{
+                    $(this).find('button[type="submit"]').attr('disabled',true);
+                    $(this).unbind('submit').submit();
+                }
             });
 
             $('select#payment_type_id').change(function(){
-                const type = parseInt($(this).val());
-                console.log(type);
-                if(type !== 2){
+                const types = $(this).val();
+                if($.inArray('2',types)==-1){
                     $('select#payment_term_id').val('');
                     $('select#payment_term_id').attr('required',false);
                     $('select#payment_term_id').attr('disabled',true);

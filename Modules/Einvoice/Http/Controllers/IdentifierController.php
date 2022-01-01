@@ -48,13 +48,13 @@ class IdentifierController extends Controller
      */
     public function store(Request $request)
     {
-     
+
         $request->validate([
             'identifier_type_id' => 'required|exists:identifier_types,id',
             'identifirable_type' => 'required',
             'identifirable_id' => [ 'required',
             function ($attribute, $value, $fail) use ($request) {
-                if (($request->identifirable_type == "Company" && !DB::table('companies')->where('id', $value)->exists()) 
+                if (($request->identifirable_type == "Company" && !DB::table('companies')->where('id', $value)->exists())
                     || ($request->identifirable_type == "Customer" && !DB::table('customers')->where('id', $value)->exists())) {
                     return $fail("The provided $attribute is not valid.");
                 }
@@ -117,11 +117,11 @@ class IdentifierController extends Controller
     }
     public function identifierType(Request $request)
     {
-        
+
         if (!Auth::user()->hasPermission('Einvoice Identifiers ', 'Read')) {
             abort(403);
         }
-         
+
         if ($request->identifirable_type == "Company") {
             $identifirable_type = Company::whereHas('invoicers',function(Builder $filter){
                 $filter->where('invoicer_id',Auth::id());
@@ -135,11 +135,11 @@ class IdentifierController extends Controller
                 });
             })->get();
        }
-  
+
         if (Auth::user()->groups()->where('group_name','System Administrator')->count()) {
-            $identifirable_type == $request->identifirable_type ? Company::all():Customer::all();
+            $identifirable_type = $request->identifirable_type== "Company" ? Company::all():Customer::all();
         }
-      
+
 
         return response()->json($identifirable_type);
 

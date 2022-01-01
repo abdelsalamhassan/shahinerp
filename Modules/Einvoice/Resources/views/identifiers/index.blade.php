@@ -33,7 +33,7 @@
                                     <div class="form-group col-md-4">
                                         <label>نوع الجهة المعرف</label>
                                         <select name="identifier_type_id" id="identifier_type_id" required
-                                            class="select2" style="direction: ltr">
+                                            class="optional" style="direction: ltr">
                                             <option value=""></option>
                                             @foreach ($idTypes as $idType) {}
                                                 <option value="{{ $idType->id }}"
@@ -45,7 +45,7 @@
 
                                     <div class="form-group col-md-4">
                                         <label>{{ __('einvoice::einvoice.addressable_type') }}</label>
-                                        <select name="identifirable_type" id="identifirable_type" class="select2"
+                                        <select name="identifirable_type" id="identifirable_type" class="optional"
                                             style="direction: ltr">
                                             <option value=""></option>
 
@@ -61,7 +61,7 @@
 
                                     <div class="form-group col-md-4">
                                         <label>{{ __('الجهة المعنونة') }}</label>
-                                        <select name="identifirable_id" id="identifirable_id" class="select2"
+                                        <select name="identifirable_id" id="identifirable_id" class="optional"
                                             style="direction: ltr">
                                             <option value=""></option>
                                         </select>
@@ -80,9 +80,8 @@
                                         </button>
                                     </div>
                                 </div>
-
+                            </form>
                         </div>
-                        </form>
                     </div>
                 </div>
             </div>
@@ -123,7 +122,7 @@
                                         <th> {{ __('أضيف بواسطة') }}</th>
                                         <th> {{ __('توقيت الإضافة')}}</th>
 
-                                       
+
                                     </tr>
                                 </thead>
 
