@@ -248,7 +248,7 @@
                         $.each(res, function(key, value) {
                             $('#addressable_id').append($("<option/>", {
                                 value: value.id,
-                                text: value.name_ar,
+                                text: value.name_ar+(typeof(value.customer_type) !== "undefined"?'(عميل ل : '+value.customer_type.company.name_ar+')':''),
                             }));
                         });
                     },
