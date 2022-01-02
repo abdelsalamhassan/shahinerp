@@ -167,10 +167,10 @@ class AddressesController extends Controller
                  $builder->whereHas('invoicers',function(Builder $filter){
                      $filter->where('invoicer_id',Auth::id());
                  });
-             })->get();
+             })->with('customerType.company')->get();
         }
         if (Auth::user()->groups()->where('group_name','System Administrator')->count()) {
-            $addressable_type = $request->addressable_type=='Company'?Company::all():($request->addressable_type=='Customer'?Customer::all():[]);
+            $addressable_type = $request->addressable_type=='Company'?Company::all():($request->addressable_type=='Customer'?Customer::with('customerType.company')->get():[]);
         }
 
         return response()->json($addressable_type);
