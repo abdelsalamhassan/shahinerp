@@ -38,8 +38,8 @@ class CompaniesController extends Controller
     public function store(Request $request)
     {
         if ( !Auth::user()->hasPermission('Einvoice Companies', 'Create')) {
-    abort(403);
-}
+      abort(403);
+      }
 
         $request->validate([
             'code' => 'required|max:190',
@@ -78,21 +78,21 @@ class CompaniesController extends Controller
             'created_by'    => auth()->user()->id,
         ]);
         if($request->hasFile('logo')){
-//            $filePath = Storage::putFile('einvoice/companies/logos', $request->file('logo'), 'public');
+  //            $filePath = Storage::putFile('einvoice/companies/logos', $request->file('logo'), 'public');
             $filePath = $request->file('logo')->store('public/einvoice/companies/logos');
             if($filePath){
                 $company->logo = $filePath;
             }
         }
         if($request->hasFile('full_logo')){
-//            $filePath = Storage::putFile('einvoice/companies/logos', $request->file('full_logo'), 'public');
+ //            $filePath = Storage::putFile('einvoice/companies/logos', $request->file('full_logo'), 'public');
             $filePath = $request->file('full_logo')->store('public/einvoice/companies/logos');
             if($filePath){
                 $company->full_logo = $filePath;
             }
         }
         if($request->hasFile('watermark')){
-//            $filePath = Storage::putFile('einvoice/companies/logos', $request->file('watermark'), 'public');
+ //            $filePath = Storage::putFile('einvoice/companies/logos', $request->file('watermark'), 'public');
             $filePath = $request->file('watermark')->store('public/einvoice/companies/logos');
             if($filePath){
                 $company->watermark = $filePath;
@@ -155,7 +155,7 @@ class CompaniesController extends Controller
      * @param int $id
      * @return Response
      */
-    public function show($id)
+    public function show( Request $request)
     {
         return view('einvoice::show');
     }
@@ -165,9 +165,15 @@ class CompaniesController extends Controller
      * @param int $id
      * @return Response
      */
-    public function edit($id)
+    public function edit(Company $company )
     {
-        return view('einvoice::edit');
+        if (!Auth::user()->hasPermission('Einvoice Companies ', 'Read')) {
+            abort(403);
+        }
+        // dd($company->invoicers);
+        $pageTitle = "تعديل بيانات شركة";
+        $users = User::where('is_active',true)->get();
+        return view('einvoice::companies.edit',compact('pageTitle','company','users'));
     }
 
     /**
@@ -176,9 +182,81 @@ class CompaniesController extends Controller
      * @param int $id
      * @return Response
      */
-    public function update(Request $request, $id)
+    public function update(Company $company ,Request $request)
     {
-        //
+        if (!Auth::user()->hasPermission('Einvoice Companies ', 'Update')) {
+            abort(403);
+        }
+        $request->validate([
+            'code'                 => 'required|max:190',
+            'name_ar'              => 'required|max:190|unique:companies',
+            'name_en'              => 'required|max:190',
+            'cr_number'            => 'required|max:190',
+            'vat_no'               => 'required_without:group_vat_no|max:190',
+            'group_vat_no'         => 'required_without:vat_no|max:190',
+            'phone_number'         => 'nullable|max:190',
+            'fax_number'           => 'nullable|max:190',
+            'email'                => 'nullable|email|max:190',
+            'website'              => 'nullable|url|max:190',
+            'full_logo'            => 'sometimes|file|mimes:jpeg,jpg,png,bmp,tiff,gif,svg|max:2048',
+            'logo'                 => 'sometimes|file|mimes:jpeg,jpg,png,bmp,tiff,gif,svg|max:2048',
+            'watermark'            => 'sometimes|file|mimes:jpeg,jpg,png,bmp,tiff,gif,svg|max:2048',
+            'invoice_serial_start' => 'required|numeric|integer|min:1',
+            'notice_serial_start'  => 'required|numeric|integer|min:1',
+            'invoicers'            => 'required|array|min:1',
+            'invoicers.*'          => 'required|integer|exists:users,id',
+            'supervisors'          => 'required|array|min:1',
+            'supervisors.*'        => 'required|integer|exists:users,id',
+        ]);
+
+       
+            $company->code                   = $request->code;
+            $company->name_ar                = $request->name_ar;
+            $company->name_en                = $request->name_en;
+            $company->cr_number              = $request->cr_number;
+            $company->vat_no                 = $request->vat_no;
+            $company->group_vat_no           = $request->group_vat_no;
+            $company->phone_number           = $request->phone_number;
+            $company->fax_number             = $request->fax_number;
+            $company->email                  = $request->email;
+            $company->website                = $request->website;
+            $company->invoice_serial_start   = $request->invoice_serial_start;
+            $company->notice_serial_start    = $request->notice_serial_start;
+            $company->updated_by             = auth()->user()->id;
+        
+        if($request->hasFile('logo')){
+            $filePath = $request->file('logo')->store('public/einvoice/companies/logos');
+            if($filePath){
+                $company->logo = $filePath;
+            }
+        }
+        if($request->hasFile('full_logo')){
+            $filePath = $request->file('full_logo')->store('public/einvoice/companies/logos');
+            if($filePath){
+                $company->full_logo = $filePath;
+            }
+        }
+        if($request->hasFile('watermark')){
+            $filePath = $request->file('watermark')->store('public/einvoice/companies/logos');
+            if($filePath){
+                $company->watermark = $filePath;
+            }
+        }
+      
+        try{
+            DB::beginTransaction();
+            $company->save();
+            $company->invoicers()->sync($request->invoicers);
+            $company->supervisors()->sync($request->supervisors);
+            DB::commit();
+
+            return redirect(url('/einvoice/Companies/'))->with('success_msg','تمت عملية تعديل بيانات الشركة بنجاح');
+        }catch (Exception $e){
+            DB::rollBack();
+            return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
+        }
+
+       
     }
 
     /**

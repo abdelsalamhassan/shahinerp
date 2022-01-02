@@ -166,6 +166,7 @@
                                         <th>مسلل الإشعارات</th>
                                         <th>مسؤولى الفوترة</th>
                                         <th>مسؤولى الشركة</th>
+                                        <th>{{ __('einvoice::einvoice.options') }}</th>
                                     </tr>
                                     </thead>
 
@@ -187,6 +188,13 @@
                                             <td>{{$company->notice_serial_start}}</td>
                                             <td>{{$company->invoicers()->pluck('name')->implode(' - ')}}</td>
                                             <td>{{$company->supervisors()->pluck('name')->implode(' - ')}}</td>
+                                            <td>
+                                                <a href="{{url('/einvoice')}}/Companies/{{$company->id}}/edit">
+                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                                        <i class="fa fa-pencil"></i>
+                                                    </button>
+                                                </a>
+                                            </td>
                                         </tr>
                                     @empty
                                     @endforelse

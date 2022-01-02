@@ -44,7 +44,10 @@ Route::prefix('einvoice')->middleware(['auth', 'isActive'])->group(function () {
     //<editor-fold>
     Route::get('Companies', 'CompaniesController@index');
     Route::post('Companies', 'CompaniesController@store');
+    Route::get('Companies/{company}/edit', 'CompaniesController@edit');
+    Route::put('Companies/{company}', 'CompaniesController@update');
     Route::post('GetCompanyDetails', 'CompaniesController@getCompanyData');
+
     //</editor-fold>
 
     /*Customers*/
@@ -92,7 +95,15 @@ Route::prefix('einvoice')->middleware(['auth', 'isActive'])->group(function () {
  // Identifier Route
     Route::get('/identifiers', 'IdentifierController@index');
     Route::post('/identifiers', 'IdentifierController@store');
-
     Route::post('/identifiers/type', 'IdentifierController@identifierType');
+
+     // Payment Type Route
+     Route::get('/paymentTypes', 'PaymentTypeController@index');
+     Route::post('/paymentTypes', 'PaymentTypeController@store');
+
+     // Payment Terms Route
+     Route::get('/paymentTerms', 'PaymentTermController@index');
+     Route::post('/paymentTerms', 'PaymentTermController@store');
+ 
 
 });

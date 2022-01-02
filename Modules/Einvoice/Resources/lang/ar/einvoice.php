@@ -66,7 +66,12 @@ return [
       'addNewSalesMen' => 'إضافة  مندوب جديد',
       'salesMen' => 'قائمة المناديب',
       'identifier_Types' => ' نوع معرف آخر',
-    
+
+      'paymentType' => 'طرق الدفع',
+       'addNewpaymentType' => 'إضافة طريقة دفع جديدة',
+
+      'payment_terms' => 'شرط الدفع',
+       'addNewpayment_terms' => 'إضافة شرط دفع جديد'    
 
 
 
