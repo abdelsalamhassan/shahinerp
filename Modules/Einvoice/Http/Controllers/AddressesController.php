@@ -57,7 +57,7 @@ class AddressesController extends Controller
         $request->validate([
             'addressable_id' => [ 'required',
             function ($attribute, $value, $fail) use ($request) {
-                if (($request->addressable_type == 1 && !DB::table('companies')->where('id', $value)->exists()) || ($request->addressable_type == 10 && !DB::table('customers')->where('id', $value)->exists())) {
+                if (($request->addressable_type == 'Company' && !DB::table('companies')->where('id', $value)->exists()) || ($request->addressable_type == 'Customer' && !DB::table('customers')->where('id', $value)->exists())) {
                     return $fail("The provided $attribute is not valid.");
                 }
             }],
@@ -74,7 +74,7 @@ class AddressesController extends Controller
         ]);
         $addresses = new Address();
 
-        // $addresses->addressable_type = $request->addressable_type;
+         $addresses->addressable_type = $request->addressable_type;
         $addresses->addressable_id = $request->addressable_id;
 
         $addresses->country_id = $request->country_id;
@@ -87,15 +87,9 @@ class AddressesController extends Controller
         $addresses->po_box_number = $request->po_box_number;
         $addresses->created_by = Auth::id();
 
-        if ($request->addressable_type == 1) {
-            $addresses->addressable_type = "Company";
-        } elseif ($addresses->addressable_type == 0) {
-            $addresses->addressable_type = "Customer";
-        }
-
         $exists = Address::where([
-            'addressable_id'=>$addresses->addressable_id,
-            'addressable_type'=>$addresses->addressable_type,
+            'addressable_id'    => $request->addressable_id,
+            'addressable_type'  => $request->addressable_type,
         ])->count();
 
         if ($exists){
