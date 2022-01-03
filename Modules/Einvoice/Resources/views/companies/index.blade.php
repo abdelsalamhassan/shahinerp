@@ -1,3 +1,4 @@
+
 @extends('layouts.main')
 
 @section('pageContent')
@@ -81,21 +82,21 @@
                                     </div>
                                 </div>
                                 <div class="row">
-                                    <div class="form-group col-md-3">
+                                    <div class="form-group col-md-4">
                                         <label class="control-label mb-10 text-left">شعار كامل</label>
                                         <input type="file" name="full_logo" id="full_logo" class="form-control">
                                     </div>
-                                    <div class="form-group col-md-3">
+                                    <div class="form-group col-md-4">
                                         <label class="control-label mb-10 text-left">شعار</label>
                                         <input type="file" name="logo" id="logo" class="form-control">
                                     </div>
-                                    <div class="form-group col-md-3">
+                                    <div class="form-group col-md-4">
                                         <label class="control-label mb-10 text-left">علامة مائية</label>
                                         <input type="file" name="watermark" id="watermark" class="form-control">
                                     </div>
                                 </div>
                                 <div class="row">
-                                    <div class="form-group col-md-3">
+                                    <div class="form-group col-md-12">
                                         <label class="control-label mb-10 text-left">مسؤولى الفوترة</label>
                                         <select name="invoicers[]" id="invoicers" multiple class="optional" required >
                                             <option value=""></option>
@@ -105,7 +106,7 @@
                                             @endforelse
                                         </select>
                                     </div>
-                                    <div class="form-group col-md-3">
+                                    <div class="form-group col-md-12">
                                         <label class="control-label mb-10 text-left">مسؤولى الشركة</label>
                                         <select name="supervisors[]" id="supervisors" multiple class="optional" required>
                                             <option value=""></option>

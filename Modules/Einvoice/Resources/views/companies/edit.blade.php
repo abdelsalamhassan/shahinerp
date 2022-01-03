@@ -84,6 +84,7 @@
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">شعار كامل</label>
                                         <input type="file" name="full_logo" id="full_logo" class="form-control">
+                                        {{-- <input type="file" name="full_logo" >{{Storage::url($company->full_logo)}} --}}
                                     </div>
                                     <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">شعار</label>

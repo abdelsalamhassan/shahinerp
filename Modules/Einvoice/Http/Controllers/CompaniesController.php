@@ -170,7 +170,6 @@ class CompaniesController extends Controller
         if (!Auth::user()->hasPermission('Einvoice Companies ', 'Read')) {
             abort(403);
         }
-        // dd($company->invoicers);
         $pageTitle = "تعديل بيانات شركة";
         $users = User::where('is_active',true)->get();
         return view('einvoice::companies.edit',compact('pageTitle','company','users'));
@@ -188,10 +187,10 @@ class CompaniesController extends Controller
             abort(403);
         }
         $request->validate([
-            'code'                 => 'required|max:190',
-            'name_ar'              => 'required|max:190|unique:companies',
-            'name_en'              => 'required|max:190',
-            'cr_number'            => 'required|max:190',
+            'code'                 => 'required|max:190|unique:companies,code,'.$company->id,
+            'name_ar'              => 'required|max:190|unique:companies,name_ar,'.$company->id,
+            'name_en'              => 'required|max:190|unique:companies,name_en,'.$company->id,
+            'cr_number'            => 'required|max:190|unique:companies,cr_number,'.$company->id,
             'vat_no'               => 'required_without:group_vat_no|max:190',
             'group_vat_no'         => 'required_without:vat_no|max:190',
             'phone_number'         => 'nullable|max:190',
@@ -242,6 +241,7 @@ class CompaniesController extends Controller
                 $company->watermark = $filePath;
             }
         }
+        // dd($request->hasFile('logo') , $request->hasFile('full_logo'),$request->hasFile('watermark'));
       
         try{
             DB::beginTransaction();
