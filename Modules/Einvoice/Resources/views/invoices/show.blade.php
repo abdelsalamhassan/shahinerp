@@ -230,26 +230,64 @@
 
                         <table class="table table-condensed table-bordered align-center">
                             <tr>
-                                <td class="bg-primary" style="width: 17%;">{{__('إسم العميل')}}</td>
-                                <td class="text-center" style="width: 16%;">{{$invoice->customer->name_ar}}</td>
-                                <td class="bg-primary" style="width: 17%;">{{__('رقم الفاتورة')}}</td>
-                                <td class="text-center" style="width: 16%;">{{$invoice->serial_number}}</td>
-                                <td class="bg-primary" style="width: 18%;">{{__('إسم المورد')}}</td>
-                                <td class="text-center" style="width: 16%;">{{$invoice->company->name_ar}}</td>
+                                <td class="bg-primary" style="">{{__('إسم المورد')}}</td>
+                                <td class="text-center" style=";">{{$invoice->company->name_ar}}</td>
+                                <td class="bg-primary" style="">{{__('إسم العميل')}}</td>
+                                <td class="text-center" style="">{{$invoice->customer->name_ar}}</td>
+                                <td class="bg-primary" style="">{{__('إسم المندوب')}}</td>
+                                <td class="text-center" style="">{{$invoice->salesman?$invoice->salesman->name_ar:''}}</td>
+                                <td class="bg-primary" style="">{{__('إسم البائع')}}</td>
+                                <td class="text-center" style="">{{$invoice->salesman2?$invoice->salesman2->name_ar:''}}</td>
                             </tr>
                             <tr>
-                                <td class="bg-primary" style="width: 18%;">{{__('الإجمالى قبل الخصم')}}</td>
-                                <td class="text-center" style="width: 16%;">{{floatval($invoice->total_amount)}}</td>
-                                <td class="bg-primary" style="width: 17%;">{{__('إجمالى الخصم')}}</td>
-                                <td class="text-center" style="width: 16%;">{{floatval($invoice->total_discount)}}</td>
-                                <td class="bg-primary" style="width: 17%;">{{__('الإجمالى بدون ضريبة')}}</td>
-                                <td class="text-center" style="width: 16%;">{{floatval($invoice->total_amount_no_vat)}}</td>
+                                <td class="bg-primary" style="">{{__('رقم الفاتورة')}}</td>
+                                <td class="text-center" style="">{{$invoice->serial_number}}</td>
+                                <td class="bg-primary" style="">{{__('رقم ألفا للفاتورة')}}</td>
+                                <td class="text-center" style="">{{$invoice->alpha_serial_number}}</td>
+                                <td class="bg-primary" style="">{{__('تاريخ الإصدار')}}</td>
+                                <td class="text-center" style="">{{$invoice->issue_date}}</td>
+                                <td class="bg-primary" style="">{{__('تاريخ التوريد')}}</td>
+                                <td class="text-center" style="">{{$invoice->supply_date}}</td>
+                            </tr>
+                            <tr>
+                                <td class="bg-primary" style="">{{__('نوع الفاتورة')}}</td>
+                                <td class="text-center" style="">{{$invoice->invoiceType->name_ar}}</td>
+                                <td class="bg-primary" style="">{{__('طرق الدفع')}}</td>
+                                <td class="text-center" style="">{{$invoice->paymentTypes->pluck('name_ar')->implode(', ')}}</td>
+                                <td class="bg-primary" style="">{{__('شروط الدفع')}}</td>
+                                <td class="text-center" style="">{{$invoice->paymentTerm?$invoice->paymentTerm->name_ar:''}}</td>
+                                <td class="bg-primary" style="">{{__('بيانات الحساب البنكى للشركة')}}</td>
+                                <td class="text-center" style="">{{$invoice->companyBankAccount?$invoice->companyBankAccount->bank->name_ar.' ('.$invoice->companyBankAccount->account_iban.')':''}}</td>
+                            </tr>
+                            <tr>
+                                <td class="bg-primary" style="">{{__('نوع الإصدار')}}</td>
+                                <td class="text-center" style="">{{$invoice->issueTypes->pluck('name_ar')->implode(', ')}}</td>
+                                <td class="bg-primary" style="">{{__('أنواع العمليات')}}</td>
+                                <td class="text-center" style="">{{$invoice->transactionTypes->pluck('name_ar')->implode(', ')}}</td>
+                                <td class="bg-primary" style="">{{__('رقم أمر الشراء')}}</td>
+                                <td class="text-center" style="">{{$invoice->po_number}}</td>
+                                <td class="bg-primary" style="">{{__('رقم (العقد / أمر التصنيع)')}}</td>
+                                <td class="text-center" style="">{{$invoice->fabrication_number}}</td>
+                            </tr>
+                            <tr>
+                            </tr>
+                            <tr>
+                                <td class="bg-primary" style="">{{__('الإجمالى قبل الخصم')}}</td>
+                                <td class="text-center" style="">{{floatval($invoice->total_amount)}}</td>
+                                <td class="bg-primary" style="">{{__('إجمالى الخصم')}}</td>
+                                <td class="text-center" style="">{{floatval($invoice->total_discount)}}</td>
+                                <td class="bg-primary" style="">{{__('نسبة الخصم(%)')}}</td>
+                                <td class="text-center" style="">{{floatval($invoice->discount_percentage)}}</td>
+                                <td class="bg-primary" style="">{{__('الإجمالى بدون ضريبة')}}</td>
+                                <td class="text-center" style="">{{floatval($invoice->total_amount_no_vat)}} ({{$invoice->amountCurrency->code_ar}})</td>
                             </tr>
                             <tr>
                                 <td class="bg-primary">{{__('قيمة الضريبة')}}</td>
-                                <td class="text-center">{{floatval($invoice->vat_amount)}}</td>
+                                <td class="text-center">{{floatval($invoice->vat_amount)}} ({{$invoice->vatCurrency->code_ar}})</td>
+                                <td class="bg-primary">{{__('نسبة الضريبة(%)')}}</td>
+                                <td class="text-center">{{floatval($invoice->vat_percentage)}}</td>
                                 <td class="bg-primary">{{__('الإجمالى مع الضريبة')}}</td>
-                                <td class="text-center">{{floatval($invoice->total_amount_with_vat)}}</td>
+                                <td class="text-center">{{floatval($invoice->total_amount_with_vat)}}  ({{$invoice->amountCurrency->code_ar}})</td>
                                 <td class="text-center" colspan="2">
                                     <input name="amount_in_words" form="frm_save_invoice" id="amount_in_words" type="text" class="form-control" style="height: 27px !important;" value="@if(old('amount_in_wrods')){{ old('amount_in_wrods') }}@else{{$amount_in_wrods}}@endif" @if($invoice->saved_by) readonly @endif >
                                 </td>

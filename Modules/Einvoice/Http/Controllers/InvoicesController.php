@@ -201,7 +201,7 @@ class InvoicesController extends Controller
         }
 
         $pageTitle = "تفاصيل الفاتورة";
-        $invoice->load('customer.customerType.company.services','customer.customerType.company.invoicers','customer.customerType.company.supervisors','invoiceItems.billable','invoiceItems.amountCurrency','invoiceItems.vatCurrency','notices');
+        $invoice->load('customer.customerType.company.services','customer.customerType.company.invoicers','customer.customerType.company.supervisors','invoiceItems.billable','invoiceItems.amountCurrency','invoiceItems.vatCurrency','notices','companyBankAccount.bank');
 //        dd($invoice->invoiceItems);
 
         if(

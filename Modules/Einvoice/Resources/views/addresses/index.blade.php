@@ -151,11 +151,8 @@
                                 <thead class="bg-primary txt-light">
                                     <tr>
                                         <th>#</th>
-
-                                        <th>
-                                           {{__('einvoice::einvoice.Company')}}
-                                       /   {{__('einvoice::einvoice.Customer')}}
-                                        </th>
+                                        <th>{{__('نوع الجهة')}}</th>
+                                        <th>{{__('إسم الجهة')}}</th>
                                         <th> {{__('einvoice::einvoice.Country')}}</th>
                                         <th> {{__('einvoice::einvoice.City')}}</th>
                                         <th> {{__('einvoice::einvoice.district_name')}}</th>
@@ -163,6 +160,7 @@
                                         <th> {{__('einvoice::einvoice.building_number')}}</th>
                                         <th> {{__('einvoice::einvoice.postal_code')}}</th>
                                         <th> {{__('einvoice::einvoice.po_box_number')}}</th>
+                                        <th> {{ __('الرقم الإضافى')}}</th>
                                         <th> {{ __('أضيف بواسطة')}}</th>
                                         <th> {{ __('توقيت الإضافة')}}</th>
        {{--                    <th> {{__('einvoice::einvoice.options')}}</th>--}}
@@ -171,19 +169,21 @@
 
                                 <tbody>
                                     @forelse($addresses as $addrese)
-                                        <tr>
-                                       <td>{{$loop->iteration}}</td>
-                                       <td>{{$addrese->addressable->name_ar}}</td>
+                                    <tr>
+                                        <td>{{$loop->iteration}}</td>
+                                        <td>{{__("einvoice::einvoice.{$addrese->addressable_type}")}}</td>
+                                        <td>{{$addrese->addressable->name_ar}}</td>
                                         <td>{{$addrese->country->ar_country}}</td>
                                         <td>{{$addrese->city->city_name_ar}}</td>
-                                        <td>{{$addrese-> district_name}}</td>
-                                        <td>{{$addrese-> street_name }}</td>
-                                        <td>{{$addrese-> building_number}}</td>
-                                        <td>{{$addrese-> postal_code}}</td>
-                                        <td>{{$addrese-> po_box_number}}</td>
+                                        <td>{{$addrese->district_name}}</td>
+                                        <td>{{$addrese->street_name }}</td>
+                                        <td>{{$addrese->building_number}}</td>
+                                        <td>{{$addrese->postal_code}}</td>
+                                        <td>{{$addrese->po_box_number}}</td>
+                                        <td>{{$addrese-> additional_no}}</td>
                                         <td>{{$addrese->creator->name}}</td>
                                         <td style="direction: ltr;">{{$addrese->created_at}}</td>
-                                        </tr>
+                                    </tr>
                                     @empty
                                     @endforelse
                                 </tbody>
