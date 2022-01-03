@@ -22,9 +22,9 @@
             <div id="collapse_1" class="panel-wrapper collapse in">
                 <div class="panel-body">
                     <div class="form-wrap">
-                        <form action="{{ url('/einvoice') }}/addresses/" {{ $addresse }} method="POST">
+                        <form action="{{ url('/einvoice') }}/addresses/ {{ $addresse->id }}" method="POST">
                             @csrf
-                            @method('POST')
+                            @method('PUT')
 
                             <div class="row">
                                 <div class="form-group col-md-4">
@@ -33,10 +33,10 @@
                                         style="direction: ltr">
                                         <option value=""></option>
                                         @if (Auth::user()->groups()->where('group_name', 'System Administrator')->count())
-                                            <option value="Company">{{ __('einvoice::einvoice.Company') }}</option>
-                                            <option value="Customer">{{ __('einvoice::einvoice.Customer') }}</option>
+                                            <option value="Company" {{ $addresse->addressable_type == 'Company' ? ' selected':''}}>{{ __('einvoice::einvoice.Company') }}</option>
+                                            <option value="Customer" {{ $addresse->addressable_type == 'Customer' ? ' selected':''}}>{{ __('einvoice::einvoice.Customer') }}</option>
                                         @elseif(Auth::user()->invoicedCompanies)
-                                            <option value="Customer">{{ __('einvoice::einvoice.Customer') }}</option>
+                                            <option value="Customer" {{ $addresse->addressable_type == 'Customer' ? ' selected':''}}>{{ __('einvoice::einvoice.Customer') }}</option>
                                         @endif
                                     </select>
                                 </div>
@@ -44,7 +44,7 @@
                                     <label>{{ __('الجهة المعنونة') }}</label>
                                     <select name="addressable_id" id="addressable_id" class="optional"
                                         style="direction: ltr">
-                                        <option value=""></option>
+                                        <option value="{{$addresse->addressable_id}}">{{$addresse->addressable->name_ar}}</option>
                                     </select>
                                 </div>
                                 <div class="form-group col-md-4">

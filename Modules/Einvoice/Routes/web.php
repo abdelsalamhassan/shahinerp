@@ -37,7 +37,7 @@ Route::prefix('einvoice')->middleware(['auth', 'isActive'])->group(function () {
     Route::get('/addresses', 'AddressesController@index');
     Route::post('/addresses', 'AddressesController@store');
     Route::get('/addresses/{addresse}/edit', 'AddressesController@edit');
-    Route::post('/addresses/{addresse}', 'AddressesController@update');
+    Route::put('/addresses/{addresse}', 'AddressesController@update');
 
     Route::post('/addresses/type', 'AddressesController@addressType');
     Route::post('/addresses/city/by/country', 'AddressesController@cityByCountry');
@@ -85,6 +85,8 @@ Route::prefix('einvoice')->middleware(['auth', 'isActive'])->group(function () {
     // BanckAccount Route
     Route::get('/bank-accounts', 'BankAccountController@index');
     Route::post('/bank-accounts', 'BankAccountController@store');
+    Route::get('/bank-accounts/{bankAccount}/edit', 'BankAccountController@edit');
+    Route::put('/bank-accounts/{bankAccount}', 'BankAccountController@update');
 
     // Products Route
     Route::get('/products', 'ProductController@index');
