@@ -119,9 +119,13 @@ class AddressesController extends Controller
      * @param int $id
      * @return Response
      */
-    public function edit($id)
+    public function edit(Address $addresse)
     {
-        return view('einvoice::edit');
+        $pageTitle = 'تعديل بيانات عنوان';
+        $countries = Country::all();
+        $cities = City::all();
+        // dd($addresse);
+        return view('einvoice::addresses.edit',compact('addresse','cities','countries','pageTitle'));
     }
 
     /**
@@ -150,7 +154,6 @@ class AddressesController extends Controller
         if (!Auth::user()->hasPermission('Einvoice Addresses ', 'Read')) {
             abort(403);
         }
-
         if ($request->addressable_type == 'Company') {
             $addressable_type = Company::whereHas('invoicers',function(Builder $filter){
                 $filter->where('invoicer_id',Auth::id());
@@ -166,7 +169,6 @@ class AddressesController extends Controller
         if (Auth::user()->groups()->where('group_name','System Administrator')->count()) {
             $addressable_type = $request->addressable_type=='Company'?Company::all():($request->addressable_type=='Customer'?Customer::with('customerType.company')->get():[]);
         }
-
         return response()->json($addressable_type);
 
     }

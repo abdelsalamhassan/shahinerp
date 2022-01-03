@@ -36,6 +36,8 @@ Route::prefix('einvoice')->middleware(['auth', 'isActive'])->group(function () {
     // addresses Route
     Route::get('/addresses', 'AddressesController@index');
     Route::post('/addresses', 'AddressesController@store');
+    Route::get('/addresses/{addresse}/edit', 'AddressesController@edit');
+    Route::post('/addresses/{addresse}', 'AddressesController@update');
 
     Route::post('/addresses/type', 'AddressesController@addressType');
     Route::post('/addresses/city/by/country', 'AddressesController@cityByCountry');

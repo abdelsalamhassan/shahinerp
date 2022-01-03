@@ -165,7 +165,7 @@
                                         <th> {{__('einvoice::einvoice.po_box_number')}}</th>
                                         <th> {{ __('أضيف بواسطة')}}</th>
                                         <th> {{ __('توقيت الإضافة')}}</th>
-       {{--                    <th> {{__('einvoice::einvoice.options')}}</th>--}}
+                                        <th> {{__('einvoice::einvoice.options')}}</th>
                                     </tr>
                                 </thead>
 
@@ -183,6 +183,13 @@
                                         <td>{{$addrese-> po_box_number}}</td>
                                         <td>{{$addrese->creator->name}}</td>
                                         <td style="direction: ltr;">{{$addrese->created_at}}</td>
+                                        <td>
+                                            <a href="{{url('/einvoice')}}/addresses/{{$addrese->id}}/edit">
+                                                <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                                    <i class="fa fa-pencil"></i>
+                                                </button>
+                                            </a>
+                                        </td>
                                         </tr>
                                     @empty
                                     @endforelse
