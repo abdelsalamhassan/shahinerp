@@ -279,15 +279,15 @@
                                 <td class="bg-primary" style="">{{__('نسبة الخصم(%)')}}</td>
                                 <td class="text-center" style="">{{floatval($invoice->discount_percentage)}}</td>
                                 <td class="bg-primary" style="">{{__('الإجمالى بدون ضريبة')}}</td>
-                                <td class="text-center" style="">{{floatval($invoice->total_amount_no_vat)}} ({{$invoice->amountCurrency->code_ar}})</td>
+                                <td class="text-center" style="">{{floatval($invoice->total_amount_no_vat)}} ({{$invoice->amountCurrency?$invoice->amountCurrency->code_ar:''}})</td>
                             </tr>
                             <tr>
                                 <td class="bg-primary">{{__('قيمة الضريبة')}}</td>
-                                <td class="text-center">{{floatval($invoice->vat_amount)}} ({{$invoice->vatCurrency->code_ar}})</td>
+                                <td class="text-center">{{floatval($invoice->vat_amount)}} ({{$invoice->vatCurrency?$invoice->vatCurrency->code_ar:''}})</td>
                                 <td class="bg-primary">{{__('نسبة الضريبة(%)')}}</td>
                                 <td class="text-center">{{floatval($invoice->vat_percentage)}}</td>
                                 <td class="bg-primary">{{__('الإجمالى مع الضريبة')}}</td>
-                                <td class="text-center">{{floatval($invoice->total_amount_with_vat)}}  ({{$invoice->amountCurrency->code_ar}})</td>
+                                <td class="text-center">{{floatval($invoice->total_amount_with_vat)}}  ({{$invoice->amountCurrency?$invoice->amountCurrency->code_ar:''}})</td>
                                 <td class="text-center" colspan="2">
                                     <input name="amount_in_words" form="frm_save_invoice" id="amount_in_words" type="text" class="form-control" style="height: 27px !important;" value="@if(old('amount_in_wrods')){{ old('amount_in_wrods') }}@else{{$amount_in_wrods}}@endif" @if($invoice->saved_by) readonly @endif >
                                 </td>
