@@ -112,9 +112,9 @@ class BankAccountController extends Controller
         $bankAccount->updated_by = Auth::id();
 
         if ($bankAccount->save()) {
-            return redirect(url('/einvoice/bank-accounts'))->with('success_msg', 'Bank Account Created Successfully');
+            return redirect(url('/einvoice/bank-accounts'))-with('success_msg', 'تمت عملية التعديل بنجاح');
         } else {
-            return back()->withErrors('error_msg', 'Failed To Create new account');
+            return back()->withErrors('error_msg', 'error_msg', 'فشلت عملية التعديل');
         }
     }
 

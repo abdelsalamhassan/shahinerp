@@ -16,6 +16,8 @@ Route::prefix('einvoice')->middleware(['auth', 'isActive'])->group(function () {
     // Cities Route
     Route::get('/cities', 'CitiesController@index');
     Route::post('/cities', 'CitiesController@store');
+    Route::get('/cities/{city}/edit', 'CitiesController@edit');
+    Route::put('/cities/{city}', 'CitiesController@update');
 
     // Salesmen Route
     Route::get('/salesmen', 'SalesMenController@index');

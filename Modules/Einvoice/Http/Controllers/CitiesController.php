@@ -2,13 +2,14 @@
 
 namespace Modules\Einvoice\Http\Controllers;
 
-use Illuminate\Database\Eloquent\Builder;
+use App\City;
+use App\Country;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Validation\Rule;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
-use App\Country;
-use App\City;
+use Illuminate\Database\Eloquent\Builder;
 
 class CitiesController extends Controller
 {
@@ -78,9 +79,11 @@ class CitiesController extends Controller
      * @param int $id
      * @return Response
      */
-    public function edit($id)
+    public function edit(City $city)
     {
-        return view('einvoice::edit');
+        $pageTitle = 'تعديل بيانات مدينة';
+        $countries  = Country::all();
+        return view('einvoice::cities.edit',compact('pageTitle','countries','city'));
     }
 
     /**
@@ -89,9 +92,28 @@ class CitiesController extends Controller
      * @param int $id
      * @return Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, City $city)
     {
-        //
+        if (!Auth::user()->hasPermission('Einvoice Cities ', 'Update')) {
+            abort(403);
+        }
+        $request->validate([
+            'country_id'    => 'required|exists:countries,id',
+            'city_name_ar'  => "required|string|max:190|unique:cities,city_name_ar,{$city->id},id,country_id,{$request['country_id']}",
+            'city_name_en'  => "required|string|max:190|unique:cities,city_name_en,{$city->id},id,country_id,{$request['country_id']}",
+        ]);
+
+        $city->country_id   = $request->country_id;
+        $city->city_name_ar = $request->city_name_ar;
+        $city->city_name_en = $request->city_name_en;
+        $city->updated_by   = Auth::id();
+
+        if ($city->save()) {
+            return redirect(url('/einvoice/cities'))->with('success_msg', 'تمت عملية التعديل بنجاح');
+        } else {
+            return back()->withErrors('error_msg', 'فشلت عملية التعديل')->withInput($request->input());
+        }
+
     }
 
     /**
