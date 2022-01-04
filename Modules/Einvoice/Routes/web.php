@@ -34,6 +34,8 @@ Route::prefix('einvoice')->middleware(['auth', 'isActive'])->group(function () {
     // Currency Route
     Route::get('/currencies', 'CurrencyController@index');
     Route::post('/currencies', 'CurrencyController@store');
+    Route::get('/currencies/{currency}/edit', 'CurrencyController@edit');
+    Route::put('/currencies/{currency}', 'CurrencyController@update');
 
     // addresses Route
     Route::get('/addresses', 'AddressesController@index');
