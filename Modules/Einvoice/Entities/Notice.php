@@ -21,6 +21,12 @@ class Notice extends Model
 		'unique_id',
 		'serial_number',
         'invoice_id',
+        'company_id',
+        'company_address_id',
+        'company_identifier_id',
+        'customer_id',
+        'customer_address_id',
+        'customer_identifier_id',
         'notice_type_id',
         'is_credit',
 		'issue_date',
@@ -67,6 +73,11 @@ class Notice extends Model
 		return $this->belongsTo(Currency::class, 'vat_currency_id');
 	}
 
+    public function company()
+    {
+        return $this->belongsTo(Company::class);
+    }
+
     public function creator()
     {
         return $this->belongsTo(User::class,'created_by');
@@ -87,9 +98,27 @@ class Notice extends Model
 		return $this->hasMany(NoticeItem::class);
 	}
 
-    public function paymentType()
+    public function customerAddress()
     {
-        return $this->belongsTo(PaymentType::class,'payment_type_id');
+        return $this->belongsTo(Address::class,'customer_address_id');
+    }
+
+    public function companyAddress()
+    {
+        return $this->belongsTo(Address::class,'company_address_id');
+    }
+
+    public function issueTypes(){
+        return $this->belongsToMany(IssueType::class,'notice_issue_types','notice_id','issue_type_id');
+    }
+
+    public function transactionTypes(){
+        return $this->belongsToMany(TransactionType::class,'notice_transaction_types','notice_id','transaction_type_id');
+    }
+
+    public function paymentTypes()
+    {
+        return $this->belongsToMany(PaymentType::class,'notice_payment_types','notice_id','payment_type_id');
     }
 
     public function paymentTerm()
@@ -101,4 +130,15 @@ class Notice extends Model
     {
         return $this->belongsTo(BankAccount::class,'company_bank_account_id');
     }
+
+    public function companyIdentifier()
+    {
+        return $this->belongsTo(Identifier::class,'company_identifier_id');
+    }
+
+    public function csutomerIdentifier()
+    {
+        return $this->belongsTo(Identifier::class,'customer_identifier_id');
+    }
+
 }

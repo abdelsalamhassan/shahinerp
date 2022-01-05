@@ -655,4 +655,31 @@ class InvoicesController extends Controller
     {
         //
     }
+
+    public function generateTLV(Invoice $invoice){
+        /*$invoice->qr_data           = GenerateQrCode::fromArray([
+            new Seller($invoice->company->name_ar), // seller name
+            new TaxNumber($invoice->company->vat_no), // seller tax number
+            new InvoiceDate(Carbon::parse($invoice->created_at)->toIso8601ZuluString()), // invoice date as Zulu ISO8601 @see https://en.wikipedia.org/wiki/ISO_8601
+            new InvoiceTotalAmount($invoice->total_amount_with_vat), // invoice total amount
+            new InvoiceTaxAmount($invoice->vat_amount) // invoice tax amount
+            // TODO :: Support others tags
+        ])->toBase64();*/
+
+        $TLVSTR = '';
+        $TLVSTR.='01'.strlen($invoice->company->name_ar).$invoice->company->name_ar;
+        $TLVSTR.='02'.strlen($invoice->company->vat_no).$invoice->company->vat_no;
+        $TLVSTR.='03'.strlen(Carbon::parse($invoice->created_at)->toIso8601ZuluString()).Carbon::parse($invoice->created_at)->toIso8601ZuluString();
+        $TLVSTR.='04'.strlen(strval($invoice->total_amount_with_vat)).strval($invoice->total_amount_with_vat);
+        $TLVSTR.='05'.strlen(strval($invoice->vat_amount)).strval($invoice->vat_amount);
+        $HEXSTR = bin2hex($TLVSTR);
+        $B64STR =base64_encode($HEXSTR);
+        echo $TLVSTR;
+        echo '<br />';
+        echo $HEXSTR;
+        echo '<br />';
+        echo $B64STR;
+        echo '<br />';
+        echo $invoice->qr_data;
+    }
 }

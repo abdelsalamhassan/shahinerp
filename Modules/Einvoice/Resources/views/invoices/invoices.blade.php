@@ -274,21 +274,15 @@
                                                             <i class="fa fa-folder-open"></i>
                                                         </button>
                                                     </a>
-                                                    {{--@if ($invoice->saved_by)
+                                                    @if ($invoice->saved_by)
                                                          <a href="{{ url('/einvoice') }}/notices/{{ $invoice->id }}/create"
                                                         target="_blank">
                                                         <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                                             <i class="fa fa-plus bold text-success"></i>
                                                         </button>
                                                     </a>
-                                                    @endif--}}
+                                                    @endif
 
-
-                                                        {{-- <lable> Add Notice
-                                                            <i class="fa fa-plus bold text-success"
-                                                            style="cursor: pointer;font-size: larger;" title="Add Notice"
-                                                            id="add_notice" ></i>
-                                                            </lable> --}}
                                                 </td>
                                             </tr>
                                         @empty

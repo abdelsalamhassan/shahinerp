@@ -122,8 +122,6 @@ class Invoice extends Model
         return $this->belongsTo(InvoiceType::class,'invoice_type_id');
     }
 
-
-
     public function issueTypes(){
         return $this->belongsToMany(IssueType::class,'invoice_issue_types','invoice_id','issue_type_id');
     }

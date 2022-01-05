@@ -65,6 +65,7 @@ Route::prefix('einvoice')->middleware(['auth', 'isActive'])->group(function () {
     Route::post('Invoices/print', 'InvoicesController@printInvoice');
     Route::post('Invoices/send', 'InvoicesController@sendInvoice');
 //    Route::get('Invoices/{invoice}/mix', 'InvoicesController@inject');
+//    Route::get('InvoicesTLV/{invoice}', 'InvoicesController@generateTLV');
 
     //</editor-fold>
 

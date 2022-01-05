@@ -44,12 +44,14 @@ class NoticesController extends Controller
         if (!Auth::user()->hasPermission('Einvoice Notices', 'Create')) {
             abort(403);
         }
-        $pageTitle = 'Create New Notice';
+        $pageTitle = 'إنشاء إشعار جديد';
 
 
         if ($invoice->saved_by) {
-
-            $notices = Notice::with('invoice', 'noticeItems', 'noticeItems.service', 'currency');
+            $invoice->load('customer.customerType.company');
+            $noticeTypes = NoticeType::all();
+            $creditTypes = CreditType::all();
+//            $notices = Notice::with('invoice', 'noticeItems', 'noticeItems.service', 'currency');
             return view('einvoice::notices.addNotice', compact('pageTitle', 'invoice'));
 
         } else {
