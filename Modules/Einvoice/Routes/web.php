@@ -62,6 +62,8 @@ Route::prefix('einvoice')->middleware(['auth', 'isActive'])->group(function () {
     Route::post('Customers', 'CustomersController@store');
     Route::post('GetCustomers', 'CustomersController@getCustomersByType');
     Route::post('GetCustomerDetails', 'CustomersController@getCustomerData');
+    Route::get('Customers/{customer}/edit', 'CustomersController@edit');
+    Route::put('Customers/{customer}', 'CustomersController@update');
     //</editor-fold>
 
     /*Invoices*/

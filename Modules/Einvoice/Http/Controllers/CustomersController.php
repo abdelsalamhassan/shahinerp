@@ -238,9 +238,17 @@ class CustomersController extends Controller
      * @param int $id
      * @return Response
      */
-    public function edit($id)
+    public function edit(Customer $customer)
     {
-        return view('einvoice::edit');
+        if (!Auth::user()->hasPermission('Einvoice Customers ', 'Read')) {
+            abort(403);
+        }
+        $pageTitle = 'تعديل بيانات عميل';
+        $companies  = auth()->user()->invoicedCompanies;
+        if (Auth::user()->groups()->where('group_name','System Administrator')->count()) {
+            $companies= Company::all();
+        }
+        return view('einvoice::customers.edit',compact('pageTitle','companies','customer'));
     }
 
     /**
@@ -249,9 +257,98 @@ class CustomersController extends Controller
      * @param int $id
      * @return Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, Customer $customer)
     {
-        //
+        if (!Auth::user()->hasPermission('Einvoice Customers ', 'Update')) {
+            abort(403);
+        }
+        $request->validate([
+            'customer_type_id'  => 'required|integer|exists:customer_types,id',
+            'code'  => "required|string|max:190|unique:customers,code,{$customer->id},id,customer_type_id,{$request['customer_type_id']}",
+            'name_ar'  => "required|string|max:190|unique:customers,name_ar,{$customer->id},id,customer_type_id,{$request['customer_type_id']}",
+            'name_en'  => "required|string|max:190|unique:customers,name_ar,{$customer->id},id,customer_type_id,{$request['customer_type_id']}",
+            'phone_number'      => 'required|string|max:190',
+            'email'             => 'required|email|max:190',
+            'is_individual'     => 'required|boolean|max:190',
+            //Rules For Individual Customer
+            'identification_number' => 'required_if:is_individual,1|string|max:190',
+            'job_title'             => 'required_if:is_individual,1|string|max:190',
+            'work_place'            => 'required_if:is_individual,1|string|max:190',
+
+            //Rules For Business Customer
+            'cr_number'             => 'required_if:is_individual,0|string|max:190',
+            'vat_no'                => [
+                'nullable',
+                function ($attribute, $value, $fail) use ($request) {
+                    if ((!$request->is_individual) && empty($request->vat_no) && empty($request->group_vat_no)) {
+                        $fail($attribute.' is required for business customers without group Vat No.');
+                    }
+                },
+                'string',
+                'max:190'
+            ],
+            'group_vat_no'          => [
+                'nullable',
+                function ($attribute, $value, $fail) use ($request) {
+                    if ((!$request->is_individual) && empty($request->group_vat_no) && empty($request->vat_no)) {
+                        $fail($attribute.' is required for business customers without Vat No.');
+                    }
+                },
+                'string',
+                'max:190'
+            ],
+            'contact_person_name'   => 'required_if:is_individual,0|string|max:190',
+            'contact_person_job'    => 'required_if:is_individual,0|string|max:190',
+            'contact_person_phone'  => 'required_if:is_individual,0|string|max:190',
+            'contact_person_email'  => 'required_if:is_individual,0|email|max:190',
+        ]);
+
+              $customer ->customer_type_id = $request->customer_type_id;
+              $customer ->code          = $request->code;
+              $customer ->name_ar          = $request->name_ar;
+              $customer ->name_en        = $request->name_en;
+              $customer ->phone_number    = $request->phone_number;
+              $customer ->email          = $request->email;
+              $customer ->is_individual   = $request->is_individual;
+              $customer ->updated_by      = auth()->user()->id;
+              
+        try{
+            DB::beginTransaction();
+            $customer->save();
+            if(!$request->is_individual)
+            {
+                $business_customers =   $customer ->businessCustomer()->get();
+                foreach ($business_customers as $business_customer) {
+                   $business_customer->cr_number              = $request->cr_number;
+                   $business_customer->vat_no                = $request->vat_no;
+                   $business_customer->contact_person_name   = $request->contact_person_name;
+                   $business_customer->contact_person_job    = $request->contact_person_job;
+                   $business_customer->contact_person_phone  = $request->contact_person_phone;
+                   $business_customer->contact_person_email  = $request->contact_person_email;
+                  $business_customer->save();
+                 }
+            }
+            else
+            {
+                $individual_customers =   $customer ->individualCustomer()->get();
+                foreach($individual_customers as $individual_customer )
+                {
+                  $individual_customer ->identification_number = $request->identification_number;
+                  $individual_customer ->job_title             = $request->job_title;
+                  $individual_customer ->work_place            = $request->work_place;
+                  $individual_customer->save();
+                }
+                
+            }
+            DB::commit();
+            return redirect(url('/einvoice/Customers'))->with('success_msg', 'تم تعديل بيانات العميل بنجاح');
+
+        }catch (Exception $e){
+            DB::rollBack();
+            return back()->withErrors(['error_msg' => 'فشلت عملية تعديل بيانات العميل'])->withInput($request->input());
+        }
+        return back()->withErrors(['error_msg' => 'فشلت عملية تعديل بيانات العميل'])->withInput($request->input());
+        
     }
 
     /**
