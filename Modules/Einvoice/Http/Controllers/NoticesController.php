@@ -51,8 +51,12 @@ class NoticesController extends Controller
             $invoice->load('customer.customerType.company');
             $noticeTypes = NoticeType::all();
             $creditTypes = CreditType::all();
+            $issTypes   = IssueType::all();
+            $transTypes = TransactionType::all();
+            $payTypes   = PaymentType::all();
+            $payTerms   = PaymentTerm::all();
 //            $notices = Notice::with('invoice', 'noticeItems', 'noticeItems.service', 'currency');
-            return view('einvoice::notices.addNotice', compact('pageTitle', 'invoice'));
+            return view('einvoice::notices.addNotice', compact('pageTitle', 'invoice','noticeTypes','creditTypes','payTypes','payTerms','issTypes','transTypes'));
 
         } else {
             return back()->withErrors(['error_msg' => 'لا يمكن إضافة إشعار لفاتورة تحت الإنشاء']);
