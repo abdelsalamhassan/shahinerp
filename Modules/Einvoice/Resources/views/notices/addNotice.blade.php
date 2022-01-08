@@ -1,6 +1,5 @@
 @extends('layouts.main')
 @section('pageContent')
-
     <!-- Form Row -->
     <div class="row">
         <div class="col-md-12">

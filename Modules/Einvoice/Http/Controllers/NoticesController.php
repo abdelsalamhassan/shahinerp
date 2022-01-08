@@ -9,10 +9,16 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\View;
+use Modules\Einvoice\Entities\CreditType;
 use Modules\Einvoice\Entities\Currency;
 use Modules\Einvoice\Entities\Invoice;
+use Modules\Einvoice\Entities\IssueType;
 use Modules\Einvoice\Entities\Notice;
 use Modules\Einvoice\Entities\NoticeItem;
+use Modules\Einvoice\Entities\NoticeType;
+use Modules\Einvoice\Entities\PaymentTerm;
+use Modules\Einvoice\Entities\PaymentType;
+use Modules\Einvoice\Entities\TransactionType;
 use NumberToWords\NumberToWords;
 use Salla\ZATCA\GenerateQrCode;
 use Salla\ZATCA\Tags\InvoiceDate;
@@ -46,22 +52,19 @@ class NoticesController extends Controller
         }
         $pageTitle = 'إنشاء إشعار جديد';
 
-
         if ($invoice->saved_by) {
             $invoice->load('customer.customerType.company');
-            $noticeTypes = NoticeType::all();
-            $creditTypes = CreditType::all();
-            $issTypes   = IssueType::all();
-            $transTypes = TransactionType::all();
-            $payTypes   = PaymentType::all();
-            $payTerms   = PaymentTerm::all();
-//            $notices = Notice::with('invoice', 'noticeItems', 'noticeItems.service', 'currency');
-            return view('einvoice::notices.addNotice', compact('pageTitle', 'invoice','noticeTypes','creditTypes','payTypes','payTerms','issTypes','transTypes'));
-
+            $noticeTypes    = NoticeType::all();
+            $creditTypes    = CreditType::all();
+            $issTypes       = IssueType::all();
+            $transTypes     = TransactionType::all();
+            $payTypes       = PaymentType::all();
+            $payTerms       = PaymentTerm::all();
+            //            $notices = Notice::with('invoice', 'noticeItems', 'noticeItems.service', 'currency');
+            return view('einvoice::notices.addNotice', compact('pageTitle', 'invoice', 'noticeTypes', 'creditTypes', 'payTypes', 'payTerms', 'issTypes', 'transTypes'));
         } else {
             return back()->withErrors(['error_msg' => 'لا يمكن إضافة إشعار لفاتورة تحت الإنشاء']);
         }
-
     }
     public function store(Request $request, Invoice $invoice)
     {
@@ -91,7 +94,6 @@ class NoticesController extends Controller
         } else {
             return back()->withErrors(['error_msg' => 'فشلت عملية إضافة الإشعار']);
         }
-
     }
     public function show(Invoice $invoice, Notice $notice)
     {
@@ -110,7 +112,6 @@ class NoticesController extends Controller
         $amount_in_wrods = $notice->total_amount_with_vat > 0 ? 'فقط ' . $currencyTransformer->toWords($notice->total_amount_with_vat * 100, $notice->amountCurrency->code_en) . ' لا غير' : '';
 
         return view('einvoice::notices.notice', compact('invoice', 'notice', 'services', 'currencies', 'pageTitle', 'amount_in_wrods'));
-
     }
 
     public function addInvoiceNotice(Request $request, Notice $notice)
@@ -200,7 +201,6 @@ class NoticesController extends Controller
             DB::rollBack();
             return back()->withErrors(['error_msg' => 'فشلت عملية إضافة العنصر'])->withInput($request->input());
         }
-
     }
     public function saveNotice(Request $request, Notice $notice)
     {
@@ -296,10 +296,9 @@ class NoticesController extends Controller
         ]);
         $mpdf->WriteHTML($html);
         $mpdf->Output('einvoice_' . $notice->invoice->company->code . '_' . $notice->serial_number . '.pdfله', 'I');
-
     }
 
-//     public function getInvoice(Request $request)
+    //     public function getInvoice(Request $request)
     //     {
     //         $serial_number = $request->serial_number;
     //         $issue_date = $request->issue_date;
