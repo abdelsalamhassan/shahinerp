@@ -46,6 +46,9 @@ class BankAccountController extends Controller
      */
     public function store(Request $request)
     {
+        if (!Auth::user()->hasPermission('Einvoice BankAccounts ', 'Create') ) {
+            abort(403);
+        }
         $request->validate([
             'bank_id' => 'required|exists:banks,id',
             'company_id' => 'required|exists:companies,id',
@@ -84,6 +87,9 @@ class BankAccountController extends Controller
      */
     public function edit(BankAccount $bankAccount)
     {
+        if (!Auth::user()->hasPermission('Einvoice BankAccounts ', 'Read') ) {
+            abort(403);
+        }
         $pageTitle = "تعديل بيانات حساب بنكى";
         $banks = Bank::all();
         $companies = Company::all();
@@ -98,6 +104,10 @@ class BankAccountController extends Controller
      */
     public function update(Request $request, BankAccount $bankAccount)
     {
+        if (!Auth::user()->hasPermission('Einvoice BankAccounts ', 'Update') ) {
+            abort(403);
+        }
+        
         $request->validate([
             'bank_id' => 'required|exists:banks,id',
             'company_id' => 'required|exists:companies,id',

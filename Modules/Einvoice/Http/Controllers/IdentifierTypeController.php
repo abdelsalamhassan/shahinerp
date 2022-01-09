@@ -42,6 +42,9 @@ class IdentifierTypeController extends Controller
      */
     public function store(Request $request)
     {
+        if (!Auth::user()->hasPermission('Einvoice IdentifierTypes ', 'Create')) {
+            abort(403);
+        }
         $request->validate([
             'name_ar' => 'required',
             'name_en' => 'required',
@@ -76,6 +79,9 @@ class IdentifierTypeController extends Controller
      */
     public function edit(IdentifierType $type)
     {
+        if (!Auth::user()->hasPermission('Einvoice IdentifierTypes ', 'Read')) {
+            abort(403);
+        }
         $pageTitle = '';
         return view('einvoice::identifierTypes.edit',compact('pageTitle','type'));
     }
@@ -88,6 +94,9 @@ class IdentifierTypeController extends Controller
      */
     public function update(Request $request, IdentifierType $type)
     {
+        if (!Auth::user()->hasPermission('Einvoice IdentifierTypes ', 'Update')) {
+            abort(403);
+        }
         $request->validate([
             'name_ar' => 'required|unique:identifier_types,id,'.$type->id,
             'name_en' => 'required|unique:identifier_types,id,'.$type->id,

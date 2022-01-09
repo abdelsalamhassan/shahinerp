@@ -81,6 +81,10 @@ class CitiesController extends Controller
      */
     public function edit(City $city)
     {
+        if (!Auth::user()->hasPermission('Einvoice Cities ', 'Read')) {
+            abort(403);
+        }
+
         $pageTitle = 'تعديل بيانات مدينة';
         $countries  = Country::all();
         return view('einvoice::cities.edit',compact('pageTitle','countries','city'));
@@ -94,6 +98,7 @@ class CitiesController extends Controller
      */
     public function update(Request $request, City $city)
     {
+        
         if (!Auth::user()->hasPermission('Einvoice Cities ', 'Update')) {
             abort(403);
         }
