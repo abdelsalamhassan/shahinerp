@@ -50,10 +50,10 @@ class NoticesController extends Controller
         if (!Auth::user()->hasPermission('Einvoice Notices', 'Create')) {
             abort(403);
         }
-        $pageTitle = 'إنشاء إشعار جديد';
+        $pageTitle = 'الإشعارات';
 
         if ($invoice->saved_by) {
-            $invoice->load('customer.customerType.company');
+            $invoice->load('customer.customerType','company.bankAccounts.bank');
             $noticeTypes    = NoticeType::all();
             $creditTypes    = CreditType::all();
             $issTypes       = IssueType::all();
