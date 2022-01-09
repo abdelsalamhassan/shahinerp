@@ -30,6 +30,8 @@ Route::prefix('einvoice')->middleware(['auth', 'isActive'])->group(function () {
     // Customer Type Route
     Route::get('/customersType', 'CustomerTypeController@index');
     Route::post('/customersType', 'CustomerTypeController@store');
+    Route::get('/customersType/{type}/edit', 'CustomerTypeController@edit');
+    Route::post('/customersType/{type}', 'CustomerTypeController@update');
 
     // Currency Route
     Route::get('/currencies', 'CurrencyController@index');
@@ -99,12 +101,16 @@ Route::prefix('einvoice')->middleware(['auth', 'isActive'])->group(function () {
     Route::post('/products', 'ProductController@store');
 
     // IdentifierTypes Route
-    Route::get('/identifier-types', 'IdentifierTypeController@index');
-    Route::post('/identifier-types', 'IdentifierTypeController@store');
+    Route::get('/identifierTypes', 'IdentifierTypeController@index');
+    Route::post('/identifierTypes', 'IdentifierTypeController@store');
+    Route::get('/identifierTypes/{type}/edit', 'IdentifierTypeController@edit');
+    Route::put('/identifierTypes/{type}', 'IdentifierTypeController@update');
 
  // Identifier Route
     Route::get('/identifiers', 'IdentifierController@index');
     Route::post('/identifiers', 'IdentifierController@store');
+    Route::get('/identifiers/{identifier}/edit', 'IdentifierController@edit');
+    Route::put('/identifiers/{identifier}/', 'IdentifierController@update');
     Route::post('/identifiers/type', 'IdentifierController@identifierType');
 
      // Payment Type Route

@@ -74,9 +74,10 @@ class IdentifierTypeController extends Controller
      * @param int $id
      * @return Response
      */
-    public function edit($id)
+    public function edit(IdentifierType $type)
     {
-        return view('einvoice::edit');
+        $pageTitle = '';
+        return view('einvoice::identifierTypes.edit',compact('pageTitle','type'));
     }
 
     /**
@@ -85,9 +86,21 @@ class IdentifierTypeController extends Controller
      * @param int $id
      * @return Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, IdentifierType $type)
     {
-        //
+        $request->validate([
+            'name_ar' => 'required|unique:identifier_types,id,'.$type->id,
+            'name_en' => 'required|unique:identifier_types,id,'.$type->id,
+        ]);
+        $type->name_ar = $request->name_ar;
+        $type->name_en = $request->name_en;
+        $type->updated_by = Auth::id();
+
+        if ($type->save()) {
+            return redirect(url('einvoice/identifierTypes'))->with('success_msg', 'تمت عملية التعديل بنجاح');
+        }else {
+            return back()->withErrors('error_msg', 'فشلت عملية الاضافه')->withInput($request->input());
+        }
     }
 
     /**
