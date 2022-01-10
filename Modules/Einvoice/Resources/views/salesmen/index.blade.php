@@ -2,84 +2,86 @@
 
 @section('pageContent')
 
-@if(Auth::user()->hasPermission('Einvoice SalesMen', 'Create'))
-    <div class="col-md-12">
-        <div class="panel panel-default card-view border-panel">
-            <div class="refresh-container">
-                <div class="la-anim-1"></div>
-            </div>
-            <div class="panel-heading">
-                <div class="pull-left">
-                    <h6 class="panel-title txt-dark">{{ __('einvoice::einvoice.addNewSalesMen') }}</h6>
+    @if (Auth::user()->hasPermission('Einvoice SalesMen', 'Create'))
+        <div class="col-md-12">
+            <div class="panel panel-default card-view border-panel">
+                <div class="refresh-container">
+                    <div class="la-anim-1"></div>
                 </div>
-                <div class="pull-right">
-                    <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
-                        <i class="zmdi zmdi-chevron-down"></i>
-                        <i class="zmdi zmdi-chevron-up"></i>
-                    </a>
+                <div class="panel-heading">
+                    <div class="pull-left">
+                        <h6 class="panel-title txt-dark">{{ __('einvoice::einvoice.addNewSalesMen') }}</h6>
+                    </div>
+                    <div class="pull-right">
+                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1"
+                            aria-expanded="true">
+                            <i class="zmdi zmdi-chevron-down"></i>
+                            <i class="zmdi zmdi-chevron-up"></i>
+                        </a>
+                    </div>
+                    <div class="clearfix"></div>
                 </div>
-                <div class="clearfix"></div>
-            </div>
-            <div id="collapse_1" class="panel-wrapper collapse in">
-                <div class="panel-body">
-                    <div class="form-wrap">
-                        <form action="{{ url('/einvoice') }}/salesmen" method="POST">
-                            @csrf
-                            @method('POST')
+                <div id="collapse_1" class="panel-wrapper collapse in">
+                    <div class="panel-body">
+                        <div class="form-wrap">
+                            <form action="{{ url('/einvoice') }}/salesmen" method="POST">
+                                @csrf
+                                @method('POST')
 
-                            <div class="row">
+                                <div class="row">
 
-                                <div class="form-group col-md-3">
-                                    <label>{{ __('einvoice::einvoice.chooseCompany')}}</label>
-                                    <select name="company_id" id="company_id" required class="select2"
-                                        style="direction: ltr">
-                                        @foreach ($companies as $company) {}
-                                            <option value="{{ $company->id }}"
-                                                {{ old('company_id') == $company->id ? 'selected' : '' }}>
-                                                {{ $company->name_ar }}</option>
-                                        @endforeach
-                                    </select>
+                                    <div class="form-group col-md-3">
+                                        <label>{{ __('einvoice::einvoice.chooseCompany') }}</label>
+                                        <select name="company_id" id="company_id" required class="select2"
+                                            style="direction: ltr">
+                                            @foreach ($companies as $company) {}
+                                                <option value="{{ $company->id }}"
+                                                    {{ old('company_id') == $company->id ? 'selected' : '' }}>
+                                                    {{ $company->name_ar }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group col-md-3">
+                                        <label for="code">{{ __('einvoice::einvoice.salesCode') }} </label>
+                                        <input type="text" name="code" class="form-control input-sm"
+                                            value="{{ old('code') }}">
+                                    </div>
+
+
+
+                                    <div class="form-group col-md-3">
+                                        <label for="name_ar">{{ __('einvoice::einvoice.nameAr') }}</label>
+                                        <input type="text" name="name_ar" class="form-control input-sm"
+                                            value="{{ old('name_ar') }}">
+                                    </div>
+
+                                    <div class="form-group col-md-3">
+                                        <label for="name_en">{{ __('einvoice::einvoice.nameEn') }}</label>
+                                        <input type="text" name="name_en" class="form-control input-sm"
+                                            value="{{ old('name_en') }}">
+                                    </div>
+
+                                </div>
+                                <div class="form-group pt-20 col-md-2">
+                                    <button type="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button">
+                                        {{ __('einvoice::einvoice.add') }}
+                                    </button>
                                 </div>
 
-                                <div class="form-group col-md-3">
-                                    <label for="code">{{ __('einvoice::einvoice.salesCode')}} </label>
-                                    <input type="text" name="code" class="form-control input-sm"
-                                        value="{{ old('code') }}">
-                                </div>
-
-
-
-                                <div class="form-group col-md-3">
-                                    <label for="name_ar">{{ __('einvoice::einvoice.nameAr')}}</label>
-                                    <input type="text" name="name_ar" class="form-control input-sm"
-                                        value="{{ old('name_ar') }}">
-                                </div>
-
-                                <div class="form-group col-md-3">
-                                    <label for="name_en">{{ __('einvoice::einvoice.nameEn')}}</label>
-                                    <input type="text" name="name_en" class="form-control input-sm"
-                                        value="{{ old('name_en') }}">
-                                </div>
-
-                            </div>
-                            <div class="form-group pt-20 col-md-2">
-                                <button type="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button"> {{ __('einvoice::einvoice.add')}}
-                                </button>
-                            </div>
-
-                        </form>
+                            </form>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
-@endif
+    @endif
     <div class="col-sm-12">
 
         <div class="panel panel-default border-panel card-view">
             <div class="panel-heading">
                 <div class="pull-left">
-                    <h6 class="panel-title txt-dark">{{ __('einvoice::einvoice.salesMen')}}</h6>
+                    <h6 class="panel-title txt-dark">{{ __('einvoice::einvoice.salesMen') }}</h6>
                 </div>
                 <div class="clearfix"></div>
             </div><br>
@@ -94,25 +96,33 @@
                                     <tr>
 
                                         <th>#</th>
-                                        <th>{{ __('einvoice::einvoice.company')}}</th>
-                                        <th>{{ __('einvoice::einvoice.salesCode')}}</th>
-                                        <th>{{ __('einvoice::einvoice.nameAr')}}</th>
-                                        <th>{{ __('einvoice::einvoice.nameEn')}}</th>
-                                        <th> {{ __('أضيف بواسطة')}}</th>
-                                        <th> {{ __('توقيت الإضافة')}}</th>
+                                        <th>{{ __('einvoice::einvoice.company') }}</th>
+                                        <th>{{ __('einvoice::einvoice.salesCode') }}</th>
+                                        <th>{{ __('einvoice::einvoice.nameAr') }}</th>
+                                        <th>{{ __('einvoice::einvoice.nameEn') }}</th>
+                                        <th> {{ __('أضيف بواسطة') }}</th>
+                                        <th> {{ __('توقيت الإضافة') }}</th>
+                                        <th>{{ __('einvoice::einvoice.options')}}</th>
                                     </tr>
                                 </thead>
 
                                 <tbody>
                                     @forelse($salesmen as $salesMen)
                                         <tr>
-                                             <td>{{$loop->iteration}}</td>
-                                             <td>{{$salesMen->company-> name_ar}}</td>
-                                        <td>{{$salesMen->code }}</td>
-                                        <td>{{$salesMen-> name_ar}}</td>
-                                        <td>{{$salesMen->name_en }}</td>
-                                        <td>{{$salesMen->creator->name}}</td>
-                                        <td style="direction: ltr;">{{$salesMen->created_at}}</td>
+                                            <td>{{ $loop->iteration }}</td>
+                                            <td>{{ $salesMen->company->name_ar }}</td>
+                                            <td>{{ $salesMen->code }}</td>
+                                            <td>{{ $salesMen->name_ar }}</td>
+                                            <td>{{ $salesMen->name_en }}</td>
+                                            <td>{{ $salesMen->creator->name }}</td>
+                                            <td style="direction: ltr;">{{ $salesMen->created_at }}</td>
+                                            <td>
+                                                <a href="{{ url('/einvoice') }}/salesmen/{{ $salesMen->id }}/edit">
+                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                                        <i class="fa fa-pencil"></i>
+                                                    </button>
+                                                </a>
+                                            </td>
                                         </tr>
                                     @empty
                                     @endforelse

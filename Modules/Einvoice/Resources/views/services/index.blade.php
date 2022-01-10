@@ -101,6 +101,7 @@
                                         <th> {{ __('einvoice::einvoice.nameEn')}}</th>
                                         <th> {{ __('أضيف بواسطة')}}</th>
                                         <th> {{ __('توقيت الإضافة')}}</th>
+                                        <th> {{ __('einvoice::einvoice.options') }}</th>
                                    
                                        
                                     </tr>
@@ -116,6 +117,13 @@
                                         <td>{{$service->name_en }}</td>
                                         <td>{{$service->creator->name}}</td>
                                         <td style="direction: ltr;">{{$service->created_at}}</td>
+                                        <td>
+                                                <a href="{{ url('/einvoice') }}/services/{{ $service->id }}/edit">
+                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                                        <i class="fa fa-pencil"></i>
+                                                    </button>
+                                                </a>
+                                            </td>
                                        
                                         </tr>
                                     @empty

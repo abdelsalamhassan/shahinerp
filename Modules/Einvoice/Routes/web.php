@@ -22,10 +22,14 @@ Route::prefix('einvoice')->middleware(['auth', 'isActive'])->group(function () {
     // Salesmen Route
     Route::get('/salesmen', 'SalesMenController@index');
     Route::post('/salesmen', 'SalesMenController@store');
+    Route::get('/salesmen/{salesman}/edit', 'SalesMenController@edit');
+    Route::put('/salesmen/{salesman}', 'SalesMenController@update');
 
     // Services Route
     Route::get('/services', 'ServiceController@index');
     Route::post('/services', 'ServiceController@store');
+    Route::get('/services/{service}/edit', 'ServiceController@edit');
+    Route::put('/services/{service}', 'ServiceController@update');
 
     // Customer Type Route
     Route::get('/customersType', 'CustomerTypeController@index');
@@ -99,6 +103,8 @@ Route::prefix('einvoice')->middleware(['auth', 'isActive'])->group(function () {
     // Products Route
     Route::get('/products', 'ProductController@index');
     Route::post('/products', 'ProductController@store');
+    Route::get('/products/{product}/edit', 'ProductController@edit');
+    Route::put('/products/{product}', 'ProductController@update');
 
     // IdentifierTypes Route
     Route::get('/identifierTypes', 'IdentifierTypeController@index');
@@ -116,10 +122,14 @@ Route::prefix('einvoice')->middleware(['auth', 'isActive'])->group(function () {
      // Payment Type Route
      Route::get('/paymentTypes', 'PaymentTypeController@index');
      Route::post('/paymentTypes', 'PaymentTypeController@store');
+     Route::get('/paymentTypes/{paymentType}/edit', 'PaymentTypeController@edit');
+     Route::put('/paymentTypes/{paymentType}', 'PaymentTypeController@update');
 
      // Payment Terms Route
      Route::get('/paymentTerms', 'PaymentTermController@index');
      Route::post('/paymentTerms', 'PaymentTermController@store');
+     Route::get('/paymentTerms/{term}/edit', 'PaymentTermController@edit');
+     Route::put('/paymentTerms/{term}', 'PaymentTermController@update');
  
 
 });

@@ -99,9 +99,17 @@ class ServiceController extends Controller
      * @param int $id
      * @return Response
      */
-    public function edit($id)
+    public function edit(Service $service)
     {
-        return view('einvoice::edit');
+        if (!Auth::user()->hasPermission('Einvoice Services ', 'Read')) {
+            abort(403);
+        }
+        $pageTitle ='';
+        $companies = auth()->user()->invoicedCompanies?:Company::all();
+        if (Auth::user()->groups()->where('group_name','System Administrator')->count()) {
+            $companies= Company::all();
+        }
+        return view('einvoice::services.edit', compact('companies', 'pageTitle', 'service'));
     }
 
     /**
@@ -110,9 +118,30 @@ class ServiceController extends Controller
      * @param int $id
      * @return Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, Service $service)
     {
-        //
+        if (!Auth::user()->hasPermission('Einvoice Services ', 'Update')) {
+            abort(403);
+        }
+
+        $request->validate([
+            'company_id' => 'required|exists:companies,id',
+            'code' => "required|unique:services,code,{$service->id},id,company_id,{$request['company_id']}",
+            'name_ar' => "required|unique:services,name_ar,{$service->id},id,company_id,{$request['company_id']}",
+            'name_en' => "required|unique:services,name_en,{$service->id},id,company_id,{$request['company_id']}",
+        ]);
+
+        $service->company_id = $request->company_id;
+        $service->code = $request->code;
+        $service->name_ar = $request->name_ar;
+        $service->name_en = $request->name_en;
+        $service->updated_by = Auth::id();
+
+        if ($service->save()) {
+            return redirect(url('einvoice/services'))->with('success_msg', 'تمت عملية التعديل بنجاح');
+        } else {
+            return back()->withErrors('error_msg', 'فشلت عملية التعديل')->withInput($request->input());
+        }
     }
 
     /**

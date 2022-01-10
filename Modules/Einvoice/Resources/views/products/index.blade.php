@@ -102,6 +102,7 @@
                                         <th> {{ __('einvoice::einvoice.nameEn') }}</th>
                                         <th> {{ __('أضيف بواسطة')}}</th>
                                         <th> {{ __('توقيت الإضافة')}}</th>
+                                        <th> {{ __('einvoice::einvoice.options') }}</th>
                                     </tr>
                                 </thead>
 
@@ -115,6 +116,13 @@
                                             <td>{{ $product->name_en }}</td>
                                             <td>{{$product->creator->name}}</td>
                                         <td style="direction: ltr;">{{$product->created_at}}</td>
+                                        <td>
+                                            <a href="{{url('/einvoice')}}/products/{{$product->id}}/edit">
+                                                <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                                    <i class="fa fa-pencil"></i>
+                                                </button>
+                                            </a>
+                                        </td>
 
                                            
                                         </tr>

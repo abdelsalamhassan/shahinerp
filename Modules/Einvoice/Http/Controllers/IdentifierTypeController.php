@@ -98,8 +98,8 @@ class IdentifierTypeController extends Controller
             abort(403);
         }
         $request->validate([
-            'name_ar' => 'required|unique:identifier_types,id,'.$type->id,
-            'name_en' => 'required|unique:identifier_types,id,'.$type->id,
+            'name_ar' => 'required|unique:identifier_types,name_ar,'.$type->id,
+            'name_en' => 'required|unique:identifier_types,name_en,'.$type->id,
         ]);
         $type->name_ar = $request->name_ar;
         $type->name_en = $request->name_en;

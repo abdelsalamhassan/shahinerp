@@ -104,6 +104,7 @@
                                        <th>الأيام</th>
                                         <th> {{ __('أضيف بواسطة') }}</th>
                                         <th> {{ __('توقيت الإضافة')}}</th>
+                                        <th> {{ __('einvoice::einvoice.options') }}</th>
 
 
                                     </tr>
@@ -119,6 +120,13 @@
                                             <td>{{ $payment_term->days }}</td>
                                             <td>{{ $payment_term->creator->name }}</td>
                                             <td style="direction: ltr;">{{$payment_term->created_at}}</td>
+                                            <td>
+                                                <a href="{{url('/einvoice')}}/paymentTerms/{{$payment_term->id}}/edit">
+                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                                        <i class="fa fa-pencil"></i>
+                                                    </button>
+                                                </a>
+                                            </td>
                                         </tr>
                                     @empty
                                     @endforelse

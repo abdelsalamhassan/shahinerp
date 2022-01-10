@@ -16,6 +16,9 @@ class PaymentTypeController extends Controller
      */
     public function index()
     {
+        if (!Auth::user()->hasPermission('Einvoice PaymentType', 'Read') && !Auth::user()->hasPermission('Einvoice PaymentType', 'Create')) {
+            abort(403);
+        }
         $pageTitle = __('einvoice::einvoice.paymentType');
         $paymentTypes = PaymentType::with('creator')->get();
         return view('einvoice::payment_types.index', compact('pageTitle', 'paymentTypes'));
@@ -37,6 +40,9 @@ class PaymentTypeController extends Controller
      */
     public function store(Request $request)
     {
+        if ( !Auth::user()->hasPermission('Einvoice PaymentType', 'Create')) {
+            abort(403);
+        }
         $request->validate([
             'name_ar' => 'required',
             'name_en' => 'required',
@@ -69,9 +75,13 @@ class PaymentTypeController extends Controller
      * @param int $id
      * @return Response
      */
-    public function edit($id)
+    public function edit(PaymentType $paymentType)
     {
-        return view('einvoice::edit');
+        if ( !Auth::user()->hasPermission('Einvoice PaymentType', 'Read')) {
+            abort(403);
+        }
+        $pageTitle = __('einvoice::einvoice.paymentType');
+        return view('einvoice::payment_types.edit', compact('pageTitle', 'paymentType'));
     }
 
     /**
@@ -80,9 +90,25 @@ class PaymentTypeController extends Controller
      * @param int $id
      * @return Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, PaymentType $paymentType)
     {
-        //
+        if ( !Auth::user()->hasPermission('Einvoice PaymentType', 'Update')) {
+            abort(403);
+        }
+        $request->validate([
+            'name_ar' => 'required|unique:payment_types,name_ar,'.$paymentType->id,
+            'name_en' => 'required|unique:payment_types,name_en,'.$paymentType->id,
+        ]);
+
+        $paymentType->name_ar = $request->name_ar;
+        $paymentType->name_en = $request->name_en;
+        $paymentType->updated_by = Auth::id();
+
+        if ($paymentType->save()) {
+            return redirect(url('einvoice/paymentTypes'))->with('success_msg', 'تمت عملية التعديل بنجاح');
+        } else {
+            return back()->withErrors('error_msg', 'فشلت عملية التعديل')->withInput($request->input());
+        }
     }
 
     /**

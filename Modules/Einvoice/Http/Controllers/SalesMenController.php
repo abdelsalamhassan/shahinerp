@@ -101,9 +101,17 @@ class SalesMenController extends Controller
      * @param int $id
      * @return Response
      */
-    public function edit($id)
+    public function edit(Salesman $salesman)
     {
-        return view('einvoice::edit');
+        if (!Auth::user()->hasPermission('Einvoice SalesMen ', 'Read') ) {
+            abort(403);
+        }
+        $pageTitle = '';
+        $companies = auth()->user()->invoicedCompanies;
+        if (Auth::user()->groups()->where('group_name','System Administrator')->count()) {
+            $companies = Company::all();
+        }
+        return view('einvoice::salesmen.edit', compact('pageTitle', 'companies','salesman'));
     }
 
     /**
@@ -112,9 +120,30 @@ class SalesMenController extends Controller
      * @param int $id
      * @return Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, Salesman $salesman)
     {
-        //
+        if (!Auth::user()->hasPermission('Einvoice SalesMen ', 'Update')) {
+            abort(403);
+        }
+
+        $request->validate([
+            'company_id' => 'required|exists:companies,id',
+            'code' => 'required|required:salesmen,code,'.$salesman->id,
+            'name_ar' => 'required|required:salesmen,name_ar,'.$salesman->id,
+            'name_en' => 'required|required:salesmen,name_en,'.$salesman->id,
+        ]);
+
+        $salesman->company_id   = $request->  company_id ;
+        $salesman->code         = $request->  code ;
+        $salesman->name_ar      = $request->  name_ar ;
+        $salesman->name_en      = $request-> name_en  ;
+        $salesman->updated_by   = Auth::id()  ;
+
+        if ($salesman->save()) {
+            return redirect(url('einvoice/salesmen'))->with('success_msg', 'تمت عملية التعديلبنجاح');
+        } else {
+            return back()->withErrors('error_msg', 'فشلت عملية التعديل')->withInput($request->input());
+        }
     }
 
     /**

@@ -17,6 +17,10 @@ class PaymentTermController extends Controller
      */
     public function index()
     {
+        
+        if (!Auth::user()->hasPermission('Einvoice PaymentTerm', 'Read') && !Auth::user()->hasPermission('Einvoice PaymentTerm', 'Create')) {
+            abort(403);
+        }
         $pageTitle = __('einvoice::einvoice.payment_terms');
         $payment_terms = PaymentTerm::with('creator')->get();
         $payment_types = PaymentType::all();
@@ -39,6 +43,9 @@ class PaymentTermController extends Controller
      */
     public function store(Request $request)
     {
+        if (!Auth::user()->hasPermission('Einvoice PaymentTerm', 'Create')) {
+            abort(403);
+        }
         $request->validate([
             'payment_type_id' => 'required|integer|exists:payment_types,id',
             'name_ar' => 'required',
@@ -76,9 +83,14 @@ class PaymentTermController extends Controller
      * @param int $id
      * @return Response
      */
-    public function edit($id)
+    public function edit(PaymentTerm $term)
     {
-        return view('einvoice::edit');
+        if (!Auth::user()->hasPermission('Einvoice PaymentTerm', 'Read')) {
+            abort(403);
+        }
+        $pageTitle = '';
+        $payment_types = PaymentType::all();
+        return view('einvoice::payment_terms.edit',compact('payment_types','term','pageTitle'));
     }
 
     /**
@@ -87,9 +99,31 @@ class PaymentTermController extends Controller
      * @param int $id
      * @return Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, PaymentTerm $term)
     {
-        //
+        if (!Auth::user()->hasPermission('Einvoice PaymentTerm', 'Update')) {
+            abort(403);
+        }
+        $request->validate([
+            'payment_type_id' => 'required|integer|exists:payment_types,id',
+            'name_ar' => 'required',
+            'name_en' => 'required',
+            'days' => 'required'
+        ]);
+        
+        $term-> payment_type_id = $request->payment_type_id ;
+        $term-> name_ar  = $request-> name_ar;
+        $term-> name_en = $request-> name_en;
+        $term-> days = $request-> days;
+        $term-> updated_by = Auth::id();
+   
+    if ($term ->save())
+    {
+        return redirect(url('einvoice/paymentTerms'))->with('success_msg','تم تعديل شرط الدفع بنجاح');
+    }else
+    {
+        return back()->withErrors(['error_msg'=>'فشلت عملية تعديل شرط الدفع']);
+    }
     }
 
     /**
