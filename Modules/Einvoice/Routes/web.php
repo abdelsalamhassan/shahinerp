@@ -95,10 +95,10 @@ Route::prefix('einvoice')->middleware(['auth', 'isActive'])->group(function () {
     Route::post('print_notices/print', 'NoticesController@printNotice');
 
     // BanckAccount Route
-    Route::get('/bank-accounts', 'BankAccountController@index');
-    Route::post('/bank-accounts', 'BankAccountController@store');
-    Route::get('/bank-accounts/{bankAccount}/edit', 'BankAccountController@edit');
-    Route::put('/bank-accounts/{bankAccount}', 'BankAccountController@update');
+    Route::get('/bankAccounts', 'BankAccountController@index');
+    Route::post('/bankAccounts', 'BankAccountController@store');
+    Route::get('/bankAccounts/{bankAccount}/edit', 'BankAccountController@edit');
+    Route::put('/bankAccounts/{bankAccount}', 'BankAccountController@update');
 
     // Products Route
     Route::get('/products', 'ProductController@index');

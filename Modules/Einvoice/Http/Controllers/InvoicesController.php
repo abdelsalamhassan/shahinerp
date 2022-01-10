@@ -117,6 +117,7 @@ class InvoicesController extends Controller
         }
 
         $request->validate([
+<<<<<<< HEAD
             'company_id' => 'required|integer|exists:companies,id',
             'customer_id' => 'required|integer|exists:customers,id',
             'salesman_id' => 'nullable|integer|exists:salesmen,id',
@@ -124,6 +125,15 @@ class InvoicesController extends Controller
             'issue_date' => 'required|date',
             'supply_date' => 'nullable|date',
             'salesman2_id' => 'nullable|integer|exists:salesmen,id',
+=======
+            'company_id'                => 'required|integer|exists:companies,id',
+            'customer_id'               => 'required|integer|exists:customers,id',
+            'salesman_id'               => 'nullable|integer|exists:salesmen,id',
+            'alpha_serial_number'       => 'nullable|string|max:190',//required
+            'issue_date'                => 'required|date',
+            'supply_date'               => 'nullable|date',
+            'salesman2_id'              => 'nullable|integer|exists:salesmen,id',
+>>>>>>> e951c40efdda44a159fa05ff49e020f7febb98e2
 
             'payment_types' => [
                 'bail',

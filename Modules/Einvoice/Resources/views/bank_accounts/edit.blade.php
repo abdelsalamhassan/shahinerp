@@ -22,7 +22,7 @@
             <div id="collapse_1" class="panel-wrapper collapse in">
                 <div class="panel-body">
                     <div class="form-wrap">
-                        <form action="{{ url('/einvoice') }}/bank-accounts/{{ $bankAccount->id }}" method="POST">
+                        <form action="{{ url('/einvoice') }}/bankAccounts/{{ $bankAccount->id }}" method="POST">
                             @csrf
                             @method('PUT')
 
@@ -63,7 +63,7 @@
                                 <input type="text" name="account_iban" class="form-control input-sm" value="{{ $bankAccount->account_iban }}">
                               </div>
                               <div class="form-group pt-20 col-md-2">
-                                    <button type="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button">{{ __('einvoice::einvoice.add')}}
+                                    <button type="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button">تعديل
                                     </button>
                                 </div>
 

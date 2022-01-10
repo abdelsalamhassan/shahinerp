@@ -121,8 +121,10 @@ class BankAccountController extends Controller
         $bankAccount->account_iban = $request->account_iban;
         $bankAccount->updated_by = Auth::id();
 
+        // dd( $bankAccount);
+
         if ($bankAccount->save()) {
-            return redirect(url('/einvoice/bank-accounts'))-with('success_msg', 'تمت عملية التعديل بنجاح');
+            return redirect(url('/einvoice/bankAccounts'))->with('success_msg', 'تمت عملية التعديل بنجاح');
         } else {
             return back()->withErrors('error_msg', 'error_msg', 'فشلت عملية التعديل');
         }
