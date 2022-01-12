@@ -27,7 +27,7 @@
                 </div>
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
-                        <form action="{{url('/einvoice')}}/Invoices/{{$invoice->id}}/addItem" method="post">
+                        <form action="{{url('/einvoice')}}/Invoices/{{$invoice->id}}/addItem" method="post" class="formOnce">
                             @csrf
                             <div class="form-body">
                                 <div class="row">
@@ -361,7 +361,7 @@
 @section('addCustomScripts')
     <script>
         $(document).ready(function(){
-            $('form').submit(function(e){
+            $('form.formOnce').submit(function(e){
                 $(this).find('button[type="submit"]').attr('disabled',true);
             });
 

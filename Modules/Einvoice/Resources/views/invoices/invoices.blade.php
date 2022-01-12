@@ -594,8 +594,6 @@
                     });
                 }
             });
-
-
         });
     </script>
 @endsection

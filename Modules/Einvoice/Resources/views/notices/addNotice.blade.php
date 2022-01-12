@@ -22,7 +22,7 @@
                 </div>
                 <div id="collapse_1" class="panel-wrapper collapse in">
                     <div class="panel-body">
-                        <form action="{{ url('/einvoice') }}/notices/{{ $invoice->id }}" method="post">
+                        <form action="{{ url('/einvoice') }}/notices/{{ $invoice->id }}" method="post" class="formOnce">
                             @csrf
                             <div class="row">
                                 <div class="form-group col-md-3">
@@ -60,7 +60,7 @@
                                 </div>
                                 <div class="form-group col-md-3">
                                     <label class="control-label text-left">رقم ألفا للإشعار</label>
-                                    <input name="alpha_serial_number" required type="text" class="form-control input-sm"
+                                    <input name="alpha_serial_number" type="text" class="form-control input-sm"
                                            value="{{ old('alpha_serial_number') }}">
                                 </div>
                             </div>
@@ -83,7 +83,7 @@
                                         <option value=""></option>
                                         @foreach ($payTypes as $payType)
                                             <option value="{{ $payType->id }}"
-                                                {{ (old('notice_payment_types') && in_array($payType->id,old('invoice_payment_types'))) || $payType->id==1 ? 'selected' : '' }}>
+                                                {{ (old('notice_payment_types') && in_array($payType->id,old('notice_payment_types'))) || $payType->id==1 ? 'selected' : '' }}>
                                                 {{ $payType->name_ar }}</option>
                                         @endforeach
                                     </select>
@@ -116,11 +116,39 @@
                                         @endforelse
                                     </select>
                                 </div>
-                                <div class="form-group col-md-3">
+                                <div class="form-group col-md-9">
                                     <label class="control-label text-left">{{__('سبب الإصدار')}}</label>
-                                    <input name="alpha_serial_number" required type="text" class="form-control input-sm"
-                                           value="{{ old('alpha_serial_number') }}">
+                                    <input name="issue_reason" required type="text" class="form-control input-sm"
+                                           value="{{ old('issue_reason') }}">
                                 </div>
+                            </div>
+                            <div class="row">
+                                <div class="form-group col-md-6">
+                                    <label>نوع الإصدار</label>
+                                    <select name="notice_issue_types[]" id="notice_issue_types" multiple class="optional"
+                                            style="direction: ltr" >
+                                        <option value=""></option>
+                                        @foreach ($issTypes as $issType)
+                                            <option value="{{ $issType->id }}"
+                                                {{ old('notice_issue_types') && in_array($issType->id, old('notice_issue_types')) ? 'selected' : '' }}>
+                                                {{ $issType->name_ar }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <div class="form-group col-md-6">
+                                    <label>أنواع العمليات</label>
+                                    <select name="notice_transaction_types[]" id="notice_transaction_types" multiple class="optional"
+                                            style="direction: ltr">
+                                        <option value=""></option>
+                                        @foreach ($transTypes as $transType)
+                                            <option value="{{ $transType->id }}"
+                                                {{ old('notice_transaction_types') && in_array($transType->id,old('notice_transaction_types')) ? 'selected' : '' }}>
+                                                {{ $transType->name_ar }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="row">
                                 <div class="form-group mt-20 col-md-2">
                                     <button type="submit" class="btn btn-primary btn-icon-anim">
                                         <i class="fa fa-floppy-o"></i>
@@ -136,3 +164,48 @@
     </div>
     <!-- /Form Row -->
 @stop
+
+
+@section('addScripts')
+    <script>
+        $(document).ready(function() {
+            $('.formOnce').submit(function(e){
+                e.preventDefault();
+                const types =  $('select#notice_payment_types').val();
+                if($.inArray('2',types) > -1 && types.length>1){
+                    showError('خطأ', 'لا يمكن إختيار نوع الدفع آجل مع أنواع دفع أخرى');
+                }else{
+                    $(this).find('button[type="submit"]').attr('disabled',true);
+                    $(this).unbind('submit').submit();
+                }
+            });
+
+            $('select#notice_payment_types').change(function(){
+                const types = $(this).val();
+                if($.inArray('2',types)==-1){
+                    $('select#payment_term_id').val('');
+                    $('select#payment_term_id').attr('required',false);
+                    $('select#payment_term_id').attr('disabled',true);
+                    $('select#payment_term_id').trigger('change');
+
+                    $('select#company_bank_account_id').val('');
+                    $('select#company_bank_account_id').attr('required',false);
+                    $('select#company_bank_account_id').attr('disabled',true);
+                    $('select#company_bank_account_id').trigger('change');
+                }else{
+                    $('select#payment_term_id').attr('required',true);
+                    $('select#payment_term_id').attr('disabled',false);
+                    $('select#payment_term_id').val('');
+                    $('select#payment_term_id').trigger('change');
+
+                    $('select#company_bank_account_id').attr('required',true);
+                    $('select#company_bank_account_id').attr('disabled',false);
+                    $('select#company_bank_account_id').val('');
+                    $('select#company_bank_account_id').trigger('change');
+                }
+            });
+
+            $('select#notice_payment_types').trigger('change');
+        });
+    </script>
+@endsection

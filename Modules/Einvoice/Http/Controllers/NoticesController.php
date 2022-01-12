@@ -9,8 +9,12 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\View;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
+use Modules\Einvoice\Entities\Company;
 use Modules\Einvoice\Entities\CreditType;
 use Modules\Einvoice\Entities\Currency;
+use Modules\Einvoice\Entities\Customer;
 use Modules\Einvoice\Entities\Invoice;
 use Modules\Einvoice\Entities\IssueType;
 use Modules\Einvoice\Entities\Notice;
@@ -26,6 +30,15 @@ use Salla\ZATCA\Tags\InvoiceTaxAmount;
 use Salla\ZATCA\Tags\InvoiceTotalAmount;
 use Salla\ZATCA\Tags\Seller;
 use Salla\ZATCA\Tags\TaxNumber;
+use function auth;
+use function back;
+use function count;
+use function dd;
+use function in_array;
+use function intval;
+use function is_array;
+use function redirect;
+use function url;
 
 class NoticesController extends Controller
 {
@@ -73,21 +86,70 @@ class NoticesController extends Controller
         }
 
         $request->validate([
-            'invoice_id' => 'required|integer|exists:invoices,id',
-            // 'serial_number' => 'required|max:190',
-            'alpha_serial_number' => 'required|max:190',
+            'invoice_id'            => 'required|integer|exists:invoices,id',
+            'alpha_serial_number'   => 'nullable|string|max:190',//required
+            'issue_date'            => 'required|date',
+            'supply_date'           => 'nullable|date',
+
+            'notice_payment_types'           => [
+                'bail',
+                'required',
+                'array',
+                'min:1',
+                function ($attribute, $value, $fail) {
+                    if (in_array(2,$value) && count($value) > 1) {
+                        $fail('لا يمكن إختيار نوع الدفع آجل مع أنواع الدفع الأخرى');
+                    }
+                },
+            ],
+            'notice_payment_types.*'         => 'integer|exists:payment_types,id',
+            'payment_term_id'           => [
+                Rule::requiredIf(function () use ($request) {
+                    return (is_array($request->notice_payment_types) && in_array(2,$request->notice_payment_types));
+                }),
+                'integer',
+                'exists:payment_terms,id'
+
+            ],
+            'company_bank_account_id'   => [
+                Rule::requiredIf(function () use ($request) {
+                    return (is_array($request->notice_payment_types) && in_array(2,$request->notice_payment_types));
+                }),
+                'integer',
+                'exists:bank_accounts,id',
+            ],
+            'notice_issue_types'           => 'nullable|array|min:1',
+            'notice_issue_types.*'         => 'nullable|integer|exists:issue_types,id',
+            'notice_transaction_types'     => 'nullable|array|min:1',
+            'notice_transaction_types.*'   => 'nullable|integer|exists:transaction_types,id',
+            'issue_reason'                  => 'required|string|max:190'
         ]);
 
+        if ($invoice->id !== intval($request->invoice_id)) {
+            return back()->withErrors(['error_msg' => 'خطأ فى بيانات الفاتورة']);
+        }
+        dd($request->all());
         $notice = new Notice([
-            'invoice_id' => $invoice->id,
-            // 'serial_number' => $request->serial_number,
-            'alpha_serial_number' => $request->alpha_serial_number,
-            'issue_date' => date('Y-m-d H:i:s'),
-            'created_by' => auth()->user()->id,
+            'company_id'                => $invoice->company_id,
+            'customer_id'               => $invoice->customer_id,
+            'alpha_serial_number'       => $request->alpha_serial_number,
+            'issue_date'                => Carbon::now()->toDateString(),//$request->issue_date,
+            'supply_date'               => $request->supply_date?:Carbon::now()->toDateString(),
+            'payment_term_id'           => $request->payment_term_id,
+            'company_bank_account_id'   => $request->company_bank_account_id,
+            'company_address_id'        => $invoice->company_address_id,
+            'company_identifier_id'     => $invoice->company_identifier_id,
+            'customer_address_id'       => $invoice->customer_address_id,
+            'customer_identifier_id'    => $invoice->customer_identifier_id,
+            'issue_reason'              => $request->issue_reason,
+            'created_by'                => auth()->user()->id,
         ]);
 
-        $notice_count = count(Notice::all());
-        $notice->serial_number = $invoice->serial_number + $notice_count + 1;
+        $company                    = Company::select(['notice_serial_start'])->withCount('notices')->findOrFail($invoice->company_id);
+        $notice->unique_id          = Str::uuid();
+        $notice->serial_number      = $company->notice_serial_start + $company->notices_count;
+        $notice->is_simplified      = $invoice->is_simplified;
+        $notice->notice_type_id   = $invoice->invoice_type_id;
 
         if ($notice->save()) {
             return redirect(url('/einvoice/Invoices/' . $invoice->id . '/notice' . '/' . $notice->id))->with('success_msg', 'تمت عملية إنشاء الإشعار بنجاح');

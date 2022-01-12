@@ -41,6 +41,7 @@ use Salla\ZATCA\Tags\InvoiceTaxAmount;
 use Salla\ZATCA\Tags\InvoiceTotalAmount;
 use Salla\ZATCA\Tags\Seller;
 use Salla\ZATCA\Tags\TaxNumber;
+use function abort;
 
 class InvoicesController extends Controller
 {
@@ -101,8 +102,9 @@ class InvoicesController extends Controller
             'supply_date'               => 'nullable|date',
             'salesman2_id'              => 'nullable|integer|exists:salesmen,id',
 
-            'payment_types'           => [
+            'invoice_payment_types'           => [
                 'bail',
+                'required',
                 'array',
                 'min:1',
                 function ($attribute, $value, $fail) {
@@ -111,7 +113,7 @@ class InvoicesController extends Controller
                     }
                 },
             ],
-            'payment_types.*'         => 'integer|exists:payment_types,id',
+            'invoice_payment_types.*'         => 'integer|exists:payment_types,id',
 
             'payment_term_id'           => [
                 Rule::requiredIf(function () use ($request) {
