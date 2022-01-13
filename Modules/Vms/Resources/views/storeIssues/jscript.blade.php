@@ -48,6 +48,7 @@
         // Initialize with options
         onScan.attachTo(document, {
             // suffixKeyCodes: [13], // enter-key expected at the end of a scan
+            ignoreIfFocusOn:'textarea',
             reactToPaste: true, // Compatibility to built-in scanners in paste-mode (as opposed to keyboard-mode)
             onScan: function(sCode)
             {
