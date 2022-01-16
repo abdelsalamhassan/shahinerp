@@ -30,6 +30,7 @@ use Salla\ZATCA\Tags\InvoiceTaxAmount;
 use Salla\ZATCA\Tags\InvoiceTotalAmount;
 use Salla\ZATCA\Tags\Seller;
 use Salla\ZATCA\Tags\TaxNumber;
+use function abort;
 use function auth;
 use function back;
 use function count;
@@ -48,7 +49,7 @@ class NoticesController extends Controller
      */
     public function index()
     {
-        if (!Auth::user()->hasPermission('Einvoice Notices', 'ٌRead') && !Auth::user()->hasPermission('Einvoice Notices', 'Create')) {
+        if (!Auth::user()->hasPermission('Einvoice Notices', 'Read') && !Auth::user()->hasPermission('Einvoice Notices', 'Create')) {
             abort(403);
         }
 
@@ -87,10 +88,10 @@ class NoticesController extends Controller
 
         $request->validate([
             'invoice_id'            => 'required|integer|exists:invoices,id',
+            'credit_type_id'        => 'required|integer|exists:credit_types,id',
             'alpha_serial_number'   => 'nullable|string|max:190',//required
             'issue_date'            => 'required|date',
             'supply_date'           => 'nullable|date',
-
             'notice_payment_types'           => [
                 'bail',
                 'required',
@@ -122,20 +123,22 @@ class NoticesController extends Controller
             'notice_issue_types.*'         => 'nullable|integer|exists:issue_types,id',
             'notice_transaction_types'     => 'nullable|array|min:1',
             'notice_transaction_types.*'   => 'nullable|integer|exists:transaction_types,id',
-            'issue_reason'                  => 'required|string|max:190'
+            'issue_reason'                 => 'required|string|max:190'
         ]);
 
         if ($invoice->id !== intval($request->invoice_id)) {
             return back()->withErrors(['error_msg' => 'خطأ فى بيانات الفاتورة']);
         }
-        dd($request->all());
+//        dd($request->all());
         $notice = new Notice([
+            'invoice_id'                => $request->invoice_id,
             'company_id'                => $invoice->company_id,
             'customer_id'               => $invoice->customer_id,
             'alpha_serial_number'       => $request->alpha_serial_number,
             'issue_date'                => Carbon::now()->toDateString(),//$request->issue_date,
             'supply_date'               => $request->supply_date?:Carbon::now()->toDateString(),
             'payment_term_id'           => $request->payment_term_id,
+            'credit_type_id'            => $request->credit_type_id,
             'company_bank_account_id'   => $request->company_bank_account_id,
             'company_address_id'        => $invoice->company_address_id,
             'company_identifier_id'     => $invoice->company_identifier_id,
@@ -149,23 +152,41 @@ class NoticesController extends Controller
         $notice->unique_id          = Str::uuid();
         $notice->serial_number      = $company->notice_serial_start + $company->notices_count;
         $notice->is_simplified      = $invoice->is_simplified;
-        $notice->notice_type_id   = $invoice->invoice_type_id;
+        $notice->notice_type_id     = $invoice->invoice_type_id;
 
-        if ($notice->save()) {
-            return redirect(url('/einvoice/Invoices/' . $invoice->id . '/notice' . '/' . $notice->id))->with('success_msg', 'تمت عملية إنشاء الإشعار بنجاح');
-        } else {
-            return back()->withErrors(['error_msg' => 'فشلت عملية إضافة الإشعار']);
+        try{
+            DB::beginTransaction();
+            $notice->save();
+            $notice->paymentTypes()->attach($request->notice_payment_types);
+            $notice->issueTypes()->attach($request->notice_issue_types);
+            $notice->transactionTypes()->attach($request->notice_transaction_types);
+            DB::commit();
+
+            return redirect(url('/einvoice/notices/' . $notice->id))->with('success_msg', 'تمت عملية إنشاء الإشعار بنجاح');
+        }catch (Exception $e){
+            DB::rollBack();
+            return back()->withErrors(['error_msg' => 'فشلت عملية إضافة الإشعار'])->withInput($request->input());
         }
     }
-    public function show(Invoice $invoice, Notice $notice)
+    public function show(Notice $notice)
     {
-
+//        dd($notice);
         if (!Auth::user()->hasPermission('Einvoice Notices ', 'Read')) {
             abort(403);
         }
         $pageTitle = " الإشعارات";
-        $notice->load('currency', 'noticeItems', 'noticeItems.service', 'invoice');
-        $services = $invoice->company->services;
+        $notice->load('invoice','customer.customerType.company.services','customer.customerType.company.invoicers','customer.customerType.company.supervisors','noticeItems.billable','noticeItems.amountCurrency','noticeItems.vatCurrency','companyBankAccount.bank');
+
+        if(
+            ! ($notice->customer->customerType->company->invoicers->contains('id',Auth::id()) && $notice->created_by == Auth::id()) &&
+            ! $notice->customer->customerType->company->supervisors->contains('id',Auth::id()) &&
+            ! Auth::user()->groups()->where('group_name','System Administrator')->count()
+        )
+        {
+            abort(404);
+        }
+        $services = $notice->company->services;
+        $products = $notice->company->products;
         $currencies = Currency::all();
 
         // create the number to words "manager" class
@@ -173,7 +194,7 @@ class NoticesController extends Controller
         $currencyTransformer = $numberToWords->getCurrencyTransformer('ar');
         $amount_in_wrods = $notice->total_amount_with_vat > 0 ? 'فقط ' . $currencyTransformer->toWords($notice->total_amount_with_vat * 100, $notice->amountCurrency->code_en) . ' لا غير' : '';
 
-        return view('einvoice::notices.notice', compact('invoice', 'notice', 'services', 'currencies', 'pageTitle', 'amount_in_wrods'));
+        return view('einvoice::notices.notice', compact( 'notice', 'services', 'currencies', 'pageTitle', 'amount_in_wrods'));
     }
 
     public function addInvoiceNotice(Request $request, Notice $notice)

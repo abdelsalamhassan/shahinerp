@@ -23,8 +23,8 @@ class NoticePaymentTypes extends Migration
             $table->foreign('notice_id')->references('id')->on('notices');
             $table->foreign('payment_type_id')->references('id')->on('payment_types');
         });
-        Schema::table('notice', function (Blueprint $table) {
-            $table->dropForeign('notice_payment_type_id_foreign');
+        Schema::table('notices', function (Blueprint $table) {
+            $table->dropForeign('notices_payment_type_id_foreign');
             $table->dropColumn('payment_type_id');
         });
         Schema::enableForeignKeyConstraints();
