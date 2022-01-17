@@ -16,12 +16,15 @@ use Modules\Einvoice\Entities\CreditType;
 use Modules\Einvoice\Entities\Currency;
 use Modules\Einvoice\Entities\Customer;
 use Modules\Einvoice\Entities\Invoice;
+use Modules\Einvoice\Entities\InvoiceItem;
 use Modules\Einvoice\Entities\IssueType;
 use Modules\Einvoice\Entities\Notice;
 use Modules\Einvoice\Entities\NoticeItem;
 use Modules\Einvoice\Entities\NoticeType;
 use Modules\Einvoice\Entities\PaymentTerm;
 use Modules\Einvoice\Entities\PaymentType;
+use Modules\Einvoice\Entities\Product;
+use Modules\Einvoice\Entities\Service;
 use Modules\Einvoice\Entities\TransactionType;
 use NumberToWords\NumberToWords;
 use Salla\ZATCA\GenerateQrCode;
@@ -34,11 +37,14 @@ use function abort;
 use function auth;
 use function back;
 use function count;
+use function date;
 use function dd;
+use function floatval;
 use function in_array;
 use function intval;
 use function is_array;
 use function redirect;
+use function round;
 use function url;
 
 class NoticesController extends Controller
@@ -194,97 +200,120 @@ class NoticesController extends Controller
         $currencyTransformer = $numberToWords->getCurrencyTransformer('ar');
         $amount_in_wrods = $notice->total_amount_with_vat > 0 ? 'فقط ' . $currencyTransformer->toWords($notice->total_amount_with_vat * 100, $notice->amountCurrency->code_en) . ' لا غير' : '';
 
-        return view('einvoice::notices.notice', compact( 'notice', 'services', 'currencies', 'pageTitle', 'amount_in_wrods'));
+        return view('einvoice::notices.notice', compact( 'notice', 'services', 'products','currencies', 'pageTitle', 'amount_in_wrods'));
     }
 
-    public function addInvoiceNotice(Request $request, Notice $notice)
-    {
+    public function addNoticeItem(Request $request, Notice $notice){
 
         if (!Auth::user()->hasPermission('Einvoice Notices', 'Create')) {
             abort(403);
         }
         $request->validate([
-            'service_id' => 'required|integer|exists:services,id',
-            'service_description' => 'required|string|max:190',
-            'quantity' => 'required|numeric|min:0.0001',
-            'unit_price' => 'required|numeric|min:0.0001',
-            'total_amount' => 'required|numeric|min:0.0001',
-            'total_discount' => 'required|numeric|min:0',
-            'total_amount_no_vat' => 'required|numeric|min:0.0001',
-            'amount_currency_id' => 'required|integer|exists:currencies,id',
-            'vat_percentage' => 'required|numeric|min:0',
-            'vat_amount' => 'required|numeric|min:0',
-            'vat_currency_id' => 'required|integer|exists:currencies,id',
-            'currency_rate' => 'required|numeric|min:0.0001',
-            'total_amount_with_vat' => 'required|numeric|min:0.0001',
+            'billable_type'             => 'required|string|in:Service,Product',
+            'billable_id'               => [
+                'required',
+                'integer',
+                function ($attribute, $value, $fail) use ($request) {
+                    $serviceExists = $request->billable_type=='Service'?Service::find($value):Product::find($value);
+                    if (!$serviceExists) {
+                        $fail('لم يتم التعرف على الصنف المختار');
+                    }
+                }
+            ],
+            'service_description'       => 'required|string|max:190',
+            'quantity'                  => 'required|numeric|min:0.0001',
+            'unit_price'                => 'required|numeric|min:0.0001',
+            'total_amount'              => 'required|numeric|min:0.0001',
+            'total_discount'            => 'required|numeric|min:0',
+            'total_amount_no_vat'       => 'required|numeric|min:0.0001',
+            'amount_currency_id'        => 'required|integer|exists:currencies,id',
+            'vat_percentage'            => 'required|numeric|min:0',
+            'vat_amount'                => 'required|numeric|min:0',
+            'vat_currency_id'           => 'required|integer|exists:currencies,id',
+            'currency_rate'             => 'required|numeric|min:0.0001',
+            'total_amount_with_vat'     => 'required|numeric|min:0.0001'
         ]);
 
+        if($notice->saved_by){
+            return back()->withErrors(['error_msg'=>'لايمكن إضافة أصناف للإشعار المحفوظ'])->withInput($request->input());
+        }
+
+//        if($notice->issue_date != date('Y-m-d')){
+//            return back()->withErrors(['error_msg'=>'لايمكن إضافة أصناف للإشعار بتاريخ أخر'])->withInput($request->input());
+//        }
+
         $is_vat_default_curr = Currency::where([
-            'id' => $request->vat_currency_id,
-            'is_default' => true,
+            'id'        => $request->vat_currency_id,
+            'is_default'=> true
         ])->get();
-
-        if (count($is_vat_default_curr) !== 1) {
-            return back()->withErrors(['error_msg' => 'يجب أن تكون العملة المستخدمة للضريبة هى عملة البلد'])->withInput($request->input());
+        if(count($is_vat_default_curr) !== 1){
+            return back()->withErrors(['error_msg'=>'يجب أن تكون العملة المستخدمة للضريبة هى عملة البلد'])->withInput($request->input());
         }
 
-        $differentCurrencyItems = $notice->noticeItems()->where('amount_currency_id', '!=', $request->amount_currency_id)->get();
-        if (count($differentCurrencyItems) > 0) {
-            return back()->withErrors(['error_msg' => 'لايمكن إضافة أصناف للإشعار بعملات مختلفة'])->withInput($request->input());
+        $differentCurrencyItems = $notice->noticeItems()->where('amount_currency_id','!=',$request->amount_currency_id)->get();
+        if(count($differentCurrencyItems) > 0){
+            return back()->withErrors(['error_msg'=>'لايمكن إضافة أصناف للفاتورة بعملات مختلفة'])->withInput($request->input());
         }
 
-        $total_amount = floatval(round($request->quantity * $request->unit_price, 4));
-        $total_amount_no_vat = floatval(round($total_amount - $request->total_discount, 4));
-        $vat_amount_in_orig_curr = floatval(round($total_amount_no_vat * $request->vat_percentage / 100.00, 4));
-        $vat_amount_in_vat_curr = floatval(round($total_amount_no_vat * $request->vat_percentage / 100.00 * $request->currency_rate, 4));
-        $total_amount_with_vat = floatval(round($total_amount_no_vat + $vat_amount_in_orig_curr, 4));
-        if (
-            $total_amount != $request->total_amount ||
-            $total_amount_no_vat != $request->total_amount_no_vat ||
+        $total_amount              = floatval(round($request->quantity * $request->unit_price,4));
+        $total_amount_no_vat       = floatval(round($total_amount - $request->total_discount,4));
+        $vat_amount_in_orig_curr   = floatval(round($total_amount_no_vat * $request->vat_percentage / 100.00,4));
+        $vat_amount_in_vat_curr    = floatval(round($total_amount_no_vat * $request->vat_percentage / 100.00 * $request->currency_rate,4));
+        $total_amount_with_vat     = floatval(round($total_amount_no_vat + $vat_amount_in_orig_curr,4));
+
+        if(
+            $total_amount           != $request->total_amount ||
+            $total_amount_no_vat    != $request->total_amount_no_vat ||
             $vat_amount_in_vat_curr != $request->vat_amount ||
-            $total_amount_with_vat != $request->total_amount_with_vat
-        ) {
-            return back()->withErrors(['error_msg' => 'خطأ فى حساب قيم العنصر'])->withInput($request->input());
+            $total_amount_with_vat  != $request->total_amount_with_vat
+        ){
+            return back()->withErrors(['error_msg'=>'خطأ فى حساب قيم العنصر'])->withInput($request->input());
         }
 
         $item = new NoticeItem([
-            'service_id' => $request->service_id,
-            'service_description' => $request->service_description,
-            'quantity' => $request->quantity,
-            'unit_price' => $request->unit_price,
-            'total_amount' => $request->total_amount,
-            'total_discount' => $request->total_discount,
-            'total_amount_no_vat' => $request->total_amount_no_vat,
-            'amount_currency_id' => $request->amount_currency_id,
-            'vat_percentage' => $request->vat_percentage,
-            'vat_amount' => $request->vat_amount,
-            'vat_currency_id' => $request->vat_currency_id,
-            'currency_rate' => $request->currency_rate,
+            'notice_id'             => $notice->id,
+            'billable_id'           => $request->billable_id,
+            'billable_type'         => $request->billable_type,
+            'service_description'   => $request->service_description,
+            'quantity'              => $request->quantity,
+            'unit_price'            => $request->unit_price,
+            'total_amount'          => $request->total_amount,
+            'total_discount'        => $request->total_discount,
+            'discount_percentage'   => round($request->total_discount / $total_amount * 100.00,4),
+            'total_amount_no_vat'   => $request->total_amount_no_vat,
+            'amount_currency_id'    => $request->amount_currency_id,
+            'vat_percentage'        => $request->vat_percentage,
+            'vat_amount'            => $request->vat_amount,
+            'vat_currency_id'       => $request->vat_currency_id,
+            'currency_rate'         => $request->currency_rate,
             'total_amount_with_vat' => $request->total_amount_with_vat,
-            'created_by' => Auth::user()->id,
+            'created_by'            => Auth::user()->id
         ]);
-
-        $notice->total_amount += $request->total_amount;
-        $notice->total_discount += $request->total_discount;
-        $notice->total_amount_no_vat += $request->total_amount_no_vat;
-        $notice->amount_currency_id = $request->amount_currency_id;
-        $notice->vat_amount += $request->vat_amount;
-        $notice->vat_currency_id = $request->vat_currency_id;
-        $notice->currency_rate = $request->currency_rate;
+        $notice->total_amount          += $request->total_amount;
+        $notice->total_discount        += $request->total_discount;
+        $notice->discount_percentage   = round($notice->total_discount / $notice->total_amount * 100.00,4);
+        $notice->total_amount_no_vat   += $request->total_amount_no_vat;
+        $notice->amount_currency_id    = $request->amount_currency_id;
+        $notice->vat_amount            += $request->vat_amount;
+        $notice->vat_currency_id       = $request->vat_currency_id;
+        $notice->currency_rate         = $request->currency_rate;
         $notice->total_amount_with_vat += $request->total_amount_with_vat;
 
-        try {
+        $notice->vat_percentage        = round($notice->vat_amount * 100.00 / $notice->total_amount_no_vat,4);
+
+        try{
             DB::beginTransaction();
             $notice->noticeItems()->save($item);
             $notice->save();
             DB::commit();
 
-            return back()->with('success_msg', 'تمت عملية إضافة العنصر بنجاح');
-        } catch (Exception $e) {
+            return back()->with('success_msg','تمت عملية إضافة العنصر بنجاح');
+        }catch (Exception $e){
             DB::rollBack();
-            return back()->withErrors(['error_msg' => 'فشلت عملية إضافة العنصر'])->withInput($request->input());
+            return back()->withErrors(['error_msg'=>'فشلت عملية إضافة العنصر'])->withInput($request->input());
         }
     }
+
     public function saveNotice(Request $request, Notice $notice)
     {
 

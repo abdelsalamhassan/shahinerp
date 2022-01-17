@@ -88,6 +88,11 @@ class Notice extends Model
         return $this->belongsTo(User::class,'updated_by');
     }
 
+    public function customer()
+    {
+        return $this->belongsTo(Customer::class);
+    }
+
 	public function invoice()
 	{
 		return $this->belongsTo(Invoice::class);
@@ -124,6 +129,17 @@ class Notice extends Model
     public function paymentTerm()
     {
         return $this->belongsTo(paymentTerm::class,'payment_term_id');
+    }
+
+    public function noticeType()
+    {
+        return $this->belongsTo(NoticeType::class,'notice_type_id');
+    }
+
+
+    public function creditType()
+    {
+        return $this->belongsTo(CreditType::class,'credit_type_id');
     }
 
     public function companyBankAccount()
