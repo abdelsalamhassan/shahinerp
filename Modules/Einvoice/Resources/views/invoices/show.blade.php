@@ -196,8 +196,8 @@
                         @if($invoice->saved_by)
                                 <div class="row">
                                     <div class="col-sm-4"></div>
-                                    <div class="col-sm-4 center" style="text-align: center;">
-                                        <form class="form-inline" style="margin:5px;margin-right: 20%;float: right;" method="post" action="{{url('/einvoice')}}/Invoices/print">
+                                    <div class="col-sm-4 center" style="text-align: center; margin-right: 19px;">
+                                        <form class="form-inline" style="float: right;" method="post" action="{{url('/einvoice')}}/Invoices/print">
                                             @csrf
                                             <input type="hidden" name="invoice_id" value="{{$invoice->id}}">
                                             <div class="form-group center" style="text-align: center;">
@@ -207,7 +207,7 @@
                                                 </button>
                                             </div>
                                         </form>
-                                        <form class="form-inline" style="margin:5px;" method="post" action="{{url('/einvoice')}}/Invoices/send">
+                                        <form class="form-inline" style="float: right;margin-right: 15px;" method="post" action="{{url('/einvoice')}}/Invoices/send">
                                             @csrf
                                             <input type="hidden" name="invoice_id" value="{{$invoice->id}}">
                                             <div class="form-group center" style="text-align: center;">
@@ -217,6 +217,13 @@
                                                 </button>
                                             </div>
                                         </form>
+                                        <a href="{{ url('/einvoice') }}/notices/{{ $invoice->id }}/create"
+                                           target="_blank" style="float: right;margin-right: 15px;">
+                                            <button class="btn btn-default btn-icon btn-icon-anim">
+                                                <span>{{__('إنشاء إشعار جديد')}}</span>
+                                                <i class="fa fa-plus bold text-success"></i>
+                                            </button>
+                                        </a>
                                     </div>
                                     <div class="col-sm-4"></div>
                                 </div>

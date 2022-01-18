@@ -155,4 +155,8 @@ class Invoice extends Model
         return $this->belongsTo(Identifier::class,'customer_identifier_id');
     }
 
+    public function mails(){
+        return $this->morphMany('InvoiceMail','mailable');
+    }
+
 }

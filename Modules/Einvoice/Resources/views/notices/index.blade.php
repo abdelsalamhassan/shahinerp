@@ -46,7 +46,7 @@
 
                                             <td>
 
-                                                <a href="{{ url('/einvoice') }}/Invoices/{{$notice->invoice->id}}/notice/{{ $notice->id }}"
+                                                <a href="{{ url('/einvoice') }}/notices/{{ $notice->id }}"
                                                         target="_blank">
                                                         <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                                             <i class="fa fa-folder-open"></i>
@@ -63,7 +63,7 @@
                 </div>
             </div>
         </div>
-    </div> 
+    </div>
 
 
 

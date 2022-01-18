@@ -42,6 +42,7 @@ use Salla\ZATCA\Tags\InvoiceTotalAmount;
 use Salla\ZATCA\Tags\Seller;
 use Salla\ZATCA\Tags\TaxNumber;
 use function abort;
+use function config;
 
 class InvoicesController extends Controller
 {
@@ -503,43 +504,6 @@ class InvoicesController extends Controller
             return Storage::download($invoice->pdf_path,'einvoice_'.$invoice->serial_number.'.pdf');
         }
         abort(404);
-
-/*
-        //Salla Zatca
-        $qrStringBase64 = GenerateQrCode::fromArray([
-            new Seller($invoice->company->name_ar), // seller name
-            new TaxNumber($invoice->company->vat_no), // seller tax number
-            new InvoiceDate(Carbon::parse($invoice->saved_at)->toIso8601ZuluString()), // invoice date as Zulu ISO8601 @see https://en.wikipedia.org/wiki/ISO_8601
-            new InvoiceTotalAmount($invoice->total_amount_with_vat), // invoice total amount
-            new InvoiceTaxAmount($invoice->vat_amount) // invoice tax amount
-            // TODO :: Support others tags
-        ])->render();
-
-
-        $html = View::make('einvoice::print.'.($invoice->is_simplified?'simple_invoice':'invoice_vat'),compact('invoice','qrStringBase64'));
-        $mpdf = new \Mpdf\Mpdf([
-            'mode' => 'utf-8',
-            'format' => 'A4',
-            'default_font_size' => 8,
-            'margin_left' => 0,
-            'margin_right' => 0,
-            'margin_top' => -5,
-            'margin_bottom' => 0,
-            'margin_header' => 0,
-            'margin_footer' => 0,
-            'autoLangToFont'=>true,
-            'autoArabic'=>true,
-            'default_font' => 'Arial',
-            'font-family' => 'Arial',
-            'orientation' => ($invoice->is_simplified?'P':'L')
-        ]);
-        if($invoice->company->watermark){
-            $mpdf->SetWatermarkImage(url(Storage::url($invoice->company->watermark)),0.1,'D',$invoice->is_simplified?array(0,0):array(50,-40));
-            $mpdf->showWatermarkImage = true;
-        }
-        $mpdf->WriteHTML($html);
-        $mpdf->Output('einvoice_'.$invoice->company->code.'_'.$invoice->serial_number.'.pdf','I');
-//        return view('einvoice::print.'.($invoice->is_simplified?'simple_invoice':'invoice_vat'),compact('invoice','qrString'));*/
     }
 
     public function sendInvoice(Request $request)
@@ -553,15 +517,8 @@ class InvoicesController extends Controller
 
         $invoice = Invoice::findOrFail($request->invoice_id);
         $invoice->load([
-            'customer.customerType.company',
-            'customer.address',
-            'company.address.city',
-            'company.address.country',
-            'customer.address.city',
-            'customer.address.country',
-            'salesman',
-            'salesman2',
-            'invoiceItems.billable'
+            'customer',
+            'company'
         ]);
         if(!$invoice->saved_by){
             return back()->withErrors(['error_msg'=>'يجب حفظ الفاتورة أولا']);
@@ -575,13 +532,14 @@ class InvoicesController extends Controller
             return back()->withErrors(['error_msg'=>'يجب إدخال البريد الإلكترونى للعميل']);
         }
         $invoiceMail = new InvoiceMail([
-            'invoice_id'    => $invoice->id,
+            'mailable_id'   => $invoice->id,
+            'mailable_type' => 'Invoice',
             'created_by'    => Auth::id(),
             'recipient'     =>$invoice->customer->email
         ]);
-        if($invoiceMail->save())
-        $isSent = Mail::to($invoice->customer->email)->bcc(config('custom.userMailBCC'))->queue(new InvoiceIssued($invoice));
-
+        if($invoiceMail->save()){
+            Mail::to($invoice->customer->email)->bcc(config('custom.userMailBCC'))->queue(new InvoiceIssued($invoice));
+        }
 
         if(Mail::failures()) {
             return back()->withErrors(['error_msg'=>'فشلت عملية إرسال البريد الإلكترونى للعميل']);
@@ -625,37 +583,6 @@ class InvoicesController extends Controller
 //        dd(storage_path('app/'.$invoice->xml_path));
 //        return Storage::download($invoice->pdf_path,'einvoice_'.$invoice->serial_number.'.pdf');
 //        return Storage::download($invoice->xml_path,'einvoice_'.$invoice->serial_number.'.xml');
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Response
-     */
-    public function edit($id)
-    {
-        return view('einvoice::edit');
-    }
-
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Response
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Response
-     */
-    public function destroy($id)
-    {
-        //
     }
 
     public function generateTLV(Invoice $invoice){

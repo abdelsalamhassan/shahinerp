@@ -102,32 +102,34 @@
                                 <td class="text-center" style="">{{$notice->serial_number}}</td>
                                 <td class="bg-primary" style="">{{__('رقم ألفا للإشعار')}}</td>
                                 <td class="text-center" style="">{{$notice->alpha_serial_number}}</td>
+                                <td class="bg-primary" style="">{{__('رقم الفاتورة')}}</td>
+                                <td class="text-center" style="">{{$notice->invoice->serial_number}}</td>
+                                <td class="bg-primary" style="">{{__('رقم ألفا للفاتورة')}}</td>
+                                <td class="text-center" style="">{{$notice->invoice->alpha_serial_number}}</td>
+                            </tr>
+                            <tr>
+                                <td class="bg-primary" style="">{{__('تاريخ الإصدار')}}</td>
+                                <td class="text-center" style="">{{$notice->issue_date}}</td>
+                                <td class="bg-primary" style="">{{__('تاريخ التوريد')}}</td>
+                                <td class="text-center" style="">{{$notice->supply_date}}</td>
                                 <td class="bg-primary" style="">{{__('إسم المورد')}}</td>
                                 <td class="text-center" style=";">{{$notice->company->name_ar}}</td>
                                 <td class="bg-primary" style="">{{__('إسم العميل')}}</td>
                                 <td class="text-center" style="">{{$notice->customer->name_ar}}</td>
                             </tr>
                             <tr>
-                                <td class="bg-primary" style="">{{__('رقم الفاتورة')}}</td>
-                                <td class="text-center" style="">{{$notice->invoice->serial_number}}</td>
-                                <td class="bg-primary" style="">{{__('رقم ألفا للفاتورة')}}</td>
-                                <td class="text-center" style="">{{$notice->invoice->alpha_serial_number}}</td>
-                                <td class="bg-primary" style="">{{__('تاريخ الإصدار')}}</td>
-                                <td class="text-center" style="">{{$notice->issue_date}}</td>
-                                <td class="bg-primary" style="">{{__('تاريخ التوريد')}}</td>
-                                <td class="text-center" style="">{{$notice->supply_date}}</td>
-                            </tr>
-                            <tr>
                                 <td class="bg-primary" style="">{{__('نوع الإشعار الضريبى')}}</td>
                                 <td class="text-center" style="">{{$notice->noticeType->name_ar}}</td>
                                 <td class="bg-primary" style="">{{__('نوع الإشعار')}}</td>
                                 <td class="text-center" style="">{{$notice->creditType->name_ar}}</td>
+                                <td class="bg-primary" style="">{{__('نوع الفاتورة')}}</td>
+                                <td class="text-center" style="">{{$notice->invoice->invoiceType->name_ar}}</td>
                                 <td class="bg-primary" style="">{{__('طرق الدفع')}}</td>
                                 <td class="text-center" style="">{{$notice->paymentTypes->pluck('name_ar')->implode(', ')}}</td>
-                                <td class="bg-primary" style="">{{__('شروط الدفع')}}</td>
-                                <td class="text-center" style="">{{$notice->paymentTerm?$notice->paymentTerm->name_ar:''}}</td>
                             </tr>
                             <tr>
+                                <td class="bg-primary" style="">{{__('شروط الدفع')}}</td>
+                                <td class="text-center" style="">{{$notice->paymentTerm?$notice->paymentTerm->name_ar:''}}</td>
                                 <td class="bg-primary" style="">{{__('نوع الإصدار')}}</td>
                                 <td class="text-center" style="">{{$notice->issueTypes->pluck('name_ar')->implode(', ')}}</td>
                                 <td class="bg-primary" style="">{{__('أنواع العمليات')}}</td>
@@ -190,7 +192,17 @@
                         </form>
                         @endif
                          @if($notice->saved_by)
-                            <form class="inline-block" style="width: 100%;" method="post" action="{{url('/einvoice')}}/print_notices/print" target="_blank">
+                            <form class="form-inline" style="float: right;margin-right: 15px;" method="post" action="{{url('/einvoice')}}/Invoices/send">
+                                @csrf
+                                <input type="hidden" name="invoice_id" value="{{$notice->id}}">
+                                <div class="form-group center" style="text-align: center;">
+                                    <button type="submit" class="btn btn-warning btn-icon btn-icon-anim txt-dark">
+                                        <span>{{__('إرسال إلى بريد العميل')}}</span>
+                                        <i class="fa fa-envelope"></i>
+                                    </button>
+                                </div>
+                            </form>
+                            <form class="inline-block" style="float: right;margin-right: 15px;" method="post" action="{{url('/einvoice')}}/notices/print" target="_blank">
                                 @csrf
                                 <input type="hidden" name="notice_id" value="{{$notice->id}}">
                                 <div class="row">

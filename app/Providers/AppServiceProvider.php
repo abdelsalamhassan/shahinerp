@@ -18,12 +18,15 @@ class AppServiceProvider extends ServiceProvider
         //
 		Schema::defaultStringLength(191);
         Relation::morphMap([
-            'Vehicle' => 'Modules\Vms\Entities\Vehicle',
-            'JobOrder' => 'Modules\Vms\Entities\VehicleMaintenanceJobOrder',
-            'Company' => 'Modules\Einvoice\Entities\Company',
-            'Customer' => 'Modules\Einvoice\Entities\Customer',
-            'Service' => 'Modules\Einvoice\Entities\Service',
-            'Product' => 'Modules\Einvoice\Entities\Product'
+            'Vehicle'   => 'Modules\Vms\Entities\Vehicle',
+            'JobOrder'  => 'Modules\Vms\Entities\VehicleMaintenanceJobOrder',
+            'Company'   => 'Modules\Einvoice\Entities\Company',
+            'Customer'  => 'Modules\Einvoice\Entities\Customer',
+            'Service'   => 'Modules\Einvoice\Entities\Service',
+            'Product'   => 'Modules\Einvoice\Entities\Product',
+            'Invoice'   => 'Modules\Einvoice\Entities\Invoice',
+            'Notice'    => 'Modules\Einvoice\Entities\Notice',
+            'InvoiceMail'    => 'Modules\Einvoice\Entities\InvoiceMail',
         ]);
     }
 

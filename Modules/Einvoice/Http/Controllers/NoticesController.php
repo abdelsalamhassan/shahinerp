@@ -3,20 +3,26 @@
 namespace Modules\Einvoice\Http\Controllers;
 
 use Carbon\Carbon;
+use chillerlan\QRCode\QRCode;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Modules\Einvoice\Emails\InvoiceIssued;
+use Modules\Einvoice\Emails\NoticeIssued;
 use Modules\Einvoice\Entities\Company;
 use Modules\Einvoice\Entities\CreditType;
 use Modules\Einvoice\Entities\Currency;
 use Modules\Einvoice\Entities\Customer;
 use Modules\Einvoice\Entities\Invoice;
 use Modules\Einvoice\Entities\InvoiceItem;
+use Modules\Einvoice\Entities\InvoiceMail;
 use Modules\Einvoice\Entities\IssueType;
 use Modules\Einvoice\Entities\Notice;
 use Modules\Einvoice\Entities\NoticeItem;
@@ -36,6 +42,8 @@ use Salla\ZATCA\Tags\TaxNumber;
 use function abort;
 use function auth;
 use function back;
+use function compact;
+use function config;
 use function count;
 use function date;
 use function dd;
@@ -60,8 +68,8 @@ class NoticesController extends Controller
         }
 
         $pageTitle = __('einvoice::einvoice.notices');
-        $notices = Notice::with('invoice.customer', 'invoice.company', 'invoice.salesman', 'noticeItems', 'noticeItems.service', 'currency')->get();
-        // dd($notices);
+        $notices = Notice::with('invoice.customer', 'invoice.company','amountCurrency')->get();
+
         return view('einvoice::notices.index', compact('pageTitle', 'notices'));
     }
 
@@ -80,12 +88,13 @@ class NoticesController extends Controller
             $transTypes     = TransactionType::all();
             $payTypes       = PaymentType::all();
             $payTerms       = PaymentTerm::all();
-            //            $notices = Notice::with('invoice', 'noticeItems', 'noticeItems.service', 'currency');
+
             return view('einvoice::notices.addNotice', compact('pageTitle', 'invoice', 'noticeTypes', 'creditTypes', 'payTypes', 'payTerms', 'issTypes', 'transTypes'));
         } else {
             return back()->withErrors(['error_msg' => 'لا يمكن إضافة إشعار لفاتورة تحت الإنشاء']);
         }
     }
+
     public function store(Request $request, Invoice $invoice)
     {
         if (!Auth::user()->hasPermission('Einvoice Notices', 'Create')) {
@@ -135,7 +144,7 @@ class NoticesController extends Controller
         if ($invoice->id !== intval($request->invoice_id)) {
             return back()->withErrors(['error_msg' => 'خطأ فى بيانات الفاتورة']);
         }
-//        dd($request->all());
+
         $notice = new Notice([
             'invoice_id'                => $request->invoice_id,
             'company_id'                => $invoice->company_id,
@@ -174,9 +183,9 @@ class NoticesController extends Controller
             return back()->withErrors(['error_msg' => 'فشلت عملية إضافة الإشعار'])->withInput($request->input());
         }
     }
+
     public function show(Notice $notice)
     {
-//        dd($notice);
         if (!Auth::user()->hasPermission('Einvoice Notices ', 'Read')) {
             abort(403);
         }
@@ -238,9 +247,9 @@ class NoticesController extends Controller
             return back()->withErrors(['error_msg'=>'لايمكن إضافة أصناف للإشعار المحفوظ'])->withInput($request->input());
         }
 
-//        if($notice->issue_date != date('Y-m-d')){
-//            return back()->withErrors(['error_msg'=>'لايمكن إضافة أصناف للإشعار بتاريخ أخر'])->withInput($request->input());
-//        }
+        if($notice->issue_date != date('Y-m-d')){
+            return back()->withErrors(['error_msg'=>'لايمكن إضافة أصناف للإشعار بتاريخ أخر'])->withInput($request->input());
+        }
 
         $is_vat_default_curr = Currency::where([
             'id'        => $request->vat_currency_id,
@@ -316,14 +325,13 @@ class NoticesController extends Controller
 
     public function saveNotice(Request $request, Notice $notice)
     {
-
         if (!Auth::user()->hasPermission('Einvoice Notices', 'Create')) {
             abort(403);
         }
 
         $request->validate([
-            'notes' => 'string|nullable',
-            'amount_in_words' => 'string|required',
+            'notes'             => 'string|nullable',
+            'amount_in_words'   => 'string|required',
         ]);
 
         if ($notice->saved_by) {
@@ -338,59 +346,58 @@ class NoticesController extends Controller
             return back()->withErrors(['error_msg' => 'لم تتم إضافة أى أصناف أو خدمات للإشعار']);
         }
         if (Auth::user()->id == $notice->creator->id) {
-            $notice->saved_by = Auth::user()->id;
-            $notice->saved_at = date('Y-m-d H:i:s');
-            // $notice->amount_in_words = $request->amount_in_words;
-            $notice->notes = $request->notes;
+            $notice->saved_by           = Auth::user()->id;
+            $notice->saved_at           = date('Y-m-d H:i:s');
+            $notice->amount_in_words    = $request->amount_in_words;
+            $notice->notes              = $request->notes;
+            $notice->qr_data            = GenerateQrCode::fromArray([
+                new Seller($notice->company->name_ar), // seller name
+                new TaxNumber($notice->company->vat_no), // seller tax number
+                new InvoiceDate(Carbon::parse($notice->created_at)->toIso8601ZuluString()), // notice date as Zulu ISO8601 @see https://en.wikipedia.org/wiki/ISO_8601
+                new InvoiceTotalAmount($notice->total_amount_with_vat), // notice total amount
+                new InvoiceTaxAmount($notice->vat_amount) // notice tax amount
+                // TODO :: Support others tags
+            ])->toBase64();
 
-            if ($notice->save()) {
-                return back()->with('success_msg', 'تمت عملية حفظ الإشعار بنجاح');
-            } else {
-                return back()->withErrors(['error_msg' => 'فشلت عملية حفظ الإشعار']);
+            try{
+                DB::beginTransaction();
+                $notice->save();
+                $pdfPath         = $this->generateNotice($notice);
+                if(!$pdfPath){
+                    throw new Exception('Failed to generate notice file');
+                }
+                $notice->pdf_path  = $pdfPath;
+                $notice->save();
+                DB::commit();
+
+                return back()->with('success_msg','تمت عملية حفظ الإشعار بنجاح');
+            }catch (Exception $e){
+                DB::rollBack();
+                return back()->withErrors(['error_msg'=>'فشلت عملية حفظ الإشعار'])->withInput($request->input());
             }
         } else {
             return back()->withErrors(['error_msg' => 'الإشعار غير خاص بك']);
         }
     }
 
-    public function printNotice(Request $request)
-    {
-
-        if (!Auth::user()->hasPermission('Einvoice Notices', 'Read')) {
-            abort(403);
-        }
-
-        $request->validate([
-            'notice_id' => 'required|integer|exists:notices,id',
-        ]);
-
-        $notice = Notice::findOrFail($request->notice_id);
+    private function generateNotice(Notice $notice){
         $notice->load([
-            'invoice.customer.customerType.company',
-            'invoice.customer.address',
-            'invoice.company.address.city',
-            'invoice.company.address.country',
-            'invoice.customer.address.city',
-            'invoice.customer.address.country',
-            'noticeItems.service',
+            'customer.customerType.company',
+            'customer.address',
+            'company.address.city',
+            'company.address.country',
+            'customer.address.city',
+            'customer.address.country',
+            'noticeItems.billable'
         ]);
-
-        if (!$notice->saved_by) {
-            return back()->withErrors(['error_msg' => 'يجب حفظ الفاتورة أولا']);
-        }
-
         //Salla Zatca
-        $qrStringBase64 = GenerateQrCode::fromArray([
-            new Seller($notice->invoice->company->name_ar), // seller name
-            new TaxNumber($notice->invoice->company->vat_no), // seller tax number
-            new InvoiceDate(Carbon::parse($notice->saved_at)->toIso8601ZuluString()), // notice date as Zulu ISO8601 @see https://en.wikipedia.org/wiki/ISO_8601
-            new InvoiceTotalAmount($notice->total_amount_with_vat), // notice total amount
-            new InvoiceTaxAmount($notice->vat_amount), // notice tax amount
-        ])->render();
+        $qrStringBase64 = (new QRCode())->render($notice->qr_data);
 
-        $html = View::make('einvoice::notices.' . ($notice->invoice->is_simplified ? 'simple_invoice' : 'invoice_vat'), compact('notice', 'qrStringBase64'));
-        /*     $html = str_replace('<?xml version="1.0" encoding="UTF-8"?>','',$html);*/
+        $html = View::make('einvoice::print.'.($notice->is_simplified?'simple_notice':'notice_vat'),compact('notice','qrStringBase64'));
+
         $mpdf = new \Mpdf\Mpdf([
+            'PDFA' => true,
+            'PDFAauto' => true,
             'mode' => 'utf-8',
             'format' => 'A4',
             'default_font_size' => 8,
@@ -400,22 +407,115 @@ class NoticesController extends Controller
             'margin_bottom' => 0,
             'margin_header' => 0,
             'margin_footer' => 0,
-            'autoLangToFont' => true,
-            'autoArabic' => true,
+            'autoLangToFont'=>true,
+            'autoArabic'=>true,
             'default_font' => 'Arial',
             'font-family' => 'Arial',
-            'orientation' => ($notice->is_simplified ? 'P' : 'L'),
+            'orientation' => ($notice->is_simplified?'P':'L')
         ]);
+
         $mpdf->WriteHTML($html);
-        $mpdf->Output('einvoice_' . $notice->invoice->company->code . '_' . $notice->serial_number . '.pdfله', 'I');
+        $content    =  $mpdf->Output('einvoice_notice_'.$notice->id.'_'.$notice->serial_number.'.pdf','S');
+        $pdfPath    = 'einvoice/notice/pdf/notice_'.$notice->id.'.pdf';
+        $is_saved   = Storage::put($pdfPath, $content);
+        if($is_saved){
+            return $pdfPath;
+        }
+        return false;
     }
 
-    //     public function getInvoice(Request $request)
-    //     {
-    //         $serial_number = $request->serial_number;
-    //         $issue_date = $request->issue_date;
-    //         $invoice = Invoice::where('serial_number', $serial_number)->where('issue_date', $issue_date)->get();
-    //         return redirect(url('/einvice/Invoices/' . $invoice->id)->with([$invoice]));
-    //
-    //     }
+    public function printNotice(Request $request)
+    {
+        if (!Auth::user()->hasPermission('Einvoice Notices', 'Read')) {
+            abort(403);
+        }
+        $request->validate([
+            'notice_id' => 'required|integer|exists:notices,id'
+        ]);
+
+        $notice = Notice::findOrFail($request->notice_id);
+        $notice->load([
+            'customer.customerType.company',
+            'customer.address',
+            'customer.businessCustomer',
+            'customer.individualCustomer',
+            'customer.address',
+            'company.address.city',
+            'company.address.country',
+            'customer.address.city',
+            'customer.address.country',
+            'noticeItems.billable'
+        ]);
+        if(!$notice->saved_by){
+            return back()->withErrors(['error_msg'=>'يجب حفظ الإشعار أولا']);
+        }
+
+        /*if(!$notice->pdf_path) {
+            try{
+//                DB::beginTransaction();
+                $pdfPath = $this->generateNotice($notice);
+                if(!$pdfPath){
+                    throw new Exception('Failed to generate notice file');
+                }
+                $notice->pdf_path = $pdfPath;
+                if(!$notice->save()){
+                    throw new Exception('Failed to save notice file data');
+                }
+//                DB::commit();
+
+//                return back()->with('success_msg','تمت عملية حفظ الإشعار بنجاح');
+            }catch (Exception $e){
+//                DB::rollBack();
+                return back()->withErrors(['error_msg'=>'فشلت عملية حفظ الإشعار'])->withInput($request->input());
+            }
+        }*/
+        if($notice->pdf_path){
+            return Storage::download($notice->pdf_path,'einvoice_notice_'.$notice->serial_number.'.pdf');
+        }
+        abort(404);
+    }
+
+    public function sendNotice(Request $request)
+    {
+        if (!Auth::user()->hasPermission('Einvoice Notices', 'Create')) {
+            abort(403);
+        }
+        $request->validate([
+            'notice_id' => 'required|integer|exists:notices,id'
+        ]);
+
+        $notice = Notice::findOrFail($request->notice_id);
+        $notice->load([
+            'customer',
+            'company'
+        ]);
+        if(!$notice->saved_by){
+            return back()->withErrors(['error_msg'=>'يجب حفظ الإشعار أولا']);
+        }
+
+        if(!$notice->pdf_path) {
+            return back()->withErrors(['error_msg'=>'يجب طباعة الإشعار أولا']);
+        }
+
+        if(!$notice->customer->email) {
+            return back()->withErrors(['error_msg'=>'يجب إدخال البريد الإلكترونى للعميل']);
+        }
+        $noticeMail = new InvoiceMail([
+            'mailable_id'   => $notice->id,
+            'mailable_type' => 'Notice',
+            'created_by'    => Auth::id(),
+            'recipient'     => $notice->customer->email
+        ]);
+        if($noticeMail->save()){
+            Mail::to($notice->customer->email)->bcc(config('custom.userMailBCC'))->queue(new NoticeIssued($notice));
+        }
+
+        if(Mail::failures()) {
+            return back()->withErrors(['error_msg'=>'فشلت عملية إرسال البريد الإلكترونى للعميل']);
+        }
+        $noticeMail->is_successful = true;
+        $noticeMail->save();
+        return back()->with(['success_msg'=>'تم إرسال البريد الإلكترونى للعميل']);
+    }
+
 }

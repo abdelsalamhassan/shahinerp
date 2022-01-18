@@ -12,11 +12,6 @@ class Notice extends Model
 	use SoftDeletes;
 	protected $table = 'notices';
 
-	protected $dates = [
-		'issue_date',
-		'saved_at'
-	];
-
 	protected $fillable = [
 		'unique_id',
 		'serial_number',
@@ -157,4 +152,7 @@ class Notice extends Model
         return $this->belongsTo(Identifier::class,'customer_identifier_id');
     }
 
+    public function mails(){
+        return $this->morphMany('InvoiceMail','mailable');
+    }
 }

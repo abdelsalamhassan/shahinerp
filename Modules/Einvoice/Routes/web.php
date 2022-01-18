@@ -76,7 +76,8 @@ Route::prefix('einvoice')->middleware(['auth', 'isActive'])->group(function () {
     Route::get('notices/{notice}', 'NoticesController@show');
     Route::post('/notices/{notice}/addNoticeItem', 'NoticesController@addNoticeItem');
     Route::post('notices/{notice}/saveNotice', 'NoticesController@saveNotice');
-    Route::post('print_notices/print', 'NoticesController@printNotice');
+    Route::post('notices/print', 'NoticesController@printNotice');
+    Route::post('notices/send', 'InvoicesController@sendInvoice');
 
     // BanckAccount Route
     Route::get('/bank-accounts', 'BankAccountController@index');

@@ -260,7 +260,7 @@
                                                 <td>{{ $invoice->alpha_serial_number }}</td>
                                                 <td>{{ $invoice->issue_date }}</td>
                                                 <td>{{ $invoice->supply_date }}</td>
-                                                <td>{{ $invoice->total_amount }}</td>
+                                                <td>{{ $invoice->total_amount_with_vat }}</td>
                                                 <td>{{ $invoice->creator->name }}</td>
                                                 <td>{{ $invoice->created_at }}</td>
                                                 <td>
@@ -275,7 +275,7 @@
                                                         </button>
                                                     </a>
                                                     @if ($invoice->saved_by)
-                                                         <a href="{{ url('/einvoice') }}/notices/{{ $invoice->id }}/create"
+                                                     <a href="{{ url('/einvoice') }}/notices/{{ $invoice->id }}/create"
                                                         target="_blank">
                                                         <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                                             <i class="fa fa-plus bold text-success"></i>
