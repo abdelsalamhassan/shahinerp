@@ -117,15 +117,6 @@ class InvoicesController extends Controller
         }
 
         $request->validate([
-<<<<<<< HEAD
-            'company_id' => 'required|integer|exists:companies,id',
-            'customer_id' => 'required|integer|exists:customers,id',
-            'salesman_id' => 'nullable|integer|exists:salesmen,id',
-            'alpha_serial_number' => 'required|string|max:190',
-            'issue_date' => 'required|date',
-            'supply_date' => 'nullable|date',
-            'salesman2_id' => 'nullable|integer|exists:salesmen,id',
-=======
             'company_id'                => 'required|integer|exists:companies,id',
             'customer_id'               => 'required|integer|exists:customers,id',
             'salesman_id'               => 'nullable|integer|exists:salesmen,id',
@@ -133,7 +124,6 @@ class InvoicesController extends Controller
             'issue_date'                => 'required|date',
             'supply_date'               => 'nullable|date',
             'salesman2_id'              => 'nullable|integer|exists:salesmen,id',
->>>>>>> e951c40efdda44a159fa05ff49e020f7febb98e2
 
             'payment_types' => [
                 'bail',
@@ -474,6 +464,32 @@ class InvoicesController extends Controller
             return back()
                 ->withErrors(['error_msg' => 'فشلت عملية إضافة العنصر'])
                 ->withInput($request->input());
+        }
+    }
+    public function deleteInvoiceItem(Request $request ,  InvoiceItem $item)
+    {
+        if (!(Auth::user()->hasPermission('Einvoice Invoices', 'Delete'))) {
+            abort(403);
+        }else if($item->invoice->is_saved){
+            return back()->withErrors(['error_msg' => 'You Can Not Delete Item From Saved Invoice']);
+
+        }
+            $item->invoice->total_amount          -= $item->total_amount;
+            $item->invoice->vat_amount            -= $item->vat_amount;
+            $item->invoice->total_discount        -= $item->total_discount;
+            $item->invoice->total_amount_no_vat   -= $item->total_amount_no_vat;
+            $item->invoice->total_amount_with_vat -= $item->total_amount_with_vat;
+
+        try {
+            DB::beginTransaction();
+            $item->invoice->save();
+            $item->delete();
+            DB::commit();
+
+            return back()->with('success_msg', 'تمت عملية الحذف بنجاح');
+        } catch (Exception $e) {
+            DB::rollBack();
+            return back()->withErrors(['error_msg' => 'فشلت عملية حذف العنصر']);
         }
     }
 

@@ -198,6 +198,7 @@
                                         <th>{{__('عملة الضريبة')}} </th>
                                         <th>{{__('معدل العملة')}} </th>
                                         <th>{{__('الإجمالى مع الضريبة')}}</th>
+                                        <th>{{__('einvoice::einvoice.options')}}</th>
                                     </tr>
                                     </thead>
 
@@ -218,6 +219,18 @@
                                             <td>{{ $item->vatCurrency->name_ar }}</td>
                                             <td>{{ $item->currency_rate }}</td>
                                             <td>{{ $item->total_amount_with_vat }}</td>
+                                            @if(! $invoice->is_saved)
+                                                <td>
+                                                    <form class="inline-block frm_del_vClassification" method="post" 
+                                                    action="{{url('/einvoice')}}/Invoices/{{$item->id}}/deleteItem">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
+                                                            <i class="fa fa-trash"></i>
+                                                        </button>
+                                                    </form>
+                                                </td>
+                                            @endif
                                         </tr>
                                     @empty
                                     @endforelse
@@ -386,6 +399,29 @@
                 }else{
                     showError('{{__('vms::vehicle.error')}}','{{__('vms::vehicle.data_error')}}')
                 }
+            });
+        });
+       
+        $(document).ready(function(){
+            $('button.frm_del_vClassification_submit').click(function(){
+                var clickedButton = $(this);
+                swal({
+                    title: '{{__('vms::vehicle.delete_query')}}',
+                    text: '{{__('vms::vehicle.delete_body')}}',
+                    type: "warning",
+                    showCancelButton: true,
+                    dangerMode: true,
+                    confirmButtonText: '{{__('vms::vehicle.delete_element')}}',
+                    confirmButtonColor: "red",
+                    cancelButtonText: '{{__('vms::vehicle.cancel')}}',
+                    closeOnConfirm: false
+                }, function(isConfirmed){
+                    if(isConfirmed){
+                        clickedButton.closest('form').submit();
+                    }else{
+                        return false;
+                    }
+                });
             });
         });
     </script>

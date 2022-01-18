@@ -21,3 +21,4 @@ yarn-error.log
 /database/migrations/2020_05_07_183105_create_tests_table.php
 /App/Test.php
 /routes/api.php
+/nbproject/private/
