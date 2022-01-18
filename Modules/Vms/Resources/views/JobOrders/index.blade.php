@@ -40,11 +40,11 @@
                                                 @endforelse
                                             </select>
                                         </div>
-                                        <div class="form-group col-md-2">
+                                        <div class="form-group col-md-4">
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.driver_name')}}</label>
                                             <select name="driver_id" id="driver_id" required class="select2" style="direction: ltr">
                                                 @forelse($drivers as $driver)
-                                                    <option value="{{$driver->id}}" @if($driver->id == old('driver_id')) selected @endif>{{ $driver->employee_name }}</option>
+                                                    <option value="{{$driver->id}}" @if($driver->id == old('driver_id')) selected @endif>{{ $driver->employee_id }} : {{ $driver->employee_name }}</option>
                                                 @empty
                                                 @endforelse
                                             </select>
