@@ -41,8 +41,8 @@
         <div class="container">
             <div style="text-align:center;padding-top:15px;color:rgb(85, 85, 85);">
                 <div style="float: right;width: 50%">
-                    <h2 style="height:5px;"> {{$notice->noticeType->name_ar}} ({{$notice->creditType->name_ar}}) </h2>
-                    <h2>{{$notice->noticeType->name_en}} ({{$notice->creditType->name_en}})</h2>
+                    <h2 style="height:5px;">{{$notice->noticeType->name_ar}} - {{$notice->creditType->name_ar}}</h2>
+                    <h2>{{$notice->noticeType->name_en}} - {{$notice->creditType->name_en}}</h2>
                 </div>
                 <div style="float: left;width: 50%;text-align: center;padding-top: 25px;">
                     @if($notice->company->full_logo)

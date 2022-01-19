@@ -70,14 +70,14 @@ Route::prefix('einvoice')->middleware(['auth', 'isActive'])->group(function () {
     //</editor-fold>
 
     // notices Route
-    Route::get('/notices', 'NoticesController@index');
+    Route::get('notices', 'NoticesController@index');
     Route::get('notices/{invoice}/create', 'NoticesController@create');
+    Route::post('notices/print', 'NoticesController@printNotice');
+    Route::post('notices/send', 'NoticesController@sendNotice');
     Route::post('notices/{invoice}', 'NoticesController@store');
     Route::get('notices/{notice}', 'NoticesController@show');
-    Route::post('/notices/{notice}/addNoticeItem', 'NoticesController@addNoticeItem');
+    Route::post('notices/{notice}/addNoticeItem', 'NoticesController@addNoticeItem');
     Route::post('notices/{notice}/saveNotice', 'NoticesController@saveNotice');
-    Route::post('notices/print', 'NoticesController@printNotice');
-    Route::post('notices/send', 'InvoicesController@sendInvoice');
 
     // BanckAccount Route
     Route::get('/bank-accounts', 'BankAccountController@index');

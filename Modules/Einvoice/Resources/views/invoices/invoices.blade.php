@@ -264,8 +264,7 @@
                                                 <td>{{ $invoice->creator->name }}</td>
                                                 <td>{{ $invoice->created_at }}</td>
                                                 <td>
-                                                    <span
-                                                        class="{{ $invoice->saved_by ? 'txt-danger' : 'txt-success' }} font-weight-bold">{{ $invoice->saved_by ? 'مغلقة' : 'مفتوحة' }}</span>
+                                                    <span class="{{ $invoice->saved_by ? 'txt-danger' : 'txt-success' }} font-weight-bold">{{ $invoice->saved_by ? 'مغلقة' : 'مفتوحة' }}</span>
                                                 </td>
                                                 <td>
                                                     <a href="{{ url('/einvoice') }}/Invoices/{{ $invoice->id }}"

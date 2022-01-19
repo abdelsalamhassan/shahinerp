@@ -220,7 +220,7 @@
                                         <a href="{{ url('/einvoice') }}/notices/{{ $invoice->id }}/create"
                                            target="_blank" style="float: right;margin-right: 15px;">
                                             <button class="btn btn-default btn-icon btn-icon-anim">
-                                                <span>{{__('إنشاء إشعار جديد')}}</span>
+                                                <span>{{__('إنشاء إشعار جديد')}} @if($invoice->notices)({{$invoice->notices->count()}})@endif</span>
                                                 <i class="fa fa-plus bold text-success"></i>
                                             </button>
                                         </a>

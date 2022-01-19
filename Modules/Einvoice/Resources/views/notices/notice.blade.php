@@ -1,7 +1,9 @@
 @extends('layouts.main')
 
 @section('pageContent')
-    <div class="row">
+    @if(!$notice->saved_by)
+        <!-- Form Row -->
+        <div class="row">
         <div class="col-md-12">
             <div class="panel panel-default card-view border-panel">
                 <div class="refresh-container">
@@ -31,8 +33,8 @@
             </div>
         </div>
     </div>
-
-
+        <!-- /Form Row -->
+    @endif
 
      <div class="row">
         <div class="col-sm-12">
@@ -183,7 +185,7 @@
                                 <div class="col-sm-4"></div>
                                 <div class="form-group col-sm-4 center" style="text-align: center;">
                                     <button type="submit" class="btn btn-success btn-icon btn-icon-anim txt-dark">
-                                        <span>حفظ بيانات الأشعار</span>
+                                        <span>حفظ بيانات الإشعار</span>
                                         <i class="fa fa-save"></i>
                                     </button>
                                 </div>
@@ -191,31 +193,40 @@
                             </div>
                         </form>
                         @endif
-                         @if($notice->saved_by)
-                            <form class="form-inline" style="float: right;margin-right: 15px;" method="post" action="{{url('/einvoice')}}/Invoices/send">
-                                @csrf
-                                <input type="hidden" name="invoice_id" value="{{$notice->id}}">
-                                <div class="form-group center" style="text-align: center;">
-                                    <button type="submit" class="btn btn-warning btn-icon btn-icon-anim txt-dark">
-                                        <span>{{__('إرسال إلى بريد العميل')}}</span>
-                                        <i class="fa fa-envelope"></i>
-                                    </button>
-                                </div>
-                            </form>
-                            <form class="inline-block" style="float: right;margin-right: 15px;" method="post" action="{{url('/einvoice')}}/notices/print" target="_blank">
-                                @csrf
-                                <input type="hidden" name="notice_id" value="{{$notice->id}}">
-                                <div class="row">
-                                    <div class="col-sm-4"></div>
-                                    <div class="form-group col-sm-4 center" style="text-align: center;">
-                                        <button type="submit" class="btn btn-success btn-icon btn-icon-anim txt-dark">
-                                            <span>{{__('طباعة الفاتورة')}}</span>
-                                            <i class="fa fa-print"></i>
+                        @if($notice->saved_by)
+                            <div class="row">
+                                <div class="col-sm-4"></div>
+                                <div class="col-sm-4" style="text-align: center; margin-right: 19px;">
+                                    <form class="form-inline" style="float: right;margin-right: 15px;" method="post" action="{{url('/einvoice')}}/notices/send">
+                                        @csrf
+                                        <input type="hidden" name="notice_id" value="{{$notice->id}}">
+                                        <div class="form-group center" style="text-align: center;">
+                                            <button type="submit" class="btn btn-warning btn-icon btn-icon-anim txt-dark">
+                                                <span>{{__('إرسال إلى بريد العميل')}}</span>
+                                                <i class="fa fa-envelope"></i>
+                                            </button>
+                                        </div>
+                                    </form>
+                                    <form class=form-inline" style="float: right;margin-right: 15px;" method="post" action="{{url('/einvoice')}}/notices/print" target="_blank">
+                                        @csrf
+                                        <input type="hidden" name="notice_id" value="{{$notice->id}}">
+                                        <div class="form-group" style="text-align: center;">
+                                            <button type="submit" class="btn btn-success btn-icon btn-icon-anim txt-dark">
+                                                <span>{{__('طباعة الإشعار')}}</span>
+                                                <i class="fa fa-print"></i>
+                                            </button>
+                                        </div>
+                                    </form>
+                                    <a href="{{ url('/einvoice') }}/Invoices/{{ $notice->invoice->id }}"
+                                       target="_blank" style="float: right;margin-right: 15px;">
+                                        <button class="btn btn-default btn-icon btn-icon-anim">
+                                            <span>{{__('الرجوع للفاتورة')}}</span>
+                                            <i class="fa fa-arrow-left bold text-success"></i>
                                         </button>
-                                    </div>
-                                    <div class="col-sm-4"></div>
+                                    </a>
                                 </div>
-                            </form>
+                                <div class="col-sm-4"></div>
+                            </div>
                         @endif
                     </div>
                 </div>
