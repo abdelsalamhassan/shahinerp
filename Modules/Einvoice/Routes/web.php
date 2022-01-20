@@ -60,12 +60,13 @@ Route::prefix('einvoice')->middleware(['auth', 'isActive'])->group(function () {
     Route::get('Invoices', 'InvoicesController@index');
     Route::post('Invoices', 'InvoicesController@store');
     Route::get('Invoices/{invoice}', 'InvoicesController@show');
+//    Route::get('InvoicesTLV/{invoice}', 'InvoicesController@getTLV');
     Route::post('Invoices/{invoice}/addItem', 'InvoicesController@addInvoiceItem');
     Route::post('Invoices/{invoice}/save', 'InvoicesController@saveInvoice');
     Route::post('Invoices/print', 'InvoicesController@printInvoice');
     Route::post('Invoices/send', 'InvoicesController@sendInvoice');
 //    Route::get('Invoices/{invoice}/mix', 'InvoicesController@inject');
-//    Route::get('InvoicesTLV/{invoice}', 'InvoicesController@generateTLV');
+    Route::get('InvoicesTLV/{invoice}', 'InvoicesController@generateTLV');
 
     //</editor-fold>
 
