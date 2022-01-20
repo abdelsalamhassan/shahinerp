@@ -288,6 +288,12 @@ class InvoicesController extends Controller
             $vat_amount_in_vat_curr != $request->vat_amount ||
             $total_amount_with_vat  != $request->total_amount_with_vat
         ){
+            dd([
+                $total_amount           , $request->total_amount ,
+                $total_amount_no_vat    , $request->total_amount_no_vat ,
+                $vat_amount_in_vat_curr , $request->vat_amount ,
+                $total_amount_with_vat  , $request->total_amount_with_vat
+            ]);
             return back()->withErrors(['error_msg'=>'خطأ فى حساب قيم العنصر'])->withInput($request->input());
         }
 

@@ -180,7 +180,7 @@
                 </div>
                 <div class="panel-wrapper collapse in">
                     <div class="panel-body">
-                        <div class="pills-struct mt-40">
+                        <div class="pills-struct">
                             <ul role="tablist" class="nav nav-pills" id="myTabs_6">
                                 <li class="" role="presentation"><a aria-expanded="false" data-toggle="tab"
                                         role="tab" id="individual_customers_tab_lnk" href="#individual_customers_tab">عملاء

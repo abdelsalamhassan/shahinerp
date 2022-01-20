@@ -149,7 +149,7 @@
                     <div class="panel-body">
                         <div class="table-wrap">
                             <div class="table-responsive">
-                                <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
+                                <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center">
                                     <thead class="bg-primary txt-light">
                                     <tr>
                                         <th>#</th>
@@ -182,13 +182,13 @@
                                             <td>{{$company->group_vat_no}}</td>
                                             <td>@if($company->phone_number)Tel : {{$company->phone_number}}<br>@endif @if($company->fax_number)Fax : {{$company->fax_number}}@endif</td>
                                             <td>@if($company->website)<a href="{{$company->website}}">{{$company->website}}</a> <br>@endif @if($company->email)<a href="mailto:{{$company->email}}">{{$company->email}}</a>@endif</td>
-                                            <td>@if($company->full_logo) <img style="width:250px!important;height:59px;" src="{{url(Storage::url($company->full_logo))}}" alt="">@endif</td>
-                                            <td>@if($company->logo) <img style="width:45px!important;height:45px;"   src="{{url(Storage::url($company->logo))}}" alt="">@endif</td>
-                                            <td>@if($company->watermark) <img style="max-width:200px!important;max-height:150px;" src="{{url(Storage::url($company->watermark))}}" alt="">@endif</td>
+                                            <td>@if($company->full_logo) <i style="cursor: pointer;" class="fa fa-photo fa-lg fapopover txt-primary" data-toggle="popover" data-placement="auto" data-html="true" data-content="<img style='width:250px!important;height:59px;' src='{{url(Storage::url($company->full_logo))}}'>"></i>@endif</td>
+                                            <td>@if($company->logo) <i style="cursor: pointer;" class="fa fa-photo fa-lg fapopover txt-primary" data-toggle="popover" data-placement="auto" data-html="true" data-content="<img style='width:45px!important;height:45px;' src='{{url(Storage::url($company->logo))}}'>"></i>@endif</td>
+                                            <td>@if($company->watermark) <i style="cursor: pointer;" class="fa fa-photo fa-lg fapopover txt-primary" data-toggle="popover" data-placement="auto" data-html="true" data-content="<img style='max-width:200px!important;max-height:150px;' src='{{url(Storage::url($company->watermark))}}'>"></i>@endif</td>
                                             <td>{{$company->invoice_serial_start}}</td>
                                             <td>{{$company->notice_serial_start}}</td>
-                                            <td>{{$company->invoicers()->pluck('name')->implode(' - ')}}</td>
-                                            <td>{{$company->supervisors()->pluck('name')->implode(' - ')}}</td>
+                                            <td><i style="cursor: pointer;" class="fa fa-list fapopover txt-primary" data-toggle="popover" data-placement="auto" data-html="true" data-content="<ul><li>{{$company->invoicers()->pluck('name')->implode('</li><li>')}}</li></ul"></i></td>
+                                            <td><i style="cursor: pointer;" class="fa fa-list fapopover txt-primary" data-toggle="popover" data-placement="auto" data-html="true" data-content="<ul><li>{{$company->supervisors()->pluck('name')->implode('</li><li>')}}</li></ul"></i></td>
                                             <td>
                                                 <a href="{{url('/einvoice')}}/Companies/{{$company->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
@@ -236,6 +236,10 @@
                     }
                 });
             });*/
+        });
+
+        $('i.fapopover').click(function(){
+            $('i.fapopover').not(this).popover('hide');
         });
     </script>
 @endsection

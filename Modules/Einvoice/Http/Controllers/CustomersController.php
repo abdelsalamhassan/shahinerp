@@ -189,6 +189,7 @@ class CustomersController extends Controller
             abort(404);
         }
     }
+
     public function getCustomerData(Request $request){
        if(!Auth::user()->hasPermission('Einvoice Customers','Read')){
            abort(403);
@@ -221,16 +222,6 @@ class CustomersController extends Controller
         }else{
             abort(404);
         }
-    }
-
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Response
-     */
-    public function show($id)
-    {
-        return view('einvoice::show');
     }
 
     /**
@@ -311,7 +302,7 @@ class CustomersController extends Controller
               $customer ->email          = $request->email;
               $customer ->is_individual   = $request->is_individual;
               $customer ->updated_by      = auth()->user()->id;
-              
+
         try{
             DB::beginTransaction();
             $customer->save();
@@ -338,7 +329,7 @@ class CustomersController extends Controller
                   $individual_customer ->work_place            = $request->work_place;
                   $individual_customer->save();
                 }
-                
+
             }
             DB::commit();
             return redirect(url('/einvoice/Customers'))->with('success_msg', 'تم تعديل بيانات العميل بنجاح');
@@ -348,7 +339,7 @@ class CustomersController extends Controller
             return back()->withErrors(['error_msg' => 'فشلت عملية تعديل بيانات العميل'])->withInput($request->input());
         }
         return back()->withErrors(['error_msg' => 'فشلت عملية تعديل بيانات العميل'])->withInput($request->input());
-        
+
     }
 
     /**
