@@ -43,6 +43,7 @@ use Salla\ZATCA\Tags\Seller;
 use Salla\ZATCA\Tags\TaxNumber;
 use function abort;
 use function config;
+use function Mpdf\unicode_hex;
 
 class InvoicesController extends Controller
 {
@@ -595,20 +596,50 @@ class InvoicesController extends Controller
             // TODO :: Support others tags
         ])->toBase64();*/
 
-        $TLVSTR = '';
-        $TLVSTR.='01'.strlen($invoice->company->name_ar).$invoice->company->name_ar;
-        $TLVSTR.='02'.strlen($invoice->company->vat_no).$invoice->company->vat_no;
-        $TLVSTR.='03'.strlen(Carbon::parse($invoice->created_at)->toIso8601ZuluString()).Carbon::parse($invoice->created_at)->toIso8601ZuluString();
-        $TLVSTR.='04'.strlen(strval($invoice->total_amount_with_vat)).strval($invoice->total_amount_with_vat);
-        $TLVSTR.='05'.strlen(strval($invoice->vat_amount)).strval($invoice->vat_amount);
-        $HEXSTR = bin2hex($TLVSTR);
-        $B64STR =base64_encode($HEXSTR);
-        echo $TLVSTR;
+        $hexStr = '';
+        $hexStr.= sprintf("%02X",1).sprintf("%02X",strlen($invoice->company->name_ar)).bin2hex(strval($invoice->company->name_ar));
+        $hexStr.= sprintf("%02X",2).sprintf("%02X",strlen($invoice->company->vat_no)).bin2hex(strval($invoice->company->vat_no));
+        $hexStr.= sprintf("%02X",3).sprintf("%02X",strlen(Carbon::parse($invoice->created_at)->toIso8601ZuluString())).bin2hex(Carbon::parse($invoice->created_at)->toIso8601ZuluString());
+        $hexStr.= sprintf("%02X",4).sprintf("%02X",strlen(strval($invoice->total_amount_with_vat))).bin2hex(strval($invoice->total_amount_with_vat));
+        $hexStr.= sprintf("%02X",5).sprintf("%02X",strlen(strval($invoice->vat_amount))).bin2hex(strval($invoice->vat_amount));
+        $binStr = hex2bin($hexStr);
+        $B64STR = base64_encode($binStr);
+        echo $hexStr;
         echo '<br />';
-        echo $HEXSTR;
+        echo $binStr;
         echo '<br />';
         echo $B64STR;
         echo '<br />';
         echo $invoice->qr_data;
+    }
+
+    public function getTLV(Invoice $invoice)
+    {
+        $hexArr = [];
+        $hexArr[] = sprintf("%02X",'1');
+        $hexArr[] = sprintf("%02X",'12');
+        $hexArr[] = bin2hex('الجواهري العربي');
+        $hexArr[] = sprintf("%02X",2);
+        $hexArr[] = sprintf("%02X",15);
+        $hexArr[] = bin2hex('310122393500003');
+        $hexArr[] = sprintf("%02X",3);
+        $hexArr[] = sprintf("%02X",20);
+        $hexArr[] = bin2hex('2022-04-25T15:30:00Z');
+        $hexArr[] = sprintf("%02X",4);
+        $hexArr[] = sprintf("%02X",7);
+        $hexArr[] = bin2hex('1000.00');
+        $hexArr[] = sprintf("%02X",5);
+        $hexArr[] = sprintf("%02X",6);
+        $hexArr[] = bin2hex('150.00');
+        echo '<pre>';
+        print_r($hexArr);
+        echo '</pre>';
+        $hexStr = implode('',$hexArr);
+        echo $hexStr;
+        echo '<br />';
+        $binStr = pack('H*',$hexStr);
+        echo $binStr;
+        echo '<br />';
+        echo base64_encode($binStr);
     }
 }
