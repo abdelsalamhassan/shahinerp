@@ -4,15 +4,15 @@ namespace Modules\Einvoice\Http\Controllers;
 
 use App\City;
 use App\Country;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Modules\Einvoice\Entities\Address;
 use Modules\Einvoice\Entities\Company;
 use Modules\Einvoice\Entities\Customer;
-use Illuminate\Database\Eloquent\Builder;
 
 class AddressesController extends Controller
 {
@@ -29,9 +29,9 @@ class AddressesController extends Controller
         $pageTitle = __('einvoice::einvoice.addresses');
         $countries = Country::all();
         $cities = City::all();
-        $addresses = Address::with('country' , 'city','addressable')->get();
+        $addresses = Address::with('country', 'city', 'addressable')->get();
 
-        return view('einvoice::addresses.index', compact('countries',  'pageTitle', 'addresses'));
+        return view('einvoice::addresses.index', compact('countries', 'pageTitle', 'addresses'));
     }
 
     /**
@@ -55,12 +55,12 @@ class AddressesController extends Controller
         }
 
         $request->validate([
-            'addressable_id' => [ 'required',
-            function ($attribute, $value, $fail) use ($request) {
-                if (($request->addressable_type == 'Company' && !DB::table('companies')->where('id', $value)->exists()) || ($request->addressable_type == 'Customer' && !DB::table('customers')->where('id', $value)->exists())) {
-                    return $fail("The provided $attribute is not valid.");
-                }
-            }],
+            'addressable_id' => ['required',
+                function ($attribute, $value, $fail) use ($request) {
+                    if (($request->addressable_type == 'Company' && !DB::table('companies')->where('id', $value)->exists()) || ($request->addressable_type == 'Customer' && !DB::table('customers')->where('id', $value)->exists())) {
+                        return $fail("The provided $attribute is not valid.");
+                    }
+                }],
             'addressable_type' => 'required',
             'country_id' => 'required|exists:countries,id',
             'city_id' => 'required|exists:cities,id',
@@ -69,12 +69,12 @@ class AddressesController extends Controller
             'building_number' => 'required',
             'postal_code' => 'required',
             'additional_no' => 'required',
-            'po_box_number' => 'required'
+            'po_box_number' => 'required',
 
         ]);
         $addresses = new Address();
 
-         $addresses->addressable_type = $request->addressable_type;
+        $addresses->addressable_type = $request->addressable_type;
         $addresses->addressable_id = $request->addressable_id;
 
         $addresses->country_id = $request->country_id;
@@ -88,12 +88,12 @@ class AddressesController extends Controller
         $addresses->created_by = Auth::id();
 
         $exists = Address::where([
-            'addressable_id'    => $request->addressable_id,
-            'addressable_type'  => $request->addressable_type,
+            'addressable_id' => $request->addressable_id,
+            'addressable_type' => $request->addressable_type,
         ])->count();
 
-        if ($exists){
-            return back()->withErrors(['error_msg'=> 'تمت إضافة عنوان سابق للجهة المعنونة'])->withInput($request->input());
+        if ($exists) {
+            return back()->withErrors(['error_msg' => 'تمت إضافة عنوان سابق للجهة المعنونة'])->withInput($request->input());
         }
 
         if ($addresses->save()) {
@@ -119,9 +119,16 @@ class AddressesController extends Controller
      * @param int $id
      * @return Response
      */
-    public function edit($id)
+    public function edit(Address $addresse)
     {
-        return view('einvoice::edit');
+        if (!Auth::user()->hasPermission('Einvoice Addresses', 'Read')) {
+            abort(403);
+        }
+        $pageTitle = 'تعديل بيانات عنوان';
+        $countries = Country::all();
+        $cities = City::all();
+        // dd($addresse);
+        return view('einvoice::addresses.edit', compact('addresse', 'cities', 'countries', 'pageTitle'));
     }
 
     /**
@@ -130,9 +137,47 @@ class AddressesController extends Controller
      * @param int $id
      * @return Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, Address $addresse)
     {
-        //
+     
+        if (!Auth::user()->hasPermission('Einvoice Addresses', 'Update')) {
+            abort(403);
+        }
+        $request->validate([
+            'addressable_id' => ['required',
+                function ($attribute, $value, $fail) use ($request) {
+                    if (($request->addressable_type == 'Company' && !DB::table('companies')->where('id', $value)->exists()) || ($request->addressable_type == 'Customer' && !DB::table('customers')->where('id', $value)->exists())) {
+                        return $fail("The provided $attribute is not valid.");
+                    }
+                }],
+            'addressable_type' => 'required',
+            'country_id' => 'required|exists:countries,id',
+            'city_id' => 'required|exists:cities,id',
+            'district_name' => 'required',
+            'street_name' => 'required',
+            'building_number' => 'required',
+            'postal_code' => 'required',
+            'additional_no' => 'required',
+            'po_box_number' => 'required',
+
+        ]);
+        $addresse->addressable_type = $request->addressable_type;
+        $addresse->addressable_id = $request->addressable_id;
+        $addresse->country_id = $request->country_id;
+        $addresse->city_id = $request->city_id;
+        $addresse->district_name = $request->district_name;
+        $addresse->street_name = $request->street_name;
+        $addresse->building_number = $request->building_number;
+        $addresse->postal_code = $request->postal_code;
+        $addresse->additional_no = $request->additional_no;
+        $addresse->po_box_number = $request->po_box_number;
+        $addresse->updated_by = Auth::id();
+
+        if ($addresse->save()) {
+            return redirect(url('/einvoice/addresses/'))->with('success_msg', 'تمت عملية تعديل بيانات العنوان بنجاح');
+        } else {
+            return back()->withErrors(['error_msg' => 'فشلت عملية التعديل'])->withInput($request->input());
+        }
     }
 
     /**
@@ -150,23 +195,21 @@ class AddressesController extends Controller
         if (!Auth::user()->hasPermission('Einvoice Addresses ', 'Read')) {
             abort(403);
         }
-
         if ($request->addressable_type == 'Company') {
-            $addressable_type = Company::whereHas('invoicers',function(Builder $filter){
-                $filter->where('invoicer_id',Auth::id());
+            $addressable_type = Company::whereHas('invoicers', function (Builder $filter) {
+                $filter->where('invoicer_id', Auth::id());
             })->get();
 
         } elseif ($request->addressable_type == 'Customer') {
-             $addressable_type = Customer::whereHas('customerType.company', function(Builder $builder){
-                 $builder->whereHas('invoicers',function(Builder $filter){
-                     $filter->where('invoicer_id',Auth::id());
-                 });
-             })->with('customerType.company')->get();
+            $addressable_type = Customer::whereHas('customerType.company', function (Builder $builder) {
+                $builder->whereHas('invoicers', function (Builder $filter) {
+                    $filter->where('invoicer_id', Auth::id());
+                });
+            })->with('customerType.company')->get();
         }
-        if (Auth::user()->groups()->where('group_name','System Administrator')->count()) {
-            $addressable_type = $request->addressable_type=='Company'?Company::all():($request->addressable_type=='Customer'?Customer::with('customerType.company')->get():[]);
+        if (Auth::user()->groups()->where('group_name', 'System Administrator')->count()) {
+            $addressable_type = $request->addressable_type == 'Company' ? Company::all() : ($request->addressable_type == 'Customer' ? Customer::with('customerType.company')->get() : []);
         }
-
         return response()->json($addressable_type);
 
     }
@@ -176,7 +219,7 @@ class AddressesController extends Controller
             abort(403);
         }
 
-        $country_id = City::where('country_id' , $request->country_id)->get();
+        $country_id = City::where('country_id', $request->country_id)->get();
         return response()->json($country_id);
 
     }

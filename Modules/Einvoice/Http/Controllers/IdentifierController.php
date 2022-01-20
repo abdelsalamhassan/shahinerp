@@ -21,6 +21,8 @@ class IdentifierController extends Controller
      */
     public function index()
     {
+
+
         if (!Auth::user()->hasPermission('Einvoice Identifiers', 'Read') && !Auth::user()->hasPermission('Einvoice Identifiers', 'Create')) {
             abort(403);
         }
@@ -48,6 +50,7 @@ class IdentifierController extends Controller
      */
     public function store(Request $request)
     {
+
 
         $request->validate([
             'identifier_type_id' => 'required|exists:identifier_types,id',
@@ -90,9 +93,24 @@ class IdentifierController extends Controller
      * @param int $id
      * @return Response
      */
-    public function edit($id)
+    public function edit(Identifier $identifier)
     {
-        return view('einvoice::edit');
+        if (!Auth::user()->hasPermission('Einvoice Identifiers', 'Read')) {
+            abort(403);
+        }
+       
+        $pageTitle = '';
+        $idTypes = IdentifierType::all();
+        $companies = Company::whereHas('invoicers',function(Builder $filter){
+            $filter->where('invoicer_id',Auth::id());
+        })->get();
+        $customers=Customer::whereHas('customerType.company', function(Builder $builder){
+            $builder->whereHas('invoicers',function(Builder $filter){
+                $filter->where('invoicer_id',Auth::id());
+            });
+        })->get();
+
+        return view('einvoice::identifiers.edit',compact('pageTitle','idTypes','companies','customers','identifier'));
     }
 
     /**
@@ -101,9 +119,37 @@ class IdentifierController extends Controller
      * @param int $id
      * @return Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, Identifier $identifier)
     {
-        //
+        
+        if (!Auth::user()->hasPermission('Einvoice Identifiers', 'Update')) {
+            abort(403);
+        }
+  
+        $request->validate([
+            'identifier_type_id' => 'required|exists:identifier_types,id',
+            'identifirable_type' => 'required',
+            'identifirable_id' => [ 'required',
+            function ($attribute, $value, $fail) use ($request) {
+                if (($request->identifirable_type == "Company" && !DB::table('companies')->where('id', $value)->exists())
+                    || ($request->identifirable_type == "Customer" && !DB::table('customers')->where('id', $value)->exists())) {
+                    return $fail("The provided $attribute is not valid.");
+                }
+            }],
+            'value' => 'required'
+        ]);
+        $identifier->identifier_type_id = $request->identifier_type_id;
+        $identifier -> identifirable_type = $request->identifirable_type;
+        $identifier->identifirable_id = $request->identifirable_id;
+        $identifier->value = $request->value;
+        $identifier->updated_by = Auth::id();
+
+        if($identifier->save()){
+            return redirect(url('einvoice/identifiers'))->with('success_msg', 'Added Successfully');
+        }else{
+            return back()->withErrors('error_msg','Failed To Create');
+        }
+        
     }
 
     /**

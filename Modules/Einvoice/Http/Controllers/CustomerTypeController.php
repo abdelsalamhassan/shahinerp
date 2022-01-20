@@ -103,9 +103,14 @@ class CustomerTypeController extends Controller
      * @param int $id
      * @return Response
      */
-    public function edit($id)
+    public function edit(CustomerType $type)
     {
-        return view('einvoice::edit');
+        if (!Auth::user()->hasPermission('Einvoice CustomerType ', 'Read')) {
+            abort(403);
+        }
+        $pageTitle = "تعديل بيانات انواع العملاء";
+        $companies = Company::all();
+        return view('einvoice::customersType.edit',compact('pageTitle','type','companies'));
     }
 
     /**
@@ -114,9 +119,31 @@ class CustomerTypeController extends Controller
      * @param int $id
      * @return Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, CustomerType $type)
     {
-        //
+        if (!Auth::user()->hasPermission('Einvoice CustomerType ', 'Update')) {
+            abort(403);
+        }
+        $request->validate([
+            'company_id' => 'required|exists:companies,id',
+            'code'       => "required|unique:customer_types,code,{$type->id},id,company_id,{$request['company_id']}",
+            'name_ar'    => "required|string|max:190|unique:customer_types,name_ar,{$type->id},id,company_id,{$request['company_id']}",
+            'name_en'    => "required|string|max:190|unique:customer_types,name_en,{$type->id},id,company_id,{$request['company_id']}",
+        ]);
+         $type->company_id = $request-> company_id;
+         $type->code       = $request-> code;
+         $type->name_ar    = $request->name_ar ;
+         $type->name_en    = $request->name_en ;
+         $type->updated_by = Auth::id();
+
+
+
+        if ($type->save()) {
+            return redirect(url('einvoice/customersType'))->with('success_msg', 'تمت عملية التعديل بنجاح');
+        } else {
+            return back()->withErrors('error_msg', 'فشلت عملية التعديل')->withInput($request->input());
+        }
+        
     }
 
     /**

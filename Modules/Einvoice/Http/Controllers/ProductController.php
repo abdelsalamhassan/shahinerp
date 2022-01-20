@@ -58,6 +58,9 @@ class ProductController extends Controller
      */
     public function store(Request $request)
     {
+        if (!Auth::user()->hasPermission('Einvoice Products ', 'Create') ) {
+            abort(403);
+        }
         $request->validate([
             'company_id' => 'required|exists:companies,id',
             'code' => 'required',
@@ -95,9 +98,18 @@ class ProductController extends Controller
      * @param int $id
      * @return Response
      */
-    public function edit($id)
+    public function edit(Product $product)
     {
-        return view('einvoice::edit');
+        if (!Auth::user()->hasPermission('Einvoice Products ', 'Read') ) {
+            abort(403);
+        }
+        $pageTitle = '';
+        $companies = auth()->user()->invoicedCompanies ?: Company::all();
+        if (Auth::user()->groups()->where('group_name', 'System Administrator')->count()) {
+            $companies = Company::all();
+        }
+
+        return view('einvoice::products.edit', compact('product', 'companies', 'pageTitle'));
     }
 
     /**
@@ -106,9 +118,28 @@ class ProductController extends Controller
      * @param int $id
      * @return Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request,Product $product)
     {
-        //
+        if (!Auth::user()->hasPermission('Einvoice Products ', 'Update') ) {
+            abort(403);
+        }
+        $request->validate([
+            'company_id' => 'required|exists:companies,id',
+            'code' => 'required|unique:products,code,'.$product->id,
+            'name_ar' => 'required|unique:products,name_ar,'.$product->id,
+            'name_en' => 'required|unique:products,name_en,'.$product->id,
+        ]);
+        $product ->company_id = $request->company_id;
+        $product ->code = $request->code;
+        $product ->name_ar = $request->name_ar;
+        $product ->name_en = $request->name_en;
+        $product->updated_by = Auth::id();
+
+        if ($product->save()) {
+            return redirect(url('einvoice/products'))->with('success_msg','تمت عملية التعديلبنجاح');
+        }else {
+            return back()->withErrors('error_msg', 'فشلت عملية التعديل');
+        }
     }
 
     /**

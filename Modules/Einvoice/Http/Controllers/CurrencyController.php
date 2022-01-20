@@ -9,7 +9,6 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Input;
 use Modules\Einvoice\Entities\Currency;
 
-
 class CurrencyController extends Controller
 {
     /**
@@ -18,11 +17,11 @@ class CurrencyController extends Controller
      */
     public function index()
     {
-       if (!Auth::user()->hasPermission('Einvoice Currency ', 'Read') && !Auth::user()->hasPermission('Einvoice Currency', 'Create')){
+        if (!Auth::user()->hasPermission('Einvoice Currency ', 'Read') && !Auth::user()->hasPermission('Einvoice Currency', 'Create')) {
             abort(403);
         }
 
-        $pageTitle =  __('einvoice::einvoice.currencies');
+        $pageTitle = __('einvoice::einvoice.currencies');
 
         $currencies = Currency::all();
 
@@ -47,8 +46,8 @@ class CurrencyController extends Controller
     public function store(Request $request)
     {
         if (!Auth::user()->hasPermission('Einvoice Currency', 'Create')) {
-    abort(403);
-}
+            abort(403);
+        }
 
         $request->validate([
             'is_default' => '',
@@ -94,6 +93,7 @@ class CurrencyController extends Controller
      */
     public function show($id)
     {
+
         return view('einvoice::show');
     }
 
@@ -102,9 +102,13 @@ class CurrencyController extends Controller
      * @param int $id
      * @return Response
      */
-    public function edit($id)
+    public function edit(Currency $currency)
     {
-        return view('einvoice::edit');
+        if (!Auth::user()->hasPermission('Einvoice Currency', 'Read')) {
+            abort(403);
+        }
+        $pageTitle = "تعديل بيانات عملة";
+        return view('einvoice::currencies.edit', compact('pageTitle', 'currency'));
     }
 
     /**
@@ -113,9 +117,49 @@ class CurrencyController extends Controller
      * @param int $id
      * @return Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, Currency $currency)
     {
-        //
+        if (!Auth::user()->hasPermission('Einvoice Currency', 'Update')) {
+            abort(403);
+        }
+        $request->validate([
+            'is_default' => '',
+            'code_en' => 'required',
+            'code_ar' => 'required',
+            'name_ar' => 'required',
+            'name_en' => 'required',
+        ]);
+
+        $currency->code_en = $request->code_en;
+        $currency->code_ar = $request->code_ar;
+        $currency->name_ar = $request->name_ar;
+        $currency->name_en = $request->name_en;
+        $currency->updated_by = Auth::id();
+        $exist = Currency::where('is_default', '=', 1)->first();
+
+        if ($request->has('is_default')) {
+            if ($exist && $request->is_default =  $currency->is_default) {
+                $currency->is_default = true;
+            } 
+            elseif ($exist && $request->is_default = 1) {
+                return back()->withErrors(['error_msg' => 'يوجد عملة افتراضيه بالفعل'])->withInput($request->input());
+            } 
+            elseif ($exist && $request->is_default = null) {
+                $currency->is_default = 0;
+            } 
+            elseif (!$exist && $request->is_default = 1) {
+                $currency->is_default = 1;
+            } 
+        } 
+        else {
+            $currency->is_default = 0;
+        }
+
+        if ($currency->save()) {
+            return redirect(url('/einvoice/currencies'))->with('success_msg', 'تمت عملية التعديل بنجاح');
+        } else {
+            return back()->withErrors('error_msg', 'فشلت عملية التعديل')->withInput($request->input());
+        }
     }
 
     /**

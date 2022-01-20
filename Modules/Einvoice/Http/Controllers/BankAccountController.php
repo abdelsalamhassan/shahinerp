@@ -46,6 +46,9 @@ class BankAccountController extends Controller
      */
     public function store(Request $request)
     {
+        if (!Auth::user()->hasPermission('Einvoice BankAccounts ', 'Create') ) {
+            abort(403);
+        }
         $request->validate([
             'bank_id' => 'required|exists:banks,id',
             'company_id' => 'required|exists:companies,id',
@@ -73,6 +76,7 @@ class BankAccountController extends Controller
      */
     public function show($id)
     {
+       
         return view('einvoice::show');
     }
 
@@ -81,9 +85,15 @@ class BankAccountController extends Controller
      * @param int $id
      * @return Response
      */
-    public function edit($id)
+    public function edit(BankAccount $bankAccount)
     {
-        return view('einvoice::edit');
+        if (!Auth::user()->hasPermission('Einvoice BankAccounts ', 'Read') ) {
+            abort(403);
+        }
+        $pageTitle = "تعديل بيانات حساب بنكى";
+        $banks = Bank::all();
+        $companies = Company::all();
+        return view('einvoice::bank_accounts.edit',compact('pageTitle','banks','companies','bankAccount'));
     }
 
     /**
@@ -92,9 +102,32 @@ class BankAccountController extends Controller
      * @param int $id
      * @return Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, BankAccount $bankAccount)
     {
-        //
+        if (!Auth::user()->hasPermission('Einvoice BankAccounts ', 'Update') ) {
+            abort(403);
+        }
+        
+        $request->validate([
+            'bank_id' => 'required|exists:banks,id',
+            'company_id' => 'required|exists:companies,id',
+            'account_number' => 'required',
+            'account_iban' => 'required',
+        ]);
+       
+        $bankAccount->bank_id = $request->bank_id;
+        $bankAccount->company_id = $request->company_id;
+        $bankAccount->account_number = $request->account_number;
+        $bankAccount->account_iban = $request->account_iban;
+        $bankAccount->updated_by = Auth::id();
+
+        // dd( $bankAccount);
+
+        if ($bankAccount->save()) {
+            return redirect(url('/einvoice/bankAccounts'))->with('success_msg', 'تمت عملية التعديل بنجاح');
+        } else {
+            return back()->withErrors('error_msg', 'error_msg', 'فشلت عملية التعديل');
+        }
     }
 
     /**

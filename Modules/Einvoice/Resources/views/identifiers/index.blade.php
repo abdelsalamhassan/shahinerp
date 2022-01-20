@@ -119,8 +119,10 @@
                                             {{ __('einvoice::einvoice.Company') }}
                                             / {{ __('einvoice::einvoice.Customer') }}
                                         </th>
+                                        <th>القيمة</th>
                                         <th> {{ __('أضيف بواسطة') }}</th>
                                         <th> {{ __('توقيت الإضافة')}}</th>
+                                        <th>{{ __('einvoice::einvoice.options') }}</th>
 
 
                                     </tr>
@@ -133,8 +135,16 @@
                                             <td>{{ $identifier->identifierType->name_ar }}</td>
                                             <td>{{ $identifier->identifirable_type }}</td>
                                             <td>{{ $identifier->identifirable->name_ar }}</td>
+                                            <td>{{ $identifier->value }}</td>
                                             <td>{{ $identifier->creator->name }}</td>
                                             <td style="direction: ltr;">{{$identifier->created_at}}</td>
+                                            <td>
+                                                <a href="{{url('/einvoice')}}/identifiers/{{$identifier->id}}/edit">
+                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                                        <i class="fa fa-pencil"></i>
+                                                    </button>
+                                                </a>
+                                            </td>
                                         </tr>
                                     @empty
                                     @endforelse

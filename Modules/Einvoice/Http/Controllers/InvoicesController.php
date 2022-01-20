@@ -10,12 +10,12 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Modules\Einvoice\Emails\InvoiceIssued;
 use Modules\Einvoice\Entities\Company;
 use Modules\Einvoice\Entities\Currency;
 use Modules\Einvoice\Entities\Customer;
@@ -33,8 +33,6 @@ use Modules\Einvoice\Entities\Service;
 use Modules\Einvoice\Entities\TransactionType;
 use Mpdf\Mpdf;
 use NumberToWords\NumberToWords;
-use Modules\Einvoice\Emails\InvoiceIssued;
-
 use Salla\ZATCA\GenerateQrCode;
 use Salla\ZATCA\Tags\InvoiceDate;
 use Salla\ZATCA\Tags\InvoiceTaxAmount;
@@ -90,7 +88,7 @@ class InvoicesController extends Controller
      */
     public function store(Request $request)
     {
-//        dd($request->all());
+        //        dd($request->all());
         if (!Auth::user()->hasPermission('Einvoice Invoices', 'Create')) {
             abort(403);
         }
@@ -123,7 +121,6 @@ class InvoicesController extends Controller
                 }),
                 'integer',
                 'exists:payment_terms,id'
-
             ],
             'company_bank_account_id'   => [
                 Rule::requiredIf(function () use ($request) {
@@ -229,7 +226,6 @@ class InvoicesController extends Controller
 
     public function addInvoiceItem(Request $request, Invoice $invoice)
     {
-
         if (!Auth::user()->hasPermission('Einvoice Invoices', 'Create')) {
             abort(403);
         }
@@ -338,7 +334,33 @@ class InvoicesController extends Controller
             return back()->with('success_msg','تمت عملية إضافة العنصر بنجاح');
         }catch (Exception $e){
             DB::rollBack();
-            return back()->withErrors(['error_msg'=>'فشلت عملية إضافة العنصر'])->withInput($request->input());
+            return back()->withErrors(['error_msg' => 'فشلت عملية إضافة العنصر'])->withInput($request->input());
+        }
+    }
+    public function deleteInvoiceItem(Request $request ,  InvoiceItem $item)
+    {
+        if (!(Auth::user()->hasPermission('Einvoice Invoices', 'Delete'))) {
+            abort(403);
+        }else if($item->invoice->is_saved){
+            return back()->withErrors(['error_msg' => 'You Can Not Delete Item From Saved Invoice']);
+
+        }
+            $item->invoice->total_amount          -= $item->total_amount;
+            $item->invoice->vat_amount            -= $item->vat_amount;
+            $item->invoice->total_discount        -= $item->total_discount;
+            $item->invoice->total_amount_no_vat   -= $item->total_amount_no_vat;
+            $item->invoice->total_amount_with_vat -= $item->total_amount_with_vat;
+
+        try {
+            DB::beginTransaction();
+            $item->invoice->save();
+            $item->delete();
+            DB::commit();
+
+            return back()->with('success_msg', 'تمت عملية الحذف بنجاح');
+        } catch (Exception $e) {
+            DB::rollBack();
+            return back()->withErrors(['error_msg' => 'فشلت عملية حذف العنصر']);
         }
     }
 
@@ -379,11 +401,11 @@ class InvoicesController extends Controller
             try{
                 DB::beginTransaction();
                 $invoice->save();
-                $pdfPath         = $this->generateInvoice($invoice);
-                if(!$pdfPath){
+                $pdfPath = $this->generateInvoice($invoice);
+                if (!$pdfPath) {
                     throw new Exception('Failed to generate invoice file');
                 }
-                $invoice->pdf_path  = $pdfPath;
+                $invoice->pdf_path = $pdfPath;
                 $invoice->save();
                 DB::commit();
 
@@ -434,8 +456,8 @@ class InvoicesController extends Controller
             'margin_bottom' => 0,
             'margin_header' => 0,
             'margin_footer' => 0,
-            'autoLangToFont'=>true,
-            'autoArabic'=>true,
+            'autoLangToFont' => true,
+            'autoArabic' => true,
             'default_font' => 'Arial',
             'font-family' => 'Arial',
             'orientation' => ($invoice->is_simplified?'P':'L')
@@ -563,8 +585,8 @@ class InvoicesController extends Controller
             'margin_bottom' => 0,
             'margin_header' => 0,
             'margin_footer' => 0,
-            'autoLangToFont'=>true,
-            'autoArabic'=>true,
+            'autoLangToFont' => true,
+            'autoArabic' => true,
             'default_font' => 'Arial',
             'font-family' => 'Arial',
             'orientation' => ($invoice->is_simplified?'P':'L')

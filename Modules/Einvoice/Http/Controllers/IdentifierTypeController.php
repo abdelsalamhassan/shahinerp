@@ -42,6 +42,9 @@ class IdentifierTypeController extends Controller
      */
     public function store(Request $request)
     {
+        if (!Auth::user()->hasPermission('Einvoice IdentifierTypes ', 'Create')) {
+            abort(403);
+        }
         $request->validate([
             'name_ar' => 'required',
             'name_en' => 'required',
@@ -74,9 +77,13 @@ class IdentifierTypeController extends Controller
      * @param int $id
      * @return Response
      */
-    public function edit($id)
+    public function edit(IdentifierType $type)
     {
-        return view('einvoice::edit');
+        if (!Auth::user()->hasPermission('Einvoice IdentifierTypes ', 'Read')) {
+            abort(403);
+        }
+        $pageTitle = '';
+        return view('einvoice::identifierTypes.edit',compact('pageTitle','type'));
     }
 
     /**
@@ -85,9 +92,24 @@ class IdentifierTypeController extends Controller
      * @param int $id
      * @return Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, IdentifierType $type)
     {
-        //
+        if (!Auth::user()->hasPermission('Einvoice IdentifierTypes ', 'Update')) {
+            abort(403);
+        }
+        $request->validate([
+            'name_ar' => 'required|unique:identifier_types,name_ar,'.$type->id,
+            'name_en' => 'required|unique:identifier_types,name_en,'.$type->id,
+        ]);
+        $type->name_ar = $request->name_ar;
+        $type->name_en = $request->name_en;
+        $type->updated_by = Auth::id();
+
+        if ($type->save()) {
+            return redirect(url('einvoice/identifierTypes'))->with('success_msg', 'تمت عملية التعديل بنجاح');
+        }else {
+            return back()->withErrors('error_msg', 'فشلت عملية الاضافه')->withInput($request->input());
+        }
     }
 
     /**

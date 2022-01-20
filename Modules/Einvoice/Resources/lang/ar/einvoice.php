@@ -51,9 +51,9 @@ return [
       'chooseInvoice' => 'اختر رقم الفاتوره',
       'issueDate' => 'تاريخ التوريد',
       'serialNumber' => 'رقم الفاتورة ',
-      'addNewBank' => ' إضافة بنك جديد ',
+      'addNewBank' => ' إضافة حساب بنك جديد ',
       'bank' => ' بنك ',
-      'banks' => ' البنوك ',
+      'banks' => ' الحسابات البنكية ',
       'chooseBank' => 'اختر بنك ',
       'account_number' => ' رقم الحساب ',
       'account_iban' => ' رقم الآيبان ',
@@ -66,7 +66,12 @@ return [
       'addNewSalesMen' => 'إضافة  مندوب جديد',
       'salesMen' => 'قائمة المناديب',
       'identifier_Types' => ' نوع معرف آخر',
-    
+
+      'paymentType' => 'طرق الدفع',
+       'addNewpaymentType' => 'إضافة طريقة دفع جديدة',
+
+      'payment_terms' => 'شرط الدفع',
+       'addNewpayment_terms' => 'إضافة شرط دفع جديد'    
 
 
 

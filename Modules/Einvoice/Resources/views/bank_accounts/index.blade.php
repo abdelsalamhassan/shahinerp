@@ -24,7 +24,7 @@
             <div id="collapse_1" class="panel-wrapper collapse in">
                 <div class="panel-body">
                     <div class="form-wrap">
-                        <form action="{{ url('/einvoice') }}/bank-accounts" method="POST">
+                        <form action="{{ url('/einvoice') }}/bankAccounts" method="POST">
 
                             @csrf
                             @method('POST')
@@ -105,6 +105,7 @@
                                         <th>{{ __('einvoice::einvoice.account_iban')}} </th>
                                         <th> {{ __('أضيف بواسطة')}}</th>
                                         <th> {{ __('توقيت الإضافة')}}</th>
+                                        <th>{{ __('einvoice::einvoice.options') }}</th>
                                     </tr>
                                 </thead>
 
@@ -118,6 +119,13 @@
                                             <td>{{$bank->account_iban}}</td>
                                             <td>{{$bank->creator->name}}</td>
                                         <td style="direction: ltr;">{{$bank->created_at}}</td>
+                                        <td>
+                                            <a href="{{url('/einvoice')}}/bankAccounts/{{$bank->id}}/edit">
+                                                <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                                    <i class="fa fa-pencil"></i>
+                                                </button>
+                                            </a>
+                                        </td>
 
                                         </tr>
                                     @empty

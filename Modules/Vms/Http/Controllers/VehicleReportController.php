@@ -310,7 +310,7 @@ class VehicleReportController extends Controller
             $entQ = doubleval($item->itemEntries->where('invoice_date', '<=', $date)->sum('quantity'));
             $entP = doubleval($item->itemEntries->where('invoice_date', '<=', $date)->sum('total_price'));
             $remQ = $entQ - $issQ;
-            $remP = $entP - $issP;
+            $remP = round($entP - $issP , 4);       
             if($request->export_xls){
                 array_push($data, [
                     $item->item_code,
@@ -337,7 +337,7 @@ class VehicleReportController extends Controller
             }
         }
 
-//        dd($data);
+    //    dd($data);
         $data = collect($data);
         if($request->export_xls){
             return $data->downloadExcel('QuantitiesReport.xlsx');

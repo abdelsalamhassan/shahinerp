@@ -4,7 +4,7 @@
 
 
 @if (Auth::user()->hasPermission('Einvoice Cities', 'Create'))
-    <div class="col-md-12">
+   <div class="col-md-12">
         <div class="panel panel-default card-view border-panel">
             <div class="refresh-container">
                 <div class="la-anim-1"></div>
@@ -91,6 +91,7 @@
                                         <th> {{ __('إسم المدينة بالإنجليزية')}}</th>
                                         <th> {{ __('أضيف بواسطة')}}</th>
                                         <th> {{ __('توقيت الإضافة')}}</th>
+                                        <th> {{ __('einvoice::einvoice.options')}}</th>
                                     </tr>
                                 </thead>
 
@@ -104,6 +105,13 @@
                                             <td>{{$city->city_name_en}}</td>
                                             <td>{{$city->creator->name}}</td>
                                             <td style="direction: ltr;">{{$city->created_at}}</td>
+                                            <td>
+                                                <a href="{{url('/einvoice')}}/cities/{{$city->id}}/edit">
+                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                                        <i class="fa fa-pencil"></i>
+                                                    </button>
+                                                </a>
+                                            </td>
                                         </tr>
                                     @empty
                                     @endforelse
