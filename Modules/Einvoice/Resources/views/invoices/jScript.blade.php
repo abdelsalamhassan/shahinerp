@@ -53,10 +53,10 @@
                 const total_amount_with_vat     = parseFloat(total_amount_no_vat + vat_amount_in_orig_curr);
 
                 if(!(isNaN(total_amount) || isNaN(total_amount_no_vat) || isNaN(vat_amount_in_orig_curr) || isNaN(vat_amount_in_vat_curr) || isNaN(total_amount_with_vat))){
-                    $('#total_amount').val(total_amount.toFixed(4));
-                    $('#total_amount_no_vat').val(total_amount_no_vat.toFixed(4));
-                    $('#vat_amount').val(vat_amount_in_vat_curr.toFixed(4));
-                    $('#total_amount_with_vat').val(total_amount_with_vat.toFixed(4));
+                    $('#total_amount').val(total_amount.toFixed(5));
+                    $('#total_amount_no_vat').val(total_amount_no_vat.toFixed(5));
+                    $('#vat_amount').val(vat_amount_in_vat_curr.toFixed(5));
+                    $('#total_amount_with_vat').val(total_amount_with_vat.toFixed(5));
                 }else{
                     showError('{{__('vms::vehicle.error')}}','{{__('vms::vehicle.data_error')}}');
                 }

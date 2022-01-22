@@ -247,7 +247,7 @@ class NoticesController extends Controller
             return back()->withErrors(['error_msg'=>'لايمكن إضافة أصناف للإشعار المحفوظ'])->withInput($request->input());
         }
 
-        if($notice->issue_date != date('Y-m-d')){
+        if($notice->issue_date != date('Y-m-d') || !Auth::user()->groups()->where('group_name','System Administrator')->count()){
             return back()->withErrors(['error_msg'=>'لايمكن إضافة أصناف للإشعار بتاريخ أخر'])->withInput($request->input());
         }
 
@@ -271,10 +271,10 @@ class NoticesController extends Controller
         $total_amount_with_vat     = floatval(round($total_amount_no_vat + $vat_amount_in_orig_curr,4));
 
         if(
-            $total_amount           != $request->total_amount ||
-            $total_amount_no_vat    != $request->total_amount_no_vat ||
-            $vat_amount_in_vat_curr != $request->vat_amount ||
-            $total_amount_with_vat  != $request->total_amount_with_vat
+            $total_amount           != round($request->total_amount,4) ||
+            $total_amount_no_vat    != round($request->total_amount_no_vat,4) ||
+            $vat_amount_in_vat_curr != round($request->vat_amount,4) ||
+            $total_amount_with_vat  != round($request->total_amount_with_vat,4)
         ){
             return back()->withErrors(['error_msg'=>'خطأ فى حساب قيم العنصر'])->withInput($request->input());
         }
@@ -286,27 +286,27 @@ class NoticesController extends Controller
             'service_description'   => $request->service_description,
             'quantity'              => $request->quantity,
             'unit_price'            => $request->unit_price,
-            'total_amount'          => $request->total_amount,
+            'total_amount'          => round($request->total_amount,4),
             'total_discount'        => $request->total_discount,
             'discount_percentage'   => round($request->total_discount / $total_amount * 100.00,4),
-            'total_amount_no_vat'   => $request->total_amount_no_vat,
+            'total_amount_no_vat'   => round($request->total_amount_no_vat,4),
             'amount_currency_id'    => $request->amount_currency_id,
             'vat_percentage'        => $request->vat_percentage,
-            'vat_amount'            => $request->vat_amount,
+            'vat_amount'            => round($request->vat_amount,4),
             'vat_currency_id'       => $request->vat_currency_id,
             'currency_rate'         => $request->currency_rate,
-            'total_amount_with_vat' => $request->total_amount_with_vat,
+            'total_amount_with_vat' => round($request->total_amount_with_vat,4),
             'created_by'            => Auth::user()->id
         ]);
-        $notice->total_amount          += $request->total_amount;
+        $notice->total_amount          += round($request->total_amount,4);
         $notice->total_discount        += $request->total_discount;
         $notice->discount_percentage   = round($notice->total_discount / $notice->total_amount * 100.00,4);
-        $notice->total_amount_no_vat   += $request->total_amount_no_vat;
+        $notice->total_amount_no_vat   += round($request->total_amount_no_vat,4);
         $notice->amount_currency_id    = $request->amount_currency_id;
-        $notice->vat_amount            += $request->vat_amount;
+        $notice->vat_amount            += round($request->vat_amount,4);
         $notice->vat_currency_id       = $request->vat_currency_id;
         $notice->currency_rate         = $request->currency_rate;
-        $notice->total_amount_with_vat += $request->total_amount_with_vat;
+        $notice->total_amount_with_vat += round($request->total_amount_with_vat,4);
 
         $notice->vat_percentage        = round($notice->vat_amount * 100.00 / $notice->total_amount_no_vat,4);
 
@@ -338,9 +338,9 @@ class NoticesController extends Controller
             return back()->withErrors(['error_msg' => 'تم حفظ الإشعار مسبقا']);
         }
 
-        // if ($notice->issue_date != date('Y-m-d')) {
-        //     return back()->withErrors(['error_msg' => 'لايمكن حفظ الإشعار بتاريخ أخر'])->withInput($request->input());
-        // }
+         if ($notice->issue_date != date('Y-m-d') || !Auth::user()->groups()->where('group_name','System Administrator')->count()) {
+             return back()->withErrors(['error_msg' => 'لايمكن حفظ الإشعار بتاريخ أخر'])->withInput($request->input());
+         }
 
         if (count($notice->noticeItems) < 1) {
             return back()->withErrors(['error_msg' => 'لم تتم إضافة أى أصناف أو خدمات للإشعار']);
@@ -450,7 +450,7 @@ class NoticesController extends Controller
             return back()->withErrors(['error_msg'=>'يجب حفظ الإشعار أولا']);
         }
 
-        /*if(!$notice->pdf_path) {
+        if((!$notice->pdf_path) && Auth::user()->groups()->where('group_name','System Administrator')->count()) {
             try{
 //                DB::beginTransaction();
                 $pdfPath = $this->generateNotice($notice);
@@ -468,7 +468,7 @@ class NoticesController extends Controller
 //                DB::rollBack();
                 return back()->withErrors(['error_msg'=>'فشلت عملية حفظ الإشعار'])->withInput($request->input());
             }
-        }*/
+        }
         if($notice->pdf_path){
             return Storage::download($notice->pdf_path,'einvoice_notice_'.$notice->serial_number.'.pdf');
         }

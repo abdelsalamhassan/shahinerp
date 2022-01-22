@@ -259,7 +259,7 @@ class InvoicesController extends Controller
             return back()->withErrors(['error_msg'=>'لايمكن إضافة أصناف للفاتورة المحفوظة'])->withInput($request->input());
         }
 
-        if($invoice->issue_date != date('Y-m-d')){
+        if($invoice->issue_date != date('Y-m-d') || !Auth::user()->groups()->where('group_name','System Administrator')->count()){
             return back()->withErrors(['error_msg'=>'لايمكن إضافة أصناف للفاتورة بتاريخ أخر'])->withInput($request->input());
         }
 
@@ -283,16 +283,16 @@ class InvoicesController extends Controller
         $total_amount_with_vat     = floatval(round($total_amount_no_vat + $vat_amount_in_orig_curr,4));
 
         if(
-            $total_amount           != $request->total_amount ||
-            $total_amount_no_vat    != $request->total_amount_no_vat ||
-            $vat_amount_in_vat_curr != $request->vat_amount ||
-            $total_amount_with_vat  != $request->total_amount_with_vat
+            $total_amount           != round($request->total_amount,4) ||
+            $total_amount_no_vat    != round($request->total_amount_no_vat,4) ||
+            $vat_amount_in_vat_curr != round($request->vat_amount,4) ||
+            $total_amount_with_vat  != round($request->total_amount_with_vat,4)
         ){
             dd([
-                $total_amount           , $request->total_amount ,
-                $total_amount_no_vat    , $request->total_amount_no_vat ,
-                $vat_amount_in_vat_curr , $request->vat_amount ,
-                $total_amount_with_vat  , $request->total_amount_with_vat
+                $total_amount           , round($request->total_amount,4) ,
+                $total_amount_no_vat    , round($request->total_amount_no_vat,4) ,
+                $vat_amount_in_vat_curr , round($request->vat_amount,4) ,
+                $total_amount_with_vat  , round($request->total_amount_with_vat,4)
             ]);
             return back()->withErrors(['error_msg'=>'خطأ فى حساب قيم العنصر'])->withInput($request->input());
         }
@@ -304,27 +304,27 @@ class InvoicesController extends Controller
             'service_description'   => $request->service_description,
             'quantity'              => $request->quantity,
             'unit_price'            => $request->unit_price,
-            'total_amount'          => $request->total_amount,
+            'total_amount'          => round($request->total_amount,4),
             'total_discount'        => $request->total_discount,
             'discount_percentage'   => round($request->total_discount / $total_amount * 100.00,4),
-            'total_amount_no_vat'   => $request->total_amount_no_vat,
+            'total_amount_no_vat'   => round($request->total_amount_no_vat,4),
             'amount_currency_id'    => $request->amount_currency_id,
             'vat_percentage'        => $request->vat_percentage,
-            'vat_amount'            => $request->vat_amount,
+            'vat_amount'            => round($request->vat_amount,4),
             'vat_currency_id'       => $request->vat_currency_id,
             'currency_rate'         => $request->currency_rate,
-            'total_amount_with_vat' => $request->total_amount_with_vat,
+            'total_amount_with_vat' => round($request->total_amount_with_vat,4),
             'created_by'            => Auth::user()->id
         ]);
-        $invoice->total_amount          += $request->total_amount;
+        $invoice->total_amount          += round($request->total_amount,4);
 		$invoice->total_discount        += $request->total_discount;
 		$invoice->discount_percentage   = round($invoice->total_discount / $invoice->total_amount * 100.00,4);
-		$invoice->total_amount_no_vat   += $request->total_amount_no_vat;
+		$invoice->total_amount_no_vat   += round($request->total_amount_no_vat,4);
 		$invoice->amount_currency_id    = $request->amount_currency_id;
-		$invoice->vat_amount            += $request->vat_amount;
+		$invoice->vat_amount            += round($request->vat_amount,4);
 		$invoice->vat_currency_id       = $request->vat_currency_id;
 		$invoice->currency_rate         = $request->currency_rate;
-		$invoice->total_amount_with_vat += $request->total_amount_with_vat;
+		$invoice->total_amount_with_vat += round($request->total_amount_with_vat,4);
 
 		$invoice->vat_percentage        = round($invoice->vat_amount * 100.00 / $invoice->total_amount_no_vat,4);
         /*
@@ -343,6 +343,7 @@ class InvoicesController extends Controller
             return back()->withErrors(['error_msg' => 'فشلت عملية إضافة العنصر'])->withInput($request->input());
         }
     }
+
     public function deleteInvoiceItem(Request $request ,  InvoiceItem $item)
     {
         if (!(Auth::user()->hasPermission('Einvoice Invoices', 'Delete'))) {
@@ -384,14 +385,14 @@ class InvoicesController extends Controller
             return back()->withErrors(['error_msg'=>'تم حفظ الفاتورة مسبقا']);
         }
 
-        if($invoice->issue_date != date('Y-m-d')){
+        if($invoice->issue_date != date('Y-m-d') || !Auth::user()->groups()->where('group_name','System Administrator')->count()){
             return back()->withErrors(['error_msg'=>'لايمكن حفظ الفاتورة بتاريخ أخر'])->withInput($request->input());
         }
 
         if(count($invoice->invoiceItems) < 1){
             return back()->withErrors(['error_msg'=>'لم تتم إضافة أى أصناف أو خدمات للفاتورة']);
         }
-        if(Auth::user()->id == $invoice->creator->id){
+        if(Auth::user()->id == $invoice->creator->id || Auth::user()->groups()->where('group_name','System Administrator')->count()){
             $invoice->saved_by          = Auth::user()->id;
             $invoice->saved_at          = date('Y-m-d H:i:s');
             $invoice->amount_in_words   = $request->amount_in_words;
@@ -510,7 +511,7 @@ class InvoicesController extends Controller
             return back()->withErrors(['error_msg'=>'يجب حفظ الفاتورة أولا']);
         }
 
-        /*if(!$invoice->pdf_path) {
+        if((!$invoice->pdf_path) && Auth::user()->groups()->where('group_name','System Administrator')->count()) {
             try{
 //                DB::beginTransaction();
                 $pdfPath = $this->generateInvoice($invoice);
@@ -528,7 +529,7 @@ class InvoicesController extends Controller
 //                DB::rollBack();
                 return back()->withErrors(['error_msg'=>'فشلت عملية حفظ الفاتورة'])->withInput($request->input());
             }
-        }*/
+        }
         if($invoice->pdf_path){
             return Storage::download($invoice->pdf_path,'einvoice_'.$invoice->serial_number.'.pdf');
         }
