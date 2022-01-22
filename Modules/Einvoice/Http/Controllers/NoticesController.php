@@ -247,7 +247,7 @@ class NoticesController extends Controller
             return back()->withErrors(['error_msg'=>'لايمكن إضافة أصناف للإشعار المحفوظ'])->withInput($request->input());
         }
 
-        if($notice->issue_date != date('Y-m-d') || !Auth::user()->groups()->where('group_name','System Administrator')->count()){
+        if($notice->issue_date != date('Y-m-d') && !Auth::user()->groups()->where('group_name','System Administrator')->count()){
             return back()->withErrors(['error_msg'=>'لايمكن إضافة أصناف للإشعار بتاريخ أخر'])->withInput($request->input());
         }
 
@@ -320,6 +320,35 @@ class NoticesController extends Controller
         }catch (Exception $e){
             DB::rollBack();
             return back()->withErrors(['error_msg'=>'فشلت عملية إضافة العنصر'])->withInput($request->input());
+        }
+    }
+
+    public function deleteNoticeItem(Request $request ,  NoticeItem $item)
+    {
+        if (!(Auth::user()->hasPermission('Einvoice Notices', 'Delete'))) {
+            abort(403);
+        }else if($item->notice->is_saved){
+            return back()->withErrors(['error_msg' => 'You Can Not Delete Item From Saved Notice']);
+
+        }
+
+        $item->notice->total_amount          -= $item->total_amount;
+        $item->notice->total_discount        -= $item->total_discount;
+        $item->notice->discount_percentage    = round($item->notice->total_discount / $item->notice->total_amount * 100.00,4);
+        $item->notice->total_amount_no_vat   -= $item->total_amount_no_vat;
+        $item->notice->vat_amount            -= $item->vat_amount;
+        $item->notice->total_amount_with_vat -= $item->total_amount_with_vat;
+
+        try {
+            DB::beginTransaction();
+            $item->notice->save();
+            $item->delete();
+            DB::commit();
+
+            return back()->with('success_msg', 'تمت عملية الحذف بنجاح');
+        } catch (Exception $e) {
+            DB::rollBack();
+            return back()->withErrors(['error_msg' => 'فشلت عملية حذف العنصر']);
         }
     }
 

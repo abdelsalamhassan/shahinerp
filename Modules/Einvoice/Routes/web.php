@@ -96,6 +96,7 @@ Route::prefix('einvoice')->middleware(['auth', 'isActive'])->group(function () {
     Route::post('notices/{invoice}', 'NoticesController@store');
     Route::get('notices/{notice}', 'NoticesController@show');
     Route::post('notices/{notice}/addNoticeItem', 'NoticesController@addNoticeItem');
+    Route::delete('notices/{item}/deleteItem', 'NoticesController@deleteNoticeItem');
     Route::post('notices/{notice}/saveNotice', 'NoticesController@saveNotice');
 
     // BanckAccount Route
@@ -134,6 +135,6 @@ Route::prefix('einvoice')->middleware(['auth', 'isActive'])->group(function () {
      Route::post('/paymentTerms', 'PaymentTermController@store');
      Route::get('/paymentTerms/{term}/edit', 'PaymentTermController@edit');
      Route::put('/paymentTerms/{term}', 'PaymentTermController@update');
- 
+
 
 });

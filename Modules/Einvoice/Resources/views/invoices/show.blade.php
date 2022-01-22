@@ -91,18 +91,17 @@
                                             <td>{{ $item->vatCurrency->name_ar }}</td>
                                             <td>{{ $item->currency_rate }}</td>
                                             <td>{{ $item->total_amount_with_vat }}</td>
-                                            @if(! $invoice->is_saved)
-                                                <td>
-                                                    <form class="inline-block frm_del_vClassification" method="post"
-                                                    action="{{url('/einvoice')}}/Invoices/{{$item->id}}/deleteItem">
-                                                        @csrf
-                                                        @method('DELETE')
-                                                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
-                                                            <i class="fa fa-trash"></i>
-                                                        </button>
-                                                    </form>
-                                                </td>
+                                            <td>
+                                            @if(! $invoice->saved_by)
+                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/einvoice')}}/Invoices/{{$item->id}}/deleteItem">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
+                                                        <i class="fa fa-trash"></i>
+                                                    </button>
+                                                </form>
                                             @endif
+                                            </td>
                                         </tr>
                                     @empty
                                     @endforelse
@@ -233,7 +232,7 @@
                                         <a href="{{ url('/einvoice') }}/notices/{{ $invoice->id }}/create"
                                            target="_blank" style="float: right;margin-right: 15px;">
                                             <button class="btn btn-default btn-icon btn-icon-anim">
-                                                <span>{{__('إنشاء إشعار جديد')}} @if($invoice->notices)({{$invoice->notices->count()}})@endif</span>
+                                                <span>{{__('إنشاء إشعار جديد')}} @if($invoice->notices->count())({{$invoice->notices->count()}})@endif</span>
                                                 <i class="fa fa-plus bold text-success"></i>
                                             </button>
                                         </a>
@@ -247,7 +246,6 @@
         </div>
     </div>
     <!-- /DataTable Row -->
-
 @endsection
 
 @section('addCustomScripts')

@@ -42,6 +42,7 @@ use Salla\ZATCA\Tags\TaxNumber;
 use function abort;
 use function config;
 use function Mpdf\unicode_hex;
+use function round;
 
 class InvoicesController extends Controller
 {
@@ -259,7 +260,7 @@ class InvoicesController extends Controller
             return back()->withErrors(['error_msg'=>'لايمكن إضافة أصناف للفاتورة المحفوظة'])->withInput($request->input());
         }
 
-        if($invoice->issue_date != date('Y-m-d') || !Auth::user()->groups()->where('group_name','System Administrator')->count()){
+        if($invoice->issue_date != date('Y-m-d') && !Auth::user()->groups()->where('group_name','System Administrator')->count()){
             return back()->withErrors(['error_msg'=>'لايمكن إضافة أصناف للفاتورة بتاريخ أخر'])->withInput($request->input());
         }
 
@@ -346,11 +347,14 @@ class InvoicesController extends Controller
             return back()->withErrors(['error_msg' => 'You Can Not Delete Item From Saved Invoice']);
 
         }
-            $item->invoice->total_amount          -= $item->total_amount;
-            $item->invoice->vat_amount            -= $item->vat_amount;
-            $item->invoice->total_discount        -= $item->total_discount;
-            $item->invoice->total_amount_no_vat   -= $item->total_amount_no_vat;
-            $item->invoice->total_amount_with_vat -= $item->total_amount_with_vat;
+
+
+        $item->invoice->total_amount          -= $item->total_amount;
+        $item->invoice->total_discount        -= $item->total_discount;
+        $item->invoice->discount_percentage    = round($item->invoice->total_discount / $item->invoice->total_amount * 100.00,4);
+        $item->invoice->total_amount_no_vat   -= $item->total_amount_no_vat;
+        $item->invoice->vat_amount            -= $item->vat_amount;
+        $item->invoice->total_amount_with_vat -= $item->total_amount_with_vat;
 
         try {
             DB::beginTransaction();
@@ -379,7 +383,7 @@ class InvoicesController extends Controller
             return back()->withErrors(['error_msg'=>'تم حفظ الفاتورة مسبقا']);
         }
 
-        if($invoice->issue_date != date('Y-m-d') || !Auth::user()->groups()->where('group_name','System Administrator')->count()){
+        if($invoice->issue_date != date('Y-m-d') && !Auth::user()->groups()->where('group_name','System Administrator')->count()){
             return back()->withErrors(['error_msg'=>'لايمكن حفظ الفاتورة بتاريخ أخر'])->withInput($request->input());
         }
 

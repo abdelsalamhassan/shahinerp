@@ -2,8 +2,8 @@
 
 @section('pageContent')
     @if(!$notice->saved_by)
-        <!-- Form Row -->
-        <div class="row">
+    <!-- Form Row -->
+    <div class="row">
         <div class="col-md-12">
             <div class="panel panel-default card-view border-panel">
                 <div class="refresh-container">
@@ -66,6 +66,7 @@
                                         <th>{{__('عملة الضريبة')}} </th>
                                         <th>{{__('معدل العملة')}} </th>
                                         <th>{{__('الإجمالى مع الضريبة')}}</th>
+                                        <th>{{__('einvoice::einvoice.options')}}</th>
                                     </tr>
                                     </thead>
 
@@ -86,6 +87,18 @@
                                             <td>{{ $notice->vatCurrency->name_ar }}</td>
                                             <td>{{ $noticeItem->currency_rate }}</td>
                                             <td>{{ $noticeItem->total_amount_with_vat }}</td>
+                                            @if(!$notice->saved_by)
+                                                <td>
+                                                    <form class="inline-block frm_del_vClassification" method="post"
+                                                          action="{{url('/einvoice')}}/notices/{{$noticeItem->id}}/deleteItem">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
+                                                            <i class="fa fa-trash"></i>
+                                                        </button>
+                                                    </form>
+                                                </td>
+                                            @endif
                                         </tr>
                                     @empty
                                     @endforelse
@@ -235,9 +248,6 @@
     </div>
 
 @stop
-
-
-
 
 @section('addCustomScripts')
     @include('einvoice::invoices.jScript')
