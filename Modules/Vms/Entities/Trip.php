@@ -14,7 +14,6 @@ class Trip extends Model
         'vehicle_driver_id',
         'vehicle_id',
         'total_weight',
-        'total_distance',
         'total_cost',
         'notice',
         'route_id',
@@ -22,25 +21,27 @@ class Trip extends Model
         'end_location',
         'vehicle_driver_id',
         'vehicle_id',
-        'route_id',
-        'start_location',
-        'end_location',
+        'route_id'
     ];
+
     public function user()
     {
         return $this->belongsTo(User::class, 'added_by');
     }
-    public function location(){
-        return $this->belongsTo(Location::class, 'start_location', 'end_location');
-    }
-    public function route(){
+
+    public function route()
+    {
         return $this->belongsTo(Routes::class);
     }
-    public function vehicleDriver(){
-        return $this->belongsTo(VehicleDriver::class , 'vehicle_driver_id');
+
+    public function vehicleDriver()
+    {
+        return $this->belongsTo(VehicleDriver::class, 'vehicle_driver_id');
     }
-    public function tripItems(){
-        return $this->hasMany(TripItem::class ,'trip_id');
+
+    public function tripItems()
+    {
+        return $this->hasMany(TripItem::class, 'trip_id');
     }
-    
+
 }
