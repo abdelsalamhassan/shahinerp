@@ -401,14 +401,28 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
 
    // Route::post('/supplier_report' , 'VehicleReportController@supplierReport');
 
-
-
-
     /*Worksop Open Balances*/
     //<editor-fold>
     Route::get('OpenBalances','VehicleController@openBalances');
     Route::post('OpenBalances','VehicleController@uploadOpenBalances');
     //</editor-fold>
+
+
+    /*--------------    Start Trip Routes    ----------------*/
+
+    /*--------------    Start Locations Routes    ----------------*/
+    Route::get('locations','LocationController@index');
+    Route::post('locations','LocationController@store');
+    /*--------------    end Locations Routes      ----------------*/
+    Route::get('tripRoutes','TripRouteController@index');
+    Route::post('tripRoutes','TripRouteController@store');
+    /*--------------     Start Routes Routes    ----------------*/
+    Route::get('trips','TripController@index');
+    Route::post('trips','TripController@store');
+    /*--------------     end Routes Routes      ----------------*/
+
+
+    /*--------------    End Trip Routes    ----------------*/
 
 
 });
