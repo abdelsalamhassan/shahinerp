@@ -57,8 +57,8 @@ class TripRouteController extends Controller
             'normal_trip_cost'    => 'required',
              // 'consumption_rate'    => 'required',
             // 'extra_cost'          => 'required',
-            // 'rounding'            => 'required',
-            // 'extra_trip'          => 'required',
+            // 'rounding_value'            => 'required',
+            // 'extra_trip_cost'          => 'required',
         ]);
         $tripRoute = new Routes();
         $tripRoute-> start_location    = $request->start_location ;

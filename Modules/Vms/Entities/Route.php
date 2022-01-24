@@ -7,9 +7,8 @@ use Modules\Vms\Entities\TripItem;
 use Modules\Management\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 
-class Routes extends Model
+class Route extends Model
 {
-    protected $table = 'routes';
     protected $fillable = [
         'start_location',
         'end_location',
@@ -20,23 +19,35 @@ class Routes extends Model
         'consumption_rate',
         'total_liter',
         'extra_cost',
-        'rounding',
+        'rounding_value',
         'total_cost',
         'normal_trip_cost',
-        'extra_trip',
+        'extra_trip_cost',
         'added_by',
     ];
+
     public function user()
     {
         return $this->belongsTo(User::class, 'added_by');
     }
-    public function location(){
-        return $this->belongsTo(Location::class, 'start_location', 'end_location');
+
+    public function startLocation()
+    {
+        return $this->belongsTo(Location::class, 'start_location');
     }
-    public function trips(){
-        return $this->hasMany(Trip::class ,'route_id');
+
+    public function endLocation()
+    {
+        return $this->belongsTo(Location::class, 'end_location');
     }
-    public function tripItems(){
-        return $this->hasMany(TripItem::class , 'route_id');
+
+    public function trips()
+    {
+        return $this->hasMany(Trip::class, 'route_id');
+    }
+
+    public function tripItems()
+    {
+        return $this->hasMany(TripItem::class, 'route_id');
     }
 }

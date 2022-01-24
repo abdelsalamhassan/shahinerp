@@ -19,7 +19,7 @@ class CreateLocationsTable extends Migration
             $table->string('location_name_en');
             $table->integer('city_id')->unsigned();
             $table->integer('added_by')->unsigned();
-            
+
             $table->foreign('city_id')->references('id')->on('cities');
             $table->foreign('added_by')->references('id')->on('users');
             $table->timestamps();
