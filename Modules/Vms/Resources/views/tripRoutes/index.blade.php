@@ -72,7 +72,8 @@
                                 </div>
                                 <div class="form-group col-md-3">
                                     <label class="control-label mb-10 text-left" for="normal_trip_cost"> تكلفة الرحلة العادية (16-20 طن) </label>
-                                    <input name="normal_trip_cost" id="normal_trip_cost" type="number" class="form-control input-sm" value="{{ old('normal_trip_cost') }}" required >
+                                    <input name="normal_trip_cost" id="normal_trip_cost" type="number" class="form-control input-sm" 
+                                    value="{{ old('normal_trip_cost') }}" required>
                                 </div>
                                 <div class="form-group col-md-3">
                                     <label class="control-label mb-10 text-left" for="extra_cost"> سعر الطن</label>
@@ -85,8 +86,8 @@
                                     <input name="consumption_rate" id="consumption_rate" type="number" class="form-control input-sm" value="{{ old('consumption_rate') }}" required disabled>
                                 </div>
                                 <div class="form-group col-md-3">
-                                    <label class="control-label mb-10 text-left" for="consumption_rate"> التقريب(أقرب 5 ريال) </label>
-                                    <input name="consumption_rate" id="consumption_rate" type="number" class="form-control input-sm" value="{{ old('consumption_rate') }}" required disabled>
+                                    <label class="control-label mb-10 text-left" for="rounding"> التقريب(أقرب 5 ريال) </label>
+                                    <input name="rounding" id="rounding" type="number" class="form-control input-sm" value="{{ old('rounding') }}" required disabled>
                                 </div>
                                 <div class="form-group col-md-3">
                                     <label class="control-label mb-10 text-left" for="total_cost"> إجمالى التكلفة</label>
@@ -188,6 +189,7 @@
 @stop
 @section('addScripts')
     <script>
+       
         $(document).ready(function(){
             $('button.frm_del_vClassification_submit').click(function(){
                 var clickedButton = $(this);
@@ -208,34 +210,36 @@
                     }
                 });
             });
-       
-
-        $('#going_distance,#incoming_distance').change(function(){
+  
+        $('#going_distance,#incoming_distance,#price_for_liter,#consumption_rate').change(function(){
                 var going_distance        = parseFloat($('#going_distance').val());
                 var incoming_distance     = parseFloat($('#incoming_distance').val());
-                if(!isNaN(going_distance) && !isNaN(incoming_distance)){
-                    $('#going_distance').val(going_distance.toFixed(4));
-                    $('#incoming_distance').val(incoming_distance.toFixed(4));
-                    $('#total_distance').val(parseFloat (going_distance + incoming_distance));
-                  
-                }else{
-                    showError('{{__('vms::vehicle.error')}}','{{__('vms::vehicle.data_error')}}')
-                }
-            });
 
-        $('#price_for_liter,#consumption_rate').change(function(){
                 var price_for_liter       = parseFloat($('#price_for_liter').val());
                 var consumption_rate       = parseFloat($('#consumption_rate').val());
                 var total_distance        = parseFloat($('#total_distance').val());
-              
+
+                if(!isNaN(going_distance) && !isNaN(incoming_distance)){
+                    $('#going_distance').val(going_distance.toFixed(2));
+                    $('#incoming_distance').val(incoming_distance.toFixed(2));
+                    $('#total_distance').val(parseFloat (going_distance + incoming_distance));
+                  
+                }
+                // else{
+                //     showError('{{__('vms::vehicle.error')}}','{{__('vms::vehicle.data_error')}}')
+                // }
                 if(!isNaN(price_for_liter) && !isNaN(consumption_rate) && !isNaN(total_distance)){
                     $('#price_for_liter').val(price_for_liter.toFixed(4));
-                    $('#total_liter').val(parseFloat ( (total_distance/consumption_rate)*price_for_liter));
-                 
-                  
-                }else{
-                    showError('{{__('vms::vehicle.error')}}','{{__('vms::vehicle.data_error')}}')
+                    var total_liter = $('#total_liter').val(parseFloat ((total_distance/consumption_rate)*price_for_liter).toFixed(2) );
+                    var total_cost = $('#total_cost').val(  ( total_liter*1.1 ) );
+                    //   var rounding = total_cost % 5 ;
+
+
                 }
+                // else{
+                //     showError('{{__('vms::vehicle.error')}}','{{__('vms::vehicle.data_error')}}')
+                // }
+                // $('#consumption_rate').val(parseFloat ($(('#total_liter').val()*1.1) - $(('#total_liter').val())));
             });
         });
     </script>
