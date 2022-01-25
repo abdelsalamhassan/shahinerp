@@ -71,13 +71,12 @@
                                 </div>
 
                               </div>
-                            </div>
-                        </form>
+                    </form>
+                </div>
                     </div>
                 </div>
             </div>
         </div>
-    </div>
 
 @endif
     <div class="col-sm-12">
@@ -120,11 +119,15 @@
                                             <td>{{$bank->creator->name}}</td>
                                         <td style="direction: ltr;">{{$bank->created_at}}</td>
                                         <td>
+                                            @if(Auth::user()->groups()->where('group_name','System Administrator')->count())
                                             <a href="{{url('/einvoice')}}/bankAccounts/{{$bank->id}}/edit">
                                                 <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                     <i class="fa fa-pencil"></i>
                                                 </button>
                                             </a>
+                                            @else
+                                                <i class="fa fa-pencil"></i>
+                                            @endif
                                         </td>
 
                                         </tr>

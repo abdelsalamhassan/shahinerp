@@ -235,13 +235,16 @@
                                                             <td>{{ $customer->creator->name }}</td>
                                                             <td style="direction: ltr;">{{ $customer->created_at }}</td>
                                                             <td>
-                                                                <a
-                                                                    href="{{ url('/einvoice') }}/Customers/{{ $customer->id }}/edit">
+                                                                @if(Auth::user()->groups()->where('group_name','System Administrator')->count())
+                                                                <a href="{{ url('/einvoice') }}/Customers/{{ $customer->id }}/edit">
                                                                     <button
                                                                         class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                                         <i class="fa fa-pencil"></i>
                                                                     </button>
                                                                 </a>
+                                                                @else
+                                                                    <i class="fa fa-pencil"></i>
+                                                                @endif
                                                             </td>
                                                         </tr>
 
@@ -305,13 +308,16 @@
                                                             <td>{{ $customer->creator->name }}</td>
                                                             <td style="direction: ltr;">{{ $customer->created_at }}</td>
                                                             <td>
-                                                                <a
-                                                                    href="{{ url('/einvoice') }}/Customers/{{ $customer->id }}/edit">
-                                                                    <button
-                                                                        class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                                                        <i class="fa fa-pencil"></i>
-                                                                    </button>
-                                                                </a>
+                                                                @if(Auth::user()->groups()->where('group_name','System Administrator')->count())
+                                                                    <a href="{{ url('/einvoice') }}/Customers/{{ $customer->id }}/edit">
+                                                                        <button
+                                                                            class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                                                            <i class="fa fa-pencil"></i>
+                                                                        </button>
+                                                                    </a>
+                                                                @else
+                                                                    <i class="fa fa-pencil"></i>
+                                                                @endif
                                                             </td>
                                                         </tr>
 

@@ -267,20 +267,34 @@
                                                     <span class="{{ $invoice->saved_by ? 'txt-danger' : 'txt-success' }} font-weight-bold">{{ $invoice->saved_by ? 'مغلقة' : 'مفتوحة' }}</span>
                                                 </td>
                                                 <td>
+                                                    @if ($invoice->saved_by)
+                                                        <button class="btn btn-default btn-icon-anim btn-square btn-xsm" data-toggle="popover" data-placement="right" data-html="true" data-content="
+                                                            <div style='font-size:15px;font-weight:bold;'>
+                                                                <ul class='list-icons'>
+                                                                    @forelse($invoice->notices as $notice)
+                                                            <li class='mb-10'><i class='fa fa-angle-double-left text-info'></i><a class='pl-5' href='{{ url('/einvoice') }}/notices/{{ $notice->id }}' target='_blank'>إشعار رقم :({{$notice->serial_number}})</a></li>
+                                                                    @empty
+                                                        @endforelse
+                                                            <li lass='mb-10'>
+                                                                <i class='fa fa-angle-double-left text-info'></i>
+                                                                <a class='pl-5' href='{{ url('/einvoice') }}/notices/{{ $invoice->id }}/create' target='_blank'>
+                                                                            إضافة إشعار جديد
+                                                                            <!--
+                                                                                <i class='fa fa-plus bold text-success'></i>-->
+                                                                        </a>
+                                                                    </li>
+                                                                </ul>
+                                                            </div>
+                                                        ">
+                                                        <i style="cursor: pointer;" class="fa fa-file-text-o fapopover" ></i>
+                                                    </button>
+                                                    @endif
                                                     <a href="{{ url('/einvoice') }}/Invoices/{{ $invoice->id }}"
                                                         target="_blank">
                                                         <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                                             <i class="fa fa-folder-open"></i>
                                                         </button>
                                                     </a>
-                                                    @if ($invoice->saved_by)
-                                                     <a href="{{ url('/einvoice') }}/notices/{{ $invoice->id }}/create"
-                                                        target="_blank">
-                                                        <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
-                                                            <i class="fa fa-plus bold text-success"></i>
-                                                        </button>
-                                                    </a>
-                                                    @endif
 
                                                 </td>
                                             </tr>

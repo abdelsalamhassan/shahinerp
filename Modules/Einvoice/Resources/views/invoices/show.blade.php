@@ -93,13 +93,17 @@
                                             <td>{{ $item->total_amount_with_vat }}</td>
                                             <td>
                                             @if(! $invoice->saved_by)
-                                                <form class="inline-block frm_del_vClassification" method="post" action="{{url('/einvoice')}}/Invoices/{{$item->id}}/deleteItem">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
-                                                        <i class="fa fa-trash"></i>
-                                                    </button>
-                                                </form>
+                                                @if(Auth::user()->groups()->where('group_name','System Administrator')->count())
+                                                    <form class="inline-block frm_del_vClassification" method="post" action="{{url('/einvoice')}}/Invoices/{{$item->id}}/deleteItem">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
+                                                            <i class="fa fa-trash"></i>
+                                                        </button>
+                                                    </form>
+                                                @else
+                                                    <i class="fa fa-trash"></i>
+                                                @endif
                                             @endif
                                             </td>
                                         </tr>

@@ -87,18 +87,22 @@
                                             <td>{{ $notice->vatCurrency->name_ar }}</td>
                                             <td>{{ $noticeItem->currency_rate }}</td>
                                             <td>{{ $noticeItem->total_amount_with_vat }}</td>
+                                            <td>
                                             @if(!$notice->saved_by)
-                                                <td>
-                                                    <form class="inline-block frm_del_vClassification" method="post"
-                                                          action="{{url('/einvoice')}}/notices/{{$noticeItem->id}}/deleteItem">
-                                                        @csrf
-                                                        @method('DELETE')
-                                                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
-                                                            <i class="fa fa-trash"></i>
-                                                        </button>
-                                                    </form>
-                                                </td>
+                                                @if(Auth::user()->groups()->where('group_name','System Administrator')->count())
+                                                <form class="inline-block frm_del_vClassification" method="post"
+                                                      action="{{url('/einvoice')}}/notices/{{$noticeItem->id}}/deleteItem">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
+                                                        <i class="fa fa-trash"></i>
+                                                    </button>
+                                                </form>
+                                                @else
+                                                    <i class="fa fa-trash"></i>
+                                                @endif
                                             @endif
+                                            </td>
                                         </tr>
                                     @empty
                                     @endforelse

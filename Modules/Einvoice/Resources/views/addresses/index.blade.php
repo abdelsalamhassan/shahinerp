@@ -28,9 +28,7 @@
                         <form action="{{ url('/einvoice') }}/addresses" method="POST">
                             @csrf
                             @method('POST')
-
                             <div class="row">
-
                                 <div class="form-group col-md-4">
                                     <label>{{__('einvoice::einvoice.addressable_type')}}</label>
                                     <select name="addressable_type" id="addressable_type"  class="optional"
@@ -46,7 +44,6 @@
 
                                     </select>
                                 </div>
-
                                 <div class="form-group col-md-4">
                                     <label>{{__('الجهة المعنونة')}}</label>
                                     <select name="addressable_id" id="addressable_id"  class="optional"
@@ -55,7 +52,6 @@
 
                                     </select>
                                 </div>
-
                                 <div class="form-group col-md-4">
                                     <label>{{__('einvoice::einvoice.chooseCountry')}}</label>
                                     <select name="country_id" id="country_id" required class="optional"
@@ -68,8 +64,6 @@
                                         @endforeach
                                     </select>
                                 </div>
-
-
                                 <div class="form-group col-md-4">
                                     <label>{{__('einvoice::einvoice.chooseCity')}}</label>
                                     <select name="city_id" id="city_id" required class="optional"
@@ -78,8 +72,6 @@
 
                                     </select>
                                 </div>
-
-
                                 <div class="form-group col-md-4">
                                     <label for="district_name">{{__('einvoice::einvoice.district_name')}}</label>
                                     <input type="text" name="district_name" class="form-control input-sm"
@@ -117,9 +109,8 @@
                                     </button>
                                 </div>
                             </div>
-
+                        </form>
                     </div>
-                    </form>
                 </div>
             </div>
         </div>
@@ -184,11 +175,15 @@
                                         <td>{{$addrese->creator->name}}</td>
                                         <td style="direction: ltr;">{{$addrese->created_at}}</td>
                                         <td>
+                                            @if(Auth::user()->groups()->where('group_name','System Administrator')->count())
                                             <a href="{{url('/einvoice')}}/addresses/{{$addrese->id}}/edit">
                                                 <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                     <i class="fa fa-pencil"></i>
                                                 </button>
                                             </a>
+                                            @else
+                                                <i class="fa fa-pencil"></i>
+                                            @endif
                                         </td>
                                     </tr>
                                     @empty

@@ -187,14 +187,18 @@
                                             <td>@if($company->watermark) <i style="cursor: pointer;" class="fa fa-photo fa-lg fapopover txt-primary" data-toggle="popover" data-placement="auto" data-html="true" data-content="<img style='max-width:200px!important;max-height:150px;' src='{{url(Storage::url($company->watermark))}}'>"></i>@endif</td>
                                             <td>{{$company->invoice_serial_start}}</td>
                                             <td>{{$company->notice_serial_start}}</td>
-                                            <td><i style="cursor: pointer;" class="fa fa-list fapopover txt-primary" data-toggle="popover" data-placement="auto" data-html="true" data-content="<ul><li>{{$company->invoicers()->pluck('name')->implode('</li><li>')}}</li></ul"></i></td>
-                                            <td><i style="cursor: pointer;" class="fa fa-list fapopover txt-primary" data-toggle="popover" data-placement="auto" data-html="true" data-content="<ul><li>{{$company->supervisors()->pluck('name')->implode('</li><li>')}}</li></ul"></i></td>
+                                            <td><i style="cursor: pointer;" class="fa fa-list fapopover txt-primary" data-toggle="popover" data-placement="auto" data-html="true" data-content="<ul><li>{{$company->invoicers()->pluck('name')->implode('</li><li>')}}</li></ul>"></i></td>
+                                            <td><i style="cursor: pointer;" class="fa fa-list fapopover txt-primary" data-toggle="popover" data-placement="auto" data-html="true" data-content="<ul><li>{{$company->supervisors()->pluck('name')->implode('</li><li>')}}</li></ul>"></i></td>
                                             <td>
+                                                @if(Auth::user()->groups()->where('group_name','System Administrator')->count())
                                                 <a href="{{url('/einvoice')}}/Companies/{{$company->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
+                                                @else
+                                                    <i class="fa fa-pencil"></i>
+                                                @endif
                                             </td>
                                         </tr>
                                     @empty

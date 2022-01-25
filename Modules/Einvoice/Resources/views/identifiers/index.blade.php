@@ -31,7 +31,7 @@
                                 @method('POST')
                                 <div class="row">
                                     <div class="form-group col-md-4">
-                                        <label>نوع الجهة المعرف</label>
+                                        <label>نوع المعرف</label>
                                         <select name="identifier_type_id" id="identifier_type_id" required
                                             class="optional" style="direction: ltr">
                                             <option value=""></option>
@@ -44,7 +44,7 @@
                                     </div>
 
                                     <div class="form-group col-md-4">
-                                        <label>{{ __('einvoice::einvoice.addressable_type') }}</label>
+                                        <label>{{ __('نوع الجهة المعرفة') }}</label>
                                         <select name="identifirable_type" id="identifirable_type" class="optional"
                                             style="direction: ltr">
                                             <option value=""></option>
@@ -60,7 +60,7 @@
                                     </div>
 
                                     <div class="form-group col-md-4">
-                                        <label>{{ __('الجهة المعنونة') }}</label>
+                                        <label>{{ __('الجهة المعرفة') }}</label>
                                         <select name="identifirable_id" id="identifirable_id" class="optional"
                                             style="direction: ltr">
                                             <option value=""></option>
@@ -68,7 +68,7 @@
                                     </div>
 
                                     <div class="form-group col-md-4">
-                                        <label for="value">القيمة</label>
+                                        <label for="value">{{ __('قيمة المعرف') }}</label>
                                         <input type="text" name="value" class="form-control input-sm"
                                             value="{{ old('value') }}">
                                     </div>
@@ -139,11 +139,15 @@
                                             <td>{{ $identifier->creator->name }}</td>
                                             <td style="direction: ltr;">{{$identifier->created_at}}</td>
                                             <td>
+                                                @if(Auth::user()->groups()->where('group_name','System Administrator')->count())
                                                 <a href="{{url('/einvoice')}}/identifiers/{{$identifier->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
+                                                @else
+                                                    <i class="fa fa-pencil"></i>
+                                                @endif
                                             </td>
                                         </tr>
                                     @empty
