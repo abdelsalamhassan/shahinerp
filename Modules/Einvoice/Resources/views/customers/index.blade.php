@@ -180,7 +180,7 @@
                 </div>
                 <div class="panel-wrapper collapse in">
                     <div class="panel-body">
-                        <div class="pills-struct mt-40">
+                        <div class="pills-struct">
                             <ul role="tablist" class="nav nav-pills" id="myTabs_6">
                                 <li class="" role="presentation"><a aria-expanded="false" data-toggle="tab"
                                         role="tab" id="individual_customers_tab_lnk" href="#individual_customers_tab">عملاء
@@ -235,13 +235,16 @@
                                                             <td>{{ $customer->creator->name }}</td>
                                                             <td style="direction: ltr;">{{ $customer->created_at }}</td>
                                                             <td>
-                                                                <a
-                                                                    href="{{ url('/einvoice') }}/Customers/{{ $customer->id }}/edit">
+                                                                @if(Auth::user()->groups()->where('group_name','System Administrator')->count())
+                                                                <a href="{{ url('/einvoice') }}/Customers/{{ $customer->id }}/edit">
                                                                     <button
                                                                         class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                                         <i class="fa fa-pencil"></i>
                                                                     </button>
                                                                 </a>
+                                                                @else
+                                                                    <i class="fa fa-pencil"></i>
+                                                                @endif
                                                             </td>
                                                         </tr>
 
@@ -305,13 +308,16 @@
                                                             <td>{{ $customer->creator->name }}</td>
                                                             <td style="direction: ltr;">{{ $customer->created_at }}</td>
                                                             <td>
-                                                                <a
-                                                                    href="{{ url('/einvoice') }}/Customers/{{ $customer->id }}/edit">
-                                                                    <button
-                                                                        class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                                                        <i class="fa fa-pencil"></i>
-                                                                    </button>
-                                                                </a>
+                                                                @if(Auth::user()->groups()->where('group_name','System Administrator')->count())
+                                                                    <a href="{{ url('/einvoice') }}/Customers/{{ $customer->id }}/edit">
+                                                                        <button
+                                                                            class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                                                            <i class="fa fa-pencil"></i>
+                                                                        </button>
+                                                                    </a>
+                                                                @else
+                                                                    <i class="fa fa-pencil"></i>
+                                                                @endif
                                                             </td>
                                                         </tr>
 

@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-    <html>
-
+<html>
     <head>
         <meta charset="utf-8" />
         <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-        <title>Invoice Vat </title>
+        <title>Invoice</title>
     </head>
     <style type="text/css">
         .container {
@@ -13,7 +12,6 @@
             font-family: Arial;
 
         }
-
 
         .info {
             border: 1px solid;
@@ -65,16 +63,14 @@
             border: 1px solid black;
         }
     </style>
-
     <body>
-
         <div class="container">
             <div style="width:100%;min-height:110px;height:115px;padding-top: 15px;">
                 <div style="width: 60%;float:left;">
                     <div style="text-align:right;padding-top:7px;padding-right:50px;color:rgb(85, 85, 85);">
                         <div style="float: right;width: 40%">
-                            <h2>فاتورة ضريبية</h2>
-                            <h2>Tax Invoice</h2>
+                            <h2>{{$invoice->invoiceType->name_ar}}</h2>
+                            <h2>{{$invoice->invoiceType->name_en}}</h2>
                         </div>
                         <div style="float: left;width: 60%;text-align: center;padding-top: 15px;">
                             @if($invoice->company->full_logo)
@@ -89,7 +85,6 @@
                             <td class="info txt_right">{{$invoice->serial_number}}</td>
                             <td class="info txt_right ">:رقم الفاتورة</td>
                         </tr>
-
                         <tr style="border-collapse:collapse;height:40px;">
                             <td colspan="4">&nbsp;</td>
                         </tr>
@@ -125,7 +120,6 @@
                         <th style="width:15%" class="txt_right white"> :العميل </th>
                     </tr>
                 </thead>
-
                 <tbody style="font-size:large;">
                     <tr style="height:50px;">
                         <td class="info" style="width:9%;">Name:</td>
@@ -139,62 +133,62 @@
                     </tr>
                     <tr>
                         <td class="info">Street Name:</td>
-                        <td class="info">@if($invoice->company->address){{$invoice->company->address->street_name}}@endif</td>
-                        <td class="info txt_right">@if($invoice->company->address){{$invoice->company->address->street_name}}@endif</td>
+                        <td class="info">@if($invoice->companyAddress){{$invoice->companyAddress->street_name}}@endif</td>
+                        <td class="info txt_right">@if($invoice->companyAddress){{$invoice->companyAddress->street_name}}@endif</td>
                         <td class="info txt_right">:اسم الشارع</td>
                         <td class="info">Street Name:</td>
-                        <td class="info">@if($invoice->customer->address){{$invoice->customer->address->street_name}}@endif</td>
-                        <td class="info txt_right">@if($invoice->customer->address){{$invoice->customer->address->street_name}}@endif</td>
+                        <td class="info">@if($invoice->customerAddress){{$invoice->customerAddress->street_name}}@endif</td>
+                        <td class="info txt_right">@if($invoice->customerAddress){{$invoice->customerAddress->street_name}}@endif</td>
                         <td class="info txt_right">:اسم الشارع</td>
                     </tr>
                     <tr>
                         <td class="info">District:</td>
-                        <td class="info">@if($invoice->company->address){{$invoice->company->address->district_name}}@endif</td>
-                        <td class="info txt_right">@if($invoice->company->address){{$invoice->company->address->district_name}}@endif</td>
+                        <td class="info">@if($invoice->companyAddress){{$invoice->companyAddress->district_name}}@endif</td>
+                        <td class="info txt_right">@if($invoice->companyAddress){{$invoice->companyAddress->district_name}}@endif</td>
                         <td class="info txt_right">:الحى </td>
                         <td class="info">District:</td>
-                        <td class="info">@if($invoice->customer->address){{$invoice->customer->address->district_name}}@endif</td>
-                        <td class="info txt_right">@if($invoice->customer->address){{$invoice->customer->address->district_name}}@endif</td>
+                        <td class="info">@if($invoice->customerAddress){{$invoice->customerAddress->district_name}}@endif</td>
+                        <td class="info txt_right">@if($invoice->customerAddress){{$invoice->customerAddress->district_name}}@endif</td>
                         <td class="info txt_right">: الحى</td>
                     </tr>
                     <tr>
                         <td class="info"> City:</td>
-                        <td class="info">@if($invoice->company->address){{$invoice->company->address->city->city_name_en}}@endif</td>
-                        <td class="info txt_right">@if($invoice->company->address){{$invoice->company->address->city->city_name_ar}}@endif</td>
+                        <td class="info">@if($invoice->companyAddress){{$invoice->companyAddress->city->city_name_en}}@endif</td>
+                        <td class="info txt_right">@if($invoice->companyAddress){{$invoice->companyAddress->city->city_name_ar}}@endif</td>
                         <td class="info txt_right">:المدينة</td>
                         <td class="info">City:</td>
-                        <td class="info">@if($invoice->customer->address){{$invoice->customer->address->city->city_name_en}}@endif</td>
-                        <td class="info txt_right">@if($invoice->customer->address){{$invoice->customer->address->city->city_name_ar}}@endif</td>
+                        <td class="info">@if($invoice->customerAddress){{$invoice->customerAddress->city->city_name_en}}@endif</td>
+                        <td class="info txt_right">@if($invoice->customerAddress){{$invoice->customerAddress->city->city_name_ar}}@endif</td>
                         <td class="info txt_right">: المدينة</td>
                     </tr>
                     <tr>
                         <td class="info">Country:</td>
-                        <td class="info">@if($invoice->company->address){{$invoice->company->address->country->en_country}}@endif</td>
-                        <td class="info txt_right">@if($invoice->company->address){{$invoice->company->address->country->ar_country}}@endif</td>
+                        <td class="info">@if($invoice->companyAddress){{$invoice->companyAddress->country->en_country}}@endif</td>
+                        <td class="info txt_right">@if($invoice->companyAddress){{$invoice->companyAddress->country->ar_country}}@endif</td>
                         <td class="info txt_right">:البلد </td>
                         <td class="info">Country:</td>
-                        <td class="info">@if($invoice->customer->address){{$invoice->customer->address->country->en_country}}@endif</td>
-                        <td class="info txt_right">@if($invoice->customer->address){{$invoice->customer->address->country->ar_country}}@endif</td>
+                        <td class="info">@if($invoice->customerAddress){{$invoice->customerAddress->country->en_country}}@endif</td>
+                        <td class="info txt_right">@if($invoice->customerAddress){{$invoice->customerAddress->country->ar_country}}@endif</td>
                         <td class="info txt_right">: البلد</td>
                     </tr>
                     <tr>
                         <td class="info"> Postal Code:</td>
-                        <td class="info">@if($invoice->company->address){{$invoice->company->address->postal_code}}@endif</td>
-                        <td class="info txt_right">@if($invoice->company->address){{$invoice->company->address->postal_code}}@endif</td>
+                        <td class="info">@if($invoice->companyAddress){{$invoice->companyAddress->postal_code}}@endif</td>
+                        <td class="info txt_right">@if($invoice->companyAddress){{$invoice->companyAddress->postal_code}}@endif</td>
                         <td class="info txt_right">:الرمز البريدى </td>
                         <td class="info">Postal Code:</td>
-                        <td class="info">@if($invoice->customer->address){{$invoice->customer->address->postal_code}}@endif</td>
-                        <td class="info txt_right">@if($invoice->customer->address){{$invoice->customer->address->postal_code}}@endif</td>
+                        <td class="info">@if($invoice->customerAddress){{$invoice->customerAddress->postal_code}}@endif</td>
+                        <td class="info txt_right">@if($invoice->customerAddress){{$invoice->customerAddress->postal_code}}@endif</td>
                         <td class="info txt_right">: الرمز البريدى</td>
                     </tr>
                     <tr>
                         <td class="info"> Additional No:</td>
-                        <td class="info">@if($invoice->company->address){{$invoice->company->address->additional_no}}@endif</td>
-                        <td class="info txt_right">@if($invoice->company->address){{$invoice->company->address->additional_no}}@endif</td>
+                        <td class="info">@if($invoice->companyAddress){{$invoice->companyAddress->additional_no}}@endif</td>
+                        <td class="info txt_right">@if($invoice->companyAddress){{$invoice->companyAddress->additional_no}}@endif</td>
                         <td class="info txt_right">:الرقم الأضافى للعنوان </td>
                         <td class="info">Additional No:</td>
-                        <td class="info">@if($invoice->customer->address){{$invoice->customer->address->additional_no}}@endif</td>
-                        <td class="info txt_right">@if($invoice->customer->address){{$invoice->customer->address->additional_no}}@endif</td>
+                        <td class="info">@if($invoice->customerAddress){{$invoice->customerAddress->additional_no}}@endif</td>
+                        <td class="info txt_right">@if($invoice->customerAddress){{$invoice->customerAddress->additional_no}}@endif</td>
                         <td class="info txt_right">: الرقم الأضافى للعنوان</td>
                     </tr>
                     <tr>
@@ -219,9 +213,7 @@
                         <td class="info txt_right">{{$invoice->customer->identifier?$invoice->customer->identifier->value:$invoice->customer->businessCustomer->cr_number}}</td>
                         <td class="info txt_right" >: معرف آخر للعميل</td>
                     </tr>
-
                 </tbody>
-
             </table>
             <table border="2" style="width:100%; border-collapse:collapse;margin-top: 10px;">
                 <tr style="background-color:rgb(139, 138, 138);color:white">
@@ -244,7 +236,6 @@
                     <td style="width:10%;font-size:12px;" class="white center bold"> Tax Amount <br>مبلغ الضريبة </td>
                     <td style="width:25%;font-size:12px;" class="white center bold">Item Subtotal (Including VAT) <br>(شامل ضريبة القيمة المضافة)المجموع </td>
                 </tr>
-
                 @foreach ($invoice->invoiceItems as $item)
                     <tr>
                         <td class="info bold center high">{{$item->service_description}}</td>
@@ -257,7 +248,6 @@
                         <td class="info bold center high">{{number_format($item->total_amount_with_vat,2,'.',',')}}</td>
                     </tr>
                 @endforeach
-
             </table>
             <table class="summary" style="width:100%; border-collapse:collapse;font-size:small;margin-top: 10px;">
                 <tr style="background-color:gray;color:white">

@@ -117,15 +117,19 @@
                                             <td>{{ $customer->code }}</td>
                                             <td>{{ $customer->name_ar }}</td>
                                             <td>{{ $customer->name_en }}</td>
-                                             <td>{{$customer->creator->name}}</td>
-                                        <td style="direction: ltr;">{{$customer->created_at}}</td>
-                                        <td>
-                                            <a href="{{url('/einvoice')}}/customersType/{{$customer->id}}/edit">
-                                                <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                            <td>{{$customer->creator->name}}</td>
+                                            <td style="direction: ltr;">{{$customer->created_at}}</td>
+                                            <td>
+                                                @if(Auth::user()->groups()->where('group_name','System Administrator')->count())
+                                                <a href="{{url('/einvoice')}}/customersType/{{$customer->id}}/edit">
+                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                                        <i class="fa fa-pencil"></i>
+                                                    </button>
+                                                </a>
+                                                @else
                                                     <i class="fa fa-pencil"></i>
-                                                </button>
-                                            </a>
-                                        </td>
+                                                @endif
+                                            </td>
                                         </tr>
                                     @empty
                                     @endforelse

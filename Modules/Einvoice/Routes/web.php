@@ -77,23 +77,27 @@ Route::prefix('einvoice')->middleware(['auth', 'isActive'])->group(function () {
     Route::get('Invoices', 'InvoicesController@index');
     Route::post('Invoices', 'InvoicesController@store');
     Route::get('Invoices/{invoice}', 'InvoicesController@show');
+//    Route::get('InvoicesTLV/{invoice}', 'InvoicesController@getTLV');
     Route::post('Invoices/{invoice}/addItem', 'InvoicesController@addInvoiceItem');
     Route::post('Invoices/{invoice}/save', 'InvoicesController@saveInvoice');
     Route::post('Invoices/print', 'InvoicesController@printInvoice');
     Route::post('Invoices/send', 'InvoicesController@sendInvoice');
     Route::delete('Invoices/{item}/deleteItem', 'InvoicesController@deleteInvoiceItem');
 //    Route::get('Invoices/{invoice}/mix', 'InvoicesController@inject');
+    Route::get('InvoicesTLV/{invoice}', 'InvoicesController@generateTLV');
 
     //</editor-fold>
 
     // notices Route
-    Route::get('/notices', 'NoticesController@index');
+    Route::get('notices', 'NoticesController@index');
     Route::get('notices/{invoice}/create', 'NoticesController@create');
+    Route::post('notices/print', 'NoticesController@printNotice');
+    Route::post('notices/send', 'NoticesController@sendNotice');
     Route::post('notices/{invoice}', 'NoticesController@store');
-    Route::get('Invoices/{invoice}/notice/{notice}', 'NoticesController@show');
-    Route::post('/notices/{notice}/addNoticeItem', 'NoticesController@addInvoiceNotice');
+    Route::get('notices/{notice}', 'NoticesController@show');
+    Route::post('notices/{notice}/addNoticeItem', 'NoticesController@addNoticeItem');
+    Route::delete('notices/{item}/deleteItem', 'NoticesController@deleteNoticeItem');
     Route::post('notices/{notice}/saveNotice', 'NoticesController@saveNotice');
-    Route::post('print_notices/print', 'NoticesController@printNotice');
 
     // BanckAccount Route
     Route::get('/bankAccounts', 'BankAccountController@index');
@@ -131,6 +135,6 @@ Route::prefix('einvoice')->middleware(['auth', 'isActive'])->group(function () {
      Route::post('/paymentTerms', 'PaymentTermController@store');
      Route::get('/paymentTerms/{term}/edit', 'PaymentTermController@edit');
      Route::put('/paymentTerms/{term}', 'PaymentTermController@update');
- 
+
 
 });

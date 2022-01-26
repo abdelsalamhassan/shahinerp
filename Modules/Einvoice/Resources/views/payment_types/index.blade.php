@@ -80,7 +80,7 @@
                                         <th> {{ __('أضيف بواسطة') }}</th>
                                          <th> {{ __('توقيت الإضافة')}}</th>
                                          <th> {{ __('einvoice::einvoice.options') }}</th>
-                                       
+
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -92,11 +92,15 @@
                                             <td>{{$paymentType-> creator->name}}</td>
                                             <td style="direction: ltr;">{{$paymentType->created_at}}</td>
                                             <td>
+                                                @if(Auth::user()->groups()->where('group_name','System Administrator')->count())
                                                 <a href="{{url('/einvoice')}}/paymentTypes/{{$paymentType->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
+                                                @else
+                                                    <i class="fa fa-pencil"></i>
+                                                @endif
                                             </td>
                                         </tr>
                                     @empty

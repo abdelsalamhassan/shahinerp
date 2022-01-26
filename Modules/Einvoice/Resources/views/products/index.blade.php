@@ -42,35 +42,29 @@
                                             @endforeach
                                         </select>
                                     </div>
-
                                     <div class="form-group col-md-4">
                                         <label for="code">{{ __('einvoice::einvoice.productCode') }}</label>
                                         <input type="text" name="code" class="form-control input-sm"
                                             value="{{ old('code') }}">
                                     </div>
-
                                     <div class="form-group col-md-4">
                                         <label for="name_ar">{{ __('einvoice::einvoice.nameAr') }}</label>
                                         <input type="text" name="name_ar" class="form-control input-sm"
                                             value="{{ old('name_ar') }}">
                                     </div>
-
                                     <div class="form-group col-md-4">
                                         <label for="name_en">{{ __('einvoice::einvoice.nameEn') }}</label>
                                         <input type="text" name="name_en" class="form-control input-sm"
                                             value="{{ old('name_en') }}">
                                     </div>
-
-
-                                <div class="form-group pt-20 col-md-2">
-                                    <button type="submit"
-                                        class="glyphicon glyphicon-plus btn btn-primary submit_button">{{ __('einvoice::einvoice.add') }}
-                                    </button>
+                                    <div class="form-group pt-20 col-md-2">
+                                        <button type="submit"
+                                            class="glyphicon glyphicon-plus btn btn-primary submit_button">{{ __('einvoice::einvoice.add') }}
+                                        </button>
+                                    </div>
                                 </div>
-                                 </div>
-
+                            </form>
                         </div>
-                        </form>
                     </div>
                 </div>
             </div>
@@ -115,16 +109,18 @@
                                             <td>{{ $product->name_ar }}</td>
                                             <td>{{ $product->name_en }}</td>
                                             <td>{{$product->creator->name}}</td>
-                                        <td style="direction: ltr;">{{$product->created_at}}</td>
-                                        <td>
-                                            <a href="{{url('/einvoice')}}/products/{{$product->id}}/edit">
-                                                <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                            <td style="direction: ltr;">{{$product->created_at}}</td>
+                                            <td>
+                                                @if(Auth::user()->groups()->where('group_name','System Administrator')->count())
+                                                <a href="{{url('/einvoice')}}/products/{{$product->id}}/edit">
+                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                                        <i class="fa fa-pencil"></i>
+                                                    </button>
+                                                </a>
+                                                @else
                                                     <i class="fa fa-pencil"></i>
-                                                </button>
-                                            </a>
-                                        </td>
-
-                                           
+                                                @endif
+                                            </td>
                                         </tr>
                                     @empty
                                     @endforelse

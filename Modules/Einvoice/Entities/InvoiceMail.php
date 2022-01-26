@@ -7,7 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 class InvoiceMail extends Model
 {
     protected $fillable = [
-        'invoice_id',
+        'mailable_id',
+        'mailable_type',
         'created_by',
         'recipient',
         'is_successful'
@@ -18,8 +19,8 @@ class InvoiceMail extends Model
         return $this->belongsTo(User::class, 'created_by');
     }
 
-    public function invoice()
+    public function mailable()
     {
-        return $this->belongsTo(Invoice::class);
+        return $this->morphTo(__FUNCTION__);
     }
 }

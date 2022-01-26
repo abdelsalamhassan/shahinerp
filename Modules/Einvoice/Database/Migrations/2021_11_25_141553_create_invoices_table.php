@@ -77,8 +77,6 @@ class CreateInvoicesTable extends Migration
             $table->foreign('company_address_id')->references('id')->on('addresses');
             $table->foreign('customer_address_id')->references('id')->on('addresses');
             $table->foreign('invoice_type_id')->references('id')->on('invoice_types');
-//            $table->foreign('issue_type_id')->references('id')->on('issue_types');
-//            $table->foreign('transaction_type_id')->references('id')->on('transaction_types');
             $table->foreign('payment_type_id')->references('id')->on('payment_types');
             $table->foreign('payment_term_id')->references('id')->on('payment_terms');
             $table->foreign('company_bank_account_id')->references('id')->on('bank_accounts');

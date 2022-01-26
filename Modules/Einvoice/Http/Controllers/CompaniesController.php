@@ -38,13 +38,13 @@ class CompaniesController extends Controller
     public function store(Request $request)
     {
         if ( !Auth::user()->hasPermission('Einvoice Companies', 'Create')) {
-      abort(403);
-      }
+            abort(403);
+        }
 
         $request->validate([
-            'code' => 'required|max:190',
-            'name_ar'           => 'required|max:190',
-            'name_en'           => 'required|max:190',
+            'code'              => 'required|max:190|unique:companies,code',
+            'name_ar'           => 'required|max:190|unique:companies,name_ar',
+            'name_en'           => 'required|max:190|unique:companies,name_en',
             'cr_number'         => 'required|max:190',
             'vat_no'            => 'required_without:group_vat_no|max:190',
             'group_vat_no'      => 'required_without:vat_no|max:190',
@@ -78,21 +78,21 @@ class CompaniesController extends Controller
             'created_by'    => auth()->user()->id,
         ]);
         if($request->hasFile('logo')){
-  //            $filePath = Storage::putFile('einvoice/companies/logos', $request->file('logo'), 'public');
+        //            $filePath = Storage::putFile('einvoice/companies/logos', $request->file('logo'), 'public');
             $filePath = $request->file('logo')->store('public/einvoice/companies/logos');
             if($filePath){
                 $company->logo = $filePath;
             }
         }
         if($request->hasFile('full_logo')){
- //            $filePath = Storage::putFile('einvoice/companies/logos', $request->file('full_logo'), 'public');
+        //            $filePath = Storage::putFile('einvoice/companies/logos', $request->file('full_logo'), 'public');
             $filePath = $request->file('full_logo')->store('public/einvoice/companies/logos');
             if($filePath){
                 $company->full_logo = $filePath;
             }
         }
         if($request->hasFile('watermark')){
- //            $filePath = Storage::putFile('einvoice/companies/logos', $request->file('watermark'), 'public');
+        //            $filePath = Storage::putFile('einvoice/companies/logos', $request->file('watermark'), 'public');
             $filePath = $request->file('watermark')->store('public/einvoice/companies/logos');
             if($filePath){
                 $company->watermark = $filePath;
@@ -190,7 +190,7 @@ class CompaniesController extends Controller
             'code'                 => 'required|max:190|unique:companies,code,'.$company->id,
             'name_ar'              => 'required|max:190|unique:companies,name_ar,'.$company->id,
             'name_en'              => 'required|max:190|unique:companies,name_en,'.$company->id,
-            'cr_number'            => 'required|max:190|unique:companies,cr_number,'.$company->id,
+            'cr_number'            => 'required|max:190',
             'vat_no'               => 'required_without:group_vat_no|max:190',
             'group_vat_no'         => 'required_without:vat_no|max:190',
             'phone_number'         => 'nullable|max:190',
@@ -208,21 +208,21 @@ class CompaniesController extends Controller
             'supervisors.*'        => 'required|integer|exists:users,id',
         ]);
 
-       
-            $company->code                   = $request->code;
-            $company->name_ar                = $request->name_ar;
-            $company->name_en                = $request->name_en;
-            $company->cr_number              = $request->cr_number;
-            $company->vat_no                 = $request->vat_no;
-            $company->group_vat_no           = $request->group_vat_no;
-            $company->phone_number           = $request->phone_number;
-            $company->fax_number             = $request->fax_number;
-            $company->email                  = $request->email;
-            $company->website                = $request->website;
-            $company->invoice_serial_start   = $request->invoice_serial_start;
-            $company->notice_serial_start    = $request->notice_serial_start;
-            $company->updated_by             = auth()->user()->id;
-        
+
+        $company->code                   = $request->code;
+        $company->name_ar                = $request->name_ar;
+        $company->name_en                = $request->name_en;
+        $company->cr_number              = $request->cr_number;
+        $company->vat_no                 = $request->vat_no;
+        $company->group_vat_no           = $request->group_vat_no;
+        $company->phone_number           = $request->phone_number;
+        $company->fax_number             = $request->fax_number;
+        $company->email                  = $request->email;
+        $company->website                = $request->website;
+        $company->invoice_serial_start   = $request->invoice_serial_start;
+        $company->notice_serial_start    = $request->notice_serial_start;
+        $company->updated_by             = auth()->user()->id;
+
         if($request->hasFile('logo')){
             $filePath = $request->file('logo')->store('public/einvoice/companies/logos');
             if($filePath){
@@ -242,7 +242,7 @@ class CompaniesController extends Controller
             }
         }
         // dd($request->hasFile('logo') , $request->hasFile('full_logo'),$request->hasFile('watermark'));
-      
+
         try{
             DB::beginTransaction();
             $company->save();
@@ -256,7 +256,7 @@ class CompaniesController extends Controller
             return back()->withErrors(['error_msg'=>'فشلت عملية التعديل'])->withInput($request->input());
         }
 
-       
+
     }
 
     /**
