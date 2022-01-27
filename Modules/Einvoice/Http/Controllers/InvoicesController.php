@@ -343,7 +343,9 @@ class InvoicesController extends Controller
     {
         if (!(Auth::user()->hasPermission('Einvoice Invoices', 'Delete'))) {
             abort(403);
-        }else if($item->invoice->is_saved){
+        }
+
+        if($item->invoice->is_saved){
             return back()->withErrors(['error_msg' => 'You Can Not Delete Item From Saved Invoice']);
 
         }
