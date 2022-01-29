@@ -28,9 +28,7 @@
                         <form action="{{ url('/einvoice') }}/addresses" method="POST">
                             @csrf
                             @method('POST')
-
                             <div class="row">
-
                                 <div class="form-group col-md-4">
                                     <label>{{__('einvoice::einvoice.addressable_type')}}</label>
                                     <select name="addressable_type" id="addressable_type"  class="optional"
@@ -46,7 +44,6 @@
 
                                     </select>
                                 </div>
-
                                 <div class="form-group col-md-4">
                                     <label>{{__('الجهة المعنونة')}}</label>
                                     <select name="addressable_id" id="addressable_id"  class="optional"
@@ -55,7 +52,6 @@
 
                                     </select>
                                 </div>
-
                                 <div class="form-group col-md-4">
                                     <label>{{__('einvoice::einvoice.chooseCountry')}}</label>
                                     <select name="country_id" id="country_id" required class="optional"
@@ -68,8 +64,6 @@
                                         @endforeach
                                     </select>
                                 </div>
-
-
                                 <div class="form-group col-md-4">
                                     <label>{{__('einvoice::einvoice.chooseCity')}}</label>
                                     <select name="city_id" id="city_id" required class="optional"
@@ -78,8 +72,6 @@
 
                                     </select>
                                 </div>
-
-
                                 <div class="form-group col-md-4">
                                     <label for="district_name">{{__('einvoice::einvoice.district_name')}}</label>
                                     <input type="text" name="district_name" class="form-control input-sm"
@@ -117,9 +109,8 @@
                                     </button>
                                 </div>
                             </div>
-
+                        </form>
                     </div>
-                    </form>
                 </div>
             </div>
         </div>
@@ -151,11 +142,8 @@
                                 <thead class="bg-primary txt-light">
                                     <tr>
                                         <th>#</th>
-
-                                        <th>
-                                           {{__('einvoice::einvoice.Company')}}
-                                       /   {{__('einvoice::einvoice.Customer')}}
-                                        </th>
+                                        <th>{{__('نوع الجهة')}}</th>
+                                        <th>{{__('إسم الجهة')}}</th>
                                         <th> {{__('einvoice::einvoice.Country')}}</th>
                                         <th> {{__('einvoice::einvoice.City')}}</th>
                                         <th> {{__('einvoice::einvoice.district_name')}}</th>
@@ -163,6 +151,7 @@
                                         <th> {{__('einvoice::einvoice.building_number')}}</th>
                                         <th> {{__('einvoice::einvoice.postal_code')}}</th>
                                         <th> {{__('einvoice::einvoice.po_box_number')}}</th>
+                                        <th> {{ __('الرقم الإضافى')}}</th>
                                         <th> {{ __('أضيف بواسطة')}}</th>
                                         <th> {{ __('توقيت الإضافة')}}</th>
                                         <th> {{__('einvoice::einvoice.options')}}</th>
@@ -171,26 +160,32 @@
 
                                 <tbody>
                                     @forelse($addresses as $addrese)
-                                        <tr>
-                                       <td>{{$loop->iteration}}</td>
-                                       <td>{{$addrese->addressable->name_ar}}</td>
+                                    <tr>
+                                        <td>{{$loop->iteration}}</td>
+                                        <td>{{__("einvoice::einvoice.{$addrese->addressable_type}")}}</td>
+                                        <td>{{$addrese->addressable->name_ar}}</td>
                                         <td>{{$addrese->country->ar_country}}</td>
                                         <td>{{$addrese->city->city_name_ar}}</td>
-                                        <td>{{$addrese-> district_name}}</td>
-                                        <td>{{$addrese-> street_name }}</td>
-                                        <td>{{$addrese-> building_number}}</td>
-                                        <td>{{$addrese-> postal_code}}</td>
-                                        <td>{{$addrese-> po_box_number}}</td>
+                                        <td>{{$addrese->district_name}}</td>
+                                        <td>{{$addrese->street_name }}</td>
+                                        <td>{{$addrese->building_number}}</td>
+                                        <td>{{$addrese->postal_code}}</td>
+                                        <td>{{$addrese->po_box_number}}</td>
+                                        <td>{{$addrese-> additional_no}}</td>
                                         <td>{{$addrese->creator->name}}</td>
                                         <td style="direction: ltr;">{{$addrese->created_at}}</td>
                                         <td>
+                                            @if(Auth::user()->groups()->where('group_name','System Administrator')->count())
                                             <a href="{{url('/einvoice')}}/addresses/{{$addrese->id}}/edit">
                                                 <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                     <i class="fa fa-pencil"></i>
                                                 </button>
                                             </a>
+                                            @else
+                                                <i class="fa fa-pencil"></i>
+                                            @endif
                                         </td>
-                                        </tr>
+                                    </tr>
                                     @empty
                                     @endforelse
                                 </tbody>

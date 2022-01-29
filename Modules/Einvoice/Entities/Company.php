@@ -61,6 +61,11 @@ class Company extends Model
 		return $this->hasMany(Invoice::class);
 	}
 
+	public function notices()
+	{
+		return $this->hasMany(Notice::class);
+	}
+
 	public function salesmen()
 	{
 		return $this->hasMany(Salesman::class);

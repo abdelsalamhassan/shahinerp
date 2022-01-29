@@ -1,10 +1,8 @@
 @extends('layouts.main')
 
 @section('pageContent')
-
-
-
-
+    @if(!$notice->saved_by)
+    <!-- Form Row -->
     <div class="row">
         <div class="col-md-12">
             <div class="panel panel-default card-view border-panel">
@@ -13,7 +11,7 @@
                 </div>
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">{{ __('vms::vehicle.add_invoice_elements') }}</h6>
+                        <h6 class="panel-title txt-dark">{{ __('إضافة عناصر الإشعار') }}</h6>
                     </div>
                     <div class="pull-right">
                         <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1"
@@ -26,137 +24,24 @@
                 </div>
                 <div id="collapse_1" class="panel-wrapper collapse in">
                     <div class="panel-body">
-
                         <form action="{{ url('/einvoice') }}/notices/{{ $notice->id }}/addNoticeItem" method="post">
                             @csrf
-                            @method('POST')
-                            <div class="form-body">
-
-                                <div class="row">
-                                    <div class="form-group col-md-3">
-                                        <label class="control-label mb-10 text-left">
-                                            {{ __('نوع الخدمة') }}
-                                        </label>
-                                        <select name="service_id" id="service_id" required class="select2"
-                                            style="direction: ltr">
-                                            @forelse($services as $service)
-                                                <option value="{{ $service->id }}" @if ($service->id == old('service_id')) selected @endif>
-                                                    {{ $service->code }} - {{ $service->name_ar }}
-                                                </option>
-                                            @empty
-                                            @endforelse
-                                        </select>
-                                    </div>
-                                    <div class="form-group col-md-3">
-                                        <label class="control-label mb-10 text-left">{{ __('وصف الخدمة') }}</label>
-                                        <input name="service_description" id="service_description" type="text"
-                                            class="form-control input-sm" value="@if (old('service_description')){{ old('service_description') }}@endif">
-                                    </div>
-                                    <div class="form-group col-md-3">
-                                        <label class="control-label mb-10 text-left">{{ __('الكمية') }}</label>
-                                        <input name="quantity" id="quantity" type="number" min="0.0001" step="0.0001"
-                                            class="form-control input-sm" value="@if (old('quantity')){{ old('quantity') }}@else{{ '1' }}@endif">
-                                    </div>
-                                    <div class="form-group col-md-3">
-                                        <label class="control-label mb-10 text-left">{{ __('سعر الوحدة') }}</label>
-                                        <input name="unit_price" id="unit_price" type="number" min="0.0001" step="0.0001"
-                                            class="form-control input-sm" value="@if (old('unit_price_without_vat')){{ old('unit_price_without_vat') }}@else{{ '0' }}@endif">
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="form-group col-md-3">
-                                        <label class="control-label mb-10 text-left">{{ __('الإجمالى قبل الخصم') }}</label>
-                                        <input name="total_amount" readonly id="total_amount" type="number" min="0.0001"
-                                            step="0.0001" class="form-control input-sm" value="@if (old('unit_price_without_vat')){{ old('unit_price_without_vat') }}@else{{ '0' }}@endif">
-                                    </div>
-                                    <div class="form-group col-md-3">
-                                        <label class="control-label mb-10 text-left">{{ __('إجمالى الخصم') }}</label>
-                                        <input name="total_discount" id="total_discount" type="number" min="0" step="0.0001"
-                                            class="form-control input-sm" value="@if (old('unit_price_without_vat')){{ old('unit_price_without_vat') }}@else{{ '0' }}@endif">
-                                    </div>
-                                    <div class="form-group col-md-3">
-                                        <label
-                                            class="control-label mb-10 text-left">{{ __('الإجمالى بدون ضريبة') }}</label>
-                                        <input name="total_amount_no_vat" readonly id="total_amount_no_vat" type="number"
-                                            min="0.0001" step="0.0001" class="form-control input-sm"
-                                            value="@if (old('unit_price_without_vat')){{ old('unit_price_without_vat') }}@else{{ '0' }}@endif">
-                                    </div>
-                                    <div class="form-group col-md-3">
-                                        <label class="control-label mb-10 text-left">
-                                            {{ __('عملة الفاتورة') }}
-                                        </label>
-                                        <select name="amount_currency_id" id="amount_currency_id" required
-                                            class="select2" style="direction: ltr">
-                                            @forelse($currencies as $currency)
-                                                <option value="{{ $currency->id }}" @if ($currency->is_default || $currency->id == old('amount_currency_id')) selected @endif>
-                                                    {{ $currency->name_ar }} ({{ $currency->code_ar }})
-                                                </option>
-                                            @empty
-                                            @endforelse
-                                        </select>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="form-group col-md-3">
-                                        <label class="control-label mb-10 text-left">{{ __('نسبة الضريبة') }}</label>
-                                        <input name="vat_percentage" id="vat_percentage" type="number" min="0" step="0.0001"
-                                            class="form-control input-sm" value="@if (old('vat_percentage')){{ old('vat_percentage') }}@else{{ config('custom.percentage') }}@endif">
-                                    </div>
-                                    <div class="form-group col-md-3">
-                                        <label class="control-label mb-10 text-left">{{ __('قيمة الضريبة') }}</label>
-                                        <input name="vat_amount" readonly id="vat_amount" type="number" min="0"
-                                            step="0.0001" class="form-control input-sm" value="@if (old('vat_amount')){{ old('vat_amount') }}@else{{ '0' }}@endif">
-                                    </div>
-                                    <div class="form-group col-md-3">
-                                        <label class="control-label mb-10 text-left">
-                                            {{ __('عملة الضريبة') }}
-                                        </label>
-                                        <select name="vat_currency_id" id="vat_currency_id" required class="select2"
-                                            style="direction: ltr">
-                                            @forelse($currencies as $currency)
-                                                <option value="{{ $currency->id }}" @if ($currency->is_default) selected @else disabled @endif>
-                                                    {{ $currency->name_ar }} ({{ $currency->code_ar }})
-                                                </option>
-                                            @empty
-                                            @endforelse
-                                        </select>
-                                    </div>
-                                    <div class="form-group col-md-3">
-                                        <label class="control-label mb-10 text-left">{{ __('معدل العملة') }}</label>
-                                        <input name="currency_rate" id="currency_rate" type="number" min="0.0001"
-                                            step="0.0001" class="form-control input-sm" value="@if (old('currency_rate')){{ old('currency_rate') }}@else{{ '1.00' }}@endif">
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="form-group col-md-3">
-                                        <label
-                                            class="control-label mb-10 text-left">{{ __('الإجمالى مع الضريبة') }}</label>
-                                        <input name="total_amount_with_vat" readonly id="total_amount_with_vat"
-                                            type="number" min="0.0001" step="0.0001" class="form-control input-sm"
-                                            value="@if (old('total_amount_with_vat')){{ old('total_amount_with_vat') }}@else{{ '0' }}@endif">
-                                    </div>
-                                    <div class="form-group mt-30 col-md-2">
-                                        <button type="submit" class="btn btn-primary btn-icon-anim">
-                                            <i class="fa fa-floppy-o"></i>
-                                            حفظ البيانات
-                                        </button>
-                                    </div>
-                                </div>
+                            @include('einvoice::invoices.addItem')
                         </form>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-
-
+        <!-- /Form Row -->
+    @endif
 
      <div class="row">
         <div class="col-sm-12">
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">{{__('vms::vehicle.invoice_items')}}</h6>
+                        <h6 class="panel-title txt-dark">{{__('محتويات الإشعار')}}</h6>
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -181,6 +66,7 @@
                                         <th>{{__('عملة الضريبة')}} </th>
                                         <th>{{__('معدل العملة')}} </th>
                                         <th>{{__('الإجمالى مع الضريبة')}}</th>
+                                        <th>{{__('einvoice::einvoice.options')}}</th>
                                     </tr>
                                     </thead>
 
@@ -188,23 +74,35 @@
                                     @forelse($notice->noticeItems as $noticeItem)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
-                                            <td>{{ $noticeItem->service->code }}</td>
+                                            <td>{{ $noticeItem->billable->code }}</td>
                                             <td>{{ $noticeItem->service_description }}</td>
                                             <td>{{ $noticeItem->quantity }}</td>
                                             <td>{{ $noticeItem->unit_price }}</td>
                                             <td>{{ $noticeItem->total_amount }}</td>
                                             <td>{{ $noticeItem->total_discount }}</td>
                                             <td>{{ $noticeItem->total_amount_no_vat }}</td>
-                                            <td>
-                                                {{ $notice->amountCurrency->name_ar }}
-                                            </td>
+                                            <td>{{ $notice->amountCurrency->name_ar }}</td>
                                             <td>{{ $noticeItem->vat_percentage }}</td>
                                             <td>{{ $noticeItem->vat_amount }}</td>
-                                            <td>
-                                                {{ $notice->currency->name_ar }}
-                                            </td>
+                                            <td>{{ $notice->vatCurrency->name_ar }}</td>
                                             <td>{{ $noticeItem->currency_rate }}</td>
                                             <td>{{ $noticeItem->total_amount_with_vat }}</td>
+                                            <td>
+                                            @if(!$notice->saved_by)
+                                                @if(Auth::user()->groups()->where('group_name','System Administrator')->count())
+                                                <form class="inline-block frm_del_vClassification" method="post"
+                                                      action="{{url('/einvoice')}}/notices/{{$noticeItem->id}}/deleteItem">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
+                                                        <i class="fa fa-trash"></i>
+                                                    </button>
+                                                </form>
+                                                @else
+                                                    <i class="fa fa-trash"></i>
+                                                @endif
+                                            @endif
+                                            </td>
                                         </tr>
                                     @empty
                                     @endforelse
@@ -215,34 +113,74 @@
 
                         <hr class="light-grey-hr" />
 
+
+
                         <table class="table table-condensed table-bordered align-center">
                             <tr>
-                                <td class="bg-primary" style="width: 17%;">{{__('إسم العميل')}}</td>
-                                <td class="text-center" style="width: 16%;">{{$invoice->customer->name_ar}}</td>
-                                <td class="bg-primary" style="width: 17%;">{{__('رقم الفاتورة')}}</td>
-                                <td class="text-center" style="width: 16%;">{{$invoice->serial_number}}</td>
-                                <td class="bg-primary" style="width: 18%;">{{__('إسم المورد')}}</td>
-                                <td class="text-center" style="width: 16%;">{{$invoice->company->name_ar}}</td>
+                                <td class="bg-primary" style="">{{__('رقم الإشعار')}}</td>
+                                <td class="text-center" style="">{{$notice->serial_number}}</td>
+                                <td class="bg-primary" style="">{{__('رقم ألفا للإشعار')}}</td>
+                                <td class="text-center" style="">{{$notice->alpha_serial_number}}</td>
+                                <td class="bg-primary" style="">{{__('رقم الفاتورة')}}</td>
+                                <td class="text-center" style="">{{$notice->invoice->serial_number}}</td>
+                                <td class="bg-primary" style="">{{__('رقم ألفا للفاتورة')}}</td>
+                                <td class="text-center" style="">{{$notice->invoice->alpha_serial_number}}</td>
                             </tr>
                             <tr>
-                                <td class="bg-primary" style="width: 18%;">{{__('الإجمالى قبل الخصم')}}</td>
-                                <td class="text-center" style="width: 16%;">{{floatval($notice->total_amount)}}</td>
-                                <td class="bg-primary" style="width: 17%;">{{__('إجمالى الخصم')}}</td>
-                                <td class="text-center" style="width: 16%;">{{floatval($notice->total_discount)}}</td>
-                                <td class="bg-primary" style="width: 17%;">{{__('الإجمالى بدون ضريبة')}}</td>
-                                <td class="text-center" style="width: 16%;">{{floatval($notice->total_amount_no_vat)}}</td>
-                                {{-- {{dd($notice->total_discount)}} --}}
+                                <td class="bg-primary" style="">{{__('تاريخ الإصدار')}}</td>
+                                <td class="text-center" style="">{{$notice->issue_date}}</td>
+                                <td class="bg-primary" style="">{{__('تاريخ التوريد')}}</td>
+                                <td class="text-center" style="">{{$notice->supply_date}}</td>
+                                <td class="bg-primary" style="">{{__('إسم المورد')}}</td>
+                                <td class="text-center" style=";">{{$notice->company->name_ar}}</td>
+                                <td class="bg-primary" style="">{{__('إسم العميل')}}</td>
+                                <td class="text-center" style="">{{$notice->customer->name_ar}}</td>
+                            </tr>
+                            <tr>
+                                <td class="bg-primary" style="">{{__('نوع الإشعار الضريبى')}}</td>
+                                <td class="text-center" style="">{{$notice->noticeType->name_ar}}</td>
+                                <td class="bg-primary" style="">{{__('نوع الإشعار')}}</td>
+                                <td class="text-center" style="">{{$notice->creditType->name_ar}}</td>
+                                <td class="bg-primary" style="">{{__('نوع الفاتورة')}}</td>
+                                <td class="text-center" style="">{{$notice->invoice->invoiceType->name_ar}}</td>
+                                <td class="bg-primary" style="">{{__('طرق الدفع')}}</td>
+                                <td class="text-center" style="">{{$notice->paymentTypes->pluck('name_ar')->implode(', ')}}</td>
+                            </tr>
+                            <tr>
+                                <td class="bg-primary" style="">{{__('شروط الدفع')}}</td>
+                                <td class="text-center" style="">{{$notice->paymentTerm?$notice->paymentTerm->name_ar:''}}</td>
+                                <td class="bg-primary" style="">{{__('نوع الإصدار')}}</td>
+                                <td class="text-center" style="">{{$notice->issueTypes->pluck('name_ar')->implode(', ')}}</td>
+                                <td class="bg-primary" style="">{{__('أنواع العمليات')}}</td>
+                                <td class="text-center" style="">{{$notice->transactionTypes->pluck('name_ar')->implode(', ')}}</td>
+                                <td class="bg-primary" style="">{{__('بيانات الحساب البنكى للشركة')}}</td>
+                                <td class="text-center" style="">{{$notice->companyBankAccount?$notice->companyBankAccount->bank->name_ar.' ('.$notice->companyBankAccount->account_iban.')':''}}</td>
+                            </tr>
+                            <tr>
+                            </tr>
+                            <tr>
+                                <td class="bg-primary" style="">{{__('الإجمالى قبل الخصم')}}</td>
+                                <td class="text-center" style="">{{floatval($notice->total_amount)}}</td>
+                                <td class="bg-primary" style="">{{__('إجمالى الخصم')}}</td>
+                                <td class="text-center" style="">{{floatval($notice->total_discount)}}</td>
+                                <td class="bg-primary" style="">{{__('نسبة الخصم(%)')}}</td>
+                                <td class="text-center" style="">{{floatval($notice->discount_percentage)}}</td>
+                                <td class="bg-primary" style="">{{__('الإجمالى بدون ضريبة')}}</td>
+                                <td class="text-center" style="">{{floatval($notice->total_amount_no_vat)}} ({{$notice->amountCurrency?$notice->amountCurrency->code_ar:''}})</td>
                             </tr>
                             <tr>
                                 <td class="bg-primary">{{__('قيمة الضريبة')}}</td>
-                                <td class="text-center">{{floatval($notice->vat_amount)}}</td>
+                                <td class="text-center">{{floatval($notice->vat_amount)}} ({{$notice->vatCurrency?$notice->vatCurrency->code_ar:''}})</td>
+                                <td class="bg-primary">{{__('نسبة الضريبة(%)')}}</td>
+                                <td class="text-center">{{floatval($notice->vat_percentage)}}</td>
                                 <td class="bg-primary">{{__('الإجمالى مع الضريبة')}}</td>
-                                <td class="text-center">{{floatval($notice->total_amount_with_vat)}}</td>
+                                <td class="text-center">{{floatval($notice->total_amount_with_vat)}}  ({{$notice->amountCurrency?$notice->amountCurrency->code_ar:''}})</td>
                                 <td class="text-center" colspan="2">
                                     <input name="amount_in_words" form="frm_save_invoice" id="amount_in_words" type="text" class="form-control" style="height: 27px !important;" value="@if(old('amount_in_wrods')){{ old('amount_in_wrods') }}@else{{$amount_in_wrods}}@endif" @if($notice->saved_by) readonly @endif >
                                 </td>
                             </tr>
                         </table>
+
                         <hr class="light-grey-hr" />
 
                         @if(!$notice->saved_by)
@@ -264,7 +202,7 @@
                                 <div class="col-sm-4"></div>
                                 <div class="form-group col-sm-4 center" style="text-align: center;">
                                     <button type="submit" class="btn btn-success btn-icon btn-icon-anim txt-dark">
-                                        <span>حفظ بيانات الأشعار</span>
+                                        <span>حفظ بيانات الإشعار</span>
                                         <i class="fa fa-save"></i>
                                     </button>
                                 </div>
@@ -272,21 +210,40 @@
                             </div>
                         </form>
                         @endif
-                         @if($notice->saved_by)
-                            <form class="inline-block" style="width: 100%;" method="post" action="{{url('/einvoice')}}/print_notices/print" target="_blank">
-                                @csrf
-                                <input type="hidden" name="notice_id" value="{{$notice->id}}">
-                                <div class="row">
-                                    <div class="col-sm-4"></div>
-                                    <div class="form-group col-sm-4 center" style="text-align: center;">
-                                        <button type="submit" class="btn btn-success btn-icon btn-icon-anim txt-dark">
-                                            <span>{{__('طباعة الفاتورة')}}</span>
-                                            <i class="fa fa-print"></i>
+                        @if($notice->saved_by)
+                            <div class="row">
+                                <div class="col-sm-4"></div>
+                                <div class="col-sm-4" style="text-align: center; margin-right: 19px;">
+                                    <form class="form-inline" style="float: right;margin-right: 15px;" method="post" action="{{url('/einvoice')}}/notices/send">
+                                        @csrf
+                                        <input type="hidden" name="notice_id" value="{{$notice->id}}">
+                                        <div class="form-group center" style="text-align: center;">
+                                            <button type="submit" class="btn btn-warning btn-icon btn-icon-anim txt-dark">
+                                                <span>{{__('إرسال إلى بريد العميل')}}</span>
+                                                <i class="fa fa-envelope"></i>
+                                            </button>
+                                        </div>
+                                    </form>
+                                    <form class=form-inline" style="float: right;margin-right: 15px;" method="post" action="{{url('/einvoice')}}/notices/print" target="_blank">
+                                        @csrf
+                                        <input type="hidden" name="notice_id" value="{{$notice->id}}">
+                                        <div class="form-group" style="text-align: center;">
+                                            <button type="submit" class="btn btn-success btn-icon btn-icon-anim txt-dark">
+                                                <span>{{__('طباعة الإشعار')}}</span>
+                                                <i class="fa fa-print"></i>
+                                            </button>
+                                        </div>
+                                    </form>
+                                    <a href="{{ url('/einvoice') }}/Invoices/{{ $notice->invoice->id }}"
+                                       target="_blank" style="float: right;margin-right: 15px;">
+                                        <button class="btn btn-default btn-icon btn-icon-anim">
+                                            <span>{{__('الرجوع للفاتورة')}}</span>
+                                            <i class="fa fa-arrow-left bold text-success"></i>
                                         </button>
-                                    </div>
-                                    <div class="col-sm-4"></div>
+                                    </a>
                                 </div>
-                            </form>
+                                <div class="col-sm-4"></div>
+                            </div>
                         @endif
                     </div>
                 </div>
@@ -296,48 +253,6 @@
 
 @stop
 
-
-
-
 @section('addCustomScripts')
-    <script>
-        $(document).ready(function() {
-            $('#quantity,#unit_price,#vat_percentage,#currency_rate,#total_discount').change(function() {
-                var quantity = parseFloat($('#quantity').val());
-                var unitPriceNoVat = parseFloat($('#unit_price').val()); //($(this).val()).toFixed(2)
-                var vatPercent = parseFloat($('#vat_percentage').val()); //($(this).val()).toFixed(2)
-                var currencyRate = parseFloat($('#currency_rate').val()); //($(this).val()).toFixed(2)
-                var discount = parseFloat($('#total_discount').val()); //($(this).val()).toFixed(2)
-                if (!isNaN(quantity) && !isNaN(unitPriceNoVat) && !isNaN(vatPercent) && !isNaN(
-                    currencyRate) && !isNaN(discount) && quantity > 0 && unitPriceNoVat > 0 && vatPercent >=
-                    0 && currencyRate >= 0 && discount >= 0) {
-                    $('#quantity').val(quantity.toFixed(4));
-                    $('#unit_price').val(unitPriceNoVat.toFixed(4));
-                    $('#vat_percentage').val(vatPercent.toFixed(4));
-                    $('#currency_rate').val(currencyRate.toFixed(4));
-                    $('#total_discount').val(discount.toFixed(4));
-                    const total_amount = parseFloat(quantity * unitPriceNoVat);
-                    const total_amount_no_vat = parseFloat(total_amount - discount);
-                    const vat_amount_in_orig_curr = parseFloat(total_amount_no_vat * vatPercent / 100.00);
-                    const vat_amount_in_vat_curr = parseFloat(total_amount_no_vat * vatPercent / 100.00 *
-                        currencyRate);
-                    const total_amount_with_vat = parseFloat(total_amount_no_vat + vat_amount_in_orig_curr);
-
-                    if (!(isNaN(total_amount) || isNaN(total_amount_no_vat) || isNaN(
-                            vat_amount_in_orig_curr) || isNaN(vat_amount_in_vat_curr) || isNaN(
-                            total_amount_with_vat))) {
-                        $('#total_amount').val(total_amount.toFixed(4));
-                        $('#total_amount_no_vat').val(total_amount_no_vat.toFixed(4));
-                        $('#vat_amount').val(vat_amount_in_vat_curr.toFixed(4));
-                        $('#total_amount_with_vat').val(total_amount_with_vat.toFixed(4));
-                    } else {
-                        showError('{{ __('vms::vehicle.error') }}',
-                        '{{ __('vms::vehicle.data_error') }}');
-                    }
-                } else {
-                    showError('{{ __('vms::vehicle.error') }}', '{{ __('vms::vehicle.data_error') }}')
-                }
-            });
-        });
-    </script>
+    @include('einvoice::invoices.jScript')
 @endsection

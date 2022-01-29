@@ -16,6 +16,7 @@ class NoticeItem extends Model
 		'notice_id',
         'billable_id',
         'billable_type',
+        'service_description',
 		'quantity',
 		'unit_price',
 		'total_amount',

@@ -53,7 +53,7 @@
                                         value="{{ old('city_name_en') }}">
                                 </div>
 
-                         
+
                             <div class="form-group pt-20 col-md-2">
                                 <button type="submit" class="glyphicon glyphicon-plus btn btn-primary submit_button">{{ __('einvoice::einvoice.add')}}
                                 </button>
@@ -106,11 +106,15 @@
                                             <td>{{$city->creator->name}}</td>
                                             <td style="direction: ltr;">{{$city->created_at}}</td>
                                             <td>
+                                                @if(Auth::user()->groups()->where('group_name','System Administrator')->count())
                                                 <a href="{{url('/einvoice')}}/cities/{{$city->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
+                                                @else
+                                                    <i class="fa fa-pencil"></i>
+                                                @endif
                                             </td>
                                         </tr>
                                     @empty
