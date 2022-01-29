@@ -48,20 +48,24 @@ class TripRouteController extends Controller
         }
        
         $request->validate([
-            'start_location'      => 'required|exists:locations,id',
-            'end_location'        => 'required|exists:locations,id',
-            'going_distance'      => 'required',
-            'incoming_distance'   => 'required',
-            'total_distance'      => 'required',
-            'price_for_liter'     => 'required',
-            'total_liter'         => 'required',
-            'normal_trip_cost'    => 'required',
-            'consumption_rate'    => 'required',
-            'extra_cost'          => 'required',
-            'rounding_value'      => 'required',
-            'extra_trip_cost'     => 'required',
-            'total_cost'          => 'required',
+            'start_location'      => "required|integer|unique:routes,start_location,NULL,id,end_location,{$request['end_location']}",
+            'end_location'        => "required|integer|unique:routes,end_location,NULL,id,start_location,{$request['start_location']}",
+            'going_distance'      => 'required|gt:0',
+            'incoming_distance'   => 'required|gt:0',
+            'total_distance'      => 'required|gt:0',
+            'price_for_liter'     => 'required|gt:0',
+            'total_liter'         => 'required|gt:0',
+            'normal_trip_cost'    => 'required|gt:0',
+            'consumption_rate'    => 'required|gt:0',
+            'extra_cost'          => 'required|gt:0',
+            'rounding_value'      => 'required|gt:0',
+            'extra_trip_cost'     => 'required|gt:0',
+            'total_cost'          => 'required|gt:0',
         ]);
+        if($request->end_location == $request->start_location)
+        {
+            return back()->withErrors(['error_msg'=>'لا يمكن اختيار نفس الموقع للبداية والنهاية']);
+        }
 
         $total_distance = $request->going_distance  + $request->incoming_distance;
         $total_liter    = ((  $total_distance /$request->consumption_rate ) * $request->price_for_liter);

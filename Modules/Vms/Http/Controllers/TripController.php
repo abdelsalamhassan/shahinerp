@@ -41,10 +41,10 @@ class TripController extends Controller
         }
         $request->validate([
             'trip_date'         =>'required',
-            'vehicle_driver_id' => 'required|exists:vehicle_drivers,id',
-            'vehicle_id'        => 'required|exists:vehicles,id',
-            'total_weight'      => 'required',
-            'route_id'          => 'required|exists:routes,id'
+            'vehicle_driver_id' => 'required|integer|exists:vehicle_drivers,id',
+            'vehicle_id'        => 'required|integer|exists:vehicles,id',
+            'total_weight'      => 'required|numeric|min:0.001',
+            'route_id'          => 'required|integer|exists:routes,id'
         ]);
 
         $trip = new Trip();
@@ -136,10 +136,10 @@ class TripController extends Controller
         }
         $request->validate([
             'trip_date'         =>'required',
-            'vehicle_driver_id' => 'required|exists:vehicle_drivers,id',
-            'vehicle_id'        => 'required|exists:vehicles,id',
-            'total_weight'      => 'required',
-            'route_id'          => 'required|exists:routes,id'
+            'vehicle_driver_id' => 'required|integer|exists:vehicle_drivers,id',
+            'vehicle_id'        => 'required|integer|exists:vehicles,id',
+            'total_weight'      => 'required|numeric|min:0.001',
+            'route_id'          => 'required|integer|exists:routes,id'
         ]);
        
         $trip->trip_date         = $request->trip_date ;
@@ -188,8 +188,8 @@ class TripController extends Controller
             abort(403);
         }
         $request->validate([
-            'project_id'   => "required|unique:trip_items,project_id,NULL,id,trip_id,{$trip->id}",
-            'cargo_weight' => 'required', 
+            'project_id'   => "required|integer|unique:trip_items,project_id,NULL,id,trip_id,{$trip->id}",
+            'cargo_weight' => 'required|min:0.001', 
         ]);
         // $totalCostProject = 0 ;
         $tripItem = new TripItem();

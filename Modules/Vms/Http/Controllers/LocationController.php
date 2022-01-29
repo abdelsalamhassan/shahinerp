@@ -46,9 +46,9 @@ class LocationController extends Controller
             abort(403);
         }
         $request->validate([
-            'location_name_ar' => 'required',
+           'location_name_ar'  => 'required',
            'location_name_en'  =>  'required',
-           'city_id'           => 'required|exists:cities,id'
+           'city_id'           => 'required|integer|exists:cities,id'
         ]);
         $location = new Location();
         $location-> location_name_ar = $request->location_name_ar ;

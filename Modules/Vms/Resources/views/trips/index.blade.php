@@ -36,8 +36,9 @@
                                         <option value=""></option>
                                         @forelse($vehicles as $vehicle)
                                             <option value="{{$vehicle->id}}" @if($vehicle->id == old('vehicle_id')) selected @endif>
-                                              ( {{$vehicle->vehicle_plate_char_ar }} -- {{$vehicle->vehicle_plate_char_en }}  )
-                                              ( {{$vehicle->vehicle_plate_no_ar }} -- {{$vehicle->vehicle_plate_no_en }} )  
+                                              ( {{$vehicle->vehicle_plate_no_ar }}  {{$vehicle->vehicle_plate_no_en }}    --   
+                                                {{$vehicle->vehicle_plate_char_ar }}  {{$vehicle->vehicle_plate_char_en }} )  
+                                                {{$vehicle->vehicleType->vehicle_type_ar }}  
                                             </option>
                                         @empty
                                         @endforelse
