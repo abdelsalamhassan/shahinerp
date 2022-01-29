@@ -419,6 +419,15 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     /*--------------     Start Routes Routes    ----------------*/
     Route::get('trips','TripController@index');
     Route::post('trips','TripController@store');
+    Route::get('trips/{trip}','TripController@show');
+    Route::get('trips/{trip}/edit','TripController@edit');
+    Route::delete('trips/{tripItem}/deleteItem', 'TripController@deleteItem');
+    Route::put('trips/{trip}','TripController@update');
+
+    Route::post('trips/getProject','TripController@getProjects')->name('trips.getProject');
+    Route::post('trips/totalCost','TripController@totalCost');
+    Route::post('trips/{trip}/addTripItems','TripController@tripItem');
+    Route::post('trips/{trip}/save','TripController@saveTrip');
     /*--------------     end Routes Routes      ----------------*/
 
 

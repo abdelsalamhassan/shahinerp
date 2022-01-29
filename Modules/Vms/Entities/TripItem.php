@@ -5,6 +5,7 @@ namespace Modules\Vms\Entities;
 use App\InventoryProject;
 use Modules\Vms\Entities\Trip;
 use Modules\Vms\Entities\Routes;
+use Modules\Management\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 
 class TripItem extends Model

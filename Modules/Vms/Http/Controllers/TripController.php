@@ -2,78 +2,276 @@
 
 namespace Modules\Vms\Http\Controllers;
 
+use App\InventoryProject;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Modules\Vms\Entities\Trip;
+use Modules\Vms\Entities\Route;
+use Modules\Vms\Entities\Vehicle;
 use Illuminate\Routing\Controller;
+use Modules\Vms\Entities\TripItem;
+use Illuminate\Support\Facades\Auth;
+use Modules\Vms\Entities\VehicleDriver;
 
 class TripController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     * @return Response
-     */
     public function index()
     {
-        return view('vms::index');
+        if(!Auth::user()->hasPermission('Vehicle Trip','Read') && !Auth::user()->hasPermission('Vehicle Trip','Create')){
+            abort(403);
+        }
+        $pageTitle = 'الرحلات';
+        $vehicles = Vehicle::all();
+        $vehicleDrivers = VehicleDriver::all();
+        $tripRoutes = Route::with('startLocation' , 'endLocation')->get();
+        $trips = Trip::with(['route.startLocation' ,'route.endLocation' ,  'vehicleDriver','vehicle','user','tripSavedBy'])->get();
+        // dd($trips);
+        return view('vms::trips.index',compact('vehicles', 'tripRoutes','trips','vehicleDrivers','pageTitle'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
     public function create()
     {
         return view('vms::create');
     }
 
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Response
-     */
     public function store(Request $request)
     {
-        //
+        if(!Auth::user()->hasPermission('Vehicle Trip','Create')){
+            abort(403);
+        }
+        $request->validate([
+            'trip_date'         =>'required',
+            'vehicle_driver_id' => 'required|exists:vehicle_drivers,id',
+            'vehicle_id'        => 'required|exists:vehicles,id',
+            'total_weight'      => 'required',
+            'route_id'          => 'required|exists:routes,id'
+        ]);
+
+        $trip = new Trip();
+        $trip->trip_date         = $request->trip_date ;
+        $trip->vehicle_driver_id = $request->vehicle_driver_id ;
+        $trip->vehicle_id        = $request-> vehicle_id;
+        $trip->total_weight      = $request->total_weight ;
+        $trip->route_id          = $request->route_id ;
+        $trip->notes          = $request->notes ;
+        $trip->added_by          = Auth::id();
+
+        $route = Route::where('id',$request->route_id)->get();
+        $total_weight =  $request->total_weight;
+       
+        if( $total_weight >= 16 && $total_weight <= 20  )
+        {
+            $total_cost = $trip->route->total_cost +  $trip->route->normal_trip_cost ;
+        }
+        elseif($total_weight < 16)
+        {
+            $total_cost =( $request->total_weight * $trip->route->extra_trip_cost ) + $trip->route->total_cost;
+        }
+        elseif($total_weight> 20 )
+        {
+            $costBigTwenty = $total_weight - 20 ;
+            $total_cost =( $costBigTwenty * $trip->route->extra_trip_cost ) + $trip->route->normal_trip_cost +  $trip->route->total_cost ;
+        }
+
+        $trip->total_cost = $total_cost ;
+
+        if($trip->save()){
+            return redirect(url('vms/trips/'.$trip->id))->with('success_msg','تمت عملية إضافة رحلة بنجاح');
+        }else
+        {
+            return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة ']);
+        }
+
     }
 
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Response
-     */
-    public function show($id)
+    public function show(Trip $trip)
     {
-        return view('vms::show');
+        if(!Auth::user()->hasPermission('Vehicle Trip','Read')){
+            abort(403);
+        }
+        $pageTitle = '';
+        // $projects = InventoryProject::limit(50)->get();
+        $totalCostProject  = TripItem::where('trip_id' , $trip->id )->sum('cargo_cost');
+        return view('vms::trips.show',compact('pageTitle','trip','totalCostProject'));
     }
-
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Response
-     */
-    public function edit($id)
+    public function getProjects(Request $request)
     {
-        return view('vms::edit');
-    }
+        if(!Auth::user()->hasPermission('Vehicle Trip','Read')){
+            abort(403);
+        }
+        $search = $request->search;
+        $projects = InventoryProject::orderby('project_number','asc')->select('id','project_number')->where('project_number', 'like', '%' .$search . '%')->get();
+  
+        $response = array();
+        foreach($projects as $project){
+           $response[] = array(
+                "id"=>$project->id,
+                "text"=>$project->project_number
+           );
+        }
+        return response()->json($response);
+     }
 
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Response
-     */
-    public function update(Request $request, $id)
+    public function edit(Trip $trip)
     {
-        //
+        if(!Auth::user()->hasPermission('Vehicle Trip','Read')){
+            abort(403);
+        }
+        $pageTitle = '';
+        $vehicles = Vehicle::all();
+        $vehicleDrivers = VehicleDriver::all();
+        $tripRoutes = Route::with('startLocation' , 'endLocation')->get();
+       
+        return view('vms::trips.edit',compact('vehicles', 'tripRoutes','vehicleDrivers','pageTitle','trip'));;
     }
 
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Response
-     */
+    public function update(Request $request, Trip $trip)
+    {
+        if(!Auth::user()->hasPermission('Vehicle Trip','Update')){
+            abort(403);
+        }
+        if($trip->saved_by)
+        {
+            return back()->withErrors(['error_msg'=>'لا يمكن تعديل رحلة تم حفظها']);
+        }
+        $request->validate([
+            'trip_date'         =>'required',
+            'vehicle_driver_id' => 'required|exists:vehicle_drivers,id',
+            'vehicle_id'        => 'required|exists:vehicles,id',
+            'total_weight'      => 'required',
+            'route_id'          => 'required|exists:routes,id'
+        ]);
+       
+        $trip->trip_date         = $request->trip_date ;
+        $trip->vehicle_driver_id = $request->vehicle_driver_id ;
+        $trip->vehicle_id        = $request-> vehicle_id;
+        $trip->total_weight      = $request->total_weight ;
+        $trip->route_id          = $request->route_id ;
+        $trip->notes             = $request->notes ;
+        $trip->updated_at          = Auth::id();
+
+        $route = Route::where('id',$request->route_id)->get();
+        $total_weight =  $request->total_weight;
+      
+        if( $total_weight >= 16 && $total_weight <= 20  )
+        {
+            $total_cost = $trip->route->total_cost +  $trip->route->normal_trip_cost ;
+        }
+        elseif($total_weight < 16)
+        {
+            $total_cost =( $request->total_weight * $trip->route->extra_trip_cost ) + $trip->route->total_cost;
+        }
+        elseif($total_weight> 20 )
+        {
+            $costBigTwenty = $total_weight - 20 ;
+            $total_cost =( $costBigTwenty * $trip->route->extra_trip_cost ) + $trip->route->normal_trip_cost +  $trip->route->total_cost ;
+        }
+
+        $trip->total_cost = $total_cost ;
+       
+        if($trip->save()){
+            return redirect(url('vms/trips'))->with('success_msg','تمت عملية التعديل بنجاح');
+        }else
+        {
+            return back()->withErrors(['error_msg'=>'فشلت عملية التعديل ']);
+        }
+    }
+
     public function destroy($id)
     {
         //
     }
+   
+    public function tripItem(Request $request , Trip $trip)
+    {
+       if(!Auth::user()->hasPermission('Vehicle Trip','Create')){
+            abort(403);
+        }
+        $request->validate([
+            'project_id'   => "required|unique:trip_items,project_id,NULL,id,trip_id,{$trip->id}",
+            'cargo_weight' => 'required', 
+        ]);
+        // $totalCostProject = 0 ;
+        $tripItem = new TripItem();
+        $tripItem->trip_id     = $trip->id;
+        $tripItem->project_id  = $request->project_id;
+        $tripItem->cargo_weight= $request->cargo_weight;
+        $tripItem->added_by    = Auth::id();
+
+        $totalTripCost          = $trip->total_cost;
+        $totalTripCargo         = $trip->total_weight;
+        $tripItem-> cargo_cost  = ( $totalTripCost * $tripItem->cargo_weight ) / $totalTripCargo ;
+
+        // How to make it in same query
+        $totalWeightProject  = TripItem::where('trip_id' , $trip->id )->sum('cargo_weight');
+        $totalCostProject    = TripItem::where('trip_id' , $trip->id )->sum('cargo_cost');
+        // $total = DB::table('trip_items')->where('trip_id' , $trip->id )->selectRaw('trip_id,sum(cargo_weight) as tot_cargo_weight,sum(cargo_cost) as tot_cargo_cost')->get();
+       
+        if(
+             $totalWeightProject    > $trip->total_weight  ||
+             $request->cargo_weight > $trip->total_weight   ||
+             $tripItem-> cargo_cost > $trip->total_cost   
+             )
+        {
+            return back()->withErrors(['error_msg'=>'وزن الحمولة للمشروع أكبر من الوزن الكلى للحمولة']);
+        }
+        else if (  $totalCostProject + $tripItem-> cargo_cost   >   $trip->total_cost)
+        {
+            return back()->withErrors(['error_msg'=>' قيمة الأوزان أو التكلفة غير صحيحة ']);
+
+        }
+   
+        if($tripItem->save())
+        {
+            return back()->with('success_msg','تمت عملية الإضافة بنجاح');
+        }else
+        {
+            return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة ']);
+        }
+
+    }
+    public function saveTrip(Trip $trip )
+    {
+        if(!Auth::user()->hasPermission('Vehicle Trip','Create')){
+            abort(403);
+        }
+         // How to make it in same query
+        $totalCostProject  = TripItem::where('trip_id' , $trip->id )->sum('cargo_cost');
+        $totalWeightProject  = TripItem::where('trip_id' , $trip->id )->select('cargo_weight')->sum('cargo_weight');
+       
+        if($trip->total_cost !=  $totalCostProject || (  $totalWeightProject != $trip->total_weight  ))
+        {
+            return back()->withErrors(['error_msg'=>'التكلفة الكلية للمشاريع غير مساوية للتكلفة الكلية للرحلة']);
+        }else
+        {
+            $trip->saved_by = Auth::user()->id;
+            $trip->saved_at = date('Y-m-d H:i:s');
+        }
+       if($trip->save())
+       {
+        return redirect(url('vms/trips'))->with('success_msg','تمت عملية الحفظ بنجاح');
+       }else
+       {
+           return back()->withErrors(['error_msg'=>'فشلت عملية الحفظ ']);
+       }
+       
+    }
+    public function deleteItem(TripItem $tripItem )
+    {
+        if(!Auth::user()->hasPermission('Vehicle Trip','Delete')){
+            abort(403);
+        }
+        if($tripItem->trip->saved_by )
+        {
+            return back()->withErrors(['error_msg'=>'لا يمكن حذف العنصر لرحلة تم حفظها']);
+        }else
+        {
+            if($tripItem->delete()){
+                return back()->with('success_msg','تمت عملية الحذف بنجاح');
+            }else{
+                return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
+            }
+        }
+    }
+    
 }

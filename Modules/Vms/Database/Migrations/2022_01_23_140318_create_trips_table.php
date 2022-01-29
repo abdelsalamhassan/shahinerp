@@ -20,14 +20,17 @@ class CreateTripsTable extends Migration
             $table->integer('vehicle_id')->unsigned();
             $table->decimal('total_weight');
             $table->decimal('total_cost')->nullable();
-            $table->string('notice')->nullable();
+            $table->string('notes')->nullable();
             $table->integer('route_id')->unsigned();
             $table->integer('added_by')->unsigned();
+            $table->integer('saved_by')->unsigned()->nullable();
 
             $table->foreign('vehicle_driver_id')->references('id')->on('vehicle_drivers');
             $table->foreign('vehicle_id')->references('id')->on('vehicles');
             $table->foreign('route_id')->references('id')->on('routes');
             $table->foreign('added_by')->references('id')->on('users');
+            $table->foreign('saved_by')->references('id')->on('users');
+            $table->timestamp('saved_at')->nullable()->default(null);
             $table->timestamps();
             $table->softDeletes();
         });
