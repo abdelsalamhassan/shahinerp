@@ -2,7 +2,8 @@
 
 namespace Modules\Vms\Entities;
 
-use Modules\Vms\Entities\Routes;
+use Modules\Vms\Entities\Route;
+use Modules\Vms\Entities\Vehicle;
 use Modules\Management\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Modules\Vms\Entities\VehicleDriver;
@@ -21,6 +22,7 @@ class Trip extends Model
         'end_location',
         'vehicle_driver_id',
         'vehicle_id',
+        'saved_by',
         'route_id'
     ];
 
@@ -28,15 +30,23 @@ class Trip extends Model
     {
         return $this->belongsTo(User::class, 'added_by');
     }
+    public function tripSavedBy()
+    {
+        return $this->belongsTo(User::class, 'saved_by');
+    }
 
     public function route()
     {
-        return $this->belongsTo(Routes::class);
+        return $this->belongsTo(Route::class);
     }
 
     public function vehicleDriver()
     {
         return $this->belongsTo(VehicleDriver::class, 'vehicle_driver_id');
+    }
+    public function vehicle()
+    {
+        return $this->belongsTo(Vehicle::class, 'vehicle_id');
     }
 
     public function tripItems()

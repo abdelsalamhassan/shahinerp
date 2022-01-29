@@ -160,7 +160,7 @@ class NoticesController extends Controller
             'customer_address_id'       => $invoice->customer_address_id,
             'customer_identifier_id'    => $invoice->customer_identifier_id,
             'issue_reason'              => $request->issue_reason,
-            'created_by'                => auth()->user()->id,
+            'created_by'                => auth()->user()->id
         ]);
 
         $company                    = Company::select(['notice_serial_start'])->withCount('notices')->findOrFail($invoice->company_id);
@@ -168,6 +168,7 @@ class NoticesController extends Controller
         $notice->serial_number      = $company->notice_serial_start + $company->notices_count;
         $notice->is_simplified      = $invoice->is_simplified;
         $notice->notice_type_id     = $invoice->invoice_type_id;
+        $notice->is_credit          = $request->credit_type_id==2;
 
         try{
             DB::beginTransaction();
@@ -327,7 +328,9 @@ class NoticesController extends Controller
     {
         if (!(Auth::user()->hasPermission('Einvoice Notices', 'Delete'))) {
             abort(403);
-        }else if($item->notice->is_saved){
+        }
+
+        if($item->notice->is_saved){
             return back()->withErrors(['error_msg' => 'You Can Not Delete Item From Saved Notice']);
 
         }
@@ -367,7 +370,7 @@ class NoticesController extends Controller
             return back()->withErrors(['error_msg' => 'تم حفظ الإشعار مسبقا']);
         }
 
-         if ($notice->issue_date != date('Y-m-d') || !Auth::user()->groups()->where('group_name','System Administrator')->count()) {
+         if ($notice->issue_date != date('Y-m-d') && !Auth::user()->groups()->where('group_name','System Administrator')->count()) {
              return back()->withErrors(['error_msg' => 'لايمكن حفظ الإشعار بتاريخ أخر'])->withInput($request->input());
          }
 

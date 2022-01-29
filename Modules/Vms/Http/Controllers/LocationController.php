@@ -17,7 +17,7 @@ class LocationController extends Controller
      */
     public function index()
     {
-        if(!Auth::user()->hasPermission('VMS Locations','Read')){
+        if(!Auth::user()->hasPermission('Vehicle Locations','Read') && !Auth::user()->hasPermission('Vehicle Locations','Create')){
             abort(403);
         }
         $pageTitle = 'المواقع';
@@ -42,7 +42,7 @@ class LocationController extends Controller
      */
     public function store(Request $request)
     {
-        if(!Auth::user()->hasPermission('VMS Locations','Create')){
+        if(!Auth::user()->hasPermission('Vehicle Locations','Create')){
             abort(403);
         }
         $request->validate([

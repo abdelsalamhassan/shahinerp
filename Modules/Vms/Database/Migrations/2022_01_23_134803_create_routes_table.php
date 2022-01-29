@@ -27,7 +27,7 @@ class CreateRoutesTable extends Migration
             $table->decimal('rounding_value')->comment('round to closer 5');
             $table->decimal('total_cost')->comment(' (total_distance/consumption_rate)*price_for_liter + extra_cost(10%) + rounding_value');
             $table->decimal('normal_trip_cost')->comment('for 16-20 ton');
-            $table->decimal('extra_trip_cost')->comment('for 16 <= wight <= 20');
+            $table->decimal('extra_trip_cost')->nullable()->comment('for 16 <= wight <= 20');
             $table->integer('added_by')->unsigned();
 
             $table->foreign('added_by')->references('id')->on('users');

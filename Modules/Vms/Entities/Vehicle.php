@@ -2,9 +2,10 @@
 
 namespace Modules\Vms\Entities;
 
+use Modules\Vms\Entities\Trip;
+use Modules\Management\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Modules\Management\Entities\User;
 
 class Vehicle extends Model
 {
@@ -64,6 +65,9 @@ class Vehicle extends Model
 
     public function vehicleDriver(){
         return $this->belongsTo(VehicleDriver::class);
+    }
+    public function trips(){
+        return $this->hasMany(Trip::class ,'vehicle_id');
     }
 
     public function previousDrivers(){
