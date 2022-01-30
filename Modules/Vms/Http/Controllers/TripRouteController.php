@@ -20,7 +20,7 @@ class TripRouteController extends Controller
         if(!Auth::user()->hasPermission('Vehicle TripRoutes','Read') && !Auth::user()->hasPermission('Vehicle TripRoutes','Create')){
             abort(403);
         }
-        
+
         $pageTitle = 'المواقع';
         $tripRoutes = Route::all();
         $locations = Location::with('city')->get();
@@ -46,21 +46,21 @@ class TripRouteController extends Controller
         if(!Auth::user()->hasPermission('Vehicle TripRoutes','Create')){
             abort(403);
         }
-       
+
         $request->validate([
             'start_location'      => "required|integer|unique:routes,start_location,NULL,id,end_location,{$request['end_location']}",
             'end_location'        => "required|integer|unique:routes,end_location,NULL,id,start_location,{$request['start_location']}",
-            'going_distance'      => 'required|gt:0',
-            'incoming_distance'   => 'required|gt:0',
-            'total_distance'      => 'required|gt:0',
-            'price_for_liter'     => 'required|gt:0',
-            'total_liter'         => 'required|gt:0',
-            'normal_trip_cost'    => 'required|gt:0',
-            'consumption_rate'    => 'required|gt:0',
-            'extra_cost'          => 'required|gt:0',
-            'rounding_value'      => 'required|gt:0',
-            'extra_trip_cost'     => 'required|gt:0',
-            'total_cost'          => 'required|gt:0',
+            'going_distance'      => 'required|numeric|min:0.01',
+            'incoming_distance'   => 'required|numeric|min:0.01',
+            'total_distance'      => 'required|numeric|min:0.01',
+            'price_for_liter'     => 'required|numeric|min:0.01',
+            'total_liter'         => 'required|numeric|min:0.01',
+            'normal_trip_cost'    => 'required|numeric|min:0.01',
+            'consumption_rate'    => 'required|numeric|min:0.01',
+            'extra_cost'          => 'required|numeric|min:0.01',
+            'rounding_value'      => 'required|numeric|min:0.01',
+            'extra_trip_cost'     => 'required|numeric|min:0.01',
+            'total_cost'          => 'required|numeric|min:0.01',
         ]);
         if($request->end_location == $request->start_location)
         {
@@ -132,21 +132,21 @@ class TripRouteController extends Controller
         if(!Auth::user()->hasPermission('Vehicle TripRoutes','Update')){
             abort(403);
         }
-       
+
         $request->validate([
             'start_location'      => "required|integer|unique:routes,start_location,{$tripRoute->id},id,end_location,{$request['end_location']}",
             'end_location'        => "required|integer|unique:routes,end_location,{$tripRoute->id},id,start_location,{$request['start_location']}",
-            'going_distance'      => 'required|gt:0',
-            'incoming_distance'   => 'required|gt:0',
-            'total_distance'      => 'required|gt:0',
-            'price_for_liter'     => 'required|gt:0',
-            'total_liter'         => 'required|gt:0',
-            'normal_trip_cost'    => 'required|gt:0',
-            'consumption_rate'    => 'required|gt:0',
-            'extra_cost'          => 'required|gt:0',
-            'rounding_value'      => 'required|gt:0',
-            'extra_trip_cost'     => 'required|gt:0',
-            'total_cost'          => 'required|gt:0',
+            'going_distance'      => 'required|numeric|min:0.01',
+            'incoming_distance'   => 'required|numeric|min:0.01',
+            'total_distance'      => 'required|numeric|min:0.01',
+            'price_for_liter'     => 'required|numeric|min:0.01',
+            'total_liter'         => 'required|numeric|min:0.01',
+            'normal_trip_cost'    => 'required|numeric|min:0.01',
+            'consumption_rate'    => 'required|numeric|min:0.01',
+            'extra_cost'          => 'required|numeric|min:0.01',
+            'rounding_value'      => 'required|numeric|min:0.01',
+            'extra_trip_cost'     => 'required|numeric|min:0.01',
+            'total_cost'          => 'required|numeric|min:0.01',
         ]);
         if($request->end_location == $request->start_location)
         {
@@ -179,7 +179,7 @@ class TripRouteController extends Controller
         }else{
               return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة']);
         }
-        
+
     }
 
     /**

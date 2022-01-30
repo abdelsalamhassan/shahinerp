@@ -46,15 +46,15 @@ class LocationController extends Controller
             abort(403);
         }
         $request->validate([
-           'location_name_ar'  => 'required',
-           'location_name_en'  =>  'required',
+           'location_name_ar'  => "required|unique:locations,location_name_ar,NULL,id,city_id,{$request["city_id"]}",
+           'location_name_en'  => "required|unique:locations,location_name_en,NULL,id,city_id,{$request["city_id"]}",
            'city_id'           => 'required|integer|exists:cities,id'
         ]);
         $location = new Location();
-        $location-> location_name_ar = $request->location_name_ar ;
-        $location-> location_name_en = $request->location_name_en ;
-        $location-> city_id          = $request-> city_id;
-        $location-> added_by          = Auth::id();
+        $location-> location_name_ar    = $request->location_name_ar;
+        $location-> location_name_en    = $request->location_name_en;
+        $location-> city_id             = $request-> city_id;
+        $location-> added_by            = Auth::id();
 
         if($location->save()){
             return back()->with('success_msg','  تمت عملية الإضافة ');
@@ -62,7 +62,7 @@ class LocationController extends Controller
         {
             return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة']);
         }
-        
+
     }
 
     /**

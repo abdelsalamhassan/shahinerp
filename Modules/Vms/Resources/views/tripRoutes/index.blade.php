@@ -48,11 +48,11 @@
                                 </div>
                                 <div class="form-group col-md-2">
                                     <label class="control-label mb-10 text-left" for="going_distance"> مسافة الذهاب</label>
-                                    <input name="going_distance" id="going_distance" type="number" class="form-control input-sm" value="{{ old('going_distance') }}" required>
+                                    <input name="going_distance" id="going_distance" step="0.01" min="0.01" type="number" class="form-control input-sm" value="{{ old('going_distance') }}" required>
                                 </div>
                                 <div class="form-group col-md-2">
                                     <label class="control-label mb-10 text-left" for="incoming_distance"> مسافة الإياب</label>
-                                    <input name="incoming_distance" id="incoming_distance" type="number" class="form-control input-sm" value="{{ old('incoming_distance') }}" required>
+                                    <input name="incoming_distance" id="incoming_distance" step="0.01" min="0.01" type="number" class="form-control input-sm" value="{{ old('incoming_distance') }}" required>
                                 </div>
                                 <div class="form-group col-md-2">
                                     <label class="control-label mb-10 text-left" for="total_distance"> المسافة الكلية </label>
@@ -60,11 +60,11 @@
                                 </div>
                                 <div class="form-group col-md-3">
                                     <label class="control-label mb-10 text-left" for="price_for_liter"> سعر اللتر </label>
-                                    <input name="price_for_liter" id="price_for_liter" type="number" step="0.01" class="form-control input-sm" value="{{ old('price_for_liter') }}" required >
+                                    <input name="price_for_liter" id="price_for_liter" type="number" step="0.01"  min="0.01" class="form-control input-sm" value="{{ old('price_for_liter') }}" required >
                                 </div>
                                 <div class="form-group col-md-3">
                                     <label class="control-label mb-10 text-left" for="consumption_rate">معدل الإستهلاك( لتر/كيلو ) </label>
-                                    <input name="consumption_rate" id="consumption_rate" type="number" class="form-control input-sm" value="{{ old('consumption_rate') }}" required >
+                                    <input name="consumption_rate" id="consumption_rate" step="0.01" min="0.01" type="number" class="form-control input-sm" value="{{ old('consumption_rate') }}" required >
                                 </div>
                                 <div class="form-group col-md-2">
                                     <label class="control-label mb-10 text-left" for="total_liter"> إجمالى سعر الليترات</label>
@@ -72,13 +72,13 @@
                                 </div>
                                 <div class="form-group col-md-2">
                                     <label class="control-label mb-10 text-left" for="normal_trip_cost"> تكلفة الرحلة العادية (16-20 طن) </label>
-                                    <input name="normal_trip_cost" id="normal_trip_cost" type="number" class="form-control input-sm" 
+                                    <input name="normal_trip_cost" id="normal_trip_cost" step="0.01" min="0.01"  type="number" class="form-control input-sm"
                                     value="{{ old('normal_trip_cost') }}" required>
                                 </div>
                                 <div class="form-group col-md-2">
                                     <label class="control-label mb-10 text-left" for="extra_trip_cost"> سعر الطن</label>
-                                    <input name="extra_trip_cost" id="extra_trip_cost" type="number" class="form-control input-sm" step="0.01" value="{{ old('extra_trip_cost') }}" required >
-                                </div>     
+                                    <input name="extra_trip_cost" id="extra_trip_cost" type="number" class="form-control input-sm" step="0.01" min="0.01" value="{{ old('extra_trip_cost') }}" required >
+                                </div>
                                 <div class="form-group col-md-3">
                                     <label class="control-label mb-10 text-left" for="extra_cost"> تكلفة إضافية (10%)</label>
                                     <input name="extra_cost" id="extra_cost" type="number" class="form-control input-sm" value="{{ old('consumption_rate') }}" required readonly>
@@ -91,7 +91,7 @@
                                     <label class="control-label mb-10 text-left" for="total_cost"> إجمالى التكلفة</label>
                                     <input name="total_cost" id="total_cost" type="number" class="form-control input-sm" value="{{ old('total_cost') }}" required readonly>
                                 </div>
-    
+
                                 <div class="form-group  pt-30 col-md-2">
                                     <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.add')}}</button>
                                 </div>
@@ -135,7 +135,7 @@
                                             <th>تكلفة الرحلة العادية (16-20 طن)</th>
                                             <th> سعر الطن </th>
                                             <th>إجمالى التكلفة</th>
-                                           
+
                                             <th>{{__('vms::vehicle.added_by')}}</th>
                                             <th>{{__('vms::vehicle.options')}}</th>
                                         </tr>
@@ -159,7 +159,7 @@
                                             <td>{{ $tripRoute -> extra_trip_cost }}</td>
                                             <td>{{ $tripRoute -> total_cost }}</td>
                                             <td>{{$tripRoute->user->name}}</td>
-                                         
+
                                             <td>
                                                 <a href="{{url('/vms')}}/tripRoutes/{{$tripRoute->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
@@ -190,7 +190,7 @@
 @stop
 @section('addScripts')
     <script>
-       
+
         $(document).ready(function(){
             $('button.frm_del_vClassification_submit').click(function(){
                 var clickedButton = $(this);
@@ -211,14 +211,14 @@
                     }
                 });
             });
-          
-            $('#going_distance,#incoming_distance,#price_for_liter,#consumption_rate').change(function(){               
+
+            $('#going_distance,#incoming_distance,#price_for_liter,#consumption_rate').change(function(){
                 var going_distance      = ($('#going_distance').val());
                 var price_for_liter     = ($('#price_for_liter').val());
                 var consumption_rate    = ($('#consumption_rate').val());
                 calculateTrip(going_distance, price_for_liter, consumption_rate)
-               
-            });   
+
+            });
         });
 
         function calculateTrip(goingDistance, litrePrice, consumptionRate){
@@ -251,6 +251,6 @@
                 }
             }
         }
-        
+
     </script>
 @endsection
