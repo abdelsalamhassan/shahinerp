@@ -502,7 +502,8 @@ class NoticesController extends Controller
             }
         }
         if($notice->pdf_path){
-            return Storage::download($notice->pdf_path,'einvoice_notice_'.$notice->serial_number.'.pdf');
+            return Storage::response($notice->pdf_path,'einvoice_notice_'.$notice->serial_number.'.pdf');
+//            return Storage::download($notice->pdf_path,'einvoice_notice_'.$notice->serial_number.'.pdf');
         }
         abort(404);
     }

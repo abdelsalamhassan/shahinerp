@@ -531,7 +531,8 @@ class InvoicesController extends Controller
             }
         }
         if($invoice->pdf_path){
-            return Storage::download($invoice->pdf_path,'einvoice_'.$invoice->serial_number.'.pdf');
+            return Storage::response($invoice->pdf_path,'einvoice_'.$invoice->serial_number.'.pdf');
+//            return Storage::download($invoice->pdf_path,'einvoice_'.$invoice->serial_number.'.pdf');
         }
         abort(404);
     }
