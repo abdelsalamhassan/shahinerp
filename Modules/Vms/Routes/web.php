@@ -401,14 +401,40 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
 
    // Route::post('/supplier_report' , 'VehicleReportController@supplierReport');
 
-
-
-
     /*Worksop Open Balances*/
     //<editor-fold>
     Route::get('OpenBalances','VehicleController@openBalances');
     Route::post('OpenBalances','VehicleController@uploadOpenBalances');
     //</editor-fold>
+
+
+    /*--------------    Start Trip Routes    ----------------*/
+
+    /*--------------    Start Locations Routes    ----------------*/
+    Route::get('locations','LocationController@index');
+    Route::post('locations','LocationController@store');
+    /*--------------    end Locations Routes      ----------------*/
+    Route::get('tripRoutes','TripRouteController@index');
+    Route::post('tripRoutes','TripRouteController@store');
+    Route::get('tripRoutes/{tripRoute}/edit','TripRouteController@edit');
+    Route::put('tripRoutes/{tripRoute}','TripRouteController@update');
+    Route::delete('tripRoutes/{tripRoute}', 'TripController@destroy');
+    /*--------------     Start Routes Routes    ----------------*/
+    Route::get('trips','TripController@index');
+    Route::post('trips','TripController@store');
+    Route::get('trips/{trip}','TripController@show');
+    Route::get('trips/{trip}/edit','TripController@edit');
+    Route::delete('trips/{tripItem}/deleteItem', 'TripController@deleteItem');
+    Route::put('trips/{trip}','TripController@update');
+
+    Route::post('trips/getProject','TripController@getProjects')->name('trips.getProject');
+    Route::post('trips/totalCost','TripController@totalCost');
+    Route::post('trips/{trip}/addTripItems','TripController@tripItem');
+    Route::post('trips/{trip}/save','TripController@saveTrip');
+    /*--------------     end Routes Routes      ----------------*/
+
+
+    /*--------------    End Trip Routes    ----------------*/
 
 
 });
