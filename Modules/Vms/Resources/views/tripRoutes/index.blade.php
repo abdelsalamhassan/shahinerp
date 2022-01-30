@@ -41,7 +41,7 @@
                                     <select name="end_location" id="end_location" class="select2 form-control optional" >
                                         <option value=""></option>
                                         @forelse($locations as $location)
-                                            <option value="{{$location->id}}" @if($location->id == old('start_location')) selected @endif>{{$location->location_name_ar}}--{{ $location->city->city_name_ar }}</option>
+                                            <option value="{{$location->id}}" @if($location->id == old('end_location')) selected @endif>{{$location->location_name_ar}}--{{ $location->city->city_name_ar }}</option>
                                         @empty
                                         @endforelse
                                     </select>
@@ -77,7 +77,7 @@
                                 </div>
                                 <div class="form-group col-md-2">
                                     <label class="control-label mb-10 text-left" for="extra_trip_cost"> سعر الطن</label>
-                                    <input name="extra_trip_cost" id="extra_trip_cost" type="number" class="form-control input-sm" step="0.01" value="{{ old('extra_cost') }}" required >
+                                    <input name="extra_trip_cost" id="extra_trip_cost" type="number" class="form-control input-sm" step="0.01" value="{{ old('extra_trip_cost') }}" required >
                                 </div>     
                                 <div class="form-group col-md-3">
                                     <label class="control-label mb-10 text-left" for="extra_cost"> تكلفة إضافية (10%)</label>

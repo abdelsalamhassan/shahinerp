@@ -17,7 +17,7 @@ class TripController extends Controller
 {
     public function index()
     {
-        if(!Auth::user()->hasPermission('Vehicle Trip','Read') && !Auth::user()->hasPermission('Vehicle Trip','Create')){
+        if(!Auth::user()->hasPermission('Vehicle Trips','Read') && !Auth::user()->hasPermission('Vehicle Trips','Create')){
             abort(403);
         }
         $pageTitle = 'الرحلات';
@@ -36,7 +36,7 @@ class TripController extends Controller
 
     public function store(Request $request)
     {
-        if(!Auth::user()->hasPermission('Vehicle Trip','Create')){
+        if(!Auth::user()->hasPermission('Vehicle Trips','Create')){
             abort(403);
         }
         $request->validate([
@@ -86,7 +86,7 @@ class TripController extends Controller
 
     public function show(Trip $trip)
     {
-        if(!Auth::user()->hasPermission('Vehicle Trip','Read')){
+        if(!Auth::user()->hasPermission('Vehicle Trips','Read')){
             abort(403);
         }
         $pageTitle = '';
@@ -96,7 +96,7 @@ class TripController extends Controller
     }
     public function getProjects(Request $request)
     {
-        if(!Auth::user()->hasPermission('Vehicle Trip','Read')){
+        if(!Auth::user()->hasPermission('Vehicle Trips','Read')){
             abort(403);
         }
         $search = $request->search;
@@ -114,7 +114,7 @@ class TripController extends Controller
 
     public function edit(Trip $trip)
     {
-        if(!Auth::user()->hasPermission('Vehicle Trip','Read')){
+        if(!Auth::user()->hasPermission('Vehicle Trips','Read')){
             abort(403);
         }
         $pageTitle = '';
@@ -127,7 +127,7 @@ class TripController extends Controller
 
     public function update(Request $request, Trip $trip)
     {
-        if(!Auth::user()->hasPermission('Vehicle Trip','Update')){
+        if(!Auth::user()->hasPermission('Vehicle Trips','Update')){
             abort(403);
         }
         if($trip->saved_by)
@@ -184,7 +184,7 @@ class TripController extends Controller
    
     public function tripItem(Request $request , Trip $trip)
     {
-       if(!Auth::user()->hasPermission('Vehicle Trip','Create')){
+       if(!Auth::user()->hasPermission('Vehicle Trips','Create')){
             abort(403);
         }
         $request->validate([
@@ -232,7 +232,7 @@ class TripController extends Controller
     }
     public function saveTrip(Trip $trip )
     {
-        if(!Auth::user()->hasPermission('Vehicle Trip','Create')){
+        if(!Auth::user()->hasPermission('Vehicle Trips','Create')){
             abort(403);
         }
          // How to make it in same query
@@ -258,7 +258,7 @@ class TripController extends Controller
     }
     public function deleteItem(TripItem $tripItem )
     {
-        if(!Auth::user()->hasPermission('Vehicle Trip','Delete')){
+        if(!Auth::user()->hasPermission('Vehicle Trips','Delete')){
             abort(403);
         }
         if($tripItem->trip->saved_by )

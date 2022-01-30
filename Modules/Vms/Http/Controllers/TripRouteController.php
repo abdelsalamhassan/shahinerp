@@ -17,7 +17,7 @@ class TripRouteController extends Controller
      */
     public function index()
     {
-        if(!Auth::user()->hasPermission('Vehicle TripRoute','Read') && !Auth::user()->hasPermission('Vehicle TripRoute','Create')){
+        if(!Auth::user()->hasPermission('Vehicle TripRoutes','Read') && !Auth::user()->hasPermission('Vehicle TripRoutes','Create')){
             abort(403);
         }
         
@@ -43,7 +43,7 @@ class TripRouteController extends Controller
      */
     public function store(Request $request)
     {
-        if(!Auth::user()->hasPermission('Vehicle TripRoute','Create')){
+        if(!Auth::user()->hasPermission('Vehicle TripRoutes','Create')){
             abort(403);
         }
        
@@ -94,10 +94,6 @@ class TripRouteController extends Controller
         }else{
               return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة']);
         }
-        
-
-
-
     }
 
     /**
@@ -115,9 +111,14 @@ class TripRouteController extends Controller
      * @param int $id
      * @return Response
      */
-    public function edit($id)
+    public function edit(Route $tripRoute)
     {
-        return view('vms::edit');
+        if(!Auth::user()->hasPermission('Vehicle TripRoutes','Read')){
+            abort(403);
+        }
+        $pageTitle = '';
+        $locations = Location::with('city')->get();
+        return view('vms::tripRoutes.edit', compact('pageTitle', 'locations','tripRoute'));
     }
 
     /**
@@ -126,9 +127,59 @@ class TripRouteController extends Controller
      * @param int $id
      * @return Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, Route $tripRoute)
     {
-        //
+        if(!Auth::user()->hasPermission('Vehicle TripRoutes','Update')){
+            abort(403);
+        }
+       
+        $request->validate([
+            'start_location'      => "required|integer|unique:routes,start_location,{$tripRoute->id},id,end_location,{$request['end_location']}",
+            'end_location'        => "required|integer|unique:routes,end_location,{$tripRoute->id},id,start_location,{$request['start_location']}",
+            'going_distance'      => 'required|gt:0',
+            'incoming_distance'   => 'required|gt:0',
+            'total_distance'      => 'required|gt:0',
+            'price_for_liter'     => 'required|gt:0',
+            'total_liter'         => 'required|gt:0',
+            'normal_trip_cost'    => 'required|gt:0',
+            'consumption_rate'    => 'required|gt:0',
+            'extra_cost'          => 'required|gt:0',
+            'rounding_value'      => 'required|gt:0',
+            'extra_trip_cost'     => 'required|gt:0',
+            'total_cost'          => 'required|gt:0',
+        ]);
+        if($request->end_location == $request->start_location)
+        {
+            return back()->withErrors(['error_msg'=>'لا يمكن اختيار نفس الموقع للبداية والنهاية']);
+        }
+
+        $total_distance = $request->going_distance  + $request->incoming_distance;
+        $total_liter    = ((  $total_distance /$request->consumption_rate ) * $request->price_for_liter);
+        $extra_cost     =  $total_liter *0.1;
+        $rounding_value =  round(5.00 - fmod($total_liter* 1.1 , 5),2);
+        $total_cost     = round( $total_liter* 1.1 +  $rounding_value ) ;
+
+        $tripRoute-> start_location    = $request->start_location ;
+        $tripRoute-> end_location      = $request->end_location  ;
+        $tripRoute-> going_distance    = $request->going_distance  ;
+        $tripRoute-> incoming_distance = $request->incoming_distance ;
+        $tripRoute-> total_distance    = $total_distance;
+        $tripRoute-> price_for_liter   = $request->price_for_liter;
+        $tripRoute-> consumption_rate  = $request->consumption_rate ;
+        $tripRoute-> total_liter       =   $total_liter;
+        $tripRoute-> extra_cost        =  $extra_cost;
+        $tripRoute-> rounding_value    =  $rounding_value;
+        $tripRoute->normal_trip_cost    = $request->normal_trip_cost ;
+        $tripRoute->extra_trip_cost    = $request->extra_trip_cost ;
+        $tripRoute->total_cost         = $total_cost;
+        $tripRoute->added_by           = Auth::id();
+        //    dd( $tripRoute);
+        if($tripRoute->save()){
+           return redirect(url('vms/tripRoutes'))->with('success_msg','تمت عملية الإضافة بنجاح');
+        }else{
+              return back()->withErrors(['error_msg'=>'فشلت عملية الإضافة']);
+        }
+        
     }
 
     /**
