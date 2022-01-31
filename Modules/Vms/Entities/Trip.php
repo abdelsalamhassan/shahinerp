@@ -2,6 +2,7 @@
 
 namespace Modules\Vms\Entities;
 
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Vms\Entities\Route;
 use Modules\Vms\Entities\Vehicle;
 use Modules\Management\Entities\User;
@@ -10,6 +11,7 @@ use Modules\Vms\Entities\VehicleDriver;
 
 class Trip extends Model
 {
+    use SoftDeletes;
     protected $fillable = [
         'trip_date',
         'vehicle_driver_id',

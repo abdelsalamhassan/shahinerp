@@ -3,6 +3,7 @@
 namespace Modules\Vms\Entities;
 
 use App\City;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Vms\Entities\Trip;
 use Modules\Vms\Entities\Routes;
 use Modules\Vms\Entities\TripItem;
@@ -11,6 +12,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Location extends Model
 {
+    use SoftDeletes;
     protected $fillable = [
         'city_id',
         'location_name_ar',

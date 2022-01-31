@@ -2,6 +2,7 @@
 
 namespace Modules\Vms\Entities;
 
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Vms\Entities\Location;
 use Modules\Vms\Entities\TripItem;
 use Modules\Management\Entities\User;
@@ -9,6 +10,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Route extends Model
 {
+    use SoftDeletes;
     protected $fillable = [
         'start_location',
         'end_location',
