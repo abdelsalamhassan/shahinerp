@@ -6,9 +6,10 @@
 
 namespace App;
 
+use Modules\Vms\Entities\Location;
+use Modules\Management\Entities\User;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Modules\Management\Entities\User;
 
 
 class City extends Model
@@ -40,5 +41,8 @@ class City extends Model
 	public function addresses()
 	{
 		return $this->hasMany(Address::class);
+	}
+	public function locations(){
+		return $this->hasMany(Location::class,'city_id');
 	}
 }

@@ -2,19 +2,23 @@
 
 namespace Modules\Vms\Entities;
 
-use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use function ltrim;
-use Modules\Vms\Entities\Vehicle;
-use Modules\Management\Entities\User;
 use function str_pad;
 use const STR_PAD_LEFT;
+use Modules\Vms\Entities\Trip;
+use Modules\Vms\Entities\Vehicle;
+use Modules\Management\Entities\User;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class VehicleDriver extends Model
 {
     use SoftDeletes;
     protected $fillable = ['employee_id','employee_name_ar','employee_name_en','employee_mobile_number','employee_identity','added_by'];
 
+    public function trips(){
+        return $this->hasMany(Trip::class ,'vehicle_driver_id');
+    }
     public function vehicle(){
         return $this->belongsTo(Vehicle::class);
     }
