@@ -21,6 +21,7 @@ class CreateRoutesTable extends Migration
             $table->decimal('incoming_distance');
             $table->decimal('total_distance');
             $table->decimal('price_for_liter');
+            $table->boolean('is_diesel')->default(true);
             $table->decimal('consumption_rate');
             $table->decimal('total_liter');
             $table->decimal('extra_cost')->comment('add 10% for total trip');
