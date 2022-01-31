@@ -104,8 +104,10 @@
     "Einvoice Cities" : " المدن  ",
     "Einvoice PaymentTerm" : "شروط الدفع",
     "Einvoice PaymentType" : " طرق الدفع ",
-    "Einvoice Notices" : " الإشعارات "
-
+    "Einvoice Notices" : " الإشعارات ",
+    "Vehicle Trips"     : "الرحلات",
+    "Vehicle TripRoutes" :"مسار الرحلات",
+    "Vehicle Locations"  : "مواقع الرحلات"
 
 
 }
