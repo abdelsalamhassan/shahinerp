@@ -149,12 +149,14 @@
                                                          <i class="fa fa-folder-open"></i>
                                                      </button>
                                                  </a>
+                                                 @if ($trip->saved_by)
                                                  <a href="{{url('/vms')}}/trips/print/{{$trip->id}}">
                                                
                                                     <button class="btn btn-primary btn-icon-anim btn-square btn-xsm ">
                                                         <i class="fa icon-printer"></i>
                                                     </button>
                                                 </a>
+                                                @endif
                                                  @if (!$trip->saved_by)
                                                 <a href="{{url('/vms')}}/trips/{{$trip->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">

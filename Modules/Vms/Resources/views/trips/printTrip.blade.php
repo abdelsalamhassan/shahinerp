@@ -211,15 +211,15 @@
         </thead>
         <tbody>
                     @forelse($tripIssue as $issue)
-                        <tr>
-                            @forelse($issue->tripItems as $detail)
-                            <td class="tbl_td">{{$issue->route->endLocation->location_name_en}}</td>
-                            <td class="tbl_td">{{$detail->project->project_number}}</td>
-                            <td class="tbl_td">{{$detail->cargo_weight}}</td>
-                            <td class="tbl_td">{{$detail->cargo_cost}}</td>
-                            @empty
-                    @endforelse
-                        </tr>
+                       @forelse($issue->tripItems as $detail)
+                            <tr>   
+                                    <td class="tbl_td">{{$issue->route->endLocation->location_name_en}}</td>
+                                    <td class="tbl_td">{{$detail->project->project_number}}</td>
+                                    <td class="tbl_td">{{$detail->cargo_weight}}</td>
+                                    <td class="tbl_td">{{$detail->cargo_cost}}</td>   
+                            </tr>
+                        @empty
+                        @endforelse
                     @empty
                     @endforelse
 

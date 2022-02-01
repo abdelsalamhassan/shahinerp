@@ -274,7 +274,8 @@ class TripController extends Controller
     public function printTrip(Trip $trip)
     {
         $pageTitle = '';
-       $tripIssue = $trip->with('route.endLocation','vehicleDriver','vehicle' ,'tripItems.project')->get();
+        // dd($trip);
+       $tripIssue = Trip::where('id' , $trip->id)->with('route.endLocation','vehicleDriver','vehicle' ,'tripItems.project')->get();
     //    dd(  $tripIssue);
        return view('vms::trips.printTrip',compact('pageTitle','tripIssue'));
      
