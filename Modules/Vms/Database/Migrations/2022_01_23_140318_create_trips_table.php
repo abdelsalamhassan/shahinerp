@@ -21,6 +21,7 @@ class CreateTripsTable extends Migration
             $table->decimal('total_weight');
             $table->decimal('total_cost')->nullable();
             $table->string('notes')->nullable();
+            $table->string('attachment')->nullable();
             $table->integer('route_id')->unsigned();
             $table->integer('added_by')->unsigned();
             $table->integer('saved_by')->unsigned()->nullable();

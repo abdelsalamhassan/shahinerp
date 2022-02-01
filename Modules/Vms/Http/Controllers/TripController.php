@@ -45,7 +45,8 @@ class TripController extends Controller
             'vehicle_driver_id' => 'required|integer|exists:vehicle_drivers,id',
             'vehicle_id' => 'required|integer|exists:vehicles,id',
             'total_weight' => 'required|numeric|min:0.001',
-            'route_id' => 'required|integer|exists:routes,id'
+            'route_id' => 'required|integer|exists:routes,id',
+            // 'attachment' => 'nullable|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:5000',
         ]);
 
         $trip = new Trip();
@@ -68,9 +69,17 @@ class TripController extends Controller
             $costBigTwenty = $total_weight - 20;
             $total_cost = ($costBigTwenty * $trip->route->extra_trip_cost) + $trip->route->normal_trip_cost + $trip->route->total_cost;
         }
-
         $trip->total_cost = $total_cost;
+        if ($request->hasFile('attachment')) {
+            $filePath = $request->file('attachment')->store('public/trip_attachments');
 
+            if ($filePath) {
+                $trip->attachment = $filePath;
+            } else {
+                return back()->withErrors(['error_msg' => 'فشلت عملية إضافة المرفق']);
+            }
+        } 
+        // dd($request->all);
         if ($trip->save()) {
             return redirect(url('vms/trips/' . $trip->id))->with('success_msg', 'تمت عملية إضافة رحلة بنجاح');
         } else {
@@ -156,9 +165,16 @@ class TripController extends Controller
             $costBigTwenty = $total_weight - 20;
             $total_cost = ($costBigTwenty * $trip->route->extra_trip_cost) + $trip->route->normal_trip_cost + $trip->route->total_cost;
         }
-
         $trip->total_cost = $total_cost;
+        if ($request->hasFile('attachment')) {
+            $filePath = $request->file('attachment')->store('public/trip_attachments');
 
+            if ($filePath) {
+                $trip->attachment = $filePath;
+            } else {
+                return back()->withErrors(['error_msg' => 'فشلت عملية إضافة المرفق']);
+            }
+        } 
         if ($trip->save()) {
             return redirect(url('vms/trips'))->with('success_msg', 'تمت عملية التعديل بنجاح');
         } else {
@@ -255,4 +271,12 @@ class TripController extends Controller
         }
     }
 
+    public function printTrip(Trip $trip)
+    {
+        $pageTitle = '';
+       $tripIssue = $trip->with('route.endLocation','vehicleDriver','vehicle' ,'tripItems.project')->get();
+    //    dd(  $tripIssue);
+       return view('vms::trips.printTrip',compact('pageTitle','tripIssue'));
+     
+    }
 }

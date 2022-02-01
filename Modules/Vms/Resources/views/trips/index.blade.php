@@ -14,7 +14,7 @@
                         <h6 class="panel-title txt-dark">مسار الرحلة</h6>
                     </div>
                     <div class="pull-right">
-                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
+                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1">
                             <i class="zmdi zmdi-chevron-down"></i>
                             <i class="zmdi zmdi-chevron-up"></i>
                         </a>
@@ -24,7 +24,7 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form action="{{url('/vms')}}/trips" method="post">
+                            <form action="{{url('/vms')}}/trips" method="post" enctype="multipart/form-data">
                                 @csrf
                                 <div class="form-group col-md-4">
                                     <label class="control-label mb-10 text-left" for="trip_date"> تاريخ الرحلة </label>
@@ -70,13 +70,23 @@
                                         @endforelse
                                     </select>
                                 </div>
-
+                               
                                 <div class="form-group col-md-4">
                                     <label class="control-label mb-10 text-left" for="notes"> الملاحظات </label>
                                     <input name="notes" id="notice" type="text" class="form-control input-sm" value="{{ old('notes') }}">
                                 </div>
+                                <div class="form-group col-md-4">
+                                    <label class="control-label mb-10ext-right">    {{__('maintenance::maintenance.choose')}}</label>
+                                    <div class="fileinput fileinput-new input-group" data-provides="fileinput">
+                                        <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
+                                        <span class="input-group-addon fileupload btn btn-info btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">    {{__('maintenance::maintenance.choose')}} </span>
+                                            <input type="file" name="attachment" value="{{old('attachment')}}" >
+                                        </span> <a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text">     {{__('maintenance::maintenance.remove')}}</span></a>
+                                    </div>
+                                </div>
 
-                                <div class="form-group  pt-30 col-md-2">
+
+                                <div class="form-group  pt-25 col-md-2">
                                     <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.add')}}</button>
                                 </div>
                             </form>
@@ -139,12 +149,19 @@
                                                          <i class="fa fa-folder-open"></i>
                                                      </button>
                                                  </a>
+                                                 <a href="{{url('/vms')}}/trips/print/{{$trip->id}}">
+                                               
+                                                    <button class="btn btn-primary btn-icon-anim btn-square btn-xsm ">
+                                                        <i class="fa icon-printer"></i>
+                                                    </button>
+                                                </a>
                                                  @if (!$trip->saved_by)
                                                 <a href="{{url('/vms')}}/trips/{{$trip->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
+                                                
 
                                                     <form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/trips/{{$trip->id}}">
                                                         @csrf

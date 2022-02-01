@@ -24,7 +24,7 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form action="{{url('/vms')}}/trips/{{$trip->id}}" method="post" ">
+                            <form action="{{url('/vms')}}/trips/{{$trip->id}}" method="post" enctype="multipart/form-data">
                                 @csrf 
                                 @method('PUT')
                                 <div class="form-group col-md-4">
@@ -75,7 +75,15 @@
                                     <label class="control-label mb-10 text-left" for="notes"> الملاحظات </label>
                                     <input name="notes" id="notice" type="text" class="form-control input-sm" value="{{ $trip->notes }}">
                                 </div>
-    
+                                <div class="form-group col-md-4">
+                                    <label class="control-label mb-10ext-right">    {{__('maintenance::maintenance.choose')}}</label>
+                                    <div class="fileinput fileinput-new input-group" data-provides="fileinput">
+                                        <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
+                                        <span class="input-group-addon fileupload btn btn-info btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">    {{__('maintenance::maintenance.choose')}} </span>
+                                            <input type="file" name="attachment" value="{{old('attachment')}}" >
+                                        </span> <a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text">     {{__('maintenance::maintenance.remove')}}</span></a>
+                                    </div>
+                                </div>
                                 <div class="form-group  pt-30 col-md-2">
                                     <button type="submit" class="btn btn-primary btn-icon-anim">edit</button>
                                 </div>
