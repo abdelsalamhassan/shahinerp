@@ -98,7 +98,7 @@ class InvoicesController extends Controller
             'company_id'                => 'required|integer|exists:companies,id',
             'customer_id'               => 'required|integer|exists:customers,id',
             'salesman_id'               => 'nullable|integer|exists:salesmen,id',
-            'alpha_serial_number'       => 'nullable|string|max:190',//required
+            'alpha_serial_number'       => "nullable|string|max:190|unique:invoices,alpha_serial_number,NULL,id,company_id,{$request["company_id"]}",//required
             'issue_date'                => 'required|date',
             'supply_date'               => 'nullable|date',
             'salesman2_id'              => 'nullable|integer|exists:salesmen,id',
