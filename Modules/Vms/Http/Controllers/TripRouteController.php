@@ -58,6 +58,7 @@ class TripRouteController extends Controller
             'normal_trip_cost'    => 'required|numeric|min:0.01',
             'consumption_rate'    => 'required|numeric|min:0.01',
             'extra_cost'          => 'required|numeric|min:0.01',
+            'extra_cost_value'          => 'required|numeric|min:0.01',
             'rounding_value'      => 'required|numeric|min:0.01',
             'extra_trip_cost'     => 'required|numeric|min:0.01',
             'total_cost'          => 'required|numeric|min:0.01',
@@ -67,11 +68,13 @@ class TripRouteController extends Controller
             return back()->withErrors(['error_msg'=>'لا يمكن اختيار نفس الموقع للبداية والنهاية']);
         }
 
-        $total_distance = $request->going_distance  + $request->incoming_distance;
-        $total_liter    = ((  $total_distance /$request->consumption_rate ) * $request->price_for_liter);
-        $extra_cost     =  $total_liter *0.1;
-        $rounding_value =  round(5.00 - fmod($total_liter* 1.1 , 5),2);
-        $total_cost     = round( $total_liter* 1.1 +  $rounding_value ) ;
+        $total_distance  = $request->going_distance  + $request->incoming_distance;
+        $total_liter      = ((  $total_distance /$request->consumption_rate ) * $request->price_for_liter);
+        $extra_cost_value = ($request -> extra_cost_value)/100;
+        $extra_cost       =  $total_liter * $extra_cost_value;
+
+        $rounding_value =  round(5.00 - fmod($total_liter* (1 + $extra_cost_value) , 5),2); //(1 + $extra_cost_value) Total percentage 100% = 100/100 = 1 ,$extra_cost_value 
+        $total_cost     = round( $total_liter* (1 + $extra_cost_value)+  $rounding_value ) ;
 
         $tripRoute = new Route();
         $tripRoute-> start_location    = $request->start_location ;
@@ -82,13 +85,15 @@ class TripRouteController extends Controller
         $tripRoute-> price_for_liter   = $request->price_for_liter;
         $tripRoute-> consumption_rate  = $request->consumption_rate ;
         $tripRoute-> total_liter       =   $total_liter;
+        $tripRoute-> extra_cost_value  =   $request->extra_cost_value;
         $tripRoute-> extra_cost        =  $extra_cost;
+        $tripRoute-> extra_cost_value  =  $extra_cost_value;
         $tripRoute-> rounding_value    =  $rounding_value;
         $tripRoute->normal_trip_cost    = $request->normal_trip_cost ;
         $tripRoute->extra_trip_cost    = $request->extra_trip_cost ;
         $tripRoute->total_cost         = $total_cost;
         $tripRoute->added_by           = Auth::id();
-        //    dd( $tripRoute);
+        // dd( $tripRoute );
         if($tripRoute->save()){
            return back()->with('success_msg','تمت عملية الإضافة بنجاح');
         }else{
@@ -144,6 +149,7 @@ class TripRouteController extends Controller
             'normal_trip_cost'    => 'required|numeric|min:0.01',
             'consumption_rate'    => 'required|numeric|min:0.01',
             'extra_cost'          => 'required|numeric|min:0.01',
+            'extra_cost_value'    => 'required|numeric|min:0.01',
             'rounding_value'      => 'required|numeric|min:0.01',
             'extra_trip_cost'     => 'required|numeric|min:0.01',
             'total_cost'          => 'required|numeric|min:0.01',
@@ -155,9 +161,10 @@ class TripRouteController extends Controller
 
         $total_distance = $request->going_distance  + $request->incoming_distance;
         $total_liter    = ((  $total_distance /$request->consumption_rate ) * $request->price_for_liter);
-        $extra_cost     =  $total_liter *0.1;
-        $rounding_value =  round(5.00 - fmod($total_liter* 1.1 , 5),2);
-        $total_cost     = round( $total_liter* 1.1 +  $rounding_value ) ;
+        $extra_cost_value = ($request -> extra_cost_value)/100;
+        $extra_cost     =  $total_liter *$extra_cost_value;
+        $rounding_value =  round(5.00 - fmod($total_liter* (1 + $extra_cost_value) , 5),2);
+        $total_cost     = round( $total_liter* ( 1 + $extra_cost_value ) +  $rounding_value ) ;
 
         $tripRoute-> start_location    = $request->start_location ;
         $tripRoute-> end_location      = $request->end_location  ;
@@ -167,7 +174,9 @@ class TripRouteController extends Controller
         $tripRoute-> price_for_liter   = $request->price_for_liter;
         $tripRoute-> consumption_rate  = $request->consumption_rate ;
         $tripRoute-> total_liter       =   $total_liter;
+        $tripRoute-> extra_cost_value  = $request->extra_cost_value;
         $tripRoute-> extra_cost        =  $extra_cost;
+        $tripRoute-> extra_cost_value  =  $extra_cost_value;
         $tripRoute-> rounding_value    =  $rounding_value;
         $tripRoute->normal_trip_cost    = $request->normal_trip_cost ;
         $tripRoute->extra_trip_cost    = $request->extra_trip_cost ;
