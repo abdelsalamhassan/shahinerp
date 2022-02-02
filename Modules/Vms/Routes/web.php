@@ -432,6 +432,7 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     Route::post('trips/{trip}/addTripItems','TripController@tripItem');
     Route::post('trips/{trip}/save','TripController@saveTrip');
     Route::get('trips/print/{trip}','TripController@printTrip');
+    Route::post('trips/{trip}/upload','TripController@uploadTripAttachment');
     /*--------------     end Routes Routes      ----------------*/
 
 

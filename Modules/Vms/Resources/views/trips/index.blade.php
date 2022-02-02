@@ -75,17 +75,7 @@
                                     <label class="control-label mb-10 text-left" for="notes"> الملاحظات </label>
                                     <input name="notes" id="notice" type="text" class="form-control input-sm" value="{{ old('notes') }}">
                                 </div>
-                                <div class="form-group col-md-4">
-                                    <label class="control-label mb-10ext-right">    {{__('maintenance::maintenance.choose')}}</label>
-                                    <div class="fileinput fileinput-new input-group" data-provides="fileinput">
-                                        <div class="form-control" data-trigger="fileinput"> <i class="glyphicon glyphicon-file fileinput-exists"></i> <span class="fileinput-filename"></span></div>
-                                        <span class="input-group-addon fileupload btn btn-info btn-anim btn-file"><i class="fa fa-upload"></i> <span class="fileinput-new btn-text">    {{__('maintenance::maintenance.choose')}} </span>
-                                            <input type="file" name="attachment" value="{{old('attachment')}}" >
-                                        </span> <a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput"><i class="fa fa-trash"></i><span class="btn-text">     {{__('maintenance::maintenance.remove')}}</span></a>
-                                    </div>
-                                </div>
-
-
+                               
                                 <div class="form-group  pt-25 col-md-2">
                                     <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.add')}}</button>
                                 </div>
@@ -156,6 +146,9 @@
                                                         <i class="fa icon-printer"></i>
                                                     </button>
                                                 </a>
+                                                <button class="btn btn-default btn-icon-anim btn-square btn-xsm" onclick="uploadTripAttachment('{{$trip->id}}')">
+                                                    <i class="fa fa-upload"></i>
+                                                </button>
                                                 @endif
                                                  @if (!$trip->saved_by)
                                                 <a href="{{url('/vms')}}/trips/{{$trip->id}}/edit">
@@ -188,6 +181,47 @@
     </div>
     <!-- /DataTable Row -->
     @stop
+    <div id="trip_attachment_modal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+        <div class="modal-dialog bd-example-modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                    <h5 class="modal-title"> مرفق الرحلة </h5>
+                </div>
+                <div class="modal-body">
+                    <form id="add_trip_attachment" method="post" action="" enctype="multipart/form-data">
+                        @csrf
+                        <div class="form-group">
+                            <label class="control-label mb-10 text-left">{{__('vms::vehicle.attachment')}}</label>
+                            <div class="fileinput fileinput-new input-group" data-provides="fileinput">
+                                <div class="form-control" data-trigger="fileinput">
+                                    <i class="glyphicon glyphicon-file fileinput-exists"></i>
+                                    <span class="fileinput-filename"></span>
+                                </div>
+                                <span class="input-group-addon fileupload btn btn-default btn-anim btn-file">
+                                    <i class="fa fa-upload"></i>
+                                    <span class="fileinput-new btn-text">{{__('vms::vehicle.choose_file')}}</span>
+                                    <span class="fileinput-exists btn-text">{{__('vms::vehicle.change')}}</span>
+                                    <input type="file" name="attachment" id="add_trip_attachment" />
+                                </span>
+                                <a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput">
+                                    <i class="fa fa-trash"></i>
+                                    <span class="btn-text">{{__('vms::vehicle.delete')}}</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary btn-icon-anim">إضافة المرفق</button>
+                        </div>
+                    </form>
+                    </table>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     @section('addScripts')
         <script>
@@ -212,5 +246,10 @@
                     });
                 });
             });
+            function uploadTripAttachment(trip_id) {
+            action_url = sys_base_url+'/vms/trips/'+trip_id+'/upload';
+            $('form#add_trip_attachment').attr('action',action_url);
+            $('div#trip_attachment_modal').modal();
+        }
         </script>
     @endsection

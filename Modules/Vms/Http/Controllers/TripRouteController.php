@@ -58,7 +58,7 @@ class TripRouteController extends Controller
             'normal_trip_cost'    => 'required|numeric|min:0.01',
             'consumption_rate'    => 'required|numeric|min:0.01',
             'extra_cost'          => 'required|numeric|min:0.01',
-            'extra_cost_value'          => 'required|numeric|min:0.01',
+            'extra_cost_value'    => 'required|numeric|min:0.01',
             'rounding_value'      => 'required|numeric|min:0.01',
             'extra_trip_cost'     => 'required|numeric|min:0.01',
             'total_cost'          => 'required|numeric|min:0.01',
@@ -87,7 +87,7 @@ class TripRouteController extends Controller
         $tripRoute-> total_liter       =   $total_liter;
         $tripRoute-> extra_cost_value  =   $request->extra_cost_value;
         $tripRoute-> extra_cost        =  $extra_cost;
-        $tripRoute-> extra_cost_value  =  $extra_cost_value;
+        $tripRoute-> extra_cost_value  =  $request -> extra_cost_value;
         $tripRoute-> rounding_value    =  $rounding_value;
         $tripRoute->normal_trip_cost    = $request->normal_trip_cost ;
         $tripRoute->extra_trip_cost    = $request->extra_trip_cost ;
@@ -123,6 +123,7 @@ class TripRouteController extends Controller
         }
         $pageTitle = '';
         $locations = Location::with('city')->get();
+        // dd($tripRoute);
         return view('vms::tripRoutes.edit', compact('pageTitle', 'locations','tripRoute'));
     }
 
@@ -150,6 +151,7 @@ class TripRouteController extends Controller
             'consumption_rate'    => 'required|numeric|min:0.01',
             'extra_cost'          => 'required|numeric|min:0.01',
             'extra_cost_value'    => 'required|numeric|min:0.01',
+            'extra_cost_value'    => 'required|numeric|min:0.01',
             'rounding_value'      => 'required|numeric|min:0.01',
             'extra_trip_cost'     => 'required|numeric|min:0.01',
             'total_cost'          => 'required|numeric|min:0.01',
@@ -176,7 +178,7 @@ class TripRouteController extends Controller
         $tripRoute-> total_liter       =   $total_liter;
         $tripRoute-> extra_cost_value  = $request->extra_cost_value;
         $tripRoute-> extra_cost        =  $extra_cost;
-        $tripRoute-> extra_cost_value  =  $extra_cost_value;
+        $tripRoute-> extra_cost_value  =  $request -> extra_cost_value;
         $tripRoute-> rounding_value    =  $rounding_value;
         $tripRoute->normal_trip_cost    = $request->normal_trip_cost ;
         $tripRoute->extra_trip_cost    = $request->extra_trip_cost ;

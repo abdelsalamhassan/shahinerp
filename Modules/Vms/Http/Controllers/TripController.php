@@ -166,15 +166,15 @@ class TripController extends Controller
             $total_cost = ($costBigTwenty * $trip->route->extra_trip_cost) + $trip->route->normal_trip_cost + $trip->route->total_cost;
         }
         $trip->total_cost = $total_cost;
-        if ($request->hasFile('attachment')) {
-            $filePath = $request->file('attachment')->store('public/trip_attachments');
+        // if ($request->hasFile('attachment')) {
+        //     $filePath = $request->file('attachment')->store('public/trip_attachments');
 
-            if ($filePath) {
-                $trip->attachment = $filePath;
-            } else {
-                return back()->withErrors(['error_msg' => 'فشلت عملية إضافة المرفق']);
-            }
-        } 
+        //     if ($filePath) {
+        //         $trip->attachment = $filePath;
+        //     } else {
+        //         return back()->withErrors(['error_msg' => 'فشلت عملية إضافة المرفق']);
+        //     }
+        // } 
         if ($trip->save()) {
             return redirect(url('vms/trips'))->with('success_msg', 'تمت عملية التعديل بنجاح');
         } else {
@@ -279,5 +279,30 @@ class TripController extends Controller
     //    dd(  $tripIssue);
        return view('vms::trips.printTrip',compact('pageTitle','tripIssue'));
      
+    }
+    public function uploadTripAttachment(Request $request, Trip $trip)
+    {
+        if(!Auth::user()->hasPermission('Vehicle Trips','Update')){
+            abort(403);
+        }
+        $request->validate([
+            'attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048'
+        ]);
+
+        // if($trip->attachment){
+        //     return back()->withErrors(['error_msg'=>'تم رفع المرفق سابقا']);
+        // }
+
+        $filePath = $request->file('attachment')->store('public/trip_attachments');
+        if(!$filePath){
+            return back()->withErrors(['error_msg'=>'فشلت عملية رفع الملف المرفق']);
+        }
+
+        $trip->attachment = $filePath;
+        if($trip->save()){
+            return back()->with('success_msg','تمت عملية إرفاق الملف بنجاح');
+        }else{
+            return back()->withErrors(['error_msg'=>'فشلت عملية إضافة المرفق']);
+        }
     }
 }
