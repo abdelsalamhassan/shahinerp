@@ -70,12 +70,12 @@
                                         @endforelse
                                     </select>
                                 </div>
-                               
+
                                 <div class="form-group col-md-4">
                                     <label class="control-label mb-10 text-left" for="notes"> الملاحظات </label>
                                     <input name="notes" id="notice" type="text" class="form-control input-sm" value="{{ old('notes') }}">
                                 </div>
-                               
+
                                 <div class="form-group  pt-25 col-md-2">
                                     <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.add')}}</button>
                                 </div>
@@ -139,24 +139,33 @@
                                                          <i class="fa fa-folder-open"></i>
                                                      </button>
                                                  </a>
-                                                 @if ($trip->saved_by)
+                                                 @if($trip->saved_by)
                                                  <a href="{{url('/vms')}}/trips/print/{{$trip->id}}">
-                                               
+
                                                     <button class="btn btn-primary btn-icon-anim btn-square btn-xsm ">
                                                         <i class="fa icon-printer"></i>
                                                     </button>
                                                 </a>
-                                                <button class="btn btn-default btn-icon-anim btn-square btn-xsm" onclick="uploadTripAttachment('{{$trip->id}}')">
-                                                    <i class="fa fa-upload"></i>
-                                                </button>
+                                                    @if(Auth::user()->groups()->where('group_name','System Administrator')->count() || !$trip->attachment)
+                                                    <button class="btn btn-default btn-icon-anim btn-square btn-xsm" onclick="uploadTripAttachment('{{$trip->id}}')">
+                                                        <i class="fa fa-upload"></i>
+                                                    </button>
+                                                    @endif
+                                                    @if($trip->attachment)
+                                                        <a href="{{url('/vms')}}/trips/{{$trip->id}}/download">
+                                                            <button class="btn btn-primary btn-icon-anim btn-square btn-xsm">
+                                                                <i class="fa fa-download"></i>
+                                                            </button>
+                                                        </a>
+                                                    @endif
                                                 @endif
-                                                 @if (!$trip->saved_by)
+                                                @if (!$trip->saved_by)
                                                 <a href="{{url('/vms')}}/trips/{{$trip->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
-                                                
+
 
                                                     <form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/trips/{{$trip->id}}">
                                                         @csrf
@@ -214,7 +223,6 @@
                             <button type="submit" class="btn btn-primary btn-icon-anim">إضافة المرفق</button>
                         </div>
                     </form>
-                    </table>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
