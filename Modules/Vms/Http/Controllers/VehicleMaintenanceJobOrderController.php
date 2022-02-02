@@ -387,7 +387,7 @@ class VehicleMaintenanceJobOrderController extends Controller
         if(!$filePath){
             return back()->withErrors(['error_msg'=>'فشلت عملية رفع الملف المرفق']);
         }
-        `
+
         $card->job_order_attachment = $filePath;
         if($card->save()){
             return back()->with('success_msg','تمت عملية إرفاق الملف بنجاح');
