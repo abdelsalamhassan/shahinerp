@@ -3,6 +3,7 @@
 namespace Modules\Vms\Entities;
 
 use App\InventoryProject;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Vms\Entities\Trip;
 use Modules\Vms\Entities\Routes;
 use Modules\Management\Entities\User;
@@ -10,6 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class TripItem extends Model
 {
+    use SoftDeletes;
     protected $fillable = [
         'trip_id',
         'cargo_cost',

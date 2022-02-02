@@ -21,8 +21,10 @@ class CreateRoutesTable extends Migration
             $table->decimal('incoming_distance');
             $table->decimal('total_distance');
             $table->decimal('price_for_liter');
+            $table->boolean('is_diesel')->default(true);
             $table->decimal('consumption_rate');
             $table->decimal('total_liter');
+            $table->decimal('extra_cost_value');
             $table->decimal('extra_cost')->comment('add 10% for total trip');
             $table->decimal('rounding_value')->comment('round to closer 5');
             $table->decimal('total_cost')->comment(' (total_distance/consumption_rate)*price_for_liter + extra_cost(10%) + rounding_value');

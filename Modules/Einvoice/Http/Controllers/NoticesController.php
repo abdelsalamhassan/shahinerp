@@ -104,7 +104,7 @@ class NoticesController extends Controller
         $request->validate([
             'invoice_id'            => 'required|integer|exists:invoices,id',
             'credit_type_id'        => 'required|integer|exists:credit_types,id',
-            'alpha_serial_number'   => 'nullable|string|max:190',//required
+            'alpha_serial_number'   => "nullable|string|max:190|unique:notices,alpha_serial_number,NULL,id,company_id,{$invoice->company_id}",//required
             'issue_date'            => 'required|date',
             'supply_date'           => 'nullable|date',
             'notice_payment_types'           => [
@@ -502,7 +502,8 @@ class NoticesController extends Controller
             }
         }
         if($notice->pdf_path){
-            return Storage::download($notice->pdf_path,'einvoice_notice_'.$notice->serial_number.'.pdf');
+            return Storage::response($notice->pdf_path,'einvoice_notice_'.$notice->serial_number.'.pdf');
+//            return Storage::download($notice->pdf_path,'einvoice_notice_'.$notice->serial_number.'.pdf');
         }
         abort(404);
     }

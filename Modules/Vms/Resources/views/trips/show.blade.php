@@ -5,7 +5,7 @@
 @endsection --}}
 
 @section('pageContent')
-   
+
     <!-- Form Row -->
     <div class="row">
         <div class="col-md-12">
@@ -34,7 +34,7 @@
                                     <div class="row">
                                         <div class="form-group col-md-4">
                                             <label class="control-label mb-10 text-left"> رقم المشروع </label>
-                                            <select name="project_id" id="project_id"style="direction: ltr">
+                                            <select name="project_id" id="project_id"style="direction: ltr" required>
                                                 <option value="">-- Select Project --</option>
                                                 {{-- @forelse($projects as $project)
                                                     <option value="{{$project->id}}" @if($project->id == old('project_id')) selected @endif>
@@ -43,11 +43,11 @@
                                                     @empty
                                                 @endforelse --}}
                                             </select>
-                                         
+
                                         </div>
                                         <div class="form-group col-md-3">
                                             <label class="control-label mb-10 text-left" for="cargo_weight">وزن الحمولة للمشروع</label>
-                                            <input name="cargo_weight" id="cargo_weight" type="text"   class="form-control input-sm" value="{{ old('cargo_weight') }}">
+                                            <input name="cargo_weight" id="cargo_weight" type="number" min="0.01" step="0.01" class="form-control input-sm" value="{{ old('cargo_weight') }}" required>
                                         </div>
                                         <div class="form-group pt-30 mb-2">
                                             <button type="submit" class="btn btn-primary btn-icon btn-icon-anim">
@@ -119,7 +119,7 @@
                                     @empty
                                     @endforelse
                                         {{-- @endif --}}
-                                  
+
                                     </tbody>
                                 </table>
                             </div>
@@ -128,10 +128,10 @@
                         <h6>{{__('إجمالى قيمة الحمولة')}} {{$totalCostProject}} {{__('vms::vehicle.sar')}}</h6>
                         <hr class="light-grey-hr" />
                         <div class="row">
-                        
+
                             @if (!$trip->saved_by)
                                 <div class="col-sm-4 text-center">
-                                    <form class="inline-block" style="width: 75%;" method="post" 
+                                    <form class="inline-block" style="width: 75%;" method="post"
                                         action="{{url('/vms')}}/trips/{{$trip->id}}/save">
                                         @csrf
                                         <button type="submit" class="btn btn-primary btn-sm btn-icon btn-icon-anim">
@@ -141,26 +141,26 @@
                                     </form>
                                 </div>
                             @endif
-                           
+
                     </div>
                 </div>
             </div>
         </div>
     </div>
     <!-- /DataTable Row -->
-   
 
-   
+
+
 @endsection
 
  @section('addCustomScripts')
- 
+
     <script>
         var CSRF_TOKEN = $('meta[name="csrf-token"]').attr('content');
             $(document).ready(function(){
 
                 $("#project_id").select2({
-                    ajax: { 
+                    ajax: {
                     url: "{{route('trips.getProject')}}",
                     type: "post",
                     dataType: 'json',
@@ -182,7 +182,7 @@
                 });
 
             });
-   
+
         $(document).ready(function(){
             $('button.frm_del_vClassification_submit').click(function(){
                 var clickedButton = $(this);
@@ -205,6 +205,6 @@
             });
         });
 
-      
+
     </script>
-@endsection 
+@endsection

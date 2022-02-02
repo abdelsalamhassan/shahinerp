@@ -416,6 +416,9 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     /*--------------    end Locations Routes      ----------------*/
     Route::get('tripRoutes','TripRouteController@index');
     Route::post('tripRoutes','TripRouteController@store');
+    Route::get('tripRoutes/{tripRoute}/edit','TripRouteController@edit');
+    Route::put('tripRoutes/{tripRoute}','TripRouteController@update');
+    Route::delete('tripRoutes/{tripRoute}', 'TripController@destroy');
     /*--------------     Start Routes Routes    ----------------*/
     Route::get('trips','TripController@index');
     Route::post('trips','TripController@store');
@@ -428,6 +431,8 @@ Route::prefix('vms')->middleware(['auth','isActive'])->group(function() {
     Route::post('trips/totalCost','TripController@totalCost');
     Route::post('trips/{trip}/addTripItems','TripController@tripItem');
     Route::post('trips/{trip}/save','TripController@saveTrip');
+    Route::get('trips/print/{trip}','TripController@printTrip');
+    Route::post('trips/{trip}/upload','TripController@uploadTripAttachment');
     /*--------------     end Routes Routes      ----------------*/
 
 
