@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar">
 <head>
-    <title>Purchase Request</title>
+    <title> Trip </title>
     <style>
         @page {
             size: A4;
@@ -143,7 +143,16 @@
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> قيمة الديزل </p>
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"> </p>
             </th>
-            
+            <th class="second_head_table" style="text-align:center;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> قيمة الرحلة </p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"> </p>
+            </th>
+            <th class="second_head_table" style="text-align:center;">
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> التكلفة الكلية للرحلة  </p>
+                <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"> </p>
+            </th>
+           
+           
             <th class="second_head_table" style="text-align:center;">
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> الوزن   </p>
                 <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"> </p>
@@ -165,8 +174,11 @@
                   <tr>
                     <td class="tbl_td">{{$issue->vehicleDriver->employee_id}}</td>
                     <td class="tbl_td">{{$issue->vehicleDriver->employee_name_ar}}</td>
-                     <td class="tbl_td">{{$issue->total_weight}}</td>
-                     <td class="tbl_td">{{$issue->route->total_cost}} Ton</td>
+                    <td class="tbl_td">{{$issue->route->total_cost}} SAR</td>
+                    <td class="tbl_td">{{ ($issue->total_cost) - ($issue->route->total_cost) }} SAR</td>
+                     <td class="tbl_td">{{$issue->total_cost}} SAR</td>
+                     
+                     <td class="tbl_td">{{$issue->total_weight}} Ton</td>
                      <td class="tbl_td">{{$issue->route->total_distance}} KM</td>
                      <td class="tbl_td">{{$issue->trip_date}}</td>
                   </tr>
