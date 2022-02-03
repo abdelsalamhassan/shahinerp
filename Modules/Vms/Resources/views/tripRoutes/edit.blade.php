@@ -64,7 +64,12 @@
                             </div>
                             <div class="form-group col-md-3">
                                 <label class="control-label mb-10 text-left" for="consumption_rate">معدل الإستهلاك( لتر/كيلو ) </label>
-                                <input name="consumption_rate" id="consumption_rate" type="number" class="form-control input-sm" value="{{ $tripRoute->consumption_rate }}" required >
+                                <input name="consumption_rate" id="consumption_rate" type="number"step="0.01" class="form-control input-sm" value="{{ $tripRoute->consumption_rate }}" required >
+                            </div>
+                            <div class="form-group col-md-2">
+                                <label class="control-label mb-10 text-left" for="extra_cost_value">نسبة القيمة الإضافية</label>
+                                <input name="extra_cost_value" id="extra_cost_value" type="number" class="form-control input-sm" 
+                                value="{{ $tripRoute->extra_cost_value }}" required >
                             </div>
                             <div class="form-group col-md-2">
                                 <label class="control-label mb-10 text-left" for="total_liter"> إجمالى سعر الليترات</label>
@@ -80,8 +85,8 @@
                                 <input name="extra_trip_cost" id="extra_trip_cost" type="number" class="form-control input-sm" step="0.01" value="{{ $tripRoute->extra_trip_cost }}" required >
                             </div>     
                             <div class="form-group col-md-3">
-                                <label class="control-label mb-10 text-left" for="extra_cost"> تكلفة إضافية (10%)</label>
-                                <input name="extra_cost" id="extra_cost" type="number" class="form-control input-sm" value="{{ $tripRoute->consumption_rate }}" required readonly>
+                                <label class="control-label mb-10 text-left" for="extra_cost"> تكلفة إضافية </label>
+                                <input name="extra_cost" id="extra_cost" type="number" class="form-control input-sm" value="{{ $tripRoute->extra_cost }}" required readonly>
                             </div>
                             <div class="form-group col-md-3">
                                 <label class="control-label mb-10 text-left" for="rounding_value"> التقريب(أقرب 5 ريال) </label>
@@ -129,16 +134,18 @@
                 });
             });
           
-            $('#going_distance,#incoming_distance,#price_for_liter,#consumption_rate').change(function(){               
+            $('#going_distance,#incoming_distance,#price_for_liter,#consumption_rate,#extra_cost_value').change(function(){               
                 var going_distance      = ($('#going_distance').val());
                 var price_for_liter     = ($('#price_for_liter').val());
                 var consumption_rate    = ($('#consumption_rate').val());
-                calculateTrip(going_distance, price_for_liter, consumption_rate)
+                var extra_cost_value    = ($('#extra_cost_value').val());
+
+                calculateTrip(going_distance, price_for_liter, consumption_rate,extra_cost_value)
                
             });   
         });
 
-        function calculateTrip(goingDistance, litrePrice, consumptionRate){
+        function calculateTrip(goingDistance, litrePrice, consumptionRate, extraCost){
             if(goingDistance.length > 0 ){
                 let goingDistanceVal    = parseFloat(goingDistance)
                 if(!isNaN(goingDistanceVal)){
@@ -148,15 +155,16 @@
                     $('#incoming_distance').val(returnDist.toFixed(2));
                     $('#total_distance').val(totDistance.toFixed(2));
 
-                    if(litrePrice.length> 0 && consumptionRate.length> 0){
+                    if(litrePrice.length> 0 && consumptionRate.length> 0 && extraCost.length > 0 ){
                         let litrePriceVal       = parseFloat(litrePrice)
                         let consumptionRateVal  = parseFloat(consumptionRate)
+                        let extraCostValue      = parseFloat(extraCost/100)
 
-                        if(!isNaN(litrePriceVal) && !isNaN(consumptionRateVal)){
+                        if(!isNaN(litrePriceVal) && !isNaN(consumptionRateVal)&& !isNaN(extraCostValue)){
                             let totDistanceLitersCost   = parseFloat((totDistance/consumptionRateVal)*litrePriceVal);
-                            let totCostPlusTenPercent   = (totDistanceLitersCost*1.1);
+                            let totCostPlusTenPercent   = (totDistanceLitersCost*( 1 + extraCostValue) );
                             let rounding_value          = ( 5.00-(totCostPlusTenPercent)%5);
-                            let costTenPercent          = (totDistanceLitersCost * 0.1);
+                            let costTenPercent          = (totDistanceLitersCost *extraCostValue );
                             let totalCost               = (parseFloat(totCostPlusTenPercent)+parseFloat(rounding_value));
                             // sadasasdasd
                             $('#total_liter').val(totDistanceLitersCost.toFixed(2));
