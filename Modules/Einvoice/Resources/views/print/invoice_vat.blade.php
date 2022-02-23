@@ -100,6 +100,22 @@
                             <td class="info txt_right">{{date('Y/m/d',strtotime($invoice->supply_date))}}</td>
                             <td class="info txt_right ">:تاريخ التوريد </td>
                         </tr>
+                        @if($invoice->po_number)
+                            <tr style="width:60%;border-collapse:collapse;height:40px;border:2px solid;">
+                                <td class="info ">Purchase Order Number:</td>
+                                <td class="info">{{$invoice->po_number}}</td>
+                                <td class="info txt_right">{{$invoice->po_number}}</td>
+                                <td class="info txt_right ">:رقم أمر الشراء </td>
+                            </tr>
+                        @endif
+                        @if($invoice->fabrication_number)
+                            <tr style="width:60%;border-collapse:collapse;height:40px;border:2px solid;">
+                                <td class="info ">Contract Number:</td>
+                                <td class="info">{{$invoice->fabrication_number}}</td>
+                                <td class="info txt_right">{{$invoice->fabrication_number}}</td>
+                                <td class="info txt_right ">:رقم العقد </td>
+                            </tr>
+                        @endif
                     </table>
                 </div>
                 <div style="width: 35%;float:right;text-align: center;padding-top:20px;">
