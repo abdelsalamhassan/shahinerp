@@ -225,6 +225,45 @@ class InvoicesController extends Controller
         return view('einvoice::invoices.show',compact('invoice','services','products','currencies','pageTitle','amount_in_wrods'));
     }
 
+    public function calculateInvoiceItem(Request $request, Invoice $invoice)
+    {
+        if(!$request->ajax()){
+            abort(404);
+        }
+        if (!Auth::user()->hasPermission('Einvoice Invoices', 'Create')) {
+            abort(403);
+        }
+        $request->validate([
+            'quantity'                  => 'required|numeric|min:0.0001',
+            'unit_price'                => 'required|numeric|min:0.0001',
+            'total_discount'            => 'required|numeric|min:0',
+            'vat_percentage'            => 'required|numeric|min:0',
+            'currency_rate'             => 'required|numeric|min:0.0001'
+        ]);
+        $total_amount              = floatval(round($request->quantity * $request->unit_price,4));
+        $total_amount_no_vat       = floatval(round($total_amount - $request->total_discount,4));
+        $vat_amount_in_orig_curr   = floatval(round($total_amount_no_vat * $request->vat_percentage / 100.00,4));
+        $vat_amount_in_vat_curr    = floatval(round($total_amount_no_vat * $request->vat_percentage / 100.00 * $request->currency_rate,4));
+        $total_amount_with_vat     = floatval(round($total_amount_no_vat + $vat_amount_in_orig_curr,4));
+
+        return response()->json([
+            'status'    => 1,
+            'message'   => '',
+            'data'      => [
+                'quantity'                  => $request->quantity,
+                'unit_price'                => $request->unit_price,
+                'total_discount'            => $request->total_discount,
+                'vat_percentage'            => $request->vat_percentage,
+                'currency_rate'             => $request->currency_rate,
+                'total_amount'              => $total_amount,
+                'total_amount_no_vat'       => $total_amount_no_vat,
+                'vat_amount_in_orig_curr'   => $vat_amount_in_orig_curr,
+                'vat_amount_in_vat_curr'    => $vat_amount_in_vat_curr,
+                'total_amount_with_vat'     => $total_amount_with_vat
+            ]
+        ]);
+    }
+
     public function addInvoiceItem(Request $request, Invoice $invoice)
     {
         if (!Auth::user()->hasPermission('Einvoice Invoices', 'Create')) {
