@@ -1156,7 +1156,7 @@ class VehicleController extends Controller
     }
 
     public function getVehicleAttachments(Request $request){
-        if(!Auth::user()->hasPermission('Vehicles Data','Read')){
+        if(!Auth::user()->hasPermission('Vehicles Data Attachments','Read')){
             abort(403);
         }
         if($request->ajax()){
@@ -1187,7 +1187,7 @@ class VehicleController extends Controller
     }
 
     public function addVehicleAttachment(Request $request){
-        if(!Auth::user()->hasPermission('Vehicles Data','Create')){
+        if(!Auth::user()->hasPermission('Vehicles Data Attachments','Create')){
             abort(403);
         }
         if($request->ajax()){
@@ -1234,7 +1234,7 @@ class VehicleController extends Controller
     }
 
     public function downloadVehicleAttachment($vehicle_attachment_id){
-        if(!Auth::user()->hasPermission('Vehicles Data','Read')){
+        if(!Auth::user()->hasPermission('Vehicles Data Attachments','Read')){
             abort(403);
         }
         $vehicleAttachment = VehicleAttachment::find($vehicle_attachment_id);
