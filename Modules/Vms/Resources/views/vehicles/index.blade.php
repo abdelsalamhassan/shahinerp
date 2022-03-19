@@ -6,7 +6,7 @@
 
 @section('pageContent')
 
-    @if(Auth::user()->id != 5)
+    @if(Auth::user()->hasPermission('Vehicles Data','Create'))
     <!-- Form Row -->
     <div class="row">
         <div class="col-md-12">
