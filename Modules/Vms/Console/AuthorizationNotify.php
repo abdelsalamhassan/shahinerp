@@ -53,8 +53,7 @@ class AuthorizationNotify extends Command
         $mailList = [
             'adeeb-a@alshahin.com',
             'hr1@alshahinmail.com',
-            'hr10@alshahinmail.com',
-            'admin@admin.com'
+            'hr10@alshahinmail.com'
         ];
         $usersList      = User::whereIn('email',$mailList)->get();
         $authorizations = Authorization::where('is_cancelled','=',false)->whereRaw('end_date < ADDDATE( CURDATE( ) , INTERVAL 30 DAY) and CURDATE( ) < end_date')->get();//CURDATE( )
