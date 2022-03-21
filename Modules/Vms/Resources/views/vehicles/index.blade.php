@@ -646,9 +646,9 @@
                                                                     <button class="btn_vehicle_keys btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="مفاتيح المركبة">
                                                                         <i class="fa fa-key"></i>
                                                                     </button>
-                                                                    <button class="btn_vehicle_authorizations btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="التفاويض على المركبة">
+<!--                                                                    <button class="btn_vehicle_authorizations btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="التفاويض على المركبة">
                                                                         <i class="fa fa-file-text"></i>
-                                                                    </button>
+                                                                    </button>-->
                                                                     {{--<button class="btn_vehicle_history btn btn-primary btn-icon-anim btn-square btn-xsm" data-toggle="tooltip" title="سجل التعديلات">
 																		<i class="fa fa-history"></i>
 																	</button>--}}
