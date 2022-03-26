@@ -392,7 +392,7 @@ class InvoicesController extends Controller
 
         $item->invoice->total_amount          -= $item->total_amount;
         $item->invoice->total_discount        -= $item->total_discount;
-        $item->invoice->discount_percentage    = round($item->invoice->total_discount / $item->invoice->total_amount * 100.00,4);
+        $item->invoice->discount_percentage    = $item->invoice->total_amount>0?round($item->invoice->total_discount / $item->invoice->total_amount * 100.00,4):0;
         $item->invoice->total_amount_no_vat   -= $item->total_amount_no_vat;
         $item->invoice->vat_amount            -= $item->vat_amount;
         $item->invoice->total_amount_with_vat -= $item->total_amount_with_vat;
