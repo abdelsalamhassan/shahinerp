@@ -40,7 +40,7 @@
             var vatPercent      = parseFloat($('#vat_percentage').val());//($(this).val()).toFixed(2)
             var currencyRate    = parseFloat($('#currency_rate').val());//($(this).val()).toFixed(2)
             var discount        = parseFloat($('#total_discount').val());//($(this).val()).toFixed(2)
-            if(!isNaN(quantity) && !isNaN(unitPriceNoVat) && !isNaN(vatPercent) && !isNaN(currencyRate) && !isNaN(discount) && quantity > 0 && unitPriceNoVat >= 0 && vatPercent >= 0 && currencyRate >= 0 && discount >= 0){
+            if(!isNaN(quantity) && !isNaN(unitPriceNoVat) && !isNaN(vatPercent) && !isNaN(currencyRate) && !isNaN(discount) && quantity > 0 && unitPriceNoVat > 0 && vatPercent >= 0 && currencyRate >= 0 && discount >= 0){
                 $('#quantity').val(quantity.toFixed(4));
                 $('#unit_price').val(unitPriceNoVat.toFixed(4));
                 $('#vat_percentage').val(vatPercent.toFixed(4));
@@ -80,9 +80,10 @@
                         $('div#collapse_1').unblock();
                     }
                 });
-            }else{
-                showError('{{__('vms::vehicle.error')}}','{{__('vms::vehicle.data_error')}}')
             }
+            /*else{
+                showError('{{__('vms::vehicle.error')}}','{{__('vms::vehicle.data_error')}}')
+            }*/
         });
 
         $('button.frm_del_vClassification_submit').click(function () {
