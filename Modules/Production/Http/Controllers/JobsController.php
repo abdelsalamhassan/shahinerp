@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Modules\Production\Entities\Job;
+use Modules\Strumis\Entities\Contract;
 
 class JobsController extends Controller
 {
@@ -15,10 +16,10 @@ class JobsController extends Controller
      */
     public function index()
     {
-        $vModels        = Job::all();
-        $pageTitle      = 'طراز المركبات';
-        $vTrademarks    = VehicleTrademark::all();
-        return view('production::index');
+        $contracts  = Contract::latest()->get();
+        $jobs       = Job::with('contract.customer')->latest();
+        $pageTitle  = 'Jobs';
+        return view('production::jobs.index',compact('pageTitle','contracts','jobs'));
     }
 
     /**

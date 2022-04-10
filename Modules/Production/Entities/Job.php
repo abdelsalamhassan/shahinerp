@@ -11,6 +11,6 @@ class Job extends Model
 
     public function contract()
     {
-        return $this->belongsTo(Contract::class,);
+        return $this->belongsTo(Contract::class,'project_id','ContractID');
     }
 }
