@@ -69,40 +69,51 @@ class TeklaFilesController extends Controller
      */
     public function show($id)
     {
+        $project_data   = [];
+        $pieces_data    = [];
+        $attributes     = [];
+        $attributesIdxs = [];
         echo '<pre>';
         //tekla/xjFiMhpubLODtuv9lYhZG3cUDQPCL71l9vLErjyj.txt
         $path =  storage_path('app/tekla/xjFiMhpubLODtuv9lYhZG3cUDQPCL71l9vLErjyj.txt');
         $fp = new \SplFileObject($path);
+        $fp->seek(6);
+        /*
+         * Read Project Data
+         * */
         $fp->seek(10);
-//        echo $fp->ftell()." : ".$fp->current();
-
+        /*
+         * Read Pieces Attribute
+         * */
         $row = $fp->current();
-        echo $row;
-        $data = sscanf($row,'%s%s%s%s%s%s%s');
-//        $data = sscanf($row,'%s%u%s%s%u%f%f');
-        print_r($data);
-        /*while(!$fp->eof()){
-            $row = $fp->current();
-            echo $row;
-//            $exploded = explode('\t',$row);
-//            print_r($exploded);
-            $fp->next();
-        }*/
-        dd($fp);
-        $fp = fopen($path,'r') or die ("can't open file");
-        dd($fp);
-        while ($s = fgets($fp,1024)) {
-//            echo $s;
-//            echo '<br />';
-            // an associative array with keys "title", "author", and "publication_year"
-            $fields = unpack('A25MARK/A14QTY./A4NAME',$s);
-            print_r($fields);
-            // a function to do something with the fields
-//            process_fields($fields);
+        $attributes = sscanf($row,'%s%s%s%s%s%s%s');
+        foreach ($attributes as $attribute){
+            $attributesIdxs[$attribute] = strpos($row,$attribute);
         }
-        fclose($fp) or die("can't close file");
+        $fp->seek(12);
+//        dd($attributes,$attributesIdxs);
+        while(!$fp->eof()){
+            $row = $fp->current();
+            if(
+                stripos($row,'===')===false && stripos($row,'TEKLA STRUCTURES')===false &&
+                stripos($row,'CLIENT')===false && stripos($row,'JOB NO')===false && stripos($row,'PROJECT')===false &&
+                stripos($row,'MARK')===false && stripos($row,'QTY')===false
+            ){
+                //Read Piece Data
+                $pieces_data[] = [
+                    $attributes[0]=>trim(substr($row,$attributesIdxs[$attributes[0]],$attributesIdxs[$attributes[1]]-$attributesIdxs[$attributes[0]])),
+                    $attributes[1]=>trim(substr($row,$attributesIdxs[$attributes[1]],$attributesIdxs[$attributes[2]]-$attributesIdxs[$attributes[1]])),
+                    $attributes[2]=>trim(substr($row,$attributesIdxs[$attributes[2]],$attributesIdxs[$attributes[3]]-$attributesIdxs[$attributes[2]])),
+                    $attributes[3]=>trim(substr($row,$attributesIdxs[$attributes[3]],$attributesIdxs[$attributes[4]]-$attributesIdxs[$attributes[3]])),
+                    $attributes[4]=>trim(substr($row,$attributesIdxs[$attributes[4]],$attributesIdxs[$attributes[5]]-$attributesIdxs[$attributes[4]])),
+                    $attributes[5]=>trim(substr($row,$attributesIdxs[$attributes[5]],$attributesIdxs[$attributes[6]]-$attributesIdxs[$attributes[5]])),
+                    $attributes[6]=>trim(substr($row,$attributesIdxs[$attributes[6]]))
+                ];
 
-//        return view('production::show');
+            }
+            $fp->next();
+        }
+        dd($pieces_data);
     }
 
     /**
