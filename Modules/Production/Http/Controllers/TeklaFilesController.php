@@ -69,14 +69,25 @@ class TeklaFilesController extends Controller
      */
     public function show($id)
     {
-        echo "<pre>";
+        echo '<pre>';
         //tekla/xjFiMhpubLODtuv9lYhZG3cUDQPCL71l9vLErjyj.txt
         $path =  storage_path('app/tekla/xjFiMhpubLODtuv9lYhZG3cUDQPCL71l9vLErjyj.txt');
-        $fp = File::get($path);
-        foreach ($fp as $row){
+        $fp = new \SplFileObject($path);
+        $fp->seek(10);
+//        echo $fp->ftell()." : ".$fp->current();
 
+        $row = $fp->current();
+        echo $row;
+        $data = sscanf($row,'%s%s%s%s%s%s%s');
+//        $data = sscanf($row,'%s%u%s%s%u%f%f');
+        print_r($data);
+        /*while(!$fp->eof()){
+            $row = $fp->current();
             echo $row;
-        }
+//            $exploded = explode('\t',$row);
+//            print_r($exploded);
+            $fp->next();
+        }*/
         dd($fp);
         $fp = fopen($path,'r') or die ("can't open file");
         dd($fp);
