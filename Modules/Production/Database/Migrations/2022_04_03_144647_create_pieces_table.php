@@ -17,6 +17,7 @@ class CreatePiecesTable extends Migration
             $table->increments('id');
 
             $table->integer('mark_id')->unsigned();
+            $table->integer('status_id')->unsigned();
 
             $table->dateTime('fit_up_receive_date')->nullable()->default(null);
             $table->integer('fit_up_receive_by')->unsigned()->nullable()->default(null);
@@ -61,6 +62,8 @@ class CreatePiecesTable extends Migration
             $table->timestamps();
             $table->softDeletes();
 
+            $table->foreign('mark_id')->references('id')->on('piece_marks');
+            $table->foreign('status_id')->references('id')->on('statuses');
             $table->foreign('created_by')->references('id')->on('users');
             $table->foreign('updated_by')->references('id')->on('users');
 

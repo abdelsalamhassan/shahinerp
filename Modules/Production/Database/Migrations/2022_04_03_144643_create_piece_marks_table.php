@@ -15,6 +15,8 @@ class CreatePieceMarksTable extends Migration
     {
         Schema::create('piece_marks', function (Blueprint $table) {
             $table->increments('id');
+            $table->integer('tekla_file_id')->unsigned();
+            $table->boolean('is_confirmed')->default(false);
             $table->integer('building_id')->unsigned();
             $table->integer('profile_name_id')->unsigned();
             $table->integer('profile_size_id')->unsigned();
@@ -31,6 +33,7 @@ class CreatePieceMarksTable extends Migration
             $table->foreign('created_by')->references('id')->on('users');
             $table->foreign('updated_by')->references('id')->on('users');
             $table->foreign('building_id')->references('id')->on('buildings');
+            $table->foreign('tekla_file_id')->references('id')->on('tekla_files');
             $table->unique(['building_id','name']);
         });
     }

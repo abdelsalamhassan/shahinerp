@@ -4,9 +4,14 @@ namespace Modules\Production\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Modules\Management\Entities\User;
 
 class TeklaFile extends Model
 {
     use SoftDeletes;
-    protected $fillable = [];
+    protected $guarded = [];
+
+    public function user(){
+        return $this->belongsTo(User::class,'created_by');
+    }
 }
