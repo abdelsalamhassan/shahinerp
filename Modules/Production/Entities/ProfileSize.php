@@ -8,5 +8,5 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class ProfileSize extends Model
 {
     use SoftDeletes;
-    protected $fillable = [];
+    protected $guarded = [];
 }

@@ -4,9 +4,29 @@ namespace Modules\Production\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Modules\Management\Entities\User;
 
 class Building extends Model
 {
     use SoftDeletes;
-    protected $fillable = [];
+    protected $guarded = [];
+
+    public function zone()
+    {
+        return $this->belongsTo(Zone::class);
+    }
+
+    public function teklaFiles()
+    {
+        return $this->hasMany(TeklaFile::class);
+    }
+
+    public function user(){
+        return $this->belongsTo(User::class,'created_by');
+    }
+
+    public function pieceMarks()
+    {
+        return $this->hasMany(PieceMark::class);
+    }
 }

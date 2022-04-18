@@ -6,8 +6,12 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
+use Modules\Production\Entities\Building;
+use Modules\Production\Entities\Job;
 use Modules\Production\Entities\TeklaFile;
+use Modules\Production\Entities\Zone;
 use Modules\Strumis\Entities\Contract;
 
 class TeklaFilesController extends Controller
@@ -19,10 +23,10 @@ class TeklaFilesController extends Controller
     public function index()
     {
         $pageTitle  = 'AMI Assembly List Files';
-        $dataFiles  = TeklaFile::latest()->get();
-//        $strumisContracts = Contract::latest()->limit(50)->get();
+        $dataFiles  = TeklaFile::with(['user','building.zone.job.contract'])->latest()->get();
+        $strumisContracts = Contract::latest()->get();
 //        dd($strumisContracts);
-        return view('production::files.index',compact(['pageTitle','dataFiles']));//,'strumisContracts'
+        return view('production::files.index',compact(['pageTitle','dataFiles','strumisContracts']));
     }
 
     /**
@@ -44,6 +48,9 @@ class TeklaFilesController extends Controller
     {
 //        dd($request->file('tekla_file'));
         $request->validate([
+            'contract_id'       => 'required|integer|exists:Contract,ContractID',
+            'zone_name'         => 'required|string|max:190',
+            'building_name'     => 'required|string|max:190',
             'tekla_file'        => 'required|file|max:1024',
             'tekla_file_notes'  => 'string|nullable'
         ]);
@@ -53,15 +60,41 @@ class TeklaFilesController extends Controller
         if(!$filePath){
             return back()->withErrors(['error_msg'=>'Failed To Store Data File']);
         }
-        $dataFile = new TeklaFile([
-            'original_file_name'=> $request->file('tekla_file')->getClientOriginalName(),
-            'file_path'         => $filePath,
-            'notes'             => $request->tekla_file_notes,
-            'created_by'        => Auth::user()->id
-        ]);
-        if($dataFile->save()){
+
+        DB::beginTransaction();
+        try{
+            $job = Job::where('project_id', $request->contract_id)->first()?:Job::create([
+                'project_id'    => $request->contract_id,
+                'created_by'    => auth()->id(),
+            ]);
+            $zone = Zone::where([
+                ['job_id', '=', $job->id],
+                ['name'  , '=', $request->zone_name],
+            ])->first()?:Zone::create([
+                'job_id'        => $job->id,
+                'name'          => $request->zone_name,
+                'created_by'    => auth()->id()
+            ]);
+            $building = Building::where([
+                ['zone_id', '=', $zone->id],
+                ['name'   , '=', $request->building_name],
+            ])->first()?:Building::create([
+                'zone_id'       => $zone->id,
+                'name'          => $request->building_name,
+                'created_by'    => auth()->id()
+            ]);
+            $dataFile = new TeklaFile([
+                'building_id'       => $building->id,
+                'original_file_name'=> $request->file('tekla_file')->getClientOriginalName(),
+                'file_path'         => $filePath,
+                'notes'             => $request->tekla_file_notes,
+                'created_by'        => auth()->id()
+            ]);
+            $dataFile->save();
+            DB::commit();
             return back()->with('success_msg','Data File Has Been Uploaded Successfully');
-        }else{
+        }catch (Exception $e){
+            DB::rollBack();
             return back()->withErrors(['error_msg'=>'Failed To Upload Data File']);
         }
     }
@@ -71,17 +104,15 @@ class TeklaFilesController extends Controller
      * @param int $id
      * @return Response
      */
-    public function show($id)
+    public function show($id){
+
+    }
+
+    public function process(TeklaFile $file)
     {
-        $fileData = [];
-        $project_data   = [];
+        $fileData       = [];
         $pieces_data    = [];
-        $attributes     = [];
-        $attributesIdxs = [];
-        echo '<pre>';
-        //tekla/xjFiMhpubLODtuv9lYhZG3cUDQPCL71l9vLErjyj.txt
-//        $path =  storage_path('app/tekla/xjFiMhpubLODtuv9lYhZG3cUDQPCL71l9vLErjyj.txt');
-        $path =  storage_path('app/tekla/CJHWGgHtT3ZGt66I2ss9Yo0mjar3DoZhloZH0HPa.txt');
+        $path           = storage_path('app/'.$file->file_path);
         $fp = new \SplFileObject($path);
         $fp->seek(7);
         /*
@@ -101,12 +132,8 @@ class TeklaFilesController extends Controller
          * Read Pieces Attribute
          * */
         $row = $fp->current();
-        $attributes = sscanf($row,'%s%s%s%s%s%s%s');
-        foreach ($attributes as $attribute){
-            $attributesIdxs[$attribute] = strpos($row,$attribute);
-        }
+        $fileData['attributes'] = sscanf($row,'%s%s%s%s%s%s%s');
         $fp->seek(12);
-//        dd($attributes,$attributesIdxs);
         while(!$fp->eof()){
             $row = $fp->current();
             if(
@@ -115,9 +142,7 @@ class TeklaFilesController extends Controller
                 stripos($row,'===')===false && stripos($row,'TEKLA STRUCTURES')===false &&
                 stripos($row,'CLIENT')===false && stripos($row,'JOB NO')===false && stripos($row,'PROJECT')===false &&
                 stripos($row,'MARK')===false && stripos($row,'QTY')===false
-            ){
-                //Read Piece Data
-                /*$pieces_data[] = [
+            ){/*$pieces_data[] = [
                     $attributes[0]=>trim(substr($row,$attributesIdxs[$attributes[0]],$attributesIdxs[$attributes[1]]-$attributesIdxs[$attributes[0]])),
                     $attributes[1]=>trim(substr($row,$attributesIdxs[$attributes[1]],$attributesIdxs[$attributes[2]]-$attributesIdxs[$attributes[1]])),
                     $attributes[2]=>trim(substr($row,$attributesIdxs[$attributes[2]],$attributesIdxs[$attributes[3]]-$attributesIdxs[$attributes[2]])),
@@ -126,7 +151,17 @@ class TeklaFilesController extends Controller
                     $attributes[5]=>trim(substr($row,$attributesIdxs[$attributes[5]],$attributesIdxs[$attributes[6]]-$attributesIdxs[$attributes[5]])),
                     $attributes[6]=>trim(substr($row,$attributesIdxs[$attributes[6]]))
                 ];*/
-                $pieces_data [] = preg_split('/( )\\1+/', $row, null, PREG_SPLIT_NO_EMPTY);//sscanf($row,'%s%u%s%s%u%f%f');
+                $piece = preg_split('/( )\\1+/', $row, null, PREG_SPLIT_NO_EMPTY);//sscanf($row,'%s%u%s%s%u%f%f');
+                $confirmed = false;
+                if(count($piece) === count($fileData['attributes'])){
+                    $piece_data = array_combine($fileData['attributes'],$piece);
+                    if (
+                        isset($piece[1]) && is_int($piece[1]) && isset($piece[4]) && is_int($piece[4]) &&
+                        isset($piece[5]) && is_float($piece[5]) && isset($piece[6]) && is_float($piece[6]))
+                    {
+                        $pieces_data['confirmed'] = true;
+                    }
+                }
 
             }
             $fp->next();

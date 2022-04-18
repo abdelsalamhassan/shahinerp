@@ -14,4 +14,9 @@ class TeklaFile extends Model
     public function user(){
         return $this->belongsTo(User::class,'created_by');
     }
+
+    public function building()
+    {
+        return $this->belongsTo(Building::class);
+    }
 }

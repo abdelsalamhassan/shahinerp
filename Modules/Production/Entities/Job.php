@@ -4,6 +4,7 @@ namespace Modules\Production\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Modules\Management\Entities\User;
 use Modules\Strumis\Entities\Contract;
 
 class Job extends Model
@@ -14,5 +15,13 @@ class Job extends Model
     public function contract()
     {
         return $this->belongsTo(Contract::class,'project_id','ContractID');
+    }
+
+    public function zones(){
+        return $this->hasMany(Zone::class);
+    }
+
+    public function user(){
+        return $this->belongsTo(User::class,'created_by');
     }
 }

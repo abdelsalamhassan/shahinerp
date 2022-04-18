@@ -15,6 +15,7 @@ class CreateTeklaFilesTable extends Migration
     {
         Schema::create('tekla_files', function (Blueprint $table) {
             $table->increments('id');
+            $table->integer('building_id')->unsigned();
             $table->string('original_file_name');
             $table->text('file_path');
             $table->text('notes')->nullable()->default(null);
@@ -27,6 +28,7 @@ class CreateTeklaFilesTable extends Migration
 
             $table->foreign('created_by')->references('id')->on('users');
             $table->foreign('updated_by')->references('id')->on('users');
+            $table->foreign('building_id')->references('id')->on('buildings');
         });
     }
 

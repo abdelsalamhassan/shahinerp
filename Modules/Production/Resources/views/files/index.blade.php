@@ -19,7 +19,27 @@
                                         @csrf
                                         <div class="form-body">
                                             <div class="row">
-                                                <div class="form-group col-md-4">
+                                                <div class="form-group col-md-2">
+                                                    <label class="control-label mb-10 text-left">{{__('Job Number')}}</label>
+                                                    <select name="contract_id" id="contract_id" class="optional" required>
+                                                        <option value=""></option>
+                                                        @forelse($strumisContracts as $contract)
+                                                            <option value="{{$contract->ContractID}}" @if($contract->ContractID == old('contract_id')) selected @endif>{{ $contract->Name }}</option>
+                                                        @empty
+                                                        @endforelse
+                                                    </select>
+                                                </div>
+                                                <div class="form-group col-md-2">
+                                                    <label class="control-label mb-10 text-left">{{__('Zone Name')}}</label>
+                                                    <input id="zone_name" name="zone_name" type="text" class="form-control input-sm" value="{{ old('zone_name') }}" required>
+                                                </div>
+                                                <div class="form-group  col-md-2">
+                                                    <label class="control-label mb-10 text-left">{{__('Building Name')}}</label>
+                                                    <input id="building_name" name="building_name" type="text" class="form-control input-sm" value="{{ old('zone_name') }}" required>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="form-group col-md-6">
                                                     <label for="tekla_file" class="control-label mb-10">Tekla File :</label>
                                                     <div class="fileinput fileinput-new input-group" data-provides="fileinput">
                                                         <div class="form-control" data-trigger="fileinput">
@@ -40,7 +60,7 @@
                                                 </div>
                                             </div>
                                             <div class="row">
-                                                <div class="form-group col-md-4">
+                                                <div class="form-group col-md-6">
                                                     <label class="control-label mb-10 text-left">Notes</label>
 
                                                     <textarea name="tekla_file_notes" id="tekla_file_notes" class="form-control" rows="3" style="resize: none;"></textarea>
@@ -86,7 +106,9 @@
                                     <tr>
                                         <th>#</th>
                                         <th>{{__('File Name')}}</th>
-                                        <th>{{__('File Status')}}</th>
+                                        <th>{{__('Job No.')}}</th>
+                                        <th>{{__('Zone')}}</th>
+                                        <th>{{__('Building')}}</th>
                                         <th>{{__('Processing Status')}}</th>
                                         <th>{{__('Notes')}}</th>
                                         <th>{{__('Created By')}}</th>
@@ -100,13 +122,9 @@
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
                                             <td>{{ $file->original_file_name }}</td>
-                                            <td>
-                                                @if($file->is_file_good)
-                                                    <i class="fa fa-lg  fa-check-circle text-success"></i>
-                                                @else
-                                                    <i class="fa fa-lg  fa-times-circle text-danger"></i>
-                                                @endif
-                                            </td>
+                                            <td>{{ $file->building->zone->job->contract->Name }}</td>
+                                            <td>{{ $file->building->zone->name }}</td>
+                                            <td>{{ $file->building->name }}</td>
                                             <td>
                                                 @if($file->is_processed)
                                                     <i class="fa fa-lg  fa-check-circle text-success"></i>
@@ -124,11 +142,13 @@
                                                     </button>
                                                 </a>-->
                                                 @if(!$file->is_processed)
-                                                    <a href="{{url('/vms')}}/ProcessVehiclesDataFile/{{$file->id}}">
-                                                        <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                                            <i class="fa fa-file-text"></i>
+                                                    <form action="{{route('teklaFile.process',$file->id)}}" class="inline-block" method="post">
+                                                        @csrf
+                                                        @method('POST')
+                                                        <button type="submit" class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                                            <i class="fa fa-refresh fa-spin"></i>
                                                         </button>
-                                                    </a>
+                                                    </form>
                                                     <form action="{{route('teklaFile.delete',$file->id)}}" class="inline-block frm_del_vClassification" method="post">
                                                         @csrf
                                                         @method('DELETE')

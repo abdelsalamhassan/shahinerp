@@ -4,6 +4,7 @@ namespace Modules\Production\Database\Seeders;
 
 use Illuminate\Database\Seeder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Schema;
 use Modules\Production\Entities\status;
 
 class StatusesTableSeeder extends Seeder
@@ -16,7 +17,9 @@ class StatusesTableSeeder extends Seeder
     public function run()
     {
         Model::unguard();
+        Schema::disableForeignKeyConstraints();
         status::truncate();
+        Schema::enableForeignKeyConstraints();
         $statuses = [
           ['id'=>1,'name'=>'Fit-Up'],
           ['id'=>2,'name'=>'Welding'],

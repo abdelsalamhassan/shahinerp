@@ -17,7 +17,8 @@ class CreatePiecesTable extends Migration
             $table->increments('id');
 
             $table->integer('mark_id')->unsigned();
-            $table->integer('status_id')->unsigned();
+            $table->integer('status_id')->unsigned()->default(1);
+            $table->boolean('is_confirmed')->default(false);
 
             $table->dateTime('fit_up_receive_date')->nullable()->default(null);
             $table->integer('fit_up_receive_by')->unsigned()->nullable()->default(null);
