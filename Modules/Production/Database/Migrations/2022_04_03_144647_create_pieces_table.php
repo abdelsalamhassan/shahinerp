@@ -16,9 +16,9 @@ class CreatePiecesTable extends Migration
         Schema::create('pieces', function (Blueprint $table) {
             $table->increments('id');
 
+            $table->integer('file_id')->unsigned()->nullable()->default(null);
             $table->integer('mark_id')->unsigned();
             $table->integer('status_id')->unsigned()->default(1);
-            $table->boolean('is_confirmed')->default(false);
 
             $table->dateTime('fit_up_receive_date')->nullable()->default(null);
             $table->integer('fit_up_receive_by')->unsigned()->nullable()->default(null);
@@ -63,6 +63,7 @@ class CreatePiecesTable extends Migration
             $table->timestamps();
             $table->softDeletes();
 
+            $table->foreign('file_id')->references('id')->on('tekla_files');
             $table->foreign('mark_id')->references('id')->on('piece_marks');
             $table->foreign('status_id')->references('id')->on('statuses');
             $table->foreign('created_by')->references('id')->on('users');

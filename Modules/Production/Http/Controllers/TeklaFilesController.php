@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\File;
 use Modules\Production\Entities\Building;
 use Modules\Production\Entities\Job;
 use Modules\Production\Entities\TeklaFile;
+use Modules\Production\Entities\teklaRecord;
 use Modules\Production\Entities\Zone;
 use Modules\Strumis\Entities\Contract;
 
@@ -104,8 +105,9 @@ class TeklaFilesController extends Controller
      * @param int $id
      * @return Response
      */
-    public function show($id){
-
+    public function show(TeklaFile $file){
+        $records = $file->records;
+        dd($records);
     }
 
     public function process(TeklaFile $file)
@@ -121,8 +123,8 @@ class TeklaFilesController extends Controller
         $row = $fp->current();
         $job_data = preg_split('/( )\\1+/', str_replace(':','',$row), null, PREG_SPLIT_NO_EMPTY);
         $job_details = explode('-',$job_data[1]);
-        $job_no     = isset($job_details[0])??'';
-        $zone       = isset($job_details[1])??'';
+        $job_no     = $job_details[0]??'';
+        $zone       = $job_details[1]??'';
         $building   = isset($job_details[2])?implode('-',array_slice($job_details,2)):$job_details[1]??'';
         $fileData['jobNo']      = $job_no;
         $fileData['zone']       = $zone;
@@ -134,6 +136,7 @@ class TeklaFilesController extends Controller
         $row = $fp->current();
         $fileData['attributes'] = sscanf($row,'%s%s%s%s%s%s%s');
         $fp->seek(12);
+        $fileData['pieces'] = [];
         while(!$fp->eof()){
             $row = $fp->current();
             if(
@@ -151,22 +154,51 @@ class TeklaFilesController extends Controller
                     $attributes[5]=>trim(substr($row,$attributesIdxs[$attributes[5]],$attributesIdxs[$attributes[6]]-$attributesIdxs[$attributes[5]])),
                     $attributes[6]=>trim(substr($row,$attributesIdxs[$attributes[6]]))
                 ];*/
-                $piece = preg_split('/( )\\1+/', $row, null, PREG_SPLIT_NO_EMPTY);//sscanf($row,'%s%u%s%s%u%f%f');
-                $confirmed = false;
-                if(count($piece) === count($fileData['attributes'])){
-                    $piece_data = array_combine($fileData['attributes'],$piece);
-                    if (
-                        isset($piece[1]) && is_int($piece[1]) && isset($piece[4]) && is_int($piece[4]) &&
-                        isset($piece[5]) && is_float($piece[5]) && isset($piece[6]) && is_float($piece[6]))
-                    {
-                        $pieces_data['confirmed'] = true;
+                $piece = preg_split('/( )\\1+/', $row, null, PREG_SPLIT_NO_EMPTY);
+//                $piece = sscanf($row,'%s%u %[^&] %s%u%f%f');
+//                dd($piece);
+                if(count($piece) !== count($fileData['attributes'])){
+                    $is_file_ok = false;
+                    while(count($piece) < count($fileData['attributes'])){
+                        $piece[] = 0;
                     }
                 }
+                $piece[1] = intval($piece[1]);
+                $piece[4] = intval($piece[4]);
+                $piece[5] = floatVal($piece[5]);
+                $piece[6] = floatVal($piece[6]);
 
+                $fileData['pieces'][] = $piece;
             }
             $fp->next();
         }
-        print_r($pieces_data);
+
+        if(count($fileData['pieces'])){
+            DB::beginTransaction();
+            try{
+                foreach ($fileData['pieces'] as $record){
+                    teklaRecord::create([
+                        'file_id'       => $file->id,
+                        'name'          => $record[0],
+                        'quantity'      => $record[1],
+                        'profile_name'  => $record[2],
+                        'profile_size'  => $record[3],
+                        'length'        => $record[4],
+                        'area'          => $record[5],
+                        'weight'        => $record[6],
+                    ]);
+                }
+                $file->is_processed = true;
+                $file->save();
+                DB::commit();
+                return redirect(route('teklaFile.show',$file->id))->with('success_msg','Data has been processed successfully');
+            }catch (Exception $e){
+                DB::rollBack();
+                return back()->withErrors(['error_msg'=>'Failed to process data']);
+            }
+
+        }
+        return back()->withErrors(['error_msg'=>'Failed to detect data records']);
     }
 
     /**

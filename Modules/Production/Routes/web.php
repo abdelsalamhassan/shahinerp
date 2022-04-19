@@ -28,6 +28,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     //<editor-fold>
     Route::get('/teklaFiles', 'TeklaFilesController@index');
     Route::post('/teklaFiles', 'TeklaFilesController@store');
+    Route::get('/teklaFiles/{file}', 'TeklaFilesController@show')->name('teklaFile.show');
     Route::post('/teklaFiles/{file}', 'TeklaFilesController@process')->name('teklaFile.process');
     Route::delete('teklaFiles/{file}','TeklaFilesController@destroy')->name('teklaFile.delete');
     //</editor-fold>

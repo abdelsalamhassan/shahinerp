@@ -62,12 +62,13 @@
                                     @forelse($jobs as $job)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
-                                            <td>{{$job->contract->name}}</td>
-                                            <td>{{$job->contract->customer->name}}</td>
+                                            <td style="direction: ltr;">{{$job->contract->Name}}</td>
+                                            <td>{{$job->contract->customer->Name}}</td>
                                             <td>{{$job->user->name}}</td>
                                             <td>{{$job->created_at}}</td>
-                                            <td>
-<!--                                                <a href="{{url('/vms')}}/VehicleTrademarks/{{$vTrademark->id}}/edit">
+                                            <td>--
+                                                {{--
+    <a href="{{url('/vms')}}/VehicleTrademarks/{{$vTrademark->id}}/edit">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
@@ -78,7 +79,8 @@
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
                                                         <i class="fa fa-trash"></i>
                                                     </button>
-                                                </form>-->
+                                                </form>
+--}}
                                             </td>
                                         </tr>
                                     @empty

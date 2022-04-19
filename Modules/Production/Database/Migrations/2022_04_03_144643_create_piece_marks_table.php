@@ -15,7 +15,6 @@ class CreatePieceMarksTable extends Migration
     {
         Schema::create('piece_marks', function (Blueprint $table) {
             $table->increments('id');
-            $table->boolean('is_confirmed')->default(false);
             $table->integer('building_id')->unsigned();
             $table->integer('profile_name_id')->unsigned();
             $table->integer('profile_size_id')->unsigned();

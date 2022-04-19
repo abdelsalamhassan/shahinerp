@@ -19,4 +19,8 @@ class TeklaFile extends Model
     {
         return $this->belongsTo(Building::class);
     }
+
+    public function records(){
+        return $this->hasMany(teklaRecord::class,'file_id');
+    }
 }
