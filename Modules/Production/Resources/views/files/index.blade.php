@@ -110,6 +110,7 @@
                                         <th>{{__('Zone')}}</th>
                                         <th>{{__('Building')}}</th>
                                         <th>{{__('Processing Status')}}</th>
+                                        <th>{{__('Import Status')}}</th>
                                         <th>{{__('Notes')}}</th>
                                         <th>{{__('Created By')}}</th>
                                         <th>{{__('Create Time')}}</th>
@@ -132,15 +133,17 @@
                                                     <i class="fa fa-lg fa-times-circle text-danger"></i>
                                                 @endif
                                             </td>
+                                            <td>
+                                                @if($file->is_imported)
+                                                    <i class="fa fa-lg  fa-check-circle text-success"></i>
+                                                @else
+                                                    <i class="fa fa-lg fa-times-circle text-danger"></i>
+                                                @endif
+                                            </td>
                                             <td>{{$file->notes}}</td>
                                             <td>{{$file->user->name}}</td>
                                             <td>{{$file->created_at}}</td>
                                             <td>
-<!--                                                <a href="{{url('/vms')}}/DownloadVehiclesDataFile/{{$file->id}}" target="_blank">
-                                                    <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-download"></i>
-                                                    </button>
-                                                </a>-->
                                                 @if(!$file->is_processed)
                                                     <form action="{{route('teklaFile.process',$file->id)}}" class="inline-block" method="post">
                                                         @csrf
@@ -156,6 +159,12 @@
                                                             <i class="fa fa-trash"></i>
                                                         </button>
                                                     </form>
+                                                @elseif(!$file->is_imported)
+                                                    <a href="{{route('teklaFile.show',$file->id)}}" target="_blank">
+                                                        <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
+                                                            <i class="fa fa-file-text"></i>
+                                                        </button>
+                                                    </a>
                                                 @endif
                                             </td>
                                         </tr>

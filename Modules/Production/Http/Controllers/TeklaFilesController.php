@@ -106,8 +106,9 @@ class TeklaFilesController extends Controller
      * @return Response
      */
     public function show(TeklaFile $file){
-        $records = $file->records;
-        dd($records);
+        $pageTitle  = "Show Tekla Files Data";
+        $records    = $file->records;
+        return view('production::files.show',compact(['pageTitle','records']));
     }
 
     public function process(TeklaFile $file)
