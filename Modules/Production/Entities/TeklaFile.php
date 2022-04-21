@@ -21,6 +21,6 @@ class TeklaFile extends Model
     }
 
     public function records(){
-        return $this->hasMany(teklaRecord::class,'file_id');
+        return $this->hasMany(TeklaRecord::class,'file_id');
     }
 }

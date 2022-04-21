@@ -159,7 +159,7 @@
                                                             <i class="fa fa-trash"></i>
                                                         </button>
                                                     </form>
-                                                @elseif(!$file->is_imported)
+                                                @else
                                                     <a href="{{route('teklaFile.show',$file->id)}}" target="_blank">
                                                         <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                                             <i class="fa fa-file-text"></i>
@@ -185,5 +185,4 @@
 @endsection
 
 @section('addCustomScripts')
-    <script src="{{Module::asset('Vms:js/vehicle.js')}}"></script>
 @endsection

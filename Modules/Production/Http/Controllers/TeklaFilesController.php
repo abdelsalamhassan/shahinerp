@@ -11,7 +11,7 @@ use Illuminate\Support\Facades\File;
 use Modules\Production\Entities\Building;
 use Modules\Production\Entities\Job;
 use Modules\Production\Entities\TeklaFile;
-use Modules\Production\Entities\teklaRecord;
+use Modules\Production\Entities\TeklaRecord;
 use Modules\Production\Entities\Zone;
 use Modules\Strumis\Entities\Contract;
 
@@ -106,9 +106,27 @@ class TeklaFilesController extends Controller
      * @return Response
      */
     public function show(TeklaFile $file){
-        $pageTitle  = "Show Tekla Files Data";
-        $records    = $file->records;
-        return view('production::files.show',compact(['pageTitle','records']));
+        $file->load('records');
+        $pageTitle      = "Show Tekla Files Data";
+        $errorsCount    = $file->records->filter(function($record){
+            return (empty($record->name) || empty($record->quantity) || empty($record->profile_name) || empty($record->profile_size) || empty($record->length) || empty($record->area) || empty($record->weight));
+        })->count();
+            /* $file->records()->where('name','=','')
+             ->orWhere('quantity'      ,'=','')
+             ->orWhere('profile_name'  ,'=','')
+             ->orWhere('profile_size'  ,'=','')
+             ->orWhere('length'        ,'=','')
+             ->orWhere('area'          ,'=','')
+             ->orWhere('weight'        ,'=','')
+             ->orWhere('name'          ,'=','0')
+             ->orWhere('quantity'      ,'=','0')
+             ->orWhere('profile_name'  ,'=','0')
+             ->orWhere('profile_size'  ,'=','0')
+             ->orWhere('length'        ,'=','0')
+             ->orWhere('area'          ,'=','0')
+             ->orWhere('weight'        ,'=','0')
+            ->count();*/
+        return view('production::files.show',compact(['pageTitle','file','errorsCount']));
     }
 
     public function process(TeklaFile $file)
@@ -164,10 +182,10 @@ class TeklaFilesController extends Controller
                         $piece[] = 0;
                     }
                 }
-                $piece[1] = intval($piece[1]);
+                /*$piece[1] = intval($piece[1]);
                 $piece[4] = intval($piece[4]);
                 $piece[5] = floatVal($piece[5]);
-                $piece[6] = floatVal($piece[6]);
+                $piece[6] = floatVal($piece[6]);*/
 
                 $fileData['pieces'][] = $piece;
             }
@@ -178,15 +196,15 @@ class TeklaFilesController extends Controller
             DB::beginTransaction();
             try{
                 foreach ($fileData['pieces'] as $record){
-                    teklaRecord::create([
+                    TeklaRecord::create([
                         'file_id'       => $file->id,
-                        'name'          => $record[0],
-                        'quantity'      => $record[1],
-                        'profile_name'  => $record[2],
-                        'profile_size'  => $record[3],
-                        'length'        => $record[4],
-                        'area'          => $record[5],
-                        'weight'        => $record[6],
+                        'name'          => trim($record[0]),
+                        'quantity'      => trim($record[1]),
+                        'profile_name'  => trim($record[2]),
+                        'profile_size'  => trim($record[3]),
+                        'length'        => trim($record[4]),
+                        'area'          => trim($record[5]),
+                        'weight'        => trim($record[6]),
                     ]);
                 }
                 $file->is_processed = true;

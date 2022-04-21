@@ -30,6 +30,11 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::post('/teklaFiles', 'TeklaFilesController@store');
     Route::get('/teklaFiles/{file}', 'TeklaFilesController@show')->name('teklaFile.show');
     Route::post('/teklaFiles/{file}', 'TeklaFilesController@process')->name('teklaFile.process');
+    Route::post('/teklaFiles/{file}/import', 'TeklaFilesController@import')->name('teklaFile.import');
     Route::delete('teklaFiles/{file}','TeklaFilesController@destroy')->name('teklaFile.delete');
+
+
+    Route::get('/teklaRecord/{record}/edit', 'TeklaRecordsController@edit')->name('teklaRecord.edit');
+    Route::put('/teklaRecord/{record}', 'TeklaRecordsController@update')->name('teklaRecord.update');
     //</editor-fold>
 });

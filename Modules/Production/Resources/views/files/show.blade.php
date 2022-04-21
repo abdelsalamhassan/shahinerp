@@ -1,7 +1,11 @@
 @extends('layouts.main')
 
 @section('addStyles')
-
+    <style>
+        tr.bg-red:hover{
+            color: #0c0c0c !important;
+        }
+    </style>
 @endsection
 
 @section('pageContent')
@@ -36,8 +40,8 @@
                                     </thead>
 
                                     <tbody>
-                                    @forelse($records as $record)
-                                        <tr @if(empty($record->name) || empty($record->quantity) || empty($record->profile_name) || empty($record->profile_size) || empty($record->length) || empty($record->area) || empty($record->weight))class="bg-danger txt-light"@endif>
+                                    @forelse($file->records as $record)
+                                        <tr @if(empty($record->name) || empty($record->quantity) || empty($record->profile_name) || empty($record->profile_size) || empty($record->length) || empty($record->area) || empty($record->weight))class="bg-red txt-light"@endif>
                                             <td>{{$loop->iteration}}</td>
                                             <td>{{ $record->name }}</td>
                                             <td>{{ $record->quantity }}</td>
@@ -47,16 +51,37 @@
                                             <td>{{ $record->area }}</td>
                                             <td>{{ $record->weight }}</td>
                                             <td>
-                                                <a href="{{url('/vms')}}/editRecord/{{$record->id}}" target="_blank">
+                                                @if(!$file->is_imported)
+                                                <a href="{{route('teklaRecord.edit',$record->id)}}">
                                                     <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-download"></i>
+                                                        <i class="fa fa-edit"></i>
                                                     </button>
                                                 </a>
+                                                @else
+                                                    <button class="btn btn-default btn-icon-anim btn-square btn-xsm" disabled>
+                                                        <i class="fa fa-edit"></i>
+                                                    </button>
+                                                @endif
                                             </td>
                                         </tr>
                                     @empty
                                     @endforelse
                                     </tbody>
+
+                                    @if($errorsCount === 0)
+                                        <tfoot>
+                                            <tr>
+                                                <td colspan="9">
+                                                    <form action="{{route('teklaFile.import',$file->id)}}" class="inline-block" method="post">
+                                                        @csrf
+                                                        <button type="submit" class="btn btn-danger btn-icon-anim btn-square btn-xsm">
+                                                            <i class="fa fa-exchange"></i>
+                                                        </button>
+                                                    </form>
+                                                </td>
+                                            </tr>
+                                        </tfoot>
+                                    @endif
                                 </table>
                             </div>
                         </div>
@@ -71,5 +96,18 @@
 @endsection
 
 @section('addCustomScripts')
-    <script src="{{Module::asset('Vms:js/vehicle.js')}}"></script>
+    <script>
+        $(document).ready(function(){
+            setTimeout(scrollToError,2000);
+        });
+
+        function scrollToError(){
+            if($('tr.bg-red').length){
+                showError("Error", "Some errors need to be fixed before importing data");
+                document.getElementsByClassName('bg-red')[0].scrollIntoView({
+                    behavior: 'smooth'
+                });
+            }
+        }
+    </script>
 @endsection
