@@ -5,6 +5,8 @@ namespace Modules\Production\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Modules\Production\Entities\Building;
+use Modules\Production\Entities\Zone;
 
 class BuildingsController extends Controller
 {
@@ -75,5 +77,14 @@ class BuildingsController extends Controller
     public function destroy($id)
     {
         //
+    }
+
+
+    public function getBuildingsByZone(Request $request){
+        $request->validate([
+            'id'=>'required|integer|exists:buildings'
+        ]);
+
+        return Zone::find($request->id)->buildings;
     }
 }

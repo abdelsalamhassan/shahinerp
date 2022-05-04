@@ -32,9 +32,28 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::post('/teklaFiles/{file}', 'TeklaFilesController@process')->name('teklaFile.process');
     Route::post('/teklaFiles/{file}/import', 'TeklaFilesController@import')->name('teklaFile.import');
     Route::delete('teklaFiles/{file}','TeklaFilesController@destroy')->name('teklaFile.delete');
+    //</editor-fold>
+
+    /*Tekla Files*/
+    //<editor-fold>
+    Route::post('/zones/getByJobId/', 'ZonesController@getZonesByJob')->name('zones.byJob');
+    //</editor-fold>
+
+    /*Tekla Files*/
+    //<editor-fold>
+    Route::post('/buildings/getByZoneId/', 'BuildingsController@getBuildingsByZone')->name('buildings.byZone');
+    //</editor-fold>
 
 
+    /*Tekla Files*/
+    //<editor-fold>
     Route::get('/teklaRecord/{record}/edit', 'TeklaRecordsController@edit')->name('teklaRecord.edit');
     Route::put('/teklaRecord/{record}', 'TeklaRecordsController@update')->name('teklaRecord.update');
+    //</editor-fold>
+
+    /*Tekla Files*/
+    //<editor-fold>
+    Route::get('/pieces', 'PiecesController@index');
+    Route::post('/pieces', 'PiecesController@getPieces')->name('pieces.get');
     //</editor-fold>
 });

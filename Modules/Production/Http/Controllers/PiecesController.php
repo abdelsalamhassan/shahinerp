@@ -5,6 +5,10 @@ namespace Modules\Production\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Modules\Production\Entities\Building;
+use Modules\Production\Entities\Job;
+use Modules\Production\Entities\Piece;
+use Modules\Production\Entities\status;
 
 class PiecesController extends Controller
 {
@@ -14,7 +18,12 @@ class PiecesController extends Controller
      */
     public function index()
     {
-        return view('production::index');
+        $pageTitle  = "Pieces";
+        $jobs       = Job::with('zones.buildings','contract')->latest()->get();
+        $statuses   = Status::all();
+        $dataFiles = [];
+//        dd($jobs);
+        return view('production::pieces.index',compact('jobs','pageTitle','dataFiles','statuses'));
     }
 
     /**
@@ -75,5 +84,13 @@ class PiecesController extends Controller
     public function destroy($id)
     {
         //
+    }
+
+    public function getPieces(Request $request){
+        $request->validate([
+            'building_id'   => 'required|integer|exists:buildings,id',
+            'status_id'     => 'nullable|integer|exists:statuses,id'
+        ]);
+        return Building::find($request->building_id)->pieces()->with('mark.building.zobe.job.contract.customer','mark.profileName','mark.profileSize')->get();
     }
 }

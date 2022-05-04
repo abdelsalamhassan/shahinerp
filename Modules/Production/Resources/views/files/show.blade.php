@@ -72,9 +72,10 @@
                                         <tfoot>
                                             <tr>
                                                 <td colspan="9">
-                                                    <form action="{{route('teklaFile.import',$file->id)}}" class="inline-block" method="post">
+                                                    <form action="{{route('teklaFile.import',$file->id)}}" id="import_tekla_records_frm" class="inline-block" method="post">
                                                         @csrf
-                                                        <button type="submit" class="btn btn-danger btn-icon-anim btn-square btn-xsm">
+                                                        <button type="submit" class="btn btn-primary btn-icon btn-icon-anim">
+                                                            <span>Import Tekla File Data</span>
                                                             <i class="fa fa-exchange"></i>
                                                         </button>
                                                     </form>
@@ -98,16 +99,18 @@
 @section('addCustomScripts')
     <script>
         $(document).ready(function(){
-            setTimeout(scrollToError,2000);
-        });
-
-        function scrollToError(){
+        @if(!$file->is_imported)
             if($('tr.bg-red').length){
-                showError("Error", "Some errors need to be fixed before importing data");
                 document.getElementsByClassName('bg-red')[0].scrollIntoView({
                     behavior: 'smooth'
                 });
+                showError("Error", "Some errors need to be fixed before importing data");
+            }else{
+                document.getElementById('import_tekla_records_frm').scrollIntoView({
+                    behavior: 'smooth'
+                });
             }
-        }
+        @endif
+        });
     </script>
 @endsection

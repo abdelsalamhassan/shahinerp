@@ -4,6 +4,7 @@ namespace Modules\Production\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Modules\Management\Entities\User;
 
 class PieceMark extends Model
 {
@@ -15,8 +16,23 @@ class PieceMark extends Model
         return $this->hasMany(Piece::class);
     }
 
-    public function status()
+    public function building()
     {
-        return $this->belongsTo(status::class);
+        return $this->belongsTo(Building::class);
+    }
+
+    public function user()
+    {
+        return $this->belongsTo(User::class,'created_by');
+    }
+
+    public function profileName()
+    {
+        return $this->belongsTo(ProfileName::class);
+    }
+
+    public function profileSize()
+    {
+        return $this->belongsTo(ProfileSize::class);
     }
 }

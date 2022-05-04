@@ -5,6 +5,7 @@ namespace Modules\Production\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Modules\Production\Entities\Job;
 
 class ZonesController extends Controller
 {
@@ -75,5 +76,13 @@ class ZonesController extends Controller
     public function destroy($id)
     {
         //
+    }
+
+    public function getZonesByJob(Request $request){
+        $request->validate([
+            'id'=>'required|integer|exists:jobs'
+        ]);
+
+        return Job::find($request->id)->zones;
     }
 }

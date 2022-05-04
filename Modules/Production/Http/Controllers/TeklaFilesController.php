@@ -10,6 +10,10 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Modules\Production\Entities\Building;
 use Modules\Production\Entities\Job;
+use Modules\Production\Entities\Piece;
+use Modules\Production\Entities\PieceMark;
+use Modules\Production\Entities\ProfileName;
+use Modules\Production\Entities\ProfileSize;
 use Modules\Production\Entities\TeklaFile;
 use Modules\Production\Entities\TeklaRecord;
 use Modules\Production\Entities\Zone;
@@ -106,6 +110,9 @@ class TeklaFilesController extends Controller
      * @return Response
      */
     public function show(TeklaFile $file){
+        if($file->is_imported){
+            abort(404);
+        }
         $file->load('records');
         $pageTitle      = "Show Tekla Files Data";
         $errorsCount    = $file->records->filter(function($record){
@@ -131,6 +138,9 @@ class TeklaFilesController extends Controller
 
     public function process(TeklaFile $file)
     {
+        if($file->is_processed){
+            abort(404);
+        }
         $fileData       = [];
         $pieces_data    = [];
         $path           = storage_path('app/'.$file->file_path);
@@ -218,6 +228,63 @@ class TeklaFilesController extends Controller
 
         }
         return back()->withErrors(['error_msg'=>'Failed to detect data records']);
+    }
+
+    public function import(TeklaFile $file)
+    {
+        if($file->is_imported){
+            abort(404);
+        }
+        $file->load('records');
+        $errorsCount    = $file->records->filter(function($record){
+            return (empty($record->name) || empty($record->quantity) || empty($record->profile_name) || empty($record->profile_size) || empty($record->length) || empty($record->area) || empty($record->weight));
+        })->count();
+        if($errorsCount === 0){
+
+            DB::beginTransaction();
+            try{
+                foreach ($file->records as $record){
+
+                    $profile_name = ProfileName::where('name', $record['profile_name'])->first()?:ProfileName::create([
+                        'name'      => $record['profile_name'],
+                        'created_by'=> auth()->id()
+                    ]);
+                    $profile_size = ProfileSize::where('name', $record['profile_size'])->first()?:ProfileSize::create([
+                        'name'      => $record['profile_size'],
+                        'created_by'=> auth()->id()
+                    ]);
+                    $pieceMark = PieceMark::create([
+                        'building_id'       => $file->building_id,
+                        'profile_name_id'   => $profile_name->id,
+                        'profile_size_id'   => $profile_size->id,
+                        'name'              => $record['name'],
+                        'length'            => intval($record['length']),
+                        'area'              => floatval($record['area']),
+                        'weight'            => floatval($record['weight']),
+                        'created_by'=> auth()->id()
+                    ]);
+                    $quantity = intval($record['quantity']);
+                    for($i=1;$i<=$quantity;$i++){
+                        Piece::create([
+                            'file_id' => $file->id,
+                            'mark_id' => $pieceMark->id,
+                            'created_by'=> auth()->id()
+                        ]);
+                    }
+                    $record->delete();
+                }
+                $file->is_imported = true;
+                $file->save();
+                DB::commit();
+                return redirect(route('teklaFile.show',$file->id))->with('success_msg','Data has been imported successfully');
+            }catch (Exception $e){
+                DB::rollBack();
+                return back()->withErrors(['error_msg'=>'Failed to import data']);
+            }
+        }else{
+            return back()->withErrors(['error_msg'=>'Kindly fix wrong records to be able to import data']);
+        }
+
     }
 
     /**

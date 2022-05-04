@@ -159,12 +159,14 @@
                                                             <i class="fa fa-trash"></i>
                                                         </button>
                                                     </form>
-                                                @else
+                                                @elseif(!$file->is_imported)
                                                     <a href="{{route('teklaFile.show',$file->id)}}" target="_blank">
                                                         <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                                             <i class="fa fa-file-text"></i>
                                                         </button>
                                                     </a>
+                                                @else
+                                                    --
                                                 @endif
                                             </td>
                                         </tr>
