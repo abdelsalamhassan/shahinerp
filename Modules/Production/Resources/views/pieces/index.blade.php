@@ -22,9 +22,7 @@
                         <div class="panel-body">
 
                             <div class="form-wrap">
-                                <form action="{{url('/production')}}/teklaFiles" method="post" enctype="multipart/form-data">
-                                    @csrf
-                                    <div class="form-body">
+                                <div class="form-body">
                                         <div class="row">
                                             <div class="form-group col-md-2">
                                                 <label class="control-label mb-10 text-left">{{__('Job Number')}}</label>
@@ -50,7 +48,7 @@
                                             </div>
                                             <div class="form-group  col-md-2">
                                                 <label class="control-label mb-10 text-left">{{__('Status')}}</label>
-                                                <select name="status_id" id="status_id" class="select2" required>
+                                                <select name="status_id" id="status_id" class="select2">
                                                     <option value="">All</option>
                                                     @forelse($statuses as $status)
                                                         <option value="{{$status->id}}">{{$status->name}}</option>
@@ -67,7 +65,6 @@
                                             </div>
                                         </div>
                                     </div>
-                                </form>
                             </div>
                             <hr />
                             <div class="table-wrap">
@@ -213,9 +210,12 @@
                 });
             });
             $('#get_pieces_btn').click(function() {
-                var building_id = $("#building_id").val();
+                var building_id = parseInt($("#building_id").val());
                 var status_id = $("#status_id").val();
-                // $("#building_id").empty().append("<option><option/>");
+                if(isNaN(building_id) || building_id <1){
+                    showError("Error",'Kindly Select Building');
+                    return false;
+                }
                 $.ajax({
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -224,8 +224,8 @@
                     dataType: 'json',
                     type: 'POST',
                     data: {
-                        building: building_id,
-                        status: status_id,
+                        building_id,
+                        status_id
                     },
                     success: function(res) {
                     },

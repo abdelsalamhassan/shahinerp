@@ -13,7 +13,7 @@ class PieceMark extends Model
 
     public function pieces()
     {
-        return $this->hasMany(Piece::class);
+        return $this->hasMany(Piece::class,'mark_id');
     }
 
     public function building()

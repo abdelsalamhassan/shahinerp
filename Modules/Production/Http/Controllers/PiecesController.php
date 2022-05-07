@@ -91,6 +91,7 @@ class PiecesController extends Controller
             'building_id'   => 'required|integer|exists:buildings,id',
             'status_id'     => 'nullable|integer|exists:statuses,id'
         ]);
-        return Building::find($request->building_id)->pieces()->with('mark.building.zobe.job.contract.customer','mark.profileName','mark.profileSize')->get();
+        return Building::find($request->building_id)->pieceMarks()->with('pieces','profileName','profileSize')->get();
+        //return Piece::with(['mark'=>,'mark.building.zobe.job.contract.customer','mark.profileName','mark.profileSize'])->where($request->building_id)->get();
     }
 }

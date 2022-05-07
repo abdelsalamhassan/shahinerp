@@ -17,10 +17,6 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     /*Vehicles Types*/
     //<editor-fold>
     Route::get('jobs','JobsController@index');
-//    Route::post('VehicleTypes','VehicleTypeController@store');
-//    Route::get('VehicleTypes/{vehicleType}/edit','VehicleTypeController@edit');
-//    Route::put('VehicleTypes/{vehicleType}','VehicleTypeController@update');
-    //Route::delete('VehicleTypes/{vehicleType}','VehicleTypeController@destroy');
     //</editor-fold>
 
 
