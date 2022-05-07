@@ -14,9 +14,10 @@
 Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::get('/', 'ProductionController@index');
 
-    /*Vehicles Types*/
+    /* Jobs */
     //<editor-fold>
     Route::get('jobs','JobsController@index');
+    Route::post('jobs','JobsController@store')->name('jobs.store');
     //</editor-fold>
 
 

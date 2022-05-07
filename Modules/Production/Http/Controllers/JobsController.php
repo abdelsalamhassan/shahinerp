@@ -18,18 +18,8 @@ class JobsController extends Controller
     {
         $contracts  = Contract::latest()->get();
         $jobs       = Job::with('zones.buildings','contract.customer')->latest()->get();
-//        dd($jobs);
         $pageTitle  = 'Jobs';
         return view('production::jobs.index',compact('pageTitle','contracts','jobs'));
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
-    public function create()
-    {
-        return view('production::create');
     }
 
     /**
@@ -39,17 +29,7 @@ class JobsController extends Controller
      */
     public function store(Request $request)
     {
-        //
-    }
 
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Response
-     */
-    public function show($id)
-    {
-        return view('production::show');
     }
 
     /**
