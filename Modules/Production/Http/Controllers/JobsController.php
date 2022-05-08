@@ -5,6 +5,7 @@ namespace Modules\Production\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 use Modules\Production\Entities\Job;
 use Modules\Strumis\Entities\Contract;
 
@@ -29,7 +30,28 @@ class JobsController extends Controller
      */
     public function store(Request $request)
     {
+        $request->validate([
+            'project_id' => 'required|exists:Contract,ContractID'
+        ]);
 
+        /*$target = DB::table('jobs')
+            ->where('project_id', $request->project_id)
+            ->first();*/
+
+        $target = Job::where('project_id', $request->project_id)->first();
+        if($target){
+            return back()->withErrors(['error'=> 'You already added this job before.']);
+        }
+
+        $job = Job::create([
+            'project_id' => request('project_id'),
+            'created_by' => auth()->user()->id
+        ]);
+
+        if ($job) {
+            return back()->with(['success_msg' => 'Job has been created successfully']);
+        }
+        return back()->withErrors(['msg' => 'Failed to create job']);
     }
 
     /**

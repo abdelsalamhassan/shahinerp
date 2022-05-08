@@ -20,6 +20,7 @@
                     </div>
                     <div class="clearfix"></div>
                 </div>
+
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
