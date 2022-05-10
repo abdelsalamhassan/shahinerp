@@ -2,9 +2,11 @@
 
 namespace Modules\Production\Http\Controllers;
 
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Validation\Rule;
 use Modules\Production\Entities\Building;
 use Modules\Production\Entities\Job;
 use Modules\Production\Entities\Piece;
@@ -91,7 +93,75 @@ class PiecesController extends Controller
             'building_id'   => 'required|integer|exists:buildings,id',
             'status_id'     => 'nullable|integer|exists:statuses,id'
         ]);
-        return Building::find($request->building_id)->pieceMarks()->with('pieces','profileName','profileSize')->get();
-        //return Piece::with(['mark'=>,'mark.building.zobe.job.contract.customer','mark.profileName','mark.profileSize'])->where($request->building_id)->get();
+        $building = Building::with('zone.job.contract.customer')->find($request->building_id);
+        /*return Building::find($request->building_id)->pieceMarks()->with(['pieces'=>function($query) use ($request){
+            if($request->status_id){
+                $query->where('status_id' ,$request->status_id);
+            }
+        },'pieces.status','profileName','profileSize'])->get();*/
+        $eqBuilder = Piece::whereHas('mark.building',function($query) use ($request){
+            $query->where('id' ,$request->building_id);
+        })->with(['mark.building.zone.job.contract.customer','mark.profileName','mark.profileSize', 'status']);
+        if($request->status_id){
+            $eqBuilder->where('status_id' ,$request->status_id);
+        }
+        $pieces = $eqBuilder->get();
+        $data = [
+            'success'   => true,
+            'message'   => "Data Has been retrieved successfully",
+            'building'  => $building,
+            'pieces'    => $pieces
+        ];
+        return response()->json($data);
+    }
+
+    public function completeAction(Request $request)
+    {
+        $request->validate([
+            'id'    =>'required|integer|exists:pieces',
+            'action'=> [
+                'required',
+                'string',
+                Rule::in(['fitup', 'welding', 'galvanization', 'paint', 'delivery'])
+            ]
+        ]);
+
+        $data=[
+            'success'   => true,
+            'message'   => 'successfull operation'
+        ];
+
+        $piece = Piece::find($request->id);
+        switch ($request->action){
+            case 'fitup':
+                    if(empty($piece->fit_up_complete_date)){
+                        $piece->fit_up_complete_date = Carbon::now()->toDateTimeString();
+                    }else{
+                        $data=[
+                            'success'   => false,
+                            'message'   => 'Fit-Up process is already complete'
+                        ];
+                    }
+                break;
+            case 'welding':
+                if(empty($piece->welding_complete_date) && $piece->fit_up_qc_inspect_status){
+                    $piece->welding_complete_date = Carbon::now()->toDateTimeString();
+                }else{
+                    $data=[
+                        'success'   => false,
+                        'message'   => 'Fit-Up process is already complete'
+                    ];
+                }
+                break;
+            case 'galvanization':
+                    $piece->fit_up_complete_date = Carbon::now()->toDateTimeString();
+                break;
+            case 'paint':
+                    $piece->fit_up_complete_date = Carbon::now()->toDateTimeString();
+                break;
+            case 'delivery':
+                    $piece->fit_up_complete_date = Carbon::now()->toDateTimeString();
+                break;
+        }
     }
 }
