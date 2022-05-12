@@ -6,6 +6,7 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 use Modules\Production\Entities\Building;
 use Modules\Production\Entities\Job;
@@ -106,11 +107,13 @@ class PiecesController extends Controller
             $eqBuilder->where('status_id' ,$request->status_id);
         }
         $pieces = $eqBuilder->get();
+        $status = $request->status_id?Status::find($request->status_id)->name:'All';
         $data = [
             'success'   => true,
             'message'   => "Data Has been retrieved successfully",
             'building'  => $building,
-            'pieces'    => $pieces
+            'pieces'    => $pieces,
+            'status'    => $status
         ];
         return response()->json($data);
     }
@@ -118,8 +121,9 @@ class PiecesController extends Controller
     public function completeAction(Request $request)
     {
         $request->validate([
-            'id'    =>'required|integer|exists:pieces',
-            'action'=> [
+            'id'        =>'required|integer|exists:pieces',
+            'status_id' => 'nullable|integer|exists:statuses,id',
+            'action'    => [
                 'required',
                 'string',
                 Rule::in(['fitup', 'welding', 'galvanization', 'paint', 'delivery'])
@@ -128,7 +132,7 @@ class PiecesController extends Controller
 
         $data=[
             'success'   => true,
-            'message'   => 'successfull operation'
+            'message'   => 'Action completed successfully'
         ];
 
         $piece = Piece::find($request->id);
@@ -136,32 +140,77 @@ class PiecesController extends Controller
             case 'fitup':
                     if(empty($piece->fit_up_complete_date)){
                         $piece->fit_up_complete_date = Carbon::now()->toDateTimeString();
+                        $piece->fit_up_complete_by = Auth::id();
                     }else{
                         $data=[
                             'success'   => false,
-                            'message'   => 'Fit-Up process is already complete'
+                            'message'   => 'Fit-Up operation is already complete or incorrect action performed'
                         ];
                     }
                 break;
             case 'welding':
                 if(empty($piece->welding_complete_date) && $piece->fit_up_qc_inspect_status){
                     $piece->welding_complete_date = Carbon::now()->toDateTimeString();
+                    $piece->welding_complete_by = Auth::id();
                 }else{
                     $data=[
                         'success'   => false,
-                        'message'   => 'Fit-Up process is already complete'
+                        'message'   => 'Welding operation is already complete or incorrect action performed'
                     ];
                 }
                 break;
             case 'galvanization':
-                    $piece->fit_up_complete_date = Carbon::now()->toDateTimeString();
+                if(empty($piece->galvanization_complete_date) && $piece->is_galvanization_required && $piece->welding_qc_inspect_status){
+                    $piece->galvanization_complete_date = Carbon::now()->toDateTimeString();
+                    $piece->galvanization_complete_by = Auth::id();
+                }else{
+                    $data=[
+                        'success'   => false,
+                        'message'   => 'Galvanization operation is already complete or incorrect action performed'
+                    ];
+                }
                 break;
             case 'paint':
-                    $piece->fit_up_complete_date = Carbon::now()->toDateTimeString();
+                if(empty($piece->painting_complete_date) && (($piece->is_galvanization_required && $piece->galvanization_qc_inspect_status) || ($piece->is_galvanization_required==0 && $piece->welding_qc_inspect_status && !is_null($piece->is_galvanization_required)))){
+                    $piece->painting_complete_date = Carbon::now()->toDateTimeString();
+                    $piece->painting_complete_by = Auth::id();
+                }else{
+                    $data=[
+                        'success'   => false,
+                        'message'   => 'Paint operation is already complete or incorrect action performed'
+                    ];
+                }
                 break;
             case 'delivery':
-                    $piece->fit_up_complete_date = Carbon::now()->toDateTimeString();
+                if(empty($piece->delivery_complete_date) && $piece->painting_qc_inspect_status){
+                    $piece->delivery_complete_date = Carbon::now()->toDateTimeString();
+                    $piece->delivery_complete_by = Auth::id();
+                }else{
+                    $data=[
+                        'success'   => false,
+                        'message'   => 'Delivery operation is already complete or incorrect action performed'
+                    ];
+                }
+                break;
+            default:
+                $data=[
+                    'success'   => false,
+                    'message'   => 'Incorrect action performed'
+                ];
                 break;
         }
+        if($data['success']){
+            $data['success'] = $piece->save();
+        }
+        $data['building'] = $piece->mark->building()->with('zone.job.contract.customer')->first();
+        $eqBuilder = Piece::whereHas('mark.building',function($query) use ($data){
+            $query->where('id' ,$data['building']->id);
+        })->with(['mark.building.zone.job.contract.customer','mark.profileName','mark.profileSize', 'status']);
+        if($request->status_id){
+            $eqBuilder->where('status_id' ,$request->status_id);
+        }
+        $data['pieces'] = $eqBuilder->get();
+        $data['status'] = $request->status_id?Status::find($request->status_id)->name:'All';
+        return response()->json($data);
     }
 }
