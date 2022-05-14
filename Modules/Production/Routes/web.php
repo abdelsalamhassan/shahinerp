@@ -52,5 +52,6 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::get('/pieces', 'PiecesController@index');
     Route::post('/pieces', 'PiecesController@getPieces')->name('pieces.get');
     Route::post('/pieces/completeAction','PiecesController@completeAction')->name('pieces.completeAction');
+    Route::post('/pieces/completeQCAction','PiecesController@completeQCAction')->name('pieces.completeQCAction');
     //</editor-fold>
 });

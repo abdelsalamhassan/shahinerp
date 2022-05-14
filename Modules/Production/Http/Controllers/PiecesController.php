@@ -183,12 +183,118 @@ class PiecesController extends Controller
                 break;
             case 'delivery':
                 if(empty($piece->delivery_complete_date) && $piece->painting_qc_inspect_status){
-                    $piece->delivery_complete_date = Carbon::now()->toDateTimeString();
-                    $piece->delivery_complete_by = Auth::id();
+                    $piece->delivery_complete_date  = Carbon::now()->toDateTimeString();
+                    $piece->delivery_complete_by    = Auth::id();
+                    $piece->status_id               = Status::where('name','Complete')->first()->id;
                 }else{
                     $data=[
                         'success'   => false,
                         'message'   => 'Delivery operation is already complete or incorrect action performed'
+                    ];
+                }
+                break;
+            default:
+                $data=[
+                    'success'   => false,
+                    'message'   => 'Incorrect action performed'
+                ];
+                break;
+        }
+        if($data['success']){
+            $data['success'] = $piece->save();
+        }
+        $data['building'] = $piece->mark->building()->with('zone.job.contract.customer')->first();
+        $eqBuilder = Piece::whereHas('mark.building',function($query) use ($data){
+            $query->where('id' ,$data['building']->id);
+        })->with(['mark.building.zone.job.contract.customer','mark.profileName','mark.profileSize', 'status']);
+        if($request->status_id){
+            $eqBuilder->where('status_id' ,$request->status_id);
+        }
+        $data['pieces'] = $eqBuilder->get();
+        $data['status'] = $request->status_id?Status::find($request->status_id)->name:'All';
+        return response()->json($data);
+    }
+
+    public function completeQCAction(Request $request)
+    {
+//        dd($request->all());
+        $request->validate([
+            'id'            =>'required|integer|exists:pieces',
+            'status_id'     => 'nullable|integer|exists:statuses,id',
+            'action'        => [
+                'required',
+                'string',
+                Rule::in(['fitup', 'welding', 'galvanization', 'paint'])
+            ],
+            'inspection'    => 'required|boolean',
+            'galvanization' => 'sometimes|boolean|required_if:action,weldingQC'
+        ]);
+
+        $data=[
+            'success'   => true,
+            'message'   => 'Action completed successfully'
+        ];
+
+        $piece = Piece::find($request->id);
+        switch ($request->action){
+            case 'fitup':
+                    if($piece->fit_up_complete_date && empty($piece->fit_up_qc_inspect_status)){
+                        $piece->fit_up_qc_inspect_status    = $request->inspection;
+                        $piece->fit_up_qc_inspect_date      = Carbon::now()->toDateTimeString();
+                        $piece->fit_up_qc_inspect_by        = Auth::id();
+                        if ($request->inspection){
+                            $piece->status_id = Status::where('name','Welding')->first()->id;
+                        }
+                    }else{
+                        $data=[
+                            'success'   => false,
+                            'message'   => 'Fit-Up operation is already complete or incorrect action performed'
+                        ];
+                    }
+                break;
+            case 'welding':
+                if(empty($piece->welding_qc_inspect_status) && $piece->welding_complete_date){
+                    $piece->welding_qc_inspect_status   = $request->inspection;
+                    $piece->welding_qc_inspect_date     = Carbon::now()->toDateTimeString();
+                    $piece->welding_qc_inspect_by       = Auth::id();
+                    if ($request->inspection){
+                        $piece->is_galvanization_required   = $request->has('galvanization')?true:false;
+                        $piece->status_id = $request->has('galvanization')?Status::where('name','Galvanization')->first()->id:Status::where('name','Painting')->first()->id;
+                    }
+                }else{
+                    $data=[
+                        'success'   => false,
+                        'message'   => 'Welding operation is already complete or incorrect action performed'
+                    ];
+                }
+                break;
+            case 'galvanization':
+                if(empty($piece->galvanization_qc_inspect_status) && $piece->is_galvanization_required && $piece->galvanization_complete_date){
+                    $piece->galvanization_qc_inspect_status = $request->inspection;
+                    $piece->galvanization_qc_inspect_date   = Carbon::now()->toDateTimeString();
+                    $piece->galvanization_qc_inspect_by     = Auth::id();
+                    if ($request->inspection){
+                        $piece->status_id = Status::where('name','Painting')->first()->id;
+                    }
+                }else{
+                    $data=[
+                        'success'   => false,
+                        'message'   => 'Galvanization operation is already complete or incorrect action performed'
+                    ];
+                }
+                break;
+            case 'paint':
+                if($piece->painting_complete_date && empty($piece->painting_qc_inspect_status)){
+                    $piece->painting_qc_inspect_status  = $request->inspection;
+                    $piece->painting_qc_inspect_date    = Carbon::now()->toDateTimeString();
+                    $piece->painting_qc_inspect_by      = Auth::id();
+                    if ($request->inspection){
+                        $piece->status_id = Status::where('name','Delivery')->first()->id;
+                    }
+                }else{
+                    $data=[
+                        'success'   => false,
+                        'message'   => 'Paint operation is already complete or incorrect action performed'
                     ];
                 }
                 break;
