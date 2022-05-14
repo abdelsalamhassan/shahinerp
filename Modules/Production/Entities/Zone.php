@@ -11,6 +11,7 @@ class Zone extends Model
     use SoftDeletes;
     protected $guarded = [];
 
+
     public function job()
     {
         return $this->belongsTo(Job::class);

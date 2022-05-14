@@ -34,10 +34,6 @@ class JobsController extends Controller
             'project_id' => 'required|exists:Contract,ContractID'
         ]);
 
-        /*$target = DB::table('jobs')
-            ->where('project_id', $request->project_id)
-            ->first();*/
-
         $target = Job::where('project_id', $request->project_id)->first();
         if($target){
             return back()->withErrors(['error'=> 'You already added this job before.']);
@@ -61,7 +57,10 @@ class JobsController extends Controller
      */
     public function edit($id)
     {
-        return view('production::edit');
+        $pageTitle = "Edit Job";
+        $contracts  = Contract::latest()->get();
+        $job = Job::findOrFail($id);
+        return view('production::jobs.edit',compact(['job','pageTitle','contracts']));
     }
 
     /**
@@ -70,9 +69,28 @@ class JobsController extends Controller
      * @param int $id
      * @return Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, Job $job)
     {
-        //
+        $request->validate([
+            'project_id' => 'required|integer|exists:Contract,ContractID'
+        ]);
+
+        if($job->project_id == $request->project_id){
+            return back()->withErrors(['error'=> 'You have no changes to be applied to job']);
+        }
+
+        $updateJob = Job::where('project_id', $request->project_id)->first();
+        if($updateJob){
+            return back()->withErrors(['error'=> 'You already added this job before.']);
+        }
+
+        $job->project_id = $request->project_id;
+
+        if($job->save()){
+            return redirect(route('jobs.index'))->with(['success_msg'=>"Job has been updated"]);
+        }
+
+        return back()->withErrors(["error"=>"Failed To Update Job"])->withInput();
     }
 
     /**
@@ -80,8 +98,17 @@ class JobsController extends Controller
      * @param int $id
      * @return Response
      */
-    public function destroy($id)
+    public function delete($id)
     {
-        //
+        $job= Job::findOrFail($id);
+        $zones = $job->zones;
+        if($zones) {
+            return back()->withErrors(['error'=>"Cannot delete Job with existing zones"]);
+        }
+        if($job->delete())
+        {
+            return back()->with('success_msg','Job has been deleted successfully');
+        }
+        return back()->withErrors(['error'=>'Failed to delete Job']);
     }
 }

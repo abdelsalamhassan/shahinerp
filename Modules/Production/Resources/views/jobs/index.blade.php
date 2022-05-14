@@ -21,13 +21,19 @@
                     <div class="clearfix"></div>
                 </div>
 
+
                 <div  id="collapse_1" class="panel-wrapper collapse in">
+
                     <div  class="panel-body">
+
                         <div class="form-wrap">
+
                             @include('production::jobs.addForm')
+
                         </div>
                     </div>
                 </div>
+
             </div>
         </div>
     </div>
@@ -35,7 +41,7 @@
 
     <!-- DataTable Row -->
     <div class="row">
-        <div class="col-sm-12">
+        <div class="col-sm-12">"
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
@@ -43,6 +49,7 @@
                     </div>
                     <div class="clearfix"></div>
                 </div>
+
                 <div class="panel-wrapper collapse in">
                     <div class="panel-body">
                         <div class="table-wrap">
@@ -67,21 +74,19 @@
                                             <td>{{$job->contract->customer->Name}}</td>
                                             <td>{{$job->user->name}}</td>
                                             <td>{{$job->created_at}}</td>
-                                            <td>--
-                                                {{--
-    <a href="{{url('/vms')}}/VehicleTrademarks/{{$vTrademark->id}}/edit">
+                                            <td>
+                                                <a href="{{route('jobs.edit',$job->id)}}">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
-                                                <form class="inline-block frm_del_vtype" method="post" action="{{url('/vms')}}/VehicleTrademarks/{{$vTrademark->id}}">
+                                                <form class="inline-block frm_del_vtype" method="post" action="{{route('jobs.delete',$job->id)}}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
                                                         <i class="fa fa-trash"></i>
                                                     </button>
                                                 </form>
---}}
                                             </td>
                                         </tr>
                                     @empty

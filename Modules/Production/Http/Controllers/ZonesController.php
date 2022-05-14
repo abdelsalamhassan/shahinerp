@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Modules\Production\Entities\Job;
+use Modules\Production\Entities\Zone;
 
 class ZonesController extends Controller
 {
@@ -15,7 +16,10 @@ class ZonesController extends Controller
      */
     public function index()
     {
-        return view('production::index');
+        $jobs  = Job::latest()->get();
+        $zones       = Zone::with('buildings','contract.customer')->latest()->get();
+        $pageTitle  = 'Jobs';
+        return view('production::zones.index',compact('pageTitle','zones','jobs'));
     }
 
     /**
@@ -24,7 +28,7 @@ class ZonesController extends Controller
      */
     public function create()
     {
-        return view('production::create');
+        return view('production::zones.create');
     }
 
     /**
@@ -34,7 +38,22 @@ class ZonesController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'job_id' => 'required|exists:jobs,id',
+            'name' => 'required|min:3'
+        ]);
+
+        $zone = Zone::create([
+            'job_id' => request('job_id'),
+            'name' =>request('name'),
+            'created_by' => auth()->user()->id
+        ]);
+
+        if ($zone) {
+            return back()->with(['success_msg' => 'Zone has been created successfully']);
+        }
+        return back()->withErrors(['msg' => 'Failed to create Zone']);
+
     }
 
     /**
@@ -44,7 +63,9 @@ class ZonesController extends Controller
      */
     public function show($id)
     {
-        return view('production::show');
+        $zone= Zone::findOrFail($id);
+
+        return view('production::zones.show',compact('zone'));
     }
 
     /**

@@ -1,33 +1,36 @@
-<form action="{{route('jobs.store')}}" method="post">
-    @csrf
-    <div class="form-group col-md-4">
 
-        <label class="control-label mb-10 text-left">{{__('Select Project')}}</label>
+    <form action="{{route('jobs.store')}}" method="post">
+        @csrf
+        <div class="form-group col-md-4">
 
-        <select name="project_id" id="project_id" class="select2" required>
+            <label class="control-label mb-10 text-left">{{__('Select Project')}}</label>
 
-            @forelse($contracts as $contract)
+            <select name="project_id" id="project_id" class="select2" required>
 
-                <option value="{{$contract->ContractID}}"
+                @forelse($contracts as $contract)
 
-                        @if($contract->ContractID == old('contract_id'))
+                    <option value="{{$contract->ContractID}}"
 
-                            selected
+                            @if($contract->ContractID == old('contract_id'))
 
-                        @endif>
+                                selected
+                            @endif>
 
-                    {{ $contract->Name }}
+                        {{ $contract->Name }}
 
-                    @if($contract->customer) - {{$contract->customer->Name}}
+                        @if($contract->customer)
 
-                    @endif
-                </option>
-            @empty
-            @endforelse
-        </select>
-    </div>
+                            - {{$contract->customer->Name}}
+                        @endif
+                    </option>
+                @empty
+                @endforelse
+            </select>
+        </div>
 
-    <div class="form-group">
-        <button type="submit" class="btn btn-primary btn-icon-anim mt-30">Add</button>
-    </div>
-</form>
+        <div class="form-group">
+
+            <button type="submit" class="btn btn-primary btn-icon-anim mt-30">Add</button>
+        </div>
+    </form>
+
