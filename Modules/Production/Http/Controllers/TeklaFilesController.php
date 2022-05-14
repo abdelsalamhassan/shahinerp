@@ -276,7 +276,7 @@ class TeklaFilesController extends Controller
                 $file->is_imported = true;
                 $file->save();
                 DB::commit();
-                return redirect(route('teklaFile.show',$file->id))->with('success_msg','Data has been imported successfully');
+                return redirect(route('teklaFile.index'))->with('success_msg','Data has been imported successfully');
             }catch (Exception $e){
                 DB::rollBack();
                 return back()->withErrors(['error_msg'=>'Failed to import data']);
