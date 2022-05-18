@@ -5,7 +5,9 @@ namespace Modules\Production\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Modules\Production\Entities\Building;
+use Modules\Production\Entities\Job;
 use Modules\Production\Entities\Zone;
 
 class BuildingsController extends Controller
@@ -16,7 +18,11 @@ class BuildingsController extends Controller
      */
     public function index()
     {
-        return view('production::index');
+        $pageTitle = "Buildings";
+        $buildings = Building::with('zone.job.contract','user')->get();
+        $zones    = Job::latest()->first()->zones;//Zone::all();
+        $jobs      = Job::latest()->get();
+        return view('production::buildings.index',compact('pageTitle', 'buildings' , 'zones', 'jobs' ));
     }
 
     /**
@@ -35,7 +41,23 @@ class BuildingsController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'name'       => 'required|string' ,
+            'zone_id'    => 'required|integer|exists:zones,id' 
+        ]);
+
+        $building = Building::create([
+            'name'            => $request->name ,
+            'zone_id'         => $request->zone_id,
+            'created_by'      => Auth::id() 
+        ]);
+
+        if(!$building){
+            return back()->withErrors(['error'=>'Failed to insert New building']);
+        }
+        
+        return back()->with(['success_msg'=>'Building has been added successfully']);
+
     }
 
     /**
@@ -45,6 +67,7 @@ class BuildingsController extends Controller
      */
     public function show($id)
     {
+        
         return view('production::show');
     }
 
@@ -55,7 +78,8 @@ class BuildingsController extends Controller
      */
     public function edit($id)
     {
-        return view('production::edit');
+        $building=Building::find($id) ;
+        return view('building.edit');
     }
 
     /**
@@ -66,7 +90,17 @@ class BuildingsController extends Controller
      */
     public function update(Request $request, $id)
     {
-        //
+        $building=Building::find($id);
+        $request->validate([
+            'name'       => 'required|string' ,
+            'zone_id'    => 'required|integer|exists:zones,id' 
+        ]);
+        $building->name = $request->name;
+        $building->zone_id = $request->zone_id;
+        $building->save();
+
+        return redirect()->back();
+
     }
 
     /**
@@ -76,7 +110,9 @@ class BuildingsController extends Controller
      */
     public function destroy($id)
     {
-        //
+        $building=Building::find($id);
+        $building->delete();
+        return redirect()->back();
     }
 
 

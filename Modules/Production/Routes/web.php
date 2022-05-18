@@ -37,7 +37,12 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
 
     /* Buildings */
     //<editor-fold>
+    Route::get('/buildings','BuildingsController@index')->name('buildings.index');
+    Route::post('/building', 'BuildingsController@store')->name('building.store');
     Route::post('/buildings/getByZoneId/', 'BuildingsController@getBuildingsByZone')->name('buildings.byZone');
+    Route::get('/building/{id}', 'BuildingsController@edit')->name('building.edit');
+    Route::post('/building/update/{id}', 'BuildingsControlle@update')->name('building.update');
+
     //</editor-fold>
 
 
