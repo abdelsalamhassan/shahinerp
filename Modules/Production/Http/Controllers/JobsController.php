@@ -17,7 +17,7 @@ class JobsController extends Controller
      */
     public function index()
     {
-        $contracts  = Contract::latest()->get();
+        $contracts  = Contract::with('customer')->latest()->get();
         $jobs       = Job::with('zones.buildings','contract.customer')->latest()->get();
         $pageTitle  = 'Jobs';
         return view('production::jobs.index',compact('pageTitle','contracts','jobs'));
@@ -58,7 +58,7 @@ class JobsController extends Controller
     public function edit($id)
     {
         $pageTitle = "Edit Job";
-        $contracts  = Contract::latest()->get();
+        $contracts  = Contract::with('customer')->latest()->get();
         $job = Job::findOrFail($id);
         return view('production::jobs.edit',compact(['job','pageTitle','contracts']));
     }
@@ -72,8 +72,7 @@ class JobsController extends Controller
     public function update(Request $request, Job $job)
     {
         $request->validate([
-            'project_id' => 'required|integer|exists:Contract,ContractID',
-            'updated_by' => auth()->user()->id
+            'project_id' => 'required|integer|exists:Contract,ContractID'
         ]);
 
         if($job->project_id == $request->project_id){
@@ -86,6 +85,7 @@ class JobsController extends Controller
         }
 
         $job->project_id = $request->project_id;
+        $job->updated_by = auth()->user()->id;
 
         if($job->save()){
             return redirect(route('jobs.index'))->with(['success_msg'=>"Job has been updated"]);
@@ -103,7 +103,6 @@ class JobsController extends Controller
     {
         $job= Job::findOrFail($id);
         $zones = $job->zones;
-//      dd($zones,$zones->count(),$zones == true);
         if(count($zones)) {
             return back()->withErrors(['error'=>"Cannot delete Job with existing zones"]);
         }

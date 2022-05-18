@@ -16,7 +16,7 @@ class ZonesController extends Controller
      */
     public function index()
     {
-        $jobs  = Job::latest()->get();
+        $jobs  = Job::with('contract.customer')->latest()->get();
         $zones = Zone::with('buildings','job.contract.customer')->latest()->get();
         $pageTitle  = 'Jobs';
         return view('production::zones.index',compact('pageTitle','zones','jobs'));
@@ -26,10 +26,6 @@ class ZonesController extends Controller
      * Show the form for creating a new resource.
      * @return Response
      */
-    public function create()
-    {
-        return view('production::zones.create');
-    }
 
     /**
      * Store a newly created resource in storage.
@@ -42,8 +38,6 @@ class ZonesController extends Controller
             'job_id' => 'required|exists:jobs,id',
             'name' => 'required|min:3'
         ]);
-
-//        $duplicate = Zone::where('job_id', $request->job_id)->where('name', $request->name)->first();
         $duplicate = Zone::where([
             ['job_id', $request->job_id],
             ['name', $request->name]
@@ -71,12 +65,6 @@ class ZonesController extends Controller
      * @param int $id
      * @return Response
      */
-    public function show($id)
-    {
-        $zone= Zone::findOrFail($id);
-
-        return view('production::zones.show',compact('zone'));
-    }
 
     /**
      * Show the form for editing the specified resource.
@@ -101,8 +89,7 @@ class ZonesController extends Controller
     {
         $request->validate([
             'job_id' => 'required|integer|exists:jobs,id',
-            'name'=>'required|min:3',
-            'updated_by' => auth()->user()->id
+            'name'=>'required|min:3'
         ]);
 
         if($zone->job_id == $request->job_id && $zone->name == $request->name){
@@ -117,6 +104,7 @@ class ZonesController extends Controller
 
         $zone->job_id = $request->job_id;
         $zone->name= $request->name;
+        $zone->updated_by= auth()->user()->id;
 
         if($zone->save()){
             return redirect(route('zones.index'))->with(['success_msg'=>"Zone has been updated"]);
@@ -133,9 +121,7 @@ class ZonesController extends Controller
     public function delete($id)
     {
         $zone= Zone::findOrFail($id);
-
         $buildings = $zone->buildings;
-       // dd($buildings);
         if(count($buildings)){
             return back()->withErrors(['error'=>"Cannot delete Zone with existing buildings"]);
         }
