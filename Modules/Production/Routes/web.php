@@ -26,9 +26,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     /* Zones */
     //<editor-fold>
     Route::get('zones','ZonesController@index')->name('zones.index');
-    Route::get('zones/create','ZonesController@create')->name('zones.create');
     Route::post('zones','ZonesController@store')->name('zones.store');
-    Route::get('zones/{id}','ZonesController@show')->name('Zones.show');
     Route::get('zones/{zone}/edit','ZonesController@edit')->name('zones.edit');
     Route::put('zones/{zone}','ZonesController@update')->name('zones.update');
     Route::delete('zones/{id}','ZonesController@delete')->name('zones.delete');

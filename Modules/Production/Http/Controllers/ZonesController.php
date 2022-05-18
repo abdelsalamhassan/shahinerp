@@ -74,7 +74,7 @@ class ZonesController extends Controller
     public function edit($id)
     {
         $pageTitle = "Edit Zone";
-        $jobs  = Job::latest()->get();
+        $jobs  = Job::with('contract.customer')->latest()->get();
         $zone = Zone::findOrFail($id);
         return view('production::zones.edit',compact(['zone','pageTitle','jobs']));
     }
