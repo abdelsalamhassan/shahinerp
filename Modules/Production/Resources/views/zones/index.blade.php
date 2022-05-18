@@ -69,23 +69,23 @@
                                     </thead>
 
                                     <tbody>
-                                    @forelse($jobs as $job)
+                                    @forelse($zones as $zone)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
-                                            <td style="direction: ltr;">{{$job->contract->Name}}</td>
+                                            <td style="direction: ltr;">{{$zone->job->contract->Name}}</td>
 
-                                            <td>   </td>
+                                            <td>{{$zone->name}}</td>
 
-                                            <td>{{$job->contract->customer->Name}}</td>
-                                            <td>{{$job->user->name}}</td>
-                                            <td>{{$job->created_at}}</td>
+                                            <td>{{$zone->job->contract->customer->Name}}</td>
+                                            <td>{{$zone->user->name}}</td>
+                                            <td>{{$zone->created_at}}</td>
                                             <td>
-                                                <a href="{{route('jobs.edit',$job->id)}}">
+                                                <a href="{{route('zones.edit',$zone->id)}}">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
-                                                <form class="inline-block frm_del_vtype" method="post" action="{{route('jobs.delete',$job->id)}}">
+                                                <form class="inline-block frm_del_vtype" method="post" action="{{route('zones.delete',$zone->id)}}">
                                                     @csrf
                                                     @method('DELETE')
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">

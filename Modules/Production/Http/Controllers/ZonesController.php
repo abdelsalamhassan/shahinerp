@@ -17,7 +17,7 @@ class ZonesController extends Controller
     public function index()
     {
         $jobs  = Job::latest()->get();
-        $zones       = Zone::with('buildings','contract.customer')->latest()->get();
+        $zones = Zone::with('buildings','job.contract.customer')->latest()->get();
         $pageTitle  = 'Jobs';
         return view('production::zones.index',compact('pageTitle','zones','jobs'));
     }
@@ -42,6 +42,16 @@ class ZonesController extends Controller
             'job_id' => 'required|exists:jobs,id',
             'name' => 'required|min:3'
         ]);
+
+//        $duplicate = Zone::where('job_id', $request->job_id)->where('name', $request->name)->first();
+        $duplicate = Zone::where([
+            ['job_id', $request->job_id],
+            ['name', $request->name]
+        ])->first();
+
+       if($duplicate){
+            return back()->withErrors(['error'=>'You already added this zone before, for this Job.']);
+        }
 
         $zone = Zone::create([
             'job_id' => request('job_id'),
@@ -75,7 +85,10 @@ class ZonesController extends Controller
      */
     public function edit($id)
     {
-        return view('production::edit');
+        $pageTitle = "Edit Zone";
+        $jobs  = Job::latest()->get();
+        $zone = Zone::findOrFail($id);
+        return view('production::zones.edit',compact(['zone','pageTitle','jobs']));
     }
 
     /**
@@ -84,9 +97,32 @@ class ZonesController extends Controller
      * @param int $id
      * @return Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, Zone $zone)
     {
-        //
+        $request->validate([
+            'job_id' => 'required|integer|exists:jobs,id',
+            'name'=>'required|min:3',
+            'updated_by' => auth()->user()->id
+        ]);
+
+        if($zone->job_id == $request->job_id && $zone->name == $request->name){
+            return back()->withErrors(['error'=>'You have no changes to be applied to zone']);
+        }
+
+        $duplicateZone = Zone::where('job_id', $request->job_id)->where('name', $request->name)->first();
+
+        if($duplicateZone){
+            return back()->withErrors(['error'=> 'You already added this zone before.']);
+        }
+
+        $zone->job_id = $request->job_id;
+        $zone->name= $request->name;
+
+        if($zone->save()){
+            return redirect(route('zones.index'))->with(['success_msg'=>"Zone has been updated"]);
+        }
+
+        return back()->withErrors(["error"=>"Failed To Update Zone"])->withInput();
     }
 
     /**
@@ -94,9 +130,21 @@ class ZonesController extends Controller
      * @param int $id
      * @return Response
      */
-    public function destroy($id)
+    public function delete($id)
     {
-        //
+        $zone= Zone::findOrFail($id);
+
+        $buildings = $zone->buildings;
+       // dd($buildings);
+        if(count($buildings)){
+            return back()->withErrors(['error'=>"Cannot delete Zone with existing buildings"]);
+        }
+
+        if($zone->delete())
+        {
+            return back()->with('success_msg','Zone has been deleted successfully');
+        }
+        return back()->withErrors(['error'=>'Failed to delete Zone']);
     }
 
     public function getZonesByJob(Request $request){

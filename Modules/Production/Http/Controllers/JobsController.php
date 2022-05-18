@@ -72,7 +72,8 @@ class JobsController extends Controller
     public function update(Request $request, Job $job)
     {
         $request->validate([
-            'project_id' => 'required|integer|exists:Contract,ContractID'
+            'project_id' => 'required|integer|exists:Contract,ContractID',
+            'updated_by' => auth()->user()->id
         ]);
 
         if($job->project_id == $request->project_id){
@@ -102,7 +103,8 @@ class JobsController extends Controller
     {
         $job= Job::findOrFail($id);
         $zones = $job->zones;
-        if($zones) {
+//      dd($zones,$zones->count(),$zones == true);
+        if(count($zones)) {
             return back()->withErrors(['error'=>"Cannot delete Job with existing zones"]);
         }
         if($job->delete())
