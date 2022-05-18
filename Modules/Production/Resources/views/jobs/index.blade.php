@@ -70,7 +70,9 @@
                                     @forelse($jobs as $job)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
+
                                             <td style="direction: ltr;">{{$job->contract->Name}}</td>
+
                                             <td>{{$job->contract->customer->Name}}</td>
                                             <td>{{$job->user->name}}</td>
                                             <td>{{$job->created_at}}</td>
