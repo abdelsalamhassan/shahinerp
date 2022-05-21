@@ -20,7 +20,7 @@
         </div>
     </div>
     <!-- /DataTable Row -->
-    @include('vms::storeIssues.issuesTable')
+    {{--    @include('vms::storeIssues.issuesTable')--}}
     @include('vms::storeIssues.issueFreeModal')
     @include('vms::storeIssues.issueReservedModal')
 
@@ -29,5 +29,5 @@
 @section('addCustomScripts')
     <script src="{{asset('vendors/bower_components/onScan/onscan.min.js')}}"></script>
     @include('vms::quantities.jscript')
-    @include('vms::storeIssues.jscript')
+    {{--    @include('vms::storeIssues.jscript')--}}
 @endsection

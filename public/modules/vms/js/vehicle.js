@@ -599,7 +599,7 @@ function reload_vehicle_attachment_table(vehicle_attachments){
                 vehicle_attachments[idx].notes,
                 vehicle_attachments[idx].user.name,
                 vehicle_attachments[idx].created_at,
-                '<a href="/vms/Vehicles/Download/'+vehicle_attachments[idx].id+'"><i class="fa fa-download"></i></a>'
+                '<a href="'+sys_base_url +'/vms/Vehicles/Download/'+vehicle_attachments[idx].id+'"><i class="fa fa-download"></i></a>'
             ]);
         }
     }

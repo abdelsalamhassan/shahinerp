@@ -78,6 +78,7 @@ Route::prefix('einvoice')->middleware(['auth', 'isActive'])->group(function () {
     Route::post('Invoices', 'InvoicesController@store');
     Route::get('Invoices/{invoice}', 'InvoicesController@show');
 //    Route::get('InvoicesTLV/{invoice}', 'InvoicesController@getTLV');
+    Route::post('Invoices/Calculate', 'InvoicesController@calculateInvoiceItem');
     Route::post('Invoices/{invoice}/addItem', 'InvoicesController@addInvoiceItem');
     Route::post('Invoices/{invoice}/save', 'InvoicesController@saveInvoice');
     Route::post('Invoices/print', 'InvoicesController@printInvoice');

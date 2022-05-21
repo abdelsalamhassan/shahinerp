@@ -1,0 +1,580 @@
+@extends('layouts.main')
+
+@section('addStyles')
+    <link rel="stylesheet" href="{{asset('dist/css/fixedColumns.dataTables.min.css')}}">
+    <style>
+        table.dataTable thead tr>.dtfc-fixed-left, table.dataTable thead tr>.dtfc-fixed-right {
+            background: #635bd6 !important;
+        }
+        table.dataTable tbody tr>.dtfc-fixed-left, table.dataTable tbody tr>.dtfc-fixed-right {
+            z-index: 10 !important;
+            /*background-color: white;*/
+        }
+        table.dataTable.display tbody tr.even > .sorting_1, table.dataTable.order-column.stripe tbody tr.even > .sorting_1,
+        table.dataTable.display tbody tr.odd > .sorting_1, table.dataTable.order-column.stripe tbody tr.odd > .sorting_1 {
+            z-index:10 !important;
+            background-color: white !important;
+        }
+</style>
+@endsection
+
+@section('pageContent')
+
+    @if(true)
+
+        <!-- DataTable Row -->
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="panel panel-default border-panel card-view">
+                    <div class="panel-heading">
+                        <div class="pull-left">
+                            <h6 class="panel-title txt-dark">Pieces</h6>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                    <div class="panel-wrapper collapse in">
+                        <div class="panel-body">
+
+                            <div class="form-wrap">
+                                <div class="form-body">
+                                        <div class="row">
+                                            <div class="form-group col-md-2">
+                                                <label class="control-label mb-10 text-left">{{__('Job Number')}}</label>
+                                                <select name="job_id" id="job_id" class="optional" required>
+                                                    <option value=""></option>
+                                                    @forelse($jobs as $job)
+                                                        <option value="{{$job->id}}">{{$job->contract->Name}}</option>
+                                                    @empty
+                                                    @endforelse
+                                                </select>
+                                            </div>
+                                            <div class="form-group col-md-2">
+                                                <label class="control-label mb-10 text-left">{{__('Zone Name')}}</label>
+                                                <select name="zone_id" id="zone_id" class="optional" required>
+                                                    <option value=""></option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group  col-md-2">
+                                                <label class="control-label mb-10 text-left">{{__('Building Name')}}</label>
+                                                <select name="building_id" id="building_id" class="optional" required>
+                                                    <option value=""></option>
+                                                </select>
+                                            </div>
+                                            <div class="form-group  col-md-2">
+                                                <label class="control-label mb-10 text-left">{{__('Status')}}</label>
+                                                <select name="status_id" id="status_id" class="select2">
+                                                    <option value="">All</option>
+                                                    @forelse($statuses as $status)
+                                                        <option value="{{$status->id}}">{{$status->name}}</option>
+                                                    @empty
+                                                    @endforelse
+                                                </select>
+                                            </div>
+                                            <div class="form-group col-md-2">
+                                                <div class="form-actions">
+                                                    <div class="form-group mt-30 mr-30">
+                                                        <button id="get_pieces_btn" class="btn btn-primary btn-icon btn-icon-anim"><span>{{__('Find Data')}}</span>&nbsp;<i class="fa fa-search"></i> </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                            </div>
+                            <hr />
+                            <table class="table table-bordered table-condensed text-center align-center">
+                                <tbody>
+                                    <tr>
+                                        <th class="bg-primary" style="width: 13%;">{{__('Job Number')}}</th>
+                                        <td id="td_job_number" style="width: 12%;font-weight: bolder"></td>
+                                        <th class="bg-primary" style="width: 13%;font-weight: bolder">{{__('Zone')}}</th>
+                                        <td id="td_zone_name" style="width: 12%;font-weight: bolder"></td>
+                                        <th class="bg-primary" style="width: 13%;">{{__('Building')}}</th>
+                                        <td id="td_building_name" style="width: 12%;font-weight: bolder"></td>
+                                        <th class="bg-primary" style="width: 13%;">{{__('Status')}}</th>
+                                        <td id="td_status_name" style="width: 12%;font-weight: bolder"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <hr />
+                            <div class="table-wrap">
+                                <div class="table-responsive">
+                                    <table id="pieces_table" class="table table-condensed table-hover table-bordered display txt-center" style="width: 100%;" >
+                                        <thead class="bg-primary txt-light">
+                                        <tr>
+                                            <th>#</th>
+                                            <th>{{__('Name')}}</th>
+                                            <th>{{__('Profile')}}</th>
+                                            <th>{{__('Size')}}</th>
+                                            <th>{{__('Length(mm)')}}</th>
+                                            <th>{!!__('Area(M<sup>2</sup>)')!!}</th>
+                                            <th>{{__('Weight(Kg)')}}</th>
+                                            <th>{{__('Status')}}</th>
+                                            <th>{{__('Fit-Up')}}</th>
+                                            <th>{{__('Fit-Up QC')}}</th>
+                                            <th>{{__('Welding')}}</th>
+                                            <th>{{__('Welding QC')}}</th>
+                                            <th>{{__('Galvanization')}}</th>
+                                            <th>{{__('Galvanization QC')}}</th>
+                                            <th>{{__('Painting')}}</th>
+                                            <th>{{__('Painting QC')}}</th>
+                                            <th>{{__('Delivery')}}</th>
+<!--                                            <th>{{__('Created_by')}}</th>
+                                            <th>{{__('Create Time')}}</th>
+                                            <th>{{__('Options')}}</th>-->
+                                        </tr>
+                                        </thead>
+
+                                        <tbody>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- /DataTable Row -->
+
+
+        <!-- Edit Vehicle value Modal -->
+        <div id="piece_qc_inspection_modal" class="modal fade bs-example-modal-sm"  role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+            <div class="modal-dialog modal-sm">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                        <h5 class="modal-title">QC Inspection</h5>
+                    </div>
+                    <div class="modal-body">
+                        <form id="frm_submit_qc_inspect_status">
+                            <input type="hidden" name="inscpect_piece_id" id="inscpect_piece_id" />
+                            <input type="hidden" name="inscpect_action" id="inscpect_action" />
+                            <div class="form-group">
+                                <label class="control-label mb-10 text-left">{{__('Inspect Status')}}</label>
+                                <select name="sel_inspect_status" id="sel_inspect_status" class="select2">
+                                    <option value="1">ACCEPT</option>
+                                    <option value="0">REJECT</option>
+                                </select>
+                            </div>
+                            <div id="div_galv_check" class="form-group hide">
+                                <label class="control-label mb-10 text-left">{{__('Galvanization')}}</label>
+                                <div class=" checkbox checkbox-primary">
+                                    <input type="checkbox" id="chk_require_galvanization" id="chk_require_galvanization" />
+                                    <label for="chk_require_galvanization">{{__('Need Galvanization')}}</label>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <hr class="light-grey-hr" />
+                    <div class="modal-footer">
+                        <button type="button" id="btn_submit_inspect_action" class="btn btn-primary btn-icon-anim">{{__('Save Status')}}</button>
+                        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    @endif
+@endsection
+
+@section('addCustomScripts')
+    <script src="{{asset('dist/js/dataTables.fixedColumns.min.js')}}"></script>
+    <script>
+        $(document).ready(function (){
+            var pieces_table   = $('table#pieces_table').DataTable({
+                fixedHeader: {
+                    header: true,
+                    footer: true
+                },
+                fixedColumns:   {
+                    left: 8
+                }
+            });
+
+            $('#job_id').change(function() {
+                var job_id = $(this).val();
+                $("#zone_id").empty().append("<option><option/>");
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{ route('zones.byJob')}}",
+                    dataType: 'json',
+                    type: 'POST',
+                    data: {
+                        id: job_id,
+                    },
+                    beforeSend: function() {
+                        blockElement($('body'));
+                    },
+                    success: function(res) {
+                        $.each(res, function(key, value) {
+                            $('#zone_id').append($("<option/>", {
+                                value: value.id,
+                                text: value.name,
+                            }));
+                        });
+                    },
+                    error: function() {
+                        showError('error','Unexpected error occurred');
+                    },
+                    complete:function(){
+                        $('body').unblock();
+                    }
+                });
+            });
+            $('#zone_id').change(function() {
+                var zone_id = $(this).val();
+                $("#building_id").empty().append("<option><option/>");
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{ route('buildings.byZone')}}",
+                    dataType: 'json',
+                    type: 'POST',
+                    data: {
+                        id: zone_id,
+                    },
+                    beforeSend: function() {
+                        blockElement($('body'));
+                    },
+                    success: function(res) {
+                        $.each(res, function(key, value) {
+                            $('#building_id').append($("<option/>", {
+                                value: value.id,
+                                text: value.name,
+                            }));
+                        });
+                    },
+                    error: function() {
+                        showError('error','Unexpected error occurred');
+                    },
+                    complete:function(){
+                        $('body').unblock();
+                    }
+                });
+            });
+            $('#get_pieces_btn').click(function() {
+                var building_id = parseInt($("#building_id").val());
+                var status_id = $("#status_id").val();
+                // pieces_table.clear();
+                if(isNaN(building_id) || building_id <1){
+                    showError("Error",'Kindly Select Building');
+                    return false;
+                }
+                localStorage.setItem('building_id',building_id);
+                localStorage.setItem('status_id',status_id);
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{ route('pieces.get')}}",
+                    dataType: 'json',
+                    type: 'POST',
+                    data: {
+                        building_id,
+                        status_id
+                    },
+                    beforeSend: function() {
+                        blockElement($('body'));
+                    },
+                    success: function(data) {
+                        reloadPiecesTable(pieces_table, data.building, data.pieces, data.status);
+                    },
+                    error: function() {
+                        showError('error','Unexpected error occurred');
+                    },
+                    complete:function(){
+                        $('body').unblock();
+                    }
+                });
+            });
+
+            function reloadPiecesTable(table, building, pieces, status){
+                let serial  = 1;
+                let pageNum = pieces_table.page();
+
+                table.clear();
+                if(typeof(building) != "undefined"){
+                    $('td#td_building_name').text(building.name);
+                    $('td#td_zone_name').text(building.zone.name);
+                    $('td#td_job_number').text(building.zone.job.contract.Name);
+                    $('td#td_status_name').text(status);
+                }
+                let badgeColors = [
+                    'label-success',
+                    'label-warning',
+                    'label-primary',
+                    'label-danger',
+                    'label-default',
+                    'label-info'
+                ]
+                if(typeof(pieces) != "undefined" && pieces.length > 0){
+                    for(idx in pieces){
+                        let rowArray = [
+                            serial++,
+                            pieces[idx].mark.name,
+                            pieces[idx].mark.profile_name.name,
+                            pieces[idx].mark.profile_size.name,
+                            pieces[idx].mark.length,
+                            pieces[idx].mark.area,
+                            pieces[idx].mark.weight,
+                            `<span class="label ${badgeColors[pieces[idx].status.id%6]}">${pieces[idx].status.name}</span>`
+
+                            //res[idx].created_at,
+                            //'<a href="'+sys_base_url +'/vms/Vehicles/Download/'+vehicle_attachments[idx].id+'"><i class="fa fa-download"></i></a>'
+                        ]
+                        //fitup check
+                        if(pieces[idx].fit_up_complete_date){
+                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="completed at  ${pieces[idx].fit_up_complete_date}"></i>`)
+                        }else{
+                            rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_fitup_complete">
+                                        <i class="fa fa-check"></i>
+                                </button>`)
+                        }
+                        //fitup QC check
+                        if(pieces[idx].fit_up_complete_date && pieces[idx].fit_up_qc_inspect_status === null){
+                            rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_fitup_qc">
+                                        <i class="fa fa-check"></i>
+                                </button>`)
+                        }else if(pieces[idx].fit_up_complete_date && pieces[idx].fit_up_qc_inspect_status == 0){
+                            rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-danger btn-icon-anim btn-square btn-xsm btn_fitup_qc" title="QC Rejected at ${pieces[idx].fit_up_qc_inspect_date}">
+                                        <i class="fa fa-times"></i>
+                                </button>`)
+                        }
+                        else if(pieces[idx].fit_up_complete_date && pieces[idx].fit_up_qc_inspect_status == 1){
+                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="QC Accepted at ${pieces[idx].fit_up_qc_inspect_date}"></i>`)
+                        }else{
+                            rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`)
+                        }
+
+                        //Welding check
+                        if(pieces[idx].fit_up_qc_inspect_status && pieces[idx].welding_complete_date){
+                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="completed at ${pieces[idx].fit_up_complete_date}"></i>`)
+                        }else if(pieces[idx].fit_up_qc_inspect_status && !pieces[idx].welding_complete_date ){
+                            rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_welding_complete">
+                                        <i class="fa fa-check"></i>
+                                </button>`)
+                        }else{
+                            rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`)
+                        }
+                        //Welding QC check
+                        if(pieces[idx].welding_complete_date && pieces[idx].welding_qc_inspect_status === null){
+                            rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_welding_qc">
+                                        <i class="fa fa-check"></i>
+                                </button>`)
+                        }else if(pieces[idx].welding_complete_date && pieces[idx].welding_qc_inspect_status == 0){
+                            rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-danger btn-icon-anim btn-square btn-xsm btn_welding_qc" title="QC Rejected at ${pieces[idx].welding_qc_inspect_date}">
+                                        <i class="fa fa-times"></i>
+                                </button>`)
+                        }
+                        else if(pieces[idx].welding_complete_date && pieces[idx].welding_qc_inspect_status == 1){
+                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="QC Accepted at ${pieces[idx].welding_qc_inspect_date}"></i>`)
+                        }else{
+                            rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`)
+                        }
+
+                        //Galvanization check
+                        if(pieces[idx].is_galvanization_required && pieces[idx].galvanization_complete_date){
+                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="completed at ${pieces[idx].galvanization_complete_date}"></i>`)
+                        }else if(pieces[idx].is_galvanization_required && !pieces[idx].galvanization_complete_date ){
+                            rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_galvanization_complete">
+                                        <i class="fa fa-check"></i>
+                                </button>`)
+                        }else if(pieces[idx].is_galvanization_required === null){
+                            rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`)
+                        }else{//if(pieces[idx].is_galvanization_required && !pieces[idx].galvanization_complete_date )
+                            rowArray.push(`<i class="fa fa-times-circle fa-2x text-danger" title="Galvanization is not required"></i>`)
+                        }
+                        //Galvanization QC check
+                        if(pieces[idx].is_galvanization_required && pieces[idx].galvanization_complete_date && pieces[idx].galvanization_qc_inspect_status === null){
+                            rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_galvanization_qc">
+                                        <i class="fa fa-check"></i>
+                                </button>`)
+                        }else if(pieces[idx].is_galvanization_required && pieces[idx].galvanization_complete_date && pieces[idx].galvanization_qc_inspect_status == 0){
+                            rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-danger btn-icon-anim btn-square btn-xsm btn_galvanization_qc" title="QC Rejected at ${pieces[idx].galvanization_qc_inspect_date}">
+                                        <i class="fa fa-times"></i>
+                                </button>`)
+                        }
+                        else if(pieces[idx].is_galvanization_required && pieces[idx].galvanization_complete_date && pieces[idx].galvanization_qc_inspect_status == 1){
+                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="QC Accepted at ${pieces[idx].galvanization_qc_inspect_date}"></i>`)
+                        }else if(pieces[idx].is_galvanization_required === null || (pieces[idx].is_galvanization_required && !pieces[idx].galvanization_complete_date)){
+                            rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`)
+                        }else{//if(pieces[idx].is_galvanization_required && !pieces[idx].galvanization_complete_date )
+                            rowArray.push(`<i class="fa fa-times-circle fa-2x text-danger" title="Galvanization is not required"></i>`)
+                        }
+
+                        //Paint check
+                        if(((pieces[idx].is_galvanization_required && pieces[idx].galvanization_qc_inspect_status) || (pieces[idx].is_galvanization_required !== null && !pieces[idx].is_galvanization_required))  && pieces[idx].painting_complete_date){
+                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="completed at ${pieces[idx].painting_complete_date}"></i>`)
+                        }else if(((pieces[idx].is_galvanization_required && pieces[idx].galvanization_qc_inspect_status) || (pieces[idx].is_galvanization_required !== null && !pieces[idx].is_galvanization_required)) && !pieces[idx].painting_complete_date ){
+                            rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_paint_complete">
+                                        <i class="fa fa-check"></i>
+                                </button>`)
+                        }else{
+                            rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`)
+                        }
+                        //Paint QC check
+                        if(pieces[idx].painting_complete_date && pieces[idx].painting_qc_inspect_status === null){
+                            rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_paint_qc">
+                                        <i class="fa fa-check"></i>
+                                </button>`)
+                        }else if(pieces[idx].painting_complete_date && pieces[idx].painting_qc_inspect_status == 0){
+                            rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-danger btn-icon-anim btn-square btn-xsm btn_paint_qc" title="QC Rejected at ${pieces[idx].painting_qc_inspect_date}">
+                                        <i class="fa fa-times"></i>
+                                </button>`)
+                        }
+                        else if(pieces[idx].painting_complete_date && pieces[idx].painting_qc_inspect_status == 1){
+                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="QC Accepted at ${pieces[idx].painting_qc_inspect_date}"></i>`)
+                        }else{
+                            rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`)
+                        }
+
+                        //Delivery check
+                        if(pieces[idx].painting_qc_inspect_status && pieces[idx].delivery_complete_date){
+                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="completed at ${pieces[idx].delivery_complete_date}"></i>`)
+                        }else if(pieces[idx].painting_qc_inspect_status && !pieces[idx].delivery_complete_date ){
+                            rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_delivery_complete">
+                                        <i class="fa fa-check"></i>
+                                </button>`)
+                        }else{
+                            rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`)
+                        }
+
+                        table.row.add(rowArray);
+                    }
+                }
+                table.draw();
+                table.page(pageNum);
+                table.draw('page');
+            }
+
+            $('body').on('click','button.btn_fitup_complete,button.btn_welding_complete,button.btn_galvanization_complete,button.btn_paint_complete,button.btn_delivery_complete',function(){
+                let actionType = '';
+                let piece_id = $(this).data('piece_id');
+                if($(this).hasClass('btn_fitup_complete')){
+                    actionType = 'fitup';
+                }else if($(this).hasClass('btn_welding_complete')){
+                    actionType = 'welding';
+                }else if($(this).hasClass('btn_galvanization_complete')){
+                    actionType = 'galvanization';
+                }else if($(this).hasClass('btn_paint_complete')){
+                    actionType = 'paint';
+                }else if($(this).hasClass('btn_delivery_complete')){
+                    actionType = 'delivery';
+                }
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{ route('pieces.completeAction')}}",
+                    dataType: 'json',
+                    type: 'POST',
+                    data: {
+                        id          : piece_id,
+                        action      : actionType,
+                        status_id   : localStorage.getItem('status_id')
+                    },
+                    beforeSend: function() {
+                        blockElement($('body'));
+                    },
+                    success: function(data) {
+                        if(data.success){
+                            showSuccess("Success",data.message);
+                        }
+                        reloadPiecesTable(pieces_table, data.building, data.pieces, data.status);
+                    },
+                    error: function() {
+                        showError('error','Unexpected error occurred');
+                    },
+                    complete:function(){
+                        $('body').unblock();
+                    }
+                });
+            })
+
+            $('body').on('click','button.btn_fitup_qc,button.btn_welding_qc,button.btn_galvanization_qc,button.btn_paint_qc',function(){
+                let actionType  = '';
+                let galvCheck   = false;
+                let piece_id    = $(this).data('piece_id');
+                if($(this).hasClass('btn_fitup_qc')){
+                    actionType = 'fitup';
+                }else if($(this).hasClass('btn_welding_qc')) {
+                    actionType  = 'welding';
+                    galvCheck   = true;
+                }else if($(this).hasClass('btn_galvanization_qc')){
+                    actionType = 'galvanization';
+                }else if($(this).hasClass('btn_paint_qc')){
+                    actionType = 'paint';
+                }
+                if(galvCheck){
+                    $('div#div_galv_check').removeClass('hide');
+                }else{
+                    $('div#div_galv_check').addClass('hide');
+                }
+                $('input#inscpect_piece_id').val(piece_id);
+                $('input#inscpect_action').val(actionType);
+                $('div#piece_qc_inspection_modal').modal();
+            });
+
+            $('button#btn_submit_inspect_action').click(function(){
+                let galvanization = null;
+                dataObj = {
+                    id              : $('input#inscpect_piece_id').val(),
+                    action          : $('input#inscpect_action').val(),
+                    status_id       : localStorage.getItem('status_id'),
+                    inspection      : $('select#sel_inspect_status').val()
+                };
+                if($('input#chk_require_galvanization').is(':checked')){
+                    dataObj.galvanization = 1;
+                }
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{ route('pieces.completeQCAction')}}",
+                    dataType: 'json',
+                    type: 'POST',
+                    data: dataObj,
+                    beforeSend: function() {
+                        blockElement($('div#piece_qc_inspection_modal'));
+                    },
+                    success: function(data) {
+                        if(data.success){
+                            showSuccess("Success",data.message);
+                        }
+                        $('input#inscpect_piece_id').val('');
+                        $('input#inscpect_action').val('');
+                        $('select#sel_inspect_status').val('1').trigger('change');
+                        $('input#chk_require_galvanization').prop('checked',false);
+                        $('div#div_galv_check').addClass('hide');
+                        $('div#piece_qc_inspection_modal').modal('hide');
+                        reloadPiecesTable(pieces_table, data.building, data.pieces, data.status);
+                    },
+                    error: function() {
+                        showError('error','Unexpected error occurred');
+                    },
+                    complete:function(){
+                        $('div#piece_qc_inspection_modal').unblock();
+                    }
+                });
+            });
+        });
+    </script>
+@endsection
