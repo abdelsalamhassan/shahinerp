@@ -70,7 +70,13 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
 
     /* Buildings */
     //<editor-fold>
+    Route::get('/buildings','BuildingsController@index')->name('buildings.index');
+    Route::post('/building', 'BuildingsController@store')->name('building.store');
     Route::post('/buildings/getByZoneId/', 'BuildingsController@getBuildingsByZone')->name('buildings.byZone');
+    Route::get('/building/{id}', 'BuildingsController@edit')->name('building.edit');
+    Route::delete('/building/destroy/{id}', 'BuildingsController@destroy')->name('building.destroy');
+    Route::put('/building/update/{id}', 'BuildingsController@update')->name('building.update');
+
     //</editor-fold>
 
 
