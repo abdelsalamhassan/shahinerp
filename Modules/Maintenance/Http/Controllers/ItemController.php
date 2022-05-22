@@ -189,8 +189,8 @@ class ItemController extends Controller
              abort(403);
         }
         $pageTitle = 'حصر المواد';
-        $items = MaintenanceItem::with(['itemPrimaryUnit', 'itemSecondaryUnit', 'machines', 'types', 'users', 'issues', 'entries']);
-
+        $items = MaintenanceItem::with(['itemPrimaryUnit', 'itemSecondaryUnit', 'machines', 'types', 'users', 'issues', 'entries'])->get();
+        
         if(request()->ajax()){
             return DataTables::of($items)
                 ->editColumn('item_name', function($item){
