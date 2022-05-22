@@ -25,14 +25,6 @@ class BuildingsController extends Controller
         return view('production::buildings.index',compact('pageTitle', 'buildings' , 'zones', 'jobs' ));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
-    public function create()
-    {
-        return view('production::create');
-    }
 
     /**
      * Store a newly created resource in storage.
@@ -45,7 +37,15 @@ class BuildingsController extends Controller
             'name'       => 'required|string' ,
             'zone_id'    => 'required|integer|exists:zones,id' 
         ]);
+        
+        $exists = Building::where([
+            ['zone_id',$request->zone_id],
+            ['name',$request->name]
+        ])->first();
 
+        if($exists){
+            return back()->withErrors(['error'=>'Building already exists']);
+        }
         $building = Building::create([
             'name'            => $request->name ,
             'zone_id'         => $request->zone_id,
@@ -61,25 +61,18 @@ class BuildingsController extends Controller
     }
 
     /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Response
-     */
-    public function show($id)
-    {
-        
-        return view('production::show');
-    }
-
-    /**
      * Show the form for editing the specified resource.
      * @param int $id
      * @return Response
      */
     public function edit($id)
     {
-        $building=Building::find($id) ;
-        return view('building.edit');
+        $building=Building::findOrFail($id) ;
+        $building->load('zone.job.zones');
+        $pageTitle  = "Edit Building";
+        $jobs       = Job::latest()->get();
+        $zones      = $building->zone->job->zones;
+        return view('production::buildings.edit',compact('building','pageTitle','zones','jobs'));
     }
 
     /**
@@ -90,17 +83,27 @@ class BuildingsController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $building=Building::find($id);
         $request->validate([
             'name'       => 'required|string' ,
             'zone_id'    => 'required|integer|exists:zones,id' 
         ]);
+        $exists = Building::where([
+            ['zone_id',$request->zone_id],
+            ['name',$request->name]
+        ])->first();
+
+        if($exists){
+            return back()->withErrors(['error'=>'Building already exists']);
+        }
+        $building=Building::findOrFail($id);
         $building->name = $request->name;
         $building->zone_id = $request->zone_id;
-        $building->save();
+        $building->updated_by= auth()->user()->id;
+        if($building->save()){
+            return redirect(route('buildings.index'))->with(['success_msg'=>"Building dataa has been updated"]);
+        }
 
-        return redirect()->back();
-
+        return back()->withErrors(['error'=>"Failed to update building data"]);
     }
 
     /**
@@ -110,9 +113,14 @@ class BuildingsController extends Controller
      */
     public function destroy($id)
     {
-        $building=Building::find($id);
+        $building=Building::findOrFail($id);
+        
+        $pieceMarks = $building->pieceMarks;
+        if(count($pieceMarks)){
+            return back()->withErrors(['Error'=>"Cannot Delete Building With Existsing Pieces"]);
+        }
         $building->delete();
-        return redirect()->back();
+        return back()->with(['success_msg'=>"Building has been deleted succe"]);
     }
 
 

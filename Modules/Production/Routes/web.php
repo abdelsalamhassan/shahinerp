@@ -54,7 +54,8 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::post('/building', 'BuildingsController@store')->name('building.store');
     Route::post('/buildings/getByZoneId/', 'BuildingsController@getBuildingsByZone')->name('buildings.byZone');
     Route::get('/building/{id}', 'BuildingsController@edit')->name('building.edit');
-    Route::post('/building/update/{id}', 'BuildingsControlle@update')->name('building.update');
+    Route::delete('/building/destroy/{id}', 'BuildingsController@destroy')->name('building.destroy');
+    Route::put('/building/update/{id}', 'BuildingsController@update')->name('building.update');
 
     //</editor-fold>
 

@@ -56,7 +56,6 @@
                                         <th>Created By</th>
                                         <th>Created At</th>
                                         <th>Options</th>
-                                        <th>Actions</th>
                                     </tr>
                                     </thead>
 
@@ -69,7 +68,20 @@
                                             <td>{{$item->zone->job->contract->Name}}</td>
                                             <td>{{$item->user->name}}</td>
                                             <td>{{$item->created_at}}</td>
-                                            <td>--
+                                            <td>
+                                                <a href="{{route('building.edit',['id'=>$item->id])}}">
+                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                                        <i class="fa fa-pencil"></i>
+                                                    </button>
+                                                </a>
+                                                <form class="inline-block frm_del_vtype" method="post" action="{{route('building.destroy',$item->id)}}">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
+                                                    <i class="fa fa-trash"></i>
+                                                </button>
+                                                </form>
+                                            </td>
                                         </tr>
                                         @endforeach
                                    

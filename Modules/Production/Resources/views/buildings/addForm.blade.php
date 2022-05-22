@@ -22,7 +22,7 @@
     </div>
     <div class="row">
         <div class="form-group col-md-4">
-            <label class="control-label mb-10 text-left">{{__('Building Zone')}}</label>
+            <label class="control-label mb-10 text-left">{{__('Building Name')}}</label>
             <input type="text" name="name" class="form-control" />
         </div>
     </div>
