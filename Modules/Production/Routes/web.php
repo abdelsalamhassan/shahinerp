@@ -33,6 +33,26 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     //</editor-fold>
 
 
+    /* ProfileNames */
+    //<editor-fold>
+    Route::get('profileNames','ProfileNamesController@index')->name('profileNames.index');
+    Route::post('profileNames','ProfileNamesController@store')->name('profileNames.store');
+    Route::get('profileNames/{id}/edit','ProfileNamesController@edit')->name('profileNames.edit');
+    Route::put('profileNames/{profileName}','ProfileNamesController@update')->name('profileNames.update');
+    Route::delete('profileNames/{id}','ProfileNamesController@destroy')->name('profileNames.delete');
+    //</editor-fold>
+
+
+    /* ProfileNames */
+    //<editor-fold>
+    Route::get('profileSizes','ProfileSizesController@index')->name('profileSizes.index');
+    Route::post('profileSizes','ProfileSizesController@store')->name('profileSizes.store');
+    Route::get('profileSizes/{id}/edit','ProfileSizesController@edit')->name('profileSizes.edit');
+    Route::put('profileSizes/{profileSize}','ProfileSizesController@update')->name('profileSizes.update');
+    Route::delete('profileSizes/{id}','ProfileSizesController@destroy')->name('profileSizes.delete');
+    //</editor-fold>
+
+
     /*Tekla Files*/
     //<editor-fold>
     Route::get('/teklaFiles', 'TeklaFilesController@index')->name('teklaFile.index');;
@@ -50,7 +70,13 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
 
     /* Buildings */
     //<editor-fold>
+    Route::get('/buildings','BuildingsController@index')->name('buildings.index');
+    Route::post('/building', 'BuildingsController@store')->name('building.store');
     Route::post('/buildings/getByZoneId/', 'BuildingsController@getBuildingsByZone')->name('buildings.byZone');
+    Route::get('/building/{id}', 'BuildingsController@edit')->name('building.edit');
+    Route::delete('/building/destroy/{id}', 'BuildingsController@destroy')->name('building.destroy');
+    Route::put('/building/update/{id}', 'BuildingsController@update')->name('building.update');
+
     //</editor-fold>
 
 

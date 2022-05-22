@@ -18,7 +18,7 @@ class ZonesController extends Controller
     {
         $jobs  = Job::with('contract.customer')->latest()->get();
         $zones = Zone::with('buildings','job.contract.customer')->latest()->get();
-        $pageTitle  = 'Jobs';
+        $pageTitle  = 'Zones';
         return view('production::zones.index',compact('pageTitle','zones','jobs'));
     }
 

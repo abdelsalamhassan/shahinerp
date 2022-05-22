@@ -5,6 +5,7 @@ namespace Modules\Production\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Modules\Production\Entities\ProfileName;
 
 class ProfileNamesController extends Controller
 {
@@ -14,16 +15,9 @@ class ProfileNamesController extends Controller
      */
     public function index()
     {
-        return view('production::index');
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
-    public function create()
-    {
-        return view('production::create');
+        $pageTitle = "Profile Name";
+        $profileNames  = ProfileName::latest()->get();
+        return view('production::profileNames.index',compact('pageTitle','profileNames'));
     }
 
     /**
@@ -33,17 +27,20 @@ class ProfileNamesController extends Controller
      */
     public function store(Request $request)
     {
-        //
-    }
+        $request->validate([
+            'name' => 'required|min:3|unique:profile_names'
+        ]);
 
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Response
-     */
-    public function show($id)
-    {
-        return view('production::show');
+        $profileName = ProfileName::create([
+            'name' =>request('name'),
+            'created_by' => auth()->user()->id
+        ]);
+
+        if ($profileName) {
+            return back()->with(['success_msg' => 'ProfileName has been created successfully']);
+        }
+        return back()->withErrors(['msg' => 'Failed to create ProfileName']);
+
     }
 
     /**
@@ -53,7 +50,9 @@ class ProfileNamesController extends Controller
      */
     public function edit($id)
     {
-        return view('production::edit');
+        $pageTitle = "profile Name";
+        $profileName = profileName::findOrFail($id);
+        return view('production::profileNames.edit',compact(['pageTitle','profileName']));
     }
 
     /**
@@ -62,9 +61,30 @@ class ProfileNamesController extends Controller
      * @param int $id
      * @return Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, ProfileName $profileName)
     {
-        //
+        $request->validate([
+            'name'=>'required|min:3'
+        ]);
+
+        if($profileName->name == $request->name){
+            return back()->withErrors(['error'=>'You have no changes to be applied to ProfileName']);
+        }
+
+        $duplicProfileName = ProfileName::where('name', $request->name)->first();
+
+        if($duplicProfileName){
+            return back()->withErrors(['error'=> 'You already added this ProfileName before.']);
+        }
+
+        $profileName->name= $request->name;
+        $profileName->updated_by= auth()->user()->id;
+
+        if($profileName->save()){
+            return redirect(route('profileNames.index'))->with(['success_msg'=>"ProfileName has been updated"]);
+        }
+
+        return back()->withErrors(["error"=>"Failed To Update ProfileName"])->withInput();
     }
 
     /**
@@ -74,6 +94,11 @@ class ProfileNamesController extends Controller
      */
     public function destroy($id)
     {
-        //
+        $profileName= ProfileName::findOrFail($id);
+        if($profileName->delete())
+        {
+            return back()->with('success_msg','ProfileName has been deleted successfully');
+        }
+        return back()->withErrors(['error'=>'Failed to delete ProfileName']);
     }
 }
