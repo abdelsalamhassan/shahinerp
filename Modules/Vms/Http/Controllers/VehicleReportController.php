@@ -199,26 +199,33 @@ class VehicleReportController extends Controller
         $end_date   = $request->end_date;
         if ($request->vehicle == null){
             if ($request->type == 'date') {
-                $services = VehicleMaintenanceService::whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)->endOfDay()])
-                    ->with('purchaseInvoiceService', 'purchaseInvoiceService.invoice', 'purchaseInvoiceService.invoice.supplier', 'purchaseInvoiceService.vehicle', 'is_for')
-                    ->get();
+                $services = VehicleMaintenanceService::
+                // whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)->endOfDay()])
+                whereHas('purchaseInvoiceService.invoice' , function ($query) use ($request){
+                    $query->whereBetween('invoice_date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)->endOfDay()]);
+                })
+                ->with('purchaseInvoiceService', 'purchaseInvoiceService.invoice', 'purchaseInvoiceService.invoice.supplier', 'purchaseInvoiceService.vehicle', 'is_for')
+                ->get();
             } else {
                 $services = VehicleMaintenanceService::
                 with('purchaseInvoiceService', 'purchaseInvoiceService.invoice', 'purchaseInvoiceService.invoice.supplier', 'purchaseInvoiceService.vehicle', 'is_for')
-                    ->get();
+                ->get();
             }
         }else
         {
             if ($request->type == 'date') {
 
-                $services = VehicleMaintenanceService::where('is_for_id', $request->vehicle)->whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)->endOfDay()])
+                $services = VehicleMaintenanceService::where('is_for_id', $request->vehicle)
+                -> whereHas('purchaseInvoiceService.invoice' , function ($query) use ($request){
+                    $query->whereBetween('invoice_date', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)->endOfDay()]);
+                })
+                // whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)->endOfDay()])
                     ->with('purchaseInvoiceService', 'purchaseInvoiceService.invoice', 'purchaseInvoiceService.invoice.supplier', 'purchaseInvoiceService.vehicle', 'is_for')
                     ->get();
             } else {
-//                dd('hhhh');
                 $services = VehicleMaintenanceService::where('is_for_id', $request->vehicle)
                 ->with('purchaseInvoiceService', 'purchaseInvoiceService.invoice', 'purchaseInvoiceService.invoice.supplier', 'purchaseInvoiceService.vehicle', 'is_for')
-                    ->get();
+                ->get();
             }
         }
 
