@@ -284,7 +284,7 @@
                     <td> {{number_format($notice->vat_amount,2,'.',',')}} {{$notice->vatCurrency->code_en}}</td>
                     <td><b> Total VAT</b></td>
                     <td class="txt_right"> <b>مجموع ضريبة القيمة المضافة</b></td>
-                    <td class="txt_right"> {{number_format($notice->vat_amount,2,'.',',')}} {{$notice->amountCurrency->code_en}}</td>
+                    <td class="txt_right"> {{number_format($notice->vat_amount,2,'.',',')}} {{$notice->vatCurrency->code_en}}</td>
                 </tr>
                 <tr>
                     <td> {{number_format($notice->total_amount_with_vat,2,'.',',')}} {{$notice->amountCurrency->code_en}}</td>
