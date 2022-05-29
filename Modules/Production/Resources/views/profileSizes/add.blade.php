@@ -3,7 +3,7 @@
     @csrf
     <div class="form-group col-md-2">
         <label class="control-label mb-10 text-left">{{__('Profile Size')}}</label>
-        <input type="text" name="name" class="form-control"  placeholder="Enter your zone Here!">
+        <input type="text" name="name" class="form-control"  placeholder="Enter your ProfileSize Here!">
     </div>
 
     <div class="form-group">

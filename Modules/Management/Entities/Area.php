@@ -5,6 +5,7 @@ namespace Modules\Management\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Maintenance\Entities\MaintenanceMachine;
+use Modules\Production\Entities\Foreman;
 
 class Area extends Model
 {
@@ -34,5 +35,9 @@ class Area extends Model
     {
         return $this -> belongsToMany(User::class , 'maintenance_area_foremen');
 
+    }
+
+    public function productionForemen(){
+        return $this->hasMany(Foreman::class);
     }
 }
