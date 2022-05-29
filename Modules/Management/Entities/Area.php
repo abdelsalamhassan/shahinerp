@@ -9,6 +9,7 @@ use Modules\Production\Entities\Foreman;
 
 class Area extends Model
 {
+    use softDeletes;
     protected $fillable = [];
 
     public function factory()
@@ -30,14 +31,8 @@ class Area extends Model
     {
         return $this -> hasMany(MaintenanceMachine::class , 'area_id');
     }
-  
-    public function foremen()
-    {
-        return $this -> belongsToMany(User::class , 'maintenance_area_foremen');
 
-    }
-
-    public function productionForemen(){
+    public function foremen(){
         return $this->hasMany(Foreman::class);
     }
 }
