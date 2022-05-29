@@ -2,6 +2,7 @@
 
 namespace Modules\Management\Entities;
 
+use Modules\Production\Entities\Piece;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Maintenance\Entities\MaintenanceMachine;
@@ -34,5 +35,8 @@ class Area extends Model
     {
         return $this -> belongsToMany(User::class , 'maintenance_area_foremen');
 
+    }
+    public function pieces(){
+        return $this->hasMany(Piece::class);
     }
 }
