@@ -21,6 +21,7 @@ class CreateAreasTable extends Migration
             $table->string('note')->nullable();
             $table->integer('factory_id')->unsigned();
             $table->foreign('factory_id')->references('id')->on('factories');
+            $table->softDeletes();
             $table->timestamps();
         });
     }

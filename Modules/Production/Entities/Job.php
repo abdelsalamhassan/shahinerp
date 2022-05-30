@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Management\Entities\User;
 use Modules\Strumis\Entities\Contract;
+use Modules\production\Entities\Zone;
 
 class Job extends Model
 {
