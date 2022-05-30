@@ -24,7 +24,7 @@
             @endforelse
         </select>
      </div>
-    <div class="form-group col-md-2">
+    <div class="form-group col-md-4">
         <label class="control-label mb-10 text-left">{{__('Zone name')}}</label>
         <input type="text" name="name" class="form-control"  placeholder="Enter your zone Here!">
     </div>

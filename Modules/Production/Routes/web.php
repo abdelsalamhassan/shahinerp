@@ -93,4 +93,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::post('/pieces/completeAction','PiecesController@completeAction')->name('pieces.completeAction');
     Route::post('/pieces/completeQCAction','PiecesController@completeQCAction')->name('pieces.completeQCAction');
     //</editor-fold>
+
+    Route::get('singlePiece' , 'SinglePiecesController@index')->name('singlePiece.index');
+    Route::post('singlePiece' , 'SinglePiecesController@store')->name('singlePiece.store');
 });

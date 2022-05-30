@@ -239,6 +239,7 @@ class TeklaFilesController extends Controller
         $errorsCount    = $file->records->filter(function($record){
             return (empty($record->name) || empty($record->quantity) || empty($record->profile_name) || empty($record->profile_size) || empty($record->length) || empty($record->area) || empty($record->weight));
         })->count();
+        dd($file);
         if($errorsCount === 0){
 
             DB::beginTransaction();
