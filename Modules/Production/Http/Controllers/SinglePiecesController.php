@@ -54,8 +54,8 @@ class SinglePiecesController extends Controller
 
         $request->validate([
             'job_id'           => 'required|integer|exists:jobs,id',
-            'zone_id'          => 'required|integer|exists:jobs,id',
-            'building_id'      => 'required|integer|exists:jobs,id',
+            'zone_id'          => 'required|integer|exists:zones,id',
+            'building_id'      => 'required|integer|exists:buildings,id',
             'piece_mark_id'    => 'required|integer|exists:piece_marks,id',
             'quantity'         => 'required|integer|min:1',
             'profile_name_id'  => 'required|integer|exists:profile_names,id',

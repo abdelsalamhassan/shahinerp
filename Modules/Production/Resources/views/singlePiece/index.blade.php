@@ -41,13 +41,9 @@
                                         <label class="control-label mb-10 text-left">{{__('Zone Name')}}
                                             <i class="fa fa-plus bold text-success" style="cursor: pointer;font-size: larger;" title="Add Zone" id="add_zone_btn"></i>
                                         </label>
-                                            <select name="zone_id" id="zone_id" class="optional" required>
-                                                <option value=""></option>
-                                                @forelse($zones as $zone)
-                                                    <option value="{{$zone->id}}" @if($zone->id == old('zone_id')) selected @endif>{{ $zone->name }}</option>
-                                                @empty
-                                                @endforelse
-                                            </select>
+                                        <select name="zone_id" id="zone_id" class="optional" required>
+                                            <option value=""></option>
+                                        </select>
                                     </div>
                                     <div class="form-group  col-md-3">
                                         <label class="control-label mb-10 text-left">{{__('Building Name')}}
@@ -55,15 +51,13 @@
                                         </label>
                                         <select name="building_id" id="building_id" class="optional" required>
                                             <option value=""></option>
-                                            @forelse($buildings as $building) {}
-                                                <option value="{{$building->id}}" @if($building->id == old('building_id')) selected @endif>{{ $building->name }}</option>
-                                            @empty
-                                            @endforelse
                                         </select>
                                     </div>
 
                                         <div class="form-group col-md-3">
-                                            <label class="control-label mb-10 text-left">{{__('Mark Name')}}</label>
+                                            <label class="control-label mb-10 text-left">{{__('Mark Name')}}
+                                                <i class="fa fa-plus bold text-success" style="cursor: pointer;font-size: larger;" title="Add Piece Mark " id="add_piece_mark_btn"></i>
+                                            </label>
                                             {{-- <input id="name" name="mark_name" type="text" class="form-control input-sm" value="{{ old('mark_name') }}" required>       --}}
                                             <select name="piece_mark_id" id="piece_mark_id" class="optional" required>
                                                 <option value=""></option>
@@ -128,14 +122,11 @@
                                         <div class="form-group col-md-3">
                                             <label class="control-label mb-10 text-left">{{__('Weight (KG/Piece)')}}</label>
                                             <input id="weight" name="weight" type="number" min="0.01" step="0.01" class="form-control input-sm" value="{{ old('weight') }}" required>
-                                        </div>
-                                       
+                                        </div> 
                                     </div>
-                                
-                                <div class="row">
                                     <div class="form-group col-md-6">
                                         <label class="control-label mb-10 text-left">Notes</label>
-                                        <textarea name="tekla_file_notes" id="tekla_file_notes" class="form-control" rows="3" style="resize: none;"></textarea>
+                                        <textarea name="tekla_file_notes" id="tekla_file_notes" class="form-control" rows="2" style="resize: none;"></textarea>
                                     </div>
                                 </div>
                                 <div class="row">
@@ -156,41 +147,6 @@
         </div>
     </div>
                                  {{--Start  Index --}}
-    <div class="col-sm-12">
-        <div class="panel panel-default border-panel card-view">
-            <div class="panel-heading">
-                <div class="pull-left">
-                    <h6 class="panel-title txt-dark"> Pieces </h6>
-                </div>
-                <div class="clearfix"></div>
-            </div><br>
-            <div class="panel-wrapper collapse in">
-                <div class="panel-body">
-                    <div class="table-wrap">
-                        <div class="table-responsive">
-                            <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
-                                <thead class="bg-primary txt-light">
-                                <tr>
-                                    <th>#</th>
-                                   
-                                </tr>
-                                </thead>
-
-                                <tbody>
-                                {{-- @forelse()
-                                    <tr>
-                                        <td>{{$loop->iteration}}</td>
-                                        
-                                @empty
-                                @endforelse --}}
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
 
   {{-----------   Zone Modal  ---------------}}
  <div id="modal_add_zone" class="modal fade"  role="dialog" aria-labelledby="myModalLabel"
@@ -272,32 +228,95 @@
        </div>
    </div>
 </div>
+   {{-----------   Profile Piece Mark Modal  ---------------}}
+ <div id="modal_add_piece_mark" class="modal fade"  role="dialog" aria-labelledby="myModalLabel"
+    aria-hidden="true" style="display: none;">
+   <div class="modal-dialog modal-lg">
+       <div class="modal-content">
+           <div class="modal-header">
+               <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+               <h5 class="modal-title">Add New Piece Mark</h5>
+           </div>
+           <div class="modal-body">
+               <div class="form-wrap">
+                   @include('production::pieceMarks.add')
+               </div>
+           </div>
+           <div class="modal-footer">
+               <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+           </div>
+       </div>
+   </div>
+</div>
 @endsection
 
 @section('addScripts')
     <script>
         $(document).ready(function(){
-            $('body').on('click','button.destroy',function () {
-
-                var clickedButton = $(this);
-                swal({
-                    title: "هل تريد حقا حذف العنصر ؟",
-                    text: "سيتم حذف العنصر نهائيا من النظام",
-                    type: "warning",
-                    showCancelButton: true,
-                    dangerMode: true,
-                    confirmButtonText: "حذف العنصر",
-                    cancelButtonText: "إلغاء",
-                    closeOnConfirm: false
-                }, function(isConfirmed){
-                    if(isConfirmed){
-                        clickedButton.closest('form').submit();
-                    }else{
-                        return false;
+            $('#job_id').change(function() {
+                var job_id = $(this).val();
+                $("#zone_id").empty().append("<option><option/>");
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{ route('zones.byJob')}}",
+                    dataType: 'json',
+                    type: 'POST',
+                    data: {
+                        id: job_id,
+                    },
+                    beforeSend: function() {
+                        blockElement($('body'));
+                    },
+                    success: function(res) {
+                        $.each(res, function(key, value) {
+                            $('#zone_id').append($("<option/>", {
+                                value: value.id,
+                                text: value.name,
+                            }));
+                        });
+                    },
+                    error: function() {
+                        showError('error','Unexpected error occurred');
+                    },
+                    complete:function(){
+                        $('body').unblock();
                     }
                 });
             });
-
+            $('#zone_id').change(function() {
+                var zone_id = $(this).val();
+                $("#building_id").empty().append("<option><option/>");
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{ route('buildings.byZone')}}",
+                    dataType: 'json',
+                    type: 'POST',
+                    data: {
+                        id: zone_id,
+                    },
+                    beforeSend: function() {
+                        blockElement($('body'));
+                    },
+                    success: function(res) {
+                        $.each(res, function(key, value) {
+                            $('#building_id').append($("<option/>", {
+                                value: value.id,
+                                text: value.name,
+                            }));
+                        });
+                    },
+                    error: function() {
+                        showError('error','Unexpected error occurred');
+                    },
+                    complete:function(){
+                        $('body').unblock();
+                    }
+                });
+            });
             $('i#add_profile_name_btn').click(function () {
                 $('div#modal_add_profile_name').modal();
             });
@@ -309,6 +328,9 @@
             });
             $('i#add_building_btn').click(function () {
                 $('div#modal_add_building').modal();
+            });
+            $('i#add_piece_mark_btn').click(function () {
+                $('div#modal_add_piece_mark').modal();
             });
         });
     </script>

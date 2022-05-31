@@ -96,4 +96,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
 
     Route::get('singlePiece' , 'SinglePiecesController@index')->name('singlePiece.index');
     Route::post('singlePiece' , 'SinglePiecesController@store')->name('singlePiece.store');
+
+    Route::get('pieceMarks' ,'PieceMarksController@index')->name('pieceMarks.index');
+    Route::post('pieceMarks' ,'PieceMarksController@store')->name('pieceMarks.store');
 });
