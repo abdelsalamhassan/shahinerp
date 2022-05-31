@@ -152,9 +152,18 @@
                             <div class="form-group">
                                 <label class="control-label mb-10 text-left">{{__('Inspect Status')}}</label>
                                 <select name="sel_inspect_status" id="sel_inspect_status" class="select2">
-                                    <option value="1">ACCEPT</option>
-                                    <option value="0">REJECT</option>
+                                   
+                                    @forelse($qc_statuses as $qc_status)
+                                      <option value="{{$qc_status->id}}">{{$qc_status->status_name_en}}</option>
+                                    @empty
+                                    @endforelse
+                                    {{-- <option value="1">ACCEPT</option>
+                                    <option value="0">REJECT</option> --}}
                                 </select>
+                                <div class="form-group">
+                                    <label class="control-label mb-10 text-left">Notes</label>
+                                    <textarea name="qc_status_notes" id="qc_status_notes" class="form-control" rows="2" style="resize: none;"></textarea>
+                                </div>
                             </div>
                             <div id="div_galv_check" class="form-group hide">
                                 <label class="control-label mb-10 text-left">{{__('Galvanization')}}</label>
@@ -326,7 +335,7 @@
                         ]
                         //fitup check
                         if(pieces[idx].fit_up_complete_date){
-                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="completed at  ${pieces[idx].fit_up_complete_date}"></i>`)
+                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="Completed At ${pieces[idx].fit_up_complete_date} "></i>`)
                         }else{
                             rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_fitup_complete">
                                         <i class="fa fa-check"></i>
@@ -337,11 +346,25 @@
                             rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_fitup_qc">
                                         <i class="fa fa-check"></i>
                                 </button>`)
-                        }else if(pieces[idx].fit_up_complete_date && pieces[idx].fit_up_qc_inspect_status == 0){
-                            rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-danger btn-icon-anim btn-square btn-xsm btn_fitup_qc" title="QC Rejected at ${pieces[idx].fit_up_qc_inspect_date}">
+                        }else if(pieces[idx].fit_up_complete_date && pieces[idx].fit_up_qc_inspect_status == 2 ){
+                            rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-danger btn-icon-anim btn-square btn-xsm btn_fitup_qc"
+                             title="QC Rejected at ${pieces[idx].fit_up_qc_inspect_date}">
                                         <i class="fa fa-times"></i>
                                 </button>`)
                         }
+                        else if(pieces[idx].fit_up_complete_date && pieces[idx].fit_up_qc_inspect_status == 3 ){
+                            rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_fitup_qc" 
+                            title="QC In Hold at ${pieces[idx].fit_up_qc_inspect_date}">
+                                        <i class="fa fa-pause-circle-o"></i>
+                                </button>`)
+                        }
+                        else if(pieces[idx].fit_up_complete_date && pieces[idx].fit_up_qc_inspect_status == 4 ){
+                            rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_fitup_qc" 
+                            title="QC Re-Work at ${pieces[idx].fit_up_qc_inspect_date}">
+                                        <i class="fa fa-times"></i>
+                                </button>`)
+                        }
+                        
                         else if(pieces[idx].fit_up_complete_date && pieces[idx].fit_up_qc_inspect_status == 1){
                             rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="QC Accepted at ${pieces[idx].fit_up_qc_inspect_date}"></i>`)
                         }else{
@@ -351,9 +374,9 @@
                         }
 
                         //Welding check
-                        if(pieces[idx].fit_up_qc_inspect_status && pieces[idx].welding_complete_date){
-                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="completed at ${pieces[idx].fit_up_complete_date}"></i>`)
-                        }else if(pieces[idx].fit_up_qc_inspect_status && !pieces[idx].welding_complete_date ){
+                        if(pieces[idx].fit_up_qc_inspect_status  && pieces[idx].welding_complete_date){
+                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="completed at ${pieces[idx].fit_up_complete_date}} "></i>`)
+                        }else if( ( pieces[idx].fit_up_qc_inspect_status == 1) && !pieces[idx].welding_complete_date ){
                             rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_welding_complete">
                                         <i class="fa fa-check"></i>
                                 </button>`)
@@ -367,8 +390,18 @@
                             rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_welding_qc">
                                         <i class="fa fa-check"></i>
                                 </button>`)
-                        }else if(pieces[idx].welding_complete_date && pieces[idx].welding_qc_inspect_status == 0){
+                        }else if(pieces[idx].welding_complete_date && pieces[idx].welding_qc_inspect_status == 2){
                             rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-danger btn-icon-anim btn-square btn-xsm btn_welding_qc" title="QC Rejected at ${pieces[idx].welding_qc_inspect_date}">
+                                        <i class="fa fa-times"></i>
+                                </button>`)
+                        }
+                        else if(pieces[idx].welding_complete_date && pieces[idx].welding_qc_inspect_status == 4){
+                            rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-danger btn-icon-anim btn-square btn-xsm btn_welding_qc" title="QC Return Back ${pieces[idx].welding_qc_inspect_date}">
+                                        <i class="fa fa-times"></i>
+                                </button>`)
+                        }
+                        else if(pieces[idx].welding_complete_date && pieces[idx].welding_qc_inspect_status == 3){
+                            rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-danger btn-icon-anim btn-square btn-xsm btn_welding_qc" title="QC In Hold ${pieces[idx].welding_qc_inspect_date}">
                                         <i class="fa fa-times"></i>
                                 </button>`)
                         }
@@ -539,7 +572,8 @@
                     id              : $('input#inscpect_piece_id').val(),
                     action          : $('input#inscpect_action').val(),
                     status_id       : localStorage.getItem('status_id'),
-                    inspection      : $('select#sel_inspect_status').val()
+                    inspection      : $('select#sel_inspect_status').val(),
+                    qc_status_notes : $('#qc_status_notes').val()
                 };
                 if($('input#chk_require_galvanization').is(':checked')){
                     dataObj.galvanization = 1;

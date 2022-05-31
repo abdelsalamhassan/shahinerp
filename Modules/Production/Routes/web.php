@@ -53,6 +53,16 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     //</editor-fold>
 
 
+    /* Foremen*/
+    //<editor-fold>
+    Route::get('foremen','FormenController@index')->name('foremen.index');
+    Route::post('foremen','FormenController@store')->name('foremen.store');
+    Route::get('foremen/{id}/edit','FormenController@edit')->name('foremen.edit');
+    Route::put('foremen/{foreman}','FormenController@update')->name('foremen.update');
+    Route::delete('foremen/{id}','FormenController@destroy')->name('foremen.delete');
+    //<editor-fold>
+
+
     /*Tekla Files*/
     //<editor-fold>
     Route::get('/teklaFiles', 'TeklaFilesController@index')->name('teklaFile.index');;

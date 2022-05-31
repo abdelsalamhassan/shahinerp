@@ -40,8 +40,7 @@ class ZonesController extends Controller
         ]);
         $duplicate = Zone::where([
             ['job_id', $request->job_id],
-            ['name', $request->name]
-        ])->first();
+            ['name', $request->name]])->first();
 
        if($duplicate){
             return back()->withErrors(['error'=>'You already added this zone before, for this Job.']);
