@@ -16,6 +16,7 @@ class QcStatus extends Model
     public function creator(){
         return $this->belongsTo(User::class,'created_by');
     }
+    
     public function pieces(){
         return $this->hasMany(Piece::class);
     }

@@ -103,15 +103,15 @@ class QcStatusesController extends Controller
         //         return $query->whereNull('deleted_at');
         //     })]
         // ]);
-        // $request->validate([
-        //     'status_name_ar' => [ 'required', Rule::unique('qc_statuses')->ignore($id)]                 ,
-        //     'status_name_en' => ['required' , Rule::unique('qc_statuses')->ignore($id)]
-        // ]);
         $request->validate([
-            'status_name_ar' => 'required|string' ,
-            'status_name_en' => 'required|string' 
+            'status_name_ar' => [ 'required',  Rule::unique('qc_statuses')->ignore($id)]                 ,
+            'status_name_en' => [ 'required' , Rule::unique('qc_statuses')->ignore($id)]
         ]);
 
+        // $request->validate([
+        //     'status_name_ar' => 'required|string' ,
+        //     'status_name_en' => 'required|string' 
+        // ]);
         // $exist=QcStatus::where([
         //     ['status_name_ar' , $request->status_name_ar ],
         //     ['status_name_en' , $request->status_name_en ]
@@ -120,6 +120,19 @@ class QcStatusesController extends Controller
         // {
         //     return back()->withErrors(['error'=>'Status already exists']);
         // }
+
+        
+
+        // $exist=QcStatus::where(function ($query) use($request) {
+        //     return $query->where('status_name_ar' , $request->status_name_ar)
+        //                  ->orWhere(
+        //         'status_name_en' , $request->status_name_en );
+        // })->where('id','!=',$id)->first();
+        // if($exist)
+        // {
+        //     return back()->withErrors(['error'=>'Status already exists']);
+        // }
+
         $qcstatuse=QcStatus::findOrFail($id);
         $qcstatuse->status_name_ar = $request->status_name_ar;
         $qcstatuse->status_name_en = $request->status_name_en;
@@ -135,6 +148,11 @@ class QcStatusesController extends Controller
     public function destroy($id)
     {
         $qcstatuse=QcStatus::findOrFail($id);
+        $pieceMarks = $qcstatuse->pieces;
+        if(count( $pieceMarks))
+        {
+            return back()->withErrors(['Error'=>"Cannot Delete Statuses With Existsing Pieces"]);
+        }
         $qcstatuse->delete();
         return back()->with(['success_msg'=>'Status has been deleted successfully']);
     }
