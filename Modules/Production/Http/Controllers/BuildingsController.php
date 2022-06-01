@@ -51,7 +51,7 @@ class BuildingsController extends Controller
             'zone_id'         => $request->zone_id,
             'created_by'      => Auth::id() 
         ]);
-
+ 
         if(!$building){
             return back()->withErrors(['error'=>'Failed to insert New building']);
         }
