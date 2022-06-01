@@ -7,12 +7,17 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Validation\Rule;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Auth;
 use Modules\Production\Entities\Job;
+use Modules\Production\Entities\Zone;
 use Modules\Production\Entities\Piece;
 use Modules\Production\Entities\status;
 use Modules\Production\Entities\Building;
 use Modules\Production\Entities\QcStatus;
+use Modules\Production\Entities\PieceMark;
+use Modules\Production\Entities\ProfileName;
+use Modules\Production\Entities\ProfileSize;
 
 class PiecesController extends Controller
 {
@@ -27,6 +32,7 @@ class PiecesController extends Controller
         $statuses   = Status::all();
         $qc_statuses   = QcStatus::all();
         $dataFiles = [];
+        
 //        dd($jobs);
         return view('production::pieces.index',compact('jobs','pageTitle','dataFiles','statuses','qc_statuses'));
     }
@@ -425,4 +431,53 @@ class PiecesController extends Controller
         $data['status'] = $request->status_id?Status::find($request->status_id)->name:'All';
         return response()->json($data);
     }
+
+    public function getSinglePiece()
+    {
+        $pageTitle    = "Add Single Piece" ;
+        $jobs         = Job::with('contract')->get();
+        $profileNames = ProfileName::all();
+        $profileSizes = ProfileSize::all();
+        $pieceMarks   = PieceMark::all();
+        $buildings    = Building::all();
+        $zones        = Zone::all();
+        return view('production::pieces.singlePiece',compact('pageTitle','jobs','profileNames','profileSizes','pieceMarks','buildings','zones'));
+    }
+    public function singlePiece(Request $request)
+    {
+
+        $request->validate([
+            'job_id'           => 'required|integer|exists:jobs,id',
+            'zone_id'          => 'required|integer|exists:zones,id',
+            'building_id'      => 'required|integer|exists:buildings,id',
+            'piece_mark_id'    => 'required|integer|exists:piece_marks,id',
+            'quantity'         => 'required|integer|min:1',
+            'profile_name_id'  => 'required|integer|exists:profile_names,id',
+            'profile_size_id'  => 'required|integer|exists:profile_sizes,id',
+            'length'           => 'required|integer|min:1',
+            'area'             => 'required|numeric|min:1',
+            'weight'           => 'required|numeric|min:1',
+        ]);
+
+        $piece_mark_exist = PieceMark::findOrFail($request->piece_mark_id);   
+        DB::beginTransaction();
+        try {
+                $quantity = intval($request->quantity);
+                for ($i = 1; $i <= $quantity; $i++) {
+                    $piece = Piece::create([
+                        'mark_id' => $piece_mark_exist->id,
+                        'created_by' => auth()->id(),
+                    ]);
+                }
+            $piece->save();
+            DB::commit();
+            return back() ->with(['success_msg' => 'Piece Added Successfully']);
+            // return redirect(route('pieces.index'))->with('success_msg', 'Data has been imported successfully');
+        } catch (Exception $e) {
+            DB::rollBack();
+            return back()->withErrors(['error_msg' => 'Failed to import data']);
+        }
+
+    }
+
 }

@@ -46,7 +46,10 @@ class PieceMarksController extends Controller
             'building_id'      => 'required|integer|exists:buildings,id',
             'profile_name_id'  => 'required|integer|exists:profile_names,id',
             'profile_size_id'  => 'required|integer|exists:profile_sizes,id',
-            'piece_mark_name'  => 'required|string|unique:piece_marks,name',
+            // 'piece_mark_name'  => 'required|string|unique:piece_marks,name',
+            'piece_mark_name'  => Rule::unique('piece_marks')->where(function ($query) {
+                return $query->where('building_id', $request->building_id);
+            }),
             'length'           => 'required|integer|min:1',
             'area'             => 'required|numeric|min:1',
             'weight'           => 'required|numeric|min:1',
@@ -110,5 +113,12 @@ class PieceMarksController extends Controller
     public function destroy($id)
     {
         //
+    }
+    public function getPieceMarksByBuilding(Request $request){
+        $request->validate([
+            'id'=>'required|integer|exists:piece_marks'
+        ]);
+
+        return Building::find($request->id)->pieceMarks;
     }
 }

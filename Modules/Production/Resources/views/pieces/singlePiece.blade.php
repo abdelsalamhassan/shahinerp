@@ -22,7 +22,7 @@
             <div  id="collapse_1" class="panel-wrapper collapse in">
                 <div  class="panel-body">
                     <div class="form-wrap">
-                        <form action="{{url('/production')}}/singlePiece" method="POST" >
+                        <form action="{{url('/production')}}/pieces/singlePiece" method="POST" >
                             @csrf
                             @method('POST')
                             <div class="form-body">
@@ -61,10 +61,10 @@
                                             {{-- <input id="name" name="mark_name" type="text" class="form-control input-sm" value="{{ old('mark_name') }}" required>       --}}
                                             <select name="piece_mark_id" id="piece_mark_id" class="optional" required>
                                                 <option value=""></option>
-                                                @forelse($pieceMarks as $pieceMark)
+                                                {{-- @forelse($pieceMarks as $pieceMark)
                                                     <option value="{{$pieceMark->id}}" @if($pieceMark->id == old('piece_mark_id')) selected @endif>{{ $pieceMark->name }}</option>
                                                 @empty
-                                                @endforelse
+                                                @endforelse --}}
                                             </select>
                                         </div>
                                         {{-- <div class="form-group col-md-6">
@@ -304,6 +304,38 @@
                     success: function(res) {
                         $.each(res, function(key, value) {
                             $('#building_id').append($("<option/>", {
+                                value: value.id,
+                                text: value.name,
+                            }));
+                        });
+                    },
+                    error: function() {
+                        showError('error','Unexpected error occurred');
+                    },
+                    complete:function(){
+                        $('body').unblock();
+                    }
+                });
+            });
+            $('#building_id').change(function() {
+                var building_id = $(this).val();
+                $("#piece_mark_id").empty().append("<option><option/>");
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{ route('pieceMarks.byBuilding')}}",
+                    dataType: 'json',
+                    type: 'POST',
+                    data: {
+                        id: building_id,
+                    },
+                    beforeSend: function() {
+                        blockElement($('body'));
+                    },
+                    success: function(res) {
+                        $.each(res, function(key, value) {
+                            $('#piece_mark_id').append($("<option/>", {
                                 value: value.id,
                                 text: value.name,
                             }));
