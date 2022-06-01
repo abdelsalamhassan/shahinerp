@@ -335,7 +335,7 @@
                         ]
                         //fitup check
                         if(pieces[idx].fit_up_complete_date){
-                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="Completed At ${pieces[idx].fit_up_complete_date} "></i>`)
+                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="Completed At ${pieces[idx].fit_up_complete_date}-Completed By ${pieces[idx].fitup_user.name} "></i>`)
                         }else{
                             rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_fitup_complete">
                                         <i class="fa fa-check"></i>

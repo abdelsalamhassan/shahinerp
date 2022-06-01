@@ -1,7 +1,7 @@
 
 <form action="{{route('profileSizes.store')}}" method="post">
     @csrf
-    <div class="form-group col-md-2">
+    <div class="form-group col-md-4">
         <label class="control-label mb-10 text-left">{{__('Profile Size')}}</label>
         <input type="text" name="name" class="form-control"  placeholder="Enter your ProfileSize Here!">
     </div>

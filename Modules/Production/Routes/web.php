@@ -103,4 +103,11 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::post('/pieces/completeAction','PiecesController@completeAction')->name('pieces.completeAction');
     Route::post('/pieces/completeQCAction','PiecesController@completeQCAction')->name('pieces.completeQCAction');
     //</editor-fold>
+
+    Route::get('/pieces/singlePiece' , 'PiecesController@getSinglePiece')->name('singlePiece.index');
+    Route::post('/pieces/singlePiece' , 'PiecesController@singlePiece')->name('singlePiece.singlePiece');
+
+    Route::get('pieceMarks' ,'PieceMarksController@index')->name('pieceMarks.index');
+    Route::post('pieceMarks' ,'PieceMarksController@store')->name('pieceMarks.store');
+    Route::post('/pieceMarks/getByBuildingId/', 'PieceMarksController@getPieceMarksByBuilding')->name('pieceMarks.byBuilding');
 });
