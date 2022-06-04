@@ -89,6 +89,17 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
 
     //</editor-fold>
 
+    /* QcStatuses */
+    //<editor-fold>
+    Route::get('/qcstatuses','QcStatusesController@index')->name('qcstatuses.index');
+    Route::post('/qcstatuses', 'QcStatusesController@store')->name('qcstatuses.store');
+    Route::get('/qcstatuses/{id}', 'QcStatusesController@edit')->name('qcstatuses.edit');
+    Route::delete('/qcstatuses/destroy/{id}', 'QcStatusesController@destroy')->name('qcstatuses.destroy');
+    Route::put('/qcstatuses/update/{id}', 'QcStatusesController@update')->name('qcstatuses.update');
+
+
+    //</editor-fold>
+
 
     /* Tekla Records */
     //<editor-fold>
