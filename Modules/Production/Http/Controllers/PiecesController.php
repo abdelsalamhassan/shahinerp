@@ -32,7 +32,7 @@ class PiecesController extends Controller
         $statuses   = Status::all();
         $qc_statuses   = QcStatus::all();
         $dataFiles = [];
-        
+
 //        dd($jobs);
         return view('production::pieces.index',compact('jobs','pageTitle','dataFiles','statuses','qc_statuses'));
     }
@@ -43,7 +43,14 @@ class PiecesController extends Controller
      */
     public function create()
     {
-        return view('production::create');
+        $pageTitle    = "Add Single Piece" ;
+        $jobs         = Job::with('contract')->get();
+        $profileNames = ProfileName::all();
+        $profileSizes = ProfileSize::all();
+        $pieceMarks   = PieceMark::all();
+        $buildings    = Building::all();
+        $zones        = Zone::all();
+        return view('production::pieces.singlePiece',compact('pageTitle','jobs','profileNames','profileSizes','pieceMarks','buildings','zones'));
     }
 
     /**
@@ -53,7 +60,36 @@ class PiecesController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'job_id'           => 'required|integer|exists:jobs,id',
+            'zone_id'          => 'required|integer|exists:zones,id',
+            'building_id'      => 'required|integer|exists:buildings,id',
+            'piece_mark_id'    => 'required|integer|exists:piece_marks,id',
+            'quantity'         => 'required|integer|min:1',
+            'profile_name_id'  => 'required|integer|exists:profile_names,id',
+            'profile_size_id'  => 'required|integer|exists:profile_sizes,id',
+            'length'           => 'required|integer|min:1',
+            'area'             => 'required|numeric|min:1',
+            'weight'           => 'required|numeric|min:1',
+        ]);
+        $piece_mark_exist = PieceMark::findOrFail($request->piece_mark_id);
+        DB::beginTransaction();
+        try {
+            $quantity = intval($request->quantity);
+            for ($i = 1; $i <= $quantity; $i++) {
+                $piece = Piece::create([
+                    'mark_id' => $piece_mark_exist->id,
+                    'created_by' => auth()->id(),
+                ]);
+            }
+            $piece->save();
+            DB::commit();
+            return back() ->with(['success_msg' => 'Piece Added Successfully']);
+            // return redirect(route('pieces.index'))->with('success_msg', 'Data has been imported successfully');
+        } catch (Exception $e) {
+            DB::rollBack();
+            return back()->withErrors(['error_msg' => 'Failed to import data']);
+        }
     }
 
     /**
@@ -225,7 +261,7 @@ class PiecesController extends Controller
 
     public function completeQCAction(Request $request)
     {
-    
+
         $request->validate([
             'id'            =>'required|integer|exists:pieces',
             'status_id'     => 'nullable|integer|exists:statuses,id',
@@ -269,7 +305,7 @@ class PiecesController extends Controller
                         $piece->fitup_qc_inspect_note       = $request->qc_status_notes;
                         $piece->fit_up_qc_inspect_date      = Carbon::now()->toDateTimeString();
                         $piece->fit_up_qc_inspect_by        = Auth::id();
-                       
+
                     }
                     else{
                         $data=[
@@ -277,7 +313,7 @@ class PiecesController extends Controller
                             'message'   => 'Fit-Up operation is already complete or incorrect action performed'
                         ];
                     }
-                } 
+                }
                 elseif ($request->inspection == 3 )
                 {
                     if($piece->fit_up_complete_date && empty($piece->fit_up_qc_inspect_status)){
@@ -285,7 +321,7 @@ class PiecesController extends Controller
                         $piece->fitup_qc_inspect_note       = $request->qc_status_notes;
                         $piece->fit_up_qc_inspect_date      = Carbon::now()->toDateTimeString();
                         $piece->fit_up_qc_inspect_by        = Auth::id();
-                       
+
                     }
                     else{
                         $data=[
@@ -293,7 +329,7 @@ class PiecesController extends Controller
                             'message'   => 'Fit-Up operation is already complete or incorrect action performed'
                         ];
                     }
-                } 
+                }
                 elseif ( $request->inspection == 4)
                 {
                     if($piece->fit_up_complete_date && empty($piece->fit_up_qc_inspect_status)){
@@ -303,7 +339,7 @@ class PiecesController extends Controller
                         $piece->fit_up_complete_by          = null;
                         $piece->fit_up_qc_inspect_date      = Carbon::now()->toDateTimeString();
                         $piece->fit_up_qc_inspect_by        = Auth::id();
-                       
+
                     }
                     else{
                         $data=[
@@ -311,7 +347,7 @@ class PiecesController extends Controller
                             'message'   => 'Fit-Up operation is already complete or incorrect action performed'
                         ];
                     }
-                }    
+                }
                 break;
             case 'welding':
                 if ( $request->inspection == 1 ){
@@ -338,7 +374,7 @@ class PiecesController extends Controller
                         $piece->welding_inspect_note       = $request->qc_status_notes;
                         $piece->welding_qc_inspect_date     = Carbon::now()->toDateTimeString();
                         $piece->welding_qc_inspect_by       = Auth::id();
-                        
+
                     }else{
                         $data=[
                             'success'   => false,
@@ -352,7 +388,7 @@ class PiecesController extends Controller
                         $piece->welding_qc_inspect_note       = $request->qc_status_notes;
                         $piece->welding_qc_inspect_date      = Carbon::now()->toDateTimeString();
                         $piece->welding_qc_inspect_by        = Auth::id();
-                       
+
                     }
                     else{
                         $data=[
@@ -360,7 +396,7 @@ class PiecesController extends Controller
                             'message'   => 'Fit-Up operation is already complete or incorrect action performed'
                         ];
                     }
-                } 
+                }
                 elseif( $request->inspection == 4 )
                 {
                     if(empty($piece->welding_qc_inspect_status) && $piece->welding_complete_date){
@@ -369,7 +405,7 @@ class PiecesController extends Controller
                         $piece->welding_complete_by         = null;
                         $piece->welding_qc_inspect_date     = Carbon::now()->toDateTimeString();
                         $piece->welding_qc_inspect_by       = Auth::id();
-                        
+
                     }else{
                         $data=[
                             'success'   => false,
@@ -377,7 +413,7 @@ class PiecesController extends Controller
                         ];
                     }
                 }
-                
+
                 break;
             case 'galvanization':
                 if(empty($piece->galvanization_qc_inspect_status) && $piece->is_galvanization_required && $piece->galvanization_complete_date){
@@ -430,54 +466,6 @@ class PiecesController extends Controller
         $data['pieces'] = $eqBuilder->get();
         $data['status'] = $request->status_id?Status::find($request->status_id)->name:'All';
         return response()->json($data);
-    }
-
-    public function getSinglePiece()
-    {
-        $pageTitle    = "Add Single Piece" ;
-        $jobs         = Job::with('contract')->get();
-        $profileNames = ProfileName::all();
-        $profileSizes = ProfileSize::all();
-        $pieceMarks   = PieceMark::all();
-        $buildings    = Building::all();
-        $zones        = Zone::all();
-        return view('production::pieces.singlePiece',compact('pageTitle','jobs','profileNames','profileSizes','pieceMarks','buildings','zones'));
-    }
-    public function singlePiece(Request $request)
-    {
-
-        $request->validate([
-            'job_id'           => 'required|integer|exists:jobs,id',
-            'zone_id'          => 'required|integer|exists:zones,id',
-            'building_id'      => 'required|integer|exists:buildings,id',
-            'piece_mark_id'    => 'required|integer|exists:piece_marks,id',
-            'quantity'         => 'required|integer|min:1',
-            'profile_name_id'  => 'required|integer|exists:profile_names,id',
-            'profile_size_id'  => 'required|integer|exists:profile_sizes,id',
-            'length'           => 'required|integer|min:1',
-            'area'             => 'required|numeric|min:1',
-            'weight'           => 'required|numeric|min:1',
-        ]);
-
-        $piece_mark_exist = PieceMark::findOrFail($request->piece_mark_id);   
-        DB::beginTransaction();
-        try {
-                $quantity = intval($request->quantity);
-                for ($i = 1; $i <= $quantity; $i++) {
-                    $piece = Piece::create([
-                        'mark_id' => $piece_mark_exist->id,
-                        'created_by' => auth()->id(),
-                    ]);
-                }
-            $piece->save();
-            DB::commit();
-            return back() ->with(['success_msg' => 'Piece Added Successfully']);
-            // return redirect(route('pieces.index'))->with('success_msg', 'Data has been imported successfully');
-        } catch (Exception $e) {
-            DB::rollBack();
-            return back()->withErrors(['error_msg' => 'Failed to import data']);
-        }
-
     }
 
 }
