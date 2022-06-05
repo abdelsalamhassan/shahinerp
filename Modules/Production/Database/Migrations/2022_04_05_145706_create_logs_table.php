@@ -15,8 +15,12 @@ class CreateLogsTable extends Migration
     {
         Schema::create('logs', function (Blueprint $table) {
             $table->increments('id');
-
-            $table->timestamps();
+            $table->integer('loggable_id');
+            $table->string('loggable_type');
+            $table->string('action_type');
+            $table->timestamp('action_date');
+            $table->text('action_description');
+            $table->text('additional_data');
         });
     }
 

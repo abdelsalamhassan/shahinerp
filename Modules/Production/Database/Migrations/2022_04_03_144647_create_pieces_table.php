@@ -27,7 +27,7 @@ class CreatePiecesTable extends Migration
             $table->integer('fit_up_complete_by')->unsigned()->nullable()->default(null);
             $table->integer('fitup_area_id')->unsigned()->nullable()->default(null);
             $table->integer('fit_up_qc_status')->unsigned()->nullable()->default(null);
-            $table->text('fitup_qc_note')->nullable()->default(null);
+            $table->text('fit_up_qc_note')->nullable()->default(null);
             $table->dateTime('fit_up_qc_date')->nullable()->default(null);
             $table->integer('fit_up_qc_by')->unsigned()->nullable()->default(null);
 
@@ -83,7 +83,7 @@ class CreatePiecesTable extends Migration
             $table->foreign('mark_id')->references('id')->on('piece_marks');
             $table->foreign('status_id')->references('id')->on('statuses');
             $table->foreign('fit_up_complete_by')->references('id')->on('users');
-            $table->foreign('fitup_area_id')->references('id')->on('areas');
+            $table->foreign('fit_up_area_id')->references('id')->on('areas');
             $table->foreign('fit_up_qc_status')->references('id')->on('qc_statuses');
             $table->foreign('fit_up_qc_by')->references('id')->on('users');
             $table->foreign('welding_complete_by')->references('id')->on('users');
