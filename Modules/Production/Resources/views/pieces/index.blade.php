@@ -10,11 +10,16 @@
             z-index: 10 !important;
             /*background-color: white;*/
         }
-        table.dataTable.display tbody tr.even > .sorting_1, table.dataTable.order-column.stripe tbody tr.even > .sorting_1,
+        /*table.dataTable.display tbody tr.even > .sorting_1, table.dataTable.order-column.stripe tbody tr.even > .sorting_1,
         table.dataTable.display tbody tr.odd > .sorting_1, table.dataTable.order-column.stripe tbody tr.odd > .sorting_1 {
-            z-index:10 !important;
-            background-color: white !important;
+            z-index: 10 !important;
+            background-color: @if(cookie('style') == '5') white @else #212121 @endif!important;
+        }*/
+        @if(request()->cookie('style') == '6')
+        table.dataTable tbody tr>.dtfc-fixed-left, table.dataTable tbody tr>.dtfc-fixed-right {
+            background-color: #212121 !important;
         }
+        @endif
 </style>
 @endsection
 
@@ -102,7 +107,8 @@
                                         <thead class="bg-primary txt-light">
                                         <tr>
                                             <th>#</th>
-                                            <th>{{__('Name')}}</th>
+                                            <th>{{__('Rev.')}}</th>
+                                            <th>{{__('Mark')}}</th>
                                             <th>{{__('Profile')}}</th>
                                             <th>{{__('Size')}}</th>
                                             <th>{{__('Length(mm)')}}</th>
@@ -113,10 +119,13 @@
                                             <th>{{__('Fit-Up QC')}}</th>
                                             <th>{{__('Welding')}}</th>
                                             <th>{{__('Welding QC')}}</th>
-                                            <th>{{__('Galvanization')}}</th>
-                                            <th>{{__('Galvanization QC')}}</th>
+                                            <th>{{__('Galv. Sent')}}</th>
+                                            <th>{{__('Galv. Sent QC')}}</th>
+                                            <th>{{__('Galv. Receive')}}</th>
+                                            <th>{{__('Galv. Receive QC')}}</th>
                                             <th>{{__('Painting')}}</th>
                                             <th>{{__('Painting QC')}}</th>
+                                            <th>{{__('Shipping Received')}}</th>
                                             <th>{{__('Delivery')}}</th>
 <!--                                            <th>{{__('Created_by')}}</th>
                                             <th>{{__('Create Time')}}</th>
@@ -152,7 +161,7 @@
                             <div class="form-group">
                                 <label class="control-label mb-10 text-left">{{__('Inspect Status')}}</label>
                                 <select name="sel_inspect_status" id="sel_inspect_status" class="select2">
-                                   
+
                                     @forelse($qc_statuses as $qc_status)
                                       <option value="{{$qc_status->id}}">{{$qc_status->status_name_en}}</option>
                                     @empty
@@ -322,6 +331,7 @@
                     for(idx in pieces){
                         let rowArray = [
                             serial++,
+                            pieces[idx].revision,
                             pieces[idx].mark.name,
                             pieces[idx].mark.profile_name.name,
                             pieces[idx].mark.profile_size.name,
@@ -353,18 +363,18 @@
                                 </button>`)
                         }
                         else if(pieces[idx].fit_up_complete_date && pieces[idx].fit_up_qc_inspect_status == 3 ){
-                            rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_fitup_qc" 
+                            rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_fitup_qc"
                             title="QC In Hold at ${pieces[idx].fit_up_qc_inspect_date}">
                                         <i class="fa fa-pause-circle-o"></i>
                                 </button>`)
                         }
                         else if(pieces[idx].fit_up_complete_date && pieces[idx].fit_up_qc_inspect_status == 4 ){
-                            rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_fitup_qc" 
+                            rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_fitup_qc"
                             title="QC Re-Work at ${pieces[idx].fit_up_qc_inspect_date}">
                                         <i class="fa fa-times"></i>
                                 </button>`)
                         }
-                        
+
                         else if(pieces[idx].fit_up_complete_date && pieces[idx].fit_up_qc_inspect_status == 1){
                             rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="QC Accepted at ${pieces[idx].fit_up_qc_inspect_date}"></i>`)
                         }else{

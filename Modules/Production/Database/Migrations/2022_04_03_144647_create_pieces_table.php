@@ -25,7 +25,7 @@ class CreatePiecesTable extends Migration
             //   *******       Fit Up   *******  //
             $table->dateTime('fit_up_complete_date')->nullable()->default(null)->nullable();
             $table->integer('fit_up_complete_by')->unsigned()->nullable()->default(null);
-            $table->integer('fitup_area_id')->unsigned()->nullable()->default(null);
+            $table->integer('fit_up_area_id')->unsigned()->nullable()->default(null);
             $table->integer('fit_up_qc_status')->unsigned()->nullable()->default(null);
             $table->text('fit_up_qc_note')->nullable()->default(null);
             $table->dateTime('fit_up_qc_date')->nullable()->default(null);
