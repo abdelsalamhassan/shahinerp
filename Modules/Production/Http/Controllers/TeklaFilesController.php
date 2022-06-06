@@ -18,6 +18,7 @@ use Modules\Production\Entities\TeklaFile;
 use Modules\Production\Entities\TeklaRecord;
 use Modules\Production\Entities\Zone;
 use Modules\Strumis\Entities\Contract;
+use Illuminate\Support\Facades\Storage;
 
 class TeklaFilesController extends Controller
 {
@@ -135,6 +136,15 @@ class TeklaFilesController extends Controller
             ->count();*/
         return view('production::files.show',compact(['pageTitle','file','errorsCount']));
     }
+
+
+    public function downFile(TeklaFile $file)
+    {
+        $path = storage_path('app/'.$file->file_path,$file->original_file_name);
+
+        return response()->download($path);
+    }
+
 
     public function process(TeklaFile $file)
     {
