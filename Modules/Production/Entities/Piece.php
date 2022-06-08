@@ -2,6 +2,7 @@
 
 namespace Modules\Production\Entities;
 
+use App\Employee;
 use Modules\Management\Entities\Area;
 use Modules\Management\Entities\User;
 use Illuminate\Database\Eloquent\Model;
@@ -14,39 +15,136 @@ class Piece extends Model
     use SoftDeletes;
     protected $guarded = [];
 
+
+    public function file()
+    {
+        return $this->belongsTo(TeklaFile::class,'file_id');
+    }
+
     public function mark()
     {
         return $this->belongsTo(PieceMark::class,'mark_id');
+    }
+
+    public function status()
+    {
+        return $this->belongsTo(Status::class);
     }
 
     public function user()
     {
         return $this->belongsTo(User::class,'created_by');
     }
-    public function fitupUser()
+
+    /******** Fit-Up Actions ********/
+    public function fitUpUser()
     {
         return $this->belongsTo(User::class,'fit_up_complete_by');
     }
 
-    public function file()
+    public function fitUpArea()
     {
-        return $this->belongsTo(TeklaFile::class,'file_id');
+        return $this->belongsTo(Area::class , 'fit_up_area_id');
     }
-    public function status()
+
+    public function fitUpQcStatus()
     {
-        return $this->belongsTo(Status::class);
+        return $this->belongsTo(QcStatus::class,'fit_up_qc_status');
     }
-    public function QcStatus()
+
+    public function fitUpQcInspector()
     {
-        return $this->belongsTo(QcStatus::class);
+        return $this->belongsTo(User::class,'fit_up_qc_by');
     }
-    public function fitupArea()
+
+    /******** Welding Actions ********/
+    public function weldingUser()
     {
-        return $this->belongsTo(Area::class , 'fitup_area_id');
+        return $this->belongsTo(User::class,'welding_complete_by');
     }
+
     public function weldingArea()
     {
-        return $this->belongsTo(Area::class,'welding_area_id');
+        return $this->belongsTo(Area::class , 'welding_area_id');
     }
-   
+
+    public function weldingQcStatus()
+    {
+        return $this->belongsTo(QcStatus::class,'welding_qc_status');
+    }
+
+    public function weldingQcInspector()
+    {
+        return $this->belongsTo(User::class,'welding_qc_by');
+    }
+
+    /******** Galvanization Actions ********/
+    public function galvanizeSendUser()
+    {
+        return $this->belongsTo(User::class,'galvanize_send_by');
+    }
+
+    public function galvanizeSendQcStatus()
+    {
+        return $this->belongsTo(QcStatus::class,'galvanize_send_qc_status');
+    }
+
+    public function galvanizeReceiveUser()
+    {
+        return $this->belongsTo(User::class,'galvanize_receive_by');
+    }
+
+    public function galvanizeReceiveQcStatus()
+    {
+        return $this->belongsTo(QcStatus::class,'galvanize_receive_qc_status');
+    }
+
+    /******** Painting Actions ********/
+    public function paintUser()
+    {
+        return $this->belongsTo(User::class,'paint_complete_by');
+    }
+
+    public function paintQcStatus()
+    {
+        return $this->belongsTo(QcStatus::class,'paint_qc_status');
+    }
+
+    public function paintQcInspector()
+    {
+        return $this->belongsTo(User::class,'paint_qc_by');
+    }
+
+    /******** Shipping Actions ********/
+    public function shippingUser()
+    {
+        return $this->belongsTo(User::class,'shipping_receive_by');
+    }
+
+    /******** Delivery Actions ********/
+    public function deliveryUser()
+    {
+        return $this->belongsTo(User::class,'delivery_complete_by');
+    }
+
+    public function deliveryVehicle()
+    {
+        return $this->belongsTo( Vehicle::class , 'delivery_vehicle');
+    }
+
+    public function deliveryDriver()
+    {
+        return $this->belongsTo(Employee::class , 'delivery_driver');
+    }
+
+    public function deliveryQcStatus()
+    {
+        return $this->belongsTo(QcStatus::class,'delivery_qc_status');
+    }
+
+    public function deliveryQcInspector()
+    {
+        return $this->belongsTo(User::class,'delivery_qc_status_by');
+    }
+
 }

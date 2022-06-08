@@ -117,19 +117,19 @@
                                             <th>{{__('Status')}}</th>
                                             <th>{{__('Fit-Up')}}</th>
                                             <th>{{__('Fit-Up QC')}}</th>
-                                            <th>{{__('Welding')}}</th>
-                                            <th>{{__('Welding QC')}}</th>
+                                            <th>{{__('Weld.')}}</th>
+                                            <th>{{__('Weld. QC')}}</th>
                                             <th>{{__('Galv. Sent')}}</th>
                                             <th>{{__('Galv. Sent QC')}}</th>
                                             <th>{{__('Galv. Receive')}}</th>
                                             <th>{{__('Galv. Receive QC')}}</th>
-                                            <th>{{__('Painting')}}</th>
-                                            <th>{{__('Painting QC')}}</th>
+                                            <th>{{__('Paint')}}</th>
+                                            <th>{{__('Paint QC')}}</th>
                                             <th>{{__('Shipping Received')}}</th>
                                             <th>{{__('Delivery')}}</th>
 <!--                                            <th>{{__('Created_by')}}</th>
-                                            <th>{{__('Create Time')}}</th>
-                                            <th>{{__('Options')}}</th>-->
+                                            <th>{{__('Create Time')}}</th>-->
+                                            <th>{{__('Options')}}</th>
                                         </tr>
                                         </thead>
 
