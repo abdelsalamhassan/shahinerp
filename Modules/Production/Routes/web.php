@@ -71,6 +71,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::post('/teklaFiles/{file}', 'TeklaFilesController@process')->name('teklaFile.process');
     Route::post('/teklaFiles/{file}/import', 'TeklaFilesController@import')->name('teklaFile.import');
     Route::delete('teklaFiles/{file}','TeklaFilesController@destroy')->name('teklaFile.delete');
+    Route::get('teklaFiles/{file}/download','TeklaFilesController@downFile')->name('teklaFiles.downFile');
     //</editor-fold>
 
     /* Zones */

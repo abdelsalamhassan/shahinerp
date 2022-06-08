@@ -159,6 +159,13 @@
                                                             <i class="fa fa-trash"></i>
                                                         </button>
                                                     </form>
+
+
+                                                    <a href="{{route('teklaFiles.downFile',$file->id)}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm" >
+                                                        <i class="fa fa-download"></i>
+                                                    </a>
+
+
                                                 @elseif(!$file->is_imported)
                                                     <a href="{{route('teklaFile.show',$file->id)}}" target="_blank">
                                                         <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
