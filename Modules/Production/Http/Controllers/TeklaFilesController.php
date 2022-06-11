@@ -2,12 +2,14 @@
 
 namespace Modules\Production\Http\Controllers;
 
+use App\Imports\RowsImport;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
+use Maatwebsite\Excel\Facades\Excel as Excel;
 use Modules\Production\Entities\Building;
 use Modules\Production\Entities\Job;
 use Modules\Production\Entities\Piece;
@@ -19,6 +21,7 @@ use Modules\Production\Entities\TeklaRecord;
 use Modules\Production\Entities\Zone;
 use Modules\Strumis\Entities\Contract;
 use Illuminate\Support\Facades\Storage;
+use \PhpOffice\PhpSpreadsheet\Shared\Date;
 
 class TeklaFilesController extends Controller
 {
@@ -52,19 +55,29 @@ class TeklaFilesController extends Controller
      */
     public function store(Request $request)
     {
-//        dd($request->file('tekla_file'));
         $request->validate([
             'contract_id'       => 'required|integer|exists:Contract,ContractID',
             'zone_name'         => 'required|string|max:190',
             'building_name'     => 'required|string|max:190',
-            'tekla_file'        => 'required|file|max:1024',
+            'tekla_file'        => 'required|file|mimes:xls,xlsx|max:1024',
             'tekla_file_notes'  => 'string|nullable'
         ]);
-
+        $contract = Contract::find($request->contract_id);
+        /*$tempFile = $request->file('tekla_file');
+        $tempPath = $tempFile->getPathName();*/
+        $org_file_name = $request->file('tekla_file')->getClientOriginalName();
         $filePath = $request->file('tekla_file')->store('tekla');
-
         if(!$filePath){
             return back()->withErrors(['error_msg'=>'Failed To Store Data File']);
+        }
+        $excelData = Excel::toArray(new RowsImport,$filePath,null, \Maatwebsite\Excel\Excel::XLSX);
+        if((!is_array($excelData)) || count($excelData) > 1 || empty($excelData[0]) || count($excelData[0]) < 7 || count($excelData[0][0]) < 9){
+            return back()->withErrors(['error_msg'=>'Wrong Structure, empty File, multiple sheets or file error found']);
+        }
+        $date       = Date::excelToDateTimeObject($excelData[0][1][7]);
+        $project    = $excelData[0][2][1];
+        if($project !== $contract->Name){
+            return back()->withErrors(['error_msg'=>'Job Number Mismatch']);
         }
 
         DB::beginTransaction();
@@ -89,13 +102,20 @@ class TeklaFilesController extends Controller
                 'name'          => $request->building_name,
                 'created_by'    => auth()->id()
             ]);
+            $fileExists = TeklaFile::where( 'building_id',$building->id)->latest()->get();
+            if($fileExists){
+                throw new Exception("Building assembly list has been uploaded before");
+            }
             $dataFile = new TeklaFile([
                 'building_id'       => $building->id,
-                'original_file_name'=> $request->file('tekla_file')->getClientOriginalName(),
+                'original_file_name'=> $org_file_name,
                 'file_path'         => $filePath,
                 'notes'             => $request->tekla_file_notes,
                 'created_by'        => auth()->id()
             ]);
+            for($index = 5;$index < count($excelData[0]);$index++){
+
+            }
             $dataFile->save();
             DB::commit();
             return back()->with('success_msg','Data File Has Been Uploaded Successfully');
