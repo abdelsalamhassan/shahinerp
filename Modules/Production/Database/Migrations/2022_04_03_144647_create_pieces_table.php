@@ -17,7 +17,7 @@ class CreatePiecesTable extends Migration
             $table->increments('id');
 
             $table->integer('revision')->unsigned()->default(0);
-            $table->string('barcode');
+            $table->string('barcode')->unique();
             $table->integer('file_id')->unsigned()->nullable()->default(null);
             $table->integer('mark_id')->unsigned();
             $table->integer('status_id')->unsigned()->default(1);

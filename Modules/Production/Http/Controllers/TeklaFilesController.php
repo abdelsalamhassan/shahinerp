@@ -102,9 +102,9 @@ class TeklaFilesController extends Controller
                 'name'          => $request->building_name,
                 'created_by'    => auth()->id()
             ]);
-            $fileExists = TeklaFile::where( 'building_id',$building->id)->latest()->get();
+            $fileExists = TeklaFile::where('building_id',$building->id)->latest()->get();
             if($fileExists){
-                throw new Exception("Building assembly list has been uploaded before");
+                throw new \Exception("Building assembly list has been uploaded before");
             }
             $dataFile = new TeklaFile([
                 'building_id'       => $building->id,
@@ -113,10 +113,66 @@ class TeklaFilesController extends Controller
                 'notes'             => $request->tekla_file_notes,
                 'created_by'        => auth()->id()
             ]);
-            for($index = 5;$index < count($excelData[0]);$index++){
-
-            }
             $dataFile->save();
+            for($index = 5;$index < count($excelData[0])-100;$index++){
+                $row = $excelData[0][$index];
+                if(empty($row)){
+                    throw new \Exception("Empty data rows found at row ({$index})");
+                }
+                if(empty($row[0]) || empty($row[1]) || empty($row[2]) || empty($row[3]) || empty($row[4]) || empty($row[5]) || empty($row[6])){
+                    throw new \Exception("Empty row fields found at row ({$index})");
+                }
+                if(
+                    (!is_string($row[0]))   ||
+                    (!is_integer($row[1]))  ||
+                    (!is_string($row[2]))   ||
+                    (!is_string($row[3]))   ||
+                    (!is_integer($row[4]))    ||
+                    (!is_float($row[5]))    ||
+                    (!is_float($row[6]))
+                ){
+                    throw new \Exception("Incorrect fields data found at row ({$index})");
+                }
+
+                $name           = $row[0];
+                $quantity       = intval($row[1]);
+                $profileName    = $row[2];
+                $profileSize    = $row[3];
+                $length         = intval($row[4]);
+                $area           = floatval($row[5]);
+                $weight         = floatval($row[6]);
+                $isGalvanized   = !empty($row[7]);
+                $isPainted      = !empty($row[8]);
+                $profile_name   = ProfileName::where('name', $profileName)->first()?:ProfileName::create([
+                    'name'      => $profileName,
+                    'created_by'=> auth()->id()
+                ]);
+                $profile_size   = ProfileSize::where('name', $profileSize)->first()?:ProfileSize::create([
+                    'name'      => $profileSize,
+                    'created_by'=> auth()->id()
+                ]);
+                $pieceMark = PieceMark::create([
+                    'building_id'       => $building->id,
+                    'profile_name_id'   => $profile_name->id,
+                    'profile_size_id'   => $profile_size->id,
+                    'name'              => $name,
+                    'length'            => $length,
+                    'area'              => $area,
+                    'weight'            => $weight,
+                    'created_by'        => auth()->id()
+                ]);
+                $markBarcode = preg_replace('/\s+/', '', $project).$building->id.$name;
+                for($i=1;$i<=$quantity;$i++){
+                    Piece::create([
+                        'file_id'               => $dataFile->id,
+                        'barcode'               => $markBarcode.'-'.$i,
+                        'is_galvanize_required' => $isGalvanized,
+                        'is_paint_required'     => $isPainted,
+                        'mark_id'               => $pieceMark->id,
+                        'created_by'            => auth()->id()
+                    ]);
+                }
+            }
             DB::commit();
             return back()->with('success_msg','Data File Has Been Uploaded Successfully');
         }catch (Exception $e){
