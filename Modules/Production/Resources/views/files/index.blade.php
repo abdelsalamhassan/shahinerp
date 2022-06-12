@@ -109,7 +109,7 @@
                                         <th>{{__('Job No.')}}</th>
                                         <th>{{__('Zone')}}</th>
                                         <th>{{__('Building')}}</th>
-                                        <th>{{__('Processing Status')}}</th>
+{{--                                        <th>{{__('Processing Status')}}</th>--}}
                                         <th>{{__('Import Status')}}</th>
                                         <th>{{__('Notes')}}</th>
                                         <th>{{__('Created By')}}</th>
@@ -123,16 +123,16 @@
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
                                             <td>{{ $file->original_file_name }}</td>
-                                            <td>{{ $file->building->zone->job->contract->Name }}</td>
+                                            <td style="direction: ltr;">{{ $file->building->zone->job->contract->Name }}</td>
                                             <td>{{ $file->building->zone->name }}</td>
                                             <td>{{ $file->building->name }}</td>
-                                            <td>
+<!--                                            <td>
                                                 @if($file->is_processed)
                                                     <i class="fa fa-lg  fa-check-circle text-success"></i>
                                                 @else
                                                     <i class="fa fa-lg fa-times-circle text-danger"></i>
                                                 @endif
-                                            </td>
+                                            </td>-->
                                             <td>
                                                 @if($file->is_imported)
                                                     <i class="fa fa-lg  fa-check-circle text-success"></i>
@@ -142,9 +142,10 @@
                                             </td>
                                             <td>{{$file->notes}}</td>
                                             <td>{{$file->user->name}}</td>
-                                            <td>{{$file->created_at}}</td>
+                                            <td style="direction: ltr;">{{$file->created_at}}</td>
                                             <td>
-                                                @if(!$file->is_processed)
+                                            @if(!$file->is_imported)
+<!--
                                                     <form action="{{route('teklaFile.process',$file->id)}}" class="inline-block" method="post">
                                                         @csrf
                                                         @method('POST')
@@ -152,29 +153,25 @@
                                                             <i class="fa fa-refresh fa-spin"></i>
                                                         </button>
                                                     </form>
-                                                    <form action="{{route('teklaFile.delete',$file->id)}}" class="inline-block frm_del_vClassification" method="post">
-                                                        @csrf
-                                                        @method('DELETE')
-                                                        <button type="submit" class="btn btn-danger btn-icon-anim btn-square btn-xsm">
-                                                            <i class="fa fa-trash"></i>
-                                                        </button>
-                                                    </form>
 
-
-                                                    <a href="{{route('teklaFiles.downFile',$file->id)}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm" >
-                                                        <i class="fa fa-download"></i>
-                                                    </a>
-
-
-                                                @elseif(!$file->is_imported)
                                                     <a href="{{route('teklaFile.show',$file->id)}}" target="_blank">
                                                         <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                                             <i class="fa fa-file-text"></i>
                                                         </button>
                                                     </a>
-                                                @else
-                                                    --
+-->
+                                                <form action="{{route('teklaFile.delete',$file->id)}}" class="inline-block frm_del_vClassification" method="post">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="submit" class="btn btn-danger btn-icon-anim btn-square btn-xsm">
+                                                        <i class="fa fa-trash"></i>
+                                                    </button>
+                                                </form>
                                                 @endif
+
+                                                <a href="{{route('teklaFiles.download',$file->id)}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm" >
+                                                    <i class="fa fa-download"></i>
+                                                </a>
                                             </td>
                                         </tr>
                                     @empty

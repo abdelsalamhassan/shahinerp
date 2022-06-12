@@ -102,7 +102,7 @@ class TeklaFilesController extends Controller
                 'name'          => $request->building_name,
                 'created_by'    => auth()->id()
             ]);
-            $fileExists = TeklaFile::where('building_id',$building->id)->latest()->get();
+            $fileExists = TeklaFile::where('building_id',$building->id)->latest()->first();
             if($fileExists){
                 throw new \Exception("Building assembly list has been uploaded before");
             }
@@ -114,7 +114,7 @@ class TeklaFilesController extends Controller
                 'created_by'        => auth()->id()
             ]);
             $dataFile->save();
-            for($index = 5;$index < count($excelData[0])-100;$index++){
+            for($index = 5;$index < count($excelData[0])-1;$index++){
                 $row = $excelData[0][$index];
                 if(empty($row)){
                     throw new \Exception("Empty data rows found at row ({$index})");
@@ -127,7 +127,7 @@ class TeklaFilesController extends Controller
                     (!is_integer($row[1]))  ||
                     (!is_string($row[2]))   ||
                     (!is_string($row[3]))   ||
-                    (!is_integer($row[4]))    ||
+                    (!is_integer($row[4]))  ||
                     (!is_float($row[5]))    ||
                     (!is_float($row[6]))
                 ){
@@ -172,12 +172,15 @@ class TeklaFilesController extends Controller
                         'created_by'            => auth()->id()
                     ]);
                 }
+                $dataFile->is_imported = true;
+                $dataFile->save();
             }
             DB::commit();
             return back()->with('success_msg','Data File Has Been Uploaded Successfully');
-        }catch (Exception $e){
+        }catch (\Exception $e){
             DB::rollBack();
-            return back()->withErrors(['error_msg'=>'Failed To Upload Data File']);
+            Storage::delete($filePath);
+            return back()->withErrors(['error_msg'=>'Failed To Upload Data File, '.$e->getMessage()]);
         }
     }
 
@@ -214,7 +217,7 @@ class TeklaFilesController extends Controller
     }
 
 
-    public function downFile(TeklaFile $file)
+    public function downloadFile(TeklaFile $file)
     {
         $path = storage_path('app/'.$file->file_path,$file->original_file_name);
 

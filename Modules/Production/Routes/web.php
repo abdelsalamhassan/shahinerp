@@ -67,11 +67,11 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     //<editor-fold>
     Route::get('/teklaFiles', 'TeklaFilesController@index')->name('teklaFile.index');;
     Route::post('/teklaFiles', 'TeklaFilesController@store')->name('teklaFile.store');;
-    Route::get('/teklaFiles/{file}', 'TeklaFilesController@show')->name('teklaFile.show');
-    Route::post('/teklaFiles/{file}', 'TeklaFilesController@process')->name('teklaFile.process');
+    /*Route::get('/teklaFiles/{file}', 'TeklaFilesController@show')->name('teklaFile.show');
+    Route::post('/teklaFiles/{file}', 'TeklaFilesController@process')->name('teklaFile.process');*/
     Route::post('/teklaFiles/{file}/import', 'TeklaFilesController@import')->name('teklaFile.import');
     Route::delete('teklaFiles/{file}','TeklaFilesController@destroy')->name('teklaFile.delete');
-    Route::get('teklaFiles/{file}/download','TeklaFilesController@downFile')->name('teklaFiles.downFile');
+    Route::get('teklaFiles/{file}/download','TeklaFilesController@downloadFile')->name('teklaFiles.download');
     //</editor-fold>
 
     /* Zones */
