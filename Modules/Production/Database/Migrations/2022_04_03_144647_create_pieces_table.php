@@ -41,7 +41,7 @@ class CreatePiecesTable extends Migration
             $table->integer('welding_qc_by')->unsigned()->nullable()->default(null);
 
             //   *******       Galvanization  *******  //
-            $table->boolean('is_galvanize_required')->nullable()->default(null);
+            $table->boolean('is_galvanized')->nullable()->default(null);
             $table->dateTime('galvanize_send_date')->nullable()->default(null);
             $table->integer('galvanize_send_by')->unsigned()->nullable()->default(null);
             $table->integer('galvanize_send_qc_status')->unsigned()->nullable()->default(null);
@@ -52,7 +52,7 @@ class CreatePiecesTable extends Migration
             $table->text('galvanize_receive_qc_note')->nullable()->default(null);
 
             //   *******       paint     *******  //
-            $table->boolean('is_paint_required')->nullable()->default(null);
+            $table->boolean('is_painted')->nullable()->default(null);
             $table->dateTime('paint_complete_date')->nullable()->default(null);
             $table->integer('paint_complete_by')->unsigned()->nullable()->default(null);
             $table->integer('paint_qc_status')->unsigned()->nullable()->default(null);

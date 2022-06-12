@@ -130,8 +130,8 @@ class TeklaFilesController extends Controller
                 $length         = intval($row[4]);
                 $area           = floatval($row[5]);
                 $weight         = floatval($row[6]);
-                $isGalvanized   = !empty($row[7]);
-                $isPainted      = !empty($row[8]);
+                $isPainted      = !empty($row[7]);
+                $isGalvanized   = !empty($row[8]);
                 $profile_name   = ProfileName::where('name', $profileName)->first()?:ProfileName::create([
                     'name'      => $profileName,
                     'created_by'=> auth()->id()
@@ -153,12 +153,12 @@ class TeklaFilesController extends Controller
                 $markBarcode = preg_replace('/\s+/', '', $project).'-'.$building->id.'-'.$name;
                 for($i=1;$i<=$quantity;$i++){
                     Piece::create([
-                        'file_id'               => $dataFile->id,
-                        'barcode'               => $markBarcode.'-'.$i,
-                        'is_galvanize_required' => $isGalvanized,
-                        'is_paint_required'     => $isPainted,
-                        'mark_id'               => $pieceMark->id,
-                        'created_by'            => auth()->id()
+                        'file_id'       => $dataFile->id,
+                        'barcode'       => $markBarcode.'-'.$i,
+                        'is_galvanized' => $isGalvanized,
+                        'is_painted'    => $isPainted,
+                        'mark_id'       => $pieceMark->id,
+                        'created_by'    => auth()->id()
                     ]);
                 }
                 $dataFile->is_imported = true;

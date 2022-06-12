@@ -108,6 +108,7 @@
                                         <tr>
                                             <th>#</th>
                                             <th>{{__('Rev.')}}</th>
+                                            <th>{{__('code')}}</th>
                                             <th>{{__('Mark')}}</th>
                                             <th>{{__('Profile')}}</th>
                                             <th>{{__('Size')}}</th>
@@ -127,8 +128,6 @@
                                             <th>{{__('Paint QC')}}</th>
                                             <th>{{__('Shipping Received')}}</th>
                                             <th>{{__('Delivery')}}</th>
-<!--                                            <th>{{__('Created_by')}}</th>
-                                            <th>{{__('Create Time')}}</th>-->
                                             <th>{{__('Options')}}</th>
                                         </tr>
                                         </thead>
@@ -191,10 +190,13 @@
                 </div>
             </div>
         </div>
+
+        @include('production::pieces.barcodeModal')
     @endif
 @endsection
 
 @section('addCustomScripts')
+    <script src="{{asset('vendors/bower_components/barCode/JsBarcode.all.min.js')}}"></script>
     <script src="{{asset('dist/js/dataTables.fixedColumns.min.js')}}"></script>
     <script>
         $(document).ready(function (){
@@ -332,6 +334,7 @@
                         let rowArray = [
                             serial++,
                             pieces[idx].revision,
+                            pieces[idx].barcode,
                             pieces[idx].mark.name,
                             pieces[idx].mark.profile_name.name,
                             pieces[idx].mark.profile_size.name,
@@ -340,9 +343,50 @@
                             pieces[idx].mark.weight,
                             `<span class="label ${badgeColors[pieces[idx].status.id%6]}">${pieces[idx].status.name}</span>`
 
+
+
+                            ,`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`
+                            ,`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`
+                            ,`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`
+                            ,`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`
+                            ,`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`
+                            ,`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`
+                            ,`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`
+                            ,`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`
+                            ,`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`
+                            ,`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`
+                            ,`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`
+                            ,`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`
+
+
                             //res[idx].created_at,
                             //'<a href="'+sys_base_url +'/vms/Vehicles/Download/'+vehicle_attachments[idx].id+'"><i class="fa fa-download"></i></a>'
                         ]
+/*
                         //fitup check
                         if(pieces[idx].fit_up_complete_date){
                             rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="Completed At ${pieces[idx].fit_up_complete_date}-Completed By ${pieces[idx].fitup_user.name} "></i>`)
@@ -499,6 +543,26 @@
                                         <i class="fa fa-hourglass-half"></i>
                                 </button>`)
                         }
+*/
+
+                        //options
+                        rowArray.push(`
+                            <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm" title="Print Item Barcode" onclick="print_barcode('${pieces[idx].barcode}')">
+                                <i class="fa fa-barcode"></i>
+                            </button>
+                            <a href="#">
+                                <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                    <i class="fa fa-pencil"></i>
+                                </button>
+                            </a>
+                            <form class="inline-block frm_del_vtype" method="post" action="#">
+                                @csrf
+                                @method('DELETE')
+                                <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
+                                    <i class="fa fa-trash"></i>
+                                </button>
+                            </form>
+                        `);
 
                         table.row.add(rowArray);
                     }
@@ -619,6 +683,50 @@
                     }
                 });
             });
+        });
+
+
+        function print_barcode(code){
+            JsBarcode("#item_barcode", code, {
+                format: "CODE128",
+                width: 1.5,
+                height:50,
+                lineColor: "#000",
+                fontOptions:"normal",
+                font:"arial",
+                fontSize:17
+            });
+            $('div#modal_barcode').modal();
+        }
+
+
+
+        $('#item_barcode_print').on('click', function() {
+            var divContents     = $('div#div_item_barcode_print').html();
+            var is_bar_printer  = $('input#prntr_type_barcode').is(':checked');
+            var a = window.open();
+            a.document.write('<html>');
+            a.document.write('<body>');
+            if(is_bar_printer){
+                a.document.write('<div>');
+                a.document.write(divContents);
+                a.document.write('</div>');
+            }else{
+                a.document.write('<table style="width: 100%;">');
+                for(rcount=1;rcount<=6;rcount++){
+                    a.document.write('<tr>');
+                    for(ccount=1;ccount<=3;ccount++){
+                        a.document.write('<td>');
+                        a.document.write(divContents);
+                        a.document.write('</td>');
+                    }
+                    a.document.write('</tr>');
+                }
+                a.document.write('</table>');
+            }
+            a.document.write('</body></html>');
+            a.document.close();
+            a.print();
         });
     </script>
 @endsection
