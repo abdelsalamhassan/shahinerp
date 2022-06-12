@@ -67,9 +67,6 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     //<editor-fold>
     Route::get('/teklaFiles', 'TeklaFilesController@index')->name('teklaFile.index');;
     Route::post('/teklaFiles', 'TeklaFilesController@store')->name('teklaFile.store');;
-    /*Route::get('/teklaFiles/{file}', 'TeklaFilesController@show')->name('teklaFile.show');
-    Route::post('/teklaFiles/{file}', 'TeklaFilesController@process')->name('teklaFile.process');*/
-    Route::post('/teklaFiles/{file}/import', 'TeklaFilesController@import')->name('teklaFile.import');
     Route::delete('teklaFiles/{file}','TeklaFilesController@destroy')->name('teklaFile.delete');
     Route::get('teklaFiles/{file}/download','TeklaFilesController@downloadFile')->name('teklaFiles.download');
     //</editor-fold>
@@ -87,7 +84,6 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::get('/building/{id}', 'BuildingsController@edit')->name('building.edit');
     Route::delete('/building/destroy/{id}', 'BuildingsController@destroy')->name('building.destroy');
     Route::put('/building/update/{id}', 'BuildingsController@update')->name('building.update');
-
     //</editor-fold>
 
     /* QcStatuses */
@@ -97,16 +93,8 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::get('/qcstatuses/{id}', 'QcStatusesController@edit')->name('qcstatuses.edit');
     Route::delete('/qcstatuses/destroy/{id}', 'QcStatusesController@destroy')->name('qcstatuses.destroy');
     Route::put('/qcstatuses/update/{id}', 'QcStatusesController@update')->name('qcstatuses.update');
-
-
     //</editor-fold>
 
-
-    /* Tekla Records */
-    //<editor-fold>
-    Route::get('/teklaRecord/{record}/edit', 'TeklaRecordsController@edit')->name('teklaRecord.edit');
-    Route::put('/teklaRecord/{record}', 'TeklaRecordsController@update')->name('teklaRecord.update');
-    //</editor-fold>
 
     /* Pieces */
     //<editor-fold>
