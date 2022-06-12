@@ -161,7 +161,7 @@ class TeklaFilesController extends Controller
                     'weight'            => $weight,
                     'created_by'        => auth()->id()
                 ]);
-                $markBarcode = preg_replace('/\s+/', '', $project).$building->id.$name;
+                $markBarcode = preg_replace('/\s+/', '', $project).'-'.$building->id.'-'.$name;
                 for($i=1;$i<=$quantity;$i++){
                     Piece::create([
                         'file_id'               => $dataFile->id,
