@@ -59,7 +59,7 @@ class TeklaFilesController extends Controller
             'contract_id'       => 'required|integer|exists:Contract,ContractID',
             'zone_name'         => 'required|string|max:190',
             'building_name'     => 'required|string|max:190',
-            'tekla_file'        => 'required|file|mimes:xls,xlsx|max:1024',
+            'tekla_file'        => 'required|file|mimes:xlsx|max:1024',
             'tekla_file_notes'  => 'string|nullable'
         ]);
         $contract = Contract::find($request->contract_id);
