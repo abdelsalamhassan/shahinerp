@@ -206,7 +206,7 @@
                     footer: true
                 },
                 fixedColumns:   {
-                    left: 8
+                    left: 10
                 }
             });
 
@@ -345,58 +345,22 @@
 
 
 
-                            ,`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-                                        <i class="fa fa-hourglass-half"></i>
-                                </button>`
-                            ,`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-                                        <i class="fa fa-hourglass-half"></i>
-                                </button>`
-                            ,`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-                                        <i class="fa fa-hourglass-half"></i>
-                                </button>`
-                            ,`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-                                        <i class="fa fa-hourglass-half"></i>
-                                </button>`
-                            ,`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-                                        <i class="fa fa-hourglass-half"></i>
-                                </button>`
-                            ,`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-                                        <i class="fa fa-hourglass-half"></i>
-                                </button>`
-                            ,`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-                                        <i class="fa fa-hourglass-half"></i>
-                                </button>`
-                            ,`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-                                        <i class="fa fa-hourglass-half"></i>
-                                </button>`
-                            ,`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-                                        <i class="fa fa-hourglass-half"></i>
-                                </button>`
-                            ,`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-                                        <i class="fa fa-hourglass-half"></i>
-                                </button>`
-                            ,`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-                                        <i class="fa fa-hourglass-half"></i>
-                                </button>`
-                            ,`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-                                        <i class="fa fa-hourglass-half"></i>
-                                </button>`
-
-
                             //res[idx].created_at,
                             //'<a href="'+sys_base_url +'/vms/Vehicles/Download/'+vehicle_attachments[idx].id+'"><i class="fa fa-download"></i></a>'
                         ]
-/*
+
+
                         //fitup check
                         if(pieces[idx].fit_up_complete_date){
-                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="Completed At ${pieces[idx].fit_up_complete_date}-Completed By ${pieces[idx].fitup_user.name} "></i>`)
+                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="Completed At ${pieces[idx].fit_up_complete_date}-Completed By ${pieces[idx].fit_up_user.name} at area ${pieces[idx].fit_up_area.code}"></i>`);
                         }else{
                             rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_fitup_complete">
                                         <i class="fa fa-check"></i>
-                                </button>`)
+                                </button>`);
                         }
+
                         //fitup QC check
-                        if(pieces[idx].fit_up_complete_date && pieces[idx].fit_up_qc_inspect_status === null){
+                        /*if(pieces[idx].fit_up_complete_date && pieces[idx].fit_up_qc_inspect_status === null){
                             rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_fitup_qc">
                                         <i class="fa fa-check"></i>
                                 </button>`)
@@ -425,7 +389,38 @@
                             rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
                                         <i class="fa fa-hourglass-half"></i>
                                 </button>`)
-                        }
+                        }*/
+                            rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`);
+                            rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`);
+                            rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`);
+                            rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`);
+                            rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`);
+                            rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`);
+                            rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`);
+                            rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`);
+                            rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`);
+                            rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`);
+/*
 
                         //Welding check
                         if(pieces[idx].fit_up_qc_inspect_status  && pieces[idx].welding_complete_date){
@@ -604,8 +599,10 @@
                     success: function(data) {
                         if(data.success){
                             showSuccess("Success",data.message);
+                            reloadPiecesTable(pieces_table, data.building, data.pieces, data.status);
+                        }else{
+                            showError("Error",data.message);
                         }
-                        reloadPiecesTable(pieces_table, data.building, data.pieces, data.status);
                     },
                     error: function() {
                         showError('error','Unexpected error occurred');
