@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class log extends Model
 {
-    use SoftDeletes;
-    protected $fillable = [];
+    // use SoftDeletes;
+    protected $guarded = [];
+    public $timestamps =false;
 }

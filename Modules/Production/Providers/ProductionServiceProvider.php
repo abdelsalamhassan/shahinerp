@@ -2,9 +2,14 @@
 
 namespace Modules\Production\Providers;
 
+use Illuminate\Support\Facades\Auth;
+use Modules\Production\Entities\Log;
+use Modules\Production\Entities\Piece;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Database\Eloquent\Factory;
 
+use Carbon\Carbon;
+use Illuminate\Http\Request;
 class ProductionServiceProvider extends ServiceProvider
 {
     /**
@@ -26,6 +31,41 @@ class ProductionServiceProvider extends ServiceProvider
         $this->registerViews();
         $this->registerFactories();
         $this->loadMigrationsFrom(__DIR__ . '/../Database/Migrations');
+
+        Piece::saved(function ($model ) { 
+            $piecehistory = new Log();
+            $piecehistory ->loggable_id                   = $model->id;
+            $piecehistory ->loggable_type                 = 'Piece';  
+            switch ( $this->app->request->action){
+                case 'fitup':
+                       $piecehistory ->action_type        = "Piece Fitup";    
+                       $piecehistory ->action_description = "Piece Fitup";    
+                    break;
+                case 'welding':
+                      $piecehistory ->action_type         = "Piece Welding";
+                      $piecehistory ->action_description  = "Piece Welding";
+                    break;
+                case 'galvanization':
+                      $piecehistory ->action_type         = "Piece Galvanization";
+                      $piecehistory ->action_description  = "Piece Galvanization";
+                    break;
+                case 'paint':
+                      $piecehistory ->action_type         = "Piece Paint";
+                      $piecehistory ->action_description  = "Piece Paint";
+                    break;
+                case 'delivery':
+                      $piecehistory ->action_type         = "Piece Delivery";
+                      $piecehistory ->action_description  = "Piece Delivery";
+                    break;
+                default:
+                     $piecehistory ->action_type           = "Add New Piece"; 
+                     $piecehistory ->action_description    = "Add New Piece"; 
+                    break;
+            }
+            $piecehistory ->action_date                    = Carbon::now()->toDateTimeString();
+            $piecehistory ->additional_data                = json_encode( $model);
+            $piecehistory ->save();
+        });
     }
 
     /**

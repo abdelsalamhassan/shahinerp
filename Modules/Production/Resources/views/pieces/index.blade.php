@@ -551,19 +551,18 @@
                                 </button>`)
                         }
 */
-
                         //options
                         rowArray.push(`
                             <div style="white-space:nowrap">
                             <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm" title="Print Item Barcode" onclick="print_barcode('${pieces[idx].barcode}')">
                                 <i class="fa fa-barcode"></i>
                             </button>
-                            <a href="#">
+                            <a href=" {{route('pieces.edit','' )}}/${pieces[idx].id} ">
                                 <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                     <i class="fa fa-pencil"></i>
                                 </button>
                             </a>
-                            <form class="inline-block frm_del_vtype" method="post" action="#">
+                            <form class="inline-block frm_del_vtype" method="post" action="{{route('pieces.delete','' )}}/${pieces[idx].id} ">
                                 @csrf
                                 @method('DELETE')
                                 <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
