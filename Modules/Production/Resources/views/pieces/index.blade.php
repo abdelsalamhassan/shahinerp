@@ -343,8 +343,6 @@
                             pieces[idx].mark.weight,
                             `<span class="label ${badgeColors[pieces[idx].status.id%6]}">${pieces[idx].status.name}</span>`
 
-
-
                             ,`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
                                         <i class="fa fa-hourglass-half"></i>
                                 </button>`
@@ -544,18 +542,17 @@
                                 </button>`)
                         }
 */
-
                         //options
                         rowArray.push(`
                             <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm" title="Print Item Barcode" onclick="print_barcode('${pieces[idx].barcode}')">
                                 <i class="fa fa-barcode"></i>
                             </button>
-                            <a href="#">
+                            <a href=" {{route('pieces.edit','' )}}/${pieces[idx].id} ">
                                 <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                     <i class="fa fa-pencil"></i>
                                 </button>
                             </a>
-                            <form class="inline-block frm_del_vtype" method="post" action="#">
+                            <form class="inline-block frm_del_vtype" method="post" action="{{route('pieces.delete','' )}}/${pieces[idx].id} ">
                                 @csrf
                                 @method('DELETE')
                                 <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">

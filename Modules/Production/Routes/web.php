@@ -102,10 +102,16 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::post('/pieces', 'PiecesController@getPieces')->name('pieces.get');
     Route::post('/pieces/completeAction','PiecesController@completeAction')->name('pieces.completeAction');
     Route::post('/pieces/completeQCAction','PiecesController@completeQCAction')->name('pieces.completeQCAction');
+    Route::get('/pieces/{id}', 'PiecesController@edit')->name('pieces.edit');
+    Route::put('/pieces/{id}', 'PiecesController@update')->name('pieces.update');
+    Route::delete('/pieces/{id}', 'PiecesController@destroy')->name('pieces.delete');
+
+
     //</editor-fold>
 
     Route::get('/pieces/singlePiece' , 'PiecesController@create')->name('singlePiece.index');
     Route::post('/pieces/singlePiece' , 'PiecesController@store')->name('singlePiece.singlePiece');
+
 
     Route::get('pieceMarks' ,'PieceMarksController@index')->name('pieceMarks.index');
     Route::post('pieceMarks' ,'PieceMarksController@store')->name('pieceMarks.store');
