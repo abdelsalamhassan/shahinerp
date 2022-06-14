@@ -28,6 +28,10 @@
                             <div class="form-body">
                                 <div class="row">
                                     <div class="form-group col-md-3">
+                                        <label class="control-label mb-10 text-left">{{__('Revision Number')}}</label>
+                                        <input id="length" name="revision_num" type="number" min="0" step="1" class="form-control input-sm" value="{{ old('revision_num')}}" required>
+                                    </div>
+                                    <div class="form-group col-md-3">
                                         <label class="control-label mb-10 text-left">{{__('Job Number')}}</label>
                                         <select name="job_id" id="job_id" class="optional" required>
                                             <option value=""></option>
@@ -73,10 +77,10 @@
                                                 <option value=""></option>
                                                 @forelse($pieceMarks as $pieceMark)
                                                     <option value="{{$pieceMark->id}}" @if($pieceMark->id == old('mark_id')) selected @endif>
-                                                        Name : {{ $pieceMark->name }} -- 
-                                                        Length : {{ $pieceMark->length }} -- 
+                                                        Name : {{ $pieceMark->name }} --
+                                                        Length : {{ $pieceMark->length }} --
                                                         Area : {{ $pieceMark->area }} -
-                                                        Weight : {{ $pieceMark->weight }} 
+                                                        Weight : {{ $pieceMark->weight }}
                                                     </option>
                                                 @empty
                                                 @endforelse
@@ -118,11 +122,11 @@
                                             <label class="control-label mb-10 text-left">{{__('Area (M2/Piece)')}}</label>
                                             <input id="area" name="area" type="number" min="0.01" step="0.01" class="form-control input-sm" value="{{ old('area')}}" required>
                                         </div>
-                                    
+
                                         <div class="form-group col-md-3">
                                             <label class="control-label mb-10 text-left">{{__('Weight (KG/Piece)')}}</label>
                                             <input id="weight" name="weight" type="number" min="0.01" step="0.01" class="form-control input-sm" value="{{ old('weight') }}" required>
-                                        </div> 
+                                        </div>
                                     </div>
                                     <div class="form-group col-md-6">
                                         <label class="control-label mb-10 text-left">Notes</label>

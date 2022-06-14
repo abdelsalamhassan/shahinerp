@@ -73,12 +73,19 @@ class PiecesController extends Controller
             'weight'           => 'required|numeric|min:1',
         ]);
         $piece_mark_exist = PieceMark::findOrFail($request->piece_mark_id);
+        $piece_count = count(Piece::where('mark_id' , $piece_mark_exist->id)->withTrashed()->get());
+        $markBarcode = $request->building_id.'-'. $piece_mark_exist->name.'-'.( $piece_count+1);
+
         DB::beginTransaction();
         try {
             $quantity = intval($request->quantity);
             for ($i = 1; $i <= $quantity; $i++) {
+                $piece_count = count(Piece::where('mark_id' , $piece_mark_exist->id)->withTrashed()->get());
+                $markBarcode = $request->building_id.'-'. $piece_mark_exist->name.'-'.( $piece_count+1);
                 $piece = Piece::create([
-                    'mark_id' => $piece_mark_exist->id,
+                    'mark_id'   => $piece_mark_exist->id,
+                    'revision'  => $request->revision_num,
+                    'barcode'   => $markBarcode,
                     'created_by' => auth()->id(),
                 ]);
             }
@@ -107,9 +114,17 @@ class PiecesController extends Controller
      * @param int $id
      * @return Response
      */
-    public function edit($id)
+    public function edit($piece)
     {
-        return view('production::edit');
+        $pageTitle = "Edit Piece";
+        $piece         = Piece::findOrFail($piece);
+        $jobs         = Job::with('contract')->get();
+        $profileNames = ProfileName::all();
+        $profileSizes = ProfileSize::all();
+        $pieceMarks   = PieceMark::all();
+        $buildings    = Building::all();
+        $zones        = Zone::all();
+        return view('production::pieces.edit',compact('pageTitle','piece','jobs','profileNames','profileSizes','pieceMarks','buildings','zones'));
     }
 
     /**
@@ -118,9 +133,30 @@ class PiecesController extends Controller
      * @param int $id
      * @return Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, $piece)
     {
-        //
+        $request->validate([
+            'job_id'           => 'required|integer|exists:jobs,id',
+            'zone_id'          => 'required|integer|exists:zones,id',
+            'building_id'      => 'required|integer|exists:buildings,id',
+            'piece_mark_id'    => 'required|integer|exists:piece_marks,id',
+        ]);
+        $piece_mark_exist = PieceMark::findOrFail($request->piece_mark_id);
+        DB::beginTransaction();
+        try {
+            $piece              = Piece::findOrFail($piece);
+            $piece -> mark_id    = $piece_mark_exist->id;
+            $piece -> revision   = $request->revision_num;
+            $piece -> updated_by = auth()->id();
+
+            $piece->save();
+            DB::commit();
+            return redirect('/production/pieces')->with(['success_msg' => 'Piece Edited Successfully']);
+            // return redirect(route('pieces.index'))->with('success_msg', 'Data has been imported successfully');
+        } catch (Exception $e) {
+            DB::rollBack();
+            return back()->withErrors(['error_msg' => 'Failed to import data']);
+        }
     }
 
     /**
