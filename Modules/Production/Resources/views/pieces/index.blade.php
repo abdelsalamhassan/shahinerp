@@ -108,7 +108,7 @@
                                         <tr>
                                             <th>#</th>
                                             <th>{{__('Rev.')}}</th>
-                                            <th>{{__('code')}}</th>
+<!--                                            <th>{{__('code')}}</th>-->
                                             <th>{{__('Mark')}}</th>
                                             <th>{{__('Profile')}}</th>
                                             <th>{{__('Size')}}</th>
@@ -206,7 +206,7 @@
                     footer: true
                 },
                 fixedColumns:   {
-                    left: 8
+                    left: 9
                 }
             });
 
@@ -334,7 +334,7 @@
                         let rowArray = [
                             serial++,
                             pieces[idx].revision,
-                            pieces[idx].barcode,
+                            // pieces[idx].barcode,
                             pieces[idx].mark.name,
                             pieces[idx].mark.profile_name.name,
                             pieces[idx].mark.profile_size.name,
@@ -342,93 +342,97 @@
                             pieces[idx].mark.area,
                             pieces[idx].mark.weight,
                             `<span class="label ${badgeColors[pieces[idx].status.id%6]}">${pieces[idx].status.name}</span>`
-
-                            ,`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-                                        <i class="fa fa-hourglass-half"></i>
-                                </button>`
-                            ,`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-                                        <i class="fa fa-hourglass-half"></i>
-                                </button>`
-                            ,`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-                                        <i class="fa fa-hourglass-half"></i>
-                                </button>`
-                            ,`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-                                        <i class="fa fa-hourglass-half"></i>
-                                </button>`
-                            ,`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-                                        <i class="fa fa-hourglass-half"></i>
-                                </button>`
-                            ,`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-                                        <i class="fa fa-hourglass-half"></i>
-                                </button>`
-                            ,`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-                                        <i class="fa fa-hourglass-half"></i>
-                                </button>`
-                            ,`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-                                        <i class="fa fa-hourglass-half"></i>
-                                </button>`
-                            ,`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-                                        <i class="fa fa-hourglass-half"></i>
-                                </button>`
-                            ,`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-                                        <i class="fa fa-hourglass-half"></i>
-                                </button>`
-                            ,`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-                                        <i class="fa fa-hourglass-half"></i>
-                                </button>`
-                            ,`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-                                        <i class="fa fa-hourglass-half"></i>
-                                </button>`
-
-
-                            //res[idx].created_at,
-                            //'<a href="'+sys_base_url +'/vms/Vehicles/Download/'+vehicle_attachments[idx].id+'"><i class="fa fa-download"></i></a>'
                         ]
-/*
+
+
                         //fitup check
-                        if(pieces[idx].fit_up_complete_date){
-                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="Completed At ${pieces[idx].fit_up_complete_date}-Completed By ${pieces[idx].fitup_user.name} "></i>`)
+                        if(pieces[idx].fit_up_date){
+                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="Completed At ${pieces[idx].fit_up_date} By: ${pieces[idx].fit_up_user.name} in Area: ${pieces[idx].fit_up_area.code}"></i>`);
                         }else{
                             rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_fitup_complete">
                                         <i class="fa fa-check"></i>
-                                </button>`)
+                                </button>`);
                         }
+
+                        if(pieces[idx].fit_up_qc_inspect_status === null){
+                            rowArray.push(pieces[idx].fit_up_date?`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_fitup_qc">
+                                        <i class="fa fa-check"></i>
+                                </button>`:`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`)
+                        }else{
+                            if(pieces[idx].fit_up_qc_inspect_status == 1){
+                                rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="QC Accepted at ${pieces[idx].fit_up_qc_inspect_date} by ${pieces[idx].fit_up_qc_inspector.name}"></i>`)
+                            }else if(pieces[idx].fit_up_qc_inspect_status == 2){
+                                rowArray.push(`<i class="fa fa-times-circle fa-2x text-danger" title="QC Rejected at ${pieces[idx].fit_up_qc_inspect_date} by ${pieces[idx].fit_up_qc_inspector.name}""></i>`)
+                            }
+                        }
+
                         //fitup QC check
-                        if(pieces[idx].fit_up_complete_date && pieces[idx].fit_up_qc_inspect_status === null){
+                        if(pieces[idx].fit_up_date && pieces[idx].fit_up_qc_inspect_status == 1){
+                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="QC Accepted at ${pieces[idx].fit_up_qc_inspect_date} by "></i>`)
+                        }else if(pieces[idx].fit_up_date && pieces[idx].fit_up_qc_inspect_status === null){
                             rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_fitup_qc">
                                         <i class="fa fa-check"></i>
                                 </button>`)
-                        }else if(pieces[idx].fit_up_complete_date && pieces[idx].fit_up_qc_inspect_status == 2 ){
+                        }else if(pieces[idx].fit_up_date && pieces[idx].fit_up_qc_inspect_status == 2 ){
                             rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-danger btn-icon-anim btn-square btn-xsm btn_fitup_qc"
                              title="QC Rejected at ${pieces[idx].fit_up_qc_inspect_date}">
                                         <i class="fa fa-times"></i>
                                 </button>`)
-                        }
-                        else if(pieces[idx].fit_up_complete_date && pieces[idx].fit_up_qc_inspect_status == 3 ){
+                        }else if(pieces[idx].fit_up_date && pieces[idx].fit_up_qc_inspect_status == 3 ){
                             rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_fitup_qc"
                             title="QC In Hold at ${pieces[idx].fit_up_qc_inspect_date}">
                                         <i class="fa fa-pause-circle-o"></i>
                                 </button>`)
-                        }
-                        else if(pieces[idx].fit_up_complete_date && pieces[idx].fit_up_qc_inspect_status == 4 ){
+                        }else if(pieces[idx].fit_up_date && pieces[idx].fit_up_qc_inspect_status == 4 ){
                             rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_fitup_qc"
                             title="QC Re-Work at ${pieces[idx].fit_up_qc_inspect_date}">
                                         <i class="fa fa-times"></i>
                                 </button>`)
-                        }
-
-                        else if(pieces[idx].fit_up_complete_date && pieces[idx].fit_up_qc_inspect_status == 1){
-                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="QC Accepted at ${pieces[idx].fit_up_qc_inspect_date}"></i>`)
                         }else{
                             rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
                                         <i class="fa fa-hourglass-half"></i>
                                 </button>`)
                         }
 
+
+                            rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`);
+                            rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`);
+                            rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`);
+                            rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`);
+                            rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`);
+                            rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`);
+                            rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`);
+                            rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`);
+                            rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`);
+                            rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`);
+/*
+
                         //Welding check
-                        if(pieces[idx].fit_up_qc_inspect_status  && pieces[idx].welding_complete_date){
-                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="completed at ${pieces[idx].fit_up_complete_date}} "></i>`)
-                        }else if( ( pieces[idx].fit_up_qc_inspect_status == 1) && !pieces[idx].welding_complete_date ){
+                        if(pieces[idx].fit_up_qc_inspect_status  && pieces[idx].welding_date){
+                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="completed at ${pieces[idx].fit_up_date}} "></i>`)
+                        }else if( ( pieces[idx].fit_up_qc_inspect_status == 1) && !pieces[idx].welding_date ){
                             rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_welding_complete">
                                         <i class="fa fa-check"></i>
                                 </button>`)
@@ -438,26 +442,26 @@
                                 </button>`)
                         }
                         //Welding QC check
-                        if(pieces[idx].welding_complete_date && pieces[idx].welding_qc_inspect_status === null){
+                        if(pieces[idx].welding_date && pieces[idx].welding_qc_inspect_status === null){
                             rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_welding_qc">
                                         <i class="fa fa-check"></i>
                                 </button>`)
-                        }else if(pieces[idx].welding_complete_date && pieces[idx].welding_qc_inspect_status == 2){
+                        }else if(pieces[idx].welding_date && pieces[idx].welding_qc_inspect_status == 2){
                             rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-danger btn-icon-anim btn-square btn-xsm btn_welding_qc" title="QC Rejected at ${pieces[idx].welding_qc_inspect_date}">
                                         <i class="fa fa-times"></i>
                                 </button>`)
                         }
-                        else if(pieces[idx].welding_complete_date && pieces[idx].welding_qc_inspect_status == 4){
+                        else if(pieces[idx].welding_date && pieces[idx].welding_qc_inspect_status == 4){
                             rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-danger btn-icon-anim btn-square btn-xsm btn_welding_qc" title="QC Return Back ${pieces[idx].welding_qc_inspect_date}">
                                         <i class="fa fa-times"></i>
                                 </button>`)
                         }
-                        else if(pieces[idx].welding_complete_date && pieces[idx].welding_qc_inspect_status == 3){
+                        else if(pieces[idx].welding_date && pieces[idx].welding_qc_inspect_status == 3){
                             rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-danger btn-icon-anim btn-square btn-xsm btn_welding_qc" title="QC In Hold ${pieces[idx].welding_qc_inspect_date}">
                                         <i class="fa fa-times"></i>
                                 </button>`)
                         }
-                        else if(pieces[idx].welding_complete_date && pieces[idx].welding_qc_inspect_status == 1){
+                        else if(pieces[idx].welding_date && pieces[idx].welding_qc_inspect_status == 1){
                             rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="QC Accepted at ${pieces[idx].welding_qc_inspect_date}"></i>`)
                         }else{
                             rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
@@ -466,9 +470,9 @@
                         }
 
                         //Galvanization check
-                        if(pieces[idx].is_galvanization_required && pieces[idx].galvanization_complete_date){
-                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="completed at ${pieces[idx].galvanization_complete_date}"></i>`)
-                        }else if(pieces[idx].is_galvanization_required && !pieces[idx].galvanization_complete_date ){
+                        if(pieces[idx].is_galvanization_required && pieces[idx].galvanization_date){
+                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="completed at ${pieces[idx].galvanization_date}"></i>`)
+                        }else if(pieces[idx].is_galvanization_required && !pieces[idx].galvanization_date ){
                             rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_galvanization_complete">
                                         <i class="fa fa-check"></i>
                                 </button>`)
@@ -476,33 +480,33 @@
                             rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
                                         <i class="fa fa-hourglass-half"></i>
                                 </button>`)
-                        }else{//if(pieces[idx].is_galvanization_required && !pieces[idx].galvanization_complete_date )
+                        }else{//if(pieces[idx].is_galvanization_required && !pieces[idx].galvanization_date )
                             rowArray.push(`<i class="fa fa-times-circle fa-2x text-danger" title="Galvanization is not required"></i>`)
                         }
                         //Galvanization QC check
-                        if(pieces[idx].is_galvanization_required && pieces[idx].galvanization_complete_date && pieces[idx].galvanization_qc_inspect_status === null){
+                        if(pieces[idx].is_galvanization_required && pieces[idx].galvanization_date && pieces[idx].galvanization_qc_inspect_status === null){
                             rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_galvanization_qc">
                                         <i class="fa fa-check"></i>
                                 </button>`)
-                        }else if(pieces[idx].is_galvanization_required && pieces[idx].galvanization_complete_date && pieces[idx].galvanization_qc_inspect_status == 0){
+                        }else if(pieces[idx].is_galvanization_required && pieces[idx].galvanization_date && pieces[idx].galvanization_qc_inspect_status == 0){
                             rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-danger btn-icon-anim btn-square btn-xsm btn_galvanization_qc" title="QC Rejected at ${pieces[idx].galvanization_qc_inspect_date}">
                                         <i class="fa fa-times"></i>
                                 </button>`)
                         }
-                        else if(pieces[idx].is_galvanization_required && pieces[idx].galvanization_complete_date && pieces[idx].galvanization_qc_inspect_status == 1){
+                        else if(pieces[idx].is_galvanization_required && pieces[idx].galvanization_date && pieces[idx].galvanization_qc_inspect_status == 1){
                             rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="QC Accepted at ${pieces[idx].galvanization_qc_inspect_date}"></i>`)
-                        }else if(pieces[idx].is_galvanization_required === null || (pieces[idx].is_galvanization_required && !pieces[idx].galvanization_complete_date)){
+                        }else if(pieces[idx].is_galvanization_required === null || (pieces[idx].is_galvanization_required && !pieces[idx].galvanization_date)){
                             rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
                                         <i class="fa fa-hourglass-half"></i>
                                 </button>`)
-                        }else{//if(pieces[idx].is_galvanization_required && !pieces[idx].galvanization_complete_date )
+                        }else{//if(pieces[idx].is_galvanization_required && !pieces[idx].galvanization_date )
                             rowArray.push(`<i class="fa fa-times-circle fa-2x text-danger" title="Galvanization is not required"></i>`)
                         }
 
                         //Paint check
-                        if(((pieces[idx].is_galvanization_required && pieces[idx].galvanization_qc_inspect_status) || (pieces[idx].is_galvanization_required !== null && !pieces[idx].is_galvanization_required))  && pieces[idx].painting_complete_date){
-                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="completed at ${pieces[idx].painting_complete_date}"></i>`)
-                        }else if(((pieces[idx].is_galvanization_required && pieces[idx].galvanization_qc_inspect_status) || (pieces[idx].is_galvanization_required !== null && !pieces[idx].is_galvanization_required)) && !pieces[idx].painting_complete_date ){
+                        if(((pieces[idx].is_galvanization_required && pieces[idx].galvanization_qc_inspect_status) || (pieces[idx].is_galvanization_required !== null && !pieces[idx].is_galvanization_required))  && pieces[idx].painting_date){
+                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="completed at ${pieces[idx].painting_date}"></i>`)
+                        }else if(((pieces[idx].is_galvanization_required && pieces[idx].galvanization_qc_inspect_status) || (pieces[idx].is_galvanization_required !== null && !pieces[idx].is_galvanization_required)) && !pieces[idx].painting_date ){
                             rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_paint_complete">
                                         <i class="fa fa-check"></i>
                                 </button>`)
@@ -512,16 +516,16 @@
                                 </button>`)
                         }
                         //Paint QC check
-                        if(pieces[idx].painting_complete_date && pieces[idx].painting_qc_inspect_status === null){
+                        if(pieces[idx].painting_date && pieces[idx].painting_qc_inspect_status === null){
                             rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_paint_qc">
                                         <i class="fa fa-check"></i>
                                 </button>`)
-                        }else if(pieces[idx].painting_complete_date && pieces[idx].painting_qc_inspect_status == 0){
+                        }else if(pieces[idx].painting_date && pieces[idx].painting_qc_inspect_status == 0){
                             rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-danger btn-icon-anim btn-square btn-xsm btn_paint_qc" title="QC Rejected at ${pieces[idx].painting_qc_inspect_date}">
                                         <i class="fa fa-times"></i>
                                 </button>`)
                         }
-                        else if(pieces[idx].painting_complete_date && pieces[idx].painting_qc_inspect_status == 1){
+                        else if(pieces[idx].painting_date && pieces[idx].painting_qc_inspect_status == 1){
                             rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="QC Accepted at ${pieces[idx].painting_qc_inspect_date}"></i>`)
                         }else{
                             rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
@@ -530,9 +534,9 @@
                         }
 
                         //Delivery check
-                        if(pieces[idx].painting_qc_inspect_status && pieces[idx].delivery_complete_date){
-                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="completed at ${pieces[idx].delivery_complete_date}"></i>`)
-                        }else if(pieces[idx].painting_qc_inspect_status && !pieces[idx].delivery_complete_date ){
+                        if(pieces[idx].painting_qc_inspect_status && pieces[idx].delivery_date){
+                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="completed at ${pieces[idx].delivery_date}"></i>`)
+                        }else if(pieces[idx].painting_qc_inspect_status && !pieces[idx].delivery_date ){
                             rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_delivery_complete">
                                         <i class="fa fa-check"></i>
                                 </button>`)
@@ -544,6 +548,7 @@
 */
                         //options
                         rowArray.push(`
+                            <div style="white-space:nowrap">
                             <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm" title="Print Item Barcode" onclick="print_barcode('${pieces[idx].barcode}')">
                                 <i class="fa fa-barcode"></i>
                             </button>
@@ -559,6 +564,7 @@
                                     <i class="fa fa-trash"></i>
                                 </button>
                             </form>
+                            </div>
                         `);
 
                         table.row.add(rowArray);
@@ -601,8 +607,10 @@
                     success: function(data) {
                         if(data.success){
                             showSuccess("Success",data.message);
+                            reloadPiecesTable(pieces_table, data.building, data.pieces, data.status);
+                        }else{
+                            showError("Error",data.message);
                         }
-                        reloadPiecesTable(pieces_table, data.building, data.pieces, data.status);
                     },
                     error: function() {
                         showError('error','Unexpected error occurred');

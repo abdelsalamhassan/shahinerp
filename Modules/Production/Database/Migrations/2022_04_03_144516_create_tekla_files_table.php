@@ -20,7 +20,6 @@ class CreateTeklaFilesTable extends Migration
             $table->string('original_file_name');
             $table->text('file_path');
             $table->text('notes')->nullable()->default(null);
-//            $table->boolean('is_processed')->default(false);
             $table->boolean('is_imported')->default(false);
             $table->integer('created_by')->unsigned();
             $table->integer('updated_by')->unsigned()->nullable()->default(null);
@@ -41,6 +40,8 @@ class CreateTeklaFilesTable extends Migration
      */
     public function down()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('tekla_files');
+        Schema::enableForeignKeyConstraints();
     }
 }
