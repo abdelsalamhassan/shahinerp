@@ -31,6 +31,8 @@ class CreateQcStatusesTable extends Migration
      */
     public function down()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('qc_statuses');
+        Schema::enableForeignKeyConstraints();
     }
 }

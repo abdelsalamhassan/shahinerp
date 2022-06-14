@@ -49,7 +49,7 @@ class Piece extends Model
 
     public function fitUpQcStatus()
     {
-        return $this->belongsTo(QcStatus::class,'fit_up_qc_status');
+        return $this->belongsTo(QcStatus::class,'fit_up_qc_status_id');
     }
 
     public function fitUpQcInspector()
@@ -70,7 +70,7 @@ class Piece extends Model
 
     public function weldingQcStatus()
     {
-        return $this->belongsTo(QcStatus::class,'welding_qc_status');
+        return $this->belongsTo(QcStatus::class,'welding_qc_status_id');
     }
 
     public function weldingQcInspector()
@@ -86,7 +86,12 @@ class Piece extends Model
 
     public function galvanizeSendQcStatus()
     {
-        return $this->belongsTo(QcStatus::class,'galvanize_send_qc_status');
+        return $this->belongsTo(QcStatus::class,'galvanize_send_qc_status_id');
+    }
+
+    public function galvanizeSendQcInspector()
+    {
+        return $this->belongsTo(QcStatus::class,'galvanize_send_qc_by');
     }
 
     public function galvanizeReceiveUser()
@@ -96,7 +101,12 @@ class Piece extends Model
 
     public function galvanizeReceiveQcStatus()
     {
-        return $this->belongsTo(QcStatus::class,'galvanize_receive_qc_status');
+        return $this->belongsTo(QcStatus::class,'galvanize_receive_qc_status_id');
+    }
+
+    public function galvanizeReceiveQcInspector()
+    {
+        return $this->belongsTo(QcStatus::class,'galvanize_receive_qc_by');
     }
 
     /******** Painting Actions ********/
@@ -107,7 +117,7 @@ class Piece extends Model
 
     public function paintQcStatus()
     {
-        return $this->belongsTo(QcStatus::class,'paint_qc_status');
+        return $this->belongsTo(QcStatus::class,'paint_qc_status_id');
     }
 
     public function paintQcInspector()
@@ -139,7 +149,7 @@ class Piece extends Model
 
     public function deliveryQcStatus()
     {
-        return $this->belongsTo(QcStatus::class,'delivery_qc_status');
+        return $this->belongsTo(QcStatus::class,'delivery_qc_status_id');
     }
 
     public function deliveryQcInspector()

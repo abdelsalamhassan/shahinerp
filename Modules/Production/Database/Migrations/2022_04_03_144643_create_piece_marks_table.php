@@ -42,6 +42,8 @@ class CreatePieceMarksTable extends Migration
      */
     public function down()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('piece_marks');
+        Schema::enableForeignKeyConstraints();
     }
 }

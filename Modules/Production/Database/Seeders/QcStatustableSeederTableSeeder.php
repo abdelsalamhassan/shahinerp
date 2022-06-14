@@ -22,7 +22,7 @@ class QcStatustableSeederTableSeeder extends Seeder
         QcStatus::truncate();
         Schema::enableForeignKeyConstraints();
         // $this->call("OthersTableSeeder");
-        $statuses=[
+        $statuses = [
             [
                 'id'            =>1,
                 'status_name_ar'=>'موافقه',
