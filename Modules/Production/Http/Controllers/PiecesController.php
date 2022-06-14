@@ -146,7 +146,7 @@ class PiecesController extends Controller
         },'pieces.status','profileName','profileSize'])->get();*/
         $eqBuilder = Piece::whereHas('mark.building',function($query) use ($request){
             $query->where('id' ,$request->building_id);
-        })->with(['mark.building.zone.job.contract.customer','mark.profileName','mark.profileSize', 'status','user','fitUpUser','fitUpArea']);
+        })->with(['mark.building.zone.job.contract.customer','mark.profileName','mark.profileSize', 'status','user','fitUpUser','fitUpArea','fitUpQcStatus','fitUpQcInspector']);
         if($request->status_id){
             $eqBuilder->where('status_id' ,$request->status_id);
         }
@@ -165,7 +165,7 @@ class PiecesController extends Controller
     public function completeAction(Request $request)
     {
         $request->validate([
-            'id'        =>'required|integer|exists:pieces',
+            'id'        => 'required|integer|exists:pieces',
             'status_id' => 'nullable|integer|exists:statuses,id',
             'action'    => [
                 'required',
@@ -258,7 +258,7 @@ class PiecesController extends Controller
                 $data['building'] = $piece->mark->building()->with('zone.job.contract.customer')->first();
                 $eqBuilder = Piece::whereHas('mark.building',function($query) use ($data){
                     $query->where('id' ,$data['building']->id);
-                })->with(['mark.building.zone.job.contract.customer','mark.profileName','mark.profileSize', 'status','fitUpUser','fitUpArea','weldingArea']);
+                })->with(['mark.building.zone.job.contract.customer','mark.profileName','mark.profileSize', 'status','fitUpUser','fitUpArea','fitUpQcStatus','fitUpQcInspector']);
                 if($request->status_id){
                     $eqBuilder->where('status_id' ,$request->status_id);
                 }
@@ -271,7 +271,6 @@ class PiecesController extends Controller
 
     public function completeQCAction(Request $request)
     {
-
         $request->validate([
             'id'            =>'required|integer|exists:pieces',
             'status_id'     => 'nullable|integer|exists:statuses,id',

@@ -108,7 +108,7 @@
                                         <tr>
                                             <th>#</th>
                                             <th>{{__('Rev.')}}</th>
-                                            <th>{{__('code')}}</th>
+<!--                                            <th>{{__('code')}}</th>-->
                                             <th>{{__('Mark')}}</th>
                                             <th>{{__('Profile')}}</th>
                                             <th>{{__('Size')}}</th>
@@ -206,7 +206,7 @@
                     footer: true
                 },
                 fixedColumns:   {
-                    left: 10
+                    left: 9
                 }
             });
 
@@ -334,7 +334,7 @@
                         let rowArray = [
                             serial++,
                             pieces[idx].revision,
-                            pieces[idx].barcode,
+                            // pieces[idx].barcode,
                             pieces[idx].mark.name,
                             pieces[idx].mark.profile_name.name,
                             pieces[idx].mark.profile_size.name,
@@ -352,7 +352,29 @@
 
                         //fitup check
                         if(pieces[idx].fit_up_complete_date){
-                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="Completed At ${pieces[idx].fit_up_complete_date}-Completed By ${pieces[idx].fit_up_user.name} at area ${pieces[idx].fit_up_area.code}"></i>`);
+                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="Completed At ${pieces[idx].fit_up_complete_date} By: ${pieces[idx].fit_up_user.name} in Area: ${pieces[idx].fit_up_area.code}"></i>`);
+                            if(pieces[idx].fit_up_qc_inspect_status == 1){
+                                rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="QC Accepted at ${pieces[idx].fit_up_qc_inspect_date} by "></i>`)
+                            }else if(pieces[idx].fit_up_qc_inspect_status === null){
+                                rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_fitup_qc">
+                                        <i class="fa fa-check"></i>
+                                </button>`)
+                            }else if(pieces[idx].fit_up_qc_inspect_status == 2 ){
+                                rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-danger btn-icon-anim btn-square btn-xsm btn_fitup_qc"
+                             title="QC Rejected at ${pieces[idx].fit_up_qc_inspect_date}">
+                                        <i class="fa fa-times"></i>
+                                </button>`)
+                            }else if(pieces[idx].fit_up_qc_inspect_status == 3 ){
+                                rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_fitup_qc"
+                            title="QC In Hold at ${pieces[idx].fit_up_qc_inspect_date}">
+                                        <i class="fa fa-pause-circle-o"></i>
+                                </button>`)
+                            }else if(pieces[idx].fit_up_qc_inspect_status == 4 ){
+                                rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_fitup_qc"
+                            title="QC Re-Work at ${pieces[idx].fit_up_qc_inspect_date}">
+                                        <i class="fa fa-times"></i>
+                                </button>`)
+                            }
                         }else{
                             rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_fitup_complete">
                                         <i class="fa fa-check"></i>
@@ -360,7 +382,9 @@
                         }
 
                         //fitup QC check
-                        /*if(pieces[idx].fit_up_complete_date && pieces[idx].fit_up_qc_inspect_status === null){
+                        if(pieces[idx].fit_up_complete_date && pieces[idx].fit_up_qc_inspect_status == 1){
+                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="QC Accepted at ${pieces[idx].fit_up_qc_inspect_date} by "></i>`)
+                        }else if(pieces[idx].fit_up_complete_date && pieces[idx].fit_up_qc_inspect_status === null){
                             rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_fitup_qc">
                                         <i class="fa fa-check"></i>
                                 </button>`)
@@ -369,27 +393,26 @@
                              title="QC Rejected at ${pieces[idx].fit_up_qc_inspect_date}">
                                         <i class="fa fa-times"></i>
                                 </button>`)
-                        }
-                        else if(pieces[idx].fit_up_complete_date && pieces[idx].fit_up_qc_inspect_status == 3 ){
+                        }else if(pieces[idx].fit_up_complete_date && pieces[idx].fit_up_qc_inspect_status == 3 ){
                             rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_fitup_qc"
                             title="QC In Hold at ${pieces[idx].fit_up_qc_inspect_date}">
                                         <i class="fa fa-pause-circle-o"></i>
                                 </button>`)
-                        }
-                        else if(pieces[idx].fit_up_complete_date && pieces[idx].fit_up_qc_inspect_status == 4 ){
+                        }else if(pieces[idx].fit_up_complete_date && pieces[idx].fit_up_qc_inspect_status == 4 ){
                             rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_fitup_qc"
                             title="QC Re-Work at ${pieces[idx].fit_up_qc_inspect_date}">
                                         <i class="fa fa-times"></i>
                                 </button>`)
-                        }
-
-                        else if(pieces[idx].fit_up_complete_date && pieces[idx].fit_up_qc_inspect_status == 1){
-                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="QC Accepted at ${pieces[idx].fit_up_qc_inspect_date}"></i>`)
                         }else{
                             rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
                                         <i class="fa fa-hourglass-half"></i>
                                 </button>`)
-                        }*/
+                        }
+
+
+                        rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`);
                             rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
                                         <i class="fa fa-hourglass-half"></i>
                                 </button>`);
@@ -542,6 +565,7 @@
 
                         //options
                         rowArray.push(`
+                            <div style="white-space:nowrap">
                             <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm" title="Print Item Barcode" onclick="print_barcode('${pieces[idx].barcode}')">
                                 <i class="fa fa-barcode"></i>
                             </button>
@@ -557,6 +581,7 @@
                                     <i class="fa fa-trash"></i>
                                 </button>
                             </form>
+                            </div>
                         `);
 
                         table.row.add(rowArray);
