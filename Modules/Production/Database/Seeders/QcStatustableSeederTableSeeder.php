@@ -27,25 +27,25 @@ class QcStatustableSeederTableSeeder extends Seeder
                 'id'            =>1,
                 'status_name_ar'=>'موافقه ',
                 'status_name_en'=>' Accept',
-                'created_by'=>1
+                'created_by'    =>1
             ],
             [
                 'id'            =>2,
                 'status_name_ar'=>'رفض',
                 'status_name_en'=>'Reject ',
-                'created_by'=>1
+                'created_by'    =>1
             ],
             [
                 'id'            =>3,
                 'status_name_ar'=>'قيد الأنتظار',
                 'status_name_en'=>'In Hold ',
-                'created_by'=>1
+                'created_by'    =>1
             ],
             [
                 'id'            =>4,
                 'status_name_ar'=>'إعادة ',
                 'status_name_en'=>'ReWork ',
-                'created_by'=>1
+                'created_by'    =>1
             ],
 
         ];

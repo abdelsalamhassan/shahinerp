@@ -39,7 +39,7 @@ class Piece extends Model
     /******** Fit-Up Actions ********/
     public function fitUpUser()
     {
-        return $this->belongsTo(User::class,'fit_up_complete_by');
+        return $this->belongsTo(User::class,'fit_up_by');
     }
 
     public function fitUpArea()
@@ -60,7 +60,7 @@ class Piece extends Model
     /******** Welding Actions ********/
     public function weldingUser()
     {
-        return $this->belongsTo(User::class,'welding_complete_by');
+        return $this->belongsTo(User::class,'welding_by');
     }
 
     public function weldingArea()
@@ -102,7 +102,7 @@ class Piece extends Model
     /******** Painting Actions ********/
     public function paintUser()
     {
-        return $this->belongsTo(User::class,'paint_complete_by');
+        return $this->belongsTo(User::class,'paint_by');
     }
 
     public function paintQcStatus()
@@ -124,7 +124,7 @@ class Piece extends Model
     /******** Delivery Actions ********/
     public function deliveryUser()
     {
-        return $this->belongsTo(User::class,'delivery_complete_by');
+        return $this->belongsTo(User::class,'delivery_by');
     }
 
     public function deliveryVehicle()
