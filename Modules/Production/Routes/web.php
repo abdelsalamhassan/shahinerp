@@ -115,5 +115,8 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
 
     Route::get('pieceMarks' ,'PieceMarksController@index')->name('pieceMarks.index');
     Route::post('pieceMarks' ,'PieceMarksController@store')->name('pieceMarks.store');
+    Route::get('pieceMarks/{mark}/edit' ,'PieceMarksController@edit')->name('pieceMarks.edit');
+    Route::put('pieceMarks/{mark}' ,'PieceMarksController@update')->name('pieceMarks.update');
+    Route::delete('pieceMarks/{mark}' ,'PieceMarksController@destroy')->name('pieceMarks.destroy');
     Route::post('/pieceMarks/getByBuildingId/', 'PieceMarksController@getPieceMarksByBuilding')->name('pieceMarks.byBuilding');
 });
