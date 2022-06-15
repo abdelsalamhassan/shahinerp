@@ -96,6 +96,9 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     //</editor-fold>
 
 
+    Route::get('/pieces/singlePiece' , 'PiecesController@create')->name('singlePiece.index');
+    Route::post('/pieces/singlePiece' , 'PiecesController@store')->name('singlePiece.singlePiece');
+
     /* Pieces */
     //<editor-fold>
     Route::get('/pieces', 'PiecesController@index');
@@ -105,12 +108,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::get('/pieces/{id}', 'PiecesController@edit')->name('pieces.edit');
     Route::put('/pieces/{id}', 'PiecesController@update')->name('pieces.update');
     Route::delete('/pieces/{id}', 'PiecesController@destroy')->name('pieces.delete');
-
-
     //</editor-fold>
-
-    Route::get('/pieces/singlePiece' , 'PiecesController@create')->name('singlePiece.index');
-    Route::post('/pieces/singlePiece' , 'PiecesController@store')->name('singlePiece.singlePiece');
 
 
     Route::get('pieceMarks' ,'PieceMarksController@index')->name('pieceMarks.index');

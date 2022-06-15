@@ -367,6 +367,10 @@
                         rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
                                     <i class="fa fa-hourglass-half"></i>
                             </button>`);
+
+                        rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                    <i class="fa fa-hourglass-half"></i>
+                            </button>`);
                         rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
                                     <i class="fa fa-hourglass-half"></i>
                             </button>`);
