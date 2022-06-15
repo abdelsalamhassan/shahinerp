@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateAddressesTable extends Migration
+class CreateEinvoicePaymentTermsTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,25 +13,19 @@ class CreateAddressesTable extends Migration
      */
     public function up()
     {
-        Schema::create('addresses', function (Blueprint $table) {
+        if (Schema::hasTable('payment_terms')) { return; }
+        Schema::create('payment_terms', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('addressable_id')->unsigned();
-            $table->string('addressable_type');
-            $table->integer('country_id')->unsigned();
-            $table->integer('city_id')->unsigned();
-            $table->string('district_name');
-            $table->string('street_name');
-            $table->string('building_number');
-            $table->string('postal_code');
-            $table->string('additional_no');
-            $table->string('po_box_number')->comment('Post office box Number');
+            $table->integer('payment_type_id')->unsigned();
+            $table->string('name_ar');
+            $table->string('name_en');
+            $table->smallInteger('days');
             $table->integer('created_by')->unsigned();
             $table->integer('updated_by')->unsigned()->nullable()->default(null);
             $table->timestamps();
             $table->softDeletes();
 
-            $table->foreign('country_id')->references('id')->on('countries');
-            $table->foreign('city_id')->references('id')->on('cities');
+            $table->foreign('payment_type_id')->references('id')->on('payment_types');
             $table->foreign('created_by')->references('id')->on('users');
             $table->foreign('updated_by')->references('id')->on('users');
         });
@@ -45,7 +39,7 @@ class CreateAddressesTable extends Migration
     public function down()
     {
         Schema::disableForeignKeyConstraints();
-        Schema::dropIfExists('addresses');
+        Schema::dropIfExists('payment_terms');
         Schema::enableForeignKeyConstraints();
     }
 }

@@ -108,8 +108,6 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::get('/pieces/{id}', 'PiecesController@edit')->name('pieces.edit');
     Route::put('/pieces/{id}', 'PiecesController@update')->name('pieces.update');
     Route::delete('/pieces/{id}', 'PiecesController@destroy')->name('pieces.delete');
-
-
     //</editor-fold>
 
 
