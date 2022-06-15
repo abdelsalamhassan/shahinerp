@@ -119,4 +119,5 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::put('pieceMarks/{mark}' ,'PieceMarksController@update')->name('pieceMarks.update');
     Route::delete('pieceMarks/{mark}' ,'PieceMarksController@destroy')->name('pieceMarks.destroy');
     Route::post('/pieceMarks/getByBuildingId/', 'PieceMarksController@getPieceMarksByBuilding')->name('pieceMarks.byBuilding');
+
 });

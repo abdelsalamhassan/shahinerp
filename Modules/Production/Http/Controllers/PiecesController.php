@@ -225,10 +225,10 @@ class PiecesController extends Controller
         }else{
             switch ($request->action){
                 case 'fitup':
-                    if(empty($piece->fit_up_complete_date)){
-                        $piece->fit_up_complete_date = Carbon::now()->toDateTimeString();
-                        $piece->fit_up_complete_by = Auth::id();
-                        $piece->fit_up_area_id = Auth::user()->foreman->area->id;
+                    if(empty($piece->fit_up_date)){
+                        $piece->fit_up_date     = Carbon::now()->toDateTimeString();
+                        $piece->fit_up_by       = Auth::id();
+                        $piece->fit_up_area_id  = Auth::user()->foreman->area->id;
                     }else{
                         $data=[
                             'success'   => false,
@@ -308,85 +308,43 @@ class PiecesController extends Controller
     public function completeQCAction(Request $request)
     {
         $request->validate([
-            'id'            =>'required|integer|exists:pieces',
+            'id'            => 'required|integer|exists:pieces',
             'status_id'     => 'nullable|integer|exists:statuses,id',
             'action'        => [
                 'required',
                 'string',
                 Rule::in(['fitup', 'welding', 'galvanization', 'paint'])
             ],
-            'inspection'    => 'required|integer',
-            'galvanization' => 'sometimes|boolean|required_if:action,weldingQC'
+            'inspection'    => 'required|integer|exists:qc_statuses'
         ]);
         $data=[
             'success'   => true,
             'message'   => 'Action completed successfully'
         ];
         $piece = Piece::find($request->id);
-        // dd($request->all());
         switch ($request->action){
             case 'fitup':
+                $piece->fit_up_qc_status_id = $request->inspection;
+                $piece->fit_up_qc_note      = $request->qc_status_notes;
+                $piece->fit_up_qc_date      = Carbon::now()->toDateTimeString();
+                $piece->fit_up_qc_by        = Auth::id();
+                if($piece->fit_up_complete_date && empty($piece->fit_up_qc_inspect_status)){
+                    if ($request->inspection){
+                        $piece->status_id = Status::where('name','Welding')->first()->id;
+                    }
+                }else{
+                    $data=[
+                        'success'   => false,
+                        'message'   => 'Fit-Up operation is already complete or incorrect action performed'
+                    ];
+                }
                 if($request->inspection == 1 )
                 {
+                }else if($request->inspection == 4){
                     if($piece->fit_up_complete_date && empty($piece->fit_up_qc_inspect_status)){
-                        $piece->fit_up_qc_inspect_status    = $request->inspection;
-                        $piece->fitup_qc_inspect_note       = $request->qc_status_notes;
-                        $piece->fit_up_qc_inspect_date      = Carbon::now()->toDateTimeString();
-                        $piece->fit_up_qc_inspect_by        = Auth::id();
-                        if ($request->inspection){
-                            $piece->status_id = Status::where('name','Welding')->first()->id;
-                        }
-                    }
-                    else{
-                        $data=[
-                            'success'   => false,
-                            'message'   => 'Fit-Up operation is already complete or incorrect action performed'
-                        ];
-                    }
-                }elseif ($request->inspection == 2 )
-                {
-                    if($piece->fit_up_complete_date && empty($piece->fit_up_qc_inspect_status)){
-                        $piece->fit_up_qc_inspect_status    = $request->inspection;
-                        $piece->fitup_qc_inspect_note       = $request->qc_status_notes;
-                        $piece->fit_up_qc_inspect_date      = Carbon::now()->toDateTimeString();
-                        $piece->fit_up_qc_inspect_by        = Auth::id();
-
-                    }
-                    else{
-                        $data=[
-                            'success'   => false,
-                            'message'   => 'Fit-Up operation is already complete or incorrect action performed'
-                        ];
-                    }
-                }
-                elseif ($request->inspection == 3 )
-                {
-                    if($piece->fit_up_complete_date && empty($piece->fit_up_qc_inspect_status)){
-                        $piece->fit_up_qc_inspect_status    = $request->inspection;
-                        $piece->fitup_qc_inspect_note       = $request->qc_status_notes;
-                        $piece->fit_up_qc_inspect_date      = Carbon::now()->toDateTimeString();
-                        $piece->fit_up_qc_inspect_by        = Auth::id();
-
-                    }
-                    else{
-                        $data=[
-                            'success'   => false,
-                            'message'   => 'Fit-Up operation is already complete or incorrect action performed'
-                        ];
-                    }
-                }
-                elseif ( $request->inspection == 4)
-                {
-                    if($piece->fit_up_complete_date && empty($piece->fit_up_qc_inspect_status)){
-                        $piece->fit_up_qc_inspect_status    = $request->inspection;
-                        $piece->fitup_qc_inspect_note       = $request->qc_status_notes;
                         $piece->fit_up_complete_date        = null;
                         $piece->fit_up_complete_by          = null;
-                        $piece->fit_up_qc_inspect_date      = Carbon::now()->toDateTimeString();
-                        $piece->fit_up_qc_inspect_by        = Auth::id();
-
-                    }
-                    else{
+                    }else{
                         $data=[
                             'success'   => false,
                             'message'   => 'Fit-Up operation is already complete or incorrect action performed'
