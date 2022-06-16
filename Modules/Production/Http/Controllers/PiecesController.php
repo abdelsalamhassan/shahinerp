@@ -66,11 +66,11 @@ class PiecesController extends Controller
             'building_id'      => 'required|integer|exists:buildings,id',
             'piece_mark_id'    => 'required|integer|exists:piece_marks,id',
             'quantity'         => 'required|integer|min:1',
-            'profile_name_id'  => 'required|integer|exists:profile_names,id',
-            'profile_size_id'  => 'required|integer|exists:profile_sizes,id',
-            'length'           => 'required|integer|min:1',
-            'area'             => 'required|numeric|min:1',
-            'weight'           => 'required|numeric|min:1',
+//            'profile_name_id'  => 'required|integer|exists:profile_names,id',
+//            'profile_size_id'  => 'required|integer|exists:profile_sizes,id',
+//            'length'           => 'required|integer|min:1',
+//            'area'             => 'required|numeric|min:1',
+//            'weight'           => 'required|numeric|min:1',
         ]);
         $piece_mark_exist = PieceMark::findOrFail($request->piece_mark_id);
         $piece_count = count(Piece::where('mark_id' , $piece_mark_exist->id)->withTrashed()->get());
@@ -91,7 +91,7 @@ class PiecesController extends Controller
             }
             $piece->save();
             DB::commit();
-            return back() ->with(['success_msg' => 'Piece Added Successfully']);
+            return redirect('/production/pieces/')->with(['success_msg' => 'Piece Added Successfully']);
             // return redirect(route('pieces.index'))->with('success_msg', 'Data has been imported successfully');
         } catch (Exception $e) {
             DB::rollBack();
@@ -166,7 +166,15 @@ class PiecesController extends Controller
      */
     public function destroy($id)
     {
-        //
+        $piece     = Piece::findOrFail($id);
+
+        if ( $piece->delete() )
+        {
+            return back()->with('success_msg','Piece has been deleted successfully');
+        }else
+        {
+            return back()->withErrors(['error'=>'Failed to delete Piece']);
+        }
     }
 
     public function getPieces(Request $request){

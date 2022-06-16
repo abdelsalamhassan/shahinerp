@@ -189,6 +189,7 @@
     <script src="{{asset('vendors/bower_components/barCode/JsBarcode.all.min.js')}}"></script>
     <script src="{{asset('dist/js/dataTables.fixedColumns.min.js')}}"></script>
     <script>
+
         $(document).ready(function (){
             var pieces_table   = $('table#pieces_table').DataTable({
                 fixedHeader: {
@@ -395,9 +396,7 @@
                         rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
                                     <i class="fa fa-hourglass-half"></i>
                             </button>`);
-                        rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-                                    <i class="fa fa-hourglass-half"></i>
-                            </button>`);
+
 /*
 
                         //Welding check
@@ -648,6 +647,26 @@
                     }
                 });
             });
+            $('body').on('click','button.frm_del_vtype_submit',function () {
+                var clickedButton = $(this);
+                swal({
+                    title: "هل تريد حقا حذف العنصر ؟",
+                    text: "سيتم حذف العنصر نهائيا من النظام",
+                    type: "warning",
+                    showCancelButton: true,
+                    dangerMode: true,
+                    confirmButtonText: "حذف العنصر",
+                    cancelButtonText: "إلغاء",
+                    closeOnConfirm: false
+                }, function (isConfirmed) {
+                    if (isConfirmed) {
+                        clickedButton.closest('form').submit();
+                    } else {
+                        return false;
+                    }
+                });
+            });
+
         });
 
         function print_barcode(code){
@@ -690,5 +709,6 @@
             a.document.close();
             a.print();
         });
+
     </script>
 @endsection
