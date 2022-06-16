@@ -182,7 +182,7 @@ class PiecesController extends Controller
         },'pieces.status','profileName','profileSize'])->get();*/
         $eqBuilder = Piece::whereHas('mark.building',function($query) use ($request){
             $query->where('id' ,$request->building_id);
-        })->with(['mark.building.zone.job.contract.customer','mark.profileName','mark.profileSize', 'status','user','fitUpUser','fitUpArea','fitUpQcStatus','fitUpQcInspector']);
+        })->with(['mark.building.zone.job.contract.customer','mark.profileName','mark.profileSize', 'status','user','fitUpUser','fitUpArea','fitUpQcStatus','fitUpQcInspector','weldingUser','weldingArea','weldingQcStatus','weldingQcInspector']);
         if($request->status_id){
             $eqBuilder->where('status_id' ,$request->status_id);
         }
@@ -237,9 +237,10 @@ class PiecesController extends Controller
                     }
                     break;
                 case 'welding':
-                    if(empty($piece->welding_complete_date) && $piece->fit_up_qc_inspect_status){
-                        $piece->welding_complete_date = Carbon::now()->toDateTimeString();
-                        $piece->welding_complete_by = Auth::id();
+                    if(empty($piece->welding_date) && $piece->fit_up_qc_status_id ==1){
+                        $piece->welding_date    = Carbon::now()->toDateTimeString();
+                        $piece->welding_by      = Auth::id();
+                        $piece->welding_area_id = Auth::user()->foreman->area->id;
                     }else{
                         $data=[
                             'success'   => false,
@@ -294,7 +295,7 @@ class PiecesController extends Controller
                 $data['building'] = $piece->mark->building()->with('zone.job.contract.customer')->first();
                 $eqBuilder = Piece::whereHas('mark.building',function($query) use ($data){
                     $query->where('id' ,$data['building']->id);
-                })->with(['mark.building.zone.job.contract.customer','mark.profileName','mark.profileSize', 'status','fitUpUser','fitUpArea','fitUpQcStatus','fitUpQcInspector']);
+                })->with(['mark.building.zone.job.contract.customer','mark.profileName','mark.profileSize', 'status','fitUpUser','fitUpArea','fitUpQcStatus','fitUpQcInspector','weldingUser','weldingArea','weldingQcStatus','weldingQcInspector']);
                 if($request->status_id){
                     $eqBuilder->where('status_id' ,$request->status_id);
                 }
@@ -308,14 +309,15 @@ class PiecesController extends Controller
     public function completeQCAction(Request $request)
     {
         $request->validate([
-            'id'            => 'required|integer|exists:pieces',
-            'status_id'     => 'nullable|integer|exists:statuses,id',
-            'action'        => [
+            'id'                => 'required|integer|exists:pieces',
+            'status_id'         => 'nullable|integer|exists:statuses,id',
+            'action'            => [
                 'required',
                 'string',
                 Rule::in(['fitup', 'welding', 'galvanization', 'paint'])
             ],
-            'inspection'    => 'required|integer|exists:qc_statuses'
+            'inspection'        => 'required|integer|exists:qc_statuses,id',
+            'qc_status_notes'   => 'nullable|string'
         ]);
         $data=[
             'success'   => true,
@@ -331,9 +333,9 @@ class PiecesController extends Controller
                     $piece->fit_up_qc_by        = Auth::id();
                     if($request->inspection==1){
                         $piece->status_id = Status::where('name','Welding')->first()->id;
-                    }else if($request->inspection==1){
-                        $piece->fit_up_complete_date    = null;
-                        $piece->fit_up_complete_by      = null;
+                    }else if($request->inspection==4){
+                        $piece->fit_up_date = null;
+                        $piece->fit_up_by   = null;
                     }
                 }else{
                     $data=[
@@ -343,70 +345,29 @@ class PiecesController extends Controller
                 }
                 break;
             case 'welding':
-                if ( $request->inspection == 1 ){
-                    if(empty($piece->welding_qc_inspect_status) && $piece->welding_complete_date){
-                        $piece->welding_qc_inspect_status   = $request->inspection;
-                        $piece->welding_qc_inspect_note     = $request->qc_status_notes;
-                        $piece->welding_qc_inspect_date     = Carbon::now()->toDateTimeString();
-                        $piece->welding_qc_inspect_by       = Auth::id();
-                        if ($request->inspection == 1 ){
-                            $piece->is_galvanization_required   = $request->has('galvanization')?true:false;
-                            $piece->status_id = $request->has('galvanization')?Status::where('name','Galvanization')->first()->id:Status::where('name','Painting')->first()->id;
+                if($piece->welding_date){
+                    $piece->welding_qc_status_id = $request->inspection;
+                    $piece->welding_qc_note      = $request->qc_status_notes;
+                    $piece->welding_qc_date      = Carbon::now()->toDateTimeString();
+                    $piece->welding_qc_by        = Auth::id();
+                    if($request->inspection==1){
+                        if($piece->is_galvanized){
+                            $piece->status_id = Status::where('name','Galvanization')->first()->id;
+                        }else if($piece->is_painted){
+                            $piece->status_id = Status::where('name','Painting')->first()->id;
+                        }else{
+                            $piece->status_id = Status::where('name','Shipping')->first()->id;
                         }
-                    }else{
-                        $data=[
-                            'success'   => false,
-                            'message'   => 'Welding operation is already complete or incorrect action performed'
-                        ];
+                    }else if($request->inspection==4){
+                        $piece->welding_date    = null;
+                        $piece->welding_by      = null;
                     }
+                }else{
+                    $data=[
+                        'success'   => false,
+                        'message'   => 'Fit-Up operation is not complete or incorrect action performed'
+                    ];
                 }
-                elseif( $request->inspection == 2 )
-                {
-                    if(empty($piece->welding_qc_inspect_status) && $piece->welding_complete_date){
-                        $piece->welding_qc_inspect_status    = $request->inspection;
-                        $piece->welding_inspect_note       = $request->qc_status_notes;
-                        $piece->welding_qc_inspect_date     = Carbon::now()->toDateTimeString();
-                        $piece->welding_qc_inspect_by       = Auth::id();
-
-                    }else{
-                        $data=[
-                            'success'   => false,
-                            'message'   => 'Welding operation is already complete or incorrect action performed'
-                        ];
-                    }
-                }elseif ($request->inspection == 3 )
-                {
-                    if($piece->welding_complete_date && empty($piece->welding_qc_inspect_status)){
-                        $piece->welding_qc_inspect_status    = $request->inspection;
-                        $piece->welding_qc_inspect_note       = $request->qc_status_notes;
-                        $piece->welding_qc_inspect_date      = Carbon::now()->toDateTimeString();
-                        $piece->welding_qc_inspect_by        = Auth::id();
-
-                    }
-                    else{
-                        $data=[
-                            'success'   => false,
-                            'message'   => 'Fit-Up operation is already complete or incorrect action performed'
-                        ];
-                    }
-                }
-                elseif( $request->inspection == 4 )
-                {
-                    if(empty($piece->welding_qc_inspect_status) && $piece->welding_complete_date){
-                        $piece->welding_qc_inspect_status   = null;
-                        $piece->welding_complete_date       = null;
-                        $piece->welding_complete_by         = null;
-                        $piece->welding_qc_inspect_date     = Carbon::now()->toDateTimeString();
-                        $piece->welding_qc_inspect_by       = Auth::id();
-
-                    }else{
-                        $data=[
-                            'success'   => false,
-                            'message'   => 'Welding operation is already complete or incorrect action performed'
-                        ];
-                    }
-                }
-
                 break;
             case 'galvanization':
                 if(empty($piece->galvanization_qc_inspect_status) && $piece->is_galvanization_required && $piece->galvanization_complete_date){
@@ -451,7 +412,7 @@ class PiecesController extends Controller
             $data['building'] = $piece->mark->building()->with('zone.job.contract.customer')->first();
             $eqBuilder = Piece::whereHas('mark.building',function($query) use ($data){
                 $query->where('id' ,$data['building']->id);
-            })->with(['mark.building.zone.job.contract.customer','mark.profileName','mark.profileSize', 'status','fitUpUser','fitUpArea','fitUpQcStatus','fitUpQcInspector']);
+            })->with(['mark.building.zone.job.contract.customer','mark.profileName','mark.profileSize', 'status','fitUpUser','fitUpArea','fitUpQcStatus','fitUpQcInspector','weldingUser','weldingArea','weldingQcStatus','weldingQcInspector']);
             if($request->status_id){
                 $eqBuilder->where('status_id' ,$request->status_id);
             }
