@@ -334,7 +334,6 @@
                             `<span class="label ${badgeColors[pieces[idx].status.id%6]}">${pieces[idx].status.name}</span>`
                         ]
 
-
                         //fitup check
                         if(pieces[idx].fit_up_date){
                             rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="Completed At ${pieces[idx].fit_up_date} By: ${pieces[idx].fit_up_user.name} in Area: ${pieces[idx].fit_up_area.code}"></i>`);
@@ -399,7 +398,6 @@
                             </button>`)
                         }
 
-
                         //Galvanization
                         if(pieces[idx].is_galvanized){
                             //Galvanization Send check
@@ -439,7 +437,7 @@
                             //Galvanization Receive check
                             if(pieces[idx].galvanize_receive_date){
                                 rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="Completed At ${pieces[idx].galvanize_receive_date} By: ${pieces[idx].galvanize_receive_user.name}"></i>`)
-                            }else if( ( pieces[idx].welding_qc_status_id == 1) && !pieces[idx].galvanize_receive_date ){
+                            }else if( ( pieces[idx].galvanize_send_qc_status_id == 1) && !pieces[idx].galvanize_receive_date ){
                                 rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_galvanize_receive">
                                         <i class="fa fa-check"></i>
                                 </button>`)
@@ -476,13 +474,12 @@
                             rowArray.push(`<i class="fa fa-times-circle fa-2x text-danger" title="Painting is not required"></i>`);
                         }
 
-
                         //Painting
                         if(pieces[idx].is_painted){
                             //Painting check
                             if(pieces[idx].paint_date){
                                 rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="Completed At ${pieces[idx].paint_date} By: ${pieces[idx].paint_user.name}"></i>`)
-                            }else if( ( pieces[idx].galvanize_receive_qc_status_id == 1 || (pieces[idx].welding_qc_status_id) && !pieces[idx].is_galvanized) && !pieces[idx].paint_date ){
+                            }else if( ( pieces[idx].galvanize_receive_qc_status_id == 1 || (pieces[idx].welding_qc_status_id==1) && !pieces[idx].is_galvanized) && !pieces[idx].paint_date ){
                                 rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_paint_complete">
                                         <i class="fa fa-check"></i>
                                 </button>`)
@@ -616,13 +613,13 @@
                             </a>
                             <form class="inline-block frm_del_vtype" method="post" action="{{route('pieces.delete','' )}}/${pieces[idx].id} ">
                                 @csrf
-                                @method('DELETE')
-                                <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
-                                    <i class="fa fa-trash"></i>
-                                </button>
-                            </form>
-                            </div>
-                        `);
+                        @method('DELETE')
+                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                    </form>
+                    </div>
+`);
 
                         table.row.add(rowArray);
                     }
@@ -632,15 +629,17 @@
                 table.draw('page');
             }
 
-            $('body').on('click','button.btn_fitup_complete,button.btn_welding_complete,button.btn_galvanization_complete,button.btn_paint_complete,button.btn_delivery_complete',function(){
+            $('body').on('click','button.btn_fitup_complete,button.btn_welding_complete,button.btn_galvanize_send,button.btn_galvanize_receive,button.btn_paint_complete,button.btn_delivery_complete',function(){
                 let actionType = '';
                 let piece_id = $(this).data('piece_id');
                 if($(this).hasClass('btn_fitup_complete')){
                     actionType = 'fitup';
                 }else if($(this).hasClass('btn_welding_complete')){
                     actionType = 'welding';
-                }else if($(this).hasClass('btn_galvanization_complete')){
-                    actionType = 'galvanization';
+                }else if($(this).hasClass('btn_galvanize_send')){
+                    actionType = 'galvanization_send';
+                }else if($(this).hasClass('galvanization_receive')){
+                    actionType = 'galvanization_receive';
                 }else if($(this).hasClass('btn_paint_complete')){
                     actionType = 'paint';
                 }else if($(this).hasClass('btn_delivery_complete')){
@@ -678,7 +677,7 @@
                 });
             })
 
-            $('body').on('click','button.btn_fitup_qc,button.btn_welding_qc,button.btn_galvanization_qc,button.btn_paint_qc',function(){
+            $('body').on('click','button.btn_fitup_qc,button.btn_welding_qc,button.btn_galvanize_send_qc,button.btn_galvanize_receive_qc,button.btn_paint_qc',function(){
                 let actionType  = '';
                 let piece_id    = $(this).data('piece_id');
                 if($(this).hasClass('btn_fitup_qc')){
@@ -686,8 +685,10 @@
                 }else if($(this).hasClass('btn_welding_qc')) {
                     actionType  = 'welding';
                     galvCheck   = true;
-                }else if($(this).hasClass('btn_galvanization_qc')){
-                    actionType = 'galvanization';
+                }else if($(this).hasClass('btn_galvanize_send_qc')){
+                    actionType = 'galvanization_send';
+                }else if($(this).hasClass('btn_galvanize_receive_qc')){
+                    actionType = 'galvanization_receive';
                 }else if($(this).hasClass('btn_paint_qc')){
                     actionType = 'paint';
                 }
