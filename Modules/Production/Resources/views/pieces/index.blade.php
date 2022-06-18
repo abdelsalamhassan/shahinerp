@@ -108,7 +108,7 @@
                                         <tr>
                                             <th>#</th>
                                             <th>{{__('Rev.')}}</th>
-<!--                                            <th>{{__('code')}}</th>-->
+                                            <th>{{__('Code')}}</th>
                                             <th>{{__('Mark')}}</th>
                                             <th>{{__('Profile')}}</th>
                                             <th>{{__('Size')}}</th>
@@ -116,6 +116,7 @@
                                             <th>{!!__('Area(M<sup>2</sup>)')!!}</th>
                                             <th>{{__('Weight(Kg)')}}</th>
                                             <th>{{__('Status')}}</th>
+                                            <th>{{__('Options')}}</th>
                                             <th>{{__('Fit-Up')}}</th>
                                             <th>{{__('Fit-Up QC')}}</th>
                                             <th>{{__('Weld.')}}</th>
@@ -128,7 +129,9 @@
                                             <th>{{__('Paint QC')}}</th>
                                             <th>{{__('Shipping Received')}}</th>
                                             <th>{{__('Delivery')}}</th>
-                                            <th>{{__('Options')}}</th>
+                                            <th>{{__('Delivery QC')}}</th>
+                                            <th>{{__('Return')}}</th>
+                                            <th>{{__('Return QC')}}</th>
                                         </tr>
                                         </thead>
 
@@ -145,7 +148,7 @@
         <!-- /DataTable Row -->
 
 
-        <!-- Edit Vehicle value Modal -->
+        <!-- Piece qc inspection Modal -->
         <div id="piece_qc_inspection_modal" class="modal fade bs-example-modal-sm"  role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
             <div class="modal-dialog modal-sm">
                 <div class="modal-content">
@@ -196,7 +199,7 @@
                     footer: true
                 },
                 fixedColumns:   {
-                    left: 9
+                    left: 11
                 }
             });
 
@@ -324,14 +327,31 @@
                         let rowArray = [
                             serial++,
                             pieces[idx].revision,
-                            // pieces[idx].barcode,
+                            pieces[idx].barcode,
                             pieces[idx].mark.name,
                             pieces[idx].mark.profile_name.name,
                             pieces[idx].mark.profile_size.name,
                             pieces[idx].mark.length,
                             pieces[idx].mark.area,
                             pieces[idx].mark.weight,
-                            `<span class="label ${badgeColors[pieces[idx].status.id%6]}">${pieces[idx].status.name}</span>`
+                            `<span class="label ${badgeColors[pieces[idx].status.id%6]}">${pieces[idx].status.name}</span>`,
+                            `<div style="white-space:nowrap">
+                                <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm" title="Print Item Barcode" onclick="print_barcode('${pieces[idx].barcode}')">
+                                    <i class="fa fa-barcode"></i>
+                                </button>
+                                <a href=" {{route('pieces.edit','' )}}/${pieces[idx].id} ">
+                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                        <i class="fa fa-pencil"></i>
+                                    </button>
+                                </a>
+                                <form class="inline-block frm_del_vtype" method="post" action="{{route('pieces.delete','' )}}/${pieces[idx].id} ">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
+                                        <i class="fa fa-trash"></i>
+                                    </button>
+                                </form>
+                            </div>`
                         ]
 
                         //fitup check
@@ -515,111 +535,98 @@
                             rowArray.push(`<i class="fa fa-times-circle fa-2x text-danger" title="Painting is not required"></i>`);
                         }
 
-                        rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-                                    <i class="fa fa-hourglass-half"></i>
-                            </button>`);
-                        rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-                                    <i class="fa fa-hourglass-half"></i>
-                            </button>`);
-                        /*
+                        //Shipping check
+                        if(pieces[idx].shipping_receive_date){
+                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="Shipping received At ${pieces[idx].shipping_date} By: ${pieces[idx].shipping_user.name}"></i>`)
+                        }else if(
+                            (
+                                (pieces[idx].is_painted && pieces[idx].paint_qc_status_id == 1) ||
+                                (pieces[idx].is_galvanized && pieces[idx].galvanize_receive_qc_status_id == 1 && !pieces[idx].is_painted) ||
+                                (pieces[idx].welding_qc_date && (!pieces[idx].is_galvanized) && (!pieces[idx].is_painted))
+                            ) && !pieces[idx].shipping_date
+                        ){
+                            rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_shipping_received">
+                                        <i class="fa fa-check"></i>
+                                </button>`)
+                        }else{
+                            rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`)
+                        }
 
-                                                //Galvanization check
-                                                if(pieces[idx].is_galvanization_required && pieces[idx].galvanization_date){
-                                                    rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="completed at ${pieces[idx].galvanization_date}"></i>`)
-                                                }else if(pieces[idx].is_galvanization_required && !pieces[idx].galvanization_date ){
-                                                    rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_galvanization_complete">
-                                                                <i class="fa fa-check"></i>
-                                                        </button>`)
-                                                }else if(pieces[idx].is_galvanization_required === null){
-                                                    rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-                                                                <i class="fa fa-hourglass-half"></i>
-                                                        </button>`)
-                                                }else{//if(pieces[idx].is_galvanization_required && !pieces[idx].galvanization_date )
-                                                    rowArray.push(`<i class="fa fa-times-circle fa-2x text-danger" title="Galvanization is not required"></i>`)
-                                                }
-                                                //Galvanization QC check
-                                                if(pieces[idx].is_galvanization_required && pieces[idx].galvanization_date && pieces[idx].galvanization_qc_status_id === null){
-                                                    rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_galvanization_qc">
-                                                                <i class="fa fa-check"></i>
-                                                        </button>`)
-                                                }else if(pieces[idx].is_galvanization_required && pieces[idx].galvanization_date && pieces[idx].galvanization_qc_status_id == 0){
-                                                    rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-danger btn-icon-anim btn-square btn-xsm btn_galvanization_qc" title="QC Rejected at ${pieces[idx].galvanization_qc_date}">
-                                                                <i class="fa fa-times"></i>
-                                                        </button>`)
-                                                }
-                                                else if(pieces[idx].is_galvanization_required && pieces[idx].galvanization_date && pieces[idx].galvanization_qc_status_id == 1){
-                                                    rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="QC Accepted at ${pieces[idx].galvanization_qc_date}"></i>`)
-                                                }else if(pieces[idx].is_galvanization_required === null || (pieces[idx].is_galvanization_required && !pieces[idx].galvanization_date)){
-                                                    rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-                                                                <i class="fa fa-hourglass-half"></i>
-                                                        </button>`)
-                                                }else{//if(pieces[idx].is_galvanization_required && !pieces[idx].galvanization_date )
-                                                    rowArray.push(`<i class="fa fa-times-circle fa-2x text-danger" title="Galvanization is not required"></i>`)
-                                                }
+                        //Delivery check
+                        if(pieces[idx].delivery_date){
+                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="Delivered  At ${pieces[idx].delivery_date} By: ${pieces[idx].delivery_user.name}"></i>`)
+                        }else if(pieces[idx].shipping_date && !pieces[idx].delivery_date){
+                            rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_delivery_complete">
+                                        <i class="fa fa-check"></i>
+                                </button>`)
+                        }else{
+                            rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`)
+                        }
 
-                                                //Paint check
-                                                if(((pieces[idx].is_galvanization_required && pieces[idx].galvanization_qc_status_id) || (pieces[idx].is_galvanization_required !== null && !pieces[idx].is_galvanization_required))  && pieces[idx].painting_date){
-                                                    rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="completed at ${pieces[idx].painting_date}"></i>`)
-                                                }else if(((pieces[idx].is_galvanization_required && pieces[idx].galvanization_qc_status_id) || (pieces[idx].is_galvanization_required !== null && !pieces[idx].is_galvanization_required)) && !pieces[idx].painting_date ){
-                                                    rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_paint_complete">
-                                                                <i class="fa fa-check"></i>
-                                                        </button>`)
-                                                }else{
-                                                    rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-                                                                <i class="fa fa-hourglass-half"></i>
-                                                        </button>`)
-                                                }
-                                                //Paint QC check
-                                                if(pieces[idx].painting_date && pieces[idx].painting_qc_status_id === null){
-                                                    rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_paint_qc">
-                                                                <i class="fa fa-check"></i>
-                                                        </button>`)
-                                                }else if(pieces[idx].painting_date && pieces[idx].painting_qc_status_id == 0){
-                                                    rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-danger btn-icon-anim btn-square btn-xsm btn_paint_qc" title="QC Rejected at ${pieces[idx].painting_qc_date}">
-                                                                <i class="fa fa-times"></i>
-                                                        </button>`)
-                                                }
-                                                else if(pieces[idx].painting_date && pieces[idx].painting_qc_status_id == 1){
-                                                    rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="QC Accepted at ${pieces[idx].painting_qc_date}"></i>`)
-                                                }else{
-                                                    rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-                                                                <i class="fa fa-hourglass-half"></i>
-                                                        </button>`)
-                                                }
+                        //Delivery QC check
+                        if(pieces[idx].delivery_qc_status_id === null){
+                            rowArray.push(pieces[idx].delivery_date?`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_delivery_qc">
+                                        <i class="fa fa-check"></i>
+                                </button>`:`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`)
+                        }else if(pieces[idx].delivery_qc_status_id == 1) {
+                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="QC Accepted at ${pieces[idx].delivery_qc_date}, by ${pieces[idx].delivery_qc_inspector.name}, Notes : ${pieces[idx].delivery_qc_note}"></i>`)
+                        }else if(pieces[idx].delivery_qc_status_id == 2) {
+                            rowArray.push(`<i class="fa fa-times-circle fa-2x text-danger" title="QC Rejected at ${pieces[idx].delivery_qc_date}, by ${pieces[idx].delivery_qc_inspector.name}, Notes : ${pieces[idx].delivery_qc_note}"></i>`)
+                        }else if(pieces[idx].delivery_qc_status_id == 3) {
+                            rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_delivery_qc" title="QC put piece Onhold at ${pieces[idx].delivery_qc_date}, by ${pieces[idx].delivery_qc_inspector.name}, Notes : ${pieces[idx].delivery_qc_note}">
+                                    <i class="fa fa-pause"></i>
+                            </button>`)
+                        }else if(pieces[idx].delivery_qc_status_id == 4) {
+                            rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_delivery_qc" title="QC returned piece to fitup at ${pieces[idx].delivery_qc_date}, by ${pieces[idx].delivery_qc_inspector.name}, Notes : ${pieces[idx].delivery_qc_note}" ${pieces[idx].delivery_date?'':'disabled'}>
+                                    <i class="fa fa-repeat"></i>
+                            </button>`)
+                        }
 
-                                                //Delivery check
-                                                if(pieces[idx].painting_qc_status_id && pieces[idx].delivery_date){
-                                                    rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="completed at ${pieces[idx].delivery_date}"></i>`)
-                                                }else if(pieces[idx].painting_qc_status_id && !pieces[idx].delivery_date ){
-                                                    rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_delivery_complete">
-                                                                <i class="fa fa-check"></i>
-                                                        </button>`)
-                                                }else{
-                                                    rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-                                                                <i class="fa fa-hourglass-half"></i>
-                                                        </button>`)
-                                                }
-                        */
-                        //options
-                        rowArray.push(`
-                            <div style="white-space:nowrap">
-                            <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm" title="Print Item Barcode" onclick="print_barcode('${pieces[idx].barcode}')">
-                                <i class="fa fa-barcode"></i>
-                            </button>
-                            <a href=" {{route('pieces.edit','' )}}/${pieces[idx].id} ">
-                                <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                    <i class="fa fa-pencil"></i>
-                                </button>
-                            </a>
-                            <form class="inline-block frm_del_vtype" method="post" action="{{route('pieces.delete','' )}}/${pieces[idx].id} ">
-                                @csrf
-                        @method('DELETE')
-                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
-                            <i class="fa fa-trash"></i>
-                        </button>
-                    </form>
-                    </div>
-`);
+
+                        //Return check
+                        if(pieces[idx].return_date){
+                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="Returned At ${pieces[idx].return_date} By: ${pieces[idx].return_user.name}"></i>`)
+                        }else if(pieces[idx].delivery_qc_status_id==1 && !pieces[idx].return_date){
+                            rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_return_complete">
+                                        <i class="fa fa-check"></i>
+                                </button>`)
+                        }else{
+                            rowArray.push(`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`)
+                        }
+
+                        //Return QC check
+                        if(pieces[idx].return_qc_status_id === null){
+                            rowArray.push(pieces[idx].return_date?`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_return_qc">
+                                        <i class="fa fa-check"></i>
+                                </button>`:`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-hourglass-half"></i>
+                                </button>`)
+                        }else if(pieces[idx].return_qc_status_id == 1) {
+                            rowArray.push(pieces[idx].return_by?`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_return_qc">
+                                        <i class="fa fa-check"></i>
+                                </button>`:`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                        <i class="fa fa-check-circle "></i>
+                                </button>`)
+                            // rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="QC Accepted at ${pieces[idx].return_qc_date}, by ${pieces[idx].return_qc_inspector.name}, Notes : ${pieces[idx].return_qc_note}"></i>`)
+                        }else if(pieces[idx].return_qc_status_id == 2) {
+                            rowArray.push(`<i class="fa fa-times-circle fa-2x text-danger" title="QC Rejected at ${pieces[idx].return_qc_date}, by ${pieces[idx].return_qc_inspector.name}, Notes : ${pieces[idx].return_qc_note}"></i>`)
+                        }else if(pieces[idx].return_qc_status_id == 3) {
+                            rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_return_qc" title="QC put piece Onhold at ${pieces[idx].return_qc_date}, by ${pieces[idx].return_qc_inspector.name}, Notes : ${pieces[idx].return_qc_note}">
+                                    <i class="fa fa-pause"></i>
+                            </button>`)
+                        }else if(pieces[idx].return_qc_status_id == 4) {
+                            rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_return_qc" title="QC returned piece to fitup at ${pieces[idx].return_qc_date}, by ${pieces[idx].return_qc_inspector.name}, Notes : ${pieces[idx].return_qc_note}" ${pieces[idx].return_date?'':'disabled'}>
+                                    <i class="fa fa-repeat"></i>
+                            </button>`)
+                        }
 
                         table.row.add(rowArray);
                     }
@@ -629,7 +636,7 @@
                 table.draw('page');
             }
 
-            $('body').on('click','button.btn_fitup_complete,button.btn_welding_complete,button.btn_galvanize_send,button.btn_galvanize_receive,button.btn_paint_complete,button.btn_delivery_complete',function(){
+            $('body').on('click','button.btn_fitup_complete,button.btn_welding_complete,button.btn_galvanize_send,button.btn_galvanize_receive,button.btn_paint_complete,button.btn_shipping_received,button.btn_delivery_complete,button.btn_return_complete',function(){
                 let actionType = '';
                 let piece_id = $(this).data('piece_id');
                 if($(this).hasClass('btn_fitup_complete')){
@@ -642,8 +649,12 @@
                     actionType = 'galvanization_receive';
                 }else if($(this).hasClass('btn_paint_complete')){
                     actionType = 'paint';
+                }else if($(this).hasClass('btn_shipping_received')){
+                    actionType = 'shipping';
                 }else if($(this).hasClass('btn_delivery_complete')){
                     actionType = 'delivery';
+                }else if($(this).hasClass('btn_return_complete')){
+                    actionType = 'return';
                 }
                 $.ajax({
                     headers: {
@@ -677,7 +688,7 @@
                 });
             })
 
-            $('body').on('click','button.btn_fitup_qc,button.btn_welding_qc,button.btn_galvanize_send_qc,button.btn_galvanize_receive_qc,button.btn_paint_qc',function(){
+            $('body').on('click','button.btn_fitup_qc,button.btn_welding_qc,button.btn_galvanize_send_qc,button.btn_galvanize_receive_qc,button.btn_paint_qc,btn_delivery_qc,btn_return_qc',function(){
                 let actionType  = '';
                 let piece_id    = $(this).data('piece_id');
                 if($(this).hasClass('btn_fitup_qc')){
@@ -691,6 +702,10 @@
                     actionType = 'galvanization_receive';
                 }else if($(this).hasClass('btn_paint_qc')){
                     actionType = 'paint';
+                }else if($(this).hasClass('btn_delivery_qc')){
+                    actionType = 'delivery';
+                }else if($(this).hasClass('btn_return_qc')){
+                    actionType = 'return';
                 }
                 $('input#inscpect_piece_id').val(piece_id);
                 $('input#inscpect_action').val(actionType);

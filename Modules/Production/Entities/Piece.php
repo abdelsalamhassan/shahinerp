@@ -157,4 +157,30 @@ class Piece extends Model
         return $this->belongsTo(User::class,'delivery_qc_status_by');
     }
 
+    /******** Return Actions ********/
+    public function returnUser()
+    {
+        return $this->belongsTo(User::class,'return_by');
+    }
+
+    public function returnVehicle()
+    {
+        return $this->belongsTo( Vehicle::class , 'return_vehicle');
+    }
+
+    public function returnDriver()
+    {
+        return $this->belongsTo(Employee::class , 'return_driver');
+    }
+
+    public function returnQcStatus()
+    {
+        return $this->belongsTo(QcStatus::class,'return_qc_status_id');
+    }
+
+    public function returnQcInspector()
+    {
+        return $this->belongsTo(User::class,'return_qc_status_by');
+    }
+
 }
