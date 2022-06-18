@@ -638,7 +638,7 @@
                     actionType = 'welding';
                 }else if($(this).hasClass('btn_galvanize_send')){
                     actionType = 'galvanization_send';
-                }else if($(this).hasClass('galvanization_receive')){
+                }else if($(this).hasClass('btn_galvanize_receive')){
                     actionType = 'galvanization_receive';
                 }else if($(this).hasClass('btn_paint_complete')){
                     actionType = 'paint';
@@ -698,7 +698,6 @@
             });
 
             $('button#btn_submit_inspect_action').click(function(){
-                let galvanization = null;
                 dataObj = {
                     id              : $('input#inscpect_piece_id').val(),
                     action          : $('input#inscpect_action').val(),
@@ -720,13 +719,13 @@
                     success: function(data) {
                         if(data.success){
                             showSuccess("Success",data.message);
+                            $('input#inscpect_piece_id').val('');
+                            $('input#inscpect_action').val('');
+                            $('#qc_status_notes').val('');
+                            $('select#sel_inspect_status').val('1').trigger('change');
+                            $('div#piece_qc_inspection_modal').modal('hide');
+                            reloadPiecesTable(pieces_table, data.building, data.pieces, data.status);
                         }
-                        $('input#inscpect_piece_id').val('');
-                        $('input#inscpect_action').val('');
-                        $('#qc_status_notes').val('');
-                        $('select#sel_inspect_status').val('1').trigger('change');
-                        $('div#piece_qc_inspection_modal').modal('hide');
-                        reloadPiecesTable(pieces_table, data.building, data.pieces, data.status);
                     },
                     error: function() {
                         showError('error','Unexpected error occurred');

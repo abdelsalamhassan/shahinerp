@@ -272,8 +272,8 @@ class PiecesController extends Controller
                     break;
                 case 'paint':
                     if(empty($piece->paint_date) && $piece->is_painted && (($piece->is_galvanized && $piece->galvanize_receive_qc_status_id==1) || ($piece->welding_qc_status_id==1 && !$piece->is_galvanized))){
-                        $piece->painting_complete_date = Carbon::now()->toDateTimeString();
-                        $piece->painting_complete_by = Auth::id();
+                        $piece->paint_date  = Carbon::now()->toDateTimeString();
+                        $piece->paint_by    = Auth::id();
                     }else{
                         $data=[
                             'success'   => false,
@@ -381,7 +381,7 @@ class PiecesController extends Controller
                 }
                 break;
             case 'galvanization_send':
-                if(empty($piece->galvanize_send_qc_status_id) && $piece->is_galvanized && $piece->galvanize_send_date){
+                if($piece->is_galvanized && $piece->galvanize_send_date){
                     $piece->galvanize_send_qc_status_id = $request->inspection;
                     $piece->galvanize_send_qc_date      = Carbon::now()->toDateTimeString();
                     $piece->galvanize_send_qc_by        = Auth::id();
@@ -398,7 +398,7 @@ class PiecesController extends Controller
                 }
                 break;
             case 'galvanization_receive':
-                if(empty($piece->galvanize_receive_qc_status_id) && $piece->is_galvanized && $piece->galvanize_receive_date){
+                if($piece->is_galvanized && $piece->galvanize_receive_date){
                     $piece->galvanize_receive_qc_status_id  = $request->inspection;
                     $piece->galvanize_receive_qc_date       = Carbon::now()->toDateTimeString();
                     $piece->galvanize_receive_qc_by         = Auth::id();
@@ -421,12 +421,16 @@ class PiecesController extends Controller
                 }
                 break;
             case 'paint':
-                if($piece->painting_complete_date && empty($piece->painting_qc_inspect_status)){
-                    $piece->painting_qc_inspect_status  = $request->inspection;
-                    $piece->painting_qc_inspect_date    = Carbon::now()->toDateTimeString();
-                    $piece->painting_qc_inspect_by      = Auth::id();
-                    if ($request->inspection){
-                        $piece->status_id = Status::where('name','Delivery')->first()->id;
+                if($piece->is_painted && $piece->paint_date){
+                    $piece->paint_qc_status_id  = $request->inspection;
+                    $piece->paint_qc_date       = Carbon::now()->toDateTimeString();
+                    $piece->paint_qc_by         = Auth::id();
+                    $piece->paint_qc_note       = $request->qc_status_notes;
+                    if ($request->inspection==1){
+                        $piece->status_id = Status::where('name','Shipping')->first()->id;
+                    }else if($request->inspection==4){
+                        $piece->paint_date = null;
+                        $piece->paint_by   = null;
                     }
                 }else{
                     $data=[
