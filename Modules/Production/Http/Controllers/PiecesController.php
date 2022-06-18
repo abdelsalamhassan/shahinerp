@@ -190,7 +190,7 @@ class PiecesController extends Controller
         },'pieces.status','profileName','profileSize'])->get();*/
         $eqBuilder = Piece::whereHas('mark.building',function($query) use ($request){
             $query->where('id' ,$request->building_id);
-        })->with(['mark.building.zone.job.contract.customer','mark.profileName','mark.profileSize', 'status','user','fitUpUser','fitUpArea','fitUpQcStatus','fitUpQcInspector','weldingUser','weldingArea','weldingQcStatus','weldingQcInspector']);
+        })->with(['mark.building.zone.job.contract.customer','mark.profileName','mark.profileSize', 'status','user','fitUpUser','fitUpArea','fitUpQcInspector','weldingUser','weldingArea','weldingQcInspector','galvanizeSendUser','galvanizeSendQcInspector','galvanizeReceiveUser','galvanizeReceiveQcInspector','paintUser','paintQcInspector']);
         if($request->status_id){
             $eqBuilder->where('status_id' ,$request->status_id);
         }
@@ -214,7 +214,7 @@ class PiecesController extends Controller
             'action'    => [
                 'required',
                 'string',
-                Rule::in(['fitup', 'welding', 'galvanization', 'paint', 'delivery'])
+                Rule::in(['fitup', 'welding', 'galvanization_send', 'galvanization_receive', 'paint', 'delivery'])
             ]
         ]);
 
@@ -256,10 +256,21 @@ class PiecesController extends Controller
                         ];
                     }
                     break;
-                case 'galvanization':
-                    if(empty($piece->galvanization_complete_date) && $piece->is_galvanization_required && $piece->welding_qc_inspect_status){
-                        $piece->galvanization_complete_date = Carbon::now()->toDateTimeString();
-                        $piece->galvanization_complete_by = Auth::id();
+                case 'galvanization_send':
+                    if(empty($piece->galvanize_send_date) && $piece->is_galvanized && $piece->welding_qc_status_id==1){
+                        $piece->galvanize_send_date = Carbon::now()->toDateTimeString();
+                        $piece->galvanize_send_by   = Auth::id();
+                    }else{
+                        $data=[
+                            'success'   => false,
+                            'message'   => 'Galvanization operation is already complete or incorrect action performed'
+                        ];
+                    }
+                    break;
+                case 'galvanization_receive':
+                    if(empty($piece->galvanize_receive_date) && $piece->is_galvanized && $piece->galvanize_send_qc_status_id==1){
+                        $piece->galvanize_receive_date = Carbon::now()->toDateTimeString();
+                        $piece->galvanize_receive_by   = Auth::id();
                     }else{
                         $data=[
                             'success'   => false,
@@ -268,9 +279,9 @@ class PiecesController extends Controller
                     }
                     break;
                 case 'paint':
-                    if(empty($piece->painting_complete_date) && (($piece->is_galvanization_required && $piece->galvanization_qc_inspect_status) || ($piece->is_galvanization_required==0 && $piece->welding_qc_inspect_status && !is_null($piece->is_galvanization_required)))){
-                        $piece->painting_complete_date = Carbon::now()->toDateTimeString();
-                        $piece->painting_complete_by = Auth::id();
+                    if(empty($piece->paint_date) && $piece->is_painted && (($piece->is_galvanized && $piece->galvanize_receive_qc_status_id==1) || ($piece->welding_qc_status_id==1 && !$piece->is_galvanized))){
+                        $piece->paint_date  = Carbon::now()->toDateTimeString();
+                        $piece->paint_by    = Auth::id();
                     }else{
                         $data=[
                             'success'   => false,
@@ -303,7 +314,7 @@ class PiecesController extends Controller
                 $data['building'] = $piece->mark->building()->with('zone.job.contract.customer')->first();
                 $eqBuilder = Piece::whereHas('mark.building',function($query) use ($data){
                     $query->where('id' ,$data['building']->id);
-                })->with(['mark.building.zone.job.contract.customer','mark.profileName','mark.profileSize', 'status','fitUpUser','fitUpArea','fitUpQcStatus','fitUpQcInspector','weldingUser','weldingArea','weldingQcStatus','weldingQcInspector']);
+                })->with(['mark.building.zone.job.contract.customer','mark.profileName','mark.profileSize', 'status','user','fitUpUser','fitUpArea','fitUpQcInspector','weldingUser','weldingArea','weldingQcInspector','galvanizeSendUser','galvanizeSendQcInspector','galvanizeReceiveUser','galvanizeReceiveQcInspector','paintUser','paintQcInspector']);
                 if($request->status_id){
                     $eqBuilder->where('status_id' ,$request->status_id);
                 }
@@ -322,7 +333,7 @@ class PiecesController extends Controller
             'action'            => [
                 'required',
                 'string',
-                Rule::in(['fitup', 'welding', 'galvanization', 'paint'])
+                Rule::in(['fitup', 'welding', 'galvanization_send', 'galvanization_receive', 'paint'])
             ],
             'inspection'        => 'required|integer|exists:qc_statuses,id',
             'qc_status_notes'   => 'nullable|string'
@@ -377,13 +388,38 @@ class PiecesController extends Controller
                     ];
                 }
                 break;
-            case 'galvanization':
-                if(empty($piece->galvanization_qc_inspect_status) && $piece->is_galvanization_required && $piece->galvanization_complete_date){
-                    $piece->galvanization_qc_inspect_status = $request->inspection;
-                    $piece->galvanization_qc_inspect_date   = Carbon::now()->toDateTimeString();
-                    $piece->galvanization_qc_inspect_by     = Auth::id();
-                    if ($request->inspection){
-                        $piece->status_id = Status::where('name','Painting')->first()->id;
+            case 'galvanization_send':
+                if($piece->is_galvanized && $piece->galvanize_send_date){
+                    $piece->galvanize_send_qc_status_id = $request->inspection;
+                    $piece->galvanize_send_qc_date      = Carbon::now()->toDateTimeString();
+                    $piece->galvanize_send_qc_by        = Auth::id();
+                    $piece->galvanize_send_qc_note      = $request->qc_status_notes;
+                    if($request->inspection==4){
+                        $piece->galvanize_send_date = null;
+                        $piece->galvanize_send_by   = null;
+                    }
+                }else{
+                    $data=[
+                        'success'   => false,
+                        'message'   => 'Galvanization operation is already complete or incorrect action performed'
+                    ];
+                }
+                break;
+            case 'galvanization_receive':
+                if($piece->is_galvanized && $piece->galvanize_receive_date){
+                    $piece->galvanize_receive_qc_status_id  = $request->inspection;
+                    $piece->galvanize_receive_qc_date       = Carbon::now()->toDateTimeString();
+                    $piece->galvanize_receive_qc_by         = Auth::id();
+                    $piece->galvanize_receive_qc_note       = $request->qc_status_notes;
+                    if($request->inspection==1){
+                        if($piece->is_painted){
+                            $piece->status_id = Status::where('name','Painting')->first()->id;
+                        }else{
+                            $piece->status_id = Status::where('name','Shipping')->first()->id;
+                        }
+                    }else if($request->inspection==4){
+                        $piece->galvanize_receive_date = null;
+                        $piece->galvanize_receive_by   = null;
                     }
                 }else{
                     $data=[
@@ -393,12 +429,16 @@ class PiecesController extends Controller
                 }
                 break;
             case 'paint':
-                if($piece->painting_complete_date && empty($piece->painting_qc_inspect_status)){
-                    $piece->painting_qc_inspect_status  = $request->inspection;
-                    $piece->painting_qc_inspect_date    = Carbon::now()->toDateTimeString();
-                    $piece->painting_qc_inspect_by      = Auth::id();
-                    if ($request->inspection){
-                        $piece->status_id = Status::where('name','Delivery')->first()->id;
+                if($piece->is_painted && $piece->paint_date){
+                    $piece->paint_qc_status_id  = $request->inspection;
+                    $piece->paint_qc_date       = Carbon::now()->toDateTimeString();
+                    $piece->paint_qc_by         = Auth::id();
+                    $piece->paint_qc_note       = $request->qc_status_notes;
+                    if ($request->inspection==1){
+                        $piece->status_id = Status::where('name','Shipping')->first()->id;
+                    }else if($request->inspection==4){
+                        $piece->paint_date = null;
+                        $piece->paint_by   = null;
                     }
                 }else{
                     $data=[
@@ -420,7 +460,7 @@ class PiecesController extends Controller
             $data['building'] = $piece->mark->building()->with('zone.job.contract.customer')->first();
             $eqBuilder = Piece::whereHas('mark.building',function($query) use ($data){
                 $query->where('id' ,$data['building']->id);
-            })->with(['mark.building.zone.job.contract.customer','mark.profileName','mark.profileSize', 'status','fitUpUser','fitUpArea','fitUpQcStatus','fitUpQcInspector','weldingUser','weldingArea','weldingQcStatus','weldingQcInspector']);
+            })->with(['mark.building.zone.job.contract.customer','mark.profileName','mark.profileSize', 'status','user','fitUpUser','fitUpArea','fitUpQcInspector','weldingUser','weldingArea','weldingQcInspector','galvanizeSendUser','galvanizeSendQcInspector','galvanizeReceiveUser','galvanizeReceiveQcInspector','paintUser','paintQcInspector']);
             if($request->status_id){
                 $eqBuilder->where('status_id' ,$request->status_id);
             }

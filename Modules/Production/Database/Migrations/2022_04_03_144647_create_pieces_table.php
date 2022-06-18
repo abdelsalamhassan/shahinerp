@@ -60,9 +60,9 @@ class CreatePiecesTable extends Migration
             $table->dateTime('paint_date')->nullable()->default(null);
             $table->integer('paint_by')->unsigned()->nullable()->default(null);
             $table->integer('paint_qc_status_id')->unsigned()->nullable()->default(null);
-            $table->text('paint_qc_note')->nullable()->default(null);
             $table->dateTime('paint_qc_date')->nullable()->default(null);
             $table->integer('paint_qc_by')->unsigned()->nullable()->default(null);
+            $table->text('paint_qc_note')->nullable()->default(null);
 
             //   *******       Shipping     *******  //
             $table->integer('shipping_receive_by')->unsigned()->nullable()->default(null);
