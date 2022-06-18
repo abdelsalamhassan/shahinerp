@@ -613,13 +613,13 @@
                             </a>
                             <form class="inline-block frm_del_vtype" method="post" action="{{route('pieces.delete','' )}}/${pieces[idx].id} ">
                                 @csrf
-                        @method('DELETE')
-                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
-                            <i class="fa fa-trash"></i>
-                        </button>
-                    </form>
-                    </div>
-`);
+                                @method('DELETE')
+                                <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
+                                    <i class="fa fa-trash"></i>
+                                </button>
+                            </form>
+                            </div>
+                        `);
 
                         table.row.add(rowArray);
                     }
@@ -735,6 +735,26 @@
                     }
                 });
             });
+            $('body').on('click','button.frm_del_vtype_submit',function () {
+                var clickedButton = $(this);
+                swal({
+                    title: "هل تريد حقا حذف العنصر ؟",
+                    text: "سيتم حذف العنصر نهائيا من النظام",
+                    type: "warning",
+                    showCancelButton: true,
+                    dangerMode: true,
+                    confirmButtonText: "حذف العنصر",
+                    cancelButtonText: "إلغاء",
+                    closeOnConfirm: false
+                }, function (isConfirmed) {
+                    if (isConfirmed) {
+                        clickedButton.closest('form').submit();
+                    } else {
+                        return false;
+                    }
+                });
+            });
+
         });
 
         function print_barcode(code){
