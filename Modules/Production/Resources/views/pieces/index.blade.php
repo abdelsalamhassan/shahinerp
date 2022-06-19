@@ -536,7 +536,7 @@
                         }
 
                         //Shipping check
-                        if(pieces[idx].shipping_receive_date){
+                        if(pieces[idx].shipping_date){
                             rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="Shipping received At ${pieces[idx].shipping_date} By: ${pieces[idx].shipping_user.name}"></i>`)
                         }else if(
                             (
@@ -591,7 +591,7 @@
 
                         //Return check
                         if(pieces[idx].return_date){
-                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="Returned At ${pieces[idx].return_date} By: ${pieces[idx].return_user.name}"></i>`)
+                            rowArray.push(`<i class="fa fa-check-circle fa-2x text-success" title="Returned At ${pieces[idx].return_date} By: ${pieces[idx].return_user?pieces[idx].return_user.name:''}"></i>`)
                         }else if(pieces[idx].delivery_qc_status_id==1 && !pieces[idx].return_date){
                             rowArray.push(`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_return_complete">
                                         <i class="fa fa-check"></i>
@@ -604,7 +604,7 @@
 
                         //Return QC check
                         if(pieces[idx].return_qc_status_id === null){
-                            rowArray.push(pieces[idx].return_date?`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_return_qc">
+                            rowArray.push(pieces[idx].return_date && pieces[idx].return_by?`<button data-piece_id="${pieces[idx].id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_return_qc">
                                         <i class="fa fa-check"></i>
                                 </button>`:`<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
                                         <i class="fa fa-hourglass-half"></i>
@@ -688,7 +688,7 @@
                 });
             })
 
-            $('body').on('click','button.btn_fitup_qc,button.btn_welding_qc,button.btn_galvanize_send_qc,button.btn_galvanize_receive_qc,button.btn_paint_qc,btn_delivery_qc,btn_return_qc',function(){
+            $('body').on('click','button.btn_fitup_qc,button.btn_welding_qc,button.btn_galvanize_send_qc,button.btn_galvanize_receive_qc,button.btn_paint_qc,button.btn_delivery_qc,button.btn_return_qc',function(){
                 let actionType  = '';
                 let piece_id    = $(this).data('piece_id');
                 if($(this).hasClass('btn_fitup_qc')){
@@ -750,6 +750,7 @@
                     }
                 });
             });
+
             $('body').on('click','button.frm_del_vtype_submit',function () {
                 var clickedButton = $(this);
                 swal({
