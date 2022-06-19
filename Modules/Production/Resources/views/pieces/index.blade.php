@@ -335,7 +335,10 @@
                             pieces[idx].mark.area,
                             pieces[idx].mark.weight,
                             `<span class="label ${badgeColors[pieces[idx].status.id%6]}">${pieces[idx].status.name}</span>`,
-                            `<div style="white-space:nowrap">
+                            `<button class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_options_popover">
+                                <i class="ti-more"></i>
+                            </button>
+                            <div class="tbl_options_div hidden">
                                 <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm" title="Print Item Barcode" onclick="print_barcode('${pieces[idx].barcode}')">
                                     <i class="fa fa-barcode"></i>
                                 </button>
@@ -771,6 +774,19 @@
                 });
             });
 
+            var vSettingsPopover ={
+                html        : true,
+                selector    : 'button.btn_options_popover',
+                content     : function(){
+                    return $(this).next('div').html();
+                },
+                animation   : true
+            }
+
+            $('body').on('click','button.btn_options_popover',function(){
+                $('button.btn_options_popover').popover('hide');
+            });
+            $('body').popover(vSettingsPopover);
         });
 
         function print_barcode(code){

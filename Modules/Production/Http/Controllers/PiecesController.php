@@ -179,30 +179,36 @@ class PiecesController extends Controller
 
     public function getPieces(Request $request){
         $request->validate([
-            'building_id'   => 'required|integer|exists:buildings,id',
-            'status_id'     => 'nullable|integer|exists:statuses,id'
+            'building_id'   => 'required_without:piece_barcode|integer|exists:buildings,id',
+            'piece_barcode' => 'required_without:building_id|integer|exists:buildings,id',
+            'status_id'     => 'nullable|sometimes|integer|exists:statuses,id'
         ]);
-        $building = Building::with('zone.job.contract.customer')->find($request->building_id);
+        $data = [
+            'success'   => true,
+            'message'   => "Data Has been retrieved successfully",
+        ];
+        $data['building'] = $request->has('building_id')?Building::with('zone.job.contract.customer')->find($request->building_id):null;
         /*return Building::find($request->building_id)->pieceMarks()->with(['pieces'=>function($query) use ($request){
             if($request->status_id){
                 $query->where('status_id' ,$request->status_id);
             }
         },'pieces.status','profileName','profileSize'])->get();*/
-        $eqBuilder = Piece::whereHas('mark.building',function($query) use ($request){
+        $eqBuilder = $request->has('building_id')?Piece::whereHas('mark.building',function($query) use ($request){
             $query->where('id' ,$request->building_id);
-        })->with(['mark.building.zone.job.contract.customer','mark.profileName','mark.profileSize', 'status','user','fitUpUser','fitUpArea','fitUpQcInspector','weldingUser','weldingArea','weldingQcInspector','galvanizeSendUser','galvanizeSendQcInspector','galvanizeReceiveUser','galvanizeReceiveQcInspector','paintUser','paintQcInspector','shippingUser','deliveryUser','deliveryQcInspector','returnUser','returnQcInspector']);
-        if($request->status_id){
+        }):Piece::where('barcode',$request->piece_barcode);
+        $eqBuilder->with(['mark.building.zone.job.contract.customer','mark.profileName','mark.profileSize', 'status','user','fitUpUser','fitUpArea','fitUpQcInspector','weldingUser','weldingArea','weldingQcInspector','galvanizeSendUser','galvanizeSendQcInspector','galvanizeReceiveUser','galvanizeReceiveQcInspector','paintUser','paintQcInspector','shippingUser','deliveryUser','deliveryQcInspector','returnUser','returnQcInspector']);
+        if($request->has('status_id')&& !empty($request->status_id)){
             $eqBuilder->where('status_id' ,$request->status_id);
         }
-        $pieces = $eqBuilder->get();
-        $status = $request->status_id?Status::find($request->status_id)->name:'All';
-        $data = [
+        $data['pieces'] = $eqBuilder->get();
+        $data['status'] = $request->has('status_id')&& !empty($request->status_id)?Status::find($request->status_id)->name:'All';
+        /*$data = [
             'success'   => true,
             'message'   => "Data Has been retrieved successfully",
             'building'  => $building,
             'pieces'    => $pieces,
             'status'    => $status
-        ];
+        ];*/
         return response()->json($data);
     }
 
@@ -564,4 +570,9 @@ class PiecesController extends Controller
         return response()->json($data);
     }
 
+
+    public function trackPiece()
+    {
+
+    }
 }
