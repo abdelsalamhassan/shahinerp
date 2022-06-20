@@ -212,6 +212,14 @@
     <script src="{{asset('vendors/bower_components/onScan/onscan.min.js')}}"></script>
     <script>
         $(document).ready(function () {
+            let badgeColors = [
+                'label-success',
+                'label-warning',
+                'label-primary',
+                'label-danger',
+                'label-default',
+                'label-info'
+            ];
             onScan.attachTo(document, {
                 suffixKeyCodes: [13], // enter-key expected at the end of a scan
                 // ignoreIfFocusOn:'textarea',
@@ -265,7 +273,6 @@
                 // Select front camera or fail with `OverconstrainedError`.
                 html5QrCode.start({ facingMode: { exact: "user"} }, config, qrCodeSuccessCallback);*/
             });
-
             $('input#piece_barcode').change(function() {
                 var piece_barcode = $(this).val();
                 if(piece_barcode.length <1){
@@ -289,6 +296,17 @@
                     success: function(data) {
                         console.log(data);
                         $('table#piece_table tbody tr:eq(0) td').html(data.pieces[0].mark.building.zone.job.contract.Name);
+                        $('table#piece_table tbody tr:eq(1) td').html(data.pieces[0].mark.building.zone.name);
+                        $('table#piece_table tbody tr:eq(2) td').html(data.pieces[0].mark.building.name);
+                        $('table#piece_table tbody tr:eq(3) td').html(data.pieces[0].revision);
+                        $('table#piece_table tbody tr:eq(4) td').html(data.pieces[0].barcode);
+                        $('table#piece_table tbody tr:eq(5) td').html(data.pieces[0].mark.name);
+                        $('table#piece_table tbody tr:eq(6) td').html(data.pieces[0].mark.profile_name.name);
+                        $('table#piece_table tbody tr:eq(7) td').html(data.pieces[0].mark.profile_size.name);
+                        $('table#piece_table tbody tr:eq(8) td').html(data.pieces[0].mark.length);
+                        $('table#piece_table tbody tr:eq(9) td').html(data.pieces[0].mark.area);
+                        $('table#piece_table tbody tr:eq(10) td').html(data.pieces[0].mark.weight);
+                        $('table#piece_table tbody tr:eq(11) td').html(`<span class="label ${data.pieces[0].status.id%6}">${data.pieces[0].status.name}</span>`);
                         $('table#piece_table').removeClass('hide').slideDown('slow');
                         // reloadPiecesTable(pieces_table, data.building, data.pieces, data.status);
                     },
