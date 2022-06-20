@@ -213,7 +213,7 @@
     <script>
         $(document).ready(function () {
             onScan.attachTo(document, {
-                // suffixKeyCodes: [13], // enter-key expected at the end of a scan
+                suffixKeyCodes: [13], // enter-key expected at the end of a scan
                 // ignoreIfFocusOn:'textarea',
                 reactToPaste: true, // Compatibility to built-in scanners in paste-mode (as opposed to keyboard-mode)
                 onScan: function(sCode)
@@ -235,19 +235,23 @@
                 const config = { fps: 10, qrbox: { width: 250, height: 250 } };
                 $('div#piece_barcode_reader_modal').modal({});
                 $('div#piece_barcode_reader_modal').on('hidden.bs.modal',function(e){
-                    html5QrCode.stop().then((ignore) => {
-                        // QR Code scanning is stopped.
-                        console.log('Stopped Scanning');
-                    }).catch((err) => {
-                        showError('Error','Failed to stop scanning process')
-                    });
+                    if(html5QrCode && html5QrCode.isScanning){
+                        html5QrCode.stop().then((ignore) => {
+                            // QR Code scanning is stopped.
+                            console.log('Stopped Scanning');
+                        }).catch((err) => {
+                            showError('Error','Failed to stop scanning process')
+                        });
+                    }
                     html5QrCode = null;
                     $('div#barcode_reader').empty();
                 });
                 $('div#piece_barcode_reader_modal').on('shown.bs.modal',function(e){
                     html5QrCode = new Html5Qrcode("barcode_reader");
                     // If you want to prefer front camera
-                    html5QrCode.start({ facingMode: "user" }, config, qrCodeSuccessCallback);
+                    html5QrCode.start({ facingMode: "user" }, config, qrCodeSuccessCallback).catch((err) => {
+                        showError('Error','Failed to start scan')
+                    });
                     // Select back camera or fail with `OverconstrainedError`.
                     // html5QrCode.start({ facingMode: { exact: "environment"} }, config, qrCodeSuccessCallback);
                 });
@@ -305,8 +309,6 @@
                     }
                 });
             });
-
-
         });
     </script>
 @endsection
