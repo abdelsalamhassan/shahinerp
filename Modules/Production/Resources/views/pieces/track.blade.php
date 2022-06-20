@@ -213,7 +213,7 @@
     <script>
         $(document).ready(function () {
             onScan.attachTo(document, {
-                // suffixKeyCodes: [13], // enter-key expected at the end of a scan
+                suffixKeyCodes: [13], // enter-key expected at the end of a scan
                 // ignoreIfFocusOn:'textarea',
                 reactToPaste: true, // Compatibility to built-in scanners in paste-mode (as opposed to keyboard-mode)
                 onScan: function(sCode)
@@ -283,7 +283,8 @@
                         blockElement($('body'));
                     },
                     success: function(data) {
-                        console.log(data)
+                        console.log(data);
+                        $('table#piece_table tbody tr:eq(0) td').html(data.pieces[0].mark.building.zone.job.contract.Name);
                         $('table#piece_table').removeClass('hide').slideDown('slow');
                         // reloadPiecesTable(pieces_table, data.building, data.pieces, data.status);
                     },
