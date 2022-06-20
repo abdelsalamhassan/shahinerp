@@ -32,8 +32,6 @@ class PiecesController extends Controller
         $statuses   = Status::all();
         $qc_statuses   = QcStatus::all();
         $dataFiles = [];
-
-//        dd($jobs);
         return view('production::pieces.index',compact('jobs','pageTitle','dataFiles','statuses','qc_statuses'));
     }
 
@@ -65,12 +63,7 @@ class PiecesController extends Controller
             'zone_id'          => 'required|integer|exists:zones,id',
             'building_id'      => 'required|integer|exists:buildings,id',
             'piece_mark_id'    => 'required|integer|exists:piece_marks,id',
-            'quantity'         => 'required|integer|min:1',
-//            'profile_name_id'  => 'required|integer|exists:profile_names,id',
-//            'profile_size_id'  => 'required|integer|exists:profile_sizes,id',
-//            'length'           => 'required|integer|min:1',
-//            'area'             => 'required|numeric|min:1',
-//            'weight'           => 'required|numeric|min:1',
+            'quantity'         => 'required|integer|min:1'
         ]);
         $piece_mark_exist = PieceMark::findOrFail($request->piece_mark_id);
         $piece_count = count(Piece::where('mark_id' , $piece_mark_exist->id)->withTrashed()->get());
@@ -180,7 +173,7 @@ class PiecesController extends Controller
     public function getPieces(Request $request){
         $request->validate([
             'building_id'   => 'required_without:piece_barcode|integer|exists:buildings,id',
-            'piece_barcode' => 'required_without:building_id|integer|exists:buildings,id',
+            'piece_barcode' => 'required_without:building_id|exists:pieces,barcode',
             'status_id'     => 'nullable|sometimes|integer|exists:statuses,id'
         ]);
         $data = [
@@ -570,9 +563,9 @@ class PiecesController extends Controller
         return response()->json($data);
     }
 
-
     public function trackPiece()
     {
-
+        $pageTitle  = "Track Piece";
+        return view('production::pieces.track',compact('pageTitle'));
     }
 }
