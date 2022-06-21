@@ -6,7 +6,12 @@
             width:200px;
         }
         .btn.btn-icon i, .wizard > .actions a.btn-icon i, .dt-buttons .btn-icon.dt-button i, .tablesaw-sortable th.tablesaw-sortable-head button.btn-icon i, .sweet-alert button.btn-icon i, .owl-theme .owl-nav .btn-icon[class*="owl-"] i, button.btn-icon.fc-agendaDay-button.fc-state-default.fc-corner-right i, button.btn-icon.fc-month-button.fc-state-default.fc-corner-left i, button.btn-icon.fc-agendaWeek-button i, .btn-icon.fc-prev-button i, .btn-icon.fc-next-button i, .btn-icon.fc-today-button i {
-            padding-right: 0 !important;
+            padding: 0px !important;
+        }
+        table#piece_table th,table#piece_table td,span.lbl_status{
+            font-weight: bold;
+            font-size: medium;
+            direction: ltr;
         }
     </style>
 @endsection
@@ -107,10 +112,6 @@
                                                         <td></td>
                                                     </tr>
                                                     <tr>
-                                                        <th class="bg-primary txt-light">{{__('Options')}}</th>
-                                                        <td></td>
-                                                    </tr>
-                                                    <tr>
                                                         <th class="bg-primary txt-light">{{__('Fit-Up')}}</th>
                                                         <td></td>
                                                     </tr>
@@ -183,9 +184,7 @@
         </div>
         <!-- /DataTable Row -->
 
-
-
-        <!-- Piece qc inspection Modal -->
+        <!-- Piece Cam Barcode Scan Modal -->
         <div id="piece_barcode_reader_modal" class="modal fade bs-example-modal-sm"  role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
             <div class="modal-dialog">
                 <div class="modal-content">
@@ -204,6 +203,7 @@
             </div>
         </div>
 
+        @include('production::pieces.qcInspectionModal')
     @endif
 @endsection
 
@@ -220,6 +220,7 @@
                 'label-default',
                 'label-info'
             ];
+
             onScan.attachTo(document, {
                 suffixKeyCodes: [13], // enter-key expected at the end of a scan
                 // ignoreIfFocusOn:'textarea',
@@ -273,9 +274,10 @@
                 // Select front camera or fail with `OverconstrainedError`.
                 html5QrCode.start({ facingMode: { exact: "user"} }, config, qrCodeSuccessCallback);*/
             });
+
             $('input#piece_barcode').change(function() {
                 var piece_barcode = $(this).val();
-                if(piece_barcode.length <1){
+                if(piece_barcode.length < 1){
                     showError("Error",'Kindly provide a valid barcode');
                     return false;
                 }
@@ -306,7 +308,44 @@
                         $('table#piece_table tbody tr:eq(8) td').html(data.pieces[0].mark.length);
                         $('table#piece_table tbody tr:eq(9) td').html(data.pieces[0].mark.area);
                         $('table#piece_table tbody tr:eq(10) td').html(data.pieces[0].mark.weight);
-                        $('table#piece_table tbody tr:eq(11) td').html(`<span class="label ${data.pieces[0].status.id%6}">${data.pieces[0].status.name}</span>`);
+                        $('table#piece_table tbody tr:eq(11) td').html(`<span class="lbl_status label ${badgeColors[data.pieces[0].status.id%6]}">${data.pieces[0].status.name}</span>`);
+
+                        //fitup check
+                        let fitupArray = getFetupStatus(data.pieces[0]);
+                        $('table#piece_table tbody tr:eq(12) td').html(fitupArray[0]);
+                        $('table#piece_table tbody tr:eq(13) td').html(fitupArray[1]);
+
+                        //Welding check
+                        let weldingArray = getWeldingStatus(data.pieces[0]);
+                        $('table#piece_table tbody tr:eq(14) td').html(weldingArray[0]);
+                        $('table#piece_table tbody tr:eq(15) td').html(weldingArray[1]);
+
+                        //Galvanization
+                        let galvArray = getGalvanizationStatus(data.pieces[0]);
+                        $('table#piece_table tbody tr:eq(16) td').html(galvArray[0]);
+                        $('table#piece_table tbody tr:eq(17) td').html(galvArray[1]);
+                        $('table#piece_table tbody tr:eq(18) td').html(galvArray[2]);
+                        $('table#piece_table tbody tr:eq(19) td').html(galvArray[3]);
+
+                        //Painting
+                        let paintArray = getPaintingStatus(data.pieces[0]);
+                        $('table#piece_table tbody tr:eq(20) td').html(paintArray[0]);
+                        $('table#piece_table tbody tr:eq(21) td').html(paintArray[1]);
+
+                        //Shipping
+                        let shippingArray = getShippingStatus(data.pieces[0]);
+                        $('table#piece_table tbody tr:eq(22) td').html(shippingArray[0]);
+
+                        //Delivery
+                        let deliveryArray = getDeliveryStatus(data.pieces[0]);
+                        $('table#piece_table tbody tr:eq(23) td').html(deliveryArray[0]);
+                        $('table#piece_table tbody tr:eq(24) td').html(deliveryArray[1]);
+
+                        //Return
+                        let returnArray = getReturnStatus(data.pieces[0]);
+                        $('table#piece_table tbody tr:eq(25) td').html(returnArray[0]);
+                        $('table#piece_table tbody tr:eq(26) td').html(returnArray[1]);
+
                         $('table#piece_table').removeClass('hide').slideDown('slow');
                         // reloadPiecesTable(pieces_table, data.building, data.pieces, data.status);
                     },
@@ -315,19 +354,20 @@
                             let errMSg = "";
                             for(idx in data.responseJSON.errors){
                                 errMSg+=data.responseJSON.errors[idx][0]+'<br />';
-                                // showError('error',data.responseJSON.errors[idx][0]);
                             }
                             showError('error',errMSg);
                         }else{
                             showError('error','Unexpected error occurred');
                         }
-                        // showError('error','Unexpected error occurred');
                     },
                     complete:function(){
                         $('body').unblock();
                     }
                 });
             });
+
+
+            @include('production::pieces.jscript')
         });
     </script>
 @endsection

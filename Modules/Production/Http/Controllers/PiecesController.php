@@ -565,7 +565,8 @@ class PiecesController extends Controller
 
     public function trackPiece()
     {
-        $pageTitle  = "Track Piece";
-        return view('production::pieces.track',compact('pageTitle'));
+        $pageTitle      = "Track Piece";
+        $qc_statuses    = QcStatus::all();
+        return view('production::pieces.track',compact('pageTitle','qc_statuses'));
     }
 }
