@@ -211,23 +211,34 @@
     <script src="{{asset('dist/js/html5-qrcode.min.js')}}"></script>
     <script src="{{asset('vendors/bower_components/onScan/onscan.min.js')}}"></script>
     <script>
+        let badgeColors = [
+            'label-success',
+            'label-warning',
+            'label-primary',
+            'label-danger',
+            'label-default',
+            'label-info'
+        ];
         $(document).ready(function () {
-            let badgeColors = [
-                'label-success',
-                'label-warning',
-                'label-primary',
-                'label-danger',
-                'label-default',
-                'label-info'
-            ];
-
             onScan.attachTo(document, {
-                suffixKeyCodes: [13], // enter-key expected at the end of a scan
-                // ignoreIfFocusOn:'textarea',
-                reactToPaste: true, // Compatibility to built-in scanners in paste-mode (as opposed to keyboard-mode)
+                reactToPaste:true,
+                // ignoreIfFocusOn: 'input#piece_barcode',
                 onScan: function(sCode)
                 {
+                    console.log(sCode)
                     $('input#piece_barcode').val(sCode).trigger('change');
+                },
+                onScanError:function (data){
+                    console.log(data)
+                },
+                keyCodeMapper: function(oEvent) {
+                    // Look for special keycodes or other event properties specific to
+                    // your scanner
+                    if (oEvent.which == 189) {
+                        return '-';
+                    }
+                    // Fall back to the default decoder in all other cases
+                    return onScan.decodeKeyEvent(oEvent);
                 }
             });
 
@@ -292,62 +303,11 @@
                         piece_barcode
                     },
                     beforeSend: function() {
-                        $('table#piece_table').slideUp('slow').addClass('hide');
                         blockElement($('body'));
+                        $('table#piece_table').slideUp('slow').addClass('hide');
                     },
                     success: function(data) {
-                        console.log(data);
-                        $('table#piece_table tbody tr:eq(0) td').html(data.pieces[0].mark.building.zone.job.contract.Name);
-                        $('table#piece_table tbody tr:eq(1) td').html(data.pieces[0].mark.building.zone.name);
-                        $('table#piece_table tbody tr:eq(2) td').html(data.pieces[0].mark.building.name);
-                        $('table#piece_table tbody tr:eq(3) td').html(data.pieces[0].revision);
-                        $('table#piece_table tbody tr:eq(4) td').html(data.pieces[0].barcode);
-                        $('table#piece_table tbody tr:eq(5) td').html(data.pieces[0].mark.name);
-                        $('table#piece_table tbody tr:eq(6) td').html(data.pieces[0].mark.profile_name.name);
-                        $('table#piece_table tbody tr:eq(7) td').html(data.pieces[0].mark.profile_size.name);
-                        $('table#piece_table tbody tr:eq(8) td').html(data.pieces[0].mark.length);
-                        $('table#piece_table tbody tr:eq(9) td').html(data.pieces[0].mark.area);
-                        $('table#piece_table tbody tr:eq(10) td').html(data.pieces[0].mark.weight);
-                        $('table#piece_table tbody tr:eq(11) td').html(`<span class="lbl_status label ${badgeColors[data.pieces[0].status.id%6]}">${data.pieces[0].status.name}</span>`);
-
-                        //fitup check
-                        let fitupArray = getFetupStatus(data.pieces[0]);
-                        $('table#piece_table tbody tr:eq(12) td').html(fitupArray[0]);
-                        $('table#piece_table tbody tr:eq(13) td').html(fitupArray[1]);
-
-                        //Welding check
-                        let weldingArray = getWeldingStatus(data.pieces[0]);
-                        $('table#piece_table tbody tr:eq(14) td').html(weldingArray[0]);
-                        $('table#piece_table tbody tr:eq(15) td').html(weldingArray[1]);
-
-                        //Galvanization
-                        let galvArray = getGalvanizationStatus(data.pieces[0]);
-                        $('table#piece_table tbody tr:eq(16) td').html(galvArray[0]);
-                        $('table#piece_table tbody tr:eq(17) td').html(galvArray[1]);
-                        $('table#piece_table tbody tr:eq(18) td').html(galvArray[2]);
-                        $('table#piece_table tbody tr:eq(19) td').html(galvArray[3]);
-
-                        //Painting
-                        let paintArray = getPaintingStatus(data.pieces[0]);
-                        $('table#piece_table tbody tr:eq(20) td').html(paintArray[0]);
-                        $('table#piece_table tbody tr:eq(21) td').html(paintArray[1]);
-
-                        //Shipping
-                        let shippingArray = getShippingStatus(data.pieces[0]);
-                        $('table#piece_table tbody tr:eq(22) td').html(shippingArray[0]);
-
-                        //Delivery
-                        let deliveryArray = getDeliveryStatus(data.pieces[0]);
-                        $('table#piece_table tbody tr:eq(23) td').html(deliveryArray[0]);
-                        $('table#piece_table tbody tr:eq(24) td').html(deliveryArray[1]);
-
-                        //Return
-                        let returnArray = getReturnStatus(data.pieces[0]);
-                        $('table#piece_table tbody tr:eq(25) td').html(returnArray[0]);
-                        $('table#piece_table tbody tr:eq(26) td').html(returnArray[1]);
-
-                        $('table#piece_table').removeClass('hide').slideDown('slow');
-                        // reloadPiecesTable(pieces_table, data.building, data.pieces, data.status);
+                        reloadPiecetable(data.pieces[0])
                     },
                     error: function(data) {
                         if(typeof(data.responseJSON.errors)!=="undefined"){
@@ -365,9 +325,60 @@
                     }
                 });
             });
-
-
-            @include('production::pieces.jscript')
         });
+
+        function reloadPiecetable(piece){
+            $('table#piece_table tbody tr:eq(0) td').html(piece.mark.building.zone.job.contract.Name);
+            $('table#piece_table tbody tr:eq(1) td').html(piece.mark.building.zone.name);
+            $('table#piece_table tbody tr:eq(2) td').html(piece.mark.building.name);
+            $('table#piece_table tbody tr:eq(3) td').html(piece.revision);
+            $('table#piece_table tbody tr:eq(4) td').html(piece.barcode);
+            $('table#piece_table tbody tr:eq(5) td').html(piece.mark.name);
+            $('table#piece_table tbody tr:eq(6) td').html(piece.mark.profile_name.name);
+            $('table#piece_table tbody tr:eq(7) td').html(piece.mark.profile_size.name);
+            $('table#piece_table tbody tr:eq(8) td').html(piece.mark.length);
+            $('table#piece_table tbody tr:eq(9) td').html(piece.mark.area);
+            $('table#piece_table tbody tr:eq(10) td').html(piece.mark.weight);
+            $('table#piece_table tbody tr:eq(11) td').html(`<span class="lbl_status label ${badgeColors[piece.status.id%6]}">${piece.status.name}</span>`);
+
+            //fitup check
+            let fitupArray = getFetupStatus(piece);
+            $('table#piece_table tbody tr:eq(12) td').html(fitupArray[0]);
+            $('table#piece_table tbody tr:eq(13) td').html(fitupArray[1]);
+
+            //Welding check
+            let weldingArray = getWeldingStatus(piece);
+            $('table#piece_table tbody tr:eq(14) td').html(weldingArray[0]);
+            $('table#piece_table tbody tr:eq(15) td').html(weldingArray[1]);
+
+            //Galvanization
+            let galvArray = getGalvanizationStatus(piece);
+            $('table#piece_table tbody tr:eq(16) td').html(galvArray[0]);
+            $('table#piece_table tbody tr:eq(17) td').html(galvArray[1]);
+            $('table#piece_table tbody tr:eq(18) td').html(galvArray[2]);
+            $('table#piece_table tbody tr:eq(19) td').html(galvArray[3]);
+
+            //Painting
+            let paintArray = getPaintingStatus(piece);
+            $('table#piece_table tbody tr:eq(20) td').html(paintArray[0]);
+            $('table#piece_table tbody tr:eq(21) td').html(paintArray[1]);
+
+            //Shipping
+            let shippingArray = getShippingStatus(piece);
+            $('table#piece_table tbody tr:eq(22) td').html(shippingArray[0]);
+
+            //Delivery
+            let deliveryArray = getDeliveryStatus(piece);
+            $('table#piece_table tbody tr:eq(23) td').html(deliveryArray[0]);
+            $('table#piece_table tbody tr:eq(24) td').html(deliveryArray[1]);
+
+            //Return
+            let returnArray = getReturnStatus(piece);
+            $('table#piece_table tbody tr:eq(25) td').html(returnArray[0]);
+            $('table#piece_table tbody tr:eq(26) td').html(returnArray[1]);
+
+            $('table#piece_table').removeClass('hide').slideDown('slow');
+        }
     </script>
+    @include('production::pieces.jscript')
 @endsection

@@ -209,7 +209,7 @@ class PiecesController extends Controller
     {
         $request->validate([
             'id'        => 'required|integer|exists:pieces',
-            'status_id' => 'nullable|integer|exists:statuses,id',
+            'status_id' => 'sometimes|nullable|integer|exists:statuses,id',
             'action'    => [
                 'required',
                 'string',
@@ -339,13 +339,26 @@ class PiecesController extends Controller
                 $data['success'] = $piece->save();
 
                 $data['building'] = $piece->mark->building()->with('zone.job.contract.customer')->first();
-                $eqBuilder = Piece::whereHas('mark.building',function($query) use ($data){
+
+                /*$eqBuilder = Piece::whereHas('mark.building',function($query) use ($data){
                     $query->where('id' ,$data['building']->id);
                 })->with(['mark.building.zone.job.contract.customer','mark.profileName','mark.profileSize', 'status','user','fitUpUser','fitUpArea','fitUpQcInspector','weldingUser','weldingArea','weldingQcInspector','galvanizeSendUser','galvanizeSendQcInspector','galvanizeReceiveUser','galvanizeReceiveQcInspector','paintUser','paintQcInspector','shippingUser','deliveryUser','deliveryQcInspector','returnUser','returnQcInspector']);
                 if($request->status_id){
                     $eqBuilder->where('status_id' ,$request->status_id);
                 }
+                $data['pieces'] = $eqBuilder->get();*/
+
+
+                $eqBuilder = $request->has('status_id')?Piece::whereHas('mark.building',function($query) use ($request,$data){
+                    $query->where('id' ,$data['building']->id);
+                }):Piece::where('id',$request->id);
+                $eqBuilder->with(['mark.building.zone.job.contract.customer','mark.profileName','mark.profileSize', 'status','user','fitUpUser','fitUpArea','fitUpQcInspector','weldingUser','weldingArea','weldingQcInspector','galvanizeSendUser','galvanizeSendQcInspector','galvanizeReceiveUser','galvanizeReceiveQcInspector','paintUser','paintQcInspector','shippingUser','deliveryUser','deliveryQcInspector','returnUser','returnQcInspector']);
+                if($request->has('status_id')&& !empty($request->status_id)){
+                    $eqBuilder->where('status_id' ,$request->status_id);
+                }
                 $data['pieces'] = $eqBuilder->get();
+
+
                 $data['status'] = $request->status_id?Status::find($request->status_id)->name:'All';
             }
         }
@@ -551,13 +564,23 @@ class PiecesController extends Controller
         if($data['success']){
             $data['success'] = $piece->save();
             $data['building'] = $piece->mark->building()->with('zone.job.contract.customer')->first();
-            $eqBuilder = Piece::whereHas('mark.building',function($query) use ($data){
+            /*$eqBuilder = Piece::whereHas('mark.building',function($query) use ($data){
                 $query->where('id' ,$data['building']->id);
             })->with(['mark.building.zone.job.contract.customer','mark.profileName','mark.profileSize', 'status','user','fitUpUser','fitUpArea','fitUpQcInspector','weldingUser','weldingArea','weldingQcInspector','galvanizeSendUser','galvanizeSendQcInspector','galvanizeReceiveUser','galvanizeReceiveQcInspector','paintUser','paintQcInspector','shippingUser','deliveryUser','deliveryQcInspector','returnUser','returnQcInspector']);
             if($request->status_id){
                 $eqBuilder->where('status_id' ,$request->status_id);
             }
+            $data['pieces'] = $eqBuilder->get();*/
+
+            $eqBuilder = $request->has('status_id')?Piece::whereHas('mark.building',function($query) use ($request,$data){
+                $query->where('id' ,$data['building']->id);
+            }):Piece::where('id',$request->id);
+            $eqBuilder->with(['mark.building.zone.job.contract.customer','mark.profileName','mark.profileSize', 'status','user','fitUpUser','fitUpArea','fitUpQcInspector','weldingUser','weldingArea','weldingQcInspector','galvanizeSendUser','galvanizeSendQcInspector','galvanizeReceiveUser','galvanizeReceiveQcInspector','paintUser','paintQcInspector','shippingUser','deliveryUser','deliveryQcInspector','returnUser','returnQcInspector']);
+            if($request->has('status_id')&& !empty($request->status_id)){
+                $eqBuilder->where('status_id' ,$request->status_id);
+            }
             $data['pieces'] = $eqBuilder->get();
+
             $data['status'] = $request->status_id?Status::find($request->status_id)->name:'All';
         }
         return response()->json($data);

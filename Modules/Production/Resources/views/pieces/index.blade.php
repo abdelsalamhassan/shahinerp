@@ -20,6 +20,18 @@
             background-color: #212121 !important;
         }
         @endif
+        div.popover-content{
+            white-space: nowrap;
+        }
+        table#piece_details_table th,table#piece_details_table td{
+            font-weight: bold;
+            font-size: small;
+            direction: ltr;
+        }
+
+        table#piece_details_table th.bg-primary{
+            width:100px;
+        }
 </style>
 @endsection
 
@@ -110,13 +122,12 @@
                                             <th>{{__('Rev.')}}</th>
                                             <th>{{__('Code')}}</th>
                                             <th>{{__('Mark')}}</th>
-                                            <th>{{__('Profile')}}</th>
+<!--                                            <th>{{__('Profile')}}</th>
                                             <th>{{__('Size')}}</th>
                                             <th>{{__('Length(mm)')}}</th>
                                             <th>{!!__('Area(M<sup>2</sup>)')!!}</th>
-                                            <th>{{__('Weight(Kg)')}}</th>
+                                            <th>{{__('Weight(Kg)')}}</th>-->
                                             <th>{{__('Status')}}</th>
-                                            <th>{{__('Options')}}</th>
                                             <th>{{__('Fit-Up')}}</th>
                                             <th>{{__('Fit-Up QC')}}</th>
                                             <th>{{__('Weld.')}}</th>
@@ -132,6 +143,7 @@
                                             <th>{{__('Delivery QC')}}</th>
                                             <th>{{__('Return')}}</th>
                                             <th>{{__('Return QC')}}</th>
+                                            <th>{{__('Options')}}</th>
                                         </tr>
                                         </thead>
 
@@ -148,6 +160,52 @@
         <!-- /DataTable Row -->
 
 
+        <!-- Piece qc inspection Modal -->
+        <div id="piece_details_modal" class="modal fade bs-example-modal-sm"  role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+            <div class="modal-dialog modal-sm">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                        <h5 class="modal-title">QC Inspection</h5>
+                    </div>
+                    <div class="modal-body">
+                        <table id="piece_details_table" class="table table-condensed table-hover table-bordered display txt-center" style="width: 100%;" >
+                            <tbody>
+                                <tr>
+                                    <th class="bg-primary txt-light">{{__('Barcode')}}</th>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <th class="bg-primary txt-light">{{__('Profile')}}</th>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <th class="bg-primary txt-light">{{__('Size')}}</th>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <th class="bg-primary txt-light">{{__('Length(mm)')}}</th>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <th class="bg-primary txt-light">{!!__('Area(M<sup>2</sup>)')!!}</th>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <th class="bg-primary txt-light">{{__('Weight(Kg)')}}</th>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <hr class="light-grey-hr" />
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-primary" data-dismiss="modal">OK</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         @include('production::pieces.qcInspectionModal')
         @include('production::pieces.barcodeModal')
     @endif
@@ -159,13 +217,13 @@
     <script>
         $(document).ready(function (){
             var pieces_table   = $('table#pieces_table').DataTable({
-                fixedHeader: {
+                /*fixedHeader: {
                     header: true,
                     footer: true
                 },
                 fixedColumns:   {
                     left: 11
-                }
+                }*/
             });
 
             $('#job_id').change(function() {
@@ -200,6 +258,7 @@
                     }
                 });
             });
+
             $('#zone_id').change(function() {
                 var zone_id = $(this).val();
                 $("#building_id").empty().append("<option><option/>");
@@ -232,6 +291,7 @@
                     }
                 });
             });
+
             $('#get_pieces_btn').click(function() {
                 var building_id = parseInt($("#building_id").val());
                 var status_id = $("#status_id").val();
@@ -268,90 +328,6 @@
                 });
             });
 
-            function reloadPiecesTable(table, building, pieces, status){
-                let serial  = 1;
-                let pageNum = pieces_table.page();
-
-                table.clear();
-                if(typeof(building) != "undefined"){
-                    $('td#td_building_name').text(building.name);
-                    $('td#td_zone_name').text(building.zone.name);
-                    $('td#td_job_number').text(building.zone.job.contract.Name);
-                    $('td#td_status_name').text(status);
-                }
-                let badgeColors = [
-                    'label-success',
-                    'label-warning',
-                    'label-primary',
-                    'label-danger',
-                    'label-default',
-                    'label-info'
-                ]
-                if(typeof(pieces) != "undefined" && pieces.length > 0){
-                    for(idx in pieces){
-                        let rowArray = [
-                            serial++,
-                            pieces[idx].revision,
-                            pieces[idx].barcode,
-                            pieces[idx].mark.name,
-                            pieces[idx].mark.profile_name.name,
-                            pieces[idx].mark.profile_size.name,
-                            pieces[idx].mark.length,
-                            pieces[idx].mark.area,
-                            pieces[idx].mark.weight,
-                            `<span class="label ${badgeColors[pieces[idx].status.id%6]}">${pieces[idx].status.name}</span>`,
-                            `<button class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_options_popover">
-                                <i class="ti-more"></i>
-                            </button>
-                            <div class="tbl_options_div hidden">
-                                <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm" title="Print Item Barcode" onclick="print_barcode('${pieces[idx].barcode}')">
-                                    <i class="fa fa-barcode"></i>
-                                </button>
-                                <a href=" {{route('pieces.edit','' )}}/${pieces[idx].id} ">
-                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                        <i class="fa fa-pencil"></i>
-                                    </button>
-                                </a>
-                                <form class="inline-block frm_del_vtype" method="post" action="{{route('pieces.delete','' )}}/${pieces[idx].id} ">
-                                    @csrf
-                            @method('DELETE')
-                            <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
-                                <i class="fa fa-trash"></i>
-                            </button>
-                        </form>
-                    </div>`
-                        ]
-
-                        //fitup check
-                        rowArray = rowArray.concat(getFetupStatus(pieces[idx]));
-
-                        //Welding check
-                        rowArray = rowArray.concat(getWeldingStatus(pieces[idx]));
-
-                        //Galvanization
-                        rowArray = rowArray.concat(getGalvanizationStatus(pieces[idx]));
-
-                        //Painting
-                        rowArray = rowArray.concat(getPaintingStatus(pieces[idx]));
-
-                        //Shipping
-                        rowArray = rowArray.concat(getShippingStatus(pieces[idx]));
-
-                        //Delivery
-                        rowArray = rowArray.concat(getDeliveryStatus(pieces[idx]));
-
-                        //Return
-                        rowArray = rowArray.concat(getReturnStatus(pieces[idx]));
-
-                        console.log(rowArray);
-                        table.row.add(rowArray);
-                    }
-                }
-                table.draw();
-                table.page(pageNum);
-                table.draw('page');
-            }
-
             $('body').on('click','button.frm_del_vtype_submit',function () {
                 var clickedButton = $(this);
                 swal({
@@ -375,6 +351,7 @@
             var vSettingsPopover ={
                 html        : true,
                 selector    : 'button.btn_options_popover',
+                // placement   : "top",
                 content     : function(){
                     return $(this).next('div').html();
                 },
@@ -385,8 +362,6 @@
                 $('button.btn_options_popover').popover('hide');
             });
             $('body').popover(vSettingsPopover);
-
-            @include('production::pieces.jscript')
         });
 
         function print_barcode(code){
@@ -429,5 +404,118 @@
             a.document.close();
             a.print();
         });
+
+
+        function reloadPiecesTable(table, building, pieces, status){
+            let serial  = 1;
+            let pageNum = table.page();
+
+            table.clear();
+            if(typeof(building) != "undefined"){
+                $('td#td_building_name').text(building.name);
+                $('td#td_zone_name').text(building.zone.name);
+                $('td#td_job_number').text(building.zone.job.contract.Name);
+                $('td#td_status_name').text(status);
+            }
+            let badgeColors = [
+                'label-success',
+                'label-warning',
+                'label-primary',
+                'label-danger',
+                'label-default',
+                'label-info'
+            ]
+            if(typeof(pieces) != "undefined" && pieces.length > 0){
+                for(idx in pieces){
+                    let rowArray = [
+                        serial++,
+                        pieces[idx].revision,
+                        pieces[idx].barcode,
+                        pieces[idx].mark.name,
+                        // pieces[idx].mark.profile_name.name,
+                        // pieces[idx].mark.profile_size.name,
+                        // pieces[idx].mark.length,
+                        // pieces[idx].mark.area,
+                        // pieces[idx].mark.weight,
+                        `<span class="label ${badgeColors[pieces[idx].status.id%6]}">${pieces[idx].status.name}</span>`,
+
+                    ]
+
+                    //fitup check
+                    rowArray = rowArray.concat(getFetupStatus(pieces[idx]));
+
+                    //Welding check
+                    rowArray = rowArray.concat(getWeldingStatus(pieces[idx]));
+
+                    //Galvanization
+                    rowArray = rowArray.concat(getGalvanizationStatus(pieces[idx]));
+
+                    //Painting
+                    rowArray = rowArray.concat(getPaintingStatus(pieces[idx]));
+
+                    //Shipping
+                    rowArray = rowArray.concat(getShippingStatus(pieces[idx]));
+
+                    //Delivery
+                    rowArray = rowArray.concat(getDeliveryStatus(pieces[idx]));
+
+                    //Return
+                    rowArray = rowArray.concat(getReturnStatus(pieces[idx]));
+
+                    rowArray.push(
+                        `<button class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_options_popover">
+                                <i class="ti-more"></i>
+                            </button>
+                            <div class="tbl_options_div hidden">
+                                <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm" title="Print Item Barcode" onclick="print_barcode('${pieces[idx].barcode}')">
+                                    <i class="fa fa-barcode"></i>
+                                </button>
+                                <a href=" {{route('pieces.edit','' )}}/${pieces[idx].id}" title="Edit Piece Data">
+                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                        <i class="fa fa-pencil"></i>
+                                    </button>
+                                </a>
+                                <form class="inline-block frm_del_vtype" method="post" action="{{route('pieces.delete','' )}}/${pieces[idx].id} ">
+                                    @csrf
+                        @method('DELETE')
+                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit" title="Delete Piece">
+                            <i class="fa fa-trash"></i>
+                        </button>
+                    </form>
+                    <button type="button" class="btn btn-warning btn-icon-anim btn-square btn-xsm" title="Piece Details" onclick="showPieceDetails(
+                    '${pieces[idx].barcode}',
+                                '${pieces[idx].mark.profile_name.name}',
+                                '${pieces[idx].mark.profile_size.name}',
+                                '${pieces[idx].mark.length}',
+                                '${pieces[idx].mark.area}',
+                                '${pieces[idx].mark.weight}'
+                                )">
+                                    <i class="fa fa-info-circle"></i>
+                                </button>
+                                <button type="button" class="btn btn-default btn-icon-anim btn-square btn-xsm" title="Piece History" onclick="">
+                                    <i class="fa fa-history"></i>
+                                </button>
+                            </div>`
+                    );
+                    table.row.add(rowArray);
+                }
+            }
+            table.draw();
+            table.page(pageNum);
+            table.draw('page');
+        }
+
+        function showPieceDetails(barcode,profName,profSize,length,area,weight) {
+            $('table#piece_details_table tbody tr:eq(0) td').html(barcode);
+            $('table#piece_details_table tbody tr:eq(1) td').html(profName);
+            $('table#piece_details_table tbody tr:eq(2) td').html(profSize);
+            $('table#piece_details_table tbody tr:eq(3) td').html(length);
+            $('table#piece_details_table tbody tr:eq(4) td').html(area);
+            $('table#piece_details_table tbody tr:eq(5) td').html(weight);
+            $('button.btn_options_popover').popover('hide');
+            $('div#piece_details_modal').modal();
+        }
     </script>
+
+    @include('production::pieces.jscript')
 @endsection
