@@ -186,14 +186,14 @@
 
         <!-- Piece Cam Barcode Scan Modal -->
         <div id="piece_barcode_reader_modal" class="modal fade bs-example-modal-sm"  role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
-            <div class="modal-dialog">
+            <div class="modal-dialog modal-sm">
                 <div class="modal-content">
                     <div class="modal-header">
                         <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
                         <h5 class="modal-title">Scan Barcode</h5>
                     </div>
                     <div class="modal-body">
-                        <div style="width: 570px" id="barcode_reader"></div>
+                        <div style="width: 270px;" id="barcode_reader"></div>
                     </div>
                     <hr class="light-grey-hr" />
                     <div class="modal-footer">
@@ -220,6 +220,7 @@
             'label-info'
         ];
         $(document).ready(function () {
+            html5QrCode = new Html5Qrcode("barcode_reader");
             onScan.attachTo(document, {
                 reactToPaste:true,
                 // ignoreIfFocusOn: 'input#piece_barcode',
@@ -247,34 +248,7 @@
             });
 
             $('button#btn_barcode_capture').click(function (){
-                let html5QrCode = null;
-                const qrCodeSuccessCallback = (decodedText, decodedResult) => {
-                    $('div#piece_barcode_reader_modal').modal('hide');
-                    $('input#piece_barcode').val(decodedText).trigger('change');
-                };
-                const config = { fps: 10, qrbox: { width: 250, height: 250 } };
                 $('div#piece_barcode_reader_modal').modal({});
-                $('div#piece_barcode_reader_modal').on('hidden.bs.modal',function(e){
-                    if(html5QrCode && html5QrCode.isScanning){
-                        html5QrCode.stop().then((ignore) => {
-                            // QR Code scanning is stopped.
-                            console.log('Stopped Scanning');
-                        }).catch((err) => {
-                            showError('Error','Failed to stop scanning process')
-                        });
-                    }
-                    html5QrCode = null;
-                    $('div#barcode_reader').empty();
-                });
-                $('div#piece_barcode_reader_modal').on('shown.bs.modal',function(e){
-                    html5QrCode = new Html5Qrcode("barcode_reader");
-                    // If you want to prefer front camera
-                    html5QrCode.start({ facingMode: "user" }, config, qrCodeSuccessCallback).catch((err) => {
-                        showError('Error','Failed to start scan')
-                    });
-                    // Select back camera or fail with `OverconstrainedError`.
-                    // html5QrCode.start({ facingMode: { exact: "environment"} }, config, qrCodeSuccessCallback);
-                });
                 /*
                 // If you want to prefer front camera
                 html5QrCode.start({ facingMode: "user" }, config, qrCodeSuccessCallback);
@@ -284,6 +258,38 @@
 
                 // Select front camera or fail with `OverconstrainedError`.
                 html5QrCode.start({ facingMode: { exact: "user"} }, config, qrCodeSuccessCallback);*/
+            });
+
+            const qrCodeSuccessCallback = (decodedText, decodedResult) => {
+                $('div#piece_barcode_reader_modal').modal('hide');
+                $('input#piece_barcode').val(decodedText).trigger('change');
+                html5QrCode.clear();
+            };
+            const config = { fps: 10, qrbox: { width: 250, height: 250 } };
+
+            $('div#piece_barcode_reader_modal').on('hidden.bs.modal',function(e){
+                if(html5QrCode && html5QrCode.isScanning){
+                    html5QrCode.stop().then((ignore) => {
+                        // QR Code scanning is stopped.
+                        console.log('Stopped Scanning');
+                    }).catch((err) => {
+                        showError('Error','Failed to stop scanning process')
+                    });
+                }
+
+                html5QrCode.clear();
+            });
+
+            $('div#piece_barcode_reader_modal').on('shown.bs.modal',function(e){
+                // If you want to prefer front camera
+                html5QrCode.clear();
+                if(html5QrCode && !html5QrCode.isScanning){
+                    html5QrCode.start({ facingMode: "user" }, config, qrCodeSuccessCallback).catch((err) => {
+                        showError('Error','Failed to start scan')
+                    });
+                }
+                // Select back camera or fail with `OverconstrainedError`.
+                // html5QrCode.start({ facingMode: { exact: "environment"} }, config, qrCodeSuccessCallback);
             });
 
             $('input#piece_barcode').change(function() {

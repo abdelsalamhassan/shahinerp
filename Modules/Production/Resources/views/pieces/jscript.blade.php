@@ -6,19 +6,19 @@
                    title="Completed At ${piece.fit_up_date} By: ${piece.fit_up_user.name} in Area: ${piece.fit_up_area.code}"></i>`);
         } else {
             fieldsArr.push(`
-<button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_fitup_complete">
-    <i class="fa fa-check"></i>
-</button>`);
+                <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_fitup_complete">
+                    <i class="fa fa-check"></i>
+                </button>`);
         }
 
         if (piece.fit_up_qc_status_id === null) {
             fieldsArr.push(piece.fit_up_date ? `
-<button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_fitup_qc">
-    <i class="fa fa-check"></i>
-</button>` : `
-<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-    <i class="fa fa-hourglass-half"></i>
-</button>`)
+                <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_fitup_qc">
+                    <i class="fa fa-check"></i>
+                </button>` : `
+                <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                    <i class="fa fa-hourglass-half"></i>
+                </button>`)
         } else if (piece.fit_up_qc_status_id == 1) {
             fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
                    title="QC Accepted at ${piece.fit_up_qc_date}, by ${piece.fit_up_qc_inspector.name}, Notes : ${piece.fit_up_qc_note}"></i>`)
@@ -27,17 +27,17 @@
                    title="QC Rejected at ${piece.fit_up_qc_date}, by ${piece.fit_up_qc_inspector.name}, Notes : ${piece.fit_up_qc_note}"></i>`)
         } else if (piece.fit_up_qc_status_id == 3) {
             fieldsArr.push(`
-<button data-piece_id="${piece.id}" class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_fitup_qc"
-        title="QC put piece Onhold at ${piece.fit_up_qc_date}, by ${piece.fit_up_qc_inspector.name}, Notes : ${piece.fit_up_qc_note}">
-    <i class="fa fa-pause"></i>
-</button>`)
+                <button data-piece_id="${piece.id}" class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_fitup_qc"
+                        title="QC put piece Onhold at ${piece.fit_up_qc_date}, by ${piece.fit_up_qc_inspector.name}, Notes : ${piece.fit_up_qc_note}">
+                    <i class="fa fa-pause"></i>
+                </button>`)
         } else if (piece.fit_up_qc_status_id == 4) {
             fieldsArr.push(`
-<button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_fitup_qc"
-        title="QC returned piece to fitup at ${piece.fit_up_qc_date}, by ${piece.fit_up_qc_inspector.name}, Notes : ${piece.fit_up_qc_note}"
-        ${piece.fit_up_date ? '' : 'disabled'}>
-<i class="fa fa-repeat"></i>
-</button>`)
+                <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_fitup_qc"
+                        title="QC returned piece to fitup at ${piece.fit_up_qc_date}, by ${piece.fit_up_qc_inspector.name}, Notes : ${piece.fit_up_qc_note}"
+                        ${piece.fit_up_date ? '' : 'disabled'}>
+                <i class="fa fa-repeat"></i>
+                </button>`)
         }
         return fieldsArr;
     }
@@ -49,24 +49,24 @@
                    title="Completed At ${piece.welding_date} By: ${piece.welding_user.name} in Area: ${piece.welding_area.code}"></i>`)
         } else if ((piece.fit_up_qc_status_id == 1) && !piece.welding_date) {
             fieldsArr.push(`
-<button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_welding_complete">
-    <i class="fa fa-check"></i>
-</button>`)
+                <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_welding_complete">
+                    <i class="fa fa-check"></i>
+                </button>`)
         } else {
             fieldsArr.push(`
-<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-    <i class="fa fa-hourglass-half"></i>
-</button>`)
+                <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                    <i class="fa fa-hourglass-half"></i>
+                </button>`)
         }
 
         if (piece.welding_qc_status_id === null) {
             fieldsArr.push(piece.welding_date ? `
-<button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_welding_qc">
-    <i class="fa fa-check"></i>
-</button>` : `
-<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-    <i class="fa fa-hourglass-half"></i>
-</button>`)
+                <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_welding_qc">
+                    <i class="fa fa-check"></i>
+                </button>` : `
+                <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                    <i class="fa fa-hourglass-half"></i>
+                </button>`)
         } else if (piece.welding_qc_status_id == 1) {
             fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
                    title="QC Accepted at ${piece.welding_qc_date}, by ${piece.welding_qc_inspector.name}, Notes : ${piece.welding_qc_note}"></i>`)
@@ -75,17 +75,17 @@
                    title="QC Rejected at ${piece.welding_qc_date}, by ${piece.welding_qc_inspector.name}, Notes : ${piece.welding_qc_note}"></i>`)
         } else if (piece.welding_qc_status_id == 3) {
             fieldsArr.push(`
-<button data-piece_id="${piece.id}" class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_welding_qc"
-        title="QC put piece Onhold at ${piece.welding_qc_date}, by ${piece.welding_qc_inspector.name}, Notes : ${piece.welding_qc_note}">
-    <i class="fa fa-pause"></i>
-</button>`)
+                <button data-piece_id="${piece.id}" class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_welding_qc"
+                        title="QC put piece Onhold at ${piece.welding_qc_date}, by ${piece.welding_qc_inspector.name}, Notes : ${piece.welding_qc_note}">
+                    <i class="fa fa-pause"></i>
+                </button>`)
         } else if (piece.welding_qc_status_id == 4) {
             fieldsArr.push(`
-<button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_welding_qc"
-        title="QC returned piece to fitup at ${piece.welding_qc_date}, by ${piece.welding_qc_inspector.name}, Notes : ${piece.welding_qc_note}"
-        ${piece.welding_date ? '' : 'disabled'}>
-<i class="fa fa-repeat"></i>
-</button>`)
+                <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_welding_qc"
+                        title="QC returned piece to fitup at ${piece.welding_qc_date}, by ${piece.welding_qc_inspector.name}, Notes : ${piece.welding_qc_note}"
+                        ${piece.welding_date ? '' : 'disabled'}>
+                <i class="fa fa-repeat"></i>
+                </button>`)
         }
         return fieldsArr;
     }
@@ -93,31 +93,31 @@
     function getGalvanizationStatus(piece) {
         let fieldsArr = [];
         if (piece.is_galvanized) {
-//Galvanization Send check
+            //Galvanization Send check
             if (piece.galvanize_send_date) {
                 fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
                    title="Completed At ${piece.galvanize_send_date} By: ${piece.galvanize_send_user.name}"></i>`)
             } else if ((piece.welding_qc_status_id == 1) && !piece.galvanize_send_date) {
                 fieldsArr.push(`
-<button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_galvanize_send">
-    <i class="fa fa-check"></i>
-</button>`)
+                    <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_galvanize_send">
+                        <i class="fa fa-check"></i>
+                    </button>`)
             } else {
                 fieldsArr.push(`
-<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-    <i class="fa fa-hourglass-half"></i>
-</button>`)
+                    <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                        <i class="fa fa-hourglass-half"></i>
+                    </button>`)
             }
 
-//Galvanization Send QC check
+            //Galvanization Send QC check
             if (piece.galvanize_send_qc_status_id === null) {
                 fieldsArr.push(piece.galvanize_send_date ? `
-<button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_galvanize_send_qc">
-    <i class="fa fa-check"></i>
-</button>` : `
-<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-    <i class="fa fa-hourglass-half"></i>
-</button>`)
+                    <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_galvanize_send_qc">
+                        <i class="fa fa-check"></i>
+                    </button>` : `
+                    <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                        <i class="fa fa-hourglass-half"></i>
+                    </button>`)
             } else if (piece.galvanize_send_qc_status_id == 1) {
                 fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
                    title="QC Accepted at ${piece.galvanize_send_qc_date}, by ${piece.galvanize_send_qc_inspector.name}, Notes : ${piece.galvanize_send_qc_note}"></i>`)
@@ -126,17 +126,17 @@
                    title="QC Rejected at ${piece.galvanize_send_qc_date}, by ${piece.galvanize_send_qc_inspector.name}, Notes : ${piece.galvanize_send_qc_note}"></i>`)
             } else if (piece.galvanize_send_qc_status_id == 3) {
                 fieldsArr.push(`
-<button data-piece_id="${piece.id}" class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_galvanize_send_qc"
-        title="QC put piece Onhold at ${piece.galvanize_send_qc_date}, by ${piece.galvanize_send_qc_inspector.name}, Notes : ${piece.galvanize_send_qc_note}">
-    <i class="fa fa-pause"></i>
-</button>`)
+                    <button data-piece_id="${piece.id}" class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_galvanize_send_qc"
+                            title="QC put piece Onhold at ${piece.galvanize_send_qc_date}, by ${piece.galvanize_send_qc_inspector.name}, Notes : ${piece.galvanize_send_qc_note}">
+                        <i class="fa fa-pause"></i>
+                    </button>`)
             } else if (piece.galvanize_send_qc_status_id == 4) {
                 fieldsArr.push(`
-<button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_galvanize_send_qc"
-        title="QC returned piece to fitup at ${piece.galvanize_send_qc_date}, by ${piece.galvanize_send_qc_inspector.name}, Notes : ${piece.galvanize_send_qc_note}"
-        ${piece.galvanize_send_date ? '' : 'disabled'}>
-<i class="fa fa-repeat"></i>
-</button>`)
+                    <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_galvanize_send_qc"
+                            title="QC returned piece to fitup at ${piece.galvanize_send_qc_date}, by ${piece.galvanize_send_qc_inspector.name}, Notes : ${piece.galvanize_send_qc_note}"
+                            ${piece.galvanize_send_date ? '' : 'disabled'}>
+                    <i class="fa fa-repeat"></i>
+                    </button>`)
             }
 
 //Galvanization Receive check
@@ -145,25 +145,25 @@
                    title="Completed At ${piece.galvanize_receive_date} By: ${piece.galvanize_receive_user.name}"></i>`)
             } else if ((piece.galvanize_send_qc_status_id == 1) && !piece.galvanize_receive_date) {
                 fieldsArr.push(`
-<button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_galvanize_receive">
-    <i class="fa fa-check"></i>
-</button>`)
+                    <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_galvanize_receive">
+                        <i class="fa fa-check"></i>
+                    </button>`)
             } else {
                 fieldsArr.push(`
-<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-    <i class="fa fa-hourglass-half"></i>
-</button>`)
+                    <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                        <i class="fa fa-hourglass-half"></i>
+                    </button>`)
             }
 
-//Galvanization Receive QC check
+            //Galvanization Receive QC check
             if (piece.galvanize_receive_qc_status_id === null) {
                 fieldsArr.push(piece.galvanize_receive_date ? `
-<button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_galvanize_receive_qc">
-    <i class="fa fa-check"></i>
-</button>` : `
-<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-    <i class="fa fa-hourglass-half"></i>
-</button>`)
+                    <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_galvanize_receive_qc">
+                        <i class="fa fa-check"></i>
+                    </button>` : `
+                    <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                        <i class="fa fa-hourglass-half"></i>
+                    </button>`)
             } else if (piece.galvanize_receive_qc_status_id == 1) {
                 fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
                    title="QC Accepted at ${piece.galvanize_receive_qc_date}, by ${piece.galvanize_receive_qc_inspector.name}, Notes : ${piece.galvanize_receive_qc_note}"></i>`)
@@ -172,17 +172,17 @@
                    title="QC Rejected at ${piece.galvanize_receive_qc_date}, by ${piece.galvanize_receive_qc_inspector.name}, Notes : ${piece.galvanize_receive_qc_note}"></i>`)
             } else if (piece.galvanize_receive_qc_status_id == 3) {
                 fieldsArr.push(`
-<button data-piece_id="${piece.id}" class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_galvanize_receive_qc"
-        title="QC put piece Onhold at ${piece.galvanize_receive_qc_date}, by ${piece.galvanize_receive_qc_inspector.name}, Notes : ${piece.galvanize_receive_qc_note}">
-    <i class="fa fa-pause"></i>
-</button>`)
+                    <button data-piece_id="${piece.id}" class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_galvanize_receive_qc"
+                            title="QC put piece Onhold at ${piece.galvanize_receive_qc_date}, by ${piece.galvanize_receive_qc_inspector.name}, Notes : ${piece.galvanize_receive_qc_note}">
+                        <i class="fa fa-pause"></i>
+                    </button>`)
             } else if (piece.galvanize_receive_qc_status_id == 4) {
                 fieldsArr.push(`
-<button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_galvanize_receive_qc"
-        title="QC returned piece to fitup at ${piece.galvanize_receive_qc_date}, by ${piece.galvanize_receive_qc_inspector.name}, Notes : ${piece.galvanize_receive_qc_note}"
-        ${piece.galvanize_receive_date ? '' : 'disabled'}>
-<i class="fa fa-repeat"></i>
-</button>`)
+                    <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_galvanize_receive_qc"
+                            title="QC returned piece to fitup at ${piece.galvanize_receive_qc_date}, by ${piece.galvanize_receive_qc_inspector.name}, Notes : ${piece.galvanize_receive_qc_note}"
+                            ${piece.galvanize_receive_date ? '' : 'disabled'}>
+                    <i class="fa fa-repeat"></i>
+                    </button>`)
             }
         } else {
             fieldsArr.push(`<i class="fa fa-times-circle fa-2x text-danger" title="Painting is not required"></i>`);
@@ -196,31 +196,31 @@
     function getPaintingStatus(piece) {
         let fieldsArr = [];
         if (piece.is_painted) {
-//Painting check
+            //Painting check
             if (piece.paint_date) {
                 fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
                    title="Completed At ${piece.paint_date} By: ${piece.paint_user.name}"></i>`)
             } else if ((piece.galvanize_receive_qc_status_id == 1 || (piece.welding_qc_status_id == 1) && !piece.is_galvanized) && !piece.paint_date) {
                 fieldsArr.push(`
-<button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_paint_complete">
-    <i class="fa fa-check"></i>
-</button>`)
+                    <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_paint_complete">
+                        <i class="fa fa-check"></i>
+                    </button>`)
             } else {
                 fieldsArr.push(`
-<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-    <i class="fa fa-hourglass-half"></i>
-</button>`)
+                    <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                        <i class="fa fa-hourglass-half"></i>
+                    </button>`)
             }
 
-//Painting QC check
+            //Painting QC check
             if (piece.paint_qc_status_id === null) {
                 fieldsArr.push(piece.paint_date ? `
-<button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_paint_qc">
-    <i class="fa fa-check"></i>
-</button>` : `
-<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-    <i class="fa fa-hourglass-half"></i>
-</button>`)
+                    <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_paint_qc">
+                        <i class="fa fa-check"></i>
+                    </button>` : `
+                    <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                        <i class="fa fa-hourglass-half"></i>
+                    </button>`)
             } else if (piece.paint_qc_status_id == 1) {
                 fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
                    title="QC Accepted at ${piece.paint_qc_date}, by ${piece.paint_qc_inspector.name}, Notes : ${piece.paint_qc_note}"></i>`)
@@ -229,17 +229,17 @@
                    title="QC Rejected at ${piece.paint_qc_date}, by ${piece.paint_qc_inspector.name}, Notes : ${piece.paint_qc_note}"></i>`)
             } else if (piece.paint_qc_status_id == 3) {
                 fieldsArr.push(`
-<button data-piece_id="${piece.id}" class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_paint_qc"
-        title="QC put piece Onhold at ${piece.paint_qc_date}, by ${piece.paint_qc_inspector.name}, Notes : ${piece.paint_qc_note}">
-    <i class="fa fa-pause"></i>
-</button>`)
+                    <button data-piece_id="${piece.id}" class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_paint_qc"
+                            title="QC put piece Onhold at ${piece.paint_qc_date}, by ${piece.paint_qc_inspector.name}, Notes : ${piece.paint_qc_note}">
+                        <i class="fa fa-pause"></i>
+                    </button>`)
             } else if (piece.paint_qc_status_id == 4) {
                 fieldsArr.push(`
-<button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_paint_qc"
-        title="QC returned piece to fitup at ${piece.paint_qc_date}, by ${piece.paint_qc_inspector.name}, Notes : ${piece.paint_qc_note}"
-        ${piece.paint_date ? '' : 'disabled'}>
-<i class="fa fa-repeat"></i>
-</button>`)
+                    <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_paint_qc"
+                            title="QC returned piece to fitup at ${piece.paint_qc_date}, by ${piece.paint_qc_inspector.name}, Notes : ${piece.paint_qc_note}"
+                            ${piece.paint_date ? '' : 'disabled'}>
+                    <i class="fa fa-repeat"></i>
+                    </button>`)
             }
 
         } else {
@@ -262,14 +262,14 @@
             ) && !piece.shipping_date
         ) {
             fieldsArr.push(`
-<button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_shipping_received">
-    <i class="fa fa-check"></i>
-</button>`)
+                <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_shipping_received">
+                    <i class="fa fa-check"></i>
+                </button>`)
         } else {
             fieldsArr.push(`
-<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-    <i class="fa fa-hourglass-half"></i>
-</button>`)
+                <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                    <i class="fa fa-hourglass-half"></i>
+                </button>`)
         }
         return fieldsArr;
     }
@@ -281,25 +281,25 @@
                    title="Delivered  At ${piece.delivery_date} By: ${piece.delivery_user.name}"></i>`)
         } else if (piece.shipping_date && !piece.delivery_date) {
             fieldsArr.push(`
-<button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_delivery_complete">
-    <i class="fa fa-check"></i>
-</button>`)
+                <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_delivery_complete">
+                    <i class="fa fa-check"></i>
+                </button>`)
         } else {
             fieldsArr.push(`
-<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-    <i class="fa fa-hourglass-half"></i>
-</button>`)
+                <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                    <i class="fa fa-hourglass-half"></i>
+                </button>`)
         }
 
-//Delivery QC check
+        //Delivery QC check
         if (piece.delivery_qc_status_id === null) {
             fieldsArr.push(piece.delivery_date ? `
-<button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_delivery_qc">
-    <i class="fa fa-check"></i>
-</button>` : `
-<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-    <i class="fa fa-hourglass-half"></i>
-</button>`)
+                <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_delivery_qc">
+                    <i class="fa fa-check"></i>
+                </button>` : `
+                <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                    <i class="fa fa-hourglass-half"></i>
+                </button>`)
         } else if (piece.delivery_qc_status_id == 1) {
             fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
                    title="QC Accepted at ${piece.delivery_qc_date}, by ${piece.delivery_qc_inspector.name}, Notes : ${piece.delivery_qc_note}"></i>`)
@@ -308,17 +308,17 @@
                    title="QC Rejected at ${piece.delivery_qc_date}, by ${piece.delivery_qc_inspector.name}, Notes : ${piece.delivery_qc_note}"></i>`)
         } else if (piece.delivery_qc_status_id == 3) {
             fieldsArr.push(`
-<button data-piece_id="${piece.id}" class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_delivery_qc"
-        title="QC put piece Onhold at ${piece.delivery_qc_date}, by ${piece.delivery_qc_inspector.name}, Notes : ${piece.delivery_qc_note}">
-    <i class="fa fa-pause"></i>
-</button>`)
+                <button data-piece_id="${piece.id}" class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_delivery_qc"
+                        title="QC put piece Onhold at ${piece.delivery_qc_date}, by ${piece.delivery_qc_inspector.name}, Notes : ${piece.delivery_qc_note}">
+                    <i class="fa fa-pause"></i>
+                </button>`)
         } else if (piece.delivery_qc_status_id == 4) {
             fieldsArr.push(`
-<button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_delivery_qc"
-        title="QC returned piece to fitup at ${piece.delivery_qc_date}, by ${piece.delivery_qc_inspector.name}, Notes : ${piece.delivery_qc_note}"
-        ${piece.delivery_date ? '' : 'disabled'}>
-<i class="fa fa-repeat"></i>
-</button>`)
+                <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_delivery_qc"
+                        title="QC returned piece to fitup at ${piece.delivery_qc_date}, by ${piece.delivery_qc_inspector.name}, Notes : ${piece.delivery_qc_note}"
+                        ${piece.delivery_date ? '' : 'disabled'}>
+                <i class="fa fa-repeat"></i>
+                </button>`)
         }
         return fieldsArr;
     }
@@ -330,49 +330,49 @@
                    title="Returned At ${piece.return_date} By: ${piece.return_user ? piece.return_user.name : ''}"></i>`)
         } else if (piece.delivery_qc_status_id == 1 && !piece.return_date) {
             fieldsArr.push(`
-<button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_return_complete">
-    <i class="fa fa-check"></i>
-</button>`)
+                <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_return_complete">
+                    <i class="fa fa-check"></i>
+                </button>`)
         } else {
             fieldsArr.push(`
-<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-    <i class="fa fa-hourglass-half"></i>
-</button>`)
+                <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                    <i class="fa fa-hourglass-half"></i>
+                </button>`)
         }
 
-//Return QC check
+        //Return QC check
         if (piece.return_qc_status_id === null) {
             fieldsArr.push(piece.return_date && piece.return_by ? `
-<button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_return_qc">
-    <i class="fa fa-check"></i>
-</button>` : `
-<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-    <i class="fa fa-hourglass-half"></i>
-</button>`)
+                <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_return_qc">
+                    <i class="fa fa-check"></i>
+                </button>` : `
+                <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                    <i class="fa fa-hourglass-half"></i>
+                </button>`)
         } else if (piece.return_qc_status_id == 1) {
             fieldsArr.push(piece.return_by ? `
-<button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_return_qc">
-    <i class="fa fa-check"></i>
-</button>` : `
-<button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-    <i class="fa fa-check-circle "></i>
-</button>`)
+                <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_return_qc">
+                    <i class="fa fa-check"></i>
+                </button>` : `
+                <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                    <i class="fa fa-check-circle "></i>
+                </button>`)
         } else if (piece.return_qc_status_id == 2) {
             fieldsArr.push(`<i class="fa fa-times-circle fa-2x text-danger"
                    title="QC Rejected at ${piece.return_qc_date}, by ${piece.return_qc_inspector.name}, Notes : ${piece.return_qc_note}"></i>`)
         } else if (piece.return_qc_status_id == 3) {
             fieldsArr.push(`
-<button data-piece_id="${piece.id}" class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_return_qc"
-        title="QC put piece Onhold at ${piece.return_qc_date}, by ${piece.return_qc_inspector.name}, Notes : ${piece.return_qc_note}">
-    <i class="fa fa-pause"></i>
-</button>`)
+                <button data-piece_id="${piece.id}" class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_return_qc"
+                        title="QC put piece Onhold at ${piece.return_qc_date}, by ${piece.return_qc_inspector.name}, Notes : ${piece.return_qc_note}">
+                    <i class="fa fa-pause"></i>
+                </button>`)
         } else if (piece.return_qc_status_id == 4) {
             fieldsArr.push(`
-<button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_return_qc"
-        title="QC returned piece to fitup at ${piece.return_qc_date}, by ${piece.return_qc_inspector.name}, Notes : ${piece.return_qc_note}"
-        ${piece.return_date ? '' : 'disabled'}>
-<i class="fa fa-repeat"></i>
-</button>`)
+                <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_return_qc"
+                        title="QC returned piece to fitup at ${piece.return_qc_date}, by ${piece.return_qc_inspector.name}, Notes : ${piece.return_qc_note}"
+                        ${piece.return_date ? '' : 'disabled'}>
+                <i class="fa fa-repeat"></i>
+                </button>`)
         }
         return fieldsArr;
     }

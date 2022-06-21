@@ -308,8 +308,9 @@ class PiecesController extends Controller
                     break;
                 case 'delivery':
                     if(empty($piece->delivery_date) && $piece->shipping_date){
-                        $piece->delivery_date  = Carbon::now()->toDateTimeString();
-                        $piece->delivery_by    = Auth::id();
+                        $piece->delivery_date   = Carbon::now()->toDateTimeString();
+                        $piece->delivery_by     = Auth::id();
+                        $piece->status_id       = Status::where('name','Delivery')->first()->id;
                     }else{
                         $data=[
                             'success'   => false,
