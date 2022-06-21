@@ -379,8 +379,8 @@
 
     $(document).ready(function(){
         $('body').on('click', 'button.btn_fitup_complete,button.btn_welding_complete,button.btn_galvanize_send,button.btn_galvanize_receive,button.btn_paint_complete,button.btn_shipping_received,button.btn_delivery_complete,button.btn_return_complete', function () {
-            let actionType = '';
-            let piece_id = $(this).data('piece_id');
+            let actionType  = '';
+            let piece_id    = $(this).data('piece_id');
             if ($(this).hasClass('btn_fitup_complete')) {
                 actionType = 'fitup';
             } else if ($(this).hasClass('btn_welding_complete')) {
@@ -398,6 +398,13 @@
             } else if ($(this).hasClass('btn_return_complete')) {
                 actionType = 'return';
             }
+            let dataObject = {
+                id      : piece_id,
+                action  : actionType
+            }
+            if($('#piece_table').length===0){
+                dataObject.status_id   = localStorage.getItem('status_id')
+            }
             $.ajax({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -405,11 +412,7 @@
                 url: "{{ route('pieces.completeAction')}}",
                 dataType: 'json',
                 type: 'POST',
-                data: {
-                    id: piece_id,
-                    action: actionType,
-                    status_id: localStorage.getItem('status_id')
-                },
+                data: dataObject,
                 beforeSend: function () {
                     blockElement($('body'));
                 },
@@ -459,13 +462,15 @@
         });
 
         $('button#btn_submit_inspect_action').click(function () {
-            dataObj = {
+            let dataObj = {
                 id: $('input#inscpect_piece_id').val(),
                 action: $('input#inscpect_action').val(),
-                status_id: localStorage.getItem('status_id'),
                 inspection: $('select#sel_inspect_status').val(),
                 qc_status_notes: $('#qc_status_notes').val()
             };
+            if($('#piece_table').length===0){
+                dataObject.status_id   = localStorage.getItem('status_id')
+            }
             $.ajax({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
