@@ -1,6 +1,6 @@
-@extends('production::layouts.master')
+@extends('layouts.main')
 
-@section('content')
+@section('pageContent')
     <h1>Hello World</h1>
 
     <p>
