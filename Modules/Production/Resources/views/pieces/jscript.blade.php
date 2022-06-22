@@ -506,5 +506,11 @@
                 }
             });
         });
+
+        $('body').on('click', function (e) {
+            if((!$(e.target).hasClass('btn_options_popover')) &&(!$(e.target).parents('.btn_options_popover').length) && !$(e.target).hasClass('popover-content')){
+                $('button.btn_options_popover').popover('hide');
+            }
+        });
     });
 </script>
