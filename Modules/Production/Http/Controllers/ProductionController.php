@@ -16,7 +16,7 @@ class ProductionController extends Controller
     public function index()
     {
         $pageTitle  = "Production Dashboard";
-        $jobData    = Job::withCount('zones.buildings.pieceMarks.pieces')->get();
+        $jobData    = Job::with('zones.buildings.pieceMarks.pieces')->get();
         dd($jobData);
         return view('production::index',compact('pageTitle'));
     }
