@@ -41,8 +41,30 @@ class ProductionServiceProvider extends ServiceProvider
 
             switch ( $this->app->request->action ){
                 case 'fitup':
-                       $piecehistory ->action_type        = "Piece Fitup Checked";
-                       $piecehistory ->action_description = "Piece Fitup Checked";
+                    if($inspection){
+                        switch ($inspection)
+                        {
+                            case '1' :
+                                $piecehistory ->action_type        = "Piece Fitup QC ";
+                                $piecehistory ->action_description = "Piece Fitup QC Status Accept";
+                                break;
+                            case '2' :
+                                $piecehistory ->action_type        = "Piece Fitup QC ";
+                                $piecehistory ->action_description = "Piece Fitup QC Status Rejected";
+                                break;
+                            case '3' :
+                                $piecehistory ->action_type        = "Piece Fitup QC ";
+                                $piecehistory ->action_description = "Piece Fitup QC Status On Hold";
+                                break;
+                            case '4' :
+                                $piecehistory ->action_type        = "Piece Fitup QC ";
+                                $piecehistory ->action_description = "Piece Fitup QC Status ReWork";
+                                break;
+                        }
+                    }else{
+                        $piecehistory ->action_type        = "Piece Fitup Checked";
+                        $piecehistory ->action_description = "Piece Fitup Checked";
+                    }
                     break;
                 case 'welding':
                       $piecehistory ->action_type         = "Piece Welding Checked";
@@ -78,27 +100,6 @@ class ProductionServiceProvider extends ServiceProvider
                     break;
             }
             switch ( $this->app->request->action){
-                case 'fitup':
-                    switch ($inspection )
-                    {
-                        case '1' :
-                            $piecehistory ->action_type        = "Piece Fitup QC ";
-                            $piecehistory ->action_description = "Piece Fitup QC Status Accept";
-                            break;
-                            case '2' :
-                            $piecehistory ->action_type        = "Piece Fitup QC ";
-                            $piecehistory ->action_description = "Piece Fitup QC Status Rejected";
-                            break;
-                            case '3' :
-                            $piecehistory ->action_type        = "Piece Fitup QC ";
-                            $piecehistory ->action_description = "Piece Fitup QC Status On Hold";
-                            break;
-                            case '4' :
-                            $piecehistory ->action_type        = "Piece Fitup QC ";
-                            $piecehistory ->action_description = "Piece Fitup QC Status ReWork";
-                            break;
-                    }
-                    break;
                 case 'welding':
                     switch ($inspection )
                     {
