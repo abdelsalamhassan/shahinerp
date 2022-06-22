@@ -34,11 +34,10 @@ class ProductionServiceProvider extends ServiceProvider
 
         Piece::saved(function ($piece ) {
             $piecehistory                    = new Log();
-//            $status                          = $this->app->request->status_id;
             $inspection                      = $this->app->request->inspection;
             $piecehistory ->loggable_id      = $piece->id;
             $piecehistory ->loggable_type    = 'Piece';
-
+            $piece_exist = Piece::findOrFail($piece->id);
             switch ( $this->app->request->action ){
                 case 'fitup':
                     if($inspection){
@@ -62,66 +61,42 @@ class ProductionServiceProvider extends ServiceProvider
                                 break;
                         }
                     }else{
-                        $piecehistory ->action_type        = "Piece Fitup Checked";
-                        $piecehistory ->action_description = "Piece Fitup Checked";
+                        $piecehistory ->action_type        = "Piece Fitup Completed";
+                        $piecehistory ->action_description = "Piece Fitup Completed";
                     }
                     break;
                 case 'welding':
-                      $piecehistory ->action_type         = "Piece Welding Checked";
-                      $piecehistory ->action_description  = "Piece Welding Checked";
-                    break;
-                case 'galvanization_send':
-                      $piecehistory ->action_type         = "Piece Send Galvanization Checked";
-                      $piecehistory ->action_description  = "Piece Send Galvanization Checked";
-                    break;
-                case 'galvanization_receive':
-                      $piecehistory ->action_type         = "Receive Piece  Galvanization Checked";
-                      $piecehistory ->action_description  = "Receive Piece After Galvanization Checked";
-                    break;
-                case 'paint':
-                      $piecehistory ->action_type         = "Piece Paint Checked";
-                      $piecehistory ->action_description  = "Piece Paint Checked";
-                    break;
-                case 'shipping':
-                      $piecehistory ->action_type         = "Piece Shipping Checked";
-                      $piecehistory ->action_description  = "Piece Shipping Checked";
-                    break;
-                case 'delivery':
-                      $piecehistory ->action_type         = "Piece Delivery Checked";
-                      $piecehistory ->action_description  = "Piece Delivery Checked";
-                    break;
-                case 'return':
-                      $piecehistory ->action_type         = "Piece Returned Checked";
-                      $piecehistory ->action_description  = "Piece Returned Checked";
-                    break;
-                default:
-                     $piecehistory ->action_type           = "Add New Piece";
-                     $piecehistory ->action_description    = "Add New Piece";
-                    break;
-            }
-            switch ( $this->app->request->action){
-                case 'welding':
-                    switch ($inspection )
+                    if ($inspection)
                     {
-                        case '1' :
-                            $piecehistory ->action_type        = "Piece Welding QC ";
-                            $piecehistory ->action_description = "Piece Welding QC Status Accept";
-                            break;
-                        case '2' :
-                            $piecehistory ->action_type        = "Piece Welding QC ";
-                            $piecehistory ->action_description = "Piece Welding QC Status Rejected";
-                            break;
-                        case '3' :
-                            $piecehistory ->action_type        = "Piece Welding QC ";
-                            $piecehistory ->action_description = "Piece Welding QC Status On Hold";
-                            break;
-                        case '4' :
-                            $piecehistory ->action_type        = "Piece Welding QC ";
-                            $piecehistory ->action_description = "Piece Welding QC Status ReWork";
-                            break;
+                        switch ($inspection )
+                        {
+                            case '1' :
+                                $piecehistory ->action_type        = "Piece Welding QC ";
+                                $piecehistory ->action_description = "Piece Welding QC Status Accept";
+                                break;
+                            case '2' :
+                                $piecehistory ->action_type        = "Piece Welding QC ";
+                                $piecehistory ->action_description = "Piece Welding QC Status Rejected";
+                                break;
+                            case '3' :
+                                $piecehistory ->action_type        = "Piece Welding QC ";
+                                $piecehistory ->action_description = "Piece Welding QC Status On Hold";
+                                break;
+                            case '4' :
+                                $piecehistory ->action_type        = "Piece Welding QC ";
+                                $piecehistory ->action_description = "Piece Welding QC Status ReWork";
+                                break;
+                        }
+
+                    }else
+                    {
+                        $piecehistory ->action_type         = "Piece Welding Completed";
+                        $piecehistory ->action_description  = "Piece Welding Completed";
                     }
                     break;
                 case 'galvanization_send':
+                if ($inspection)
+                {
                     switch ($inspection )
                     {
                         case '1' :
@@ -141,111 +116,167 @@ class ProductionServiceProvider extends ServiceProvider
                             $piecehistory ->action_description = "Piece Send Galvanization QC Status ReWork";
                             break;
                     }
+                }else
+                {
+                    $piecehistory ->action_type         = "Piece Send Galvanization Completed";
+                    $piecehistory ->action_description  = "Piece Send Galvanization Completed";
+                }
                     break;
                 case 'galvanization_receive':
-                    switch ($inspection )
+                    if ($inspection)
                     {
-                        case '1' :
-                            $piecehistory ->action_type        = "Receive Piece  Galvanization QC ";
-                            $piecehistory ->action_description = "Receive Piece  Galvanization QC Status Accept";
-                            break;
-                        case '2' :
-                            $piecehistory ->action_type        = "Piece Send Galvanization  QC ";
-                            $piecehistory ->action_description = "Piece Send GalvanizationQC Status Rejected";
-                            break;
-                        case '3' :
-                            $piecehistory ->action_type        = "Receive Piece  Galvanization  QC ";
-                            $piecehistory ->action_description = "Receive Piece  GalvanizationQC Status On Hold";
-                            break;
-                        case '4' :
-                            $piecehistory ->action_type        = "Receive Piece  Galvanization QC ";
-                            $piecehistory ->action_description = "Receive Piece  Galvanization QC Status ReWork";
-                            break;
+                        switch ($inspection )
+                        {
+                            case '1' :
+                                $piecehistory ->action_type        = "Receive Piece  Galvanization QC ";
+                                $piecehistory ->action_description = "Receive Piece  Galvanization QC Status Accept";
+                                break;
+                            case '2' :
+                                $piecehistory ->action_type        = "Piece Send Galvanization  QC ";
+                                $piecehistory ->action_description = "Piece Send GalvanizationQC Status Rejected";
+                                break;
+                            case '3' :
+                                $piecehistory ->action_type        = "Receive Piece  Galvanization  QC ";
+                                $piecehistory ->action_description = "Receive Piece  GalvanizationQC Status On Hold";
+                                break;
+                            case '4' :
+                                $piecehistory ->action_type        = "Receive Piece  Galvanization QC ";
+                                $piecehistory ->action_description = "Receive Piece  Galvanization QC Status ReWork";
+                                break;
+                        }
+
+                    }else
+                    {
+                        $piecehistory ->action_type         = "Receive Piece  Galvanization Completed";
+                        $piecehistory ->action_description  = "Receive Piece After Galvanization Completed";
                     }
                     break;
                 case 'paint':
-                    switch ($inspection )
+                    if ($inspection)
                     {
-                        case '1' :
-                            $piecehistory ->action_type        = "Piece Paint QC ";
-                            $piecehistory ->action_description = "Piece Paint QC Status Accept";
-                            break;
-                        case '2' :
-                            $piecehistory ->action_type        = "Piece Paint QC ";
-                            $piecehistory ->action_description = "Piece Paint Status Rejected";
-                            break;
-                        case '3' :
-                            $piecehistory ->action_type        = "Piece Paint QC ";
-                            $piecehistory ->action_description = "Piece Paint QC Status On Hold";
-                            break;
-                        case '4' :
-                            $piecehistory ->action_type        = "Piece Paint  QC ";
-                            $piecehistory ->action_description = "Piece Paint QC Status ReWork";
-                            break;
+                        switch ($inspection )
+                        {
+                            case '1' :
+                                $piecehistory ->action_type        = "Piece Paint QC ";
+                                $piecehistory ->action_description = "Piece Paint QC Status Accept";
+                                break;
+                            case '2' :
+                                $piecehistory ->action_type        = "Piece Paint QC ";
+                                $piecehistory ->action_description = "Piece Paint Status Rejected";
+                                break;
+                            case '3' :
+                                $piecehistory ->action_type        = "Piece Paint QC ";
+                                $piecehistory ->action_description = "Piece Paint QC Status On Hold";
+                                break;
+                            case '4' :
+                                $piecehistory ->action_type        = "Piece Paint  QC ";
+                                $piecehistory ->action_description = "Piece Paint QC Status ReWork";
+                                break;
+                        }
+
+                    }else
+                    {
+                        $piecehistory ->action_type         = "Piece Paint Completed";
+                        $piecehistory ->action_description  = "Piece Paint Completed";
                     }
                     break;
-                    case 'shipping':
-                    switch ($inspection )
+                case 'shipping':
+                    if ($inspection)
                     {
-                        case '1' :
-                            $piecehistory ->action_type        = "Piece Shipping QC ";
-                            $piecehistory ->action_description = "Piece Shipping QC Status Accept";
-                            break;
-                        case '2' :
-                            $piecehistory ->action_type        = "Piece Shipping QC ";
-                            $piecehistory ->action_description = "Piece Shipping Status Rejected";
-                            break;
-                        case '3' :
-                            $piecehistory ->action_type        = "Piece Shipping QC ";
-                            $piecehistory ->action_description = "Piece Shipping QC Status On Hold";
-                            break;
-                        case '4' :
-                            $piecehistory ->action_type        = "Piece Shipping  QC ";
-                            $piecehistory ->action_description = "Piece Shipping QC Status ReWork";
-                            break;
+                        switch ($inspection )
+                        {
+                            case '1' :
+                                $piecehistory ->action_type        = "Piece Shipping QC ";
+                                $piecehistory ->action_description = "Piece Shipping QC Status Accept";
+                                break;
+                            case '2' :
+                                $piecehistory ->action_type        = "Piece Shipping QC ";
+                                $piecehistory ->action_description = "Piece Shipping Status Rejected";
+                                break;
+                            case '3' :
+                                $piecehistory ->action_type        = "Piece Shipping QC ";
+                                $piecehistory ->action_description = "Piece Shipping QC Status On Hold";
+                                break;
+                            case '4' :
+                                $piecehistory ->action_type        = "Piece Shipping  QC ";
+                                $piecehistory ->action_description = "Piece Shipping QC Status ReWork";
+                                break;
+                        }
+
+                    }else
+                    {
+                        $piecehistory ->action_type         = "Piece Shipping Completed";
+                        $piecehistory ->action_description  = "Piece Shipping Completed";
                     }
                     break;
                 case 'delivery':
-                    switch ($inspection )
+                    if ($inspection)
                     {
-                        case '1' :
-                            $piecehistory ->action_type        = "Piece Delivery QC ";
-                            $piecehistory ->action_description = "Piece Delivery QC Status Accept";
-                            break;
-                        case '2' :
-                            $piecehistory ->action_type        = "Piece Delivery QC ";
-                            $piecehistory ->action_description = "Piece Delivery Rejected";
-                            break;
-                        case '3' :
-                            $piecehistory ->action_type        = "Piece Delivery QC ";
-                            $piecehistory ->action_description = "Piece Delivery QC Status On Hold";
-                            break;
-                        case '4' :
-                            $piecehistory ->action_type        = "Piece Delivery  QC ";
-                            $piecehistory ->action_description = "Piece Delivery QC Status ReWork";
-                            break;
+                        switch ($inspection )
+                        {
+                            case '1' :
+                                $piecehistory ->action_type        = "Piece Delivery QC ";
+                                $piecehistory ->action_description = "Piece Delivery QC Status Accept";
+                                break;
+                            case '2' :
+                                $piecehistory ->action_type        = "Piece Delivery QC ";
+                                $piecehistory ->action_description = "Piece Delivery Rejected";
+                                break;
+                            case '3' :
+                                $piecehistory ->action_type        = "Piece Delivery QC ";
+                                $piecehistory ->action_description = "Piece Delivery QC Status On Hold";
+                                break;
+                            case '4' :
+                                $piecehistory ->action_type        = "Piece Delivery  QC ";
+                                $piecehistory ->action_description = "Piece Delivery QC Status ReWork";
+                                break;
+                        }
+
+                    }else
+                    {
+                        $piecehistory ->action_type         = "Piece Delivery Completed";
+                        $piecehistory ->action_description  = "Piece Delivery Completed";
                     }
                     break;
                 case 'return':
-                    switch ($inspection )
+                    if ($inspection)
                     {
-                        case '1' :
-                            $piecehistory ->action_type        = "Piece Returned QC ";
-                            $piecehistory ->action_description = "Piece Returned QC Status Accept";
-                            break;
-                        case '2' :
-                            $piecehistory ->action_type        = "Piece Returned QC ";
-                            $piecehistory ->action_description = "Piece Returned Rejected";
-                            break;
-                        case '3' :
-                            $piecehistory ->action_type        = "Piece Returned QC ";
-                            $piecehistory ->action_description = "Piece Returned QC Status On Hold";
-                            break;
-                        case '4' :
-                            $piecehistory ->action_type        = "Piece Returned  QC ";
-                            $piecehistory ->action_description = "Piece Returned QC Status ReWork";
-                            break;
+                        switch ($inspection )
+                        {
+                            case '1' :
+                                $piecehistory ->action_type        = "Piece Returned QC ";
+                                $piecehistory ->action_description = "Piece Returned QC Status Accept";
+                                break;
+                            case '2' :
+                                $piecehistory ->action_type        = "Piece Returned QC ";
+                                $piecehistory ->action_description = "Piece Returned Rejected";
+                                break;
+                            case '3' :
+                                $piecehistory ->action_type        = "Piece Returned QC ";
+                                $piecehistory ->action_description = "Piece Returned QC Status On Hold";
+                                break;
+                            case '4' :
+                                $piecehistory ->action_type        = "Piece Returned  QC ";
+                                $piecehistory ->action_description = "Piece Returned QC Status ReWork";
+                                break;
+                        }
+
+                    }else
+                    {
+                        $piecehistory ->action_type         = "Piece Returned Completed";
+                        $piecehistory ->action_description  = "Piece Returned Completed";
                     }
+                    break;
+                default:
+              if ($piece_exist){
+                  $piecehistory ->action_type           = "Edit Piece";
+                  $piecehistory ->action_description    = "Edit Piece";
+              }
+                else
+                {
+                    $piecehistory ->action_type           = "Add New Piece";
+                    $piecehistory ->action_description    = "Add New Piece";
+                }
                     break;
             }
             $piecehistory ->action_date                    = Carbon::now()->toDateTimeString();
