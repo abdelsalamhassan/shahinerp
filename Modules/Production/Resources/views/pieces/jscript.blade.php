@@ -469,7 +469,7 @@
                 qc_status_notes: $('#qc_status_notes').val()
             };
             if($('#piece_table').length===0){
-                dataObject.status_id   = localStorage.getItem('status_id')
+                dataObj.status_id   = localStorage.getItem('status_id')
             }
             $.ajax({
                 headers: {
