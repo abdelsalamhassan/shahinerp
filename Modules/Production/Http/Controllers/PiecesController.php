@@ -577,4 +577,12 @@ class PiecesController extends Controller
         $qc_statuses    = QcStatus::all();
         return view('production::pieces.track',compact('pageTitle','qc_statuses'));
     }
+    public function getPieceLogs(Request $request)
+    {
+        $request->validate([
+            'id'=>'required|integer|exists:pieces'
+        ]);
+        $piece = Piece::find($request->id);
+        return response()->json($piece->logs);
+    }
 }

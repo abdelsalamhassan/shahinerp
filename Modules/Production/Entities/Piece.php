@@ -183,4 +183,7 @@ class Piece extends Model
         return $this->belongsTo(User::class,'return_qc_by');
     }
 
+    public function logs(){
+        return $this->hasMany(log::class,'loggable_id');
+    }
 }

@@ -198,6 +198,28 @@
                             </tbody>
                         </table>
                     </div>
+                    <div class="modal-body">
+                        <table id="piece_history_table" class="table table-condensed table-hover table-bordered display txt-center" style="width: 100%;" >
+                            <tbody>
+                                <tr>
+                                    <th class="bg-primary txt-light">{{__('Barcode')}}</th>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <th class="bg-primary txt-light">{{__('Action Type')}}</th>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <th class="bg-primary txt-light">{{__('Action Date')}}</th>
+                                    <td></td>
+                                </tr>
+                                <tr>
+                                    <th class="bg-primary txt-light">{{__('Action Description')}}</th>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                     <hr class="light-grey-hr" />
                     <div class="modal-footer">
                         <button type="button" class="btn btn-primary" data-dismiss="modal">OK</button>
@@ -348,6 +370,31 @@
                 });
             });
 
+            $('body').on('click' , 'button.get_logs_btn',function(){
+                let piece_id    = $(this).data('piece_id');
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{route('pieces.logs')}}",
+                    dataType: 'json',
+                    type: 'POST',
+                    data: {
+                        id: piece_id,
+                    },
+
+                    success: function(res) {
+                        $.each(res, function(key, value) {
+                                value: value.id;
+                                text: value.action_type
+                        });
+                    },
+                    error: function() {
+                        showError('error','Unexpected error occurred');
+                    },
+                });
+            });
+
             var vSettingsPopover ={
                 html        : true,
                 selector    : 'button.btn_options_popover',
@@ -493,7 +540,7 @@
                                 )">
                                     <i class="fa fa-info-circle"></i>
                                 </button>
-                                <button type="button" class="btn btn-default btn-icon-anim btn-square btn-xsm" title="Piece History" onclick="">
+                                <button data-piece_id="${pieces[idx].id}" type="button" class="btn btn-default btn-icon-anim btn-square btn-xsm get_logs_btn" title="Piece History">
                                     <i class="fa fa-history"></i>
                                 </button>
                             </div>`
@@ -513,6 +560,14 @@
             $('table#piece_details_table tbody tr:eq(3) td').html(length);
             $('table#piece_details_table tbody tr:eq(4) td').html(area);
             $('table#piece_details_table tbody tr:eq(5) td').html(weight);
+            $('button.btn_options_popover').popover('hide');
+            $('div#piece_details_modal').modal();
+        }
+        function showPieceHistory(barcode,actionType,actionDate,actionDescription) {
+            $('table#piece_history_table tbody tr:eq(0) td').html(barcode);
+            $('table#piece_history_table tbody tr:eq(1) td').html(actionType);
+            $('table#piece_history_table tbody tr:eq(2) td').html(actionDate);
+            $('table#piece_history_table tbody tr:eq(3) td').html(actionDescription);
             $('button.btn_options_popover').popover('hide');
             $('div#piece_details_modal').modal();
         }
