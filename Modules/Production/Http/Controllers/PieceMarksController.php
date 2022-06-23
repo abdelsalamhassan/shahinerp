@@ -6,7 +6,9 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\Rule;
 use Modules\Production\Entities\Building;
+use Modules\Production\Entities\Piece;
 use Modules\Production\Entities\PieceMark;
 use Modules\Production\Entities\ProfileName;
 use Modules\Production\Entities\ProfileSize;
@@ -19,11 +21,13 @@ class PieceMarksController extends Controller
      */
     public function index()
     {
+        $pageTitle     = "Piece Marks";
+        $pieceMarks    = PieceMark::all();
         $buildings     = Building::all();
         $profileNames  = ProfileName::all();
         $profileSizes  = ProfileSize::all();
 
-        return view('production::pieceMarks.index',compact('buildings','profileNames','profileSizes'));
+        return view('production::pieceMarks.index',compact('pageTitle','pieceMarks','buildings','profileNames','profileSizes'));
     }
 
     /**
@@ -47,7 +51,7 @@ class PieceMarksController extends Controller
             'profile_name_id'  => 'required|integer|exists:profile_names,id',
             'profile_size_id'  => 'required|integer|exists:profile_sizes,id',
             // 'piece_mark_name'  => 'required|string|unique:piece_marks,name',
-            'piece_mark_name'  => Rule::unique('piece_marks')->where(function ($query) {
+            'name'  => Rule::unique('piece_marks')->where(function ($query) use ($request) {
                 return $query->where('building_id', $request->building_id);
             }),
             'length'           => 'required|integer|min:1',
@@ -55,12 +59,11 @@ class PieceMarksController extends Controller
             'weight'           => 'required|numeric|min:1',
         ]);
 
-      
         $piecemark = new PieceMark();
         $piecemark ->building_id       = $request->building_id;
         $piecemark ->profile_name_id   = $request->profile_name_id;
         $piecemark ->profile_size_id   = $request->profile_size_id;
-        $piecemark -> name             = $request->piece_mark_name;
+        $piecemark -> name             = $request->name;
         $piecemark -> length           = $request->length;
         $piecemark -> area             = $request->area;
         $piecemark -> weight           = $request->weight;
@@ -89,9 +92,14 @@ class PieceMarksController extends Controller
      * @param int $id
      * @return Response
      */
-    public function edit($id)
+    public function edit($mark)
     {
-        return view('production::edit');
+        $pageTitle = "Edit Piece Mark";
+        $mark    = PieceMark::findOrFail($mark);
+        $buildings     = Building::all();
+        $profileNames  = ProfileName::all();
+        $profileSizes  = ProfileSize::all();
+        return view('production::pieceMarks.edit',compact('pageTitle','mark','buildings','profileNames','profileSizes'));
     }
 
     /**
@@ -100,9 +108,36 @@ class PieceMarksController extends Controller
      * @param int $id
      * @return Response
      */
-    public function update(Request $request, $id)
+    public function update(Request $request, $mark)
     {
-        //
+        $request->validate([
+            'building_id'      => 'required|integer|exists:buildings,id',
+            'profile_name_id'  => 'required|integer|exists:profile_names,id',
+            'profile_size_id'  => 'required|integer|exists:profile_sizes,id',
+            'name'  => Rule::unique('piece_marks')->where(function ($query) use ($request) {
+                return $query->where('building_id', $request->building_id);
+            })->ignore($mark),
+            'length'           => 'required|integer|min:1',
+            'area'             => 'required|numeric|min:1',
+            'weight'           => 'required|numeric|min:1',
+        ]);
+        $mark    = PieceMark::findOrFail($mark);
+//dd($request->all());
+        $mark ->building_id       = $request->building_id;
+        $mark ->profile_name_id   = $request->profile_name_id;
+        $mark ->profile_size_id   = $request->profile_size_id;
+        $mark -> name             = $request->name;
+        $mark -> length           = $request->length;
+        $mark -> area             = $request->area;
+        $mark -> weight           = $request->weight;
+        $mark -> updated_by       = Auth::id();
+        if($mark->save())
+        {
+            return redirect('/production/pieceMarks/')->with('success_msg','Piece Mark Editing Successfully');
+        }else
+        {
+            return back()->withErrors(['error_msg'=>'Failed To Edit  Piece Mark']);
+        }
     }
 
     /**
@@ -110,9 +145,18 @@ class PieceMarksController extends Controller
      * @param int $id
      * @return Response
      */
-    public function destroy($id)
+    public function destroy($mark)
     {
-        //
+       $mark = PieceMark::findOrFail($mark);
+       $usedPiece = $mark->pieces;
+       if (count($usedPiece) )
+       {
+           return back()->withErrors(['error_msg' => 'Piece Mark Used Can Not Deleted']);
+       }else
+       {
+           $mark->delete();
+           return back()->with(['success_msg' => 'Piece Mark Deleted Successfully']);
+       }
     }
     public function getPieceMarksByBuilding(Request $request){
         $request->validate([

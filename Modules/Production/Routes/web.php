@@ -117,12 +117,12 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     //</editor-fold>
 
 
-    Route::get('/pieces/singlePiece' , 'PiecesController@create')->name('singlePiece.index');
-    Route::post('/pieces/singlePiece' , 'PiecesController@store')->name('singlePiece.singlePiece');
-
     /* Pieces */
     //<editor-fold>
     Route::get('/pieces', 'PiecesController@index');
+    Route::get('/pieces/track' , 'PiecesController@trackPiece')->name('pieces.track');
+    Route::get('/pieces/singlePiece' , 'PiecesController@create')->name('singlePiece.index');
+    Route::post('/pieces/singlePiece' , 'PiecesController@store')->name('singlePiece.singlePiece');
     Route::post('/pieces', 'PiecesController@getPieces')->name('pieces.get');
     Route::post('/pieces/completeAction','PiecesController@completeAction')->name('pieces.completeAction');
     Route::post('/pieces/completeQCAction','PiecesController@completeQCAction')->name('pieces.completeQCAction');
@@ -134,6 +134,9 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
 
     Route::get('pieceMarks' ,'PieceMarksController@index')->name('pieceMarks.index');
     Route::post('pieceMarks' ,'PieceMarksController@store')->name('pieceMarks.store');
+    Route::get('pieceMarks/{mark}/edit' ,'PieceMarksController@edit')->name('pieceMarks.edit');
+    Route::put('pieceMarks/{mark}' ,'PieceMarksController@update')->name('pieceMarks.update');
+    Route::delete('pieceMarks/{mark}' ,'PieceMarksController@destroy')->name('pieceMarks.destroy');
     Route::post('/pieceMarks/getByBuildingId/', 'PieceMarksController@getPieceMarksByBuilding')->name('pieceMarks.byBuilding');
 
 });

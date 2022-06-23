@@ -134,7 +134,7 @@ class Piece extends Model
     /******** Shipping Actions ********/
     public function shippingUser()
     {
-        return $this->belongsTo(User::class,'shipping_receive_by');
+        return $this->belongsTo(User::class,'shipping_by');
     }
 
     /******** Delivery Actions ********/
@@ -160,7 +160,33 @@ class Piece extends Model
 
     public function deliveryQcInspector()
     {
-        return $this->belongsTo(User::class,'delivery_qc_status_by');
+        return $this->belongsTo(User::class,'delivery_qc_by');
+    }
+
+    /******** Return Actions ********/
+    public function returnUser()
+    {
+        return $this->belongsTo(User::class,'return_by');
+    }
+
+    public function returnVehicle()
+    {
+        return $this->belongsTo( Vehicle::class , 'return_vehicle');
+    }
+
+    public function returnDriver()
+    {
+        return $this->belongsTo(Employee::class , 'return_driver');
+    }
+
+    public function returnQcStatus()
+    {
+        return $this->belongsTo(QcStatus::class,'return_qc_status_id');
+    }
+
+    public function returnQcInspector()
+    {
+        return $this->belongsTo(User::class,'return_qc_by');
     }
 
 }
