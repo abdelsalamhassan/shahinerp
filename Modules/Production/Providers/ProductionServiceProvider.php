@@ -281,20 +281,21 @@ class ProductionServiceProvider extends ServiceProvider
             }
             $piecehistory ->action_date                    = Carbon::now()->toDateTimeString();
             $piecehistory ->additional_data                = json_encode( $piece);
+            $piecehistory ->user_id = Auth::id();
             $piecehistory ->save();
         });
-        Piece::updated(function ($piece) {
-//            $piece_exist = Piece::findOrFail($piece->id);
-            $piecehistory  = new Log();
-
-            $piecehistory ->loggable_id        = $piece->id;
-            $piecehistory ->loggable_type      = 'Piece';
-            $piecehistory ->action_type        = "Piece Updated";
-            $piecehistory ->action_description = "Piece Updated";
-            $piecehistory ->action_date        = Carbon::now()->toDateTimeString();
-            $piecehistory ->additional_data    = json_encode( $piece);
-            $piecehistory ->save();
-        });
+//        Piece::updated(function ($piece) {
+//            $piecehistory  = new Log();
+//
+//            $piecehistory ->loggable_id        = $piece->id;
+//            $piecehistory ->loggable_type      = 'Piece';
+//            $piecehistory ->action_type        = "Piece Updated";
+//            $piecehistory ->action_description = "Piece Updated";
+//            $piecehistory ->action_date        = Carbon::now()->toDateTimeString();
+//            $piecehistory ->additional_data    = json_encode( $piece);
+//            $piecehistory ->user_id = Auth::id();
+//            $piecehistory ->save();
+//        });
         Piece::deleted(function ($piece){
             $piecehistory  = new Log();
 
@@ -304,6 +305,7 @@ class ProductionServiceProvider extends ServiceProvider
             $piecehistory ->action_description = "Piece Deleted";
             $piecehistory ->action_date        = Carbon::now()->toDateTimeString();
             $piecehistory ->additional_data    = json_encode( $piece);
+            $piecehistory ->user_id = Auth::id();
             $piecehistory ->save();
         });
     }

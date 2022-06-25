@@ -583,6 +583,6 @@ class PiecesController extends Controller
             'id'=>'required|integer|exists:pieces'
         ]);
         $piece = Piece::find($request->id);
-        return response()->json($piece->logs);
+        return response()->json($piece->logs()->with('user')->orderBy('action_date','Desc')->get());
     }
 }
