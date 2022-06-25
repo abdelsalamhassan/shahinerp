@@ -95,6 +95,15 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::put('/qcstatuses/update/{id}', 'QcStatusesController@update')->name('qcstatuses.update');
     //</editor-fold>
 
+        /* Deliveries*/
+    //<editor-fold>
+    Route::get('/deliveries','DeliveryController@index')->name('deliveries.index');
+    Route::post('/deliveries', 'DeliveryController@store')->name('deliveries.store');
+    Route::get('/deliveries/{id}', 'DeliveryController@edit')->name('deliveries.edit');
+    Route::delete('/deliveries/destroy/{id}', 'DeliveryController@destroy')->name('deliveries.destroy');
+    Route::put('/deliveries/update/{id}', 'DeliveryController@update')->name('deliveries.update');
+    //</editor-fold>
+
 
     Route::get('/pieces/singlePiece' , 'PiecesController@create')->name('singlePiece.index');
     Route::post('/pieces/singlePiece' , 'PiecesController@store')->name('singlePiece.singlePiece');
