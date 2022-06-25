@@ -10,7 +10,7 @@
                 </div>
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">Adding New PiecesRetrieves</h6>
+                        <h6 class="panel-title txt-dark">Adding New PiecesRetrieve</h6>
                     </div>
                     <div class="pull-right">
                         <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -60,9 +60,10 @@
                                     <tr>
                                         <th>#</th>
                                         <th>Deliver Number</th>
-                                        <th>Retrieve Return Number</th>
+
                                         <th>Piece BarCode</th>
                                         <th>Piece Mark_id</th>
+
                                         <th>Created By</th>
                                         <th>Created At</th>
                                         <th>Options</th>
@@ -74,8 +75,6 @@
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
                                             <td>{{$piecesRetrieve->deliver->deliver_number}}</td>
-
-                                            <td>{{$piecesRetrieve->retrieve->return_number}}</td>
 
                                             <td>{{$piecesRetrieve->pieces->barcode}}</td>
                                             <td>{{$piecesRetrieve->pieces->mark_id}}</td>

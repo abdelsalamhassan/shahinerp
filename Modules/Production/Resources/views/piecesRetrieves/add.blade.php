@@ -22,27 +22,6 @@
             @empty
             @endforelse
         </select>
-        <br><br><br><br>
-
-        <label class="control-label mb-10 text-left">{{__('Select Retrieve  اختر المرتجع')}}</label>
-
-        <select name="retrieve_id" id="retrieve_id" class="select2" required>
-
-            @forelse($retrieves as $retrieve)
-
-                <option value="{{$retrieve->id}}"
-
-                        @if($retrieve->id == old('retrieve_id'))
-
-                        selected
-                        @endif>
-
-                    {{ $retrieve->return_number }}
-
-                </option>
-            @empty
-            @endforelse
-        </select>
 
         <br><br><br><br>
 

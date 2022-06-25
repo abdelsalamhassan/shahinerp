@@ -15,6 +15,7 @@ class CreatePiecesRetrievesTable extends Migration
     {
         Schema::create('pieces_retrieves', function (Blueprint $table) {
             $table->increments('id');
+            $table->integer('job_id')->unsigned();
             $table->integer('piece_id')->unsigned();
             $table->integer('retrieve_id')->unsigned();
             $table->integer('deliver_id')->unsigned();

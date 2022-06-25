@@ -64,7 +64,6 @@
                                         <th>Vehicle Plate</th>
                                         <th>Driver Name</th>
 
-                                        <th>Return Number</th>
                                         <th>Return Date</th>
                                         <th>Departure_km</th>
                                         <th>Arrival_km</th>
@@ -73,6 +72,10 @@
                                         <th>Return Reason</th>
                                         <th>Created By</th>
                                         <th>Created At</th>
+                                        <th>Return Number</th>
+
+                                        <th>Stranger Vehicle Name</th>
+                                        <th>Stranger Driver Name</th>
                                         <th>Options</th>
                                     </tr>
                                     </thead>
@@ -87,19 +90,24 @@
                                             <td>{{$retrieve->vehicle->plate_number}}</td>
                                             <td>{{$retrieve->driver->employee_name}}</td>
 
-                                            <td>{{$retrieve->return_number}}</td>
                                             <td>{{$retrieve->return_date}}</td>
                                             <td>{{$retrieve->departure_km}}</td>
                                             <td>{{$retrieve->arrival_km}}</td>
                                             <td>{{$retrieve->weight_no_load}}</td>
                                             <td>{{$retrieve->weight_on_load}}</td>
                                             <td>{{$retrieve->return_reason}}</td>
-                                            <td>{{$retrieve->vehicle_name}}</td>
-                                            <td>{{$retrieve->driver_name}}</td>
 
                                             <td>{{$retrieve->user->name}}</td>
 
                                             <td>{{$retrieve->created_at}}</td>
+                                            <td>
+                                                <a href="{{route('piecesRetrieves.index',$retrieve->id)}}" >
+                                                    {{$retrieve->return_number}}
+                                                </a>
+                                            </td>
+
+                                            <td>{{$retrieve->vehicle_name}}</td>
+                                            <td>{{$retrieve->driver_name}}</td>
                                             <td>
                                                 <a href="{{route('retrieves.edit',$retrieve->id)}}">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
