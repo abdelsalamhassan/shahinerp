@@ -9,6 +9,7 @@ use Modules\Vms\Entities\Trip;
 use Modules\Vms\Entities\Vehicle;
 use Modules\Management\Entities\User;
 use Illuminate\Database\Eloquent\Model;
+use Modules\Production\Entities\Delivery;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class VehicleDriver extends Model
@@ -46,4 +47,11 @@ class VehicleDriver extends Model
         $this->attributes['employee_id'] = ltrim($value,'0');
     }*/
 //    protected $table = "vehicle_drivers";
+
+
+public function delivery()
+{    
+    return $this->hasMany(Delivery::class);
+}
+
 }

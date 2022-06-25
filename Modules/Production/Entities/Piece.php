@@ -163,6 +163,11 @@ class Piece extends Model
         return $this->belongsTo(User::class,'delivery_qc_by');
     }
 
+    public function deliveries()
+    {
+        return $this->belongsTo(Delivery::class)->withTimestamps();
+    }
+
     /******** Return Actions ********/
     public function returnUser()
     {
@@ -189,4 +194,7 @@ class Piece extends Model
         return $this->belongsTo(User::class,'return_qc_by');
     }
 
+    public function logs(){
+        return $this->hasMany(log::class,'loggable_id');
+    }
 }

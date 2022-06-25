@@ -28,9 +28,17 @@
             font-size: small;
             direction: ltr;
         }
+        table#piece_history_table th,table#piece_history_table td{
+            font-weight: bold;
+            font-size: small;
+            direction: ltr;
+        }
 
         table#piece_details_table th.bg-primary{
             width:100px;
+        }
+        table#piece_history_table th.bg-primary{
+            width:400px;
         }
 </style>
 @endsection
@@ -205,6 +213,37 @@
                 </div>
             </div>
         </div>
+        <!-- Piece History Modal -->
+        <div id="piece_history_modal" class="modal fade"  role="dialog" aria-labelledby="myModalLabel" aria-hidden="true" style="display: none;">
+            <div class="modal-dialog modal-lg">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                        <h5 class="modal-title">History</h5>
+                    </div>
+                    <div class="modal-body">
+                        <table id="piece_history_table" class="table table-condensed table-hover table-bordered display txt-center" style="width: 200%;" >
+                            <thead>
+                                <tr class="bg-primary txt-light">
+                                    <th>#</th>
+                                    <th>Action</th>
+                                    <th>Action Desc.</th>
+                                    <th>Action By</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history">
+
+                            </tbody>
+                        </table>
+                    </div>
+                    <hr class="light-grey-hr" />
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-primary" data-dismiss="modal">OK</button>
+                    </div>
+                </div>
+            </div>
+        </div>
 
         @include('production::pieces.qcInspectionModal')
         @include('production::pieces.barcodeModal')
@@ -345,6 +384,42 @@
                     } else {
                         return false;
                     }
+                });
+            });
+
+            $('body').on('click' , 'button.get_logs_btn',function(){
+                let piece_id    = $(this).data('piece_id');
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{route('pieces.logs')}}",
+                    dataType: 'json',
+                    type: 'POST',
+                    data: {
+                        id: piece_id,
+                    },
+
+                    beforeSend: function() {
+                        $('table#piece_history_table tbody').empty();
+                        $('table#piece_history_table').DataTable().clear().destroy();
+                    },
+                    success: function(res) {
+                        $.each(res, function(i, item) {
+                            var $tr = $('<tr>').append(
+                                $('<td>').text(i+1),
+                                $('<td>').text(item.action_type ),
+                                $('<td>').text(item.action_description),
+                                $('<td>').text( item.user.name),
+                                $('<td>').text(item.action_date)
+                            ).appendTo('#history');
+                        });
+                        $('table#piece_history_table').DataTable();
+                        $('div#piece_history_modal').modal();
+            },
+                    error: function() {
+                        showError('error','Unexpected error occurred');
+                    },
                 });
             });
 
@@ -493,7 +568,8 @@
                                 )">
                                     <i class="fa fa-info-circle"></i>
                                 </button>
-                                <button type="button" class="btn btn-default btn-icon-anim btn-square btn-xsm" title="Piece History" onclick="">
+                                <button data-piece_id="${pieces[idx].id}" type="button" class="btn btn-default btn-icon-anim btn-square btn-xsm get_logs_btn"
+                                title="Piece History">
                                     <i class="fa fa-history"></i>
                                 </button>
                             </div>`

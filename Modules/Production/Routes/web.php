@@ -116,6 +116,14 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::put('/qcstatuses/update/{id}', 'QcStatusesController@update')->name('qcstatuses.update');
     //</editor-fold>
 
+        /* Deliveries*/
+    //<editor-fold>
+    Route::get('/deliveries','DeliveryController@index')->name('deliveries.index');
+    Route::post('/deliveries', 'DeliveryController@store')->name('deliveries.store');
+    Route::get('/deliveries/{id}', 'DeliveryController@edit')->name('deliveries.edit');
+    Route::delete('/deliveries/destroy/{id}', 'DeliveryController@destroy')->name('deliveries.destroy');
+    Route::put('/deliveries/update/{id}', 'DeliveryController@update')->name('deliveries.update');
+    //</editor-fold>
 
     /* Pieces */
     //<editor-fold>
@@ -123,6 +131,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::get('/pieces/track' , 'PiecesController@trackPiece')->name('pieces.track');
     Route::get('/pieces/singlePiece' , 'PiecesController@create')->name('singlePiece.index');
     Route::post('/pieces/singlePiece' , 'PiecesController@store')->name('singlePiece.singlePiece');
+    Route::post('/pieces/logs', 'PiecesController@getPieceLogs')->name('pieces.logs');
     Route::post('/pieces', 'PiecesController@getPieces')->name('pieces.get');
     Route::post('/pieces/completeAction','PiecesController@completeAction')->name('pieces.completeAction');
     Route::post('/pieces/completeQCAction','PiecesController@completeQCAction')->name('pieces.completeQCAction');
