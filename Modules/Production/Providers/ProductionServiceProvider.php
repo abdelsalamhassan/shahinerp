@@ -32,38 +32,280 @@ class ProductionServiceProvider extends ServiceProvider
         $this->registerFactories();
         $this->loadMigrationsFrom(__DIR__ . '/../Database/Migrations');
 
-        Piece::saved(function ($model ) { 
-            $piecehistory = new Log();
-            $piecehistory ->loggable_id                   = $model->id;
-            $piecehistory ->loggable_type                 = 'Piece';  
-            switch ( $this->app->request->action){
+        Piece::saved(function ($piece) {
+//            $routeAction = $this->app->request->getMethod();
+            $piecehistory                    = new Log();
+            $inspection                      = $this->app->request->inspection;
+            $piecehistory ->loggable_id      = $piece->id;
+            $piecehistory ->loggable_type    = 'Piece';
+//            $piece_exist = Piece::findOrFail($piece->id);
+            switch ( $this->app->request->action ){
                 case 'fitup':
-                       $piecehistory ->action_type        = "Piece Fitup";    
-                       $piecehistory ->action_description = "Piece Fitup";    
+                    if($inspection){
+                        switch ($inspection)
+                        {
+                            case '1' :
+                                $piecehistory ->action_type        = "Fitup QC";
+                                $piecehistory ->action_description = "Fitup QC Accepted";
+                                break;
+                            case '2' :
+                                $piecehistory ->action_type        = "Fitup QC";
+                                $piecehistory ->action_description = "Fitup QC Rejected";
+                                break;
+                            case '3' :
+                                $piecehistory ->action_type        = "Fitup QC";
+                                $piecehistory ->action_description = "Fitup QC Put On Hold";
+                                break;
+                            case '4' :
+                                $piecehistory ->action_type        = "Fitup QC";
+                                $piecehistory ->action_description = "Fitup QC Sent For ReWork";
+                                break;
+                        }
+                    }else{
+                        $piecehistory ->action_type        = "Fitup Completed";
+                        $piecehistory ->action_description = "Fitup Completed";
+                    }
                     break;
                 case 'welding':
-                      $piecehistory ->action_type         = "Piece Welding";
-                      $piecehistory ->action_description  = "Piece Welding";
+                    if ($inspection)
+                    {
+                        switch ($inspection )
+                        {
+                            case '1' :
+                                $piecehistory ->action_type        = "Welding QC";
+                                $piecehistory ->action_description = "Welding QC Accepted";
+                                break;
+                            case '2' :
+                                $piecehistory ->action_type        = "Welding QC";
+                                $piecehistory ->action_description = "Welding QC Rejected";
+                                break;
+                            case '3' :
+                                $piecehistory ->action_type        = "Welding QC";
+                                $piecehistory ->action_description = "Welding QC Put On Hold";
+                                break;
+                            case '4' :
+                                $piecehistory ->action_type        = "Welding QC";
+                                $piecehistory ->action_description = "Welding QC Sent For ReWork";
+                                break;
+                        }
+
+                    }else
+                    {
+                        $piecehistory ->action_type         = "Welding Completed";
+                        $piecehistory ->action_description  = "Welding Completed";
+                    }
                     break;
-                case 'galvanization':
-                      $piecehistory ->action_type         = "Piece Galvanization";
-                      $piecehistory ->action_description  = "Piece Galvanization";
+                case 'galvanization_send':
+                if ($inspection)
+                {
+                    switch ($inspection )
+                    {
+                        case '1' :
+                            $piecehistory ->action_type        = "Send For Galvanization QC";
+                            $piecehistory ->action_description = "Send For Galvanization QC Accepted";
+                            break;
+                        case '2' :
+                            $piecehistory ->action_type        = "Send For Galvanization QC";
+                            $piecehistory ->action_description = "Send For GalvanizationQC Rejected";
+                            break;
+                        case '3' :
+                            $piecehistory ->action_type        = "Send For Galvanization QC";
+                            $piecehistory ->action_description = "Send For Galvanization QC Put On Hold";
+                            break;
+                        case '4' :
+                            $piecehistory ->action_type        = "Send For Galvanization QC";
+                            $piecehistory ->action_description = "Send For Galvanization QC Sent For ReWork";
+                            break;
+                    }
+                }else
+                {
+                    $piecehistory ->action_type         = "Send For Galvanization Completed";
+                    $piecehistory ->action_description  = "Send For Galvanization Completed";
+                }
+                    break;
+                case 'galvanization_receive':
+                    if ($inspection)
+                    {
+                        switch ($inspection )
+                        {
+                            case '1' :
+                                $piecehistory ->action_type        = "Receive From Galvanization QC";
+                                $piecehistory ->action_description = "Receive From Galvanization QC Accepted";
+                                break;
+                            case '2' :
+                                $piecehistory ->action_type        = "Receive From Galvanization QC";
+                                $piecehistory ->action_description = "Receive From Galvanization QC Rejected";
+                                break;
+                            case '3' :
+                                $piecehistory ->action_type        = "Receive From Galvanization QC";
+                                $piecehistory ->action_description = "Receive From Galvanization QC Put On Hold";
+                                break;
+                            case '4' :
+                                $piecehistory ->action_type        = "Receive From Galvanization QC";
+                                $piecehistory ->action_description = "Receive From Galvanization QC Sent For ReWork";
+                                break;
+                        }
+
+                    }else
+                    {
+                        $piecehistory ->action_type         = "Galvanized Piece Received";
+                        $piecehistory ->action_description  = "Piece Received After Galvanization";
+                    }
                     break;
                 case 'paint':
-                      $piecehistory ->action_type         = "Piece Paint";
-                      $piecehistory ->action_description  = "Piece Paint";
+                    if ($inspection)
+                    {
+                        switch ($inspection )
+                        {
+                            case '1' :
+                                $piecehistory ->action_type        = "Paint QC";
+                                $piecehistory ->action_description = "Paint QC Accepted";
+                                break;
+                            case '2' :
+                                $piecehistory ->action_type        = "Paint QC";
+                                $piecehistory ->action_description = "Paint QC Rejected";
+                                break;
+                            case '3' :
+                                $piecehistory ->action_type        = "Paint QC";
+                                $piecehistory ->action_description = "Paint QC Put On Hold";
+                                break;
+                            case '4' :
+                                $piecehistory ->action_type        = "Paint QC";
+                                $piecehistory ->action_description = "Paint QC Sent For ReWork";
+                                break;
+                        }
+
+                    }else
+                    {
+                        $piecehistory ->action_type         = "Paint Completed";
+                        $piecehistory ->action_description  = "Paint Completed";
+                    }
+                    break;
+                case 'shipping':
+                    if ($inspection)
+                    {
+                        switch ($inspection )
+                        {
+                            case '1' :
+                                $piecehistory ->action_type        = "Shipping QC";
+                                $piecehistory ->action_description = "Shipping QC Accepted";
+                                break;
+                            case '2' :
+                                $piecehistory ->action_type        = "Shipping QC";
+                                $piecehistory ->action_description = "Shipping Rejected";
+                                break;
+                            case '3' :
+                                $piecehistory ->action_type        = "Shipping QC";
+                                $piecehistory ->action_description = "Shipping QC Put On Hold";
+                                break;
+                            case '4' :
+                                $piecehistory ->action_type        = "Shipping QC";
+                                $piecehistory ->action_description = "Shipping QC Sent For ReWork";
+                                break;
+                        }
+
+                    }else
+                    {
+                        $piecehistory ->action_type         = "Shipping Completed";
+                        $piecehistory ->action_description  = "Shipping Completed";
+                    }
                     break;
                 case 'delivery':
-                      $piecehistory ->action_type         = "Piece Delivery";
-                      $piecehistory ->action_description  = "Piece Delivery";
+                    if ($inspection)
+                    {
+                        switch ($inspection )
+                        {
+                            case '1' :
+                                $piecehistory ->action_type        = "Delivery QC";
+                                $piecehistory ->action_description = "Delivery QC Accepted";
+                                break;
+                            case '2' :
+                                $piecehistory ->action_type        = "Delivery QC";
+                                $piecehistory ->action_description = "Delivery Rejected";
+                                break;
+                            case '3' :
+                                $piecehistory ->action_type        = "Delivery QC";
+                                $piecehistory ->action_description = "Delivery QC Put On Hold";
+                                break;
+                            case '4' :
+                                $piecehistory ->action_type        = "Delivery QC";
+                                $piecehistory ->action_description = "Delivery QC Sent For ReWork";
+                                break;
+                        }
+
+                    }else
+                    {
+                        $piecehistory ->action_type         = "Delivery Completed";
+                        $piecehistory ->action_description  = "Delivery Completed";
+                    }
+                    break;
+                case 'return':
+                    if ($inspection)
+                    {
+                        switch ($inspection )
+                        {
+                            case '1' :
+                                $piecehistory ->action_type        = "Returned QC";
+                                $piecehistory ->action_description = "Returned QC Accepted";
+                                break;
+                            case '2' :
+                                $piecehistory ->action_type        = "Returned QC";
+                                $piecehistory ->action_description = "Returned Rejected";
+                                break;
+                            case '3' :
+                                $piecehistory ->action_type        = "Returned QC";
+                                $piecehistory ->action_description = "Returned QC Put On Hold";
+                                break;
+                            case '4' :
+                                $piecehistory ->action_type        = "Returned QC";
+                                $piecehistory ->action_description = "Returned QC Sent For ReWork";
+                                break;
+                        }
+
+                    }else
+                    {
+                        $piecehistory ->action_type         = "Piece Returned";
+                        $piecehistory ->action_description  = "Piece Has Been Returned";
+                    }
                     break;
                 default:
-                     $piecehistory ->action_type           = "Add New Piece"; 
-                     $piecehistory ->action_description    = "Add New Piece"; 
+//              if ($routeAction = "PUT"){
+//                  $piecehistory ->action_type           = "Edit Piece";
+//                  $piecehistory ->action_description    = "Edit Piece";
+//              }
+//              else if ($routeAction = "POST"){
+                    $piecehistory ->action_type           = "Add New Piece";
+                    $piecehistory ->action_description    = "Add New Piece";
+//                }
                     break;
             }
             $piecehistory ->action_date                    = Carbon::now()->toDateTimeString();
-            $piecehistory ->additional_data                = json_encode( $model);
+            $piecehistory ->additional_data                = json_encode( $piece);
+            $piecehistory ->user_id = Auth::id();
+            $piecehistory ->save();
+        });
+//        Piece::updated(function ($piece) {
+//            $piecehistory  = new Log();
+//
+//            $piecehistory ->loggable_id        = $piece->id;
+//            $piecehistory ->loggable_type      = 'Piece';
+//            $piecehistory ->action_type        = "Piece Updated";
+//            $piecehistory ->action_description = "Piece Updated";
+//            $piecehistory ->action_date        = Carbon::now()->toDateTimeString();
+//            $piecehistory ->additional_data    = json_encode( $piece);
+//            $piecehistory ->user_id = Auth::id();
+//            $piecehistory ->save();
+//        });
+        Piece::deleted(function ($piece){
+            $piecehistory  = new Log();
+
+            $piecehistory ->loggable_id        = $piece->id;
+            $piecehistory ->loggable_type      = 'Piece';
+            $piecehistory ->action_type        = "Piece Deleted";
+            $piecehistory ->action_description = "Piece Deleted";
+            $piecehistory ->action_date        = Carbon::now()->toDateTimeString();
+            $piecehistory ->additional_data    = json_encode( $piece);
+            $piecehistory ->user_id = Auth::id();
             $piecehistory ->save();
         });
     }
@@ -131,7 +373,7 @@ class ProductionServiceProvider extends ServiceProvider
 
     /**
      * Register an additional directory of factories.
-     * 
+     *
      * @return void
      */
     public function registerFactories()

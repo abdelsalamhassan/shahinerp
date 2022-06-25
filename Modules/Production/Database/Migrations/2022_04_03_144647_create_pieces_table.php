@@ -65,8 +65,8 @@ class CreatePiecesTable extends Migration
             $table->text('paint_qc_note')->nullable()->default(null);
 
             //   *******       Shipping     *******  //
-            $table->integer('shipping_receive_by')->unsigned()->nullable()->default(null);
-            $table->dateTime('shipping_receive_date')->nullable()->default(null);
+            $table->dateTime('shipping_date')->nullable()->default(null);
+            $table->integer('shipping_by')->unsigned()->nullable()->default(null);
 
             //   *******       Delivery  *******  //
             $table->dateTime('delivery_date')->nullable()->default(null);
@@ -76,7 +76,8 @@ class CreatePiecesTable extends Migration
             $table->string('delivery_document')->nullable()->default(null);
             $table->text('delivery_notes')->nullable()->default(null);
             $table->integer('delivery_qc_status_id')->unsigned()->nullable()->default(null);
-            $table->integer('delivery_qc_status_by')->unsigned()->nullable()->default(null);
+            $table->dateTime('delivery_qc_date')->nullable()->default(null);
+            $table->integer('delivery_qc_by')->unsigned()->nullable()->default(null);
             $table->text('delivery_qc_note')->nullable()->default(null);
 
             //   *******       Return     *******  //
@@ -87,7 +88,8 @@ class CreatePiecesTable extends Migration
             $table->string('return_document')->nullable()->default(null);
             $table->text('return_notes')->nullable()->default(null);
             $table->integer('return_qc_status_id')->unsigned()->nullable()->default(null);
-            $table->integer('return_qc_status_by')->unsigned()->nullable()->default(null);
+            $table->dateTime('return_qc_date')->nullable()->default(null);
+            $table->integer('return_qc_by')->unsigned()->nullable()->default(null);
             $table->text('return_qc_note')->nullable()->default(null);
 
             $table->integer('created_by')->unsigned();
@@ -116,15 +118,15 @@ class CreatePiecesTable extends Migration
             $table->foreign('paint_by')->references('id')->on('users');
             $table->foreign('paint_qc_status_id')->references('id')->on('qc_statuses');
             $table->foreign('paint_qc_by')->references('id')->on('users');
-            $table->foreign('shipping_receive_by')->references('id')->on('users');
+            $table->foreign('shipping_by')->references('id')->on('users');
             $table->foreign('delivery_by')->references('id')->on('users');
             $table->foreign('delivery_vehicle')->references('id')->on('vehicles');
             $table->foreign('delivery_qc_status_id')->references('id')->on('qc_statuses');
-            $table->foreign('delivery_qc_status_by')->references('id')->on('users');
+            $table->foreign('delivery_qc_by')->references('id')->on('users');
             $table->foreign('return_by')->references('id')->on('users');
             $table->foreign('return_vehicle')->references('id')->on('vehicles');
             $table->foreign('return_qc_status_id')->references('id')->on('qc_statuses');
-            $table->foreign('return_qc_status_by')->references('id')->on('users');
+            $table->foreign('return_qc_by')->references('id')->on('users');
 
             $table->foreign('created_by')->references('id')->on('users');
             $table->foreign('updated_by')->references('id')->on('users');
