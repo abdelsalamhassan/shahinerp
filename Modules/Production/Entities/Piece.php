@@ -157,6 +157,11 @@ class Piece extends Model
         return $this->belongsTo(User::class,'delivery_qc_by');
     }
 
+    public function deliveries()
+    {
+        return $this->belongsTo(Delivery::class)->withTimestamps();
+    }
+
     /******** Return Actions ********/
     public function returnUser()
     {
