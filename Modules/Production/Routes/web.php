@@ -95,6 +95,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::put('/qcstatuses/update/{id}', 'QcStatusesController@update')->name('qcstatuses.update');
     //</editor-fold>
 
+    Route::post('/pieces/logs', 'PiecesController@getPieceLogs')->name('pieces.logs');
 
     /* Pieces */
     //<editor-fold>
