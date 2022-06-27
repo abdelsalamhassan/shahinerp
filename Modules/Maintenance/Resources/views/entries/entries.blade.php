@@ -133,8 +133,6 @@
                 <div class="modal-body">
                     <div class="form-wrap">
                         <div class="row" align="center" id="barPrint">
-                              <div  align="center" id="title" style="font-family:fantasy;font-option:italic;font-size:16px;color:#000">AL SHAHIN METAL INDUSTRIES</div>
-                              <div  align="center" id="title" style="font-family:fantasy;font-option:italic;font-size:15px;color:#000">Maintenance Store</div>
                                 <div  align="center">
                                       <svg id="barCode"></svg>
                                  </div>
