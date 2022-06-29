@@ -18,9 +18,12 @@ class BuildingsController extends Controller
      */
     public function index()
     {
+        if (!Auth::user()->hasPermission('Buildings', 'Read') && !Auth::user()->hasPermission('Buildings', 'Create')) {
+            abort(403);
+        }
         $pageTitle = "Buildings";
         $buildings = Building::with('zone.job.contract','user')->get();
-        $zones    = Job::latest()->first()->zones;//Zone::all();
+        $zones    = Job::latest()->first()->zones;
         $jobs      = Job::latest()->get();
         return view('production::buildings.index',compact('pageTitle', 'buildings' , 'zones', 'jobs' ));
     }
@@ -33,11 +36,14 @@ class BuildingsController extends Controller
      */
     public function store(Request $request)
     {
+        if (!Auth::user()->hasPermission('Buildings', 'Create')) {
+            abort(403);
+        }
         $request->validate([
             'name'       => 'required|string' ,
-            'zone_id'    => 'required|integer|exists:zones,id' 
+            'zone_id'    => 'required|integer|exists:zones,id'
         ]);
-        
+
         $exists = Building::where([
             ['zone_id',$request->zone_id],
             ['name',$request->name]
@@ -49,13 +55,13 @@ class BuildingsController extends Controller
         $building = Building::create([
             'name'            => $request->name ,
             'zone_id'         => $request->zone_id,
-            'created_by'      => Auth::id() 
+            'created_by'      => Auth::id()
         ]);
- 
+
         if(!$building){
             return back()->withErrors(['error'=>'Failed to insert New building']);
         }
-        
+
         return back()->with(['success_msg'=>'Building has been added successfully']);
 
     }
@@ -67,6 +73,9 @@ class BuildingsController extends Controller
      */
     public function edit($id)
     {
+        if (!Auth::user()->hasPermission('Buildings', 'Update')) {
+            abort(403);
+        }
         $building=Building::findOrFail($id) ;
         $building->load('zone.job.zones');
         $pageTitle  = "Edit Building";
@@ -83,9 +92,12 @@ class BuildingsController extends Controller
      */
     public function update(Request $request, $id)
     {
+        if (!Auth::user()->hasPermission('Buildings', 'Update')) {
+            abort(403);
+        }
         $request->validate([
             'name'       => 'required|string' ,
-            'zone_id'    => 'required|integer|exists:zones,id' 
+            'zone_id'    => 'required|integer|exists:zones,id'
         ]);
         $exists = Building::where([
             ['zone_id',$request->zone_id],
@@ -113,8 +125,11 @@ class BuildingsController extends Controller
      */
     public function destroy($id)
     {
+        if (!Auth::user()->hasPermission('Buildings', 'Delete')) {
+            abort(403);
+        }
         $building=Building::findOrFail($id);
-        
+
         $pieceMarks = $building->pieceMarks;
         if(count($pieceMarks)){
             return back()->withErrors(['Error'=>"Cannot Delete Building With Existsing Pieces"]);
@@ -125,6 +140,9 @@ class BuildingsController extends Controller
 
 
     public function getBuildingsByZone(Request $request){
+        if (!Auth::user()->hasPermission('Buildings', 'Read')) {
+            abort(403);
+        }
         $request->validate([
             'id'=>'required|integer|exists:buildings'
         ]);

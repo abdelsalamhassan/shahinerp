@@ -1,7 +1,6 @@
 @extends('layouts.main')
 
 @section('pageContent')
-
     <div class="col-md-12">
         <div class="panel panel-default card-view border-panel">
             <div class="refresh-container">
@@ -29,7 +28,7 @@
                                 <div class="row">
                                     <div class="form-group col-md-4">
                                         <label class="control-label mb-10 text-left">{{__('Revision Number')}}</label>
-                                        <input id="length" name="revision_num" type="number" min="0" step="1" class="form-control input-sm" value="{{ old('revision_num')}}" required>
+                                        <input id="length" name="revision_num" type="number" min="0"  step="1" class="form-control input-sm" value="{{ old('revision_num')?:0}}" required>
                                     </div>
                                     <div class="form-group col-md-4">
                                         <label class="control-label mb-10 text-left">{{__('Job Number')}}</label>
@@ -57,93 +56,31 @@
                                             <option value=""></option>
                                         </select>
                                     </div>
-
-                                        <div class="form-group col-md-4">
-                                            <label class="control-label mb-10 text-left">{{__('Mark Name')}}
-                                                <i class="fa fa-plus bold text-success" style="cursor: pointer;font-size: larger;" title="Add Piece Mark " id="add_piece_mark_btn"></i>
-                                            </label>
-                                            {{-- <input id="name" name="mark_name" type="text" class="form-control input-sm" value="{{ old('mark_name') }}" required>       --}}
-                                            <select name="piece_mark_id" id="piece_mark_id" class="optional" required>
-                                                <option value=""></option>
-                                                {{-- @forelse($pieceMarks as $pieceMark)
-                                                    <option value="{{$pieceMark->id}}" @if($pieceMark->id == old('piece_mark_id')) selected @endif>{{ $pieceMark->name }}</option>
-                                                @empty
-                                                @endforelse --}}
-                                            </select>
-                                        </div>
-                                        {{-- <div class="form-group col-md-6">
-                                            <label class="control-label mb-10 text-left">{{__('Mark Name')}}</label>
-                                            <select name="mark_id" id="mark_id" class="optional" required>
-                                                <option value=""></option>
-                                                @forelse($pieceMarks as $pieceMark)
-                                                    <option value="{{$pieceMark->id}}" @if($pieceMark->id == old('mark_id')) selected @endif>
-                                                        Name : {{ $pieceMark->name }} --
-                                                        Length : {{ $pieceMark->length }} --
-                                                        Area : {{ $pieceMark->area }} -
-                                                        Weight : {{ $pieceMark->weight }}
-                                                    </option>
-                                                @empty
-                                                @endforelse
-                                            </select>
-                                        </div> --}}
-                                        <div class="form-group col-md-4">
-                                            <label class="control-label mb-10 text-left">{{__('Quantity (Piece)')}}</label>
-                                            <input id="quantity" name="quantity" type="number" min="1" step="1" class="form-control input-sm" value="{{ old('quantity')}}" required>
-                                        </div>
-{{--                                        <div class="form-group col-md-3">--}}
-{{--                                            <label class="control-label mb-10 text-left">{{__('Profile Name')}}--}}
-{{--                                                <i class="fa fa-plus bold text-success" style="cursor: pointer;font-size: larger;" title="Add Profile Name" id="add_profile_name_btn"></i>--}}
-{{--                                            </label>--}}
-{{--                                            <select name="profile_name_id" id="profile_name_id" class="optional" required>--}}
-{{--                                                <option value=""></option>--}}
-{{--                                                @forelse($profileNames as $profile)--}}
-{{--                                                    <option value="{{$profile->id}}" @if($profile->id == old('profile_name_id')) selected @endif>{{ $profile->name }}</option>--}}
-{{--                                                @empty--}}
-{{--                                                @endforelse--}}
-{{--                                            </select>--}}
-{{--                                        </div>--}}
-{{--                                        <div class="form-group col-md-3">--}}
-{{--                                            <label class="control-label mb-10 text-left">{{__('Profile Size')}}--}}
-{{--                                                <i class="fa fa-plus bold text-success" style="cursor: pointer;font-size: larger;" title="Add Profile Size" id="add_profile_size_btn"></i>--}}
-{{--                                            </label>--}}
-{{--                                            <select name="profile_size_id" id="profile_size_id" class="optional" required>--}}
-{{--                                                <option value=""></option>--}}
-{{--                                                @forelse($profileSizes as $size)--}}
-{{--                                                    <option value="{{$size->id}}" @if($size->id == old('profile_size_id')) selected @endif>{{ $size->name }}</option>--}}
-{{--                                                @empty--}}
-{{--                                                @endforelse--}}
-{{--                                            </select>--}}
-{{--                                        </div>--}}
-{{--                                        <div class="form-group col-md-3">--}}
-{{--                                            <label class="control-label mb-10 text-left">{{__('Lenght (mm/Piece)')}}</label>--}}
-{{--                                            <input id="length" name="length" type="number" min="1" step="1" class="form-control input-sm" value="{{ old('length')}}" required>--}}
-{{--                                        </div>--}}
-{{--                                        <div class="form-group col-md-3">--}}
-{{--                                            <label class="control-label mb-10 text-left">{{__('Area (M2/Piece)')}}</label>--}}
-{{--                                            <input id="area" name="area" type="number" min="0.01" step="0.01" class="form-control input-sm" value="{{ old('area')}}" required>--}}
-{{--                                        </div>--}}
-
-{{--                                        <div class="form-group col-md-3">--}}
-{{--                                            <label class="control-label mb-10 text-left">{{__('Weight (KG/Piece)')}}</label>--}}
-{{--                                            <input id="weight" name="weight" type="number" min="0.01" step="0.01" class="form-control input-sm" value="{{ old('weight') }}" required>--}}
-{{--                                        </div>--}}
+                                    <div class="form-group col-md-4">
+                                        <label class="control-label mb-10 text-left">{{__('Mark Name')}}
+                                            <i class="fa fa-plus bold text-success" style="cursor: pointer;font-size: larger;" title="Add Piece Mark " id="add_piece_mark_btn"></i>
+                                        </label>
+                                        <select name="piece_mark_id" id="piece_mark_id" class="optional" required>
+                                            <option value=""></option>
+                                        </select>
                                     </div>
-                                    <div class="form-group col-md-6">
+                                    <div class="form-group col-md-4">
+                                        <label class="control-label mb-10 text-left">{{__('Quantity (Piece)')}}</label>
+                                        <input id="quantity" name="quantity" type="number" min="1" step="1" class="form-control input-sm" value="{{ old('quantity')?:1}}" required>
+                                    </div>
+                                    <div class="form-group col-md-4">
                                         <label class="control-label mb-10 text-left">Notes</label>
                                         <textarea name="tekla_file_notes" id="tekla_file_notes" class="form-control" rows="2" style="resize: none;"></textarea>
                                     </div>
-                                </div>
-                                <div class="row">
                                     <div class="form-group col-md-2">
                                         <div class="form-actions">
-                                            <div class="form-group mt-30 mr-30">
+                                            <div class="form-group mt-40 mr-30">
                                                 <button type="submit" class="btn btn-primary btn-icon btn-icon-anim" ><span> Add Piece </span> </button>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-
                         </form>
                     </div>
                 </div>
