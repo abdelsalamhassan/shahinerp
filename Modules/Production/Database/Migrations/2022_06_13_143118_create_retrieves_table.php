@@ -15,6 +15,7 @@ class CreateRetrievesTable extends Migration
     {
         Schema::create('retrieves', function (Blueprint $table) {
             $table->increments('id');
+            $table->integer('job_id')->unsigned();
             $table->integer('vehicle_id')->unsigned();
             $table->integer('driver_id')->unsigned();
             $table->integer('created_by')->unsigned();
@@ -22,6 +23,8 @@ class CreateRetrievesTable extends Migration
 
             $table->integer('return_number')->unsigned();
             $table->dateTime('return_date');
+            $table->dateTime('departure_date');
+            $table->dateTime('arrival_date');
             $table->integer('departure_km')->unsigned();
             $table->integer('arrival_km')->unsigned();
             $table->integer('weight_no_load')->unsigned();
@@ -31,7 +34,6 @@ class CreateRetrievesTable extends Migration
             $table->text('driver_name')->nullable()->default(null);
             $table->timestamps();
             $table->softDeletes();
-
 
             $table->foreign('created_by')->references('id')->on('users');
             $table->foreign('vehicle_id')->references('id')->on('vehicles');

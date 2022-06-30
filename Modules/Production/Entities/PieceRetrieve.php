@@ -12,7 +12,7 @@ class PieceRetrieve extends Model
 {
     use softDeletes;
     protected $table = 'pieces_retrieves';
-    protected $fillable = [];
+    protected $guarded= [];
 
     public function pieces()
     {
@@ -21,14 +21,14 @@ class PieceRetrieve extends Model
 
     public function retrieve()
     {
-        return $this->belongsTo(Retrieve::class,'retrieve_id');
+        return $this->belongsTo (Retrieve::class,'retrieve_id');
     }
 
-    /*
+
     public function deliver()
     {
-        return $this->belongsTo(Deliver::class,'deliver_id');
+        return $this->belongsTo(Delivery::class,'deliver_id');
     }
-    */
+
 
 }

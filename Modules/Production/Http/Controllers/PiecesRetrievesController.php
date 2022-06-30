@@ -8,7 +8,7 @@ use Illuminate\Routing\Controller;
 use Modules\Management\Entities\User;
 use Modules\Production\Entities\Retrieve;
 use Modules\Production\Entities\Piece;
-//use Modules\Production\Entities\Deliver;
+use Modules\Production\Entities\Delivery;
 use Modules\Production\Entities\PieceRetrieve;
 
 class PiecesRetrievesController extends Controller
@@ -21,8 +21,9 @@ class PiecesRetrievesController extends Controller
     {
         $pageTitle= 'PiecesRetrieves';
         $users= User::where('is_active',true)->latest()->get();
-        $delivers= collect([]);
-       // $delivers= Deliver::all();
+        //$delivers= collect([]);
+        $delivers= Delivery::all();
+        //$pieces= Piece::with('deliver');
         $pieces= Piece::all();
         $retrieves= Retrieve::latest()->get();
         $piecesRetrieves= PieceRetrieve::with('pieces','deliver','retrieve')->latest()->get();
@@ -46,17 +47,13 @@ class PiecesRetrievesController extends Controller
      */
     public function store(Request $request)
     {
-        //
-        // dd($request->input());
         $request->validate([
-            'piece_id'    => 'required|exists:vehicles,id',
-            'retrieve_id'     => 'required|exists:vehicle_drivers,id',
-        //    'deliver_id'     => 'required|exists:vehicle_drivers,id',
+            'piece_id'    => 'required|exists:pieces,id',
+            'deliver_id'     => 'required|exists:deliveries,id'
         ]);
         $duplicate = PieceRetrieve::where([
             ['piece_id', $request->piece_id],
-            ['retrieve_id', $request->retrieve_id],
-           // ['deliver_id', $request->deliver_id]
+            ['deliver_id', $request->deliver_id]
         ])->first();
 
         if($duplicate){
@@ -66,7 +63,7 @@ class PiecesRetrievesController extends Controller
         $pieceRetrieve = PieceRetrieve::create([
             'piece_id' =>request('piece_id'),
             'retrieve_id'=> request('retrieve_id'),
-          //  'deliver_id'=> request('deliver_id'),
+            'deliver_id'=> request('deliver_id'),
             'created_by'=> auth()->user()->id
         ]);
 
@@ -94,8 +91,8 @@ class PiecesRetrievesController extends Controller
     public function edit($id)
     {
         $pageTitle= 'PiecesRetrieves';
-        $delivers= collect([]);
-        // $delivers= Deliver::all();
+        //$delivers= collect([]);
+         $delivers= Delivery::all();
         $pieces= Piece::all();
         $retrieves= Retrieve::latest()->get();
         $pieceRetrieve= PieceRetrieve::findOrFail($id);
@@ -113,27 +110,26 @@ class PiecesRetrievesController extends Controller
     {
         //
         $request->validate([
-            'piece_id'    => 'required|exists:vehicles,id',
-            'retrieve_id'     => 'required|exists:vehicle_drivers,id',
-            //    'deliver_id'     => 'required|exists:vehicle_drivers,id',
+            'piece_id'    => 'required|exists:pieces,id',
+           // 'retrieve_id'     => 'required|exists:retrieves,id',
+                'deliver_id'     => 'required|exists:deliveries,id'
         ]);
 
-        if($pieceRetrieve->piece_id == $request->piece_id && $pieceRetrieve->retrieve_id == $request->retrieve_id &&
-            $pieceRetrieve->deliver_id == $request->deliver_id){
+        if($pieceRetrieve->piece_id == $request->piece_id && $pieceRetrieve->deliver_id == $request->deliver_id)
+        {
 
             return back()->withErrors(['error'=>'You have no changes to be applied to this PiecesRetrieve']);
         }
 
-        $duplicate = PieceRetrieve::where('piece_id',$request->piece_id)->where('retrieve_id',$request->retrieve_id)
-                                    ->where('deliver_id', $request->deliver_id)->first();
+        $duplicate = PieceRetrieve::where('piece_id',$request->piece_id)->where('deliver_id', $request->deliver_id)->first();
 
-        if($duplicate){
+        if($duplicate)
+        {
             return back()->withErrors(['error'=> 'You already added this PiecesRetrieve before.']);
         }
 
         $pieceRetrieve->piece_id = $request->piece_id;
-        $pieceRetrieve->retrieve_id = $request->retrieve_id;
-        $pieceRetrieve->deliver = $request->deliver;
+        $pieceRetrieve->deliver_id = $request->deliver_id;
         $pieceRetrieve->updated_by= auth()->user()->id;
 
         if($pieceRetrieve->save()){
@@ -152,7 +148,7 @@ class PiecesRetrievesController extends Controller
     public function destroy($id)
     {
         //
-        $pieceRetrieve=PieceRetrieve::findOrFail($id);
+        $pieceRetrieve= PieceRetrieve::findOrFail($id);
 
         if($pieceRetrieve->delete())
         {

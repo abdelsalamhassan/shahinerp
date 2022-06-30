@@ -61,18 +61,21 @@
                                         <th>#</th>
                                         <th>Job Name</th>
                                         <th>Customer Name</th>
+                                        <th>Return Note Number</th>
                                         <th>Vehicle Plate</th>
                                         <th>Driver Name</th>
 
                                         <th>Return Date</th>
                                         <th>Departure_km</th>
                                         <th>Arrival_km</th>
+                                        <th>Departure_date</th>
+                                        <th>Arrival_date</th>
                                         <th>Weight_no_load</th>
                                         <th>Weight_on_load</th>
                                         <th>Return Reason</th>
                                         <th>Created By</th>
                                         <th>Created At</th>
-                                        <th>Return Number</th>
+
 
                                         <th>Stranger Vehicle Name</th>
                                         <th>Stranger Driver Name</th>
@@ -83,9 +86,24 @@
                                     <tbody>
                                     @forelse($retrieves as $retrieve)
                                         <tr>
-                                            <td>{{$loop->iteration}}</td>
+                                            <td>
+                                                <a href="{{route('piecesRetrieves.index',$retrieve->id)}}"
+                                                   style="text-decoration: underline;">
+
+                                                    {{$loop->iteration}}
+
+                                                </a>
+                                            </td>
                                             <td>{{@$retrieve->job->contract->Name}}</td>
                                             <td>{{@$retrieve->job->contract->customer->Name}}</td>
+                                            <td>
+                                                <a href="{{route('piecesRetrieves.index',$retrieve->id)}}"
+                                                   style="text-decoration: underline;">
+
+                                                    {{$retrieve->return_number}}
+
+                                                </a>
+                                            </td>
 
                                             <td>{{$retrieve->vehicle->plate_number}}</td>
                                             <td>{{$retrieve->driver->employee_name}}</td>
@@ -93,6 +111,8 @@
                                             <td>{{$retrieve->return_date}}</td>
                                             <td>{{$retrieve->departure_km}}</td>
                                             <td>{{$retrieve->arrival_km}}</td>
+                                            <td>{{$retrieve->departure_date}}</td>
+                                            <td>{{$retrieve->arrival_date}}</td>
                                             <td>{{$retrieve->weight_no_load}}</td>
                                             <td>{{$retrieve->weight_on_load}}</td>
                                             <td>{{$retrieve->return_reason}}</td>
@@ -100,11 +120,7 @@
                                             <td>{{$retrieve->user->name}}</td>
 
                                             <td>{{$retrieve->created_at}}</td>
-                                            <td>
-                                                <a href="{{route('piecesRetrieves.index',$retrieve->id)}}" >
-                                                    {{$retrieve->return_number}}
-                                                </a>
-                                            </td>
+
 
                                             <td>{{$retrieve->vehicle_name}}</td>
                                             <td>{{$retrieve->driver_name}}</td>

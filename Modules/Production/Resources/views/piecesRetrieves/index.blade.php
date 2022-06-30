@@ -74,7 +74,7 @@
                                     @forelse($piecesRetrieves as $piecesRetrieve)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
-                                            <td>{{$piecesRetrieve->deliver->deliver_number}}</td>
+                                            <td>{{$piecesRetrieve->deliver->delivery_note_number}}</td>
 
                                             <td>{{$piecesRetrieve->pieces->barcode}}</td>
                                             <td>{{$piecesRetrieve->pieces->mark_id}}</td>

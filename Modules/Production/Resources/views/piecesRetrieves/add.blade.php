@@ -14,9 +14,9 @@
                         @if($deliver->id == old('deliver_id'))
 
                         selected
-                        @endif>
+                        @endif >
 
-                    {{ $deliver->deliver_number }}
+                    {{ $deliver->delivery_note_number }}
 
                 </option>
             @empty
@@ -27,7 +27,7 @@
 
         <label class="control-label mb-10 text-left">{{__('Select Piece BarCode  اخترالباركودوالمارك للقطعه')}}</label>
 
-        <select name="retrieve_id" id="retrieve_id" class="select2" required>
+        <select name="piece_id" id="piece_id" class="select2" required>
 
             @forelse($pieces as $piece)
 
@@ -48,6 +48,13 @@
 
     <div class="form-group">
         <button type="submit" class="btn btn-primary mt-30">Add PieceRetrieve</button>
+
+        <a href="{{route('retrieves.index')}}" class="btn btn-default btn-icon-anim mt-30">
+            <span>Back To Retrieve Page</span>
+            <i class="fa fa-ban"></i>
+        </a>
+
     </div>
+
 </form>
 

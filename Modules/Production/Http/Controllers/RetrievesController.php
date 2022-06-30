@@ -54,6 +54,8 @@ class RetrievesController extends Controller
             'driver_id'     => 'required|exists:vehicle_drivers,id',
             'return_number' => 'required',
             'return_date'   => 'required',
+            'departure_date'   => 'required',
+            'arrival_date'   => 'required',
             'departure_km'  => 'required',
             'arrival_km'    => 'required',
             'weight_no_load'=> 'required',
@@ -77,6 +79,8 @@ class RetrievesController extends Controller
             'driver_id'=> request('driver_id'),
             'return_number'=> request('return_number'),
             'return_date'=> request('return_date'),
+            'departure_date'=> request('return_date'),
+            'arrival_date'=> request('return_date'),
             'departure_km'=> request('departure_km'),
             'arrival_km'=> request('arrival_km'),
             'weight_no_load'=> request('weight_no_load'),
@@ -116,7 +120,6 @@ class RetrievesController extends Controller
         $vehicles  = Vehicle::all();
         $vehicle_drivers  = VehicleDriver::all();
         $retrieve = Retrieve::findOrFail($id);
-        //dd($retrieve);
         return view('production::retrieves.edit',compact(['pageTitle','jobs','vehicles','vehicle_drivers','retrieve']));
     }
 
@@ -135,6 +138,8 @@ class RetrievesController extends Controller
             'driver_id'     => 'required|exists:vehicle_drivers,id',
             'return_number' => 'required',
             'return_date'   => 'required',
+            'departure_date'   => 'required',
+            'arrival_date'   => 'required',
             'departure_km'  => 'required',
             'arrival_km'    => 'required',
             'weight_no_load'=> 'required',
@@ -144,16 +149,20 @@ class RetrievesController extends Controller
 
         if($retrieve->job_id == $request->job_id && $retrieve->vehicle_id == $request->vehicle_id &&
             $retrieve->driver_id == $request->driver_id && $retrieve->return_number == $request->return_number &&
-            $retrieve->return_date == $request->return_date &&
-            $retrieve->departure_km == $request->departure_km && $retrieve->arrival_km == $request->arrival_km &&
-            $retrieve->weight_no_load == $request->weight_no_load && $retrieve->weight_on_load == $request->weight_on_load &&
-            $retrieve->return_reason == $request->return_reason){
+            $retrieve->return_date == $request->return_date &&$retrieve->departure_date == $request->departure_date &&
+            $retrieve->arrival_date == $request->arrival_date && $retrieve->departure_km == $request->departure_km &&
+            $retrieve->arrival_km == $request->arrival_km && $retrieve->weight_no_load == $request->weight_no_load &&
+            $retrieve->weight_on_load == $request->weight_on_load && $retrieve->return_reason == $request->return_reason)
+        {
 
             return back()->withErrors(['error'=>'You have no changes to be applied to this Retrieve']);
         }
 
-        $duplicate = Retrieve::where('job_id',$request->job_id)->where('vehicle_id',$request->vehicle_id)->where('driver_id',$request->driver_id)
+
+        $duplicate = Retrieve::where('job_id',$request->job_id)->where('vehicle_id',$request->vehicle_id)
+                    ->where('driver_id',$request->driver_id)
                     ->where('return_number', $request->return_number)->where('return_date', $request->return_date)
+                    ->where('departure_date',$request->departure_date)->where('arrival_date',$request->arrival_date)
                     ->where('departure_km',$request->departure_km)->where('arrival_km',$request->arrival_km)
                     ->where('weight_no_load',$request->weight_no_load)->where('weight_on_load',$request->weight_on_load)
                     ->where('return_reason',$request->return_reason)->first();
@@ -166,6 +175,8 @@ class RetrievesController extends Controller
         $retrieve->driver_id = $request->driver_id;
         $retrieve->return_number = $request->return_number;
         $retrieve->return_date = $request->return_date;
+        $retrieve->departure_date = $request->departure_date;
+        $retrieve->arrival_date = $request->arrival_date;
         $retrieve->departure_km = $request->departure_km;
         $retrieve->arrival_km = $request->arrival_km;
         $retrieve->weight_no_load = $request->weight_no_load;

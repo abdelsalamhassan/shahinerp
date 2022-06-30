@@ -15,20 +15,19 @@ class CreatePiecesRetrievesTable extends Migration
     {
         Schema::create('pieces_retrieves', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('job_id')->unsigned();
             $table->integer('piece_id')->unsigned();
             $table->integer('retrieve_id')->unsigned();
             $table->integer('deliver_id')->unsigned();
+            $table->integer('created_by')->unsigned();
+            $table->integer('updated_by')->unsigned()->nullablle()->default(null);
             $table->timestamps();
             $table->softDeletes();
 
+            $table->foreign('created_by')->references('id')->on('users');
             $table->foreign('piece_id')->references('id')->on('pieces');
             $table->foreign('retrieve_id')->references('id')->on('retrieves');
-//            $table->foreign('deliver_id')->references('id')->on('delivers');
-            $table->unique(['piece_id','retrieve_id']);
-
-
-
+            $table->foreign('deliver_id')->references('id')->on('deliveries');
+            //$table->unique(['piece_id','deliver_id']);
 
         });
     }

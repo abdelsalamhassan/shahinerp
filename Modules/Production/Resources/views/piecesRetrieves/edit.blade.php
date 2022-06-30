@@ -46,7 +46,7 @@
                                                     selected
                                                     @endif>
 
-                                                {{ $deliver->deliver_number }}
+                                                {{ $deliver->delivery_note_number }}
 
                                             </option>
                                         @empty

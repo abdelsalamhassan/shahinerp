@@ -39,7 +39,7 @@
 
                                             <option value="{{$job->id}}"
 
-                                                    @if($job->id == old('job_id'))
+                                                    @if($job->id == $retrieve->job_id)
 
                                                     selected
                                                     @endif>
@@ -100,13 +100,22 @@
 
                                 <div class="form-group col-md-2">
 
-                                    <label class="control-label mb-10 text-left">{{__('Return Number')}}</label>
+                                    <label class="control-label mb-10 text-left">{{__('Return Note Number')}}</label>
                                     <input type="text" name="return_number" class="form-control"  value={{$retrieve->return_number}}>
                                     <br>
 
                                     <label class="control-label mb-10 text-left">{{__('Return Date')}}</label>
                                     <input type="date" name="return_date" class="form-control"  value={{$retrieve->return_date}}>
                                     <br>
+
+                                    <label class="control-label mb-10 text-left">{{__('Departure_date')}}</label>
+                                    <input type="datetime-local" name="departure_date" class="form-control"  value={{$retrieve->departure_date}}>
+                                    <br>
+
+                                    <label class="control-label mb-10 text-left">{{__('Arrival_date')}}</label>
+                                    <input type="datetime-local" name="arrival_date" class="form-control"  value={{$retrieve->arrival_date}}>
+                                    <br>
+
 
                                     <label class="control-label mb-10 text-left">{{__('Departure_km')}}</label>
                                     <input type="text" name="departure_km" class="form-control"  value={{$retrieve->departure_km}}>

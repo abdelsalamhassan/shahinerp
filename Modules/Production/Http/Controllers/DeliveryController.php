@@ -59,9 +59,11 @@ class DeliveryController extends Controller
 
         ]);
 
+        /*
         $delivery_note_file = $request->delivery_note_file;
         $newDelivery_note_file = time().$delivery_note_file->getClientOriginalName();
         $delivery_note_file = $delivery_note_file->move('uploads/deliveries/', $newDelivery_note_file);
+        */
 
 
         $delivery = Delivery::create([

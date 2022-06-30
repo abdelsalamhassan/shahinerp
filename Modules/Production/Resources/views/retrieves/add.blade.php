@@ -75,8 +75,17 @@
         <br>
 
         <label class="control-label mb-10 text-left">{{__('Return Date')}}</label>
-        <input type="date" name="return_date" class="form-control"  placeholder="Enter your Return Date Here!">
+        <input type="datetime-local" name="return_date" class="form-control"  placeholder="Enter your Return Date Here!">
         <br>
+
+        <label class="control-label mb-10 text-left">{{__('Departure_date')}}</label>
+        <input type="datetime-local" name="departure_date" class="form-control"  placeholder="Enter your Departure_date Here!">
+        <br>
+
+        <label class="control-label mb-10 text-left">{{__('Arrival_date')}}</label>
+        <input type="datetime-local" name="arrival_date" class="form-control"  placeholder="Enter your Arrival_date Here!">
+        <br>
+
 
         <label class="control-label mb-10 text-left">{{__('Departure_km')}}</label>
         <input type="text" name="departure_km" class="form-control"  placeholder="Enter your Departure_km Here!">
