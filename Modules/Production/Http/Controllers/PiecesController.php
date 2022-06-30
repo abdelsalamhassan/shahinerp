@@ -150,20 +150,20 @@ class PiecesController extends Controller
             'building_id'      => 'required|integer|exists:buildings,id',
             'piece_mark_id'    => 'required|integer|exists:piece_marks,id',
         ]);
-        $piece_mark_exist = PieceMark::findOrFail($request->piece_mark_id);
+        $piece_mark_exist     = PieceMark::findOrFail($request->piece_mark_id);
+        $piece_count          = count(Piece::where('mark_id' , $piece_mark_exist->id)->withTrashed()->get());
         DB::beginTransaction();
         try {
-            $piece -> mark_id       = $piece_mark_exist->id;
-            $piece -> revision      = $request->revision_num;
-            $piece -> updated_by    = auth()->id();
-
-            $origPiece              = $piece->fresh();
-            $diffs                  = array_diff_assoc($piece->getAttributes(),$origPiece->getAttributes());
+            $piece -> mark_id     = $piece_mark_exist->id;
+            $piece -> revision    = $request->revision_num;
+            $piece -> updated_by  = auth()->id();
+            $piece -> barcode     = $request->building_id.'-'. $piece_mark_exist->name.'-'.( $piece_count+1);
+            $origPiece            = $piece->fresh();
+            $diffs                = array_diff_assoc($piece->getAttributes(),$origPiece->getAttributes());
             if(empty($diffs)){
                 return back()->withErrors(['error_msg' => 'Failed to import data']);
             }
             $updated = empty($diffs)?: $piece->save();
-
             DB::commit();
             return redirect('/production/pieces')->with(['success_msg' => 'Piece Edited Successfully']);
         } catch (Exception $e) {
