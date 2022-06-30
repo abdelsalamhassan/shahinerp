@@ -136,7 +136,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::post('/pieces/completeAction','PiecesController@completeAction')->name('pieces.completeAction');
     Route::post('/pieces/completeQCAction','PiecesController@completeQCAction')->name('pieces.completeQCAction');
     Route::get('/pieces/{id}', 'PiecesController@edit')->name('pieces.edit');
-    Route::put('/pieces/{id}', 'PiecesController@update')->name('pieces.update');
+    Route::put('/pieces/{piece}', 'PiecesController@update')->name('pieces.update');
     Route::delete('/pieces/{id}', 'PiecesController@destroy')->name('pieces.delete');
     //</editor-fold>
 

@@ -32,13 +32,24 @@ class ProductionServiceProvider extends ServiceProvider
         $this->registerFactories();
         $this->loadMigrationsFrom(__DIR__ . '/../Database/Migrations');
 
-        Piece::saved(function ($piece) {
-//            $routeAction = $this->app->request->getMethod();
+        Piece::Created(function ($piece) {
+
+            $piecehistory                       = new Log();
+            $inspection                         = $this->app->request->inspection;
+            $piecehistory ->loggable_id         = $piece->id;
+            $piecehistory ->loggable_type       = 'Piece';
+            $piecehistory ->action_type         = "Add New Piece";
+            $piecehistory ->action_description  = "Add New Piece";
+            $piecehistory ->action_date         = Carbon::now()->toDateTimeString();
+            $piecehistory ->additional_data     = json_encode( $piece);
+            $piecehistory ->user_id             = Auth::id();
+            $piecehistory ->save();
+        });
+        Piece::Updated(function ($piece) {
             $piecehistory                    = new Log();
             $inspection                      = $this->app->request->inspection;
             $piecehistory ->loggable_id      = $piece->id;
             $piecehistory ->loggable_type    = 'Piece';
-//            $piece_exist = Piece::findOrFail($piece->id);
             switch ( $this->app->request->action ){
                 case 'fitup':
                     if($inspection){
@@ -274,8 +285,8 @@ class ProductionServiceProvider extends ServiceProvider
 //                  $piecehistory ->action_description    = "Edit Piece";
 //              }
 //              else if ($routeAction = "POST"){
-                    $piecehistory ->action_type           = "Add New Piece";
-                    $piecehistory ->action_description    = "Add New Piece";
+                    $piecehistory ->action_type        = "Piece Updated";
+                    $piecehistory ->action_description = "Piece Updated";
 //                }
                     break;
             }
@@ -298,7 +309,6 @@ class ProductionServiceProvider extends ServiceProvider
 //        });
         Piece::deleted(function ($piece){
             $piecehistory  = new Log();
-
             $piecehistory ->loggable_id        = $piece->id;
             $piecehistory ->loggable_type      = 'Piece';
             $piecehistory ->action_type        = "Piece Deleted";

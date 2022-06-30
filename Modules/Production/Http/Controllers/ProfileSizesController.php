@@ -5,6 +5,7 @@ namespace Modules\Production\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Modules\Production\Entities\ProfileSize;
 
 class ProfileSizesController extends Controller
@@ -15,6 +16,9 @@ class ProfileSizesController extends Controller
      */
     public function index()
     {
+        if (!Auth::user()->hasPermission('Profile Size', 'Read') && !Auth::user()->hasPermission('Profile Size', 'Create')) {
+            abort(403);
+        }
         $pageTitle = "Profile Size";
         $profileSizes  = ProfileSize::latest()->get();
         return view('production::profileSizes.index',compact('pageTitle','profileSizes'));
@@ -27,6 +31,9 @@ class ProfileSizesController extends Controller
      */
     public function store(Request $request)
     {
+        if (!Auth::user()->hasPermission('Profile Size', 'Create')) {
+            abort(403);
+        }
         $request->validate([
             'name' => 'required|min:3|unique:profile_sizes'
         ]);
@@ -48,6 +55,9 @@ class ProfileSizesController extends Controller
      */
     public function edit($id)
     {
+        if (!Auth::user()->hasPermission('Profile Size', 'Update')) {
+            abort(403);
+        }
         $pageTitle = "profile Size";
         $profileSize = profileSize::findOrFail($id);
         return view('production::profileSizes.edit',compact(['pageTitle','profileSize']));
@@ -61,6 +71,9 @@ class ProfileSizesController extends Controller
      */
     public function update(Request $request, ProfileSize $profileSize)
     {
+        if (!Auth::user()->hasPermission('Profile Size', 'Update')) {
+            abort(403);
+        }
         $request->validate([
             'name'=>'required|min:3'
         ]);
@@ -92,6 +105,9 @@ class ProfileSizesController extends Controller
      */
     public function destroy($id)
     {
+        if (!Auth::user()->hasPermission('Profile Size', 'Deletes')) {
+            abort(403);
+        }
         $profileSize= ProfileSize::findOrFail($id);
         if($profileSize->delete())
         {

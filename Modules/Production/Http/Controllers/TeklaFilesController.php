@@ -31,6 +31,9 @@ class TeklaFilesController extends Controller
      */
     public function index()
     {
+        if (!Auth::user()->hasPermission('Tekla Files', 'Read') && !Auth::user()->hasPermission('Tekla Files', 'Create')) {
+            abort(403);
+        }
         $pageTitle  = 'AMI Assembly List Files';
         $dataFiles  = TeklaFile::with(['user','building.zone.job.contract'])->latest()->get();
         $strumisContracts = Contract::latest()->get();
@@ -44,6 +47,9 @@ class TeklaFilesController extends Controller
      */
     public function store(Request $request)
     {
+        if (!Auth::user()->hasPermission('Tekla Files', 'Create')) {
+            abort(403);
+        }
         $request->validate([
             'contract_id'       => 'required|integer|exists:Contract,ContractID',
             'zone_name'         => 'required|string|max:190',
@@ -52,8 +58,6 @@ class TeklaFilesController extends Controller
             'tekla_file_notes'  => 'string|nullable'
         ]);
         $contract = Contract::find($request->contract_id);
-        /*$tempFile = $request->file('tekla_file');
-        $tempPath = $tempFile->getPathName();*/
         $org_file_name = $request->file('tekla_file')->getClientOriginalName();
         $filePath = $request->file('tekla_file')->store('tekla');
         if(!$filePath){
@@ -150,7 +154,7 @@ class TeklaFilesController extends Controller
                     'weight'            => $weight,
                     'created_by'        => auth()->id()
                 ]);
-                $markBarcode = $building->id.'-'.$name;//preg_replace('/\s+/', '', $project).'-'.
+                $markBarcode = $building->id.'-'.$name;
                 for($i=1;$i<=$quantity;$i++){
                     Piece::create([
                         'file_id'       => $dataFile->id,
@@ -181,6 +185,9 @@ class TeklaFilesController extends Controller
      */
     public function downloadFile(TeklaFile $file)
     {
+        if (!Auth::user()->hasPermission('Tekla Files', 'Read')) {
+            abort(403);
+        }
         $path = storage_path('app/'.$file->file_path,$file->original_file_name);
 
         return response()->download($path);
@@ -193,6 +200,9 @@ class TeklaFilesController extends Controller
      */
     public function destroy(TeklaFile $file)
     {
+        if (!Auth::user()->hasPermission('Tekla Files', 'Delete')) {
+            abort(403);
+        }
         if(!$file->is_processed){
             if($file->delete()){
                 return back()->with('success_msg','تمت عملية حذف الملف بنجاح');
