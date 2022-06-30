@@ -135,13 +135,14 @@ class PiecesController extends Controller
             'piece_mark_id'    => 'required|integer|exists:piece_marks,id',
         ]);
         $piece_mark_exist = PieceMark::findOrFail($request->piece_mark_id);
+        $piece_count = count(Piece::where('mark_id' , $piece_mark_exist->id)->withTrashed()->get());
         DB::beginTransaction();
         try {
-            $piece              = Piece::findOrFail($piece);
+            $piece               = Piece::findOrFail($piece);
             $piece -> mark_id    = $piece_mark_exist->id;
             $piece -> revision   = $request->revision_num;
+            $piece -> barcode    = $request->building_id.'-'. $piece_mark_exist->name.'-'.( $piece_count+1);
             $piece -> updated_by = auth()->id();
-
             $piece->save();
             DB::commit();
             return redirect('/production/pieces')->with(['success_msg' => 'Piece Edited Successfully']);
