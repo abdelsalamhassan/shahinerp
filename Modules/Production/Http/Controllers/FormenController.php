@@ -5,6 +5,7 @@ namespace Modules\Production\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Modules\Management\Entities\Area;
 use Modules\Management\Entities\Foreman;
 use Modules\Management\Entities\User;
@@ -17,6 +18,9 @@ class FormenController extends Controller
      */
     public function index()
     {
+        if (!Auth::user()->hasPermission('Foremen', 'Read') && !Auth::user()->hasPermission('Foremen', 'Create')) {
+            abort(403);
+        }
         $pageTitle='Foremen';
         $users= User::where('is_active',true)->latest()->get();
         $areas= Area::all();
@@ -26,21 +30,15 @@ class FormenController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
-    public function create()
-    {
-        return view('production::create');
-    }
-
-    /**
      * Store a newly created resource in storage.
      * @param Request $request
      * @return Response
      */
     public function store(Request $request)
     {
+        if (!Auth::user()->hasPermission('Foremen', 'Create')) {
+            abort(403);
+        }
         $request->validate([
             'area_id'=>'required|exists:areas,id',
             'user_id'=>'required|exists:users,id'
@@ -68,22 +66,15 @@ class FormenController extends Controller
     }
 
     /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Response
-     */
-    public function show($id)
-    {
-        return view('production::show');
-    }
-
-    /**
      * Show the form for editing the specified resource.
      * @param int $id
      * @return Response
      */
     public function edit($id)
     {
+        if (!Auth::user()->hasPermission('Foremen', 'Update')) {
+            abort(403);
+        }
         $pageTitle='Edit Foreman';
         $users= User::where('is_active',true)->latest()->get();
         $areas= Area::all();
@@ -99,6 +90,9 @@ class FormenController extends Controller
      */
     public function update(Request $request, Foreman $foreman)
     {
+        if (!Auth::user()->hasPermission('Foremen', 'Update')) {
+            abort(403);
+        }
         $request->validate(['area_id'=>'required|exists:areas,id',
                             'user_id'=>'required|exists:users,id'
         ]);
@@ -134,6 +128,9 @@ class FormenController extends Controller
      */
     public function destroy($id)
     {
+        if (!Auth::user()->hasPermission('Foremen', 'Delete')) {
+            abort(403);
+        }
         $foreman= Foreman::findOrFail($id);
         if($foreman->delete())
         {
