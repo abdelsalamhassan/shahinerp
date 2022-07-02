@@ -265,7 +265,7 @@
                 $('input#piece_barcode').val(decodedText).trigger('change');
                 html5QrCode.clear();
             };
-            const config = { fps: 10, qrbox: { width: 250, height: 250 } };
+            const config = { fps: 10, qrbox: { width: 150, height: 150 } };
 
             $('div#piece_barcode_reader_modal').on('hidden.bs.modal',function(e){
                 if(html5QrCode && html5QrCode.isScanning){
@@ -284,7 +284,7 @@
                 // If you want to prefer front camera
                 html5QrCode.clear();
                 if(html5QrCode && !html5QrCode.isScanning){
-                    html5QrCode.start({ facingMode: "user" }, config, qrCodeSuccessCallback).catch((err) => {
+                    html5QrCode.start({ facingMode: "environment" }, config, qrCodeSuccessCallback).catch((err) => {
                         showError('Error','Failed to start scan')
                     });
                 }
