@@ -265,7 +265,7 @@
                 $('input#piece_barcode').val(decodedText).trigger('change');
                 html5QrCode.clear();
             };
-            const config = { fps: 10, qrbox: { width: 150, height: 150 } };
+            const config = { fps: 10, qrbox: 200 };
 
             $('div#piece_barcode_reader_modal').on('hidden.bs.modal',function(e){
                 if(html5QrCode && html5QrCode.isScanning){
