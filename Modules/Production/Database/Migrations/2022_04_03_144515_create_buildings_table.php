@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreatePaymentTermsTable extends Migration
+class CreateBuildingsTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,20 +13,19 @@ class CreatePaymentTermsTable extends Migration
      */
     public function up()
     {
-        Schema::create('payment_terms', function (Blueprint $table) {
+        Schema::create('buildings', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('payment_type_id')->unsigned();
-            $table->string('name_ar');
-            $table->string('name_en');
-            $table->smallInteger('days');
+            $table->integer('zone_id')->unsigned();
+            $table->string('name');
             $table->integer('created_by')->unsigned();
             $table->integer('updated_by')->unsigned()->nullable()->default(null);
             $table->timestamps();
             $table->softDeletes();
 
-            $table->foreign('payment_type_id')->references('id')->on('payment_types');
             $table->foreign('created_by')->references('id')->on('users');
             $table->foreign('updated_by')->references('id')->on('users');
+            $table->foreign('zone_id')->references('id')->on('zones');
+            $table->unique(['zone_id','name']);
         });
     }
 
@@ -37,8 +36,6 @@ class CreatePaymentTermsTable extends Migration
      */
     public function down()
     {
-        Schema::disableForeignKeyConstraints();
-        Schema::dropIfExists('payment_terms');
-        Schema::enableForeignKeyConstraints();
+        Schema::dropIfExists('buildings');
     }
 }

@@ -1,0 +1,38 @@
+<?php
+
+namespace Modules\Production\Entities;
+use Modules\Production\Entities\Piece;
+use Modules\Vms\Entities\Vehicle;
+use Modules\Vms\Entities\VehicleDriver;
+use Modules\Management\Entities\User;
+use Illuminate\Database\Eloquent\SoftDeletes;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Delivery extends Model
+{
+    use SoftDeletes;
+    protected $guarded = [];
+
+    public function pieces()
+    { 
+     return $this->belongsToMany(Piece::class);
+    }
+
+    public function vehicle()
+    { 
+        return $this->belongsTo(Vehicle::class);
+    }
+
+    public function vehicleDriver()
+    { 
+        return $this->belongsTo(VehicleDriver::class,'driver_id');
+    }
+
+
+    public function user(){
+        return $this->belongsTo(User::class,'created_by');
+    }
+
+
+}

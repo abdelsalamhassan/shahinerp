@@ -1,0 +1,130 @@
+<?php
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider within a group which
+| contains the "web" middleware group. Now create something great!
+|
+*/
+
+Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
+    Route::get('/', 'ProductionController@index');
+
+    /* Jobs */
+    //<editor-fold>
+    Route::get('jobs','JobsController@index')->name('jobs.index');
+    Route::post('jobs','JobsController@store')->name('jobs.store');
+    Route::get('jobs/{job}/edit','JobsController@edit')->name('jobs.edit');
+    Route::put('jobs/{job}','JobsController@update')->name('jobs.update');
+    Route::delete('jobs/{id}','JobsController@delete')->name('jobs.delete');
+    //</editor-fold>
+
+    /* Zones */
+    //<editor-fold>
+    Route::get('zones','ZonesController@index')->name('zones.index');
+    Route::post('zones','ZonesController@store')->name('zones.store');
+    Route::get('zones/{zone}/edit','ZonesController@edit')->name('zones.edit');
+    Route::put('zones/{zone}','ZonesController@update')->name('zones.update');
+    Route::delete('zones/{id}','ZonesController@delete')->name('zones.delete');
+    //</editor-fold>
+
+
+    /* ProfileNames */
+    //<editor-fold>
+    Route::get('profileNames','ProfileNamesController@index')->name('profileNames.index');
+    Route::post('profileNames','ProfileNamesController@store')->name('profileNames.store');
+    Route::get('profileNames/{id}/edit','ProfileNamesController@edit')->name('profileNames.edit');
+    Route::put('profileNames/{profileName}','ProfileNamesController@update')->name('profileNames.update');
+    Route::delete('profileNames/{id}','ProfileNamesController@destroy')->name('profileNames.delete');
+    //</editor-fold>
+
+
+    /* ProfileNames */
+    //<editor-fold>
+    Route::get('profileSizes','ProfileSizesController@index')->name('profileSizes.index');
+    Route::post('profileSizes','ProfileSizesController@store')->name('profileSizes.store');
+    Route::get('profileSizes/{id}/edit','ProfileSizesController@edit')->name('profileSizes.edit');
+    Route::put('profileSizes/{profileSize}','ProfileSizesController@update')->name('profileSizes.update');
+    Route::delete('profileSizes/{id}','ProfileSizesController@destroy')->name('profileSizes.delete');
+    //</editor-fold>
+
+
+    /* Foremen*/
+    //<editor-fold>
+    Route::get('foremen','FormenController@index')->name('foremen.index');
+    Route::post('foremen','FormenController@store')->name('foremen.store');
+    Route::get('foremen/{id}/edit','FormenController@edit')->name('foremen.edit');
+    Route::put('foremen/{foreman}','FormenController@update')->name('foremen.update');
+    Route::delete('foremen/{id}','FormenController@destroy')->name('foremen.delete');
+    //<editor-fold>
+
+
+    /*Tekla Files*/
+    //<editor-fold>
+    Route::get('/teklaFiles', 'TeklaFilesController@index')->name('teklaFile.index');;
+    Route::post('/teklaFiles', 'TeklaFilesController@store')->name('teklaFile.store');;
+    Route::delete('teklaFiles/{file}','TeklaFilesController@destroy')->name('teklaFile.delete');
+    Route::get('teklaFiles/{file}/download','TeklaFilesController@downloadFile')->name('teklaFiles.download');
+    //</editor-fold>
+
+    /* Zones */
+    //<editor-fold>
+    Route::post('/zones/getByJobId/', 'ZonesController@getZonesByJob')->name('zones.byJob');
+    //</editor-fold>
+
+    /* Buildings */
+    //<editor-fold>
+    Route::get('/buildings','BuildingsController@index')->name('buildings.index');
+    Route::post('/building', 'BuildingsController@store')->name('building.store');
+    Route::post('/buildings/getByZoneId/', 'BuildingsController@getBuildingsByZone')->name('buildings.byZone');
+    Route::get('/building/{id}', 'BuildingsController@edit')->name('building.edit');
+    Route::delete('/building/destroy/{id}', 'BuildingsController@destroy')->name('building.destroy');
+    Route::put('/building/update/{id}', 'BuildingsController@update')->name('building.update');
+    //</editor-fold>
+
+    /* QcStatuses */
+    //<editor-fold>
+    Route::get('/qcstatuses','QcStatusesController@index')->name('qcstatuses.index');
+    Route::post('/qcstatuses', 'QcStatusesController@store')->name('qcstatuses.store');
+    Route::get('/qcstatuses/{id}', 'QcStatusesController@edit')->name('qcstatuses.edit');
+    Route::delete('/qcstatuses/destroy/{id}', 'QcStatusesController@destroy')->name('qcstatuses.destroy');
+    Route::put('/qcstatuses/update/{id}', 'QcStatusesController@update')->name('qcstatuses.update');
+    //</editor-fold>
+
+        /* Deliveries*/
+    //<editor-fold>
+    Route::get('/deliveries','DeliveryController@index')->name('deliveries.index');
+    Route::post('/deliveries', 'DeliveryController@store')->name('deliveries.store');
+    Route::get('/deliveries/{id}', 'DeliveryController@edit')->name('deliveries.edit');
+    Route::delete('/deliveries/destroy/{id}', 'DeliveryController@destroy')->name('deliveries.destroy');
+    Route::put('/deliveries/update/{id}', 'DeliveryController@update')->name('deliveries.update');
+    //</editor-fold>
+
+    /* Pieces */
+    //<editor-fold>
+    Route::get('/pieces', 'PiecesController@index');
+    Route::get('/pieces/track' , 'PiecesController@trackPiece')->name('pieces.track');
+    Route::get('/pieces/singlePiece' , 'PiecesController@create')->name('singlePiece.index');
+    Route::post('/pieces/singlePiece' , 'PiecesController@store')->name('singlePiece.singlePiece');
+    Route::post('/pieces/logs', 'PiecesController@getPieceLogs')->name('pieces.logs');
+    Route::post('/pieces', 'PiecesController@getPieces')->name('pieces.get');
+    Route::post('/pieces/completeAction','PiecesController@completeAction')->name('pieces.completeAction');
+    Route::post('/pieces/completeQCAction','PiecesController@completeQCAction')->name('pieces.completeQCAction');
+    Route::get('/pieces/{id}', 'PiecesController@edit')->name('pieces.edit');
+    Route::put('/pieces/{piece}', 'PiecesController@update')->name('pieces.update');
+    Route::delete('/pieces/{id}', 'PiecesController@destroy')->name('pieces.delete');
+    //</editor-fold>
+
+
+    Route::get('pieceMarks' ,'PieceMarksController@index')->name('pieceMarks.index');
+    Route::post('pieceMarks' ,'PieceMarksController@store')->name('pieceMarks.store');
+    Route::get('pieceMarks/{mark}/edit' ,'PieceMarksController@edit')->name('pieceMarks.edit');
+    Route::put('pieceMarks/{mark}' ,'PieceMarksController@update')->name('pieceMarks.update');
+    Route::delete('pieceMarks/{mark}' ,'PieceMarksController@destroy')->name('pieceMarks.destroy');
+    Route::post('/pieceMarks/getByBuildingId/', 'PieceMarksController@getPieceMarksByBuilding')->name('pieceMarks.byBuilding');
+
+});

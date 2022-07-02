@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateCustomersTable extends Migration
+class CreateTeklaFilesTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,25 +13,23 @@ class CreateCustomersTable extends Migration
      */
     public function up()
     {
-        Schema::create('customers', function (Blueprint $table) {
+        Schema::create('tekla_files', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('customer_type_id')->unsigned();
-            $table->string('code');
-            $table->string('name_ar');
-            $table->string('name_en');
-            $table->string('phone_number');
-            $table->string('email');
-		    $table->boolean('is_individual')->default(false);
+            $table->integer('revision')->unsigned()->default(0);
+            $table->integer('building_id')->unsigned()->unique();
+            $table->string('original_file_name');
+            $table->text('file_path');
+            $table->text('notes')->nullable()->default(null);
+            $table->boolean('is_imported')->default(false);
             $table->integer('created_by')->unsigned();
             $table->integer('updated_by')->unsigned()->nullable()->default(null);
+
             $table->timestamps();
             $table->softDeletes();
 
-            $table->unique(['customer_type_id','code']);
-            $table->unique(['customer_type_id','name_ar']);
             $table->foreign('created_by')->references('id')->on('users');
             $table->foreign('updated_by')->references('id')->on('users');
-            $table->foreign('customer_type_id')->references('id')->on('customer_types');
+            $table->foreign('building_id')->references('id')->on('buildings');
         });
     }
 
@@ -43,7 +41,7 @@ class CreateCustomersTable extends Migration
     public function down()
     {
         Schema::disableForeignKeyConstraints();
-        Schema::dropIfExists('customers');
+        Schema::dropIfExists('tekla_files');
         Schema::enableForeignKeyConstraints();
     }
 }

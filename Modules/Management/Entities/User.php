@@ -95,4 +95,8 @@ class User extends Authenticatable
     public function supervisedCompanies(){
         return $this->belongsToMany(Company::class,'company_supervisors','supervisor_id','company_id');
     }
+
+    public function foreman(){
+        return $this->hasOne(Foreman::class);
+    }
 }

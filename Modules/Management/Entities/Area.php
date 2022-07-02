@@ -2,12 +2,15 @@
 
 namespace Modules\Management\Entities;
 
+use Modules\Production\Entities\Piece;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Maintenance\Entities\MaintenanceMachine;
+use Modules\Production\Entities\Foreman;
 
 class Area extends Model
 {
+    use softDeletes;
     protected $fillable = [];
 
     public function factory()
@@ -29,10 +32,11 @@ class Area extends Model
     {
         return $this -> hasMany(MaintenanceMachine::class , 'area_id');
     }
-  
-    public function foremen()
-    {
-        return $this -> belongsToMany(User::class , 'maintenance_area_foremen');
 
+    public function foremen(){
+        return $this->hasMany(Foreman::class);
+    }
+    public function pieces(){
+        return $this->hasMany(Piece::class);
     }
 }
