@@ -2,6 +2,7 @@
 
 namespace Modules\Management\Http\Controllers;
 
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -13,6 +14,9 @@ class TaxController extends Controller
 {
     public function index()
     {
+        if(!Auth::user()->hasPermission('Taxes','Read') && !Auth::user()->hasPermission('Taxes','Create')){
+            abort(403);
+        }
         $pageTitle = 'Taxes';
         $taxes = Tax::all();
         $tax_type = ['Fixed', 'Percentage'];
@@ -22,6 +26,9 @@ class TaxController extends Controller
 
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Taxes','Create')){
+            abort(403);
+        }
         $request->validate([
             'ar_name' => 'required|unique:taxes,ar_name',
             'en_name' => 'required|unique:taxes,en_name',
@@ -46,6 +53,9 @@ class TaxController extends Controller
 
     public function edit(Tax $tax)
     {
+        if(!Auth::user()->hasPermission('Taxes','Update')){
+            abort(403);
+        }
         $pageTitle = 'Edit Tax';
         $tax_type = ['Fixed', 'Percentage'];
 
@@ -54,6 +64,9 @@ class TaxController extends Controller
 
     public function update(Request $request, Tax $tax)
     {
+        if(!Auth::user()->hasPermission('Taxes','Update')){
+            abort(403);
+        }
         $request->validate([
             'ar_name' => [
                 'required',
@@ -83,7 +96,9 @@ class TaxController extends Controller
 
     public function destroy(Tax $tax)
     {
-
+        if(!Auth::user()->hasPermission('Taxes','Delete')){
+            abort(403);
+        }
         if ($tax->delete()) {
             return back()->with('success_msg', 'Tax Added Successfully');
         } else {
