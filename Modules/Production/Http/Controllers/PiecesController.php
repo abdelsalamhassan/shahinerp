@@ -164,7 +164,7 @@ class PiecesController extends Controller
           }
         else
         {
-            return back()->withErrors(['error_msg' => 'Failed to import data']);
+            return back()->withErrors(['error_msg' => 'Failed To Edit Piece']);
         }
 
     }
