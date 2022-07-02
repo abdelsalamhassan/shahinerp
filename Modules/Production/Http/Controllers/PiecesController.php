@@ -76,14 +76,12 @@ class PiecesController extends Controller
             'quantity'         => 'required|integer|min:1'
         ]);
         $piece_mark_exist = PieceMark::findOrFail($request->piece_mark_id);
-        $piece_count = count(Piece::where('mark_id' , $piece_mark_exist->id)->withTrashed()->get());
-        $markBarcode = $request->building_id.'-'. $piece_mark_exist->name.'-'.( $piece_count+1);
 
         DB::beginTransaction();
         try {
             $quantity = intval($request->quantity);
             for ($i = 1; $i <= $quantity; $i++) {
-                $piece_count = count(Piece::where('mark_id' , $piece_mark_exist->id)->withTrashed()->get());
+                $piece_count = Piece::where('mark_id' , $piece_mark_exist->id)->withTrashed()->count();
                 $markBarcode = $request->building_id.'-'. $piece_mark_exist->name.'-'.( $piece_count+1);
                 $piece = Piece::create([
                     'mark_id'   => $piece_mark_exist->id,
@@ -151,25 +149,24 @@ class PiecesController extends Controller
             'piece_mark_id'    => 'required|integer|exists:piece_marks,id',
         ]);
         $piece_mark_exist     = PieceMark::findOrFail($request->piece_mark_id);
-        $piece_count          = count(Piece::where('mark_id' , $piece_mark_exist->id)->withTrashed()->get());
-        DB::beginTransaction();
-        try {
+        $piece_count          = Piece::where('mark_id' , $piece_mark_exist->id)->withTrashed()->count();
+
             $piece -> mark_id     = $piece_mark_exist->id;
             $piece -> revision    = $request->revision_num;
             $piece -> updated_by  = auth()->id();
             $piece -> barcode     = $request->building_id.'-'. $piece_mark_exist->name.'-'.( $piece_count+1);
-            $origPiece            = $piece->fresh();
-            $diffs                = array_diff_assoc($piece->getAttributes(),$origPiece->getAttributes());
-            if(empty($diffs)){
-                return back()->withErrors(['error_msg' => 'Failed to import data']);
-            }
+//            $origPiece            = $piece->fresh();
+//            $diffs                = array_diff_assoc($piece->getAttributes(),$origPiece->getAttributes());
             $updated = empty($diffs)?: $piece->save();
-            DB::commit();
-            return redirect('/production/pieces')->with(['success_msg' => 'Piece Edited Successfully']);
-        } catch (Exception $e) {
-            DB::rollBack();
-            return back()->withErrors(['error_msg' => 'Failed to import data']);
+          if ($updated)
+          {
+              return redirect('/production/pieces')->with(['success_msg' => 'Piece Edited Successfully']);
+          }
+        else
+        {
+            return back()->withErrors(['error_msg' => 'Failed To Edit Piece']);
         }
+
     }
 
     /**
