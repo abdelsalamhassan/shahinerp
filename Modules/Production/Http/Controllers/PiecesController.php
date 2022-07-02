@@ -628,7 +628,7 @@ class PiecesController extends Controller
 
     public function trackPiece()
     {
-        if (!Auth::user()->hasPermission('Pieces', 'Read')) {
+        if (!Auth::user()->hasPermission('Track Pieces', 'Read')) {
             abort(403);
         }
         $pageTitle      = "Track Piece";
