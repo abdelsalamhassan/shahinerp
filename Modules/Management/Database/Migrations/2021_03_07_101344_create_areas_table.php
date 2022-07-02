@@ -33,6 +33,8 @@ class CreateAreasTable extends Migration
      */
     public function down()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('areas');
+        Schema::enableForeignKeyConstraints();
     }
 }

@@ -15,11 +15,11 @@ class CreateTeklaFilesTable extends Migration
     {
         Schema::create('tekla_files', function (Blueprint $table) {
             $table->increments('id');
-            $table->integer('building_id')->unsigned();
+            $table->integer('revision')->unsigned()->default(0);
+            $table->integer('building_id')->unsigned()->unique();
             $table->string('original_file_name');
             $table->text('file_path');
             $table->text('notes')->nullable()->default(null);
-            $table->boolean('is_processed')->default(false);
             $table->boolean('is_imported')->default(false);
             $table->integer('created_by')->unsigned();
             $table->integer('updated_by')->unsigned()->nullable()->default(null);
@@ -40,6 +40,8 @@ class CreateTeklaFilesTable extends Migration
      */
     public function down()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('tekla_files');
+        Schema::enableForeignKeyConstraints();
     }
 }

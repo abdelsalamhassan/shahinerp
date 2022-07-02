@@ -5,6 +5,7 @@ namespace Modules\Production\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Modules\Production\Entities\ProfileName;
 
 class ProfileNamesController extends Controller
@@ -15,6 +16,9 @@ class ProfileNamesController extends Controller
      */
     public function index()
     {
+        if (!Auth::user()->hasPermission('Profile Name', 'Read') && !Auth::user()->hasPermission('Profile Name', 'Create')) {
+            abort(403);
+        }
         $pageTitle = "Profile Name";
         $profileNames  = ProfileName::latest()->get();
         return view('production::profileNames.index',compact('pageTitle','profileNames'));
@@ -27,6 +31,9 @@ class ProfileNamesController extends Controller
      */
     public function store(Request $request)
     {
+        if (!Auth::user()->hasPermission('Profile Name', 'Create')) {
+            abort(403);
+        }
         $request->validate([
             'name' => 'required|min:3|unique:profile_names'
         ]);
@@ -50,6 +57,9 @@ class ProfileNamesController extends Controller
      */
     public function edit($id)
     {
+        if (!Auth::user()->hasPermission('Profile Name', 'Update')) {
+            abort(403);
+        }
         $pageTitle = "profile Name";
         $profileName = profileName::findOrFail($id);
         return view('production::profileNames.edit',compact(['pageTitle','profileName']));
@@ -63,6 +73,9 @@ class ProfileNamesController extends Controller
      */
     public function update(Request $request, ProfileName $profileName)
     {
+        if (!Auth::user()->hasPermission('Profile Name', 'Update')) {
+            abort(403);
+        }
         $request->validate([
             'name'=>'required|min:3'
         ]);
@@ -94,6 +107,9 @@ class ProfileNamesController extends Controller
      */
     public function destroy($id)
     {
+        if (!Auth::user()->hasPermission('Profile Name', 'Delete')) {
+            abort(403);
+        }
         $profileName= ProfileName::findOrFail($id);
         if($profileName->delete())
         {

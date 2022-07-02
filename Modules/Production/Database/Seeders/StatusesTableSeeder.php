@@ -25,8 +25,9 @@ class StatusesTableSeeder extends Seeder
           ['id'=>2,'name'=>'Welding'],
           ['id'=>3,'name'=>'Galvanization'],
           ['id'=>4,'name'=>'Painting'],
-          ['id'=>5,'name'=>'Delivery'],
-          ['id'=>6,'name'=>'Complete'],
+          ['id'=>5,'name'=>'Shipping'],
+          ['id'=>6,'name'=>'Delivery'],
+          ['id'=>7,'name'=>'Delivered'],
         ];
         foreach ($statuses as $status){
             status::create($status);

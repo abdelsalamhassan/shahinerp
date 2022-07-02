@@ -33,6 +33,8 @@ class CreateProfileSizesTable extends Migration
      */
     public function down()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('profile_sizes');
+        Schema::enableForeignKeyConstraints();
     }
 }

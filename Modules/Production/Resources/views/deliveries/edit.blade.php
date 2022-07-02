@@ -1,0 +1,93 @@
+@extends('layouts.main')
+
+@section('pageContent')
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="panel panel-default card-view border-panel">
+            <div class="refresh-container">
+                <div class="la-anim-1"></div>
+            </div>
+            <div class="panel-heading">
+                <div class="pull-left">
+                    <h6 class="panel-title txt-dark">Edit Delivering</h6>
+                </div>
+                <div class="pull-right">
+                    <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
+                        <i class="zmdi zmdi-chevron-down"></i>
+                        <i class="zmdi zmdi-chevron-up"></i>
+                    </a>
+                </div>
+                <div class="clearfix"></div>
+            </div>
+
+
+<form action="{{route('deliveries.update' ,  ['id' =>$deliveries->id])}}" method="post" enctype="multipart/form-data">
+    @csrf
+    @method('put')
+    <div class="row">
+        <div class="form-group col-sm-4">
+            <label class="control-label mb-10 text-left">{{__('Delivery Date')}}</label>
+            <input type="date"  name="delivery_date" value="{{$deliveries->delivery_date}}" class="form-control" />
+        </div>
+        <div class="form-group col-sm-4">
+            <label class="control-label mb-10 text-left">{{__('Delivery Note Number')}}</label>
+            <input type="number" name="delivery_note_number" value="{{$deliveries->delivery_note_number}}" class="form-control" />
+        </div>
+
+        <div class="form-group col-sm-4">
+            <label class="control-label mb-10 text-left">{{__('Departure Date')}}</label>
+            <input type="datetime-local" name="departure_date" value="{{$deliveries->departure_date}}" class="form-control" />
+        </div>
+    </div>
+    <div class="row">
+        <div class="form-group col-md-4">
+            <label class="control-label mb-10 text-left">{{__('Select Vechile')}}</label>
+            <select  class="select2" required name="vehicle_id" id="vehicle_id">
+            @foreach ($vechiles as $item)
+                <option value="{{$item->id}}" @if($item->id==$deliveries->vehicle_id) selected @endif>{{$item->plate_number}}</option>
+            @endforeach
+            </select>
+        </div>
+        <div class="form-group col-md-4">
+            <label class="control-label mb-10 text-left">{{__('Select Driver')}}</label>
+            <select  class="select2" required name="driver_id" id="driver_id">
+            @foreach ($drivers as $item)
+            <option value="{{$item->id}}" @if($item->id==$deliveries->driver_id) selected @endif>{{$item->employee_identity}}-{{$item->employee_name_en}}</option>
+            @endforeach
+            </select>
+        </div>
+        <div class="form-group col-sm-4">
+            <label class="control-label mb-10 text-left">{{__('Arrival Date')}}</label>
+            <input type="datetime-local" name="arrival_date" value="{{$deliveries->arrival_date}}" class="form-control" />
+        </div>
+    </div>
+    <div class="row">
+        <div class="form-group col-md-4">
+            <label class="control-label mb-10 text-left">{{__('Departure kilometres')}}</label>
+            <input type="number" name="departure_km" value="{{$deliveries->departure_km}}" class="form-control" />
+        </div>
+        <div class="form-group col-sm-4">
+            <label class="control-label mb-10 text-left">{{__('Arrival kilometres')}}</label>
+            <input type="number" name="arrival_km" value="{{$deliveries->arrival_km}}" class="form-control" />
+        </div>
+        <div class="form-group col-md-4">
+            <label class="control-label mb-10 text-left">{{__('Delivery Note File')}}</label>
+            <input type="file" name="delivery_note_file" class="form-control" />
+        </div>
+    </div>
+
+
+
+    
+    <div class="form-group">
+        <button type="submit" class="btn btn-primary btn-icon-anim mt-30">Update</button>
+    </div>
+
+
+</form>
+
+
+
+
+@endsection

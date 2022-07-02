@@ -143,6 +143,9 @@
             font-size: 19px;
             font-weight: bold;
         }
+        .sweet-alert .sa-icon.sa-success::before, .sweet-alert .sa-icon.sa-success::after,.sweet-alert .sa-icon.sa-success .sa-fix {
+            background: none !important;
+        }
 
 </style>
 @yield('addCustomCss')
