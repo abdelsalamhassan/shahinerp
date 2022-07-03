@@ -94,8 +94,8 @@
 
                                                 </a>
                                             </td>
-                                            <td>{{@$retrieve->job->contract->Name}}</td>
-                                            <td>{{@$retrieve->job->contract->customer->Name}}</td>
+                                            <td>{{$retrieve->job->contract->Name}}-{{$retrieve->job->delivery}}</td>
+                                            <td>{{$retrieve->job->contract->customer->Name}}</td>
                                             <td>
                                                 <a href="{{route('piecesRetrieves.index',$retrieve->id)}}"
                                                    style="text-decoration: underline;">
@@ -125,6 +125,17 @@
                                             <td>{{$retrieve->vehicle_name}}</td>
                                             <td>{{$retrieve->driver_name}}</td>
                                             <td>
+
+
+                                                <a href="{{route('piecesRetrieves.index',$retrieve->id)}}">
+                                                    <button class="btn btn-primary btn-icon-anim btn-square btn-xsm">
+                                                        <i class="fa-apple"></i>
+                                                    </button>
+                                                </a>
+
+
+
+
                                                 <a href="{{route('retrieves.edit',$retrieve->id)}}">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>

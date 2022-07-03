@@ -46,10 +46,11 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">All Retrieves</h6>
+                        <h6 class="panel-title txt-dark">Retrieve Details</h6>
                     </div>
                     <div class="clearfix"></div>
                 </div>
+
 
                 <div class="panel-wrapper collapse in">
                     <div class="panel-body">
@@ -83,7 +84,7 @@
 
                                             <td>{{$piecesRetrieve->created_at}}</td>
                                             <td>
-                                                <a href="{{route('retrieves.edit',$piecesRetrieve->id)}}">
+                                                <a href="{{route('piecesRetrieves.edit',$piecesRetrieve->id)}}">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>

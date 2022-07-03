@@ -126,7 +126,6 @@
 
                                 </div>
 
-
                                 <div class="form-group col-md-2">
 
                                     <label class="control-label mb-10 text-left">{{__('Weight_no_load')}}</label>
@@ -149,7 +148,6 @@
                                     <input type="text" name="driver_name" class="form-control"  placeholder="Enter your Driver Name Here!">
 
                                 </div>
-
 
                                 <div class="form-group">
                                     <button type="submit" class="btn btn-primary btn-icon-anim mt-30"><span>Update Retrieve</span><i class="fa fa-floppy-o"></i></button>

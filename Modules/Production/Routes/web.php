@@ -76,11 +76,14 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
 
     /* retrieves */
     //<editor-fold>
-    Route::get('piecesRetrieves','PiecesRetrievesController@index')->name('piecesRetrieves.index');
-    Route::post('piecesRetrieves','PiecesRetrievesController@store')->name('piecesRetrieves.store');
+    Route::get('piecesRetrieves/{id}','PiecesRetrievesController@index')->name('piecesRetrieves.index');
+    Route::post('piecesRetrieves/{id}','PiecesRetrievesController@store')->name('piecesRetrieves.store');
     Route::get('piecesRetrieves/{pieceRetrieve}/edit','PiecesRetrievesController@edit')->name('piecesRetrieves.edit');
     Route::put('piecesRetrieves/{piecesRetrieve}','PiecesRetrievesController@update')->name('piecesRetrieves.update');
     Route::delete('piecesRetrieves/{id}','PiecesRetrievesController@destroy')->name('piecesRetrieves.delete');
+    Route::put('/piecesRetrieves/{file}/upload','PiecesRetrievesController@uploadFile')->name('piecesRetrieves.upload');
+
+
     //</editor-fold>
 
 

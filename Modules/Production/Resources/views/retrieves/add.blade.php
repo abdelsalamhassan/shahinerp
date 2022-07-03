@@ -25,7 +25,7 @@
                 @endforelse
             </select>
 
-        <br><br><br><br>
+        <br><br><br><br><br><br><br>
 
         <label class="control-label mb-10 text-left">{{__('Select Vehicle  اختر المركبة')}}</label>
         <select name="vehicle_id" id="vehicle_id" class="select2" required>
@@ -46,7 +46,7 @@
             @endforelse
         </select>
 
-        <br><br><br><br>
+        <br><br><br><br><br><br><br>
 
         <label class="control-label mb-10 text-left">{{__('Select Driver  اختر السائق')}}</label>
         <select name="driver_id" id="driver_id" class="select2" required>
@@ -117,6 +117,19 @@
 
         <label class="control-label mb-10 text-left">{{__('Driver Name اسم السائق المغترب')}}</label>
         <input type="text" name="driver_name" class="form-control"  placeholder="Enter your Driver Name Here!">
+        <br>
+
+        <div class="row">
+            <div class="form-group col-md-2">
+                <div class="form-actions">
+                    <div class="form-group mt-30 mr-30">
+                        <button type="submit" class="btn btn-primary btn-icon btn-icon-anim">
+                            <span>{{__('Upload File')}}</span>&nbsp;<i class="fa fa-upload"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
     </div>
 
 

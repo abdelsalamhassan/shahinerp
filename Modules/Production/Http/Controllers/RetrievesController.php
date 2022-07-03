@@ -22,7 +22,7 @@ class RetrievesController extends Controller
     {
         $pageTitle= 'Retrieves';
         $users= User::where('is_active',true)->latest()->get();
-        $jobs= Job::with('contract.customer')->latest()->get();
+        $jobs= Job::with('contract.customer','delivery')->latest()->get();
         $vehicles= Vehicle::all();
         $vehicle_drivers= VehicleDriver::all();
         $retrieves= Retrieve::with('job.contract.customer','user')->latest()->get();
@@ -38,6 +38,19 @@ class RetrievesController extends Controller
     public function create()
     {
         return view('production::create');
+    }
+
+    public function uploadFile(Retrieve $file)
+    {
+        if (!Auth::user()->hasPermission('Tekla Files', 'Read')) {
+            abort(403);
+        }
+        $path = storage_path('app/'.$file->id);
+
+        // return $file->file($path);
+
+        return response()->file($path);
+
     }
 
     /**
@@ -144,7 +157,7 @@ class RetrievesController extends Controller
             'arrival_km'    => 'required',
             'weight_no_load'=> 'required',
             'weight_on_load'=> 'required',
-            'return_reason' => 'required',
+            'return_reason' => 'required'
         ]);
 
         if($retrieve->job_id == $request->job_id && $retrieve->vehicle_id == $request->vehicle_id &&

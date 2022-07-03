@@ -2,6 +2,7 @@
 
 namespace Modules\Production\Http\Controllers;
 
+use function Doctrine\Common\Cache\Psr6\get;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
@@ -17,18 +18,16 @@ class PiecesRetrievesController extends Controller
      * Display a listing of the resource.
      * @return Response
      */
-    public function index()
+
+    public function index($id)
     {
-        $pageTitle= 'PiecesRetrieves';
-        $users= User::where('is_active',true)->latest()->get();
-        //$delivers= collect([]);
-        $delivers= Delivery::all();
-        //$pieces= Piece::with('deliver');
-        $pieces= Piece::all();
-        $retrieves= Retrieve::latest()->get();
+        $pageTitle  = 'PiecesRetrieves';
+        $retrieve   = Retrieve::findOrfail($id);
+        $delivers   = Delivery::with('retrieve.job')->latest()->get();
+        $pieces     = Piece::with('job')->latest()->get();
         $piecesRetrieves= PieceRetrieve::with('pieces','deliver','retrieve')->latest()->get();
-        return view('production::piecesRetrieves.index',compact('pageTitle','users',
-            'delivers','pieces','retrieves','piecesRetrieves'));
+        return view('production::piecesRetrieves.index',compact('pageTitle',
+            'delivers','pieces','piecesRetrieves','retrieve'));
     }
 
     /**
@@ -45,7 +44,7 @@ class PiecesRetrievesController extends Controller
      * @param Request $request
      * @return Response
      */
-    public function store(Request $request)
+    public function store(Request $request ,$id)
     {
         $request->validate([
             'piece_id'    => 'required|exists:pieces,id',
@@ -60,9 +59,11 @@ class PiecesRetrievesController extends Controller
             return back()->withErrors(['error'=>'You already added this PieceRetrieve before.']);
         }
 
+       // $retrieveId= Retrieve::id();
+
         $pieceRetrieve = PieceRetrieve::create([
             'piece_id' =>request('piece_id'),
-            'retrieve_id'=> request('retrieve_id'),
+            'retrieve_id' => $id,
             'deliver_id'=> request('deliver_id'),
             'created_by'=> auth()->user()->id
         ]);

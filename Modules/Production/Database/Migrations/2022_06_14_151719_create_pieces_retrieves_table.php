@@ -19,7 +19,7 @@ class CreatePiecesRetrievesTable extends Migration
             $table->integer('retrieve_id')->unsigned();
             $table->integer('deliver_id')->unsigned();
             $table->integer('created_by')->unsigned();
-            $table->integer('updated_by')->unsigned()->nullablle()->default(null);
+            $table->integer('updated_by')->unsigned()->nullable()->default(null);
             $table->timestamps();
             $table->softDeletes();
 
@@ -27,7 +27,6 @@ class CreatePiecesRetrievesTable extends Migration
             $table->foreign('piece_id')->references('id')->on('pieces');
             $table->foreign('retrieve_id')->references('id')->on('retrieves');
             $table->foreign('deliver_id')->references('id')->on('deliveries');
-            //$table->unique(['piece_id','deliver_id']);
 
         });
     }

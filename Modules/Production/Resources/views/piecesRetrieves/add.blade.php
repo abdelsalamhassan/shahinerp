@@ -1,5 +1,5 @@
 
-<form action="{{route('piecesRetrieves.store')}}" method="post">
+<form action="{{route('piecesRetrieves.store',$retrieve->id)}}" method="post">
     @csrf
     <div class="form-group col-md-4">
 
