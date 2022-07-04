@@ -232,7 +232,7 @@ class PiecesController extends Controller
             'message'   => 'Action completed successfully'
         ];
 
-        $piece = Piece::find($request->id);
+        $piece = Piece::with('mark')->find($request->id);
 
         if((!Auth::user()->foreman) || (!Auth::user()->foreman->area)){
             $data=[
@@ -275,7 +275,7 @@ class PiecesController extends Controller
                     if (!Auth::user()->hasPermission('Send To Galvanization', 'Update')) {
                         abort(403);
                     }
-                    if(empty($piece->galvanize_send_date) && $piece->is_galvanized && $piece->welding_qc_status_id==1){
+                    if(empty($piece->galvanize_send_date) && $piece->mark->is_galvanized && $piece->welding_qc_status_id==1){
                         $piece->galvanize_send_date = Carbon::now()->toDateTimeString();
                         $piece->galvanize_send_by   = Auth::id();
                     }else{
@@ -289,7 +289,7 @@ class PiecesController extends Controller
                     if (!Auth::user()->hasPermission('Receive From Galvanization', 'Update')) {
                         abort(403);
                     }
-                    if(empty($piece->galvanize_receive_date) && $piece->is_galvanized && $piece->galvanize_send_qc_status_id==1){
+                    if(empty($piece->galvanize_receive_date) && $piece->mark->is_galvanized && $piece->galvanize_send_qc_status_id==1){
                         $piece->galvanize_receive_date = Carbon::now()->toDateTimeString();
                         $piece->galvanize_receive_by   = Auth::id();
                     }else{
@@ -303,7 +303,7 @@ class PiecesController extends Controller
                     if (!Auth::user()->hasPermission('Painting', 'Update')) {
                         abort(403);
                     }
-                    if(empty($piece->paint_date) && $piece->is_painted && (($piece->is_galvanized && $piece->galvanize_receive_qc_status_id==1) || ($piece->welding_qc_status_id==1 && !$piece->is_galvanized))){
+                    if(empty($piece->paint_date) && $piece->mark->is_painted && (($piece->mark->is_galvanized && $piece->galvanize_receive_qc_status_id==1) || ($piece->welding_qc_status_id==1 && !$piece->mark->is_galvanized))){
                         $piece->paint_date  = Carbon::now()->toDateTimeString();
                         $piece->paint_by    = Auth::id();
                     }else{
@@ -320,9 +320,9 @@ class PiecesController extends Controller
                     if(
                         empty($piece->shipping_date) &&
                         (
-                            ($piece->is_painted && $piece->paint_qc_status_id == 1) ||
-                            ($piece->is_galvanized && $piece->galvanize_receive_qc_status_id == 1 && !$piece->is_painted) ||
-                            ($piece->welding_qc_date && (!$piece->is_galvanized) && (!$piece->is_painted))
+                            ($piece->mark->is_painted && $piece->paint_qc_status_id == 1) ||
+                            ($piece->mark->is_galvanized && $piece->galvanize_receive_qc_status_id == 1 && !$piece->mark->is_painted) ||
+                            ($piece->welding_qc_date && (!$piece->mark->is_galvanized) && (!$piece->mark->is_painted))
                         )
                     ){
                         $piece->shipping_date  = Carbon::now()->toDateTimeString();
@@ -408,7 +408,7 @@ class PiecesController extends Controller
             'success'   => true,
             'message'   => 'Action completed successfully'
         ];
-        $piece = Piece::find($request->id);
+        $piece = Piece::with('mark')->find($request->id);
         switch ($request->action){
             case 'fitup':
                 if (!Auth::user()->hasPermission('FitUp QC', 'Update')) {
@@ -442,9 +442,9 @@ class PiecesController extends Controller
                     $piece->welding_qc_date      = Carbon::now()->toDateTimeString();
                     $piece->welding_qc_by        = Auth::id();
                     if($request->inspection==1){
-                        if($piece->is_galvanized){
+                        if($piece->mark->is_galvanized){
                             $piece->status_id = Status::where('name','Galvanization')->first()->id;
-                        }else if($piece->is_painted){
+                        }else if($piece->mark->is_painted){
                             $piece->status_id = Status::where('name','Painting')->first()->id;
                         }else{
                             $piece->status_id = Status::where('name','Shipping')->first()->id;
@@ -464,7 +464,7 @@ class PiecesController extends Controller
                 if (!Auth::user()->hasPermission('Send To Galvanization QC', 'Update')) {
                     abort(403);
                 }
-                if($piece->is_galvanized && $piece->galvanize_send_date){
+                if($piece->mark->is_galvanized && $piece->galvanize_send_date){
                     $piece->galvanize_send_qc_status_id = $request->inspection;
                     $piece->galvanize_send_qc_date      = Carbon::now()->toDateTimeString();
                     $piece->galvanize_send_qc_by        = Auth::id();
@@ -484,13 +484,13 @@ class PiecesController extends Controller
                 if (!Auth::user()->hasPermission('Receive From Galvanization QC', 'Update')) {
                     abort(403);
                 }
-                if($piece->is_galvanized && $piece->galvanize_receive_date){
+                if($piece->mark->is_galvanized && $piece->galvanize_receive_date){
                     $piece->galvanize_receive_qc_status_id  = $request->inspection;
                     $piece->galvanize_receive_qc_date       = Carbon::now()->toDateTimeString();
                     $piece->galvanize_receive_qc_by         = Auth::id();
                     $piece->galvanize_receive_qc_note       = $request->qc_status_notes;
                     if($request->inspection==1){
-                        if($piece->is_painted){
+                        if($piece->mark->is_painted){
                             $piece->status_id = Status::where('name','Painting')->first()->id;
                         }else{
                             $piece->status_id = Status::where('name','Shipping')->first()->id;
@@ -510,7 +510,7 @@ class PiecesController extends Controller
                 if (!Auth::user()->hasPermission('Painting QC', 'Update')) {
                     abort(403);
                 }
-                if($piece->is_painted && $piece->paint_date){
+                if($piece->mark->is_painted && $piece->paint_date){
                     $piece->paint_qc_status_id  = $request->inspection;
                     $piece->paint_qc_date       = Carbon::now()->toDateTimeString();
                     $piece->paint_qc_by         = Auth::id();
