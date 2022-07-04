@@ -22,6 +22,8 @@ class CreatePieceMarksTable extends Migration
             $table->integer('length')->comment('Piece Length In Millimeter');
             $table->decimal('area', 10,2)->comment('Piece Area In Square Meter');
             $table->decimal('weight', 10,2)->comment('Piece Weight In Kilogram');
+            $table->boolean('is_galvanized')->nullable()->default(null);
+            $table->boolean('is_painted')->nullable()->default(null);
             $table->integer('created_by')->unsigned();
             $table->integer('updated_by')->unsigned()->nullable()->default(null);
 

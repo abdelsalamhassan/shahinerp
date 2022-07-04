@@ -426,7 +426,7 @@
             var vSettingsPopover ={
                 html        : true,
                 selector    : 'button.btn_options_popover',
-                // placement   : "top",
+                placement   : "top",
                 content     : function(){
                     return $(this).next('div').html();
                 },

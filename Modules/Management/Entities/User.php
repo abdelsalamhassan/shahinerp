@@ -73,10 +73,10 @@ class User extends Authenticatable
         return $this->belongsToMany(MaintenanceMachine::class,'maintenance_user_machines');
     }
 
-    public function userAreas() ///return Areas Object
+    /*public function userAreas() ///return Areas Object
     {
         return $this->belongsToMany(Area::class,'maintenance_area_foremen');
-    }
+    }*/
 
     public function storeUsers() ///return Stores Objects
     {
