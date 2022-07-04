@@ -54,8 +54,8 @@ class PieceMarksController extends Controller
             'length'           => 'required|integer|min:1',
             'area'             => 'required|numeric|min:1',
             'weight'           => 'required|numeric|min:1',
-            'is_painted'       => 'integer',
-            'is_galvanized'    => 'integer',
+            'is_painted'       => '',
+            'is_galvanized'    => '',
         ]);
 
         $piecemark = new PieceMark();
@@ -117,8 +117,8 @@ class PieceMarksController extends Controller
             'length'           => 'required|integer|min:1',
             'area'             => 'required|numeric|min:1',
             'weight'           => 'required|numeric|min:1',
-            'is_painted'       => 'integer',
-            'is_galvanized'    => 'integer',
+            'is_painted'       => '',
+            'is_galvanized'    => '',
         ]);
         $mark    = PieceMark::findOrFail($mark);
         $mark ->building_id       = $request->building_id;
