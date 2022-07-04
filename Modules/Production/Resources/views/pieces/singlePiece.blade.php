@@ -72,26 +72,6 @@
                                         <label class="control-label mb-10 text-left">Notes</label>
                                         <textarea name="tekla_file_notes" id="tekla_file_notes" class="form-control" rows="2" style="resize: none;"></textarea>
                                     </div>
-                                    <div class="form-group col-md-2 mt-40 mr-30 ">
-                                        <label class="control-label text-right block pull-left">
-                                            <ul>
-                                                <li class="list-group-item node-permissions_treeview">
-                                                    <input name="is_painted" type="checkbox" value="1">
-                                                    {{ __('Need Painting') }}
-                                                </li>
-                                            </ul>
-                                        </label>
-                                    </div>
-                                    <div class="form-group col-md-2 mt-40 mr-30 ">
-                                        <label class="control-label text-right block pull-left">
-                                            <ul>
-                                                <li class="list-group-item node-permissions_treeview">
-                                                    <input name="is_galvanized" type="checkbox" value="1">
-                                                    {{ __('Need Galvanization') }}
-                                                </li>
-                                            </ul>
-                                        </label>
-                                    </div>
                                     <div class="form-group col-md-2">
                                         <div class="form-actions">
                                             <div class="form-group mt-40 mr-30">
