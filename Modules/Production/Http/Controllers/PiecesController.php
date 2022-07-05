@@ -230,7 +230,7 @@ class PiecesController extends Controller
             'message'   => 'Action completed successfully'
         ];
 
-        $piece = Piece::find($request->id);
+        $piece = Piece::with('mark')->find($request->id);
 
         if((!Auth::user()->foreman) || (!Auth::user()->foreman->area)){
             $data=[
@@ -626,7 +626,7 @@ class PiecesController extends Controller
 
     public function trackPiece()
     {
-        if (!Auth::user()->hasPermission('Pieces', 'Read')) {
+        if (!Auth::user()->hasPermission('Track Pieces', 'Read')) {
             abort(403);
         }
         $pageTitle      = "Track Piece";
