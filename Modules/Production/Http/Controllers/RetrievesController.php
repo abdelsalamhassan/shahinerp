@@ -53,7 +53,6 @@ class RetrievesController extends Controller
      */
     public function store(Request $request)
     {
-      // dd($request->all(),$request->allFiles());
         if (!Auth::user()->hasPermission('Retrieve Files', 'Create')) {
             abort(403);
         }
@@ -125,29 +124,12 @@ class RetrievesController extends Controller
         }
     }
 
-    /*
-
-    public function uploadFile(Retrieve $file)
-    {
-        if (!Auth::user()->hasPermission('Retrieve Files', 'Read')) {
-            abort(403);
-        }
-        $path = storage_path('app/'.$file->file_path,$file->retrieve_file_name);
-
-        // return $file->file($path);
-
-        return response()->file($path);
-    }
-
-   */
     public function downloadFile(Retrieve $file)
     {
         if (!Auth::user()->hasPermission('Retrieve Files', 'Read')) {
             abort(403);
         }
         $path = storage_path('app/'.$file->file_path,$file->retrieve_file_name);
-
-        // return $file->file($path);
 
         return response()->download($path);
 
