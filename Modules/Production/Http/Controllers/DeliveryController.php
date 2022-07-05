@@ -76,7 +76,7 @@ class DeliveryController extends Controller
             'delivery_note_file'   => $filePath,
             'created_by'           => Auth::id() 
         ]);
-        
+
         if(!$delivery){
             return back()->withErrors(['error'=>'Failed to insert delivery']);
         }else{
