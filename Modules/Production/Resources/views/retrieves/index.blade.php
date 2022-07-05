@@ -21,7 +21,6 @@
                     <div class="clearfix"></div>
                 </div>
 
-
                 <div  id="collapse_1" class="panel-wrapper collapse in">
 
                     <div  class="panel-body">
@@ -33,12 +32,11 @@
                         </div>
                     </div>
                 </div>
-
             </div>
+
         </div>
     </div>
     <!-- /Form Row -->
-
 
     <!-- DataTable Row -->
     <div class="row">
@@ -59,12 +57,14 @@
                                     <thead class="bg-primary txt-light">
                                     <tr>
                                         <th>#</th>
+                                        <th>Retrieve File Name</th>
+
                                         <th>Job Name</th>
                                         <th>Customer Name</th>
-                                        <th>Return Note Number</th>
                                         <th>Vehicle Plate</th>
                                         <th>Driver Name</th>
 
+                                        <th>Return Note Number</th>
                                         <th>Return Date</th>
                                         <th>Departure_km</th>
                                         <th>Arrival_km</th>
@@ -73,9 +73,11 @@
                                         <th>Weight_no_load</th>
                                         <th>Weight_on_load</th>
                                         <th>Return Reason</th>
+
+                                        <th>Notes</th>
+
                                         <th>Created By</th>
                                         <th>Created At</th>
-
 
                                         <th>Stranger Vehicle Name</th>
                                         <th>Stranger Driver Name</th>
@@ -86,28 +88,16 @@
                                     <tbody>
                                     @forelse($retrieves as $retrieve)
                                         <tr>
-                                            <td>
-                                                <a href="{{route('piecesRetrieves.index',$retrieve->id)}}"
-                                                   style="text-decoration: underline;">
+                                            <td>{{$loop->iteration}}</td>
+                                            <td>{{$retrieve->retrieve_file_name}}</td>
 
-                                                    {{$loop->iteration}}
-
-                                                </a>
-                                            </td>
-                                            <td>{{$retrieve->job->contract->Name}}-{{$retrieve->job->delivery}}</td>
+                                            <td>{{$retrieve->job->contract->Name}}- </td>
                                             <td>{{$retrieve->job->contract->customer->Name}}</td>
-                                            <td>
-                                                <a href="{{route('piecesRetrieves.index',$retrieve->id)}}"
-                                                   style="text-decoration: underline;">
-
-                                                    {{$retrieve->return_number}}
-
-                                                </a>
-                                            </td>
 
                                             <td>{{$retrieve->vehicle->plate_number}}</td>
                                             <td>{{$retrieve->driver->employee_name}}</td>
 
+                                            <td>{{$retrieve->return_number}}</td>
                                             <td>{{$retrieve->return_date}}</td>
                                             <td>{{$retrieve->departure_km}}</td>
                                             <td>{{$retrieve->arrival_km}}</td>
@@ -117,15 +107,14 @@
                                             <td>{{$retrieve->weight_on_load}}</td>
                                             <td>{{$retrieve->return_reason}}</td>
 
+                                            <td>{{$retrieve->notes}}</td>
+
                                             <td>{{$retrieve->user->name}}</td>
-
                                             <td>{{$retrieve->created_at}}</td>
-
 
                                             <td>{{$retrieve->vehicle_name}}</td>
                                             <td>{{$retrieve->driver_name}}</td>
                                             <td>
-
 
                                                 <a href="{{route('piecesRetrieves.index',$retrieve->id)}}">
                                                     <button class="btn btn-primary btn-icon-anim btn-square btn-xsm">
@@ -133,14 +122,12 @@
                                                     </button>
                                                 </a>
 
-
-
-
                                                 <a href="{{route('retrieves.edit',$retrieve->id)}}">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
+
                                                 <form class="inline-block frm_del_vtype" method="post" action="{{route('retrieves.delete',$retrieve->id)}}">
                                                     @csrf
                                                     @method('DELETE')
@@ -148,6 +135,11 @@
                                                         <i class="fa fa-trash"></i>
                                                     </button>
                                                 </form>
+
+                                                <a href="{{route('retrieves.download',$retrieve->id)}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm" >
+                                                    <i class="fa fa-download"></i>
+                                                </a>
+
                                             </td>
                                         </tr>
                                     @empty

@@ -23,9 +23,11 @@ class PiecesRetrievesController extends Controller
     {
         $pageTitle  = 'PiecesRetrieves';
         $retrieve   = Retrieve::findOrfail($id);
-        $delivers   = Delivery::with('retrieve.job')->latest()->get();
-        $pieces     = Piece::with('job')->latest()->get();
-        $piecesRetrieves= PieceRetrieve::with('pieces','deliver','retrieve')->latest()->get();
+        //$delivers   = Delivery::with('job')->latest()->get();
+        $delivers   = Delivery::latest()->get();
+        $pieces     = Piece::all();
+        $piecesRetrieves= PieceRetrieve::with('deliver','retrieve')->latest()->get();
+       // dd($piecesRetrieves);
         return view('production::piecesRetrieves.index',compact('pageTitle',
             'delivers','pieces','piecesRetrieves','retrieve'));
     }
@@ -46,6 +48,9 @@ class PiecesRetrievesController extends Controller
      */
     public function store(Request $request ,$id)
     {
+        //dd($request->all());
+       // dd($request->all(),$request->allFiles());
+
         $request->validate([
             'piece_id'    => 'required|exists:pieces,id',
             'deliver_id'     => 'required|exists:deliveries,id'
@@ -59,14 +64,13 @@ class PiecesRetrievesController extends Controller
             return back()->withErrors(['error'=>'You already added this PieceRetrieve before.']);
         }
 
-       // $retrieveId= Retrieve::id();
-
         $pieceRetrieve = PieceRetrieve::create([
             'piece_id' =>request('piece_id'),
             'retrieve_id' => $id,
             'deliver_id'=> request('deliver_id'),
             'created_by'=> auth()->user()->id
         ]);
+
 
         if ($pieceRetrieve) {
             return back()->with(['success_msg' => 'PieceRetrieve has been created successfully']);

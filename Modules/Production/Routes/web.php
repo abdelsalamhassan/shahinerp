@@ -71,6 +71,8 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::get('retrieves/{retrieve}/edit','RetrievesController@edit')->name('retrieves.edit');
     Route::put('retrieves/{retrieve}','RetrievesController@update')->name('retrieves.update');
     Route::delete('retrieves/{id}','RetrievesController@destroy')->name('retrieves.delete');
+   // Route::put('/retrieves/{file}/upload','RetrievesController@uploadFile')->name('retrieves.upload');
+    Route::get('/retrieves/{file}/download','RetrievesController@downloadFile')->name('retrieves.download');
     //</editor-fold>
 
 
@@ -81,7 +83,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::get('piecesRetrieves/{pieceRetrieve}/edit','PiecesRetrievesController@edit')->name('piecesRetrieves.edit');
     Route::put('piecesRetrieves/{piecesRetrieve}','PiecesRetrievesController@update')->name('piecesRetrieves.update');
     Route::delete('piecesRetrieves/{id}','PiecesRetrievesController@destroy')->name('piecesRetrieves.delete');
-    Route::put('/piecesRetrieves/{file}/upload','PiecesRetrievesController@uploadFile')->name('piecesRetrieves.upload');
+
 
 
     //</editor-fold>

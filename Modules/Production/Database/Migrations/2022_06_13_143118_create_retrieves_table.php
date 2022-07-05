@@ -18,6 +18,11 @@ class CreateRetrievesTable extends Migration
             $table->integer('job_id')->unsigned();
             $table->integer('vehicle_id')->unsigned();
             $table->integer('driver_id')->unsigned();
+
+            $table->string('retrieve_file_name');
+            $table->text('file_path');
+            $table->text('notes')->nullable()->default(null);
+
             $table->integer('created_by')->unsigned();
             $table->integer('updated_by')->unsigned()->nullable()->default(null);
 

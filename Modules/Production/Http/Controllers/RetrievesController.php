@@ -5,11 +5,17 @@ namespace Modules\Production\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
+use Maatwebsite\Excel\Facades\Excel as Excel;
 use Modules\production\Entities\Job;
 use Modules\Production\Entities\Retrieve;
 use Modules\Management\Entities\User;
 use Modules\Vms\Entities\Vehicle;
 use Modules\Vms\Entities\VehicleDriver;
+use Illuminate\Support\Facades\Storage;
+use \PhpOffice\PhpSpreadsheet\Shared\Date;
 
 
 class RetrievesController extends Controller
@@ -22,7 +28,7 @@ class RetrievesController extends Controller
     {
         $pageTitle= 'Retrieves';
         $users= User::where('is_active',true)->latest()->get();
-        $jobs= Job::with('contract.customer','delivery')->latest()->get();
+        $jobs= Job::with('contract.customer')->latest()->get();
         $vehicles= Vehicle::all();
         $vehicle_drivers= VehicleDriver::all();
         $retrieves= Retrieve::with('job.contract.customer','user')->latest()->get();
@@ -40,19 +46,6 @@ class RetrievesController extends Controller
         return view('production::create');
     }
 
-    public function uploadFile(Retrieve $file)
-    {
-        if (!Auth::user()->hasPermission('Tekla Files', 'Read')) {
-            abort(403);
-        }
-        $path = storage_path('app/'.$file->id);
-
-        // return $file->file($path);
-
-        return response()->file($path);
-
-    }
-
     /**
      * Store a newly created resource in storage.
      * @param Request $request
@@ -60,11 +53,20 @@ class RetrievesController extends Controller
      */
     public function store(Request $request)
     {
-       // dd($request->input());
+      // dd($request->all(),$request->allFiles());
+        if (!Auth::user()->hasPermission('Retrieve Files', 'Create')) {
+            abort(403);
+        }
         $request->validate([
             'job_id'        => 'required|exists:jobs,id',
             'vehicle_id'    => 'required|exists:vehicles,id',
             'driver_id'     => 'required|exists:vehicle_drivers,id',
+
+           // 'retrieve_file_name' => 'required|file|mimes:xlsx|max:1024',
+            'retrieve_file_name' => 'required|file',
+
+           // 'file_path' => 'required',
+           // 'notes' => 'required,
             'return_number' => 'required',
             'return_date'   => 'required',
             'departure_date'   => 'required',
@@ -75,6 +77,13 @@ class RetrievesController extends Controller
             'weight_on_load'=> 'required',
             'return_reason' => 'required'
         ]);
+
+        $retrieve_file_name = $request->file('retrieve_file_name')->getClientOriginalName();
+        $filePath = $request->file('retrieve_file_name')->store('retrieves');
+        if(!$filePath){
+            return back()->withErrors(['error_msg'=>'Failed To Store Retrieve File']);
+        }
+
         $duplicate = Retrieve::where([
             ['job_id',$request->job_id],
             ['vehicle_id', $request->vehicle_id],
@@ -87,27 +96,61 @@ class RetrievesController extends Controller
         }
 
         $retrieve = Retrieve::create([
-            'job_id'     =>request('job_id'),
-            'vehicle_id' =>request('vehicle_id'),
-            'driver_id'=> request('driver_id'),
-            'return_number'=> request('return_number'),
-            'return_date'=> request('return_date'),
-            'departure_date'=> request('return_date'),
-            'arrival_date'=> request('return_date'),
-            'departure_km'=> request('departure_km'),
-            'arrival_km'=> request('arrival_km'),
-            'weight_no_load'=> request('weight_no_load'),
-            'weight_on_load'=> request('weight_on_load'),
-            'return_reason'=> request('return_reason'),
-            'vehicle_name'=> request('vehicle_name'),
-            'driver_name'=> request('driver_name'),
-            'created_by'=> auth()->user()->id
+            'job_id'             =>  request('job_id'),
+            'vehicle_id'         =>  request('vehicle_id'),
+            'driver_id'          =>  request('driver_id'),
+
+            'retrieve_file_name' => $retrieve_file_name,
+            'file_path'          => $filePath,
+            'notes'              => request('notes'),
+
+            'return_number'      => request('return_number'),
+            'return_date'        => request('return_date'),
+            'departure_date'     => request('return_date'),
+            'arrival_date'       => request('return_date'),
+            'departure_km'       => request('departure_km'),
+            'arrival_km'         => request('arrival_km'),
+            'weight_no_load'     => request('weight_no_load'),
+            'weight_on_load'     => request('weight_on_load'),
+            'return_reason'      => request('return_reason'),
+            'vehicle_name'       => request('vehicle_name'),
+            'driver_name'        => request('driver_name'),
+            'created_by'         => auth()->user()->id
         ]);
 
         if ($retrieve) {
             return back()->with(['success_msg' => 'Retrieve has been created successfully']);
+        }else{
+            return back()->withErrors(['msg' => 'Failed to create Retrieve']);
         }
-        return back()->withErrors(['msg' => 'Failed to create Retrieve']);
+    }
+
+    /*
+
+    public function uploadFile(Retrieve $file)
+    {
+        if (!Auth::user()->hasPermission('Retrieve Files', 'Read')) {
+            abort(403);
+        }
+        $path = storage_path('app/'.$file->file_path,$file->retrieve_file_name);
+
+        // return $file->file($path);
+
+        return response()->file($path);
+    }
+
+   */
+    public function downloadFile(Retrieve $file)
+    {
+        if (!Auth::user()->hasPermission('Retrieve Files', 'Read')) {
+            abort(403);
+        }
+        $path = storage_path('app/'.$file->file_path,$file->retrieve_file_name);
+
+        // return $file->file($path);
+
+        return response()->download($path);
+
     }
 
     /**

@@ -79,6 +79,8 @@ class TeklaFilesController extends Controller
                 'project_id'    => $request->contract_id,
                 'created_by'    => auth()->id(),
             ]);
+
+
             $zone = Zone::where([
                 ['job_id', '=', $job->id],
                 ['name'  , '=', $request->zone_name],
@@ -95,6 +97,7 @@ class TeklaFilesController extends Controller
                 'name'          => $request->building_name,
                 'created_by'    => auth()->id()
             ]);
+
             $fileExists = TeklaFile::where('building_id',$building->id)->latest()->first();
             if($fileExists){
                 throw new \Exception("Building assembly list has been uploaded before");
@@ -107,6 +110,9 @@ class TeklaFilesController extends Controller
                 'created_by'        => auth()->id()
             ]);
             $dataFile->save();
+
+
+
             for($index = 5;$index < count($excelData[0])-1;$index++){
                 $row = $excelData[0][$index];
                 if(empty($row)){
@@ -168,6 +174,8 @@ class TeklaFilesController extends Controller
                 $dataFile->is_imported = true;
                 $dataFile->save();
             }
+
+
             DB::commit();
             return back()->with('success_msg','Data File Has Been Uploaded Successfully');
         }catch (\Exception $e){
