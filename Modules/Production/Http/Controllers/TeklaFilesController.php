@@ -158,15 +158,15 @@ class TeklaFilesController extends Controller
                     'length'            => $length,
                     'area'              => $area,
                     'weight'            => $weight,
+                    'is_galvanized'     => $isGalvanized,
+                    'is_painted'        => $isPainted,
                     'created_by'        => auth()->id()
                 ]);
-                $markBarcode = $building->id.'-'.$name;
                 for($i=1;$i<=$quantity;$i++){
+                    $nextID = Piece::max('id')+1;
                     Piece::create([
                         'file_id'       => $dataFile->id,
-                        'barcode'       => $markBarcode.'-'.$i,
-                        'is_galvanized' => $isGalvanized,
-                        'is_painted'    => $isPainted,
+                        'barcode'       => 'PM'.str_pad($nextID,10,'0',STR_PAD_LEFT),
                         'mark_id'       => $pieceMark->id,
                         'created_by'    => auth()->id()
                     ]);

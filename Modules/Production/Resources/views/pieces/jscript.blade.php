@@ -92,7 +92,7 @@
 
     function getGalvanizationStatus(piece) {
         let fieldsArr = [];
-        if (piece.is_galvanized) {
+        if (piece.mark.is_galvanized) {
             //Galvanization Send check
             if (piece.galvanize_send_date) {
                 fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
@@ -195,12 +195,12 @@
 
     function getPaintingStatus(piece) {
         let fieldsArr = [];
-        if (piece.is_painted) {
+        if (piece.mark.is_painted) {
             //Painting check
             if (piece.paint_date) {
                 fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
                    title="Completed At ${piece.paint_date} By: ${piece.paint_user.name}"></i>`)
-            } else if ((piece.galvanize_receive_qc_status_id == 1 || (piece.welding_qc_status_id == 1) && !piece.is_galvanized) && !piece.paint_date) {
+            } else if ((piece.galvanize_receive_qc_status_id == 1 || (piece.welding_qc_status_id == 1) && !piece.mark.is_galvanized) && !piece.paint_date) {
                 fieldsArr.push(`
                     <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_paint_complete">
                         <i class="fa fa-check"></i>
@@ -256,9 +256,9 @@
                    title="Shipping received At ${piece.shipping_date} By: ${piece.shipping_user.name}"></i>`)
         } else if (
             (
-                (piece.is_painted && piece.paint_qc_status_id == 1) ||
-                (piece.is_galvanized && piece.galvanize_receive_qc_status_id == 1 && !piece.is_painted) ||
-                (piece.welding_qc_date && (!piece.is_galvanized) && (!piece.is_painted))
+                (piece.mark.is_painted && piece.paint_qc_status_id == 1) ||
+                (piece.mark.is_galvanized && piece.galvanize_receive_qc_status_id == 1 && !piece.mark.is_painted) ||
+                (piece.welding_qc_date && (!piece.mark.is_galvanized) && (!piece.mark.is_painted))
             ) && !piece.shipping_date
         ) {
             fieldsArr.push(`

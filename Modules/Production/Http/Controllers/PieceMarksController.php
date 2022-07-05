@@ -21,7 +21,7 @@ class PieceMarksController extends Controller
      */
     public function index()
     {
-        if (!Auth::user()->hasPermission('Marks', 'Read') && !Auth::user()->hasPermission('Marks', 'Create')) {
+        if (!Auth::user()->hasPermission('Piece Marks', 'Read') && !Auth::user()->hasPermission('Piece Marks', 'Create')) {
             abort(403);
         }
         $pageTitle     = "Piece Marks";
@@ -40,7 +40,7 @@ class PieceMarksController extends Controller
      */
     public function store(Request $request)
     {
-        if (!Auth::user()->hasPermission('Marks', 'Create')) {
+        if (!Auth::user()->hasPermission('Piece Marks', 'Create')) {
             abort(403);
         }
         $request->validate([
@@ -81,7 +81,7 @@ class PieceMarksController extends Controller
      */
     public function edit($mark)
     {
-        if (!Auth::user()->hasPermission('Marks', 'Update')) {
+        if (!Auth::user()->hasPermission('Piece Marks', 'Update')) {
             abort(403);
         }
         $pageTitle = "Edit Piece Mark";
@@ -100,7 +100,7 @@ class PieceMarksController extends Controller
      */
     public function update(Request $request, $mark)
     {
-        if (!Auth::user()->hasPermission('Marks', 'Update')) {
+        if (!Auth::user()->hasPermission('Piece Marks', 'Update')) {
             abort(403);
         }
         $request->validate([
@@ -139,7 +139,7 @@ class PieceMarksController extends Controller
      */
     public function destroy($mark)
     {
-        if (!Auth::user()->hasPermission('Marks', 'Delete')) {
+        if (!Auth::user()->hasPermission('Piece Marks', 'Delete')) {
             abort(403);
         }
        $mark = PieceMark::findOrFail($mark);
@@ -154,7 +154,7 @@ class PieceMarksController extends Controller
        }
     }
     public function getPieceMarksByBuilding(Request $request){
-        if (!Auth::user()->hasPermission('Marks', 'Read')) {
+        if (!Auth::user()->hasPermission('Piece Marks', 'Read')) {
             abort(403);
         }
         $request->validate([

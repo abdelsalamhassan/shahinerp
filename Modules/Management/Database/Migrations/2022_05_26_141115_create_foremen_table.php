@@ -38,7 +38,7 @@ class CreateForemenTable extends Migration
     public function down()
     {
         Schema::disableForeignKeyConstraints();
-        Schema::dropIfExists('maintenance_area_foremen');
+        Schema::dropIfExists('foremen');
         Schema::disableForeignKeyConstraints();
     }
 }
