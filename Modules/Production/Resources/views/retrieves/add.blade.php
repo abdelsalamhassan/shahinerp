@@ -3,9 +3,8 @@
     @csrf
     <div class="row">
         <div class="form-group col-md-4">
-            <br><br><br>
 
-                <label class="control-label mb-10 text-left">{{__('Select Job اختر المشروع')}}</label>
+                <label class="control-label mb-10 text-left">{{__('Select Job')}}</label>
                 <select name="job_id" id="job_id" class="select2" required>
                     @forelse($jobs as $job)
 
@@ -27,9 +26,9 @@
                     @endforelse
                 </select>
 
-            <br><br><br><br><br><br><br>
+            <br><br>
 
-            <label class="control-label mb-10 text-left">{{__('Select Vehicle  اختر المركبة')}}</label>
+            <label class="control-label mb-10 text-left">{{__('Select Vehicle')}}</label>
             <select name="vehicle_id" id="vehicle_id" class="select2" required>
 
                 @forelse($vehicles as $vehicle)
@@ -48,9 +47,9 @@
                 @endforelse
             </select>
 
-            <br><br><br><br><br><br><br>
+            <br><br>
 
-            <label class="control-label mb-10 text-left">{{__('Select Driver  اختر السائق')}}</label>
+            <label class="control-label mb-10 text-left">{{__('Select Driver')}}</label>
             <select name="driver_id" id="driver_id" class="select2" required>
 
                 @forelse($vehicle_drivers as $vehicle_driver)
@@ -68,9 +67,7 @@
                 @empty
                 @endforelse
             </select>
-        </div>
-
-        <div class="form-group col-md-4">
+            <br><br>
 
             <label class="control-label mb-10 text-left">{{__('Return Number')}}</label>
             <input type="text" name="return_number" class="form-control"  placeholder="Enter your Return Number Here!">
@@ -78,34 +75,35 @@
 
             <label class="control-label mb-10 text-left">{{__('Return Date')}}</label>
             <input type="datetime-local" name="return_date" class="form-control"  placeholder="Enter your Return Date Here!">
-            <br>
+        </div>
 
-            <label class="control-label mb-10 text-left">{{__('Departure_date')}}</label>
+        <div class="form-group col-md-4">
+
+            <label class="control-label mb-10 text-left">{{__('Departure Date')}}</label>
             <input type="datetime-local" name="departure_date" class="form-control"  placeholder="Enter your Departure_date Here!">
             <br>
 
-            <label class="control-label mb-10 text-left">{{__('Arrival_date')}}</label>
+            <label class="control-label mb-10 text-left">{{__('Arrival Date')}}</label>
             <input type="datetime-local" name="arrival_date" class="form-control"  placeholder="Enter your Arrival_date Here!">
             <br>
 
 
-            <label class="control-label mb-10 text-left">{{__('Departure_km')}}</label>
+            <label class="control-label mb-10 text-left">{{__('Departure KM')}}</label>
             <input type="text" name="departure_km" class="form-control"  placeholder="Enter your Departure_km Here!">
             <br>
 
-            <label class="control-label mb-10 text-left">{{__('Arrival_km')}}</label>
+            <label class="control-label mb-10 text-left">{{__('Arrival KM')}}</label>
             <input type="text" name="arrival_km" class="form-control"  placeholder="Enter your Arrival_km Here!">
+            <br>
+
+            <label class="control-label mb-10 text-left">{{__('Weight NO Load')}}</label>
+            <input type="text" name="weight_no_load" class="form-control"  placeholder="Enter your Weight_no_load Here!">
 
         </div>
 
-
         <div class="form-group col-md-4">
 
-            <label class="control-label mb-10 text-left">{{__('Weight_no_load')}}</label>
-            <input type="text" name="weight_no_load" class="form-control"  placeholder="Enter your Weight_no_load Here!">
-            <br>
-
-            <label class="control-label mb-10 text-left">{{__('Weight_on_load')}}</label>
+            <label class="control-label mb-10 text-left">{{__('Weight ON Load')}}</label>
             <input type="text" name="weight_on_load" class="form-control"  placeholder="Enter your Weight_on_load Here!">
             <br>
 
@@ -113,11 +111,11 @@
             <input type="text" name="return_reason" class="form-control"  placeholder="Enter your Return Reason Here!">
             <br>
 
-            <label class="control-label mb-10 text-left">{{__('Vehicle Name اسم المركبه المغتربه')}}</label>
+            <label class="control-label mb-10 text-left">{{__('Stranger Vehicle Name')}}</label>
             <input type="text" name="vehicle_name" class="form-control"  placeholder="Enter your Vehicle Name Here!">
             <br>
 
-            <label class="control-label mb-10 text-left">{{__('Driver Name اسم السائق المغترب')}}</label>
+            <label class="control-label mb-10 text-left">{{__('Stranger Driver Name')}}</label>
             <input type="text" name="driver_name" class="form-control"  placeholder="Enter your Driver Name Here!">
         </div>
     </div>
@@ -156,7 +154,7 @@
             <div class="form-actions">
                 <div class="form-group mt-30 mr-30">
                     <button type="submit" class="btn btn-primary btn-icon btn-icon-anim">
-                        <span>{{__('Upload File')}}</span>&nbsp;<i class="fa fa-upload"></i>
+                        <span>{{__('Upload Data')}}</span>&nbsp;<i class="fa fa-upload"></i>
                     </button>
                 </div>
             </div>

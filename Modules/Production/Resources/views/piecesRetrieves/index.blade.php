@@ -77,10 +77,9 @@
                                             <td>{{$loop->iteration}}</td>
                                             <td>{{$piecesRetrieve->deliver->delivery_note_number}}</td>
 
-                                            <td>{{$piecesRetrieve->pieces->barcode}}</td>
-                                            <td>{{$piecesRetrieve->pieces->mark_id}}</td>
-
-                                            <td>{{$piecesRetrieve->user->name}}</td>
+                                            <td>{{$piecesRetrieve->piece->barcode}}</td>
+                                            <td>{{$piecesRetrieve->piece->mark->name}}</td>
+                                            <td>{{$piecesRetrieve->deliver->user->name}}</td>
 
                                             <td>{{$piecesRetrieve->created_at}}</td>
                                             <td>

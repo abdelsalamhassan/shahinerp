@@ -21,7 +21,6 @@ class Piece extends Model
         return $this->belongsToMany(Retrieve::class);
     }
 
-
     public function file()
     {
         return $this->belongsTo(TeklaFile::class,'file_id');

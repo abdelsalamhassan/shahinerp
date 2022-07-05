@@ -36,7 +36,8 @@
                         @if($piece->id == old('piece_id'))
 
                         selected
-                        @endif>
+                        @endif
+                >
 
                     {{ $piece->barcode }}-{{$piece->mark_id}}
 

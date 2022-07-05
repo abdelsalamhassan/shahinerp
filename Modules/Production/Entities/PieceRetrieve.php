@@ -4,6 +4,7 @@ namespace Modules\Production\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Modules\Management\Entities\User;
 use Modules\Production\Entities\Piece;
 use Modules\Production\Entities\Retrieve;
 //use Modules\Production\Entities\Deliver;
@@ -14,9 +15,9 @@ class PieceRetrieve extends Model
     protected $table = 'pieces_retrieves';
     protected $guarded= [];
 
-    public function pieces()
+    public function piece()
     {
-        return $this->hasMany(Piece::class,'piece_id');
+        return $this->belongsTo(Piece::class,'piece_id');
     }
 
     public function retrieve()
@@ -29,6 +30,7 @@ class PieceRetrieve extends Model
     {
         return $this->belongsTo(Delivery::class,'deliver_id');
     }
+
 
 
 }

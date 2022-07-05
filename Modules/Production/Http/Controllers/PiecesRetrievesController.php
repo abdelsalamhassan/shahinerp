@@ -26,8 +26,8 @@ class PiecesRetrievesController extends Controller
         //$delivers   = Delivery::with('job')->latest()->get();
         $delivers   = Delivery::latest()->get();
         $pieces     = Piece::all();
-        $piecesRetrieves= PieceRetrieve::with('deliver','retrieve')->latest()->get();
-       // dd($piecesRetrieves);
+        $piecesRetrieves= PieceRetrieve::with('deliver','retrieve','piece')->latest()->get();
+//        dd($piecesRetrieves);
         return view('production::piecesRetrieves.index',compact('pageTitle',
             'delivers','pieces','piecesRetrieves','retrieve'));
     }
