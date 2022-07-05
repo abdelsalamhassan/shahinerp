@@ -102,6 +102,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::get('/deliveries/{id}', 'DeliveryController@edit')->name('deliveries.edit');
     Route::delete('/deliveries/destroy/{id}', 'DeliveryController@destroy')->name('deliveries.destroy');
     Route::put('/deliveries/update/{id}', 'DeliveryController@update')->name('deliveries.update');
+    Route::get('deliveries/{file}/download','DeliveryController@downloadFile')->name('deliveries.download');
     //</editor-fold>
 
     /* Pieces */
