@@ -128,6 +128,7 @@
                                                     </button>
                                                 </a>
 
+
                                                 <form class="inline-block frm_del_vtype" method="post" action="{{route('retrieves.delete',$retrieve->id)}}">
                                                     @csrf
                                                     @method('DELETE')
@@ -139,6 +140,7 @@
                                                 <a href="{{route('retrieves.download',$retrieve->id)}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm" >
                                                     <i class="fa fa-download"></i>
                                                 </a>
+
 
                                             </td>
                                         </tr>

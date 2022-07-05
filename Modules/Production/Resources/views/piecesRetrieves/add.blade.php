@@ -1,9 +1,9 @@
 
 <form action="{{route('piecesRetrieves.store',$retrieve->id)}}" method="post">
     @csrf
+    <div class="row">
     <div class="form-group col-md-4">
-
-        <label class="control-label mb-10 text-left">{{__('Select Deliver  اختر طلبيه التسليم')}}</label>
+        <label class="control-label mb-10 text-left">{{__('Select Deliver')}}</label>
 
         <select name="deliver_id" id="deliver_id" class="select2" required>
 
@@ -22,10 +22,10 @@
             @empty
             @endforelse
         </select>
+    </div>
 
-        <br><br><br><br>
-
-        <label class="control-label mb-10 text-left">{{__('Select Piece BarCode  اخترالباركودوالمارك للقطعه')}}</label>
+        <div class="form-group col-md-4">
+        <label class="control-label mb-10 text-left">{{__('Select Piece BarCode')}}</label>
 
         <select name="piece_id" id="piece_id" class="select2" required>
 
@@ -46,15 +46,19 @@
             @endforelse
         </select>
     </div>
+    </div>
 
-    <div class="form-group">
-        <button type="submit" class="btn btn-primary mt-30">Add PieceRetrieve</button>
+    <div class="row">
+        <div class="col-md-4">
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary mt-30">Add PieceRetrieve</button>
 
-        <a href="{{route('retrieves.index')}}" class="btn btn-default btn-icon-anim mt-30">
-            <span>Back To Retrieve Page</span>
-            <i class="fa fa-ban"></i>
-        </a>
-
+                <a href="{{route('retrieves.index')}}" class="btn btn-default btn-icon-anim mt-30">
+                    <span>Back To Retrieve Page</span>
+                    <i class="fa fa-ban"></i>
+                </a>
+            </div>
+        </div>
     </div>
 </form>
 
