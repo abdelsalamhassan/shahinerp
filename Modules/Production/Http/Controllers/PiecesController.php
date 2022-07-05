@@ -181,12 +181,10 @@ class PiecesController extends Controller
         }
         $piece     = Piece::findOrFail($id);
 
-        if ( $piece->delete() )
-        {
-            return back()->with('success_msg','Piece has been deleted successfully');
-        }else
-        {
-            return back()->withErrors(['error'=>'Failed to delete Piece']);
+        if ($piece->delete()) {
+            return back()->with('success_msg', 'Piece has been deleted successfully');
+        } else {
+            return back()->withErrors(['error' => 'Failed to delete Piece']);
         }
     }
 
