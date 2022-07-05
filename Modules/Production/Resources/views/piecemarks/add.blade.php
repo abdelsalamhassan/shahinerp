@@ -65,6 +65,29 @@
                                                     </div>
                                                 </div>
                                             </div> --}}
+
+                                            <div class="form-group  mt-30 mr-30 ">
+                                                <label class="control-label text-right block pull-left">
+                                                    <ul>
+                                                        <li class="list-group-item node-permissions_treeview">
+                                                            <input name="is_painted" type="checkbox" value="1">
+                                                            {{ __('Need Painting') }}
+                                                        </li>
+                                                    </ul>
+                                                </label>
+                                            </div>
+                                            <div class="form-group  mt-30 mr-30 ">
+                                                <label class="control-label text-right block pull-left">
+                                                    <ul>
+                                                        <li class="list-group-item node-permissions_treeview">
+                                                            <input name="is_galvanized" type="checkbox" value="1">
+                                                            {{ __('Need Galvanization') }}
+                                                        </li>
+                                                    </ul>
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="row">
                                             <div class="form-group col-md-3">
                                                 <div class="form-group mt-30 mr-30">
                                                 <button type="submit"  class="btn btn-primary btn-icon btn-icon-anim">Add New Piece Mark</button>
