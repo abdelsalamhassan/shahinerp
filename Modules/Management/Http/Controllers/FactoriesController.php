@@ -2,6 +2,7 @@
 
 namespace Modules\Management\Http\Controllers;
 
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -16,9 +17,11 @@ class FactoriesController extends Controller
      */
     public function index()
     {
+        if(!Auth::user()->hasPermission('Factories','Read')){
+            abort(403);
+        }
         $pageTitle = 'Factory';
         $factories = Factory::all();
-//        dd($pageTitle);
         return view('management::factories.index', compact(['pageTitle','factories']));
     }
 
@@ -28,6 +31,9 @@ class FactoriesController extends Controller
      */
     public function create()
     {
+        if(!Auth::user()->hasPermission('Factories','Create')){
+            abort(403);
+        }
         $pageTitle = 'Create Factory';
         return view('management::factories.create', compact('pageTitle'));
     }
@@ -39,7 +45,9 @@ class FactoriesController extends Controller
      */
     public function store(Request $request)
     {
-
+        if(!Auth::user()->hasPermission('Factories','Create')){
+            abort(403);
+        }
         $request->validate([
              'ar_name' => 'required|string|unique:factories',
              'en_name' => 'required|string|unique:factories',
@@ -58,18 +66,6 @@ class FactoriesController extends Controller
         {
             return back()->withErrors(['error_msg' => 'Failed Added Factory'])->withInput($request->all());
         }
-
-
-    }
-
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Response
-     */
-    public function show($id)
-    {
-        return view('management::show');
     }
 
     /**
@@ -79,7 +75,9 @@ class FactoriesController extends Controller
      */
     public function edit(Factory $factory)
     {
-
+        if(!Auth::user()->hasPermission('Factories','Update')){
+            abort(403);
+        }
         $pageTitle = 'Edit Factory';
         return view('management::factories.edit' , compact('pageTitle','factory'));
     }
@@ -92,6 +90,9 @@ class FactoriesController extends Controller
      */
     public function update(Request $request, Factory $factory)
     {
+        if(!Auth::user()->hasPermission('Factories','Update')){
+            abort(403);
+        }
         $request->validate([
             'ar_name' => [
                 'required',
@@ -123,9 +124,6 @@ class FactoriesController extends Controller
         {
             return back()->withErrors('error_msg','فشلت عملية التعديل')->withErrors($request->input());
         }
-
-
-
     }
 
     /**
@@ -135,11 +133,13 @@ class FactoriesController extends Controller
      */
     public function destroy(Factory $factory)
     {
+        if(!Auth::user()->hasPermission('Factories','Delete')){
+            abort(403);
+        }
         if($factory->delete()){
             return back()->with('success_msg','تمت عملية الحذف بنجاح');
         }else{
             return back()->withErrors(['error_msg'=>'فشلت عملية حذف العنصر']);
         }
-
     }
 }

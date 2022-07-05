@@ -21,6 +21,9 @@ class PieceMarksController extends Controller
      */
     public function index()
     {
+        if (!Auth::user()->hasPermission('Piece Marks', 'Read') && !Auth::user()->hasPermission('Piece Marks', 'Create')) {
+            abort(403);
+        }
         $pageTitle     = "Piece Marks";
         $pieceMarks    = PieceMark::all();
         $buildings     = Building::all();
@@ -31,21 +34,15 @@ class PieceMarksController extends Controller
     }
 
     /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
-    public function create()
-    {
-        return view('production::create');
-    }
-
-    /**
      * Store a newly created resource in storage.
      * @param Request $request
      * @return Response
      */
     public function store(Request $request)
     {
+        if (!Auth::user()->hasPermission('Piece Marks', 'Create')) {
+            abort(403);
+        }
         $request->validate([
             'building_id'      => 'required|integer|exists:buildings,id',
             'profile_name_id'  => 'required|integer|exists:profile_names,id',
@@ -78,22 +75,15 @@ class PieceMarksController extends Controller
     }
 
     /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Response
-     */
-    public function show($id)
-    {
-        return view('production::show');
-    }
-
-    /**
      * Show the form for editing the specified resource.
      * @param int $id
      * @return Response
      */
     public function edit($mark)
     {
+        if (!Auth::user()->hasPermission('Piece Marks', 'Update')) {
+            abort(403);
+        }
         $pageTitle = "Edit Piece Mark";
         $mark    = PieceMark::findOrFail($mark);
         $buildings     = Building::all();
@@ -110,6 +100,9 @@ class PieceMarksController extends Controller
      */
     public function update(Request $request, $mark)
     {
+        if (!Auth::user()->hasPermission('Piece Marks', 'Update')) {
+            abort(403);
+        }
         $request->validate([
             'building_id'      => 'required|integer|exists:buildings,id',
             'profile_name_id'  => 'required|integer|exists:profile_names,id',
@@ -122,7 +115,6 @@ class PieceMarksController extends Controller
             'weight'           => 'required|numeric|min:1',
         ]);
         $mark    = PieceMark::findOrFail($mark);
-//dd($request->all());
         $mark ->building_id       = $request->building_id;
         $mark ->profile_name_id   = $request->profile_name_id;
         $mark ->profile_size_id   = $request->profile_size_id;
@@ -147,6 +139,9 @@ class PieceMarksController extends Controller
      */
     public function destroy($mark)
     {
+        if (!Auth::user()->hasPermission('Piece Marks', 'Delete')) {
+            abort(403);
+        }
        $mark = PieceMark::findOrFail($mark);
        $usedPiece = $mark->pieces;
        if (count($usedPiece) )
@@ -159,6 +154,9 @@ class PieceMarksController extends Controller
        }
     }
     public function getPieceMarksByBuilding(Request $request){
+        if (!Auth::user()->hasPermission('Piece Marks', 'Read')) {
+            abort(403);
+        }
         $request->validate([
             'id'=>'required|integer|exists:piece_marks'
         ]);

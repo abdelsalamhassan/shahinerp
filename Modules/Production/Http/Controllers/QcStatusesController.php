@@ -17,18 +17,12 @@ class QcStatusesController extends Controller
      */
     public function index()
     {
+        if (!Auth::user()->hasPermission('Qc Statuses', 'Read') && !Auth::user()->hasPermission('Qc Statuses', 'Create')) {
+            abort(403);
+        }
         $pageTitle = "Qc Statuses";
         $qcstatuses = QcStatus::all();
         return view('production::qcstatuses.index' , compact('pageTitle' , 'qcstatuses'));
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
-    public function create()
-    {
-        return view('production::create');
     }
 
     /**
@@ -38,9 +32,12 @@ class QcStatusesController extends Controller
      */
     public function store(Request $request)
     {
+        if (!Auth::user()->hasPermission('Qc Statuses', 'Create')) {
+            abort(403);
+        }
         $request->validate([
             'status_name_ar' => 'required|string' ,
-            'status_name_en' => 'required|string' 
+            'status_name_en' => 'required|string'
         ]);
 
         $exists = QcStatus::where([
@@ -55,20 +52,10 @@ class QcStatusesController extends Controller
         $qcstatuse = QcStatus::create([
             'status_name_ar'  => $request->status_name_ar ,
             'status_name_en'  => $request->status_name_en,
-            'created_by'      => Auth::id() 
+            'created_by'      => Auth::id()
         ]);
 
-            return back()->with(['success_msg'=>'Status has been added successfully']);
-         }
-
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Response
-     */
-    public function show($id)
-    {
-        return view('production::show');
+        return back()->with(['success_msg'=>'Status has been added successfully']);
     }
 
     /**
@@ -78,10 +65,11 @@ class QcStatusesController extends Controller
      */
     public function edit($id)
     {
-       
+        if (!Auth::user()->hasPermission('Qc Statuses', 'Update')) {
+            abort(403);
+        }
         $pageTitle = "Edit Qc Statuses";
         $qcstatuse = QcStatus::findOrFail($id);
-        // dd($qcstatuse);
         return view('production::qcstatuses.edit' , compact('pageTitle' , 'qcstatuse'));
     }
 
@@ -93,47 +81,15 @@ class QcStatusesController extends Controller
      */
     public function update(Request $request, $id)
     {
-        // dd($id);
-        
-        // $request->validate([
-        //     'status_name_ar' => [ 'required',  Rule::unique('qc_statuses')->ignore($id)->where(function ($query) {
-        //         return $query->whereNull('deleted_at');
-        //     })]                 ,
-        //     'status_name_en' => [ 'required',  Rule::unique('qc_statuses')->ignore($id)->where(function ($query) {
-        //         return $query->whereNull('deleted_at');
-        //     })]
-        // ]);
+        if (!Auth::user()->hasPermission('Qc Statuses', 'Update')) {
+            abort(403);
+        }
         $request->validate([
             'status_name_ar' => [ 'required',  Rule::unique('qc_statuses')->ignore($id)]                 ,
             'status_name_en' => [ 'required' , Rule::unique('qc_statuses')->ignore($id)]
         ]);
 
-        // $request->validate([
-        //     'status_name_ar' => 'required|string' ,
-        //     'status_name_en' => 'required|string' 
-        // ]);
-        // $exist=QcStatus::where([
-        //     ['status_name_ar' , $request->status_name_ar ],
-        //     ['status_name_en' , $request->status_name_en ]
-        // ])->first();
-        // if($exist)
-        // {
-        //     return back()->withErrors(['error'=>'Status already exists']);
-        // }
-
-        
-
-        // $exist=QcStatus::where(function ($query) use($request) {
-        //     return $query->where('status_name_ar' , $request->status_name_ar)
-        //                  ->orWhere(
-        //         'status_name_en' , $request->status_name_en );
-        // })->where('id','!=',$id)->first();
-        // if($exist)
-        // {
-        //     return back()->withErrors(['error'=>'Status already exists']);
-        // }
-
-        $qcstatuse=QcStatus::findOrFail($id);
+        $qcstatuse = QcStatus::findOrFail($id);
         $qcstatuse->status_name_ar = $request->status_name_ar;
         $qcstatuse->status_name_en = $request->status_name_en;
         $qcstatuse->save();
@@ -147,7 +103,10 @@ class QcStatusesController extends Controller
      */
     public function destroy($id)
     {
-        $qcstatuse=QcStatus::findOrFail($id);
+        if (!Auth::user()->hasPermission('Qc Statuses', 'Delete')) {
+            abort(403);
+        }
+        $qcstatuse = QcStatus::findOrFail($id);
         $pieceMarks = $qcstatuse->pieces;
         if(count( $pieceMarks))
         {

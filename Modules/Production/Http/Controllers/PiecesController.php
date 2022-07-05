@@ -27,6 +27,9 @@ class PiecesController extends Controller
      */
     public function index()
     {
+        if (!Auth::user()->hasPermission('Pieces', 'Read')) {
+            abort(403);
+        }
         $pageTitle  = "Pieces";
         $jobs       = Job::with('zones.buildings','contract')->latest()->get();
         $statuses   = Status::all();
@@ -41,6 +44,9 @@ class PiecesController extends Controller
      */
     public function create()
     {
+        if (!Auth::user()->hasPermission('Pieces', 'Create')) {
+            abort(403);
+        }
         $pageTitle    = "Add Single Piece" ;
         $jobs         = Job::with('contract')->get();
         $profileNames = ProfileName::all();
@@ -58,7 +64,11 @@ class PiecesController extends Controller
      */
     public function store(Request $request)
     {
+        if (!Auth::user()->hasPermission('Pieces', 'Create')) {
+            abort(403);
+        }
         $request->validate([
+            'revision_num'     => 'required|integer|min:0',
             'job_id'           => 'required|integer|exists:jobs,id',
             'zone_id'          => 'required|integer|exists:zones,id',
             'building_id'      => 'required|integer|exists:buildings,id',
@@ -66,14 +76,12 @@ class PiecesController extends Controller
             'quantity'         => 'required|integer|min:1'
         ]);
         $piece_mark_exist = PieceMark::findOrFail($request->piece_mark_id);
-        $piece_count = count(Piece::where('mark_id' , $piece_mark_exist->id)->withTrashed()->get());
-        $markBarcode = $request->building_id.'-'. $piece_mark_exist->name.'-'.( $piece_count+1);
 
         DB::beginTransaction();
         try {
             $quantity = intval($request->quantity);
             for ($i = 1; $i <= $quantity; $i++) {
-                $piece_count = count(Piece::where('mark_id' , $piece_mark_exist->id)->withTrashed()->get());
+                $piece_count = Piece::where('mark_id' , $piece_mark_exist->id)->withTrashed()->count();
                 $markBarcode = $request->building_id.'-'. $piece_mark_exist->name.'-'.( $piece_count+1);
                 $piece = Piece::create([
                     'mark_id'   => $piece_mark_exist->id,
@@ -85,7 +93,6 @@ class PiecesController extends Controller
             $piece->save();
             DB::commit();
             return redirect('/production/pieces/')->with(['success_msg' => 'Piece Added Successfully']);
-            // return redirect(route('pieces.index'))->with('success_msg', 'Data has been imported successfully');
         } catch (Exception $e) {
             DB::rollBack();
             return back()->withErrors(['error_msg' => 'Failed to import data']);
@@ -109,6 +116,9 @@ class PiecesController extends Controller
      */
     public function edit($piece)
     {
+        if (!Auth::user()->hasPermission('Pieces', 'Update')) {
+            abort(403);
+        }
         $pageTitle = "Edit Piece";
         $piece         = Piece::findOrFail($piece);
         $jobs         = Job::with('contract')->get();
@@ -126,30 +136,37 @@ class PiecesController extends Controller
      * @param int $id
      * @return Response
      */
-    public function update(Request $request, $piece)
+    public function update(Request $request, Piece $piece)
     {
+        if (!Auth::user()->hasPermission('Pieces', 'Update')) {
+            abort(403);
+        }
         $request->validate([
+            'revision_num'     => 'required|integer|min:0',
             'job_id'           => 'required|integer|exists:jobs,id',
             'zone_id'          => 'required|integer|exists:zones,id',
             'building_id'      => 'required|integer|exists:buildings,id',
             'piece_mark_id'    => 'required|integer|exists:piece_marks,id',
         ]);
-        $piece_mark_exist = PieceMark::findOrFail($request->piece_mark_id);
-        DB::beginTransaction();
-        try {
-            $piece              = Piece::findOrFail($piece);
-            $piece -> mark_id    = $piece_mark_exist->id;
-            $piece -> revision   = $request->revision_num;
-            $piece -> updated_by = auth()->id();
+        $piece_mark_exist     = PieceMark::findOrFail($request->piece_mark_id);
+        $piece_count          = Piece::where('mark_id' , $piece_mark_exist->id)->withTrashed()->count();
 
-            $piece->save();
-            DB::commit();
-            return redirect('/production/pieces')->with(['success_msg' => 'Piece Edited Successfully']);
-            // return redirect(route('pieces.index'))->with('success_msg', 'Data has been imported successfully');
-        } catch (Exception $e) {
-            DB::rollBack();
-            return back()->withErrors(['error_msg' => 'Failed to import data']);
+            $piece -> mark_id     = $piece_mark_exist->id;
+            $piece -> revision    = $request->revision_num;
+            $piece -> updated_by  = auth()->id();
+            $piece -> barcode     = $request->building_id.'-'. $piece_mark_exist->name.'-'.( $piece_count+1);
+//            $origPiece            = $piece->fresh();
+//            $diffs                = array_diff_assoc($piece->getAttributes(),$origPiece->getAttributes());
+            $updated = empty($diffs)?: $piece->save();
+          if ($updated)
+          {
+              return redirect('/production/pieces')->with(['success_msg' => 'Piece Edited Successfully']);
+          }
+        else
+        {
+            return back()->withErrors(['error_msg' => 'Failed To Edit Piece']);
         }
+
     }
 
     /**
@@ -159,6 +176,9 @@ class PiecesController extends Controller
      */
     public function destroy($id)
     {
+        if (!Auth::user()->hasPermission('Pieces', 'Delete')) {
+            abort(403);
+        }
         $piece     = Piece::findOrFail($id);
 
         if ( $piece->delete() )
@@ -171,6 +191,9 @@ class PiecesController extends Controller
     }
 
     public function getPieces(Request $request){
+        if (!Auth::user()->hasPermission('Pieces', 'Read')) {
+            abort(403);
+        }
         $request->validate([
             'building_id'   => 'required_without:piece_barcode|integer|exists:buildings,id',
             'piece_barcode' => 'required_without:building_id|exists:pieces,barcode',
@@ -181,11 +204,6 @@ class PiecesController extends Controller
             'message'   => "Data Has been retrieved successfully",
         ];
         $data['building'] = $request->has('building_id')?Building::with('zone.job.contract.customer')->find($request->building_id):null;
-        /*return Building::find($request->building_id)->pieceMarks()->with(['pieces'=>function($query) use ($request){
-            if($request->status_id){
-                $query->where('status_id' ,$request->status_id);
-            }
-        },'pieces.status','profileName','profileSize'])->get();*/
         $eqBuilder = $request->has('building_id')?Piece::whereHas('mark.building',function($query) use ($request){
             $query->where('id' ,$request->building_id);
         }):Piece::where('barcode',$request->piece_barcode);
@@ -195,13 +213,6 @@ class PiecesController extends Controller
         }
         $data['pieces'] = $eqBuilder->get();
         $data['status'] = $request->has('status_id')&& !empty($request->status_id)?Status::find($request->status_id)->name:'All';
-        /*$data = [
-            'success'   => true,
-            'message'   => "Data Has been retrieved successfully",
-            'building'  => $building,
-            'pieces'    => $pieces,
-            'status'    => $status
-        ];*/
         return response()->json($data);
     }
 
@@ -216,13 +227,12 @@ class PiecesController extends Controller
                 Rule::in(['fitup', 'welding', 'galvanization_send', 'galvanization_receive', 'shipping', 'paint', 'delivery', 'return'])
             ]
         ]);
-
         $data=[
             'success'   => true,
             'message'   => 'Action completed successfully'
         ];
 
-        $piece = Piece::find($request->id);
+        $piece = Piece::with('mark')->find($request->id);
 
         if((!Auth::user()->foreman) || (!Auth::user()->foreman->area)){
             $data=[
@@ -232,6 +242,9 @@ class PiecesController extends Controller
         }else{
             switch ($request->action){
                 case 'fitup':
+                    if (!Auth::user()->hasPermission('FitUp', 'Update')) {
+                        abort(403);
+                    }
                     if(empty($piece->fit_up_date)){
                         $piece->fit_up_date     = Carbon::now()->toDateTimeString();
                         $piece->fit_up_by       = Auth::id();
@@ -244,6 +257,9 @@ class PiecesController extends Controller
                     }
                     break;
                 case 'welding':
+                    if (!Auth::user()->hasPermission('Welding', 'Update')) {
+                        abort(403);
+                    }
                     if(empty($piece->welding_date) && $piece->fit_up_qc_status_id ==1){
                         $piece->welding_date    = Carbon::now()->toDateTimeString();
                         $piece->welding_by      = Auth::id();
@@ -256,7 +272,10 @@ class PiecesController extends Controller
                     }
                     break;
                 case 'galvanization_send':
-                    if(empty($piece->galvanize_send_date) && $piece->is_galvanized && $piece->welding_qc_status_id==1){
+                    if (!Auth::user()->hasPermission('Send To Galvanization', 'Update')) {
+                        abort(403);
+                    }
+                    if(empty($piece->galvanize_send_date) && $piece->mark->is_galvanized && $piece->welding_qc_status_id==1){
                         $piece->galvanize_send_date = Carbon::now()->toDateTimeString();
                         $piece->galvanize_send_by   = Auth::id();
                     }else{
@@ -267,7 +286,10 @@ class PiecesController extends Controller
                     }
                     break;
                 case 'galvanization_receive':
-                    if(empty($piece->galvanize_receive_date) && $piece->is_galvanized && $piece->galvanize_send_qc_status_id==1){
+                    if (!Auth::user()->hasPermission('Receive From Galvanization', 'Update')) {
+                        abort(403);
+                    }
+                    if(empty($piece->galvanize_receive_date) && $piece->mark->is_galvanized && $piece->galvanize_send_qc_status_id==1){
                         $piece->galvanize_receive_date = Carbon::now()->toDateTimeString();
                         $piece->galvanize_receive_by   = Auth::id();
                     }else{
@@ -278,7 +300,10 @@ class PiecesController extends Controller
                     }
                     break;
                 case 'paint':
-                    if(empty($piece->paint_date) && $piece->is_painted && (($piece->is_galvanized && $piece->galvanize_receive_qc_status_id==1) || ($piece->welding_qc_status_id==1 && !$piece->is_galvanized))){
+                    if (!Auth::user()->hasPermission('Painting', 'Update')) {
+                        abort(403);
+                    }
+                    if(empty($piece->paint_date) && $piece->mark->is_painted && (($piece->mark->is_galvanized && $piece->galvanize_receive_qc_status_id==1) || ($piece->welding_qc_status_id==1 && !$piece->mark->is_galvanized))){
                         $piece->paint_date  = Carbon::now()->toDateTimeString();
                         $piece->paint_by    = Auth::id();
                     }else{
@@ -289,12 +314,15 @@ class PiecesController extends Controller
                     }
                     break;
                 case 'shipping':
+                    if (!Auth::user()->hasPermission('Shipping', 'Update')) {
+                        abort(403);
+                    }
                     if(
                         empty($piece->shipping_date) &&
                         (
-                            ($piece->is_painted && $piece->paint_qc_status_id == 1) ||
-                            ($piece->is_galvanized && $piece->galvanize_receive_qc_status_id == 1 && !$piece->is_painted) ||
-                            ($piece->welding_qc_date && (!$piece->is_galvanized) && (!$piece->is_painted))
+                            ($piece->mark->is_painted && $piece->paint_qc_status_id == 1) ||
+                            ($piece->mark->is_galvanized && $piece->galvanize_receive_qc_status_id == 1 && !$piece->mark->is_painted) ||
+                            ($piece->welding_qc_date && (!$piece->mark->is_galvanized) && (!$piece->mark->is_painted))
                         )
                     ){
                         $piece->shipping_date  = Carbon::now()->toDateTimeString();
@@ -307,6 +335,9 @@ class PiecesController extends Controller
                     }
                     break;
                 case 'delivery':
+                    if (!Auth::user()->hasPermission('Delivery', 'Update')) {
+                        abort(403);
+                    }
                     if(empty($piece->delivery_date) && $piece->shipping_date){
                         $piece->delivery_date   = Carbon::now()->toDateTimeString();
                         $piece->delivery_by     = Auth::id();
@@ -319,6 +350,9 @@ class PiecesController extends Controller
                     }
                     break;
                 case 'return':
+                    if (!Auth::user()->hasPermission('Return', 'Update')) {
+                        abort(403);
+                    }
                     if(empty($piece->return_by) && $piece->delivery_qc_status_id==1){
                         $piece->return_date  = Carbon::now()->toDateTimeString();
                         $piece->return_by    = Auth::id();
@@ -374,9 +408,12 @@ class PiecesController extends Controller
             'success'   => true,
             'message'   => 'Action completed successfully'
         ];
-        $piece = Piece::find($request->id);
+        $piece = Piece::with('mark')->find($request->id);
         switch ($request->action){
             case 'fitup':
+                if (!Auth::user()->hasPermission('FitUp QC', 'Update')) {
+                    abort(403);
+                }
                 if($piece->fit_up_date){
                     $piece->fit_up_qc_status_id = $request->inspection;
                     $piece->fit_up_qc_note      = $request->qc_status_notes;
@@ -396,15 +433,18 @@ class PiecesController extends Controller
                 }
                 break;
             case 'welding':
+                if (!Auth::user()->hasPermission('Welding QC', 'Update')) {
+                    abort(403);
+                }
                 if($piece->welding_date){
                     $piece->welding_qc_status_id = $request->inspection;
                     $piece->welding_qc_note      = $request->qc_status_notes;
                     $piece->welding_qc_date      = Carbon::now()->toDateTimeString();
                     $piece->welding_qc_by        = Auth::id();
                     if($request->inspection==1){
-                        if($piece->is_galvanized){
+                        if($piece->mark->is_galvanized){
                             $piece->status_id = Status::where('name','Galvanization')->first()->id;
-                        }else if($piece->is_painted){
+                        }else if($piece->mark->is_painted){
                             $piece->status_id = Status::where('name','Painting')->first()->id;
                         }else{
                             $piece->status_id = Status::where('name','Shipping')->first()->id;
@@ -421,7 +461,10 @@ class PiecesController extends Controller
                 }
                 break;
             case 'galvanization_send':
-                if($piece->is_galvanized && $piece->galvanize_send_date){
+                if (!Auth::user()->hasPermission('Send To Galvanization QC', 'Update')) {
+                    abort(403);
+                }
+                if($piece->mark->is_galvanized && $piece->galvanize_send_date){
                     $piece->galvanize_send_qc_status_id = $request->inspection;
                     $piece->galvanize_send_qc_date      = Carbon::now()->toDateTimeString();
                     $piece->galvanize_send_qc_by        = Auth::id();
@@ -438,13 +481,16 @@ class PiecesController extends Controller
                 }
                 break;
             case 'galvanization_receive':
-                if($piece->is_galvanized && $piece->galvanize_receive_date){
+                if (!Auth::user()->hasPermission('Receive From Galvanization QC', 'Update')) {
+                    abort(403);
+                }
+                if($piece->mark->is_galvanized && $piece->galvanize_receive_date){
                     $piece->galvanize_receive_qc_status_id  = $request->inspection;
                     $piece->galvanize_receive_qc_date       = Carbon::now()->toDateTimeString();
                     $piece->galvanize_receive_qc_by         = Auth::id();
                     $piece->galvanize_receive_qc_note       = $request->qc_status_notes;
                     if($request->inspection==1){
-                        if($piece->is_painted){
+                        if($piece->mark->is_painted){
                             $piece->status_id = Status::where('name','Painting')->first()->id;
                         }else{
                             $piece->status_id = Status::where('name','Shipping')->first()->id;
@@ -461,7 +507,10 @@ class PiecesController extends Controller
                 }
                 break;
             case 'paint':
-                if($piece->is_painted && $piece->paint_date){
+                if (!Auth::user()->hasPermission('Painting QC', 'Update')) {
+                    abort(403);
+                }
+                if($piece->mark->is_painted && $piece->paint_date){
                     $piece->paint_qc_status_id  = $request->inspection;
                     $piece->paint_qc_date       = Carbon::now()->toDateTimeString();
                     $piece->paint_qc_by         = Auth::id();
@@ -480,6 +529,9 @@ class PiecesController extends Controller
                 }
                 break;
             case 'delivery':
+                if (!Auth::user()->hasPermission('Delivery QC', 'Update')) {
+                    abort(403);
+                }
                 if($piece->delivery_date){
                     $piece->delivery_qc_status_id  = $request->inspection;
                     $piece->delivery_qc_date       = Carbon::now()->toDateTimeString();
@@ -505,6 +557,9 @@ class PiecesController extends Controller
                 }
                 break;
             case 'return':
+                if (!Auth::user()->hasPermission('Return QC', 'Update')) {
+                    abort(403);
+                }
                 if($piece->return_date){
                     $piece->return_qc_status_id  = $request->inspection;
                     $piece->return_qc_date       = Carbon::now()->toDateTimeString();
@@ -573,12 +628,19 @@ class PiecesController extends Controller
 
     public function trackPiece()
     {
+        if (!Auth::user()->hasPermission('Track Pieces', 'Read')) {
+            abort(403);
+        }
         $pageTitle      = "Track Piece";
         $qc_statuses    = QcStatus::all();
         return view('production::pieces.track',compact('pageTitle','qc_statuses'));
     }
+
     public function getPieceLogs(Request $request)
     {
+        if (!Auth::user()->hasPermission('Pieces Log', 'Read')) {
+            abort(403);
+        }
         $request->validate([
             'id'=>'required|integer|exists:pieces'
         ]);
