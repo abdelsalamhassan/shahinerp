@@ -23,11 +23,9 @@ class PiecesRetrievesController extends Controller
     {
         $pageTitle  = 'PiecesRetrieves';
         $retrieve   = Retrieve::findOrfail($id);
-        //$delivers   = Delivery::with('job')->latest()->get();
-        $delivers   = Delivery::latest()->get();
+        $delivers   = Delivery::with('job')->latest()->get();
         $pieces     = Piece::all();
         $piecesRetrieves= PieceRetrieve::with('deliver','retrieve','piece')->latest()->get();
-//        dd($piecesRetrieves);
         return view('production::piecesRetrieves.index',compact('pageTitle',
             'delivers','pieces','piecesRetrieves','retrieve'));
     }
@@ -48,9 +46,6 @@ class PiecesRetrievesController extends Controller
      */
     public function store(Request $request ,$id)
     {
-        //dd($request->all());
-       // dd($request->all(),$request->allFiles());
-
         $request->validate([
             'piece_id'    => 'required|exists:pieces,id',
             'deliver_id'     => 'required|exists:deliveries,id'
@@ -96,7 +91,6 @@ class PiecesRetrievesController extends Controller
     public function edit($id)
     {
         $pageTitle= 'PiecesRetrieves';
-        //$delivers= collect([]);
          $delivers= Delivery::all();
         $pieces= Piece::all();
         $retrieves= Retrieve::latest()->get();
@@ -113,11 +107,9 @@ class PiecesRetrievesController extends Controller
      */
     public function update(Request $request, PieceRetrieve $pieceRetrieve)
     {
-        //
         $request->validate([
             'piece_id'    => 'required|exists:pieces,id',
-           // 'retrieve_id'     => 'required|exists:retrieves,id',
-                'deliver_id'     => 'required|exists:deliveries,id'
+            'deliver_id'     => 'required|exists:deliveries,id'
         ]);
 
         if($pieceRetrieve->piece_id == $request->piece_id && $pieceRetrieve->deliver_id == $request->deliver_id)
