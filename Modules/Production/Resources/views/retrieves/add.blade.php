@@ -118,11 +118,9 @@
             <label class="control-label mb-10 text-left">{{__('Stranger Driver Name')}}</label>
             <input type="text" name="driver_name" class="form-control"  placeholder="Enter your Driver Name Here!">
         </div>
-    </div>
 
-    <div class="row">
-        <div class="form-group col-md-6">
-            <label for="retrieve_file_name" class="control-label mb-10">Retrieve File :</label>
+        <div class="form-group col-md-4">
+            <label for="retrieve_file_name" class="control-label mb-10">Retrieve File </label>
             <div class="fileinput fileinput-new input-group" data-provides="fileinput">
                 <div class="form-control" data-trigger="fileinput">
                     <i class="glyphicon glyphicon-file fileinput-exists"></i>
@@ -141,6 +139,7 @@
             </div>
         </div>
     </div>
+
     <div class="row">
         <div class="form-group col-md-6">
             <label class="control-label mb-10 text-left">Notes</label>
@@ -159,10 +158,6 @@
                 </div>
             </div>
         </div>
-       <!-- <div class="form-group">
-            <button type="submit" class="btn btn-primary mt-30">Add Retrieve</button>
-        </div>
-        -->
     </div>
 </form>
 
