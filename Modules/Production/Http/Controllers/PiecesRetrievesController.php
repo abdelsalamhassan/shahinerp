@@ -91,14 +91,13 @@ class PiecesRetrievesController extends Controller
     public function edit($id)
     {
         $pageTitle= 'PiecesRetrieves';
-         $delivers= Delivery::all();
         $pieces= Piece::all();
         $retrieves= Retrieve::latest()->get();
+        $delivers= Delivery::with('job')->latest()->get();
         $pieceRetrieve= PieceRetrieve::findOrFail($id);
         return view('production::piecesRetrieves.edit',compact('pageTitle',
             'delivers','pieces','retrieves','pieceRetrieve'));
     }
-
     /**
      * Update the specified resource in storage.
      * @param Request $request
@@ -134,7 +133,6 @@ class PiecesRetrievesController extends Controller
         }
 
         return back()->withErrors(["error"=>"Failed To Update PiecesRetrieve"])->withInput();
-
     }
 
     /**
@@ -144,7 +142,6 @@ class PiecesRetrievesController extends Controller
      */
     public function destroy($id)
     {
-        //
         $pieceRetrieve= PieceRetrieve::findOrFail($id);
 
         if($pieceRetrieve->delete())
