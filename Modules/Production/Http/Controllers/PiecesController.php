@@ -81,12 +81,11 @@ class PiecesController extends Controller
         try {
             $quantity = intval($request->quantity);
             for ($i = 1; $i <= $quantity; $i++) {
-                $piece_count = Piece::where('mark_id' , $piece_mark_exist->id)->withTrashed()->count();
-                $markBarcode = $request->building_id.'-'. $piece_mark_exist->name.'-'.( $piece_count+1);
+                $nextID = Piece::max('id')+1;
                 $piece = Piece::create([
                     'mark_id'   => $piece_mark_exist->id,
                     'revision'  => $request->revision_num,
-                    'barcode'   => $markBarcode,
+                    'barcode'   => 'PM'.str_pad($nextID,10,'0',STR_PAD_LEFT),
                     'created_by' => auth()->id(),
                 ]);
             }
@@ -149,16 +148,14 @@ class PiecesController extends Controller
             'piece_mark_id'    => 'required|integer|exists:piece_marks,id',
         ]);
         $piece_mark_exist     = PieceMark::findOrFail($request->piece_mark_id);
-        $piece_count          = Piece::where('mark_id' , $piece_mark_exist->id)->withTrashed()->count();
 
             $piece -> mark_id     = $piece_mark_exist->id;
             $piece -> revision    = $request->revision_num;
             $piece -> updated_by  = auth()->id();
-            $piece -> barcode     = $request->building_id.'-'. $piece_mark_exist->name.'-'.( $piece_count+1);
 //            $origPiece            = $piece->fresh();
 //            $diffs                = array_diff_assoc($piece->getAttributes(),$origPiece->getAttributes());
-            $updated = empty($diffs)?: $piece->save();
-          if ($updated)
+//            $updated = empty($diffs)?: $piece->save();
+          if ( $piece->save())
           {
               return redirect('/production/pieces')->with(['success_msg' => 'Piece Edited Successfully']);
           }
