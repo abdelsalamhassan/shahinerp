@@ -49,8 +49,9 @@ class DeliveryController extends Controller
             'delivery_date'        => 'required|date' ,
             'delivery_note_number' => 'required|integer',
             'departure_date'       => 'required|date' ,
-            'vehicle_id'           => 'required|integer' ,//|exists:vehicles,id
-            'driver_id'            => 'required|integer' ,
+            'job_id'               => 'required|integer|exists:jobs,id',
+            'vehicle_id'           => 'required|integer|exists:vehicles,id',
+            'driver_id'            => 'required|integer|exists:vehicle_drivers,id' ,
             'arrival_date'         => 'required|date' ,
             'departure_km'         => 'required|integer' ,
             'arrival_km'           => 'required|integer' ,
@@ -68,12 +69,13 @@ class DeliveryController extends Controller
             'delivery_date'        => $request->delivery_date ,
             'delivery_note_number' => $request->delivery_note_number,
             'departure_date'       => $request->departure_date,
+            'job_id'               => $request->job_id,
             'vehicle_id'           => $request->vehicle_id,
             'driver_id'            => $request->driver_id,
             'arrival_date'         => $request->arrival_date,
             'departure_km'         => $request->departure_km,
             'arrival_km'           => $request->arrival_km ,
-            'delivery_note_file'   => $filePath,
+            'delivery_note_file'   => $filePath ,
             'created_by'           => Auth::id() 
         ]);
         
@@ -106,8 +108,10 @@ class DeliveryController extends Controller
         $deliveries = Delivery::findOrFail($id);
         $vechiles   = Vehicle::get();
         $drivers    = VehicleDriver::get();
+        $job        = Job::get();
 
-        return view('production::deliveries.edit' , compact('pageTitle' , 'deliveries' , 'vechiles' , 'drivers'));
+
+        return view('production::deliveries.edit' , compact('pageTitle' , 'deliveries' , 'vechiles' , 'drivers' , 'job'));
     }
 
     /**
@@ -123,8 +127,9 @@ class DeliveryController extends Controller
             'delivery_date'        => 'required|date' ,
             'delivery_note_number' => 'required|integer',
             'departure_date'       => 'required|date' ,
-            'vehicle_id'           => 'required|integer' ,
-            'driver_id'            => 'required|integer' ,
+            'job_id'               => 'required|integer|exists:jobs,id',
+            'vehicle_id'           => 'required|integer|exists:vehicles,id' ,
+            'driver_id'            => 'required|integer|exists:vehicle_drivers,id' ,
             'arrival_date'         => 'required|date' ,
             'departure_km'         => 'required|integer' ,
             'arrival_km'           => 'required|integer' 
@@ -132,8 +137,9 @@ class DeliveryController extends Controller
         ]);
         $deliveries=Delivery::findOrFail($id);
         $deliveries->delivery_date          = $request->delivery_date;
-        $deliveries->delivery_note_number  = $request->delivery_note_number;
+        $deliveries->delivery_note_number   = $request->delivery_note_number;
         $deliveries->departure_date         = $request->departure_date;
+        $deliveries->job_id                 = $request->job_id;
         $deliveries->vehicle_id             = $request->vehicle_id;
         $deliveries->driver_id              = $request->driver_id;
         $deliveries->arrival_date           = $request->arrival_date;
