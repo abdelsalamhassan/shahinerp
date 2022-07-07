@@ -15,7 +15,6 @@ class Piece extends Model
     use SoftDeletes;
     protected $guarded = [];
 
-
     public function file()
     {
         return $this->belongsTo(TeklaFile::class,'file_id');

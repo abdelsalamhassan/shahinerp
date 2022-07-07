@@ -63,6 +63,32 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     //<editor-fold>
 
 
+
+    /* retrieves */
+    //<editor-fold>
+    Route::get('retrieves','RetrievesController@index')->name('retrieves.index');
+    Route::post('retrieves','RetrievesController@store')->name('retrieves.store');
+    Route::get('retrieves/{retrieve}/edit','RetrievesController@edit')->name('retrieves.edit');
+    Route::put('retrieves/{retrieve}','RetrievesController@update')->name('retrieves.update');
+    Route::delete('retrieves/{id}','RetrievesController@destroy')->name('retrieves.delete');
+   // Route::put('/retrieves/{file}/upload','RetrievesController@uploadFile')->name('retrieves.upload');
+    Route::get('/retrieves/{file}/download','RetrievesController@downloadFile')->name('retrieves.download');
+    //</editor-fold>
+
+
+    /* retrieves */
+    //<editor-fold>
+    Route::get('piecesRetrieves/{id}','PiecesRetrievesController@index')->name('piecesRetrieves.index');
+    Route::post('piecesRetrieves/{id}','PiecesRetrievesController@store')->name('piecesRetrieves.store');
+    Route::get('piecesRetrieves/{pieceRetrieve}/edit','PiecesRetrievesController@edit')->name('piecesRetrieves.edit');
+    Route::put('piecesRetrieves/{piecesRetrieve}','PiecesRetrievesController@update')->name('piecesRetrieves.update');
+    Route::delete('piecesRetrieves/{id}','PiecesRetrievesController@destroy')->name('piecesRetrieves.delete');
+
+
+
+    //</editor-fold>
+
+
     /*Tekla Files*/
     //<editor-fold>
     Route::get('/teklaFiles', 'TeklaFilesController@index')->name('teklaFile.index');;

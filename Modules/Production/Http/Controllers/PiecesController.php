@@ -81,12 +81,11 @@ class PiecesController extends Controller
         try {
             $quantity = intval($request->quantity);
             for ($i = 1; $i <= $quantity; $i++) {
-                $piece_count = Piece::where('mark_id' , $piece_mark_exist->id)->withTrashed()->count();
-                $markBarcode = $request->building_id.'-'. $piece_mark_exist->name.'-'.( $piece_count+1);
+                $nextID = Piece::max('id')+1;
                 $piece = Piece::create([
                     'mark_id'   => $piece_mark_exist->id,
                     'revision'  => $request->revision_num,
-                    'barcode'   => $markBarcode,
+                    'barcode'   => 'PM'.str_pad($nextID,10,'0',STR_PAD_LEFT),
                     'created_by' => auth()->id(),
                 ]);
             }
@@ -142,28 +141,23 @@ class PiecesController extends Controller
             abort(403);
         }
         $request->validate([
-            'revision_num'     => 'required|integer|min:0',
-            'job_id'           => 'required|integer|exists:jobs,id',
-            'zone_id'          => 'required|integer|exists:zones,id',
-            'building_id'      => 'required|integer|exists:buildings,id',
-            'piece_mark_id'    => 'required|integer|exists:piece_marks,id',
+            'revision_num' => 'required|integer|min:0',
+            'job_id' => 'required|integer|exists:jobs,id',
+            'zone_id' => 'required|integer|exists:zones,id',
+            'building_id' => 'required|integer|exists:buildings,id',
+            'piece_mark_id' => 'required|integer|exists:piece_marks,id',
         ]);
-        $piece_mark_exist     = PieceMark::findOrFail($request->piece_mark_id);
-        $piece_count          = Piece::where('mark_id' , $piece_mark_exist->id)->withTrashed()->count();
+        $piece_mark_exist = PieceMark::findOrFail($request->piece_mark_id);
 
-            $piece -> mark_id     = $piece_mark_exist->id;
-            $piece -> revision    = $request->revision_num;
-            $piece -> updated_by  = auth()->id();
-            $piece -> barcode     = $request->building_id.'-'. $piece_mark_exist->name.'-'.( $piece_count+1);
-//            $origPiece            = $piece->fresh();
-//            $diffs                = array_diff_assoc($piece->getAttributes(),$origPiece->getAttributes());
-            $updated = empty($diffs)?: $piece->save();
-          if ($updated)
-          {
-              return redirect('/production/pieces')->with(['success_msg' => 'Piece Edited Successfully']);
-          }
-        else
-        {
+        $piece->mark_id = $piece_mark_exist->id;
+        $piece->revision = $request->revision_num;
+        $origPiece = $piece->fresh();
+        $diffs = array_diff_assoc($piece->getAttributes(), $origPiece->getAttributes());
+        $piece->updated_by = auth()->id();
+        $updated = empty($diffs) ?: $piece->save();
+        if ($updated) {
+            return redirect('/production/pieces')->with(['success_msg' => 'Piece Edited Successfully']);
+        } else {
             return back()->withErrors(['error_msg' => 'Failed To Edit Piece']);
         }
 
@@ -181,12 +175,10 @@ class PiecesController extends Controller
         }
         $piece     = Piece::findOrFail($id);
 
-        if ( $piece->delete() )
-        {
-            return back()->with('success_msg','Piece has been deleted successfully');
-        }else
-        {
-            return back()->withErrors(['error'=>'Failed to delete Piece']);
+        if ($piece->delete()) {
+            return back()->with('success_msg', 'Piece has been deleted successfully');
+        } else {
+            return back()->withErrors(['error' => 'Failed to delete Piece']);
         }
     }
 
