@@ -9,6 +9,7 @@ use Modules\Production\Entities\Delivery;
 use Modules\Vms\Entities\Vehicle;
 use Modules\Vms\Entities\VehicleDriver;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Storage;
 use Modules\Production\Entities\Job;
 
 class DeliveryController extends Controller
@@ -166,12 +167,11 @@ class DeliveryController extends Controller
     }
 
 
-    public function downloadFile( $pathFile)
+    public function downloadFile(  Delivery $fileName)
     {
         // $pathFile = storage_path('production/deliveries/delivery_note_file/'.$file->file_path,$file->original_file_name);
-        $pathFile = storage_path('production/deliveries/delivery_note_file');
-
-
-        return response()->download($pathFile);
+        //$pathFile = storage_path('production/deliveries/delivery_note_file');
+            return Storage::download($fileName->delivery_note_file);
+       
     }
-}
+} 
