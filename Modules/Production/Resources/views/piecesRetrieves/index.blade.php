@@ -63,7 +63,7 @@
                                         <th>Deliver Number</th>
 
                                         <th>Piece BarCode</th>
-                                        <th>Piece Mark_id</th>
+                                        <th>Piece Mark Name</th>
 
                                         <th>Created By</th>
                                         <th>Created At</th>
