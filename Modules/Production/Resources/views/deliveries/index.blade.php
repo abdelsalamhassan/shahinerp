@@ -73,7 +73,7 @@
                                             <td >{{$item->delivery_date}}</td>
                                             <td>{{$item->delivery_note_number}}</td>
                                             <td>{{$item->departure_date}}</td>
-                                            <td>{{$item->job->id}}</td>
+                                            <td>{{$item->job->contract->Name}}</td>
                                             <td>{{$item->vehicle->vehicle_plate_no_ar}}</td>
                                             <td>{{$item->vehicleDriver->employee_name_en}}</td>
                                             <td>{{$item->arrival_date}}</td>
