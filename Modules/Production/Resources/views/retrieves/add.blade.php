@@ -70,53 +70,53 @@
             <br><br>
 
             <label class="control-label mb-10 text-left">{{__('Return Number')}}</label>
-            <input type="text" name="return_number" class="form-control"  placeholder="Enter your Return Number Here!">
+            <input type="text" name="return_number" value="{{old('return_number')}}" class="form-control"  placeholder="Enter your Return Number Here!">
             <br>
 
             <label class="control-label mb-10 text-left">{{__('Return Date')}}</label>
-            <input type="datetime-local" name="return_date" class="form-control"  placeholder="Enter your Return Date Here!">
+            <input type="datetime-local" name="return_date" value="{{old('return_date')}}" class="form-control"  placeholder="Enter your Return Date Here!">
         </div>
 
         <div class="form-group col-md-4">
 
             <label class="control-label mb-10 text-left">{{__('Departure Date')}}</label>
-            <input type="datetime-local" name="departure_date" class="form-control"  placeholder="Enter your Departure_date Here!">
+            <input type="datetime-local" name="departure_date" value="{{old('departure_date')}}" class="form-control"  placeholder="Enter your Departure Date Here!">
             <br>
 
             <label class="control-label mb-10 text-left">{{__('Arrival Date')}}</label>
-            <input type="datetime-local" name="arrival_date" class="form-control"  placeholder="Enter your Arrival_date Here!">
+            <input type="datetime-local" name="arrival_date" value="{{old('arrival_date')}}" class="form-control"  placeholder="Enter your Arrival Date Here!">
             <br>
 
 
             <label class="control-label mb-10 text-left">{{__('Departure KM')}}</label>
-            <input type="text" name="departure_km" class="form-control"  placeholder="Enter your Departure_km Here!">
+            <input type="text" name="departure_km" value="{{old('departure_km')}}" class="form-control"  placeholder="Enter your Departure KM Here!">
             <br>
 
             <label class="control-label mb-10 text-left">{{__('Arrival KM')}}</label>
-            <input type="text" name="arrival_km" class="form-control"  placeholder="Enter your Arrival_km Here!">
+            <input type="text" name="arrival_km" value="{{old('arrival_km')}}" class="form-control"  placeholder="Enter your Arrival KM Here!">
             <br>
 
             <label class="control-label mb-10 text-left">{{__('Weight NO Load')}}</label>
-            <input type="text" name="weight_no_load" class="form-control"  placeholder="Enter your Weight_no_load Here!">
+            <input type="text" name="weight_no_load" value="{{old('weight_no_load')}}" class="form-control"  placeholder="Enter your Weight NO Load Here!">
 
         </div>
 
         <div class="form-group col-md-4">
 
             <label class="control-label mb-10 text-left">{{__('Weight ON Load')}}</label>
-            <input type="text" name="weight_on_load" class="form-control"  placeholder="Enter your Weight_on_load Here!">
+            <input type="text" name="weight_on_load" value="{{old('weight_on_load')}}" class="form-control"  placeholder="Enter your Weight_on_load Here!">
             <br>
 
             <label class="control-label mb-10 text-left">{{__('Return Reason')}}</label>
-            <input type="text" name="return_reason" class="form-control"  placeholder="Enter your Return Reason Here!">
+            <input type="text" name="return_reason" value="{{old('return_reason')}}" class="form-control"  placeholder="Enter your Return Reason Here!">
             <br>
 
             <label class="control-label mb-10 text-left">{{__('Stranger Vehicle Name')}}</label>
-            <input type="text" name="vehicle_name" class="form-control"  placeholder="Enter your Vehicle Name Here!">
+            <input type="text" name="vehicle_name" value="{{old('vehicle_name')}}" class="form-control"  placeholder="Enter your Vehicle Name Here!">
             <br>
 
             <label class="control-label mb-10 text-left">{{__('Stranger Driver Name')}}</label>
-            <input type="text" name="driver_name" class="form-control"  placeholder="Enter your Driver Name Here!">
+            <input type="text" name="driver_name" value="{{old('driver_name')}}" class="form-control"  placeholder="Enter your Driver Name Here!">
         </div>
 
         <div class="form-group col-md-4">
@@ -130,7 +130,7 @@
                                                         <i class="fa fa-upload"></i>
                                                         <span class="fileinput-new btn-text">Select File</span>
                                                         <span class="fileinput-exists btn-text">Change File</span>
-                                                        <input type="file" name="retrieve_file_name" id="retrieve_file_name" class="upload">
+                                                        <input type="file" name="retrieve_file_name" value="{{old('retrieve_file_name')}}" id="retrieve_file_name" class="upload">
                                                     </span>
                 <a href="#" class="input-group-addon btn btn-danger btn-anim fileinput-exists" data-dismiss="fileinput">
                     <i class="fa fa-trash"></i>

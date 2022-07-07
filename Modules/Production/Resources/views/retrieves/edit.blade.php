@@ -141,11 +141,11 @@
                                     <br>
 
                                     <label class="control-label mb-10 text-left">{{__('Vehicle Name اسم المركبه المغتربه')}}</label>
-                                    <input type="text" name="vehicle_name" class="form-control"  placeholder="Enter your Vehicle Name Here!">
+                                    <input type="text" name="vehicle_name" value="{{$retrieve->vehicle_name}}" class="form-control"  placeholder="Enter your Vehicle Name Here!">
                                     <br>
 
                                     <label class="control-label mb-10 text-left">{{__('Driver Name اسم السائق المغترب')}}</label>
-                                    <input type="text" name="driver_name" class="form-control"  placeholder="Enter your Driver Name Here!">
+                                    <input type="text" name="driver_name" value="{{$retrieve->driver_name}}" class="form-control"  placeholder="Enter your Driver Name Here!">
 
                                 </div>
 
