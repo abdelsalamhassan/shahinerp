@@ -24,6 +24,7 @@ class JobsController extends Controller
         $contracts  = Contract::with('customer')->latest()->get();
         $jobs       = Job::with('zones.buildings','contract.customer')->latest()->get();
         $pageTitle  = 'Jobs';
+        // dd($jobs);
         return view('production::jobs.index',compact('pageTitle','contracts','jobs'));
     }
 
