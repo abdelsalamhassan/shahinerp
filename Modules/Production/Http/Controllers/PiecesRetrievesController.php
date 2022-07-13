@@ -23,7 +23,10 @@ class PiecesRetrievesController extends Controller
     {
         $pageTitle  = 'PiecesRetrieves';
         $retrieve   = Retrieve::findOrfail($id);
-        $delivers   = Delivery::whereHas('job')->latest()->get();
+       $delivers   = Delivery::whereHas('job',function ($query){
+            $query->where('deliveries.job_id','=','jobs.id');
+        })->latest()->get();
+       // $delivers= Delivery::whereHas('job')->get();
         $pieces     = Piece::has('deliveries')->latest()->get();
         $piecesRetrieves= PieceRetrieve::with('deliver','retrieve','piece')->latest()->get();
         return view('production::piecesRetrieves.index',compact('pageTitle',
