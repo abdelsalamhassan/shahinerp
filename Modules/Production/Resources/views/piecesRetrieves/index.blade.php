@@ -46,7 +46,7 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">Retrieve Details</h6>
+                        <h6 class="panel-title txt-dark">PiecesRetrieve Details</h6>
                     </div>
                     <div class="clearfix"></div>
                 </div>

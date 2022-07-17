@@ -43,7 +43,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     //</editor-fold>
 
 
-    /* ProfileNames */
+    /* ProfileSizes */
     //<editor-fold>
     Route::get('profileSizes','ProfileSizesController@index')->name('profileSizes.index');
     Route::post('profileSizes','ProfileSizesController@store')->name('profileSizes.store');
@@ -64,7 +64,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
 
 
 
-    /* retrieves */
+    /* Retrieves */
     //<editor-fold>
     Route::get('retrieves','RetrievesController@index')->name('retrieves.index');
     Route::post('retrieves','RetrievesController@store')->name('retrieves.store');
@@ -75,17 +75,13 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::get('/retrieves/{file}/download','RetrievesController@downloadFile')->name('retrieves.download');
     //</editor-fold>
 
-
-    /* retrieves */
+    /* PiecesRetrieves */
     //<editor-fold>
     Route::get('piecesRetrieves/{id}','PiecesRetrievesController@index')->name('piecesRetrieves.index');
     Route::post('piecesRetrieves/{id}','PiecesRetrievesController@store')->name('piecesRetrieves.store');
     Route::get('piecesRetrieves/{pieceRetrieve}/edit','PiecesRetrievesController@edit')->name('piecesRetrieves.edit');
-    Route::put('piecesRetrieves/{piecesRetrieve}','PiecesRetrievesController@update')->name('piecesRetrieves.update');
+    Route::put('piecesRetrieves/{pieceRetrieve}','PiecesRetrievesController@update')->name('piecesRetrieves.update');
     Route::delete('piecesRetrieves/{id}','PiecesRetrievesController@destroy')->name('piecesRetrieves.delete');
-
-
-
     //</editor-fold>
 
 

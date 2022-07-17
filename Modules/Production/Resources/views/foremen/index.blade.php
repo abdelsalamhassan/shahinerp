@@ -76,9 +76,9 @@
 
                                             <td>{{$foreman->area->ar_name}}</td>
 
-                                            <td>{{$foreman->created_by}}</td>
+                                            <td>{{$foreman->user->name}}</td>
 
-                                            <td>{{$foreman->updated_by}}</td>
+                                            <td>{{$foreman->user->name}}</td>
 
                                             <td>{{$foreman->created_at}}</td>
                                             <td>

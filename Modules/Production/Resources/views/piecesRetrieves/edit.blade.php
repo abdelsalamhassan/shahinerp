@@ -22,6 +22,7 @@
                 </div>
 
 
+                <div class="row">
                 <div  id="collapse_1" class="panel-wrapper collapse in">
 
                     <div  class="panel-body">
@@ -33,7 +34,7 @@
                                 @method('put')
                                 <div class="form-group col-md-4">
 
-                                    <label class="control-label mb-10 text-left">{{__('Select Deliver  اختر طلبيه التسليم')}}</label>
+                                    <label class="control-label mb-10 text-left">{{__('Select Deliver')}}</label>
 
                                     <select name="deliver_id" id="deliver_id" class="select2" required>
 
@@ -52,10 +53,10 @@
                                         @empty
                                         @endforelse
                                     </select>
+                                </div>
 
-                                    <br><br><br><br>
-
-                                    <label class="control-label mb-10 text-left">{{__('Select Piece BarCode  اخترالباركودوالمارك للقطعه')}}</label>
+                                <div class="form-group col-md-4">
+                                    <label class="control-label mb-10 text-left">{{__('Select Piece BarCode')}}</label>
 
                                     <select name="retrieve_id" id="retrieve_id" class="select2" required>
 
@@ -78,7 +79,7 @@
 
                                 <div class="form-group">
                                     <button type="submit" class="btn btn-primary btn-icon-anim mt-30"><span>Update PiecesRetrieve</span><i class="fa fa-floppy-o"></i></button>
-                                    <a href="{{route('piecesRetrieves.index')}}" class="btn btn-default btn-icon-anim mt-30">
+                                    <a href="{{route('piecesRetrieves.index',$pieceRetrieve->id)}}" class="btn btn-default btn-icon-anim mt-30">
                                         <span>Cancel</span>
                                         <i class="fa fa-ban"></i>
                                     </a>
@@ -87,6 +88,7 @@
 
                         </div>
                     </div>
+                 </div>
                 </div>
 
             </div>

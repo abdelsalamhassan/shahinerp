@@ -6,11 +6,13 @@ use function Doctrine\Common\Cache\Psr6\get;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Matrix\Builder;
 use Modules\Management\Entities\User;
 use Modules\Production\Entities\Retrieve;
 use Modules\Production\Entities\Piece;
 use Modules\Production\Entities\Delivery;
 use Modules\Production\Entities\PieceRetrieve;
+use Modules\Production\Entities\Job;
 
 class PiecesRetrievesController extends Controller
 {
@@ -18,21 +20,19 @@ class PiecesRetrievesController extends Controller
      * Display a listing of the resource.
      * @return Response
      */
-
     public function index($id)
     {
-        $pageTitle  = 'PiecesRetrieves';
-        $retrieve   = Retrieve::findOrfail($id);
-       $delivers   = Delivery::whereHas('job',function ($query){
-            $query->where('deliveries.job_id','=','jobs.id');
-        })->latest()->get();
-       // $delivers= Delivery::whereHas('job')->get();
-        $pieces     = Piece::has('deliveries')->latest()->get();
+        $pageTitle      = 'PiecesRetrieves';
+        $retrieve       = Retrieve::with('job.deliveries')->findOrfail($id);
+
+        //$delivers= Delivery::where('job_id',$retrieve->job_id)->get();
+        $delivers       = Delivery::whereHas('job',function(\Illuminate\Database\Eloquent\Builder $query) use ($retrieve){
+            $query->where('id',$retrieve->job_id); })->get();
+        $pieces         = Piece::has('deliveries')->latest()->get();
         $piecesRetrieves= PieceRetrieve::with('deliver','retrieve','piece')->latest()->get();
         return view('production::piecesRetrieves.index',compact('pageTitle',
             'delivers','pieces','piecesRetrieves','retrieve'));
     }
-
     /**
      * Show the form for creating a new resource.
      * @return Response
@@ -41,7 +41,6 @@ class PiecesRetrievesController extends Controller
     {
         return view('production::create');
     }
-
     /**
      * Store a newly created resource in storage.
      * @param Request $request
@@ -75,7 +74,6 @@ class PiecesRetrievesController extends Controller
         }
         return back()->withErrors(['msg' => 'Failed to create PieceRetrieve']);
     }
-
     /**
      * Show the specified resource.
      * @param int $id
@@ -85,7 +83,6 @@ class PiecesRetrievesController extends Controller
     {
         return view('production::show');
     }
-
     /**
      * Show the form for editing the specified resource.
      * @param int $id

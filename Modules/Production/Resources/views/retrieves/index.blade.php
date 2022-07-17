@@ -10,7 +10,7 @@
                 </div>
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">Adding New Retrieves</h6>
+                        <h6 class="panel-title txt-dark">Adding New Retrieve</h6>
                     </div>
                     <div class="pull-right">
                         <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -26,10 +26,9 @@
                     <div  class="panel-body">
 
                         <div class="form-wrap">
-
                             @include('production::retrieves.add')
-
                         </div>
+
                     </div>
                 </div>
             </div>
@@ -66,12 +65,12 @@
 
                                         <th>Return Note Number</th>
                                         <th>Return Date</th>
-                                        <th>Departure_km</th>
-                                        <th>Arrival_km</th>
-                                        <th>Departure_date</th>
-                                        <th>Arrival_date</th>
-                                        <th>Weight_no_load</th>
-                                        <th>Weight_on_load</th>
+                                        <th>Departure KM</th>
+                                        <th>Arrival KM</th>
+                                        <th>Departure Date</th>
+                                        <th>Arrival Date</th>
+                                        <th>Weight NO Load</th>
+                                        <th>Weight NO Load</th>
                                         <th>Return Reason</th>
 
                                         <th>Notes</th>

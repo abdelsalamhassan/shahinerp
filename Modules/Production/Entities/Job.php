@@ -27,7 +27,7 @@ class Job extends Model
         return $this->belongsTo(User::class,'created_by');
     }
 
-    public function delivery()
+    public function deliveries()
     {
         return $this->hasMany(Delivery::class);
     }
