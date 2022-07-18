@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Management\Entities\User;
 use Modules\Strumis\Entities\Contract;
 use Modules\production\Entities\Zone;
+use Modules\production\Entities\Delivery;
 
 class Job extends Model
 {
@@ -24,5 +25,10 @@ class Job extends Model
 
     public function user(){
         return $this->belongsTo(User::class,'created_by');
+    }
+
+    public function delivery()
+    {
+        return $this->hasMany(Delivery::class);
     }
 }

@@ -54,6 +54,8 @@ class PieceMarksController extends Controller
             'length'           => 'required|integer|min:1',
             'area'             => 'required|numeric|min:1',
             'weight'           => 'required|numeric|min:1',
+            'is_painted'       => 'sometimes|required|boolean',
+            'is_galvanized'    => 'sometimes|required|boolean',
         ]);
 
         $piecemark = new PieceMark();
@@ -64,6 +66,8 @@ class PieceMarksController extends Controller
         $piecemark -> length           = $request->length;
         $piecemark -> area             = $request->area;
         $piecemark -> weight           = $request->weight;
+        $piecemark -> is_painted       = $request->is_painted;
+        $piecemark -> is_galvanized    = $request->is_galvanized;
         $piecemark -> created_by       = Auth::id();
         if($piecemark->save())
         {
@@ -113,6 +117,8 @@ class PieceMarksController extends Controller
             'length'           => 'required|integer|min:1',
             'area'             => 'required|numeric|min:1',
             'weight'           => 'required|numeric|min:1',
+            'is_painted'       => 'sometimes|required|boolean',
+            'is_galvanized'    => 'sometimes|required|boolean',
         ]);
         $mark    = PieceMark::findOrFail($mark);
         $mark ->building_id       = $request->building_id;
@@ -122,6 +128,8 @@ class PieceMarksController extends Controller
         $mark -> length           = $request->length;
         $mark -> area             = $request->area;
         $mark -> weight           = $request->weight;
+        $mark -> is_painted       = $request->is_painted;
+        $mark -> is_galvanized    = $request->is_galvanized;
         $mark -> updated_by       = Auth::id();
         if($mark->save())
         {

@@ -30,17 +30,33 @@
             <label class="control-label mb-10 text-left">{{__('Delivery Date')}}</label>
             <input type="date"  name="delivery_date" value="{{$deliveries->delivery_date}}" class="form-control" />
         </div>
-        <div class="form-group col-sm-4">
-            <label class="control-label mb-10 text-left">{{__('Delivery Note Number')}}</label>
-            <input type="number" name="delivery_note_number" value="{{$deliveries->delivery_note_number}}" class="form-control" />
-        </div>
+
 
         <div class="form-group col-sm-4">
             <label class="control-label mb-10 text-left">{{__('Departure Date')}}</label>
             <input type="datetime-local" name="departure_date" value="{{$deliveries->departure_date}}" class="form-control" />
         </div>
+
+        <div class="form-group col-sm-4">
+            <label class="control-label mb-10 text-left">{{__('Arrival Date')}}</label>
+            <input type="datetime-local" name="arrival_date" value="{{$deliveries->arrival_date}}" class="form-control" />
+        </div>
+
     </div>
     <div class="row">
+        
+        <div class="form-group col-md-4">
+            <label class="control-label mb-10 text-left">{{__('Select Job')}}</label>
+            <select  class="select2" required name="job_id" id="job_id">
+            @foreach ($job  as $item)
+                <option value="{{$item->id}}" @if($item->id==$deliveries->job_id) selected @endif>{{$item->contract->Name}}</option>
+            @endforeach
+            </select>
+        </div>
+        
+
+
+
         <div class="form-group col-md-4">
             <label class="control-label mb-10 text-left">{{__('Select Vechile')}}</label>
             <select  class="select2" required name="vehicle_id" id="vehicle_id">
@@ -57,12 +73,14 @@
             @endforeach
             </select>
         </div>
-        <div class="form-group col-sm-4">
-            <label class="control-label mb-10 text-left">{{__('Arrival Date')}}</label>
-            <input type="datetime-local" name="arrival_date" value="{{$deliveries->arrival_date}}" class="form-control" />
-        </div>
+
     </div>
     <div class="row">
+        <div class="form-group col-sm-4">
+            <label class="control-label mb-10 text-left">{{__('Delivery Note Number')}}</label>
+            <input type="number" name="delivery_note_number" value="{{$deliveries->delivery_note_number}}" class="form-control" />
+        </div>
+        
         <div class="form-group col-md-4">
             <label class="control-label mb-10 text-left">{{__('Departure kilometres')}}</label>
             <input type="number" name="departure_km" value="{{$deliveries->departure_km}}" class="form-control" />

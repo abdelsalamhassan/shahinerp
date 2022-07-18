@@ -9,9 +9,8 @@ use Modules\Production\Entities\Delivery;
 use Modules\Vms\Entities\Vehicle;
 use Modules\Vms\Entities\VehicleDriver;
 use Illuminate\Support\Facades\Auth;
-
-
-
+use Illuminate\Support\Facades\Storage;
+use Modules\Production\Entities\Job;
 
 class DeliveryController extends Controller
 {
@@ -22,11 +21,12 @@ class DeliveryController extends Controller
     public function index()
     {
         $pageTitle  = 'Deliveries';
+        $job        = Job::get();
         $vechiles   = Vehicle::get();
         $drivers    = VehicleDriver::get();
         $deliveries =  Delivery::with('vehicle','vehicleDriver')->get();
         // dd($deliveries);
-        return view('production::deliveries.index' , compact('pageTitle' , 'deliveries' , 'vechiles', 'drivers'));
+        return view('production::deliveries.index' , compact('pageTitle' , 'deliveries' , 'vechiles', 'drivers' , 'job'));
     }
 
     /**
@@ -50,33 +50,41 @@ class DeliveryController extends Controller
             'delivery_date'        => 'required|date' ,
             'delivery_note_number' => 'required|integer',
             'departure_date'       => 'required|date' ,
-            'vehicle_id'           => 'required|integer' ,
-            'driver_id'            => 'required|integer' ,
+            'job_id'               => 'required|integer|exists:jobs,id',
+            'vehicle_id'           => 'required|integer|exists:vehicles,id',
+            'driver_id'            => 'required|integer|exists:vehicle_drivers,id' ,
             'arrival_date'         => 'required|date' ,
             'departure_km'         => 'required|integer' ,
             'arrival_km'           => 'required|integer' ,
-            //'delivery_note_file'   => 'required|file'
+            'delivery_note_file'   => 'required|file'
 
         ]);
 
-        $delivery_note_file = $request->delivery_note_file;
-        $newDelivery_note_file = time().$delivery_note_file->getClientOriginalName();
-        $delivery_note_file = $delivery_note_file->move('uploads/deliveries/', $newDelivery_note_file);
+        $filePath = $request->file('delivery_note_file')->store('production/deliveries/delivery_note_file');
 
+        if(!$filePath){
+            return back()->withErrors(['error'=>'Failed to upload file']);
+        }
 
         $delivery = Delivery::create([
             'delivery_date'        => $request->delivery_date ,
             'delivery_note_number' => $request->delivery_note_number,
+            'departure_date'       => $request->departure_date,
+            'job_id'               => $request->job_id,
             'vehicle_id'           => $request->vehicle_id,
             'driver_id'            => $request->driver_id,
             'arrival_date'         => $request->arrival_date,
             'departure_km'         => $request->departure_km,
             'arrival_km'           => $request->arrival_km ,
-            //'delivery_note_file'   => 'uploads/deliveries/', $newDelivery_note_file,
+            'delivery_note_file'   => $filePath ,
             'created_by'           => Auth::id() 
         ]);
 
-        return back()->with(['success_msg'=>'Delivering has been registred successfully']);
+        if(!$delivery){
+            return back()->withErrors(['error'=>'Failed to insert delivery']);
+        }else{
+            return back()->with(['success_msg'=>'Delivering has been registred successfully']);
+        }
  
     }
 
@@ -101,8 +109,10 @@ class DeliveryController extends Controller
         $deliveries = Delivery::findOrFail($id);
         $vechiles   = Vehicle::get();
         $drivers    = VehicleDriver::get();
+        $job        = Job::get();
 
-        return view('production::deliveries.edit' , compact('pageTitle' , 'deliveries' , 'vechiles' , 'drivers'));
+
+        return view('production::deliveries.edit' , compact('pageTitle' , 'deliveries' , 'vechiles' , 'drivers' , 'job'));
     }
 
     /**
@@ -118,8 +128,9 @@ class DeliveryController extends Controller
             'delivery_date'        => 'required|date' ,
             'delivery_note_number' => 'required|integer',
             'departure_date'       => 'required|date' ,
-            'vehicle_id'           => 'required|integer' ,
-            'driver_id'            => 'required|integer' ,
+            'job_id'               => 'required|integer|exists:jobs,id',
+            'vehicle_id'           => 'required|integer|exists:vehicles,id' ,
+            'driver_id'            => 'required|integer|exists:vehicle_drivers,id' ,
             'arrival_date'         => 'required|date' ,
             'departure_km'         => 'required|integer' ,
             'arrival_km'           => 'required|integer' 
@@ -127,8 +138,9 @@ class DeliveryController extends Controller
         ]);
         $deliveries=Delivery::findOrFail($id);
         $deliveries->delivery_date          = $request->delivery_date;
-        $deliveries->delivery_note_number  = $request->delivery_note_number;
+        $deliveries->delivery_note_number   = $request->delivery_note_number;
         $deliveries->departure_date         = $request->departure_date;
+        $deliveries->job_id                 = $request->job_id;
         $deliveries->vehicle_id             = $request->vehicle_id;
         $deliveries->driver_id              = $request->driver_id;
         $deliveries->arrival_date           = $request->arrival_date;
@@ -153,4 +165,13 @@ class DeliveryController extends Controller
         $deliveries->delete();
         return back()->with(['success_msg'=>"Delivering has been deleted success"]);
     }
-}
+
+
+    public function downloadFile(  Delivery $fileName)
+    {
+        // $pathFile = storage_path('production/deliveries/delivery_note_file/'.$file->file_path,$file->original_file_name);
+        //$pathFile = storage_path('production/deliveries/delivery_note_file');
+            return Storage::download($fileName->delivery_note_file);
+       
+    }
+} 

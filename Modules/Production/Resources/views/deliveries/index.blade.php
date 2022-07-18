@@ -53,6 +53,7 @@
                                         <th>Delivery Date</th>
                                         <th>Delivery Note Number</th>
                                         <th>Departure Date</th>
+                                        <th>Job</th>
                                         <th>Vechile Number</th>
                                         <th>Driver</th>
                                         <th>Arrival Date</th>
@@ -72,12 +73,17 @@
                                             <td >{{$item->delivery_date}}</td>
                                             <td>{{$item->delivery_note_number}}</td>
                                             <td>{{$item->departure_date}}</td>
+                                            <td>{{$item->job->contract->Name}}</td>
                                             <td>{{$item->vehicle->vehicle_plate_no_ar}}</td>
                                             <td>{{$item->vehicleDriver->employee_name_en}}</td>
                                             <td>{{$item->arrival_date}}</td>
                                             <td>{{$item->departure_km}}</td>
                                             <td>{{$item->arrival_km}}</td>
-                                            <td></td>
+                                            <td>
+                                                <a href="{{route('deliveries.download', $item->id)}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm">
+                                                    <i class="fa fa-download"></i>
+                                                  </a>
+                                            </td>
                                             <td>{{$item->user->name}}</td>
                                             
                                             <td>{{$item->created_at}}</td>

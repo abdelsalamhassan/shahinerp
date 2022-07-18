@@ -16,6 +16,7 @@ class CreateDeliveriesTable extends Migration
         Schema::create('deliveries', function (Blueprint $table) {
             $table->increments('id');
             $table->string('delivery_date');
+            $table->integer('job_id')->unsigned();
             $table->integer('vehicle_id')->unsigned();
             $table->integer('driver_id')->unsigned();
             $table->string('delivery_note_number');
@@ -30,6 +31,7 @@ class CreateDeliveriesTable extends Migration
             $table->softDeletes();
 
 
+            $table->foreign('job_id')->references('id')->on('jobs');
             $table->foreign('vehicle_id')->references('id')->on('vehicles');
             $table->foreign('created_by')->references('id')->on('users');
             $table->foreign('updated_by')->references('id')->on('users');
