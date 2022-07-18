@@ -53,7 +53,7 @@
                                         <th>Delivery Date</th>
                                         <th>Delivery Note Number</th>
                                         <th>Departure Date</th>
-                                        <th>Job</th>
+                                        <th style="width: 10%">Job</th>
                                         <th>Vechile Number</th>
                                         <th>Driver</th>
                                         <th>Arrival Date</th>
@@ -62,7 +62,7 @@
                                         <th>Delivery Note File</th>
                                         <th>Created By</th>
                                         <th>Created At</th>
-                                        <th>Options</th>
+                                        <th style="width: 10%">Options</th>
                                     </tr>
                                     </thead>
 
@@ -101,6 +101,11 @@
                                                 <i class="fa fa-trash"></i>
                                             </button>
                                             </form>
+                                            <a href="{{route('deliveriesPieces.index',['id'=>$item->id])}}">
+                                                <button class="btn btn-warning btn-icon-anim btn-square btn-xsm">
+                                                   Go
+                                                </button>
+                                              </a>
                                             </td>
                                         </tr>
                                         @endforeach

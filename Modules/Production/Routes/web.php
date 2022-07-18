@@ -11,7 +11,7 @@
 |
 */
 
-Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
+    Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::get('/', 'ProductionController@index');
 
     /* Jobs */
@@ -129,6 +129,8 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::delete('/deliveries/destroy/{id}', 'DeliveryController@destroy')->name('deliveries.destroy');
     Route::put('/deliveries/update/{id}', 'DeliveryController@update')->name('deliveries.update');
     Route::get('deliveries/download/{fileName}','DeliveryController@downloadFile')->name('deliveries.download');
+    Route::get('/deliveriesPieces/{delivery}','DeliveryPieceController@index')->name('deliveriesPieces.index');
+
     //</editor-fold>
 
     /* Pieces */
