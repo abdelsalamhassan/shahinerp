@@ -84,8 +84,8 @@
                                         <i class="fa fa-ban"></i>
                                     </a>
                                 </div>
-                            </form>
 
+                            </form>
                         </div>
                     </div>
                  </div>
