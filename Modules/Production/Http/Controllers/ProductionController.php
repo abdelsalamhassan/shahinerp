@@ -7,6 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\Production\Entities\Building;
 use Modules\Production\Entities\Job;
 use Modules\Production\Entities\Piece;
 use Modules\Production\Entities\Status;
@@ -15,10 +16,11 @@ class ProductionController extends Controller
 {
     /**
      * Display a listing of the resource.
-     * @return Response
+     * @return \Illuminate\Http\JsonResponse
      */
-    public function index($jobId=null)
+    public function index($jobId=null , Request $request)
     {
+
         $pageTitle  = "Production Dashboard";
         $jobs       = Job::with('zones.buildings','contract')->latest()->get();
         $colors = [
@@ -30,34 +32,255 @@ class ProductionController extends Controller
             'Delivery'      => 'lightblue',
             'Delivered'     => 'Green',
         ];
-        $statuses    = Status::withCount(['pieces'=>function(Builder $query) use($jobId){
-            $query->where(function($q){
-                $q->whereNull('fit_up_qc_status_id')->orWhere('fit_up_qc_status_id',               '!=', 2);
-            });
-            $query->where(function($q){
-                $q->whereNull('welding_qc_status_id')->orWhere('welding_qc_status_id',              '!=', 2);
-            });
-            $query->where(function($q){
-                $q->whereNull('galvanize_send_qc_status_id')->orWhere('galvanize_send_qc_status_id',       '!=', 2);
-            });
-            $query->where(function($q){
-                $q->whereNull('galvanize_receive_qc_status_id')->orWhere('galvanize_receive_qc_status_id',    '!=', 2);
-            });
-            $query->where(function($q){
-                $q->whereNull('paint_qc_status_id')->orWhere('paint_qc_status_id',                '!=', 2);
-            });
-            $query->where(function($q){
-                $q->whereNull('delivery_qc_status_id')->orWhere('delivery_qc_status_id',             '!=', 2);
-            });
-            $query->where(function($q){
-                $q->whereNull('return_qc_status_id')->orWhere('return_qc_status_id',               '!=', 2);
-            });
-            $query->whereHas('mark.building.zone.job',function(Builder $builder) use($jobId){
-                $builder->where('id',$jobId);
-            });
-        }])->get();
+//        $buildingID = 1;
+//        $statuses   = Status::withCount(['pieces'=>function(Builder $query) use ($buildingID) {
+//            $query->where(function($q) {
+//                $q->whereNull('fit_up_qc_status_id')->orWhere('fit_up_qc_status_id',               '!=', 2);
+//            });
+//            $query->where(function($q){
+//                $q->whereNull('welding_qc_status_id')->orWhere('welding_qc_status_id',              '!=', 2);
+//            });
+//            $query->where(function($q){
+//                $q->whereNull('galvanize_send_qc_status_id')->orWhere('galvanize_send_qc_status_id',       '!=', 2);
+//            });
+//            $query->where(function($q){
+//                $q->whereNull('galvanize_receive_qc_status_id')->orWhere('galvanize_receive_qc_status_id',    '!=', 2);
+//            });
+//            $query->where(function($q){
+//                $q->whereNull('paint_qc_status_id')->orWhere('paint_qc_status_id',                '!=', 2);
+//            });
+//            $query->where(function($q){
+//                $q->whereNull('delivery_qc_status_id')->orWhere('delivery_qc_status_id',             '!=', 2);
+//            });
+//            $query->where(function($q){
+//                $q->whereNull('return_qc_status_id')->orWhere('return_qc_status_id',               '!=', 2);
+//            });
+//            $query->whereHas('mark',function(Builder $builder) use($buildingID){
+//                $builder->where('building_id',$buildingID);
+//            });
+//        }])->get();
+//
 
-        return view('production::index',compact('pageTitle','jobs','statuses','colors'));
+
+        if ($request->ajax())
+        {
+            $request->validate([
+                'job_id'      => 'required|exists:jobs,id',
+                'building_id' => 'sometimes|required|exists:buildings,id'
+            ]);
+            $statuses   = Status::withCount(['pieces'=>function(Builder $query) use ($request) {
+                $query->where(function($q) {
+                    $q->whereNull('fit_up_qc_status_id')->orWhere('fit_up_qc_status_id',               '!=', 2);
+                });
+                $query->where(function($q){
+                    $q->whereNull('welding_qc_status_id')->orWhere('welding_qc_status_id',              '!=', 2);
+                });
+                $query->where(function($q){
+                    $q->whereNull('galvanize_send_qc_status_id')->orWhere('galvanize_send_qc_status_id',       '!=', 2);
+                });
+                $query->where(function($q){
+                    $q->whereNull('galvanize_receive_qc_status_id')->orWhere('galvanize_receive_qc_status_id',    '!=', 2);
+                });
+                $query->where(function($q){
+                    $q->whereNull('paint_qc_status_id')->orWhere('paint_qc_status_id',                '!=', 2);
+                });
+                $query->where(function($q){
+                    $q->whereNull('delivery_qc_status_id')->orWhere('delivery_qc_status_id',             '!=', 2);
+                });
+                $query->where(function($q){
+                    $q->whereNull('return_qc_status_id')->orWhere('return_qc_status_id',               '!=', 2);
+                });
+                if ($request->has('building_id')){
+                    $query->whereHas('mark',function(Builder $builder) use($request){
+                        $builder->where('building_id',$request->building_id);
+                    });
+                }
+                else
+                {
+                    $query->whereHas('mark.building.zone.job',function(Builder $builder) use($request){
+                    $builder->where('id',$request->job_id);
+                });
+                }
+            }])->get();
+
+            $fitupQB = Piece::where('status_id','>', 1)
+                ->where(function($q){
+                    $q->whereNull('welding_qc_status_id')->orWhere('welding_qc_status_id',              '!=', 2);
+                })
+                ->where(function($q){
+                    $q->whereNull('galvanize_send_qc_status_id')->orWhere('galvanize_send_qc_status_id',       '!=', 2);
+                })
+                ->where(function($q){
+                    $q->whereNull('galvanize_receive_qc_status_id')->orWhere('galvanize_receive_qc_status_id',    '!=', 2);
+                })
+                ->where(function($q){
+                    $q->whereNull('paint_qc_status_id')->orWhere('paint_qc_status_id',                '!=', 2);
+                })
+                ->where(function($q){
+                    $q->whereNull('delivery_qc_status_id')->orWhere('delivery_qc_status_id',             '!=', 2);
+                })
+                ->where(function($q){
+                    $q->whereNull('return_qc_status_id')->orWhere('return_qc_status_id',               '!=', 2);
+                });
+            if ($request->has('building_id')){
+                $fitupQB->whereHas('mark.building',function(Builder $builder) use($request){
+                    $builder->where('id',$request->building_id);
+                });
+            }
+            else
+            {
+                $fitupQB->whereHas('mark.building.zone.job',function(Builder $builder) use($request){
+                    $builder->where('id',$request->job_id);
+                });
+            }
+
+            $weldingQB = Piece::where('status_id','>', 2)
+                ->where(function($q){
+                    $q->whereNull('galvanize_send_qc_status_id')->orWhere('galvanize_send_qc_status_id',       '!=', 2);
+                })
+                ->where(function($q){
+                    $q->whereNull('galvanize_receive_qc_status_id')->orWhere('galvanize_receive_qc_status_id',    '!=', 2);
+                })
+                ->where(function($q){
+                    $q->whereNull('paint_qc_status_id')->orWhere('paint_qc_status_id',                '!=', 2);
+                })
+                ->where(function($q){
+                    $q->whereNull('delivery_qc_status_id')->orWhere('delivery_qc_status_id',             '!=', 2);
+                })
+                ->where(function($q){
+                    $q->whereNull('return_qc_status_id')->orWhere('return_qc_status_id',               '!=', 2);
+                });
+            if ($request->has('building_id')){
+                $weldingQB->whereHas('mark.building',function(Builder $builder) use($request){
+                    $builder->where('id',$request->building_id);
+                });
+            }
+            else
+            {
+                $weldingQB->whereHas('mark.building.zone.job',function(Builder $builder) use($request){
+                    $builder->where('id',$request->job_id);
+                });
+            }
+
+            $galvanizedQB = Piece::where('status_id','>', 3)
+                ->where(function($q){
+                    $q->whereNull('paint_qc_status_id')->orWhere('paint_qc_status_id',                '!=', 2);
+                })
+                ->where(function($q){
+                    $q->whereNull('delivery_qc_status_id')->orWhere('delivery_qc_status_id',             '!=', 2);
+                })
+                ->where(function($q){
+                    $q->whereNull('return_qc_status_id')->orWhere('return_qc_status_id',               '!=', 2);
+                });
+            if ($request->has('building_id')){
+                $galvanizedQB->whereHas('mark.building',function(Builder $builder) use($request){
+                    $builder->where('id',$request->building_id);
+                });
+            }
+            else
+            {
+                $galvanizedQB->whereHas('mark.building.zone.job',function(Builder $builder) use($request){
+                    $builder->where('id',$request->job_id);
+                });
+            }
+
+            $paintQB = Piece::where('status_id','>', 4)
+                ->where(function($q){
+                    $q->whereNull('delivery_qc_status_id')->orWhere('delivery_qc_status_id',             '!=', 2);
+                })
+                ->where(function($q){
+                    $q->whereNull('return_qc_status_id')->orWhere('return_qc_status_id',               '!=', 2);
+                });
+            if ($request->has('building_id')){
+                $paintQB->whereHas('mark.building',function(Builder $builder) use($request){
+                    $builder->where('id',$request->building_id);
+                });
+            }
+            else
+            {
+                $paintQB->whereHas('mark.building.zone.job',function(Builder $builder) use($request){
+                    $builder->where('id',$request->job_id);
+                });
+            }
+
+            $deliveryQB = Piece::where('status_id','>', 5)
+                ->where(function($q){
+                    $q->whereNull('return_qc_status_id')->orWhere('return_qc_status_id',               '!=', 2);
+                });
+            if ($request->has('building_id')){
+                $deliveryQB->whereHas('mark.building',function(Builder $builder) use($request){
+                    $builder->where('id',$request->building_id);
+                });
+            }
+            else
+            {
+                $deliveryQB->whereHas('mark.building.zone.job',function(Builder $builder) use($request){
+                    $builder->where('id',$request->job_id);
+                });
+            }
+
+            $deliveredQB = Piece::where('status_id','>', 6)
+                ->where(function($q){
+                    $q->whereNull('return_qc_status_id')->orWhere('return_qc_status_id',               '!=', 2);
+                });
+            if ($request->has('building_id')){
+                $deliveredQB->whereHas('mark.building',function(Builder $builder) use($request){
+                    $builder->where('id',$request->building_id);
+                });
+            }
+            else
+            {
+                $deliveredQB->whereHas('mark.building.zone.job',function(Builder $builder) use($request){
+                    $builder->where('id',$request->job_id);
+                });
+            }
+
+            /*$returnQB = Piece::where('status_id','>', 1);
+            if ($request->has('building_id')){
+                $returnQB->whereHas('mark.building',function(Builder $builder) use($request){
+                    $builder->where('id',$request->building_id);
+                });
+            }
+            else
+            {
+                $returnQB->whereHas('mark.building.zone.job',function(Builder $builder) use($request){
+                    $builder->where('id',$request->job_id);
+                });
+            }*/
+
+            $total_piece                 = $statuses->sum('pieces_count');
+            $fitUpCompleted              = ($fitupQB->count()*100) / $total_piece;
+            $weldingCompleted            = ($weldingQB->count()*100) / $total_piece;
+            $galvanizedCompleted         = ($galvanizedQB->count()*100) / $total_piece;
+            $paintCompleted              = ($paintQB->count()*100) / $total_piece;
+            $deliveryQBCompleted         = ($deliveryQB->count()*100) / $total_piece;
+            $deliveredQBCompleted        = ($deliveredQB->count()*100) / $total_piece;
+
+
+//
+//            $fit_up_percentage       = $percentage_statuses[0]->pieces_count * 100 / $total_piece;
+//            $welding_percentage      = $percentage_statuses[1]->pieces_count * 100 / $total_piece;
+//            $galv_send_percentage    = $percentage_statuses[2]->pieces_count * 100 / $total_piece;
+//            $galv_receive_percentage = $percentage_statuses[3]->pieces_count * 100 / $total_piece;
+//            $paint_percentage        = $percentage_statuses[4]->pieces_count * 100 / $total_piece;
+//            $delivery_percentage     = $percentage_statuses[5]->pieces_count * 100 / $total_piece;
+//            $return_percentage       = $percentage_statuses[6]->pieces_count * 100 / $total_piece;
+
+            return response()->json(
+                [
+                    'statuses'      => $statuses,
+                    'Fit-Up'        => $fitUpCompleted,
+                    'Welding'       => $weldingCompleted,
+                    'Galvanization' => $galvanizedCompleted ,
+                    'Painting'      => $paintCompleted ,
+                    'Shipping'      => $paintCompleted ,
+                    'Delivery'      => $deliveryQBCompleted ,
+                    'Delivered'     => $deliveredQBCompleted,
+                     'fitupQB'        => $weldingQB->count()
+                ]);
+        }
+
+        return view('production::index',compact('pageTitle','jobs','colors'));
     }
 
     /**
