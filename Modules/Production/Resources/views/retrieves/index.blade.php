@@ -70,7 +70,7 @@
                                         <th>Departure Date</th>
                                         <th>Arrival Date</th>
                                         <th>Weight NO Load</th>
-                                        <th>Weight NO Load</th>
+                                        <th>Weight ON Load</th>
                                         <th>Return Reason</th>
 
                                         <th>Notes</th>
@@ -78,8 +78,8 @@
                                         <th>Created By</th>
                                         <th>Created At</th>
 
-                                        <th>Stranger Vehicle Name</th>
-                                        <th>Stranger Driver Name</th>
+                                        <th>Customer Vehicle</th>
+                                        <th>Customer Driver</th>
                                         <th>Options</th>
                                     </tr>
                                     </thead>
@@ -180,5 +180,28 @@
                 });
             });
         });
+
+        $(document).ready(function () {
+            $("input[name=content_type]").change(function(){
+
+                if($("#company1").is(':checked')){
+                    $("#company_select1").show();
+                    $("#customer_input_text1").hide();
+                }
+                else if($("#customer1").is(':checked')){
+                    $("#customer_input_text1").show();
+                    $("#company_select1").hide();
+                }
+                else if($("#company2").is(':checked')){
+                    $("#company_select2").show();
+                    $("#customer_input_text2").hide();
+                }
+                else if($("#customer2").is(':checked')){
+                    $("#customer_input_text2").show();
+                    $("#company_select2").hide();
+                }
+            });
+        });
+
     </script>
 @endsection

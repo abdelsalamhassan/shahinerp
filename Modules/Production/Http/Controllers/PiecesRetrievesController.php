@@ -1,18 +1,13 @@
 <?php
 
 namespace Modules\Production\Http\Controllers;
-
-use function Doctrine\Common\Cache\Psr6\get;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
-use Matrix\Builder;
-use Modules\Management\Entities\User;
 use Modules\Production\Entities\Retrieve;
 use Modules\Production\Entities\Piece;
 use Modules\Production\Entities\Delivery;
 use Modules\Production\Entities\PieceRetrieve;
-use Modules\Production\Entities\Job;
 
 class PiecesRetrievesController extends Controller
 {
@@ -24,8 +19,6 @@ class PiecesRetrievesController extends Controller
     {
         $pageTitle      = 'PiecesRetrieves';
         $retrieve       = Retrieve::with('job.deliveries')->findOrfail($id);
-
-        //$delivers= Delivery::where('job_id',$retrieve->job_id)->get();
         $delivers       = Delivery::whereHas('job',function(\Illuminate\Database\Eloquent\Builder $query) use ($retrieve){
             $query->where('id',$retrieve->job_id); })->get();
         $pieces         = Piece::has('deliveries')->latest()->get();
@@ -33,6 +26,7 @@ class PiecesRetrievesController extends Controller
         return view('production::piecesRetrieves.index',compact('pageTitle',
             'delivers','pieces','piecesRetrieves','retrieve'));
     }
+
     /**
      * Show the form for creating a new resource.
      * @return Response

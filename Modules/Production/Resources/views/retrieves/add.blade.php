@@ -25,49 +25,9 @@
                     @empty
                     @endforelse
                 </select>
-
             <br><br>
 
-            <label class="control-label mb-10 text-left">{{__('Select Vehicle')}}</label>
-            <select name="vehicle_id" id="vehicle_id" class="select2" required>
 
-                @forelse($vehicles as $vehicle)
-
-                    <option value="{{$vehicle->id}}"
-
-                            @if($vehicle->id == old('vehicle_id'))
-
-                            selected
-                            @endif>
-
-                        {{ $vehicle->plate_number }}
-
-                    </option>
-                @empty
-                @endforelse
-            </select>
-
-            <br><br>
-
-            <label class="control-label mb-10 text-left">{{__('Select Driver')}}</label>
-            <select name="driver_id" id="driver_id" class="select2" required>
-
-                @forelse($vehicle_drivers as $vehicle_driver)
-
-                    <option value="{{$vehicle_driver->id}}"
-
-                            @if($vehicle_driver->id == old('driver_id'))
-
-                            selected
-                            @endif>
-
-                        {{ $vehicle_driver->employee_name}}
-
-                    </option>
-                @empty
-                @endforelse
-            </select>
-            <br><br>
 
             <label class="control-label mb-10 text-left">{{__('Return Number')}}</label>
             <input type="text" name="return_number" value="{{old('return_number')}}" class="form-control"  placeholder="Enter your Return Number Here!">
@@ -75,9 +35,7 @@
 
             <label class="control-label mb-10 text-left">{{__('Return Date')}}</label>
             <input type="datetime-local" name="return_date" value="{{old('return_date')}}" class="form-control"  placeholder="Enter your Return Date Here!">
-        </div>
-
-        <div class="form-group col-md-4">
+            <br>
 
             <label class="control-label mb-10 text-left">{{__('Departure Date')}}</label>
             <input type="datetime-local" name="departure_date" value="{{old('departure_date')}}" class="form-control"  placeholder="Enter your Departure Date Here!">
@@ -87,6 +45,9 @@
             <input type="datetime-local" name="arrival_date" value="{{old('arrival_date')}}" class="form-control"  placeholder="Enter your Arrival Date Here!">
             <br>
 
+        </div>
+
+        <div class="form-group col-md-4">
 
             <label class="control-label mb-10 text-left">{{__('Departure KM')}}</label>
             <input type="text" name="departure_km" value="{{old('departure_km')}}" class="form-control"  placeholder="Enter your Departure KM Here!">
@@ -98,10 +59,7 @@
 
             <label class="control-label mb-10 text-left">{{__('Weight NO Load')}}</label>
             <input type="text" name="weight_no_load" value="{{old('weight_no_load')}}" class="form-control"  placeholder="Enter your Weight NO Load Here!">
-
-        </div>
-
-        <div class="form-group col-md-4">
+            <br>
 
             <label class="control-label mb-10 text-left">{{__('Weight ON Load')}}</label>
             <input type="text" name="weight_on_load" value="{{old('weight_on_load')}}" class="form-control"  placeholder="Enter your Weight_on_load Here!">
@@ -110,14 +68,89 @@
             <label class="control-label mb-10 text-left">{{__('Return Reason')}}</label>
             <input type="text" name="return_reason" value="{{old('return_reason')}}" class="form-control"  placeholder="Enter your Return Reason Here!">
             <br>
-
-            <label class="control-label mb-10 text-left">{{__('Stranger Vehicle Name')}}</label>
-            <input type="text" name="vehicle_name" value="{{old('vehicle_name')}}" class="form-control"  placeholder="Enter your Vehicle Name Here!">
-            <br>
-
-            <label class="control-label mb-10 text-left">{{__('Stranger Driver Name')}}</label>
-            <input type="text" name="driver_name" value="{{old('driver_name')}}" class="form-control"  placeholder="Enter your Driver Name Here!">
         </div>
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+        <div class="form-group col-md-4">
+
+            <h6>:Vehicle</h6>
+            <p>
+                <input type='radio' name='content_type' id='company1' value='company'
+                       style="vertical-align:middle; cursor: pointer;"  />&nbsp;
+                <label for="internal_company">Company</label><br>
+
+
+                <input type='radio' name='content_type' id='customer1' value='customer'
+                       style="vertical-align:middle; cursor: pointer;"   checked/>&nbsp;
+                <label for="customer">Customer</label>
+            </p><br>
+
+            <div id="company_select1" style="display: none">
+                <label for="company_select1" class="control-label mb-10 text-left">{{__('Select Vehicle')}}</label><br>
+                <select name="vehicle_id" id="vehicle_id" class="select2" required>
+
+                    @forelse($vehicles as $vehicle)
+                        <option value="{{$vehicle->id}}"
+
+                                @if($vehicle->id == old('vehicle_id'))
+                                selected
+                                @endif>
+
+                            {{ $vehicle->plate_number }}
+                        </option>
+                    @empty
+                    @endforelse
+                </select>
+            </div>
+
+            <div id="customer_input_text1"  >
+                <label for="customer_input_text1" class="control-label mb-10 text-left">{{__('Customer Vehicle')}}</label>
+                <input type="text" name="vehicle_name" value="{{old('vehicle_name')}}" class="form-control"  placeholder="Enter your Vehicle Name Here!">
+            </div><br>
+
+
+
+            <h6>:Driver</h6>
+            <p>
+                <input type='radio' name='content_type' id='company2' value='company'
+                       style="vertical-align:middle; cursor: pointer;"  />&nbsp;
+                <label for="internal_company">Company</label><br>
+
+
+                <input type='radio' name='content_type' id='customer2' value='customer'
+                       style="vertical-align:middle; cursor: pointer;" checked/>&nbsp;
+                <label for="customer">Customer</label>
+            </p><br>
+
+            <div id="company_select2" style="display: none">
+                <label for="company_select2" class="control-label mb-10 text-left">{{__('Select Driver')}}</label>
+                <select name="driver_id" id="driver_id" class="select2" required>
+
+                    @forelse($vehicle_drivers as $vehicle_driver)
+
+                        <option value="{{$vehicle_driver->id}}"
+
+                                @if($vehicle_driver->id == old('driver_id'))
+
+                                selected
+                                @endif>
+
+                            {{ $vehicle_driver->employee_name}}
+
+                        </option>
+                    @empty
+                    @endforelse
+                </select>
+            </div>
+
+            <div id="customer_input_text2"  >
+                <label for="customer_input_text2" class="control-label mb-10 text-left">{{__('Customer Driver')}}</label>
+                <input type="text" name="driver_name" value="{{old('driver_name')}}" class="form-control"  placeholder="Enter your Driver Name Here!">
+            </div>
+
+        </div>
+
+
 
         <div class="form-group col-md-4">
             <label for="retrieve_file_name" class="control-label mb-10">Retrieve File </label>

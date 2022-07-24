@@ -61,7 +61,6 @@ class RetrievesController extends Controller
             'vehicle_id'    => 'required|exists:vehicles,id',
             'driver_id'     => 'required|exists:vehicle_drivers,id',
 
-           //'retrieve_file_name' => 'required|file|mimes:xlsx|max:1024',
            'retrieve_file_name' => 'required|file|mimetypes:image/png,image/jpeg,application/pdf|max:1024',
 
             'return_number' => 'required',
