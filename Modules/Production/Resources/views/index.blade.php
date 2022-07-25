@@ -57,7 +57,7 @@
                         <!-- Row -->
                         <div class="row">
                             <div class="col-lg-5 col-md-5 col-sm-12 col-xs-12">
-                                <div id="e_chart_2" class="mt-50" style="height:300px;"></div>
+                                <div id="e_chart_2" class="mt-50" style="height:380px;"></div>
                                 <div class="label-chatrs mt-15" id="pie_chart_legend">
                                 </div>
                             </div>
@@ -68,47 +68,36 @@
                                         <table class="table table-hover mb-0">
                                             <thead>
                                             <tr>
-                                                <th>Status</th>
-                                                <th>Progress</th>
-                                                <th>Deadline</th>
+                                                <th style="text-align: center">Progress</th>
+                                                <th style="text-align: center">Completed pieces</th>
                                             </tr>
                                             </thead>
                                             <tbody>
                                             <tr>
-                                                <td>Fit-Up</td>
-                                                <td><div class="progress progress-xs mb-0 " id="fit_up_percentage"></div></td>
-                                                <td id="fit_up_completed"></td>
+                                                <td><span class="font-12 head-font txt-dark">FitUp Completed<span  id="fit_up_completed" class="pull-right">0%</span></span><div class="progress progress-xs mb-0 " id="fit_up_percentage"></div></td>
+                                                <td id="fit_up_completed_number"  style="text-align: center">0</td>
                                             </tr>
                                             <tr>
-                                                <td>Welding</td>
-                                                <td><div class="progress progress-xs mb-0 " id="welding_percentage"></div></td>
-                                                <td id="welding_completed"></td>
+                                                <td><span class="font-12 head-font txt-dark">Welding Completed<span id="welding_completed" class="pull-right">0%</span></span><div class="progress progress-xs mb-0 " id="welding_percentage"></div></td>
+                                                <td id="welding_completed_number" style="text-align: center">0</td>
                                             </tr>
                                             <tr>
-                                                <td>Galvanization </td>
-                                                <td><div class="progress progress-xs mb-0 " id="galv_percentage"></div></td>
-                                                <td id="galv_completed"></td>
+                                                <td><span class="font-12 head-font txt-dark">Galvanization Completed<span  id="galv_completed" class="pull-right">0%</span></span><div class="progress progress-xs mb-0 " id="galv_percentage"></div></td>
+                                                <td id="galv_completed_number" style="text-align: center">0</td>
                                             </tr>
                                             <tr>
-                                                <td>Painting </td>
-                                                <td><div class="progress progress-xs mb-0 "  id="paint_percentage"></div></td>
-                                                <td id="paint_completed"></td>
+                                                <td><span class="font-12 head-font txt-dark">Painting Completed<span id="paint_completed" class="pull-right">0%</span></span><div class="progress progress-xs mb-0 "  id="paint_percentage"></div></td>
+                                                <td id="paint_completed_number" style="text-align: center" >0</td>
                                             </tr>
                                             <tr>
-                                                <td>Shipping </td>
-                                                <td><div class="progress progress-xs mb-0 "  id="shipping_percentage"></div></td>
-                                                <td id="shipping_completed"></td>
+                                                <td><span class="font-12 head-font txt-dark">Shipping Completed<span id="shipping_completed" class="pull-right">0%</span></span><div class="progress progress-xs mb-0 "  id="shipping_percentage"></div></td>
+                                                <td id="shipping_completed_number" style="text-align: center" >0</td>
                                             </tr>
                                             <tr>
-                                                <td>Delivery </td>
-                                                <td><div class="progress progress-xs mb-0 " id="delivery_percentage"></div></td>
-                                                <td id="delivery_completed"></td>
+                                                <td><span class="font-12 head-font txt-dark">Delivery Completed<span id="delivery_completed" class="pull-right">0%</span></span><div class="progress progress-xs mb-0 " id="delivery_percentage"></div></td>
+                                                <td id="delivery_completed_number" style="text-align: center" >0</td>
                                             </tr>
-                                            <tr>
-                                                <td>Delivered </td>
-                                                <td><div class="progress progress-xs mb-0 " id="Delivered_percentage"></div></td>
-                                                <td id="delivered_completed"></td>
-                                            </tr>
+
                                             </tbody>
                                         </table>
                                     </div>
@@ -171,7 +160,9 @@
                         }
                     },
                     data:[
-
+                        @foreach($colors as $state=>$color)
+                        {value:0, name:'{{$state}}'},
+                        @endforeach
                     ],
                     itemStyle: {
                         emphasis: {
@@ -252,18 +243,23 @@
 
         $('#get_pieces_btn').click(function() {
             var building_id = $("#building_id").val();
+            var zone_id     = $("#zone_id").val();
             var job_id      = $("#job_id").val();
-            if(  (job_id.length<1 || (isNaN(parseInt(job_id))|| parseInt(job_id) < 1)) || ((building_id.length>0 && (isNaN(parseInt(building_id)) || parseInt(building_id) < 1)) && job_id.length>0) ) {
+            if(   (job_id.length < 1 || (isNaN(parseInt(job_id)) || parseInt(job_id) < 1))
+                || ((zone_id.length > 0 && (isNaN(parseInt(zone_id)) || parseInt(zone_id) < 1)) && job_id.length>0)
+                || ((building_id.length >0 && (isNaN(parseInt(building_id)) || parseInt(building_id) < 1)) && job_id.length > 0 && zone_id.length > 0)
+            ) {
                 showError("Error",'Kindly Select Building Or Job');
                 return false;
             }
-            localStorage.setItem('building_id',building_id);
-            localStorage.setItem('job_id',building_id);
             let datatObj = {
                 job_id
             };
+            if(zone_id.length>0) {
+                datatObj.zone_id = zone_id;
+            }
             if(building_id.length>0) {
-                datatObj.building_id=building_id;
+                datatObj.building_id = building_id;
             }
             $.ajax({
                 headers: {
@@ -277,44 +273,56 @@
                     blockElement($('body'));
                     $("div#pie_chart_legend").html("");
                     option1.series[0].data=[];
+                    $('#fit_up_percentage').empty();
+                    $('#welding_percentage').empty();
+                    $('#galv_percentage').empty();
+                    $('#paint_percentage').empty();
+                    $('#shipping_percentage').empty();
+                    $('#delivery_percentage').empty();
+
+                    $('#fit_up_completed').empty();
+                    $('#welding_completed').empty();
+                    $('#galv_completed').empty();
+                    $('#paint_completed').empty();
+                    $('#shipping_completed').empty();
+                    $('#delivery_completed').empty();
                 },
                 success: function(data) {
                     $.each(data.statuses, function(key, value) {
                         console.log(value)
                         $('#pie_chart_legend').append(`
-                        <div class="mb-5">
-                                            <span class="clabels inline-block mr-5" style="background-color:
-                                            ${chartColors[value.name]}
-                        "></span>
-                        <span  class="clabels-text font-12 inline-block txt-dark capitalize-font">
-                                                ${value.name} (${value.pieces_count})
-                        </span>
-                    </div>
-                  `);
+                            <div class="mb-">
+                                <span class="clabels inline-block mr-5" style="background-color: ${chartColors[value.name]}"></span>
+                                <span  class="clabels-text font-12 inline-block txt-dark capitalize-font">${value.name} (${value.pieces_count})</span>
+                            </div>
+                        `);
 
                         option1.series[0].data.push({value:value.pieces_count, name:value.name})
                         eChart_2.setOption(option1);
                         eChart_2.resize();
 
-                        $('#fit_up_percentage').append(`<div class="progress-bar progress-bar-danger" style="width:  ${data['Fit-Up']}%"> </div> `);
-                        $('#welding_percentage').append(`<div class="progress-bar progress-bar-danger" style="width: ${data['Welding']}%"></div> `);
-                        $('#galv_percentage').append(`<div class="progress-bar progress-bar-danger" style="width: ${data['Galvanization']}%"></div> `);
-                        $('#paint_percentage').append(`<div class="progress-bar progress-bar-danger" style="width: ${data['Painting']}%"></div> `);
-                        $('#shipping_percentage').append(`<div class="progress-bar progress-bar-danger" style="width: ${data['Shipping']}%"></div> `);
-                        $('#delivery_percentage').append(`<div class="progress-bar progress-bar-danger" style="width: ${data['Delivery']}%"></div> `);
-                        $('#Delivered_percentage').append(`<div class="progress-bar progress-bar-danger" style="width: ${data['Delivered']}%"></div> `);
-
-                        // $('#fit_up_completed').append(`${data['Fit-Up']}`);
-                        // $('#welding_completed').append(`${data['Welding']}`);
-                        // $('#galv_completed').append(`${data['Galvanization']} `);
-                        // $('#paint_completed').append(`${data['Painting']}`);
-                        // $('#shipping_completed').append(`${data['Shipping']}`);
-                        // $('#delivery_completed').append(`${data['Delivery']}`);
-                        // $('#Delivered_completed').append(`${data['Delivered']}`);
+                        $('#fit_up_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: orange ;width: ${data['Fit-Up']}%"> </div> `);
+                        $('#welding_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: orangered ;width:  ${data['Welding']}%"></div> `);
+                        $('#galv_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: powderblue ;width:  ${data['Galvanization']}%"></div>`);
+                        $('#paint_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: slateblue ;width:  ${data['Painting']}%"></div> `);
+                        $('#shipping_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: pink ;width: ${data['Shipping']}%"></div> `);
+                        $('#delivery_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: Green ;width:${data['Delivery']}%"></div> `);
 
                     });
 
+                    $('#fit_up_completed').text(parseFloat(`${data['Fit-Up']}`).toFixed(2)+'%');
+                    $('#welding_completed').text(parseFloat(`${data['Welding']}`).toFixed(2)+'%');
+                    $('#galv_completed').text(parseFloat(`${data['Galvanization']}`).toFixed(2)+'%');
+                    $('#paint_completed').text(parseFloat(`${data['Painting']}`).toFixed(2)+'%');
+                    $('#shipping_completed').text(parseFloat(`${data['Shipping']}`).toFixed(2)+'%');
+                    $('#delivery_completed').text(parseFloat(`${data['Delivery']}`).toFixed(2)+'%');
 
+                    $('#fit_up_completed_number').text(`${data['fitupQB']}`);
+                    $('#welding_completed_number').text(`${data['weldingQB']}`);
+                    $('#galv_completed_number').text(`${data['galvanizedQB']}`);
+                    $('#paint_completed_number').text(`${data['paintQB']}`);
+                    $('#shipping_completed_number').text(`${data['shippingQB']}`);
+                    $('#delivery_completed_number').text(`${data['deliveryQB']}`);
                 },
                 error: function() {
                     showError('error','Unexpected error occurred');
