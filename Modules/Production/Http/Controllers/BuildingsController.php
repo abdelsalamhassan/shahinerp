@@ -144,7 +144,7 @@ class BuildingsController extends Controller
             abort(403);
         }
         $request->validate([
-            'id'=>'required|integer|exists:buildings'
+            'id'=>'required|integer|exists:zones'
         ]);
 
         return Zone::find($request->id)->buildings;
