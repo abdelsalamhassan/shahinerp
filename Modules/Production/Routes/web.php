@@ -159,6 +159,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
 
 
 
-    Route::get('/{jobId?}', 'ProductionController@index');
+//    Route::get('/{jobId?}', 'ProductionController@index');
+    Route::get('/', 'ProductionController@index')->name('pieces.completed.byBuilding');
 
 });
