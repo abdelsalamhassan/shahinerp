@@ -319,6 +319,7 @@ class PiecesController extends Controller
                     ){
                         $piece->shipping_date  = Carbon::now()->toDateTimeString();
                         $piece->shipping_by    = Auth::id();
+                        $piece->status_id      = Status::where('name','Delivery')->first()->id;
                     }else{
                         $data=[
                             'success'   => false,
@@ -333,7 +334,6 @@ class PiecesController extends Controller
                     if(empty($piece->delivery_date) && $piece->shipping_date){
                         $piece->delivery_date   = Carbon::now()->toDateTimeString();
                         $piece->delivery_by     = Auth::id();
-                        $piece->status_id       = Status::where('name','Delivery')->first()->id;
                     }else{
                         $data=[
                             'success'   => false,
