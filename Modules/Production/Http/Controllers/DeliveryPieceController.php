@@ -5,10 +5,13 @@ namespace Modules\Production\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 use Modules\Production\Entities\Job;
 use Modules\Production\Entities\Building;
 use Modules\Production\Entities\Delivery;
+use Modules\Production\Entities\Piece;
 use Modules\Production\Entities\Zone;
+use Modules\Production\Entities\PieceMark;
 
 class DeliveryPieceController extends Controller
 {
@@ -39,6 +42,29 @@ class DeliveryPieceController extends Controller
      * @param Request $request
      * @return Response
      */
+
+//Show piece that related with selected building
+    public function showPieces(Request $request)
+    {
+        
+       
+        $request->validate([
+            'building_id'        => 'required|integer|exists:buildings,id',
+            
+        ]);
+
+        $showPieace = Piece::whereHas('mark' , function($query) use($request){
+            $query->where('building_id' , $request->building_id);
+        })->where('status_id',6)->get();
+        // dd( $showPieace);
+      
+
+        return response()->json( $showPieace ) ;
+
+    }
+
+
+
     public function store(Request $request)
     {
         //

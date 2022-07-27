@@ -129,6 +129,8 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::put('/deliveries/update/{id}', 'DeliveryController@update')->name('deliveries.update');
     Route::get('deliveries/download/{fileName}','DeliveryController@downloadFile')->name('deliveries.download');
     Route::get('/deliveriesPieces/{delivery}','DeliveryPieceController@index')->name('deliveriesPieces.index');
+    Route::post('/deliveriesPieces', 'DeliveryPieceController@showPieces')->name('deliveries.showPieces');
+
 
     //</editor-fold>
 
