@@ -57,7 +57,7 @@
                         <!-- Row -->
                         <div class="row">
                             <div class="col-lg-5 col-md-5 col-sm-12 col-xs-12">
-                                <div id="e_chart_2" class="mt-50" style="height:380px;"></div>
+                                <div id="e_chart_2" class="mt-50" style="height:420px;"></div>
                                 <div class="label-chatrs mt-15" id="pie_chart_legend">
                                 </div>
                             </div>
@@ -96,6 +96,10 @@
                                             <tr>
                                                 <td><span class="font-12 head-font txt-dark">Delivery Completed<span id="delivery_completed" class="pull-right">0%</span></span><div class="progress progress-xs mb-0 " id="delivery_percentage"></div></td>
                                                 <td id="delivery_completed_number" style="text-align: center" >0</td>
+                                            </tr>
+                                            <tr>
+                                                <td><span class="font-12 head-font txt-dark">Rejected Piece<span id="reject" class="pull-right">0%</span></span><div class="progress progress-xs mb-0 " id="rejected_percentage"></div></td>
+                                                <td id="rejected_number" style="text-align: center" >0</td>
                                             </tr>
 
                                             </tbody>
@@ -279,6 +283,7 @@
                     $('#paint_percentage').empty();
                     $('#shipping_percentage').empty();
                     $('#delivery_percentage').empty();
+                    $('#rejected_percentage').empty();
 
                     $('#fit_up_completed').empty();
                     $('#welding_completed').empty();
@@ -286,6 +291,7 @@
                     $('#paint_completed').empty();
                     $('#shipping_completed').empty();
                     $('#delivery_completed').empty();
+                    $('#rejected_number').empty();
                 },
                 success: function(data) {
                     $.each(data.statuses, function(key, value) {
@@ -298,17 +304,24 @@
                         `);
 
                         option1.series[0].data.push({value:value.pieces_count, name:value.name})
-                        eChart_2.setOption(option1);
-                        eChart_2.resize();
-
-                        $('#fit_up_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: orange ;width: ${data['Fit-Up']}%"> </div> `);
-                        $('#welding_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: orangered ;width:  ${data['Welding']}%"></div> `);
-                        $('#galv_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: powderblue ;width:  ${data['Galvanization']}%"></div>`);
-                        $('#paint_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: slateblue ;width:  ${data['Painting']}%"></div> `);
-                        $('#shipping_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: pink ;width: ${data['Shipping']}%"></div> `);
-                        $('#delivery_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: Green ;width:${data['Delivery']}%"></div> `);
-
                     });
+                    $('#pie_chart_legend').append(`
+                        <div class="mb-">
+                            <span class="clabels inline-block mr-5" style="background-color: Red"></span>
+                            <span  class="clabels-text font-12 inline-block txt-dark capitalize-font"> Rejected (${data.statuses_reject})</span>
+                        </div>
+                    `);
+                    option1.series[0].data.push({value:data.statuses_reject, name:'Rejected'})
+                    eChart_2.setOption(option1);
+                    eChart_2.resize();
+
+                    $('#fit_up_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: orange ;width: ${data['Fit-Up']}%"> </div> `);
+                    $('#welding_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: wheat ;width:  ${data['Welding']}%"></div> `);
+                    $('#galv_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: powderblue ;width:  ${data['Galvanization']}%"></div>`);
+                    $('#paint_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: slateblue ;width:  ${data['Painting']}%"></div> `);
+                    $('#shipping_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: pink ;width: ${data['Shipping']}%"></div> `);
+                    $('#delivery_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: Green ;width:${data['Delivery']}%"></div> `);
+                    $('#rejected_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: Red ;width:${data['Rejected']}%"></div> `);
 
                     $('#fit_up_completed').text(parseFloat(`${data['Fit-Up']}`).toFixed(2)+'%');
                     $('#welding_completed').text(parseFloat(`${data['Welding']}`).toFixed(2)+'%');
@@ -316,6 +329,7 @@
                     $('#paint_completed').text(parseFloat(`${data['Painting']}`).toFixed(2)+'%');
                     $('#shipping_completed').text(parseFloat(`${data['Shipping']}`).toFixed(2)+'%');
                     $('#delivery_completed').text(parseFloat(`${data['Delivery']}`).toFixed(2)+'%');
+                    $('#reject').text(parseFloat(`${data['Rejected']}`).toFixed(2)+'%');
 
                     $('#fit_up_completed_number').text(`${data['fitupQB']}`);
                     $('#welding_completed_number').text(`${data['weldingQB']}`);
@@ -323,6 +337,7 @@
                     $('#paint_completed_number').text(`${data['paintQB']}`);
                     $('#shipping_completed_number').text(`${data['shippingQB']}`);
                     $('#delivery_completed_number').text(`${data['deliveryQB']}`);
+                    $('#rejected_number').text(`${data['statuses_reject']}`);
                 },
                 error: function() {
                     showError('error','Unexpected error occurred');
@@ -332,5 +347,9 @@
                 }
             });
         });
+
+        setTimeout(function(){
+
+        }, 1000);
     </script>
 @endsection
