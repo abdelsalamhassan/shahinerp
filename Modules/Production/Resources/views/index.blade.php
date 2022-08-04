@@ -70,36 +70,44 @@
                                             <tr>
                                                 <th style="text-align: center">Progress</th>
                                                 <th style="text-align: center">Completed pieces</th>
+                                                <th style="text-align: center"> Pieces Weight</th>
                                             </tr>
                                             </thead>
                                             <tbody>
                                             <tr>
                                                 <td><span class="font-12 head-font txt-dark">FitUp Completed<span  id="fit_up_completed" class="pull-right">0%</span></span><div class="progress progress-xs mb-0 " id="fit_up_percentage"></div></td>
-                                                <td id="fit_up_completed_number"  style="text-align: center">0</td>
+                                                <td id="fit_up_completed_number" style="text-align: center">0</td>
+                                                <td style="text-align: center"><span  id="fit_up_completed_weight" class="label" style="background: orange;color: #0f0f0f">0</span></td>
                                             </tr>
                                             <tr>
                                                 <td><span class="font-12 head-font txt-dark">Welding Completed<span id="welding_completed" class="pull-right">0%</span></span><div class="progress progress-xs mb-0 " id="welding_percentage"></div></td>
                                                 <td id="welding_completed_number" style="text-align: center">0</td>
+                                                <td style="text-align: center"><span id="welding_completed_weight" class="label" style="background: wheat;color: #0f0f0f">0</span></td>
                                             </tr>
                                             <tr>
                                                 <td><span class="font-12 head-font txt-dark">Galvanization Completed<span  id="galv_completed" class="pull-right">0%</span></span><div class="progress progress-xs mb-0 " id="galv_percentage"></div></td>
                                                 <td id="galv_completed_number" style="text-align: center">0</td>
+                                                <td style="text-align: center"><span id="galv_completed_weight" class="label" style="background: powderblue;color: #0f0f0f">0</span></td>
                                             </tr>
                                             <tr>
                                                 <td><span class="font-12 head-font txt-dark">Painting Completed<span id="paint_completed" class="pull-right">0%</span></span><div class="progress progress-xs mb-0 "  id="paint_percentage"></div></td>
                                                 <td id="paint_completed_number" style="text-align: center" >0</td>
+                                                <td  style="text-align: center" ><span id="paint_completed_weight" class="label" style="background: slateblue">0</span></td>
                                             </tr>
                                             <tr>
                                                 <td><span class="font-12 head-font txt-dark">Shipping Completed<span id="shipping_completed" class="pull-right">0%</span></span><div class="progress progress-xs mb-0 "  id="shipping_percentage"></div></td>
                                                 <td id="shipping_completed_number" style="text-align: center" >0</td>
+                                                <td style="text-align: center" ><span  id="shipping_completed_weight" class="label" style="background: pink;color: #0f0f0f">0</span></td>
                                             </tr>
                                             <tr>
                                                 <td><span class="font-12 head-font txt-dark">Delivery Completed<span id="delivery_completed" class="pull-right">0%</span></span><div class="progress progress-xs mb-0 " id="delivery_percentage"></div></td>
                                                 <td id="delivery_completed_number" style="text-align: center" >0</td>
+                                                <td style="text-align: center" ><span id="delivery_completed_weight"  class="label label-success " style="background: Green">0</span></td>
                                             </tr>
                                             <tr>
                                                 <td><span class="font-12 head-font txt-dark">Rejected Piece<span id="reject" class="pull-right">0%</span></span><div class="progress progress-xs mb-0 " id="rejected_percentage"></div></td>
                                                 <td id="rejected_number" style="text-align: center" >0</td>
+                                                <td  style="text-align: center" ><span id="rejected_weight" class="label" style="background: Red">0</span></td>
                                             </tr>
 
                                             </tbody>
@@ -141,7 +149,8 @@
                     fontSize: 12
                 }
             },
-            color: [@foreach($colors as $color) {!! '\''.$color.'\',' !!} @endforeach],
+            color:
+                [@foreach($colors as $color) {!! '\''.$color.'\',' !!} @endforeach],
             series : [
                 {
                     name: 'task',
@@ -292,6 +301,14 @@
                     $('#shipping_completed').empty();
                     $('#delivery_completed').empty();
                     $('#rejected_number').empty();
+
+                    $('#fit_up_completed_weight').empty();
+                    $('#welding_completed_weight').empty();
+                    $('#galv_completed_weight').empty();
+                    $('#paint_completed_weight').empty();
+                    $('#shipping_completed_weight').empty();
+                    $('#delivery_completed_weight').empty();
+                    $('#rejected_weight').empty();
                 },
                 success: function(data) {
                     $.each(data.statuses, function(key, value) {
@@ -299,7 +316,7 @@
                         $('#pie_chart_legend').append(`
                             <div class="mb-">
                                 <span class="clabels inline-block mr-5" style="background-color: ${chartColors[value.name]}"></span>
-                                <span  class="clabels-text font-12 inline-block txt-dark capitalize-font">${value.name} (${value.pieces_count})</span>
+                                <span  class="clabels-text font-12 inline-block txt-dark capitalize-font">${value.name} ( Count : ${value.pieces_count} - Weight : ${value.total_weight} )</span>
                             </div>
                         `);
 
@@ -308,10 +325,10 @@
                     $('#pie_chart_legend').append(`
                         <div class="mb-">
                             <span class="clabels inline-block mr-5" style="background-color: Red"></span>
-                            <span  class="clabels-text font-12 inline-block txt-dark capitalize-font"> Rejected (${data.statuses_reject})</span>
+                            <span  class="clabels-text font-12 inline-block txt-dark capitalize-font"> Rejected (  Count : ${data.statuses_reject_count} - Weight :  ${data.rejectedTotalWeight.toFixed(2)} )</span>
                         </div>
                     `);
-                    option1.series[0].data.push({value:data.statuses_reject, name:'Rejected'})
+                    option1.series[0].data.push({value:data.statuses_reject_count, name:'Rejected'})
                     eChart_2.setOption(option1);
                     eChart_2.resize();
 
@@ -337,7 +354,17 @@
                     $('#paint_completed_number').text(`${data['paintQB']}`);
                     $('#shipping_completed_number').text(`${data['shippingQB']}`);
                     $('#delivery_completed_number').text(`${data['deliveryQB']}`);
-                    $('#rejected_number').text(`${data['statuses_reject']}`);
+                    $('#rejected_number').text(`${data['statuses_reject_count']}`);
+
+                    $('#fit_up_completed_weight').text(`${data['fitUpWeight']}`);
+                    $('#welding_completed_weight').text(`${data['weldingWeight']}`);
+                    $('#galv_completed_weight').text(`${data['galvanizedWeight']}`);
+                    $('#paint_completed_weight').text(`${data['paintWeight']}`);
+                    $('#shipping_completed_weight').text(`${data['shippingWeight']}`);
+                    $('#delivery_completed_weight').text(`${data['deliveryWeight']}`);
+                    $('#rejected_weight').text(`${data['rejectedWeight']}`);
+
+
                 },
                 error: function() {
                     showError('error','Unexpected error occurred');
@@ -348,8 +375,5 @@
             });
         });
 
-        setTimeout(function(){
-
-        }, 1000);
     </script>
 @endsection
