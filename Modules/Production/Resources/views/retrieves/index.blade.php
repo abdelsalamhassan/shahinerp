@@ -56,8 +56,6 @@
                                     <thead class="bg-primary txt-light">
                                     <tr>
                                         <th>#</th>
-                                        <th>Retrieve File Name</th>
-
                                         <th>Job Name</th>
                                         <th>Customer Name</th>
                                         <th>Vehicle Plate</th>
@@ -77,9 +75,6 @@
 
                                         <th>Created By</th>
                                         <th>Created At</th>
-
-                                        <th>Customer Vehicle</th>
-                                        <th>Customer Driver</th>
                                         <th>Options</th>
                                     </tr>
                                     </thead>
@@ -88,13 +83,12 @@
                                     @forelse($retrieves as $retrieve)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
-                                            <td>{{$retrieve->retrieve_file_name}}</td>
 
                                             <td>{{$retrieve->job->contract->Name}}- </td>
                                             <td>{{$retrieve->job->contract->customer->Name}}</td>
 
-                                            <td>{{$retrieve->vehicle->plate_number}}</td>
-                                            <td>{{$retrieve->driver->employee_name}}</td>
+                                            <td>{{$retrieve->vehicle?$retrieve->vehicle->plate_number:$retrieve->vehicle_name}}</td>
+                                            <td>{{$retrieve->driver?$retrieve->driver->employee_name:$retrieve->driver_name}}</td>
 
                                             <td>{{$retrieve->return_number}}</td>
                                             <td>{{$retrieve->return_date}}</td>
@@ -110,14 +104,11 @@
 
                                             <td>{{$retrieve->user->name}}</td>
                                             <td>{{$retrieve->created_at}}</td>
-
-                                            <td>{{$retrieve->vehicle_name}}</td>
-                                            <td>{{$retrieve->driver_name}}</td>
                                             <td>
 
                                                 <a href="{{route('piecesRetrieves.index',$retrieve->id)}}">
                                                     <button class="btn btn-primary btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa-apple"></i>
+                                                        <i class="fa fa-folder-open"></i>
                                                     </button>
                                                 </a>
 
@@ -187,16 +178,12 @@
                 if($("#company1").is(':checked')){
                     $("#company_select1").show();
                     $("#customer_input_text1").hide();
+                    $("#company_select2").show();
+                    $("#customer_input_text2").hide();
                 }
                 else if($("#customer1").is(':checked')){
                     $("#customer_input_text1").show();
                     $("#company_select1").hide();
-                }
-                else if($("#company2").is(':checked')){
-                    $("#company_select2").show();
-                    $("#customer_input_text2").hide();
-                }
-                else if($("#customer2").is(':checked')){
                     $("#customer_input_text2").show();
                     $("#company_select2").hide();
                 }

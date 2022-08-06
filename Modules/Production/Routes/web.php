@@ -72,15 +72,19 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::delete('retrieves/{id}','RetrievesController@destroy')->name('retrieves.delete');
    // Route::put('/retrieves/{file}/upload','RetrievesController@uploadFile')->name('retrieves.upload');
     Route::get('/retrieves/{file}/download','RetrievesController@downloadFile')->name('retrieves.download');
+    Route::patch('retrieves/save/{retrieve}','RetrievesController@completedSaved')->name('completedSaved');
     //</editor-fold>
 
     /* PiecesRetrieves */
     //<editor-fold>
-    Route::get('piecesRetrieves/{id}','PiecesRetrievesController@index')->name('piecesRetrieves.index');
-    Route::post('piecesRetrieves/{id}','PiecesRetrievesController@store')->name('piecesRetrieves.store');
+    Route::post('piecesRetrieves/deliveryPieces/','PiecesRetrievesController@getDeliveryPieces')->name('delivery.pieces');
+    Route::get('piecesRetrieves/{retrieve}','PiecesRetrievesController@index')->name('piecesRetrieves.index');
+    Route::post('piecesRetrieves/{retrieve}','PiecesRetrievesController@store')->name('piecesRetrieves.store');
     Route::get('piecesRetrieves/{pieceRetrieve}/edit','PiecesRetrievesController@edit')->name('piecesRetrieves.edit');
     Route::put('piecesRetrieves/{pieceRetrieve}','PiecesRetrievesController@update')->name('piecesRetrieves.update');
     Route::delete('piecesRetrieves/{id}','PiecesRetrievesController@destroy')->name('piecesRetrieves.delete');
+
+
     //</editor-fold>
 
 

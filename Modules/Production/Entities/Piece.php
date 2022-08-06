@@ -191,5 +191,8 @@ class Piece extends Model
         return $this->hasMany(log::class,'loggable_id');
     }
 
-
+    public function piecesRetrieves()
+    {
+        return $this->hasMany(PieceRetrieve::class);
+    }
 }

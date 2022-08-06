@@ -1,11 +1,15 @@
 <?php
 
 namespace Modules\Production\Http\Controllers;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 use Modules\Production\Entities\Retrieve;
 use Modules\Production\Entities\Piece;
+use Modules\Production\Entities\Status;
+use Modules\Production\Entities\PieceMark;
 use Modules\Production\Entities\Delivery;
 use Modules\Production\Entities\PieceRetrieve;
 
@@ -15,18 +19,12 @@ class PiecesRetrievesController extends Controller
      * Display a listing of the resource.
      * @return Response
      */
-    public function index($id)
+    public function index(Retrieve $retrieve)
     {
         $pageTitle      = 'PiecesRetrieves';
-        $retrieve       = Retrieve::with('job.deliveries')->findOrfail($id);
-        $delivers       = Delivery::whereHas('job',function(\Illuminate\Database\Eloquent\Builder $query) use ($retrieve){
-            $query->where('id',$retrieve->job_id); })->get();
-        $pieces         = Piece::has('deliveries')->latest()->get();
-        $piecesRetrieves= PieceRetrieve::with('deliver','retrieve','piece')->latest()->get();
-        return view('production::piecesRetrieves.index',compact('pageTitle',
-            'delivers','pieces','piecesRetrieves','retrieve'));
+        $retrieve->load(['job.deliveries','piecesRetrieves']);
+        return view('production::piecesRetrieves.index',compact('pageTitle','retrieve'));
     }
-
     /**
      * Show the form for creating a new resource.
      * @return Response
@@ -40,33 +38,55 @@ class PiecesRetrievesController extends Controller
      * @param Request $request
      * @return Response
      */
-    public function store(Request $request ,$id)
+    public function store(Request $request ,Retrieve $retrieve)
     {
+//        dd($request->input());
         $request->validate([
-            'piece_id'    => 'required|exists:pieces,id',
-            'deliver_id'     => 'required|exists:deliveries,id'
+            'delivery_id'    => 'bail|required|integer|exists:deliveries,id',
+            'piece_id'      => 'required|array',
+            'piece_id.*'    => [
+                'required',
+                'integer',
+                function ($attribute, $value, $fail) use($retrieve){
+                    $piece_exists = Piece::whereHas('status',function(Builder $query){
+                            $query->where('name','Delivered');
+                        })->whereHas('deliveries',function(Builder $query) use($retrieve){
+                            $query->where('delivery_id',request('delivery_id'));
+                        })->whereDoesntHave('piecesRetrieves.retrieve',function(Builder $query){
+                             $query->where('is_saved',false);
+                        })->find($value);
+
+                    if(! $piece_exists){
+                        $fail('Some pieces do not exist');
+                    }
+                }
+            ]
         ]);
-        $duplicate = PieceRetrieve::where([
+        /*$duplicate = PieceRetrieve::where([
             ['piece_id', $request->piece_id],
             ['deliver_id', $request->deliver_id]
         ])->first();
 
         if($duplicate){
             return back()->withErrors(['error'=>'You already added this PieceRetrieve before.']);
-        }
+        }*/
 
-        $pieceRetrieve = PieceRetrieve::create([
-            'piece_id' =>request('piece_id'),
-            'retrieve_id' => $id,
-            'deliver_id'=> request('deliver_id'),
-            'created_by'=> auth()->user()->id
-        ]);
-
-
-        if ($pieceRetrieve) {
+        DB::beginTransaction();
+        try {
+            foreach ($request->piece_id as $pieceID) {
+                $pieceRetrieve = PieceRetrieve::create([
+                    'piece_id' => $pieceID,
+                    'retrieve_id' => $retrieve->id,
+                    'deliver_id' => request('delivery_id'),
+                    'created_by' => auth()->user()->id
+                ]);
+            }
+            DB::commit();
             return back()->with(['success_msg' => 'PieceRetrieve has been created successfully']);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return back()->withErrors(['msg' => 'Failed to create PieceRetrieve']);
         }
-        return back()->withErrors(['msg' => 'Failed to create PieceRetrieve']);
     }
     /**
      * Show the specified resource.
@@ -87,6 +107,8 @@ class PiecesRetrievesController extends Controller
         $pageTitle= 'PiecesRetrieves';
         $pieces= Piece::all();
         $retrieves= Retrieve::latest()->get();
+       //dd($pieces);
+
         $delivers= Delivery::with('job')->latest()->get();
         $pieceRetrieve= PieceRetrieve::findOrFail($id);
         return view('production::piecesRetrieves.edit',compact('pageTitle',
@@ -101,8 +123,9 @@ class PiecesRetrievesController extends Controller
     public function update(Request $request, PieceRetrieve $pieceRetrieve)
     {
         $request->validate([
+            //'piece_id'    => 'required|exists:pieces,id',
+            'deliver_id'     => 'required|exists:deliveries,id',
             'piece_id'    => 'required|exists:pieces,id',
-            'deliver_id'     => 'required|exists:deliveries,id'
         ]);
 
         if($pieceRetrieve->piece_id == $request->piece_id && $pieceRetrieve->deliver_id == $request->deliver_id)
@@ -123,7 +146,7 @@ class PiecesRetrievesController extends Controller
         $pieceRetrieve->updated_by= auth()->user()->id;
 
         if($pieceRetrieve->save()){
-            return redirect(route('piecesRetrieves.index'))->with(['success_msg'=>"PiecesRetrieve has been updated"]);
+            return redirect(route('piecesRetrieves.index',$pieceRetrieve->retrieve->id))->with(['success_msg'=>"PiecesRetrieve has been updated"]);
         }
 
         return back()->withErrors(["error"=>"Failed To Update PiecesRetrieve"])->withInput();
@@ -144,4 +167,20 @@ class PiecesRetrievesController extends Controller
         }
         return back()->withErrors(['error'=>'Failed to delete PiecesRetrieve']);
     }
+
+    public function getDeliveryPieces(Request $request)
+    {
+        $request->validate([
+            'deliver_id'    => 'required|integer|exists:deliveries,id'
+        ]);
+        $pieces = Delivery::find($request->deliver_id)->pieces()->with(['mark.profileName','mark.profileSize','mark.building','status'])
+                ->whereHas('status',function(Builder $query){
+                    $query->where('name','Delivered');
+                })->whereDoesntHave('piecesRetrieves.retrieve',function(Builder $query){
+                     $query->where('is_saved',false);
+                })->get();
+        return response()->json($pieces);//->where('status_id',7)->get());
+    }
+
+
 }

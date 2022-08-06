@@ -8,6 +8,7 @@ use Modules\Management\Entities\User;
 use Modules\Strumis\Entities\Contract;
 use Modules\production\Entities\Zone;
 use Modules\production\Entities\Delivery;
+use Modules\production\Entities\Retrieve;
 
 class Job extends Model
 {
@@ -31,4 +32,15 @@ class Job extends Model
     {
         return $this->hasMany(Delivery::class);
     }
+
+    public function retrieves()
+    {
+        return $this->hasMany(Retrieve::class);
+    }
+    /*
+    public function piecesRetrieves()
+    {
+        return $this->hasMany(PieceRetrieve::class);
+    }
+    */
 }

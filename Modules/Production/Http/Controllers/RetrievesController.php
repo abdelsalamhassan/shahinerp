@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\File;
 use Maatwebsite\Excel\Facades\Excel as Excel;
 use Modules\production\Entities\Job;
 use Modules\Production\Entities\Retrieve;
+use Modules\Production\Entities\PieceRetrieve;
 use Modules\Management\Entities\User;
 use Modules\Vms\Entities\Vehicle;
 use Modules\Vms\Entities\VehicleDriver;
@@ -31,10 +32,11 @@ class RetrievesController extends Controller
         $jobs= Job::with('contract.customer')->latest()->get();
         $vehicles= Vehicle::all();
         $vehicle_drivers= VehicleDriver::all();
+        $pieceRetrieve= PieceRetrieve::all();
         $retrieves= Retrieve::with('job.contract.customer','user')->latest()->get();
 
         return view('production::retrieves.index',compact('pageTitle','users','jobs',
-                                    'vehicles','vehicle_drivers','retrieves'));
+                                    'vehicles','vehicle_drivers','pieceRetrieve','retrieves'));
     }
 
     /**
@@ -243,5 +245,15 @@ class RetrievesController extends Controller
             return back()->with('success_msg','Retrieve has been deleted successfully');
         }
         return back()->withErrors(['error'=>'Failed to delete Retrieve']);
+    }
+
+
+    public function completedSaved(Request $request, Retrieve $retrieve)
+    {
+        $pieceRetrieve->is_saved = $request->is_saved;
+
+        $pieceRetrieve->save();
+
+        return redirect()->back()->with('message', 'PieceRetrieve has been completed Saved');
     }
 }

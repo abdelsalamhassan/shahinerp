@@ -18,6 +18,7 @@ class CreatePiecesRetrievesTable extends Migration
             $table->integer('piece_id')->unsigned();
             $table->integer('retrieve_id')->unsigned();
             $table->integer('deliver_id')->unsigned();
+
             $table->integer('created_by')->unsigned();
             $table->integer('updated_by')->unsigned()->nullable()->default(null);
             $table->timestamps();
