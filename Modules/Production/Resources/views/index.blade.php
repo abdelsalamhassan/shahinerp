@@ -300,6 +300,7 @@
                     $('#paint_completed').empty();
                     $('#shipping_completed').empty();
                     $('#delivery_completed').empty();
+                    $('#reject').empty();
                     $('#rejected_number').empty();
 
                     $('#fit_up_completed_weight').empty();
