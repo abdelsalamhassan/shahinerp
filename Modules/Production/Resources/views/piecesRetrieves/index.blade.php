@@ -1,6 +1,8 @@
 @extends('layouts.main')
 
 @section('pageContent')
+
+    @if(!$retrieve->saved_at)
     <!-- Form Row -->
     <div class="row">
         <div class="col-md-12">
@@ -36,7 +38,7 @@
         </div>
     </div>
     <!-- /Form Row -->
-
+    @endif
 
     <!-- DataTable Row -->
     <div class="row">
@@ -58,10 +60,16 @@
                                     <thead class="bg-primary txt-light">
                                     <tr>
                                         <th>#</th>
-                                        <th>Deliver Number</th>
+                                        <th>Delivery Number</th>
 
-                                        <th>Piece BarCode</th>
-                                        <th>Piece Mark Name</th>
+                                        <th>BarCode</th>
+                                        <th>Mark</th>
+
+                                        <th>profile</th>
+                                        <th>size</th>
+                                        <th>length</th>
+                                        <th>area</th>
+                                        <th>weight</th>
 
                                         <th>Created By</th>
                                         <th>Created At</th>
@@ -77,22 +85,30 @@
 
                                             <td>{{$piecesRetrieve->piece->barcode}}</td>
                                             <td>{{$piecesRetrieve->piece->mark->name}}</td>
+
+                                            <td>{{$piecesRetrieve->piece->mark->profileName->name}}</td>
+                                            <td>{{$piecesRetrieve->piece->mark->profileSize->name}}</td>
+                                            <td>{{$piecesRetrieve->piece->mark->length}}</td>
+                                            <td>{{$piecesRetrieve->piece->mark->area}}</td>
+                                            <td>{{$piecesRetrieve->piece->mark->weight}}</td>
+
                                             <td>{{$piecesRetrieve->deliver->user->name}}</td>
 
                                             <td>{{$piecesRetrieve->created_at}}</td>
                                             <td>
-                                                <a href="{{route('piecesRetrieves.edit',$piecesRetrieve->id)}}">
-                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-pencil"></i>
-                                                    </button>
-                                                </a>
-                                                <form class="inline-block frm_del_vtype" method="post" action="{{route('piecesRetrieves.delete',$piecesRetrieve->id)}}">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
+                                                @if(!$retrieve->saved_at)
+                                                    <form class="inline-block frm_del_vtype" method="post" action="{{route('piecesRetrieves.delete',$piecesRetrieve->id)}}">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
+                                                            <i class="fa fa-trash"></i>
+                                                        </button>
+                                                    </form>
+                                                @else
+                                                    <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm" disabled>
                                                         <i class="fa fa-trash"></i>
                                                     </button>
-                                                </form>
+                                                @endif
                                             </td>
                                         </tr>
                                     @empty
@@ -102,24 +118,40 @@
                             </div>
                         </div>
 
+                        @if(!$retrieve->saved_at)
                         <form action="{{ route('completedSaved',$retrieve->id) }}" method="POST">
                             {{ csrf_field() }}
                             {{ method_field('PATCH') }}
+                        @endif
                             <div class="row">
-
                                 <div class="form-group col-md-4"></div>
                                 <div class="form-group col-md-4 mt-15">
-                                    <textarea name="notes" id="notes" class="form-control" rows="3" style="resize: none;" placeholder="{{$retrieve->notes??'Notes...'}}">{{$retrieve->notes}}</textarea>
+                                    <textarea name="notes" id="notes" class="form-control" rows="3" style="resize: none;"
+                                              placeholder="{{$retrieve->notes??'Notes...'}}"  @if($retrieve->saved_at) readonly @endif>
+                                        {{$retrieve->notes}}
+                                    </textarea>
                                 </div>
                             </div>
+
+                        @if(!$retrieve->saved_at)
                             <div class="row">
                                 <div class="form-group col-md-5"></div>
                                 <div class="form-group col-md-2 ml-55">
-                                        <input type="hidden" name="is_saved" value="1" />
-                                        <button type="submit" class="btn btn-primary btn-icon-anim" style="margin-top: 10px;">CompletedSave</button>
+                                   <!-- <input type="hidden" name="is_saved" value="1" /> -->
+                                    <button type="submit" class="btn btn-primary btn-icon-anim" style="margin-top: 10px;">
+                                        CompletedSave
+                                    </button>
                                 </div>
                             </div>
+                            @else
+                                <div class="form-group col-md-2" style="margin-right: -10px">
+                                    <a href="{{route('retrieves.index')}}" class="btn btn-default btn-icon-anim mt-30">
+                                        <span>Back To Retrieve Page</span>
+                                        <i class="fa fa-ban"></i>
+                                    </a>
+                                </div>
                         </form>
+                        @endif
                     </div>
                 </div>
             </div>
@@ -163,9 +195,7 @@
                         url:'{{route('delivery.pieces')}}',
                         dataType: 'json',
                         type: 'POST',
-                        data: {
-                            deliver_id,
-                        },
+                        data: {deliver_id, },
                         beforeSend: function(){
                             blockElement($('body'));
                             $('div#rtrv_pices_tbl table tbody').empty();
@@ -177,7 +207,7 @@
                                   <tr>
                                     <td>${index + 1}</td>
                                     <td>
-                                        <input type="checkbox" name="piece_id[]" value="${element.id}" />
+                                        <input type="checkbox" class="chk_retrieve_piece" name="piece_id[]" value="${element.id}" />
                                     </td>
                                     <td>
                                         <label for="internal_company">${element.barcode}</label>
@@ -220,8 +250,11 @@
 
             $('input#chk_all_pieces').click(function (e) {
                 let status = $(this).is(':checked');
-                console.log(status)
-                $(this).closest('table').find('tbody input[type="checkbox"]').attr('checked',status)
+                $('input.chk_retrieve_piece').prop('checked',status)
+            });
+
+            $('body').on('change','input.chk_retrieve_piece',function () {
+                $('input#chk_all_pieces').prop('checked', !$('input.chk_retrieve_piece:not(:checked)').length);
             });
         });
     </script>

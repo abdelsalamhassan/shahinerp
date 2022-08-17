@@ -60,65 +60,65 @@
                                         <th>Customer Name</th>
                                         <th>Vehicle Plate</th>
                                         <th>Driver Name</th>
-
                                         <th>Return Note Number</th>
                                         <th>Return Date</th>
                                         <th>Departure KM</th>
                                         <th>Arrival KM</th>
                                         <th>Departure Date</th>
                                         <th>Arrival Date</th>
-                                        <th>Weight NO Load</th>
-                                        <th>Weight ON Load</th>
+                                        <th>Actual Weight</th>
+                                        <th>Expected Weight</th>
+                                        <th>Status</th>
                                         <th>Return Reason</th>
-
                                         <th>Notes</th>
-
                                         <th>Created By</th>
                                         <th>Created At</th>
                                         <th>Options</th>
                                     </tr>
                                     </thead>
-
                                     <tbody>
                                     @forelse($retrieves as $retrieve)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
-
                                             <td>{{$retrieve->job->contract->Name}}- </td>
                                             <td>{{$retrieve->job->contract->customer->Name}}</td>
-
                                             <td>{{$retrieve->vehicle?$retrieve->vehicle->plate_number:$retrieve->vehicle_name}}</td>
                                             <td>{{$retrieve->driver?$retrieve->driver->employee_name:$retrieve->driver_name}}</td>
-
                                             <td>{{$retrieve->return_number}}</td>
                                             <td>{{$retrieve->return_date}}</td>
                                             <td>{{$retrieve->departure_km}}</td>
                                             <td>{{$retrieve->arrival_km}}</td>
                                             <td>{{$retrieve->departure_date}}</td>
                                             <td>{{$retrieve->arrival_date}}</td>
-                                            <td>{{$retrieve->weight_no_load}}</td>
-                                            <td>{{$retrieve->weight_on_load}}</td>
-                                            <td>{{$retrieve->return_reason}}</td>
-
-                                            <td>{{$retrieve->notes}}</td>
-
+                                            <td>{{$retrieve->weight_on_load-$retrieve->weight_no_load}}</td>
+                                            <td>{{$retrieve->expected_weight}}</td>
+                                            <td>
+                                            @if(!$retrieve->saved_at)
+                                                <span class="label label-success">
+                                                    <i>open</i>
+                                                </span>
+                                            @else
+                                                <span class="label label-danger">
+                                                    <i>closed</i>
+                                                </span>
+                                            @endif
+                                            </td>
+                                            <td><i class="fa fa-lg fa-info-circle text-danger" data-toggle="tooltip" data-trigger="click" data-placement="top" title="" data-original-title="{{$retrieve->return_reason}}"></i></td>
+                                            <td><i class="fa fa-lg fa-info-circle text-warning" data-toggle="tooltip" data-trigger="click" data-placement="top" title="" data-original-title="{{$retrieve->notes}}"></i></td>
                                             <td>{{$retrieve->user->name}}</td>
                                             <td>{{$retrieve->created_at}}</td>
                                             <td>
-
                                                 <a href="{{route('piecesRetrieves.index',$retrieve->id)}}">
                                                     <button class="btn btn-primary btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-folder-open"></i>
                                                     </button>
                                                 </a>
-
+                                                @if(!$retrieve->saved_at)
                                                 <a href="{{route('retrieves.edit',$retrieve->id)}}">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
-
-
                                                 <form class="inline-block frm_del_vtype" method="post" action="{{route('retrieves.delete',$retrieve->id)}}">
                                                     @csrf
                                                     @method('DELETE')
@@ -126,12 +126,18 @@
                                                         <i class="fa fa-trash"></i>
                                                     </button>
                                                 </form>
+                                                @else
+                                                        <button class="btn btn-success btn-icon-anim btn-square btn-xsm" disabled>
+                                                            <i class="fa fa-pencil"></i>
+                                                        </button>
+                                                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit" disabled>
+                                                            <i class="fa fa-trash"></i>
+                                                        </button>
+                                                @endif
 
                                                 <a href="{{route('retrieves.download',$retrieve->id)}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm" >
                                                     <i class="fa fa-download"></i>
                                                 </a>
-
-
                                             </td>
                                         </tr>
                                     @empty

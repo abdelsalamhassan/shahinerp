@@ -22,7 +22,7 @@
             </select>
         </div>
         <div class="form-group col-md-2" >
-           <button id="btnView" class="btn btn-success btn-icon-anim mt-30">
+           <button type="submit" id="btnView" class="btn btn-success btn-icon-anim mt-30">
                <span>View Pieces Details</span>
           </button>
         </div>

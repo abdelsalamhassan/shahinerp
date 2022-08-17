@@ -28,26 +28,14 @@ class RetrievesController extends Controller
     public function index()
     {
         $pageTitle= 'Retrieves';
-        $users= User::where('is_active',true)->latest()->get();
         $jobs= Job::with('contract.customer')->latest()->get();
         $vehicles= Vehicle::all();
         $vehicle_drivers= VehicleDriver::all();
-        $pieceRetrieve= PieceRetrieve::all();
         $retrieves= Retrieve::with('job.contract.customer','user')->latest()->get();
 
-        return view('production::retrieves.index',compact('pageTitle','users','jobs',
-                                    'vehicles','vehicle_drivers','pieceRetrieve','retrieves'));
+        return view('production::retrieves.index',compact('pageTitle','jobs',
+                                    'vehicles','vehicle_drivers','retrieves'));
     }
-
-    /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
-    public function create()
-    {
-        return view('production::create');
-    }
-
     /**
      * Store a newly created resource in storage.
      * @param Request $request
@@ -97,11 +85,9 @@ class RetrievesController extends Controller
             'job_id'             =>  request('job_id'),
             'vehicle_id'         =>  request('vehicle_id'),
             'driver_id'          =>  request('driver_id'),
-
             'retrieve_file_name' => $retrieve_file_name,
             'file_path'          => $filePath,
             'notes'              => request('notes'),
-
             'return_number'      => request('return_number'),
             'return_date'        => request('return_date'),
             'departure_date'     => request('return_date'),
@@ -133,30 +119,20 @@ class RetrievesController extends Controller
         return response()->download($path);
 
     }
-
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Response
-     */
-    public function show($id)
-    {
-        return view('production::show');
-    }
-
     /**
      * Show the form for editing the specified resource.
      * @param int $id
      * @return Response
      */
-    public function edit($id)
+    public function edit(Retrieve $retrieve)
     {
-
+        if($retrieve->saved_at){
+            return back()->with(["error" => "Can't Edit this Retrieve because this Retrieve has been already Saved"]);
+        }
         $pageTitle = "Edit Retrieve";
         $jobs= Job::with('contract.customer')->latest()->get();
         $vehicles  = Vehicle::all();
         $vehicle_drivers  = VehicleDriver::all();
-        $retrieve = Retrieve::findOrFail($id);
         return view('production::retrieves.edit',compact(['pageTitle','jobs','vehicles','vehicle_drivers','retrieve']));
     }
 
@@ -168,7 +144,9 @@ class RetrievesController extends Controller
      */
     public function update(Request $request, Retrieve $retrieve)
     {
-        //
+        if($retrieve->saved_at){
+            return back()->with(["error" => "Can't Update this Retrieve because This Retrieve has been already Saved"]);
+        }
         $request->validate([
             'job_id'        => 'required|exists:jobs,id',
             'vehicle_id'    => 'required|exists:vehicles,id',
@@ -235,10 +213,11 @@ class RetrievesController extends Controller
      * @param int $id
      * @return Response
      */
-    public function destroy($id)
+    public function destroy(Retrieve $retrieve)
     {
-        //
-        $retrieve=Retrieve::findOrFail($id);
+        if($retrieve->saved_at){
+            return back()->with(["error" => "Can't Delete this Retrieve because This Retrieve has been already Saved"]);
+        }
 
         if($retrieve->delete())
         {
@@ -247,13 +226,29 @@ class RetrievesController extends Controller
         return back()->withErrors(['error'=>'Failed to delete Retrieve']);
     }
 
-
-    public function completedSaved(Request $request, Retrieve $retrieve)
+    public function completedSaved(Request $request,Retrieve $retrieve)
     {
-        $pieceRetrieve->is_saved = $request->is_saved;
+        $request->validate([
+            'notes' => 'nullable|string'
+        ]);
+        if($retrieve->saved_at){
+            return back()->with(["error" => "Retrieve has already been saved before"]);
+        }
 
-        $pieceRetrieve->save();
+        $pieces = $retrieve->piecesRetrieves()->with('piece.mark')->get();
 
-        return redirect()->back()->with('message', 'PieceRetrieve has been completed Saved');
+        $retrieve->notes            = $request->notes;
+        $retrieve->saved_by         = auth()->user()->id;
+        $retrieve->saved_at         = date('Y-m-d H:i:s');
+        $retrieve->expected_weight  = $pieces->sum('piece.mark.weight');
+
+        if(!$retrieve->save())
+        {
+            return back()->withErrors(["error"=>"Failed To Save Retrieve"])->withInput();
+        }
+        else
+        {
+            return back()->with(['success_msg' => 'Retrieve has been Saved successfully']);
+        }
     }
 }

@@ -69,7 +69,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::post('retrieves','RetrievesController@store')->name('retrieves.store');
     Route::get('retrieves/{retrieve}/edit','RetrievesController@edit')->name('retrieves.edit');
     Route::put('retrieves/{retrieve}','RetrievesController@update')->name('retrieves.update');
-    Route::delete('retrieves/{id}','RetrievesController@destroy')->name('retrieves.delete');
+    Route::delete('retrieves/{retrieve}','RetrievesController@destroy')->name('retrieves.delete');
    // Route::put('/retrieves/{file}/upload','RetrievesController@uploadFile')->name('retrieves.upload');
     Route::get('/retrieves/{file}/download','RetrievesController@downloadFile')->name('retrieves.download');
     Route::patch('retrieves/save/{retrieve}','RetrievesController@completedSaved')->name('completedSaved');
@@ -80,12 +80,12 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::post('piecesRetrieves/deliveryPieces/','PiecesRetrievesController@getDeliveryPieces')->name('delivery.pieces');
     Route::get('piecesRetrieves/{retrieve}','PiecesRetrievesController@index')->name('piecesRetrieves.index');
     Route::post('piecesRetrieves/{retrieve}','PiecesRetrievesController@store')->name('piecesRetrieves.store');
-    Route::get('piecesRetrieves/{pieceRetrieve}/edit','PiecesRetrievesController@edit')->name('piecesRetrieves.edit');
+   // Route::get('piecesRetrieves/{pieceRetrieve}/edit','PiecesRetrievesController@edit')->name('piecesRetrieves.edit');
     Route::put('piecesRetrieves/{pieceRetrieve}','PiecesRetrievesController@update')->name('piecesRetrieves.update');
-    Route::delete('piecesRetrieves/{id}','PiecesRetrievesController@destroy')->name('piecesRetrieves.delete');
+    Route::delete('piecesRetrieves/{pieceRetrieve}','PiecesRetrievesController@destroy')->name('piecesRetrieves.delete');
 
 
-    //</editor-fold>
+    //</editor-fold>//
 
 
     /*Tekla Files*/
