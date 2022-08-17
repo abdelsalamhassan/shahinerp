@@ -107,7 +107,9 @@
     "Einvoice Notices" : " الإشعارات ",
     "Vehicle Trips"     : "الرحلات",
     "Vehicle TripRoutes" :"مسار الرحلات",
-    "Vehicle Locations"  : "مواقع الرحلات"
+    "Vehicle Locations"  : "مواقع الرحلات",
+
+    "Covenant Management" : "نظام إدارة العهد"
 
 
 }
