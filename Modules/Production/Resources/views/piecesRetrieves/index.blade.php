@@ -46,7 +46,7 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">PiecesRetrieve Details</h6>
+                        <h6 class="panel-title txt-dark" style="direction: ltr !important;">Items of Retrieve : <span class="txt-danger bold">{{$retrieve->return_number}}</span>, for Job : <span class="text-danger bold">{{$retrieve->job->contract->Name}}</span></h6>
                     </div>
                     <div class="clearfix"></div>
                 </div>

@@ -131,7 +131,7 @@
         <div class="form-group col-md-4">
             <label class="control-label mb-10 text-left">{{__('Weight ON Load')}}</label>
             <input type="text" name="weight_on_load" value="{{old('weight_on_load')}}" class="form-control"
-                   placeholder="Enter your Weight_on_load Here!">
+                   placeholder="Enter your Weight ON Load Here!">
         </div>
         <div class="form-group col-md-4">
             <label for="retrieve_file_name" class="control-label mb-10">Retrieve File </label>

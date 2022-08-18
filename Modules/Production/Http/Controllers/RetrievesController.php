@@ -27,6 +27,9 @@ class RetrievesController extends Controller
      */
     public function index()
     {
+        if (!Auth::user()->hasPermission('Retrieve Files', 'Read')) {
+            abort(403);
+        }
         $pageTitle= 'Retrieves';
         $jobs= Job::with('contract.customer')->latest()->get();
         $vehicles= Vehicle::all();
@@ -126,6 +129,9 @@ class RetrievesController extends Controller
      */
     public function edit(Retrieve $retrieve)
     {
+        if (!Auth::user()->hasPermission('Retrieve Files', 'Update')) {
+            abort(403);
+        }
         if($retrieve->saved_at){
             return back()->with(["error" => "Can't Edit this Retrieve because this Retrieve has been already Saved"]);
         }
@@ -144,6 +150,9 @@ class RetrievesController extends Controller
      */
     public function update(Request $request, Retrieve $retrieve)
     {
+        if (!Auth::user()->hasPermission('Retrieve Files', 'Update')) {
+            abort(403);
+        }
         if($retrieve->saved_at){
             return back()->with(["error" => "Can't Update this Retrieve because This Retrieve has been already Saved"]);
         }
@@ -215,6 +224,9 @@ class RetrievesController extends Controller
      */
     public function destroy(Retrieve $retrieve)
     {
+        if (!Auth::user()->hasPermission('Retrieve Files', 'Delete')) {
+            abort(403);
+        }
         if($retrieve->saved_at){
             return back()->with(["error" => "Can't Delete this Retrieve because This Retrieve has been already Saved"]);
         }
@@ -234,6 +246,7 @@ class RetrievesController extends Controller
         if($retrieve->saved_at){
             return back()->with(["error" => "Retrieve has already been saved before"]);
         }
+        $retrieve->load('piecesRetrieves.piece.mark');
 
         $pieces = $retrieve->piecesRetrieves()->with('piece.mark')->get();
 
@@ -242,7 +255,17 @@ class RetrievesController extends Controller
         $retrieve->saved_at         = date('Y-m-d H:i:s');
         $retrieve->expected_weight  = $pieces->sum('piece.mark.weight');
 
-        if(!$retrieve->save())
+        /*
+         * return_date
+         * return_by
+         * */
+
+        foreach ($retrieve->piecesRetrieves as $pr) {
+            $pr->piece->return_date = $retrieve->return_date;
+            $pr->piece->return_by   = $retrieve->created_by;
+        }
+
+        if(!$retrieve->push())
         {
             return back()->withErrors(["error"=>"Failed To Save Retrieve"])->withInput();
         }

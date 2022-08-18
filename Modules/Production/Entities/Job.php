@@ -37,10 +37,4 @@ class Job extends Model
     {
         return $this->hasMany(Retrieve::class);
     }
-    /*
-    public function piecesRetrieves()
-    {
-        return $this->hasMany(PieceRetrieve::class);
-    }
-    */
 }
