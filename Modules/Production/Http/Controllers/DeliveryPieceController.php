@@ -2,16 +2,19 @@
 
 namespace Modules\Production\Http\Controllers;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\Rule;
 use Modules\Production\Entities\Job;
 use Modules\Production\Entities\Building;
 use Modules\Production\Entities\Delivery;
 use Modules\Production\Entities\Piece;
 use Modules\Production\Entities\Zone;
 use Modules\Production\Entities\PieceMark;
+use PhpParser\Node\Stmt\TryCatch;
 
 class DeliveryPieceController extends Controller
 {
@@ -21,7 +24,7 @@ class DeliveryPieceController extends Controller
      */
     public function index(Delivery $delivery)
     {
-        $delivery->load('job.zones');
+        $delivery->load('job.zones','pieces.mark','job.contract');
         $pageTitle  = 'Deliveries Pieces';
 
         return view('production::deliveries.pieces' , compact('pageTitle' , 'delivery'));
@@ -46,28 +49,44 @@ class DeliveryPieceController extends Controller
 //Show piece that related with selected building
     public function showPieces(Request $request)
     {
-        
-       
         $request->validate([
             'building_id'        => 'required|integer|exists:buildings,id',
-            
         ]);
 
-        $showPieace = Piece::whereHas('mark' , function($query) use($request){
+        $showPieace = Piece::with(['mark.profileName','mark.profileSize'])->whereHas('mark' , function($query) use($request){
             $query->where('building_id' , $request->building_id);
+        })->whereDoesntHave('deliveries',function($query){
+            // $query->where('is_saved',false);
         })->where('status_id',6)->get();
-        // dd( $showPieace);
-      
-
         return response()->json( $showPieace ) ;
-
     }
 
 
 
-    public function store(Request $request)
+    public function store(Request $request, Delivery $delivery)
     {
-        //
+        $request->validate([
+            'piece_id'      => 'required|array',
+            'piece_id.*'    => [
+                'required',
+                'integer',
+                function ($attribute, $value, $fail) use($delivery){ 
+                    $piece_exists = Piece::whereHas('mark.building.zone.job' , function($query) use($value,$delivery){
+                        $query->where('id' , $delivery->job->id);
+                    })->where('status_id',6)->find($value);
+
+                    if(! $piece_exists) {                        
+                        $fail('Some pieces do not exist');
+                    }
+                }
+            ]
+        ]);
+        try {
+            $delivery->pieces()->attach($request->piece_id);
+            return back()->with(['success_msg'=>'pieces have been added to delivery successfully']);
+        } catch (\Exception $ex) {
+            return back()->withErrors(['error'=>'Failed to add pieces to delivery']);
+        }
     }
 
     /**
@@ -99,15 +118,21 @@ class DeliveryPieceController extends Controller
     public function update(Request $request, $id)
     {
         //
-    }
+    } 
 
     /**
      * Remove the specified resource from storage.
      * @param int $id
      * @return Response
      */
-    public function destroy($id)
+    public function destroy(Delivery $delivery,Piece $piece)
     {
-        //
+        try {
+            $delivery->pieces()->detach($piece->id);
+            return back()->with(['success_msg'=>"Piece has been deleted success"]);
+        } catch (\Exception $e) {
+            return back()->withErrors(['error'=>"Failed to remove piece from delivery"]);
+        }
     }
+
 }

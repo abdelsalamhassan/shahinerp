@@ -51,17 +51,19 @@
                                     <tr>
                                         <th>#</th>
                                         <th>Delivery Date</th>
-                                        <th>Delivery Note Number</th>
+                                        <th>Delivery Note NO.</th>
                                         <th>Departure Date</th>
                                         <th style="width: 10%">Job</th>
-                                        <th>Vechile Number</th>
+                                        <th>Vechile</th>
                                         <th>Driver</th>
                                         <th>Arrival Date</th>
-                                        <th>Departure Kilometres</th>
-                                        <th>Arrival  Kilometres</th>
-                                        <th>Delivery Note File</th>
+                                        <th>Departure KM</th>
+                                        <th>Arrival  KM</th>
                                         <th>Created By</th>
                                         <th>Created At</th>
+                                        <th>weight (Exp.)</th>
+                                        <th>Weight</th>
+                                        <th>Status</th>
                                         <th style="width: 10%">Options</th>
                                     </tr>
                                     </thead>
@@ -79,32 +81,43 @@
                                             <td>{{$item->arrival_date}}</td>
                                             <td>{{$item->departure_km}}</td>
                                             <td>{{$item->arrival_km}}</td>
-                                            <td>
-                                                <a href="{{route('deliveries.download', $item->id)}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm">
-                                                    <i class="fa fa-download"></i>
-                                                  </a>
-                                            </td>
                                             <td>{{$item->user->name}}</td>
-                                            
                                             <td>{{$item->created_at}}</td>
+                                            <td>{{$item->expected_weight}}</td>
+                                            <td>{{$item->weight_onload - $item->weight_noload}}</td>
+
+                                            <td>
+                                                @if($item->saved_at)
+                                                <span class="label label-danger">Closed</span>
+                                                @else
+                                                <span class="label label-success">Open</span>
+                                                @endif
+                                            </td>
                                             
                                             <td>
-                                               <a href="{{route('deliveries.edit',['id'=>$item->id])}}">
-                                                <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                                    <i class="fa fa-pencil"></i>
+                                            
+                                            @if(!$item->saved_at)
+                                                <a href="{{route('deliveries.edit',['id'=>$item->id])}}">
+                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                                        <i class="fa fa-pencil"></i>
+                                                    </button>
+                                                </a>
+                                                <form class="inline-block frm_del_vtype" method="post" action="{{route('deliveries.destroy',$item->id)}}">
+                                                    @csrf
+                                                    @method('DELETE')
+                                                    <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
+                                                        <i class="fa fa-trash"></i>
+                                                    </button>
+                                                </form>
+                                            @endif
+                                            <a href="{{route('deliveriesPieces.index',['id'=>$item->id])}}">
+                                                <button class="btn btn-primary btn-icon-anim btn-square btn-xsm">
+                                                   <i class="fa fa-folder-open"></i>
                                                 </button>
                                               </a>
-                                            <form class="inline-block frm_del_vtype" method="post" action="{{route('deliveries.destroy',$item->id)}}">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
-                                                <i class="fa fa-trash"></i>
-                                            </button>
-                                            </form>
-                                            <a href="{{route('deliveriesPieces.index',['id'=>$item->id])}}">
-                                                <button class="btn btn-warning btn-icon-anim btn-square btn-xsm">
-                                                   Go
-                                                </button>
+                                              
+                                              <a href="{{route('deliveries.download', $item->id)}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm">
+                                                <i class="fa fa-download"></i>
                                               </a>
                                             </td>
                                         </tr>
