@@ -65,6 +65,9 @@ class DeliveryPieceController extends Controller
 
     public function store(Request $request, Delivery $delivery)
     {
+        if($delivery->created_by!=Auth()->id()){
+            return back()->withErrors(['error'=>' you Cannot add this piece in this delivery']);
+        }
         $request->validate([
             'piece_id'      => 'required|array',
             'piece_id.*'    => [
@@ -127,6 +130,9 @@ class DeliveryPieceController extends Controller
      */
     public function destroy(Delivery $delivery,Piece $piece)
     {
+        if($delivery->created_by!=Auth()->id()){
+            return back()->withErrors(['error'=>' you Cannot delete this piece in this delivery']);
+        }
         try {
             $delivery->pieces()->detach($piece->id);
             return back()->with(['success_msg'=>"Piece has been deleted success"]);
