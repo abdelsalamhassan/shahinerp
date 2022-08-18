@@ -34,6 +34,14 @@ class Custody extends Model
 
     ];
 
+    public function custodyType()
+    {
+        return $this->belongsTo(CustodyType::class , 'custody_type_id');
+    }
+    public function custodian()
+    {
+        return $this->belongsTo(Custodian::class , 'custodian_id');
+    }
     public function user(){
         return $this->belongsTo(User::class,'added_by');
     }

@@ -1,6 +1,5 @@
 @extends('layouts.main')
 
-
 @section('pageContent')
     <!-- Form Row -->
     <div class="row">
@@ -32,25 +31,27 @@
                                     <div class="row">
                                         <div class="form-group col-md-4">
                                             <label
-                                                class="control-label mb-10 text-left">{{__('أمين العهدة')}}</label>
-                                            <input name="custodian" id="custodian" type="text"
-                                                   class="form-control input-sm" value="{{ old('custodian') }}"
-                                                   required>
-                                        </div>
-
-                                        <div class="form-group col-md-4">
-                                            <label
-                                                class="control-label mb-10 text-left">{{__('نوع العهدة')}}</label>
-                                            <input name="custody_type" id="custody_type" type="text"
-                                                   class="form-control input-sm" value="{{ old('custody_type') }}"
-                                                   required>
+                                                class="control-label mb-10 text-left">{{__('رقم بيان إضافى')}}</label>
+                                            <input name="additional_custody_number" id="additional_custody_number" type="text"
+                                                   class="form-control input-sm" value="{{ old('additional_custody_number') }}">
                                         </div>
                                         <div class="form-group col-md-4">
-                                            <label
-                                                class="control-label mb-10 text-left">{{__('القيمة ')}}</label>
-                                            <input name="total_price" id="total_price" type="text"
-                                                   class="form-control input-sm" value="{{ old('total_price') }}"
-                                                   required>
+                                            <label class="control-label mb-10 text-left">{{__('Choose Custodian')}} </label>
+                                            <select name="custodian_id"  required class="select2" style="direction: ltr">
+                                                <option value=""></option>
+                                                @foreach ($custodians as $custodian)
+                                                    <option value="{{ $custodian->id }}" {{ old('custodian_id') == $custodian->id ? 'selected' : '' }}>{{ $custodian->custodian_name_ar}}</option>
+                                                @endforeach
+                                            </select>
+                                        </div>
+                                        <div class="form-group col-md-4">
+                                            <label class="control-label mb-10 text-left">{{__('Choose Custody Type')}} </label>
+                                            <select name="custody_type_id"  required class="select2" style="direction: ltr">
+                                                <option value=""></option>
+                                                @foreach ($custodyTpes as $custodyTpe)
+                                                    <option value="{{ $custodyTpe->id }}" {{ old('custody_type_id') == $custodyTpe->id ? 'selected' : '' }}>{{ $custodyTpe->custody_type_name_ar }}</option>
+                                                @endforeach
+                                            </select>
                                         </div>
                                         <div class="form-group col-md-4">
                                             <label
@@ -59,9 +60,10 @@
                                                    class="form-control input-sm txt_date_input"
                                                    value="{{ old('custody_date') }}" required>
                                         </div>
-
-
-
+                                        <div class="form-group col-md-4">
+                                            <label class="control-label mb-10 text-left">{{__('القيمة ')}}</label>
+                                            <input name="total_price" id="total_price" type="text" class="form-control input-sm" value="{{ old('total_price') }}" required>
+                                        </div>
                                         <div class="form-group col-md-4">
                                             <label class="control-label mb-10 text-left">{{__('إضافة مرفق')}}</label>
                                             <div class="fileinput fileinput-new input-group" data-provides="fileinput">
@@ -121,9 +123,12 @@
                                     <tr>
                                         <th>#</th>
                                         <th>{{__('رقم البيان ')}}</th>
+                                        <th>{{__('رقم البيان الإضافى ')}}</th>
                                         <th>{{__('أمين العهدة')}}</th>
                                         <th>{{__('نوع العهدة')}}</th>
-                                        <th>{{__('القيمة ')}}</th>
+                                        <th>{{__('قيمة العهدة ')}}</th>
+                                        <th>{{__('قيمة الفواتير ')}}</th>
+                                        <th>{{__('المتبقى من العهدة  ')}}</th>
                                         <th>{{__('تاريخ البيان')}}</th>
                                         <th>{{__('الملاحظات ')}}</th>
                                         <th>{{__('أضيف بواسطة ')}}</th>
@@ -137,9 +142,12 @@
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
                                             <td>{{$custody->custody_number}}</td>
-                                            <td>{{$custody->custodian}}</td>
-                                            <td>{{$custody->custody_type}}</td>
+                                            <td>{{$custody->additional_custody_number}}</td>
+                                            <td>{{$custody->custodian->custodian_name_ar}}</td>
+                                            <td>{{$custody->custodyType->custody_type_name_ar}}</td>
                                             <td>{{$custody->total_price}}</td>
+                                            <td> {{ $custody->invoices->sum('total_price')}}</td>
+                                            <td> {{ ( $custody->total_price - $custody->invoices->sum('total_price')) }}</td>
                                             <td>{{$custody->custody_date}}</td>
                                             <td>{{$custody->custody_notes}}</td>
                                             <td>{{$custody->user->name}}</td>
@@ -150,13 +158,7 @@
                                                         <i class="fa fa-folder-open"></i>
                                                     </button>
                                                 </a>
-                                                @if(! $custody->is_saved)
-                                                    <a href="{{url('/finance')}}/custodies/{{$custody->id}}/edit">
-                                                        <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                                            <i class="fa fa-pencil"></i>
-                                                        </button>
-                                                    </a>
-                                                @endif
+
                                                 <a href="{{route('custodies.download',$custody->id)}}"
                                                    target="_blank">
                                                     <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
@@ -170,6 +172,12 @@
                                                     </button>
                                                 </a>
                                                 @if(! $custody->is_saved)
+                                                    <a href="{{url('/finance')}}/custodies/{{$custody->id}}/edit">
+                                                        <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                                            <i class="fa fa-pencil"></i>
+                                                        </button>
+                                                    </a>
+
                                                 <form class="inline-block frm_del_vClassification" method="post"
                                                       action="{{route('custodies.destroy',$custody->id)}}">
                                                     @csrf

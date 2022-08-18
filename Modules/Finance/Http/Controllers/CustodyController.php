@@ -7,9 +7,13 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\View\View;
+use Modules\Finance\Entities\Custodian;
 use Modules\Finance\Entities\Custody;
 use Modules\Finance\Entities\CustodyInvoice;
+use Modules\Finance\Entities\CustodyType;
 
 class CustodyController extends Controller
 {
@@ -17,10 +21,11 @@ class CustodyController extends Controller
     public function index()
     {
         $pageTitle = __('العهد');
-        $custodies  = Custody::all();
-        return view('finance::custodies.index',compact('pageTitle','custodies'));
+        $custodies  = Custody::with('invoices','custodyType','custodian')->get();
+        $custodians = Custodian::all();
+        $custodyTpes = CustodyType::all();
+        return view('finance::custodies.index',compact('pageTitle','custodies','custodians','custodyTpes'));
     }
-
 
     public function create()
     {
@@ -30,38 +35,40 @@ class CustodyController extends Controller
     public function store(Request $request)
     {
        $request->validate([
-           'custodian'          => 'required|string',
-           'custody_type'       =>'required|string',
-           'custody_date'       => 'required|date|before:tomorrow',
-           'total_price'        => 'required|numeric|min:0.0001',
-           'custody_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
-           'custody_notes'     => 'string|nullable',
+           'additional_custody_number'  => 'string|nullable',
+           'custodian_id'               => 'required|integer|exists:custodians,id',
+           'custody_type_id'             =>'required|integer|exists:custody_types,id',
+           'custody_date'               => 'required|date|before:tomorrow',
+           'total_price'                => 'required|numeric|min:0.0001',
+           'custody_attachment'         => 'sometimes|required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
+           'custody_notes'              => 'string|nullable',
        ]);
 
         $custodyNumber = date('Y').date('m').str_pad(1+Custody::withTrashed()->where('created_at','like', date('Y-m').'-%')->count(),4,'0',STR_PAD_LEFT);
-        $filePath = $request->file('custody_attachment')->store('public/custodies');
-        if ($filePath) {
+
             $custody = new Custody();
-            $custody->custody_number     = $custodyNumber;
-            $custody->custodian          = $request->custodian;
-            $custody->custody_type       = $request->custody_type;
-            $custody->custody_date       = $request->custody_date;
-            $custody->total_price        = $request->total_price;
-            $custody->custody_attachment = $filePath;
-            $custody->custody_notes      = $request->custody_notes;
-            $custody->added_by           = Auth::id();
+            $custody->custody_number            = $custodyNumber;
+            $custody->additional_custody_number = $request->additional_custody_number;
+            $custody->custodian_id              = $request->custodian_id;
+            $custody->custody_type_id           = $request->custody_type_id;
+            $custody->custody_date              = $request->custody_date;
+            $custody->total_price               = $request->total_price;
+            $custody->custody_notes             = $request->custody_notes;
+            $custody->added_by                  = Auth::id();
+
+            if ($request->hasFile('custody_attachment')){
+                $filePath = $request->file('custody_attachment')->store('public/custodies');
+                $custody->custody_attachment =  $filePath;
+            }
             if ($custody->save()) {
                 return redirect(url('/finance/custodies/'.$custody->id))->with('success_msg', 'تمت عملية إضافة البيان بنجاح');
             } else {
                 return back()->withErrors(['error_msg' => 'فشلت عملية إضافة البيان']);
             }
-        }else {
-            return back()->withErrors(['error_msg' => 'فشلت عملية إضافة المرفق']);
-        }
+
 
 
     }
-
 
     public function show(Custody $custody)
     {
@@ -77,21 +84,22 @@ class CustodyController extends Controller
 
        $request->validate([
            'invoice_number'      => 'required|string',
-           'invoice_description' => 'required|string',
+//           'invoice_description' => 'required|string',
            'invoice_date'        => 'required|date|before:tomorrow',
            'supplier'            => 'required|string',
            'invoice_attachment'  => 'sometimes|required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
            'invoice_notes'       => 'string|nullable',
        ]);
         $custodyInvoice = new CustodyInvoice();
-        $custodyInvoice-> custody_id          = $custody->id;
-        $custodyInvoice-> invoice_number      = $request-> invoice_number;
-        $custodyInvoice-> invoice_description = $request-> invoice_description;
-        $custodyInvoice-> invoice_date        = $request-> invoice_date;
-        $custodyInvoice-> supplier            = $request-> supplier;
-        $custodyInvoice-> total_price         = $request-> total_price;
-        $custodyInvoice-> invoice_notes       = $request-> invoice_notes;
-        $custodyInvoice->added_by             = Auth::id();
+        $custodyInvoice-> custody_id              = $custody->id;
+        $custodyInvoice-> invoice_number          = $request-> invoice_number;
+        $custodyInvoice-> purchase_request_number = $request-> purchase_request_number;
+        $custodyInvoice-> department              = $request-> department;
+        $custodyInvoice-> invoice_date            = $request-> invoice_date;
+        $custodyInvoice-> supplier                = $request-> supplier;
+        $custodyInvoice-> total_price             = $request-> total_price;
+        $custodyInvoice-> invoice_notes           = $request-> invoice_notes;
+        $custodyInvoice->added_by                 = Auth::id();
 
         $total_invoice_price = $request-> total_price + $custody->invoices()->sum('total_price');
         $invoice_exists = $custody->invoices()->where('invoice_number', '=',  $request-> invoice_number )->get();
@@ -100,10 +108,10 @@ class CustodyController extends Controller
             return back()->withErrors(['error_msg' => 'تمت إضافة الفاتورة مسبقا للفاتورة'])->withInput($request->input());
         }
 
-        if ( $custody->total_price < $total_invoice_price )
-        {
-            return back()->withErrors(['error_msg' => 'قيمة الفواتير أعلى من القيمة الفعلية للعهدة']);
-        }
+//        if ( $custody->total_price < $total_invoice_price )
+//        {
+//            return back()->withErrors(['error_msg' => 'قيمة الفواتير أعلى من القيمة الفعلية للعهدة']);
+//        }
 
         if ($request->hasFile('invoice_attachment')){
             $filePath = $request->file('invoice_attachment')->store('public/custodyInvoices');
@@ -130,7 +138,12 @@ class CustodyController extends Controller
 
     public function downloadCustodyAttachment(Custody $custody)
     {
-        return Storage::download($custody->custody_attachment);
+        if ($custody->custody_attachment) {
+            return Storage::download($custody->custody_attachment);
+        } else {
+            return back()->withErrors(['error_msg' => ' لا يوجد ملفات لتنزيلها']);
+        }
+
     }
 
     public function saveCustody(Request $request , Custody $custody)
@@ -157,13 +170,50 @@ class CustodyController extends Controller
                 return back()->withErrors(['error_msg' => 'فشلت عملية حفظ البيان']);
             }
         } else {
-            return back()->withErrors(['error_msg' => 'البيان غير خاصة بك']);
+            return back()->withErrors(['error_msg' => 'البيان غير خاص بك']);
+        }
+    }
+
+    public function accountApproval( Request $request , Custody $custody)
+    {
+
+        $request->validate([
+            'is_accounting_approved' => 'required|boolean',
+        ]);
+        try {
+            DB::beginTransaction();
+            if ((!$custody->is_accounting_approved) ) {
+                $custody->is_accounting_approved = $request->is_accounting_approved;
+                $custody->accounting_approved_at = date('Y-m-d H:i:s');
+                $custody->accounting_approved_by = Auth::user()->id;
+                $custody->save();
+
+                if ($request->is_accounting_approved)
+                {
+                    $custody->is_accounting_approved = $request->is_accounting_approved;
+                    $custody->save();
+                }
+                else{
+                    $custody->is_saved = false;
+                }
+                $custody->save();
+            }
+            DB::commit();
+
+            return back()->with('success_msg', 'تم تعديل حالة الموافقة على  البيان');
+        } catch (Exception $e) {
+            DB::rollBack();
+
+            return back()->withErrors(['error_msg' => 'فشلت عملية تعديل حالة الموافقة على البيان '])->withInput($request->input());
         }
     }
 
     public function printCustody(Custody $custody)
     {
-       dd('Welcome To Print Custody');
+//        $custodies  = Custody::with('invoices','custodyType','custodian')->where('id' , $custody->id)->get();
+        $invoices = CustodyInvoice::where('custody_id' , $custody->id)->with('custody')->get();
+        $totalprice = $invoices->sum('total_price');
+        return  view('finance::custodies.report',compact('invoices','custody','totalprice'));
     }
 
     public function edit(Custody $custody)
@@ -171,7 +221,6 @@ class CustodyController extends Controller
         $pageTitle = 'تعديل بيان';
         return view('finance::custodies.edit',compact('pageTitle','custody'));
     }
-
 
     public function update(Request $request,Custody $custody)
     {
@@ -209,7 +258,6 @@ class CustodyController extends Controller
         }
 
     }
-
 
     public function destroy(Custody $custody)
     {

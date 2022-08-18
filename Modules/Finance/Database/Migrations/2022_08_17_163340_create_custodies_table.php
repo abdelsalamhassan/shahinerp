@@ -15,11 +15,11 @@ class CreateCustodiesTable extends Migration
     {
         Schema::create('custodies', function (Blueprint $table) {
             $table->increments('id');
-            $table->string('custody_number')->comment('automatic serial can not repeat');
-            $table->string('custodian');//custody owner
+            $table->string('custody_number')->comment('unique automatic serial');
+            $table->string('additional_custody_number')->comment(' manually number')->nullable();
+            $table->integer('custodian_id')->unsigned();//custody owner
+            $table->integer('custody_type_id')->unsigned();
             $table->date('custody_date');
-//            $table->string('custody_description');
-            $table->string('custody_type');
             $table->decimal('total_price',19,4);
             $table->text('custody_attachment')->nullable()->default(null);
             $table->text('custody_notes')->nullable()->default(null);
@@ -41,6 +41,9 @@ class CreateCustodiesTable extends Migration
             $table->timestamp('manager_approved_at')->nullable()->default(null);
             $table->integer('manager_approved_by')->unsigned()->nullable()->default(null);
             $table->foreign('manager_approved_by')->references('id')->on('users');
+
+            $table->foreign('custodian_id')->references('id')->on('custodians');
+            $table->foreign('custody_type_id')->references('id')->on('custody_types');
 
             $table->timestamps();
             $table->softDeletes();

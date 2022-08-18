@@ -17,7 +17,8 @@ class CreateCustodyInvoicesTable extends Migration
             $table->increments('id');
             $table->integer('custody_id')->unsigned();
             $table->string('invoice_number');
-            $table->string('invoice_description');
+            $table->string('purchase_request_number')->nullable();
+            $table->string('department')->nullable();
             $table->date('invoice_date');
             $table->string('supplier');
             $table->decimal('total_price',19,4)->default(0);

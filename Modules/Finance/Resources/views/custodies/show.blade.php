@@ -32,35 +32,49 @@
                                     <div class="row">
                                         <div class="form-group col-md-4">
                                             <label
-                                                class="control-label mb-10 text-left">{{__('رقم الفاتورة ')}}</label>
+                                                class="control-label mb-10 text-left">{{__('Invoice Number')}}</label>
                                             <input name="invoice_number" id="invoice_number" type="text"
                                                    class="form-control input-sm" value="{{ old('invoice_number') }}"
                                                    required>
                                         </div>
                                         <div class="form-group col-md-4">
                                             <label
-                                                class="control-label mb-10 text-left">{{__('وصف الفاتورة')}}</label>
-                                            <input name="invoice_description" id="invoice_description" type="text"
-                                                   class="form-control input-sm" value="{{ old('invoice_description') }}"
+                                                class="control-label mb-10 text-left">{{__('Purchase Request Number')}}</label>
+                                            <input name="purchase_request_number"  type="text"
+                                                   class="form-control input-sm" value="{{ old('purchase_request_number') }}"
                                                    required>
                                         </div>
                                         <div class="form-group col-md-4">
                                             <label
-                                                class="control-label mb-10 text-left">{{__('تاريخ الفاتورة')}}</label>
+                                                class="control-label mb-10 text-left">{{__('Department')}}</label>
+                                            <input name="department"  type="text"
+                                                   class="form-control input-sm" value="{{ old('department') }}"
+                                                   required>
+                                        </div>
+{{--                                        <div class="form-group col-md-4">--}}
+{{--                                            <label--}}
+{{--                                                class="control-label mb-10 text-left">{{__('وصف الفاتورة')}}</label>--}}
+{{--                                            <input name="invoice_description" id="invoice_description" type="text"--}}
+{{--                                                   class="form-control input-sm" value="{{ old('invoice_description') }}"--}}
+{{--                                                   required>--}}
+{{--                                        </div>--}}
+                                        <div class="form-group col-md-4">
+                                            <label
+                                                class="control-label mb-10 text-left">{{__('Invoice Date')}}</label>
                                             <input name="invoice_date" id="invoice_date" type="text"
                                                    class="form-control input-sm txt_date_input"
                                                    value="{{ old('invoice_date') }}" required>
                                         </div>
                                         <div class="form-group col-md-4">
                                             <label
-                                                class="control-label mb-10 text-left">{{__('المورد ')}}</label>
+                                                class="control-label mb-10 text-left">{{__('Supplier ')}}</label>
                                             <input name="supplier" id="supplier" type="text"
                                                    class="form-control input-sm" value="{{ old('supplier') }}"
                                                    required>
                                         </div>
                                         <div class="form-group col-md-4">
                                             <label
-                                                class="control-label mb-10 text-left">{{__('إجمالى سعر الفاتورة ')}}</label>
+                                                class="control-label mb-10 text-left">{{__('Total Invoice Price ')}}</label>
                                             <input name="total_price" id="total_price" type="number"
                                                    class="form-control input-sm" value="{{ old('total_price') }}"
                                                    required>
@@ -69,7 +83,7 @@
 
 
                                         <div class="form-group col-md-4">
-                                            <label class="control-label mb-10 text-left">{{__('إضافة مرفق')}}</label>
+                                            <label class="control-label mb-10 text-left">{{__('Add Attachment')}}</label>
                                             <div class="fileinput fileinput-new input-group" data-provides="fileinput">
                                                 <div class="form-control" data-trigger="fileinput"><i
                                                         class="glyphicon glyphicon-file fileinput-exists"></i> <span
@@ -169,29 +183,61 @@
                         <hr class="light-grey-hr" />
                         <h6>{{__('إجمالى قيمة الفواتير')}} {{$total_invoice_price}}{{__('vms::vehicle.sar')}}</h6>
                         <hr class="light-grey-hr" />
-
                         <div class="row">
                             <div class="col-sm-4">
                             </div>
                             <div class="col-sm-4 text-center">
-                                @if((!$custody->is_saved))
-                                    <form class="inline-block" style="width: 75%;" method="post" action="{{route('custodies.saveCustody' ,$custody->id )}}">
+                                @if((!$custody->is_saved) || ($custody->is_saved && !$custody->is_accounting_approved))
+                                    <form class="inline-block" style="width: 75%;" method="post"
+                                          action="@if(!$custody->is_saved){{route('custodies.saveCustody',$custody->id)}}
+                                          @elseif($custody->is_saved && !$custody->is_accounting_approved){{route('custodies.accountApproval',$custody->id)}}@endif">
                                         @csrf
+                                        @endif
                                         <div class="form-group">
-                                            <textarea name="invoice_notes" class="form-control" rows="5" style="resize: none;" placeholder="{{__('vms::vehicle.notes')}}" @if($custody->is_saved){{'disabled'}}@endif>{{$custody->invoice_notes}}</textarea>
+                                            <textarea name="invoice_notes" class="form-control" rows="5" style="resize: none;" placeholder="{{__('vms::vehicle.notes')}}"
+                                            @if($custody->is_saved){{'disabled'}}@endif>{{$custody->invoice_notes}}</textarea>
                                         </div>
 
                                         @if(!$custody->is_saved)
                                             <div class="form-group">
                                                 <button type="submit" class="btn btn-success btn-icon btn-icon-anim">
-                                                    <span>{{__('حفظ بيانات البيان')}}</span>
+                                                    <span>{{__('vms::vehicle.save_invoice_data')}}</span>
                                                     <i class="fa fa-save"></i>
                                                 </button>
                                             </div>
                                         @endif
 
+
+                                        @if(
+                                            $custody->is_saved && (((!$custody->is_accounting_approved)) )
+                                        )
+                                            <div class="form-group inline-block">
+                                                <label class="control-label mb-10 text-left">هل توافق على فواتير البيان المدخلة ؟</label>
+                                                <div class="radio-list">
+                                                    <div class="radio-inline pl-50">
+                                                        <span class="radio radio-primary">
+                                                            <input type="radio" name="is_accounting_approved" id="rad_req_rej" value="0" checked>
+                                                            <label for="rad_req_rej">لا</label>
+                                                        </span>
+                                                    </div>
+                                                    <div class="radio-inline">
+                                                        <span class="radio radio-primary">
+                                                            <input type="radio" name="is_accounting_approved" id="rad_req_app" value="1">
+                                                            <label for="rad_req_app">نعم</label>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <button type="submit" class="btn btn-primary btn-sm btn-icon btn-icon-anim">
+                                                <span>حفظ</span>
+                                                <i class="fa fa-floppy-o"></i>
+                                            </button>
+                                        @endif
+
+                                        @if((!$custody->is_saved) || ($custody->is_saved && !$custody->is_accounting_approved))
                                     </form>
                                 @endif
+
                             </div>
                         </div>
                     </div>
