@@ -153,9 +153,15 @@ class RetrievesController extends Controller
         if (!Auth::user()->hasPermission('Retrieve Files', 'Update')) {
             abort(403);
         }
+
         if($retrieve->saved_at){
             return back()->with(["error" => "Can't Update this Retrieve because This Retrieve has been already Saved"]);
         }
+
+        if($retrieve->created_by!=Auth::id()){
+            return back()->with(["error" => "Can't Update this Retrieve"]);
+        }
+
         $request->validate([
             'job_id'        => 'required|exists:jobs,id',
             'vehicle_id'    => 'required|exists:vehicles,id',
@@ -229,6 +235,10 @@ class RetrievesController extends Controller
         }
         if($retrieve->saved_at){
             return back()->with(["error" => "Can't Delete this Retrieve because This Retrieve has been already Saved"]);
+        }
+        if($retrieve->created_by!=Auth::id())
+        {
+            return back()->with(["error" => "Can't Delete this Retrieve"]);
         }
 
         if($retrieve->delete())

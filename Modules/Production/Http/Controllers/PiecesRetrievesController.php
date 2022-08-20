@@ -36,6 +36,9 @@ class PiecesRetrievesController extends Controller
         if($retrieve->saved_at){
             return back()->with(["error" => "Can't Create new PieceRetrieve for this Retrieve because This Retrieve has been Saved"]);
         }
+        if($retrieve->created_by!=Auth::id()){
+            return back()->with(["error" => "can't Create new PieceRetrieve"]);
+        }
         $request->validate([
             'delivery_id'    => 'bail|required|integer|exists:deliveries,id',
             'piece_id'       => 'required|array',
@@ -47,8 +50,6 @@ class PiecesRetrievesController extends Controller
                             $query->where('name','Delivered');
                         })->whereHas('deliveries',function(Builder $query) use($retrieve){
                             $query->where('delivery_id',request('delivery_id'));
-                        //})->whereDoesntHave('piecesRetrieves.retrieve',function(Builder $query){
-                            // $query->where('saved_at',null);
                         })->find($value);
 
                     if(! $piece_exists){
@@ -102,6 +103,9 @@ class PiecesRetrievesController extends Controller
         if($pieceRetrieve->retrieve->saved_at){
             return back()->with(["error" => "Can't Delete this PieceRetrieve for Retrieve because This Retrieve has been Saved"]);
         }
+        if($pieceRetrieve->retrieve->created_by!=Auth::id()){
+            return back()->with(["error" => "Can't Delete this PieceRetrieve"]);
+        }
 
         if($pieceRetrieve->delete())
         {
@@ -120,10 +124,8 @@ class PiecesRetrievesController extends Controller
                     ->pieces()->with(['mark.profileName','mark.profileSize','mark.building','status'])
                     ->whereHas('status',function(Builder $query){
                     $query->where('name','Delivered');
-               // })->whereDoesntHave('piecesRetrieves.retrieve',function(Builder $query){
-               //      $query->where('is_saved',false);
                 })->get();
-        return response()->json($pieces);//->where('status_id',7)->get());
+        return response()->json($pieces);
     }
 
 
