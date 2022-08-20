@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use Modules\Management\Entities\User;
 use Modules\Production\Entities\Piece;
 use Modules\Production\Entities\Retrieve;
-//use Modules\Production\Entities\Deliver;
+use Modules\Production\Entities\Delivery;
 
 class PieceRetrieve extends Model
 {

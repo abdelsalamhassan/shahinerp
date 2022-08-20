@@ -38,6 +38,12 @@ class Delivery extends Model
     public function job(){
         return $this->belongsTo(Job::class,'job_id');
     }
+
+    public function piecesRetrieves()
+    {
+        return $this->hasMany(PieceRetrieve::class);
+    }
+
  
 
 }
