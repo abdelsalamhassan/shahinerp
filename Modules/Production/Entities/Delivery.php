@@ -16,7 +16,7 @@ class Delivery extends Model
 
     public function pieces()
     { 
-     return $this->belongsToMany(Piece::class);
+        return $this->belongsToMany(Piece::class,'delivery_piece')->withTimestamps();
     }
 
     public function vehicle()

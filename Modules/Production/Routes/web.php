@@ -125,9 +125,18 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::get('/deliveries','DeliveryController@index')->name('deliveries.index');
     Route::post('/deliveries', 'DeliveryController@store')->name('deliveries.store');
     Route::get('/deliveries/{id}', 'DeliveryController@edit')->name('deliveries.edit');
+    Route::post('/saveDelivery/{delivery}', 'DeliveryController@saveDelivery')->name('deliveries.saveDelivery');
     Route::delete('/deliveries/destroy/{id}', 'DeliveryController@destroy')->name('deliveries.destroy');
-    Route::put('/deliveries/update/{id}', 'DeliveryController@update')->name('deliveries.update');
+    Route::put('/deliveries/update/{deliveries}', 'DeliveryController@update')->name('deliveries.update');
     Route::get('deliveries/download/{fileName}','DeliveryController@downloadFile')->name('deliveries.download');
+    Route::get('/deliveriesPieces/{delivery}','DeliveryPieceController@index')->name('deliveriesPieces.index');
+    Route::post('/deliveriesPieces', 'DeliveryPieceController@showPieces')->name('deliveries.showPieces');
+    Route::post('/addDeliveryPieces/{delivery}', 'DeliveryPieceController@store')->name('deliveryPiece.store');
+    Route::delete('/deliveryPiece/{delivery}/destroy/{piece}', 'DeliveryPieceController@destroy')->name('deliveryPiece.destroy');
+
+
+
+
     //</editor-fold>
 
     /* Pieces */
