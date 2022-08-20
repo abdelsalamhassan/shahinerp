@@ -58,14 +58,6 @@ class PiecesRetrievesController extends Controller
                 }
             ]
         ]);
-        /*$duplicate = PieceRetrieve::where([
-            ['piece_id', $request->piece_id],
-            ['deliver_id', $request->deliver_id]
-        ])->first();
-
-        if($duplicate){
-            return back()->withErrors(['error'=>'You already added this PieceRetrieve before.']);
-        }*/
 
         DB::beginTransaction();
         try {
