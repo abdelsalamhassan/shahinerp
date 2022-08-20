@@ -35,4 +35,10 @@ class Retrieve extends Model
     {
         return $this->belongsTo(User::class,'created_by');
     }
+
+    public function piecesRetrieves()
+    {
+        return $this->hasMany(PieceRetrieve::class);
+    }
+
 }
