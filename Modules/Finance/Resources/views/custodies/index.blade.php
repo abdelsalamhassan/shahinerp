@@ -158,19 +158,21 @@
                                                         <i class="fa fa-folder-open"></i>
                                                     </button>
                                                 </a>
-
                                                 <a href="{{route('custodies.download',$custody->id)}}"
                                                    target="_blank">
                                                     <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-download"></i>
                                                     </button>
                                                 </a>
-                                                <a href="{{route('custodies.print',$custody->id)}}"
-                                                   target="_blank">
-                                                    <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-print"></i>
-                                                    </button>
-                                                </a>
+                                                @if($custody->is_saved)
+                                                    <a href="{{route('custodies.print',$custody->id)}}"
+                                                       target="_blank">
+                                                        <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
+                                                            <i class="fa fa-print"></i>
+                                                        </button>
+                                                    </a>
+                                                @endif
+
                                                 @if(! $custody->is_saved)
                                                     <a href="{{url('/finance')}}/custodies/{{$custody->id}}/edit">
                                                         <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
