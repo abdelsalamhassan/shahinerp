@@ -2,6 +2,7 @@
 
 namespace Modules\Management\Http\Controllers;
 
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\Rule;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -17,7 +18,9 @@ class AreasController extends Controller
      */
     public function index()
     {
-
+        if(!Auth::user()->hasPermission('Areas','Read')){
+            abort(403);
+        }
         $pageTitle = 'Areas';
         $areas = Area::all();
         return view('management::areas.index', compact(['pageTitle','areas']));
@@ -29,6 +32,9 @@ class AreasController extends Controller
      */
     public function create()
     {
+        if(!Auth::user()->hasPermission('Areas','Create')){
+            abort(403);
+        }
         $pageTitle = 'Create Area';
         $factories = Factory::all();
         return view('management::areas.create', compact('pageTitle' , 'factories'));
@@ -41,6 +47,9 @@ class AreasController extends Controller
      */
     public function store(Request $request)
     {
+        if(!Auth::user()->hasPermission('Areas','Create')){
+            abort(403);
+        }
         $request->validate([
             'ar_name' => 'required|string|unique:areas|max:255',
             'en_name' => 'required|string|unique:areas|max:255',
@@ -56,7 +65,6 @@ class AreasController extends Controller
         $area-> code       = $request->code;
         $area->note        = $request->note;
         $area->factory_id  = $request->factory_id;
-//        dd($area);
         if ($area->save()){
             return redirect('management/areas')->with('success_msg','تمت عملية الأضافه بنجاح');
         }else
@@ -68,22 +76,15 @@ class AreasController extends Controller
     }
 
     /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Response
-     */
-    public function show($id)
-    {
-        return view('management::show');
-    }
-
-    /**
      * Show the form for editing the specified resource.
      * @param int $id
      * @return Response
      */
     public function edit(Area $area)
     {
+        if(!Auth::user()->hasPermission('Areas','Update')){
+            abort(403);
+        }
         $pageTitle = 'Edit Area';
         $factories = Factory::all();
         return view('management::areas.edit' , compact('pageTitle','area','factories'));
@@ -97,6 +98,9 @@ class AreasController extends Controller
      */
     public function update(Request $request, Area $area)
     {
+        if(!Auth::user()->hasPermission('Areas','Update')){
+            abort(403);
+        }
         $request->validate([
             'ar_name' => [
                 'required',
@@ -140,6 +144,9 @@ class AreasController extends Controller
      */
     public function destroy(Area $area)
     {
+        if(!Auth::user()->hasPermission('Areas','Delete')){
+            abort(403);
+        }
         if( $area->delete() ){
 
             return back()->with('success_msg','تمت عملية الحذف بنجاح');

@@ -5,6 +5,7 @@ namespace Modules\Production\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Modules\Production\Entities\Job;
 use Modules\Strumis\Entities\Contract;
@@ -17,6 +18,9 @@ class JobsController extends Controller
      */
     public function index()
     {
+        if (!Auth::user()->hasPermission('Jobs', 'Read') && !Auth::user()->hasPermission('Jobs', 'Create')) {
+            abort(403);
+        }
         $contracts  = Contract::with('customer')->latest()->get();
         $jobs       = Job::with('zones.buildings','contract.customer')->latest()->get();
         $pageTitle  = 'Jobs';
@@ -30,6 +34,9 @@ class JobsController extends Controller
      */
     public function store(Request $request)
     {
+        if (!Auth::user()->hasPermission('Jobs', 'Create')) {
+            abort(403);
+        }
         $request->validate([
             'project_id' => 'required|exists:Contract,ContractID'
         ]);
@@ -57,6 +64,9 @@ class JobsController extends Controller
      */
     public function edit($id)
     {
+        if (!Auth::user()->hasPermission('Jobs', 'Update')) {
+            abort(403);
+        }
         $pageTitle = "Edit Job";
         $contracts  = Contract::with('customer')->latest()->get();
         $job = Job::findOrFail($id);
@@ -71,6 +81,9 @@ class JobsController extends Controller
      */
     public function update(Request $request, Job $job)
     {
+        if (!Auth::user()->hasPermission('Jobs', 'Update')) {
+            abort(403);
+        }
         $request->validate([
             'project_id' => 'required|integer|exists:Contract,ContractID'
         ]);
@@ -101,6 +114,9 @@ class JobsController extends Controller
      */
     public function delete($id)
     {
+        if (!Auth::user()->hasPermission('Jobs', 'Delete')) {
+            abort(403);
+        }
         $job= Job::findOrFail($id);
         $zones = $job->zones;
         if(count($zones)) {

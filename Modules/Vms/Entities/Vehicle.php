@@ -5,6 +5,8 @@ namespace Modules\Vms\Entities;
 use Modules\Vms\Entities\Trip;
 use Modules\Management\Entities\User;
 use Illuminate\Database\Eloquent\Model;
+use Modules\Production\Entities\Delivery;
+
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Vehicle extends Model
@@ -143,5 +145,10 @@ class Vehicle extends Model
     public function jobOrder()
     {
         return $this->hasMany(VehicleMaintenanceJobOrder::class);
+    }
+    
+    public function delivery()
+    {    
+        return $this->belongsTo(Delivery::class);
     }
 }

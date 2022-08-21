@@ -5,6 +5,7 @@ namespace Modules\Production\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Modules\Production\Entities\Job;
 
 class ProductionController extends Controller
 {
@@ -14,7 +15,10 @@ class ProductionController extends Controller
      */
     public function index()
     {
-        return view('production::index');
+        $pageTitle  = "Production Dashboard";
+        /*$jobData    = Job::with('zones.buildings.pieceMarks.pieces')->get();
+        dd($jobData);*/
+        return view('production::index',compact('pageTitle'));
     }
 
     /**

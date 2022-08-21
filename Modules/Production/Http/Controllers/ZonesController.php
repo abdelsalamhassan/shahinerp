@@ -5,6 +5,7 @@ namespace Modules\Production\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Modules\Production\Entities\Job;
 use Modules\Production\Entities\Zone;
 
@@ -16,16 +17,14 @@ class ZonesController extends Controller
      */
     public function index()
     {
+        if (!Auth::user()->hasPermission('Zones', 'Read') && !Auth::user()->hasPermission('Zones', 'Create')) {
+            abort(403);
+        }
         $jobs  = Job::with('contract.customer')->latest()->get();
         $zones = Zone::with('buildings','job.contract.customer')->latest()->get();
         $pageTitle  = 'Zones';
         return view('production::zones.index',compact('pageTitle','zones','jobs'));
     }
-
-    /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
 
     /**
      * Store a newly created resource in storage.
@@ -34,6 +33,9 @@ class ZonesController extends Controller
      */
     public function store(Request $request)
     {
+        if (!Auth::user()->hasPermission('Zones', 'Create')) {
+            abort(403);
+        }
         $request->validate([
             'job_id' => 'required|exists:jobs,id',
             'name' => 'required|min:3'
@@ -60,18 +62,15 @@ class ZonesController extends Controller
     }
 
     /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Response
-     */
-
-    /**
      * Show the form for editing the specified resource.
      * @param int $id
      * @return Response
      */
     public function edit($id)
     {
+        if (!Auth::user()->hasPermission('Zones', 'Update')) {
+            abort(403);
+        }
         $pageTitle = "Edit Zone";
         $jobs  = Job::with('contract.customer')->latest()->get();
         $zone = Zone::findOrFail($id);
@@ -86,6 +85,9 @@ class ZonesController extends Controller
      */
     public function update(Request $request, Zone $zone)
     {
+        if (!Auth::user()->hasPermission('Zones', 'Update')) {
+            abort(403);
+        }
         $request->validate([
             'job_id' => 'required|integer|exists:jobs,id',
             'name'=>'required|min:3'
@@ -119,6 +121,9 @@ class ZonesController extends Controller
      */
     public function delete($id)
     {
+        if (!Auth::user()->hasPermission('Zones', 'Delete')) {
+            abort(403);
+        }
         $zone= Zone::findOrFail($id);
         $buildings = $zone->buildings;
         if(count($buildings)){
@@ -133,6 +138,9 @@ class ZonesController extends Controller
     }
 
     public function getZonesByJob(Request $request){
+        if (!Auth::user()->hasPermission('Zones', 'Read')) {
+            abort(403);
+        }
         $request->validate([
             'id'=>'required|integer|exists:jobs'
         ]);
