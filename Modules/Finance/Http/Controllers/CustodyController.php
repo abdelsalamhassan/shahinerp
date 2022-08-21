@@ -14,12 +14,16 @@ use Modules\Finance\Entities\Custodian;
 use Modules\Finance\Entities\Custody;
 use Modules\Finance\Entities\CustodyInvoice;
 use Modules\Finance\Entities\CustodyType;
+use NumberToWords\NumberToWords;
 
 class CustodyController extends Controller
 {
 
     public function index()
     {
+        if (!Auth::user()->hasPermission('Custody Custodies ', 'Read') && !Auth::user()->hasPermission('Custody Invoices', 'Create')) {
+            abort(403);
+        }
         $pageTitle = __('العهد');
         $custodies  = Custody::with('invoices','custodyType','custodian')->get();
         $custodians = Custodian::all();
@@ -34,6 +38,9 @@ class CustodyController extends Controller
 
     public function store(Request $request)
     {
+        if (!Auth::user()->hasPermission('Custody Custodies', 'Create')) {
+            abort(403);
+        }
        $request->validate([
            'additional_custody_number'  => 'string|nullable',
            'custodian_id'               => 'required|integer|exists:custodians,id',
@@ -75,7 +82,6 @@ class CustodyController extends Controller
         $pageTitle = ' إضافة فواتير للبيان رقم : '.$custody->custody_number;
         $invoices = CustodyInvoice::where('custody_id' , $custody->id)->get();
         $total_invoice_price = $custody->invoices()->sum('total_price');
-
         return view('finance::custodies.show',compact('pageTitle','custody','invoices','total_invoice_price'));
     }
 
@@ -141,7 +147,7 @@ class CustodyController extends Controller
         if ($custody->custody_attachment) {
             return Storage::download($custody->custody_attachment);
         } else {
-            return back()->withErrors(['error_msg' => ' لا يوجد ملفات لتنزيلها']);
+            return back()->withErrors(['error_msg' => ' لم يتم رفع أى ملفات لهذا البيان . ']);
         }
 
     }
@@ -159,10 +165,11 @@ class CustodyController extends Controller
             if ($custody->is_saved) {
                 return back()->withErrors(['error_msg' => 'تم حفظ البيان مسبقا']);
             }
-            $custody->is_saved      = true;
-            $custody->saved_by      = Auth::user()->id;
-            $custody->saved_at      = date('Y-m-d H:i:s');
-            $custody->custody_notes = $request->custody_notes;
+            $custody->is_saved       = true;
+            $custody->saved_by       = Auth::user()->id;
+            $custody->saved_at       = date('Y-m-d H:i:s');
+            $custody->price_in_words = $request->price_in_words;
+            $custody->custody_notes  = $request->custody_notes;
 
             if ($custody->save()) {
                 return back()->with('success_msg', 'تمت عملية حفظ البيان بنجاح');
@@ -213,7 +220,12 @@ class CustodyController extends Controller
 //        $custodies  = Custody::with('invoices','custodyType','custodian')->where('id' , $custody->id)->get();
         $invoices = CustodyInvoice::where('custody_id' , $custody->id)->with('custody')->get();
         $totalprice = $invoices->sum('total_price');
-        return  view('finance::custodies.report',compact('invoices','custody','totalprice'));
+
+        $numberToWords          = new NumberToWords();
+        $currencyTransformer    = $numberToWords->getCurrencyTransformer('ar');
+        $price_in_wrods        = $totalprice>0?'فقط '.$currencyTransformer->toWords($totalprice*100 ,'SAR').' لا غير':'';
+
+        return  view('finance::custodies.report',compact('invoices','custody','totalprice','price_in_wrods'));
     }
 
     public function edit(Custody $custody)

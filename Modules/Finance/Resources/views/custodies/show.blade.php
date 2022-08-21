@@ -75,7 +75,7 @@
                                         <div class="form-group col-md-4">
                                             <label
                                                 class="control-label mb-10 text-left">{{__('Total Invoice Price ')}}</label>
-                                            <input name="total_price" id="total_price" type="number"
+                                            <input name="total_price" id="total_price" type="number" step="0.001"
                                                    class="form-control input-sm" value="{{ old('total_price') }}"
                                                    required>
                                         </div>
@@ -160,6 +160,7 @@
                                             <td>{{$invoice->user->name}}</td>
 
 
+
                                             <td>
                                                 @if(! $custody->is_saved)
                                                     <form class="inline-block frm_del_vClassification" method="post" action="{{route('custodies.deleteInvoice' , $invoice->id)}}">
@@ -181,7 +182,7 @@
                             </div>
                         </div>
                         <hr class="light-grey-hr" />
-                        <h6>{{__('إجمالى قيمة الفواتير')}} {{$total_invoice_price}}{{__('vms::vehicle.sar')}}</h6>
+                             <h6>{{__('إجمالى قيمة الفواتير')}} {{$total_invoice_price}} {{__('vms::vehicle.sar')}} </h6>
                         <hr class="light-grey-hr" />
                         <div class="row">
                             <div class="col-sm-4">

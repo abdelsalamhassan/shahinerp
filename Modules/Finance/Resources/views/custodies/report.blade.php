@@ -47,8 +47,8 @@
 
                     <tr  @if($loop->iteration%2==0) style="background-color:#f0f8ff;" @endif>
                         <td style="text-align:center;vertical-align: middle;"><span>{{$loop->iteration}}</span></td>
-                        <td style="text-align:center;vertical-align: middle;"><span>--</span></td>
-                        <td style="text-align:center;vertical-align: middle;"><span>{{$invoice->total_price}}</span></td>
+                        <td style="text-align:center;vertical-align: middle;"><span>{{ ( $invoice->total_price - intval($invoice->total_price))*100}}</span></td>
+                        <td style="text-align:center;vertical-align: middle;"><span>{{intval($invoice->total_price)}}</span></td>
                         <td style="text-align:center;vertical-align: middle;"><span>{{$invoice->invoice_number}}</span></td>
                         <td style="text-align:center;font-weight:bold;vertical-align: middle;"><span>{{$invoice->invoice_date}}</span></td>
                         <td style="text-align:center;font-weight:bold;vertical-align: middle;"><span>{{$invoice->supplier}}</span></td>
@@ -60,9 +60,9 @@
 
 					<tr style="background:#ddd;">
 						<td style="text-align:center;font-weight:bold;"><span style="line-height: 5px;">إجمالي</span> <br/> <span  style="padding-top:5px;">Total</span> </td>
-						<td style="text-align:center;font-weight:bold;vertical-align: middle;"><span>--</span></td>
-						<td style="text-align:center;font-weight:bold;vertical-align: middle;"><span>{{$totalprice }}</span></td>
-						<td colspan="3" style="text-align:center;font-weight:bold;vertical-align: middle;">فقط ستة وعشرون الفاً وتسعمائة وثمانين ريال وخمسة واربعون هللة</td>
+						<td style="text-align:center;font-weight:bold;vertical-align: middle;"><span>{{($totalprice-intval($totalprice))*100}}</span></td>
+						<td style="text-align:center;font-weight:bold;vertical-align: middle;"><span>{{intval($totalprice) }}</span></td>
+						<td colspan="3" style="text-align:center;font-weight:bold;vertical-align: middle;">{{$price_in_wrods}}</td>
 					</tr>
 				</tbody>
 			</table>
