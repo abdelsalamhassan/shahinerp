@@ -60,6 +60,7 @@
                                                 <th>Length</th>
                                                 <th>Area</th>
                                                 <th>Weight</th>
+                                                <th>Qc Pieces Status</th>
                                                 <th style="width: 10%">Options</th>
                                             </tr>
                                         </thead>
@@ -75,6 +76,7 @@
                                                 <td>{{$item->mark->length}}</td>
                                                 <td>{{$item->mark->area}}</td>
                                                 <td>{{$item->mark->weight}}</td>
+                                                <td>..</td>
                                                 <td>
                                                     @if(!$delivery->saved_at)
                                                     <form class="inline-block frm_del_vtype" method="post" action="{{route('deliveryPiece.destroy',[$delivery->id,$item->id])}}">

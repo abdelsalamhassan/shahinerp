@@ -56,15 +56,15 @@
                                         <th style="width: 10%">Job</th>
                                         <th>Vechile</th>
                                         <th>Driver</th>
-                                        <th>Arrival Date</th>
+                                        {{-- <th>Arrival Date</th> --}}
                                         <th>Departure KM</th>
-                                        <th>Arrival  KM</th>
+                                        {{-- <th>Arrival  KM</th> --}}
                                         <th>Created By</th>
                                         <th>Created At</th>
                                         <th>weight (Exp.)</th>
                                         <th>Weight</th>
                                         <th>Status</th>
-                                        <th style="width: 10%">Options</th>
+                                        <th style="width: 15%">Options</th>
                                     </tr>
                                     </thead>
 
@@ -78,9 +78,9 @@
                                             <td>{{$item->job->contract->Name}}</td>
                                             <td>{{$item->vehicle->vehicle_plate_no_ar}}</td>
                                             <td>{{$item->vehicleDriver->employee_name_en}}</td>
-                                            <td>{{$item->arrival_date}}</td>
+                                            {{-- <td>{{$item->arrival_date}}</td> --}}
                                             <td>{{$item->departure_km}}</td>
-                                            <td>{{$item->arrival_km}}</td>
+                                            {{-- <td>{{$item->arrival_km}}</td> --}}
                                             <td>{{$item->user->name}}</td>
                                             <td>{{$item->created_at}}</td>
                                             <td>{{$item->expected_weight}}</td>
@@ -102,6 +102,11 @@
                                                         <i class="fa fa-pencil"></i>
                                                     </button>
                                                 </a>
+                                                <a href="{{route('deliveries.editArrival',$item->id)}}">
+                                                    <button type="button" class="btn btn-warning btn-icon-anim btn-square btn-xsm">
+                                                        <i class="fa fa-pencil"></i>
+                                                    </button>
+                                                </a>
                                                 <form class="inline-block frm_del_vtype" method="post" action="{{route('deliveries.destroy',$item->id)}}">
                                                     @csrf
                                                     @method('DELETE')
@@ -109,6 +114,7 @@
                                                         <i class="fa fa-trash"></i>
                                                     </button>
                                                 </form>
+
                                             @endif
                                             <a href="{{route('deliveriesPieces.index',['id'=>$item->id])}}">
                                                 <button class="btn btn-primary btn-icon-anim btn-square btn-xsm">

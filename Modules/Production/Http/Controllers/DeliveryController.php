@@ -49,9 +49,9 @@ class DeliveryController extends Controller
             'vehicle_id'           => 'required|integer|exists:vehicles,id',
             'driver_id'            => 'required|integer|exists:vehicle_drivers,id' ,
             'departure_date'       => 'required|date|before_or_equal:now',
-            'arrival_date'         => 'required|date|after:departure_date',
+            // 'arrival_date'         => 'required|date|after:departure_date',
             'departure_km'         => 'required|integer',
-            'arrival_km'           => 'required|integer|gt:departure_km',
+            // 'arrival_km'           => 'required|integer|gt:departure_km',
             'delivery_note_file'   => 'required|file',
             'notes'                => 'nullable|string',
             'weight_noload'        => 'required|numeric|min:1' ,
@@ -71,9 +71,9 @@ class DeliveryController extends Controller
             'job_id'               => $request->job_id,
             'vehicle_id'           => $request->vehicle_id,
             'driver_id'            => $request->driver_id,
-            'arrival_date'         => $request->arrival_date,
+            // 'arrival_date'         => $request->arrival_date,
             'departure_km'         => $request->departure_km,
-            'arrival_km'           => $request->arrival_km ,
+            // 'arrival_km'           => $request->arrival_km ,
             'delivery_note_file'   => $filePath ,
             'notes'                => $request->notes,
             'weight_onload'        => $request->weight_onload,
@@ -107,6 +107,18 @@ class DeliveryController extends Controller
         }
 
         return view('production::deliveries.edit' , compact('pageTitle' , 'deliveries' , 'vechiles' , 'drivers' , 'job'));
+    }
+
+    public function editArrival($id)
+    {
+        $pageTitle  = "Edit Arrival";
+        $deliveries = Delivery::findOrFail($id);
+
+        if($deliveries->saved_at){
+            return redirect(route('deliveries.index'))->withErrors(['error'=>'Cannot edit saved delivery']);
+        }
+
+        return view('production::deliveries.editArrival' , compact('pageTitle' , 'deliveries' ));
     }
 
     /**
@@ -154,6 +166,34 @@ class DeliveryController extends Controller
         $deliveries->notes                  = $request->notes;
         $deliveries->weight_onload          = $request->weight_onload;
         $deliveries->weight_noload          = $request->weight_noload;
+        if($deliveries->save())
+        {
+
+            return redirect(route('deliveries.index'))->with(['success_msg'=>'Delivering has been updated successfully']);
+        }
+
+        return back()->withErrors(['error'=>'Failed to update delivery']);
+    }
+
+
+    public function updateArrival(Request $request,Delivery $deliveries)
+    {
+        if($deliveries->saved_at){
+            return redirect(route('deliveries.index'))->withErrors(['error'=>'Cannot edit saved delivery']);
+        }
+
+
+        if($deliveries->created_by!=Auth()->id())
+        {
+            return back()->withErrors(['error'=>'You cannot update this delivery']);
+        }
+
+        $request->validate([
+            'arrival_date'         => 'required|date|after:departure_date',
+            'arrival_km'           => 'required|integer|gt:departure_km'
+        ]);
+        $deliveries->arrival_date  = $request->arrival_date;
+        $deliveries->arrival_km    = $request->arrival_km;
         if($deliveries->save())
         {
 
