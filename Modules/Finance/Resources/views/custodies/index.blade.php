@@ -117,11 +117,12 @@
                     <div class="panel-body">
                         <div class="table-wrap">
                             <div class="table-responsive">
-                                <table id="datable_1"
+                                <table id="tblCustodies" {{--datable_1--}}
                                        class="table table-condensed table-hover table-bordered display txt-center">
                                     <thead class="bg-primary txt-light">
                                     <tr>
                                         <th>#</th>
+                                        <th>id</th>
                                         <th>{{__('رقم البيان ')}}</th>
                                         <th>{{__('رقم البيان الإضافى ')}}</th>
                                         <th>{{__('أمين العهدة')}}</th>
@@ -138,62 +139,62 @@
                                     </thead>
 
                                     <tbody>
-                                    @forelse($custodies as $custody)
-                                        <tr>
-                                            <td>{{$loop->iteration}}</td>
-                                            <td>{{$custody->custody_number}}</td>
-                                            <td>{{$custody->additional_custody_number}}</td>
-                                            <td>{{$custody->custodian->custodian_name_ar}}</td>
-                                            <td>{{$custody->custodyType->custody_type_name_ar}}</td>
-                                            <td>{{$custody->total_price}}</td>
-                                            <td> {{ $custody->invoices->sum('total_price')}}</td>
-                                            <td> {{ ( $custody->total_price - $custody->invoices->sum('total_price')) }}</td>
-                                            <td>{{$custody->custody_date}}</td>
-                                            <td>{{$custody->custody_notes}}</td>
-                                            <td>{{$custody->user->name}}</td>
-                                            <td>
-                                                <a href="{{route('custodies.show' ,$custody->id )}}"
-                                                   target="_blank">
-                                                    <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-folder-open"></i>
-                                                    </button>
-                                                </a>
-                                                <a href="{{route('custodies.download',$custody->id)}}"
-                                                   target="_blank">
-                                                    <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-download"></i>
-                                                    </button>
-                                                </a>
-                                                @if($custody->is_saved)
-                                                    <a href="{{route('custodies.print',$custody->id)}}"
-                                                       target="_blank">
-                                                        <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
-                                                            <i class="fa fa-print"></i>
-                                                        </button>
-                                                    </a>
-                                                @endif
+{{--                                    @forelse($custodies as $custody)--}}
+{{--                                        <tr>--}}
+{{--                                            <td>{{$loop->iteration}}</td>--}}
+{{--                                            <td>{{$custody->custody_number}}</td>--}}
+{{--                                            <td>{{$custody->additional_custody_number}}</td>--}}
+{{--                                            <td>{{$custody->custodian->custodian_name_ar}}</td>--}}
+{{--                                            <td>{{$custody->custodyType->custody_type_name_ar}}</td>--}}
+{{--                                            <td>{{$custody->total_price}}</td>--}}
+{{--                                            <td> {{ $custody->invoices->sum('total_price')}}</td>--}}
+{{--                                            <td> {{ ( $custody->total_price - $custody->invoices->sum('total_price')) }}</td>--}}
+{{--                                            <td>{{$custody->custody_date}}</td>--}}
+{{--                                            <td>{{$custody->custody_notes}}</td>--}}
+{{--                                            <td>{{$custody->user->name}}</td>--}}
+{{--                                            <td>--}}
+{{--                                                <a href="{{route('custodies.show' ,$custody->id )}}"--}}
+{{--                                                   target="_blank">--}}
+{{--                                                    <button class="btn btn-default btn-icon-anim btn-square btn-xsm">--}}
+{{--                                                        <i class="fa fa-folder-open"></i>--}}
+{{--                                                    </button>--}}
+{{--                                                </a>--}}
+{{--                                                <a href="{{route('custodies.download',$custody->id)}}"--}}
+{{--                                                   target="_blank">--}}
+{{--                                                    <button class="btn btn-default btn-icon-anim btn-square btn-xsm">--}}
+{{--                                                        <i class="fa fa-download"></i>--}}
+{{--                                                    </button>--}}
+{{--                                                </a>--}}
+{{--                                                @if($custody->is_saved)--}}
+{{--                                                    <a href="{{route('custodies.print',$custody->id)}}"--}}
+{{--                                                       target="_blank">--}}
+{{--                                                        <button class="btn btn-default btn-icon-anim btn-square btn-xsm">--}}
+{{--                                                            <i class="fa fa-print"></i>--}}
+{{--                                                        </button>--}}
+{{--                                                    </a>--}}
+{{--                                                @endif--}}
 
-                                                @if(! $custody->is_saved)
-                                                    <a href="{{url('/finance')}}/custodies/{{$custody->id}}/edit">
-                                                        <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                                            <i class="fa fa-pencil"></i>
-                                                        </button>
-                                                    </a>
+{{--                                                @if(! $custody->is_saved)--}}
+{{--                                                    <a href="{{url('/finance')}}/custodies/{{$custody->id}}/edit">--}}
+{{--                                                        <button class="btn btn-success btn-icon-anim btn-square btn-xsm">--}}
+{{--                                                            <i class="fa fa-pencil"></i>--}}
+{{--                                                        </button>--}}
+{{--                                                    </a>--}}
 
-                                                <form class="inline-block frm_del_vClassification" method="post"
-                                                      action="{{route('custodies.destroy',$custody->id)}}">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="button"
-                                                            class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
-                                                        <i class="fa fa-trash"></i>
-                                                    </button>
-                                                </form>
-                                                @endif
-                                            </td>
-                                        </tr>
-                                    @empty
-                                    @endforelse
+{{--                                                <form class="inline-block frm_del_vClassification" method="post"--}}
+{{--                                                      action="{{route('custodies.destroy',$custody->id)}}">--}}
+{{--                                                    @csrf--}}
+{{--                                                    @method('DELETE')--}}
+{{--                                                    <button type="button"--}}
+{{--                                                            class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">--}}
+{{--                                                        <i class="fa fa-trash"></i>--}}
+{{--                                                    </button>--}}
+{{--                                                </form>--}}
+{{--                                                @endif--}}
+{{--                                            </td>--}}
+{{--                                        </tr>--}}
+{{--                                    @empty--}}
+{{--                                    @endforelse--}}
                                     </tbody>
                                 </table>
                             </div>
@@ -208,9 +209,84 @@
 @endsection
 
 
-@section('addScripts')
+@section('addCustomScripts')
     <script>
         $(document).ready(function () {
+
+            $('table#tblCustodies').dataTable( {
+                dom: 'Blfrtip',
+                buttons: [
+                    //Copy Table
+                    {
+                        extend:    'copyHtml5',
+                        text:      '<i class="fa fa-copy"></i>',
+                        titleAttr: 'Copy'
+                    },
+                    //EXCEl Sheet
+                    {
+                        extend:    'excelHtml5',
+                        text:      '<i class="fa fa-file-excel-o"></i>',
+                        titleAttr: 'Excel'
+                    },
+                    {
+                        extend: 'print',
+                        text: '<i class="fa fa-print"></i>',
+                        exportOptions: {
+                            columns: ':visible'
+                        },
+                        customize: function ( win ) {
+                            $(win.document.body)
+                                .css( 'font-size', '10pt' )
+                        }
+                    },
+                    //JSON Collection
+                    {
+                        text: '<i class="fa fa-file-code-o"></i>',
+                        titleAttr: 'JSON Collection',
+                        action: function ( e, dt, button, config ) {
+                            var data = dt.buttons.exportData();
+
+                            $.fn.dataTable.fileSave(
+                                new Blob( [ JSON.stringify( data ) ] ),
+                                'Export.json'
+                            );
+                        }
+                    },
+                    //HIDE Colmuns
+                    {
+                        extend:    'colvis',
+                        colvis: 'Change columns',
+                        columnText: function ( dt, idx, title ) {
+                            return (idx+1)+': '+title;
+                        },
+                        text:      '<i class="fa fa-spin fa-eye-slash"></i>',
+                        titleAttr: 'Column visibility'
+                    },
+
+                ],
+                stateSave: true,
+                lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
+                processing: true,
+                serverSide: true,
+                ajax: window.location.href,//sys_base_url+'/strumis/customers',
+                columns: [
+                    {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData:1, searchable:false },
+                    {data: 'id', name: 'id',visible:false},
+                    {data: 'custody_number', name: 'custody_number'},
+                    {data: 'additional_custody_number', name: 'additional_custody_number'},
+                    {data: 'custodian.custodian_name_ar', name: 'custodian.custodian_name_ar'},
+                    {data: 'custody_type.custody_type_name_ar', name: 'custodyType.custody_type_name_ar'},
+                    {data: 'total_price', name: 'total_price'},
+                    {data: 'total_invoice_price', name: 'total_invoice_price'},
+                    {data: 'diffPrice', name: 'diffPrice'},
+                    {data: 'custody_date', name: 'custody_date'},
+                    {data: 'custody_notes', name: 'custody_notes'},
+                    {data: 'user.name', name: 'user.name'},
+                    {data: 'tbl_options', name: 'tbl_options'}
+                ],
+                order: [[ 1, "desc" ]]
+            });
+
 
             var today = new Date();
             today.setDate(today.getDate());

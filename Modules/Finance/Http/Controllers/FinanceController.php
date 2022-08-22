@@ -5,6 +5,7 @@ namespace Modules\Finance\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 
 class FinanceController extends Controller
 {
@@ -14,6 +15,9 @@ class FinanceController extends Controller
      */
     public function index()
     {
+        if (!Auth::user()->hasPermission('Custody Finance ', 'Read') ) {
+            abort(403);
+        }
         $pageTitle = "Finance";
         return view('finance::index', compact('pageTitle'));
     }
