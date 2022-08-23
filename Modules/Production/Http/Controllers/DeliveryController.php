@@ -146,9 +146,9 @@ class DeliveryController extends Controller
             'vehicle_id'           => 'required|integer|exists:vehicles,id',
             'driver_id'            => 'required|integer|exists:vehicle_drivers,id',
             'departure_date'       => 'required|date',
-            'arrival_date'         => 'required|date|after:departure_date',
+            // 'arrival_date'         => 'required|date|after:departure_date',
             'departure_km'         => 'required|integer',
-            'arrival_km'           => 'required|integer|gt:departure_km',
+            // 'arrival_km'           => 'required|integer|gt:departure_km',
             'notes'                => 'nullable|string',
             'weight_noload'        => 'required|numeric|min:1' ,
             'weight_onload'        => 'required|numeric|min:1|gt:weight_noload'
@@ -160,9 +160,9 @@ class DeliveryController extends Controller
         $deliveries->job_id                 = $request->job_id;
         $deliveries->vehicle_id             = $request->vehicle_id;
         $deliveries->driver_id              = $request->driver_id;
-        $deliveries->arrival_date           = $request->arrival_date;
+        // $deliveries->arrival_date           = $request->arrival_date;
         $deliveries->departure_km           = $request->departure_km;
-        $deliveries->arrival_km             = $request->arrival_km;
+        // $deliveries->arrival_km             = $request->arrival_km;
         $deliveries->notes                  = $request->notes;
         $deliveries->weight_onload          = $request->weight_onload;
         $deliveries->weight_noload          = $request->weight_noload;
@@ -189,14 +189,13 @@ class DeliveryController extends Controller
         }
 
         $request->validate([
-            'arrival_date'         => 'required|date|after:departure_date',
-            'arrival_km'           => 'required|integer|gt:departure_km'
+            'arrival_date'         => 'required|date|after:'.$deliveries->departure_date,
+            'arrival_km'           => 'required|integer|min:'.($deliveries->departure_km+1)
         ]);
         $deliveries->arrival_date  = $request->arrival_date;
         $deliveries->arrival_km    = $request->arrival_km;
         if($deliveries->save())
         {
-
             return redirect(route('deliveries.index'))->with(['success_msg'=>'Delivering has been updated successfully']);
         }
 

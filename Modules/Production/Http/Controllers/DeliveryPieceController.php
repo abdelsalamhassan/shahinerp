@@ -107,9 +107,12 @@ class DeliveryPieceController extends Controller
      * @param int $id
      * @return Response
      */
-    public function edit($id)
+    public function editQcStatus($id)
     {
-        return view('production::edit');
+        $pageTitle  = "Edit Arrival";
+        $deliveries = Delivery::findOrFail($id);
+
+        return view('production::deliveries.editQcStatus');
     }
 
     /**

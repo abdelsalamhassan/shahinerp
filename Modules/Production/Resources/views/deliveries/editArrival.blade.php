@@ -32,18 +32,16 @@
                                 <label class="control-label mb-10 text-left">{{__('Arrival Date')}}</label>
                                 <input type="datetime-local" name="arrival_date"  class="form-control" />
                             </div>
-                    
-                        </div>
-                        <div class="form-group col-sm-4">
+
+                            <div class="form-group col-sm-4">
                                 <label class="control-label mb-10 text-left">{{__('Arrival kilometres')}}</label>
                                 <input type="number" name="arrival_km"  class="form-control" />
-                        </div>
-
-
- 
-                            <div class="form-group col-md-2">
-                                <button type="submit" class="btn btn-primary btn-icon-anim mt-40">Update</button>
                             </div>
+                    
+                            <div class="form-group col-md-2">
+                                <button type="submit" class="btn btn-primary btn-icon-anim mt-30">Update</button>
+                            </div>
+                        </div>
                     </form>
                 </div>
                     

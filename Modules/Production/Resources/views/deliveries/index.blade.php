@@ -56,15 +56,15 @@
                                         <th style="width: 10%">Job</th>
                                         <th>Vechile</th>
                                         <th>Driver</th>
-                                        {{-- <th>Arrival Date</th> --}}
+                                        <th>Arrival Date</th>
                                         <th>Departure KM</th>
-                                        {{-- <th>Arrival  KM</th> --}}
+                                        <th>Arrival  KM</th>
                                         <th>Created By</th>
                                         <th>Created At</th>
                                         <th>weight (Exp.)</th>
                                         <th>Weight</th>
                                         <th>Status</th>
-                                        <th style="width: 15%">Options</th>
+                                        <th>Options</th>
                                     </tr>
                                     </thead>
 
@@ -78,9 +78,9 @@
                                             <td>{{$item->job->contract->Name}}</td>
                                             <td>{{$item->vehicle->vehicle_plate_no_ar}}</td>
                                             <td>{{$item->vehicleDriver->employee_name_en}}</td>
-                                            {{-- <td>{{$item->arrival_date}}</td> --}}
+                                            <td>{{$item->arrival_date}}</td>
                                             <td>{{$item->departure_km}}</td>
-                                            {{-- <td>{{$item->arrival_km}}</td> --}}
+                                            <td>{{$item->arrival_km}}</td>
                                             <td>{{$item->user->name}}</td>
                                             <td>{{$item->created_at}}</td>
                                             <td>{{$item->expected_weight}}</td>
@@ -95,36 +95,39 @@
                                             </td>
                                             
                                             <td>
-                                            
-                                            @if(!$item->saved_at)
-                                                <a href="{{route('deliveries.edit',['id'=>$item->id])}}">
-                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-pencil"></i>
-                                                    </button>
-                                                </a>
-                                                <a href="{{route('deliveries.editArrival',$item->id)}}">
-                                                    <button type="button" class="btn btn-warning btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-pencil"></i>
-                                                    </button>
-                                                </a>
-                                                <form class="inline-block frm_del_vtype" method="post" action="{{route('deliveries.destroy',$item->id)}}">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
-                                                        <i class="fa fa-trash"></i>
-                                                    </button>
-                                                </form>
-
-                                            @endif
-                                            <a href="{{route('deliveriesPieces.index',['id'=>$item->id])}}">
-                                                <button class="btn btn-primary btn-icon-anim btn-square btn-xsm">
-                                                   <i class="fa fa-folder-open"></i>
+                                                <button class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_options_popover">
+                                                    <i class="ti-more"></i>
                                                 </button>
-                                              </a>
-                                              
-                                              <a href="{{route('deliveries.download', $item->id)}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm">
-                                                <i class="fa fa-download"></i>
-                                              </a>
+                                                <div class="tbl_options_div hidden">
+                                                    @if(!$item->saved_at)
+                                                    <a href="{{route('deliveries.edit',['id'=>$item->id])}}">
+                                                        <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
+                                                            <i class="fa fa-pencil"></i>
+                                                        </button>
+                                                    </a>
+                                                    <a href="{{route('deliveries.editArrival',$item->id)}}">
+                                                        <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm">
+                                                            <i class="fa fa-flag-checkered"></i>
+                                                        </button>
+                                                    </a>
+                                                    <form class="inline-block frm_del_vtype" method="post" action="{{route('deliveries.destroy',$item->id)}}">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
+                                                            <i class="fa fa-trash"></i>
+                                                        </button>
+                                                    </form>
+                                                @endif
+                                                    <a href="{{route('deliveriesPieces.index',['id'=>$item->id])}}">
+                                                        <button class="btn btn-primary btn-icon-anim btn-square btn-xsm">
+                                                        <i class="fa fa-folder-open"></i>
+                                                        </button>
+                                                    </a>
+                                                    
+                                                    <a href="{{route('deliveries.download', $item->id)}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm">
+                                                        <i class="fa fa-download"></i>
+                                                    </a>
+                                                </div>
                                             </td>
                                         </tr>
                                         @endforeach
@@ -146,7 +149,7 @@
 @section('addScripts')
     <script>
         $(document).ready(function(){
-            $('button.frm_del_vtype_submit').click(function(){
+            $('body').on('click','button.frm_del_vtype_submit',function(){
                 var clickedButton = $(this);
                 swal({
                     title: "هل تريد حقا حذف العنصر ؟",
@@ -165,8 +168,6 @@
                     }
                 });
             });
-
-            
 
             $('#job_id').change(function() {
                 var job_id = $(this).val();
@@ -199,6 +200,22 @@
                         $('body').unblock();
                     }
                 });
+            });
+
+            $('body').popover({
+                html        : true,
+                selector    : 'button.btn_options_popover',
+                placement   : $('html').css('direction')=="rtl"?'right':"left",
+                content     : function(){
+                    return $(this).next('div').html();
+                },
+                animation   : true
+            });
+
+            $('body').on('click', function (e) {
+                if((!$(e.target).hasClass('btn_options_popover')) &&(!$(e.target).parents('.btn_options_popover').length) && !$(e.target).hasClass('popover-content')){
+                    $('button.btn_options_popover').popover('hide');
+                }
             });
         });
     </script>

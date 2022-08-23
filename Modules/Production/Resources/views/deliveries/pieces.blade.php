@@ -60,7 +60,7 @@
                                                 <th>Length</th>
                                                 <th>Area</th>
                                                 <th>Weight</th>
-                                                <th>Qc Pieces Status</th>
+                                                <th>Qc Action</th>
                                                 <th style="width: 10%">Options</th>
                                             </tr>
                                         </thead>
@@ -76,7 +76,13 @@
                                                 <td>{{$item->mark->length}}</td>
                                                 <td>{{$item->mark->area}}</td>
                                                 <td>{{$item->mark->weight}}</td>
-                                                <td>..</td>
+                                                <td>
+                                                    <a href="{{route('deliveries.editQcStatus',$item->id)}}">
+                                                        <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm">
+                                                            <i class="fa fa-flag-checkered"></i>
+                                                        </button>
+                                                    </a>
+                                                </td>
                                                 <td>
                                                     @if(!$delivery->saved_at)
                                                     <form class="inline-block frm_del_vtype" method="post" action="{{route('deliveryPiece.destroy',[$delivery->id,$item->id])}}">
