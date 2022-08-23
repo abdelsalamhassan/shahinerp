@@ -3350,23 +3350,23 @@
         },
         {
             "name": "michaelachrisco/readonly",
-            "version": "v0.40",
+            "version": "v0.40.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/michaelachrisco/ReadOnlyTraitLaravel.git",
-                "reference": "96953c0b9c1a96040d56796021fc05c32cbcd924"
+                "reference": "1cd655670fab2e9c2cfa52f07e30fc5760d0e96f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/michaelachrisco/ReadOnlyTraitLaravel/zipball/96953c0b9c1a96040d56796021fc05c32cbcd924",
-                "reference": "96953c0b9c1a96040d56796021fc05c32cbcd924",
+                "url": "https://api.github.com/repos/michaelachrisco/ReadOnlyTraitLaravel/zipball/1cd655670fab2e9c2cfa52f07e30fc5760d0e96f",
+                "reference": "1cd655670fab2e9c2cfa52f07e30fc5760d0e96f",
                 "shasum": ""
             },
             "require": {
                 "php": ">=7.0.0"
             },
             "require-dev": {
-                "illuminate/database": ">=5.2.0",
+                "illuminate/database": "=8.83.23",
                 "kahlan/kahlan": "^2.4"
             },
             "type": "library",
@@ -3393,9 +3393,9 @@
             ],
             "support": {
                 "issues": "https://github.com/michaelachrisco/ReadOnlyTraitLaravel/issues",
-                "source": "https://github.com/michaelachrisco/ReadOnlyTraitLaravel/tree/v0.40"
+                "source": "https://github.com/michaelachrisco/ReadOnlyTraitLaravel/tree/v0.40.1"
             },
-            "time": "2022-02-14T00:02:33+00:00"
+            "time": "2022-08-22T16:49:47+00:00"
         },
         {
             "name": "monolog/monolog",
