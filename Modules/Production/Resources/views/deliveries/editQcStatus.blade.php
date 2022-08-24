@@ -23,16 +23,17 @@
             <div class="panel-wrapper collapse in">
                 <div class="panel-body">
 
-                    <form action="{{route('deliveries.updateArrival' ,  ['id' =>$deliveries->id])}}" method="post" enctype="multipart/form-data">
+                    <form action="{{route('deliveries.updatePiecesStatus' , ['id' =>$delivery->id])}}" method="post" enctype="multipart/form-data">
                         @csrf
                         @method('put')
                         <div class="row">
 
                             <div class="form-group col-md-3">
-                                <label class="control-label mb-10 text-left">{{__('Vechile plate No.')}}</label>
-                                <select  class="select2" required name="vehicle_id" id="vehicle_id">
-                                @foreach ($vechiles as $item)
-                                    <option value="{{$item->id}}">{{$item->plate_number}}</option>
+                                <label class="control-label mb-10 text-left">{{__('Pieces Status')}}</label>
+                                <select  class="select2" required name="status" id="status_id">
+                                @foreach ($status as $item)
+                                    {{-- <option value="{{$item->pieces()->with('id')->get()}}">{{$item->pieces()->with('status_name_en')->get()}}</option> --}}
+                                    <option value="{{$item->id}}">{{$item->status_name_en}}</option>
                                 @endforeach
                                 </select>
                             </div>
@@ -43,7 +44,7 @@
                             </div>
                     
                             <div class="form-group col-md-2">
-                                <button type="submit" class="btn btn-primary btn-icon-anim mt-30">Save</button>
+                                <button type="submit" class="btn btn-primary btn-icon-anim mt-30">Add</button>
                             </div>
                         </div>
                     </form>

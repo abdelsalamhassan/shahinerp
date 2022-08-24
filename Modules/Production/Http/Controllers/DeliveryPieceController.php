@@ -14,6 +14,8 @@ use Modules\Production\Entities\Delivery;
 use Modules\Production\Entities\Piece;
 use Modules\Production\Entities\Zone;
 use Modules\Production\Entities\PieceMark;
+use Modules\Production\Entities\QcStatus;
+
 use PhpParser\Node\Stmt\TryCatch;
 
 class DeliveryPieceController extends Controller
@@ -109,10 +111,12 @@ class DeliveryPieceController extends Controller
      */
     public function editQcStatus($id)
     {
-        $pageTitle  = "Edit Arrival";
-        $deliveries = Delivery::findOrFail($id);
+        $pageTitle  = "Edit Piece Status";
+        $delivery   = Delivery::findOrFail($id);
+        $status     = QcStatus::get();
+   
 
-        return view('production::deliveries.editQcStatus');
+        return view('production::deliveries.editQcStatus' , compact('pageTitle' ,'status' , 'delivery'));
     }
 
     /**
@@ -121,9 +125,23 @@ class DeliveryPieceController extends Controller
      * @param int $id
      * @return Response
      */
-    public function update(Request $request, $id)
+    public function updatePiecesStatus(Request $request, Delivery $delivery)
     {
-        //
+       
+        $request->validate([
+            'status' => 'required|string',
+            'notes'  =>'required|string'
+        ]);
+        // delivery_qc_status_id  = $request->status;
+        // delivery_notes         = $request->notes;
+        $delivery->pieces()->update([
+            'delivery_qc_status_id' => $request->status,
+            'delivery_notes'        => $request->notes
+        ]); 
+        if($delivery->save())
+        {return redirect()->route('deliveriesPieces.index',$delivery->id)->with(['success_msg'=>'Status has been updated successfully']);}
+        
+        return back()->withErrors(['error'=>'Failed to edit status of piece']);
     } 
 
     /**

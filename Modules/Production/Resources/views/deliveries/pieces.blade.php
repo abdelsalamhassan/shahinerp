@@ -61,6 +61,7 @@
                                                 <th>Area</th>
                                                 <th>Weight</th>
                                                 <th>Qc Action</th>
+                                                <th>Status</th>
                                                 <th style="width: 10%">Options</th>
                                             </tr>
                                         </thead>
@@ -83,6 +84,8 @@
                                                         </button>
                                                     </a>
                                                 </td>
+                                                <td>{{$item->deliveryQcStatus->status_name_en}}</td>
+                                                {{-- <td>..</td> --}}
                                                 <td>
                                                     @if(!$delivery->saved_at)
                                                     <form class="inline-block frm_del_vtype" method="post" action="{{route('deliveryPiece.destroy',[$delivery->id,$item->id])}}">
