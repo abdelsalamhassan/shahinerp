@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\Production\Entities\QcStatus;
 use Modules\Production\Entities\Retrieve;
 use Modules\Production\Entities\Piece;
 use Modules\Production\Entities\Status;
@@ -22,8 +23,8 @@ class PiecesRetrievesController extends Controller
     public function index(Retrieve $retrieve)
     {
         $pageTitle      = 'PiecesRetrieves';
-        $retrieve->load(['job.deliveries','piecesRetrieves','piecesRetrieves.piece.returnQcStatus']);
-        $qc_statuses   = $retrieve->piecesRetrieves()->with('piece.returnQcStatus')->get();
+        $retrieve->load(['job.deliveries','piecesRetrieves.piece.returnQcStatus']);
+        $qc_statuses    = QcStatus::all();
         return view('production::piecesRetrieves.index',compact('pageTitle','retrieve','qc_statuses'));
     }
 
