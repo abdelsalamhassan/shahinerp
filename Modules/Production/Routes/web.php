@@ -12,7 +12,6 @@
 */
 
 Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
-    Route::get('/', 'ProductionController@index');
 
     /* Jobs */
     //<editor-fold>
@@ -43,7 +42,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     //</editor-fold>
 
 
-    /* ProfileNames */
+    /* ProfileSizes */
     //<editor-fold>
     Route::get('profileSizes','ProfileSizesController@index')->name('profileSizes.index');
     Route::post('profileSizes','ProfileSizesController@store')->name('profileSizes.store');
@@ -61,6 +60,32 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::put('foremen/{foreman}','FormenController@update')->name('foremen.update');
     Route::delete('foremen/{id}','FormenController@destroy')->name('foremen.delete');
     //<editor-fold>
+
+
+
+    /* Retrieves */
+    //<editor-fold>
+    Route::get('retrieves','RetrievesController@index')->name('retrieves.index');
+    Route::post('retrieves','RetrievesController@store')->name('retrieves.store');
+    Route::get('retrieves/{retrieve}/edit','RetrievesController@edit')->name('retrieves.edit');
+    Route::put('retrieves/{retrieve}','RetrievesController@update')->name('retrieves.update');
+    Route::delete('retrieves/{retrieve}','RetrievesController@destroy')->name('retrieves.delete');
+   // Route::put('/retrieves/{file}/upload','RetrievesController@uploadFile')->name('retrieves.upload');
+    Route::get('/retrieves/{file}/download','RetrievesController@downloadFile')->name('retrieves.download');
+    Route::patch('retrieves/save/{retrieve}','RetrievesController@completedSaved')->name('completedSaved');
+    //</editor-fold>
+
+    /* PiecesRetrieves */
+    //<editor-fold>
+    Route::post('piecesRetrieves/deliveryPieces/','PiecesRetrievesController@getDeliveryPieces')->name('delivery.pieces');
+    Route::get('piecesRetrieves/{retrieve}','PiecesRetrievesController@index')->name('piecesRetrieves.index');
+    Route::post('piecesRetrieves/{retrieve}','PiecesRetrievesController@store')->name('piecesRetrieves.store');
+   // Route::get('piecesRetrieves/{pieceRetrieve}/edit','PiecesRetrievesController@edit')->name('piecesRetrieves.edit');
+    Route::put('piecesRetrieves/{pieceRetrieve}','PiecesRetrievesController@update')->name('piecesRetrieves.update');
+    Route::delete('piecesRetrieves/{pieceRetrieve}','PiecesRetrievesController@destroy')->name('piecesRetrieves.delete');
+
+
+    //</editor-fold>//
 
 
     /*Tekla Files*/
@@ -100,8 +125,18 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::get('/deliveries','DeliveryController@index')->name('deliveries.index');
     Route::post('/deliveries', 'DeliveryController@store')->name('deliveries.store');
     Route::get('/deliveries/{id}', 'DeliveryController@edit')->name('deliveries.edit');
+    Route::post('/saveDelivery/{delivery}', 'DeliveryController@saveDelivery')->name('deliveries.saveDelivery');
     Route::delete('/deliveries/destroy/{id}', 'DeliveryController@destroy')->name('deliveries.destroy');
-    Route::put('/deliveries/update/{id}', 'DeliveryController@update')->name('deliveries.update');
+    Route::put('/deliveries/update/{deliveries}', 'DeliveryController@update')->name('deliveries.update');
+    Route::get('deliveries/download/{fileName}','DeliveryController@downloadFile')->name('deliveries.download');
+    Route::get('/deliveriesPieces/{delivery}','DeliveryPieceController@index')->name('deliveriesPieces.index');
+    Route::post('/deliveriesPieces', 'DeliveryPieceController@showPieces')->name('deliveries.showPieces');
+    Route::post('/addDeliveryPieces/{delivery}', 'DeliveryPieceController@store')->name('deliveryPiece.store');
+    Route::delete('/deliveryPiece/{delivery}/destroy/{piece}', 'DeliveryPieceController@destroy')->name('deliveryPiece.destroy');
+
+
+
+
     //</editor-fold>
 
     /* Pieces */
@@ -126,5 +161,10 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::put('pieceMarks/{mark}' ,'PieceMarksController@update')->name('pieceMarks.update');
     Route::delete('pieceMarks/{mark}' ,'PieceMarksController@destroy')->name('pieceMarks.destroy');
     Route::post('/pieceMarks/getByBuildingId/', 'PieceMarksController@getPieceMarksByBuilding')->name('pieceMarks.byBuilding');
+
+
+
+//    Route::get('/{jobId?}', 'ProductionController@index');
+    Route::get('/', 'ProductionController@index')->name('pieces.completed.byBuilding');
 
 });

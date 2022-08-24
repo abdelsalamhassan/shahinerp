@@ -23,7 +23,7 @@ class BuildingsController extends Controller
         }
         $pageTitle = "Buildings";
         $buildings = Building::with('zone.job.contract','user')->get();
-        $zones    = Job::latest()->first()->zones??[];
+        $zones     = Job::latest()->first()->zones??[];
         $jobs      = Job::latest()->get();
         return view('production::buildings.index',compact('pageTitle', 'buildings' , 'zones', 'jobs' ));
     }
@@ -144,7 +144,7 @@ class BuildingsController extends Controller
             abort(403);
         }
         $request->validate([
-            'id'=>'required|integer|exists:buildings'
+            'id'=>'required|integer|exists:zones'
         ]);
 
         return Zone::find($request->id)->buildings;

@@ -79,6 +79,8 @@ class TeklaFilesController extends Controller
                 'project_id'    => $request->contract_id,
                 'created_by'    => auth()->id(),
             ]);
+
+
             $zone = Zone::where([
                 ['job_id', '=', $job->id],
                 ['name'  , '=', $request->zone_name],
@@ -95,6 +97,7 @@ class TeklaFilesController extends Controller
                 'name'          => $request->building_name,
                 'created_by'    => auth()->id()
             ]);
+
             $fileExists = TeklaFile::where('building_id',$building->id)->latest()->first();
             if($fileExists){
                 throw new \Exception("Building assembly list has been uploaded before");
@@ -107,6 +110,9 @@ class TeklaFilesController extends Controller
                 'created_by'        => auth()->id()
             ]);
             $dataFile->save();
+
+
+
             for($index = 5;$index < count($excelData[0])-1;$index++){
                 $row = $excelData[0][$index];
                 if(empty($row)){
@@ -152,15 +158,15 @@ class TeklaFilesController extends Controller
                     'length'            => $length,
                     'area'              => $area,
                     'weight'            => $weight,
+                    'is_galvanized'     => $isGalvanized,
+                    'is_painted'        => $isPainted,
                     'created_by'        => auth()->id()
                 ]);
-                $markBarcode = $building->id.'-'.$name;
                 for($i=1;$i<=$quantity;$i++){
+                    $nextID = Piece::max('id')+1;
                     Piece::create([
                         'file_id'       => $dataFile->id,
-                        'barcode'       => $markBarcode.'-'.$i,
-                        'is_galvanized' => $isGalvanized,
-                        'is_painted'    => $isPainted,
+                        'barcode'       => 'PM'.str_pad($nextID,10,'0',STR_PAD_LEFT),
                         'mark_id'       => $pieceMark->id,
                         'created_by'    => auth()->id()
                     ]);
@@ -168,6 +174,8 @@ class TeklaFilesController extends Controller
                 $dataFile->is_imported = true;
                 $dataFile->save();
             }
+
+
             DB::commit();
             return back()->with('success_msg','Data File Has Been Uploaded Successfully');
         }catch (\Exception $e){
