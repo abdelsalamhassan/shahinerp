@@ -15,19 +15,57 @@ use Modules\Finance\Entities\Custody;
 use Modules\Finance\Entities\CustodyInvoice;
 use Modules\Finance\Entities\CustodyType;
 use NumberToWords\NumberToWords;
+use Yajra\DataTables\Facades\DataTables;
 
 class CustodyController extends Controller
 {
 
     public function index()
     {
-        if (!Auth::user()->hasPermission('Custody Custodies ', 'Read') && !Auth::user()->hasPermission('Custody Invoices', 'Create')) {
+        if (!Auth::user()->hasPermission('Custody Custodies ', 'Read') && !Auth::user()->hasPermission('Custody Custodies', 'Create')) {
             abort(403);
         }
         $pageTitle = __('العهد');
-        $custodies  = Custody::with('invoices','custodyType','custodian')->get();
+        $custodies  = Custody::with('invoices','custodyType','custodian','user');
         $custodians = Custodian::all();
         $custodyTpes = CustodyType::all();
+        if(request()->ajax()){
+            return DataTables::of($custodies)
+                ->addColumn('total_invoice_price', function ($custody){
+                    return $custody->invoices->sum('total_price');
+                })
+                ->addColumn('diffPrice', function ($custody){
+                    return $custody->total_price - $custody->invoices->sum('total_price');
+                })
+                ->addColumn('tbl_options' , function ($custody){
+                    return '
+                            <a href=" '.route('custodies.show',$custody->id).' " target="_blank">
+                                <button class="btn btn-default btn-icon-anim btn-square btn-xsm"> <i class="fa fa-folder-open"></i> </button>
+                            </a>
+                            '.($custody->custody_attachment?'
+                            <a href="'.route('custodies.download',$custody->id).'" target="_blank">
+                                <button class="btn btn-default btn-icon-anim btn-square btn-xsm">  <i class="fa fa-download"></i>  </button>
+                            </a>
+                            ':'').'
+                            <a href="'.route('custodies.print',$custody->id).'" target="_blank">
+                                <button class="btn btn-default btn-icon-anim btn-square btn-xsm"> <i class="fa fa-print"></i>  </button>
+                            </a>'.((!$custody->is_saved)?'
+                            <a href="'.route('custodies.edit',$custody->id).'">
+                                <button class="btn btn-success btn-icon-anim btn-square btn-xsm"><i class="fa fa-pencil"></i> </button>
+                            </a>
+                            <form class="inline-block frm_del_vClassification" method="post"
+                                  action="'.route('custodies.destroy',$custody->id).'">'
+                                .csrf_field()
+                                .method_field('Delete').'
+                                <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit"> <i class="fa fa-trash"></i>
+                                </button>
+                            </form>':''
+                        );
+                })
+                ->rawColumns(['tbl_options'])
+                ->addIndexColumn()
+                ->make(true);
+        }
         return view('finance::custodies.index',compact('pageTitle','custodies','custodians','custodyTpes'));
     }
 
@@ -79,6 +117,9 @@ class CustodyController extends Controller
 
     public function show(Custody $custody)
     {
+        if (!Auth::user()->hasPermission('Custody Custodies ', 'Read')) {
+            abort(403);
+        }
         $pageTitle = ' إضافة فواتير للبيان رقم : '.$custody->custody_number;
         $invoices = CustodyInvoice::where('custody_id' , $custody->id)->get();
         $total_invoice_price = $custody->invoices()->sum('total_price');
@@ -87,7 +128,9 @@ class CustodyController extends Controller
 
     public function addCustodyInvoice(Request $request ,Custody $custody)
     {
-
+        if (!Auth::user()->hasPermission('Custody Custodies', 'Create')) {
+            abort(403);
+        }
        $request->validate([
            'invoice_number'      => 'required|string',
 //           'invoice_description' => 'required|string',
@@ -132,7 +175,9 @@ class CustodyController extends Controller
 
     public function deleteInvoice(CustodyInvoice $invoice)
     {
-
+        if (!Auth::user()->hasPermission('Custody Custodies', 'Delete') && !$invoice->custody->is_saved) {
+            abort(403);
+        }
         if ( $invoice->delete())
         {
             return back()->with('success_msg', 'تمت عملية الحذف بنجاح');
@@ -144,6 +189,9 @@ class CustodyController extends Controller
 
     public function downloadCustodyAttachment(Custody $custody)
     {
+        if (!Auth::user()->hasPermission('Custody Custodies', 'Read')) {
+            abort(403);
+        }
         if ($custody->custody_attachment) {
             return Storage::download($custody->custody_attachment);
         } else {
@@ -154,6 +202,10 @@ class CustodyController extends Controller
 
     public function saveCustody(Request $request , Custody $custody)
     {
+
+        if (!Auth::user()->hasPermission('Custody Custodies', 'Create')) {
+            abort(403);
+        }
         $request->validate([
             'invoice_notes' => 'string|nullable',
         ]);
@@ -183,6 +235,12 @@ class CustodyController extends Controller
 
     public function accountApproval( Request $request , Custody $custody)
     {
+        if (!Auth::user()->hasPermission('Custody Custodies', 'Create')) {
+            abort(403);
+        }
+        if (!($custody->is_saved && ( ((!$custody->is_accounting_approved) && Auth::user()->hasPermission('Custody Custodies Account Approval', 'Update') )))) {
+            abort(403);
+        }
 
         $request->validate([
             'is_accounting_approved' => 'required|boolean',
@@ -217,7 +275,10 @@ class CustodyController extends Controller
 
     public function printCustody(Custody $custody)
     {
-//        $custodies  = Custody::with('invoices','custodyType','custodian')->where('id' , $custody->id)->get();
+        if (!Auth::user()->hasPermission('Custody Custodies', 'Read')) {
+            abort(403);
+        }
+      //        $custodies  = Custody::with('invoices','custodyType','custodian')->where('id' , $custody->id)->get();
         $invoices = CustodyInvoice::where('custody_id' , $custody->id)->with('custody')->get();
         $totalprice = $invoices->sum('total_price');
 
@@ -230,12 +291,18 @@ class CustodyController extends Controller
 
     public function edit(Custody $custody)
     {
+        if (!Auth::user()->hasPermission('Custody Custodies', 'Update')) {
+            abort(403);
+        }
         $pageTitle = 'تعديل بيان';
         return view('finance::custodies.edit',compact('pageTitle','custody'));
     }
 
     public function update(Request $request,Custody $custody)
     {
+        if (!Auth::user()->hasPermission('Custody Custodies', 'Update')) {
+            abort(403);
+        }
         $request->validate([
             'custodian'          => 'required|string',
             'custody_type'       =>'required|string',
@@ -273,6 +340,9 @@ class CustodyController extends Controller
 
     public function destroy(Custody $custody)
     {
+        if (!Auth::user()->hasPermission('Custody Custodies', 'Delete')) {
+            abort(403);
+        }
        if ($custody->is_save)
        {
            return back()->withErrors(['error_msg' => 'لا يمكن حذف بيان تم حفظه']);

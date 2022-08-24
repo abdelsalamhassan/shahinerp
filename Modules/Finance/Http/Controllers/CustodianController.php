@@ -5,6 +5,7 @@ namespace Modules\Finance\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Modules\Finance\Entities\Custodian;
 
 class CustodianController extends Controller
@@ -15,6 +16,9 @@ class CustodianController extends Controller
      */
     public function index()
     {
+        if (!Auth::user()->hasPermission('Custody Custodian ', 'Read') && !Auth::user()->hasPermission('Custody Custodian', 'Create')) {
+            abort(403);
+        }
         $pageTitle  = 'Custodians';
         $custodians = Custodian::all();
         return view('finance::custodians.index',compact('pageTitle','custodians'));
@@ -36,6 +40,9 @@ class CustodianController extends Controller
      */
     public function store(Request $request)
     {
+        if (!Auth::user()->hasPermission('Custody Custodian', 'Create')) {
+            abort(403);
+        }
         $request->validate([
             'employee_number'    => 'sometimes|required|string',
             'custodian_name_ar'  => 'required|string',
@@ -73,6 +80,9 @@ class CustodianController extends Controller
      */
     public function edit(Custodian $custodian)
     {
+        if (!Auth::user()->hasPermission('Custody Custodian', 'Update')) {
+            abort(403);
+        }
         $pageTitle = "Edit Custodian";
         return view('finance::custodians.edit',compact('pageTitle','custodian'));
     }
@@ -85,7 +95,9 @@ class CustodianController extends Controller
      */
     public function update(Request $request, Custodian $custodian)
     {
-
+        if (!Auth::user()->hasPermission('Custody Custodian', 'Update')) {
+            abort(403);
+        }
         $request->validate([
             'employee_number'    => 'sometimes|required|string',
             'custodian_name_ar'  => 'required|string',
