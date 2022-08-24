@@ -1,0 +1,10 @@
+{
+    "Einvoice": true,
+    "KitchenInventory": true,
+    "Maintenance": true,
+    "Management": true,
+    "Production": true,
+    "Strumis": true,
+    "Urgent": true,
+    "Vms": true
+}

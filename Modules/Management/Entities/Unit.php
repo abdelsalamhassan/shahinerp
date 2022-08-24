@@ -5,7 +5,7 @@ namespace Modules\Management\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class unit extends Model
+class Unit extends Model
 {
     use SoftDeletes;
     protected $fillable = ['unit_name','module_id'];
