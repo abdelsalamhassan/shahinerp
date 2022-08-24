@@ -56,7 +56,7 @@
                     <div class="panel-body">
                         <div class="table-wrap">
                             <div class="table-responsive">
-                                <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
+                                <table id="pieces_table" class="table table-condensed table-hover table-bordered display txt-center" >
                                     <thead class="bg-primary txt-light">
                                     <tr>
                                         <th>#</th>
@@ -70,6 +70,8 @@
                                         <th>length</th>
                                         <th>area</th>
                                         <th>weight</th>
+
+                                        <th>{{__('Return QC')}}</th>
 
                                         <th>Created By</th>
                                         <th>Created At</th>
@@ -91,6 +93,8 @@
                                             <td>{{$piecesRetrieve->piece->mark->length}}</td>
                                             <td>{{$piecesRetrieve->piece->mark->area}}</td>
                                             <td>{{$piecesRetrieve->piece->mark->weight}}</td>
+
+                                            <td> </td>
 
                                             <td>{{$piecesRetrieve->deliver->user->name}}</td>
 
@@ -158,11 +162,204 @@
         </div>
     </div>
     <!-- /DataTable Row -->
+
+
+    @include('production::pieces.qcInspectionModal')
+
 @endsection
 
 @section('addScripts')
     <script>
+        /*
+        function reloadPiecetable(piece){
+            //Return
+            let returnArray = getReturnStatus(piece);
+            $('table#piece_table tbody tr:eq(25) td').html(returnArray[0]);
+            $('table#piece_table tbody tr:eq(26) td').html(returnArray[1]);
+
+            $('table#piece_table').removeClass('hide').slideDown('slow');
+        }
+        */
+
+        /*
+
+        function getReturnStatus(piece) {
+            let fieldsArr = [];
+
+            if (piece.return_date) {
+                fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
+                   title="Returned At ${piece.return_date} By: ${piece.return_user ? piece.return_user.name : ''}"></i>`)
+            } else if (piece.delivery_qc_status_id == 1 && !piece.return_date) {
+                fieldsArr.push(`
+                <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_return_complete">
+                    <i class="fa fa-check"></i>
+                </button>`)
+            } else {
+                fieldsArr.push(`
+                <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                    <i class="fa fa-hourglass-half"></i>
+                </button>`)
+            }
+
+            //Return QC check
+            if (piece.return_qc_status_id === null) {
+                fieldsArr.push(piece.return_date && piece.return_by ? `
+                <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_return_qc">
+                    <i class="fa fa-check"></i>
+                </button>` : `
+                <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                    <i class="fa fa-hourglass-half"></i>
+                </button>`)
+            } else if (piece.return_qc_status_id == 1) {
+                fieldsArr.push(piece.return_by ? `
+                <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_return_qc">
+                    <i class="fa fa-check"></i>
+                </button>` : `
+                <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                    <i class="fa fa-check-circle "></i>
+                </button>`)
+            } else if (piece.return_qc_status_id == 2) {
+                fieldsArr.push(`<i class="fa fa-times-circle fa-2x text-danger"
+                   title="QC Rejected at ${piece.return_qc_date}, by ${piece.return_qc_inspector.name}, Notes : ${piece.return_qc_note}"></i>`)
+            } else if (piece.return_qc_status_id == 3) {
+                fieldsArr.push(`
+                <button data-piece_id="${piece.id}" class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_return_qc"
+                        title="QC put piece Onhold at ${piece.return_qc_date}, by ${piece.return_qc_inspector.name}, Notes : ${piece.return_qc_note}">
+                    <i class="fa fa-pause"></i>
+                </button>`)
+            } else if (piece.return_qc_status_id == 4) {
+                fieldsArr.push(`
+                <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_return_qc"
+                        title="QC returned piece to fitup at ${piece.return_qc_date}, by ${piece.return_qc_inspector.name}, Notes : ${piece.return_qc_note}"
+                        ${piece.return_date ? '' : 'disabled'}>
+                <i class="fa fa-repeat"></i>
+                </button>`)
+            }
+            return fieldsArr;
+        }
+        */
+
         $(document).ready(function(){
+            /*
+            $('body').on('click', 'button.btn_return_complete', function () {
+                let actionType  = '';
+                let piece_id    = $(this).data('piece_id');
+                if ($(this).hasClass('btn_return_complete')) {
+                    actionType = 'return';
+                }
+                let dataObject = {
+                    id      : piece_id,
+                    action  : actionType
+                }
+
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url:  "",
+                    dataType: 'json',
+                    type: 'POST',
+                    data: dataObject,
+                    beforeSend: function () {
+                        blockElement($('body'));
+                    },
+                    success: function (data) {
+                        if (data.success) {
+                            showSuccess("Success", data.message);
+                            if($('#pieces_table').length===1){
+                                reloadPiecesTable($('#pieces_table').DataTable(), data.building, data.pieces, data.status);
+                            }else if($('#piece_table').length===1){
+                                reloadPiecetable(data.pieces[0])
+                            }
+                        } else {
+                            showError("Error", data.message);
+                        }
+                    },
+                    error: function () {
+                        showError('error', 'Unexpected error occurred');
+                    },
+                    complete: function () {
+                        $('body').unblock();
+                    }
+                });
+            }
+            */
+
+            /*
+            $('body').on('click','button.btn_return_qc', function () {
+                let actionType = '';
+                let piece_id = $(this).data('piece_id');
+                if ($(this).hasClass('btn_return_qc')) {
+                    actionType = 'return';
+                }
+                $('input#inscpect_piece_id').val(piece_id);
+                $('input#inscpect_action').val(actionType);
+                $('div#piece_qc_inspection_modal').modal();
+            });
+            */
+
+            /*
+            $('button#btn_submit_inspect_action').click(function () {
+                let dataObj = {
+                    id: $('input#inscpect_piece_id').val(),
+                    action: $('input#inscpect_action').val(),
+                    inspection: $('select#sel_inspect_status').val(),
+                    qc_status_notes: $('#qc_status_notes').val()
+                };
+
+                /*
+                if($('#piece_table').length===0){
+                    dataObj.status_id   = localStorage.getItem('status_id')
+                }
+                */
+            /*
+
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: " ",
+                    dataType: 'json',
+                    type: 'POST',
+                    data: dataObj,
+                    beforeSend: function () {
+                        blockElement($('div#piece_qc_inspection_modal'));
+                    },
+                    success: function (data) {
+                        if (data.success) {
+                            showSuccess("Success", data.message);
+                            $('input#inscpect_piece_id').val('');
+                            $('input#inscpect_action').val('');
+                            $('#qc_status_notes').val('');
+                            $('select#sel_inspect_status').val('1').trigger('change');
+                            $('div#piece_qc_inspection_modal').modal('hide');
+
+                            if($('#pieces_table').length===1){
+                                reloadPiecesTable($('#pieces_table').DataTable(), data.building, data.pieces, data.status);
+                            }
+                            */
+                            /*
+                            else if($('#piece_table').length===1){
+                                reloadPiecetable(data.pieces[0])
+                            }
+                            */
+
+                            /*
+                        }
+                    },
+                    error: function () {
+                        showError('error', 'Unexpected error occurred');
+                    },
+                    complete: function () {
+                        $('div#piece_qc_inspection_modal').unblock();
+                    }
+                });
+
+            });
+            */
+
+
+
             $('button.frm_del_vtype_submit').click(function(){
                 var clickedButton = $(this);
                 swal({
@@ -257,5 +454,7 @@
                 $('input#chk_all_pieces').prop('checked', !$('input.chk_retrieve_piece:not(:checked)').length);
             });
         });
+
+
     </script>
 @endsection

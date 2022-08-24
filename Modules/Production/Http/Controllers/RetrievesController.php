@@ -259,7 +259,7 @@ class RetrievesController extends Controller
         }
 
         if($retrieve->saved_at){
-            return back()->with(["error" => "Retrieve has already been saved before"]);
+            return back()->with(["error" => "Retrieve has been saved already"]);
         }
 
         $retrieve->load('piecesRetrieves.piece.mark');
@@ -284,4 +284,7 @@ class RetrievesController extends Controller
             return back()->with(['success_msg' => 'Retrieve has been Saved successfully']);
         }
     }
+
+
+
 }

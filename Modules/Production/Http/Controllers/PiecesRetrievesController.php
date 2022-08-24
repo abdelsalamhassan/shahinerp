@@ -22,8 +22,9 @@ class PiecesRetrievesController extends Controller
     public function index(Retrieve $retrieve)
     {
         $pageTitle      = 'PiecesRetrieves';
-        $retrieve->load(['job.deliveries','piecesRetrieves']);
-        return view('production::piecesRetrieves.index',compact('pageTitle','retrieve'));
+        $retrieve->load(['job.deliveries','piecesRetrieves','piecesRetrieves.piece.returnQcStatus']);
+        $qc_statuses   = $retrieve->piecesRetrieves()->with('piece.returnQcStatus')->get();
+        return view('production::piecesRetrieves.index',compact('pageTitle','retrieve','qc_statuses'));
     }
 
     /**
@@ -107,6 +108,7 @@ class PiecesRetrievesController extends Controller
 
     }
 
+
     public function getDeliveryPieces(Request $request)
     {
         $request->validate([
@@ -119,6 +121,78 @@ class PiecesRetrievesController extends Controller
                 })->get();
         return response()->json($pieces);
     }
+
+
+    /*
+    public function completeQCAction(Request $request)
+    {
+        $request->validate([
+            'piece_id'                => 'required|integer|exists:pieces,id',
+            //'status_id'         => 'nullable|integer|exists:statuses,id',
+            'action'            => [
+                'required',
+                'string',
+                Rule::in(['return'])
+            ],
+            'inspection'        => 'required|integer|exists:qc_statuses,id',
+            'qc_status_notes'   => 'nullable|string'
+        ]);
+        $data=[
+            'success'   => true,
+            'message'   => 'Action completed successfully'
+        ];
+        $piece = Piece::with('mark')->find($request->piece_id);
+       // $pieces = $pieceRetrieve->with('piece.mark')->get();
+        if($request->action){
+                if (!Auth::user()->hasPermission('Return QC', 'Update')) {
+                    abort(403);
+                }
+                if($piece->return_date){
+                    $piece->return_qc_status_id  = $request->inspection;
+                   //$piece->return_qc_date       = Carbon::now()->toDateTimeString();
+                    $piece->return_qc_by         = Auth::id();
+                    $piece->return_qc_note       = $request->qc_status_notes;
+                    if ($request->inspection==1){
+                       // $piece->status_id                       = Status::where('name','Fit-Up')->first()->id;
+                        $piece->fit_up_date                     = null;
+                        $piece->fit_up_by                       = null;
+                        $piece->fit_up_qc_status_id             = null;
+                        $piece->welding_date                    = null;
+                        $piece->welding_by                      = null;
+                        $piece->welding_qc_status_id            = null;
+                        $piece->galvanize_send_date             = null;
+                        $piece->galvanize_send_by               = null;
+                        $piece->galvanize_send_qc_status_id     = null;
+                        $piece->galvanize_receive_date          = null;
+                        $piece->galvanize_receive_by            = null;
+                        $piece->galvanize_receive_qc_status_id  = null;
+                        $piece->paint_date                      = null;
+                        $piece->paint_by                        = null;
+                        $piece->paint_qc_status_id              = null;
+                        $piece->shipping_date                   = null;
+                        $piece->shipping_by                     = null;
+                        $piece->delivery_date                   = null;
+                        $piece->delivery_by                     = null;
+                        $piece->delivery_qc_status_id           = null;
+                        $piece->return_by                       = null;
+                        $piece->return_qc_status_id             = null;
+                    }else if($request->inspection==4){
+                        $piece->return_date = null;
+                        $piece->return_by   = null;
+                    }
+                }else{
+                    $data=[
+                        'success'   => false,
+                        'message'   => 'Incorrect action performed'
+                    ];
+                }
+        }
+        if($data['success']){
+            $data['success'] = $piece->save();
+        }
+        return response()->json($data);
+    }
+    */
 
 
 }
