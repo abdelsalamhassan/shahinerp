@@ -43,20 +43,19 @@ class DeliveryController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'delivery_date'        => 'required|date' ,
+            'delivery_date'        => 'required|date|before_or_equal:today',
             'delivery_note_number' => 'required|integer',
-            'departure_date'       => 'required|date' ,
             'job_id'               => 'required|integer|exists:jobs,id',
             'vehicle_id'           => 'required|integer|exists:vehicles,id',
             'driver_id'            => 'required|integer|exists:vehicle_drivers,id' ,
-            'arrival_date'         => 'required|date' ,
-            'departure_km'         => 'required|integer' ,
-            'arrival_km'           => 'required|integer' ,
+            'departure_date'       => 'required|date|before_or_equal:now',
+            'arrival_date'         => 'required|date|after:departure_date',
+            'departure_km'         => 'required|integer',
+            'arrival_km'           => 'required|integer|gt:departure_km',
             'delivery_note_file'   => 'required|file',
             'notes'                => 'nullable|string',
-            'weight_onload'        => 'required|double' ,
-            'weight_noload'        => 'required|double' ,
-            'expected_weight'      => 'required|double' ,
+            'weight_noload'        => 'required|numeric|min:1' ,
+            'weight_onload'        => 'required|numeric|min:1|gt:weight_noload'
         ]);
 
         $filePath = $request->file('delivery_note_file')->store('production/deliveries/delivery_note_file');

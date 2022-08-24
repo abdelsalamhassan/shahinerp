@@ -582,6 +582,7 @@ $(document).ready(function(){
         }
         a.document.write('</body></html>');
         a.document.close();
+        a.onafterprint = window.close;
         a.print();
     });
 

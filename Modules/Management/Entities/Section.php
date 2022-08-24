@@ -5,7 +5,7 @@ namespace Modules\Management\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
-class section extends Model
+class Section extends Model
 {
     use SoftDeletes;
     protected $fillable = ['section_name','page_id'];
