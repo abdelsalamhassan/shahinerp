@@ -137,9 +137,9 @@
                                     <tr>
                                         <th>#</th>
                                         <th>{{__('رقم الفاتورة ')}}</th>
-                                        <th>{{__('وصف الفاتورة ')}}</th>
-                                        <th>{{__('تاريخ الفاتورة ')}}</th>
+{{--                                        <th>{{__('وصف الفاتورة ')}}</th>--}}
                                         <th>{{__('المورد')}}</th>
+                                        <th>{{__('تاريخ الفاتورة ')}}</th>
                                         <th>{{__('إجمالى سعر الفاتورة ')}}</th>
                                         <th>{{__('أضيف بواسطة ')}}</th>
                                         <th>{{__('الخيارات')}}</th>
@@ -151,9 +151,9 @@
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
                                             <td>{{$invoice->invoice_number}}</td>
-                                            <td>{{$invoice->invoice_description}}</td>
-                                            <td>{{$invoice->invoice_date}}</td>
+{{--                                            <td>{{$invoice->invoice_description}}</td>--}}
                                             <td>{{$invoice->supplier}}</td>
+                                            <td>{{$invoice->invoice_date}}</td>
                                             <td>{{$invoice->total_price}}</td>
                                             <td>{{$invoice->user->name}}</td>
 

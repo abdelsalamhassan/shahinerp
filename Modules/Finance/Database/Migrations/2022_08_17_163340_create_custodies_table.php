@@ -22,6 +22,7 @@ class CreateCustodiesTable extends Migration
             $table->date('custody_date');
             $table->decimal('total_price',19,4);
             $table->text('custody_attachment')->nullable()->default(null);
+            $table->text('pr_attachment')->nullable()->default(null);
             $table->text('custody_notes')->nullable()->default(null);
 
             $table->integer('added_by')->unsigned()->nullable()->default(null);

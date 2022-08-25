@@ -70,14 +70,18 @@
 				<tr>
 					<th style="width:180px;direction: rtl;text-align:right;"><span>صاحب العهدة / Receiver</span></th>
 					<td style="width:170px;text-align:center; font-weight: bold;"><span>{{$custody->custodian->custodian_name_ar}}</span></td>
+					<td style="width:170px;"><span></span></td>
+
 				</tr>
 				<tr>
 					<th style="width:180px;direction: rtl;text-align:right;"><span>المحاسب / Accountant</span></th>
-					<td><span></span></td>
+					<td style="width:170px;text-align:center; font-weight: bold;"><span>{{$custody->accountant->name}}</span></td>
+					<td style="width:170px;"><span></span></td>
 				</tr>
 				<tr>
 					<th style="width:180px;direction: rtl;text-align:right;"><span>يعتمد المدير / Manager Approval</span></th>
-					<td><span></span></td>
+					<td style="width:170px;text-align:center; font-weight: bold;"><span>Wael Sayed</span></td>
+					<td style="width:170px;"><span></span></td>
 				</tr>
 			</table>
 		</article>

@@ -65,7 +65,7 @@
                                             <input name="total_price" id="total_price" type="text" class="form-control input-sm" value="{{ old('total_price') }}" required>
                                         </div>
                                         <div class="form-group col-md-4">
-                                            <label class="control-label mb-10 text-left">{{__('إضافة مرفق')}}</label>
+                                            <label class="control-label mb-10 text-left">{{__('إضافة مرفق الفواتير ')}}</label>
                                             <div class="fileinput fileinput-new input-group" data-provides="fileinput">
                                                 <div class="form-control" data-trigger="fileinput"><i
                                                         class="glyphicon glyphicon-file fileinput-exists"></i> <span
@@ -76,6 +76,24 @@
                                                         class="fileinput-new btn-text">{{__('vms::vehicle.choose_file')}}</span> <span
                                                         class="fileinput-exists btn-text">{{__('vms::vehicle.change')}}</span>
                                                     <input type="file" name="custody_attachment" id="custody_attachment">
+                                                </span><a href="#"
+                                                          class="input-group-addon btn btn-danger btn-anim fileinput-exists"
+                                                          data-dismiss="fileinput"><i class="fa fa-trash"></i><span
+                                                        class="btn-text">{{__('vms::vehicle.delete')}}</span></a>
+                                            </div>
+                                        </div>
+                                        <div class="form-group col-md-4">
+                                            <label class="control-label mb-10 text-left">{{__(' إضافة مرفق أمر الشراء ')}}</label>
+                                            <div class="fileinput fileinput-new input-group" data-provides="fileinput">
+                                                <div class="form-control" data-trigger="fileinput"><i
+                                                        class="glyphicon glyphicon-file fileinput-exists"></i> <span
+                                                        class="fileinput-filename"></span></div>
+                                                <span
+                                                    class="input-group-addon fileupload btn btn-default btn-anim btn-file"><i
+                                                        class="fa fa-upload"></i> <span
+                                                        class="fileinput-new btn-text">{{__('vms::vehicle.choose_file')}}</span> <span
+                                                        class="fileinput-exists btn-text">{{__('vms::vehicle.change')}}</span>
+                                                    <input type="file" name="pr_attachment" id="pr_attachment">
                                                 </span><a href="#"
                                                           class="input-group-addon btn btn-danger btn-anim fileinput-exists"
                                                           data-dismiss="fileinput"><i class="fa fa-trash"></i><span
@@ -133,6 +151,7 @@
                                         <th>{{__('تاريخ البيان')}}</th>
                                         <th>{{__('الملاحظات ')}}</th>
                                         <th>{{__('أضيف بواسطة ')}}</th>
+                                        <th>{{__(' حالة الييان ')}}</th>
                                         <th>{{__('الخيارات')}}</th>
 
                                     </tr>
@@ -282,6 +301,7 @@
                     {data: 'custody_date', name: 'custody_date'},
                     {data: 'custody_notes', name: 'custody_notes'},
                     {data: 'user.name', name: 'user.name'},
+                    {data: 'status', name: 'status'},
                     {data: 'tbl_options', name: 'tbl_options'}
                 ],
                 order: [[ 1, "desc" ]]

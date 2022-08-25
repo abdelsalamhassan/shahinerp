@@ -37,6 +37,19 @@ class CustodyController extends Controller
                 ->addColumn('diffPrice', function ($custody){
                     return $custody->total_price - $custody->invoices->sum('total_price');
                 })
+                ->addColumn('status', function ($custody){
+                    if ($custody->is_saved)
+                    {
+                        return ' بإنتظار موافقة المالية' ;
+                    }
+                    else if ($custody->is_accounting_approved)
+                    {
+                        return 'مغلق';
+                    }else
+                    {
+                        return 'تحت الإنشاء';
+                    }
+                })
                 ->addColumn('tbl_options' , function ($custody){
                     return '
                             <a href=" '.route('custodies.show',$custody->id).' " target="_blank">
@@ -44,7 +57,12 @@ class CustodyController extends Controller
                             </a>
                             '.($custody->custody_attachment?'
                             <a href="'.route('custodies.download',$custody->id).'" target="_blank">
-                                <button class="btn btn-default btn-icon-anim btn-square btn-xsm">  <i class="fa fa-download"></i>  </button>
+                                <button class="btn btn-default btn-icon-anim btn-square btn-xsm" title="Download Custody Attachment">  <i class="fa fa-download" ></i>  </button>
+                            </a>
+                            ':'').'
+                            '.($custody->pr_attachment?'
+                            <a href="'.route('custodies.downloadPR',$custody->id).'" target="_blank">
+                                <button class="btn btn-default btn-icon-anim btn-square btn-xsm" title="Download PR">  <i class="fa fa-download" ></i>  </button>
                             </a>
                             ':'').'
                             <a href="'.route('custodies.print',$custody->id).'" target="_blank">
@@ -85,7 +103,8 @@ class CustodyController extends Controller
            'custody_type_id'             =>'required|integer|exists:custody_types,id',
            'custody_date'               => 'required|date|before:tomorrow',
            'total_price'                => 'required|numeric|min:0.0001',
-           'custody_attachment'         => 'sometimes|required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
+           'custody_attachment'         => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
+           'pr_attachment'              => 'sometimes|required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
            'custody_notes'              => 'string|nullable',
        ]);
 
@@ -101,9 +120,11 @@ class CustodyController extends Controller
             $custody->custody_notes             = $request->custody_notes;
             $custody->added_by                  = Auth::id();
 
-            if ($request->hasFile('custody_attachment')){
-                $filePath = $request->file('custody_attachment')->store('public/custodies');
-                $custody->custody_attachment =  $filePath;
+            if ($request->hasFile('custody_attachment') && $request->hasFile('pr_attachment')){
+                $filePath1 = $request->file('custody_attachment')->store('public/custodies/custodyInvoices');
+                $filePath2 = $request->file('pr_attachment')->store('public/custodies/purchaseOrder');
+                $custody->custody_attachment =  $filePath1;
+                $custody->pr_attachment =  $filePath2;
             }
             if ($custody->save()) {
                 return redirect(url('/finance/custodies/'.$custody->id))->with('success_msg', 'تمت عملية إضافة البيان بنجاح');
@@ -122,6 +143,7 @@ class CustodyController extends Controller
         }
         $pageTitle = ' إضافة فواتير للبيان رقم : '.$custody->custody_number;
         $invoices = CustodyInvoice::where('custody_id' , $custody->id)->get();
+
         $total_invoice_price = $custody->invoices()->sum('total_price');
         return view('finance::custodies.show',compact('pageTitle','custody','invoices','total_invoice_price'));
     }
@@ -199,6 +221,18 @@ class CustodyController extends Controller
         }
 
     }
+    public function downloadPRAttachment(Custody $custody)
+    {
+        if (!Auth::user()->hasPermission('Custody Custodies', 'Read')) {
+            abort(403);
+        }
+        if ($custody->pr_attachment) {
+            return Storage::download($custody->pr_attachment);
+        } else {
+            return back()->withErrors(['error_msg' => ' لم يتم رفع أى ملفات لهذا البيان . ']);
+        }
+
+    }
 
     public function saveCustody(Request $request , Custody $custody)
     {
@@ -220,7 +254,6 @@ class CustodyController extends Controller
             $custody->is_saved       = true;
             $custody->saved_by       = Auth::user()->id;
             $custody->saved_at       = date('Y-m-d H:i:s');
-            $custody->price_in_words = $request->price_in_words;
             $custody->custody_notes  = $request->custody_notes;
 
             if ($custody->save()) {
