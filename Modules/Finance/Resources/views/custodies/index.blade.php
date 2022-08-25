@@ -36,7 +36,7 @@
                                                    class="form-control input-sm" value="{{ old('additional_custody_number') }}">
                                         </div>
                                         <div class="form-group col-md-4">
-                                            <label class="control-label mb-10 text-left">{{__('Choose Custodian')}} </label>
+                                            <label class="control-label mb-10 text-left">{{__('أمين العهدة ')}} </label>
                                             <select name="custodian_id"  required class="select2" style="direction: ltr">
                                                 <option value=""></option>
                                                 @foreach ($custodians as $custodian)
@@ -45,7 +45,7 @@
                                             </select>
                                         </div>
                                         <div class="form-group col-md-4">
-                                            <label class="control-label mb-10 text-left">{{__('Choose Custody Type')}} </label>
+                                            <label class="control-label mb-10 text-left">{{__('نوع العهدة')}} </label>
                                             <select name="custody_type_id"  required class="select2" style="direction: ltr">
                                                 <option value=""></option>
                                                 @foreach ($custodyTpes as $custodyTpe)

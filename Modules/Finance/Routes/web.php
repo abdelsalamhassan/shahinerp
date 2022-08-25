@@ -11,7 +11,7 @@
 |
 */
 
-Route::prefix('finance')->group(function() {
+Route::prefix('finance')->middleware(['auth', 'isActive'])->group(function() {
 
     Route::get('/', 'FinanceController@index');
 
