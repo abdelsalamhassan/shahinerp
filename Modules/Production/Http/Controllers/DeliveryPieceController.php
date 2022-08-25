@@ -28,9 +28,9 @@ class DeliveryPieceController extends Controller
     {
         $delivery->load('job.zones','pieces.mark','job.contract');
         $pageTitle  = 'Deliveries Pieces';
+        $qc_statuses = QcStatus::all();
 
-        return view('production::deliveries.pieces' , compact('pageTitle' , 'delivery'));
-
+        return view('production::deliveries.pieces' , compact('pageTitle' , 'delivery','qc_statuses'));
     }
 
     /**
@@ -109,15 +109,16 @@ class DeliveryPieceController extends Controller
      * @param int $id
      * @return Response
      */
-    public function editQcStatus($id)
-    {
-        $pageTitle  = "Edit Piece Status";
-        $delivery   = Delivery::findOrFail($id);
-        $status     = QcStatus::get();
+    // public function editQcStatus($id)
+    // {
+    //     $pageTitle  = "Edit Piece Status";
+    //     // $delivery   = Delivery::findOrFail($id);
+    //     $piece      = Piece::findOrFail($id);
+    //     $status     = QcStatus::get();
    
 
-        return view('production::deliveries.editQcStatus' , compact('pageTitle' ,'status' , 'delivery'));
-    }
+    //     return view('production::deliveries.editQcStatus' , compact('pageTitle' ,'status' , 'piece'));
+    // }
 
     /**
      * Update the specified resource in storage.
@@ -125,24 +126,31 @@ class DeliveryPieceController extends Controller
      * @param int $id
      * @return Response
      */
-    public function updatePiecesStatus(Request $request, Delivery $delivery)
-    {
+    // public function updatePiecesStatus(Request $request, Piece $piece)
+    // {
        
-        $request->validate([
-            'status' => 'required|string',
-            'notes'  =>'required|string'
-        ]);
-        // delivery_qc_status_id  = $request->status;
-        // delivery_notes         = $request->notes;
-        $delivery->pieces()->update([
-            'delivery_qc_status_id' => $request->status,
-            'delivery_notes'        => $request->notes
-        ]); 
-        if($delivery->save())
-        {return redirect()->route('deliveriesPieces.index',$delivery->id)->with(['success_msg'=>'Status has been updated successfully']);}
+    //     $request->validate([
+    //         'status' => 'required|string',
+    //         'notes'  =>'required|string'
+    //     ]);
+    //     // delivery_qc_status_id  = $request->status;
+    //     // delivery_notes         = $request->notes;
+    //     // $delivery->pieces()->update([
+    //     //     'delivery_qc_status_id' => $request->status,
+    //     //     'delivery_notes'        => $request->notes
+    //     // ]); 
+    //     $piece->update([
+    //         'delivery_qc_status_id' => $request->status,
+    //         'delivery_notes'        => $request->notes
+    //     ]); 
+    //     if($piece->save())
+    //     {
+    //         $dv = $piece->deliveries()->latest()->first();
+    //         return redirect()->route('deliveriesPieces.index',$dv->id)->with(['success_msg'=>'Status has been updated successfully']);
+    //     }
         
-        return back()->withErrors(['error'=>'Failed to edit status of piece']);
-    } 
+    //     return back()->withErrors(['error'=>'Failed to edit status of piece']);
+    // } 
 
     /**
      * Remove the specified resource from storage.
