@@ -38,11 +38,11 @@ class CustodyController extends Controller
                     return $custody->total_price - $custody->invoices->sum('total_price');
                 })
                 ->addColumn('status', function ($custody){
-                    if ($custody->is_saved)
+                    if ($custody->is_saved && !$custody->is_accounting_approved)
                     {
                         return ' بإنتظار موافقة المالية' ;
                     }
-                    else if ($custody->is_accounting_approved)
+                    else if ($custody->is_saved && $custody->is_accounting_approved)
                     {
                         return 'مغلق';
                     }else
