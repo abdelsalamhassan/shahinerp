@@ -15,7 +15,6 @@ class Piece extends Model
     use SoftDeletes;
     protected $guarded = [];
 
-
     public function file()
     {
         return $this->belongsTo(TeklaFile::class,'file_id');
@@ -159,7 +158,7 @@ class Piece extends Model
 
     public function deliveries()
     {
-        return $this->belongsTo(Delivery::class)->withTimestamps();
+        return $this->belongsToMany(Delivery::class,'delivery_piece')->withTimestamps();
     }
 
     /******** Return Actions ********/
@@ -190,5 +189,10 @@ class Piece extends Model
 
     public function logs(){
         return $this->hasMany(log::class,'loggable_id');
+    }
+
+    public function piecesRetrieves()
+    {
+        return $this->hasMany(PieceRetrieve::class);
     }
 }

@@ -17,7 +17,7 @@ yarn-error.log
 /public/storage
 /App/Test.php
 /database/factories/TestFactory.php
-/database/seeds/TestsTableSeeder.php
+/database/seeders/TestsTableSeeder.php
 /database/migrations/2020_05_07_183105_create_tests_table.php
 /App/Test.php
 /routes/api.php
