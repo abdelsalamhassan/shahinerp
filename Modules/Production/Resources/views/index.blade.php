@@ -125,8 +125,8 @@
     <!-- /DataTable Row -->
 @stop
 @section('addCustomScripts')
-    <script src="../vendors/bower_components/echarts/dist/echarts-en.min.js"></script>
-    <script src="../vendors/echarts-liquidfill.min.js"></script>
+    <script src="{{asset('vendors/bower_components/echarts/dist/echarts-en.min.js')}}"></script>
+    <script src="{{asset('vendors/echarts-liquidfill.min.js')}}"></script>
     <script>
         var chartColors = {@foreach($colors as $statusName=>$color) {!! '\''.$statusName.'\':\''.$color.'\',' !!} @endforeach}
         var eChart_2 = echarts.init(document.getElementById('e_chart_2'));
