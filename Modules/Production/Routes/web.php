@@ -42,7 +42,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     //</editor-fold>
 
 
-    /* ProfileNames */
+    /* ProfileSizes */
     //<editor-fold>
     Route::get('profileSizes','ProfileSizesController@index')->name('profileSizes.index');
     Route::post('profileSizes','ProfileSizesController@store')->name('profileSizes.store');
@@ -63,29 +63,29 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
 
 
 
-    /* retrieves */
+    /* Retrieves */
     //<editor-fold>
     Route::get('retrieves','RetrievesController@index')->name('retrieves.index');
     Route::post('retrieves','RetrievesController@store')->name('retrieves.store');
     Route::get('retrieves/{retrieve}/edit','RetrievesController@edit')->name('retrieves.edit');
     Route::put('retrieves/{retrieve}','RetrievesController@update')->name('retrieves.update');
-    Route::delete('retrieves/{id}','RetrievesController@destroy')->name('retrieves.delete');
+    Route::delete('retrieves/{retrieve}','RetrievesController@destroy')->name('retrieves.delete');
    // Route::put('/retrieves/{file}/upload','RetrievesController@uploadFile')->name('retrieves.upload');
     Route::get('/retrieves/{file}/download','RetrievesController@downloadFile')->name('retrieves.download');
+    Route::patch('retrieves/save/{retrieve}','RetrievesController@completedSaved')->name('completedSaved');
     //</editor-fold>
 
-
-    /* retrieves */
+    /* PiecesRetrieves */
     //<editor-fold>
-    Route::get('piecesRetrieves/{id}','PiecesRetrievesController@index')->name('piecesRetrieves.index');
-    Route::post('piecesRetrieves/{id}','PiecesRetrievesController@store')->name('piecesRetrieves.store');
-    Route::get('piecesRetrieves/{pieceRetrieve}/edit','PiecesRetrievesController@edit')->name('piecesRetrieves.edit');
-    Route::put('piecesRetrieves/{piecesRetrieve}','PiecesRetrievesController@update')->name('piecesRetrieves.update');
-    Route::delete('piecesRetrieves/{id}','PiecesRetrievesController@destroy')->name('piecesRetrieves.delete');
+    Route::post('piecesRetrieves/deliveryPieces/','PiecesRetrievesController@getDeliveryPieces')->name('delivery.pieces');
+    Route::get('piecesRetrieves/{retrieve}','PiecesRetrievesController@index')->name('piecesRetrieves.index');
+    Route::post('piecesRetrieves/{retrieve}','PiecesRetrievesController@store')->name('piecesRetrieves.store');
+   // Route::get('piecesRetrieves/{pieceRetrieve}/edit','PiecesRetrievesController@edit')->name('piecesRetrieves.edit');
+    Route::put('piecesRetrieves/{pieceRetrieve}','PiecesRetrievesController@update')->name('piecesRetrieves.update');
+    Route::delete('piecesRetrieves/{pieceRetrieve}','PiecesRetrievesController@destroy')->name('piecesRetrieves.delete');
 
 
-
-    //</editor-fold>
+    //</editor-fold>//
 
 
     /*Tekla Files*/
@@ -125,9 +125,18 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::get('/deliveries','DeliveryController@index')->name('deliveries.index');
     Route::post('/deliveries', 'DeliveryController@store')->name('deliveries.store');
     Route::get('/deliveries/{id}', 'DeliveryController@edit')->name('deliveries.edit');
+    Route::post('/saveDelivery/{delivery}', 'DeliveryController@saveDelivery')->name('deliveries.saveDelivery');
     Route::delete('/deliveries/destroy/{id}', 'DeliveryController@destroy')->name('deliveries.destroy');
-    Route::put('/deliveries/update/{id}', 'DeliveryController@update')->name('deliveries.update');
+    Route::put('/deliveries/update/{deliveries}', 'DeliveryController@update')->name('deliveries.update');
     Route::get('deliveries/download/{fileName}','DeliveryController@downloadFile')->name('deliveries.download');
+    Route::get('/deliveriesPieces/{delivery}','DeliveryPieceController@index')->name('deliveriesPieces.index');
+    Route::post('/deliveriesPieces', 'DeliveryPieceController@showPieces')->name('deliveries.showPieces');
+    Route::post('/addDeliveryPieces/{delivery}', 'DeliveryPieceController@store')->name('deliveryPiece.store');
+    Route::delete('/deliveryPiece/{delivery}/destroy/{piece}', 'DeliveryPieceController@destroy')->name('deliveryPiece.destroy');
+
+
+
+
     //</editor-fold>
 
     /* Pieces */

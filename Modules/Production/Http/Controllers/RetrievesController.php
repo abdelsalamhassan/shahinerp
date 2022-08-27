@@ -11,6 +11,7 @@ use Illuminate\Support\Facades\File;
 use Maatwebsite\Excel\Facades\Excel as Excel;
 use Modules\production\Entities\Job;
 use Modules\Production\Entities\Retrieve;
+use Modules\Production\Entities\PieceRetrieve;
 use Modules\Management\Entities\User;
 use Modules\Vms\Entities\Vehicle;
 use Modules\Vms\Entities\VehicleDriver;
@@ -26,26 +27,18 @@ class RetrievesController extends Controller
      */
     public function index()
     {
+        if (!Auth::user()->hasPermission('Retrieve Files', 'Read')) {
+            abort(403);
+        }
         $pageTitle= 'Retrieves';
-        $users= User::where('is_active',true)->latest()->get();
         $jobs= Job::with('contract.customer')->latest()->get();
         $vehicles= Vehicle::all();
         $vehicle_drivers= VehicleDriver::all();
         $retrieves= Retrieve::with('job.contract.customer','user')->latest()->get();
 
-        return view('production::retrieves.index',compact('pageTitle','users','jobs',
+        return view('production::retrieves.index',compact('pageTitle','jobs',
                                     'vehicles','vehicle_drivers','retrieves'));
     }
-
-    /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
-    public function create()
-    {
-        return view('production::create');
-    }
-
     /**
      * Store a newly created resource in storage.
      * @param Request $request
@@ -61,7 +54,7 @@ class RetrievesController extends Controller
             'vehicle_id'    => 'required|exists:vehicles,id',
             'driver_id'     => 'required|exists:vehicle_drivers,id',
 
-           'retrieve_file_name' => 'required|file|mimes:xlsx|max:1024',
+           'retrieve_file_name' => 'required|file|mimetypes:image/png,image/jpeg,application/pdf|max:1024',
 
             'return_number' => 'required',
             'return_date'   => 'required',
@@ -95,11 +88,9 @@ class RetrievesController extends Controller
             'job_id'             =>  request('job_id'),
             'vehicle_id'         =>  request('vehicle_id'),
             'driver_id'          =>  request('driver_id'),
-
             'retrieve_file_name' => $retrieve_file_name,
             'file_path'          => $filePath,
             'notes'              => request('notes'),
-
             'return_number'      => request('return_number'),
             'return_date'        => request('return_date'),
             'departure_date'     => request('return_date'),
@@ -131,30 +122,23 @@ class RetrievesController extends Controller
         return response()->download($path);
 
     }
-
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Response
-     */
-    public function show($id)
-    {
-        return view('production::show');
-    }
-
     /**
      * Show the form for editing the specified resource.
      * @param int $id
      * @return Response
      */
-    public function edit($id)
+    public function edit(Retrieve $retrieve)
     {
-
+        if (!Auth::user()->hasPermission('Retrieve Files', 'Update')) {
+            abort(403);
+        }
+        if($retrieve->saved_at){
+            return back()->with(["error" => "Can't Edit this Retrieve because this Retrieve has been already Saved"]);
+        }
         $pageTitle = "Edit Retrieve";
         $jobs= Job::with('contract.customer')->latest()->get();
         $vehicles  = Vehicle::all();
         $vehicle_drivers  = VehicleDriver::all();
-        $retrieve = Retrieve::findOrFail($id);
         return view('production::retrieves.edit',compact(['pageTitle','jobs','vehicles','vehicle_drivers','retrieve']));
     }
 
@@ -166,7 +150,18 @@ class RetrievesController extends Controller
      */
     public function update(Request $request, Retrieve $retrieve)
     {
-        //
+        if (!Auth::user()->hasPermission('Retrieve Files', 'Update')) {
+            abort(403);
+        }
+
+        if($retrieve->saved_at){
+            return back()->with(["error" => "Can't Update this Retrieve because This Retrieve has been already Saved"]);
+        }
+
+        if($retrieve->created_by!=Auth::id()){
+            return back()->with(["error" => "Can't Update this Retrieve"]);
+        }
+
         $request->validate([
             'job_id'        => 'required|exists:jobs,id',
             'vehicle_id'    => 'required|exists:vehicles,id',
@@ -233,15 +228,60 @@ class RetrievesController extends Controller
      * @param int $id
      * @return Response
      */
-    public function destroy($id)
+    public function destroy(Retrieve $retrieve)
     {
-        //
-        $retrieve=Retrieve::findOrFail($id);
+        if (!Auth::user()->hasPermission('Retrieve Files', 'Delete')) {
+            abort(403);
+        }
+        if($retrieve->saved_at){
+            return back()->with(["error" => "Can't Delete this Retrieve because This Retrieve has been already Saved"]);
+        }
+        if($retrieve->created_by!=Auth::id())
+        {
+            return back()->with(["error" => "Can't Delete this Retrieve"]);
+        }
 
         if($retrieve->delete())
         {
             return back()->with('success_msg','Retrieve has been deleted successfully');
         }
         return back()->withErrors(['error'=>'Failed to delete Retrieve']);
+    }
+
+    public function completedSaved(Request $request,Retrieve $retrieve)
+    {
+        $request->validate([
+            'notes' => 'nullable|string'
+        ]);
+
+        if($retrieve->created_by!=Auth::id()){
+            return back()->with(["error" => "Can't Save this Retrieve "]);
+        }
+
+        if($retrieve->saved_at){
+            return back()->with(["error" => "Retrieve has already been saved before"]);
+        }
+
+        $retrieve->load('piecesRetrieves.piece.mark');
+        $pieces = $retrieve->piecesRetrieves()->with('piece.mark')->get();
+
+        $retrieve->notes            = $request->notes;
+        $retrieve->saved_by         = auth()->user()->id;
+        $retrieve->saved_at         = date('Y-m-d H:i:s');
+        $retrieve->expected_weight  = $pieces->sum('piece.mark.weight');
+
+        foreach ($retrieve->piecesRetrieves as $pr) {
+            $pr->piece->return_date = $retrieve->return_date;
+            $pr->piece->return_by   = $retrieve->created_by;
+        }
+
+        if(!$retrieve->push())
+        {
+            return back()->withErrors(["error"=>"Failed To Save Retrieve"])->withInput();
+        }
+        else
+        {
+            return back()->with(['success_msg' => 'Retrieve has been Saved successfully']);
+        }
     }
 }

@@ -23,6 +23,7 @@ class CreateRetrievesTable extends Migration
             $table->text('file_path');
             $table->text('notes')->nullable()->default(null);
 
+
             $table->integer('created_by')->unsigned();
             $table->integer('updated_by')->unsigned()->nullable()->default(null);
 
@@ -34,9 +35,13 @@ class CreateRetrievesTable extends Migration
             $table->integer('arrival_km')->unsigned();
             $table->integer('weight_no_load')->unsigned();
             $table->integer('weight_on_load')->unsigned();
+            $table->float('expected_weight')->unsigned();
             $table->text('return_reason')->nullable();
             $table->text('vehicle_name')->nullable()->default(null);
             $table->text('driver_name')->nullable()->default(null);
+
+            $table->dateTime('saved_at')->nullable()->default(null);
+            $table->integer('saved_by')->unsigned()->nullable()->default(null);
             $table->timestamps();
             $table->softDeletes();
 

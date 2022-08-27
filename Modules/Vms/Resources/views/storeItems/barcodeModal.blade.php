@@ -11,8 +11,6 @@
             <div class="modal-body">
                 <div class="form-wrap">
                     <div class="row" align="center" id="div_item_barcode_print">
-                        <div  align="center" id="co_title" style="font-family:fantasy;font-option:italic;font-size:17px;color:#000">AL SHAHIN METAL INDUSTRIES</div>
-                        <div  align="center" id="store_title" style="font-family:fantasy;font-option:italic;font-size:15px;color:#000">Vehicles Wrokshop Store</div>
                         <div  align="center">
                             <svg id="item_barcode"></svg>
                         </div>

@@ -16,7 +16,7 @@ class Delivery extends Model
 
     public function pieces()
     { 
-     return $this->belongsToMany(Piece::class);
+        return $this->belongsToMany(Piece::class,'delivery_piece')->withTimestamps();
     }
 
     public function vehicle()
@@ -38,6 +38,12 @@ class Delivery extends Model
     public function job(){
         return $this->belongsTo(Job::class,'job_id');
     }
+
+    public function piecesRetrieves()
+    {
+        return $this->hasMany(PieceRetrieve::class);
+    }
+
  
 
 }

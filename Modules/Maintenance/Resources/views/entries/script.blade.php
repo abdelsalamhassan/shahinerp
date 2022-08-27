@@ -7,7 +7,7 @@
             var code = $(this).siblings('input.code').val();
             JsBarcode("#barCode", code, {
                 format: "CODE128",
-                width: 1,
+                width: 1.5,
                 height:50,
                 lineColor: "#000",
                 fontOptions:"normal",
@@ -45,6 +45,7 @@
             }
             a.document.write('</body></html>');
             a.document.close();
+            a.onafterprint = window.close;
             a.print();
         });
 

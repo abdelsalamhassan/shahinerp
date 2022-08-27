@@ -8,6 +8,7 @@ use Modules\Management\Entities\User;
 use Modules\Strumis\Entities\Contract;
 use Modules\production\Entities\Zone;
 use Modules\production\Entities\Delivery;
+use Modules\production\Entities\Retrieve;
 
 class Job extends Model
 {
@@ -27,8 +28,13 @@ class Job extends Model
         return $this->belongsTo(User::class,'created_by');
     }
 
-    public function delivery()
+    public function deliveries()
     {
         return $this->hasMany(Delivery::class);
+    }
+
+    public function retrieves()
+    {
+        return $this->hasMany(Retrieve::class);
     }
 }

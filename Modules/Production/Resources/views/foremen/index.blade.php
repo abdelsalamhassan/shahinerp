@@ -61,7 +61,6 @@
                                         <th>Forman Name</th>
                                         <th>Area Name</th>
                                         <th>Created By</th>
-                                        <th>Updated By</th>
                                         <th>Created At</th>
                                         <th>Options</th>
                                     </tr>
@@ -76,9 +75,7 @@
 
                                             <td>{{$foreman->area->ar_name}}</td>
 
-                                            <td>{{$foreman->created_by}}</td>
-
-                                            <td>{{$foreman->updated_by}}</td>
+                                            <td>{{$foreman->creator->name}}</td>
 
                                             <td>{{$foreman->created_at}}</td>
                                             <td>
