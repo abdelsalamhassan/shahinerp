@@ -31,7 +31,7 @@
                                 <div class="row">
 
                                     <div class="form-group col-md-4">
-                                        <label class="control-label mb-10 text-left" for="employee_number">{{ __('Employee Number')}}</label>
+                                        <label class="control-label mb-10 text-left" for="employee_number">{{ __('رقم الموظف')}}</label>
                                         <input type="text" name="employee_number" class="form-control input-sm"
                                                value="{{ $custodian->employee_number }}">
                                     </div>
@@ -48,7 +48,7 @@
                                                value="{{ $custodian->custodian_name_en }}">
                                     </div>
                                     <div class="form-group col-md-4">
-                                        <label class="control-label mb-10 text-left" for="phone_number">{{ __('Phone Number')}}</label>
+                                        <label class="control-label mb-10 text-left" for="phone_number">{{ __('رقم التليفون')}}</label>
                                         <input type="text" name="phone_number" class="form-control input-sm"
                                                value="{{ $custodian->phone_number }}">
                                     </div>
