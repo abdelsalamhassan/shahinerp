@@ -31,13 +31,13 @@
                                 <div class="row">
 
                                     <div class="form-group col-md-4">
-                                        <label class="control-label mb-10 text-left" for="custody_type_name_ar">{{ __('Arabic Custody Type')}}</label>
+                                        <label class="control-label mb-10 text-left" for="custody_type_name_ar">{{ __('نوع العهدة بالعربى')}}</label>
                                         <input type="text" name="custody_type_name_ar" class="form-control input-sm"
                                                value="{{ $custodyType->custody_type_name_ar }}">
                                     </div>
 
                                     <div class="form-group col-md-4">
-                                        <label class="control-label mb-10 text-left" for="custody_type_name_en">{{ __('English Custody Type')}}</label>
+                                        <label class="control-label mb-10 text-left" for="custody_type_name_en">{{ __('نوع العهدة بالانجليزيه')}}</label>
                                         <input type="text" name="custody_type_name_en" class="form-control input-sm"
                                                value="{{ $custodyType->custody_type_name_en }}">
                                     </div>

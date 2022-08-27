@@ -11,7 +11,7 @@
 |
 */
 
-Route::prefix('finance')->group(function() {
+Route::prefix('finance')->middleware(['auth', 'isActive'])->group(function() {
 
     Route::get('/', 'FinanceController@index');
 
@@ -42,6 +42,7 @@ Route::prefix('finance')->group(function() {
     Route::delete('/custodies/{invoice}/deleteInvoices' , 'CustodyController@deleteInvoice')->name('custodies.deleteInvoice');
 
     Route::get('custodies/{custody}/download', 'CustodyController@downloadCustodyAttachment')->name('custodies.download');
+    Route::get('custodies/{custody}/downloadPR', 'CustodyController@downloadPRAttachment')->name('custodies.downloadPR');
     Route::get('custodies/{custody}/print', 'CustodyController@printCustody')->name('custodies.print');
 
 
