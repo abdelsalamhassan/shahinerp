@@ -62,7 +62,7 @@
 						<td style="text-align:center;font-weight:bold;"><span style="line-height: 5px;">إجمالي</span> <br/> <span  style="padding-top:5px;">Total</span> </td>
 						<td style="text-align:center;font-weight:bold;vertical-align: middle;"><span>{{round(($totalprice-intval($totalprice))*100 , 0)}}</span></td>
 						<td style="text-align:center;font-weight:bold;vertical-align: middle;"><span>{{intval($totalprice) }}</span></td>
-						<td colspan="3" style="text-align:center;font-weight:bold;vertical-align: middle;">{{$price_in_wrods}}</td>
+						<td colspan="3" style="text-align:center;font-weight:bold;vertical-align: middle;">{{$custody->price_in_words}}</td>
 					</tr>
 				</tbody>
 			</table>

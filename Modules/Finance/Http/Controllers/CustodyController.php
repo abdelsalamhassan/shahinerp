@@ -55,19 +55,26 @@ class CustodyController extends Controller
                             <a href=" '.route('custodies.show',$custody->id).' " target="_blank">
                                 <button class="btn btn-default btn-icon-anim btn-square btn-xsm"> <i class="fa fa-folder-open"></i> </button>
                             </a>
+
                             '.($custody->custody_attachment?'
                             <a href="'.route('custodies.download',$custody->id).'" target="_blank">
                                 <button class="btn btn-default btn-icon-anim btn-square btn-xsm" title="Download Custody Attachment">  <i class="fa fa-download" ></i>  </button>
                             </a>
                             ':'').'
+
                             '.($custody->pr_attachment?'
                             <a href="'.route('custodies.downloadPR',$custody->id).'" target="_blank">
                                 <button class="btn btn-default btn-icon-anim btn-square btn-xsm" title="Download PR">  <i class="fa fa-download" ></i>  </button>
                             </a>
                             ':'').'
+
+                            '.(($custody->is_accounting_approved)?'
                             <a href="'.route('custodies.print',$custody->id).'" target="_blank">
                                 <button class="btn btn-default btn-icon-anim btn-square btn-xsm"> <i class="fa fa-print"></i>  </button>
-                            </a>'.((!$custody->is_saved)?'
+                            </a>
+                            ':'').'
+
+                            '.((!$custody->is_saved)?'
                             <a href="'.route('custodies.edit',$custody->id).'">
                                 <button class="btn btn-success btn-icon-anim btn-square btn-xsm"><i class="fa fa-pencil"></i> </button>
                             </a>
@@ -145,7 +152,12 @@ class CustodyController extends Controller
         $invoices = CustodyInvoice::where('custody_id' , $custody->id)->get();
 
         $total_invoice_price = $custody->invoices()->sum('total_price');
-        return view('finance::custodies.show',compact('pageTitle','custody','invoices','total_invoice_price'));
+
+        $numberToWords          = new NumberToWords();
+        $currencyTransformer    = $numberToWords->getCurrencyTransformer('ar');
+        $price_in_wrods        = $total_invoice_price>0?'فقط '.$currencyTransformer->toWords($total_invoice_price*100 ,'SAR').' لا غير':'';
+
+        return view('finance::custodies.show',compact('pageTitle','custody','invoices','total_invoice_price','price_in_wrods'));
     }
 
     public function addCustodyInvoice(Request $request ,Custody $custody)
@@ -254,6 +266,7 @@ class CustodyController extends Controller
             $custody->is_saved       = true;
             $custody->saved_by       = Auth::user()->id;
             $custody->saved_at       = date('Y-m-d H:i:s');
+            $custody->price_in_words = $request->price_in_words;
             $custody->custody_notes  = $request->custody_notes;
 
             if ($custody->save()) {
@@ -297,7 +310,6 @@ class CustodyController extends Controller
                 $custody->save();
             }
             DB::commit();
-
             return back()->with('success_msg', 'تم تعديل حالة الموافقة على  البيان');
         } catch (Exception $e) {
             DB::rollBack();
@@ -315,11 +327,7 @@ class CustodyController extends Controller
         $invoices = CustodyInvoice::where('custody_id' , $custody->id)->with('custody')->get();
         $totalprice = $invoices->sum('total_price');
 
-        $numberToWords          = new NumberToWords();
-        $currencyTransformer    = $numberToWords->getCurrencyTransformer('ar');
-        $price_in_wrods        = $totalprice>0?'فقط '.$currencyTransformer->toWords($totalprice*100 ,'SAR').' لا غير':'';
-
-        return  view('finance::custodies.report',compact('invoices','custody','totalprice','price_in_wrods'));
+        return  view('finance::custodies.report',compact('invoices','custody','totalprice'));
     }
 
     public function edit(Custody $custody)

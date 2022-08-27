@@ -199,6 +199,7 @@
 
                                         @if(!$custody->is_saved)
                                             <div class="form-group">
+                                                <input name="price_in_words"  type="hidden" class="form-control" style="height: 27px !important;" value="{{$price_in_wrods}}">
                                                 <button type="submit" class="btn btn-success btn-icon btn-icon-anim">
                                                     <span>{{__('vms::vehicle.save_invoice_data')}}</span>
                                                     <i class="fa fa-save"></i>
