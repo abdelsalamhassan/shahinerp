@@ -31,7 +31,7 @@
                                     <div class="row">
 
                                         <div class="form-group col-md-4">
-                                            <label class="control-label mb-10 text-left" for="employee_number">{{ __('Employee Number')}}</label>
+                                            <label class="control-label mb-10 text-left" for="employee_number">{{ __('رقم الموظف')}}</label>
                                             <input type="text" name="employee_number" class="form-control input-sm"
                                                    value="{{ old('employee_number') }}">
                                         </div>
@@ -48,7 +48,7 @@
                                                    value="{{ old('custodian_name_en') }}">
                                         </div>
                                         <div class="form-group col-md-4">
-                                            <label class="control-label mb-10 text-left" for="phone_number">{{ __('Phone Number')}}</label>
+                                            <label class="control-label mb-10 text-left" for="phone_number">{{ __('رقم التليفون')}}</label>
                                             <input type="text" name="phone_number" class="form-control input-sm"
                                                    value="{{ old('phone_number') }}">
                                         </div>
@@ -86,10 +86,10 @@
                                 <thead class="bg-primary txt-light">
                                 <tr>
                                     <th>#</th>
-                                    <th>{{ __('Employee Number')}} </th>
+                                    <th>{{ __('رقم الموظف')}} </th>
                                     <th> {{ __('einvoice::einvoice.nameAr')}}</th>
                                     <th> {{ __('einvoice::einvoice.nameEn')}}</th>
-                                    <th> {{ __('Phone Number')}}</th>
+                                    <th> {{ __('رقم التليفون')}}</th>
                                     <th> {{ __('einvoice::einvoice.options') }}</th>
                                 </tr>
                                 </thead>

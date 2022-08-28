@@ -32,21 +32,21 @@
                                     <div class="row">
                                         <div class="form-group col-md-4">
                                             <label
-                                                class="control-label mb-10 text-left">{{__('Invoice Number')}}</label>
+                                                class="control-label mb-10 text-left">{{__('رقم الفاتورة')}}</label>
                                             <input name="invoice_number" id="invoice_number" type="text"
                                                    class="form-control input-sm" value="{{ old('invoice_number') }}"
                                                    required>
                                         </div>
                                         <div class="form-group col-md-4">
                                             <label
-                                                class="control-label mb-10 text-left">{{__('Purchase Request Number')}}</label>
+                                                class="control-label mb-10 text-left">{{__('رقم أمر الشراء')}}</label>
                                             <input name="purchase_request_number"  type="text"
                                                    class="form-control input-sm" value="{{ old('purchase_request_number') }}"
                                                    required>
                                         </div>
                                         <div class="form-group col-md-4">
                                             <label
-                                                class="control-label mb-10 text-left">{{__('Department')}}</label>
+                                                class="control-label mb-10 text-left">{{__('الجهة')}}</label>
                                             <input name="department"  type="text"
                                                    class="form-control input-sm" value="{{ old('department') }}"
                                                    required>
@@ -60,21 +60,21 @@
 {{--                                        </div>--}}
                                         <div class="form-group col-md-4">
                                             <label
-                                                class="control-label mb-10 text-left">{{__('Invoice Date')}}</label>
+                                                class="control-label mb-10 text-left">{{__('تاريخ الفاتورة')}}</label>
                                             <input name="invoice_date" id="invoice_date" type="text"
                                                    class="form-control input-sm txt_date_input"
                                                    value="{{ old('invoice_date') }}" required>
                                         </div>
                                         <div class="form-group col-md-4">
                                             <label
-                                                class="control-label mb-10 text-left">{{__('Supplier ')}}</label>
+                                                class="control-label mb-10 text-left">{{__('المورد ')}}</label>
                                             <input name="supplier" id="supplier" type="text"
                                                    class="form-control input-sm" value="{{ old('supplier') }}"
                                                    required>
                                         </div>
                                         <div class="form-group col-md-4">
                                             <label
-                                                class="control-label mb-10 text-left">{{__('Total Invoice Price ')}}</label>
+                                                class="control-label mb-10 text-left">{{__('إجمالى قيمة الفاتورة')}}</label>
                                             <input name="total_price" id="total_price" type="number" step="0.001"
                                                    class="form-control input-sm" value="{{ old('total_price') }}"
                                                    required>
@@ -137,9 +137,9 @@
                                     <tr>
                                         <th>#</th>
                                         <th>{{__('رقم الفاتورة ')}}</th>
-                                        <th>{{__('وصف الفاتورة ')}}</th>
-                                        <th>{{__('تاريخ الفاتورة ')}}</th>
+{{--                                        <th>{{__('وصف الفاتورة ')}}</th>--}}
                                         <th>{{__('المورد')}}</th>
+                                        <th>{{__('تاريخ الفاتورة ')}}</th>
                                         <th>{{__('إجمالى سعر الفاتورة ')}}</th>
                                         <th>{{__('أضيف بواسطة ')}}</th>
                                         <th>{{__('الخيارات')}}</th>
@@ -151,9 +151,9 @@
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
                                             <td>{{$invoice->invoice_number}}</td>
-                                            <td>{{$invoice->invoice_description}}</td>
-                                            <td>{{$invoice->invoice_date}}</td>
+{{--                                            <td>{{$invoice->invoice_description}}</td>--}}
                                             <td>{{$invoice->supplier}}</td>
+                                            <td>{{$invoice->invoice_date}}</td>
                                             <td>{{$invoice->total_price}}</td>
                                             <td>{{$invoice->user->name}}</td>
 
@@ -199,6 +199,7 @@
 
                                         @if(!$custody->is_saved)
                                             <div class="form-group">
+                                                <input name="price_in_words"  type="hidden" class="form-control" style="height: 27px !important;" value="{{$price_in_wrods}}">
                                                 <button type="submit" class="btn btn-success btn-icon btn-icon-anim">
                                                     <span>{{__('vms::vehicle.save_invoice_data')}}</span>
                                                     <i class="fa fa-save"></i>
