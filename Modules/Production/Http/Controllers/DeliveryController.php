@@ -244,6 +244,13 @@ class DeliveryController extends Controller
         if($delivery->created_by!=Auth()->id()){
             return back()->withErrors(['error'=>'You cannot save this delivery']);
         }
+         
+        if($delivery->pieces()->where('delivery_qc_status_id','!=',1)->count())  //check coulum delivery_qc_status_id and get the count 
+        {
+            return back()->withErrors(['error'=>'Pieces must be accepted to save delivery']);
+        }
+
+        // dd($delivery->pieces()->where('delivery_qc_status_id','!=',1)->count());
         
         $dvPieces = $delivery->pieces()->with('mark')->get();  //get collection of pieces with its marks
 
@@ -257,13 +264,26 @@ class DeliveryController extends Controller
             $delivery->pieces()->update([
                 'delivery_date' => $delivery->delivery_date,
                 'delivery_by'   => Auth()->id()
-            ]);               // update query -> update colume delivery_date and delivery_by in pieces table with value of delivery_date and delivery_by in delivery table
+            ]);    // update query -> update colume delivery_date and delivery_by in pieces table with value of delivery_date and delivery_by in delivery table
+
             DB::commit();
-            return back()->with(['success_msg'=>'Delivery has been saved successfully']);
+
+
+            // if($delivery->pieces->delivery_qc_status_id==1)
+             {
+                return back()->with(['success_msg'=>'Delivery has been saved successfully']);
+             }
+            
+            
+            
+            
+            // DB::commit();
+
         } catch (Exception $e) {
             DB::rollBack();
             return back()->withErrors(['error'=>'Delivery has been saved before'])->withInput();
         }
+        
     }
   
 } 
