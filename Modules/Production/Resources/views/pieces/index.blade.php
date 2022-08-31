@@ -501,6 +501,7 @@
                 'label-primary',
                 'label-danger',
                 'label-default',
+                'label-primary',
                 'label-info',
 
             ]

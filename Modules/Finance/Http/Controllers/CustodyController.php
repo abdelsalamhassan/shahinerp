@@ -109,7 +109,7 @@ class CustodyController extends Controller
            'custodian_id'               => 'required|integer|exists:custodians,id',
            'custody_type_id'             =>'required|integer|exists:custody_types,id',
            'custody_date'               => 'required|date|before:tomorrow',
-           'total_price'                => 'required|numeric|min:0.0001',
+           'total_price'                => 'nullable', // required sometimes
            'custody_attachment'         => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
            'pr_attachment'              => 'sometimes|required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
            'custody_notes'              => 'string|nullable',
@@ -166,12 +166,13 @@ class CustodyController extends Controller
             abort(403);
         }
        $request->validate([
-           'invoice_number'      => 'required|string',
-//           'invoice_description' => 'required|string',
-           'invoice_date'        => 'required|date|before:tomorrow',
-           'supplier'            => 'required|string',
-           'invoice_attachment'  => 'sometimes|required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
-           'invoice_notes'       => 'string|nullable',
+           'invoice_number'           => 'required|string',
+//           'invoice_description'    => 'required|string',
+           'purchase_request_number'  => 'sometimes|required',
+           'invoice_date'             => 'required|date|before:tomorrow',
+           'supplier'                 => 'required|string',
+           'invoice_attachment'       => 'sometimes|required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
+           'invoice_notes'            => 'string|nullable',
        ]);
         $custodyInvoice = new CustodyInvoice();
         $custodyInvoice-> custody_id              = $custody->id;
@@ -190,11 +191,6 @@ class CustodyController extends Controller
         if (count($invoice_exists)) {
             return back()->withErrors(['error_msg' => 'تمت إضافة الفاتورة مسبقا للفاتورة'])->withInput($request->input());
         }
-
-//        if ( $custody->total_price < $total_invoice_price )
-//        {
-//            return back()->withErrors(['error_msg' => 'قيمة الفواتير أعلى من القيمة الفعلية للعهدة']);
-//        }
 
         if ($request->hasFile('invoice_attachment')){
             $filePath = $request->file('invoice_attachment')->store('public/custodyInvoices');
@@ -310,7 +306,7 @@ class CustodyController extends Controller
                 $custody->save();
             }
             DB::commit();
-            return back()->with('success_msg', 'تم تعديل حالة الموافقة على  البيان');
+            return redirect()->route('custodies.index')->with('success_msg', 'تم تعديل حالة الموافقة على  البيان');
         } catch (Exception $e) {
             DB::rollBack();
 

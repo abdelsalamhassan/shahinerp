@@ -75,6 +75,11 @@
                                             </thead>
                                             <tbody>
                                             <tr>
+                                                <td><span class="font-12 head-font txt-dark">Preparation Completed<span  id="prep_completed" class="pull-right">0%</span></span><div class="progress progress-xs mb-0 " id="prep_percentage"></div></td>
+                                                <td id="prep_completed_number" style="text-align: center">0</td>
+                                                <td style="text-align: center"><span  id="prep_completed_weight" class="label" style="background: #34abeb;color: #0f0f0f">0</span></td>
+                                            </tr>
+                                            <tr>
                                                 <td><span class="font-12 head-font txt-dark">FitUp Completed<span  id="fit_up_completed" class="pull-right">0%</span></span><div class="progress progress-xs mb-0 " id="fit_up_percentage"></div></td>
                                                 <td id="fit_up_completed_number" style="text-align: center">0</td>
                                                 <td style="text-align: center"><span  id="fit_up_completed_weight" class="label" style="background: orange;color: #0f0f0f">0</span></td>
@@ -286,6 +291,7 @@
                     blockElement($('body'));
                     $("div#pie_chart_legend").html("");
                     option1.series[0].data=[];
+                    $('#prep_percentage').empty();
                     $('#fit_up_percentage').empty();
                     $('#welding_percentage').empty();
                     $('#galv_percentage').empty();
@@ -294,6 +300,7 @@
                     $('#delivery_percentage').empty();
                     $('#rejected_percentage').empty();
 
+                    $('#prep_completed').empty();
                     $('#fit_up_completed').empty();
                     $('#welding_completed').empty();
                     $('#galv_completed').empty();
@@ -303,6 +310,7 @@
                     $('#reject').empty();
                     $('#rejected_number').empty();
 
+                    $('#prep_completed_weight').empty();
                     $('#fit_up_completed_weight').empty();
                     $('#welding_completed_weight').empty();
                     $('#galv_completed_weight').empty();
@@ -333,6 +341,7 @@
                     eChart_2.setOption(option1);
                     eChart_2.resize();
 
+                    $('#prep_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: #34abeb ;width: ${data['Preparation']}%"> </div> `);
                     $('#fit_up_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: orange ;width: ${data['Fit-Up']}%"> </div> `);
                     $('#welding_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: wheat ;width:  ${data['Welding']}%"></div> `);
                     $('#galv_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: powderblue ;width:  ${data['Galvanization']}%"></div>`);
@@ -341,6 +350,7 @@
                     $('#delivery_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: Green ;width:${data['Delivery']}%"></div> `);
                     $('#rejected_percentage').append(`<div class="progress-bar progress-bar-danger" style="background-color: Red ;width:${data['Rejected']}%"></div> `);
 
+                    $('#prep_completed').text(parseFloat(`${data['Preparation']}`).toFixed(2)+'%');
                     $('#fit_up_completed').text(parseFloat(`${data['Fit-Up']}`).toFixed(2)+'%');
                     $('#welding_completed').text(parseFloat(`${data['Welding']}`).toFixed(2)+'%');
                     $('#galv_completed').text(parseFloat(`${data['Galvanization']}`).toFixed(2)+'%');
@@ -349,6 +359,7 @@
                     $('#delivery_completed').text(parseFloat(`${data['Delivery']}`).toFixed(2)+'%');
                     $('#reject').text(parseFloat(`${data['Rejected']}`).toFixed(2)+'%');
 
+                    $('#prep_completed_number').text(`${data['preparationQB']}`);
                     $('#fit_up_completed_number').text(`${data['fitupQB']}`);
                     $('#welding_completed_number').text(`${data['weldingQB']}`);
                     $('#galv_completed_number').text(`${data['galvanizedQB']}`);
@@ -357,6 +368,7 @@
                     $('#delivery_completed_number').text(`${data['deliveryQB']}`);
                     $('#rejected_number').text(`${data['statuses_reject_count']}`);
 
+                    $('#prep_completed_weight').text(`${data['preparationWeight']}`);
                     $('#fit_up_completed_weight').text(`${data['fitUpWeight']}`);
                     $('#welding_completed_weight').text(`${data['weldingWeight']}`);
                     $('#galv_completed_weight').text(`${data['galvanizedWeight']}`);

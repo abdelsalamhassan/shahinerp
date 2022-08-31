@@ -62,7 +62,7 @@
                                         </div>
                                         <div class="form-group col-md-4">
                                             <label class="control-label mb-10 text-left">{{__('القيمة ')}}</label>
-                                            <input name="total_price" id="total_price" type="text" class="form-control input-sm" value="{{ old('total_price') }}" required>
+                                            <input name="total_price" id="total_price" type="text"  class="form-control input-sm" value="{{ old('total_price') }}" >
                                         </div>
                                         <div class="form-group col-md-4">
                                             <label class="control-label mb-10 text-left">{{__('إضافة مرفق الفواتير ')}}</label>
