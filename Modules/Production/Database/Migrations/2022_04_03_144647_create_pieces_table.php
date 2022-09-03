@@ -26,10 +26,10 @@ class CreatePiecesTable extends Migration
             $table->dateTime('preparation_date')->nullable()->default(null)->nullable();
             $table->integer('preparation_by')->unsigned()->nullable()->default(null);
             $table->integer('preparation_area_id')->unsigned()->nullable()->default(null);
-//            $table->integer('preparation_qc_status_id')->unsigned()->nullable()->default(null);
-//            $table->text('preparation_qc_note')->nullable()->default(null);
-//            $table->dateTime('preparation_qc_date')->nullable()->default(null);
-//            $table->integer('preparation_qc_by')->unsigned()->nullable()->default(null);
+            $table->integer('preparation_qc_status_id')->unsigned()->nullable()->default(null);
+            $table->text('preparation_qc_note')->nullable()->default(null);
+            $table->dateTime('preparation_qc_date')->nullable()->default(null);
+            $table->integer('preparation_qc_by')->unsigned()->nullable()->default(null);
 
             //   *******       Fit Up   *******  //
             $table->dateTime('fit_up_date')->nullable()->default(null)->nullable();

@@ -20,7 +20,7 @@ class CreateCustodiesTable extends Migration
             $table->integer('custodian_id')->unsigned();//custody owner
             $table->integer('custody_type_id')->unsigned();
             $table->date('custody_date');
-            $table->decimal('total_price',19,4);
+            $table->decimal('total_price',19,4)->default(null)->nullable();
             $table->text('price_in_words')->default(null)->nullable();
             $table->text('custody_attachment')->nullable()->default(null);
             $table->text('pr_attachment')->nullable()->default(null);
