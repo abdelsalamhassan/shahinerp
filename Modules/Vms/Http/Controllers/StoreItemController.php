@@ -59,23 +59,7 @@ class StoreItemController extends Controller
             ['item_type_id','=',$request->item_type_id],
             ['item_trademark_id','=',$request->item_trademark_id],
             ['item_specifications','=',$request->item_specifications]
-//            ,
-//            ['item_unit_id','=',$request->item_unit_id]
         ])->get();
-        /*if($request->item_trademark_id)
-        $item_exists->where([
-            ['item_trademark_id','=',$request->item_trademark_id]
-        ]);
-        else
-            $item_exists->whereNull('item_trademark_id');
-        if($request->item_specifications)
-        $item_exists->where([
-            ['item_specifications','=',$request->item_specifications]
-        ]);
-        else
-            $item_exists->whereNull('item_specifications');
-
-        $item_exists = $item_exists->get();*/
 
         if(count($item_exists)){
             return back()->withErrors(['error_msg'=>'بيانات الصنف تم إدخالها سابقا'])->withInput($request->input());
