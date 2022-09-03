@@ -307,19 +307,27 @@ class VehicleReportController extends Controller
             ];
         }
 
-        $items = StoreItem::with('itemEntries', 'itemIssues', 'itemUnit')->get();
-        //dd($items);
+        $items = StoreItem::with(['itemEntries'=>function($query)use($date){
+            $query->whereHas('purchaseInvoice',function($filter)use($date){
+                $filter->where('invoice_date', '<=', $date);
+            });
+        }, 'itemIssues'=>function($query)use($date){
+            $query->whereDate('created_at', '<=', $date);
+        }, 'itemUnit'])->get();
 
         foreach ($items as $item) {
 
-            $issQ = doubleval($item->itemIssues()->whereDate('created_at', '<=', $date)->sum('quantity'));
-            $issP = doubleval($item->itemIssues()->whereDate('created_at', '<=', $date)->sum('total_price'));
-            $entQ = doubleval($item->itemEntries->where('invoice_date', '<=', $date)->sum('quantity'));
-            $entP = doubleval($item->itemEntries->where('invoice_date', '<=', $date)->sum('total_price'));
+            $issQ = doubleval($item->itemIssues->sum('quantity'));
+            $issP = doubleval($item->itemIssues->sum('total_price'));
+            $entQ = doubleval($item->itemEntries->sum('quantity'));
+            $entP = doubleval($item->itemEntries->sum('total_price'));
             $remQ = $entQ - $issQ;
-            $remP = round($entP - $issP , 4);       
+            $remP = round($entP - $issP , 4);
+            if($request->chk_available && !$remQ){
+                continue;
+            }
             if($request->export_xls){
-                array_push($data, [
+                $data[] = [
                     $item->item_code,
                     $item->item_description_ar,
                     $item->itemUnit->item_unit_ar,
@@ -329,31 +337,28 @@ class VehicleReportController extends Controller
                     $issP,
                     $remQ,
                     $remP,
-                ]);
+                ];
             }else{
-                array_push($data, (object)([
+                $data[] = (object)([
                     'itemCode' => $item->item_code,
                     'itemDescription' => $item->item_description_ar,
                     'itemUnit' => $item->itemUnit->item_unit_ar,
-                    'itemIssueQuantity' => $issQ,//$item->itemIssues()->whereDate('created_at', '<=', $date)->sum('quantity'),
-                    'itemIssuePrice' => $issP,//$item->itemIssues()->whereDate('created_at', '<=', $date)->sum('total_price'),
-                    'itemEntryQuantity' => $entQ,//$item->itemEntries->where('invoice_date', '<=', $date)->sum('quantity'),
-                    'itemEntryPrice' => $entP,//$item->itemEntries->where('invoice_date', '<=', $date)->sum('total_price'),
-
-                ]));
+                    'itemIssueQuantity' => $issQ,
+                    'itemIssuePrice' => $issP,
+                    'itemEntryQuantity' => $entQ,
+                    'itemEntryPrice' => $entP,
+                ]);
             }
         }
 
-    //    dd($data);
         $data = collect($data);
         if($request->export_xls){
             return $data->downloadExcel('QuantitiesReport.xlsx');
         }
-//        dd($data);
+
         $totalIssue = $data->sum(['itemIssuePrice']);
         $totalEntry = $data->sum(['itemEntryPrice']);
         $totalPrice = $totalEntry - $totalIssue;
-        // dd($totalIssue);
 
         return view('vms::reports.quantityDateReport', compact('data', 'date', 'totalIssue', 'totalEntry', 'totalPrice'));
 
