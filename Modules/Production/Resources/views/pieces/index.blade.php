@@ -130,12 +130,14 @@
                                             <th>{{__('Rev.')}}</th>
                                             <th>{{__('Code')}}</th>
                                             <th>{{__('Mark')}}</th>
-<!--                                            <th>{{__('Profile')}}</th>
+<!--                                        <th>{{__('Profile')}}</th>
                                             <th>{{__('Size')}}</th>
                                             <th>{{__('Length(mm)')}}</th>
                                             <th>{!!__('Area(M<sup>2</sup>)')!!}</th>
                                             <th>{{__('Weight(Kg)')}}</th>-->
                                             <th>{{__('Status')}}</th>
+                                            <th>{{__('Prep')}}</th>
+                                            <th>{{__('Prep QC')}}</th>
                                             <th>{{__('Fit-Up')}}</th>
                                             <th>{{__('Fit-Up QC')}}</th>
                                             <th>{{__('Weld.')}}</th>
@@ -499,7 +501,9 @@
                 'label-primary',
                 'label-danger',
                 'label-default',
-                'label-info'
+                'label-primary',
+                'label-info',
+
             ]
             if(typeof(pieces) != "undefined" && pieces.length > 0){
                 for(idx in pieces){
@@ -516,6 +520,9 @@
                         `<span class="label ${badgeColors[pieces[idx].status.id%6]}">${pieces[idx].status.name}</span>`,
 
                     ]
+
+                    //preparation check
+                    rowArray = rowArray.concat(getPreparationStatus(pieces[idx]));
 
                     //fitup check
                     rowArray = rowArray.concat(getFetupStatus(pieces[idx]));
