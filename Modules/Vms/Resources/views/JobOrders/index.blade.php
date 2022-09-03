@@ -33,7 +33,8 @@
                                     <div class="row">
                                         <div class="form-group col-md-2">
                                             <label class="control-label mb-10 text-left">{{__('vms::vehicle.plate_number')}}</label>
-                                            <select name="vehicle_id" id="vehicle_id" required class="select2" style="direction: ltr">
+                                            <select name="vehicle_id" id="vehicle_id" required class="optional" style="direction: ltr">
+                                                <otpion value=""></otpion>
                                                 @forelse($vehicles as $vehicle)
                                                     <option value="{{$vehicle->id}}" @if($vehicle->id == old('vehicle_id')) selected @endif>{{$vehicle->plate_number}}</option>
                                                 @empty

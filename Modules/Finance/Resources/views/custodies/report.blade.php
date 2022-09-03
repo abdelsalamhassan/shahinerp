@@ -79,8 +79,13 @@
 					<td style="width:170px;"><span></span></td>
 				</tr>
 				<tr>
-					<th style="width:180px;direction: rtl;text-align:right;"><span>يعتمد المدير / Manager Approval</span></th>
+					<th style="width:180px;direction: rtl;text-align:right;"><span>  المراجعه / Revision</span></th>
 					<td style="width:170px;text-align:center; font-weight: bold;"><span>Wael Sayed</span></td>
+					<td style="width:170px;"><span></span></td>
+				</tr>
+				<tr>
+					<th style="width:180px;direction: rtl;text-align:right;"><span>يعتمد المدير / Manager Approval</span></th>
+					<td style="width:170px;text-align:center; font-weight: bold;"><span></span></td>
 					<td style="width:170px;"><span></span></td>
 				</tr>
 			</table>

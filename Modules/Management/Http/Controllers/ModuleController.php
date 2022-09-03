@@ -31,7 +31,7 @@ class ModuleController extends Controller
             foreach ($installedModules as $name=>$installedModule){
                 $module = Module::firstOrNew(['module_name'=>$name]);
                 if(is_null($module->module_desc)){
-                    $module->module_desc = $installedModule->name;
+                    $module->module_desc = $name;
                 }
                 $module->save();
             }

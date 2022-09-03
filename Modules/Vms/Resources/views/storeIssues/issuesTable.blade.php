@@ -31,6 +31,7 @@
                                     <th>{{__('vms::vehicle.vjob_km_read')}}</th>
                                     <th>{{__('vms::vehicle.added_by')}}</th>
                                     <th>{{__('vms::vehicle.added_date')}}</th>
+                                    <th>{{__('vms::vehicle.notes')}}</th>
                                     <th>{{__('vms::vehicle.options')}}</th>
                                 </tr>
                                 </thead>
@@ -64,9 +65,16 @@
                                         <td>{{$issue->km_reading}}</td>
                                         <td>{{$issue->user->name}}</td>
                                         <td>{{$issue->created_at}}</td>
+                                        <td>{{$issue->issue_notes}}</td>
                                         <td>
                                             @if($issue->issue_attachment)
                                                 <a href="{{url('/vms')}}/StoreItemIssues/{{$issue->id}}/download" target="_blank">
+                                                    <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
+                                                        <i class="fa fa-download"></i>
+                                                    </button>
+                                                </a>
+                                            @elseif($issue->issued_for && $issue->issued_for->job_order_attachment)
+                                                <a href="{{url('/vms')}}/JobOrders/{{$issue->issued_for->id}}/download" target="_blank">
                                                     <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-download"></i>
                                                     </button>

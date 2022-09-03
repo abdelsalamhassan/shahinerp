@@ -218,16 +218,10 @@ class StoreItemIssueController extends Controller
         }else{
             switch ($request->issued_for_type){
                 case 'Vehicle':
-                    // if ($request->issued_for_id != $storeItemQuantity->vehicle_id){
-                    //     return back()->withErrors(['error_msg'=>'لا يمكن صرف المواد على مركبة أخرى']);
-                    // }
                     $vehicle = Vehicle::findOrFail($request->issued_for_id);
                     break;
                 case 'JobOrder':
                     $jobOrder = VehicleMaintenanceJobOrder::findOrFail($request->issued_for_id);
-                    // if ($jobOrder->vehicle->id != $storeItemQuantity->vehicle_id){
-                    //     return back()->withErrors(['error_msg'=>'لا يمكن صرف المواد على أمر عمل خاص بمركبة أخرى']);
-                    // }
                     if ($request->issue_date < $jobOrder->job_order_date ){
                         return back()->withErrors(['error_msg'=>'لا يمكن صرف المواد بتاريخ قبل تاريخ أمر العمل']);
                     }
@@ -251,7 +245,6 @@ class StoreItemIssueController extends Controller
 
                 $issue = new StoreItemIssue([
                     'store_item_id'     => $storeItemQuantity->store_item_id,
-//                    'vehicle_id'        => $request->vehicle_id,
                     'quantity'          => $request->quantity,
                     'unit_price'        => $storeItemQuantity->avg_unit_price,
                     'total_price'       => $request->quantity*$storeItemQuantity->avg_unit_price,
