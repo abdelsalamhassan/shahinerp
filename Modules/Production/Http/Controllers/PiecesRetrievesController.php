@@ -27,8 +27,8 @@ class PiecesRetrievesController extends Controller
         $retrieve->load(['job.deliveries','piecesRetrieves.piece.returnQcStatus']);
         $qc_statuses    = QcStatus::all();
         $pieces = $retrieve->piecesRetrieves()->with('piece.returnQcStatus')->get();
-        $completeCount= $pieces->where('piece.return_qc_status_id','!=',1)->count();
-        return view('production::piecesRetrieves.index',compact('pageTitle','retrieve','qc_statuses','completeCount'));
+        $inCompleteCount= $pieces->where('piece.return_qc_status_id','!=',1)->count();
+        return view('production::piecesRetrieves.index',compact('pageTitle','retrieve','qc_statuses','inCompleteCount'));
     }
 
     /**

@@ -165,7 +165,7 @@
                             </div>
                         </div>
 
-                        @if(!$retrieve->saved_at && !$completeCount)
+                        @if(!$retrieve->saved_at && !$inCompleteCount)
                         <form action="{{ route('completedSaved',$retrieve->id) }}" method="POST">
                             {{ csrf_field() }}
                             {{ method_field('PATCH') }}
@@ -190,7 +190,7 @@
                                 </div>
                             </div>
                         </form>
-                        @elseif(!$retrieve->saved_at && $completeCount>=1)
+                        @elseif(!$retrieve->saved_at && $inCompleteCount>=1)
                                 <div class="row">
                                     <div class="form-group col-md-4"></div>
                                     <div class="form-group col-md-4 mt-15">
