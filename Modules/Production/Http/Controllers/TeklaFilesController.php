@@ -111,10 +111,9 @@ class TeklaFilesController extends Controller
             ]);
             $dataFile->save();
 
-
-
             for($index = 5;$index < count($excelData[0])-1;$index++){
                 $row = $excelData[0][$index];
+
                 if(empty($row)){
                     throw new \Exception("Empty data rows found at row ({$index})");
                 }
@@ -142,6 +141,9 @@ class TeklaFilesController extends Controller
                 $weight         = floatval($row[6]);
                 $isPainted      = !empty($row[7]);
                 $isGalvanized   = !empty($row[8]);
+                $isPreGalvanized = !empty($row[9]);
+                $isFitUp        = !empty($row[10]);
+
                 $profile_name   = ProfileName::where('name', $profileName)->first()?:ProfileName::create([
                     'name'      => $profileName,
                     'created_by'=> auth()->id()
@@ -158,8 +160,10 @@ class TeklaFilesController extends Controller
                     'length'            => $length,
                     'area'              => $area,
                     'weight'            => $weight,
+                    'is_preGalvanized'  => $isPreGalvanized,
                     'is_galvanized'     => $isGalvanized,
                     'is_painted'        => $isPainted,
+                    'is_fitup'          => $isFitUp,
                     'created_by'        => auth()->id()
                 ]);
                 for($i=1;$i<=$quantity;$i++){

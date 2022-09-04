@@ -2,7 +2,7 @@
 
 namespace Modules\Maintenance\Transformers;
 
-use Illuminate\Http\Resources\Json\Resource;
+use Illuminate\Http\Resources\Json\JsonResource as Resource;
 
 class InvoicesReport extends Resource
 {

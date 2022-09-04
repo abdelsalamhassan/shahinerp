@@ -25,12 +25,13 @@ class ModuleController extends Controller
             abort(403);
         }
         $installedModules   = \Nwidart\Modules\Facades\Module::all();
+
         if(count($installedModules)){
 
-            foreach ($installedModules as $installedModule){
-                $module = Module::firstOrNew(['module_name'=>$installedModule->name]);
+            foreach ($installedModules as $name=>$installedModule){
+                $module = Module::firstOrNew(['module_name'=>$name]);
                 if(is_null($module->module_desc)){
-                    $module->module_desc = $installedModule->name;
+                    $module->module_desc = $name;
                 }
                 $module->save();
             }

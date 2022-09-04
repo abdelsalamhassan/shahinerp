@@ -21,13 +21,14 @@ class StatusesTableSeeder extends Seeder
         status::truncate();
         Schema::enableForeignKeyConstraints();
         $statuses = [
-          ['id'=>1,'name'=>'Fit-Up'],
-          ['id'=>2,'name'=>'Welding'],
-          ['id'=>3,'name'=>'Galvanization'],
-          ['id'=>4,'name'=>'Painting'],
-          ['id'=>5,'name'=>'Shipping'],
-          ['id'=>6,'name'=>'Delivery'],
-          ['id'=>7,'name'=>'Delivered'],
+            ['id'=>1,'name'=>'Preparation'],
+            ['id'=>2,'name'=>'Fit-Up'],
+            ['id'=>3,'name'=>'Welding'],
+            ['id'=>4,'name'=>'Galvanization'],
+            ['id'=>5,'name'=>'Painting'],
+            ['id'=>6,'name'=>'Shipping'],
+            ['id'=>7,'name'=>'Delivery'],
+            ['id'=>8,'name'=>'Delivered'],
         ];
         foreach ($statuses as $status){
             status::create($status);
