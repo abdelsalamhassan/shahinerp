@@ -13,6 +13,7 @@ use Modules\Production\Entities\Status;
 use Modules\Production\Entities\PieceMark;
 use Modules\Production\Entities\Delivery;
 use Modules\Production\Entities\PieceRetrieve;
+use Illuminate\Support\Facades\Auth;
 
 class PiecesRetrievesController extends Controller
 {
@@ -25,7 +26,9 @@ class PiecesRetrievesController extends Controller
         $pageTitle      = 'PiecesRetrieves';
         $retrieve->load(['job.deliveries','piecesRetrieves.piece.returnQcStatus']);
         $qc_statuses    = QcStatus::all();
-        return view('production::piecesRetrieves.index',compact('pageTitle','retrieve','qc_statuses'));
+        $pieces = $retrieve->piecesRetrieves()->with('piece.returnQcStatus')->get();
+        $completeCount= $pieces->where('piece.return_qc_status_id','!=',1)->count();
+        return view('production::piecesRetrieves.index',compact('pageTitle','retrieve','qc_statuses','completeCount'));
     }
 
     /**
@@ -52,10 +55,13 @@ class PiecesRetrievesController extends Controller
                             $query->where('name','Delivered');
                         })->whereHas('deliveries',function(Builder $query) use($retrieve){
                             $query->where('delivery_id',request('delivery_id'));
-                        })->find($value);
+                        })->whereDoesntHave('piecesRetrieves.retrieve', function($query){
+                            $query->whereNull('saved_at');
+                        })
+                        ->find($value);
 
                     if(! $piece_exists){
-                        $fail('Some pieces do not exist');
+                        $fail('Some pieces do not exist or pieces already added to retrieve');
                     }
                 }
             ]
@@ -116,10 +122,13 @@ class PiecesRetrievesController extends Controller
             'deliver_id'    => 'required|integer|exists:deliveries,id'
         ]);
         $pieces = Delivery::find($request->deliver_id)
-                    ->pieces()->with(['mark.profileName','mark.profileSize','mark.building','status'])
-                    ->whereHas('status',function(Builder $query){
-                    $query->where('name','Delivered');
-                })->get();
+        ->pieces()->with(['mark.profileName','mark.profileSize','mark.building','status'])
+        ->whereHas('status',function(Builder $query){
+            $query->where('name','Delivered');
+        })->whereDoesntHave('piecesRetrieves.retrieve', function($query){
+            $query->whereNull('saved_at');
+        })
+        ->get();
         return response()->json($pieces);
     }
 

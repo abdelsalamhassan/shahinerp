@@ -95,9 +95,8 @@
                                             <td>{{$piecesRetrieve->piece->mark->weight}}</td>
 
                                             <td>
-                                                @if($retrieve->saved_at)
                                                     @if ($piecesRetrieve->piece->return_qc_status_id === null)
-                                                        @if($piecesRetrieve->piece->return_date && $piecesRetrieve->piece->return_by )
+                                                        @if(!$retrieve->saved_at && $piecesRetrieve->piece->return_date && $piecesRetrieve->piece->return_by )
                                                              <button data-piece_id="{{$piecesRetrieve->piece->id}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_return_qc">
                                                                 <i class="fa fa-check"></i>
                                                              </button>
@@ -107,7 +106,7 @@
                                                             </button>
                                                         @endif
                                                     @elseif($piecesRetrieve->piece->return_qc_status_id == 1)
-                                                        @if($piecesRetrieve->piece->return_by)
+                                                        @if(!$retrieve->saved_at && $piecesRetrieve->piece->return_by)
                                                             <button data-piece_id="{{$piecesRetrieve->piece->id}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_return_qc">
                                                                 <i class="fa fa-check"></i>
                                                             </button>
@@ -116,33 +115,28 @@
                                                                 <i class="fa fa-check-circle "></i>
                                                             </button>
                                                         @endif
-                                                    @elseif($piecesRetrieve->piece->return_qc_status_id == 2)
+                                                    @elseif(!$retrieve->saved_at && $piecesRetrieve->piece->return_qc_status_id == 2)
                                                         <i class="fa fa-times-circle fa-2x text-danger"
                                                                        title="QC Rejected at {{$piecesRetrieve->piece->return_qc_date}},
                                                                         by {{$piecesRetrieve->piece->returnQcInspector->name}},
                                                                          Notes : {{$piecesRetrieve->piece->return_qc_note}}">
                                                         </i>
-                                                    @elseif($piecesRetrieve->piece->return_qc_status_id == 3)
+                                                    @elseif(!$retrieve->saved_at && $piecesRetrieve->piece->return_qc_status_id == 3)
                                                         <button data-piece_id="{{$piecesRetrieve->piece->id}}" class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_return_qc"
                                                             title="QC put piece Onhold at {{$piecesRetrieve->piece->return_qc_date}},
                                                              by {{$piecesRetrieve->piece->returnQcInspector->name}},
                                                               Notes : {{$piecesRetrieve->piece->return_qc_note}}">
                                                             <i class="fa fa-pause"></i>
                                                         </button>
-                                                    @elseif($piecesRetrieve->piece->return_qc_status_id == 4)
+                                                    @elseif(!$retrieve->saved_at && $piecesRetrieve->piece->return_qc_status_id == 4)
                                                         <button data-piece_id="{{$piecesRetrieve->piece->id}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_return_qc"
-                                                                title="QC returned piece to fitup at {{$piecesRetrieve->piece->return_qc_date}},
+                                                                title="QC returned piece toa fitup t {{$piecesRetrieve->piece->return_qc_date}},
                                                                  by {{$piecesRetrieve->piece->returnQcInspector->name}},
                                                                   Notes : {{$piecesRetrieve->piece->return_qc_note}}"
                                                                  {{$piecesRetrieve->piece->return_date ? '' : 'disabled'}}>
                                                                 <i class="fa fa-repeat"></i>
                                                         </button>
                                                     @endif
-                                                @else
-                                                     <button data-piece_id="{{$piecesRetrieve->piece->id}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_return_qc">
-                                                        <i class="fa fa-check"></i>
-                                                       </button>
-                                                @endif
                                             </td>
 
                                             <td>{{$piecesRetrieve->deliver->user->name}}</td>
@@ -171,11 +165,11 @@
                             </div>
                         </div>
 
-                        @if(!$retrieve->saved_at)
+                        @if(!$retrieve->saved_at && !$completeCount)
                         <form action="{{ route('completedSaved',$retrieve->id) }}" method="POST">
                             {{ csrf_field() }}
                             {{ method_field('PATCH') }}
-                        @endif
+
                             <div class="row">
                                 <div class="form-group col-md-4"></div>
                                 <div class="form-group col-md-4 mt-15">
@@ -186,7 +180,6 @@
                                 </div>
                             </div>
 
-                        @if(!$retrieve->saved_at)
                             <div class="row">
                                 <div class="form-group col-md-5"></div>
                                 <div class="form-group col-md-2 ml-55">
@@ -196,14 +189,33 @@
                                     </button>
                                 </div>
                             </div>
-                            @else
+                        </form>
+                        @elseif(!$retrieve->saved_at && $completeCount>=1)
+                                <div class="row">
+                                    <div class="form-group col-md-4"></div>
+                                    <div class="form-group col-md-4 mt-15">
+                                        <textarea name="notes" id="notes" class="form-control" rows="3" style="resize: none;"
+                                                  placeholder="{{$retrieve->notes??'Notes...'}}"  @if($retrieve->saved_at) readonly @endif>
+                                            {{$retrieve->notes}}
+                                        </textarea>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="form-group col-md-5"></div>
+                                    <div class="form-group col-md-2 ml-55">
+                                        <!-- <input type="hidden" name="is_saved" value="1" /> -->
+                                        <button type="submit" class="btn btn-primary btn-icon-anim" style="margin-top: 10px;" disabled="disabled">
+                                            CompletedSave
+                                        </button>
+                                    </div>
+                                </div>
+                            @elseif($retrieve->saved_at)
                                 <div class="form-group col-md-2" style="margin-top:100px">
                                     <a href="{{route('retrieves.index')}}" class="btn btn-default btn-icon-anim mt-30">
                                         <span>Back To Retrieve Page</span>
                                         <i class="fa fa-ban"></i>
                                     </a>
                                 </div>
-                        </form>
                         @endif
                     </div>
                 </div>
