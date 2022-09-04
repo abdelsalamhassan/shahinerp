@@ -21,7 +21,7 @@ class UpdateItemRequest extends FormRequest
             'item_name_en'=>'required|string|unique:maintenance_items,item_name_en,'.$this->item->id,
             'item_description' =>'required|unique:maintenance_items,item_description,'.$this->item->id,
             'alpha_code'=>'required|unique:maintenance_items,alpha_code,'.$this->item->id,
-            'item_image' => 'nullable|file|mimes:pdf,jpeg,jpg,png,bmp|max:2048',  
+            'item_image' => 'nullable|file|mimes:pdf,jpeg,jpg,png,bmp|max:4096',
             'item_primary_unit_id'=>'required|exists:maintenance_units,id',
             'item_secondary_unit_id'=>'required|exists:maintenance_units,id',
             'maintenance_machine_id'=>'required_if:itemType,M|nullable|exists:maintenance_machines,id',
