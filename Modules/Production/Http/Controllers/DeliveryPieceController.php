@@ -58,6 +58,7 @@ class DeliveryPieceController extends Controller
         $showPieace = Piece::with(['mark.profileName','mark.profileSize'])->whereHas('mark' , function($query) use($request){
             $query->where('building_id' , $request->building_id);
         })->whereDoesntHave('deliveries',function($query){
+            $query->whereNull('saved_at');
         })->where('status_id',6)->get();
         return response()->json( $showPieace ) ;
     }
@@ -102,18 +103,6 @@ class DeliveryPieceController extends Controller
     {
         return view('production::show');
     }
-
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Response
-     */  /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Response
-     */
-
 
     /**
      * Remove the specified resource from storage.
