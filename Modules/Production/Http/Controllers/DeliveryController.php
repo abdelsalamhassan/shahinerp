@@ -30,7 +30,7 @@ class DeliveryController extends Controller
         $vechiles   = Vehicle::get();
         $drivers    = VehicleDriver::get();
         $deliveries =  Delivery::with('vehicle','vehicleDriver')->get();
-        // dd($deliveries);
+        
         return view('production::deliveries.index' , compact('pageTitle' , 'deliveries' , 'vechiles', 'drivers' , 'job'));
     }
 
@@ -49,9 +49,7 @@ class DeliveryController extends Controller
             'vehicle_id'           => 'required|integer|exists:vehicles,id',
             'driver_id'            => 'required|integer|exists:vehicle_drivers,id' ,
             'departure_date'       => 'required|date|before_or_equal:now',
-            // 'arrival_date'         => 'required|date|after:departure_date',
             'departure_km'         => 'required|integer',
-            // 'arrival_km'           => 'required|integer|gt:departure_km',
             'delivery_note_file'   => 'required|file',
             'notes'                => 'nullable|string',
             'weight_noload'        => 'required|numeric|min:1' ,
@@ -71,9 +69,7 @@ class DeliveryController extends Controller
             'job_id'               => $request->job_id,
             'vehicle_id'           => $request->vehicle_id,
             'driver_id'            => $request->driver_id,
-            // 'arrival_date'         => $request->arrival_date,
             'departure_km'         => $request->departure_km,
-            // 'arrival_km'           => $request->arrival_km ,
             'delivery_note_file'   => $filePath ,
             'notes'                => $request->notes,
             'weight_onload'        => $request->weight_onload,
@@ -146,9 +142,8 @@ class DeliveryController extends Controller
             'vehicle_id'           => 'required|integer|exists:vehicles,id',
             'driver_id'            => 'required|integer|exists:vehicle_drivers,id',
             'departure_date'       => 'required|date',
-            // 'arrival_date'         => 'required|date|after:departure_date',
             'departure_km'         => 'required|integer',
-            // 'arrival_km'           => 'required|integer|gt:departure_km',
+
             'notes'                => 'nullable|string',
             'weight_noload'        => 'required|numeric|min:1' ,
             'weight_onload'        => 'required|numeric|min:1|gt:weight_noload'
@@ -160,9 +155,7 @@ class DeliveryController extends Controller
         $deliveries->job_id                 = $request->job_id;
         $deliveries->vehicle_id             = $request->vehicle_id;
         $deliveries->driver_id              = $request->driver_id;
-        // $deliveries->arrival_date           = $request->arrival_date;
         $deliveries->departure_km           = $request->departure_km;
-        // $deliveries->arrival_km             = $request->arrival_km;
         $deliveries->notes                  = $request->notes;
         $deliveries->weight_onload          = $request->weight_onload;
         $deliveries->weight_noload          = $request->weight_noload;
@@ -264,18 +257,7 @@ class DeliveryController extends Controller
             ]);    // update query -> update colume delivery_date and delivery_by in pieces table with value of delivery_date and delivery_by in delivery table
 
             DB::commit();
-
-
-            // if($delivery->pieces->delivery_qc_status_id==1)
-             {
-                return back()->with(['success_msg'=>'Delivery has been saved successfully']);
-             }
-            
-            
-            
-            
-            // DB::commit();
-
+            return back()->with(['success_msg'=>'Delivery has been saved successfully']);
         } catch (Exception $e) {
             DB::rollBack();
             return back()->withErrors(['error'=>'Delivery has been saved before'])->withInput();
