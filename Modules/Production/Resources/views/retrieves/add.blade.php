@@ -179,7 +179,7 @@
             <div class="form-actions">
                 <div class="form-group mt-30 mr-30">
                     <button type="submit" class="btn btn-primary btn-icon btn-icon-anim">
-                        <span>{{__('Upload Data')}}</span>&nbsp;<i class="fa fa-upload"></i>
+                        <span>{{__('Add Data')}}</span>&nbsp;<i class="fa fa-upload"></i>
                     </button>
                 </div>
             </div>
