@@ -14,6 +14,8 @@ use Modules\Production\Entities\Delivery;
 use Modules\Production\Entities\Piece;
 use Modules\Production\Entities\Zone;
 use Modules\Production\Entities\PieceMark;
+use Modules\Production\Entities\QcStatus;
+
 use PhpParser\Node\Stmt\TryCatch;
 
 class DeliveryPieceController extends Controller
@@ -26,9 +28,9 @@ class DeliveryPieceController extends Controller
     {
         $delivery->load('job.zones','pieces.mark','job.contract');
         $pageTitle  = 'Deliveries Pieces';
+        $qc_statuses = QcStatus::all();
 
-        return view('production::deliveries.pieces' , compact('pageTitle' , 'delivery'));
-
+        return view('production::deliveries.pieces' , compact('pageTitle' , 'delivery','qc_statuses'));
     }
 
     /**
@@ -56,7 +58,6 @@ class DeliveryPieceController extends Controller
         $showPieace = Piece::with(['mark.profileName','mark.profileSize'])->whereHas('mark' , function($query) use($request){
             $query->where('building_id' , $request->building_id);
         })->whereDoesntHave('deliveries',function($query){
-            // $query->where('is_saved',false);
         })->where('status_id',6)->get();
         return response()->json( $showPieace ) ;
     }
@@ -106,22 +107,13 @@ class DeliveryPieceController extends Controller
      * Show the form for editing the specified resource.
      * @param int $id
      * @return Response
-     */
-    public function edit($id)
-    {
-        return view('production::edit');
-    }
-
-    /**
+     */  /**
      * Update the specified resource in storage.
      * @param Request $request
      * @param int $id
      * @return Response
      */
-    public function update(Request $request, $id)
-    {
-        //
-    } 
+
 
     /**
      * Remove the specified resource from storage.
