@@ -100,7 +100,7 @@
                                                 </button>
                                                 <div class="tbl_options_div hidden">
                                                     @if(!$item->saved_at)
-                                                    <a href="{{route('deliveries.edit',['id'=>$item->id])}}">
+                                                    <a href="{{route('deliveries.edit',$item->id}}">
                                                         <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                             <i class="fa fa-pencil"></i>
                                                         </button>
@@ -118,7 +118,7 @@
                                                         </button>
                                                     </form>
                                                 @endif
-                                                    <a href="{{route('deliveriesPieces.index',['id'=>$item->id])}}">
+                                                    <a href="{{route('deliveriesPieces.index',['delivery'=>$item->id])}}">
                                                         <button class="btn btn-primary btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-folder-open"></i>
                                                         </button>
