@@ -58,7 +58,6 @@ class DeliveryPieceController extends Controller
         $showPieace = Piece::with(['mark.profileName','mark.profileSize'])->whereHas('mark' , function($query) use($request){
             $query->where('building_id' , $request->building_id);
         })->whereDoesntHave('deliveries',function($query){
-            // $query->where('is_saved',false);
         })->where('status_id',6)->get();
         return response()->json( $showPieace ) ;
     }
@@ -108,49 +107,13 @@ class DeliveryPieceController extends Controller
      * Show the form for editing the specified resource.
      * @param int $id
      * @return Response
-     */
-    // public function editQcStatus($id)
-    // {
-    //     $pageTitle  = "Edit Piece Status";
-    //     // $delivery   = Delivery::findOrFail($id);
-    //     $piece      = Piece::findOrFail($id);
-    //     $status     = QcStatus::get();
-   
-
-    //     return view('production::deliveries.editQcStatus' , compact('pageTitle' ,'status' , 'piece'));
-    // }
-
-    /**
+     */  /**
      * Update the specified resource in storage.
      * @param Request $request
      * @param int $id
      * @return Response
      */
-    // public function updatePiecesStatus(Request $request, Piece $piece)
-    // {
-       
-    //     $request->validate([
-    //         'status' => 'required|string',
-    //         'notes'  =>'required|string'
-    //     ]);
-    //     // delivery_qc_status_id  = $request->status;
-    //     // delivery_notes         = $request->notes;
-    //     // $delivery->pieces()->update([
-    //     //     'delivery_qc_status_id' => $request->status,
-    //     //     'delivery_notes'        => $request->notes
-    //     // ]); 
-    //     $piece->update([
-    //         'delivery_qc_status_id' => $request->status,
-    //         'delivery_notes'        => $request->notes
-    //     ]); 
-    //     if($piece->save())
-    //     {
-    //         $dv = $piece->deliveries()->latest()->first();
-    //         return redirect()->route('deliveriesPieces.index',$dv->id)->with(['success_msg'=>'Status has been updated successfully']);
-    //     }
-        
-    //     return back()->withErrors(['error'=>'Failed to edit status of piece']);
-    // } 
+
 
     /**
      * Remove the specified resource from storage.

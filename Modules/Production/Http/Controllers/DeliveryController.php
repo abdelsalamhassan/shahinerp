@@ -249,9 +249,6 @@ class DeliveryController extends Controller
         {
             return back()->withErrors(['error'=>'Pieces must be accepted to save delivery']);
         }
-
-        // dd($delivery->pieces()->where('delivery_qc_status_id','!=',1)->count());
-        
         $dvPieces = $delivery->pieces()->with('mark')->get();  //get collection of pieces with its marks
 
         DB::beginTransaction();
