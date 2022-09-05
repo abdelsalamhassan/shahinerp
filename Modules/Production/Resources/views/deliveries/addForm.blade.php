@@ -42,19 +42,11 @@
             <input type="datetime-local" name="departure_date" class="form-control" value="{{old('departure_date')}}"/>
         </div>
 
-        {{-- <div class="form-group col-md-3">
-            <label class="control-label mb-10 text-left">{{__('Arrival Date')}}</label>
-            <input type="datetime-local" name="arrival_date" class="form-control" value="{{old('arrival_date')}}"/>
-        </div> --}}
-
         <div class="form-group col-md-3">
             <label class="control-label mb-10 text-left">{{__('Departure kilometres')}}</label>
             <input type="number" name="departure_km" class="form-control" value="{{old('departure_km')}}"/>
         </div>
-        {{-- <div class="form-group col-md-3">
-            <label class="control-label mb-10 text-left">{{__('Arrival kilometres')}}</label>
-            <input type="number" name="arrival_km" class="form-control" value="{{old('arrival_km')}}"/>
-        </div> --}}
+        
         <div class="form-group col-md-3">
             <label class="control-label mb-10 text-left">{{__('Delivery Note File')}}</label>
             <input type="file" name="delivery_note_file" class="form-control" />
