@@ -284,7 +284,4 @@ class RetrievesController extends Controller
             return back()->with(['success_msg' => 'Retrieve has been Saved successfully']);
         }
     }
-
-
-
 }
