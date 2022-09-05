@@ -265,7 +265,7 @@
                     </tr>
                 @endforeach
             </table>
-            <table class="summary" style="width:100%; border-collapse:collapse;font-size:small;margin-top: 10px;">
+            <table class="summary" style="width:100%; border-collapse:collapse;font-size:small;margin-top: 10px;page-break-inside: avoid;">
                 <tr style="background-color:gray;color:white">
                     <th style="text-align:left;border: none;width:30%" class="white"><b>Total Amount:</b></th>
                     <th style="border: none;width:25%"></th>
