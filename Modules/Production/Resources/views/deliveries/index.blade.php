@@ -100,7 +100,7 @@
                                                 </button>
                                                 <div class="tbl_options_div hidden">
                                                     @if(!$item->saved_at)
-                                                    <a href="{{route('deliveries.edit',$item->id}}">
+                                                    <a href="{{route('deliveries.edit',$item->id)}}">
                                                         <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                             <i class="fa fa-pencil"></i>
                                                         </button>

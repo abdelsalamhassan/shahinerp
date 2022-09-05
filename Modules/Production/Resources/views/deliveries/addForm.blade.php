@@ -5,6 +5,7 @@
             <label class="control-label mb-10 text-left">{{__('Job Number')}}</label>
             <select  class="select2" required name="job_id" id="job_id">
             @foreach ($job as $item)
+                <option value=""></option>
                 <option value="{{$item->id}}">{{$item->contract->Name}}</option>
             @endforeach
             </select>
@@ -13,6 +14,7 @@
             <label class="control-label mb-10 text-left">{{__('Vechile plate No.')}}</label>
             <select  class="select2" required name="vehicle_id" id="vehicle_id">
             @foreach ($vechiles as $item)
+                <option value=""></option>
                 <option value="{{$item->id}}">{{$item->plate_number}}</option>
             @endforeach
             </select>
@@ -21,6 +23,7 @@
             <label class="control-label mb-10 text-left">{{__('Driver Name')}}</label>
             <select  class="select2" required name="driver_id" id="driver_id">
             @foreach ($drivers as $item)
+                <option value=""></option>
                 <option value="{{$item->id}}">{{$item->employee_identity}}-{{$item->employee_name_en}}</option>
             @endforeach
             </select>
