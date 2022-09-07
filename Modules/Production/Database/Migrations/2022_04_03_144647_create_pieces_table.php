@@ -127,11 +127,11 @@ class CreatePiecesTable extends Migration
             $table->foreign('paint_qc_by')->references('id')->on('users');
             $table->foreign('shipping_by')->references('id')->on('users');
             $table->foreign('delivery_by')->references('id')->on('users');
-            $table->foreign('delivery_vehicle')->references('id')->on('vehicles');
+//            $table->foreign('delivery_vehicle')->references('id')->on('vehicles');
             $table->foreign('delivery_qc_status_id')->references('id')->on('qc_statuses');
             $table->foreign('delivery_qc_by')->references('id')->on('users');
             $table->foreign('return_by')->references('id')->on('users');
-            $table->foreign('return_vehicle')->references('id')->on('vehicles');
+//            $table->foreign('return_vehicle')->references('id')->on('vehicles');
             $table->foreign('return_qc_status_id')->references('id')->on('qc_statuses');
             $table->foreign('return_qc_by')->references('id')->on('users');
 
