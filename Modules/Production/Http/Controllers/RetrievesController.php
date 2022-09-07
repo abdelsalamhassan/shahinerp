@@ -74,10 +74,7 @@ class RetrievesController extends Controller
         }
 
         $duplicate = Retrieve::where([
-            ['job_id',$request->job_id],
-            ['vehicle_id', $request->vehicle_id],
-            ['driver_id', $request->driver_id],
-            ['return_number', $request->return_number],
+            ['return_number', $request->return_number]
             ])->first();
 
         if($duplicate){
