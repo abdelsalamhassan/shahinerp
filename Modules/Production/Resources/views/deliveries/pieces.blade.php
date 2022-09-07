@@ -64,7 +64,7 @@
                                                 <th style="width: 10%">Options</th>
                                             </tr>
                                         </thead>
-    
+
                                         <tbody>
                                             @foreach($delivery->pieces as $item)
                                             <tr>
@@ -77,12 +77,12 @@
                                                 <td>{{$item->mark->area}}</td>
                                                 <td>{{$item->mark->weight}}</td>
                                                 <td>
-                                                    @if ($item->delivery_qc_status_id === null)
-                                                        @if($item->delivery_date)
+                                                    @if ($item->delivery_qc_status_id === null )
+                                                        @if($item->delivery_date && $item->status_id == 7)
                                                             <button data-piece_id="{{$item->id}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_delivery_qc">
                                                                 <i class="fa fa-check"></i>
                                                             </button>
-                                                        @else 
+                                                        @else
                                                             <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
                                                                 <i class="fa fa-hourglass-half"></i>
                                                             </button>
@@ -116,7 +116,7 @@
                                                         </button>
                                                     </form>
                                                     @else
-                                                    
+
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm" disabled>
                                                         <i class="fa fa-trash"></i>
                                                     </button>
@@ -124,13 +124,13 @@
                                                 </td>
                                             </tr>
                                             @endforeach
-                                       
+
                                         </tbody>
                                     </table>
                                 </div>
                             </div>
-                            
-                            @if(!$delivery->saved_at)
+
+                            @if(!$delivery->saved_at && $item->delivery_qc_status_id == 1 )
                             <form action="{{route('deliveries.saveDelivery',$delivery->id)}}" method="post" id="frmGetDvPieces">
                                 @csrf
                                 <div class="row">
@@ -162,7 +162,7 @@
         <!-- /DataTable Row -->
 
         @include('production::pieces.qcInspectionModal')
-    
+
 @endsection
 
 @section('addScripts')
@@ -188,7 +188,7 @@
                 });
             });
 
-            
+
 
             $('#zone_id').change(function() {
                 var zone_id = $(this).val();
@@ -258,6 +258,7 @@
                                         <td>${piece.mark.length}</td>
                                         <td>${piece.mark.area}</td>
                                         <td>${piece.mark.weight}</td>
+
                                     </tr>
                                 `);
                             });
@@ -293,14 +294,18 @@
             $('body').on('change','input.chk_delivery_piece',function(){
                 console.log($('input.chk_delivery_piece:not(:checked)').length);
                 $('input#chk_all_delivery_pieces').prop('checked',$('input.chk_delivery_piece:not(:checked)').length?false:true)
-                
+
             });
 
-            
-        $('body').on('click', 'button.btn_fitup_qc,button.btn_welding_qc,button.btn_galvanize_send_qc,button.btn_galvanize_receive_qc,button.btn_paint_qc,button.btn_delivery_qc,button.btn_return_qc', function () {
+
+        $('body').on('click',
+            /*'button.btn_fitup_qc,button.btn_welding_qc,button.btn_galvanize_send_qc,button.btn_galvanize_receive_qc,button.btn_paint_qc,' */
+            'button.btn_delivery_qc'
+            // ',button.btn_return_qc'
+            , function () {
             let actionType = '';
             let piece_id = $(this).data('piece_id');
-            if ($(this).hasClass('btn_fitup_qc')) {
+          /*  if ($(this).hasClass('btn_fitup_qc')) {
                 actionType = 'fitup';
             } else if ($(this).hasClass('btn_welding_qc')) {
                 actionType = 'welding';
@@ -311,11 +316,11 @@
                 actionType = 'galvanization_receive';
             } else if ($(this).hasClass('btn_paint_qc')) {
                 actionType = 'paint';
-            } else if ($(this).hasClass('btn_delivery_qc')) {
+            } else*/ if ($(this).hasClass('btn_delivery_qc')) {
                 actionType = 'delivery';
-            } else if ($(this).hasClass('btn_return_qc')) {
+            } /*else if ($(this).hasClass('btn_return_qc')) {
                 actionType = 'return';
-            }
+            }*/
             $('input#inscpect_piece_id').val(piece_id);
             $('input#inscpect_action').val(actionType);
             $('div#piece_qc_inspection_modal').modal();

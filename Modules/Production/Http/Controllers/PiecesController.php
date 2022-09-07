@@ -205,6 +205,8 @@ class PiecesController extends Controller
         }
         $data['pieces'] = $eqBuilder->get();
         $data['status'] = $request->has('status_id')&& !empty($request->status_id)?Status::find($request->status_id)->name:'All';
+//        dd( $eqBuilder->get()['62']);
+
         return response()->json($data);
     }
 
@@ -569,6 +571,7 @@ class PiecesController extends Controller
                 if (!Auth::user()->hasPermission('Delivery QC', 'Update')) {
                     abort(403);
                 }
+//                dd($request->action , !$piece->delivery_date);
                 if($piece->delivery_date){
                     $piece->delivery_qc_status_id  = $request->inspection;
                     $piece->delivery_qc_date       = Carbon::now()->toDateTimeString();
@@ -589,7 +592,7 @@ class PiecesController extends Controller
                 }else{
                     $data=[
                         'success'   => false,
-                        'message'   => 'Paint operation is already complete or incorrect action performed'
+                        'message'   => 'Delivery operation is already complete or incorrect action performed'
                     ];
                 }
                 break;
