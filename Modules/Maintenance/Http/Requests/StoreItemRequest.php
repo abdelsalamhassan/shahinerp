@@ -22,7 +22,7 @@ class StoreItemRequest extends FormRequest
                 'item_name_en'=>'required|string|unique:maintenance_items,item_name_en',
                 'item_description' =>'required|unique:maintenance_items,item_description',
                 'alpha_code'=>'required|unique:maintenance_items,alpha_code',
-                'item_image' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
+                'item_image' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:4096',
                 'maintenance_unit_id'=>'exists:maintenance_units,id',
                 'item_primary_unit_id'=>'required|exists:maintenance_units,id',
                 'item_secondary_unit_id'=>'required|exists:maintenance_units,id',

@@ -23,7 +23,7 @@
             <div class="panel-wrapper collapse in">
                 <div class="panel-body">
 
-                    <form action="{{route('deliveries.update' ,  ['id' =>$deliveries->id])}}" method="post" enctype="multipart/form-data">
+                    <form action="{{route('deliveries.update' ,  $deliveries->id)}}" method="post" enctype="multipart/form-data">
                         @csrf
                         @method('put')
                         <div class="row">

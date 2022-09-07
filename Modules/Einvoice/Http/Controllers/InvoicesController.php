@@ -498,7 +498,7 @@ class InvoicesController extends Controller
             'default_font_size' => 8,
             'margin_left' => 0,
             'margin_right' => 0,
-            'margin_top' => -5,
+            'margin_top' => 0,
             'margin_bottom' => 0,
             'margin_header' => 0,
             'margin_footer' => 0,
@@ -506,12 +506,15 @@ class InvoicesController extends Controller
             'autoArabic' => true,
             'default_font' => 'Arial',
             'font-family' => 'Arial',
-            'orientation' => ($invoice->is_simplified?'P':'L')
+            'orientation' => ($invoice->is_simplified?'P':'L'),
+            'setAutoTopMargin'=>'stretch',
+            'setAutoBottomMargin'=>'stretch'
         ]);
         /*if($invoice->company->watermark){
             $mpdf->SetWatermarkImage(url(Storage::url($invoice->company->watermark)),0.1,'D',$invoice->is_simplified?array(0,0):array(50,-40));
             $mpdf->showWatermarkImage = true;
         }*/
+//        $mpdf->setFooter('{PAGENO}');
         $mpdf->WriteHTML($html);
         $content    =  $mpdf->Output('einvoice_'.$invoice->id.'_'.$invoice->serial_number.'.pdf','S');
         $pdfPath    = 'einvoice/invoice/pdf/invoice_'.$invoice->id.'.pdf';
