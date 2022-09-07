@@ -10,7 +10,7 @@
                 $('select#store_item_id option').attr('disabled',true);
                 $("select#store_item_id option[value='"+item_id+"']").attr('disabled',false);
                 $('select#store_item_id').val(item_id).select2().trigger('change');
-                $('input#quantity').attr('max',qty).val(qty);
+                $('input#quantity').attr('max',qty).val('');
                 $('div#modal_issue_free_qty').modal();
             }
         });
@@ -31,7 +31,7 @@
                 $('select#issue_vehicle_id').val(vehicle_id).select2().trigger('change');
 
                 $('input#hid_issue_qty_id').val(qty_id);
-                $('input#quantity').attr('max',qty).val(qty);
+                $('input#quantity').attr('max',qty).val('');
                 $('div#modal_issue_reserved_qty').modal();
             }
         });
