@@ -130,7 +130,7 @@
                                 </div>
                             </div>
 
-                            @if(!$delivery->saved_at && $item->delivery_qc_status_id == 1 )
+                            @if(!$delivery->saved_at )
                             <form action="{{route('deliveries.saveDelivery',$delivery->id)}}" method="post" id="frmGetDvPieces">
                                 @csrf
                                 <div class="row">
