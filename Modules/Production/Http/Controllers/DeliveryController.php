@@ -226,7 +226,6 @@ class DeliveryController extends Controller
         $request->validate([
             'notes' => 'nullable|string'
         ]);
-
         //check column value
         if($delivery->saved_at){
             return back()->withErrors(['error'=>'Delivery has been saved before']);
@@ -239,7 +238,7 @@ class DeliveryController extends Controller
         }
 
 
-        if($delivery->pieces()->where('delivery_qc_status_id','!=',1)->count())  //check column delivery_qc_status_id and get the count
+        if($delivery->pieces()->where('delivery_qc_status_id','!=',1)->orWhereNull('delivery_qc_status_id')->count())  //check column delivery_qc_status_id and get the count
         {
             return back()->withErrors(['error'=>'Pieces must be accepted to save delivery']);
         }
