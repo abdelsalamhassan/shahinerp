@@ -60,10 +60,11 @@
                                                 <th>Length</th>
                                                 <th>Area</th>
                                                 <th>Weight</th>
+                                                <th>Qc Action</th>
                                                 <th style="width: 10%">Options</th>
                                             </tr>
                                         </thead>
-    
+
                                         <tbody>
                                             @foreach($delivery->pieces as $item)
                                             <tr>
@@ -76,6 +77,36 @@
                                                 <td>{{$item->mark->area}}</td>
                                                 <td>{{$item->mark->weight}}</td>
                                                 <td>
+                                                    @if ($item->delivery_qc_status_id === null )
+                                                        @if($item->delivery_date && $item->status_id == 7)
+                                                            <button data-piece_id="{{$item->id}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_delivery_qc">
+                                                                <i class="fa fa-check"></i>
+                                                            </button>
+                                                        @else
+                                                            <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                                                <i class="fa fa-hourglass-half"></i>
+                                                            </button>
+                                                        @endif
+                                                    @elseif ($item->delivery_qc_status_id == 1)
+                                                        <i class="fa fa-check-circle fa-2x text-success"
+                                                               title="QC Accepted at {{$item->delivery_qc_date}}, by {{$item->deliveryQcInspector->name}}, Notes : {{$item->delivery_qc_note}}"></i>
+                                                    @elseif ($item->delivery_qc_status_id == 2)
+                                                        <i class="fa fa-times-circle fa-2x text-danger"
+                                                               title="QC Rejected at {{$item->delivery_qc_date}}, by {{$item->deliveryQcInspector->name}}, Notes : {{$item->delivery_qc_note}}"></i>
+                                                    @elseif ($item->delivery_qc_status_id == 3)
+                                                        <button data-piece_id="{{$item->id}}" class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_delivery_qc"
+                                                                title="QC put piece Onhold at {{$item->delivery_qc_date}}, by {{$item->deliveryQcInspector->name}}, Notes : {{$item->delivery_qc_note}}">
+                                                            <i class="fa fa-pause"></i>
+                                                        </button>
+                                                    @elseif ($item->delivery_qc_status_id == 4)
+                                                        <button data-piece_id="{{$item->id}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_delivery_qc"
+                                                                title="QC returned piece to fitup at {{$item->delivery_qc_date}}, by {{$item->deliveryQcInspector->name}}, Notes : {{$item->delivery_qc_note}}"
+                                                                {{$item->delivery_date ? '' : 'disabled'}}>
+                                                        <i class="fa fa-repeat"></i>
+                                                        </button>
+                                                    @endif
+                                                </td>
+                                                <td>
                                                     @if(!$delivery->saved_at)
                                                     <form class="inline-block frm_del_vtype" method="post" action="{{route('deliveryPiece.destroy',[$delivery->id,$item->id])}}">
                                                         @csrf
@@ -85,7 +116,7 @@
                                                         </button>
                                                     </form>
                                                     @else
-                                                    
+
                                                     <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm" disabled>
                                                         <i class="fa fa-trash"></i>
                                                     </button>
@@ -93,13 +124,13 @@
                                                 </td>
                                             </tr>
                                             @endforeach
-                                       
+
                                         </tbody>
                                     </table>
                                 </div>
                             </div>
-                            
-                            @if(!$delivery->saved_at)
+
+                            @if(!$delivery->saved_at )
                             <form action="{{route('deliveries.saveDelivery',$delivery->id)}}" method="post" id="frmGetDvPieces">
                                 @csrf
                                 <div class="row">
@@ -130,7 +161,8 @@
         </div>
         <!-- /DataTable Row -->
 
-    
+        @include('production::pieces.qcInspectionModal')
+
 @endsection
 
 @section('addScripts')
@@ -156,7 +188,7 @@
                 });
             });
 
-            
+
 
             $('#zone_id').change(function() {
                 var zone_id = $(this).val();
@@ -226,6 +258,7 @@
                                         <td>${piece.mark.length}</td>
                                         <td>${piece.mark.area}</td>
                                         <td>${piece.mark.weight}</td>
+
                                     </tr>
                                 `);
                             });
@@ -261,8 +294,76 @@
             $('body').on('change','input.chk_delivery_piece',function(){
                 console.log($('input.chk_delivery_piece:not(:checked)').length);
                 $('input#chk_all_delivery_pieces').prop('checked',$('input.chk_delivery_piece:not(:checked)').length?false:true)
-                
+
             });
+
+
+        $('body').on('click',
+            /*'button.btn_fitup_qc,button.btn_welding_qc,button.btn_galvanize_send_qc,button.btn_galvanize_receive_qc,button.btn_paint_qc,' */
+            'button.btn_delivery_qc'
+            // ',button.btn_return_qc'
+            , function () {
+            let actionType = '';
+            let piece_id = $(this).data('piece_id');
+          /*  if ($(this).hasClass('btn_fitup_qc')) {
+                actionType = 'fitup';
+            } else if ($(this).hasClass('btn_welding_qc')) {
+                actionType = 'welding';
+                galvCheck = true;
+            } else if ($(this).hasClass('btn_galvanize_send_qc')) {
+                actionType = 'galvanization_send';
+            } else if ($(this).hasClass('btn_galvanize_receive_qc')) {
+                actionType = 'galvanization_receive';
+            } else if ($(this).hasClass('btn_paint_qc')) {
+                actionType = 'paint';
+            } else*/ if ($(this).hasClass('btn_delivery_qc')) {
+                actionType = 'delivery';
+            } /*else if ($(this).hasClass('btn_return_qc')) {
+                actionType = 'return';
+            }*/
+            $('input#inscpect_piece_id').val(piece_id);
+            $('input#inscpect_action').val(actionType);
+            $('div#piece_qc_inspection_modal').modal();
+        });
+
+        $('button#btn_submit_inspect_action').click(function () {
+            let dataObj = {
+                id: $('input#inscpect_piece_id').val(),
+                action: $('input#inscpect_action').val(),
+                inspection: $('select#sel_inspect_status').val(),
+                qc_status_notes: $('#qc_status_notes').val()
+            };
+            $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                url: "{{ route('pieces.completeQCAction')}}",
+                dataType: 'json',
+                type: 'POST',
+                data: dataObj,
+                beforeSend: function () {
+                    blockElement($('div#piece_qc_inspection_modal'));
+                },
+                success: function (data) {
+                    if (data.success) {
+                        showSuccess("Success", data.message);
+                        $('input#inscpect_piece_id').val('');
+                        $('input#inscpect_action').val('');
+                        $('#qc_status_notes').val('');
+                        $('select#sel_inspect_status').val('1').trigger('change');
+                        $('div#piece_qc_inspection_modal').modal('hide');
+
+                        window.location.reload();
+                    }
+                },
+                error: function () {
+                    showError('error', 'Unexpected error occurred');
+                },
+                complete: function () {
+                    $('div#piece_qc_inspection_modal').unblock();
+                }
+            });
+        });
         });
     </script>
 @endsection

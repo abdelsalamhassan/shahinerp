@@ -74,10 +74,7 @@ class RetrievesController extends Controller
         }
 
         $duplicate = Retrieve::where([
-            ['job_id',$request->job_id],
-            ['vehicle_id', $request->vehicle_id],
-            ['driver_id', $request->driver_id],
-            ['return_number', $request->return_number],
+            ['return_number', $request->return_number]
             ])->first();
 
         if($duplicate){
@@ -259,7 +256,7 @@ class RetrievesController extends Controller
         }
 
         if($retrieve->saved_at){
-            return back()->with(["error" => "Retrieve has already been saved before"]);
+            return back()->with(["error" => "Retrieve has been saved already"]);
         }
 
         $retrieve->load('piecesRetrieves.piece.mark');

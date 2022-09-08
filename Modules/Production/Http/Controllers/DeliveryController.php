@@ -30,7 +30,7 @@ class DeliveryController extends Controller
         $vechiles   = Vehicle::get();
         $drivers    = VehicleDriver::get();
         $deliveries =  Delivery::with('vehicle','vehicleDriver')->get();
-        // dd($deliveries);
+
         return view('production::deliveries.index' , compact('pageTitle' , 'deliveries' , 'vechiles', 'drivers' , 'job'));
     }
 
@@ -49,9 +49,7 @@ class DeliveryController extends Controller
             'vehicle_id'           => 'required|integer|exists:vehicles,id',
             'driver_id'            => 'required|integer|exists:vehicle_drivers,id' ,
             'departure_date'       => 'required|date|before_or_equal:now',
-            'arrival_date'         => 'required|date|after:departure_date',
             'departure_km'         => 'required|integer',
-            'arrival_km'           => 'required|integer|gt:departure_km',
             'delivery_note_file'   => 'required|file',
             'notes'                => 'nullable|string',
             'weight_noload'        => 'required|numeric|min:1' ,
@@ -71,14 +69,12 @@ class DeliveryController extends Controller
             'job_id'               => $request->job_id,
             'vehicle_id'           => $request->vehicle_id,
             'driver_id'            => $request->driver_id,
-            'arrival_date'         => $request->arrival_date,
             'departure_km'         => $request->departure_km,
-            'arrival_km'           => $request->arrival_km ,
             'delivery_note_file'   => $filePath ,
             'notes'                => $request->notes,
             'weight_onload'        => $request->weight_onload,
             'weight_noload'        => $request->weight_noload,
-            'created_by'           => Auth::id() 
+            'created_by'           => Auth::id()
         ]);
 
         if(!$delivery){
@@ -86,7 +82,7 @@ class DeliveryController extends Controller
         }else{
             return back()->with(['success_msg'=>'Delivering has been registred successfully']);
         }
- 
+
     }
 
     /**
@@ -107,6 +103,17 @@ class DeliveryController extends Controller
         }
 
         return view('production::deliveries.edit' , compact('pageTitle' , 'deliveries' , 'vechiles' , 'drivers' , 'job'));
+    }
+
+    public function editArrival($id)
+    {
+        $pageTitle  = "Edit Arrival";
+        $deliveries = Delivery::findOrFail($id);
+        if($deliveries->saved_at){
+            return redirect(route('deliveries.index'))->withErrors(['error'=>'Cannot edit saved delivery']);
+        }
+
+        return view('production::deliveries.editArrival' , compact('pageTitle' , 'deliveries' ));
     }
 
     /**
@@ -134,9 +141,8 @@ class DeliveryController extends Controller
             'vehicle_id'           => 'required|integer|exists:vehicles,id',
             'driver_id'            => 'required|integer|exists:vehicle_drivers,id',
             'departure_date'       => 'required|date',
-            'arrival_date'         => 'required|date|after:departure_date',
             'departure_km'         => 'required|integer',
-            'arrival_km'           => 'required|integer|gt:departure_km',
+
             'notes'                => 'nullable|string',
             'weight_noload'        => 'required|numeric|min:1' ,
             'weight_onload'        => 'required|numeric|min:1|gt:weight_noload'
@@ -148,15 +154,41 @@ class DeliveryController extends Controller
         $deliveries->job_id                 = $request->job_id;
         $deliveries->vehicle_id             = $request->vehicle_id;
         $deliveries->driver_id              = $request->driver_id;
-        $deliveries->arrival_date           = $request->arrival_date;
         $deliveries->departure_km           = $request->departure_km;
-        $deliveries->arrival_km             = $request->arrival_km;
         $deliveries->notes                  = $request->notes;
         $deliveries->weight_onload          = $request->weight_onload;
         $deliveries->weight_noload          = $request->weight_noload;
         if($deliveries->save())
         {
 
+            return redirect(route('deliveries.index'))->with(['success_msg'=>'Delivering has been updated successfully']);
+        }
+
+        return back()->withErrors(['error'=>'Failed to update delivery']);
+    }
+
+
+    public function updateArrival(Request $request,Delivery $deliveries)
+    {
+
+        if($deliveries->saved_at){
+            return redirect(route('deliveries.index'))->withErrors(['error'=>'Cannot edit saved delivery']);
+        }
+
+
+        if($deliveries->created_by!=Auth()->id())
+        {
+            return back()->withErrors(['error'=>'You cannot update this delivery']);
+        }
+
+        $request->validate([
+            'arrival_date'         => 'required|date|after:'.$deliveries->departure_date,
+            'arrival_km'           => 'required|integer|min:'.($deliveries->departure_km+1)
+        ]);
+        $deliveries->arrival_date  = $request->arrival_date;
+        $deliveries->arrival_km    = $request->arrival_km;
+        if($deliveries->save())
+        {
             return redirect(route('deliveries.index'))->with(['success_msg'=>'Delivering has been updated successfully']);
         }
 
@@ -180,7 +212,7 @@ class DeliveryController extends Controller
         if($deliveries->delete()){
             return back()->with(['success_msg'=>"Delivering has been deleted success"]);
         }
-        return back()->withErrors(['error'=>'Failed to delete this delivery']);   
+        return back()->withErrors(['error'=>'Failed to delete this delivery']);
     }
 
 
@@ -194,7 +226,6 @@ class DeliveryController extends Controller
         $request->validate([
             'notes' => 'nullable|string'
         ]);
-
         //check column value
         if($delivery->saved_at){
             return back()->withErrors(['error'=>'Delivery has been saved before']);
@@ -205,7 +236,12 @@ class DeliveryController extends Controller
         if($delivery->created_by!=Auth()->id()){
             return back()->withErrors(['error'=>'You cannot save this delivery']);
         }
-        
+
+
+        if($delivery->pieces()->where('delivery_qc_status_id','!=',1)->orWhereNull('delivery_qc_status_id')->count())  //check column delivery_qc_status_id and get the count
+        {
+            return back()->withErrors(['error'=>'Pieces must be accepted to save delivery']);
+        }
         $dvPieces = $delivery->pieces()->with('mark')->get();  //get collection of pieces with its marks
 
         DB::beginTransaction();
@@ -218,13 +254,15 @@ class DeliveryController extends Controller
             $delivery->pieces()->update([
                 'delivery_date' => $delivery->delivery_date,
                 'delivery_by'   => Auth()->id()
-            ]);               // update query -> update colume delivery_date and delivery_by in pieces table with value of delivery_date and delivery_by in delivery table
+            ]);    // update query -> update colume delivery_date and delivery_by in pieces table with value of delivery_date and delivery_by in delivery table
+
             DB::commit();
             return back()->with(['success_msg'=>'Delivery has been saved successfully']);
         } catch (Exception $e) {
             DB::rollBack();
             return back()->withErrors(['error'=>'Delivery has been saved before'])->withInput();
         }
+
     }
-  
-} 
+
+}
