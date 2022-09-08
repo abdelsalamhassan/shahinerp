@@ -27,8 +27,47 @@
         <div class="form-group col-md-4">
             <label class="control-label mb-10 text-left">{{__('Departure KM')}}</label>
             <input type="text" name="departure_km" value="{{old('departure_km')}}" class="form-control"
-                   placeholder="Enter your Departure KM Here!">
+                   placeholder=" ">
         </div>
+        <div class="form-group col-md-4">
+            <label class="control-label mb-10 text-left">{{__('Arrival KM')}}</label>
+            <input type="text" name="arrival_km" value="{{old('arrival_km')}}" class="form-control"
+                   placeholder=" ">
+        </div>
+    </div>
+    <div class="row">
+        <div class="form-group col-md-4">
+            <label class="control-label mb-10 text-left">{{__('Return Number')}}</label>
+            <input type="text" name="return_number" value="{{old('return_number')}}" class="form-control"
+                   placeholder=" ">
+        </div>
+        <div class="form-group col-md-4">
+            <label class="control-label mb-10 text-left">{{__('Weight NO Load')}}</label>
+            <input type="text" name="weight_no_load" value="{{old('weight_no_load')}}" class="form-control"
+                   placeholder=" ">
+        </div>
+        <div class="form-group col-md-4">
+            <label class="control-label mb-10 text-left">{{__('Weight ON Load')}}</label>
+            <input type="text" name="weight_on_load" value="{{old('weight_on_load')}}" class="form-control"
+                   placeholder=" ">
+        </div>
+    </div>
+    <div class="row">
+        <div class="form-group col-md-4">
+            <label class="control-label mb-10 text-left">{{__('Return Date')}}</label>
+            <input type="datetime-local" name="return_date" value="{{old('return_date')}}" class="form-control">
+        </div>
+        <div class="form-group col-md-4">
+            <label class="control-label mb-10 text-left">{{__('Departure Date')}}</label>
+            <input type="datetime-local" name="departure_date" value="{{old('departure_date')}}" class="form-control"
+                   placeholder=" ">
+        </div>
+        <div class="form-group col-md-4">
+            <label class="control-label mb-10 text-left">{{__('Arrival Date')}}</label>
+            <input type="datetime-local" name="arrival_date" value="{{old('arrival_date')}}" class="form-control">
+        </div>
+    </div>
+    <div class="row">
         <div class="form-group col-md-4">
             <h6>:Vehicle</h6>
             <p>
@@ -36,23 +75,10 @@
                        style="vertical-align:middle; cursor: pointer;"/>&nbsp;
                 <label for="internal_company">Company</label><br>
 
-
                 <input type="radio" name="content_type" value="{{old('content_type')}}" id='customer1'
                        style="vertical-align:middle; cursor: pointer;" checked/>&nbsp;
                 <label for="customer">Customer</label>
             </p>
-        </div>
-    </div>
-    <div class="row">
-        <div class="form-group col-md-4">
-            <label class="control-label mb-10 text-left">{{__('Return Number')}}</label>
-            <input type="text" name="return_number" value="{{old('return_number')}}" class="form-control"
-                   placeholder="Enter your Return Number Here!">
-        </div>
-        <div class="form-group col-md-4">
-            <label class="control-label mb-10 text-left">{{__('Arrival KM')}}</label>
-            <input type="text" name="arrival_km" value="{{old('arrival_km')}}" class="form-control"
-                   placeholder="Enter your Arrival KM Here!">
         </div>
         <div class="form-group col-md-4">
             <div id="company_select1" style="display: none">
@@ -77,20 +103,8 @@
                 <label for="customer_input_text1"
                        class="control-label mb-10 text-left">{{__('Customer Vehicle')}}</label>
                 <input type="text" name="vehicle_name" value="{{old('vehicle_name')}}" class="form-control"
-                       placeholder="Enter your Vehicle Name Here!">
+                       placeholder=" ">
             </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="form-group col-md-4">
-            <label class="control-label mb-10 text-left">{{__('Return Date')}}</label>
-            <input type="datetime-local" name="return_date" value="{{old('return_date')}}" class="form-control"
-                   placeholder="Enter your Return Date Here!">
-        </div>
-        <div class="form-group col-md-4">
-            <label class="control-label mb-10 text-left">{{__('Weight NO Load')}}</label>
-            <input type="text" name="weight_no_load" value="{{old('weight_no_load')}}" class="form-control"
-                   placeholder="Enter your Weight NO Load Here!">
         </div>
         <div class="form-group col-md-4">
             <div id="company_select2" style="display: none">
@@ -118,20 +132,14 @@
                 <label for="customer_input_text2"
                        class="control-label mb-10 text-left">{{__('Customer Driver')}}</label>
                 <input type="text" name="driver_name" value="{{old('driver_name')}}" class="form-control"
-                       placeholder="Enter your Driver Name Here!">
+                       placeholder=" ">
             </div>
         </div>
     </div>
     <div class="row">
         <div class="form-group col-md-4">
-            <label class="control-label mb-10 text-left">{{__('Departure Date')}}</label>
-            <input type="datetime-local" name="departure_date" value="{{old('departure_date')}}" class="form-control"
-                   placeholder="Enter your Departure Date Here!">
-        </div>
-        <div class="form-group col-md-4">
-            <label class="control-label mb-10 text-left">{{__('Weight ON Load')}}</label>
-            <input type="text" name="weight_on_load" value="{{old('weight_on_load')}}" class="form-control"
-                   placeholder="Enter your Weight ON Load Here!">
+            <label class="control-label mb-10 text-left">{{__('Return Reason')}}</label>
+            <input type="text" name="return_reason" value="{{old('return_reason')}}" class="form-control">
         </div>
         <div class="form-group col-md-4">
             <label for="retrieve_file_name" class="control-label mb-10">Retrieve File </label>
@@ -153,18 +161,6 @@
                     <span class="btn-text">Remove File</span>
                 </a>
             </div>
-        </div>
-    </div>
-    <div class="row">
-        <div class="form-group col-md-4">
-            <label class="control-label mb-10 text-left">{{__('Arrival Date')}}</label>
-            <input type="datetime-local" name="arrival_date" value="{{old('arrival_date')}}" class="form-control"
-                   placeholder="Enter your Arrival Date Here!">
-        </div>
-        <div class="form-group col-md-4">
-            <label class="control-label mb-10 text-left">{{__('Return Reason')}}</label>
-            <input type="text" name="return_reason" value="{{old('return_reason')}}" class="form-control"
-                   placeholder="Enter your Return Reason Here!">
         </div>
     </div>
     <div class="row">
