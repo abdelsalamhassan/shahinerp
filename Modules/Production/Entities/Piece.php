@@ -110,7 +110,7 @@ class Piece extends Model
 
     public function galvanizeSendQcInspector()
     {
-        return $this->belongsTo(QcStatus::class,'galvanize_send_qc_by');
+        return $this->belongsTo(User::class,'galvanize_send_qc_by');
     }
 
     public function galvanizeReceiveUser()
@@ -125,7 +125,7 @@ class Piece extends Model
 
     public function galvanizeReceiveQcInspector()
     {
-        return $this->belongsTo(QcStatus::class,'galvanize_receive_qc_by');
+        return $this->belongsTo(User::class,'galvanize_receive_qc_by');
     }
 
     /******** Painting Actions ********/

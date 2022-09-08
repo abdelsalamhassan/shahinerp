@@ -30,7 +30,7 @@ class DeliveryController extends Controller
         $vechiles   = Vehicle::get();
         $drivers    = VehicleDriver::get();
         $deliveries =  Delivery::with('vehicle','vehicleDriver')->get();
-        
+
         return view('production::deliveries.index' , compact('pageTitle' , 'deliveries' , 'vechiles', 'drivers' , 'job'));
     }
 
@@ -74,7 +74,7 @@ class DeliveryController extends Controller
             'notes'                => $request->notes,
             'weight_onload'        => $request->weight_onload,
             'weight_noload'        => $request->weight_noload,
-            'created_by'           => Auth::id() 
+            'created_by'           => Auth::id()
         ]);
 
         if(!$delivery){
@@ -82,7 +82,7 @@ class DeliveryController extends Controller
         }else{
             return back()->with(['success_msg'=>'Delivering has been registred successfully']);
         }
- 
+
     }
 
     /**
@@ -109,7 +109,6 @@ class DeliveryController extends Controller
     {
         $pageTitle  = "Edit Arrival";
         $deliveries = Delivery::findOrFail($id);
-
         if($deliveries->saved_at){
             return redirect(route('deliveries.index'))->withErrors(['error'=>'Cannot edit saved delivery']);
         }
@@ -171,6 +170,7 @@ class DeliveryController extends Controller
 
     public function updateArrival(Request $request,Delivery $deliveries)
     {
+
         if($deliveries->saved_at){
             return redirect(route('deliveries.index'))->withErrors(['error'=>'Cannot edit saved delivery']);
         }
@@ -212,7 +212,7 @@ class DeliveryController extends Controller
         if($deliveries->delete()){
             return back()->with(['success_msg'=>"Delivering has been deleted success"]);
         }
-        return back()->withErrors(['error'=>'Failed to delete this delivery']);   
+        return back()->withErrors(['error'=>'Failed to delete this delivery']);
     }
 
 
@@ -226,7 +226,6 @@ class DeliveryController extends Controller
         $request->validate([
             'notes' => 'nullable|string'
         ]);
-
         //check column value
         if($delivery->saved_at){
             return back()->withErrors(['error'=>'Delivery has been saved before']);
@@ -237,8 +236,9 @@ class DeliveryController extends Controller
         if($delivery->created_by!=Auth()->id()){
             return back()->withErrors(['error'=>'You cannot save this delivery']);
         }
-         
-        if($delivery->pieces()->where('delivery_qc_status_id','!=',1)->count())  //check coulum delivery_qc_status_id and get the count 
+
+
+        if($delivery->pieces()->where('delivery_qc_status_id','!=',1)->orWhereNull('delivery_qc_status_id')->count())  //check column delivery_qc_status_id and get the count
         {
             return back()->withErrors(['error'=>'Pieces must be accepted to save delivery']);
         }
@@ -262,7 +262,7 @@ class DeliveryController extends Controller
             DB::rollBack();
             return back()->withErrors(['error'=>'Delivery has been saved before'])->withInput();
         }
-        
+
     }
-  
-} 
+
+}

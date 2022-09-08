@@ -205,6 +205,8 @@ class PiecesController extends Controller
         }
         $data['pieces'] = $eqBuilder->get();
         $data['status'] = $request->has('status_id')&& !empty($request->status_id)?Status::find($request->status_id)->name:'All';
+//        dd( $eqBuilder->get()['62']);
+
         return response()->json($data);
     }
 
@@ -589,7 +591,7 @@ class PiecesController extends Controller
                 }else{
                     $data=[
                         'success'   => false,
-                        'message'   => 'Paint operation is already complete or incorrect action performed'
+                        'message'   => 'Delivery operation is already complete or incorrect action performed'
                     ];
                 }
                 break;
@@ -628,7 +630,8 @@ class PiecesController extends Controller
                         $piece->delivery_by                     = null;
                         $piece->delivery_qc_status_id           = null;
                         $piece->return_by                       = null;
-                        $piece->return_qc_status_id             = null;
+                        $piece->return_qc_by                    = Auth::id();
+                        $piece->return_qc_status_id             = $request->inspection;
                     }else if($request->inspection==4){
                         $piece->return_date = null;
                         $piece->return_by   = null;
@@ -636,7 +639,7 @@ class PiecesController extends Controller
                 }else{
                     $data=[
                         'success'   => false,
-                        'message'   => 'Paint operation is already complete or incorrect action performed'
+                        'message'   => 'Return operation is already complete or incorrect action performed'
                     ];
                 }
                 break;
