@@ -259,13 +259,13 @@ class RetrievesController extends Controller
             return back()->with(["error" => "Retrieve has been saved already"]);
         }
 
-        $retrieve->load('piecesRetrieves.piece.mark');
-        $pieces = $retrieve->piecesRetrieves()->with('piece.mark')->get();
+       // $retrieve->load('piecesRetrieves.piece.mark');
+       // $pieces = $retrieve->piecesRetrieves()->with('piece.mark')->get();
 
         $retrieve->notes            = $request->notes;
         $retrieve->saved_by         = auth()->user()->id;
         $retrieve->saved_at         = date('Y-m-d H:i:s');
-        $retrieve->expected_weight  = $pieces->sum('piece.mark.weight');
+        //$retrieve->expected_weight  = $pieces->sum('piece.mark.weight');
 
         foreach ($retrieve->piecesRetrieves as $pr) {
             $pr->piece->return_date = $retrieve->return_date;

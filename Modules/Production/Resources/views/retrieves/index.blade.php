@@ -66,8 +66,7 @@
                                         <th>Arrival KM</th>
                                         <th>Departure Date</th>
                                         <th>Arrival Date</th>
-                                        <th>Actual Weight</th>
-                                        <th>Expected Weight</th>
+
                                         <th>Status</th>
                                         <th>Return Reason</th>
                                         <th>Notes</th>
@@ -90,8 +89,7 @@
                                             <td>{{$retrieve->arrival_km}}</td>
                                             <td>{{$retrieve->departure_date}}</td>
                                             <td>{{$retrieve->arrival_date}}</td>
-                                            <td>{{$retrieve->weight_on_load-$retrieve->weight_no_load}}</td>
-                                            <td>{{$retrieve->expected_weight}}</td>
+
                                             <td>
                                             @if(!$retrieve->saved_at)
                                                 <span class="label label-success">

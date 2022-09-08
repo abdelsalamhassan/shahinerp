@@ -28,6 +28,9 @@ class PiecesRetrievesController extends Controller
         $qc_statuses    = QcStatus::all();
         $pieces = $retrieve->piecesRetrieves()->with('piece.returnQcStatus')->get();
         $inCompleteCount= $pieces->where('piece.return_qc_status_id','!=',1)->count();
+        $retrieve->load('piecesRetrieves.piece.mark');
+        $pieces = $retrieve->piecesRetrieves()->with('piece.mark')->get();
+        $retrieve->expected_weight  = $pieces->sum('piece.mark.weight');
         return view('production::piecesRetrieves.index',compact('pageTitle','retrieve','qc_statuses','inCompleteCount'));
     }
 
@@ -69,14 +72,16 @@ class PiecesRetrievesController extends Controller
 
         DB::beginTransaction();
         try {
+
             foreach ($request->piece_id as $pieceID) {
                 $pieceRetrieve = PieceRetrieve::create([
                     'piece_id' => $pieceID,
                     'retrieve_id' => $retrieve->id,
                     'deliver_id' => request('delivery_id'),
-                    'created_by' => auth()->user()->id
+                    'created_by' => auth()->user()->id,
                 ]);
             }
+
             DB::commit();
             return back()->with(['success_msg' => 'PieceRetrieve has been created successfully']);
         } catch (\Exception $e) {

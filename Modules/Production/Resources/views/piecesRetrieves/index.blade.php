@@ -70,6 +70,8 @@
                                         <th>length</th>
                                         <th>area</th>
                                         <th>weight</th>
+                                        <th>Actual Weight</th>
+                                        <th>Expected Weight</th>
 
                                         <th>{{__('Return QC')}}</th>
 
@@ -93,6 +95,9 @@
                                             <td>{{$piecesRetrieve->piece->mark->length}}</td>
                                             <td>{{$piecesRetrieve->piece->mark->area}}</td>
                                             <td>{{$piecesRetrieve->piece->mark->weight}}</td>
+                                            <td>{{$retrieve->weight_on_load-$retrieve->weight_no_load}}</td>
+                                            <td>{{$retrieve->expected_weight}}</td>
+
 
                                             <td>
                                                     @if ($piecesRetrieve->piece->return_qc_status_id === null)
