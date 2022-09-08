@@ -389,7 +389,7 @@
         if (piece.return_date) {
             fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
                    title="Returned At ${piece.return_date} By: ${piece.return_user ? piece.return_user.name : ''}"></i>`)
-        } else if (piece.delivery_date && !piece.return_date) {
+        } else if (piece.delivery_qc_date && !piece.return_date) {
             fieldsArr.push(`
                 <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_return_complete">
                     <i class="fa fa-check"></i>
@@ -411,15 +411,15 @@
                     <i class="fa fa-hourglass-half"></i>
                 </button>`)
         } else if (piece.return_qc_status_id == 1) {
-            // fieldsArr.push(piece.return_by ? `
-            //     <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_return_qc">
-            //         <i class="fa fa-check"></i>
-            //     </button>` : `
-            //     <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-            //         <i class="fa fa-check-circle "></i>
-            //     </button>`)
-            fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
-                   title="QC Accepted at ${piece.return_qc_date}, by ${piece.return_qc_inspector.name}, Notes : ${piece.return_qc_note}"></i>`)
+            fieldsArr.push(piece.return_by ? `
+                <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_return_qc">
+                    <i class="fa fa-check"></i>
+                </button>` : `
+                <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                    <i class="fa fa-check-circle "></i>
+                </button>`)
+            // fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
+            //        title="QC Accepted at ${piece.return_qc_date}, by ${piece.return_qc_inspector.name}, Notes : ${piece.return_qc_note}"></i>`)
 
         } else if (piece.return_qc_status_id == 2) {
             fieldsArr.push(`<i class="fa fa-times-circle fa-2x text-danger"
