@@ -23,11 +23,11 @@ class PiecesRetrievesController extends Controller
      */
     public function index(Retrieve $retrieve)
     {
-        $pageTitle      = 'PiecesRetrieves';
+        $pageTitle        = 'PiecesRetrieves';
         $retrieve->load(['job.deliveries','piecesRetrieves.piece.returnQcStatus']);
-        $qc_statuses    = QcStatus::all();
-        $pieces = $retrieve->piecesRetrieves()->with('piece.returnQcStatus')->get();
-        $inCompleteCount= $pieces->where('piece.return_qc_status_id','!=',1)->count();
+        $qc_statuses     = QcStatus::all();
+        $pieces          = $retrieve->piecesRetrieves()->with('piece.returnQcStatus')->get();
+        $inCompleteCount = $pieces->where('piece.return_qc_status_id','!=',1)->count();
         return view('production::piecesRetrieves.index',compact('pageTitle','retrieve','qc_statuses','inCompleteCount'));
     }
 
@@ -128,6 +128,8 @@ class PiecesRetrievesController extends Controller
         })->whereDoesntHave('piecesRetrieves.retrieve', function($query){
             $query->whereNull('saved_at');
         })
+
+
         ->get();
         return response()->json($pieces);
     }

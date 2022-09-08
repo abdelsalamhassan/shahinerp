@@ -29,7 +29,7 @@ class DeliveryPieceController extends Controller
         $delivery->load('job.zones','pieces.mark','job.contract');
         $pageTitle  = 'Deliveries Pieces';
         $qc_statuses = QcStatus::all();
-
+//        dd($delivery);
         return view('production::deliveries.pieces' , compact('pageTitle' , 'delivery','qc_statuses'));
     }
 
@@ -59,8 +59,8 @@ class DeliveryPieceController extends Controller
             $query->where('building_id' , $request->building_id);
         })->whereDoesntHave('deliveries',function($query){
             $query->whereNull('saved_at');
-        })->where('status_id',6)->get();
-        return response()->json( $showPieace ) ;
+        })->where('status_id',7)->get();
+        return response()->json( $showPieace );
     }
 
 
@@ -75,12 +75,12 @@ class DeliveryPieceController extends Controller
             'piece_id.*'    => [
                 'required',
                 'integer',
-                function ($attribute, $value, $fail) use($delivery){ 
+                function ($attribute, $value, $fail) use($delivery){
                     $piece_exists = Piece::whereHas('mark.building.zone.job' , function($query) use($value,$delivery){
                         $query->where('id' , $delivery->job->id);
-                    })->where('status_id',6)->find($value);
+                    })->where('status_id',7)->find($value);
 
-                    if(! $piece_exists) {                        
+                    if(! $piece_exists) {
                         $fail('Some pieces do not exist');
                     }
                 }
