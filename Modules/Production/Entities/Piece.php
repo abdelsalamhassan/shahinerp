@@ -35,6 +35,26 @@ class Piece extends Model
         return $this->belongsTo(User::class,'created_by');
     }
 
+    /******** Preparation Actions ********/
+    public function preparationUser()
+    {
+        return $this->belongsTo(User::class,'preparation_by');
+    }
+
+    public function preparationArea()
+    {
+        return $this->belongsTo(Area::class , 'preparation_area_id');
+    }
+
+    public function preparationQcStatus()
+    {
+        return $this->belongsTo(QcStatus::class,'preparation_qc_status_id');
+    }
+
+    public function preparationQcInspector()
+    {
+        return $this->belongsTo(User::class,'preparation_qc_by');
+    }
     /******** Fit-Up Actions ********/
     public function fitUpUser()
     {
@@ -90,7 +110,7 @@ class Piece extends Model
 
     public function galvanizeSendQcInspector()
     {
-        return $this->belongsTo(QcStatus::class,'galvanize_send_qc_by');
+        return $this->belongsTo(User::class,'galvanize_send_qc_by');
     }
 
     public function galvanizeReceiveUser()
@@ -105,7 +125,7 @@ class Piece extends Model
 
     public function galvanizeReceiveQcInspector()
     {
-        return $this->belongsTo(QcStatus::class,'galvanize_receive_qc_by');
+        return $this->belongsTo(User::class,'galvanize_receive_qc_by');
     }
 
     /******** Painting Actions ********/

@@ -22,6 +22,15 @@ class CreatePiecesTable extends Migration
             $table->integer('mark_id')->unsigned();
             $table->integer('status_id')->unsigned()->default(1);
 
+            //   *******       preparation   *******  //
+            $table->dateTime('preparation_date')->nullable()->default(null)->nullable();
+            $table->integer('preparation_by')->unsigned()->nullable()->default(null);
+            $table->integer('preparation_area_id')->unsigned()->nullable()->default(null);
+            $table->integer('preparation_qc_status_id')->unsigned()->nullable()->default(null);
+            $table->text('preparation_qc_note')->nullable()->default(null);
+            $table->dateTime('preparation_qc_date')->nullable()->default(null);
+            $table->integer('preparation_qc_by')->unsigned()->nullable()->default(null);
+
             //   *******       Fit Up   *******  //
             $table->dateTime('fit_up_date')->nullable()->default(null)->nullable();
             $table->integer('fit_up_by')->unsigned()->nullable()->default(null);
@@ -69,10 +78,10 @@ class CreatePiecesTable extends Migration
             //   *******       Delivery  *******  //
             $table->dateTime('delivery_date')->nullable()->default(null);
             $table->integer('delivery_by')->unsigned()->nullable()->default(null);
-            $table->integer('delivery_vehicle')->unsigned()->nullable()->default(null);
-            $table->integer('delivery_driver')->unsigned()->nullable()->default(null);
-            $table->string('delivery_document')->nullable()->default(null);
-            $table->text('delivery_notes')->nullable()->default(null);
+//            $table->integer('delivery_vehicle')->unsigned()->nullable()->default(null);
+//            $table->integer('delivery_driver')->unsigned()->nullable()->default(null);
+//            $table->string('delivery_document')->nullable()->default(null);
+//            $table->text('delivery_notes')->nullable()->default(null);
             $table->integer('delivery_qc_status_id')->unsigned()->nullable()->default(null);
             $table->dateTime('delivery_qc_date')->nullable()->default(null);
             $table->integer('delivery_qc_by')->unsigned()->nullable()->default(null);
@@ -81,10 +90,10 @@ class CreatePiecesTable extends Migration
             //   *******       Return     *******  //
             $table->dateTime('return_date')->nullable()->default(null);
             $table->integer('return_by')->unsigned()->nullable()->default(null);
-            $table->integer('return_vehicle')->unsigned()->nullable()->default(null);
-            $table->integer('return_driver')->unsigned()->nullable()->default(null);
-            $table->string('return_document')->nullable()->default(null);
-            $table->text('return_notes')->nullable()->default(null);
+//            $table->integer('return_vehicle')->unsigned()->nullable()->default(null);
+//            $table->integer('return_driver')->unsigned()->nullable()->default(null);
+//            $table->string('return_document')->nullable()->default(null);
+//            $table->text('return_notes')->nullable()->default(null);
             $table->integer('return_qc_status_id')->unsigned()->nullable()->default(null);
             $table->dateTime('return_qc_date')->nullable()->default(null);
             $table->integer('return_qc_by')->unsigned()->nullable()->default(null);
@@ -118,11 +127,11 @@ class CreatePiecesTable extends Migration
             $table->foreign('paint_qc_by')->references('id')->on('users');
             $table->foreign('shipping_by')->references('id')->on('users');
             $table->foreign('delivery_by')->references('id')->on('users');
-            $table->foreign('delivery_vehicle')->references('id')->on('vehicles');
+//            $table->foreign('delivery_vehicle')->references('id')->on('vehicles');
             $table->foreign('delivery_qc_status_id')->references('id')->on('qc_statuses');
             $table->foreign('delivery_qc_by')->references('id')->on('users');
             $table->foreign('return_by')->references('id')->on('users');
-            $table->foreign('return_vehicle')->references('id')->on('vehicles');
+//            $table->foreign('return_vehicle')->references('id')->on('vehicles');
             $table->foreign('return_qc_status_id')->references('id')->on('qc_statuses');
             $table->foreign('return_qc_by')->references('id')->on('users');
 

@@ -44,6 +44,8 @@ class ProductionServiceProvider extends ServiceProvider
             $piecehistory ->additional_data     = json_encode( $piece);
             $piecehistory ->user_id             = Auth::id();
             $piecehistory ->save();
+            $piecehistory ->save();
+
         });
         Piece::Updated(function ($piece) {
             $piecehistory                    = new Log();
@@ -51,6 +53,32 @@ class ProductionServiceProvider extends ServiceProvider
             $piecehistory ->loggable_id      = $piece->id;
             $piecehistory ->loggable_type    = 'Piece';
             switch ( $this->app->request->action ){
+                case 'preparation':
+                    if($inspection){
+                        switch ($inspection)
+                        {
+                            case '1' :
+                                $piecehistory ->action_type        = "Preparation QC";
+                                $piecehistory ->action_description = "Preparation QC Accepted";
+                                break;
+                            case '2' :
+                                $piecehistory ->action_type        = "Preparation QC";
+                                $piecehistory ->action_description = "Preparation QC Rejected";
+                                break;
+                            case '3' :
+                                $piecehistory ->action_type        = "Preparation QC";
+                                $piecehistory ->action_description = "Preparation QC Put On Hold";
+                                break;
+                            case '4' :
+                                $piecehistory ->action_type        = "Preparation QC";
+                                $piecehistory ->action_description = "Preparation QC Sent For ReWork";
+                                break;
+                        }
+                    }else{
+                        $piecehistory ->action_type        = "Preparation Completed";
+                        $piecehistory ->action_description = "Preparation Completed";
+                    }
+                    break;
                 case 'fitup':
                     if($inspection){
                         switch ($inspection)
@@ -295,18 +323,7 @@ class ProductionServiceProvider extends ServiceProvider
             $piecehistory ->user_id = Auth::id();
             $piecehistory ->save();
         });
-//        Piece::updated(function ($piece) {
-//            $piecehistory  = new Log();
-//
-//            $piecehistory ->loggable_id        = $piece->id;
-//            $piecehistory ->loggable_type      = 'Piece';
-//            $piecehistory ->action_type        = "Piece Updated";
-//            $piecehistory ->action_description = "Piece Updated";
-//            $piecehistory ->action_date        = Carbon::now()->toDateTimeString();
-//            $piecehistory ->additional_data    = json_encode( $piece);
-//            $piecehistory ->user_id = Auth::id();
-//            $piecehistory ->save();
-//        });
+
         Piece::deleted(function ($piece){
             $piecehistory  = new Log();
             $piecehistory ->loggable_id        = $piece->id;

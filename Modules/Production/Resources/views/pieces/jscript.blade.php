@@ -1,43 +1,98 @@
 <script>
-    function getFetupStatus(piece) {
+    function getPreparationStatus(piece) {
         let fieldsArr = [];
-        if (piece.fit_up_date) {
+        if (piece.preparation_date) {
             fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
-                   title="Completed At ${piece.fit_up_date} By: ${piece.fit_up_user.name} in Area: ${piece.fit_up_area.code}"></i>`);
+                   title="Completed At ${piece.preparation_date} By: ${piece.preparation_user.name} in Area: ${piece.preparation_area.code}"></i>`);
         } else {
             fieldsArr.push(`
-                <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_fitup_complete">
+                <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_preparation_complete">
                     <i class="fa fa-check"></i>
                 </button>`);
         }
 
-        if (piece.fit_up_qc_status_id === null) {
-            fieldsArr.push(piece.fit_up_date ? `
+        if (piece.preparation_qc_status_id === null) {
+            fieldsArr.push(piece.preparation_date ? `
+                <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_preparation_qc">
+                    <i class="fa fa-check"></i>
+                </button>` : `
+                <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                    <i class="fa fa-hourglass-half"></i>
+                </button>`)
+        } else if (piece.preparation_qc_status_id == 1) {
+            fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
+                   title="QC Accepted at ${piece.preparation_qc_date}, by ${piece.preparation_qc_inspector.name}, Notes : ${piece.preparation_qc_note}"></i>`)
+        } else if (piece.preparation_qc_status_id == 2) {
+            fieldsArr.push(`<i class="fa fa-times-circle fa-2x text-danger"
+                   title="QC Rejected at ${piece.preparation_qc_date}, by ${piece.preparation_qc_inspector.name}, Notes : ${piece.preparation_qc_note}"></i>`)
+        } else if (piece.preparation_qc_status_id == 3) {
+            fieldsArr.push(`
+                <button data-piece_id="${piece.id}" class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_preparation_qc"
+                        title="QC put piece Onhold at ${piece.preparation_qc_date}, by ${piece.preparation_qc_inspector.name}, Notes : ${piece.preparation_qc_note}">
+                    <i class="fa fa-pause"></i>
+                </button>`)
+        } else if (piece.preparation_qc_status_id == 4) {
+            fieldsArr.push(`
+                <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_preparation_qc"
+                        title="QC returned piece to Preparation at ${piece.preparation_qc_date}, by ${piece.preparation_qc_inspector.name}, Notes : ${piece.preparation_qc_note}"
+                        ${piece.preparation_date ? '' : 'disabled'}>
+                <i class="fa fa-repeat"></i>
+                </button>`)
+        }
+        return fieldsArr;
+    }
+
+    function getFetupStatus(piece) {
+        let fieldsArr = [];
+        if (piece.mark.is_fitup) {
+            if (piece.fit_up_date) {
+                fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
+                   title="Completed At ${piece.fit_up_date} By: ${piece.fit_up_user.name} in Area: ${piece.fit_up_area.code}"></i>`);
+            } else if ((piece.preparation_qc_status_id == 1) && !piece.fit_up_date) {
+                fieldsArr.push(`
+                <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_fitup_complete">
+                    <i class="fa fa-check"></i>
+                </button>`)
+            } else {
+                fieldsArr.push(`
+                <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                    <i class="fa fa-hourglass-half"></i>
+                </button>`)
+            }
+
+            if (piece.fit_up_qc_status_id === null) {
+                fieldsArr.push(piece.fit_up_date ? `
                 <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_fitup_qc">
                     <i class="fa fa-check"></i>
                 </button>` : `
                 <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
                     <i class="fa fa-hourglass-half"></i>
                 </button>`)
-        } else if (piece.fit_up_qc_status_id == 1) {
-            fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
+            } else if (piece.fit_up_qc_status_id == 1) {
+                fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
                    title="QC Accepted at ${piece.fit_up_qc_date}, by ${piece.fit_up_qc_inspector.name}, Notes : ${piece.fit_up_qc_note}"></i>`)
-        } else if (piece.fit_up_qc_status_id == 2) {
-            fieldsArr.push(`<i class="fa fa-times-circle fa-2x text-danger"
+            } else if (piece.fit_up_qc_status_id == 2) {
+                fieldsArr.push(`<i class="fa fa-times-circle fa-2x text-danger"
                    title="QC Rejected at ${piece.fit_up_qc_date}, by ${piece.fit_up_qc_inspector.name}, Notes : ${piece.fit_up_qc_note}"></i>`)
-        } else if (piece.fit_up_qc_status_id == 3) {
-            fieldsArr.push(`
+            } else if (piece.fit_up_qc_status_id == 3) {
+                fieldsArr.push(`
                 <button data-piece_id="${piece.id}" class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_fitup_qc"
                         title="QC put piece Onhold at ${piece.fit_up_qc_date}, by ${piece.fit_up_qc_inspector.name}, Notes : ${piece.fit_up_qc_note}">
                     <i class="fa fa-pause"></i>
                 </button>`)
-        } else if (piece.fit_up_qc_status_id == 4) {
-            fieldsArr.push(`
+            } else if (piece.fit_up_qc_status_id == 4) {
+                fieldsArr.push(`
                 <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_fitup_qc"
                         title="QC returned piece to fitup at ${piece.fit_up_qc_date}, by ${piece.fit_up_qc_inspector.name}, Notes : ${piece.fit_up_qc_note}"
                         ${piece.fit_up_date ? '' : 'disabled'}>
                 <i class="fa fa-repeat"></i>
                 </button>`)
+            }
+
+        } else
+        {
+            fieldsArr.push(`<i class="fa fa-times-circle fa-2x text-danger" title="Fit-Up is not required"></i>`);
+            fieldsArr.push(`<i class="fa fa-times-circle fa-2x text-danger" title="Fit-Up is not required"></i>`);
         }
         return fieldsArr;
     }
@@ -47,7 +102,7 @@
         if (piece.welding_date) {
             fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
                    title="Completed At ${piece.welding_date} By: ${piece.welding_user.name} in Area: ${piece.welding_area.code}"></i>`)
-        } else if ((piece.fit_up_qc_status_id == 1) && !piece.welding_date) {
+        } else if (((piece.fit_up_qc_status_id == 1) && !piece.welding_date) || (!piece.mark.is_fitup && !piece.welding_date && (piece.preparation_qc_status_id == 1))) {
             fieldsArr.push(`
                 <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_welding_complete">
                     <i class="fa fa-check"></i>
@@ -184,11 +239,17 @@
                     <i class="fa fa-repeat"></i>
                     </button>`)
             }
-        } else {
-            fieldsArr.push(`<i class="fa fa-times-circle fa-2x text-danger" title="Painting is not required"></i>`);
-            fieldsArr.push(`<i class="fa fa-times-circle fa-2x text-danger" title="Painting is not required"></i>`);
-            fieldsArr.push(`<i class="fa fa-times-circle fa-2x text-danger" title="Painting is not required"></i>`);
-            fieldsArr.push(`<i class="fa fa-times-circle fa-2x text-danger" title="Painting is not required"></i>`);
+        } else if (piece.mark.is_preGalvanized) {
+            fieldsArr.push(` <i class="fa fa-check-circle fa-2x text-success" title="Piece Is Pre Galvanized"></i> `)
+            fieldsArr.push(` <i class="fa fa-check-circle fa-2x text-success" title="Piece Is Pre Galvanized"></i> `)
+            fieldsArr.push(` <i class="fa fa-check-circle fa-2x text-success" title="Piece Is Pre Galvanized"></i> `)
+            fieldsArr.push(` <i class="fa fa-check-circle fa-2x text-success" title="Piece Is Pre Galvanized"></i> `)
+        }
+        else {
+            fieldsArr.push(`<i class="fa fa-times-circle fa-2x text-danger" title="Galvanized is not required"></i>`);
+            fieldsArr.push(`<i class="fa fa-times-circle fa-2x text-danger" title="Galvanized is not required"></i>`);
+            fieldsArr.push(`<i class="fa fa-times-circle fa-2x text-danger" title="Galvanized is not required"></i>`);
+            fieldsArr.push(`<i class="fa fa-times-circle fa-2x text-danger" title="Galvanized is not required"></i>`);
         }
         return fieldsArr;
     }
@@ -328,7 +389,7 @@
         if (piece.return_date) {
             fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
                    title="Returned At ${piece.return_date} By: ${piece.return_user ? piece.return_user.name : ''}"></i>`)
-        } else if (piece.delivery_qc_status_id == 1 && !piece.return_date) {
+        } else if (piece.delivery_qc_date && !piece.return_date) {
             fieldsArr.push(`
                 <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_return_complete">
                     <i class="fa fa-check"></i>
@@ -357,6 +418,9 @@
                 <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
                     <i class="fa fa-check-circle "></i>
                 </button>`)
+            // fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
+            //        title="QC Accepted at ${piece.return_qc_date}, by ${piece.return_qc_inspector.name}, Notes : ${piece.return_qc_note}"></i>`)
+
         } else if (piece.return_qc_status_id == 2) {
             fieldsArr.push(`<i class="fa fa-times-circle fa-2x text-danger"
                    title="QC Rejected at ${piece.return_qc_date}, by ${piece.return_qc_inspector.name}, Notes : ${piece.return_qc_note}"></i>`)
@@ -378,10 +442,12 @@
     }
 
     $(document).ready(function(){
-        $('body').on('click', 'button.btn_fitup_complete,button.btn_welding_complete,button.btn_galvanize_send,button.btn_galvanize_receive,button.btn_paint_complete,button.btn_shipping_received,button.btn_delivery_complete,button.btn_return_complete', function () {
+        $('body').on('click', 'button.btn_preparation_complete,button.btn_fitup_complete,button.btn_welding_complete,button.btn_galvanize_send,button.btn_galvanize_receive,button.btn_paint_complete,button.btn_shipping_received,button.btn_delivery_complete,button.btn_return_complete', function () {
             let actionType  = '';
             let piece_id    = $(this).data('piece_id');
-            if ($(this).hasClass('btn_fitup_complete')) {
+            if ($(this).hasClass('btn_preparation_complete')) {
+                actionType = 'preparation';
+            } else if ($(this).hasClass('btn_fitup_complete')) {
                 actionType = 'fitup';
             } else if ($(this).hasClass('btn_welding_complete')) {
                 actionType = 'welding';
@@ -437,9 +503,12 @@
             });
         })
 
-        $('body').on('click', 'button.btn_fitup_qc,button.btn_welding_qc,button.btn_galvanize_send_qc,button.btn_galvanize_receive_qc,button.btn_paint_qc,button.btn_delivery_qc,button.btn_return_qc', function () {
+        $('body').on('click', 'button.btn_preparation_qc,button.btn_fitup_qc,button.btn_welding_qc,button.btn_galvanize_send_qc,button.btn_galvanize_receive_qc,button.btn_paint_qc,button.btn_delivery_qc,button.btn_return_qc', function () {
             let actionType = '';
             let piece_id = $(this).data('piece_id');
+            if ($(this).hasClass('btn_preparation_qc')) {
+                actionType = 'preparation';
+            }
             if ($(this).hasClass('btn_fitup_qc')) {
                 actionType = 'fitup';
             } else if ($(this).hasClass('btn_welding_qc')) {

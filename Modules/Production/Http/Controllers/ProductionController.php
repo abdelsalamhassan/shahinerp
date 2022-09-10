@@ -28,6 +28,7 @@ class ProductionController extends Controller
         $pageTitle  = "Production Dashboard";
         $jobs       = Job::with('zones.buildings','contract')->latest()->get();
         $colors = [
+            'Preparation'   => '#34abeb',
             'Fit-Up'        => 'orange',
             'Welding'       => 'wheat',
             'Galvanization' => 'powderblue',
@@ -71,6 +72,9 @@ class ProductionController extends Controller
 
             $acceptedPieces =   (clone $piecesQuery)
                                 ->where(function ($q) {
+                                    $q->whereNull('preparation_qc_status_id')->orWhere('preparation_qc_status_id', '!=', 2);
+                                })
+                                ->where(function ($q) {
                                     $q->whereNull('fit_up_qc_status_id')->orWhere('fit_up_qc_status_id', '!=', 2);
                                 })
                                 ->where(function ($q) {
@@ -103,7 +107,8 @@ class ProductionController extends Controller
 
             /**********         get total piece count and weight in rejected status    **********/
             $rejectedQBuilder = (clone $piecesQuery)->where(function($query){
-                $query->where('fit_up_qc_status_id', '=', 2)
+                $query->where('preparation_qc_status_id', '=', 2)
+                ->orWhere('fit_up_qc_status_id', '=', 2)
                 ->orWhere('welding_qc_status_id', '=', 2)
                 ->orWhere('galvanize_send_qc_status_id', '=', 2)
                 ->orWhere('galvanize_receive_qc_status_id', '=', 2)
@@ -113,17 +118,17 @@ class ProductionController extends Controller
             })
             ->select($colsArray);
             /**********         get total piece count and weight when piece need galvanization    **********/
-            $statuses_is_galv    = (clone $statusPieces)->where('is_galvanized', 1)->get();
+            $statuses_is_galv    = (clone $statusPieces)->where('is_galvanized' , 1)->orWhere('is_preGalvanized' , 1)->get();
             /**********         get total piece count and weight when piece need paint    **********/
             $statuses_is_painted    = (clone $statusPieces)->where('is_painted', 1)->get();
 
-
-            $fitupQB        = (clone $acceptedPieces)->where('status_id', '>', 1)->select($colsArray);
-            $weldingQB      = (clone $acceptedPieces)->where('status_id', '>', 2)->select($colsArray);
-            $galvanizedQB   = (clone $acceptedPieces)->where('is_galvanized', 1)->where('status_id', '>', 3)->select($colsArray);
-            $paintQB        = (clone $acceptedPieces)->where('is_painted', 1)->where('status_id', '>', 4)->select($colsArray);
-            $shippingQB     = (clone $acceptedPieces)->where('status_id', '>', 5)->select($colsArray);
-            $deliveryQB     = (clone $acceptedPieces)->where('status_id', 7)->select($colsArray);
+            $preparationQB  = (clone $acceptedPieces)->where('status_id', '>', 1)->select($colsArray);
+            $fitupQB        = (clone $acceptedPieces)->where('is_fitup' , 1)->where('status_id', '>', 2)->select($colsArray);
+            $weldingQB      = (clone $acceptedPieces)->where('status_id', '>', 3)->select($colsArray);
+            $galvanizedQB   = (clone $acceptedPieces)->where('is_galvanized', 1)->orWhere('is_preGalvanized' , 1)->where('status_id', '>', 4)->select($colsArray);
+            $paintQB        = (clone $acceptedPieces)->where('is_painted', 1)->where('status_id', '>', 5)->select($colsArray);
+            $shippingQB     = (clone $acceptedPieces)->where('status_id', '>', 6)->select($colsArray);
+            $deliveryQB     = (clone $acceptedPieces)->where('status_id', 8)->select($colsArray);
 
 //            return response()->json($fitupQB->get());
             $statuses            = $qbuilder->get();
@@ -136,6 +141,7 @@ class ProductionController extends Controller
                     'statuses'              => $statuses,
                     'statuses_reject_count' => $statuses_rejected->sum('pieces_count'),
 
+                    'preparationWeight'    => $preparationQB->get()->sum('total_weight'),
                     'fitUpWeight'           => $fitupQB->get()->sum('total_weight'),
                     'weldingWeight'         => $weldingQB->get()->sum('total_weight'),
                     'galvanizedWeight'      => $galvanizedQB->get()->sum('total_weight'),
@@ -144,7 +150,8 @@ class ProductionController extends Controller
                     'deliveryWeight'        => $deliveryQB->get()->sum('total_weight'),
                     'rejectedWeight'        => $rejectedTotalWeight,
 
-                    'rejectedTotalWeight'    => $rejectedTotalWeight,
+                    'rejectedTotalWeight'   => $rejectedTotalWeight,
+                    'Preparation'           => ($preparationQB->count()*100) / $total_piece,
                     'Fit-Up'                => ($fitupQB->count()*100) / $total_piece,
                     'Welding'               => ($weldingQB->count()*100) / $total_piece,
                     'Galvanization'         => ($galvanizedQB->count()*100) / $statuses_is_galv->sum('pieces_count'),
@@ -153,6 +160,7 @@ class ProductionController extends Controller
                     'Delivery'              => ($deliveryQB->count()*100) / $total_piece,
                     'Rejected'              => ($statuses_rejected->sum('pieces_count')*100) / ($total_piece + $statuses_rejected->sum('pieces_count')),
 
+                     'preparationQB'       => $preparationQB->count(),
                      'fitupQB'              => $fitupQB->count(),
                      'weldingQB'            => $weldingQB->count(),
                      'galvanizedQB'         => $galvanizedQB->count(),

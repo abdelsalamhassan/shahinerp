@@ -38,6 +38,7 @@
                                             <th>{{__('vms::vehicle.process_type')}}</th>
                                             <th>{{__('vms::vehicle.added_by')}}</th>
                                             <th>{{__('vms::vehicle.added_date')}}</th>
+                                            <th>{{__('vms::vehicle.notes')}}</th>
                                             <th>{{__('vms::vehicle.options')}}</th>
                                         </tr>
                                     </thead>
@@ -74,6 +75,7 @@
                                             </td>
                                             <td>{{$entry->user->name}}</td>
                                             <td>{{$entry->created_at}}</td>
+                                            <td>{{$entry->entry_notes}}</td>
                                             <td>
                                                 @if($entry->entry_attachment)
                                                     <a href="{{url('/vms')}}/StoreItemEntries/{{$entry->id}}/download" target="_blank">
@@ -81,7 +83,13 @@
                                                             <i class="fa fa-download"></i>
                                                         </button>
                                                     </a>
-                                                    @else
+                                                @elseif($entry->purchaseInvoice)
+                                                    <a href="{{url('/vms')}}/PurchaseInvoices/{{$entry->purchaseInvoice->id}}/download" target="_blank">
+                                                        <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
+                                                            <i class="fa fa-download"></i>
+                                                        </button>
+                                                    </a>
+                                                @else
                                                     <button class="btn btn-default btn-icon-anim btn-square btn-xsm" onclick="uploadAttachment('{{$entry->id}}')">
                                                         <i class="fa fa-upload"></i>
                                                     </button>
