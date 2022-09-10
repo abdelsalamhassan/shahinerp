@@ -59,6 +59,8 @@ class DeliveryPieceController extends Controller
             $query->where('building_id' , $request->building_id);
         })->whereDoesntHave('deliveries',function($query){
             $query->whereNull('saved_at');
+        })->whereHas('piecesRetrieves.retrieve' , function($query) use($request){
+            $query->whereNotNull('saved_at');
         })->where('status_id',6)->get();
         return response()->json( $showPieace ) ;
     }

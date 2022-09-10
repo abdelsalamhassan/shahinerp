@@ -80,7 +80,8 @@ class DeliveryController extends Controller
         if(!$delivery){
             return back()->withErrors(['error'=>'Failed to insert delivery']);
         }else{
-            return back()->with(['success_msg'=>'Delivering has been registred successfully']);
+            return to_route('deliveriesPieces.index',$delivery->id);
+            // return back()->with(['success_msg'=>'Delivery has been created successfully']);
         }
  
     }
