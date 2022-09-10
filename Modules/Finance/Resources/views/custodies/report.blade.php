@@ -58,7 +58,7 @@
 
                     <tr  @if($loop->iteration%2==0) style="background-color:#f0f8ff;" @endif>
                         <td style="text-align:center;vertical-align: middle;"><span>{{$loop->iteration}}</span></td>
-                        <td style="text-align:center;vertical-align: middle;"><span>{{ number_format ( round(( $invoice->total_price - intval($invoice->total_price))*100 , 0),2,'.',',')}}</span></td>
+                        <td style="text-align:center;vertical-align: middle;"><span>{{ round(( $invoice->total_price - intval($invoice->total_price))*100 , 0)}}</span></td>
                         <td style="text-align:center;vertical-align: middle;"><span>{{intval($invoice->total_price)}}</span></td>
                         <td style="text-align:center;vertical-align: middle;"><span>{{$invoice->invoice_number}}</span></td>
                         <td style="text-align:center;font-weight:bold;vertical-align: middle;"><span>{{$invoice->invoice_date}}</span></td>
