@@ -26,7 +26,18 @@
 				<td style="text-align:center;font-size:16px;font-family:fantasy;"><span>{{$custody->custody_number}}</span></td>
 			</tr>
 		</table>
-		<article style="margin-top:20px;">
+        <br/>
+        <table style="width:350px;" class="inventory">
+            <tr>
+                <th style="width:160px;direction: rtl;text-align:center;"><span>صاحب العهدة</span></th>
+                <td style="width:170px;text-align:center; font-weight: bold;"><span>{{$custody->custodian->custodian_name_ar}}</span></td>
+
+                <th style="width:160px;direction: rtl;text-align:center;"><span>الغرض من العهدة</span></th>
+                <td style="width:170px;text-align:center; font-weight: bold;"><span>{{$custody->custodyType->custody_type_name_ar}}</span></td>
+
+            </tr>
+        </table>
+		<article style="margin-top:-25px;">
 			<table class="inventory">
 				<thead>
 					<tr>
@@ -47,7 +58,7 @@
 
                     <tr  @if($loop->iteration%2==0) style="background-color:#f0f8ff;" @endif>
                         <td style="text-align:center;vertical-align: middle;"><span>{{$loop->iteration}}</span></td>
-                        <td style="text-align:center;vertical-align: middle;"><span>{{ round(( $invoice->total_price - intval($invoice->total_price))*100 , 0)}}</span></td>
+                        <td style="text-align:center;vertical-align: middle;"><span>{{ number_format ( round(( $invoice->total_price - intval($invoice->total_price))*100 , 0),2,'.',',')}}</span></td>
                         <td style="text-align:center;vertical-align: middle;"><span>{{intval($invoice->total_price)}}</span></td>
                         <td style="text-align:center;vertical-align: middle;"><span>{{$invoice->invoice_number}}</span></td>
                         <td style="text-align:center;font-weight:bold;vertical-align: middle;"><span>{{$invoice->invoice_date}}</span></td>
@@ -61,33 +72,33 @@
 					<tr style="background:#ddd;">
 						<td style="text-align:center;font-weight:bold;"><span style="line-height: 5px;">إجمالي</span> <br/> <span  style="padding-top:5px;">Total</span> </td>
 						<td style="text-align:center;font-weight:bold;vertical-align: middle;"><span>{{round(($totalprice-intval($totalprice))*100 , 0)}}</span></td>
-						<td style="text-align:center;font-weight:bold;vertical-align: middle;"><span>{{intval($totalprice) }}</span></td>
+						<td style="text-align:center;font-weight:bold;vertical-align: middle;"><span>{{number_format (intval($totalprice),0) }}</span></td>
 						<td colspan="3" style="text-align:center;font-weight:bold;vertical-align: middle;">{{$custody->price_in_words}}</td>
 					</tr>
 				</tbody>
 			</table>
 			<table style="width:350px;" class="inventory">
 				<tr>
-					<th style="width:180px;direction: rtl;text-align:right;"><span>صاحب العهدة / Receiver</span></th>
-					<td style="width:170px;text-align:center; font-weight: bold;"><span>{{$custody->custodian->custodian_name_ar}}</span></td>
-					<td style="width:170px;"><span></span></td>
+					<th style="width:160px;direction: rtl;text-align:center;"><span>صاحب العهدة <br/> Receiver</span></th>
+                    <th style="width:160px;direction: rtl;text-align:center;"><span>المحاسب <br/> Accountant</span></th>
+                    <th style="width:160px;direction: rtl;text-align:center;"><span>  المراجعه <br/> Revision</span></th>
+                    <th style="width:160px;direction: rtl;text-align:center;"><span>يعتمد المدير <br/> Manager Approval</span></th>
+{{--					<td style="width:170px;"><span></span></td>--}}
 
 				</tr>
 				<tr>
-					<th style="width:180px;direction: rtl;text-align:right;"><span>المحاسب / Accountant</span></th>
+                    <td style="width:170px;text-align:center; font-weight: bold;"><span>{{$custody->custodian->custodian_name_ar}}</span></td>
 					<td style="width:170px;text-align:center; font-weight: bold;"><span>{{$custody->accountant->name}}</span></td>
+                    <td style="width:170px;text-align:center; font-weight: bold;"><span>Wael Sayed</span></td>
 					<td style="width:170px;"><span></span></td>
 				</tr>
-				<tr>
-					<th style="width:180px;direction: rtl;text-align:right;"><span>  المراجعه / Revision</span></th>
-					<td style="width:170px;text-align:center; font-weight: bold;"><span>Wael Sayed</span></td>
-					<td style="width:170px;"><span></span></td>
-				</tr>
-				<tr>
-					<th style="width:180px;direction: rtl;text-align:right;"><span>يعتمد المدير / Manager Approval</span></th>
-					<td style="width:170px;text-align:center; font-weight: bold;"><span></span></td>
-					<td style="width:170px;"><span></span></td>
-				</tr>
+                <tr>
+                    <td style="width:170px;height: 25px;"><span></span></td>
+                    <td style="width:170px; ;height: 25px;"><span></span></td>
+                    <td style="width:170px;;height: 25px;"><span></span></td>
+                    <td style="width:170px;;height: 25px;"><span></span></td>
+                </tr>
+
 			</table>
 		</article>
 	</body>
