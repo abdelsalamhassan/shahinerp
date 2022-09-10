@@ -51,7 +51,6 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::delete('profileSizes/{id}','ProfileSizesController@destroy')->name('profileSizes.delete');
     //</editor-fold>
 
-
     /* Foremen*/
     //<editor-fold>
     Route::get('foremen','FormenController@index')->name('foremen.index');
@@ -60,8 +59,6 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::put('foremen/{foreman}','FormenController@update')->name('foremen.update');
     Route::delete('foremen/{id}','FormenController@destroy')->name('foremen.delete');
     //<editor-fold>
-
-
 
     /* Retrieves */
     //<editor-fold>
@@ -80,13 +77,8 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::post('piecesRetrieves/deliveryPieces/','PiecesRetrievesController@getDeliveryPieces')->name('delivery.pieces');
     Route::get('piecesRetrieves/{retrieve}','PiecesRetrievesController@index')->name('piecesRetrieves.index');
     Route::post('piecesRetrieves/{retrieve}','PiecesRetrievesController@store')->name('piecesRetrieves.store');
-   // Route::get('piecesRetrieves/{pieceRetrieve}/edit','PiecesRetrievesController@edit')->name('piecesRetrieves.edit');
     Route::put('piecesRetrieves/{pieceRetrieve}','PiecesRetrievesController@update')->name('piecesRetrieves.update');
     Route::delete('piecesRetrieves/{pieceRetrieve}','PiecesRetrievesController@destroy')->name('piecesRetrieves.delete');
-
-
-    //</editor-fold>//
-
 
     /*Tekla Files*/
     //<editor-fold>

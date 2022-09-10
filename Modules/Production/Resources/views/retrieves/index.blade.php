@@ -60,7 +60,7 @@
                                         <th>Customer Name</th>
                                         <th>Vehicle Plate</th>
                                         <th>Driver Name</th>
-                                        <th>Return Note Number</th>
+                                        <th>Return Number</th>
                                         <th>Return Date</th>
                                         <th>Departure KM</th>
                                         <th>Arrival KM</th>
@@ -185,12 +185,14 @@
                     $("#company_select1").show();
                     $("#customer_input_text1").hide();
                     $("#company_select2").show();
-                    $("#customer_input_text2").hide();
+                    $("#customer_input_text2").hide()
+                    $("#customer_input_text3").hide();
                 }
                 else if($("#customer1").is(':checked')){
                     $("#customer_input_text1").show();
                     $("#company_select1").hide();
                     $("#customer_input_text2").show();
+                    $("#customer_input_text3").show();
                     $("#company_select2").hide();
                 }
             });
