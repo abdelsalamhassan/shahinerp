@@ -48,6 +48,9 @@ class DeliveryPieceController extends Controller
             $query->where('building_id' , $request->building_id);
         })
         ->where('status_id',7)
+        ->where(function($query){
+            $query->whereNull('delivery_qc_status_id')->orWhere('delivery_qc_status_id','!=',2);
+        })
         ->where(function($qq){
             $qq->whereDoesntHave('deliveries',function($query){
                 $query->whereNull('saved_at');
@@ -115,11 +118,20 @@ class DeliveryPieceController extends Controller
         }
         DB::beginTransaction();
         try {
-            $delivery->pieces()->detach($piece->id);
+            $delivery->pieces()->updateExistingPivot($piece->id, ['deleted_at'=>Carbon::now()->toDateTimeString()]);//detach($piece->id);
+            
             $piece->update([
-                'delivery_date' => null,
-                'delivery_by'   => null
+                'delivery_date'         => null,
+                'delivery_by'           => null
             ]);
+            if($piece->delivery_qc_status_id!=2){
+                $piece->update([
+                    'delivery_qc_status_id' => null,
+                    'delivery_qc_date'      => null,
+                    'delivery_qc_by'        => null,
+                    'delivery_qc_note'      => null
+                ]);
+            }
             DB::commit();
             return back()->with(['success_msg'=>"Piece has been deleted success"]);
         } catch (\Exception $e) {
