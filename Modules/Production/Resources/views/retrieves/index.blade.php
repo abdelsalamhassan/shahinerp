@@ -66,13 +66,14 @@
                                         <th>Arrival KM</th>
                                         <th>Departure Date</th>
                                         <th>Arrival Date</th>
-                                        <th>Actual Weight</th>
-                                        <th>Expected Weight</th>
+
                                         <th>Status</th>
                                         <th>Return Reason</th>
                                         <th>Notes</th>
                                         <th>Created By</th>
                                         <th>Created At</th>
+                                        <th>Expected Weight</th>
+                                        <th>Actual Weight</th>
                                         <th>Options</th>
                                     </tr>
                                     </thead>
@@ -90,8 +91,8 @@
                                             <td>{{$retrieve->arrival_km}}</td>
                                             <td>{{$retrieve->departure_date}}</td>
                                             <td>{{$retrieve->arrival_date}}</td>
-                                            <td>{{$retrieve->weight_on_load-$retrieve->weight_no_load}}</td>
-                                            <td>{{$retrieve->expected_weight}}</td>
+
+
                                             <td>
                                             @if(!$retrieve->saved_at)
                                                 <span class="label label-success">
@@ -107,6 +108,8 @@
                                             <td><i class="fa fa-lg fa-info-circle text-warning" data-toggle="tooltip" data-trigger="click" data-placement="top" title="" data-original-title="{{$retrieve->notes}}"></i></td>
                                             <td>{{$retrieve->user->name}}</td>
                                             <td>{{$retrieve->created_at}}</td>
+                                            <td>{{$retrieve->expected_weight}}</td>
+                                            <td>{{$retrieve->weight_on_load-$retrieve->weight_no_load}}</td>
                                             <td>
                                                 <a href="{{route('piecesRetrieves.index',$retrieve->id)}}">
                                                     <button class="btn btn-primary btn-icon-anim btn-square btn-xsm">

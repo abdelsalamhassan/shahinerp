@@ -1,6 +1,7 @@
 <?php
 
 namespace Modules\Production\Http\Controllers;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -23,11 +24,12 @@ class PiecesRetrievesController extends Controller
      */
     public function index(Retrieve $retrieve)
     {
-        $pageTitle        = 'PiecesRetrieves';
+        $pageTitle      = 'PiecesRetrieves';
         $retrieve->load(['job.deliveries','piecesRetrieves.piece.returnQcStatus']);
-        $qc_statuses     = QcStatus::all();
-        $pieces          = $retrieve->piecesRetrieves()->with('piece.returnQcStatus')->get();
-        $inCompleteCount = $pieces->where('piece.return_qc_status_id','!=',1)->count();
+        $qc_statuses    = QcStatus::all();
+        $pieces = $retrieve->piecesRetrieves()->with('piece.returnQcStatus','piece.mark')->get();
+        $inCompleteCount= $pieces->where('piece.return_qc_status_id','!=',1)->count();
+
         return view('production::piecesRetrieves.index',compact('pageTitle','retrieve','qc_statuses','inCompleteCount'));
     }
 
@@ -74,24 +76,25 @@ class PiecesRetrievesController extends Controller
                     'piece_id' => $pieceID,
                     'retrieve_id' => $retrieve->id,
                     'deliver_id' => request('delivery_id'),
-                    'created_by' => auth()->user()->id
+                    'created_by' => auth()->user()->id,
                 ]);
             }
+
+            Piece::whereIn('id',$request->piece_id)->update([
+                'return_date'           => Carbon::now()->toDateTimeString(),
+                'return_by'             => Auth::id(),
+                'return_qc_status_id'   =>null,
+                'return_qc_date'        =>null,
+                'return_qc_by'          =>null,
+                'return_qc_note'        =>null
+            ]);
             DB::commit();
             return back()->with(['success_msg' => 'PieceRetrieve has been created successfully']);
         } catch (\Exception $e) {
             DB::rollBack();
             return back()->withErrors(['msg' => 'Failed to create PieceRetrieve']);
         }
-
     }
-
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Response
-     */
-
 
     /**
      * Remove the specified resource from storage.
@@ -107,14 +110,29 @@ class PiecesRetrievesController extends Controller
             return back()->with(["error" => "Can't Delete this PieceRetrieve"]);
         }
 
-        if($pieceRetrieve->delete())
-        {
+        DB::beginTransaction();
+        try {
+            $update_array = [
+                'return_date' => null,
+                'return_by' => null
+            ];
+            if ($pieceRetrieve->piece->return_qc_status_id == 1) {
+                $update_arrayy = array_merge($update_array, [
+                    'return_qc_status_id' => null,
+                    'return_qc_date' => null,
+                    'return_qc_by' => null,
+                    'return_qc_note' => null
+                ]);
+            }
+            $pieceRetrieve->piece()->update($update_array);
+            $pieceRetrieve->delete();
+            DB::commit();
             return back()->with('success_msg','PiecesRetrieve has been deleted successfully');
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return back()->withErrors(['error'=>'Failed to delete PiecesRetrieve']);
         }
-        return back()->withErrors(['error'=>'Failed to delete PiecesRetrieve']);
-
     }
-
 
     public function getDeliveryPieces(Request $request)
     {
@@ -123,14 +141,13 @@ class PiecesRetrievesController extends Controller
         ]);
         $pieces = Delivery::find($request->deliver_id)
         ->pieces()->with(['mark.profileName','mark.profileSize','mark.building','status'])
-        ->whereHas('status',function(Builder $query){
-            $query->where('name','Delivered');
-        })->whereDoesntHave('piecesRetrieves.retrieve', function($query){
+        ->whereDoesntHave('piecesRetrieves.retrieve', function($query){
             $query->whereNull('saved_at');
-        })
-
-
-        ->get();
+        })->where(function($query){
+            $query->whereHas('status',function(Builder $query){
+                $query->where('name','Delivered');
+            })->whereNull('return_qc_status_id')->orWhere('return_qc_status_id','!=',2);
+        })->get();
         return response()->json($pieces);
     }
 }
