@@ -178,7 +178,7 @@ class Piece extends Model
 
     public function deliveries()
     {
-        return $this->belongsToMany(Delivery::class,'delivery_piece')->withTimestamps();
+        return $this->belongsToMany(Delivery::class,'delivery_piece')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
     }
 
     /******** Return Actions ********/

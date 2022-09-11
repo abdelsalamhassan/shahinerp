@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Modules\Production\Entities\Job;
 use Modules\Production\Entities\Piece;
+use Modules\Production\Entities\Status;
 use PhpParser\Node\Stmt\TryCatch;
 
 class DeliveryController extends Controller
@@ -80,7 +81,8 @@ class DeliveryController extends Controller
         if(!$delivery){
             return back()->withErrors(['error'=>'Failed to insert delivery']);
         }else{
-            return back()->with(['success_msg'=>'Delivering has been registred successfully']);
+            return to_route('deliveriesPieces.index',$delivery->id);
+            // return back()->with(['success_msg'=>'Delivery has been created successfully']);
         }
 
     }
@@ -251,10 +253,8 @@ class DeliveryController extends Controller
             $delivery->saved_by         = Auth()->id();
             $delivery->expected_weight  = $dvPieces->sum('mark.weight'); // sum collections of pieces weight use collection function (sum)
             $delivery->save();
-            $delivery->pieces()->update([
-                'delivery_date' => $delivery->delivery_date,
-                'delivery_by'   => Auth()->id()
-            ]);    // update query -> update colume delivery_date and delivery_by in pieces table with value of delivery_date and delivery_by in delivery table
+
+            $delivery->pieces()->update(['status_id' => Status::where('name','Delivered')->first()->id]);
 
             DB::commit();
             return back()->with(['success_msg'=>'Delivery has been saved successfully']);
