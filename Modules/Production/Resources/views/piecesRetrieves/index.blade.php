@@ -70,11 +70,7 @@
                                         <th>length</th>
                                         <th>area</th>
                                         <th>weight</th>
-                                        <th>Actual Weight</th>
-                                        <th>Expected Weight</th>
-
                                         <th>{{__('Return QC')}}</th>
-
                                         <th>Created By</th>
                                         <th>Created At</th>
                                         <th>Options</th>
@@ -95,13 +91,13 @@
                                             <td>{{$piecesRetrieve->piece->mark->length}}</td>
                                             <td>{{$piecesRetrieve->piece->mark->area}}</td>
                                             <td>{{$piecesRetrieve->piece->mark->weight}}</td>
-                                            <td>{{$retrieve->weight_on_load-$retrieve->weight_no_load}}</td>
-                                            <td>{{$retrieve->expected_weight}}</td>
+
+
 
 
                                             <td>
                                                     @if ($piecesRetrieve->piece->return_qc_status_id === null)
-                                                        @if(!$retrieve->saved_at && $piecesRetrieve->piece->return_date && $piecesRetrieve->piece->return_by )
+                                                        @if(!$retrieve->saved_at && $piecesRetrieve->piece->return_date && $piecesRetrieve->piece->return_by)
                                                              <button data-piece_id="{{$piecesRetrieve->piece->id}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_return_qc">
                                                                 <i class="fa fa-check"></i>
                                                              </button>
@@ -111,15 +107,18 @@
                                                             </button>
                                                         @endif
                                                     @elseif($piecesRetrieve->piece->return_qc_status_id == 1)
-                                                        @if(!$retrieve->saved_at && $piecesRetrieve->piece->return_by)
-                                                            <button data-piece_id="{{$piecesRetrieve->piece->id}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_return_qc">
-                                                                <i class="fa fa-check"></i>
-                                                            </button>
-                                                        @else
-                                                            <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-                                                                <i class="fa fa-check-circle "></i>
-                                                            </button>
-                                                        @endif
+                                                    <i class="fa fa-check-circle fa-2x text-success"
+                                                       title="QC Accepted at {{$piecesRetrieve->return_qc_date}}, by {{$piecesRetrieve->piece->returnQcInspector->name}}, Notes : {{$piecesRetrieve->return_qc_note}}"></i>
+
+{{--                                                        @if(!$retrieve->saved_at && $piecesRetrieve->piece->return_by)--}}
+{{--                                                            <button data-piece_id="{{$piecesRetrieve->piece->id}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_return_qc">--}}
+{{--                                                                <i class="fa fa-check"></i>--}}
+{{--                                                            </button>--}}
+{{--                                                        @else--}}
+{{--                                                            <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>--}}
+{{--                                                                 <i class="fa fa-check-circle "></i>--}}
+{{--                                                            </button>--}}
+{{--                                                        @endif--}}
                                                     @elseif(!$retrieve->saved_at && $piecesRetrieve->piece->return_qc_status_id == 2)
                                                         <i class="fa fa-times-circle fa-2x text-danger"
                                                                        title="QC Rejected at {{$piecesRetrieve->piece->return_qc_date}},

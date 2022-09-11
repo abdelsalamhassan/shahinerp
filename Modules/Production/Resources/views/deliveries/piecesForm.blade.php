@@ -18,7 +18,7 @@
              {{-- @foreach ($delivery->job->zones->first()->buildings as $building)
                 <option value="{{$building->id}}">{{$building->name}}</option>
             @endforeach --}}
-            </select> 
+            </select>
         </div>
         <div class="form-group col-md-2">
             <button type="submit" class="btn btn-primary btn-icon-anim mt-30">Show</button>
@@ -45,6 +45,7 @@
                             <th>Length</th>
                             <th>Area</th>
                             <th>Weight</th>
+
                         </tr>
                         </thead>
 

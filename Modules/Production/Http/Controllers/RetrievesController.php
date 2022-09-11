@@ -13,6 +13,7 @@ use Modules\production\Entities\Job;
 use Modules\Production\Entities\Retrieve;
 use Modules\Production\Entities\PieceRetrieve;
 use Modules\Management\Entities\User;
+use Modules\Production\Entities\Status;
 use Modules\Vms\Entities\Vehicle;
 use Modules\Vms\Entities\VehicleDriver;
 use Illuminate\Support\Facades\Storage;
@@ -34,7 +35,7 @@ class RetrievesController extends Controller
         $jobs= Job::with('contract.customer')->latest()->get();
         $vehicles= Vehicle::all();
         $vehicle_drivers= VehicleDriver::all();
-        $retrieves= Retrieve::with('job.contract.customer','user')->latest()->get();
+        $retrieves= Retrieve::with('job.contract.customer','user','piecesRetrieves.piece.mark')->latest()->get();
 
         return view('production::retrieves.index',compact('pageTitle','jobs',
                                     'vehicles','vehicle_drivers','retrieves'));
@@ -80,6 +81,7 @@ class RetrievesController extends Controller
         if($duplicate){
             return back()->withErrors(['error'=>'You already added this retrieve before.']);
         }
+
 
         $retrieve = Retrieve::create([
             'job_id'             =>  request('job_id'),
@@ -259,17 +261,46 @@ class RetrievesController extends Controller
             return back()->with(["error" => "Retrieve has been saved already"]);
         }
 
-       // $retrieve->load('piecesRetrieves.piece.mark');
-       // $pieces = $retrieve->piecesRetrieves()->with('piece.mark')->get();
+        $retrieve->load('piecesRetrieves.piece.mark');
+        $pieces = $retrieve->piecesRetrieves()->with('piece.mark')->get();
+
+
+        $inCompleteCount= $pieces->where('piece.return_qc_status_id','!=',1)->count();
+
+        if($inCompleteCount){
+            return back()->with(["error" => "Cannot save retrieve with non accepted pieces"]);
+        }
 
         $retrieve->notes            = $request->notes;
         $retrieve->saved_by         = auth()->user()->id;
         $retrieve->saved_at         = date('Y-m-d H:i:s');
-        //$retrieve->expected_weight  = $pieces->sum('piece.mark.weight');
+        $retrieve->expected_weight  = $pieces->sum('piece.mark.weight');
 
         foreach ($retrieve->piecesRetrieves as $pr) {
-            $pr->piece->return_date = $retrieve->return_date;
-            $pr->piece->return_by   = $retrieve->created_by;
+                $pr->piece->status_id                       = Status::where('name','Preparation')->first()->id;
+                $pr->piece->preparation_date                = null;
+                $pr->piece->preparation_by                  = null;
+                $pr->piece->preparation_qc_status_id        = null;
+                $pr->piece->fit_up_date                     = null;
+                $pr->piece->fit_up_by                       = null;
+                $pr->piece->fit_up_qc_status_id             = null;
+                $pr->piece->welding_date                    = null;
+                $pr->piece->welding_by                      = null;
+                $pr->piece->welding_qc_status_id            = null;
+                $pr->piece->galvanize_send_date             = null;
+                $pr->piece->galvanize_send_by               = null;
+                $pr->piece->galvanize_send_qc_status_id     = null;
+                $pr->piece->galvanize_receive_date          = null;
+                $pr->piece->galvanize_receive_by            = null;
+                $pr->piece->galvanize_receive_qc_status_id  = null;
+                $pr->piece->paint_date                      = null;
+                $pr->piece->paint_by                        = null;
+                $pr->piece->paint_qc_status_id              = null;
+                $pr->piece->shipping_date                   = null;
+                $pr->piece->shipping_by                     = null;
+                $pr->piece->delivery_date                   = null;
+                $pr->piece->delivery_by                     = null;
+                $pr->piece->delivery_qc_status_id           = null;
         }
 
         if(!$retrieve->push())
