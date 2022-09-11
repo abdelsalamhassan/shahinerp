@@ -340,11 +340,6 @@
         if (piece.delivery_date) {
             fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
                    title="Delivered  At ${piece.delivery_date} By: ${piece.delivery_user.name}"></i>`)
-        } else if (piece.shipping_date && !piece.delivery_date) {
-            fieldsArr.push(`
-                <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_delivery_complete">
-                    <i class="fa fa-check"></i>
-                </button>`)
         } else {
             fieldsArr.push(`
                 <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>

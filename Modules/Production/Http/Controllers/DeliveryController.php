@@ -252,10 +252,6 @@ class DeliveryController extends Controller
             $delivery->saved_by         = Auth()->id();
             $delivery->expected_weight  = $dvPieces->sum('mark.weight'); // sum collections of pieces weight use collection function (sum)
             $delivery->save();
-            $delivery->pieces()->update([
-                'delivery_date' => $delivery->delivery_date,
-                'delivery_by'   => Auth()->id()
-            ]);    // update query -> update colume delivery_date and delivery_by in pieces table with value of delivery_date and delivery_by in delivery table
 
             DB::commit();
             return back()->with(['success_msg'=>'Delivery has been saved successfully']);
