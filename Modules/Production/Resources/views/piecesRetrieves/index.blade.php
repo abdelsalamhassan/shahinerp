@@ -61,10 +61,8 @@
                                     <tr>
                                         <th>#</th>
                                         <th>Delivery Number</th>
-
                                         <th>BarCode</th>
                                         <th>Mark</th>
-
                                         <th>profile</th>
                                         <th>size</th>
                                         <th>length</th>
@@ -207,7 +205,6 @@
                                 <div class="row">
                                     <div class="form-group col-md-5"></div>
                                     <div class="form-group col-md-2 ml-55">
-                                        <!-- <input type="hidden" name="is_saved" value="1" /> -->
                                         <button type="submit" class="btn btn-primary btn-icon-anim" style="margin-top: 10px;" disabled="disabled">
                                             CompletedSave
                                         </button>

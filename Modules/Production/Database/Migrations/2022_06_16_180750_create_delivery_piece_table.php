@@ -18,6 +18,7 @@ class CreateDeliveryPieceTable extends Migration
             $table->integer('delivery_id')->unsigned();
             $table->integer('piece_id')->unsigned();
             $table->timestamps();
+            $table->softDeletes();
 
 
 

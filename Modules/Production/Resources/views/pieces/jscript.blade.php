@@ -340,11 +340,6 @@
         if (piece.delivery_date) {
             fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
                    title="Delivered  At ${piece.delivery_date} By: ${piece.delivery_user.name}"></i>`)
-        } else if (piece.shipping_date && !piece.delivery_date) {
-            fieldsArr.push(`
-                <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_delivery_complete">
-                    <i class="fa fa-check"></i>
-                </button>`)
         } else {
             fieldsArr.push(`
                 <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
@@ -355,10 +350,10 @@
         //Delivery QC check
         if (piece.delivery_qc_status_id === null) {
             fieldsArr.push(piece.delivery_date ? `
-                <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_delivery_qc">
+                <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled title="waiting for QC action">
                     <i class="fa fa-check"></i>
                 </button>` : `
-                <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled title="waiting to reach delivery QC phase">
                     <i class="fa fa-hourglass-half"></i>
                 </button>`)
         } else if (piece.delivery_qc_status_id == 1) {
@@ -369,15 +364,14 @@
                    title="QC Rejected at ${piece.delivery_qc_date}, by ${piece.delivery_qc_inspector.name}, Notes : ${piece.delivery_qc_note}"></i>`)
         } else if (piece.delivery_qc_status_id == 3) {
             fieldsArr.push(`
-                <button data-piece_id="${piece.id}" class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_delivery_qc"
+                <button class="btn btn-warning btn-icon-anim btn-square btn-xsm" disabled
                         title="QC put piece Onhold at ${piece.delivery_qc_date}, by ${piece.delivery_qc_inspector.name}, Notes : ${piece.delivery_qc_note}">
                     <i class="fa fa-pause"></i>
                 </button>`)
         } else if (piece.delivery_qc_status_id == 4) {
             fieldsArr.push(`
-                <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_delivery_qc"
-                        title="QC returned piece to fitup at ${piece.delivery_qc_date}, by ${piece.delivery_qc_inspector.name}, Notes : ${piece.delivery_qc_note}"
-                        ${piece.delivery_date ? '' : 'disabled'}>
+                <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled
+                        title="QC returned piece to fitup at ${piece.delivery_qc_date}, by ${piece.delivery_qc_inspector.name}, Notes : ${piece.delivery_qc_note}">
                 <i class="fa fa-repeat"></i>
                 </button>`)
         }

@@ -100,7 +100,7 @@
                                                         </button>
                                                     @elseif ($item->delivery_qc_status_id == 4)
                                                         <button data-piece_id="{{$item->id}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_delivery_qc"
-                                                                title="QC returned piece to fitup at {{$item->delivery_qc_date}}, by {{$item->deliveryQcInspector->name}}, Notes : {{$item->delivery_qc_note}}"
+                                                                title="QC returned piece to delivery at {{$item->delivery_qc_date}}, by {{$item->deliveryQcInspector->name}}, Notes : {{$item->delivery_qc_note}}"
                                                                 {{$item->delivery_date ? '' : 'disabled'}}>
                                                         <i class="fa fa-repeat"></i>
                                                         </button>

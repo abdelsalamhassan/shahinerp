@@ -25,7 +25,7 @@ class PiecesRetrievesController extends Controller
     public function index(Retrieve $retrieve)
     {
         $pageTitle      = 'PiecesRetrieves';
-        $retrieve->load(['job.deliveries','piecesRetrieves.piece.returnQcStatus','piecesRetrieves.piece.mark']);
+        $retrieve->load(['job.deliveries','piecesRetrieves.piece.returnQcStatus']);
         $qc_statuses    = QcStatus::all();
         $pieces = $retrieve->piecesRetrieves()->with('piece.returnQcStatus','piece.mark')->get();
         $inCompleteCount= $pieces->where('piece.return_qc_status_id','!=',1)->count();

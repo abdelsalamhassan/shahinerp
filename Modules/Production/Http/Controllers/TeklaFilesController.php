@@ -9,6 +9,7 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Log;
 use Maatwebsite\Excel\Facades\Excel as Excel;
 use Modules\Production\Entities\Building;
 use Modules\Production\Entities\Job;
@@ -185,7 +186,8 @@ class TeklaFilesController extends Controller
         }catch (\Exception $e){
             DB::rollBack();
             Storage::delete($filePath);
-            return back()->withErrors(['error_msg'=>'Failed To Upload Data File, '.$e->getMessage()]);
+            Log::error($e->getMessage());
+            return back()->withErrors(['error_msg'=>'Failed To Upload Data File']);
         }
     }
 
