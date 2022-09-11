@@ -16,7 +16,7 @@ class Delivery extends Model
 
     public function pieces()
     { 
-        return $this->belongsToMany(Piece::class,'delivery_piece')->withTimestamps();
+        return $this->belongsToMany(Piece::class,'delivery_piece')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
     }
 
     public function vehicle()

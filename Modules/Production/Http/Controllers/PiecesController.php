@@ -344,7 +344,7 @@ class PiecesController extends Controller
                         ];
                     }
                     break;
-                case 'delivery':
+                /* case 'delivery':
                     if (!Auth::user()->hasPermission('Delivery', 'Update')) {
                         abort(403);
                     }
@@ -371,7 +371,7 @@ class PiecesController extends Controller
                             'message'   => 'Return operation is already complete or incorrect action performed'
                         ];
                     }
-                    break;
+                    break; */
                 default:
                     $data=[
                         'success'   => false,
@@ -576,7 +576,7 @@ class PiecesController extends Controller
                     $piece->delivery_qc_date       = Carbon::now()->toDateTimeString();
                     $piece->delivery_qc_by         = Auth::id();
                     $piece->delivery_qc_note       = $request->qc_status_notes;
-                    if ($request->inspection==1){
+                    /* if ($request->inspection==1){
                         $piece->return_date         = null;
                         $piece->return_by           = null;
                         $piece->return_qc_status_id = null;
@@ -584,7 +584,8 @@ class PiecesController extends Controller
                         $piece->return_qc_by        = null;
                         $piece->return_qc_note      = null;
                         $piece->status_id = Status::where('name','Delivered')->first()->id;
-                    }else if($request->inspection==4){
+                    }else  */
+                    if($request->inspection==4){
                         $piece->delivery_date = null;
                         $piece->delivery_by   = null;
                     }
