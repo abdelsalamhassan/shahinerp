@@ -35,7 +35,7 @@ class CreateRetrievesTable extends Migration
             $table->integer('arrival_km')->unsigned();
             $table->integer('weight_no_load')->unsigned();
             $table->integer('weight_on_load')->unsigned();
-            $table->float('expected_weight')->unsigned();
+            $table->float('expected_weight')->unsigned()->default(0);
             $table->text('return_reason')->nullable();
             $table->text('vehicle_name')->nullable()->default(null);
             $table->text('driver_name')->nullable()->default(null);

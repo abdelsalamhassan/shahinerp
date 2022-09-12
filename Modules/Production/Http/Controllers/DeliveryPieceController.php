@@ -2,6 +2,7 @@
 
 namespace Modules\Production\Http\Controllers;
 
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
@@ -29,26 +30,14 @@ class DeliveryPieceController extends Controller
         $delivery->load('job.zones','pieces.mark','job.contract');
         $pageTitle  = 'Deliveries Pieces';
         $qc_statuses = QcStatus::all();
-//        dd($delivery);
         return view('production::deliveries.pieces' , compact('pageTitle' , 'delivery','qc_statuses'));
     }
 
     /**
-     * Show the form for creating a new resource.
-     * @return Response
-     */
-    public function create()
-    {
-        return view('production::create');
-    }
-
-    /**
-     * Store a newly created resource in storage.
+     * Show piece that related with selected building.
      * @param Request $request
      * @return Response
      */
-
-//Show piece that related with selected building
     public function showPieces(Request $request)
     {
         $request->validate([
@@ -57,18 +46,32 @@ class DeliveryPieceController extends Controller
 
         $showPieace = Piece::with(['mark.profileName','mark.profileSize'])->whereHas('mark' , function($query) use($request){
             $query->where('building_id' , $request->building_id);
-        })->whereDoesntHave('deliveries',function($query){
-            $query->whereNull('saved_at');
-        })->where('status_id',7)->get();
+        })
+        ->where('status_id',7)
+        ->where(function($query){
+            $query->whereNull('delivery_qc_status_id')->orWhere('delivery_qc_status_id','!=',2);
+        })
+        ->where(function($qq){
+            $qq->whereDoesntHave('deliveries',function($query){
+                $query->whereNull('saved_at');
+            })->orWhereHas('piecesRetrieves.retrieve' , function($query){
+                $query->whereNotNull('saved_at');
+            });
+        })->get();
         return response()->json( $showPieace );
     }
 
-
-
+    /**
+     * Store delivery pieces.
+     * @param Request $request
+     * @return Response
+     */
     public function store(Request $request, Delivery $delivery)
     {
         if($delivery->created_by!=Auth()->id()){
-            return back()->withErrors(['error'=>' you Cannot add this piece in this delivery']);
+            return back()->withErrors(['error'=>'you Cannot add this piece in this delivery']);
+        } else if($delivery->saved_at){
+            return back()->withErrors(['error'=>'you Cannot add pieces to saved delivery']);
         }
         $request->validate([
             'piece_id'      => 'required|array',
@@ -86,22 +89,19 @@ class DeliveryPieceController extends Controller
                 }
             ]
         ]);
+        DB::beginTransaction();
         try {
             $delivery->pieces()->attach($request->piece_id);
+            Piece::whereIn('id',$request->piece_id)->update([
+                'delivery_date' => Carbon::now()->toDateTimeString(),
+                'delivery_by'   => Auth()->id()
+            ]);    // update query -> update colume delivery_date and delivery_by in pieces table with value of delivery_date and delivery_by in delivery table
+            DB::commit();
             return back()->with(['success_msg'=>'pieces have been added to delivery successfully']);
         } catch (\Exception $ex) {
+            DB::rollBack();
             return back()->withErrors(['error'=>'Failed to add pieces to delivery']);
         }
-    }
-
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Response
-     */
-    public function show($id)
-    {
-        return view('production::show');
     }
 
     /**
@@ -113,11 +113,29 @@ class DeliveryPieceController extends Controller
     {
         if($delivery->created_by!=Auth()->id()){
             return back()->withErrors(['error'=>' you Cannot delete this piece in this delivery']);
+        } else if($delivery->saved_at){
+            return back()->withErrors(['error'=>'you Cannot remove pieces from saved delivery']);
         }
+        DB::beginTransaction();
         try {
-            $delivery->pieces()->detach($piece->id);
+            $delivery->pieces()->updateExistingPivot($piece->id, ['deleted_at'=>Carbon::now()->toDateTimeString()]);//detach($piece->id);
+            
+            $piece->update([
+                'delivery_date'         => null,
+                'delivery_by'           => null
+            ]);
+            if($piece->delivery_qc_status_id!=2){
+                $piece->update([
+                    'delivery_qc_status_id' => null,
+                    'delivery_qc_date'      => null,
+                    'delivery_qc_by'        => null,
+                    'delivery_qc_note'      => null
+                ]);
+            }
+            DB::commit();
             return back()->with(['success_msg'=>"Piece has been deleted success"]);
         } catch (\Exception $e) {
+            DB::rollBack();
             return back()->withErrors(['error'=>"Failed to remove piece from delivery"]);
         }
     }
