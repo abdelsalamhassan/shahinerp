@@ -240,7 +240,9 @@ class DeliveryController extends Controller
         }
 
 
-        if($delivery->pieces()->where('delivery_qc_status_id','!=',1)->orWhereNull('delivery_qc_status_id')->count())  //check column delivery_qc_status_id and get the count
+        if($delivery->pieces()->where(function($query){
+            $query->where('delivery_qc_status_id','!=',1)->orWhereNull('delivery_qc_status_id');
+        })->count())  //check column delivery_qc_status_id and get the count
         {
             return back()->withErrors(['error'=>'Pieces must be accepted to save delivery']);
         }

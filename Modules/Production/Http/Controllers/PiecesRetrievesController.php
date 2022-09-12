@@ -76,7 +76,7 @@ class PiecesRetrievesController extends Controller
                     'piece_id' => $pieceID,
                     'retrieve_id' => $retrieve->id,
                     'deliver_id' => request('delivery_id'),
-                    'created_by' => auth()->user()->id,
+                    'created_by' => auth()->user()->id
                 ]);
             }
 
@@ -146,7 +146,9 @@ class PiecesRetrievesController extends Controller
         })->where(function($query){
             $query->whereHas('status',function(Builder $query){
                 $query->where('name','Delivered');
-            })->whereNull('return_qc_status_id')->orWhere('return_qc_status_id','!=',2);
+            })->where(function($qq){
+                $qq->whereNull('return_qc_status_id')->orWhere('return_qc_status_id','!=',2);
+            });
         })->get();
         return response()->json($pieces);
     }
