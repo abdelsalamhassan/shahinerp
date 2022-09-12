@@ -263,8 +263,6 @@ class RetrievesController extends Controller
 
         $retrieve->load('piecesRetrieves.piece.mark');
         $pieces = $retrieve->piecesRetrieves()->with('piece.mark')->get();
-
-
         $inCompleteCount= $pieces->where('piece.return_qc_status_id','!=',1)->count();
 
         if($inCompleteCount){
