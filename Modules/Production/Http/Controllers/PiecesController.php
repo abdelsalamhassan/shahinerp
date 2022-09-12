@@ -576,15 +576,6 @@ class PiecesController extends Controller
                     $piece->delivery_qc_date       = Carbon::now()->toDateTimeString();
                     $piece->delivery_qc_by         = Auth::id();
                     $piece->delivery_qc_note       = $request->qc_status_notes;
-                    /* if ($request->inspection==1){
-                        $piece->return_date         = null;
-                        $piece->return_by           = null;
-                        $piece->return_qc_status_id = null;
-                        $piece->return_qc_date      = null;
-                        $piece->return_qc_by        = null;
-                        $piece->return_qc_note      = null;
-                        $piece->status_id = Status::where('name','Delivered')->first()->id;
-                    }else  */
                     if($request->inspection==4){
                         $piece->delivery_date = null;
                         $piece->delivery_by   = null;
@@ -605,35 +596,7 @@ class PiecesController extends Controller
                     $piece->return_qc_date       = Carbon::now()->toDateTimeString();
                     $piece->return_qc_by         = Auth::id();
                     $piece->return_qc_note       = $request->qc_status_notes;
-                    if ($request->inspection==1){
-                        $piece->status_id                       = Status::where('name','Preparation')->first()->id;
-                        $piece->preparation_date                = null;
-                        $piece->preparation_by                  = null;
-                        $piece->preparation_qc_status_id        = null;
-                        $piece->fit_up_date                     = null;
-                        $piece->fit_up_by                       = null;
-                        $piece->fit_up_qc_status_id             = null;
-                        $piece->welding_date                    = null;
-                        $piece->welding_by                      = null;
-                        $piece->welding_qc_status_id            = null;
-                        $piece->galvanize_send_date             = null;
-                        $piece->galvanize_send_by               = null;
-                        $piece->galvanize_send_qc_status_id     = null;
-                        $piece->galvanize_receive_date          = null;
-                        $piece->galvanize_receive_by            = null;
-                        $piece->galvanize_receive_qc_status_id  = null;
-                        $piece->paint_date                      = null;
-                        $piece->paint_by                        = null;
-                        $piece->paint_qc_status_id              = null;
-                        $piece->shipping_date                   = null;
-                        $piece->shipping_by                     = null;
-                        $piece->delivery_date                   = null;
-                        $piece->delivery_by                     = null;
-                        $piece->delivery_qc_status_id           = null;
-                        $piece->return_by                       = null;
-                        $piece->return_qc_by                    = Auth::id();
-                        $piece->return_qc_status_id             = $request->inspection;
-                    }else if($request->inspection==4){
+                    if($request->inspection==4){
                         $piece->return_date = null;
                         $piece->return_by   = null;
                     }
