@@ -1,6 +1,7 @@
 <?php
 
 namespace Modules\Production\Entities;
+use App\AccessoryStore4;
 use Modules\Production\Entities\Piece;
 use Modules\Vms\Entities\Vehicle;
 use Modules\Vms\Entities\VehicleDriver;
@@ -15,17 +16,22 @@ class Delivery extends Model
     protected $guarded = [];
 
     public function pieces()
-    { 
+    {
         return $this->belongsToMany(Piece::class,'delivery_piece')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
     }
 
+    public function accessories()
+    {
+        return $this->belongsToMany(AccessoryStore4::class, 'delivery_accessories')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
+    }
+
     public function vehicle()
-    { 
+    {
         return $this->belongsTo(Vehicle::class);
     }
 
     public function vehicleDriver()
-    { 
+    {
         return $this->belongsTo(VehicleDriver::class,'driver_id');
     }
 
@@ -44,6 +50,11 @@ class Delivery extends Model
         return $this->hasMany(PieceRetrieve::class);
     }
 
- 
+//    public function pieces()
+//    {
+//        return $this->morphedByMany(Piece::class, 'delivery_piece');
+//    }
+
+
 
 }

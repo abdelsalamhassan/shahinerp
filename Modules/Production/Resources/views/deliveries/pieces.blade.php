@@ -1,39 +1,68 @@
 @extends('layouts.main')
 
 @section('pageContent')
-
-@if(!$delivery->saved_at)
-    <!-- Form Row -->
-    <div class="row">
-        <div class="col-md-12">
-            <div class="panel panel-default card-view border-panel">
-                <div class="refresh-container">
-                    <div class="la-anim-1"></div>
-                </div>
-                <div class="panel-heading">
-                    <div class="pull-left">
-                        <h6 class="panel-title txt-dark">Pieces Deliveried</h6>
-                    </div>
-                    <div class="pull-right">
-                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
-                            <i class="zmdi zmdi-chevron-down"></i>
-                            <i class="zmdi zmdi-chevron-up"></i>
-                        </a>
-                    </div>
-                    <div class="clearfix"></div>
-                </div>
-                <div  id="collapse_1" class="panel-wrapper collapse in">
-                    <div  class="panel-body">
+    @if(!$delivery->saved_at)
+    <div id="collapse_1" class="panel-wrapper collapse in">
+        <div class="panel-body">
+            <div class="pills-struct " id="Tab">
+                <ul role="tablist" class="nav nav-pills nav-pills-rounded">
+                    <li @if(!old('service_description')) class="active" @endif role="presentation"><a
+                            aria-expanded="true" data-toggle="tab" role="tab" id="tab_add_request_item"
+                            href="#tab_add_piece">Add Piece</a></li>
+                    <li role="presentation" @if(old('service_description')) class="active" @endif><a
+                            data-toggle="tab" id="tab_add_request_service" role="tab"
+                            href="#tab_add_accessory"
+                            aria-expanded="false">Add Accessory</a></li>
+                </ul>
+                <div class="tab-content">
+                    {{-- Start Add Piece --}}
+                    <div id="tab_add_piece" class="tab-pane fade @if(!old('service_description')) active in @endif" role="tabpanel">
                         <div class="form-wrap">
-                            @include('production::deliveries.piecesForm')
+                                <!-- Form Row -->
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="panel panel-default card-view border-panel">
+                                            <div class="refresh-container">
+                                                <div class="la-anim-1"></div>
+                                            </div>
+                                            <div class="panel-heading">
+                                                <div class="pull-left">
+                                                    <h6 class="panel-title txt-dark">Pieces Deliveried</h6>
+                                                </div>
+                                                <div class="pull-right">
+                                                    <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
+                                                        <i class="zmdi zmdi-chevron-down"></i>
+                                                        <i class="zmdi zmdi-chevron-up"></i>
+                                                    </a>
+                                                </div>
+                                                <div class="clearfix"></div>
+                                            </div>
+                                            <div  id="collapse_1" class="panel-wrapper collapse in">
+                                                <div  class="panel-body">
+                                                    <div class="form-wrap">
+                                                        @include('production::deliveries.piecesForm')
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- /Form Row -->
+
                         </div>
                     </div>
+                    {{--End Added Items--}}
+                    {{-- Start Add Accessory --}}
+                         @include('production::deliveries.accessory')
+                    {{--End Added Accessory --}}
+
                 </div>
             </div>
         </div>
-    </div>
-    <!-- /Form Row -->
-@endif
+
+
+        @endif
+
         <!-- //DataTable Row-->
 
         <div class="row">
@@ -164,6 +193,44 @@
         @include('production::pieces.qcInspectionModal')
 
 @endsection
+        @section('addCustomScripts')
+          <script>
+
+              $('body').on('click','button.btn_issue_free_qty',function () {
+                  var item_id = parseInt($(this).parent().find('input.hid_store_item_id').val());
+                  var qty = parseFloat($(this).parent().find('input.hid_free_qty').val());
+                  if (isNaN(item_id) || isNaN(qty) || item_id < 0.0001 || qty < 0.0001) {
+                      showError('خطا', 'خطا فى بيانات أو كمية الصنف ')
+                  } else {
+                      $('select#store_item_id option').attr('disabled', true);
+                      $("select#store_item_id option[value='" + item_id + "']").attr('disabled', false);
+                      $('select#store_item_id').val(item_id).select2().trigger('change');
+                      $('input#quantity').attr('max', qty).val(qty);
+                      $('div#modal_issue_free_qty').modal();
+                  }
+              });
+
+              $('.js-switch-1').each(function() {
+                  new Switchery($(this)[0], {
+                      color: '#7c8bc7', jackColor: '#9decff' ,disabled:false
+                  });
+              });
+              $('.js-switch-2').each(function() {
+                  new Switchery($(this)[0], {
+                      color: '#7c8bc7', jackColor: '#9decff' ,disabled:false
+                  });
+              });
+              $(document).ready(function(){
+                  $('a[data-toggle="tab"]').on('show.bs.tab', function(e) {
+                      localStorage.setItem('activeTab', $(e.target).attr('href'));
+                  });
+                  var activeTab = localStorage.getItem('activeTab');
+                  if(activeTab){
+                      $('#Tab a[href="' + activeTab + '"]').tab('show');
+                  }
+              });
+          </script>
+        @endsection
 
 @section('addScripts')
     <script>
@@ -187,8 +254,6 @@
                     }
                 });
             });
-
-
 
             $('#zone_id').change(function() {
                 var zone_id = $(this).val();
@@ -297,30 +362,14 @@
 
             });
 
-
         $('body').on('click',
-            /*'button.btn_fitup_qc,button.btn_welding_qc,button.btn_galvanize_send_qc,button.btn_galvanize_receive_qc,button.btn_paint_qc,' */
             'button.btn_delivery_qc'
-            // ',button.btn_return_qc'
             , function () {
             let actionType = '';
             let piece_id = $(this).data('piece_id');
-          /*  if ($(this).hasClass('btn_fitup_qc')) {
-                actionType = 'fitup';
-            } else if ($(this).hasClass('btn_welding_qc')) {
-                actionType = 'welding';
-                galvCheck = true;
-            } else if ($(this).hasClass('btn_galvanize_send_qc')) {
-                actionType = 'galvanization_send';
-            } else if ($(this).hasClass('btn_galvanize_receive_qc')) {
-                actionType = 'galvanization_receive';
-            } else if ($(this).hasClass('btn_paint_qc')) {
-                actionType = 'paint';
-            } else*/ if ($(this).hasClass('btn_delivery_qc')) {
+            if ($(this).hasClass('btn_delivery_qc')) {
                 actionType = 'delivery';
-            } /*else if ($(this).hasClass('btn_return_qc')) {
-                actionType = 'return';
-            }*/
+            }
             $('input#inscpect_piece_id').val(piece_id);
             $('input#inscpect_action').val(actionType);
             $('div#piece_qc_inspection_modal').modal();
@@ -365,5 +414,6 @@
             });
         });
         });
+
     </script>
 @endsection

@@ -2,6 +2,7 @@
 
 namespace Modules\Production\Http\Controllers;
 
+use App\AccessoryStore4;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
@@ -30,7 +31,12 @@ class DeliveryPieceController extends Controller
         $delivery->load('job.zones','pieces.mark','job.contract');
         $pageTitle  = 'Deliveries Pieces';
         $qc_statuses = QcStatus::all();
-        return view('production::deliveries.pieces' , compact('pageTitle' , 'delivery','qc_statuses'));
+        $accessories = AccessoryStore4::where('id' , '<=' , 30)->get();
+        $metal_content_accessories = DB::connection('mysql3')->table('metal_content')
+            ->join('products_content' ,'products_content.id' , '=' , 'metal_content.pro_id' )
+            ->where('metal_content.id' , '<=' , 30)->get();
+//        dd($accessories , $metal_content_accessories);
+        return view('production::deliveries.pieces' , compact('pageTitle' , 'delivery','qc_statuses','metal_content_accessories'));
     }
 
     /**
@@ -119,7 +125,7 @@ class DeliveryPieceController extends Controller
         DB::beginTransaction();
         try {
             $delivery->pieces()->updateExistingPivot($piece->id, ['deleted_at'=>Carbon::now()->toDateTimeString()]);//detach($piece->id);
-            
+
             $piece->update([
                 'delivery_date'         => null,
                 'delivery_by'           => null
