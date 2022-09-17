@@ -33,7 +33,10 @@ class DeliveryAccessoriesController extends Controller
      */
     public function store(Request $request)
     {
-       dd('welcome to add accessory');
+        dd($request->all());
+      $request->validate([
+          'item_id' => 'required'
+      ]);
     }
 
     /**

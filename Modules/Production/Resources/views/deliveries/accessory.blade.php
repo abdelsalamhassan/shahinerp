@@ -13,8 +13,7 @@
                                         <div class="panel-wrapper collapse in">
                                             <div class="panel-body">
                                                 <div class="table-responsive">
-                                                    <table
-                                                        class="table table-condensed table-hover table-bordered display txt-center">
+                                                    <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
                                                         <thead class="bg-primary txt-light">
                                                         <tr>
                                                             <th>#</th>
@@ -25,7 +24,7 @@
                                                         </tr>
                                                         </thead>
                                                         <tbody>
-                                                        @foreach($metal_content_accessories as $accessory)
+                                                        @foreach($accessories as $accessory)
                                                             <tr>
                                                                 <td>{{$loop->iteration}}</td>
                                                                 <td>{{$accessory->alpha_code}}</td>
@@ -34,7 +33,7 @@
                                                                 <td>
                                                                     @if( $accessory->count_of_pro)
                                                                         <form onsubmit="return false" class="inline-block">
-                                                                            <input type="hidden" class="hid_store_item_id"
+                                                                            <input type="hidden" class="hid_item_id"
                                                                                    value="{{ $accessory->id }}">
                                                                             <input type="hidden" class="hid_free_qty"
                                                                                    value="{{$accessory->count_of_pro}}">
@@ -81,8 +80,8 @@
                         <div class="row">
                             <div class="form-group col-md-6">
                                 <label class="control-label mb-10 text-left">إسم الصنف</label>
-                                <select name="store_item_id" id="store_item_id" class="select2 form-control">
-                                    @forelse($metal_content_accessories as $accessory)
+                                <select name="item_id" id="item_id" class="select2 form-control">
+                                    @forelse($accessories as $accessory)
                                         <option value="{{$accessory->id}}" @if($accessory->id == old('id')) selected @endif>
                                             {{ $accessory->description }}
                                             - {{ $accessory->alpha_code }}

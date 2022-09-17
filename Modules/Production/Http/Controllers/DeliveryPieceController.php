@@ -31,12 +31,13 @@ class DeliveryPieceController extends Controller
         $delivery->load('job.zones','pieces.mark','job.contract');
         $pageTitle  = 'Deliveries Pieces';
         $qc_statuses = QcStatus::all();
-        $accessories = AccessoryStore4::where('id' , '<=' , 30)->get();
-        $metal_content_accessories = DB::connection('mysql3')->table('metal_content')
-            ->join('products_content' ,'products_content.id' , '=' , 'metal_content.pro_id' )
-            ->where('metal_content.id' , '<=' , 30)->get();
-//        dd($accessories , $metal_content_accessories);
-        return view('production::deliveries.pieces' , compact('pageTitle' , 'delivery','qc_statuses','metal_content_accessories'));
+        $accessories = DB::connection('mysql3')->table('products_content')
+//            ->join('metal_content' ,'metal_content.pro_id' , '=' , 'products_content.id' )
+            ->join('non_metal_content' ,'non_metal_content.pro_id' , '=' , 'products_content.id' )
+            ->where('non_metal_content.id' , '<=' , 12)
+            ->get();
+        dd($accessories);
+        return view('production::deliveries.pieces' , compact('pageTitle' , 'delivery','qc_statuses','accessories'));
     }
 
     /**

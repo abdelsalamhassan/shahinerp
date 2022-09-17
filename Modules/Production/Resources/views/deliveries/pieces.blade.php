@@ -197,14 +197,14 @@
           <script>
 
               $('body').on('click','button.btn_issue_free_qty',function () {
-                  var item_id = parseInt($(this).parent().find('input.hid_store_item_id').val());
+                  var item_id = parseInt($(this).parent().find('input.hid_item_id').val());
                   var qty = parseFloat($(this).parent().find('input.hid_free_qty').val());
                   if (isNaN(item_id) || isNaN(qty) || item_id < 0.0001 || qty < 0.0001) {
                       showError('خطا', 'خطا فى بيانات أو كمية الصنف ')
                   } else {
-                      $('select#store_item_id option').attr('disabled', true);
-                      $("select#store_item_id option[value='" + item_id + "']").attr('disabled', false);
-                      $('select#store_item_id').val(item_id).select2().trigger('change');
+                      $('select#item_id option').attr('disabled', true);
+                      $("select#item_id option[value='" + item_id + "']").attr('disabled', false);
+                      $('select#item_id').val(item_id).select2().trigger('change');
                       $('input#quantity').attr('max', qty).val(qty);
                       $('div#modal_issue_free_qty').modal();
                   }
