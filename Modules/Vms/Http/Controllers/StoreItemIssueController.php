@@ -54,7 +54,7 @@ class StoreItemIssueController extends Controller
             'quantity'              => 'required|numeric|min:1',
             'issue_date'            => 'required|date|before_or_equal:'.date('Y-m-d'),
             'issue_number'          => 'required|string',
-            'issue_attachment'      => 'sometimes|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
+            'issue_attachment'      => 'sometimes|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:20480',
             'issue_notes'           => 'string|nullable'
         ]);
         $storeItem      = StoreItem::findOrFail($request->store_item_id);
@@ -209,7 +209,7 @@ class StoreItemIssueController extends Controller
             'quantity'          => 'required|numeric|min:1',
             'issue_date'        => 'required|date|before_or_equal:'.date('Y-m-d'),
             'issue_number'      => 'required|string',
-            'issue_attachment'  => 'sometimes|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
+            'issue_attachment'  => 'sometimes|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:20480',
             'issue_notes'       => 'string|nullable'
         ]);
         $storeItemQuantity = StoreItemQuantity::findOrFail($request->quantity_id);
@@ -298,7 +298,7 @@ class StoreItemIssueController extends Controller
             abort(403);
         }
         $request->validate([
-            'add_issue_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048'
+            'add_issue_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:20480'
         ]);
 
         if($storeItemIssue->issue_attachment){
@@ -322,7 +322,7 @@ class StoreItemIssueController extends Controller
         $request->validate([
             'item_issue_id'     => 'required|integer|exists:store_item_issues,id',
             'return_quantity'   => 'required|integer|min:1',
-            'return_attachment' => 'sometimes|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
+            'return_attachment' => 'sometimes|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:20480',
             'return_notes'      => 'string|nullable'
         ]);
         $issue  = StoreItemIssue::findOrFail($request->item_issue_id);

@@ -63,7 +63,7 @@ class StoreItemEntryController extends Controller
             abort(403);
         }
         $request->validate([
-            'add_entry_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048'
+            'add_entry_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:20480'
         ]);
 
         if($storeItemEntry->entry_attachment){
