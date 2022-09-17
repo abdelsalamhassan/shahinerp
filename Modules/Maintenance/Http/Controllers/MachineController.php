@@ -50,7 +50,7 @@ class MachineController extends Controller
         $request->validate([
            'machine_name_ar' => 'required|string|min:2|unique:maintenance_machines,machine_name_ar',
            'machine_name_en' => 'required|string|min:2unique:maintenance_machines,machine_name_en',
-            'machine_photo' => 'required|file|mimes:jpeg,jpg,png,bmp|max:2048',
+            'machine_photo' => 'required|file|mimes:jpeg,jpg,png,bmp|max:20480',
             'manufacturer' => 'required|integer|exists:machine_manufacturers,id',
             'machine_description' => 'required|string|unique:maintenance_machines,machine_description',
 //            'maintenance_storage_id' => 'required|integer|exists:maintenance_storages,id',
@@ -115,7 +115,7 @@ class MachineController extends Controller
         $request->validate([
            'machine_name_ar' => 'required|string|min:2|unique:maintenance_machines,machine_name_ar,'.$machine->id,
            'machine_name_en' => 'required|string|min:2unique:maintenance_machines,machine_name_en,'.$machine->id,
-            'machine_photo' => 'nullable|file|mimes:jpeg,jpg,png,bmp|max:2048',
+            'machine_photo' => 'nullable|file|mimes:jpeg,jpg,png,bmp|max:20480',
             'manufacturer' => 'required|integer|exists:machine_manufacturers,id',
             'machine_description' => 'required|string|unique:maintenance_machines,machine_description,'.$machine->id,
             'maintenance_work_location_id' => 'required|integer|exists:maintenance_work_locations,id',

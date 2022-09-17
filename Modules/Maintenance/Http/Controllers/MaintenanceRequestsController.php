@@ -45,7 +45,7 @@ class MaintenanceRequestsController extends Controller
             abort(403);
         }
         $request->validate([
-               'request_attachment' => 'nullable|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
+               'request_attachment' => 'nullable|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:20480',
                'problem' => 'required',
                'maintenance_machine_id' => 'required|exists:maintenance_machines,id',
         ]); //end validation
@@ -386,7 +386,7 @@ class MaintenanceRequestsController extends Controller
             abort(403);
         }
         $request->validate([
-            'request_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
+            'request_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:20480',
         ]);
 
         if ($maintenanceRequest->request_attachment) {

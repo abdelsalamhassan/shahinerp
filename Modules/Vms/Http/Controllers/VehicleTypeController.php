@@ -41,7 +41,7 @@ class VehicleTypeController extends Controller
             'vehicle_classification_id' => 'required|integer|exists:vehicle_classifications,id',
             'vehicle_type_ar'           => 'required|unique:vehicle_types|max:190',
             'vehicle_type_en'           => 'required|unique:vehicle_types|max:190',
-            'vehicle_profile_pic'       => 'sometimes|file|image|mimes:jpeg,jpg,png,bmp,tiff,gif,svg|max:2048'
+            'vehicle_profile_pic'       => 'sometimes|file|image|mimes:jpeg,jpg,png,bmp,tiff,gif,svg|max:20480'
         ]);
 
         $vType = new VehicleType([
@@ -98,7 +98,7 @@ class VehicleTypeController extends Controller
                 'max:190',
                 Rule::unique('vehicle_types')->ignore($vehicleType->id),
             ],
-            'vehicle_profile_pic'   => 'sometimes|file|image|mimes:jpeg,jpg,png,bmp,tiff,gif,svg|max:2048'
+            'vehicle_profile_pic'   => 'sometimes|file|image|mimes:jpeg,jpg,png,bmp,tiff,gif,svg|max:20480'
         ]);
         $vehicleType->vehicle_classification_id = $request->vehicle_classification_id;
         $vehicleType->vehicle_type_ar           = $request->vehicle_type_ar;
