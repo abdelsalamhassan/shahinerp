@@ -41,7 +41,7 @@
                         <div class="row">--}}
                             <div class="form-group col-md-6">
                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.request_quantity')}}</label>
-                                <input name="quantity" id="quantity" type="number" required min="1" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@endif" >
+                                <input name="quantity" id="quantity" type="number" required min="0.01" step="0.01" class="form-control input-sm" value="@if(old('quantity')){{ old('quantity') }}@endif" >
                             </div>
                             <div class="form-group col-md-6">
                                 <label class="control-label mb-10 text-left">{{__('vms::vehicle.issue_date')}}</label>
