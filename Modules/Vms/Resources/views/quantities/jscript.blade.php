@@ -2,8 +2,8 @@
     $(document).ready(function(){
         $('body').on('click','button.btn_issue_free_qty',function () {
             var item_id = parseInt($(this).parent().find('input.hid_store_item_id').val());
-            var qty     = parseInt($(this).parent().find('input.hid_free_qty').val());
-            if(isNaN(item_id) || isNaN(qty) || item_id < 1 || qty <1){
+            var qty     = parseFloat($(this).parent().find('input.hid_free_qty').val());
+            if(isNaN(item_id) || isNaN(qty) || item_id < 1 || qty <0.01){
                 showError('{{__('vms::vehicle.wrong')}}','{{__('vms::vehicle.failure_message')}}');
 
             }else{
@@ -19,8 +19,8 @@
             var item_id     = parseInt($(this).parent().find('input.hid_item_id').val());
             var vehicle_id  = parseInt($(this).parent().find('input.hid_vehicle_id').val());
             var qty_id      = parseInt($(this).parent().find('input.hid_qty_id').val());
-            var qty         = parseInt($(this).parent().find('input.hid_qty').val());
-            if(isNaN(item_id) || isNaN(vehicle_id) || isNaN(qty_id) || isNaN(qty) || item_id < 1 || vehicle_id <1 || qty_id < 1 || qty <1){
+            var qty         = parseFloat($(this).parent().find('input.hid_qty').val());
+            if(isNaN(item_id) || isNaN(vehicle_id) || isNaN(qty_id) || isNaN(qty) || item_id < 1 || vehicle_id <1 || qty_id < 1 || qty <0.01){
                 showError('{{__('vms::vehicle.wrong')}}','{{__('vms::vehicle.failure_message')}}');
 
             }else{
