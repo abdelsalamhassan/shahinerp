@@ -31,12 +31,25 @@ class DeliveryPieceController extends Controller
         $delivery->load('job.zones','pieces.mark','job.contract');
         $pageTitle  = 'Deliveries Pieces';
         $qc_statuses = QcStatus::all();
+//        $product_projects = DB::connection('mysql4')->table('product_projects')->where('id' , '<' , 1010)->get();
         $accessories = DB::connection('mysql3')->table('products_content')
-//            ->join('metal_content' ,'metal_content.pro_id' , '=' , 'products_content.id' )
-            ->join('non_metal_content' ,'non_metal_content.pro_id' , '=' , 'products_content.id' )
-            ->where('non_metal_content.id' , '<=' , 12)
+            ->join('metal_allocation' ,'metal_allocation.pro_id' , '=' , 'products_content.id' )
+            ->join('non_metal_allocation' ,'non_metal_allocation.pro_id' , '=' , 'products_content.id' )
+            ->where(function ($query) use ($delivery) {
+                $query->where('metal_allocation.project_number', $delivery->job->project_id)->where('metal_allocation.count_of_pro', '>', 0);
+            })
+//            ->orWhere(function ($query) use ($delivery) {
+//                $query->where('non_metal_allocation.project_number', $delivery->job->project_id)->where('non_metal_allocation.count_of_pro', '>', 0);
+//            })
+            ->orWhere( function ($query){
+                $query->where('metal_allocation.project_number' , 1001)->where('metal_allocation.count_of_pro' , '>' , 0);
+            })
+//            ->orWhere( function ($query){
+//                $query->where('non_metal_allocation.project_number' , 1001)->where('non_metal_allocation.count_of_pro' , '>' , 0);
+//            })
+
             ->get();
-        dd($accessories);
+        dd($accessories,$delivery);
         return view('production::deliveries.pieces' , compact('pageTitle' , 'delivery','qc_statuses','accessories'));
     }
 

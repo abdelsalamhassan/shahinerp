@@ -16,10 +16,10 @@ class AccessoryStore4 extends Model
     use ReadOnlyTrait;
     protected $connection = 'mysql3';
     protected $table = 'products_content';
-    protected $table1 = 'metal_content';
-    protected $table2 = 'metal_out';
-    protected $table3 = 'non_metal_content';
-    protected $table4 = 'non_metal_out';
+    protected $table1 = 'metal_allocation';
+//    protected $table2 = 'metal_out';
+//    protected $table3 = 'non_metal_allocation';
+//    protected $table4 = 'non_metal_out';
     public $timestamps = false;
 
     public function deliveries()
