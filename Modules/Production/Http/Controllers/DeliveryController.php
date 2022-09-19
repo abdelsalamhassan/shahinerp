@@ -111,9 +111,9 @@ class DeliveryController extends Controller
     {
         $pageTitle  = "Edit Arrival";
         $deliveries = Delivery::findOrFail($id);
-        if($deliveries->saved_at){
-            return redirect(route('deliveries.index'))->withErrors(['error'=>'Cannot edit saved delivery']);
-        }
+        // if($deliveries->saved_at){
+        //     return redirect(route('deliveries.index'))->withErrors(['error'=>'Cannot edit saved delivery']);
+        // }
 
         return view('production::deliveries.editArrival' , compact('pageTitle' , 'deliveries' ));
     }
@@ -173,9 +173,9 @@ class DeliveryController extends Controller
     public function updateArrival(Request $request,Delivery $deliveries)
     {
 
-        if($deliveries->saved_at){
-            return redirect(route('deliveries.index'))->withErrors(['error'=>'Cannot edit saved delivery']);
-        }
+        // if($deliveries->saved_at){
+        //     return redirect(route('deliveries.index'))->withErrors(['error'=>'Cannot edit saved delivery']);
+        // }
 
 
         if($deliveries->created_by!=Auth()->id())
