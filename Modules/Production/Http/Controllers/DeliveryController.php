@@ -26,7 +26,7 @@ class DeliveryController extends Controller
      */
     public function index()
     {
-        $pageTitle  = 'Deliveries';
+        $pageTitle  = __('production::production.deliveries');
         $job        = Job::get();
         $vechiles   = Vehicle::get();
         $drivers    = VehicleDriver::get();
