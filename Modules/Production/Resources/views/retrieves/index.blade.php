@@ -96,11 +96,11 @@
                                             <td>
                                             @if(!$retrieve->saved_at)
                                                 <span class="label label-success">
-                                                    <i>open</i>
+                                                    <i>{{__('production::production.opened')}}</i>
                                                 </span>
                                             @else
                                                 <span class="label label-danger">
-                                                    <i>closed</i>
+                                                    <i>{{__('production::production.closed')}}</i>
                                                 </span>
                                             @endif
                                             </td>

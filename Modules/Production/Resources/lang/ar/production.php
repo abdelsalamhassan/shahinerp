@@ -20,7 +20,7 @@ return[
     'vehicle_plate' => 'رقم المركبه',
     'driver_name' => 'اسم السائق',
     'status' => 'حالة المرتجع',
-    'open' => 'مفتوح',
+    'opened' => 'تحت الانشاء',
     'closed' => 'مغلق',
     'edit_retrieve' =>'تعديل المرتجع',
     'update' => 'تعديل',
