@@ -263,10 +263,15 @@ class RetrievesController extends Controller
 
         $retrieve->load('piecesRetrieves.piece.mark');
         $pieces = $retrieve->piecesRetrieves()->with('piece.mark')->get();
+
+        if(empty($retrieve->pieces)){
+            return back()->withErrors(["error" => "Cannot save retrieve with Empty Pieces"]);
+        }
+
         $inCompleteCount= $pieces->where('piece.return_qc_status_id','!=',1)->count();
 
         if($inCompleteCount){
-            return back()->with(["error" => "Cannot save retrieve with non accepted pieces"]);
+            return back()->withErrors(["error" => "Cannot save retrieve with non accepted pieces"]);
         }
 
         $retrieve->notes            = $request->notes;

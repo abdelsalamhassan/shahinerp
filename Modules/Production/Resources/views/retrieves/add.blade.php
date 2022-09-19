@@ -2,7 +2,7 @@
     @csrf
     <div class="row">
         <div class="form-group col-md-4">
-            <label class="control-label mb-10 text-left">{{__('Select Job')}}</label>
+            <label class="control-label mb-10 text-left">{{__('production::production.select_job')}}</label>
             <select name="job_id" id="job_id" class="select2" required>
                 @forelse($jobs as $job)
 
