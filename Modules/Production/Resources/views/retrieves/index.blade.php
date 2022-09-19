@@ -43,7 +43,7 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">All Retrieves</h6>
+                        <label class="panel-title txt-dark">{{__('production::production.all_retrieves')}}</label>
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -57,24 +57,24 @@
                                     <tr>
                                         <th>#</th>
                                         <th>{{__('production::production.job_name')}}</th>
-                                        <th>Customer Name</th>
-                                        <th>Vehicle Plate</th>
-                                        <th>Driver Name</th>
-                                        <th>Return Number</th>
-                                        <th>Return Date</th>
-                                        <th>Departure KM</th>
-                                        <th>Arrival KM</th>
-                                        <th>Departure Date</th>
-                                        <th>Arrival Date</th>
+                                        <th>{{__('production::production.customer_name')}}</th>
+                                        <th>{{__('production::production.vehicle_plate')}}</th>
+                                        <th>{{__('production::production.driver_name')}}</th>
+                                        <th>{{__('production::production.return_number')}}</th>
+                                        <th>{{__('production::production.return_date')}}</th>
+                                        <th>{{__('production::production.departure_km')}}</th>
+                                        <th>{{__('production::production.arrival_km')}}</th>
+                                        <th>{{__('production::production.departure_date')}}</th>
+                                        <th>{{__('production::production.arrival_date')}}</th>
 
-                                        <th>Status</th>
-                                        <th>Return Reason</th>
-                                        <th>Notes</th>
-                                        <th>Created By</th>
-                                        <th>Created At</th>
-                                        <th>Expected Weight</th>
-                                        <th>Actual Weight</th>
-                                        <th>Options</th>
+                                        <th>{{__('production::production.status')}}</th>
+                                        <th>{{__('production::production.return_reason')}}</th>
+                                        <th>{{__('production::production.notes')}}</th>
+                                        <th>{{__('production::production.created_by')}}</th>
+                                        <th>{{__('production::production.created_at')}}</th>
+                                        <th>{{__('production::production.expected_weight')}}</th>
+                                        <th>{{__('production::production.actual_weight')}}</th>
+                                        <th>{{__('production::production.options')}}</th>
                                     </tr>
                                     </thead>
                                     <tbody>

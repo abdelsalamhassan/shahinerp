@@ -24,7 +24,7 @@ class PiecesRetrievesController extends Controller
      */
     public function index(Retrieve $retrieve)
     {
-        $pageTitle      = 'PiecesRetrieves';
+        $pageTitle      = __('production::production.piecesRetrieves');
         $retrieve->load(['job.deliveries','piecesRetrieves.piece.returnQcStatus']);
         $qc_statuses    = QcStatus::all();
         $pieces = $retrieve->piecesRetrieves()->with('piece.returnQcStatus','piece.mark')->get();

@@ -31,7 +31,7 @@ class RetrievesController extends Controller
         if (!Auth::user()->hasPermission('Retrieve Files', 'Read')) {
             abort(403);
         }
-        $pageTitle= 'Retrieves';
+        $pageTitle= __('production::production.retrieves');
         $jobs= Job::with('contract.customer')->latest()->get();
         $vehicles= Vehicle::all();
         $vehicle_drivers= VehicleDriver::all();
@@ -134,7 +134,7 @@ class RetrievesController extends Controller
         if($retrieve->saved_at){
             return back()->with(["error" => "Can't Edit this Retrieve because this Retrieve has been already Saved"]);
         }
-        $pageTitle = "Edit Retrieve";
+        $pageTitle = __('production::production.retrieves');
         $jobs= Job::with('contract.customer')->latest()->get();
         $vehicles  = Vehicle::all();
         $vehicle_drivers  = VehicleDriver::all();
