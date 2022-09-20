@@ -36,9 +36,9 @@
     'Weight'                => 'الوزن',
     'Status'                => 'الحاله',
     'Options'               => 'الخيارات',
-    'Closed'                =>'مغلق',
-    'Open'                  =>'تحت الانشاء',
-    'Edit Arrival'          =>'تعديل الوصول',
+    'Closed'                => 'مغلق',
+    'Open'                  => 'تحت الانشاء',
+    'Edit Arrival'          => 'تعديل الوصول',
 
 
      //pieces delivered
@@ -56,7 +56,15 @@
     'Area'                  => 'المساحه',
     'Weight'                => 'الوزن',
     'Qc Action'             => 'فحص الجوده',
-    'Save Deliveries'       => 'حفظ التسليم'
+    'Save Deliveries'       => 'حفظ التسليم',
+
+    
+    //edit deliveries
+    'Select Job'            => 'اختر المشروع',
+    'Select Vechile'        => 'اختر المركبه',
+    'Select Driver'         => 'اختر السائق',
+    'Edit Delivery'         => 'تعديل عمليه التسليم',
+    'Edit Delivering'       => 'تعديل التسليم'
  ]
 
 ?>

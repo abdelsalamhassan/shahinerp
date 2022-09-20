@@ -54,7 +54,15 @@
     'Area'                  => 'Area',
     'Weight'                => 'Weight',
     'Qc Action'             => 'Qc Action',
-    'Save Deliveries'       => 'Save Deliveries'
+    'Save Deliveries'       => 'Save Deliveries',
+
+
+    //edit deliveries
+    'Select Job'            => 'Select Job',
+    'Select Vechile'        => 'Select Vechile',
+    'Select Driver'         => 'Select Driver',
+    'Edit Delivery'         =>  'Edit Delivery',
+    'Edit Delivering'       =>  'Edit Delivering'
  ]
 
 ?>

@@ -94,7 +94,7 @@ class DeliveryController extends Controller
      */
     public function edit($id)
     {
-        $pageTitle  = "Edit Delivery";
+        $pageTitle  =  __('production::production.Edit Delivery');
         $deliveries = Delivery::findOrFail($id);
         $vechiles   = Vehicle::get();
         $drivers    = VehicleDriver::get();
@@ -109,7 +109,7 @@ class DeliveryController extends Controller
 
     public function editArrival($id)
     {
-        $pageTitle  = "Edit Arrival";
+        $pageTitle  = __('production::production.Edit Arrival');
         $deliveries = Delivery::findOrFail($id);
         // if($deliveries->saved_at){
         //     return redirect(route('deliveries.index'))->withErrors(['error'=>'Cannot edit saved delivery']);
