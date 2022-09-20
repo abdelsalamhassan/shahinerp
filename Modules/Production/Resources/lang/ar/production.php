@@ -38,10 +38,14 @@
     'Edit Arrival'          => 'تعديل الوصول',
 
      //pieces delivered
+     'Deliveries Pieces'     => 'القطع التى سوف تسلم',
      'Pieces Deliveried'     => 'القطع المسلمه',
      'Select Zone'           => 'اختر المنطقه',
      'Select Building'       => 'اختر المبنى',
      'Show'                  => 'اعرض',
+     'Items of delivery'     => 'القطعه المسلمه',
+     'for Job'               => 'للمشروع',              
+
 
     //table of pieces
     'Code'                  => 'الكود',
