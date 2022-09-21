@@ -6,6 +6,8 @@
 
 namespace App\Models\AlShahin;
 
+use App\Models\Store4\MetalAllocation;
+use App\Models\Store4\NonMetalAllocation;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 
@@ -35,7 +37,7 @@ class ProductProject extends Model
 	protected $connection = 'mysql4';
 	protected $table = 'product_projects';
 	public $timestamps = false;
-
+    protected $guarded = [];
 	protected $casts = [
 		'project_type' => 'int',
 		'project_id' => 'int',
@@ -50,4 +52,10 @@ class ProductProject extends Model
 		'project_date',
 		'close_date'
 	];
+    public function metals(){
+        return $this->hasMany(MetalAllocation::class,'pro_id');
+    }
+    public function nonMetals(){
+        return $this->hasMany(NonMetalAllocation::class,'pro_id');
+    }
 }

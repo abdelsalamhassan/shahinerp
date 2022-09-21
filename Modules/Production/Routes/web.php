@@ -130,7 +130,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
 
     Route::post('/addDeliveryAccessories/{delivery}', 'DeliveryAccessoriesController@store')->name('deliveryAccessories.store');
 
-
+//    Route::post('/quantities/getItem/', 'DeliveryAccessoriesController@getQuantityByItem')->name('quantity.byItem');
 
 
 

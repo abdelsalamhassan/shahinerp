@@ -2,6 +2,8 @@
 
 namespace Modules\Production\Entities;
 use App\AccessoryStore4;
+use App\Models\Store4\MetalAllocation;
+use App\Models\Store4\NonMetalAllocation;
 use Modules\Production\Entities\Piece;
 use Modules\Vms\Entities\Vehicle;
 use Modules\Vms\Entities\VehicleDriver;
@@ -20,9 +22,13 @@ class Delivery extends Model
         return $this->belongsToMany(Piece::class,'delivery_piece')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
     }
 
-    public function accessories()
+    public function metalItems()
     {
-        return $this->belongsToMany(AccessoryStore4::class, 'delivery_accessories')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
+        return $this->belongsToMany(MetalAllocation::class, 'delivery_accessories')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
+    }
+    public function nonMetalItems()
+    {
+        return $this->belongsToMany(NonMetalAllocation::class, 'delivery_accessories')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
     }
 
     public function vehicle()

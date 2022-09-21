@@ -51,9 +51,29 @@
 
                         </div>
                     </div>
-                    {{--End Added Items--}}
                     {{-- Start Add Accessory --}}
-                         @include('production::deliveries.accessory')
+                    <div id="tab_add_accessory" class="tab-pane fade @if(old('service_description')) active in @endif" role="tabpanel"
+                         id="free_quantities_table_tab">
+                        <div class="form-wrap">
+                                <!-- Form Row -->
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <div class="panel panel-default card-view border-panel">
+                                            <div  id="collapse_1" class="panel-wrapper collapse in">
+                                                <div  class="panel-body">
+                                                    <div class="form-wrap">
+                                                        @include('production::deliveries.accessory')
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- /Form Row -->
+
+                        </div>
+                    </div>
+
                     {{--End Added Accessory --}}
 
                 </div>
@@ -254,7 +274,6 @@
                     }
                 });
             });
-
             $('#zone_id').change(function() {
                 var zone_id = $(this).val();
                 $("#building_id").empty();
@@ -362,58 +381,86 @@
 
             });
 
-        $('body').on('click',
-            'button.btn_delivery_qc'
-            , function () {
-            let actionType = '';
-            let piece_id = $(this).data('piece_id');
-            if ($(this).hasClass('btn_delivery_qc')) {
-                actionType = 'delivery';
-            }
-            $('input#inscpect_piece_id').val(piece_id);
-            $('input#inscpect_action').val(actionType);
-            $('div#piece_qc_inspection_modal').modal();
-        });
+            $('body').on('click',
+                'button.btn_delivery_qc'
+                , function () {
+                let actionType = '';
+                let piece_id = $(this).data('piece_id');
+                if ($(this).hasClass('btn_delivery_qc')) {
+                    actionType = 'delivery';
+                }
+                $('input#inscpect_piece_id').val(piece_id);
+                $('input#inscpect_action').val(actionType);
+                $('div#piece_qc_inspection_modal').modal();
+            });
 
-        $('button#btn_submit_inspect_action').click(function () {
-            let dataObj = {
-                id: $('input#inscpect_piece_id').val(),
-                action: $('input#inscpect_action').val(),
-                inspection: $('select#sel_inspect_status').val(),
-                qc_status_notes: $('#qc_status_notes').val()
-            };
-            $.ajax({
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                url: "{{ route('pieces.completeQCAction')}}",
-                dataType: 'json',
-                type: 'POST',
-                data: dataObj,
-                beforeSend: function () {
-                    blockElement($('div#piece_qc_inspection_modal'));
-                },
-                success: function (data) {
-                    if (data.success) {
-                        showSuccess("Success", data.message);
-                        $('input#inscpect_piece_id').val('');
-                        $('input#inscpect_action').val('');
-                        $('#qc_status_notes').val('');
-                        $('select#sel_inspect_status').val('1').trigger('change');
-                        $('div#piece_qc_inspection_modal').modal('hide');
+            $('button#btn_submit_inspect_action').click(function () {
+                let dataObj = {
+                    id: $('input#inscpect_piece_id').val(),
+                    action: $('input#inscpect_action').val(),
+                    inspection: $('select#sel_inspect_status').val(),
+                    qc_status_notes: $('#qc_status_notes').val()
+                };
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{ route('pieces.completeQCAction')}}",
+                    dataType: 'json',
+                    type: 'POST',
+                    data: dataObj,
+                    beforeSend: function () {
+                        blockElement($('div#piece_qc_inspection_modal'));
+                    },
+                    success: function (data) {
+                        if (data.success) {
+                            showSuccess("Success", data.message);
+                            $('input#inscpect_piece_id').val('');
+                            $('input#inscpect_action').val('');
+                            $('#qc_status_notes').val('');
+                            $('select#sel_inspect_status').val('1').trigger('change');
+                            $('div#piece_qc_inspection_modal').modal('hide');
 
-                        window.location.reload();
+                            window.location.reload();
+                        }
+                    },
+                    error: function () {
+                        showError('error', 'Unexpected error occurred');
+                    },
+                    complete: function () {
+                        $('div#piece_qc_inspection_modal').unblock();
                     }
-                },
-                error: function () {
-                    showError('error', 'Unexpected error occurred');
-                },
-                complete: function () {
-                    $('div#piece_qc_inspection_modal').unblock();
+                });
+            });
+
+
+
+            $("#issue_quantity").hide();
+            $("#save_quantity").hide();
+            $("input[name=content_type]").change(function () {
+                if ($("#metal_radio").is(':checked')) {
+                    $("#metal_select").show();
+                    $("#non_metal_select").hide();
+                    $("#issue_quantity").show();
+                    $("#save_quantity").show();
+                    // $("#item_non_metal_id").empty();
+                } else if ($("#non_metal_radio").is(':checked')) {
+                    $("#non_metal_select").show();
+                    $("#metal_select").hide();
+                    $("#issue_quantity").show();
+                    $("#save_quantity").show();
+                    // $("#item_metal_id").empty();
+
                 }
             });
+
+            $("input[name=content_type]:checked").trigger('change');
         });
-        });
+
+
+
+
+
 
     </script>
 @endsection

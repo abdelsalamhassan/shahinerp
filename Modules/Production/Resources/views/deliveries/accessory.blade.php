@@ -1,68 +1,60 @@
-{{-- Start Add Accessory --}}
-<div id="tab_add_accessory" class="tab-pane fade @if(old('service_description')) active in @endif" role="tabpanel"  id="free_quantities_table_tab">
-    <div class="col-md-12">
-        <div class="panel panel-default card-view border-panel">
-            <div id="collapse_1" class="panel-wrapper collapse in">
-                <div class="panel-body">
-                    <div class="form-wrap" >
 
-                            <div class="row">
-                                <div class="col-sm-12">
-                                    <div class="panel panel-default border-panel card-view">
+<form action="{{route('deliveryAccessories.store',$delivery->id)}}" method="post" id="frmGetDvPieces">
+    @csrf
+    <div class="row">
+        <div class="form-group col-md-2">
+            <h6>: Accesory Type</h6>
+            <p>
+                <input type="radio" name="content_type" value="metal" id="metal_radio"
+                       style="vertical-align:middle; cursor: pointer;" />&nbsp;
+                <label for="">Metal</label><br>
 
-                                        <div class="panel-wrapper collapse in">
-                                            <div class="panel-body">
-                                                <div class="table-responsive">
-                                                    <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
-                                                        <thead class="bg-primary txt-light">
-                                                        <tr>
-                                                            <th>#</th>
-                                                            <th>Alpha Code</th>
-                                                            <th> Item Description</th>
-                                                            <th>Count OF Product</th>
-                                                            <th>Issue</th>
-                                                        </tr>
-                                                        </thead>
-                                                        <tbody>
-                                                        @foreach($accessories as $accessory)
-                                                            <tr>
-                                                                <td>{{$loop->iteration}}</td>
-                                                                <td>{{$accessory->alpha_code}}</td>
-                                                                <td>{{$accessory->description}}</td>
-                                                                <td>{{$accessory->count_of_pro}}</td>
-                                                                <td>
-                                                                    @if( $accessory->count_of_pro)
-                                                                        <form onsubmit="return false" class="inline-block">
-                                                                            <input type="hidden" class="hid_item_id"
-                                                                                   value="{{ $accessory->id }}">
-                                                                            <input type="hidden" class="hid_free_qty"
-                                                                                   value="{{$accessory->count_of_pro}}">
-                                                                            <button class="btn btn-danger btn-icon-anim btn-square btn-xsm btn_issue_free_qty">
-                                                                                <i class="fa fa-minus"></i>
-                                                                            </button>
-                                                                        </form>
-                                                                    @endif
-                                                                </td>
-                                                            </tr>
-                                                        @endforeach
-                                                        </tbody>
-                                                    </table>
-                                                </div>
-{{--                                                <button type="submit" class="btn btn-primary btn-icon-anim mt-30">Add--}}
-{{--                                                </button>--}}
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
+                <input type="radio" name="content_type" value="nonMetal" id="non_metal_radio"
+                       style="vertical-align:middle; cursor: pointer;" checked/>&nbsp;
+                <label for="">Non Metal</label>
+            </p>
+        </div>
+        <div id="metal_select" style="display: none" class="col-md-4">
+            <label for="metal_select" class="control-label mb-10 text-left">{{__('Select Item')}}</label><br>
+            <select name="item_metal_id"  id="item_metal_id" class="select2 item_metal_id" >
+                <option value=""></option>
+                @foreach($metals as $metal)
+                    <option value="{{$metal->id}}"
+                            @if($metal->id == old('item_metal_id'))selected @endif >
+                        {{ $metal->product?->description }} -- Available : ( {{$metal->count_of_pro}} )
+                    </option>
+                @endforeach
+            </select>
+        </div>
 
-                    </div>
-                </div>
-            </div>
+        <div id="non_metal_select" style="display: none" class="col-md-4">
+            <label for="non_metal_select"
+                   class="control-label mb-10 text-left">{{__('Select Item')}}</label><br>
+            <select name="item_non_metal_id"  id="item_non_metal_id" class="select2 item_non_metal_id"  >
+                <option value=""></option>
+                @foreach($nonMetals as $nonMetal)
+                    <option value="{{$nonMetal->id}}"
+                            @if($nonMetal->id == old('item_non_metal_id'))selected @endif > {{ $nonMetal->product?->description }} -- Available : ( {{$nonMetal->count_of_pro}} )
+                    </option>
+                @endforeach
+            </select>
+        </div>
+        <div class="col-md-2" id="issue_quantity">
+            <label for="customer_input_text1"
+                   class="control-label mb-10 text-left">Qunatity</label>
+            <input type="number" name="quantity" value="{{old('quantity')}}" step="1" class="form-control" required>
+        </div>
+        <input type="hidden"  name="delivery_id" class="form-control" hidden  value="{{$delivery->id}}" required>
+        <div class="form-group pt-30 col-md-2">
+            <button type="submit" id = "save_quantity" class="btn btn-primary btn-icon-anim">إضافة</button>
         </div>
     </div>
-</div>
-{{--End Add Accessory--}}
+</form>
+
+
+
+
+
 
 <!-- Issue Free Material Modal -->
 <div id="modal_issue_free_qty" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
@@ -78,19 +70,36 @@
                           enctype="multipart/form-data">
                         @csrf
                         <div class="row">
-                            <div class="form-group col-md-6">
-                                <label class="control-label mb-10 text-left">إسم الصنف</label>
-                                <select name="item_id" id="item_id" class="select2 form-control">
-                                    @forelse($accessories as $accessory)
-                                        <option value="{{$accessory->id}}" @if($accessory->id == old('id')) selected @endif>
-                                            {{ $accessory->description }}
-                                            - {{ $accessory->alpha_code }}
-                                        </option>
-                                    @empty
-                                    @endforelse
-                                </select>
-                            </div>
+{{--                            <div class="form-group col-md-6">--}}
+{{--                                <label class="control-label mb-10 text-left">إسم الصنف</label>--}}
+{{--                                <select name="item_id" id="item_id" class="select2 form-control">--}}
+{{--                                    @forelse($metals as $metal)--}}
+{{--                                        <option value="{{$metal->id}}" @if($metal->id == old('id')) selected @endif>--}}
+{{--                                            {{ $metal->project_number }}--}}
+{{--                                            - {{ $metal->count_of_pro }}--}}
+{{--                                        </option>--}}
+{{--                                    @empty--}}
+{{--                                    @endforelse--}}
+{{--                                </select>--}}
+{{--                            </div>--}}
+{{--                            <div class="form-group col-md-6">--}}
+{{--                                <label class="control-label mb-10 text-left">إسم الصنف</label>--}}
+{{--                                <select name="item_id" id="item_id" class="select2 form-control">--}}
+{{--                                    @forelse($product_projects as $project)--}}
+{{--                                        <option value="{{$project->id}}" @if($project->id == old('id')) selected @endif>--}}
+{{--                                            {{ $project->project_number }}--}}
+{{--                                        </option>--}}
+{{--                                    @empty--}}
+{{--                                    @endforelse--}}
+{{--                                </select>--}}
+{{--                            </div>--}}
 
+                            <div class="form-group col-md-6">
+                                <label class="control-label mb-10 text-left">الكمية المتاحة</label>
+                                <input name="quantity" id="quantity" type="number" min="0.0001" step="0.0001"
+                                       class="form-control input-sm"
+                                       value="@if(old('quantity')){{ old('quantity') }}@else{{'1'}}@endif" disabled>
+                            </div>
                             <div class="form-group col-md-6">
                                 <label class="control-label mb-10 text-left">الكمية المطلوبة</label>
                                 <input name="quantity" id="quantity" type="number" min="0.0001" step="0.0001"

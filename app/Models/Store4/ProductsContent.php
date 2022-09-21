@@ -42,6 +42,7 @@ class ProductsContent extends Model
 {
 	protected $connection = 'mysql3';
 	protected $table = 'products_content';
+    protected $guarded = [];
 	public $timestamps = false;
 
 	protected $casts = [
@@ -64,4 +65,10 @@ class ProductsContent extends Model
 	protected $dates = [
 		'created'
 	];
+    public function metals(){
+        return $this->hasMany(MetalAllocation::class,'pro_id');
+    }
+    public function nonMetals(){
+        return $this->hasMany(NonMetalAllocation::class,'pro_id');
+    }
 }
