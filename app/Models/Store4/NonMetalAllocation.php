@@ -52,4 +52,8 @@ class NonMetalAllocation extends Model
     {
         return $this->belongsToMany(Delivery::class,'delivery_accessories')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
     }
+    public function nonMetalOuts()
+    {
+        return $this->hasMany(NonMetalOut::class , 'blk_id');
+    }
 }

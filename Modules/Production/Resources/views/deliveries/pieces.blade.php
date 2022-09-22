@@ -437,24 +437,26 @@
 
             $("#issue_quantity").hide();
             $("#save_quantity").hide();
+
             $("input[name=content_type]").change(function () {
+
                 if ($("#metal_radio").is(':checked')) {
                     $("#metal_select").show();
                     $("#non_metal_select").hide();
                     $("#issue_quantity").show();
                     $("#save_quantity").show();
-                    // $("#item_non_metal_id").empty();
+
                 } else if ($("#non_metal_radio").is(':checked')) {
                     $("#non_metal_select").show();
                     $("#metal_select").hide();
                     $("#issue_quantity").show();
                     $("#save_quantity").show();
-                    // $("#item_metal_id").empty();
 
                 }
             });
 
             $("input[name=content_type]:checked").trigger('change');
+
         });
 
 

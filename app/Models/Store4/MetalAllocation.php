@@ -53,4 +53,9 @@ class MetalAllocation extends Model
     {
         return $this->belongsToMany(Delivery::class,'delivery_accessories')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
     }
+    public function metalOuts()
+    {
+        return $this->hasMany(MetalOut::class , 'blk_id');
+    }
+
 }

@@ -43,6 +43,7 @@ class MetalContent extends Model
 {
 	protected $connection = 'mysql3';
 	protected $table = 'metal_content';
+    protected $guarded = [];
 	public $timestamps = false;
 
 	protected $casts = [
@@ -61,4 +62,11 @@ class MetalContent extends Model
 		'create_date',
 		'entry_date'
 	];
+
+    public function metalOuts(){
+        return $this->hasMany(MetalOut::class,'pro_id');
+    }
+    public function nonMetalOuts(){
+        return $this->hasMany(NonMetalOut::class,'pro_id');
+    }
 }

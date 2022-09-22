@@ -8,6 +8,7 @@ namespace App\Models\Store4;
 
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
+use Modules\Production\Entities\Delivery;
 
 /**
  * Class MetalOut
@@ -33,6 +34,7 @@ class MetalOut extends Model
 {
 	protected $connection = 'mysql3';
 	protected $table = 'metal_out';
+    protected $guarded = [];
 	public $timestamps = false;
 
 	protected $casts = [
@@ -49,4 +51,16 @@ class MetalOut extends Model
 		'create_date',
 		'entry_date'
 	];
+
+    public function metalAllocation(){
+        return $this->belongsTo(MetalAllocation::class , 'blk_id');
+    }
+    public function deliveries()
+    {
+        return $this->belongsToMany(Delivery::class,'delivery_accessories')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
+    }
+    public function metalContent()
+    {
+        return $this->belongsTo(MetalContent::class,'pro_id');
+    }
 }

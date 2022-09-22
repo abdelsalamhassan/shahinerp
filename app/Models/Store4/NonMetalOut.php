@@ -8,6 +8,7 @@ namespace App\Models\Store4;
 
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
+use Modules\Production\Entities\Delivery;
 
 /**
  * Class NonMetalOut
@@ -49,4 +50,16 @@ class NonMetalOut extends Model
 		'create_date',
 		'entry_date'
 	];
+
+    public function nonMetalAllocation(){
+        return $this->belongsTo(NonMetalAllocation::class , 'blk_id');
+    }
+    public function deliveries()
+    {
+        return $this->belongsToMany(Delivery::class,'delivery_accessories')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
+    }
+    public function metalContent()
+    {
+        return $this->belongsTo(MetalContent::class,'pro_id');
+    }
 }
