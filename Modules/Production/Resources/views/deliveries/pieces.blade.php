@@ -41,7 +41,7 @@
                 <div class="panel panel-default border-panel card-view">
                     <div class="panel-heading">
                         <div class="pull-left">
-                            <h6 class="panel-title txt-dark" style="direction: ltr !important;">Items of delivery : <span class="text-danger bolder">{{$delivery->delivery_note_number}}</span>, for Job : <span class="text-danger bolder">{{$delivery->job->contract->Name}}</span></h6>
+                            <h6 class="panel-title txt-dark" style="direction: ltr !important;">{{__('production::production.Items of delivery')}} : <span class="text-danger bolder">{{$delivery->delivery_note_number}}</span>, {{__('production::production.for Job')}} : <span class="text-danger bolder">{{$delivery->job->contract->Name}}</span></h6>
                         </div>
                         <div class="clearfix"></div>
                     </div>
