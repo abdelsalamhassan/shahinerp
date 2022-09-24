@@ -132,6 +132,10 @@
                                                     <a href="{{route('deliveries.download', $item->id)}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-download"></i>
                                                     </a>
+
+                                                    <a href="{{route('deliveries.printDelivery', $item->id)}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm">
+                                                        <i class="fa fa-print"></i>
+                                                    </a>
                                                 </div>
                                             </td>
                                         </tr>

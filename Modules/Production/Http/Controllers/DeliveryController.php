@@ -223,6 +223,16 @@ class DeliveryController extends Controller
         return Storage::download($fileName->delivery_note_file);
     }
 
+    //////////////////////////////////////////////////////////////////////
+
+    public function printDelivery(Delivery $delivery)
+    {
+        //$pageTitle= '';
+        return view('production::deliveries.printDelivery');//,compact('pageTitle'));
+    }
+
+    //////////////////////////////////////////////////////////////////////
+
     public function saveDelivery(Request $request ,  Delivery $delivery)
     {
         $request->validate([
