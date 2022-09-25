@@ -15,51 +15,61 @@
         </style>
         <body>
         
-        <table style="width:100%">
+        <table style="width:50%" align="center">
           <tr>
             <td align="left">Company:AMI</td>
-            <td align="center">Department:Store</td>
+            <td align="center" style="width:380px " >Department:Store</td>
             <td align="right" colspan="5">Document:AMI-STR-FM-006</td>
           </tr>
           <tr>
-            <td align="left"><strong>Surpersedes:21-06-2017</strong></td>
+            <td align="left" ><strong>Surpersedes:21-06-2017</strong></td>
             <td align="center">Effective: 02-02-2021</td>
-            <td align="right" colspan="5">Revision: 01</td>
+            <td align="right">Revision: 01</td>
           </tr>
           <tr>
             <td colspan="7" align="center"><h2> PACKING LIST NO. AMI-2022-0168-B</h2></td>
           </tr>
+        </table>
+        <table style="width:50%" align="center">
           <tr>
-            <td>Client Name :</td>
-            <td>SAIPEM SNAMPROGETTI SAUDI ARABIA CO.LTD)</td>
+            <td style="width:160px">Client Name :</td>
+            <td style="width: 500px;"><strong> SAIPEM SNAMPROGETTI SAUDI ARABIA CO.LTD)</strong></td>
             <td>Date:</td>
-            <td colspan="4">11-Aug-22:</td>
+            <td align="center">11-Aug-22:</td>
           </tr>
           <tr>
             <td>AMI Job No.:</td>
             <td>103 20 0309 H</td>
             <td>D/L No.</td>
-            <td colspan="4">09485 & 09486</td>
+            <td align="center">09485 & 09486</td>
           </tr>
           <tr>
             <td>Shipment No.:</td>
-            <td>AGC-162</td>
-            <td>VECHICLE</td>
-            <td>2398 JRA</td>
-            <td>Structure Desc:</td>
-            <td colspan="2">STEEL</td>
+            <td >
+              <table style="width:100%  ">
+                <tr>
+                  <th>AGC-162</th>
+                  <th>VECHICLE</th>
+                  <th >2398 JRA</th>
+                </tr>
+              </table>
+           </td>
+           <td>Structure Desc:</td>
+           <td align="center" >STEEL</td>
           </tr>
           <tr>
             <td colspan="7" style="height: 20px"></td>
           </tr>
+        </table>
+        <table style="width:50%;" align="center">
           <tr>
-            <td>PO.Item #</td>
-            <td>MARK NO</td>
-            <td>DESCRIPTION</td>
-            <td>QTY</td>
-            <td>Unit Weight</td>
-            <td>Total Weight</td>
-            <td>Remarks</td>
+            <td align="center" style="width:80px">PO.Item #</td>
+            <td align="center"  style="width:80px">MARK NO</td>
+            <td align="center" style="width:340px">DESCRIPTION</td>
+            <td align="center">QTY</td>
+            <td align="center" style="width:80px">Unit Weight</td>
+            <td align="center" style="width:130px">Total Weight</td>
+            <td align="center">Remarks</td>
           </tr>
           <tr>
             <td style="height: 20px"></td>
@@ -77,19 +87,35 @@
             <td align="center">19245.19</td>
             <td></td>
           </tr>
+        </table>
+        <table style="width:50%" align="center">
           <tr>
-            <td colspan="3" align="center">QC.INSEPECTOR</td>
-            <td colspan="2" align="center">Prepared By</td>
-            <td colspan="2" align="center">Reviewed & Approved By:</td>
-          </tr>
-          <tr>
-            <td colspan="2" align="center">Name of QC</td>
-            <td colspan="2" align="center"></td>
-            <td colspan="2" align="center">Store Keeper</td>
-            <td colspan="2" align="center"></td>
-
+            <td  align="center"  style="width: 505px">QC.INSEPECTOR</td>
+            <td  align="center"  style="width: 165px">Prepared By</td>
+            <td  align="center" colspan="2">Reviewed & Approved By:</td>
           </tr>
         </table>
+        <table style="width:50%" align="center">
+          <tr>
+            <td  align="center" style="width: 165px;">Name of QC</td>
+            <td  align="center" style="width: 337px;"></td>
+            <td  align="center" style="width: 165px;"><strong>Store Keeper</strong></td>
+            <td  align="center" ></td>
+          </tr>
+          <tr>
+            <td  align="center" style="height: 100px">Signature of QC</td>
+            <td  align="center"></td>
+            <td  align="center"></td>
+            <td  align="center" colspan="2">STORE MANAGER</td>
+          </tr>
+          <tr>
+            <td  align="center" colspan="2">NAME & SIGNATURE </td>
+            <td  align="center">NAME & SIGNATURE</td>
+            <td  align="center" colspan="2">NAME & SIGNATURE</td>
+          </tr>
+        </table>
+       
+          
         
         
         </body>
