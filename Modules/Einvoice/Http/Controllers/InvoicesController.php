@@ -10,6 +10,7 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\View;
@@ -604,22 +605,24 @@ class InvoicesController extends Controller
         if(!$invoice->customer->email) {
             return back()->withErrors(['error_msg'=>'يجب إدخال البريد الإلكترونى للعميل']);
         }
-        $invoiceMail = new InvoiceMail([
-            'mailable_id'   => $invoice->id,
-            'mailable_type' => 'Invoice',
-            'created_by'    => Auth::id(),
-            'recipient'     =>$invoice->customer->email
-        ]);
-        if($invoiceMail->save()){
-            Mail::to($invoice->customer->email)->bcc(config('custom.userMailBCC'))->queue(new InvoiceIssued($invoice));
-        }
 
-        if(Mail::failures()) {
-            return back()->withErrors(['error_msg'=>'فشلت عملية إرسال البريد الإلكترونى للعميل']);
+        try {
+            $invoiceMail = new InvoiceMail([
+                'mailable_id' => $invoice->id,
+                'mailable_type' => 'Invoice',
+                'created_by' => Auth::id(),
+                'recipient' => $invoice->customer->email
+            ]);
+            if ($invoiceMail->save()) {
+                Mail::to($invoice->customer->email)->bcc(config('custom.userMailBCC'))->queue(new InvoiceIssued($invoice));
+            }
+            $invoiceMail->is_successful = true;
+            $invoiceMail->save();
+            return back()->with(['success_msg' => 'تم إرسال البريد الإلكترونى للعميل']);
+        } catch (\Exception $e) {
+            Log::error($e->getMessage());
+            return back()->withErrors(['error_msg' => 'فشلت عملية إرسال البريد الإلكترونى للعميل']);
         }
-        $invoiceMail->is_successful = true;
-        $invoiceMail->save();
-        return back()->with(['success_msg'=>'تم إرسال البريد الإلكترونى للعميل']);
     }
 
     public function inject(Invoice $invoice){
