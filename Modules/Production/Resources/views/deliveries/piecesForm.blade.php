@@ -3,7 +3,7 @@
     @csrf
     <div class="row">
         <div class="form-group col-md-4">
-            <label class="control-label mb-10 text-left">{{__('Select Zone')}}</label>
+            <label class="control-label mb-10 text-left">{{__('production::production.Select Zone')}}</label>
             <select  class="optional" required name="zone_id" id="zone_id">
                 <option value=""></option>
             @foreach ($delivery->job->zones  as $zone)
@@ -13,15 +13,12 @@
         </div>
 
         <div class="form-group col-md-4">
-            <label class="control-label mb-10 text-left">{{__('Select Building')}}</label>
+            <label class="control-label mb-10 text-left">{{__('production::production.Select Building')}}</label>
             <select  class="select2" required name="building_id" id="building_id">
-             {{-- @foreach ($delivery->job->zones->first()->buildings as $building)
-                <option value="{{$building->id}}">{{$building->name}}</option>
-            @endforeach --}}
             </select>
         </div>
         <div class="form-group col-md-2">
-            <button type="submit" class="btn btn-primary btn-icon-anim mt-30">Show</button>
+            <button type="submit" class="btn btn-primary btn-icon-anim mt-30">{{__('production::production.Show')}}</button>
         </div>
     </div>
 </form>
@@ -38,13 +35,13 @@
                         <tr>
                             <th>#</th>
                             <th style="width: 10%"><input type="checkbox" id="chk_all_delivery_pieces"></th>
-                            <th>Code</th>
-                            <th>Mark Name</th>
-                            <th>Profile</th>
-                            <th>Size</th>
-                            <th>Length</th>
-                            <th>Area</th>
-                            <th>Weight</th>
+                            <th>{{__('production::production.Code')}}</th>
+                            <th>{{__('production::production.Mark Name')}}</th>
+                            <th>{{__('production::production.Profile')}}</th>
+                            <th>{{__('production::production.Size')}}</th>
+                            <th>{{__('production::production.Length')}}</th>
+                            <th>{{__('production::production.Area')}}</th>
+                            <th>{{__('production::production.Weight')}}</th>
 
                         </tr>
                         </thead>

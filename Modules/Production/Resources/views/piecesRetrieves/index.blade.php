@@ -12,7 +12,7 @@
                 </div>
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">Adding New PiecesRetrieve</h6>
+                        <label class="panel-title txt-dark">{{__('production::production.adding_new_piecesRetrieve')}}</label>
                     </div>
                     <div class="pull-right">
                         <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -46,7 +46,14 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark" style="direction: ltr !important;">Items of Retrieve : <span class="txt-danger bold">{{$retrieve->return_number}}</span>, for Job : <span class="text-danger bold">{{$retrieve->job->contract->Name}}</span></h6>
+                        <h6 class="panel-title txt-dark" style="direction: ltr !important;">
+
+                            {{__('production::production.items_of_retrieve')}} :
+                            <span class="txt-danger bold">{{$retrieve->return_number}}</span>
+                            ,
+                            <span class="text-danger bold">{{$retrieve->job->contract->Name}}</span>
+                            : {{__('production::production.for_job')}}
+                        </h6>
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -60,18 +67,18 @@
                                     <thead class="bg-primary txt-light">
                                     <tr>
                                         <th>#</th>
-                                        <th>Delivery Number</th>
-                                        <th>BarCode</th>
-                                        <th>Mark</th>
-                                        <th>profile</th>
-                                        <th>size</th>
-                                        <th>length</th>
-                                        <th>area</th>
-                                        <th>weight</th>
-                                        <th>{{__('Return QC')}}</th>
-                                        <th>Created By</th>
-                                        <th>Created At</th>
-                                        <th>Options</th>
+                                        <th>{{__('production::production.delivery_number')}}</th>
+                                        <th>{{__('production::production.barCode')}}</th>
+                                        <th>{{__('production::production.mark_name')}}</th>
+                                        <th>{{__('production::production.profile')}}</th>
+                                        <th>{{__('production::production.size')}}</th>
+                                        <th>{{__('production::production.length')}}</th>
+                                        <th>{{__('production::production.area')}}</th>
+                                        <th>{{__('production::production.weight')}}</th>
+                                        <th>{{__('production::production.return_qc')}}</th>
+                                        <th>{{__('production::production.created_by')}}</th>
+                                        <th>{{__('production::production.created_at')}}</th>
+                                        <th>{{__('production::production.options')}}</th>
                                     </tr>
                                     </thead>
 
@@ -187,7 +194,7 @@
                                 <div class="form-group col-md-2 ml-55">
                                    <!-- <input type="hidden" name="is_saved" value="1" /> -->
                                     <button type="submit" class="btn btn-primary btn-icon-anim" style="margin-top: 10px;">
-                                        CompletedSave
+                                        {{__('production::production.completedSave')}}
                                     </button>
                                 </div>
                             </div>
@@ -206,7 +213,7 @@
                                     <div class="form-group col-md-5"></div>
                                     <div class="form-group col-md-2 ml-55">
                                         <button type="submit" class="btn btn-primary btn-icon-anim" style="margin-top: 10px;" disabled="disabled">
-                                            CompletedSave
+                                            {{__('production::production.completedSave')}}
                                         </button>
                                     </div>
                                 </div>

@@ -10,7 +10,7 @@
             </div>
             <div class="panel-heading">
                 <div class="pull-left">
-                    <h6 class="panel-title txt-dark">Edit Arrival</h6>
+                    <h6 class="panel-title txt-dark">{{__('production::production.Edit Arrival')}}</h6>
                 </div>
                 <div class="pull-right">
                     <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -29,17 +29,17 @@
                         <div class="row">
 
                             <div class="form-group col-sm-4">
-                                <label class="control-label mb-10 text-left">{{__('Arrival Date')}}</label>
+                                <label class="control-label mb-10 text-left">{{__('production::production.arrival_date')}}</label>
                                 <input type="datetime-local" name="arrival_date"  class="form-control" />
                             </div>
 
                             <div class="form-group col-sm-4">
-                                <label class="control-label mb-10 text-left">{{__('Arrival kilometres')}}</label>
+                                <label class="control-label mb-10 text-left">{{__('production::production.arrival_kilometres')}}</label>
                                 <input type="number" name="arrival_km"  class="form-control" />
                             </div>
                     
                             <div class="form-group col-md-2">
-                                <button type="submit" class="btn btn-primary btn-icon-anim mt-30">Update</button>
+                                <button type="submit" class="btn btn-primary btn-icon-anim mt-30">{{__('production::production.Update')}}</button>
                             </div>
                         </div>
                     </form>
