@@ -28,7 +28,7 @@ class DeliveryPieceController extends Controller
     public function index(Delivery $delivery)
     {
         $delivery->load('job.zones','pieces.mark','job.contract');
-        $pageTitle  = 'Deliveries Pieces';
+        $pageTitle  = __('production::production.Deliveries Pieces');
         $qc_statuses = QcStatus::all();
         return view('production::deliveries.pieces' , compact('pageTitle' , 'delivery','qc_statuses'));
     }

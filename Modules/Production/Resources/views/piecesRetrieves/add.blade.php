@@ -2,7 +2,7 @@
     <form action="{{route('piecesRetrieves.store',$retrieve->id)}}" id="frm_get_delivery_pieces" method="post">
         @csrf
         <div class="form-group col-md-4">
-            <label class="control-label mb-10 text-left">{{__('Select Deliver')}}</label>
+            <label class="control-label mb-10 text-left">{{__('production::production.select_deliver')}}</label>
             <select name="deliver_id" id="deliver_id" class="select2" required>
 
                 @forelse($retrieve->job->deliveries as $deliver)
@@ -23,12 +23,12 @@
         </div>
         <div class="form-group col-md-2" >
            <button type="submit" id="btnView" class="btn btn-success btn-icon-anim mt-30">
-               <span>View Pieces Details</span>
+                   <span>{{__('production::production.view_pieces_details')}}</span>
           </button>
         </div>
-        <div class="form-group col-md-2" style="margin-right: -100px">
+        <div class="form-group col-md-2" style="margin-right: -110px">
             <a href="{{route('retrieves.index')}}" class="btn btn-default btn-icon-anim mt-30">
-                <span>Back To Retrieve Page</span>
+                <span>{{__('production::production.back_to_retrieve_page')}}</span>
                 <i class="fa fa-ban"></i>
             </a>
         </div>
@@ -48,13 +48,13 @@
                             <tr>
                                 <th>#</th>
                                 <th><input type="checkbox" id="chk_all_pieces"></th>
-                                <th>Barcode</th>
-                                <th>Mark Name</th>
-                                <th>Length</th>
-                                <th>Weight</th>
-                                <th>Area</th>
-                                <th>Status</th>
-                                <th>Building</th>
+                                <th>{{__('production::production.barCode')}}</th>
+                                <th>{{__('production::production.mark_name')}}</th>
+                                <th>{{__('production::production.length')}}</th>
+                                <th>{{__('production::production.weight')}}</th>
+                                <th>{{__('production::production.area')}}</th>
+                                <th>{{__('production::production.status')}}</th>
+                                <th>{{__('production::production.building')}}Building</th>
                             </tr>
                             </thead>
                             <tbody>
@@ -95,7 +95,7 @@
 
                     <div class="form-group col-md-2">
                         <button type="submit" class="btn btn-primary btn-icon-anim mt-30">
-                            <span>Add PieceRetrieve</span>
+                            <span>{{__('production::production.add_piecesRetrieve')}}Add PiecesRetrieve</span>
                         </button>
                     </div>
                 </div>
