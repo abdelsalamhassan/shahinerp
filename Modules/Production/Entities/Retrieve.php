@@ -2,8 +2,13 @@
 
 namespace Modules\Production\Entities;
 
+use App\Models\Store4\MetalContent;
+use App\Models\Store4\MetalOut;
+use App\Models\Store4\NonMetalContent;
+use App\Models\Store4\NonMetalOut;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Facades\DB;
 use Modules\Management\Entities\User;
 use Modules\production\Entities\Job;
 use Modules\Vms\Entities\vehicle;
@@ -15,6 +20,27 @@ class Retrieve extends Model
 {
     use softDeletes;
     protected $guarded = [];
+    protected $connection = 'mysql';
+    protected $table ='retrieves';
+
+    public function __construct()
+    {
+        $this->table = DB::connection($this->connection)->getDatabaseName() . '.' . $this->getTable();
+    }
+
+    public function metalItems()
+    {
+        $database = $this->getConnection()->getDatabaseName();
+        return $this->belongsToMany(MetalContent::class,$database.'.accessory_retrieves','retrieve_id','accessory_id')
+            ->withTimestamps()->withPivot(['id','retrieve_quantity','item_type'])->wherePivot('deleted_at',null)->wherePivot('item_type','Metal');
+    }
+
+    public function nonMetalItems()
+    {
+        $database = $this->getConnection()->getDatabaseName();
+        return $this->belongsToMany(NonMetalContent::class,$database.'.accessory_retrieves','retrieve_id','accessory_id')
+            ->withTimestamps()->withPivot(['id','retrieve_quantity','item_type'])->wherePivot('deleted_at',null)->wherePivot('item_type','Non Metal');
+    }
 
     public function job()
     {

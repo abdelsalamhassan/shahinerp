@@ -215,4 +215,9 @@ class Piece extends Model
     {
         return $this->hasMany(PieceRetrieve::class);
     }
+
+//    public function deliveryPieces()
+//    {
+//        return $this->morphToMany(Delivery::class , 'delivery_piece');
+//    }
 }
