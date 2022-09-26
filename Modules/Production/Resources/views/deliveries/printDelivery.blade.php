@@ -12,13 +12,21 @@
           border:1px solid black;
           border-collapse: collapse;
         }
+
+        .t{
+          border-collapse: collapse;        
+        }
         </style>
         <body>
         
-        <table style="width:50%" align="center">
+        <table style="width:50%" align="center" >
+          <tr style="height: 40px;">
+            <td style="border:0px;" ><img src="/img/logo.png"/></td>
+            <td colspan="2" align="right" style="border-left: 0px;"><img src="/img/logo.jpg"/></td>
+          </tr>
           <tr>
-            <td align="left">Company:AMI</td>
-            <td align="center" style="width:380px " >Department:Store</td>
+            <td align="left" >Company:AMI</td>
+            <td align="center" style="width:380px "  >Department:Store</td>
             <td align="right" colspan="5">Document:AMI-STR-FM-006</td>
           </tr>
           <tr>
@@ -32,9 +40,9 @@
         </table>
         <table style="width:50%" align="center">
           <tr>
-            <td style="width:160px">Client Name :</td>
+            <td style="width:160px;" >Client Name :</td>
             <td style="width: 500px;"><strong> SAIPEM SNAMPROGETTI SAUDI ARABIA CO.LTD)</strong></td>
-            <td>Date:</td>
+            <td class="table1">Date:</td>
             <td align="center">11-Aug-22:</td>
           </tr>
           <tr>
@@ -46,16 +54,16 @@
           <tr>
             <td>Shipment No.:</td>
             <td >
-              <table style="width:100%  ">
-                <tr>
-                  <th>AGC-162</th>
-                  <th>VECHICLE</th>
-                  <th >2398 JRA</th>
+              <table style="width:100%;border:0px;" class="t">
+                <tr class="t">
+                  <td align="center" style="border-top:0px; border-left:0px; border-bottom:0px; border-right:1px solid black;" class="t">AGC-162</td>
+                  <td align="center" style="border-top:0px; border-left:0px; border-bottom:0px;border-right:1px solid black;" class="t">VECHICLE</td>
+                  <td align="center" style="border:0px;" class="t">2398 JRA</td>
                 </tr>
               </table>
            </td>
-           <td>Structure Desc:</td>
-           <td align="center" >STEEL</td>
+           <td class="table1">Structure Desc:</td>
+           <td align="center" class="table1" >STEEL</td>
           </tr>
           <tr>
             <td colspan="7" style="height: 20px"></td>
@@ -100,13 +108,12 @@
             <td  align="center" style="width: 165px;">Name of QC</td>
             <td  align="center" style="width: 337px;"></td>
             <td  align="center" style="width: 165px;"><strong>Store Keeper</strong></td>
-            <td  align="center" ></td>
+            <td  align="center" rowspan="2" colspan="2" valign="bottom">STORE MANAGER</td>
           </tr>
           <tr>
             <td  align="center" style="height: 100px">Signature of QC</td>
             <td  align="center"></td>
             <td  align="center"></td>
-            <td  align="center" colspan="2">STORE MANAGER</td>
           </tr>
           <tr>
             <td  align="center" colspan="2">NAME & SIGNATURE </td>
