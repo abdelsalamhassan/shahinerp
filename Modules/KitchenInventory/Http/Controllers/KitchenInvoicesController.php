@@ -63,7 +63,7 @@ class KitchenInvoicesController extends Controller
             'invoice_number' => 'required|string',
             'invoice_date' => 'required|date|before:tomorrow',
             'supplier_id' => 'required|integer|exists:kitchen_suppliers,id',
-            'invoice_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
+            'invoice_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:20480',
             'invoice_notes' => 'string|nullable',
         ]);
 
@@ -155,7 +155,7 @@ class KitchenInvoicesController extends Controller
             'invoice_number' => 'required|string',
             'invoice_date' => 'required|date|before:tomorrow',
             'supplier_id' => 'required|integer|exists:kitchen_suppliers,id',
-            'invoice_attachment' => 'sometimes|required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
+            'invoice_attachment' => 'sometimes|required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:20480',
             'invoice_notes' => 'string|nullable',
         ]);
 

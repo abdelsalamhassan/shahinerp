@@ -11,7 +11,7 @@
                 </div>
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">Delivering</h6>
+                        <h6 class="panel-title txt-dark">{{__('production::production.Delivering')}}</h6>
                     </div>
                     <div class="pull-right">
                         <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
@@ -38,7 +38,7 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">All Deliveries</h6>
+                        <h6 class="panel-title txt-dark">{{__('production::production.All Deliveries')}}</h6>
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -50,21 +50,21 @@
                                     <thead class="bg-primary txt-light">
                                     <tr>
                                         <th>#</th>
-                                        <th>Delivery Date</th>
-                                        <th>Delivery Note NO.</th>
-                                        <th>Departure Date</th>
-                                        <th style="width: 10%">Job</th>
-                                        <th>Vechile</th>
-                                        <th>Driver</th>
-                                        <th>Arrival Date</th>
-                                        <th>Departure KM</th>
-                                        <th>Arrival  KM</th>
-                                        <th>Created By</th>
-                                        <th>Created At</th>
-                                        <th>weight (Exp.)</th>
-                                        <th>Weight</th>
-                                        <th>Status</th>
-                                        <th>Options</th>
+                                        <th>{{__('production::production.Delivery Date')}}</th>
+                                        <th>{{__('production::production.delivery_note_no.')}}</th>
+                                        <th>{{__('production::production.Departure Date')}}</th>
+                                        <th style="width: 10%">{{__('production::production.job')}}</th>
+                                        <th>{{__('production::production.vechile')}}</th>
+                                        <th>{{__('production::production.driver')}}</th>
+                                        <th>{{__('production::production.arrival_date')}}</th>
+                                        <th>{{__('production::production.Departure kilometres')}}</th>
+                                        <th>{{__('production::production.arrival_kilometres')}}</th>
+                                        <th>{{__('production::production.Created By')}}</th>
+                                        <th>{{__('production::production.Created At')}}</th>
+                                        <th>{{__('production::production.weight (Exp.)')}}</th>
+                                        <th>{{__('production::production.Weight')}}</th>
+                                        <th>{{__('production::production.Status')}}</th>
+                                        <th>{{__('production::production.Options')}}</th>
                                     </tr>
                                     </thead>
 
@@ -88,9 +88,9 @@
 
                                             <td>
                                                 @if($item->saved_at)
-                                                <span class="label label-danger">Closed</span>
+                                                <span class="label label-danger">{{__('production::production.Closed')}}</span>
                                                 @else
-                                                <span class="label label-success">Open</span>
+                                                <span class="label label-success">{{__('production::production.Open')}}</span>
                                                 @endif
                                             </td>
                                             
@@ -105,11 +105,11 @@
                                                             <i class="fa fa-pencil"></i>
                                                         </button>
                                                     </a>
-                                                    <a href="{{route('deliveries.editArrival',$item->id)}}">
+                                                    {{-- <a href="{{route('deliveries.editArrival',$item->id)}}">
                                                         <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm">
                                                             <i class="fa fa-flag-checkered"></i>
                                                         </button>
-                                                    </a>
+                                                    </a> --}}
                                                     <form class="inline-block frm_del_vtype" method="post" action="{{route('deliveries.destroy',$item->id)}}">
                                                         @csrf
                                                         @method('DELETE')
@@ -118,6 +118,11 @@
                                                         </button>
                                                     </form>
                                                 @endif
+                                                <a href="{{route('deliveries.editArrival',$item->id)}}">
+                                                    <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm">
+                                                        <i class="fa fa-flag-checkered"></i>
+                                                    </button>
+                                                </a>
                                                     <a href="{{route('deliveriesPieces.index',['delivery'=>$item->id])}}">
                                                         <button class="btn btn-primary btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-folder-open"></i>

@@ -60,7 +60,7 @@ class ProfileController extends Controller
     public function changePicture(Request $request){
         $user = Auth::user();
         $request->validate([
-            'profile_pic'   => 'required|file|image|mimes:jpeg,jpg,png,bmp,tiff,gif,svg|max:2048'
+            'profile_pic'   => 'required|file|image|mimes:jpeg,jpg,png,bmp,tiff,gif,svg|max:20480'
         ]);
         if($request->hasFile('profile_pic')){
             $filePath = $request->file('profile_pic')->store('public/profile_pics');

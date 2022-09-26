@@ -34,6 +34,8 @@ class DeliveryPieceController extends Controller
      */
     public function index(Delivery $delivery)
     {
+        $delivery->load('job.zones','pieces.mark','job.contract');
+        $pageTitle  = __('production::production.Deliveries Pieces');
 
 
         $pageTitle  = 'Deliveries Pieces';
@@ -85,7 +87,6 @@ class DeliveryPieceController extends Controller
         })->get();
         return response()->json( $showPieace );
     }
-
 
     /**
      * Store delivery pieces.
