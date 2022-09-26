@@ -9,6 +9,7 @@ namespace App\Models\Store4;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Modules\Production\Entities\Delivery;
+use Modules\Production\Entities\Retrieve;
 
 /**
  * Class NonMetalOut
@@ -32,32 +33,33 @@ use Modules\Production\Entities\Delivery;
  */
 class NonMetalOut extends Model
 {
-	protected $connection = 'mysql3';
-	protected $table = 'non_metal_out';
-	public $timestamps = false;
+    protected $connection = 'mysql3';
+    protected $table = 'non_metal_out';
+    public $timestamps = false;
 
-	protected $casts = [
-		'pro_id' => 'int',
-		'blk_id' => 'int',
-		'project_number' => 'int',
-		'count_of_pro' => 'int',
-		'driver_id' => 'int',
-		'machine_id' => 'int'
-	];
+    protected $casts = [
+        'pro_id' => 'int',
+        'blk_id' => 'int',
+        'project_number' => 'int',
+        'count_of_pro' => 'int',
+        'driver_id' => 'int',
+        'machine_id' => 'int'
+    ];
 
-	protected $dates = [
-		'update_date',
-		'create_date',
-		'entry_date'
-	];
+    protected $dates = [
+        'update_date',
+        'create_date',
+        'entry_date'
+    ];
 
-    public function product(){
+    public function product()
+    {
         return $this->belongsTo(ProductsContent::class, 'pro_id');
     }
 
     public function deliveries()
     {
-        return $this->setConnection('mysql')->belongsToMany(Delivery::class,$this->getConnection('mysql')->getDatabaseName().'.delivery_accessories','accessory_id','delivery_id')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
+        return $this->setConnection('mysql')->belongsToMany(Delivery::class, $this->getConnection('mysql')->getDatabaseName() . '.delivery_accessories', 'accessory_id', 'delivery_id')->withTimestamps()->withPivot('id')->wherePivot('deleted_at', null);
     }
 
 //    public function nonMetalAllocation(){

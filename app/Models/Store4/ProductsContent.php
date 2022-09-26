@@ -65,10 +65,17 @@ class ProductsContent extends Model
 	protected $dates = [
 		'created'
 	];
+
     public function metals(){
         return $this->hasMany(MetalOut::class,'pro_id');
     }
     public function nonMetals(){
         return $this->hasMany(NonMetalOut::class,'pro_id');
+    }
+    public function metalContent(){
+        return $this->hasMany(MetalContent::class,'pro_id');
+    }
+    public function nonMetalContent(){
+        return $this->hasMany(NonMetalContent::class,'pro_id');
     }
 }

@@ -48,14 +48,9 @@ class DeliveryPieceController extends Controller
 //            $query->where('project_number'  , $invProj->id)->orWhere('project_number'  , 1001);
 //        })*/->where('count_of_pro','>',0)->whereHas('product')->with(['product'])->get();
 ////        dd($metals[0] , $nonMetals[0]);
-        $metals = MetalOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)
-                         ->doesntHave('deliveries')
-                         ->has('product')->with(['product'])->get();
+        $metals = MetalOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)->doesntHave('deliveries')->has('product')->with(['product'])->get();
 
-
-
-        $nonMetals = NonMetalOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)
-            ->doesntHave('deliveries')->has('product')->with(['product'])->get();
+        $nonMetals = NonMetalOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)->doesntHave('deliveries')->has('product')->with(['product'])->get();
 
         $accesories =  $delivery->metalItems->merge($delivery->nonMetalItems);
 

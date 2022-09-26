@@ -8,6 +8,8 @@ namespace App\Models\Store4;
 
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
+use Modules\Production\Entities\Retrieve;
 
 /**
  * Class MetalContent
@@ -63,9 +65,24 @@ class MetalContent extends Model
 		'entry_date'
 	];
 
+    public function __construct()
+    {
+        $this->table = DB::connection($this->connection)->getDatabaseName() . '.' . $this->getTable();
+    }
+
+    public function product(){
+        return $this->belongsTo(ProductsContent::class, 'pro_id');
+    }
+
+    public function retrieves()
+    {
+        return $this->setConnection('mysql')->belongsToMany(Retrieve::class,$this->getConnection('mysql')->getDatabaseName().'.accessory_retrieves','accessory_id','retrieve_id')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
+    }
+
     public function metalOuts(){
         return $this->hasMany(MetalOut::class,'pro_id');
     }
+
     public function nonMetalOuts(){
         return $this->hasMany(NonMetalOut::class,'pro_id');
     }

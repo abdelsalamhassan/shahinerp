@@ -70,6 +70,9 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
    // Route::put('/retrieves/{file}/upload','RetrievesController@uploadFile')->name('retrieves.upload');
     Route::get('/retrieves/{file}/download','RetrievesController@downloadFile')->name('retrieves.download');
     Route::patch('retrieves/save/{retrieve}','RetrievesController@completedSaved')->name('completedSaved');
+
+    Route::post('/addRetieveAccessories/{delivery}', 'RetieveAccessoriesController@store')->name('retieveAccessories.store');
+    Route::delete('/retieveAcessory/{delivery}/destroy/{id}/{type}', 'RetieveAccessoriesController@destroy')->name('retieveAcessory.destroy');
     //</editor-fold>
 
     /* PiecesRetrieves */
@@ -127,9 +130,9 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::post('/deliveriesPieces', 'DeliveryPieceController@showPieces')->name('deliveries.showPieces');
     Route::post('/addDeliveryPieces/{delivery}', 'DeliveryPieceController@store')->name('deliveryPiece.store');
     Route::delete('/deliveryPiece/{delivery}/destroy/{piece}', 'DeliveryPieceController@destroy')->name('deliveryPiece.destroy');
-    Route::delete('/deliveryAcessory/{delivery}/destroy/{id}/{type}', 'DeliveryAccessoriesController@destroy')->name('deliveryAcessory.destroy');
 
     Route::post('/addDeliveryAccessories/{delivery}', 'DeliveryAccessoriesController@store')->name('deliveryAccessories.store');
+    Route::delete('/deliveryAcessory/{delivery}/destroy/{id}/{type}', 'DeliveryAccessoriesController@destroy')->name('deliveryAcessory.destroy');
 
 //    Route::post('/quantities/getItem/', 'DeliveryAccessoriesController@getQuantityByItem')->name('quantity.byItem');
 

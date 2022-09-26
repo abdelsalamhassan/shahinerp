@@ -276,128 +276,128 @@
 
         @include('production::pieces.qcInspectionModal')
 
-@endsection
-        @section('addCustomScripts')
-          <script>
-
-              $('body').on('click','button.btn_issue_free_qty',function () {
-                  var item_id = parseInt($(this).parent().find('input.hid_item_id').val());
-                  var qty = parseFloat($(this).parent().find('input.hid_free_qty').val());
-                  if (isNaN(item_id) || isNaN(qty) || item_id < 0.0001 || qty < 0.0001) {
-                      showError('خطا', 'خطا فى بيانات أو كمية الصنف ')
-                  } else {
-                      $('select#item_id option').attr('disabled', true);
-                      $("select#item_id option[value='" + item_id + "']").attr('disabled', false);
-                      $('select#item_id').val(item_id).select2().trigger('change');
-                      $('input#quantity').attr('max', qty).val(qty);
-                      $('div#modal_issue_free_qty').modal();
-                  }
-              });
-
-              $('.js-switch-1').each(function() {
-                  new Switchery($(this)[0], {
-                      color: '#7c8bc7', jackColor: '#9decff' ,disabled:false
-                  });
-              });
-              $('.js-switch-2').each(function() {
-                  new Switchery($(this)[0], {
-                      color: '#7c8bc7', jackColor: '#9decff' ,disabled:false
-                  });
-              });
-              $(document).ready(function(){
-                  $('a[data-toggle="tab"]').on('show.bs.tab', function(e) {
-                      localStorage.setItem('activeTab', $(e.target).attr('href'));
-                  });
-                  var activeTab = localStorage.getItem('activeTab');
-                  if(activeTab){
-                      $('#Tab a[href="' + activeTab + '"]').tab('show');
-                  }
-              });
-          </script>
         @endsection
+        @section('addCustomScripts')
+            <script>
 
-@section('addScripts')
-    <script>
-        $(document).ready(function(){
-            $('button.frm_del_vtype_submit').click(function(){
-                var clickedButton = $(this);
-                swal({
-                    title: "هل تريد حقا حذف العنصر ؟",
-                    text: "سيتم حذف العنصر نهائيا من النظام",
-                    type: "warning",
-                    showCancelButton: true,
-                    dangerMode: true,
-                    confirmButtonText: "حذف العنصر",
-                    cancelButtonText: "إلغاء",
-                    closeOnConfirm: false
-                }, function(isConfirmed){
-                    if(isConfirmed){
-                        clickedButton.closest('form').submit();
-                    }else{
-                        return false;
+                $('body').on('click', 'button.btn_issue_free_qty', function () {
+                    var item_id = parseInt($(this).parent().find('input.hid_item_id').val());
+                    var qty = parseFloat($(this).parent().find('input.hid_free_qty').val());
+                    if (isNaN(item_id) || isNaN(qty) || item_id < 0.0001 || qty < 0.0001) {
+                        showError('خطا', 'خطا فى بيانات أو كمية الصنف ')
+                    } else {
+                        $('select#item_id option').attr('disabled', true);
+                        $("select#item_id option[value='" + item_id + "']").attr('disabled', false);
+                        $('select#item_id').val(item_id).select2().trigger('change');
+                        $('input#quantity').attr('max', qty).val(qty);
+                        $('div#modal_issue_free_qty').modal();
                     }
                 });
-            });
-            $('#zone_id').change(function() {
-                var zone_id = $(this).val();
-                $("#building_id").empty();
-                if(zone_id){
-                    $.ajax({
-                        headers: {
-                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                        },
-                        url: "{{ route('buildings.byZone')}}",
-                        dataType: 'json',
-                        type: 'POST',
-                        data: {
-                            id: zone_id,
-                        },
-                        beforeSend: function() {
-                            blockElement($('body'));
-                        },
-                        success: function(res) {
-                            $.each(res, function(key, value) {
-                                $('#building_id').append($("<option/>", {
-                                    value: value.id,
-                                    text: value.name,
-                                }));
+
+                $('.js-switch-1').each(function () {
+                    new Switchery($(this)[0], {
+                        color: '#7c8bc7', jackColor: '#9decff', disabled: false
+                    });
+                });
+                $('.js-switch-2').each(function () {
+                    new Switchery($(this)[0], {
+                        color: '#7c8bc7', jackColor: '#9decff', disabled: false
+                    });
+                });
+                $(document).ready(function () {
+                    $('a[data-toggle="tab"]').on('show.bs.tab', function (e) {
+                        localStorage.setItem('activeTab', $(e.target).attr('href'));
+                    });
+                    var activeTab = localStorage.getItem('activeTab');
+                    if (activeTab) {
+                        $('#Tab a[href="' + activeTab + '"]').tab('show');
+                    }
+                });
+            </script>
+        @endsection
+
+        @section('addScripts')
+            <script>
+                $(document).ready(function () {
+                    $('button.frm_del_vtype_submit').click(function () {
+                        var clickedButton = $(this);
+                        swal({
+                            title: "هل تريد حقا حذف العنصر ؟",
+                            text: "سيتم حذف العنصر نهائيا من النظام",
+                            type: "warning",
+                            showCancelButton: true,
+                            dangerMode: true,
+                            confirmButtonText: "حذف العنصر",
+                            cancelButtonText: "إلغاء",
+                            closeOnConfirm: false
+                        }, function (isConfirmed) {
+                            if (isConfirmed) {
+                                clickedButton.closest('form').submit();
+                            } else {
+                                return false;
+                            }
+                        });
+                    });
+                    $('#zone_id').change(function () {
+                        var zone_id = $(this).val();
+                        $("#building_id").empty();
+                        if (zone_id) {
+                            $.ajax({
+                                headers: {
+                                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                                },
+                                url: "{{ route('buildings.byZone')}}",
+                                dataType: 'json',
+                                type: 'POST',
+                                data: {
+                                    id: zone_id,
+                                },
+                                beforeSend: function () {
+                                    blockElement($('body'));
+                                },
+                                success: function (res) {
+                                    $.each(res, function (key, value) {
+                                        $('#building_id').append($("<option/>", {
+                                            value: value.id,
+                                            text: value.name,
+                                        }));
+                                    });
+                                },
+                                error: function () {
+                                    showError('error', 'Unexpected error occurred');
+                                },
+                                complete: function () {
+                                    $('body').unblock();
+                                }
                             });
-                        },
-                        error: function() {
-                            showError('error','Unexpected error occurred');
-                        },
-                        complete:function(){
-                            $('body').unblock();
                         }
                     });
-                }
-            });
 
-            $('#frmGetDvPieces').submit(function(e) {
-                e.preventDefault();
-                var url = $(this).attr('action');
-                var building_id = $('#building_id').val();
-                if(building_id)
-                $.ajax({
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    },
-                    url,
-                    dataType: 'json',
-                    type: 'POST',
-                    data: {
-                        building_id,
-                    },
-                    beforeSend: function() {
-                        blockElement($('body'));
-                        $('div#delivery_pieces_div table tbody').empty();
-                    },
-                    success: function(res) {
-                        if(res.length){
-                            res.forEach((piece, index) => {
-                                $('div#delivery_pieces_div table tbody').append(`
+                    $('#frmGetDvPieces').submit(function (e) {
+                        e.preventDefault();
+                        var url = $(this).attr('action');
+                        var building_id = $('#building_id').val();
+                        if (building_id)
+                            $.ajax({
+                                headers: {
+                                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                                },
+                                url,
+                                dataType: 'json',
+                                type: 'POST',
+                                data: {
+                                    building_id,
+                                },
+                                beforeSend: function () {
+                                    blockElement($('body'));
+                                    $('div#delivery_pieces_div table tbody').empty();
+                                },
+                                success: function (res) {
+                                    if (res.length) {
+                                        res.forEach((piece, index) => {
+                                            $('div#delivery_pieces_div table tbody').append(`
                                     <tr>
-                                        <td>${index+1}</td>
+                                        <td>${index + 1}</td>
                                         <td><input type="checkbox" class="chk_delivery_piece" name="piece_id[]" value="${piece.id}"></td>
                                         <td>${piece.barcode}</td>
                                         <td>${piece.mark.name}</td>
@@ -409,120 +409,115 @@
 
                                     </tr>
                                 `);
+                                        });
+                                        $('div#delivery_pieces_div').removeClass('hide').slideDown();
+                                    } else {
+                                        showWarning("Warning", "No Pieces available");
+                                    }
+                                },
+                                error: function () {
+                                    showError('error', 'Unexpected error occurred');
+                                },
+                                complete: function () {
+                                    $('body').unblock();
+                                }
                             });
-                            $('div#delivery_pieces_div').removeClass('hide').slideDown();
-                        }else{
-                            showWarning("Warning","No Pieces available");
+                    });
+
+                    $('form#frm_add_delivery_pieces').submit(function (e) {
+                        e.preventDefault();
+                        let selected = $('input.chk_delivery_piece:checked').length;
+                        if (selected >= 1) {
+                            $(this).unbind('submit').submit();
+                        } else {
+                            showError('Error', 'Please select pieces to deliver');
                         }
-                    },
-                    error: function() {
-                        showError('error','Unexpected error occurred');
-                    },
-                    complete:function(){
-                        $('body').unblock();
-                    }
-                });
-            });
+                    });
 
-            $('form#frm_add_delivery_pieces').submit(function(e){
-                e.preventDefault();
-                let selected = $('input.chk_delivery_piece:checked').length;
-                if(selected>=1){
-                    $(this).unbind('submit').submit();
-                }else{
-                    showError('Error','Please select pieces to deliver');
-                }
-            });
+                    $('input#chk_all_delivery_pieces').change(function (e) {
+                        let status = $(this).is(':checked');
+                        $('input.chk_delivery_piece').prop('checked', status);
+                    });
 
-            $('input#chk_all_delivery_pieces').change(function(e){
-                let status = $(this).is(':checked');
-                $('input.chk_delivery_piece').prop('checked',status);
-            });
+                    $('body').on('change', 'input.chk_delivery_piece', function () {
+                        console.log($('input.chk_delivery_piece:not(:checked)').length);
+                        $('input#chk_all_delivery_pieces').prop('checked', $('input.chk_delivery_piece:not(:checked)').length ? false : true)
 
-            $('body').on('change','input.chk_delivery_piece',function(){
-                console.log($('input.chk_delivery_piece:not(:checked)').length);
-                $('input#chk_all_delivery_pieces').prop('checked',$('input.chk_delivery_piece:not(:checked)').length?false:true)
+                    });
 
-            });
+                    $('body').on('click',
+                        'button.btn_delivery_qc'
+                        , function () {
+                            let actionType = '';
+                            let piece_id = $(this).data('piece_id');
+                            if ($(this).hasClass('btn_delivery_qc')) {
+                                actionType = 'delivery';
+                            }
+                            $('input#inscpect_piece_id').val(piece_id);
+                            $('input#inscpect_action').val(actionType);
+                            $('div#piece_qc_inspection_modal').modal();
+                        });
 
-            $('body').on('click',
-                'button.btn_delivery_qc'
-                , function () {
-                let actionType = '';
-                let piece_id = $(this).data('piece_id');
-                if ($(this).hasClass('btn_delivery_qc')) {
-                    actionType = 'delivery';
-                }
-                $('input#inscpect_piece_id').val(piece_id);
-                $('input#inscpect_action').val(actionType);
-                $('div#piece_qc_inspection_modal').modal();
-            });
+                    $('button#btn_submit_inspect_action').click(function () {
+                        let dataObj = {
+                            id: $('input#inscpect_piece_id').val(),
+                            action: $('input#inscpect_action').val(),
+                            inspection: $('select#sel_inspect_status').val(),
+                            qc_status_notes: $('#qc_status_notes').val()
+                        };
+                        $.ajax({
+                            headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            },
+                            url: "{{ route('pieces.completeQCAction')}}",
+                            dataType: 'json',
+                            type: 'POST',
+                            data: dataObj,
+                            beforeSend: function () {
+                                blockElement($('div#piece_qc_inspection_modal'));
+                            },
+                            success: function (data) {
+                                if (data.success) {
+                                    showSuccess("Success", data.message);
+                                    $('input#inscpect_piece_id').val('');
+                                    $('input#inscpect_action').val('');
+                                    $('#qc_status_notes').val('');
+                                    $('select#sel_inspect_status').val('1').trigger('change');
+                                    $('div#piece_qc_inspection_modal').modal('hide');
 
-            $('button#btn_submit_inspect_action').click(function () {
-                let dataObj = {
-                    id: $('input#inscpect_piece_id').val(),
-                    action: $('input#inscpect_action').val(),
-                    inspection: $('select#sel_inspect_status').val(),
-                    qc_status_notes: $('#qc_status_notes').val()
-                };
-                $.ajax({
-                    headers: {
-                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                    },
-                    url: "{{ route('pieces.completeQCAction')}}",
-                    dataType: 'json',
-                    type: 'POST',
-                    data: dataObj,
-                    beforeSend: function () {
-                        blockElement($('div#piece_qc_inspection_modal'));
-                    },
-                    success: function (data) {
-                        if (data.success) {
-                            showSuccess("Success", data.message);
-                            $('input#inscpect_piece_id').val('');
-                            $('input#inscpect_action').val('');
-                            $('#qc_status_notes').val('');
-                            $('select#sel_inspect_status').val('1').trigger('change');
-                            $('div#piece_qc_inspection_modal').modal('hide');
+                                    window.location.reload();
+                                }
+                            },
+                            error: function () {
+                                showError('error', 'Unexpected error occurred');
+                            },
+                            complete: function () {
+                                $('div#piece_qc_inspection_modal').unblock();
+                            }
+                        });
+                    });
 
-                            window.location.reload();
+
+                    $("input[name=content_type]").change(function () {
+
+                        if ($("#metal_radio").is(':checked')) {
+                            $("#metal_select").show();
+                            $("#non_metal_select").hide();
+                            $("#save_quantity").show();
+
+                        } else if ($("#non_metal_radio").is(':checked')) {
+                            $("#non_metal_select").show();
+                            $("#metal_select").hide();
+                            $("#save_quantity").show();
+
+
                         }
-                    },
-                    error: function () {
-                        showError('error', 'Unexpected error occurred');
-                    },
-                    complete: function () {
-                        $('div#piece_qc_inspection_modal').unblock();
-                    }
+                    });
+
+                    $("input[name=content_type]:checked").trigger('change');
+
                 });
-            });
 
 
-
-            $("input[name=content_type]").change(function () {
-
-                if ($("#metal_radio").is(':checked')) {
-                    $("#metal_select").show();
-                    $("#non_metal_select").hide();
-                    $("#save_quantity").show();
-
-                } else if ($("#non_metal_radio").is(':checked')) {
-                    $("#non_metal_select").show();
-                    $("#metal_select").hide();
-                    $("#save_quantity").show();
-
-
-                }
-            });
-
-            $("input[name=content_type]:checked").trigger('change');
-
-        });
-
-
-
-
-
-
-    </script>
-@endsection
+            </script>
+    @endsection
