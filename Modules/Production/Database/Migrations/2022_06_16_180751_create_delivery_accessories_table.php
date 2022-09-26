@@ -17,6 +17,8 @@ class CreateDeliveryAccessoriesTable extends Migration
             $table->increments('id');
             $table->integer('delivery_id')->unsigned();
             $table->integer('accessory_id')->unsigned();
+            $table->integer('issue_quantity');
+            $table->string('item_type');
             $table->timestamps();
             $table->softDeletes();
 

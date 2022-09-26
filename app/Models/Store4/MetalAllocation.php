@@ -46,13 +46,13 @@ class MetalAllocation extends Model
 		'created'
 	];
 
-    public function product(){
-        return $this->belongsTo(ProductsContent::class,'pro_id');
-    }
-    public function deliveries()
-    {
-        return $this->belongsToMany(Delivery::class,'delivery_accessories')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
-    }
+//    public function product(){
+//        return $this->belongsTo(ProductsContent::class,'pro_id');
+//    }
+//    public function deliveries()
+//    {
+//        return $this->belongsToMany(Delivery::class,'delivery_accessories')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
+//    }
     public function metalOuts()
     {
         return $this->hasMany(MetalOut::class , 'blk_id');

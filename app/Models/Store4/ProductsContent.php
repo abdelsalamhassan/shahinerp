@@ -66,9 +66,9 @@ class ProductsContent extends Model
 		'created'
 	];
     public function metals(){
-        return $this->hasMany(MetalAllocation::class,'pro_id');
+        return $this->hasMany(MetalOut::class,'pro_id');
     }
     public function nonMetals(){
-        return $this->hasMany(NonMetalAllocation::class,'pro_id');
+        return $this->hasMany(NonMetalOut::class,'pro_id');
     }
 }

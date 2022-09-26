@@ -6,7 +6,9 @@ use App\AccessoryStore4;
 use App\InventoryProject;
 use App\Models\AlShahin\ProductProject;
 use App\Models\Store4\MetalAllocation;
+use App\Models\Store4\MetalOut;
 use App\Models\Store4\NonMetalAllocation;
+use App\Models\Store4\NonMetalOut;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
@@ -32,20 +34,33 @@ class DeliveryPieceController extends Controller
      */
     public function index(Delivery $delivery)
     {
+
+
         $pageTitle  = 'Deliveries Pieces';
         $qc_statuses = QcStatus::all();
-        $delivery->load('job.zones','pieces.mark','job.contract');
+        $delivery->load('job.zones','pieces.mark','job.contract','metalItems.product','nonMetalItems.product');
         $invProj = InventoryProject::where('project_number',str_replace(' ','', $delivery->job->contract->Name))->first();
 
-        $metals = MetalAllocation::whereIn('project_number',[$invProj->id,1001])/*->where(function($query) use($invProj){
-            $query->where('project_number'  , $invProj->id)->orWhere('project_number'  , 1001);
-        })*/->where('count_of_pro','>',0)->whereHas('product')->with(['product'])->get();
-        $nonMetals = NonMetalAllocation::whereIn('project_number',[$invProj->id,1001])/*->where(function($query) use($invProj){
-            $query->where('project_number'  , $invProj->id)->orWhere('project_number'  , 1001);
-        })*/->where('count_of_pro','>',0)->whereHas('product')->with(['product'])->get();
-//        dd($metals[0] , $nonMetals[0]);
+//        $metals = MetalAllocation::whereIn('umber',[$invproject_nProj->id,1001])/*->where(function($query) use($invProj){
+//            $query->where('project_number'  , $invProj->id)->orWhere('project_number'  , 1001);
+//        })*/->where('count_of_pro','>',0)->whereHas('product')->with(['product'])->get();
+//        $nonMetals = NonMetalAllocation::whereIn('project_number',[$invProj->id,1001])/*->where(function($query) use($invProj){
+//            $query->where('project_number'  , $invProj->id)->orWhere('project_number'  , 1001);
+//        })*/->where('count_of_pro','>',0)->whereHas('product')->with(['product'])->get();
+////        dd($metals[0] , $nonMetals[0]);
+        $metals = MetalOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)
+                         ->doesntHave('deliveries')
+                         ->has('product')->with(['product'])->get();
 
-        return view('production::deliveries.pieces' , compact('pageTitle' , 'delivery','qc_statuses','metals','nonMetals'));
+
+
+        $nonMetals = NonMetalOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)
+            ->doesntHave('deliveries')->has('product')->with(['product'])->get();
+
+        $accesories =  $delivery->metalItems->merge($delivery->nonMetalItems);
+
+
+        return view('production::deliveries.pieces' , compact('pageTitle' , 'delivery','qc_statuses','metals','nonMetals','accesories'));
     }
 
     /**

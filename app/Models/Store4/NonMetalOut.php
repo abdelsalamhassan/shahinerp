@@ -51,15 +51,21 @@ class NonMetalOut extends Model
 		'entry_date'
 	];
 
-    public function nonMetalAllocation(){
-        return $this->belongsTo(NonMetalAllocation::class , 'blk_id');
+    public function product(){
+        return $this->belongsTo(ProductsContent::class, 'pro_id');
     }
+
     public function deliveries()
     {
-        return $this->belongsToMany(Delivery::class,'delivery_accessories')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
+        return $this->setConnection('mysql')->belongsToMany(Delivery::class,$this->getConnection('mysql')->getDatabaseName().'.delivery_accessories','accessory_id','delivery_id')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
     }
-    public function metalContent()
-    {
-        return $this->belongsTo(MetalContent::class,'pro_id');
-    }
+
+//    public function nonMetalAllocation(){
+//        return $this->belongsTo(NonMetalAllocation::class , 'blk_id');
+//    }
+//
+//    public function metalContent()
+//    {
+//        return $this->belongsTo(MetalContent::class,'pro_id');
+//    }
 }

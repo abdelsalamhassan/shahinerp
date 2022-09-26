@@ -45,15 +45,15 @@ class NonMetalAllocation extends Model
 	protected $dates = [
 		'created'
 	];
-    public function product(){
-        return $this->belongsTo(ProductsContent::class, 'pro_id');
-    }
-    public function deliveries()
-    {
-        return $this->belongsToMany(Delivery::class,'delivery_accessories')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
-    }
-    public function nonMetalOuts()
-    {
-        return $this->hasMany(NonMetalOut::class , 'blk_id');
-    }
+//    public function product(){
+//        return $this->belongsTo(ProductsContent::class, 'pro_id');
+//    }
+//    public function deliveries()
+//    {
+//        return $this->belongsToMany(Delivery::class,'delivery_accessories')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
+//    }
+//    public function nonMetalOuts()
+//    {
+//        return $this->hasMany(NonMetalOut::class , 'blk_id');
+//    }
 }

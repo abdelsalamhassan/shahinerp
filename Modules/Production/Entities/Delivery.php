@@ -6,6 +6,7 @@ use App\Models\Store4\MetalAllocation;
 use App\Models\Store4\MetalOut;
 use App\Models\Store4\NonMetalAllocation;
 use App\Models\Store4\NonMetalOut;
+use Illuminate\Support\Facades\DB;
 use Modules\Production\Entities\Piece;
 use Modules\Vms\Entities\Vehicle;
 use Modules\Vms\Entities\VehicleDriver;
@@ -18,6 +19,13 @@ class Delivery extends Model
 {
     use SoftDeletes;
     protected $guarded = [];
+    protected $connection = 'mysql';
+    protected $table ='deliveries';
+
+    public function __construct()
+    {
+        $this->table = DB::connection($this->connection)->getDatabaseName() . '.' . $this->getTable();
+    }
 
     public function pieces()
     {
@@ -26,11 +34,15 @@ class Delivery extends Model
 
     public function metalItems()
     {
-        return $this->belongsToMany(MetalOut::class, 'delivery_accessories')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
+        $database = $this->getConnection()->getDatabaseName();
+        return $this->belongsToMany(MetalOut::class,$database.'.delivery_accessories','delivery_id','accessory_id')
+            ->withTimestamps()->withPivot(['id','issue_quantity','item_type'])->wherePivot('deleted_at',null)->wherePivot('item_type','Metal');
     }
     public function nonMetalItems()
     {
-        return $this->belongsToMany(NonMetalOut::class, 'delivery_accessories')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
+        $database = $this->getConnection()->getDatabaseName();
+        return $this->belongsToMany(NonMetalOut::class,$database.'.delivery_accessories','delivery_id','accessory_id')
+            ->withTimestamps()->withPivot(['id','issue_quantity','item_type'])->wherePivot('deleted_at',null)->wherePivot('item_type','Non Metal');
     }
 
     public function vehicle()

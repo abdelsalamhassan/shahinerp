@@ -100,6 +100,69 @@
                                 <div class="table-responsive">
                                     <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
                                         <thead class="bg-primary txt-light">
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Item Description</th>
+                                            <th>Item Type</th>
+                                            <th>Issue Quantity</th>
+                                            <th style="width: 10%">Options</th>
+                                        </tr>
+                                        </thead>
+
+                                        <tbody>
+                                        @foreach($accesories as $accesory)
+                                            <tr>
+                                                <td>{{$loop->iteration}}</td>
+                                                <td>{{$accesory->product->description}}</td>
+                                                <td>{{$accesory->pivot->item_type}}</td>
+                                                <td>{{$accesory->pivot->issue_quantity}}</td>
+                                                <td>
+                                                    @if(!$delivery->saved_at)
+                                                        <form class="inline-block frm_del_vtype" method="post" action="{{route('deliveryAcessory.destroy',[$delivery->id,$accesory->id,$accesory->pivot->item_type])}}">
+                                                            @csrf
+                                                            @method('DELETE')
+                                                            <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
+                                                                <i class="fa fa-trash"></i>
+                                                            </button>
+                                                        </form>
+                                                    @else --
+{{--                                                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm" disabled>--}}
+{{--                                                            <i class="fa fa-trash"></i>--}}
+{{--                                                        </button>--}}
+                                                    @endif
+                                                </td>
+
+                                            </tr>
+                                        @endforeach
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- /DataTable Row -->
+
+        <!-- //DataTable Row-->
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="panel panel-default border-panel card-view">
+                    <div class="panel-heading">
+                        <div class="pull-left">
+                            <h6 class="panel-title txt-dark" style="direction: ltr !important;">Pieces of delivery : <span class="text-danger bolder">{{$delivery->delivery_note_number}}</span>, for Job : <span class="text-danger bolder">{{$delivery->job->contract->Name}}</span></h6>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                    <div class="panel-wrapper collapse in">
+                        <div class="panel-body">
+                            <div class="table-wrap">
+                                <div class="table-responsive">
+                                    <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
+                                        <thead class="bg-primary txt-light">
                                             <tr>
                                                 <th>#</th>
                                                 <th>Code</th>
@@ -164,11 +227,10 @@
                                                             <i class="fa fa-trash"></i>
                                                         </button>
                                                     </form>
-                                                    @else
-
-                                                    <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm" disabled>
-                                                        <i class="fa fa-trash"></i>
-                                                    </button>
+                                                    @else --
+{{--                                                    <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm" disabled>--}}
+{{--                                                        <i class="fa fa-trash"></i>--}}
+{{--                                                    </button>--}}
                                                     @endif
                                                 </td>
                                             </tr>
@@ -209,6 +271,8 @@
             </div>
         </div>
         <!-- /DataTable Row -->
+
+
 
         @include('production::pieces.qcInspectionModal')
 
@@ -435,22 +499,18 @@
 
 
 
-            $("#issue_quantity").hide();
-            $("#save_quantity").hide();
-
             $("input[name=content_type]").change(function () {
 
                 if ($("#metal_radio").is(':checked')) {
                     $("#metal_select").show();
                     $("#non_metal_select").hide();
-                    $("#issue_quantity").show();
                     $("#save_quantity").show();
 
                 } else if ($("#non_metal_radio").is(':checked')) {
                     $("#non_metal_select").show();
                     $("#metal_select").hide();
-                    $("#issue_quantity").show();
                     $("#save_quantity").show();
+
 
                 }
             });

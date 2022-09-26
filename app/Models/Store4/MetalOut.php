@@ -8,6 +8,7 @@ namespace App\Models\Store4;
 
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\DB;
 use Modules\Production\Entities\Delivery;
 
 /**
@@ -52,15 +53,28 @@ class MetalOut extends Model
 		'entry_date'
 	];
 
+
+    public function __construct()
+    {
+        $this->table = DB::connection($this->connection)->getDatabaseName() . '.' . $this->getTable();
+    }
+
+    public function product(){
+        return $this->belongsTo(ProductsContent::class, 'pro_id');
+    }
+
+    public function deliveries()
+    {
+        return $this->setConnection('mysql')->belongsToMany(Delivery::class,$this->getConnection('mysql')->getDatabaseName().'.delivery_accessories','accessory_id','delivery_id')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
+    }
+
+//
+//    public function metalContent()
+//    {
+//        return $this->belongsTo(MetalContent::class,'pro_id');
+//    }
     public function metalAllocation(){
         return $this->belongsTo(MetalAllocation::class , 'blk_id');
     }
-    public function deliveries()
-    {
-        return $this->belongsToMany(Delivery::class,'delivery_accessories')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
-    }
-    public function metalContent()
-    {
-        return $this->belongsTo(MetalContent::class,'pro_id');
-    }
+
 }
