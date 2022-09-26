@@ -202,7 +202,7 @@ class MaintenancePurchaseRequestController extends Controller
             abort(403);
         }
         $request->validate([
-            'request_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
+            'request_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:20480',
         ]);
 
         if ($maintenancePurchaseRequest->request_attachment) {
@@ -279,7 +279,7 @@ class MaintenancePurchaseRequestController extends Controller
         }
     }
 
-   
+
 
     public function closePurchaseRequest(Request $request, MaintenancePurchaseRequest $maintenancePurchaseRequest)
     {

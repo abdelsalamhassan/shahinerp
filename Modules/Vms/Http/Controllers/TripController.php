@@ -155,7 +155,7 @@ class TripController extends Controller
             $total_cost = ($costBigTwenty * $trip->route->extra_trip_cost) + $trip->route->normal_trip_cost + $trip->route->total_cost;
         }
         $trip->total_cost = $total_cost;
-        
+
         if ($trip->save()) {
             return redirect(url('vms/trips'))->with('success_msg', 'تمت عملية التعديل بنجاح');
         } else {
@@ -266,7 +266,7 @@ class TripController extends Controller
             abort(403);
         }
         $request->validate([
-            'attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048'
+            'attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:20480'
         ]);
 
         // if($trip->attachment){
