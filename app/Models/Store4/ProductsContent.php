@@ -8,6 +8,7 @@ namespace App\Models\Store4;
 
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
+use MichaelAChrisco\ReadOnly\ReadOnlyTrait;
 
 /**
  * Class ProductsContent
@@ -40,6 +41,7 @@ use Illuminate\Database\Eloquent\Model;
  */
 class ProductsContent extends Model
 {
+    use ReadOnlyTrait;
 	protected $connection = 'mysql3';
 	protected $table = 'products_content';
     protected $guarded = [];

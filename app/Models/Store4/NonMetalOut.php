@@ -8,6 +8,7 @@ namespace App\Models\Store4;
 
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
+use MichaelAChrisco\ReadOnly\ReadOnlyTrait;
 use Modules\Production\Entities\Delivery;
 use Modules\Production\Entities\Retrieve;
 
@@ -33,6 +34,7 @@ use Modules\Production\Entities\Retrieve;
  */
 class NonMetalOut extends Model
 {
+    use ReadOnlyTrait;
     protected $connection = 'mysql3';
     protected $table = 'non_metal_out';
     public $timestamps = false;

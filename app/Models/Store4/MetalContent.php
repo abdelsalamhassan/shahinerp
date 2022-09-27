@@ -9,6 +9,7 @@ namespace App\Models\Store4;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
+use MichaelAChrisco\ReadOnly\ReadOnlyTrait;
 use Modules\Production\Entities\Retrieve;
 
 /**
@@ -43,6 +44,7 @@ use Modules\Production\Entities\Retrieve;
  */
 class MetalContent extends Model
 {
+    use ReadOnlyTrait;
 	protected $connection = 'mysql3';
 	protected $table = 'metal_content';
     protected $guarded = [];
