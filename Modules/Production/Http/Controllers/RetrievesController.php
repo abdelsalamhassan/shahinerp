@@ -249,6 +249,7 @@ class RetrievesController extends Controller
 
     public function completedSaved(Request $request,Retrieve $retrieve)
     {
+
         $request->validate([
             'notes' => 'nullable|string'
         ]);
@@ -264,7 +265,7 @@ class RetrievesController extends Controller
         $retrieve->load('piecesRetrieves.piece.mark');
         $pieces = $retrieve->piecesRetrieves()->with('piece.mark')->get();
 
-        if(empty($retrieve->pieces)){
+        if(!$pieces){
             return back()->withErrors(["error" => "Cannot save retrieve with Empty Pieces"]);
         }
 

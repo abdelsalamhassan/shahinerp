@@ -43,8 +43,7 @@ class PiecesRetrievesController extends Controller
             ->doesntHave('retrieves')->has('product')->with(['product'])
             ->whereDate('entry_date','>=',Carbon::today()->subDay(7)->toDateString())->get();
 
-        $accesories =  $metals->merge($nonMetals);
-
+        $accesories =  $retrieve->metalItems->merge($retrieve->nonMetalItems);
 
         return view('production::piecesRetrieves.index',compact('pageTitle','retrieve','qc_statuses','inCompleteCount','metals','nonMetals','accesories'));
     }
