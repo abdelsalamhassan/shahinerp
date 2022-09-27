@@ -84,38 +84,7 @@
         @endif
 
 
-@if(!$delivery->saved_at)
-    <!-- Form Row -->
-    <div class="row">
-        <div class="col-md-12">
-            <div class="panel panel-default card-view border-panel">
-                <div class="refresh-container">
-                    <div class="la-anim-1"></div>
-                </div>
-                <div class="panel-heading">
-                    <div class="pull-left">
-                        <h6 class="panel-title txt-dark">{{__('production::production.Pieces Deliveried')}}</h6>
-                    </div>
-                    <div class="pull-right">
-                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
-                            <i class="zmdi zmdi-chevron-down"></i>
-                            <i class="zmdi zmdi-chevron-up"></i>
-                        </a>
-                    </div>
-                    <div class="clearfix"></div>
-                </div>
-                <div  id="collapse_1" class="panel-wrapper collapse in">
-                    <div  class="panel-body">
-                        <div class="form-wrap">
-                            @include('production::deliveries.piecesForm')
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- /Form Row -->
-@endif
+
         <!-- //DataTable Row-->
 
         <div class="row">
@@ -123,7 +92,7 @@
                 <div class="panel panel-default border-panel card-view">
                     <div class="panel-heading">
                         <div class="pull-left">
-                            <h6 class="panel-title txt-dark" style="direction: ltr !important;">{{__('production::production.Items of delivery')}} : <span class="text-danger bolder">{{$delivery->delivery_note_number}}</span>, {{__('production::production.for Job')}} : <span class="text-danger bolder">{{$delivery->job->contract->Name}}</span></h6>
+                            <h6 class="panel-title txt-dark" style="direction: ltr !important;">Items of delivery : <span class="text-danger bolder">{{$delivery->delivery_note_number}}</span>,  Job : <span class="text-danger bolder">{{$delivery->job->contract->Name}}</span></h6>
                         </div>
                         <div class="clearfix"></div>
                     </div>
