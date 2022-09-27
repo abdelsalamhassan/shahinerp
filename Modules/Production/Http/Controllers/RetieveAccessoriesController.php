@@ -2,7 +2,9 @@
 
 namespace Modules\Production\Http\Controllers;
 
+use App\Models\Store4\MetalContent;
 use App\Models\Store4\MetalOut;
+use App\Models\Store4\NonMetalContent;
 use App\Models\Store4\NonMetalOut;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
@@ -37,27 +39,27 @@ class RetieveAccessoriesController extends Controller
      * @return Renderable
      */
 
-        public function store(Request $request, Retrieve $retrieve)
+    public function store(Request $request, Retrieve $retrieve)
     {
 
         $request->validate([
-            'item_metal_id' => Rule::exists(MetalOut::class, 'id'),
-            'item_non_metal_id' => Rule::exists(NonMetalOut::class, 'id'),
+            'item_metal_id' => Rule::exists(MetalContent::class, 'id'),
+            'item_non_metal_id' => Rule::exists(NonMetalContent::class, 'id'),
         ]);
 
         if ($retrieve->saved_at) {
-            return back()->withErrors(['error_msg' => 'Can Not Add Item To Saved Delivery']);
+            return back()->withErrors(['error_msg' => 'Can Not Add Item To Saved Retrieve']);
         }
-
         if ($request->content_type == 'metal') {
 
-            $accessory_exist = DB::table('delivery_accessories')->where('accessory_id', $request->item_metal_id)->first();
+            $accessory_exist = DB::table('accessory_retrieves')->where('accessory_id', $request->item_metal_id)->first();
             if ($accessory_exist) {
                 return back()->withErrors(['error_msg' => 'Item Already Exist']);
             }
-            $metalOut = MetalOut::where('id', $request->item_metal_id)->first();
+            $metalContent = MetalContent::where('id', $request->item_metal_id)->first();
+
             $retrieve->metalItems()->attach($request->item_metal_id, [
-                    'issue_quantity' => $metalOut->count_of_pro,
+                    'retrieve_quantity' => $metalContent->count_of_pro,
                     'item_type' => 'Metal'
                 ]
             );
@@ -65,15 +67,16 @@ class RetieveAccessoriesController extends Controller
 
         } elseif ($request->content_type == 'nonMetal') {
 
-            $accessory_exist = DB::table('delivery_accessories')->where('accessory_id', $request->item_non_metal_id)->first();
+            $accessory_exist = DB::table('accessory_retrieves')->where('accessory_id', $request->item_non_metal_id)->first();
 
             if ($accessory_exist) {
                 return back()->withErrors(['error_msg' => 'Item Already Exist']);
             }
+            $nonMetalContent = NonMetalContent::where('id', $request->item_non_metal_id)->first();
+//            dd($request->content_type , $retrieve->metalItems , $request->item_non_metal_id , $nonMetalContent);
 
-            $nonMetalOut = NonMetalOut::where('id', $request->item_non_metal_id)->first();
-            $retrieve->metalItems()->attach($request->item_non_metal_id, [
-                    'issue_quantity' => $nonMetalOut->count_of_pro,
+            $retrieve->nonMetalItems()->attach($request->item_non_metal_id, [
+                    'retrieve_quantity' => $nonMetalContent->count_of_pro,
                     'item_type' => 'Non Metal'
                 ]
             );
@@ -119,8 +122,21 @@ class RetieveAccessoriesController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function destroy($id)
+    public function destroy(Retrieve $retrieve, $id, $type)
     {
-        //
+
+        if ($retrieve->created_by != Auth()->id()) {
+            return back()->withErrors(['error' => ' you Cannot delete this item in this delivery']);
+        } else if ($retrieve->saved_at) {
+            return back()->withErrors(['error' => 'you Cannot remove items from saved delivery']);
+        }
+
+        if ($retrieve->metalItems()->detach($id) && ($type == 'Metal')) {
+            return back()->with('success_msg', 'تمت عملية الحذف بنجاح');
+        } elseif ($retrieve->nonMetalItems()->detach($id) && ($type == 'Non Metal')) {
+            return back()->with('success_msg', 'تمت عملية الحذف بنجاح');
+        } else {
+            return back()->withErrors('error_msg', 'فشلت عملية الحذف');
+        }
     }
 }

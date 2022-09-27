@@ -71,8 +71,8 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::get('/retrieves/{file}/download','RetrievesController@downloadFile')->name('retrieves.download');
     Route::patch('retrieves/save/{retrieve}','RetrievesController@completedSaved')->name('completedSaved');
 
-    Route::post('/addRetieveAccessories/{delivery}', 'RetieveAccessoriesController@store')->name('retieveAccessories.store');
-    Route::delete('/retieveAcessory/{delivery}/destroy/{id}/{type}', 'RetieveAccessoriesController@destroy')->name('retieveAcessory.destroy');
+    Route::post('/addRetieveAccessories/{retrieve}', 'RetieveAccessoriesController@store')->name('retieveAccessories.store');
+    Route::delete('/retieveAcessory/{retrieve}/destroy/{id}/{type}', 'RetieveAccessoriesController@destroy')->name('retieveAcessory.destroy');
     //</editor-fold>
 
     /* PiecesRetrieves */
