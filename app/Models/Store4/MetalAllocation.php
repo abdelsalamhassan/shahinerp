@@ -9,6 +9,7 @@ namespace App\Models\Store4;
 use App\Models\AlShahin\ProductProject;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
+use MichaelAChrisco\ReadOnly\ReadOnlyTrait;
 use Modules\Production\Entities\Delivery;
 
 /**
@@ -28,6 +29,7 @@ use Modules\Production\Entities\Delivery;
  */
 class MetalAllocation extends Model
 {
+    use ReadOnlyTrait;
 	protected $connection = 'mysql3';
 	protected $table = 'metal_allocation';
 	public $timestamps = false;
