@@ -96,14 +96,19 @@
           <td align="center">Remarks</td>
         </tr>
         <tr>
-          <td style="height: 20px"></td>
-          <td style="height: 20px"></td>
-          <td style="height: 20px"></td>
-          <td style="height: 20px"></td>
-          <td style="height: 20px"></td>
-          <td style="height: 20px"></td>
-          <td style="height: 20px"></td>
+          @foreach ($peiceDeliverd as $item)
+              
+          
+          <td style="height: 20px" align="center">{{$item->id}}</td>
+          <td style="height: 20px" align="center">{{$item->mark->name}}</td>
+          <td style="height: 20px" align="center">Profile Name:{{$item->mark->profileName->name}} Profile Size:{{$item->mark->profileSize->name}}</td>
+          <td style="height: 20px" align="center">..</td>
+          <td style="height: 20px" align="center">{{$item->mark->weight}}</td>
+          <td style="height: 20px" align="center">{{$item->weight_noload}}</td>
+          <td style="height: 20px" align="center">{{$item->mark->building->name}}</td>
+          
         </tr>
+        @endforeach
         <tr>
           <td colspan="3" align="center"><strong> TOTAL QTY WEIGHT</strong></td>
           <td align="center">17</td>

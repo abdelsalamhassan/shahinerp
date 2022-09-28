@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Modules\Production\Entities\Job;
 use Modules\Production\Entities\Piece;
+use Modules\Production\Entities\PieceMark;
 use Modules\Production\Entities\Status;
 use PhpParser\Node\Stmt\TryCatch;
 
@@ -225,13 +226,31 @@ class DeliveryController extends Controller
 
     //////////////////////////////////////////////////////////////////////
 
+
+
+
+
+
     public function printDelivery(Delivery $delivery)
     {
-        //$pageTitle= '';
-        return view('production::deliveries.printDelivery');//,compact('pageTitle'));
+        //$delivery->load('pieces.mark','job.contract');
+        $delivery = Delivery::all();
+        $peiceDeliverd = Piece::where('delivery_qc_status_id','=',1)->get();
+        //dd( $peiceDeliverd);
+        return view('production::deliveries.printDelivery' , compact('delivery' ,'peiceDeliverd'));
     }
 
     //////////////////////////////////////////////////////////////////////
+
+
+
+
+
+
+
+
+
+
 
     public function saveDelivery(Request $request ,  Delivery $delivery)
     {
