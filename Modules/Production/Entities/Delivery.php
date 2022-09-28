@@ -36,13 +36,13 @@ class Delivery extends Model
     {
         $database = $this->getConnection()->getDatabaseName();
         return $this->belongsToMany(MetalOut::class,$database.'.delivery_accessories','delivery_id','accessory_id')
-            ->withTimestamps()->withPivot(['id','issue_quantity','item_type'])->wherePivot('deleted_at',null)->wherePivot('item_type','Metal');
+            ->withTimestamps()->withPivot(['id','issue_quantity','item_type','qc_status_id','accessory_qc_check_by'])->wherePivot('deleted_at',null)->wherePivot('item_type','Metal');
     }
     public function nonMetalItems()
     {
         $database = $this->getConnection()->getDatabaseName();
         return $this->belongsToMany(NonMetalOut::class,$database.'.delivery_accessories','delivery_id','accessory_id')
-            ->withTimestamps()->withPivot(['id','issue_quantity','item_type'])->wherePivot('deleted_at',null)->wherePivot('item_type','Non Metal');
+            ->withTimestamps()->withPivot(['id','issue_quantity','item_type','qc_status_id','accessory_qc_check_by'])->wherePivot('deleted_at',null)->wherePivot('item_type','Non Metal');
     }
 
     public function vehicle()

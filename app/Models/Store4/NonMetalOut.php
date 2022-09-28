@@ -10,6 +10,7 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use MichaelAChrisco\ReadOnly\ReadOnlyTrait;
 use Modules\Production\Entities\Delivery;
+use Modules\Production\Entities\QcStatus;
 use Modules\Production\Entities\Retrieve;
 
 /**
@@ -63,13 +64,9 @@ class NonMetalOut extends Model
     {
         return $this->setConnection('mysql')->belongsToMany(Delivery::class, $this->getConnection('mysql')->getDatabaseName() . '.delivery_accessories', 'accessory_id', 'delivery_id')->withTimestamps()->withPivot('id')->wherePivot('deleted_at', null);
     }
-
-//    public function nonMetalAllocation(){
-//        return $this->belongsTo(NonMetalAllocation::class , 'blk_id');
-//    }
 //
-//    public function metalContent()
+//    public function qcStatus()
 //    {
-//        return $this->belongsTo(MetalContent::class,'pro_id');
+//        return $this->setConnection('mysql')->belongsToMany(QcStatus::class,$this->getConnection('mysql')->getDatabaseName().'.delivery_accessories','accessory_id','qc_status_id')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
 //    }
 }

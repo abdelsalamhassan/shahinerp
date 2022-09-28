@@ -56,6 +56,8 @@ class DeliveryPieceController extends Controller
 
         $accesories =  $delivery->metalItems->merge($delivery->nonMetalItems);
 
+//        dd($accesories);
+
 
         return view('production::deliveries.pieces' , compact('pageTitle' , 'delivery','qc_statuses','metals','nonMetals','accesories'));
     }

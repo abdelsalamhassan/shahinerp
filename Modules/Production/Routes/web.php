@@ -134,6 +134,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::post('/addDeliveryAccessories/{delivery}', 'DeliveryAccessoriesController@store')->name('deliveryAccessories.store');
     Route::delete('/deliveryAcessory/{delivery}/destroy/{id}/{type}', 'DeliveryAccessoriesController@destroy')->name('deliveryAcessory.destroy');
 
+    Route::post('/accessories/completeAccessoryQCAction','PiecesController@completeAccessoryQCAction')->name('accessories.completeAccessoryQCAction');
 //    Route::post('/quantities/getItem/', 'DeliveryAccessoriesController@getQuantityByItem')->name('quantity.byItem');
 
 

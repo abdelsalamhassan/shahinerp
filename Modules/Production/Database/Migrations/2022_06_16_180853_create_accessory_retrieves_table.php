@@ -19,10 +19,15 @@ class CreateAccessoryRetrievesTable extends Migration
             $table->integer('accessory_id')->unsigned();
             $table->integer('retrieve_quantity');
             $table->string('item_type');
+            $table->integer('qc_status_id')->nullable()->default(null)->unsigned();
+            $table->integer('accessory_qc_check_by')->nullable()->unsigned();
             $table->timestamps();
             $table->softDeletes();
 
             $table->foreign('retrieve_id')->references('id')->on('retrieves');
+            $table->foreign('qc_status_id')->references('id')->on('qc_statuses');
+            $table->foreign('accessory_qc_check_by')->references('id')->on('users');
+
         });
     }
 
