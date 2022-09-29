@@ -91,6 +91,7 @@
                                         <th>Item Description</th>
                                         <th>Item Type</th>
                                         <th>Issue Quantity</th>
+                                        <th>Qc Check</th>
                                         <th style="width: 10%">Options</th>
                                     </tr>
                                     </thead>
@@ -102,6 +103,39 @@
                                             <td>{{$accesory->product->description}}</td>
                                             <td>{{$accesory->pivot->item_type}}</td>
                                             <td>{{$accesory->pivot->retrieve_quantity}}</td>
+                                            <td>
+                                                @if ($accesory->pivot->qc_status_id=== null )
+                                                    @if($retrieve->return_date)
+                                                        <button data-accessory_id="{{$accesory->id}}"
+                                                                class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_accessory_qc">
+                                                            <i class="fa fa-check"></i>
+                                                        </button>
+                                                    @else
+                                                        <button
+                                                            class="btn btn-primary btn-icon-anim btn-square btn-xsm"
+                                                            disabled>
+                                                            <i class="fa fa-hourglass-half"></i>
+                                                        </button>
+                                                    @endif
+                                                @elseif ($accesory->pivot->qc_status_id== 1)
+                                                    <i class="fa fa-check-circle fa-2x text-success"
+                                                       title="QC Accepted"></i>
+                                                @elseif ($accesory->pivot->qc_status_id== 2)
+                                                    <i class="fa fa-times-circle fa-2x text-danger"
+                                                       title="QC Rejected "></i>
+                                                @elseif ($accesory->pivot->qc_status_id== 3)
+                                                    <button data-accessory_id="{{$accesory->id}}"
+                                                            class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_accessory_qc"
+                                                            title="QC put piece Onhold ">
+                                                        <i class="fa fa-pause"></i>
+                                                    </button>
+                                                @elseif ($accesory->pivot->qc_status_id == 4)
+                                                    <button data-accessory_id="{{$accesory->id}}"
+                                                            class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_accessory_qc">
+                                                        <i class="fa fa-repeat"></i>
+                                                    </button>
+                                                @endif
+                                            </td>
                                             <td>
                                                 @if(!$retrieve->saved_at)
                                                     <form class="inline-block frm_del_vtype" method="post"
@@ -402,6 +436,59 @@
                 $('div#piece_qc_inspection_modal').modal();
             });
 
+            $('body').on('click', 'button.btn_accessory_qc', function () {
+                let actionType = '';
+                let accessory_id = $(this).data('accessory_id');
+                if ($(this).hasClass('btn_accessory_qc')) {
+                    actionType = 'return';
+                }
+                $('input#inscpect_item_id').val(accessory_id);
+                $('input#item_inscpect_action').val(actionType);
+                $('div#accessory_qc_inspection_modal').modal();
+
+            });
+
+            $('button#btn_submit_accessory_inspect_action').click(function () {
+
+                let dataObj = {
+                    retrieve_item_id: $('input#inscpect_item_id').val(),
+                    action: $('input#item_inscpect_action').val(),
+                    inspection: $('select#sel_inspect_item_status').val(),
+                    qc_status_notes: $('#qc_status_notes').val(),
+                    accessory_status_id: {!! $retrieve->id !!}, // id of delivery or id of retrieve
+
+                };
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{ route('accessories.completeAccessoryQCAction')}}",
+                    dataType: 'json',
+                    type: 'POST',
+                    data: dataObj,
+                    beforeSend: function () {
+                        blockElement($('div#accessory_qc_inspection_modal'));
+                    },
+                    success: function (data) {
+                        if (data.success) {
+                            showSuccess("Success", data.message);
+                            $('input#inscpect_item_id').val('');
+                            $('input#item_inscpect_action').val('');
+                            $('#item_qc_status_notes').val('');
+                            $('select#sel_inspect_item_status').val('1').trigger('change');
+                            $('div#accessory_qc_inspection_modal').modal('hide');
+
+                            window.location.reload();
+                        }
+                    },
+                    error: function () {
+                        showError('error', 'Unexpected error occurred');
+                    },
+                    complete: function () {
+                        $('div#accessory_qc_inspection_modal').unblock();
+                    }
+                });
+            });
 
             $('button#btn_submit_inspect_action').click(function () {
                 let dataObj = {

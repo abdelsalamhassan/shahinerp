@@ -520,7 +520,7 @@
                         $('button#btn_submit_accessory_inspect_action').click(function () {
 
                             let dataObj = {
-                                id: $('input#inscpect_item_id').val(),
+                                delivery_item_id: $('input#inscpect_item_id').val(),
                                 action: $('input#item_inscpect_action').val(),
                                 inspection: $('select#sel_inspect_item_status').val(),
                                 qc_status_notes: $('#qc_status_notes').val(),

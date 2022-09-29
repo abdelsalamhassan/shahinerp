@@ -44,6 +44,7 @@ class PiecesRetrievesController extends Controller
             ->whereDate('entry_date','>=',Carbon::today()->subDay(7)->toDateString())->get();
 
         $accesories =  $retrieve->metalItems->merge($retrieve->nonMetalItems);
+//        dd($accesories);
 
         return view('production::piecesRetrieves.index',compact('pageTitle','retrieve','qc_statuses','inCompleteCount','metals','nonMetals','accesories'));
     }

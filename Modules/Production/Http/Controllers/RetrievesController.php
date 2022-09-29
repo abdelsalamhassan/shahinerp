@@ -262,6 +262,18 @@ class RetrievesController extends Controller
             return back()->with(["error" => "Retrieve has been saved already"]);
         }
 
+        if($retrieve->metalItems()->where(function($query){
+            $query->where('qc_status_id','!=',1)->orWhereNull('accessory_qc_check_by');
+        })->count())  //check column return_qc_status_id and get the count
+        {
+            return back()->withErrors(['error'=>'Accessory Items must be accepted by QC to save retrieve']);
+        }
+        if($retrieve->nonMetalItems()->where(function($query){
+            $query->where('qc_status_id','!=',1)->orWhereNull('accessory_qc_check_by');
+        })->count())  //check column return_qc_status_id and get the count
+        {
+            return back()->withErrors(['error'=>'Accessory Items  must be accepted by QC to save retrieve']);
+        }
         $retrieve->load('piecesRetrieves.piece.mark');
         $pieces = $retrieve->piecesRetrieves()->with('piece.mark')->get();
 
