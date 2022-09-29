@@ -40,6 +40,7 @@ class RetrievesController extends Controller
         return view('production::retrieves.index',compact('pageTitle','jobs',
                                     'vehicles','vehicle_drivers','retrieves'));
     }
+
     /**
      * Store a newly created resource in storage.
      * @param Request $request
@@ -121,6 +122,7 @@ class RetrievesController extends Controller
         return response()->download($path);
 
     }
+
     /**
      * Show the form for editing the specified resource.
      * @param int $id

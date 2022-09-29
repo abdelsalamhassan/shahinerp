@@ -35,7 +35,6 @@ class DeliveryController extends Controller
         return view('production::deliveries.index' , compact('pageTitle' , 'deliveries' , 'vechiles', 'drivers' , 'job'));
     }
 
-
     /**
      * Store a newly created resource in storage.
      * @param Request $request
@@ -238,7 +237,6 @@ class DeliveryController extends Controller
         if($delivery->created_by!=Auth()->id()){
             return back()->withErrors(['error'=>'You cannot save this delivery']);
         }
-
 
         if($delivery->pieces()->where(function($query){
             $query->where('delivery_qc_status_id','!=',1)->orWhereNull('delivery_qc_status_id');

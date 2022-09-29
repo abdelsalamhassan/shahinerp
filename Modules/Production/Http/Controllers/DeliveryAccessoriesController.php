@@ -26,7 +26,6 @@ class DeliveryAccessoriesController extends Controller
         return view('production::index');
     }
 
-
     public function create()
     {
         return view('production::create');
@@ -76,7 +75,6 @@ class DeliveryAccessoriesController extends Controller
         }
 
     }
-
 
     public function show($id)
     {
