@@ -421,7 +421,7 @@ class PiecesController extends Controller
         switch ($request->action){
             case 'preparation':
 
-                if (!Auth::user()->hasPermission('PreparationQC', 'Update')) {
+                if (!Auth::user()->hasPermission('Preparation QC', 'Update')) {
                     abort(403);
                 }
                 if($piece->preparation_date){
@@ -634,6 +634,7 @@ class PiecesController extends Controller
 
     public function completeAccessoryQCAction(Request $request)
     {
+
         $request->validate([
             'delivery_item_id' =>
                 [
@@ -662,6 +663,9 @@ class PiecesController extends Controller
         $retrieve_item      = DB::table('accessory_retrieves')->where('retrieve_id' ,$request->accessory_status_id)->where('accessory_id',$request->retrieve_item_id)->first();
 
         if ($delivery_item){
+            if (!Auth::user()->hasPermission('Delivery QC', 'Update')) {
+                abort(403);
+            }
             DB::beginTransaction();
             try {
                 DB::table('delivery_accessories')->where('delivery_id' ,$request->accessory_status_id)->where('accessory_id',$request->delivery_item_id)
@@ -674,6 +678,9 @@ class PiecesController extends Controller
             } catch (\Exception $ex) { DB::rollBack(); }
         }
         elseif ($retrieve_item){
+            if (!Auth::user()->hasPermission('Return QC', 'Update')) {
+                abort(403);
+            }
             DB::beginTransaction();
             try {
              DB::table('accessory_retrieves')->where('retrieve_id' ,$request->accessory_status_id)->where('accessory_id',$request->retrieve_item_id)

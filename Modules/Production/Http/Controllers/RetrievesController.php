@@ -28,7 +28,7 @@ class RetrievesController extends Controller
      */
     public function index()
     {
-        if (!Auth::user()->hasPermission('Retrieve Files', 'Read')) {
+        if (!Auth::user()->hasPermission('Return', 'Read')) {
             abort(403);
         }
         $pageTitle= __('production::production.retrieves');
@@ -48,7 +48,7 @@ class RetrievesController extends Controller
      */
     public function store(Request $request)
     {
-        if (!Auth::user()->hasPermission('Retrieve Files', 'Create')) {
+        if (!Auth::user()->hasPermission('Return ', 'Create')) {
             abort(403);
         }
         $request->validate([
@@ -114,7 +114,7 @@ class RetrievesController extends Controller
 
     public function downloadFile(Retrieve $file)
     {
-        if (!Auth::user()->hasPermission('Retrieve Files', 'Read')) {
+        if (!Auth::user()->hasPermission('Return', 'Read')) {
             abort(403);
         }
         $path = storage_path('app/'.$file->file_path,$file->retrieve_file_name);
@@ -130,7 +130,7 @@ class RetrievesController extends Controller
      */
     public function edit(Retrieve $retrieve)
     {
-        if (!Auth::user()->hasPermission('Retrieve Files', 'Update')) {
+        if (!Auth::user()->hasPermission('Return', 'Update')) {
             abort(403);
         }
         if($retrieve->saved_at){
@@ -151,7 +151,7 @@ class RetrievesController extends Controller
      */
     public function update(Request $request, Retrieve $retrieve)
     {
-        if (!Auth::user()->hasPermission('Retrieve Files', 'Update')) {
+        if (!Auth::user()->hasPermission('Return', 'Update')) {
             abort(403);
         }
 
@@ -231,7 +231,7 @@ class RetrievesController extends Controller
      */
     public function destroy(Retrieve $retrieve)
     {
-        if (!Auth::user()->hasPermission('Retrieve Files', 'Delete')) {
+        if (!Auth::user()->hasPermission('Return', 'Delete')) {
             abort(403);
         }
         if($retrieve->saved_at){
@@ -252,6 +252,9 @@ class RetrievesController extends Controller
     public function completedSaved(Request $request,Retrieve $retrieve)
     {
 
+        if (!Auth::user()->hasPermission('Return ', 'Create')) {
+            abort(403);
+        }
         $request->validate([
             'notes' => 'nullable|string'
         ]);

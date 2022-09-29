@@ -33,7 +33,9 @@ class DeliveryAccessoriesController extends Controller
 
     public function store(Request $request, Delivery $delivery)
     {
-
+        if ( !Auth::user()->hasPermission('Delivery Accessory', 'Create')) {
+            abort(403);
+        }
         $request->validate([
             'item_metal_id' => Rule::exists(MetalOut::class, 'id'),
             'item_non_metal_id' => Rule::exists(NonMetalOut::class, 'id'),
@@ -55,7 +57,7 @@ class DeliveryAccessoriesController extends Controller
                     'item_type' => 'Metal'
                 ]
             );
-            return back()->with(['success_msg' => 'Item Added Sucessfully']);
+            return back()->with(['success_msg' => 'Item Added Successfully']);
 
         } elseif ($request->content_type == 'nonMetal') {
 
@@ -71,7 +73,7 @@ class DeliveryAccessoriesController extends Controller
                     'item_type' => 'Non Metal'
                 ]
             );
-            return back()->with(['success_msg' => 'Item Added Sucessfully']);
+            return back()->with(['success_msg' => 'Item Added Successfully']);
         }
 
     }
@@ -97,7 +99,9 @@ class DeliveryAccessoriesController extends Controller
     public function destroy(Delivery $delivery, $id, $type)
     {
 
-
+        if ( !Auth::user()->hasPermission('Delivery Accessory', 'Delete')) {
+            abort(403);
+        }
         if ($delivery->created_by != Auth()->id()) {
             return back()->withErrors(['error' => ' you Cannot delete this item in this delivery']);
         } else if ($delivery->saved_at) {
