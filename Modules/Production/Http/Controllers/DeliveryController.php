@@ -235,8 +235,8 @@ class DeliveryController extends Controller
     {
         //$delivery->load('pieces.mark','job.contract');
         $delivery = Delivery::all();
-        $peiceDeliverd = Piece::where('delivery_qc_status_id','=',1)->get();
-        //dd( $peiceDeliverd);
+        $peiceDeliverd = Piece::where('delivery_qc_status_id','=',1)->where($delivery->deliveries()->with('id'))->get();
+        dd( $peiceDeliverd);
         return view('production::deliveries.printDelivery' , compact('delivery' ,'peiceDeliverd'));
     }
 
