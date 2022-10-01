@@ -294,11 +294,12 @@ class StoreItemIssueController extends Controller
     }
 
     public function uploadIssueAttachment(Request $request, StoreItemIssue $storeItemIssue){
+
         if(!Auth::user()->hasPermission('Store Issues','Update')){
             abort(403);
         }
         $request->validate([
-            'add_issue_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:20480'
+            'add_issue_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:4096'
         ]);
 
         if($storeItemIssue->issue_attachment){
