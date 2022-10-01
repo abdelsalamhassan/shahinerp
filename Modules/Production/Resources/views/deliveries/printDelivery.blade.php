@@ -96,13 +96,13 @@
           <td align="center">Remarks</td>
         </tr>
         <tr>
-          @foreach ($peiceDeliverd as $item)
+          @foreach ($deliveryPieces as $item)
               
           
           <td style="height: 20px" align="center">{{$item->id}}</td>
           <td style="height: 20px" align="center">{{$item->mark->name}}</td>
           <td style="height: 20px" align="center">Profile Name:{{$item->mark->profileName->name}} Profile Size:{{$item->mark->profileSize->name}}</td>
-          <td style="height: 20px" align="center">..</td>
+          <td style="height: 20px" align="center">{{$item->count()}}</td>
           <td style="height: 20px" align="center">{{$item->mark->weight}}</td>
           <td style="height: 20px" align="center">{{$item->weight_noload}}</td>
           <td style="height: 20px" align="center">{{$item->mark->building->name}}</td>
@@ -111,9 +111,9 @@
         @endforeach
         <tr>
           <td colspan="3" align="center"><strong> TOTAL QTY WEIGHT</strong></td>
-          <td align="center">17</td>
+          <td align="center">{{$deliveryPieces->sum($deliveryPieces->count())}}</td>
           <td></td>
-          <td align="center">19245.19</td>
+          <td align="center">{{ $deliveryPieces->sum('mark.weight')}}</td>
           <td></td>
         </tr>
       </table>
