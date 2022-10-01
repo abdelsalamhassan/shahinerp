@@ -48,6 +48,7 @@ class TeklaFilesController extends Controller
      */
     public function store(Request $request)
     {
+//        dd($request->all());
         if (!Auth::user()->hasPermission('Tekla Files', 'Create')) {
             abort(403);
         }
@@ -81,7 +82,6 @@ class TeklaFilesController extends Controller
                 'created_by'    => auth()->id(),
             ]);
 
-
             $zone = Zone::where([
                 ['job_id', '=', $job->id],
                 ['name'  , '=', $request->zone_name],
@@ -90,6 +90,7 @@ class TeklaFilesController extends Controller
                 'name'          => $request->zone_name,
                 'created_by'    => auth()->id()
             ]);
+
             $building = Building::where([
                 ['zone_id', '=', $zone->id],
                 ['name'   , '=', $request->building_name],
@@ -100,6 +101,7 @@ class TeklaFilesController extends Controller
             ]);
 
             $fileExists = TeklaFile::where('building_id',$building->id)->latest()->first();
+
             if($fileExists){
                 throw new \Exception("Building assembly list has been uploaded before");
             }

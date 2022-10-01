@@ -75,7 +75,7 @@
 
 
                                             <td>
-                                                <a href="{{route('pieceMarks.edit',['id'=>$mark->id])}}">
+                                                <a href="{{route('pieceMarks.edit',$mark->id)}}">
                                                     <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-pencil"></i>
                                                     </button>

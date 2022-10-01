@@ -58,13 +58,6 @@
                                                 <label class="control-label mb-10 text-left">{{__('Weight (KG/Piece)')}}</label>
                                                 <input id="weight" name="weight" type="number" min="0.01" step="0.01" class="form-control input-sm" value="{{ old('weight') }}" required>
                                             </div>
-                                            {{-- <div class="form-group col-md-3">
-                                                <div class="form-actions">
-                                                    <div class="form-group mt-30 mr-30">
-                                                        <button type="submit" class="btn btn-primary btn-icon btn-icon-anim"><span> Add New Piece Mark</span> </button>
-                                                    </div>
-                                                </div>
-                                            </div> --}}
 
                                             <div class="form-group  mt-30 mr-30 ">
                                                 <label class="control-label text-right block pull-left">
@@ -86,10 +79,21 @@
                                                     </ul>
                                                 </label>
                                             </div>
+
                                         </div>
                                         <div class="row">
-                                            <div class="form-group col-md-3">
-                                                <div class="form-group mt-30 mr-30">
+                                            <div class="form-group  mt-25 mr-30 ">
+                                                <label class="control-label text-right block pull-left">
+                                                    <ul>
+                                                        <li class="list-group-item node-permissions_treeview">
+                                                            <input name="is_fitup" type="checkbox" value="1">
+                                                            {{ __('Need Fit-Up') }}
+                                                        </li>
+                                                    </ul>
+                                                </label>
+                                            </div>
+                                            <div class="form-group  col-md-3">
+                                                <div class="form-group mt-5 mr-30">
                                                 <button type="submit"  class="btn btn-primary btn-icon btn-icon-anim">Add New Piece Mark</button>
                                                 </div>
                                             </div>
