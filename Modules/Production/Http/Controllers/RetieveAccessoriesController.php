@@ -9,6 +9,7 @@ use App\Models\Store4\NonMetalOut;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Modules\Production\Entities\Retrieve;
@@ -42,6 +43,9 @@ class RetieveAccessoriesController extends Controller
     public function store(Request $request, Retrieve $retrieve)
     {
 
+        if (!Auth::user()->hasPermission('Retrieve Accessory ', 'Create') ) {
+            abort(403);
+        }
         $request->validate([
             'item_metal_id' => Rule::exists(MetalContent::class, 'id'),
             'item_non_metal_id' => Rule::exists(NonMetalContent::class, 'id'),
@@ -125,6 +129,9 @@ class RetieveAccessoriesController extends Controller
     public function destroy(Retrieve $retrieve, $id, $type)
     {
 
+        if (!Auth::user()->hasPermission('Retrieve Accessory ', 'Delete') ) {
+            abort(403);
+        }
         if ($retrieve->created_by != Auth()->id()) {
             return back()->withErrors(['error' => ' you Cannot delete this item in this delivery']);
         } else if ($retrieve->saved_at) {

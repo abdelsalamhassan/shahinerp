@@ -27,6 +27,10 @@ class PiecesRetrievesController extends Controller
      */
     public function index(Retrieve $retrieve)
     {
+
+        if ((!Auth::user()->hasPermission('Retrieve Piece ', 'Read')) || (!Auth::user()->hasPermission('Retrieve Piece ', 'Create')) ) {
+            abort(403);
+        }
         $pageTitle      = __('production::production.piecesRetrieves');
         $retrieve->load(['job.deliveries','piecesRetrieves.piece.returnQcStatus']);
         $qc_statuses    = QcStatus::all();
@@ -55,6 +59,10 @@ class PiecesRetrievesController extends Controller
      */
     public function store(Request $request ,Retrieve $retrieve)
     {
+
+        if (!Auth::user()->hasPermission('Retrieve Piece ', 'Create') ) {
+            abort(403);
+        }
         if($retrieve->saved_at){
             return back()->with(["error" => "Can't Create new PieceRetrieve for this Retrieve because This Retrieve has been Saved"]);
         }
@@ -151,6 +159,10 @@ class PiecesRetrievesController extends Controller
 
     public function getDeliveryPieces(Request $request)
     {
+
+        if (!Auth::user()->hasPermission('Retrieve Piece ', 'Read') ) {
+            abort(403);
+        }
         $request->validate([
             'deliver_id'    => 'required|integer|exists:deliveries,id'
         ]);

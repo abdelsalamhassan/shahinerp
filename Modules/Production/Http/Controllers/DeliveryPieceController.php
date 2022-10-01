@@ -14,6 +14,7 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Modules\Production\Entities\Job;
@@ -34,6 +35,9 @@ class DeliveryPieceController extends Controller
      */
     public function index(Delivery $delivery)
     {
+        if ((!Auth::user()->hasPermission('Delivery Piece', 'Read')) || (!Auth::user()->hasPermission('Delivery Piece', 'Create'))) {
+            abort(403);
+        }
         $delivery->load('job.zones','pieces.mark','job.contract');
         $pageTitle  = __('production::production.Deliveries Pieces');
 
@@ -56,6 +60,8 @@ class DeliveryPieceController extends Controller
 
         $accesories =  $delivery->metalItems->merge($delivery->nonMetalItems);
 
+//        dd($accesories);
+
 
         return view('production::deliveries.pieces' , compact('pageTitle' , 'delivery','qc_statuses','metals','nonMetals','accesories'));
     }
@@ -67,6 +73,10 @@ class DeliveryPieceController extends Controller
      */
     public function showPieces(Request $request)
     {
+        if ((!Auth::user()->hasPermission('Delivery Piece', 'Read')) || (!Auth::user()->hasPermission('Delivery Piece', 'Create'))) {
+            abort(403);
+        }
+
         $request->validate([
             'building_id'        => 'required|integer|exists:buildings,id',
         ]);
@@ -95,6 +105,9 @@ class DeliveryPieceController extends Controller
      */
     public function store(Request $request, Delivery $delivery)
     {
+        if ( !Auth::user()->hasPermission('Delivery Piece', 'Create')) {
+            abort(403);
+        }
         if($delivery->created_by!=Auth()->id()){
             return back()->withErrors(['error'=>'you Cannot add this piece in this delivery']);
         } else if($delivery->saved_at){
@@ -138,6 +151,9 @@ class DeliveryPieceController extends Controller
      */
     public function destroy(Delivery $delivery,Piece $piece)
     {
+        if ( !Auth::user()->hasPermission('Delivery Piece', 'Delete')) {
+            abort(403);
+        }
         if($delivery->created_by!=Auth()->id()){
             return back()->withErrors(['error'=>' you Cannot delete this piece in this delivery']);
         } else if($delivery->saved_at){

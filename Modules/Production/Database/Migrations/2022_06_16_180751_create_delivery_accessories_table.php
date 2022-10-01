@@ -19,11 +19,15 @@ class CreateDeliveryAccessoriesTable extends Migration
             $table->integer('accessory_id')->unsigned();
             $table->integer('issue_quantity');
             $table->string('item_type');
+            $table->integer('qc_status_id')->nullable()->default(null)->unsigned();
+            $table->integer('accessory_qc_check_by')->nullable()->unsigned();
             $table->timestamps();
             $table->softDeletes();
 
             $table->foreign('delivery_id')->references('id')->on('deliveries');
-//            $table->foreign('accessory_id')->references('id')->on('');
+            $table->foreign('qc_status_id')->references('id')->on('qc_statuses');
+            $table->foreign('accessory_qc_check_by')->references('id')->on('users');
+
         });
     }
 

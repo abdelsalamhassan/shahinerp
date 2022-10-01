@@ -32,14 +32,14 @@ class Retrieve extends Model
     {
         $database = $this->getConnection()->getDatabaseName();
         return $this->belongsToMany(MetalContent::class,$database.'.accessory_retrieves','retrieve_id','accessory_id')
-            ->withTimestamps()->withPivot(['id','retrieve_quantity','item_type'])->wherePivot('deleted_at',null)->wherePivot('item_type','Metal');
+            ->withTimestamps()->withPivot(['id','retrieve_quantity','item_type','retrieve_quantity','qc_status_id'])->wherePivot('deleted_at',null)->wherePivot('item_type','Metal');
     }
 
     public function nonMetalItems()
     {
         $database = $this->getConnection()->getDatabaseName();
         return $this->belongsToMany(NonMetalContent::class,$database.'.accessory_retrieves','retrieve_id','accessory_id')
-            ->withTimestamps()->withPivot(['id','retrieve_quantity','item_type'])->wherePivot('deleted_at',null)->wherePivot('item_type','Non Metal');
+            ->withTimestamps()->withPivot(['id','retrieve_quantity','item_type','retrieve_quantity','qc_status_id'])->wherePivot('deleted_at',null)->wherePivot('item_type','Non Metal');
     }
 
     public function job()

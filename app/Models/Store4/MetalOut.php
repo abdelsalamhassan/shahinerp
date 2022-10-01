@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
 use MichaelAChrisco\ReadOnly\ReadOnlyTrait;
 use Modules\Production\Entities\Delivery;
+use Modules\Production\Entities\QcStatus;
 
 /**
  * Class MetalOut
@@ -69,15 +70,12 @@ class MetalOut extends Model
     {
         return $this->setConnection('mysql')->belongsToMany(Delivery::class,$this->getConnection('mysql')->getDatabaseName().'.delivery_accessories','accessory_id','delivery_id')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
     }
-
-
-//
-//    public function metalContent()
+//    public function qcStatus()
 //    {
-//        return $this->belongsTo(MetalContent::class,'pro_id');
+//        return $this->setConnection('mysql')->belongsToMany(QcStatus::class,$this->getConnection('mysql')->getDatabaseName().'.delivery_accessories','accessory_id','qc_status_id')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
 //    }
-    public function metalAllocation(){
-        return $this->belongsTo(MetalAllocation::class , 'blk_id');
-    }
+
+
+
 
 }

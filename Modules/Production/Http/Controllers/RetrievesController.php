@@ -28,7 +28,7 @@ class RetrievesController extends Controller
      */
     public function index()
     {
-        if (!Auth::user()->hasPermission('Retrieve Files', 'Read')) {
+        if (!Auth::user()->hasPermission('Return', 'Read')) {
             abort(403);
         }
         $pageTitle= __('production::production.retrieves');
@@ -40,6 +40,7 @@ class RetrievesController extends Controller
         return view('production::retrieves.index',compact('pageTitle','jobs',
                                     'vehicles','vehicle_drivers','retrieves'));
     }
+
     /**
      * Store a newly created resource in storage.
      * @param Request $request
@@ -47,7 +48,7 @@ class RetrievesController extends Controller
      */
     public function store(Request $request)
     {
-        if (!Auth::user()->hasPermission('Retrieve Files', 'Create')) {
+        if (!Auth::user()->hasPermission('Return ', 'Create')) {
             abort(403);
         }
         $request->validate([
@@ -113,7 +114,7 @@ class RetrievesController extends Controller
 
     public function downloadFile(Retrieve $file)
     {
-        if (!Auth::user()->hasPermission('Retrieve Files', 'Read')) {
+        if (!Auth::user()->hasPermission('Return', 'Read')) {
             abort(403);
         }
         $path = storage_path('app/'.$file->file_path,$file->retrieve_file_name);
@@ -121,6 +122,7 @@ class RetrievesController extends Controller
         return response()->download($path);
 
     }
+
     /**
      * Show the form for editing the specified resource.
      * @param int $id
@@ -128,7 +130,7 @@ class RetrievesController extends Controller
      */
     public function edit(Retrieve $retrieve)
     {
-        if (!Auth::user()->hasPermission('Retrieve Files', 'Update')) {
+        if (!Auth::user()->hasPermission('Return', 'Update')) {
             abort(403);
         }
         if($retrieve->saved_at){
@@ -149,7 +151,7 @@ class RetrievesController extends Controller
      */
     public function update(Request $request, Retrieve $retrieve)
     {
-        if (!Auth::user()->hasPermission('Retrieve Files', 'Update')) {
+        if (!Auth::user()->hasPermission('Return', 'Update')) {
             abort(403);
         }
 
@@ -229,7 +231,7 @@ class RetrievesController extends Controller
      */
     public function destroy(Retrieve $retrieve)
     {
-        if (!Auth::user()->hasPermission('Retrieve Files', 'Delete')) {
+        if (!Auth::user()->hasPermission('Return', 'Delete')) {
             abort(403);
         }
         if($retrieve->saved_at){
@@ -250,6 +252,9 @@ class RetrievesController extends Controller
     public function completedSaved(Request $request,Retrieve $retrieve)
     {
 
+        if (!Auth::user()->hasPermission('Return ', 'Create')) {
+            abort(403);
+        }
         $request->validate([
             'notes' => 'nullable|string'
         ]);
@@ -262,6 +267,18 @@ class RetrievesController extends Controller
             return back()->with(["error" => "Retrieve has been saved already"]);
         }
 
+        if($retrieve->metalItems()->where(function($query){
+            $query->where('qc_status_id','!=',1)->orWhereNull('accessory_qc_check_by');
+        })->count())  //check column return_qc_status_id and get the count
+        {
+            return back()->withErrors(['error'=>'Accessory Items must be accepted by QC to save retrieve']);
+        }
+        if($retrieve->nonMetalItems()->where(function($query){
+            $query->where('qc_status_id','!=',1)->orWhereNull('accessory_qc_check_by');
+        })->count())  //check column return_qc_status_id and get the count
+        {
+            return back()->withErrors(['error'=>'Accessory Items  must be accepted by QC to save retrieve']);
+        }
         $retrieve->load('piecesRetrieves.piece.mark');
         $pieces = $retrieve->piecesRetrieves()->with('piece.mark')->get();
 
