@@ -1,6 +1,9 @@
 <?php
 
 namespace Modules\Production\Http\Controllers;
+use App\InventoryProject;
+use App\Models\Store4\MetalContent;
+use App\Models\Store4\NonMetalContent;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
@@ -24,13 +27,29 @@ class PiecesRetrievesController extends Controller
      */
     public function index(Retrieve $retrieve)
     {
+
+        if ((!Auth::user()->hasPermission('Retrieve Piece ', 'Read')) || (!Auth::user()->hasPermission('Retrieve Piece ', 'Create')) ) {
+            abort(403);
+        }
         $pageTitle      = __('production::production.piecesRetrieves');
         $retrieve->load(['job.deliveries','piecesRetrieves.piece.returnQcStatus']);
         $qc_statuses    = QcStatus::all();
         $pieces = $retrieve->piecesRetrieves()->with('piece.returnQcStatus','piece.mark')->get();
         $inCompleteCount= $pieces->where('piece.return_qc_status_id','!=',1)->count();
 
-        return view('production::piecesRetrieves.index',compact('pageTitle','retrieve','qc_statuses','inCompleteCount'));
+        $invProj = InventoryProject::where('project_number',str_replace(' ','', $retrieve->job->contract->Name))->first();
+
+        $metals = MetalContent::whereIn('project_number',[$invProj->id,1001])->where('count_of_pro','>',0)
+            ->doesntHave('retrieves')->has('product')->with(['product'])
+            ->whereDate('entry_date','>=',Carbon::today()->subDay(7)->toDateString())->get();
+
+        $nonMetals = NonMetalContent::whereIn('project_number',[$invProj->id,1001])->where('count_of_pro','>',0)
+            ->doesntHave('retrieves')->has('product')->with(['product'])
+            ->whereDate('entry_date','>=',Carbon::today()->subDay(7)->toDateString())->get();
+
+        $accesories =  $retrieve->metalItems->merge($retrieve->nonMetalItems);
+
+        return view('production::piecesRetrieves.index',compact('pageTitle','retrieve','qc_statuses','inCompleteCount','metals','nonMetals','accesories'));
     }
 
     /**
@@ -40,6 +59,10 @@ class PiecesRetrievesController extends Controller
      */
     public function store(Request $request ,Retrieve $retrieve)
     {
+
+        if (!Auth::user()->hasPermission('Retrieve Piece ', 'Create') ) {
+            abort(403);
+        }
         if($retrieve->saved_at){
             return back()->with(["error" => "Can't Create new PieceRetrieve for this Retrieve because This Retrieve has been Saved"]);
         }
@@ -136,6 +159,10 @@ class PiecesRetrievesController extends Controller
 
     public function getDeliveryPieces(Request $request)
     {
+
+        if (!Auth::user()->hasPermission('Retrieve Piece ', 'Read') ) {
+            abort(403);
+        }
         $request->validate([
             'deliver_id'    => 'required|integer|exists:deliveries,id'
         ]);

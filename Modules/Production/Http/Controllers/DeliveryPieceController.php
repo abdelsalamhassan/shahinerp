@@ -2,11 +2,19 @@
 
 namespace Modules\Production\Http\Controllers;
 
+use App\AccessoryStore4;
+use App\InventoryProject;
+use App\Models\AlShahin\ProductProject;
+use App\Models\Store4\MetalAllocation;
+use App\Models\Store4\MetalOut;
+use App\Models\Store4\NonMetalAllocation;
+use App\Models\Store4\NonMetalOut;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use Modules\Production\Entities\Job;
@@ -27,10 +35,35 @@ class DeliveryPieceController extends Controller
      */
     public function index(Delivery $delivery)
     {
+        if ((!Auth::user()->hasPermission('Delivery Piece', 'Read')) || (!Auth::user()->hasPermission('Delivery Piece', 'Create'))) {
+            abort(403);
+        }
         $delivery->load('job.zones','pieces.mark','job.contract');
         $pageTitle  = __('production::production.Deliveries Pieces');
+
+
+        $pageTitle  = 'Deliveries Pieces';
         $qc_statuses = QcStatus::all();
-        return view('production::deliveries.pieces' , compact('pageTitle' , 'delivery','qc_statuses'));
+        $delivery->load('job.zones','pieces.mark','job.contract','metalItems.product','nonMetalItems.product');
+        $invProj = InventoryProject::where('project_number',str_replace(' ','', $delivery->job->contract->Name))->first();
+
+//        $metals = MetalAllocation::whereIn('umber',[$invproject_nProj->id,1001])/*->where(function($query) use($invProj){
+//            $query->where('project_number'  , $invProj->id)->orWhere('project_number'  , 1001);
+//        })*/->where('count_of_pro','>',0)->whereHas('product')->with(['product'])->get();
+//        $nonMetals = NonMetalAllocation::whereIn('project_number',[$invProj->id,1001])/*->where(function($query) use($invProj){
+//            $query->where('project_number'  , $invProj->id)->orWhere('project_number'  , 1001);
+//        })*/->where('count_of_pro','>',0)->whereHas('product')->with(['product'])->get();
+////        dd($metals[0] , $nonMetals[0]);
+        $metals = MetalOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)->doesntHave('deliveries')->has('product')->with(['product'])->get();
+
+        $nonMetals = NonMetalOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)->doesntHave('deliveries')->has('product')->with(['product'])->get();
+
+        $accesories =  $delivery->metalItems->merge($delivery->nonMetalItems);
+
+//        dd($accesories);
+
+
+        return view('production::deliveries.pieces' , compact('pageTitle' , 'delivery','qc_statuses','metals','nonMetals','accesories'));
     }
 
     /**
@@ -40,6 +73,10 @@ class DeliveryPieceController extends Controller
      */
     public function showPieces(Request $request)
     {
+        if ((!Auth::user()->hasPermission('Delivery Piece', 'Read')) || (!Auth::user()->hasPermission('Delivery Piece', 'Create'))) {
+            abort(403);
+        }
+
         $request->validate([
             'building_id'        => 'required|integer|exists:buildings,id',
         ]);
@@ -68,6 +105,9 @@ class DeliveryPieceController extends Controller
      */
     public function store(Request $request, Delivery $delivery)
     {
+        if ( !Auth::user()->hasPermission('Delivery Piece', 'Create')) {
+            abort(403);
+        }
         if($delivery->created_by!=Auth()->id()){
             return back()->withErrors(['error'=>'you Cannot add this piece in this delivery']);
         } else if($delivery->saved_at){
@@ -111,6 +151,9 @@ class DeliveryPieceController extends Controller
      */
     public function destroy(Delivery $delivery,Piece $piece)
     {
+        if ( !Auth::user()->hasPermission('Delivery Piece', 'Delete')) {
+            abort(403);
+        }
         if($delivery->created_by!=Auth()->id()){
             return back()->withErrors(['error'=>' you Cannot delete this piece in this delivery']);
         } else if($delivery->saved_at){
@@ -119,7 +162,7 @@ class DeliveryPieceController extends Controller
         DB::beginTransaction();
         try {
             $delivery->pieces()->updateExistingPivot($piece->id, ['deleted_at'=>Carbon::now()->toDateTimeString()]);//detach($piece->id);
-            
+
             $piece->update([
                 'delivery_date'         => null,
                 'delivery_by'           => null

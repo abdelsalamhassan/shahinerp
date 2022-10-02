@@ -26,6 +26,9 @@ class DeliveryController extends Controller
      */
     public function index()
     {
+        if ((!Auth::user()->hasPermission('Delivery', 'Read')) || (!Auth::user()->hasPermission('Delivery', 'Create'))) {
+            abort(403);
+        }
         $pageTitle  = __('production::production.deliveries');
         $job        = Job::get();
         $vechiles   = Vehicle::get();
@@ -35,7 +38,6 @@ class DeliveryController extends Controller
         return view('production::deliveries.index' , compact('pageTitle' , 'deliveries' , 'vechiles', 'drivers' , 'job'));
     }
 
-
     /**
      * Store a newly created resource in storage.
      * @param Request $request
@@ -43,6 +45,10 @@ class DeliveryController extends Controller
      */
     public function store(Request $request)
     {
+        if (!Auth::user()->hasPermission('Delivery', 'Create')) {
+            abort(403);
+        }
+
         $request->validate([
             'delivery_date'        => 'required|date|before_or_equal:today',
             'delivery_note_number' => 'required|integer',
@@ -94,6 +100,10 @@ class DeliveryController extends Controller
      */
     public function edit($id)
     {
+        if (!Auth::user()->hasPermission('Delivery', 'Update')) {
+            abort(403);
+        }
+
         $pageTitle  =  __('production::production.Edit Delivery');
         $deliveries = Delivery::findOrFail($id);
         $vechiles   = Vehicle::get();
@@ -109,6 +119,10 @@ class DeliveryController extends Controller
 
     public function editArrival($id)
     {
+        if (!Auth::user()->hasPermission('Delivery', 'Update')) {
+            abort(403);
+        }
+
         $pageTitle  = __('production::production.Edit Arrival');
         $deliveries = Delivery::findOrFail($id);
         // if($deliveries->saved_at){
@@ -126,10 +140,12 @@ class DeliveryController extends Controller
      */
     public function update(Request $request,Delivery $deliveries)
     {
+        if (!Auth::user()->hasPermission('Delivery', 'Update')) {
+            abort(403);
+        }
         if($deliveries->saved_at){
             return redirect(route('deliveries.index'))->withErrors(['error'=>'Cannot edit saved delivery']);
         }
-
 
         if($deliveries->created_by!=Auth()->id())
         {
@@ -172,11 +188,9 @@ class DeliveryController extends Controller
 
     public function updateArrival(Request $request,Delivery $deliveries)
     {
-
-        // if($deliveries->saved_at){
-        //     return redirect(route('deliveries.index'))->withErrors(['error'=>'Cannot edit saved delivery']);
-        // }
-
+        if (!Auth::user()->hasPermission('Delivery', 'Update')) {
+            abort(403);
+        }
 
         if($deliveries->created_by!=Auth()->id())
         {
@@ -204,6 +218,9 @@ class DeliveryController extends Controller
      */
     public function destroy($id)
     {
+        if (!Auth::user()->hasPermission('Delivery', 'Delete')) {
+            abort(403);
+        }
         $deliveries=Delivery::findorFail($id);
         if($deliveries->saved_at){
             return redirect(route('deliveries.index'))->withErrors(['error'=>'Cannot delete saved delivery']);
@@ -220,11 +237,17 @@ class DeliveryController extends Controller
 
     public function downloadFile(Delivery $fileName)
     {
+        if (!Auth::user()->hasPermission('Delivery', 'Read')) {
+            abort(403);
+        }
         return Storage::download($fileName->delivery_note_file);
     }
 
     public function saveDelivery(Request $request ,  Delivery $delivery)
     {
+        if (!Auth::user()->hasPermission('Delivery', 'Create')) {
+            abort(403);
+        }
         $request->validate([
             'notes' => 'nullable|string'
         ]);
@@ -239,12 +262,23 @@ class DeliveryController extends Controller
             return back()->withErrors(['error'=>'You cannot save this delivery']);
         }
 
-
         if($delivery->pieces()->where(function($query){
             $query->where('delivery_qc_status_id','!=',1)->orWhereNull('delivery_qc_status_id');
         })->count())  //check column delivery_qc_status_id and get the count
         {
             return back()->withErrors(['error'=>'Pieces must be accepted to save delivery']);
+        }
+        if($delivery->metalItems()->where(function($query){
+            $query->where('qc_status_id','!=',1)->orWhereNull('accessory_qc_check_by');
+        })->count())  //check column delivery_qc_status_id and get the count
+        {
+            return back()->withErrors(['error'=>'Accessory Items must be accepted by QC tosave delivery']);
+        }
+        if($delivery->nonMetalItems()->where(function($query){
+            $query->where('qc_status_id','!=',1)->orWhereNull('accessory_qc_check_by');
+        })->count())  //check column delivery_qc_status_id and get the count
+        {
+            return back()->withErrors(['error'=>'Accessory Items  must be accepted by QC to save delivery']);
         }
         $dvPieces = $delivery->pieces()->with('mark')->get();  //get collection of pieces with its marks
 

@@ -3,42 +3,171 @@
 @section('pageContent')
 
     @if(!$retrieve->saved_at)
-    <!-- Form Row -->
-    <div class="row">
-        <div class="col-md-12">
-            <div class="panel panel-default card-view border-panel">
-                <div class="refresh-container">
-                    <div class="la-anim-1"></div>
+        <!-- Form Row -->
+        <div class="row">
+            <div class="col-md-12">
+                <div class="panel panel-default card-view border-panel">
+                    <div class="refresh-container">
+                        <div class="la-anim-1"></div>
+                    </div>
+                    <div class="panel-heading">
+                        <div class="pull-left">
+                            <label
+                                class="panel-title txt-dark">{{__('production::production.adding_new_piecesRetrieve')}}</label>
+                        </div>
+                        <div class="pull-right">
+                            <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1"
+                               aria-expanded="true">
+                                <i class="zmdi zmdi-chevron-down"></i>
+                                <i class="zmdi zmdi-chevron-up"></i>
+                            </a>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                    <div id="collapse_1" class="panel-wrapper collapse in">
+                        <div class="panel-body">
+                            <div class="pills-struct " id="Tab">
+                                <ul role="tablist" class="nav nav-pills nav-pills-rounded">
+                                    <li @if(!old('service_description')) class="active" @endif role="presentation"><a
+                                            aria-expanded="true" data-toggle="tab" role="tab" id="tab_add_request_item"
+                                            href="#tab_add_piece">Add Piece</a></li>
+                                    <li role="presentation" @if(old('service_description')) class="active" @endif><a
+                                            data-toggle="tab" id="tab_add_request_service" role="tab"
+                                            href="#tab_add_accessory"
+                                            aria-expanded="false">Add Accessory</a></li>
+                                </ul>
+                                <div class="tab-content">
+                                    {{-- Start Add Piece --}}
+                                    <div id="tab_add_piece"
+                                         class="tab-pane fade @if(!old('service_description')) active in @endif"
+                                         role="tabpanel">
+                                        <div class="form-wrap">
+                                            @include('production::PiecesRetrieves.add')
+                                        </div>
+                                    </div>
+
+                                    {{-- Start Add Accessory --}}
+                                    <div id="tab_add_accessory"
+                                         class="tab-pane fade @if(old('service_description')) active in @endif"
+                                         role="tabpanel" id="free_quantities_table_tab">
+                                        <div class="form-wrap">
+                                            @include('production::PiecesRetrieves.accessory')
+                                        </div>
+
+                                    </div>
+
+                                    {{--End Added Accessory --}}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
                 </div>
+            </div>
+        </div>
+        <!-- /Form Row -->
+    @endif
+
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <label class="panel-title txt-dark">{{__('production::production.adding_new_piecesRetrieve')}}</label>
-                    </div>
-                    <div class="pull-right">
-                        <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1" aria-expanded="true">
-                            <i class="zmdi zmdi-chevron-down"></i>
-                            <i class="zmdi zmdi-chevron-up"></i>
-                        </a>
+                        <h6 class="panel-title txt-dark" style="direction: ltr !important;">Items of Retrieve : <span
+                                class="text-danger bolder">{{$retrieve->return_number}}</span>, Job : <span
+                                class="text-danger bolder">{{$retrieve->job->contract->Name}}</span></h6>
                     </div>
                     <div class="clearfix"></div>
                 </div>
+                <div class="panel-wrapper collapse in">
+                    <div class="panel-body">
+                        <div class="table-wrap">
+                            <div class="table-responsive">
+                                <table id="datable_1"
+                                       class="table table-condensed table-hover table-bordered display txt-center">
+                                    <thead class="bg-primary txt-light">
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Item Description</th>
+                                        <th>Item Type</th>
+                                        <th>Issue Quantity</th>
+                                        <th>Qc Check</th>
+                                        <th style="width: 10%">Options</th>
+                                    </tr>
+                                    </thead>
 
+                                    <tbody>
+                                    @foreach($accesories as $accesory)
+                                        <tr>
+                                            <td>{{$loop->iteration}}</td>
+                                            <td>{{$accesory->product->description}}</td>
+                                            <td>{{$accesory->pivot->item_type}}</td>
+                                            <td>{{$accesory->pivot->retrieve_quantity}}</td>
+                                            <td>
+                                                @if ($accesory->pivot->qc_status_id=== null )
+                                                    @if($retrieve->return_date)
+                                                        <button data-accessory_id="{{$accesory->id}}"
+                                                                class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_accessory_qc">
+                                                            <i class="fa fa-check"></i>
+                                                        </button>
+                                                    @else
+                                                        <button
+                                                            class="btn btn-primary btn-icon-anim btn-square btn-xsm"
+                                                            disabled>
+                                                            <i class="fa fa-hourglass-half"></i>
+                                                        </button>
+                                                    @endif
+                                                @elseif ($accesory->pivot->qc_status_id== 1)
+                                                    <i class="fa fa-check-circle fa-2x text-success"
+                                                       title="QC Accepted"></i>
+                                                @elseif ($accesory->pivot->qc_status_id== 2)
+                                                    <i class="fa fa-times-circle fa-2x text-danger"
+                                                       title="QC Rejected "></i>
+                                                @elseif ($accesory->pivot->qc_status_id== 3)
+                                                    <button data-accessory_id="{{$accesory->id}}"
+                                                            class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_accessory_qc"
+                                                            title="QC put piece Onhold ">
+                                                        <i class="fa fa-pause"></i>
+                                                    </button>
+                                                @elseif ($accesory->pivot->qc_status_id == 4)
+                                                    <button data-accessory_id="{{$accesory->id}}"
+                                                            class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_accessory_qc">
+                                                        <i class="fa fa-repeat"></i>
+                                                    </button>
+                                                @endif
+                                            </td>
+                                            <td>
+                                                @if(!$retrieve->saved_at)
+                                                    <form class="inline-block frm_del_vtype" method="post"
+                                                          action="{{route('retieveAcessory.destroy',[$retrieve->id,$accesory->id,$accesory->pivot->item_type])}}">
+                                                        @csrf
+                                                        @method('DELETE')
+                                                        <button type="button"
+                                                                class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
+                                                            <i class="fa fa-trash"></i>
+                                                        </button>
+                                                    </form>
+                                                @else
+                                                    --
+                                                    {{--  <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm" disabled>--}}
+                                                    {{--  <i class="fa fa-trash"></i>--}}
+                                                    {{--  </button>--}}
+                                                @endif
+                                            </td>
 
-                <div  id="collapse_1" class="panel-wrapper collapse in">
-                    <div  class="panel-body">
-                        <div class="form-wrap" >
-
-                            @include('production::PiecesRetrieves.add')
-
+                                        </tr>
+                                    @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
                         </div>
+
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
-    <!-- /Form Row -->
-    @endif
+    <!-- /DataTable Row -->
 
     <!-- DataTable Row -->
     <div class="row">
@@ -63,7 +192,8 @@
                     <div class="panel-body">
                         <div class="table-wrap">
                             <div class="table-responsive">
-                                <table id="pieces_table" class="table table-condensed table-hover table-bordered display txt-center" >
+                                <table id="pieces_table"
+                                       class="table table-condensed table-hover table-bordered display txt-center">
                                     <thead class="bg-primary txt-light">
                                     <tr>
                                         <th>#</th>
@@ -98,54 +228,56 @@
                                             <td>{{$piecesRetrieve->piece->mark->weight}}</td>
 
 
-
-
                                             <td>
-                                                    @if ($piecesRetrieve->piece->return_qc_status_id === null)
-                                                        @if(!$retrieve->saved_at && $piecesRetrieve->piece->return_date && $piecesRetrieve->piece->return_by)
-                                                             <button data-piece_id="{{$piecesRetrieve->piece->id}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_return_qc">
-                                                                <i class="fa fa-check"></i>
-                                                             </button>
-                                                        @else
-                                                            <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
-                                                                <i class="fa fa-hourglass-half"></i>
-                                                            </button>
-                                                        @endif
-                                                    @elseif($piecesRetrieve->piece->return_qc_status_id == 1)
+                                                @if ($piecesRetrieve->piece->return_qc_status_id === null)
+                                                    @if(!$retrieve->saved_at && $piecesRetrieve->piece->return_date && $piecesRetrieve->piece->return_by)
+                                                        <button data-piece_id="{{$piecesRetrieve->piece->id}}"
+                                                                class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_return_qc">
+                                                            <i class="fa fa-check"></i>
+                                                        </button>
+                                                    @else
+                                                        <button class="btn btn-primary btn-icon-anim btn-square btn-xsm"
+                                                                disabled>
+                                                            <i class="fa fa-hourglass-half"></i>
+                                                        </button>
+                                                    @endif
+                                                @elseif($piecesRetrieve->piece->return_qc_status_id == 1)
                                                     <i class="fa fa-check-circle fa-2x text-success"
                                                        title="QC Accepted at {{$piecesRetrieve->return_qc_date}}, by {{$piecesRetrieve->piece->returnQcInspector->name}}, Notes : {{$piecesRetrieve->return_qc_note}}"></i>
 
-{{--                                                        @if(!$retrieve->saved_at && $piecesRetrieve->piece->return_by)--}}
-{{--                                                            <button data-piece_id="{{$piecesRetrieve->piece->id}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_return_qc">--}}
-{{--                                                                <i class="fa fa-check"></i>--}}
-{{--                                                            </button>--}}
-{{--                                                        @else--}}
-{{--                                                            <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>--}}
-{{--                                                                 <i class="fa fa-check-circle "></i>--}}
-{{--                                                            </button>--}}
-{{--                                                        @endif--}}
-                                                    @elseif(!$retrieve->saved_at && $piecesRetrieve->piece->return_qc_status_id == 2)
-                                                        <i class="fa fa-times-circle fa-2x text-danger"
-                                                                       title="QC Rejected at {{$piecesRetrieve->piece->return_qc_date}},
+                                                    {{--                                                        @if(!$retrieve->saved_at && $piecesRetrieve->piece->return_by)--}}
+                                                    {{--                                                            <button data-piece_id="{{$piecesRetrieve->piece->id}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_return_qc">--}}
+                                                    {{--                                                                <i class="fa fa-check"></i>--}}
+                                                    {{--                                                            </button>--}}
+                                                    {{--                                                        @else--}}
+                                                    {{--                                                            <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>--}}
+                                                    {{--                                                                 <i class="fa fa-check-circle "></i>--}}
+                                                    {{--                                                            </button>--}}
+                                                    {{--                                                        @endif--}}
+                                                @elseif(!$retrieve->saved_at && $piecesRetrieve->piece->return_qc_status_id == 2)
+                                                    <i class="fa fa-times-circle fa-2x text-danger"
+                                                       title="QC Rejected at {{$piecesRetrieve->piece->return_qc_date}},
                                                                         by {{$piecesRetrieve->piece->returnQcInspector->name}},
                                                                          Notes : {{$piecesRetrieve->piece->return_qc_note}}">
-                                                        </i>
-                                                    @elseif(!$retrieve->saved_at && $piecesRetrieve->piece->return_qc_status_id == 3)
-                                                        <button data-piece_id="{{$piecesRetrieve->piece->id}}" class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_return_qc"
+                                                    </i>
+                                                @elseif(!$retrieve->saved_at && $piecesRetrieve->piece->return_qc_status_id == 3)
+                                                    <button data-piece_id="{{$piecesRetrieve->piece->id}}"
+                                                            class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_return_qc"
                                                             title="QC put piece Onhold at {{$piecesRetrieve->piece->return_qc_date}},
                                                              by {{$piecesRetrieve->piece->returnQcInspector->name}},
                                                               Notes : {{$piecesRetrieve->piece->return_qc_note}}">
-                                                            <i class="fa fa-pause"></i>
-                                                        </button>
-                                                    @elseif(!$retrieve->saved_at && $piecesRetrieve->piece->return_qc_status_id == 4)
-                                                        <button data-piece_id="{{$piecesRetrieve->piece->id}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_return_qc"
-                                                                title="QC returned piece toa fitup t {{$piecesRetrieve->piece->return_qc_date}},
+                                                        <i class="fa fa-pause"></i>
+                                                    </button>
+                                                @elseif(!$retrieve->saved_at && $piecesRetrieve->piece->return_qc_status_id == 4)
+                                                    <button data-piece_id="{{$piecesRetrieve->piece->id}}"
+                                                            class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_return_qc"
+                                                            title="QC returned piece toa fitup t {{$piecesRetrieve->piece->return_qc_date}},
                                                                  by {{$piecesRetrieve->piece->returnQcInspector->name}},
                                                                   Notes : {{$piecesRetrieve->piece->return_qc_note}}"
-                                                                 {{$piecesRetrieve->piece->return_date ? '' : 'disabled'}}>
-                                                                <i class="fa fa-repeat"></i>
-                                                        </button>
-                                                    @endif
+                                                        {{$piecesRetrieve->piece->return_date ? '' : 'disabled'}}>
+                                                        <i class="fa fa-repeat"></i>
+                                                    </button>
+                                                @endif
                                             </td>
 
                                             <td>{{$piecesRetrieve->deliver->user->name}}</td>
@@ -153,17 +285,22 @@
                                             <td>{{$piecesRetrieve->created_at}}</td>
                                             <td>
                                                 @if(!$retrieve->saved_at)
-                                                    <form class="inline-block frm_del_vtype" method="post" action="{{route('piecesRetrieves.delete',$piecesRetrieve->id)}}">
+                                                    <form class="inline-block frm_del_vtype" method="post"
+                                                          action="{{route('piecesRetrieves.delete',$piecesRetrieve->id)}}">
                                                         @csrf
                                                         @method('DELETE')
-                                                        <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
+                                                        <button type="button"
+                                                                class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
                                                             <i class="fa fa-trash"></i>
                                                         </button>
                                                     </form>
                                                 @else
-                                                    <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm" disabled>
-                                                        <i class="fa fa-trash"></i>
-                                                    </button>
+                                                    --
+{{--                                                    <button type="button"--}}
+{{--                                                            class="btn btn-danger btn-icon-anim btn-square btn-xsm"--}}
+{{--                                                            disabled>--}}
+{{--                                                        <i class="fa fa-trash"></i>--}}
+{{--                                                    </button>--}}
                                                 @endif
                                             </td>
                                         </tr>
@@ -175,55 +312,61 @@
                         </div>
 
                         @if(!$retrieve->saved_at && !$inCompleteCount)
-                        <form action="{{ route('completedSaved',$retrieve->id) }}" method="POST">
-                            {{ csrf_field() }}
-                            {{ method_field('PATCH') }}
+                            <form action="{{ route('completedSaved',$retrieve->id) }}" method="POST">
+                                {{ csrf_field() }}
+                                {{ method_field('PATCH') }}
 
-                            <div class="row">
-                                <div class="form-group col-md-4"></div>
-                                <div class="form-group col-md-4 mt-15">
-                                    <textarea name="notes" id="notes" class="form-control" rows="3" style="resize: none;"
-                                              placeholder="{{$retrieve->notes??'Notes...'}}"  @if($retrieve->saved_at) readonly @endif>
-                                        {{$retrieve->notes}}
-                                    </textarea>
-                                </div>
-                            </div>
-
-                            <div class="row">
-                                <div class="form-group col-md-5"></div>
-                                <div class="form-group col-md-2 ml-55">
-                                   <!-- <input type="hidden" name="is_saved" value="1" /> -->
-                                    <button type="submit" class="btn btn-primary btn-icon-anim" style="margin-top: 10px;">
-                                        {{__('production::production.completedSave')}}
-                                    </button>
-                                </div>
-                            </div>
-                        </form>
-                        @elseif(!$retrieve->saved_at && $inCompleteCount>=1)
                                 <div class="row">
                                     <div class="form-group col-md-4"></div>
                                     <div class="form-group col-md-4 mt-15">
-                                        <textarea name="notes" id="notes" class="form-control" rows="3" style="resize: none;"
-                                                  placeholder="{{$retrieve->notes??'Notes...'}}"  @if($retrieve->saved_at) readonly @endif>
-                                            {{$retrieve->notes}}
-                                        </textarea>
+                                    <textarea name="notes" id="notes" class="form-control" rows="3"
+                                              style="resize: none;"
+                                              placeholder="{{$retrieve->notes??'Notes...'}}"
+                                              @if($retrieve->saved_at) readonly @endif>
+                                        {{$retrieve->notes}}
+                                    </textarea>
                                     </div>
                                 </div>
+
                                 <div class="row">
                                     <div class="form-group col-md-5"></div>
                                     <div class="form-group col-md-2 ml-55">
-                                        <button type="submit" class="btn btn-primary btn-icon-anim" style="margin-top: 10px;" disabled="disabled">
+                                        <!-- <input type="hidden" name="is_saved" value="1" /> -->
+                                        <button type="submit" class="btn btn-primary btn-icon-anim"
+                                                style="margin-top: 10px;">
                                             {{__('production::production.completedSave')}}
                                         </button>
                                     </div>
                                 </div>
-                            @elseif($retrieve->saved_at)
-                                <div class="form-group col-md-2" style="margin-top:100px">
-                                    <a href="{{route('retrieves.index')}}" class="btn btn-default btn-icon-anim mt-30">
-                                        <span>Back To Retrieve Page</span>
-                                        <i class="fa fa-ban"></i>
-                                    </a>
+                            </form>
+                        @elseif(!$retrieve->saved_at && $inCompleteCount>=1)
+                            <div class="row">
+                                <div class="form-group col-md-4"></div>
+                                <div class="form-group col-md-4 mt-15">
+                                        <textarea name="notes" id="notes" class="form-control" rows="3"
+                                                  style="resize: none;"
+                                                  placeholder="{{$retrieve->notes??'Notes...'}}"
+                                                  @if($retrieve->saved_at) readonly @endif>
+                                            {{$retrieve->notes}}
+                                        </textarea>
                                 </div>
+                            </div>
+                            <div class="row">
+                                <div class="form-group col-md-5"></div>
+                                <div class="form-group col-md-2 ml-55">
+                                    <button type="submit" class="btn btn-primary btn-icon-anim"
+                                            style="margin-top: 10px;" disabled="disabled">
+                                        {{__('production::production.completedSave')}}
+                                    </button>
+                                </div>
+                            </div>
+                        @elseif($retrieve->saved_at)
+                            <div class="form-group col-md-2" style="margin-top:100px">
+                                <a href="{{route('retrieves.index')}}" class="btn btn-default btn-icon-anim mt-30">
+                                    <span>Back To Retrieve Page</span>
+                                    <i class="fa fa-ban"></i>
+                                </a>
+                            </div>
                         @endif
                     </div>
                 </div>
@@ -232,16 +375,57 @@
     </div>
     <!-- /DataTable Row -->
 
+    <!-- //DataTable Row-->
+
 
     @include('production::pieces.qcInspectionModal')
 
 @endsection
 
+@section('addCustomScripts')
+    <script>
+
+        $('body').on('click', 'button.btn_issue_free_qty', function () {
+            var item_id = parseInt($(this).parent().find('input.hid_item_id').val());
+            var qty = parseFloat($(this).parent().find('input.hid_free_qty').val());
+            if (isNaN(item_id) || isNaN(qty) || item_id < 0.0001 || qty < 0.0001) {
+                showError('خطا', 'خطا فى بيانات أو كمية الصنف ')
+            } else {
+                $('select#item_id option').attr('disabled', true);
+                $("select#item_id option[value='" + item_id + "']").attr('disabled', false);
+                $('select#item_id').val(item_id).select2().trigger('change');
+                $('input#quantity').attr('max', qty).val(qty);
+                $('div#modal_issue_free_qty').modal();
+            }
+        });
+
+        $('.js-switch-1').each(function () {
+            new Switchery($(this)[0], {
+                color: '#7c8bc7', jackColor: '#9decff', disabled: false
+            });
+        });
+        $('.js-switch-2').each(function () {
+            new Switchery($(this)[0], {
+                color: '#7c8bc7', jackColor: '#9decff', disabled: false
+            });
+        });
+        $(document).ready(function () {
+            $('a[data-toggle="tab"]').on('show.bs.tab', function (e) {
+                localStorage.setItem('activeTab', $(e.target).attr('href'));
+            });
+            var activeTab = localStorage.getItem('activeTab');
+            if (activeTab) {
+                $('#Tab a[href="' + activeTab + '"]').tab('show');
+            }
+        });
+    </script>
+@endsection
+
 @section('addScripts')
     <script>
-        $(document).ready(function(){
+        $(document).ready(function () {
 
-            $('body').on('click','button.btn_return_qc', function () {
+            $('body').on('click', 'button.btn_return_qc', function () {
                 let actionType = '';
                 let piece_id = $(this).data('piece_id');
                 if ($(this).hasClass('btn_return_qc')) {
@@ -252,13 +436,66 @@
                 $('div#piece_qc_inspection_modal').modal();
             });
 
+            $('body').on('click', 'button.btn_accessory_qc', function () {
+                let actionType = '';
+                let accessory_id = $(this).data('accessory_id');
+                if ($(this).hasClass('btn_accessory_qc')) {
+                    actionType = 'return';
+                }
+                $('input#inscpect_item_id').val(accessory_id);
+                $('input#item_inscpect_action').val(actionType);
+                $('div#accessory_qc_inspection_modal').modal();
+
+            });
+
+            $('button#btn_submit_accessory_inspect_action').click(function () {
+
+                let dataObj = {
+                    retrieve_item_id: $('input#inscpect_item_id').val(),
+                    action: $('input#item_inscpect_action').val(),
+                    inspection: $('select#sel_inspect_item_status').val(),
+                    qc_status_notes: $('#qc_status_notes').val(),
+                    accessory_status_id: {!! $retrieve->id !!}, // id of delivery or id of retrieve
+
+                };
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{ route('accessories.completeAccessoryQCAction')}}",
+                    dataType: 'json',
+                    type: 'POST',
+                    data: dataObj,
+                    beforeSend: function () {
+                        blockElement($('div#accessory_qc_inspection_modal'));
+                    },
+                    success: function (data) {
+                        if (data.success) {
+                            showSuccess("Success", data.message);
+                            $('input#inscpect_item_id').val('');
+                            $('input#item_inscpect_action').val('');
+                            $('#item_qc_status_notes').val('');
+                            $('select#sel_inspect_item_status').val('1').trigger('change');
+                            $('div#accessory_qc_inspection_modal').modal('hide');
+
+                            window.location.reload();
+                        }
+                    },
+                    error: function () {
+                        showError('error', 'Unexpected error occurred');
+                    },
+                    complete: function () {
+                        $('div#accessory_qc_inspection_modal').unblock();
+                    }
+                });
+            });
 
             $('button#btn_submit_inspect_action').click(function () {
                 let dataObj = {
-                    id              : $('input#inscpect_piece_id').val(),
-                    action          : $('input#inscpect_action').val(),
-                    inspection      : $('select#sel_inspect_status').val(),
-                    qc_status_notes : $('#qc_status_notes').val()
+                    id: $('input#inscpect_piece_id').val(),
+                    action: $('input#inscpect_action').val(),
+                    inspection: $('select#sel_inspect_status').val(),
+                    qc_status_notes: $('#qc_status_notes').val()
                 };
                 $.ajax({
                     headers: {
@@ -293,7 +530,7 @@
             });
 
 
-            $('button.frm_del_vtype_submit').click(function(){
+            $('button.frm_del_vtype_submit').click(function () {
                 var clickedButton = $(this);
                 swal({
                     title: "هل تريد حقا حذف العنصر ؟",
@@ -304,33 +541,33 @@
                     confirmButtonText: "حذف العنصر",
                     cancelButtonText: "إلغاء",
                     closeOnConfirm: false
-                }, function(isConfirmed){
-                    if(isConfirmed){
+                }, function (isConfirmed) {
+                    if (isConfirmed) {
                         clickedButton.closest('form').submit();
-                    }else{
+                    } else {
                         return false;
                     }
                 });
             });
 
 
-            $('#frm_get_delivery_pieces').submit(function(e){
+            $('#frm_get_delivery_pieces').submit(function (e) {
                 e.preventDefault();
                 var deliver_id = $('select#deliver_id').val();
-                if(deliver_id)
+                if (deliver_id)
                     $.ajax({
                         headers: {
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },
-                        url:'{{route('delivery.pieces')}}',
+                        url: '{{route('delivery.pieces')}}',
                         dataType: 'json',
                         type: 'POST',
-                        data: {deliver_id, },
-                        beforeSend: function(){
+                        data: {deliver_id,},
+                        beforeSend: function () {
                             blockElement($('body'));
                             $('div#rtrv_pices_tbl table tbody').empty();
                         },
-                        success: function(res) {
+                        success: function (res) {
                             if (res.length) {
                                 res.forEach((element, index) => {
                                     $('div#rtrv_pices_tbl table tbody').append(`
@@ -365,14 +602,14 @@
                                 });
                                 $('input#pc_retrieve_dv_id').val(deliver_id);
                                 $('div#rtrv_pices_tbl').removeClass('hide').slideDown();
-                            }else{
-                                showWarning('Warning','There is no Pieces available to retrieve');
+                            } else {
+                                showWarning('Warning', 'There is no Pieces available to retrieve');
                             }
                         },
-                        error: function() {
-                            showError('error','Unexpected error occurred');
+                        error: function () {
+                            showError('error', 'Unexpected error occurred');
                         },
-                        complete:function(){
+                        complete: function () {
                             $('body').unblock();
                         }
                     });
@@ -380,12 +617,32 @@
 
             $('input#chk_all_pieces').click(function (e) {
                 let status = $(this).is(':checked');
-                $('input.chk_retrieve_piece').prop('checked',status)
+                $('input.chk_retrieve_piece').prop('checked', status)
             });
 
-            $('body').on('change','input.chk_retrieve_piece',function () {
+            $('body').on('change', 'input.chk_retrieve_piece', function () {
                 $('input#chk_all_pieces').prop('checked', !$('input.chk_retrieve_piece:not(:checked)').length);
             });
+
+
+            $("input[name=content_type]").change(function () {
+
+                if ($("#metal_radio").is(':checked')) {
+                    $("#metal_select").show();
+                    $("#non_metal_select").hide();
+                    $("#save_quantity").show();
+
+                } else if ($("#non_metal_radio").is(':checked')) {
+                    $("#non_metal_select").show();
+                    $("#metal_select").hide();
+                    $("#save_quantity").show();
+
+
+                }
+            });
+
+            $("input[name=content_type]:checked").trigger('change');
+
         });
 
 
