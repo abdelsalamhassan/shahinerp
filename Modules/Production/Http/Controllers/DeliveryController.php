@@ -233,13 +233,15 @@ class DeliveryController extends Controller
 
     public function printDelivery(Delivery $delivery)
     {
-        $deliveryPieces = Piece::where('delivery_qc_status_id','=',1)->where('id','=' ,$delivery->id)->get();
+        // $deliveryPieces = Piece::where('delivery_qc_status_id','=',1)->whereHas('deliveries' , function($query) use($delivery){
+        //     $query->where('id' , $delivery->id);
+        // })->get();
         //$deliveryPieces = Piece::whereHas('deliveries')->get();
         //$deliveryPieces = Delivery::whereHas('pieces.mark.name')->get();
 
 
         //dd($deliveryPieces);
-        return view('production::deliveries.printDelivery' , compact('delivery' ,'deliveryPieces'));
+        return view('production::deliveries.printDelivery' , compact('delivery')); //,'deliveryPieces'));
     }
 
     //////////////////////////////////////////////////////////////////////
