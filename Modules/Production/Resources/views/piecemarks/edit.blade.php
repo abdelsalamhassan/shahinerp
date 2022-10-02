@@ -106,8 +106,19 @@
                                                             </div>
                                                         </div>
                                                         <div class="row">
+                                                            <div class="form-group col-md-1.5 mt-30 mr-30 ">
+                                                                <label class="control-label text-right block pull-left">
+                                                                    <ul>
+                                                                        <li class="list-group-item node-permissions_treeview">
+                                                                            <input name="is_fitup" type="checkbox" value="1" @if ($mark->is_fitup) checked @endif>
+                                                                            {{ __('  Need Fit-Up') }}
+                                                                        </li>
+                                                                    </ul>
+                                                                </label>
+                                                            </div>
+
                                                             <div class="form-group col-md-3">
-                                                                <div class="form-group mt-30 mr-30">
+                                                                <div class="form-group mt-5 mr-30">
                                                                     <button type="submit"  class="btn btn-primary btn-icon btn-icon-anim">Edit Piece Mark</button>
                                                                 </div>
                                                             </div>

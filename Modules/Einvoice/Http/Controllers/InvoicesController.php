@@ -614,7 +614,7 @@ class InvoicesController extends Controller
                 'recipient' => $invoice->customer->email
             ]);
             if ($invoiceMail->save()) {
-                Mail::to($invoice->customer->email)->bcc(config('custom.userMailBCC'))->queue(new InvoiceIssued($invoice));
+                Mail::to($invoice->customer->email)->cc(Auth::user()->email)->bcc(config('custom.userMailBCC'))->queue(new InvoiceIssued($invoice));
             }
             $invoiceMail->is_successful = true;
             $invoiceMail->save();
