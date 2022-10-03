@@ -148,6 +148,10 @@
                                             <th>{{__('Galv. Receive QC')}}</th>
                                             <th>{{__('Paint')}}</th>
                                             <th>{{__('Paint QC')}}</th>
+                                            <th>{{__('Packing')}}</th>
+                                            <th>{{__('Packing QC')}}</th>
+                                            <th>{{__('Storing')}}</th>
+                                            <th>{{__('Storing QC')}}</th>
                                             <th>{{__('Shipping Received')}}</th>
                                             <th>{{__('Delivery')}}</th>
                                             <th>{{__('Delivery QC')}}</th>
@@ -496,7 +500,9 @@
                 $('td#td_status_name').text(status);
             }
             let badgeColors = [
+                // 'label-#256592',
                 'label-success',
+                // 'label-#86729E',
                 'label-warning',
                 'label-primary',
                 'label-danger',
@@ -535,6 +541,12 @@
 
                     //Painting
                     rowArray = rowArray.concat(getPaintingStatus(pieces[idx]));
+
+                    //Packing
+                    rowArray = rowArray.concat(getPackingStatus(pieces[idx]));
+
+                    //Storing
+                    rowArray = rowArray.concat(getStoringStatus(pieces[idx]));
 
                     //Shipping
                     rowArray = rowArray.concat(getShippingStatus(pieces[idx]));

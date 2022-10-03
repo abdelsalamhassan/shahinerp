@@ -217,6 +217,8 @@
             'label-primary',
             'label-danger',
             'label-default',
+            // 'label-#86729E',
+            // 'label-#256592',
             'label-info'
         ];
         $(document).ready(function () {

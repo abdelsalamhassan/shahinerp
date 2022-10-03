@@ -63,13 +63,29 @@ class CreatePiecesTable extends Migration
             $table->dateTime('galvanize_receive_qc_date')->nullable()->default(null);
             $table->text('galvanize_receive_qc_note')->nullable()->default(null);
 
-            //   *******       paint     *******  //@
+            //   *******       paint     *******  //
             $table->dateTime('paint_date')->nullable()->default(null);
             $table->integer('paint_by')->unsigned()->nullable()->default(null);
             $table->integer('paint_qc_status_id')->unsigned()->nullable()->default(null);
             $table->dateTime('paint_qc_date')->nullable()->default(null);
             $table->integer('paint_qc_by')->unsigned()->nullable()->default(null);
             $table->text('paint_qc_note')->nullable()->default(null);
+
+            //   *******       Packing     *******  //
+            $table->dateTime('packing_date')->nullable()->default(null);
+            $table->integer('packing_by')->unsigned()->nullable()->default(null);
+            $table->integer('packing_qc_status_id')->unsigned()->nullable()->default(null);
+            $table->dateTime('packing_qc_date')->nullable()->default(null);
+            $table->integer('packing_qc_by')->unsigned()->nullable()->default(null);
+            $table->text('packing_qc_note')->nullable()->default(null);
+
+            //   *******       Storing     *******  //
+            $table->dateTime('storing_date')->nullable()->default(null);
+            $table->integer('storing_by')->unsigned()->nullable()->default(null);
+            $table->integer('storing_qc_status_id')->unsigned()->nullable()->default(null);
+            $table->dateTime('storing_qc_date')->nullable()->default(null);
+            $table->integer('storing_qc_by')->unsigned()->nullable()->default(null);
+            $table->text('storing_qc_note')->nullable()->default(null);
 
             //   *******       Shipping     *******  //
             $table->dateTime('shipping_date')->nullable()->default(null);
