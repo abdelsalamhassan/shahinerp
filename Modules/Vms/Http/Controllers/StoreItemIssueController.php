@@ -299,7 +299,7 @@ class StoreItemIssueController extends Controller
             abort(403);
         }
         $request->validate([
-            'add_issue_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:4096'
+            'add_issue_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:20480'
         ]);
 
         if($storeItemIssue->issue_attachment){
