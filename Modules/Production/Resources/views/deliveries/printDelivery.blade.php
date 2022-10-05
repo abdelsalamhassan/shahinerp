@@ -96,27 +96,28 @@
           <td align="center">Remarks</td>
         </tr>
         <tr>
-          @foreach ($delivery->pieces as $item)
+          @foreach ($pieces as $item)
               
           
-          <td style="height: 20px" align="center">{{$item->id}}</td>
+          <td style="height: 20px" align="center">{{$item->iteration}}</td>
           <td style="height: 20px" align="center">{{$item->mark->name}}</td>
           <td style="height: 20px" align="center">Profile Name:{{$item->mark->profileName->name}} Profile Size:{{$item->mark->profileSize->name}}</td>
-          <td style="height: 20px" align="center">{{$item->count()}}</td>
+          <td style="height: 20px" align="center">{{$item->piece_count}}</td>
           <td style="height: 20px" align="center">{{$item->mark->weight}}</td>
-          <td style="height: 20px" align="center">{{$item->mark->weight * $item->count()}}</td>
+          <td style="height: 20px" align="center">{{$item->mark->weight * $item->piece_count}}</td>
           <td style="height: 20px" align="center">{{$item->mark->building->name}}</td>
           
         </tr>
         @endforeach
         <tr>
           <td colspan="3" align="center"><strong> TOTAL QTY WEIGHT</strong></td>
-          {{-- <td align="center">{{$delivery->pieces->sum($deliveryPieces->count())}}</td> --}}
-          <td align="center"></td>
+          {{-- <td align="center">{{$delivery->pieces->sum()}}</td> --}}
+          <td align="center">{{$pieces->sum('piece_count')}}</td>
 
-          <td></td>
-          {{-- <td align="center">{{ $deliveryPieces->sum('mark.weight')}}</td> --}}
+          {{-- @foreach($delivery->pieces as $item) --}}
           <td align="center"></td>
+          {{-- @endforeach --}}
+          <td align="center">{{$delivery->expected_weight}}</td>
           <td></td>
         </tr>
       </table>
@@ -132,7 +133,7 @@
       <table style="width:100%" align="center">
         <tr>
           <td  align="center" style="width: 165px;">Name of QC</td>
-          <td  align="center" style="width: 337px;"></td>
+          <td  align="center" style="width: 337px;">{{$delivery->user->name}}</td>
           <td  align="center" style="width: 165px;"><strong>Store Keeper</strong></td>
           <td  align="center" rowspan="2" colspan="2" valign="bottom">STORE MANAGER</td>
         </tr>
