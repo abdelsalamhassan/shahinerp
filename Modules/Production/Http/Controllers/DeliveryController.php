@@ -239,7 +239,7 @@ class DeliveryController extends Controller
        })->with('mark.building', 'mark.profileName', 'mark.profileSize' ,'deliveryQcInspector', 'deliveryUser')
         ->select(DB::raw('count(*) as piece_count, mark_id , delivery_qc_by , delivery_by'))->groupBy('mark_id') 
         ->get();  
-        //dd($pieces); 
+         
                                                                                  
         
         return view('production::deliveries.printDelivery' , compact('delivery' , 'pieces'));
