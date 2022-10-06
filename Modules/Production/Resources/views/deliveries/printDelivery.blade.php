@@ -44,7 +44,7 @@
           <td align="right" colspan="5">Document:AMI-STR-FM-006</td>
         </tr>
         <tr>
-          <td align="left" ><strong>Surpersedes:21-06-2017</strong></td>
+          <td align="left" ><strong>Surpersedes:{{$delivery->delivery_date}}</strong></td>
           <td align="center">Effective: 02-02-2021</td>
           <td align="right">Revision: 01</td>
         </tr>
@@ -56,13 +56,13 @@
       <table style="width:100%" align="center">
         <tr>
           <td style="width:160px;" >Client Name :</td>
-          <td style="width: 500px;"><strong> SAIPEM SNAMPROGETTI SAUDI ARABIA CO.LTD)</strong></td>
+          <td style="width: 500px;"><strong> {{$delivery->job->contract->customer->Name}}</strong></td>
           <td class="table1">Date:</td>
-          <td align="center">11-Aug-22:</td>
+          <td align="center">{{$delivery->created_at}}</td>
         </tr>
         <tr>
           <td>AMI Job No.:</td>
-          <td>103 20 0309 H</td>
+          <td>{{$delivery->job->contract->Name}}</td>
           <td>D/L No.</td>
           <td align="center">09485 & 09486</td>
         </tr>
@@ -73,7 +73,7 @@
               <tr class="t">
                 <td align="center" style="border-top:0px; border-left:0px; border-bottom:0px; border-right:1px solid black;" class="t">AGC-162</td>
                 <td align="center" style="border-top:0px; border-left:0px; border-bottom:0px;border-right:1px solid black;" class="t">VECHICLE</td>
-                <td align="center" style="border:0px;" class="t">2398 JRA</td>
+                <td align="center" style="border:0px;" class="t">{{$delivery->vehicle->plate_number}}</td>
               </tr>
             </table>
           </td>
@@ -99,7 +99,7 @@
           @foreach ($pieces as $item)
               
           
-          <td style="height: 20px" align="center">{{$item->iteration}}</td>
+          <td style="height: 20px" align="center">{{$loop->iteration}}</td>
           <td style="height: 20px" align="center">{{$item->mark->name}}</td>
           <td style="height: 20px" align="center">Profile Name:{{$item->mark->profileName->name}} Profile Size:{{$item->mark->profileSize->name}}</td>
           <td style="height: 20px" align="center">{{$item->piece_count}}</td>
@@ -111,12 +111,12 @@
         @endforeach
         <tr>
           <td colspan="3" align="center"><strong> TOTAL QTY WEIGHT</strong></td>
-          {{-- <td align="center">{{$delivery->pieces->sum()}}</td> --}}
+         
           <td align="center">{{$pieces->sum('piece_count')}}</td>
 
-          {{-- @foreach($delivery->pieces as $item) --}}
+
           <td align="center"></td>
-          {{-- @endforeach --}}
+          
           <td align="center">{{$delivery->expected_weight}}</td>
           <td></td>
         </tr>
@@ -133,12 +133,12 @@
       <table style="width:100%" align="center">
         <tr>
           <td  align="center" style="width: 165px;">Name of QC</td>
-          <td  align="center" style="width: 337px;">{{$delivery->user->name}}</td>
+          <td  align="center" style="width: 337px;">{{$item->deliveryQcInspector->name}}</td>
           <td  align="center" style="width: 165px;"><strong>Store Keeper</strong></td>
-          <td  align="center" rowspan="2" colspan="2" valign="bottom">STORE MANAGER</td>
+          <td  align="center" rowspan="2" colspan="2" valign="bottom">STORE MANAGER-{{$item->deliveryUser->name}}</td>
         </tr>
         <tr>
-          <td  align="center" style="height: 100px">Signature of QC</td>
+          <td  align="center" style="height: 50px">Signature of QC</td>
           <td  align="center"></td>
           <td  align="center"></td>
         </tr>

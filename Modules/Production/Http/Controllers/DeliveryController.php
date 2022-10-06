@@ -235,21 +235,13 @@ class DeliveryController extends Controller
     { 
        $deliveryPieces = Piece::where('delivery_qc_status_id','=',1)->get();
        $pieces = Piece::whereHas('deliveries', function ($q) use ($delivery) {
-        $q->where('delivery_id', $delivery->id);
-    })->with('mark.building', 'mark.profileName', 'mark.profileSize')
-        ->select(DB::raw('count(*) as piece_count, mark_id'))->groupBy('mark_id')
-        ->get();
-        //dd($pieces);
-
-        //$sum_total_weight = $delivery->expected_weight;
-       
-        //$deliveryPieces = Piece::whereHas('deliveries')->get();
-        //$deliveryPieces = Delivery::whereHas('pieces.mark.name')->get();
-
-        // $pieces = Piece::whereHas('deliveries' , )
-        //dd($deliveryPieces);
+       $q->where('delivery_id', $delivery->id);
+       })->with('mark.building', 'mark.profileName', 'mark.profileSize' ,'deliveryQcInspector', 'deliveryUser')
+        ->select(DB::raw('count(*) as piece_count, mark_id , delivery_qc_by , delivery_by'))->groupBy('mark_id') 
+        ->get();  
+        //dd($pieces); 
+                                                                                 
         
-
         return view('production::deliveries.printDelivery' , compact('delivery' , 'pieces'));
         
     }
