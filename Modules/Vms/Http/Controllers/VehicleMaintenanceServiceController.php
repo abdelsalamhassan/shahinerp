@@ -86,7 +86,7 @@ class VehicleMaintenanceServiceController extends Controller
             'invoice_service_id'    => 'required|integer|exists:purchase_invoice_services,id',
             'vehicle_id'            => 'nullable|integer|exists:vehicles,id',
             'quantity'              => 'required|integer|min:1',
-            'service_attachment'    => 'sometimes|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
+            'service_attachment'    => 'sometimes|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:20480',
             'service_notes'         => 'string|nullable'
 //            'purchase_requester_id' => 'required|integer|exists:store_purchase_requesters,id',
 //            'supplier_id'           => 'required|integer|exists:store_suppliers,id',
@@ -150,7 +150,7 @@ class VehicleMaintenanceServiceController extends Controller
             'invoice_service_id'    => 'required|integer|exists:purchase_invoice_services,id',
             'job_order_id'          => 'required|integer|exists:vehicle_maintenance_job_orders,id',
             'vehicle_id'            => 'integer|exists:vehicles,id',
-            'service_attachment'    => 'sometimes|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
+            'service_attachment'    => 'sometimes|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:20480',
             'service_notes'         => 'string|nullable'
         ]);
 
@@ -198,7 +198,7 @@ class VehicleMaintenanceServiceController extends Controller
             abort(403);
         }
         $request->validate([
-            'add_service_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048'
+            'add_service_attachment' => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:20480'
         ]);
 
         if($maintenanceService->service_attachment){

@@ -4,27 +4,18 @@
         <div class="form-group col-md-4">
             <label class="control-label mb-10 text-left">{{__('production::production.select_deliver')}}</label>
             <select name="deliver_id" id="deliver_id" class="select2" required>
-
                 @forelse($retrieve->job->deliveries as $deliver)
-
                     <option value="{{$deliver->id}}"
-
-                            @if($deliver->id == old('deliver_id'))
-
-                            selected
-                            @endif>
-
-                        {{$deliver->delivery_note_number }}
-
+                            @if($deliver->id == old('deliver_id')) selected @endif> {{$deliver->delivery_note_number }}
                     </option>
                 @empty
                 @endforelse
             </select>
         </div>
-        <div class="form-group col-md-2" >
-           <button type="submit" id="btnView" class="btn btn-success btn-icon-anim mt-30">
-                   <span>{{__('production::production.view_pieces_details')}}</span>
-          </button>
+        <div class="form-group col-md-2">
+            <button type="submit" id="btnView" class="btn btn-success btn-icon-anim mt-30">
+                <span>{{__('production::production.view_pieces_details')}}</span>
+            </button>
         </div>
         <div class="form-group col-md-2" style="margin-right: -110px">
             <a href="{{route('retrieves.index')}}" class="btn btn-default btn-icon-anim mt-30">

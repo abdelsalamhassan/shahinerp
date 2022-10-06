@@ -15,9 +15,6 @@
         <div class="form-group col-md-4">
             <label class="control-label mb-10 text-left">{{__('production::production.Select Building')}}</label>
             <select  class="select2" required name="building_id" id="building_id">
-             {{-- @foreach ($delivery->job->zones->first()->buildings as $building)
-                <option value="{{$building->id}}">{{$building->name}}</option>
-            @endforeach --}}
             </select>
         </div>
         <div class="form-group col-md-2">

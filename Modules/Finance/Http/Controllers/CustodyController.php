@@ -111,7 +111,7 @@ class CustodyController extends Controller
            'custody_date'               => 'required|date|before:tomorrow',
            'total_price'                => 'nullable', // required sometimes
            'custody_attachment'         => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:6144',
-           'pr_attachment'              => 'sometimes|required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
+           'pr_attachment'              => 'sometimes|required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:20480',
            'custody_notes'              => 'string|nullable',
        ]);
 
@@ -171,7 +171,7 @@ class CustodyController extends Controller
            'purchase_request_number'  => 'sometimes|required',
            'invoice_date'             => 'required|date|before:tomorrow',
            'supplier'                 => 'required|string',
-           'invoice_attachment'       => 'sometimes|required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:2048',
+           'invoice_attachment'       => 'sometimes|required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:20480',
            'invoice_notes'            => 'string|nullable',
        ]);
         $custodyInvoice = new CustodyInvoice();

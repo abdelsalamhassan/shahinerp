@@ -40,12 +40,15 @@
 
 
     //pieces delivered
+    'Deliveries Pieces'     => 'Deliveries Pieces',
     'Pieces Deliveried'     => 'Pieces Deliveried',
     'Select Zone'           => 'Select Zone',
     'Select Building'       => 'Select Building',
     'Show'                  => 'Show',
-
-    //table of pieces
+    'Items of delivery'     => 'Items of delivery',
+    'for Job'               => 'for Job',              
+             
+     //table of pieces
     'Code'                  => 'Code',
     'Mark Name'             => 'Mark Name',
     'Profile'               => 'Profile',
