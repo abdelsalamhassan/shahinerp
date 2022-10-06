@@ -70,6 +70,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
    // Route::put('/retrieves/{file}/upload','RetrievesController@uploadFile')->name('retrieves.upload');
     Route::get('/retrieves/{file}/download','RetrievesController@downloadFile')->name('retrieves.download');
     Route::patch('retrieves/save/{retrieve}','RetrievesController@completedSaved')->name('completedSaved');
+    Route::get('retrieves/{retrieve}/print','RetrievesController@print')->name('print');
     //</editor-fold>
 
     /* PiecesRetrieves */

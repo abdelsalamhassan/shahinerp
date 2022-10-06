@@ -74,7 +74,7 @@
     'remove_element' => 'Element will be completely Removed',
     'job_name' => 'Job Name',
     'customer_name' => 'Customer Name',
-    'Vehicle_plate' => 'Vehicle Plate',
+    'vehicle_plate' => 'Vehicle Plate',
     'driver_name' => 'Driver Name',
     'status' => 'Status of Retrieve',
     'opened' => 'Opened',
@@ -84,6 +84,14 @@
     'delivery_number' => 'Delivery Number',
     'completedSave' => 'CompletedSave',
     'cancel' => 'Cancel',
+    'company' => 'Company',
+    'prepared_by' => 'Prepared By',
+    'reviewed&approved_by' => 'Reviewed & Approved By',
+    'qc_inspector' => 'Q.C Inspector',
+    'name_of_qc' => 'Name OF Q.C',
+    'signature_of_qc' => 'Signature OF Q.C',
+    'name&signature' => 'Name & Signature',
+
 
     //Retrieve
     'retrieves' => 'Retrieves',

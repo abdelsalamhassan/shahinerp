@@ -95,7 +95,7 @@
 
                     <div class="form-group col-md-2">
                         <button type="submit" class="btn btn-primary btn-icon-anim mt-30">
-                            <span>{{__('production::production.add_piecesRetrieve')}}Add PiecesRetrieve</span>
+                            <span>{{__('production::production.add_piecesRetrieve')}}</span>
                         </button>
                     </div>
                 </div>
