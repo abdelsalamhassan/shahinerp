@@ -316,7 +316,13 @@
             if (piece.packing_date) {
                 fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
                    title="Completed At ${piece.packing_date} By: ${piece.packing_user.name}"></i>`)
-            } else if ((piece.galvanize_receive_qc_status_id == 1 || (piece.welding_qc_status_id == 1) && !piece.mark.is_galvanized) && !piece.paint_date) {
+            }else if (
+                (
+                    (piece.mark.is_painted && piece.paint_qc_status_id == 1) ||
+                    (piece.mark.is_galvanized && piece.galvanize_receive_qc_status_id == 1 && !piece.mark.is_painted) ||
+                    (piece.welding_qc_date && (!piece.mark.is_galvanized) && (!piece.mark.is_painted))
+                ) && !piece.packing_date
+            ) {
                 fieldsArr.push(`
                     <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_packing_complete">
                         <i class="fa fa-check"></i>
@@ -368,7 +374,7 @@
             if (piece.storing_date) {
                 fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
                    title="Completed At ${piece.storing_date} By: ${piece.storing_user.name}"></i>`)
-            } else if ((piece.galvanize_receive_qc_status_id == 1 || (piece.welding_qc_status_id == 1) && !piece.mark.is_galvanized) && !piece.paint_date && !piece.packing_date) {
+            } else if ((piece.galvanize_receive_qc_status_id == 1 || (piece.welding_qc_status_id == 1) && !piece.mark.is_galvanized) && !piece.paint_date && !piece.storing_date) {
                 fieldsArr.push(`
                     <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_storing_complete">
                         <i class="fa fa-check"></i>
@@ -620,6 +626,10 @@
                 actionType = 'galvanization_receive';
             } else if ($(this).hasClass('btn_paint_qc')) {
                 actionType = 'paint';
+            } else if ($(this).hasClass('btn_packing_qc')) {
+                actionType = 'packing';
+            } else if ($(this).hasClass('btn_storing_qc')) {
+                actionType = 'storing';
             } else if ($(this).hasClass('btn_delivery_qc')) {
                 actionType = 'delivery';
             } else if ($(this).hasClass('btn_return_qc')) {

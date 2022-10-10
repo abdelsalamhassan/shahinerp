@@ -128,19 +128,31 @@ class CreatePiecesTable extends Migration
             $table->foreign('fit_up_area_id')->references('id')->on('areas');
             $table->foreign('fit_up_qc_status_id')->references('id')->on('qc_statuses');
             $table->foreign('fit_up_qc_by')->references('id')->on('users');
+
             $table->foreign('welding_by')->references('id')->on('users');
             $table->foreign('welding_area_id')->references('id')->on('areas');
             $table->foreign('welding_qc_status_id')->references('id')->on('qc_statuses');
             $table->foreign('welding_qc_by')->references('id')->on('users');
+
             $table->foreign('galvanize_send_by')->references('id')->on('users');
             $table->foreign('galvanize_send_qc_status_id')->references('id')->on('qc_statuses');
             $table->foreign('galvanize_send_qc_by')->references('id')->on('users');
             $table->foreign('galvanize_receive_by')->references('id')->on('users');
             $table->foreign('galvanize_receive_qc_status_id')->references('id')->on('qc_statuses');
             $table->foreign('galvanize_receive_qc_by')->references('id')->on('users');
+
             $table->foreign('paint_by')->references('id')->on('users');
             $table->foreign('paint_qc_status_id')->references('id')->on('qc_statuses');
             $table->foreign('paint_qc_by')->references('id')->on('users');
+
+            $table->foreign('packing_by')->references('id')->on('users');
+            $table->foreign('packing_qc_status_id')->references('id')->on('qc_statuses');
+            $table->foreign('packing_qc_by')->references('id')->on('users');
+
+            $table->foreign('storing_by')->references('id')->on('users');
+            $table->foreign('storing_qc_status_id')->references('id')->on('qc_statuses');
+            $table->foreign('storing_qc_by')->references('id')->on('users');
+
             $table->foreign('shipping_by')->references('id')->on('users');
             $table->foreign('delivery_by')->references('id')->on('users');
 //            $table->foreign('delivery_vehicle')->references('id')->on('vehicles');

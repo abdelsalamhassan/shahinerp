@@ -500,9 +500,7 @@
                 $('td#td_status_name').text(status);
             }
             let badgeColors = [
-                // 'label-#256592',
                 'label-success',
-                // 'label-#86729E',
                 'label-warning',
                 'label-primary',
                 'label-danger',
