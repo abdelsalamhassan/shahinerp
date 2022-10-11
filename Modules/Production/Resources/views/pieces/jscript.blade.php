@@ -316,17 +316,6 @@
             if (piece.packing_date) {
                 fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
                    title="Completed At ${piece.packing_date} By: ${piece.packing_user.name}"></i>`)
-            }else if (
-                (
-                    (piece.mark.is_painted && piece.paint_qc_status_id == 1) ||
-                    (piece.mark.is_galvanized && piece.galvanize_receive_qc_status_id == 1 && !piece.mark.is_painted) ||
-                    (piece.welding_qc_date && (!piece.mark.is_galvanized) && (!piece.mark.is_painted))
-                ) && !piece.packing_date
-            ) {
-                fieldsArr.push(`
-                    <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_packing_complete">
-                        <i class="fa fa-check"></i>
-                    </button>`)
             } else {
                 fieldsArr.push(`
                     <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
@@ -374,12 +363,12 @@
             if (piece.storing_date) {
                 fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
                    title="Completed At ${piece.storing_date} By: ${piece.storing_user.name}"></i>`)
-            } else if ((piece.galvanize_receive_qc_status_id == 1 || (piece.welding_qc_status_id == 1) && !piece.mark.is_galvanized) && !piece.paint_date && !piece.storing_date) {
+            }/* else if ((piece.galvanize_receive_qc_status_id == 1 || (piece.welding_qc_status_id == 1) && !piece.mark.is_galvanized) && !piece.paint_date && !piece.storing_date) {
                 fieldsArr.push(`
                     <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_storing_complete">
                         <i class="fa fa-check"></i>
                     </button>`)
-            } else {
+            }*/ else {
                 fieldsArr.push(`
                     <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
                         <i class="fa fa-hourglass-half"></i>
@@ -428,9 +417,9 @@
                    title="Shipping received At ${piece.shipping_date} By: ${piece.shipping_user.name}"></i>`)
         } else if (
             (
-                (piece.mark.is_painted && piece.paint_qc_status_id == 1) ||
-                (piece.mark.is_galvanized && piece.galvanize_receive_qc_status_id == 1 && !piece.mark.is_painted) ||
-                (piece.welding_qc_date && (!piece.mark.is_galvanized) && (!piece.mark.is_painted))
+                (piece.storing_qc_status_id == 1)
+                // || (piece.mark.is_galvanized && piece.galvanize_receive_qc_status_id == 1 && !piece.mark.is_painted) ||
+                // (piece.welding_qc_date && (!piece.mark.is_galvanized) && (!piece.mark.is_painted))
             ) && !piece.shipping_date
         ) {
             fieldsArr.push(`

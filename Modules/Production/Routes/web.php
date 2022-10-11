@@ -136,7 +136,26 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
 
     Route::post('/accessories/completeAccessoryQCAction','PiecesController@completeAccessoryQCAction')->name('accessories.completeAccessoryQCAction');
 //    Route::post('/quantities/getItem/', 'DeliveryAccessoriesController@getQuantityByItem')->name('quantity.byItem');
+        /* Packing*/
+    //<editor-fold>
+    Route::get('/packing','PackingController@index')->name('packing.index');
+    Route::post('/packing', 'PackingController@store')->name('packing.store');
+    Route::get('/packing/{id}', 'PackingController@edit')->name('packing.edit');
+    Route::post('/savePacking/{packing}', 'PackingController@savePacking')->name('packing.savePacking');
+    Route::delete('/packing/destroy/{id}', 'PackingController@destroy')->name('packing.destroy');
+    Route::put('/packing/update/{id}', 'PackingController@update')->name('packing.update');
+    Route::get('/packing/editArrival/{id}', 'PackingController@editArrival')->name('packing.editArrival');
+//    Route::put('/packing/updateArrival/{packing}', 'PackingController@updateArrival')->name('packing.updateArrival');
+    Route::get('packing/download/{fileName}','PackingController@downloadFile')->name('packing.download');
+    Route::get('/packingPieces/{packing}','PackingController@index')->name('packingPieces.index');
+    Route::post('/packingPieces', 'PackingController@showPieces')->name('packing.showPieces');
+    Route::post('/addPackingPieces/{delivery}', 'PackingController@store')->name('packingPiece.store');
+    Route::delete('/packingPiece/{delivery}/destroy/{piece}', 'PackingController@destroy')->name('packingPiece.destroy');
 
+    Route::post('/addPackingAccessories/{packing}', 'PackingController@store')->name('packingAccessories.store');
+    Route::delete('/packingAcessory/{packing}/destroy/{id}/{type}', 'PackingController@destroy')->name('packingAcessory.destroy');
+
+    Route::post('/accessories/completeAccessoryQCAction','PiecesController@completeAccessoryQCAction')->name('accessories.completeAccessoryQCAction');
 
 
     //</editor-fold>
