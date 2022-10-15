@@ -1,12 +1,12 @@
 
-<form action="{{route('deliveries.showPieces')}}" method="post" id="frmGetDvPieces">
+<form action="{{route('packing.showPieces')}}" method="post" id="frmGetDvPieces">
     @csrf
     <div class="row">
         <div class="form-group col-md-4">
             <label class="control-label mb-10 text-left">{{__('production::production.Select Zone')}}</label>
             <select  class="optional" required name="zone_id" id="zone_id">
                 <option value=""></option>
-            @foreach ($delivery->job->zones  as $zone)
+            @foreach ($packing->job->zones  as $zone)
                 <option value="{{$zone->id}}">{{$zone->name}}</option>
             @endforeach
             </select>
@@ -24,17 +24,17 @@
 </form>
 
 
-<form action="{{route('deliveryPiece.store',$delivery->id)}}" method="post" id="frm_add_delivery_pieces">
+<form action="{{route('packingPiece.savePackingPiece',$packing->id)}}" method="post" id="frm_add_packing_pieces">
     @csrf
     <div class="row">
         <div class="col-md-12">
-            <div class="table-wrap hide" id="delivery_pieces_div">
+            <div class="table-wrap hide" id="packing_pieces_div">
                 <div class="table-responsive">
                     <table class="table table-condensed table-hover table-bordered display txt-center" >
                         <thead class="bg-primary txt-light">
                         <tr>
                             <th>#</th>
-                            <th style="width: 10%"><input type="checkbox" id="chk_all_delivery_pieces"></th>
+                            <th style="width: 10%"><input type="checkbox" id="chk_all_packing_pieces"></th>
                             <th>{{__('production::production.Code')}}</th>
                             <th>{{__('production::production.Mark Name')}}</th>
                             <th>{{__('production::production.Profile')}}</th>

@@ -23,7 +23,7 @@
 
         <div class="form-group col-md-3">
             <label class="control-label mb-10 text-left">Packing File</label>
-            <input type="file" name="packing_note_file" class="form-control" />
+            <input type="file" name="packing_attachment" class="form-control" />
         </div>
     </div>
 

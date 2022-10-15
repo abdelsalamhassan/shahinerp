@@ -720,21 +720,21 @@ class PiecesController extends Controller
     {
 
         $request->validate([
-            'delivery_item_id' =>
+            'packing_item_id' =>
                 [
                     Rule::requiredIf($request->get('retrieve_item_id') == null),
-                    'exists:delivery_accessories,accessory_id'
+                    'exists:accessory_packing,accessory_id'
                 ],
             'retrieve_item_id' =>
                 [
-                    Rule::requiredIf($request->get('delivery_item_id') == null),
+                    Rule::requiredIf($request->get('packing_item_id') == null),
                     'exists:accessory_retrieves,accessory_id'
                 ],
             'status_id' => 'nullable|integer|exists:statuses,id',
             'action' => [
                 'required',
                 'string',
-                Rule::in(['paint', 'delivery', 'return'])
+                Rule::in(['paint', 'packing', 'storing', 'return'])
             ],
             'inspection' => 'required|integer|exists:qc_statuses,id',
             'qc_status_notes' => 'nullable|string'
@@ -743,19 +743,19 @@ class PiecesController extends Controller
             'success'   => true,
             'message'   => 'Action completed successfully'
         ];
-        $delivery_item      = DB::table('delivery_accessories')->where('delivery_id' ,$request->accessory_status_id)->where('accessory_id',$request->delivery_item_id)->first();
+        $packing_item      = DB::table('accessory_packing')->where('packing_id' ,$request->accessory_status_id)->where('accessory_id',$request->packing_item_id)->first();
         $retrieve_item      = DB::table('accessory_retrieves')->where('retrieve_id' ,$request->accessory_status_id)->where('accessory_id',$request->retrieve_item_id)->first();
 
-        if ($delivery_item){
-            if (!Auth::user()->hasPermission('Delivery QC', 'Update')) {
+        if ($packing_item){
+            if (!Auth::user()->hasPermission('Packing QC', 'Update')) {
                 abort(403);
             }
             DB::beginTransaction();
             try {
-                DB::table('delivery_accessories')->where('delivery_id' ,$request->accessory_status_id)->where('accessory_id',$request->delivery_item_id)
+                DB::table('accessory_packing')->where('packing_id' ,$request->accessory_status_id)->where('accessory_id',$request->packing_item_id)
                     ->update([
-                   'qc_status_id'          => $request->inspection,
-                 'accessory_qc_check_by'     => Auth()->id()
+                   'qc_status_id'           => $request->inspection,
+                   'accessory_qc_check_by'  => Auth()->id()
                ]);
                 DB::commit();
                 return response()->json($data);

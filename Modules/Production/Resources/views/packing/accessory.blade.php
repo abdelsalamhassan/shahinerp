@@ -1,5 +1,5 @@
 
-<form action="{{route('deliveryAccessories.store',$delivery->id)}}" method="post" id="frmGetDvPieces">
+<form action="{{route('packingAccessories.saveAccessory',$packing->id)}}" method="post" id="frmGetDvPieces">
     @csrf
     <div class="row">
         <div class="form-group col-md-2">

@@ -64,8 +64,8 @@
                                         @foreach($packing as $pack)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
-                                            <td >{{$pack->delivery_date}}</td>
-                                            <td>{{$pack->delivery_note_number}}</td>
+                                            <td >{{$pack->packing_date}}</td>
+                                            <td>{{$pack->packing_note_number}}</td>
                                             <td>{{$pack->user->name}}</td>
                                             <td>{{$pack->created_at}}</td>
                                             <td>{{$pack->notes}}</td>
@@ -96,18 +96,20 @@
                                                         </button>
                                                     </form>
                                                 @endif
+                                                <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm btnPrntBarcode" data-barcode="{{$pack->packing_barcode}}" title="Print Packing Barcode">
+                                                    <i class="fa fa-barcode"></i>
+                                                </button>
                                                 <a href="{{route('packing.editArrival',$pack->id)}}">
                                                     <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-flag-checkered"></i>
                                                     </button>
                                                 </a>
-                                                    <a href="{{route('packingPieces.index',$pack->id)}}">
+                                                 <a href="{{route('packing.show',$pack->id)}}">
                                                         <button class="btn btn-primary btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-folder-open"></i>
                                                         </button>
                                                     </a>
-
-                                                    <a href="{{route('packing.download', $pack->id)}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm">
+                                                  <a href="{{route('packing.download', $pack->id)}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-download"></i>
                                                     </a>
                                                 </div>
@@ -125,11 +127,12 @@
         </div>
     </div>
     <!-- /DataTable Row -->
-
+    @include('production::packing.barcodeModal')
 
 @endsection
 
 @section('addScripts')
+    <script src="{{asset('vendors/bower_components/barCode/JsBarcode.all.min.js')}}"></script>
     <script>
         $(document).ready(function(){
             $('body').on('click','button.frm_del_vtype_submit',function(){
@@ -200,6 +203,54 @@
                     $('button.btn_options_popover').popover('hide');
                 }
             });
+
+            function print_barcode(code){
+                JsBarcode("#item_barcode", code, {
+                    format: "CODE128",
+                    width: 1.5,
+                    height:50,
+                    lineColor: "#000",
+                    fontOptions:"normal",
+                    font:"arial",
+                    fontSize:17
+                });
+                $('div#modal_barcode').modal();
+            }
+
+            $('#item_barcode_print').on('click', function()
+            {
+                var divContents     = $('div#div_item_barcode_print').html();
+                var is_bar_printer  = $('input#prntr_type_barcode').is(':checked');
+                var a = window.open();
+                a.document.write('<html>');
+                a.document.write('<body>');
+                if(is_bar_printer){
+                    a.document.write('<div>');
+                    a.document.write(divContents);
+                    a.document.write('</div>');
+                }else{
+                    a.document.write('<table style="width: 100%;">');
+                    for(rcount=1;rcount<=6;rcount++){
+                        a.document.write('<tr>');
+                        for(ccount=1;ccount<=3;ccount++){
+                            a.document.write('<td>');
+                            a.document.write(divContents);
+                            a.document.write('</td>');
+                        }
+                        a.document.write('</tr>');
+                    }
+                    a.document.write('</table>');
+                }
+                a.document.write('</body></html>');
+                a.document.close();
+                a.onafterprint = window.close;
+                a.print();
+            });
+
+            $('button.btnPrntBarcode').on('click',function(){
+                var barcode = $(this).attr('barcode');
+                alert(barcode);
+            })
         });
     </script>
 @endsection
