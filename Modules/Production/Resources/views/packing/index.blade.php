@@ -56,6 +56,7 @@
                                         <th>Notes</th>
                                         <th>{{__('production::production.Created By')}}</th>
                                         <th>{{__('production::production.Created At')}}</th>
+                                        <th>Status</th>
                                         <th>{{__('production::production.Options')}}</th>
                                     </tr>
                                     </thead>
@@ -66,9 +67,10 @@
                                             <td>{{$loop->iteration}}</td>
                                             <td >{{$pack->packing_date}}</td>
                                             <td>{{$pack->packing_note_number}}</td>
+                                            <td >{{$pack->job->contract->Name}}</td>
+                                            <td>{{$pack->notes}}</td>
                                             <td>{{$pack->user->name}}</td>
                                             <td>{{$pack->created_at}}</td>
-                                            <td>{{$pack->notes}}</td>
                                             <td>
                                                 @if($pack->saved_at)
                                                 <span class="label label-danger">{{__('production::production.Closed')}}</span>
@@ -99,11 +101,6 @@
                                                 <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm btnPrntBarcode" data-barcode="{{$pack->packing_barcode}}" title="Print Packing Barcode">
                                                     <i class="fa fa-barcode"></i>
                                                 </button>
-                                                <a href="{{route('packing.editArrival',$pack->id)}}">
-                                                    <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-flag-checkered"></i>
-                                                    </button>
-                                                </a>
                                                  <a href="{{route('packing.show',$pack->id)}}">
                                                         <button class="btn btn-primary btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-folder-open"></i>
@@ -135,6 +132,7 @@
     <script src="{{asset('vendors/bower_components/barCode/JsBarcode.all.min.js')}}"></script>
     <script>
         $(document).ready(function(){
+
             $('body').on('click','button.frm_del_vtype_submit',function(){
                 var clickedButton = $(this);
                 swal({
@@ -247,10 +245,15 @@
                 a.print();
             });
 
-            $('button.btnPrntBarcode').on('click',function(){
-                var barcode = $(this).attr('barcode');
-                alert(barcode);
+            $('body').on('click','button.btnPrntBarcode',function(){
+                var barcode = $(this).data('barcode');
+                if(barcode.length){
+                    print_barcode(barcode);
+                }else{
+                    showError("Error","Invalid Packing List Barcode");
+                }
             })
+
         });
     </script>
 @endsection

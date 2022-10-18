@@ -143,7 +143,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::get('/packing/{id}', 'PackingController@edit')->name('packing.edit');
     Route::get('/packingItems/{packing}', 'PackingController@show')->name('packing.show');
     Route::post('/savePacking/{packing}', 'PackingController@savePacking')->name('packing.savePacking');
-    Route::delete('/packing/destroy/{id}', 'PackingController@destroy')->name('packing.destroy');
+    Route::delete('/packing/destroy/{packing}', 'PackingController@destroy')->name('packing.destroy');
     Route::put('/packing/update/{id}', 'PackingController@update')->name('packing.update');
     Route::get('/packing/editArrival/{id}', 'PackingController@editArrival')->name('packing.editArrival');
     Route::get('packing/download/{fileName}','PackingController@downloadFile')->name('packing.download');
@@ -158,6 +158,10 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::post('/addPackingSandwichPanel/{packing}', 'PackingController@saveSandwichPanel')->name('packingSandwichPanel.saveSandwichPanel');
     Route::delete('/packingSandwichPanel/{packing}/destroy/{id}/{type}', 'PackingController@deleteSandwichPanel')->name('packingSandwichPanel.deleteSandwichPanel');
 //    Route::post('/accessories/completeSandwichPanelQCAction','PiecesController@completeSandwichPanelQCAction')->name('accessories.completeSandwichPanelQCAction');
+
+    /*   Storing Items  */
+    Route::get('storing','StoringController@index')->name('storing.index');
+    Route::post('storing','StoringController@store')->name('storing.store');
 
 
     //</editor-fold>

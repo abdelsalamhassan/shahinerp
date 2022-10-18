@@ -30,7 +30,7 @@ class Packing extends Model
 
     public function pieces()
     {
-        return $this->belongsToMany(Piece::class,'packing_pieces')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
+        return $this->belongsToMany(Piece::class,'packing_pieces')->withTimestamps()->withPivot(['id' , 'packing_id','piece_id'])->wherePivot('deleted_at',null);
     }
 
     public function metalItems()
@@ -53,7 +53,10 @@ class Packing extends Model
 //            ->withTimestamps()->withPivot(['id','issue_quantity','qc_status_id','item_qc_check_by'])->wherePivot('deleted_at',null);
 //    }
 
-
+    public function storing()
+    {
+        return $this->belongsTo(Storing::class , 'packing_id');
+    }
     public function user(){
         return $this->belongsTo(User::class,'created_by');
     }

@@ -24,7 +24,7 @@ class PackingController extends Controller
 
     public function index()
     {
-        if ((!Auth::user()->hasPermission('Delivery', 'Read')) || (!Auth::user()->hasPermission('Delivery', 'Create'))) {
+        if ((!Auth::user()->hasPermission('Delivery', 'Read')) || (!Auth::user()->hasPermission('Packing', 'Create'))) {
             abort(403);
         }
         $pageTitle  = 'Packing';
@@ -47,7 +47,7 @@ class PackingController extends Controller
         }
         $request->validate([
             'job_id'                => 'required|integer|exists:jobs,id',
-            'packing_note_number'   => 'required|integer',
+            'packing_note_number'   => 'required|integer|unique:packings',
             'packing_date'          => 'required|date|before_or_equal:today',
             'notes'                 => 'nullable',
             'packing_attachment'    => 'required|file',
@@ -64,7 +64,7 @@ class PackingController extends Controller
         $packing->created_by          = Auth::id();
 
         if($packing->save()){
-            return redirect()->route('packingPieces.index',$packing->id);
+            return redirect()->route('packing.show',$packing->id);
         }else{
             return back()->withErrors(['error'=>'Packing Failed']);
         }
@@ -345,9 +345,9 @@ class PackingController extends Controller
     }
 
 
-    public function destroy($id)
+    public function destroy(Packing $packing)
     {
-        //
+        dd($packing);
     }
 
     public function downloadFile(Packing $fileName)

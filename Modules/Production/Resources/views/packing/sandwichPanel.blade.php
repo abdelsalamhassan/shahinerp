@@ -1,5 +1,5 @@
 
-<form action="{{route('packingSandwichPanel.store',$packing->id)}}" method="post" id="frmGetDvPieces">
+<form action="{{route('packingSandwichPanel.saveSandwichPanel',$packing->id)}}" method="post" id="frmGetDvPieces">
     @csrf
     <div class="row">
         <div class="form-group col-md-2">
