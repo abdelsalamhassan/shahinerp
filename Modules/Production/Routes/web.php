@@ -126,6 +126,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::get('/deliveries/editArrival/{id}', 'DeliveryController@editArrival')->name('deliveries.editArrival');
     Route::put('/deliveries/updateArrival/{deliveries}', 'DeliveryController@updateArrival')->name('deliveries.updateArrival');
     Route::get('deliveries/download/{fileName}','DeliveryController@downloadFile')->name('deliveries.download');
+    Route::get('deliveries/printDelivery/{delivery}','DeliveryController@printDelivery')->name('deliveries.printDelivery');
     Route::get('/deliveriesPieces/{delivery}','DeliveryPieceController@index')->name('deliveriesPieces.index');
     Route::post('/deliveriesPieces', 'DeliveryPieceController@showPieces')->name('deliveries.showPieces');
     Route::post('/addDeliveryPieces/{delivery}', 'DeliveryPieceController@store')->name('deliveryPiece.store');

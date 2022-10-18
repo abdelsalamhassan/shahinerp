@@ -117,12 +117,12 @@
                                                             <i class="fa fa-trash"></i>
                                                         </button>
                                                     </form>
-                                                @endif
-                                                <a href="{{route('deliveries.editArrival',$item->id)}}">
-                                                    <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm">
+                                                    @endif
+                                                    <a href="{{route('deliveries.editArrival',$item->id)}}">
+                                                     <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-flag-checkered"></i>
-                                                    </button>
-                                                </a>
+                                                     </button>
+                                                    </a>
                                                     <a href="{{route('deliveriesPieces.index',['delivery'=>$item->id])}}">
                                                         <button class="btn btn-primary btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-folder-open"></i>
@@ -132,6 +132,11 @@
                                                     <a href="{{route('deliveries.download', $item->id)}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-download"></i>
                                                     </a>
+                                                    @if($item->saved_at)
+                                                    <a href="{{route('deliveries.printDelivery', $item->id)}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm">
+                                                        <i class="fa fa-print"></i>
+                                                    </a>
+                                                    @endif
                                                 </div>
                                             </td>
                                         </tr>
