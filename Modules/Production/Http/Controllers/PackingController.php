@@ -358,4 +358,32 @@ class PackingController extends Controller
         return Storage::download($fileName->packing_attachment);
     }
 
+    public function insertPacking(Packing $packing){
+        $pieces = Piece::whereHas('packing', function ($q) use ($packing) {
+            $q->where('packing_id',$packing->id);
+        })->get();
+        DB::beginTransaction();
+        try {
+
+            foreach ($pieces as $piece){
+                $piece->storing_date =  Carbon::now()->toDateTimeString();
+                $piece->storing_by   = Auth()->id();
+                $piece->save();
+            }
+            $packing->is_storing = 1;
+            $packing->in_store = 1;
+            $packing->save();
+            DB::commit();
+            return back()->with(['success_msg'=>'Pieces have been successfully added to the store ']);
+        } catch (\Exception $ex) {
+            DB::rollBack();
+            return back()->withErrors(['error'=>'Failed to add pieces to store']);
+        }
+    }
+
+    public function issuePacking(Packing $packing){
+        $packing->out_of_store = 1;
+        $packing->save();
+    }
+
 }

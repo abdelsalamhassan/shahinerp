@@ -6,6 +6,7 @@ use Carbon\Carbon;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Modules\Production\Entities\Packing;
 use Modules\Production\Entities\Piece;
@@ -19,10 +20,11 @@ class StoringController extends Controller
      */
     public function index()
     {
+
         $pageTitle = "Storing Item";
         $packing = Packing::with('pieces','metalItems','nonMetalItems')->whereNotNull('saved_by')/*->doesntHave('storing')*/->get();
-        $storing = Storing::with('packing')->get();
-//        dd($packing);
+        $storing = Storing::with('packing.pieces','packing.metalItems','packing.nonMetalItems','user')->get();
+//dd($storing);
         return view('production::storing.index',compact('pageTitle','packing','storing'));
     }
 
@@ -40,26 +42,25 @@ class StoringController extends Controller
      * @param Request $request
      * @return Renderable
      */
-    public function store(Request $request)
+    public function store(Request $request )
     {
+
         $request->validate([
-            'packing_id'   => 'required|exists:packings,id',
+            'packing_id'   => 'required|exists:packings,id|unique:storings',
             'storing_note' => 'nullable'
         ]);
         $packing = Packing::where('id' , $request->packing_id)->with('pieces','metalItems','nonMetalItems')->whereNotNull('saved_by')->get();
 
         $pieces = Piece::whereHas('packing', function ($q) use ($request) {
             $q->where('packing_id',$request->packing_id);
-        })
-//            ->with('mark.building', 'mark.profileName', 'mark.profileSize','returnQcInspector','returnUser')
-//            ->select(DB::raw('count(*) as piece_count, mark_id,return_by,return_qc_by'))->groupBy('mark_id')
-            ->get();
+        })->get();
 
         DB::beginTransaction();
         try {
             $storing = new Storing();
             $storing->packing_id   = $request->packing_id;
             $storing->storing_note = $request->storing_note;
+            $storing->created_by = Auth::id();
             $storing->save();
             foreach ($pieces as $piece){
                 $piece->storing_date =  Carbon::now()->toDateTimeString();
@@ -68,6 +69,7 @@ class StoringController extends Controller
             }
 
             DB::commit();
+
             return back()->with(['success_msg'=>'pieces have been added to delivery successfully']);
         } catch (\Exception $ex) {
             DB::rollBack();
@@ -80,9 +82,18 @@ class StoringController extends Controller
      * @param int $id
      * @return Renderable
      */
-    public function show($id)
+    public function show(Storing $store , Request $request)
     {
-        return view('production::show');
+//        $request->validate([
+//
+//        ]);
+        $pageTitle = "Issue packing From Store";
+       $storing_item =  Storing::where('id' , $store->id)->with('packing.pieces','packing.metalItems','packing.nonMetalItems','user')->get();
+       $packing = $store->packing_id;
+
+
+       dd($storing_item ,$store,$packing);
+        return view('production::storing.show',compact('pageTitle'));
     }
 
     /**

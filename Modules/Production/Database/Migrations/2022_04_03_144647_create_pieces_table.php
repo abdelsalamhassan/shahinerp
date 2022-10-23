@@ -80,8 +80,10 @@ class CreatePiecesTable extends Migration
             $table->text('packing_qc_note')->nullable()->default(null);
 
             //   *******       Storing     *******  //
-            $table->dateTime('storing_date')->nullable()->default(null);
-            $table->integer('storing_by')->unsigned()->nullable()->default(null);
+            $table->dateTime('storing_in_date')->nullable()->default(null);
+            $table->integer('storing_in_by')->unsigned()->nullable()->default(null);
+            $table->dateTime('storing_out_date')->nullable()->default(null);
+            $table->integer('storing_out_by')->unsigned()->nullable()->default(null);
             $table->integer('storing_qc_status_id')->unsigned()->nullable()->default(null);
             $table->dateTime('storing_qc_date')->nullable()->default(null);
             $table->integer('storing_qc_by')->unsigned()->nullable()->default(null);
@@ -149,7 +151,8 @@ class CreatePiecesTable extends Migration
             $table->foreign('packing_qc_status_id')->references('id')->on('qc_statuses');
             $table->foreign('packing_qc_by')->references('id')->on('users');
 
-            $table->foreign('storing_by')->references('id')->on('users');
+            $table->foreign('storing_in_by')->references('id')->on('users');
+            $table->foreign('storing_out_by')->references('id')->on('users');
             $table->foreign('storing_qc_status_id')->references('id')->on('qc_statuses');
             $table->foreign('storing_qc_by')->references('id')->on('users');
 

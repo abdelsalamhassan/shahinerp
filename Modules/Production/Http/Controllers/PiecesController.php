@@ -628,28 +628,28 @@ class PiecesController extends Controller
                     ];
                 }
                 break;
-            case 'storing':
-                if (!Auth::user()->hasPermission('Storing QC', 'Update')) {
-                    abort(403);
-                }
-                if( $piece->storing_date){
-                    $piece->storing_qc_status_id  = $request->inspection;
-                    $piece->storing_qc_date       = Carbon::now()->toDateTimeString();
-                    $piece->storing_qc_by         = Auth::id();
-                    $piece->storing_qc_note       = $request->qc_status_notes;
-                    if ($request->inspection==1){
-                        $piece->status_id = Status::where('name','Shipping')->first()->id;
-                    }else if($request->inspection==4){
-                        $piece->storing_date = null;
-                        $piece->storing_by   = null;
-                    }
-                }else{
-                    $data=[
-                        'success'   => false,
-                        'message'   => 'Storing operation is already complete or incorrect action performed'
-                    ];
-                }
-                break;
+//            case 'storing':
+//                if (!Auth::user()->hasPermission('Storing QC', 'Update')) {
+//                    abort(403);
+//                }
+//                if( $piece->storing_date){
+//                    $piece->storing_qc_status_id  = $request->inspection;
+//                    $piece->storing_qc_date       = Carbon::now()->toDateTimeString();
+//                    $piece->storing_qc_by         = Auth::id();
+//                    $piece->storing_qc_note       = $request->qc_status_notes;
+//                    if ($request->inspection==1){
+//                        $piece->status_id = Status::where('name','Shipping')->first()->id;
+//                    }else if($request->inspection==4){
+//                        $piece->storing_date = null;
+//                        $piece->storing_by   = null;
+//                    }
+//                }else{
+//                    $data=[
+//                        'success'   => false,
+//                        'message'   => 'Storing operation is already complete or incorrect action performed'
+//                    ];
+//                }
+//                break;
             case 'delivery':
                 if (!Auth::user()->hasPermission('Delivery QC', 'Update')) {
                     abort(403);

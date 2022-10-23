@@ -4,10 +4,13 @@ namespace Modules\Production\Entities;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Modules\Management\Entities\User;
 
 class Storing extends Model
 {
     use HasFactory;
+    use SoftDeletes;
 
     protected $fillable = [];
 
@@ -17,6 +20,9 @@ class Storing extends Model
     }
     public function packing()
     {
-        return $this->hasMany(Packing::class , 'packing_id');
+        return $this->belongsTo(Packing::class ,'packing_id');
+    }
+    public function user(){
+        return $this->belongsTo(User::class,'created_by');
     }
 }

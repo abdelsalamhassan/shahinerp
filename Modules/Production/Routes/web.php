@@ -159,9 +159,15 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::delete('/packingSandwichPanel/{packing}/destroy/{id}/{type}', 'PackingController@deleteSandwichPanel')->name('packingSandwichPanel.deleteSandwichPanel');
 //    Route::post('/accessories/completeSandwichPanelQCAction','PiecesController@completeSandwichPanelQCAction')->name('accessories.completeSandwichPanelQCAction');
 
+    // Storing Route
+    Route::post('/insertPacking/{packing}','PackingController@insertPacking')->name('storing.insertPacking'); // Insert packing to store
+    Route::post('/issuePacking/{packing}','PackingController@issuePacking')->name('storing.issuePacking');  // Issue packing from store
+
     /*   Storing Items  */
     Route::get('storing','StoringController@index')->name('storing.index');
     Route::post('storing','StoringController@store')->name('storing.store');
+    Route::get('storing/{store}','StoringController@show')->name('storing.show');
+    Route::delete('storing/{store}','StoringController@destroy')->name('storing.destroy');
 
 
     //</editor-fold>

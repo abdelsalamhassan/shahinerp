@@ -17,9 +17,12 @@ return new class extends Migration
             $table->id();
             $table->bigInteger('packing_id')->unsigned();
             $table->text('storing_note')->nullable();
+            $table->integer('created_by')->unsigned();
 
             $table->foreign('packing_id')->references('id')->on('packings');
+            $table->foreign('created_by')->references('id')->on('users');
             $table->timestamps();
+            $table->softDeletes();
         });
     }
 

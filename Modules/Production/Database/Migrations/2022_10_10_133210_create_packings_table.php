@@ -26,6 +26,9 @@ class CreatePackingsTable extends Migration
             $table->integer('saved_by')->unsigned()->nullable()->default(null);
             $table->dateTime('saved_at')->nullable()->default(null);
             $table->text('notes')->nullable()->default(null);
+            $table->tinyInteger('is_storing')->default(0);
+            $table->tinyInteger('in_store')->default(0);
+            $table->tinyInteger('out_of_store')->default(0);
 
             $table->foreign('job_id')->references('id')->on('jobs');
             $table->foreign('created_by')->references('id')->on('users');

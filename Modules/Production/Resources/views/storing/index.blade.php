@@ -23,7 +23,7 @@
                 <div  id="collapse_1" class="panel-wrapper collapse in">
                     <div  class="panel-body">
                         <div class="form-wrap">
-                            <form action="{{route('storing.store')}}" method="post">
+                             <form action="{{route('storing.store')}}" method="post">
                                 @csrf
                                 <div class="row">
                                     <div class="form-group col-sm-4">
@@ -39,7 +39,7 @@
                                         <input type="text" name="storing_note" class="form-control"/>
                                     </div>
                                     <div class="form-group">
-                                        <button type="submit" class="btn btn-primary btn-icon-anim mt-30">Add</button>
+                                        <button type="submit" class="btn btn-primary btn-icon-anim mt-30">Add Packing</button>
                                     </div>
                                 </div>
 
@@ -71,7 +71,7 @@
                                     <tr>
                                         <th>#</th>
                                         <th>Packing Barcode</th>
-                                        <th>Item Description</th>
+{{--                                        <th>Item Description</th>--}}
                                         <th>Created By</th>
                                         <th>Created At</th>
                                         <th>Options</th>
@@ -82,14 +82,14 @@
                                     @foreach($storing as $store)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
-                                            <td style="direction: ltr;">{{--{{$store->}--}}}</td>
-                                            <td>{{--{{$store->}}--}}</td>
+                                            <td style="direction: ltr;">{{$store->packing->packing_barcode}}</td>
                                             <td>{{$store->user->name}}</td>
                                             <td>{{$store->created_at}}</td>
                                             <td>
-                                                <a href="{{route('storing.edit',$store->id)}}">
-                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-pencil"></i>
+
+                                                <a href="{{route('storing.show',$store->id)}}">
+                                                    <button class="btn btn-primary btn-icon-anim btn-square btn-xsm">
+                                                        <i class="fa fa-folder-open"></i>
                                                     </button>
                                                 </a>
                                                 <form class="inline-block frm_del_vtype" method="post" action="{{route('storing.destroy',$store->id)}}">

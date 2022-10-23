@@ -55,7 +55,7 @@ class Packing extends Model
 
     public function storing()
     {
-        return $this->belongsTo(Storing::class , 'packing_id');
+        return $this->hasMany(Storing::class , 'packing_id');
     }
     public function user(){
         return $this->belongsTo(User::class,'created_by');
