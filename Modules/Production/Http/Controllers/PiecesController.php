@@ -199,7 +199,7 @@ class PiecesController extends Controller
         $eqBuilder = $request->has('building_id')?Piece::whereHas('mark.building',function($query) use ($request){
             $query->where('id' ,$request->building_id);
         }):Piece::where('barcode',$request->piece_barcode);
-        $eqBuilder->with(['mark.building.zone.job.contract.customer','mark.profileName','mark.profileSize', 'status','user','preparationUser','preparationArea','preparationQcInspector','fitUpUser','fitUpArea','fitUpQcInspector','weldingUser','weldingArea','weldingQcInspector','galvanizeSendUser','galvanizeSendQcInspector','galvanizeReceiveUser','galvanizeReceiveQcInspector','paintUser','paintQcInspector','packingUser','packingQcInspector','storingUser','storingQcInspector','shippingUser','deliveryUser','deliveryQcInspector','returnUser','returnQcInspector']);
+        $eqBuilder->with(['mark.building.zone.job.contract.customer','mark.profileName','mark.profileSize', 'status','user','preparationUser','preparationArea','preparationQcInspector','fitUpUser','fitUpArea','fitUpQcInspector','weldingUser','weldingArea','weldingQcInspector','galvanizeSendUser','galvanizeSendQcInspector','galvanizeReceiveUser','galvanizeReceiveQcInspector','paintUser','paintQcInspector','packingUser','packingQcInspector','storingInUser','storingOutUser','storingQcInspector','shippingUser','deliveryUser','deliveryQcInspector','returnUser','returnQcInspector']);
         if($request->has('status_id')&& !empty($request->status_id)){
             $eqBuilder->where('status_id' ,$request->status_id);
         }
@@ -427,7 +427,7 @@ class PiecesController extends Controller
                 $eqBuilder = $request->has('status_id')?Piece::whereHas('mark.building',function($query) use ($request,$data){
                     $query->where('id' ,$data['building']->id);
                 }):Piece::where('id',$request->id);
-                $eqBuilder->with(['mark.building.zone.job.contract.customer','mark.profileName','mark.profileSize', 'status','user','preparationUser','preparationArea','preparationQcInspector','fitUpUser','fitUpArea','fitUpQcInspector','weldingUser','weldingArea','weldingQcInspector','galvanizeSendUser','galvanizeSendQcInspector','galvanizeReceiveUser','galvanizeReceiveQcInspector','paintUser','paintQcInspector','packingUser','packingQcInspector','storingUser','storingQcInspector','shippingUser','deliveryUser','deliveryQcInspector','returnUser','returnQcInspector']);
+                $eqBuilder->with(['mark.building.zone.job.contract.customer','mark.profileName','mark.profileSize', 'status','user','preparationUser','preparationArea','preparationQcInspector','fitUpUser','fitUpArea','fitUpQcInspector','weldingUser','weldingArea','weldingQcInspector','galvanizeSendUser','galvanizeSendQcInspector','galvanizeReceiveUser','galvanizeReceiveQcInspector','paintUser','paintQcInspector','packingUser','packingQcInspector','storingInUser','storingOutUser','storingQcInspector','shippingUser','deliveryUser','deliveryQcInspector','returnUser','returnQcInspector']);
                 if($request->has('status_id')&& !empty($request->status_id)){
                     $eqBuilder->where('status_id' ,$request->status_id);
                 }
@@ -442,8 +442,10 @@ class PiecesController extends Controller
 
     public function completeQCAction(Request $request)
     {
+
         $request->validate([
-            'id'                => 'required|integer|exists:pieces',
+            'id'                => 'required_without:packing_id|integer|exists:pieces',
+//            'packing_id'        => 'required_without:id|integer|exists:packings',
             'status_id'         => 'nullable|integer|exists:statuses,id',
             'action'            => [
                 'required',
@@ -453,6 +455,7 @@ class PiecesController extends Controller
             'inspection'        => 'required|integer|exists:qc_statuses,id',
             'qc_status_notes'   => 'nullable|string'
         ]);
+
         $data=[
             'success'   => true,
             'message'   => 'Action completed successfully'
@@ -460,7 +463,6 @@ class PiecesController extends Controller
         $piece = Piece::with('mark')->find($request->id);
         switch ($request->action){
             case 'preparation':
-
                 if (!Auth::user()->hasPermission('Preparation QC', 'Update')) {
                     abort(403);
                 }
@@ -628,28 +630,43 @@ class PiecesController extends Controller
                     ];
                 }
                 break;
-//            case 'storing':
-//                if (!Auth::user()->hasPermission('Storing QC', 'Update')) {
-//                    abort(403);
-//                }
-//                if( $piece->storing_date){
-//                    $piece->storing_qc_status_id  = $request->inspection;
-//                    $piece->storing_qc_date       = Carbon::now()->toDateTimeString();
-//                    $piece->storing_qc_by         = Auth::id();
-//                    $piece->storing_qc_note       = $request->qc_status_notes;
-//                    if ($request->inspection==1){
-//                        $piece->status_id = Status::where('name','Shipping')->first()->id;
-//                    }else if($request->inspection==4){
-//                        $piece->storing_date = null;
-//                        $piece->storing_by   = null;
-//                    }
-//                }else{
-//                    $data=[
-//                        'success'   => false,
-//                        'message'   => 'Storing operation is already complete or incorrect action performed'
-//                    ];
-//                }
-//                break;
+            case 'storing':
+                if (!Auth::user()->hasPermission('Storing QC', 'Update')) {
+                    abort(403);
+                }
+                $pieces = Piece::whereHas('packing', function ($q) use ($request) {
+                    $q->where('packing_id',$request->packing_id);
+                })->get();
+                DB::beginTransaction();
+                try {
+                    foreach ($pieces as $piece) {
+
+                        if ($piece->storing_out_date) {
+                            $piece->storing_qc_status_id = $request->inspection;
+                            $piece->storing_qc_date = Carbon::now()->toDateTimeString();
+                            $piece->storing_qc_by = Auth::id();
+                            $piece->storing_qc_note = $request->qc_status_notes;
+                            if ($request->inspection == 1) {
+                                $piece->status_id = Status::where('name', 'Shipping')->first()->id;
+                            } else if ($request->inspection == 4) {
+                                $piece->storing_out_date = null;
+                                $piece->storing_out_by = null;
+                            }
+                            $piece->save();
+                        }
+                    }
+                    DB::commit();
+                } catch
+                (\Exception $ex) {
+                    DB::rollBack();
+                    $data = [
+                        'success' => false,
+                        'message' => 'Storing operation is already complete or incorrect action performed'
+                    ];
+                }
+
+                break;
+
             case 'delivery':
                 if (!Auth::user()->hasPermission('Delivery QC', 'Update')) {
                     abort(403);
@@ -705,7 +722,7 @@ class PiecesController extends Controller
             $eqBuilder = $request->has('status_id')?Piece::whereHas('mark.building',function($query) use ($request,$data){
                 $query->where('id' ,$data['building']->id);
             }):Piece::where('id',$request->id);
-            $eqBuilder->with(['mark.building.zone.job.contract.customer','mark.profileName','mark.profileSize', 'status','user','preparationUser','preparationArea','preparationQcInspector','fitUpUser','fitUpArea','fitUpQcInspector','weldingUser','weldingArea','weldingQcInspector','galvanizeSendUser','galvanizeSendQcInspector','galvanizeReceiveUser','galvanizeReceiveQcInspector','paintUser','paintQcInspector','packingUser','packingQcInspector','storingUser','storingQcInspector','shippingUser','deliveryUser','deliveryQcInspector','returnUser','returnQcInspector']);
+            $eqBuilder->with(['mark.building.zone.job.contract.customer','mark.profileName','mark.profileSize', 'status','user','preparationUser','preparationArea','preparationQcInspector','fitUpUser','fitUpArea','fitUpQcInspector','weldingUser','weldingArea','weldingQcInspector','galvanizeSendUser','galvanizeSendQcInspector','galvanizeReceiveUser','galvanizeReceiveQcInspector','paintUser','paintQcInspector','packingUser','packingQcInspector','storinIngUser','storingOutUser','storingQcInspector','shippingUser','deliveryUser','deliveryQcInspector','returnUser','returnQcInspector']);
             if($request->has('status_id')&& !empty($request->status_id)){
                 $eqBuilder->where('status_id' ,$request->status_id);
             }
@@ -715,6 +732,7 @@ class PiecesController extends Controller
         }
         return response()->json($data);
     }
+
 
     public function completeAccessoryQCAction(Request $request)
     {

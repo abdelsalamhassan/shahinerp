@@ -357,12 +357,12 @@
         return fieldsArr;
     }
 
-    function getStoringStatus(piece) {
+    function getStoringInStatus(piece) {
         let fieldsArr = [];
             //Storing check
-            if (piece.storing_date) {
+            if (piece.storing_in_date) {
                 fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
-                   title="Completed At ${piece.storing_date} By: ${piece.storing_user.name}"></i>`)
+                   title="Completed At ${piece.storing_in_date} By: ${piece.storing_in_user.name}"></i>`)
             }/* else if ((piece.galvanize_receive_qc_status_id == 1 || (piece.welding_qc_status_id == 1) && !piece.mark.is_galvanized) && !piece.paint_date && !piece.storing_date) {
                 fieldsArr.push(`
                     <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_storing_complete">
@@ -375,32 +375,48 @@
                     </button>`)
             }
 
+        return fieldsArr;
+    }
+
+    function getStoringOutStatus(piece) {
+        let fieldsArr = [];
+            //Storing check
+            if (piece.storing_out_date) {
+                fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
+                   title="Completed At ${piece.storing_out_date} By: ${piece.storing_out_user.name}"></i>`)
+            } else {
+                fieldsArr.push(`
+                    <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                        <i class="fa fa-hourglass-half"></i>
+                    </button>`)
+            }
+
             //Storing QC check
             if (piece.storing_qc_status_id === null) {
-                fieldsArr.push(piece.storing_date ? `
-                    <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_storing_qc">
+                fieldsArr.push(piece.storing_out_date ? `
+                    <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_storing_qc" disabled>
                         <i class="fa fa-check"></i>
                     </button>` : `
                     <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
                         <i class="fa fa-hourglass-half"></i>
                     </button>`)
             } else if (piece.storing_qc_status_id == 1) {
-                fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
+                fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success" disabled
                    title="QC Accepted at ${piece.storing_qc_date}, by ${piece.storing_qc_inspector.name}, Notes : ${piece.storing_qc_note}"></i>`)
             } else if (piece.storing_qc_status_id == 2) {
-                fieldsArr.push(`<i class="fa fa-times-circle fa-2x text-danger"
+                fieldsArr.push(`<i class="fa fa-times-circle fa-2x text-danger" disabled
                    title="QC Rejected at ${piece.storing_qc_date}, by ${piece.storing_qc_inspector.name}, Notes : ${piece.storing_qc_note}"></i>`)
             } else if (piece.storing_qc_status_id == 3) {
                 fieldsArr.push(`
-                    <button data-piece_id="${piece.id}" class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_storing_qc"
+                    <button data-piece_id="${piece.id}" class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_storing_qc" disabled
                             title="QC put piece Onhold at ${piece.storing_qc_date}, by ${piece.storing_qc_inspector.name}, Notes : ${piece.storing_qc_note}">
                         <i class="fa fa-pause"></i>
                     </button>`)
             } else if (piece.storing_qc_status_id == 4) {
                 fieldsArr.push(`
-                    <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_storing_qc"
+                    <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_storing_qc" disabled
                             title="QC returned piece to packing at ${piece.storing_qc_date}, by ${piece.storing_qc_inspector.name}, Notes : ${piece.storing_qc_note}"
-                            ${piece.storing_date ? '' : 'disabled'}>
+                            ${piece.storing_out_date ? '' : 'disabled'}>
                     <i class="fa fa-repeat"></i>
                     </button>`)
             }

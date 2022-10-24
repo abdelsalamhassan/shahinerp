@@ -27,11 +27,13 @@ class PackingController extends Controller
         if ((!Auth::user()->hasPermission('Delivery', 'Read')) || (!Auth::user()->hasPermission('Packing', 'Create'))) {
             abort(403);
         }
-        $pageTitle  = 'Packing';
+        $pageTitle   = 'Packing';
         $jobs        = Job::get();
-        $packing =  Packing::all();
+        $packing     =  Packing::get();
+        $qc_statuses = QcStatus::all();
+//        dd($packing);
 
-        return view('production::packing.index' , compact('pageTitle' , 'packing' , 'jobs'));
+        return view('production::packing.index' , compact('pageTitle' , 'packing' , 'jobs','qc_statuses'));
     }
 
     public function create()
@@ -101,7 +103,6 @@ class PackingController extends Controller
         if ((!Auth::user()->hasPermission('Packing Piece', 'Read')) || (!Auth::user()->hasPermission('Packing Piece', 'Create'))) {
             abort(403);
         }
-//       dd($request->all());
         $request->validate([
             'building_id'        => 'required|integer|exists:buildings,id',
         ]);
@@ -338,12 +339,10 @@ class PackingController extends Controller
 
     }
 
-
     public function update(Request $request, $id)
     {
         //
     }
-
 
     public function destroy(Packing $packing)
     {
@@ -358,20 +357,24 @@ class PackingController extends Controller
         return Storage::download($fileName->packing_attachment);
     }
 
+
+    /*********     Start Working In Storing and Issue Packing    *********/
+
     public function insertPacking(Packing $packing){
+//        dd('Insert Packing' , $packing);
         $pieces = Piece::whereHas('packing', function ($q) use ($packing) {
             $q->where('packing_id',$packing->id);
         })->get();
         DB::beginTransaction();
         try {
-
             foreach ($pieces as $piece){
-                $piece->storing_date =  Carbon::now()->toDateTimeString();
-                $piece->storing_by   = Auth()->id();
+                $piece->storing_in_date =  Carbon::now()->toDateTimeString();
+                $piece->storing_in_by   = Auth()->id();
+                $piece->status_id = Status::where('name','Storing')->first()->id;
                 $piece->save();
             }
-            $packing->is_storing = 1;
-            $packing->in_store = 1;
+            $packing->is_storing = 1 ;
+            $packing->in_store   = 1 ;
             $packing->save();
             DB::commit();
             return back()->with(['success_msg'=>'Pieces have been successfully added to the store ']);
@@ -382,8 +385,29 @@ class PackingController extends Controller
     }
 
     public function issuePacking(Packing $packing){
-        $packing->out_of_store = 1;
-        $packing->save();
+        $pieces = Piece::whereHas('packing', function ($q) use ($packing) {
+            $q->where('packing_id',$packing->id);
+        })->whereNotNull('storing_in_date')->whereNull('storing_out_date')->get();
+
+        if ($packing->is_storing == 0 || $packing->in_store == 0){
+            return back()->withErrors(['error'=>'Can Not Issue Pieces  Not in The Store']);
+        }
+        DB::beginTransaction();
+        try {
+            foreach ($pieces as $piece){
+                $piece->storing_out_date =  Carbon::now()->toDateTimeString();
+                $piece->storing_out_by   = Auth()->id();
+                $piece->save();
+            }
+            $packing->out_of_store   = 1 ;
+            $packing->save();
+            DB::commit();
+            return back()->with(['success_msg'=>'Pieces have been successfully issued from the store ']);
+        } catch (\Exception $ex) {
+            DB::rollBack();
+            return back()->withErrors(['error'=>'Failed to issued pieces  from store']);
+        }
     }
+
 
 }

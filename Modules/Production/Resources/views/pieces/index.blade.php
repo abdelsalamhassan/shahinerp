@@ -150,8 +150,9 @@
                                             <th>{{__('Paint QC')}}</th>
                                             <th>{{__('Packing')}}</th>
                                             <th>{{__('Packing QC')}}</th>
-                                            <th>{{__('Storing')}}</th>
-                                            <th>{{__('Storing QC')}}</th>
+                                            <th>{{__('Storing In')}}</th>
+                                            <th>{{__('Storing Out')}}</th>
+                                            <th>{{__('Storing Out QC')}}</th>
                                             <th>{{__('Shipping Received')}}</th>
                                             <th>{{__('Delivery')}}</th>
                                             <th>{{__('Delivery QC')}}</th>
@@ -543,8 +544,11 @@
                     //Packing
                     rowArray = rowArray.concat(getPackingStatus(pieces[idx]));
 
-                    //Storing
-                    rowArray = rowArray.concat(getStoringStatus(pieces[idx]));
+                    //Storing In
+                    rowArray = rowArray.concat(getStoringInStatus(pieces[idx]));
+
+                    //Storing Out
+                    rowArray = rowArray.concat(getStoringOutStatus(pieces[idx]));
 
                     //Shipping
                     rowArray = rowArray.concat(getShippingStatus(pieces[idx]));

@@ -162,6 +162,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     // Storing Route
     Route::post('/insertPacking/{packing}','PackingController@insertPacking')->name('storing.insertPacking'); // Insert packing to store
     Route::post('/issuePacking/{packing}','PackingController@issuePacking')->name('storing.issuePacking');  // Issue packing from store
+    Route::post('/storingOutQcCheck/{packing}','PackingController@storingOutQcCheck')->name('storing.storingOutQcCheck');  // Issue packing from store
 
     /*   Storing Items  */
     Route::get('storing','StoringController@index')->name('storing.index');

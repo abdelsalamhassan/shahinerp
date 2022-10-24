@@ -165,9 +165,13 @@ class Piece extends Model
         return $this->belongsToMany(Packing::class,'packing_pieces')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
     }
     /******** Storing Actions ********/
-    public function storingUser()
+    public function storingInUser()
     {
-        return $this->belongsTo(User::class,'storing_by');
+        return $this->belongsTo(User::class,'storing_in_by');
+    }
+    public function storingOutUser()
+    {
+        return $this->belongsTo(User::class,'storing_out_by');
     }
 
     public function storingQcStatus()

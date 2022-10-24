@@ -93,7 +93,7 @@
                                                             </button>
                                                         </form>
 
-                                                    @elseif($pack->saved_at && $pack->in_store == 1 && $pack->is_storing == 1)
+                                                    @elseif($pack->saved_at && $pack->in_store == 1 && $pack->is_storing == 1 && $pack->out_of_store == 0)
                                                         <form class="inline-block frm_del_vtype" method="post"
                                                               action="{{route('storing.issuePacking',$pack->id)}}">
                                                             @csrf
@@ -104,11 +104,10 @@
                                                         </form>
                                                     {{--   Qc Check To Issue From Store --}}
                                                     @elseif($pack->saved_at && $pack->out_of_store == 1 )
-                                                        <a href="">
-                                                            <button class="btn btn-primary btn-icon-anim btn-square btn-xsm">
-                                                                <i class="fa fa-check" title="Qc Check To Issue From Store"></i>
-                                                            </button>
-                                                        </a>
+                                                        <button data-packing_id="{{$pack->id}}"
+                                                                class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_storing_qc">
+                                                            <i class="fa fa-check"></i>
+                                                        </button>
                                                     @endif
                                                 </td>
                                                 <td>
@@ -166,6 +165,7 @@
     </div>
     <!-- /DataTable Row -->
     @include('production::packing.barcodeModal')
+    @include('production::pieces.qcInspectionModal')
 @endsection
 
 @section('addScripts')
@@ -231,35 +231,53 @@
                 });
             });
 
-            $('#job_id').change(function() {
-                var job_id = $(this).val();
-                $("#zone_id").empty();
+            $('body').on('click', 'button.btn_storing_qc', function () {
+                let actionType = '';
+                let packing_id = $(this).data('packing_id');
+                if ($(this).hasClass('btn_storing_qc')) {
+                    actionType = 'storing';
+                }
+                $('input#inscpect_packing_id').val(packing_id);
+                $('input#packing_inscpect_action').val(actionType);
+                $('div#packing_qc_inspection_modal').modal();
+            });
+
+            $('button#btn_submit_packing_inspect_action').click(function () {
+                let dataObj = {
+                    packing_id: $('input#inscpect_packing_id').val(),
+                    action: $('input#packing_inscpect_action').val(),
+                    inspection: $('select#sel_packing_inspect_status').val(),
+                    qc_status_notes: $('#packing_qc_status_notes').val(),
+
+                };
                 $.ajax({
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
-                    url: "{{ route('zones.byJob') }}",
+                    url: "{{ route('pieces.completeQCAction')}}",
                     dataType: 'json',
                     type: 'POST',
-                    data: {
-                        id: job_id,
+                    data: dataObj,
+                    beforeSend: function () {
+                        blockElement($('div#packing_qc_inspection_modal'));
                     },
-                    beforeSend: function() {
-                        blockElement($('body'));
+                    success: function (data) {
+                        if (data.success) {
+                            showSuccess("Success", data.message);
+                            $('input#inscpect_packing_id').val('');
+                            $('input#packing_inscpect_action').val('');
+                            $('#packing_qc_status_notes').val('');
+                            $('select#sel_packing_inspect_status').val('1').trigger('change');
+                            $('div#packing_qc_inspection_modal').modal('hide');
+
+                            window.location.reload();
+                        }
                     },
-                    success: function(res) {
-                        $.each(res, function(key, value) {
-                            $('#zone_id').append($("<option/>", {
-                                value: value.id,
-                                text: value.name,
-                            }));
-                        });
-                    },
-                    error: function() {
+                    error: function () {
                         showError('error', 'Unexpected error occurred');
                     },
-                    complete: function() {
-                        $('body').unblock();
+                    complete: function () {
+                        $('div#packing_qc_inspection_modal').unblock();
                     }
                 });
             });
