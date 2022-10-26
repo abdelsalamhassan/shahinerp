@@ -31,7 +31,7 @@ class PackingController extends Controller
         $jobs        = Job::get();
         $packing     =  Packing::get();
         $qc_statuses = QcStatus::all();
-//        dd($packing);
+
 
         return view('production::packing.index' , compact('pageTitle' , 'packing' , 'jobs','qc_statuses'));
     }
@@ -82,8 +82,6 @@ class PackingController extends Controller
         if ((!Auth::user()->hasPermission('Packing Piece', 'Read')) || (!Auth::user()->hasPermission('Packing Piece', 'Create'))) {
             abort(403);
         }
-//        dd('Add Items');
-
         $pageTitle   = 'Add Items For Packing';
         $qc_statuses = QcStatus::all();
         $packing->load('job.zones','pieces.mark','job.contract');
@@ -94,8 +92,18 @@ class PackingController extends Controller
         $nonMetals = NonMetalOut::where('project_number',$invProj->id)->where('count_of_pro','>',0)->doesntHave('packings')->has('product')->with(['product'])->get();
         $accesories =  $packing->metalItems->merge($packing->nonMetalItems);
 
-        return view('production::packing.pieces' , compact('pageTitle' , 'packing','qc_statuses','metals','nonMetals','accesories'));
+        // Check If Pieces Of This Packing Is Already Storing
+        $piece_storing_qc = Piece::whereHas('packing', function ($q) use ($packing) {
+            $q->where('packing_id',$packing->id);
+        })->where(function ($query){
+            $query->where('storing_qc_date', null)->orWhere('storing_qc_status_id' ,'!=', 1);
+        })->whereNotNull('storing_out_date')->count();
+        // Check If Pieces Of This Packing Is Already Shipping
+        $piece_shipping = Piece::whereHas('packing', function ($q) use ($packing) {
+            $q->where('packing_id',$packing->id);
+        })->whereNull('shipping_date')->count();
 
+        return view('production::packing.pieces' , compact('pageTitle' , 'packing','qc_statuses','metals','nonMetals','accesories','piece_storing_qc','piece_shipping'));
     }
 
     public function showPieces(Request $request)
@@ -126,7 +134,6 @@ class PackingController extends Controller
 
     public function savePackingPiece(Request $request, Packing $packing)
     {
-//        dd($packing , $request->all());
         if ( !Auth::user()->hasPermission('Packing Piece', 'Create')) {
             abort(403);
         }
@@ -361,7 +368,6 @@ class PackingController extends Controller
     /*********     Start Working In Storing and Issue Packing    *********/
 
     public function insertPacking(Packing $packing){
-//        dd('Insert Packing' , $packing);
         $pieces = Piece::whereHas('packing', function ($q) use ($packing) {
             $q->where('packing_id',$packing->id);
         })->get();
@@ -377,7 +383,7 @@ class PackingController extends Controller
             $packing->in_store   = 1 ;
             $packing->save();
             DB::commit();
-            return back()->with(['success_msg'=>'Pieces have been successfully added to the store ']);
+            return redirect()->route('packing.index')->with(['success_msg'=>'Pieces have been successfully added to the store ']);
         } catch (\Exception $ex) {
             DB::rollBack();
             return back()->withErrors(['error'=>'Failed to add pieces to store']);
@@ -402,7 +408,7 @@ class PackingController extends Controller
             $packing->out_of_store   = 1 ;
             $packing->save();
             DB::commit();
-            return back()->with(['success_msg'=>'Pieces have been successfully issued from the store ']);
+            return redirect()->route('packing.index')->with(['success_msg'=>'Pieces have been successfully issued from the store ']);
         } catch (\Exception $ex) {
             DB::rollBack();
             return back()->withErrors(['error'=>'Failed to issued pieces  from store']);

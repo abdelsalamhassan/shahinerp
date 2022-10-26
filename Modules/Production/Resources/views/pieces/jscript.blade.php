@@ -326,27 +326,27 @@
             //Packing QC check
             if (piece.packing_qc_status_id === null) {
                 fieldsArr.push(piece.packing_date ? `
-                    <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_packing_qc">
+                    <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_packing_qc" disabled>
                         <i class="fa fa-check"></i>
                     </button>` : `
                     <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
                         <i class="fa fa-hourglass-half"></i>
                     </button>`)
             } else if (piece.packing_qc_status_id == 1) {
-                fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
+                fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success" disabled
                    title="QC Accepted at ${piece.packing_qc_date}, by ${piece.packing_qc_inspector.name}, Notes : ${piece.packing_qc_note}"></i>`)
             } else if (piece.packing_qc_status_id == 2) {
-                fieldsArr.push(`<i class="fa fa-times-circle fa-2x text-danger"
+                fieldsArr.push(`<i class="fa fa-times-circle fa-2x text-danger" disabled
                    title="QC Rejected at ${piece.packing_qc_date}, by ${piece.packing_qc_inspector.name}, Notes : ${piece.packing_qc_note}"></i>`)
             } else if (piece.packing_qc_status_id == 3) {
                 fieldsArr.push(`
-                    <button data-piece_id="${piece.id}" class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_packing_qc"
+                    <button data-piece_id="${piece.id}" class="btn btn-warning btn-icon-anim btn-square btn-xsm btn_packing_qc" disabled
                             title="QC put piece Onhold at ${piece.packing_qc_date}, by ${piece.packing_qc_inspector.name}, Notes : ${piece.packing_qc_note}">
                         <i class="fa fa-pause"></i>
                     </button>`)
             } else if (piece.packing_qc_status_id == 4) {
                 fieldsArr.push(`
-                    <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_packing_qc"
+                    <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_packing_qc" disabled
                             title="QC returned piece to packing at ${piece.packing_qc_date}, by ${piece.packing_qc_inspector.name}, Notes : ${piece.packing_qc_note}"
                             ${piece.paint_date ? '' : 'disabled'}>
                     <i class="fa fa-repeat"></i>
@@ -361,7 +361,7 @@
         let fieldsArr = [];
             //Storing check
             if (piece.storing_in_date) {
-                fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
+                fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success" disabled
                    title="Completed At ${piece.storing_in_date} By: ${piece.storing_in_user.name}"></i>`)
             }/* else if ((piece.galvanize_receive_qc_status_id == 1 || (piece.welding_qc_status_id == 1) && !piece.mark.is_galvanized) && !piece.paint_date && !piece.storing_date) {
                 fieldsArr.push(`
@@ -382,7 +382,7 @@
         let fieldsArr = [];
             //Storing check
             if (piece.storing_out_date) {
-                fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
+                fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success" disabled
                    title="Completed At ${piece.storing_out_date} By: ${piece.storing_out_user.name}"></i>`)
             } else {
                 fieldsArr.push(`
@@ -395,7 +395,8 @@
             if (piece.storing_qc_status_id === null) {
                 fieldsArr.push(piece.storing_out_date ? `
                     <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_storing_qc" disabled>
-                        <i class="fa fa-check"></i>
+                         <!--     <i class="fa fa-check"></i>-->
+                      <i class="fa fa-hourglass-half"></i>
                     </button>` : `
                     <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
                         <i class="fa fa-hourglass-half"></i>
@@ -425,22 +426,16 @@
         return fieldsArr;
     }
 
-
     function getShippingStatus(piece) {
         let fieldsArr = [];
         if (piece.shipping_date) {
-            fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
+            fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success" disabled
                    title="Shipping received At ${piece.shipping_date} By: ${piece.shipping_user.name}"></i>`)
         } else if (
-            (
-                (piece.storing_qc_status_id == 1)
-                // || (piece.mark.is_galvanized && piece.galvanize_receive_qc_status_id == 1 && !piece.mark.is_painted) ||
-                // (piece.welding_qc_date && (!piece.mark.is_galvanized) && (!piece.mark.is_painted))
-            ) && !piece.shipping_date
-        ) {
+             piece.storing_qc_status_id == 1 && !piece.shipping_date ) {
             fieldsArr.push(`
-                <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_shipping_received">
-                    <i class="fa fa-check"></i>
+                <button data-piece_id="${piece.id}" class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_shipping_received" disabled>
+                    <i class="fa fa-hourglass-half"></i>
                 </button>`)
         } else {
             fieldsArr.push(`
@@ -454,7 +449,7 @@
     function getDeliveryStatus(piece) {
         let fieldsArr = [];
         if (piece.delivery_date) {
-            fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
+            fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success" disabled
                    title="Delivered  At ${piece.delivery_date} By: ${piece.delivery_user.name}"></i>`)
         } else {
             fieldsArr.push(`
@@ -473,10 +468,10 @@
                     <i class="fa fa-hourglass-half"></i>
                 </button>`)
         } else if (piece.delivery_qc_status_id == 1) {
-            fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
+            fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success" disabled
                    title="QC Accepted at ${piece.delivery_qc_date}, by ${piece.delivery_qc_inspector.name}, Notes : ${piece.delivery_qc_note}"></i>`)
         } else if (piece.delivery_qc_status_id == 2) {
-            fieldsArr.push(`<i class="fa fa-times-circle fa-2x text-danger"
+            fieldsArr.push(`<i class="fa fa-times-circle fa-2x text-danger" disabled
                    title="QC Rejected at ${piece.delivery_qc_date}, by ${piece.delivery_qc_inspector.name}, Notes : ${piece.delivery_qc_note}"></i>`)
         } else if (piece.delivery_qc_status_id == 3) {
             fieldsArr.push(`
@@ -497,7 +492,7 @@
     function getReturnStatus(piece) {
         let fieldsArr = [];
         if (piece.return_date) {
-            fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
+            fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success" disabled
                    title="Returned At ${piece.return_date} By: ${piece.return_user ? piece.return_user.name : ''}"></i>`)
         } else {
             fieldsArr.push(`
@@ -515,7 +510,7 @@
                 <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
                     <i class="fa fa-check-circle "></i>
                 </button>`)*/
-            fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success"
+            fieldsArr.push(`<i class="fa fa-check-circle fa-2x text-success" disabled
                    title="QC Accepted at ${piece.return_qc_date}, by ${piece.return_qc_inspector.name}, Notes : ${piece.return_qc_note}"></i>`);
 
         } else if (piece.return_qc_status_id == 2) {

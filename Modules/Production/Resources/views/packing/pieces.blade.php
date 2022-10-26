@@ -419,8 +419,10 @@
                     <div class="panel panel-default border-panel card-view">
                         <div class="panel-wrapper collapse in">
                             <div class="panel-body">
+                                {{--   Save Packing Items --}}
                                 @if(!$packing->saved_at )
-                                    <form action="{{route('packing.savePacking' , $packing->id)}}" method="post" id="frmGetDvPieces">
+                                    <form action="{{route('packing.savePacking' , $packing->id)}}" method="post"
+                                          id="frmGetDvPieces">
                                         @csrf
                                         <div class="row">
                                             <div class="col-md-3"></div>
@@ -432,8 +434,9 @@
                                         <div class="row">
                                             <div class="col-md-5"></div>
                                             <div class="col-md-2">
-                                                <button type="submit"
-                                                        class="btn btn-primary btn-icon-anim">Save Packing</button>
+                                                <button type="submit" class="btn btn-primary btn-icon-anim">Save
+                                                    Packing
+                                                </button>
                                             </div>
                                         </div>
                                     </form>
@@ -445,6 +448,63 @@
                                                       readonly>{{$packing->notes}}</textarea>
                                         </div>
                                     </div>
+                                    {{--   Insert Packing From The Store --}}
+                                    {{--                                    @if ((!Auth::user()->hasPermission('Packing Store In ', 'Update')))--}}
+                                    @if($packing->saved_at && $packing->is_storing == 0 && $packing->in_store == 0 )
+                                        <form class="inline-block frm_del_vtype" method="post"
+                                              action="{{route('storing.insertPacking',$packing->id)}}">
+                                            @csrf
+                                            <div class="row">
+                                                <div class="col-md-5"></div>
+                                                <div class="col-md-2">
+                                                    <button
+                                                        class="btn btn-primary btn-icon-anim frm_del_insert_vtype_submit"
+                                                        title="Insert Packing To The Store"> Store Packing
+                                                    </button>
+                                                </div>
+                                            </div>
+
+                                        </form>
+                                        {{--                                        @endif--}}
+                                        {{--                                    @if ((!Auth::user()->hasPermission('Packing Store Out ', 'Update')))--}}
+                                    @elseif($packing->saved_at && $packing->in_store == 1 && $packing->is_storing == 1 && $packing->out_of_store == 0)
+                                        <form class="inline-block frm_del_vtype" method="post"
+                                              action="{{route('storing.issuePacking',$packing->id)}}">
+                                            @csrf
+                                            <button
+                                                class="btn btn-primary btn-icon-anim frm_del_out_vtype_submit"
+                                                title="Issue Packing From The Store By Store Keeper">
+                                                Issue Packing
+                                            </button>
+                                        </form>
+                                        {{--                                    @endif--}}
+                                        {{--                                        @if ((!Auth::user()->hasPermission('Storing Out Qc', 'Update')))--}}
+                                    @elseif( $packing->out_qc_check == 0 && $piece_storing_qc >= 1 )
+                                        <div class="row">
+                                            <div class="col-md-5"></div>
+                                            <div class="col-md-2">
+                                                <button data-packing_id="{{$packing->id}}"
+                                                        class="btn btn-primary btn-icon-anim btn_storing_qc"
+                                                        title="Qc Check For Issue Packing From The Store">
+                                                    Issue Qc Check
+                                                </button>
+                                            </div>
+                                        </div>
+                                        {{--                                        @endif--}}
+                                        {{--                                        @if (!Auth::user()->hasPermission('Shipping', 'Update'))--}}
+                                    @elseif($packing->saved_at && $packing->out_of_store == 1 && $packing->out_qc_check == 1 && $packing->is_shipping == 0)
+                                        <div class="row">
+                                            <div class="col-md-5"></div>
+                                            <div class="col-md-2">
+                                                <button data-packing_id="{{$packing->id}}"
+                                                        class="btn btn-primary btn-icon-anim btn_shipping_received"
+                                                        title="Qc Check For Issue Packing From The Store">
+                                                    Packing Shipping Receive
+                                                </button>
+                                            </div>
+                                        </div>
+                                        {{--                                        @endif--}}
+                                    @endif
                                 @endif
                             </div>
                         </div>
@@ -728,6 +788,103 @@
                                 }
                             });
                         });
+
+                        $('body').on('click', 'button.btn_storing_qc', function () {
+                            let actionType = '';
+                            let packing_id = $(this).data('packing_id');
+                            if ($(this).hasClass('btn_storing_qc')) {
+                                actionType = 'storing';
+                            }
+                            $('input#inscpect_packing_id').val(packing_id);
+                            $('input#packing_inscpect_action').val(actionType);
+                            $('div#packing_qc_inspection_modal').modal();
+                        });
+
+                        $('button#btn_submit_packing_inspect_action').click(function () {
+                            let dataObj = {
+                                packing_id: $('input#inscpect_packing_id').val(),
+                                action: $('input#packing_inscpect_action').val(),
+                                inspection: $('select#sel_packing_inspect_status').val(),
+                                qc_status_notes: $('#packing_qc_status_notes').val(),
+
+                            };
+                            $.ajax({
+                                headers: {
+                                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                                },
+                                url: "{{ route('pieces.completeQCAction')}}",
+                                dataType: 'json',
+                                type: 'POST',
+                                data: dataObj,
+                                beforeSend: function () {
+                                    blockElement($('div#packing_qc_inspection_modal'));
+                                },
+                                success: function (data) {
+                                    if (data.success) {
+                                        showSuccess("Success", data.message);
+                                        $('input#inscpect_packing_id').val('');
+                                        $('input#packing_inscpect_action').val('');
+                                        $('#packing_qc_status_notes').val('');
+                                        $('select#sel_packing_inspect_status').val('1').trigger('change');
+                                        $('div#packing_qc_inspection_modal').modal('hide');
+
+                                        window.location.reload();
+                                    }
+                                },
+                                error: function () {
+                                    showError('error', 'Unexpected error occurred');
+                                },
+                                complete: function () {
+                                    $('div#packing_qc_inspection_modal').unblock();
+                                }
+                            });
+                        });
+
+                        $('body').on('click', 'button.btn_shipping_received', function () {
+                            let actionType  = '';
+                            let packing_id    = $(this).data('packing_id');
+                             if ($(this).hasClass('btn_shipping_received')) {
+                                actionType = 'shipping';
+                            }
+                            let dataObject = {
+                                packing_id      : packing_id,
+                                action  : actionType
+                            }
+                            if($('#piece_table').length===0){
+                                dataObject.status_id   = localStorage.getItem('status_id')
+                            }
+                            $.ajax({
+                                headers: {
+                                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                                },
+                                url: "{{ route('pieces.completeAction')}}",
+                                dataType: 'json',
+                                type: 'POST',
+                                data: dataObject,
+                                beforeSend: function () {
+                                    blockElement($('body'));
+                                },
+                                success: function (data) {
+                                    if (data.success) {
+                                        showSuccess("Success", data.message);
+                                        if($('#pieces_table').length===1){
+                                            reloadPiecesTable($('#pieces_table').DataTable(), data.building, data.pieces, data.status);
+                                        }else if($('#piece_table').length===1){
+                                            reloadPiecetable(data.pieces[0])
+                                        }
+                                        window.location.reload();
+                                    } else {
+                                        showError("Error", data.message);
+                                    }
+                                },
+                                error: function () {
+                                    showError('error', 'Unexpected error occurred');
+                                },
+                                complete: function () {
+                                    $('body').unblock();
+                                }
+                            });
+                        })
 
 
                         $("input[name=content_type]").change(function () {

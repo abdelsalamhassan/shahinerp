@@ -57,8 +57,8 @@
                                             <th>Notes</th>
                                             <th>{{ __('production::production.Created By') }}</th>
                                             <th>{{ __('production::production.Created At') }}</th>
-                                            <th>Status</th>
-                                            <th>Storing</th>
+                                            <th>Packing Status</th>
+{{--                                            <th>Packing Pieces Status</th>--}}
                                             <th>{{ __('production::production.Options') }}</th>
                                         </tr>
                                     </thead>
@@ -74,40 +74,26 @@
                                                 <td>{{ $pack->user->name }}</td>
                                                 <td>{{ $pack->created_at }}</td>
                                                 <td>
-                                                    @if ($pack->saved_at)
-                                                        <span
-                                                            class="label label-danger">{{ __('production::production.Closed') }}</span>
-                                                    @else
-                                                        <span
-                                                            class="label label-success">{{ __('production::production.Open') }}</span>
-                                                    @endif
-                                                </td>
-                                                <td>
-                                                    @if ($pack->saved_at && $pack->is_storing == 0 && $pack->in_store == 0 )
-                                                        <form class="inline-block frm_del_vtype" method="post"
-                                                              action="{{route('storing.insertPacking',$pack->id)}}">
-                                                            @csrf
-                                                            <button type="button"
-                                                                    class="btn btn-info btn-icon-anim btn-square btn-xsm frm_del_insert_vtype_submit">
-                                                                <i class="fa fa-save" title="Move To Store"></i>
-                                                            </button>
-                                                        </form>
 
-                                                    @elseif($pack->saved_at && $pack->in_store == 1 && $pack->is_storing == 1 && $pack->out_of_store == 0)
-                                                        <form class="inline-block frm_del_vtype" method="post"
-                                                              action="{{route('storing.issuePacking',$pack->id)}}">
-                                                            @csrf
-                                                            <button type="button"
-                                                                    class="btn btn-primary btn-icon-anim btn-square btn-xsm frm_del_out_vtype_submit">
-                                                                <i class="fa fa-spinner" title="Issue From Store"></i>
-                                                            </button>
-                                                        </form>
-                                                    {{--   Qc Check To Issue From Store --}}
-                                                    @elseif($pack->saved_at && $pack->out_of_store == 1 )
-                                                        <button data-packing_id="{{$pack->id}}"
-                                                                class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_storing_qc">
-                                                            <i class="fa fa-check"></i>
-                                                        </button>
+                                                    @if (!$pack->saved_at)
+                                                        <span class="label label-success">{{ __('production::production.Open') }}</span>
+{{--                                                    @endif--}}
+{{--                                                </td>--}}
+{{--                                                <td>--}}
+                                                    @elseif ($pack->saved_at && $pack->is_storing == 0 && $pack->in_store == 0 )
+                                                        <span class="label label-success">Waiting To Store</span>
+                                                    @elseif($pack->saved_at && $pack->is_storing == 1 && $pack->out_of_store == 0  && $pack->out_qc_check == 0 )
+                                                        <span class="label label-default">Waiting To Issue</span>
+                                                    @elseif($pack->saved_at && $pack->out_of_store == 1 && $pack->out_qc_check == 0 )
+                                                        <span class="label label-danger">Waiting Qc Check For Issue </span>
+                                                    @elseif($pack->saved_at  && $pack->out_qc_check == 1  && $pack->is_shipping == 0 )
+                                                        <span class="label label-primary">Waiting For Shipping</span>
+                                                    @elseif($pack->saved_at && $pack->is_shipping == 1 && $pack->is_delivered == 0 )
+                                                        <span class="label label-info">Waiting For Delivery</span>
+                                                    @elseif($pack->saved_at && $pack->is_shipping == 1 && $pack->is_delivered == 1 && $pack->is_returned == 0 )
+                                                        <span class="label label-">Returned</span>
+                                                    @elseif ($pack->saved_at)
+                                                            <span class="label label-danger">{{ __('production::production.Closed') }}</span>
                                                     @endif
                                                 </td>
                                                 <td>

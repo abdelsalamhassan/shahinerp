@@ -29,6 +29,10 @@ class CreatePackingsTable extends Migration
             $table->tinyInteger('is_storing')->default(0);
             $table->tinyInteger('in_store')->default(0);
             $table->tinyInteger('out_of_store')->default(0);
+            $table->tinyInteger('out_qc_check')->default(0);
+            $table->tinyInteger('is_shipping')->default(0);
+            $table->tinyInteger('is_delivered')->default(0);
+            $table->tinyInteger('is_returned')->default(0);
 
             $table->foreign('job_id')->references('id')->on('jobs');
             $table->foreign('created_by')->references('id')->on('users');
