@@ -52,6 +52,7 @@ class ProductionServiceProvider extends ServiceProvider
             $inspection                      = $this->app->request->inspection;
             $piecehistory ->loggable_id      = $piece->id;
             $piecehistory ->loggable_type    = 'Piece';
+//            dd($this->app->request->all());
             switch ( $this->app->request->action ){
                 case 'preparation':
                     if($inspection){
@@ -218,6 +219,64 @@ class ProductionServiceProvider extends ServiceProvider
                     {
                         $piecehistory ->action_type         = "Paint Completed";
                         $piecehistory ->action_description  = "Paint Completed";
+                    }
+                    break;
+                case 'packing':
+                    if ($inspection)
+                    {
+                        switch ($inspection )
+                        {
+                            case '1' :
+                                $piecehistory ->action_type        = "Packing QC";
+                                $piecehistory ->action_description = "Packing QC Accepted";
+                                break;
+                            case '2' :
+                                $piecehistory ->action_type        = "Packing QC";
+                                $piecehistory ->action_description = "Packing QC Rejected";
+                                break;
+                            case '3' :
+                                $piecehistory ->action_type        = "Packing QC";
+                                $piecehistory ->action_description = "Packing QC Put On Hold";
+                                break;
+                            case '4' :
+                                $piecehistory ->action_type        = "Packing QC";
+                                $piecehistory ->action_description = "Packing QC Sent For ReWork";
+                                break;
+                        }
+
+                    }else
+                    {
+                        $piecehistory ->action_type         = "Packing Completed";
+                        $piecehistory ->action_description  = "Packing Completed";
+                    }
+                    break;
+                case 'storing':
+                    if ($inspection)
+                    {
+                        switch ($inspection )
+                        {
+                            case '1' :
+                                $piecehistory ->action_type        = "Storing QC";
+                                $piecehistory ->action_description = "Storing QC Accepted";
+                                break;
+                            case '2' :
+                                $piecehistory ->action_type        = "Storing QC";
+                                $piecehistory ->action_description = "Storing QC Rejected";
+                                break;
+                            case '3' :
+                                $piecehistory ->action_type        = "Storing QC";
+                                $piecehistory ->action_description = "Storing QC Put On Hold";
+                                break;
+                            case '4' :
+                                $piecehistory ->action_type        = "Storing QC";
+                                $piecehistory ->action_description = "Storing QC Sent For ReWork";
+                                break;
+                        }
+
+                    }else
+                    {
+                        $piecehistory ->action_type         = "Storing Completed";
+                        $piecehistory ->action_description  = "Storing Completed";
                     }
                     break;
                 case 'shipping':

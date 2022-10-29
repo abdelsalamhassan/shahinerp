@@ -98,7 +98,7 @@ class PackingController extends Controller
         })->where(function ($query){
             $query->where('storing_qc_date', null)->orWhere('storing_qc_status_id' ,'!=', 1);
         })->whereNotNull('storing_out_date')->count();
-        // Check If Pieces Of This Packing Is Already Shipping
+        // Check If Pieces Of This Packing Is Not Shipping
         $piece_shipping = Piece::whereHas('packing', function ($q) use ($packing) {
             $q->where('packing_id',$packing->id);
         })->whereNull('shipping_date')->count();

@@ -117,6 +117,11 @@ class DeliveryController extends Controller
         return view('production::deliveries.edit' , compact('pageTitle' , 'deliveries' , 'vechiles' , 'drivers' , 'job'));
     }
 
+    public function show(Delivery $delivery)
+    {
+        dd($delivery);
+    }
+
     public function editArrival($id)
     {
         if (!Auth::user()->hasPermission('Delivery', 'Update')) {
