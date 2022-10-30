@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Modules\Production\Entities\Delivery;
+use Modules\Production\Entities\Packing;
 use Modules\Vms\Entities\Vehicle;
 use Modules\Vms\Entities\VehicleDriver;
 use Illuminate\Support\Facades\Auth;
@@ -119,7 +120,28 @@ class DeliveryController extends Controller
 
     public function show(Delivery $delivery)
     {
-        dd($delivery);
+        $pageTitle = 'Delivery Items';
+        $packing = Packing::whereNotNull('saved_at')->where('is_shipping',1)->with('pieces','metalItems','nonMetalItems')->get();
+        $delivery->load('packing.pieces','packing.metalItems','packing.nonMetalItems');
+        return view('production::deliveries.show',compact('pageTitle','delivery','packing'));
+    }
+
+    public function addPackingDelivery(Request $request , Delivery $delivery)
+    {
+        $request->validate([
+            'packing_id'           => 'required|integer|exists:packings,id',
+        ]);
+        // Check if same packing with same delivery exist
+        $packing_exists = DB::table('delivery_packing')->where('packing_id' , $request->packing_id)->where('delivery_id' , $delivery->id)->whereNull('deleted_at')->count();
+
+        if($packing_exists) {
+            return back()->withErrors(['error'=>'Packing Already Exist']);
+        }else
+        {
+            $delivery->packing()->attach($request->packing_id);
+            return back()->with(['success_msg'=>'Packing have been added to delivery successfully']);
+        }
+
     }
 
     public function editArrival($id)

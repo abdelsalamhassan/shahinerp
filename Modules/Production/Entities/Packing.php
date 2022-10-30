@@ -57,6 +57,14 @@ class Packing extends Model
     {
         return $this->hasMany(Storing::class , 'packing_id');
     }
+
+
+    public function deliveries()
+    {
+        return $this->belongsToMany(Delivery::class,'delivery_packing')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
+    }
+
+
     public function user(){
         return $this->belongsTo(User::class,'created_by');
     }

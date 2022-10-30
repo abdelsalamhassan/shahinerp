@@ -130,7 +130,7 @@
                                                         </button>
                                                     </a>--}}
 
-                                                    <a href="{{route('deliveries.show)}}">
+                                                    <a href="{{route('deliveries.show',$item->id)}}">
                                                         <button class="btn btn-primary btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-folder-open"></i>
                                                         </button>
