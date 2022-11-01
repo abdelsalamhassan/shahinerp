@@ -2,6 +2,8 @@
 
 namespace Modules\Production\Http\Controllers;
 
+use App\Models\Store4\MetalOut;
+use App\Models\Store4\NonMetalOut;
 use Carbon\Carbon;
 use Exception;
 use Illuminate\Http\Request;
@@ -9,6 +11,7 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Modules\Production\Entities\Delivery;
 use Modules\Production\Entities\Packing;
+use Modules\Production\Entities\QcStatus;
 use Modules\Vms\Entities\Vehicle;
 use Modules\Vms\Entities\VehicleDriver;
 use Illuminate\Support\Facades\Auth;
@@ -121,11 +124,13 @@ class DeliveryController extends Controller
     public function show(Delivery $delivery)
     {
         $pageTitle = 'Delivery Items';
-        $packing = Packing::whereNotNull('saved_at')->where('is_shipping',1)->with('pieces','metalItems','nonMetalItems')->get();
+        $packing = Packing::whereNotNull('saved_at')->where('is_shipping',1)->doesntHave('deliveries')->with('pieces','metalItems','nonMetalItems')->get();
+//        dd($packing);
         $delivery->load('packing.pieces','packing.metalItems','packing.nonMetalItems');
         return view('production::deliveries.show',compact('pageTitle','delivery','packing'));
     }
 
+    // Add Packing To Delivery
     public function addPackingDelivery(Request $request , Delivery $delivery)
     {
         $request->validate([
@@ -133,16 +138,108 @@ class DeliveryController extends Controller
         ]);
         // Check if same packing with same delivery exist
         $packing_exists = DB::table('delivery_packing')->where('packing_id' , $request->packing_id)->where('delivery_id' , $delivery->id)->whereNull('deleted_at')->count();
+        if($delivery->saved_at){
+            return back()->withErrors(['error'=>'Can Not Add Packing For This Delivered , It Is Already Saved']);
+        }
+
+        // Pieces That Belong To This Packing and Finished From Shipping
+        $packingPieces = Piece::whereHas('packing' , function ($query) use ($request){
+            $query->where('packing_id' , $request->packing_id);
+        })->where('status_id' , 9)->get();
 
         if($packing_exists) {
             return back()->withErrors(['error'=>'Packing Already Exist']);
         }else
         {
-            $delivery->packing()->attach($request->packing_id);
-            return back()->with(['success_msg'=>'Packing have been added to delivery successfully']);
+            DB::beginTransaction();
+            try {
+                foreach ($packingPieces as $piece)
+                {
+                    $piece->delivery_date     = date('Y-m-d H:i:s');//Carbon::now()->toDateTimeString();
+                    $piece->delivery_by       = Auth()->id();
+                    $piece->save();
+                }
+                $delivery->packing()->attach($request->packing_id);
+                DB::commit();
+                return back()->with(['success_msg'=>'Packing have been added to delivery successfully']);
+            } catch (Exception $e) {
+                DB::rollBack();
+                return back()->withErrors(['error'=>'Failed To Add Packing For This Delivery'])->withInput();
+            }
+
         }
 
     }
+
+    // Delete packing From Delivery Before Saving
+    public function deletePacking(Delivery $delivery ,Packing $packing )
+    {
+
+        if($delivery->saved_at){
+            return redirect(route('deliveries.packingItems'))->withErrors(['error'=>'Cannot delete saved delivery']);
+        }
+        if($packing->created_by!=Auth()->id()){
+            return back()->withErrors(['error'=>' you Cannot delete this packing']);
+        }
+        $packingPieces = Piece::whereHas('packing' , function ($query) use ($packing){
+            $query->where('packing_id' , $packing->id);
+        })->where('status_id' , 9)->get();
+        if($packing->delete()){
+            DB::beginTransaction();
+            try {
+                foreach ($packingPieces as $piece)
+                {
+                    $piece->delivery_date     = null;
+                    $piece->delivery_by       = null;
+                    $piece->save();
+                }
+                $delivery->packing()->updateExistingPivot($packing->id, ['deleted_at'=>Carbon::now()->toDateTimeString()]);
+                DB::commit();
+                return back()->with(['success_msg'=>"Packing has been deleted successfully from this delivery"]);
+            } catch (Exception $e) {
+                DB::rollBack();
+                return back()->withErrors(['error'=>'Failed To Delete Packing From This Delivery'])->withInput();
+            }
+
+        }
+    }
+
+    // Show Packing Details Pieces and Accessories and SandwichPanel
+    public function packingItems(Packing $packing)
+    {
+
+        $pageTitle = 'Packing Items';
+        $packing->load('pieces','metalItems','nonMetalItems');
+        $accesories =  $packing->metalItems->merge($packing->nonMetalItems);
+        $qc_statuses = QcStatus::all();
+        return view('production::deliveries.packingItems',compact('pageTitle' ,'packing','accesories','qc_statuses'));
+    }
+
+    public function packingDetailes(Request $request)
+    {
+//        if (!Auth::user()->hasPermission('Packing', 'Read')) {
+//            abort(403);
+//        }
+//
+//        $request->validate([
+//            'id'=>'required|integer|exists:packings'
+//        ]);
+//        $piece = Piece::whereHas('packing' , function ($query) use($request){
+//            $query->where('packing_id',$request->id);
+//        })->with('user','mark')->get();
+//        $metals = MetalOut::whereHas('packings' , function ($query) use($request){
+//            $query->where('packing_id',$request->id);
+//        })->with('product')->get();
+//        $nonMetals = NonMetalOut::whereHas('packings' , function ($query) use($request){
+//            $query->where('packing_id',$request->id);
+//        })->with('product')->get();
+//        $accesories =  $metals->merge($nonMetals);
+//
+//        return response()->json([$piece , $accesories]);
+    }
+
+
+
 
     public function editArrival($id)
     {
