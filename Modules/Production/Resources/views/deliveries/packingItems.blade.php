@@ -319,11 +319,29 @@
                                     <div class="row">
                                         <div class="col-md-5"></div>
                                         <div class="col-md-2">
-                                            <button data-packing_id="{{$packing->id}}"
-                                                    class="btn btn-primary btn-icon-anim btn_delivery_qc"
-                                                    title="Qc Check Before Packing Delivery">
-                                               Qc Check To Delivery
-                                            </button>
+                                        @if(!$delivery->saved_at)
+                                            @if ($packing->delivery_qc_status_id == null)
+                                                <button data-packing_id="{{$packing->id}}"
+                                                        class="btn btn-primary btn-icon-anim btn_delivery_qc"
+                                                        title="Qc Check Before Packing Delivery">
+                                                    Qc Check To Delivery
+                                                </button>
+                                            @elseif ($packing->delivery_qc_status_id == 3)
+                                                <button data-packing_id="{{$packing->id}}"
+                                                        class="btn btn-primary btn-icon-anim btn_delivery_qc"
+                                                        title="Qc Check Put Packing On Hold Click To Take A New Action">
+                                                    <i class="fa fa-pause"></i>
+                                                    Qc Check To Delivery
+                                                </button>
+                                            @elseif ($packing->delivery_qc_status_id == 1)
+                                                <span class="btn btn-success">QC Already Accepted</span>
+                                            @elseif ($packing->delivery_qc_status_id == 2)
+                                                <span class="btn btn-danger">QC Rejected</span>
+                                            @elseif ($packing->delivery_qc_status_id == 4)
+                                                <span class="btn btn-success">QC Return Packing </span>
+                                            @endif
+                                          @endif
+
                                         </div>
                                     </div>
                                 @endif

@@ -63,7 +63,7 @@
                 </div>
             </div>
         </div>
-
+    @endif
         <!-- //DataTable Row-->
         <div class="row">
             <div class="col-sm-12">
@@ -95,12 +95,28 @@
                                             <tr>
                                                 <td>{{$loop->iteration}}</td>
                                                 <td> {{$packing->packing_barcode}}</td>
-                                                <td> </td>
                                                 <td>
-{{--                                                    <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" data-packing_id="{{$packing->id}}" id="showPackingDetailes">--}}
-{{--                                                        <i class="fa fa-folder-open"></i>--}}
-{{--                                                    </button>--}}
-                                                    <a href="{{route('deliveries.packingItems' , $packing->id)}}">
+                                                    @if($packing->delivery_qc_status_id == 1)
+                                                        <span class="label label-success">
+                                                        <i class="fa fa-check-circle fa-1x text-primary" disabled></i> Packing Accept By QC </span>
+                                                         @elseif ($packing->delivery_qc_status_id == 2)
+                                                        <span class="label label-danger">
+                                                        <i class="fa fa-times-circle fa-1x text-primary" disabled ></i> Packing Rejected By QC
+                                                        </span>
+                                                        @elseif ($packing->delivery_qc_status_id == 3)
+                                                        <span class="label label-info">
+                                                          <i class="fa fa-pause text-primary"></i> Packing On Hold By QC
+                                                        </span>
+                                                        @elseif ($packing->delivery_qc_status_id == 4)
+                                                        <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                                            <i class="fa fa-repeat"></i>
+                                                        </button>
+                                                    @else
+                                                        <span class="label label-primary">Waiting QC Action</span>
+                                                    @endif
+                                                </td>
+                                                <td>
+                                                    <a href="{{route('deliveries.packingItems' , ['delivery' =>$delivery->id , 'packing'=>$packing->id ])}}">
                                                         <button class="btn btn-primary btn-icon-anim btn-square btn-xsm">
                                                             <i class="fa fa-folder-open"></i>
                                                         </button>
@@ -108,7 +124,6 @@
                                                     @if(!$delivery->saved_at)
                                                         <form class="inline-block frm_del_vtype" method="post"
                                                               action="{{route('deliveries.deletePacking',['delivery'=>$delivery->id,'packing'=>$packing->id]) }}">
-
                                                             @csrf
                                                             @method('DELETE')
                                                             <button type="button"
@@ -116,7 +131,6 @@
                                                                 <i class="fa fa-trash"></i>
                                                             </button>
                                                         </form>
-                                                    @else --
                                                     @endif
                                                 </td>
                                             </tr>
@@ -159,7 +173,7 @@
             </div>
         </div>
         <!-- /DataTable Row -->
-    @endif
+
 
 
 @endsection

@@ -481,6 +481,10 @@ class PiecesController extends Controller
             'message'   => 'Action completed successfully'
         ];
         $piece = Piece::with('mark')->find($request->id);
+        $packing = Packing::where('id' , $request->packing_id)->first();
+        $pieces = Piece::whereHas('packing', function ($q) use ($request) {
+            $q->where('packing_id',$request->packing_id);
+        })->get();
 //        dd($request->all() , $request->packing_id);
         switch ($request->action){
             case 'preparation':
@@ -655,10 +659,6 @@ class PiecesController extends Controller
                 if (!Auth::user()->hasPermission('Storing QC', 'Update')) {
                     abort(403);
                 }
-                $pieces = Piece::whereHas('packing', function ($q) use ($request) {
-                    $q->where('packing_id',$request->packing_id);
-                })->get();
-                $packing = Packing::where('id' , $request->packing_id)->first();
                 DB::beginTransaction();
                 try {
                     foreach ($pieces as $piece) {
@@ -690,26 +690,44 @@ class PiecesController extends Controller
                 }
 
                 break;
-
             case 'delivery':
                 if (!Auth::user()->hasPermission('Delivery QC', 'Update')) {
                     abort(403);
                 }
-                if($piece->delivery_date){
-                    $piece->delivery_qc_status_id  = $request->inspection;
-                    $piece->delivery_qc_date       = Carbon::now()->toDateTimeString();
-                    $piece->delivery_qc_by         = Auth::id();
-                    $piece->delivery_qc_note       = $request->qc_status_notes;
-                    if($request->inspection==4){
-                        $piece->delivery_date = null;
-                        $piece->delivery_by   = null;
+//                dd($request->all());
+                DB::beginTransaction();
+                try {
+                    foreach ($pieces as $piece) {
+                        if($piece->delivery_date){
+                            $piece->delivery_qc_status_id = $request->inspection;
+                            $piece->delivery_qc_date      = Carbon::now()->toDateTimeString();
+                            $piece->delivery_qc_by        = Auth::id();
+                            $piece->delivery_qc_note      = $request->qc_status_notes;
+                         /*   if ($request->inspection == 1) {
+                                $piece->status_id = Status::where('name', 'Delivered')->first()->id;
+                            } else */
+                            if ($request->inspection == 4) {
+                                $piece->delivery_date = null;
+                                $piece->delivery_by = null;
+                            }
+                            $piece->save();
+                        }
                     }
-                }else{
-                    $data=[
-                        'success'   => false,
-                        'message'   => 'Delivery operation is already complete or incorrect action performed'
+                    if ($request->inspection == 1){
+                        $packing->update([ 'is_delivered' => 1 ,'delivery_qc_status_id' => 1]);
+                    }else{
+                        $packing->update([ 'delivery_qc_status_id' => $request->inspection]);
+                    }
+                    DB::commit();
+                } catch
+                (\Exception $ex) {
+                    DB::rollBack();
+                    $data = [
+                        'success' => false,
+                        'message' => 'Delivery operation is already complete or incorrect action performed'
                     ];
                 }
+
                 break;
             case 'return':
                 if (!Auth::user()->hasPermission('Return QC', 'Update')) {
