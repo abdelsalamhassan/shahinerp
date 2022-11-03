@@ -90,7 +90,7 @@
                                                         <span class="label label-primary">Waiting For Shipping</span>
                                                     @elseif($pack->saved_at && $pack->is_shipping == 1 && $pack->is_delivered == 0 )
                                                         <span class="label label-info">Waiting For Delivery</span>
-                                                    @elseif($pack->saved_at && $pack->is_shipping == 1 && $pack->is_delivered == 1 && $pack->is_returned == 0 )
+                                                    @elseif($pack->saved_at && $pack->is_delivered == 1 && $pack->is_returned == 1 )
                                                         <span class="label label-">Returned</span>
                                                     @elseif ($pack->saved_at)
                                                             <span class="label label-danger">{{ __('production::production.Closed') }}</span>

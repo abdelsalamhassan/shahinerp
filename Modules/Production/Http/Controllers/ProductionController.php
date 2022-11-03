@@ -30,10 +30,12 @@ class ProductionController extends Controller
         $colors = [
             'Preparation'   => '#34abeb',
             'Fit-Up'        => 'orange',
-            'Welding'       => 'wheat',
-            'Galvanization' => 'powderblue',
+            'Welding'       => 'Brown',
+            'Galvanization' => '#72720D',
             'Painting'      => 'slateblue',
-            'Shipping'      => 'pink',
+            'Shipping'      => '#778890',
+            'Packing'       => '#34568B',
+            'Storing'       => '#ea7d7d',
             'Delivery'      => '#b2c326',
             'Delivered'     => 'Green',
             'Rejected'      => 'Red'
@@ -90,6 +92,12 @@ class ProductionController extends Controller
                                     $q->whereNull('paint_qc_status_id')->orWhere('paint_qc_status_id', '!=', 2);
                                 })
                                 ->where(function ($q) {
+                                    $q->whereNull('packing_qc_status_id')->orWhere('packing_qc_status_id', '!=', 2);
+                                })
+                                ->where(function ($q) {
+                                    $q->whereNull('storing_qc_status_id')->orWhere('storing_qc_status_id', '!=', 2);
+                                })
+                                ->where(function ($q) {
                                     $q->whereNull('delivery_qc_status_id')->orWhere('delivery_qc_status_id', '!=', 2);
                                 })
                                 ->where(function ($q) {
@@ -113,6 +121,8 @@ class ProductionController extends Controller
                 ->orWhere('galvanize_send_qc_status_id', '=', 2)
                 ->orWhere('galvanize_receive_qc_status_id', '=', 2)
                 ->orWhere('paint_qc_status_id', '=', 2)
+                ->orWhere('packing_qc_status_id', '=', 2)
+                ->orWhere('storing_qc_status_id', '=', 2)
                 ->orWhere('delivery_qc_status_id', '=', 2)
                 ->orWhere('return_qc_status_id', '=', 2);
             })
@@ -127,8 +137,10 @@ class ProductionController extends Controller
             $weldingQB      = (clone $acceptedPieces)->where('status_id', '>', 3)->select($colsArray);
             $galvanizedQB   = (clone $acceptedPieces)->where('is_galvanized', 1)->orWhere('is_preGalvanized' , 1)->where('status_id', '>', 4)->select($colsArray);
             $paintQB        = (clone $acceptedPieces)->where('is_painted', 1)->where('status_id', '>', 5)->select($colsArray);
-            $shippingQB     = (clone $acceptedPieces)->where('status_id', '>', 6)->select($colsArray);
-            $deliveryQB     = (clone $acceptedPieces)->where('status_id', 8)->select($colsArray);
+            $packingQB        = (clone $acceptedPieces)->where('status_id', '>', 6)->select($colsArray);
+            $storingQB        = (clone $acceptedPieces)->where('status_id', '>', 7)->select($colsArray);
+            $shippingQB     = (clone $acceptedPieces)->where('status_id', '>', 8)->select($colsArray);
+            $deliveryQB     = (clone $acceptedPieces)->where('status_id', 9)->select($colsArray);
 
 //            return response()->json($fitupQB->get());
             $statuses            = $qbuilder->get();
@@ -141,11 +153,13 @@ class ProductionController extends Controller
                     'statuses'              => $statuses,
                     'statuses_reject_count' => $statuses_rejected->sum('pieces_count'),
 
-                    'preparationWeight'    => $preparationQB->get()->sum('total_weight'),
+                    'preparationWeight'     => $preparationQB->get()->sum('total_weight'),
                     'fitUpWeight'           => $fitupQB->get()->sum('total_weight'),
                     'weldingWeight'         => $weldingQB->get()->sum('total_weight'),
                     'galvanizedWeight'      => $galvanizedQB->get()->sum('total_weight'),
                     'paintWeight'           => $paintQB->get()->sum('total_weight'),
+                    'packingWeight'         => $packingQB->get()->sum('total_weight'),
+                    'storingWeight'         => $storingQB->get()->sum('total_weight'),
                     'shippingWeight'        => $shippingQB->get()->sum('total_weight'),
                     'deliveryWeight'        => $deliveryQB->get()->sum('total_weight'),
                     'rejectedWeight'        => $rejectedTotalWeight,
@@ -156,6 +170,8 @@ class ProductionController extends Controller
                     'Welding'               => ($weldingQB->count()*100) / $total_piece,
                     'Galvanization'         => ($galvanizedQB->count()*100) / $statuses_is_galv->sum('pieces_count'),
                     'Painting'              => ($paintQB->count()*100) / $statuses_is_painted->sum('pieces_count'),
+                    'Packing'               => ($packingQB->count()*100) / $total_piece,
+                    'Storing'               => ($storingQB->count()*100) / $total_piece,
                     'Shipping'              => ($shippingQB->count()*100) / $total_piece,
                     'Delivery'              => ($deliveryQB->count()*100) / $total_piece,
                     'Rejected'              => ($statuses_rejected->sum('pieces_count')*100) / ($total_piece + $statuses_rejected->sum('pieces_count')),
@@ -165,6 +181,8 @@ class ProductionController extends Controller
                      'weldingQB'            => $weldingQB->count(),
                      'galvanizedQB'         => $galvanizedQB->count(),
                      'paintQB'              => $paintQB->count(),
+                     'packingQB'           => $packingQB->count(),
+                     'storingQB'           => $storingQB->count(),
                      'shippingQB'           => $shippingQB->count(),
                      'deliveryQB'           => $deliveryQB->count(),
 

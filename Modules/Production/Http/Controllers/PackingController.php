@@ -14,6 +14,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
 use Modules\Production\Entities\Job;
+use Modules\Production\Entities\Log;
 use Modules\Production\Entities\Packing;
 use Modules\Production\Entities\Piece;
 use Modules\Production\Entities\QcStatus;
@@ -134,6 +135,7 @@ class PackingController extends Controller
 
     public function savePackingPiece(Request $request, Packing $packing)
     {
+// dd($request->all());
         if ( !Auth::user()->hasPermission('Packing Piece', 'Create')) {
             abort(403);
         }
@@ -165,6 +167,21 @@ class PackingController extends Controller
                 'packing_date' => Carbon::now()->toDateTimeString(),
                 'packing_by'   => Auth()->id()
             ]);    // update query -> update colume packing_date and packing_by in pieces table with value of packing_date and packing_by in delivery table
+
+            //            foreach($request->piece_id as $piece)
+//            {
+//                $piece = Piece::where('id' , $piece)->first();
+//                $piecehistory                      = new Log();
+//                $piecehistory ->loggable_id        = $piece->id;
+//                $piecehistory ->loggable_type      = 'Piece';
+//                $piecehistory ->action_type        = "Packing Piece";
+//                $piecehistory ->action_description = "Piece Added To Packing List";
+//                $piecehistory ->action_date        = Carbon::now()->toDateTimeString();
+//                $piecehistory ->additional_data    = json_encode( $piece);
+//                $piecehistory ->user_id            = Auth::id();
+//                $piecehistory ->save();
+//            }
+
             DB::commit();
             return back()->with(['success_msg'=>'pieces have been added to packing successfully']);
         } catch (\Exception $ex) {
@@ -186,19 +203,27 @@ class PackingController extends Controller
         DB::beginTransaction();
         try {
             $packing->pieces()->updateExistingPivot($piece->id, ['deleted_at'=>Carbon::now()->toDateTimeString()]);//detach($piece->id);
-
             $piece->update([
                 'packing_date'         => null,
                 'packing_by'           => null
             ]);
-            if($piece->packing_qc_status_id!=2){
-                $piece->update([
-                    'packing_qc_status_id' => null,
-                    'packing_qc_date'      => null,
-                    'packing_qc_by'        => null,
-                    'packing_qc_note'      => null
-                ]);
-            }
+            //            if($piece->packing_qc_status_id!=2){
+//                $piece->update([
+//                    'packing_qc_status_id' => null,
+//                    'packing_qc_date'      => null,
+//                    'packing_qc_by'        => null,
+//                    'packing_qc_note'      => null
+//                ]);
+//            }
+//            $piecehistory                      = new Log();
+//            $piecehistory ->loggable_id        = $piece->id;
+//            $piecehistory ->loggable_type      = 'Piece';
+//            $piecehistory ->action_type        = "Piece Deleted From Packing List";
+//            $piecehistory ->action_description = "Piece Deleted From Packing List";
+//            $piecehistory ->action_date        = Carbon::now()->toDateTimeString();
+//            $piecehistory ->additional_data    = json_encode( $piece);
+//            $piecehistory ->user_id            = Auth::id();
+//            $piecehistory ->save();
             DB::commit();
             return back()->with(['success_msg'=>"Piece has been deleted success"]);
         } catch (\Exception $e) {
@@ -368,20 +393,44 @@ class PackingController extends Controller
     /*********     Start Working In Storing and Issue Packing    *********/
 
     public function insertPacking(Packing $packing){
+
         $pieces = Piece::whereHas('packing', function ($q) use ($packing) {
             $q->where('packing_id',$packing->id);
         })->get();
+
         DB::beginTransaction();
         try {
             foreach ($pieces as $piece){
                 $piece->storing_in_date =  Carbon::now()->toDateTimeString();
                 $piece->storing_in_by   = Auth()->id();
-                $piece->status_id = Status::where('name','Storing')->first()->id;
+                $piece->status_id       = Status::where('name','Storing')->first()->id;
                 $piece->save();
             }
             $packing->is_storing = 1 ;
             $packing->in_store   = 1 ;
             $packing->save();
+                        if($piece->packing_qc_status_id!=2){
+                $piece->update([
+                    'packing_qc_status_id' => null,
+                    'packing_qc_date'      => null,
+                    'packing_qc_by'        => null,
+                    'packing_qc_note'      => null
+                ]);
+            }
+
+            foreach ($pieces as $piece)
+            {
+                $piecehistory                      = new Log();
+                $piecehistory ->loggable_id        = $piece->id;
+                $piecehistory ->loggable_type      = 'Piece';
+                $piecehistory ->action_type        = "Storing In";
+                $piecehistory ->action_description = "Piece Inserted Into The Store";
+                $piecehistory ->action_date        = Carbon::now()->toDateTimeString();
+                $piecehistory ->additional_data    = json_encode( $piece);
+                $piecehistory ->user_id            = Auth::id();
+                $piecehistory ->save();
+            }
+
             DB::commit();
             return redirect()->route('packing.index')->with(['success_msg'=>'Pieces have been successfully added to the store ']);
         } catch (\Exception $ex) {
@@ -407,6 +456,18 @@ class PackingController extends Controller
             }
             $packing->out_of_store   = 1 ;
             $packing->save();
+            foreach ($pieces as $piece)
+            {
+                $piecehistory                      = new Log();
+                $piecehistory ->loggable_id        = $piece->id;
+                $piecehistory ->loggable_type      = 'Piece';
+                $piecehistory ->action_type        = "Storing Out";
+                $piecehistory ->action_description = "Piece Issued From The Store";
+                $piecehistory ->action_date        = Carbon::now()->toDateTimeString();
+                $piecehistory ->additional_data    = json_encode( $piece);
+                $piecehistory ->user_id            = Auth::id();
+                $piecehistory ->save();
+            }
             DB::commit();
             return redirect()->route('packing.index')->with(['success_msg'=>'Pieces have been successfully issued from the store ']);
         } catch (\Exception $ex) {
