@@ -100,11 +100,6 @@
                                                 <td  style="text-align: center" ><span id="paint_completed_weight" class="label" style="background: slateblue">0</span></td>
                                             </tr>
                                             <tr>
-                                                <td><span class="font-12 head-font txt-dark">Shipping Completed<span id="shipping_completed" class="pull-right">0%</span></span><div class="progress progress-xs mb-0 "  id="shipping_percentage"></div></td>
-                                                <td id="shipping_completed_number" style="text-align: center" >0</td>
-                                                <td style="text-align: center" ><span  id="shipping_completed_weight" class="label" style="background: #778890">0</span></td>
-                                            </tr>
-                                            <tr>
                                                 <td><span class="font-12 head-font txt-dark">Packing Completed<span id="packing_completed" class="pull-right">0%</span></span><div class="progress progress-xs mb-0 "  id="packing_percentage"></div></td>
                                                 <td id="packing_completed_number" style="text-align: center" >0</td>
                                                 <td style="text-align: center" ><span  id="packing_completed_weight" class="label" style="background: #34568B;color: white">0</span></td>
@@ -113,6 +108,11 @@
                                                 <td><span class="font-12 head-font txt-dark">Storing Completed<span id="storing_completed" class="pull-right">0%</span></span><div class="progress progress-xs mb-0 "  id="storing_percentage"></div></td>
                                                 <td id="storing_completed_number" style="text-align: center" >0</td>
                                                 <td style="text-align: center" ><span  id="storing_completed_weight" class="label" style="background:  #ea7d7d">0</span></td>
+                                            </tr>
+                                            <tr>
+                                                <td><span class="font-12 head-font txt-dark">Shipping Completed<span id="shipping_completed" class="pull-right">0%</span></span><div class="progress progress-xs mb-0 "  id="shipping_percentage"></div></td>
+                                                <td id="shipping_completed_number" style="text-align: center" >0</td>
+                                                <td style="text-align: center" ><span  id="shipping_completed_weight" class="label" style="background: #778890">0</span></td>
                                             </tr>
                                             <tr>
                                                 <td><span class="font-12 head-font txt-dark">Delivery Completed<span id="delivery_completed" class="pull-right">0%</span></span><div class="progress progress-xs mb-0 " id="delivery_percentage"></div></td>
