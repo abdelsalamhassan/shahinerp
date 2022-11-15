@@ -119,7 +119,8 @@ class PackingController extends Controller
         $showPieace = Piece::with(['mark.profileName','mark.profileSize'])->whereHas('mark' , function($query) use($request){
             $query->where('building_id' , $request->building_id);
         })
-            ->where('status_id',6)
+//            ->where('status_id',6)
+            ->where(['status_id' => Status::where('name','Packing')->first()->id])
             ->where(function($query){
                 $query->whereNull('packing_qc_status_id')->orWhere('packing_qc_status_id','!=',2);
             })
@@ -205,25 +206,25 @@ class PackingController extends Controller
             $packing->pieces()->updateExistingPivot($piece->id, ['deleted_at'=>Carbon::now()->toDateTimeString()]);//detach($piece->id);
             $piece->update([
                 'packing_date'         => null,
-                'packing_by'           => null
+                'packing_by'           => null,
             ]);
-            //            if($piece->packing_qc_status_id!=2){
-//                $piece->update([
-//                    'packing_qc_status_id' => null,
-//                    'packing_qc_date'      => null,
-//                    'packing_qc_by'        => null,
-//                    'packing_qc_note'      => null
-//                ]);
-//            }
-//            $piecehistory                      = new Log();
-//            $piecehistory ->loggable_id        = $piece->id;
-//            $piecehistory ->loggable_type      = 'Piece';
-//            $piecehistory ->action_type        = "Piece Deleted From Packing List";
-//            $piecehistory ->action_description = "Piece Deleted From Packing List";
-//            $piecehistory ->action_date        = Carbon::now()->toDateTimeString();
-//            $piecehistory ->additional_data    = json_encode( $piece);
-//            $piecehistory ->user_id            = Auth::id();
-//            $piecehistory ->save();
+             if($piece->packing_qc_status_id!=2){
+                $piece->update([
+                    'packing_qc_status_id' => null,
+                    'packing_qc_date'      => null,
+                    'packing_qc_by'        => null,
+                    'packing_qc_note'      => null
+                ]);
+            }
+            $piecehistory                      = new Log();
+            $piecehistory ->loggable_id        = $piece->id;
+            $piecehistory ->loggable_type      = 'Piece';
+            $piecehistory ->action_type        = "Piece Deleted From Packing List";
+            $piecehistory ->action_description = "Piece Deleted From Packing List";
+            $piecehistory ->action_date        = Carbon::now()->toDateTimeString();
+            $piecehistory ->additional_data    = json_encode( $piece);
+            $piecehistory ->user_id            = Auth::id();
+            $piecehistory ->save();
             DB::commit();
             return back()->with(['success_msg'=>"Piece has been deleted success"]);
         } catch (\Exception $e) {
@@ -409,14 +410,14 @@ class PackingController extends Controller
             $packing->is_storing = 1 ;
             $packing->in_store   = 1 ;
             $packing->save();
-                        if($piece->packing_qc_status_id!=2){
-                $piece->update([
-                    'packing_qc_status_id' => null,
-                    'packing_qc_date'      => null,
-                    'packing_qc_by'        => null,
-                    'packing_qc_note'      => null
-                ]);
-            }
+//            if($piece->packing_qc_status_id!=2){
+//                $piece->update([
+//                    'packing_qc_status_id' => null,
+//                    'packing_qc_date'      => null,
+//                    'packing_qc_by'        => null,
+//                    'packing_qc_note'      => null
+//                ]);
+//            }
 
             foreach ($pieces as $piece)
             {

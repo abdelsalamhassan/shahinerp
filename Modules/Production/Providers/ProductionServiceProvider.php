@@ -52,7 +52,7 @@ class ProductionServiceProvider extends ServiceProvider
             $inspection                      = $this->app->request->inspection;
             $piecehistory ->loggable_id      = $piece->id;
             $piecehistory ->loggable_type    = 'Piece';
-
+//dd( $this->app->request->action  , $this->app->request->inspection , $piece->id );
             switch ( $this->app->request->action ){
                 case 'preparation':
                     if($inspection){
@@ -372,7 +372,7 @@ class ProductionServiceProvider extends ServiceProvider
                     }
                     break;
             }
-            if ($inspection) {
+            if ($this->app->request->action ) {
                 $piecehistory->action_date = Carbon::now()->toDateTimeString();
                 $piecehistory->additional_data = json_encode($piece);
                 $piecehistory->user_id = Auth::id();

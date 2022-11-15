@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Modules\Production\Entities\Delivery;
+use Modules\Production\Entities\Log;
 use Modules\Production\Entities\Packing;
 use Modules\Production\Entities\QcStatus;
 use Modules\Vms\Entities\Vehicle;
@@ -173,6 +174,18 @@ class DeliveryController extends Controller
         if($packing->delete()){
             DB::beginTransaction();
             try {
+                foreach ($packing->pieces as $piece)
+                {
+                    $piecehistory                      = new Log();
+                    $piecehistory ->loggable_id        = $piece->id;
+                    $piecehistory ->loggable_type      = 'Piece';
+                    $piecehistory ->action_type        = "Piece Deleted From Delivery List ";
+                    $piecehistory ->action_description = "Piece Deleted From Delivery List";
+                    $piecehistory ->action_date        = Carbon::now()->toDateTimeString();
+                    $piecehistory ->additional_data    = json_encode( $piece);
+                    $piecehistory ->user_id            = Auth::id();
+                    $piecehistory ->save();
+                }
                 if ($packing->delivery_qc_status_id != 2)
                 {
                     foreach ($packingPieces as $piece)
@@ -383,6 +396,7 @@ class DeliveryController extends Controller
                     $query2->where('delivery_id' , $delivery->id);
                 }) ;
             })->update(['status_id' => Status::where('name','Delivered')->first()->id]);
+
             DB::commit();
             return back()->with(['success_msg'=>'Delivery has been saved successfully']);
         } catch (Exception $e) {

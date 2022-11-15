@@ -642,9 +642,9 @@ class PiecesController extends Controller
                     $piece->packing_qc_date       = Carbon::now()->toDateTimeString();
                     $piece->packing_qc_by         = Auth::id();
                     $piece->packing_qc_note       = $request->qc_status_notes;
-                    if ($request->inspection==1){
+/*                    if ($request->inspection==1){
                         $piece->status_id = Status::where('name','Storing')->first()->id;
-                    }else if($request->inspection==4){
+                    }else*/ if($request->inspection==4){
                         $piece->packing_date = null;
                         $piece->packing_by   = null;
                     }
