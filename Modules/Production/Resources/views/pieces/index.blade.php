@@ -501,13 +501,13 @@
                 $('td#td_status_name').text(status);
             }
             let badgeColors = [
-                'label-success',
-                'label-warning',
-                'label-primary',
-                'label-danger',
                 'label-default',
                 'label-primary',
+                'label-warning',
+                'label-danger',
+                'label-success',
                 'label-info',
+                'label-primary',
 
             ]
             if(typeof(pieces) != "undefined" && pieces.length > 0){
