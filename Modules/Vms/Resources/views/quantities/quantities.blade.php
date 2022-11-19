@@ -31,7 +31,7 @@
                                 <td>@if($freeQuantity->itemTrademark){{ $freeQuantity->itemTrademark->trademark_name }}@endif</td>
                                 {{--<td>{{ $freeQuantity->item_description }}</td>--}}
                                 <td>{{ $freeQuantity->itemUnit->item_unit_name }}</td>
-                                <td>{{ floatval($freeQuantity->itemFreeQuantity())}}</td>
+                                <td>{{ ($freeQuantity->itemFreeQuantity())}}</td>
                                 <td>
                                     {{--<a href="{{url('/vms')}}/StoreItemQuantities/{{$freeQuantity->id}}/newEntry" target="_blank" title="{{__('vms::vehicle.add_quantity')}}">
 										<button class="btn btn-success btn-icon-anim btn-square btn-xsm">
