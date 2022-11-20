@@ -448,62 +448,62 @@
                                                       readonly>{{$packing->notes}}</textarea>
                                         </div>
                                     </div>
-                                    {{--   Insert Packing From The Store --}}
-                                    {{--                                    @if ((!Auth::user()->hasPermission('Packing Store In ', 'Update')))--}}
-                                    @if($packing->saved_at && $packing->is_storing == 0 && $packing->in_store == 0 )
-                                        <form class="inline-block frm_del_insert_vtype_submit" method="post"
-                                              action="{{route('storing.insertPacking',$packing->id)}}">
-                                            @csrf
+                                    {{--    Insert Packing From The Store --}}
+                                    @if ((!Auth::user()->hasPermission('Packing Storing ', 'Update')))
+                                        @if($packing->saved_at && $packing->is_storing == 0 && $packing->in_store == 0 )
+                                            <form class="inline-block frm_del_insert_vtype_submit" method="post"
+                                                  action="{{route('storing.insertPacking',$packing->id)}}">
+                                                @csrf
+                                                <div class="row">
+                                                    <div class="col-md-5"></div>
+                                                    <div class="col-md-2">
+                                                        <button
+                                                            class="btn btn-primary btn-icon-anim frm_del_insert_vtype_submit"
+                                                            title="Insert Packing To The Store"> Store Packing
+                                                        </button>
+                                                    </div>
+                                                </div>
+
+                                            </form>
+                                        @endif
+                                        @if ((!Auth::user()->hasPermission('Packing Issue ', 'Update')))
+                                        @elseif($packing->saved_at && $packing->in_store == 1 && $packing->is_storing == 1 && $packing->out_of_store == 0)
+                                            <form class="inline-block frm_del_vtype" method="post"
+                                                  action="{{route('storing.issuePacking',$packing->id)}}">
+                                                @csrf
+                                                <button
+                                                    class="btn btn-primary btn-icon-anim frm_del_out_vtype_submit"
+                                                    title="Issue Packing From The Store By Store Keeper">
+                                                    Issue Packing
+                                                </button>
+                                            </form>
+                                        @endif
+                                        @if ((!Auth::user()->hasPermission('Storing Out Qc', 'Update')))
+                                        @elseif( $packing->out_qc_check == 0 && $piece_storing_qc >= 1 )
                                             <div class="row">
                                                 <div class="col-md-5"></div>
                                                 <div class="col-md-2">
-                                                    <button
-                                                        class="btn btn-primary btn-icon-anim frm_del_insert_vtype_submit"
-                                                        title="Insert Packing To The Store"> Store Packing
+                                                    <button data-packing_id="{{$packing->id}}"
+                                                            class="btn btn-primary btn-icon-anim btn_storing_qc"
+                                                            title="Qc Check For Issue Packing From The Store">
+                                                        Issue Qc Check
                                                     </button>
                                                 </div>
                                             </div>
-
-                                        </form>
-                                        {{--                                        @endif--}}
-                                        {{--                                    @if ((!Auth::user()->hasPermission('Packing Store Out ', 'Update')))--}}
-                                    @elseif($packing->saved_at && $packing->in_store == 1 && $packing->is_storing == 1 && $packing->out_of_store == 0)
-                                        <form class="inline-block frm_del_vtype" method="post"
-                                              action="{{route('storing.issuePacking',$packing->id)}}">
-                                            @csrf
-                                            <button
-                                                class="btn btn-primary btn-icon-anim frm_del_out_vtype_submit"
-                                                title="Issue Packing From The Store By Store Keeper">
-                                                Issue Packing
-                                            </button>
-                                        </form>
-                                        {{--                                    @endif--}}
-                                        {{--                                        @if ((!Auth::user()->hasPermission('Storing Out Qc', 'Update')))--}}
-                                    @elseif( $packing->out_qc_check == 0 && $piece_storing_qc >= 1 )
-                                        <div class="row">
-                                            <div class="col-md-5"></div>
-                                            <div class="col-md-2">
-                                                <button data-packing_id="{{$packing->id}}"
-                                                        class="btn btn-primary btn-icon-anim btn_storing_qc"
-                                                        title="Qc Check For Issue Packing From The Store">
-                                                    Issue Qc Check
-                                                </button>
+                                        @endif
+                                        @if (!Auth::user()->hasPermission('Shipping', 'Update'))
+                                        @elseif($packing->saved_at && $packing->out_of_store == 1 && $packing->out_qc_check == 1 && $packing->is_shipping == 0)
+                                            <div class="row">
+                                                <div class="col-md-5"></div>
+                                                <div class="col-md-2">
+                                                    <button data-packing_id="{{$packing->id}}"
+                                                            class="btn btn-primary btn-icon-anim btn_shipping_received"
+                                                            title="Qc Check For Issue Packing From The Store">
+                                                        Packing Shipping Receive
+                                                    </button>
+                                                </div>
                                             </div>
-                                        </div>
-                                        {{--                                        @endif--}}
-                                        {{--                                        @if (!Auth::user()->hasPermission('Shipping', 'Update'))--}}
-                                    @elseif($packing->saved_at && $packing->out_of_store == 1 && $packing->out_qc_check == 1 && $packing->is_shipping == 0)
-                                        <div class="row">
-                                            <div class="col-md-5"></div>
-                                            <div class="col-md-2">
-                                                <button data-packing_id="{{$packing->id}}"
-                                                        class="btn btn-primary btn-icon-anim btn_shipping_received"
-                                                        title="Qc Check For Issue Packing From The Store">
-                                                    Packing Shipping Receive
-                                                </button>
-                                            </div>
-                                        </div>
-                                        {{--                                        @endif--}}
+                                        @endif
                                     @endif
                                 @endif
                             </div>

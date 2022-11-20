@@ -310,6 +310,51 @@ class PackingController extends Controller
         return view('production::packing.edit',compact('pageTitle','packing','jobs'));
     }
 
+    public function update(Request $request, Packing $packing)
+    {
+        if (!Auth::user()->hasPermission('Packing', 'Update')) {
+            abort(403);
+        }
+        if($packing->saved_at){
+            return redirect(route('Packing.index'))->withErrors(['error'=>'Cannot edit saved packing']);
+        }
+
+        if($packing->created_by!=Auth()->id())
+        {
+            return back()->withErrors(['error'=>'You cannot update this packing']);
+        }
+
+        $request->validate([
+            'job_id'                => 'required|integer|exists:jobs,id',
+            'packing_note_number'   =>
+                [
+                    'required',
+                    'integer',
+                    Rule::unique('packings')->ignore($packing->id),
+                ],
+            'packing_date'         => 'required|date|before_or_equal:today',
+            'notes'                => 'nullable|string',
+            'packing_attachment'   => 'nullable|file',
+        ]);
+        if ($request->has('packing_attachment')){
+            $filePath = $request->file('packing_attachment')->store('production/packing');
+            $packing->packing_attachment  = $filePath;
+        }
+        $packing->job_id          = $request->job_id;
+        $packing->packing_date          = $request->packing_date;
+        $packing->packing_note_number   = $request->packing_note_number;
+        $packing->job_id                 = $request->job_id;
+        $packing->notes                  = $request->notes;
+
+        if($packing->save())
+        {
+
+            return redirect(route('packing.index'))->with(['success_msg'=>'Packing has been updated successfully']);
+        }
+
+        return back()->withErrors(['error'=>'Failed to update packing']);
+    }
+
     public function savePacking(Request $request ,  Packing $packing)
     {
         if (!Auth::user()->hasPermission('Packing', 'Create')) {
@@ -373,51 +418,6 @@ class PackingController extends Controller
 
     }
 
-    public function update(Request $request, Packing $packing)
-    {
-        if (!Auth::user()->hasPermission('Packing', 'Update')) {
-            abort(403);
-        }
-        if($packing->saved_at){
-            return redirect(route('Packing.index'))->withErrors(['error'=>'Cannot edit saved packing']);
-        }
-
-        if($packing->created_by!=Auth()->id())
-        {
-            return back()->withErrors(['error'=>'You cannot update this packing']);
-        }
-
-        $request->validate([
-            'job_id'                => 'required|integer|exists:jobs,id',
-            'packing_note_number'   =>
-            [
-                'required',
-                'integer',
-                Rule::unique('packings')->ignore($packing->id),
-            ],
-            'packing_date'         => 'required|date|before_or_equal:today',
-            'notes'                => 'nullable|string',
-            'packing_attachment'   => 'nullable|file',
-        ]);
-            if ($request->has('packing_attachment')){
-                $filePath = $request->file('packing_attachment')->store('production/packing');
-                $packing->packing_attachment  = $filePath;
-            }
-            $packing->job_id          = $request->job_id;
-            $packing->packing_date          = $request->packing_date;
-            $packing->packing_note_number   = $request->packing_note_number;
-            $packing->job_id                 = $request->job_id;
-            $packing->notes                  = $request->notes;
-
-        if($packing->save())
-        {
-
-            return redirect(route('packing.index'))->with(['success_msg'=>'Packing has been updated successfully']);
-        }
-
-        return back()->withErrors(['error'=>'Failed to update packing']);
-    }
-
     public function destroy(Packing $packing)
     {
         dd($packing);
@@ -431,11 +431,12 @@ class PackingController extends Controller
         return Storage::download($fileName->packing_attachment);
     }
 
-
     /*********     Start Working In Storing and Issue Packing    *********/
 
     public function insertPacking(Packing $packing){
-
+        if (!Auth::user()->hasPermission('Packing Storing', 'Create')) {
+            abort(403);
+        }
         $pieces = Piece::whereHas('packing', function ($q) use ($packing) {
             $q->where('packing_id',$packing->id);
         })->get();
@@ -482,6 +483,9 @@ class PackingController extends Controller
     }
 
     public function issuePacking(Packing $packing){
+        if (!Auth::user()->hasPermission('Packing Issue', 'Create')) {
+            abort(403);
+        }
         $pieces = Piece::whereHas('packing', function ($q) use ($packing) {
             $q->where('packing_id',$packing->id);
         })->whereNotNull('storing_in_date')->whereNull('storing_out_date')->get();
