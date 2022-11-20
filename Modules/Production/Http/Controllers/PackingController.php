@@ -25,7 +25,7 @@ class PackingController extends Controller
 
     public function index()
     {
-        if ((!Auth::user()->hasPermission('Delivery', 'Read')) || (!Auth::user()->hasPermission('Packing', 'Create'))) {
+        if ((!Auth::user()->hasPermission('Packing', 'Read')) || (!Auth::user()->hasPermission('Packing', 'Create'))) {
             abort(403);
         }
         $pageTitle   = 'Packing';
@@ -41,7 +41,6 @@ class PackingController extends Controller
     {
         return view('production::create');
     }
-
 
     public function store(Request $request)
     {
@@ -71,11 +70,6 @@ class PackingController extends Controller
         }else{
             return back()->withErrors(['error'=>'Packing Failed']);
         }
-    }
-
-    public function packingItems(Request $request , Packing $packing)
-    {
-//        return view()
     }
 
     public function show(Packing $packing)
@@ -136,7 +130,6 @@ class PackingController extends Controller
 
     public function savePackingPiece(Request $request, Packing $packing)
     {
-// dd($request->all());
         if ( !Auth::user()->hasPermission('Packing Piece', 'Create')) {
             abort(403);
         }
@@ -193,7 +186,7 @@ class PackingController extends Controller
 
     public function deletePiece(Packing $packing,Piece $piece)
     {
-        if ( !Auth::user()->hasPermission('Delivery Piece', 'Delete')) {
+        if ( !Auth::user()->hasPermission('Packing Piece', 'Delete')) {
             abort(403);
         }
         if($packing->created_by!=Auth()->id()){
@@ -304,9 +297,17 @@ class PackingController extends Controller
 
     }
 
-    public function edit($id)
+    public function edit(Packing $packing)
     {
-        return view('production::edit');
+        if (!Auth::user()->hasPermission('Packing', 'Update')) {
+            abort(403);
+        }
+        if($packing->saved_at){
+            return redirect(route('packing.index'))->withErrors(['error'=>'Cannot edit saved packing']);
+        }
+        $pageTitle  =  'Edit Packing';
+        $jobs       = Job::all();
+        return view('production::packing.edit',compact('pageTitle','packing','jobs'));
     }
 
     public function savePacking(Request $request ,  Packing $packing)
@@ -372,9 +373,49 @@ class PackingController extends Controller
 
     }
 
-    public function update(Request $request, $id)
+    public function update(Request $request, Packing $packing)
     {
-        //
+        if (!Auth::user()->hasPermission('Packing', 'Update')) {
+            abort(403);
+        }
+        if($packing->saved_at){
+            return redirect(route('Packing.index'))->withErrors(['error'=>'Cannot edit saved packing']);
+        }
+
+        if($packing->created_by!=Auth()->id())
+        {
+            return back()->withErrors(['error'=>'You cannot update this packing']);
+        }
+
+        $request->validate([
+            'job_id'                => 'required|integer|exists:jobs,id',
+            'packing_note_number'   =>
+            [
+                'required',
+                'integer',
+                Rule::unique('packings')->ignore($packing->id),
+            ],
+            'packing_date'         => 'required|date|before_or_equal:today',
+            'notes'                => 'nullable|string',
+            'packing_attachment'   => 'nullable|file',
+        ]);
+            if ($request->has('packing_attachment')){
+                $filePath = $request->file('packing_attachment')->store('production/packing');
+                $packing->packing_attachment  = $filePath;
+            }
+            $packing->job_id          = $request->job_id;
+            $packing->packing_date          = $request->packing_date;
+            $packing->packing_note_number   = $request->packing_note_number;
+            $packing->job_id                 = $request->job_id;
+            $packing->notes                  = $request->notes;
+
+        if($packing->save())
+        {
+
+            return redirect(route('packing.index'))->with(['success_msg'=>'Packing has been updated successfully']);
+        }
+
+        return back()->withErrors(['error'=>'Failed to update packing']);
     }
 
     public function destroy(Packing $packing)

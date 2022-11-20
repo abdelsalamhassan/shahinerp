@@ -109,15 +109,16 @@
                                                                     <i class="fa fa-pencil"></i>
                                                                 </button>
                                                             </a>
+
                                                             <form class="inline-block frm_del_vtype" method="post"
-                                                                action="{{ route('packing.destroy', $pack->id) }}">
+                                                                  action="{{route('packing.destroy',$pack->id)}}">
                                                                 @csrf
                                                                 @method('DELETE')
-                                                                <button type="button"
-                                                                    class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
+                                                                <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
                                                                     <i class="fa fa-trash"></i>
                                                                 </button>
                                                             </form>
+
                                                         @endif
                                                         <button type="button"
                                                             class="btn btn-primary btn-icon-anim btn-square btn-xsm btnPrntBarcode"
@@ -159,7 +160,8 @@
     <script>
         $(document).ready(function() {
 
-            $('body').on('click', 'button.frm_del_vtype_submit', function() {
+            $('body').on('click', 'button.frm_del_vtype_submit', function(event) {
+                event.preventDefault();
                 var clickedButton = $(this);
                 swal({
                     title: "هل تريد حقا حذف العنصر ؟",
@@ -168,44 +170,6 @@
                     showCancelButton: true,
                     dangerMode: true,
                     confirmButtonText: "حذف العنصر",
-                    cancelButtonText: "إلغاء",
-                    closeOnConfirm: false
-                }, function(isConfirmed) {
-                    if (isConfirmed) {
-                        clickedButton.closest('form').submit();
-                    } else {
-                        return false;
-                    }
-                });
-            });
-            $('body').on('click', 'button.frm_del_insert_vtype_submit', function() {
-                var clickedButton = $(this);
-                swal({
-                    title: "هل تريد إضافة الحزمة إلى المستودع؟",
-                    text: "سيتم إضافة الحزمة إلى المستودع",
-                    type: "success",
-                    showCancelButton: true,
-                    dangerMode: true,
-                    confirmButtonText: "إضافة الحزمة",
-                    cancelButtonText: "إلغاء",
-                    closeOnConfirm: false
-                }, function(isConfirmed) {
-                    if (isConfirmed) {
-                        clickedButton.closest('form').submit();
-                    } else {
-                        return false;
-                    }
-                });
-            });
-            $('body').on('click', 'button.frm_del_out_vtype_submit', function() {
-                var clickedButton = $(this);
-                swal({
-                    title: "هل تريد إخراج الحزمة من المستودع؟",
-                    text: "سيتم إخراج الحزمة من المستودع",
-                    type: "warning",
-                    showCancelButton: true,
-                    dangerMode: true,
-                    confirmButtonText: "إخراج الحزمة",
                     cancelButtonText: "إلغاء",
                     closeOnConfirm: false
                 }, function(isConfirmed) {

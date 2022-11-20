@@ -189,7 +189,7 @@
                                                     </td>
                                                     <td>
                                                         @if(!$packing->saved_at)
-                                                            <form class="inline-block frm_del_vtype" method="post"
+                                                            <form class="inline-block frm_del_vtype_submit" method="post"
                                                                   action="{{route('packingPiece.deletePiece',[$packing->id,$item->id])}}">
                                                                 @csrf
                                                                 @method('DELETE')
@@ -451,7 +451,7 @@
                                     {{--   Insert Packing From The Store --}}
                                     {{--                                    @if ((!Auth::user()->hasPermission('Packing Store In ', 'Update')))--}}
                                     @if($packing->saved_at && $packing->is_storing == 0 && $packing->in_store == 0 )
-                                        <form class="inline-block frm_del_vtype" method="post"
+                                        <form class="inline-block frm_del_insert_vtype_submit" method="post"
                                               action="{{route('storing.insertPacking',$packing->id)}}">
                                             @csrf
                                             <div class="row">
@@ -578,6 +578,7 @@
                     }
                 });
             });
+
             $('#zone_id').change(function () {
                 var zone_id = $(this).val();
                 $("#building_id").empty();

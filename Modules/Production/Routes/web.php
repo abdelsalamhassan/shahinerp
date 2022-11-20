@@ -146,11 +146,11 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     //<editor-fold>
     Route::get('/packing','PackingController@index')->name('packing.index');
     Route::post('/packing', 'PackingController@store')->name('packing.store');
-    Route::get('/packing/{id}', 'PackingController@edit')->name('packing.edit');
+    Route::get('/packing/{packing}', 'PackingController@edit')->name('packing.edit');
     Route::get('/packingItems/{packing}', 'PackingController@show')->name('packing.show');
     Route::post('/savePacking/{packing}', 'PackingController@savePacking')->name('packing.savePacking');
     Route::delete('/packing/destroy/{packing}', 'PackingController@destroy')->name('packing.destroy');
-    Route::put('/packing/update/{id}', 'PackingController@update')->name('packing.update');
+    Route::put('/packing/update/{packing}', 'PackingController@update')->name('packing.update');
     Route::get('/packing/editArrival/{id}', 'PackingController@editArrival')->name('packing.editArrival');
     Route::get('packing/download/{fileName}','PackingController@downloadFile')->name('packing.download');
     Route::post('/packingPieces', 'PackingController@showPieces')->name('packing.showPieces');
