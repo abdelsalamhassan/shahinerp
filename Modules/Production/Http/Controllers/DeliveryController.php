@@ -159,6 +159,7 @@ class DeliveryController extends Controller
 
     }
 
+    // delete packing from delivery
     public function deletePacking(Delivery $delivery ,Packing $packing )
     {
 
