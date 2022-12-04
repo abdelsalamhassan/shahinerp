@@ -33,9 +33,9 @@ class ProductionController extends Controller
             'Welding'       => 'Brown',
             'Galvanization' => '#72720D',
             'Painting'      => 'slateblue',
-            'Shipping'      => '#778890',
             'Packing'       => '#34568B',
             'Storing'       => '#ea7d7d',
+            'Shipping'      => '#778890',
             'Delivery'      => '#b2c326',
             'Delivered'     => 'Green',
             'Rejected'      => 'Red'
@@ -137,10 +137,10 @@ class ProductionController extends Controller
             $weldingQB      = (clone $acceptedPieces)->where('status_id', '>', 3)->select($colsArray);
             $galvanizedQB   = (clone $acceptedPieces)->where('is_galvanized', 1)->orWhere('is_preGalvanized' , 1)->where('status_id', '>', 4)->select($colsArray);
             $paintQB        = (clone $acceptedPieces)->where('is_painted', 1)->where('status_id', '>', 5)->select($colsArray);
-            $packingQB        = (clone $acceptedPieces)->where('status_id', '>', 6)->select($colsArray);
-            $storingQB        = (clone $acceptedPieces)->where('status_id', '>', 7)->select($colsArray);
+            $packingQB      = (clone $acceptedPieces)->where('status_id', '>', 6)->select($colsArray);
+            $storingQB      = (clone $acceptedPieces)->where('status_id', '>', 7)->select($colsArray);
             $shippingQB     = (clone $acceptedPieces)->where('status_id', '>', 8)->select($colsArray);
-            $deliveryQB     = (clone $acceptedPieces)->where('status_id', 9)->select($colsArray);
+            $deliveryQB     = (clone $acceptedPieces)->where('status_id', 10)->select($colsArray);
 
 //            return response()->json($fitupQB->get());
             $statuses            = $qbuilder->get();
