@@ -1,112 +1,112 @@
 @extends('layouts.main')
 
 @section('pageContent')
-    @if(!$packing->saved_at)
-        <div id="collapse_1" class="panel-wrapper collapse in">
-            <div class="panel-body">
-                <div class="pills-struct " id="Tab">
-                    <ul role="tablist" class="nav nav-pills nav-pills-rounded">
-                        <li @if(!old('service_description')) class="active" @endif role="presentation"><a
-                                aria-expanded="true" data-toggle="tab" role="tab" id="tab_add_request_item"
-                                href="#tab_add_piece">Add Piece</a></li>
-                        <li role="presentation" @if(old('service_description')) class="active" @endif><a
-                                data-toggle="tab" id="tab_add_request_service" role="tab"
-                                href="#tab_add_accessory"
-                                aria-expanded="false">Add Accessory</a></li>
-                        <li role="presentation" @if(old('service_description')) class="active" @endif><a
-                                data-toggle="tab" id="tab_add_request_service" role="tab"
-                                href="#tab_add_sandwich_panel"
-                                aria-expanded="false">Add Sandwich Panel</a></li>
-                    </ul>
-                    <div class="tab-content">
-                        {{-- Start Add Piece --}}
-                        <div id="tab_add_piece" class="tab-pane fade @if(!old('service_description')) active in @endif"
-                             role="tabpanel">
-                            <div class="form-wrap">
-                                <!-- Form Row -->
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="panel panel-default card-view border-panel">
-                                            <div class="refresh-container">
-                                                <div class="la-anim-1"></div>
-                                            </div>
-                                            <div class="panel-heading">
-                                                <div class="pull-left">
-                                                    <h6 class="panel-title txt-dark">Pieces Packing</h6>
-                                                </div>
-                                                <div class="pull-right">
-                                                    <a class="pull-left inline-block mr-15" data-toggle="collapse"
-                                                       href="#collapse_1" aria-expanded="true">
-                                                        <i class="zmdi zmdi-chevron-down"></i>
-                                                        <i class="zmdi zmdi-chevron-up"></i>
-                                                    </a>
-                                                </div>
-                                                <div class="clearfix"></div>
-                                            </div>
-                                            <div id="collapse_1" class="panel-wrapper collapse in">
-                                                <div class="panel-body">
-                                                    <div class="form-wrap">
-                                                        @include('production::packing.piecesForm')
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- /Form Row -->
-                            </div>
-                        </div>
-                        {{-- Start Add Accessory --}}
-                        <div id="tab_add_accessory"
-                             class="tab-pane fade @if(old('service_description')) active in @endif" role="tabpanel"
-                             id="free_quantities_table_tab">
-                            <div class="form-wrap">
-                                <!-- Form Row -->
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="panel panel-default card-view border-panel">
-                                            <div id="collapse_1" class="panel-wrapper collapse in">
-                                                <div class="panel-body">
-                                                    <div class="form-wrap">
-                                                        @include('production::packing.accessory')
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- /Form Row -->
-                            </div>
-                        </div>
-                        {{--End Added Accessory --}}
-                        {{-- Start Add Accessory --}}
-                        <div id="tab_add_sandwich_panel"
-                             class="tab-pane fade @if(old('service_description')) active in @endif" role="tabpanel"
-                             id="free_quantities_table_tab">
-                            <div class="form-wrap">
-                                <!-- Form Row -->
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="panel panel-default card-view border-panel">
-                                            <div id="collapse_1" class="panel-wrapper collapse in">
-                                                <div class="panel-body">
-                                                    <div class="form-wrap">
-                                                        @include('production::packing.sandwichPanel')
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- /Form Row -->
-                            </div>
-                        </div>
-                        {{--End Added Accessory --}}
-                    </div>
-                </div>
-            </div>
-            @endif
 
+            @if(!$packing->saved_at)
+                <div id="collapse_1" class="panel-wrapper collapse in">
+                    <div class="panel-body">
+                        <div class="pills-struct " id="Tab">
+                            <ul role="tablist" class="nav nav-pills nav-pills-rounded">
+                                <li @if(!old('service_description')) class="active" @endif role="presentation"><a
+                                        aria-expanded="true" data-toggle="tab" role="tab" id="tab_add_request_item"
+                                        href="#tab_add_piece">Add Piece</a></li>
+                                <li role="presentation" @if(old('service_description')) class="active" @endif><a
+                                        data-toggle="tab" id="tab_add_request_service" role="tab"
+                                        href="#tab_add_accessory"
+                                        aria-expanded="false">Add Accessory</a></li>
+                                <li role="presentation" @if(old('service_description')) class="active" @endif><a
+                                        data-toggle="tab" id="tab_add_request_service" role="tab"
+                                        href="#tab_add_sandwich_panel"
+                                        aria-expanded="false">Add Sandwich Panel</a></li>
+                            </ul>
+                            <div class="tab-content">
+                                {{-- Start Add Piece --}}
+                                <div id="tab_add_piece" class="tab-pane fade @if(!old('service_description')) active in @endif"
+                                     role="tabpanel">
+                                    <div class="form-wrap">
+                                        <!-- Form Row -->
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="panel panel-default card-view border-panel">
+                                                    <div class="refresh-container">
+                                                        <div class="la-anim-1"></div>
+                                                    </div>
+                                                    <div class="panel-heading">
+                                                        <div class="pull-left">
+                                                            <h6 class="panel-title txt-dark">Pieces Packing</h6>
+                                                        </div>
+                                                        <div class="pull-right">
+                                                            <a class="pull-left inline-block mr-15" data-toggle="collapse"
+                                                               href="#collapse_1" aria-expanded="true">
+                                                                <i class="zmdi zmdi-chevron-down"></i>
+                                                                <i class="zmdi zmdi-chevron-up"></i>
+                                                            </a>
+                                                        </div>
+                                                        <div class="clearfix"></div>
+                                                    </div>
+                                                    <div id="collapse_1" class="panel-wrapper collapse in">
+                                                        <div class="panel-body">
+                                                            <div class="form-wrap">
+                                                                @include('production::packing.piecesForm')
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- /Form Row -->
+                                    </div>
+                                </div>
+                                {{-- Start Add Accessory --}}
+                                <div id="tab_add_accessory"
+                                     class="tab-pane fade @if(old('service_description')) active in @endif" role="tabpanel"
+                                     id="free_quantities_table_tab">
+                                    <div class="form-wrap">
+                                        <!-- Form Row -->
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="panel panel-default card-view border-panel">
+                                                    <div id="collapse_1" class="panel-wrapper collapse in">
+                                                        <div class="panel-body">
+                                                            <div class="form-wrap">
+                                                                @include('production::packing.accessory')
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- /Form Row -->
+                                    </div>
+                                </div>
+                                {{--End Added Accessory --}}
+                                {{-- Start Add Accessory --}}
+                                <div id="tab_add_sandwich_panel"
+                                     class="tab-pane fade @if(old('service_description')) active in @endif" role="tabpanel"
+                                     id="free_quantities_table_tab">
+                                    <div class="form-wrap">
+                                        <!-- Form Row -->
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <div class="panel panel-default card-view border-panel">
+                                                    <div id="collapse_1" class="panel-wrapper collapse in">
+                                                        <div class="panel-body">
+                                                            <div class="form-wrap">
+                                                                @include('production::packing.sandwichPanel')
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- /Form Row -->
+                                    </div>
+                                </div>
+                                {{--End Added Accessory --}}
+                            </div>
+                        </div>
+                 </div>
+             @endif
 
             <!-- //DataTable Pieces Row-->
             <div class="row">
@@ -449,8 +449,8 @@
                                         </div>
                                     </div>
                                     {{--    Insert Packing From The Store --}}
-                                    @if ((!Auth::user()->hasPermission('Packing Storing ', 'Update')))
-                                        @if($packing->saved_at && $packing->is_storing == 0 && $packing->in_store == 0 )
+                                    @if($packing->saved_at && $packing->is_storing == 0 && $packing->in_store == 0 )
+                                        @if ((!Auth::user()->hasPermission('Packing Storing ', 'Update')))
                                             <form class="inline-block frm_del_insert_vtype_submit" method="post"
                                                   action="{{route('storing.insertPacking',$packing->id)}}">
                                                 @csrf
@@ -463,11 +463,10 @@
                                                         </button>
                                                     </div>
                                                 </div>
-
                                             </form>
                                         @endif
+                                    @elseif($packing->saved_at && $packing->in_store == 1 && $packing->is_storing == 1 && $packing->out_of_store == 0)
                                         @if ((!Auth::user()->hasPermission('Packing Issue ', 'Update')))
-                                        @elseif($packing->saved_at && $packing->in_store == 1 && $packing->is_storing == 1 && $packing->out_of_store == 0)
                                             <form class="inline-block frm_del_vtype" method="post"
                                                   action="{{route('storing.issuePacking',$packing->id)}}">
                                                 @csrf
@@ -478,8 +477,8 @@
                                                 </button>
                                             </form>
                                         @endif
+                                    @elseif( ($packing->out_qc_check == 0 || $packing->out_qc_check == 3 ) && $piece_storing_qc >= 1 )
                                         @if ((!Auth::user()->hasPermission('Storing Out Qc', 'Update')))
-                                        @elseif( $packing->out_qc_check == 0 && $piece_storing_qc >= 1 )
                                             <div class="row">
                                                 <div class="col-md-5"></div>
                                                 <div class="col-md-2">
@@ -491,8 +490,8 @@
                                                 </div>
                                             </div>
                                         @endif
+                                    @elseif($packing->saved_at && $packing->out_of_store == 1 && $packing->out_qc_check == 1 && $packing->is_shipping == 0)
                                         @if (!Auth::user()->hasPermission('Shipping', 'Update'))
-                                        @elseif($packing->saved_at && $packing->out_of_store == 1 && $packing->out_qc_check == 1 && $packing->is_shipping == 0)
                                             <div class="row">
                                                 <div class="col-md-5"></div>
                                                 <div class="col-md-2">

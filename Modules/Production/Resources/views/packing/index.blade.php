@@ -54,6 +54,7 @@
                                             <th>Packing date</th>
                                             <th>Packing Number</th>
                                             <th style="width: 10%">{{ __('production::production.job') }}</th>
+                                            <th>Barcode</th>
                                             <th>Notes</th>
                                             <th>{{ __('production::production.Created By') }}</th>
                                             <th>{{ __('production::production.Created At') }}</th>
@@ -70,6 +71,7 @@
                                                 <td>{{ $pack->packing_date }}</td>
                                                 <td>{{ $pack->packing_note_number }}</td>
                                                 <td>{{ $pack->job->contract->Name }}</td>
+                                                <td>{{ $pack->packing_barcode }}</td>
                                                 <td>{{ $pack->notes }}</td>
                                                 <td>{{ $pack->user->name }}</td>
                                                 <td>{{ $pack->created_at }}</td>
@@ -77,23 +79,22 @@
 
                                                     @if (!$pack->saved_at)
                                                         <span class="label label-success">{{ __('production::production.Open') }}</span>
-{{--                                                    @endif--}}
-{{--                                                </td>--}}
-{{--                                                <td>--}}
                                                     @elseif ($pack->saved_at && $pack->is_storing == 0 && $pack->in_store == 0 )
-                                                        <span class="label label-success">Waiting To Store</span>
+                                                        <span class="label label-success"  style="background: #00aff0;color: black">Waiting To Store</span>
                                                     @elseif($pack->saved_at && $pack->is_storing == 1 && $pack->out_of_store == 0  && $pack->out_qc_check == 0 )
                                                         <span class="label label-default">Waiting To Issue</span>
                                                     @elseif($pack->saved_at && $pack->out_of_store == 1 && $pack->out_qc_check == 0 )
-                                                        <span class="label label-danger">Waiting Qc Check For Issue </span>
+                                                        <span class="label label-danger" style="background: #9e1847;">Waiting Qc Check For Issue </span>
+                                                    @elseif($pack->saved_at  && $pack->out_qc_check == 2 )
+                                                        <span class="label label-danger"> Qc Check Issue Rejected</span>
                                                     @elseif($pack->saved_at  && $pack->out_qc_check == 1  && $pack->is_shipping == 0 )
-                                                        <span class="label label-primary">Waiting For Shipping</span>
+                                                        <span class="label label-primary" style="background: #778890;">Waiting For Shipping</span>
                                                     @elseif($pack->saved_at && $pack->is_shipping == 1 && $pack->is_delivered == 0 )
-                                                        <span class="label label-info">Waiting For Delivery</span>
+                                                        <span class="label label-info" style="background: #b2c326;color: black">Waiting For Delivery</span>
                                                     @elseif($pack->saved_at && $pack->is_delivered == 1 && $pack->is_returned == 1 )
-                                                        <span class="label label-">Returned</span>
-                                                    @elseif ($pack->saved_at)
-                                                            <span class="label label-danger">{{ __('production::production.Closed') }}</span>
+                                                        <span class="label label-primary">Returned</span>
+                                                    @elseif ($pack->saved_at && $pack->is_delivered == 1 )
+                                                            <span class="label label-success" style="background: #00B050;color: black">Packing Is Delivered</span>
                                                     @endif
                                                 </td>
                                                 <td>

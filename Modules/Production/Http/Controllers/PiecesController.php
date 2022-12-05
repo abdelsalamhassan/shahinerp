@@ -677,7 +677,9 @@ class PiecesController extends Controller
                         }
                     }
                     if     ($request->inspection == 1){$packing->update([ 'out_qc_check' => 1 ]);}
-                    elseif ($request->inspection == 4) { $packing->update([ 'out_of_store' => 0, ]); }
+                    elseif ($request->inspection == 2){$packing->update([ 'out_qc_check' => 2 ]);}
+                    elseif ($request->inspection == 3){$packing->update([ 'out_qc_check' => 3 ]);}
+                    elseif ($request->inspection == 4) { $packing->update([ 'out_of_store' => 0,'out_qc_check' => 4 ]); }
 
                     DB::commit();
                 } catch
