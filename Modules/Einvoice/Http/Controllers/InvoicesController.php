@@ -73,7 +73,7 @@ class InvoicesController extends Controller
             });
         })->with(['customer.customerType.company','creator']);
         if (Auth::user()->groups()->where('group_name','Einvoice Invoicer')->count()) {
-            $invoicesQB->where('created_by',Auth::id());
+//            $invoicesQB->where('created_by',Auth::id());
         }
         $invoices =  $invoicesQB->get();
         if (Auth::user()->groups()->where('group_name','System Administrator')->count()) {
@@ -614,7 +614,7 @@ class InvoicesController extends Controller
                 'recipient' => $invoice->customer->email
             ]);
             if ($invoiceMail->save()) {
-                Mail::to($invoice->customer->email)->bcc(config('custom.userMailBCC'))->queue(new InvoiceIssued($invoice));
+                Mail::to($invoice->customer->email)->cc(Auth::user()->email)->bcc(config('custom.userMailBCC'))->queue(new InvoiceIssued($invoice));
             }
             $invoiceMail->is_successful = true;
             $invoiceMail->save();

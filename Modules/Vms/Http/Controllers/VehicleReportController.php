@@ -387,6 +387,7 @@ class VehicleReportController extends Controller
                      });
                     },
                     'externalMaintenanceServices.purchaseInvoiceService.invoice',
+                    'externalMaintenanceServices.purchaseInvoiceService.unit',
                     'jobOrder.works'=>function ($query) use ($request) {
                         $query->whereBetween('created_at', [Carbon::parse($request->start_date), Carbon::parse($request->end_date)->endOfDay()]);
                     },

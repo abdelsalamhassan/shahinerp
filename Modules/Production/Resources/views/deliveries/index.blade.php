@@ -93,7 +93,7 @@
                                                 <span class="label label-success">{{__('production::production.Open')}}</span>
                                                 @endif
                                             </td>
-                                            
+
                                             <td>
                                                 <button class="btn btn-primary btn-icon-anim btn-square btn-xsm btn_options_popover">
                                                     <i class="ti-more"></i>
@@ -117,18 +117,25 @@
                                                             <i class="fa fa-trash"></i>
                                                         </button>
                                                     </form>
-                                                    @endif
-                                                    <a href="{{route('deliveries.editArrival',$item->id)}}">
-                                                     <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm">
+                                                @endif
+                                                <a href="{{route('deliveries.editArrival',$item->id)}}">
+                                                    <button type="button" class="btn btn-primary btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-flag-checkered"></i>
-                                                     </button>
-                                                    </a>
-                                                    <a href="{{route('deliveriesPieces.index',['delivery'=>$item->id])}}">
+                                                    </button>
+                                                </a>
+                                                  {{--    Old Route --}}
+{{--                                                    <a href="{{route('deliveriesPieces.index',['delivery'=>$item->id])}}">
+                                                        <button class="btn btn-primary btn-icon-anim btn-square btn-xsm">
+                                                        <i class="fa fa-folder-open"></i>
+                                                        </button>
+                                                    </a>--}}
+
+                                                    <a href="{{route('deliveries.show',$item->id)}}">
                                                         <button class="btn btn-primary btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-folder-open"></i>
                                                         </button>
                                                     </a>
-                                                    
+
                                                     <a href="{{route('deliveries.download', $item->id)}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm">
                                                         <i class="fa fa-download"></i>
                                                     </a>
@@ -141,7 +148,7 @@
                                             </td>
                                         </tr>
                                         @endforeach
-                                   
+
                                     </tbody>
                                 </table>
                             </div>

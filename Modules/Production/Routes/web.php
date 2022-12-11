@@ -121,6 +121,12 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::get('/deliveries','DeliveryController@index')->name('deliveries.index');
     Route::post('/deliveries', 'DeliveryController@store')->name('deliveries.store');
     Route::get('/deliveries/{id}', 'DeliveryController@edit')->name('deliveries.edit');
+    Route::get('/deliveries/details/{delivery}', 'DeliveryController@show')->name('deliveries.show');
+    Route::get('/deliveries/{delivery}/packingItems/{packing}', 'DeliveryController@packingItems')->name('deliveries.packingItems');
+//    Route::post('/deliveries/packingDetailes/{packing}', 'DeliveryController@packingDetailes')->name('deliveries.packingDetailes');
+    Route::post('/deliveries/packing/{delivery}', 'DeliveryController@addPackingDelivery')->name('deliveries.addPackingDelivery');
+    Route::delete('/deliveries/{delivery}/destroyPacking/{packing}', 'DeliveryController@deletePacking')->name('deliveries.deletePacking');
+
     Route::post('/saveDelivery/{delivery}', 'DeliveryController@saveDelivery')->name('deliveries.saveDelivery');
     Route::delete('/deliveries/destroy/{id}', 'DeliveryController@destroy')->name('deliveries.destroy');
     Route::put('/deliveries/update/{id}', 'DeliveryController@update')->name('deliveries.update');
@@ -138,7 +144,39 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
 
     Route::post('/accessories/completeAccessoryQCAction','PiecesController@completeAccessoryQCAction')->name('accessories.completeAccessoryQCAction');
 //    Route::post('/quantities/getItem/', 'DeliveryAccessoriesController@getQuantityByItem')->name('quantity.byItem');
+        /* Packing*/
+    //<editor-fold>
+    Route::get('/packing','PackingController@index')->name('packing.index');
+    Route::post('/packing', 'PackingController@store')->name('packing.store');
+    Route::get('/packing/{packing}', 'PackingController@edit')->name('packing.edit');
+    Route::get('/packingItems/{packing}', 'PackingController@show')->name('packing.show');
+    Route::post('/savePacking/{packing}', 'PackingController@savePacking')->name('packing.savePacking');
+    Route::delete('/packing/destroy/{packing}', 'PackingController@destroy')->name('packing.destroy');
+    Route::put('/packing/update/{packing}', 'PackingController@update')->name('packing.update');
+    Route::get('/packing/editArrival/{id}', 'PackingController@editArrival')->name('packing.editArrival');
+    Route::get('packing/download/{fileName}','PackingController@downloadFile')->name('packing.download');
+    Route::post('/packingPieces', 'PackingController@showPieces')->name('packing.showPieces');
+    Route::post('/addPackingPieces/{packing}', 'PackingController@savePackingPiece')->name('packingPiece.savePackingPiece');
+    Route::delete('/packingPiece/{packing}/destroy/{piece}', 'PackingController@deletePiece')->name('packingPiece.deletePiece');
 
+    Route::post('/addPackingAccessories/{packing}', 'PackingController@saveAccessory')->name('packingAccessories.saveAccessory');
+    Route::delete('/packingAcessory/{packing}/destroy/{id}/{type}', 'PackingController@deleteAccessory')->name('packingAcessory.deleteAccessory');
+    Route::post('/accessories/completeAccessoryQCAction','PiecesController@completeAccessoryQCAction')->name('accessories.completeAccessoryQCAction');
+
+    Route::post('/addPackingSandwichPanel/{packing}', 'PackingController@saveSandwichPanel')->name('packingSandwichPanel.saveSandwichPanel');
+    Route::delete('/packingSandwichPanel/{packing}/destroy/{id}/{type}', 'PackingController@deleteSandwichPanel')->name('packingSandwichPanel.deleteSandwichPanel');
+//    Route::post('/accessories/completeSandwichPanelQCAction','PiecesController@completeSandwichPanelQCAction')->name('accessories.completeSandwichPanelQCAction');
+
+    // Storing Route
+    Route::post('/insertPacking/{packing}','PackingController@insertPacking')->name('storing.insertPacking'); // Insert packing to store
+    Route::post('/issuePacking/{packing}','PackingController@issuePacking')->name('storing.issuePacking');  // Issue packing from store
+    Route::post('/storingOutQcCheck/{packing}','PackingController@storingOutQcCheck')->name('storing.storingOutQcCheck');  // Issue packing from store
+
+    /*   Storing Items  */
+    Route::get('storing','StoringController@index')->name('storing.index');
+    Route::post('storing','StoringController@store')->name('storing.store');
+    Route::get('storing/{store}','StoringController@show')->name('storing.show');
+    Route::delete('storing/{store}','StoringController@destroy')->name('storing.destroy');
 
 
     //</editor-fold>

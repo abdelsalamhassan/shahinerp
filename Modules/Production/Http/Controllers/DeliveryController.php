@@ -2,12 +2,17 @@
 
 namespace Modules\Production\Http\Controllers;
 
+use App\Models\Store4\MetalOut;
+use App\Models\Store4\NonMetalOut;
 use Carbon\Carbon;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Modules\Production\Entities\Delivery;
+use Modules\Production\Entities\Log;
+use Modules\Production\Entities\Packing;
+use Modules\Production\Entities\QcStatus;
 use Modules\Vms\Entities\Vehicle;
 use Modules\Vms\Entities\VehicleDriver;
 use Illuminate\Support\Facades\Auth;
@@ -21,10 +26,7 @@ use PhpParser\Node\Stmt\TryCatch;
 
 class DeliveryController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     * @return Response
-     */
+
     public function index()
     {
         if ((!Auth::user()->hasPermission('Delivery', 'Read')) || (!Auth::user()->hasPermission('Delivery', 'Create'))) {
@@ -39,11 +41,6 @@ class DeliveryController extends Controller
         return view('production::deliveries.index' , compact('pageTitle' , 'deliveries' , 'vechiles', 'drivers' , 'job'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Response
-     */
     public function store(Request $request)
     {
         if (!Auth::user()->hasPermission('Delivery', 'Create')) {
@@ -88,17 +85,12 @@ class DeliveryController extends Controller
         if(!$delivery){
             return back()->withErrors(['error'=>'Failed to insert delivery']);
         }else{
-            return to_route('deliveriesPieces.index',$delivery->id);
+            return to_route('deliveries.show',$delivery->id);
             // return back()->with(['success_msg'=>'Delivery has been created successfully']);
         }
 
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Response
-     */
     public function edit($id)
     {
         if (!Auth::user()->hasPermission('Delivery', 'Update')) {
@@ -118,6 +110,120 @@ class DeliveryController extends Controller
         return view('production::deliveries.edit' , compact('pageTitle' , 'deliveries' , 'vechiles' , 'drivers' , 'job'));
     }
 
+    public function show(Delivery $delivery)
+    {
+        $pageTitle = 'Delivery Items';
+        $packing = Packing::whereNotNull('saved_at')->where('is_shipping',1)->doesntHave('deliveries')->with('pieces','metalItems','nonMetalItems')->get();
+//        dd($packing);
+        $delivery->load('packing.pieces','packing.metalItems','packing.nonMetalItems');
+        return view('production::deliveries.show',compact('pageTitle','delivery','packing'));
+    }
+
+    public function addPackingDelivery(Request $request , Delivery $delivery)
+    {
+        $request->validate([
+            'packing_id'           => 'required|integer|exists:packings,id',
+        ]);
+
+        // Check if same packing with same delivery exist
+        $packing_exists = DB::table('delivery_packing')->where('packing_id' , $request->packing_id)->where('delivery_id' , $delivery->id)->whereNull('deleted_at')->count();
+        if($delivery->saved_at){
+            return back()->withErrors(['error'=>'Can Not Add Packing For This Delivered , It Is Already Saved']);
+        }
+
+        // Pieces That Belong To This Packing and Finished From Shipping
+        $packingPieces = Piece::whereHas('packing' , function ($query) use ($request){
+            $query->where('packing_id' , $request->packing_id);
+        })->where('status_id' , 9)->get();
+
+        if($packing_exists) {
+            return back()->withErrors(['error'=>'Packing Already Exist']);
+        }else
+        {
+            DB::beginTransaction();
+            try {
+                foreach ($packingPieces as $piece)
+                {
+                    $piece->delivery_date     = date('Y-m-d H:i:s');//Carbon::now()->toDateTimeString();
+                    $piece->delivery_by       = Auth()->id();
+                    $piece->save();
+                }
+                $delivery->packing()->attach($request->packing_id);
+                DB::commit();
+                return back()->with(['success_msg'=>'Packing have been added to delivery successfully']);
+            } catch (Exception $e) {
+                DB::rollBack();
+                return back()->withErrors(['error'=>'Failed To Add Packing For This Delivery'])->withInput();
+            }
+
+        }
+
+    }
+
+    // delete packing from delivery
+    public function deletePacking(Delivery $delivery ,Packing $packing )
+    {
+
+        if($delivery->saved_at){
+            return redirect(route('deliveries.packingItems'))->withErrors(['error'=>'Cannot delete saved delivery']);
+        }
+        if($packing->created_by!=Auth()->id()){
+            return back()->withErrors(['error'=>' you Cannot delete this packing']);
+        }
+        $packingPieces = Piece::whereHas('packing' , function ($query) use ($packing){
+            $query->where('packing_id' , $packing->id);
+        })->where('status_id' , 9)->get();
+        if($packing->delete()){
+            DB::beginTransaction();
+            try {
+                foreach ($packing->pieces as $piece)
+                {
+                    $piecehistory                      = new Log();
+                    $piecehistory ->loggable_id        = $piece->id;
+                    $piecehistory ->loggable_type      = 'Piece';
+                    $piecehistory ->action_type        = "Piece Deleted From Delivery List ";
+                    $piecehistory ->action_description = "Piece Deleted From Delivery List";
+                    $piecehistory ->action_date        = Carbon::now()->toDateTimeString();
+                    $piecehistory ->additional_data    = json_encode( $piece);
+                    $piecehistory ->user_id            = Auth::id();
+                    $piecehistory ->save();
+                }
+                if ($packing->delivery_qc_status_id != 2)
+                {
+                    foreach ($packingPieces as $piece)
+                    {
+                        $piece->delivery_date          = null;
+                        $piece->delivery_by            = null;
+                        $piece->delivery_qc_status_id  = null;
+                        $piece->save();
+                    }
+                }
+                $delivery->packing()->updateExistingPivot($packing->id, ['deleted_at'=>Carbon::now()->toDateTimeString()]);
+                $packing->update([ 'delivery_qc_status_id' => null]);
+                DB::commit();
+                return back()->with(['success_msg'=>"Packing has been deleted successfully from this delivery"]);
+            } catch (Exception $e) {
+                DB::rollBack();
+                return back()->withErrors(['error'=>'Failed To Delete Packing From This Delivery'])->withInput();
+            }
+
+        }
+    }
+
+    // Show Packing Details Pieces and Accessories and SandwichPanel
+    public function packingItems(Delivery $delivery ,Packing $packing)
+    {
+        $pageTitle = 'Packing Items';
+        $packing->load('pieces','metalItems','nonMetalItems');
+        $accesories =  $packing->metalItems->merge($packing->nonMetalItems);
+        $qc_statuses = QcStatus::all();
+        return view('production::deliveries.packingItems',compact('pageTitle' ,'packing','delivery','accesories','qc_statuses'));
+    }
+
+
+
+
+
     public function editArrival($id)
     {
         if (!Auth::user()->hasPermission('Delivery', 'Update')) {
@@ -133,12 +239,6 @@ class DeliveryController extends Controller
         return view('production::deliveries.editArrival' , compact('pageTitle' , 'deliveries' ));
     }
 
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Response
-     */
     public function update(Request $request,Delivery $deliveries)
     {
         if (!Auth::user()->hasPermission('Delivery', 'Update')) {
@@ -186,7 +286,6 @@ class DeliveryController extends Controller
         return back()->withErrors(['error'=>'Failed to update delivery']);
     }
 
-
     public function updateArrival(Request $request,Delivery $deliveries)
     {
         if (!Auth::user()->hasPermission('Delivery', 'Update')) {
@@ -212,11 +311,6 @@ class DeliveryController extends Controller
         return back()->withErrors(['error'=>'Failed to update delivery']);
     }
 
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Response
-     */
     public function destroy($id)
     {
         if (!Auth::user()->hasPermission('Delivery', 'Delete')) {
@@ -234,7 +328,6 @@ class DeliveryController extends Controller
         }
         return back()->withErrors(['error'=>'Failed to delete this delivery']);
     }
-
 
     public function downloadFile(Delivery $fileName)
     {
@@ -289,7 +382,7 @@ class DeliveryController extends Controller
         //check column value
         if($delivery->saved_at){
             return back()->withErrors(['error'=>'Delivery has been saved before']);
-        }else if(count($delivery->pieces) == 0){
+        }else if(count($delivery->packing) == 0){
             return back()->withErrors(['error'=>'Cannot save empty delivery']);
         }
 
@@ -297,25 +390,34 @@ class DeliveryController extends Controller
             return back()->withErrors(['error'=>'You cannot save this delivery']);
         }
 
-        if($delivery->pieces()->where(function($query){
+        if($delivery->packing()->whereHas('pieces',function($query){
             $query->where('delivery_qc_status_id','!=',1)->orWhereNull('delivery_qc_status_id');
         })->count())  //check column delivery_qc_status_id and get the count
         {
-            return back()->withErrors(['error'=>'Pieces must be accepted to save delivery']);
+            return back()->withErrors(['error'=>'Packing Pieces Must Be Accepted To Save Delivery']);
         }
-        if($delivery->metalItems()->where(function($query){
-            $query->where('qc_status_id','!=',1)->orWhereNull('accessory_qc_check_by');
-        })->count())  //check column delivery_qc_status_id and get the count
-        {
-            return back()->withErrors(['error'=>'Accessory Items must be accepted by QC tosave delivery']);
-        }
-        if($delivery->nonMetalItems()->where(function($query){
-            $query->where('qc_status_id','!=',1)->orWhereNull('accessory_qc_check_by');
-        })->count())  //check column delivery_qc_status_id and get the count
-        {
-            return back()->withErrors(['error'=>'Accessory Items  must be accepted by QC to save delivery']);
-        }
-        $dvPieces = $delivery->pieces()->with('mark')->get();  //get collection of pieces with its marks
+//        if($delivery->packing()->whereHas('metalItems',function($query){
+//            $query->where('qc_status_id','!=',1)->orWhereNull('accessory_qc_check_by');
+//        })->count())  //check column delivery_qc_status_id and get the count
+//        {
+//            return back()->withErrors(['error'=>'Packing Accessory Items must be accepted by QC to save delivery']);
+//        }
+//        if($delivery->packing()->whereHas('nonMetalItems',function($query){
+//            $query->where('qc_status_id','!=',1)->orWhereNull('accessory_qc_check_by');
+//        })->count())
+//            //check column delivery_qc_status_id and get the count
+//        {
+//            return back()->withErrors(['error'=>'Packing Accessory Items  must be accepted by QC to save delivery']);
+//        }
+
+//        $dvPieces = $delivery->packing()->whereHas('pieces',function($query){
+//            $query->where('pieces.mark');
+//        })->get();  //get collection of pieces with its marks
+        $dvPieces = Piece::whereHas('packing' , function ($query) use($delivery){
+           $query->whereHas('deliveries' , function ($query2) use($delivery){
+               $query2->where('delivery_id' , $delivery->id);
+           }) ;
+        })->with('mark')->get();
 
         DB::beginTransaction();
         try {
@@ -324,8 +426,12 @@ class DeliveryController extends Controller
             $delivery->saved_by         = Auth()->id();
             $delivery->expected_weight  = $dvPieces->sum('mark.weight'); // sum collections of pieces weight use collection function (sum)
             $delivery->save();
-
-            $delivery->pieces()->update(['status_id' => Status::where('name','Delivered')->first()->id]);
+//            $delivery->pieces()->update(['status_id' => Status::where('name','Delivered')->first()->id]);
+            Piece::whereHas('packing' , function ($query) use($delivery){
+                $query->whereHas('deliveries' , function ($query2) use($delivery){
+                    $query2->where('delivery_id' , $delivery->id);
+                }) ;
+            })->update(['status_id' => Status::where('name','Delivered')->first()->id]);
 
             DB::commit();
             return back()->with(['success_msg'=>'Delivery has been saved successfully']);
