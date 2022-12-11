@@ -86,6 +86,13 @@
     'delivery_number' => 'رقم التسليم',
     'completedSave' => 'حفظ نهائى',
     'cancel' => 'الغاء',
+    'company' => 'شركة',
+    'prepared_by' => 'تم اعدادها بواسطة',
+    'reviewed&approved_by' => 'تم مراجعتها وقبولها من',
+    'qc_inspector' => 'مفتش الجوده',
+    'name_of_qc' => 'اسم مراقب الجوده',
+    'signature_of_qc' => 'توقيع مراقب الجوده',
+    'name&signature' => 'الاسم&التوقيع',
 
     //Retrieve
     'retrieves' => 'المرتجعات',

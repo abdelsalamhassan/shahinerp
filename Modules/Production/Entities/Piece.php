@@ -144,6 +144,46 @@ class Piece extends Model
         return $this->belongsTo(User::class,'paint_qc_by');
     }
 
+    /******** Packing Actions ********/
+    public function packingUser()
+    {
+        return $this->belongsTo(User::class,'packing_by');
+    }
+
+    public function packingQcStatus()
+    {
+        return $this->belongsTo(QcStatus::class,'packing_qc_status_id');
+    }
+
+    public function packingQcInspector()
+    {
+        return $this->belongsTo(User::class,'packing_qc_by');
+    }
+
+    public function packing()
+    {
+        return $this->belongsToMany(Packing::class,'packing_pieces')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
+    }
+    /******** Storing Actions ********/
+    public function storingInUser()
+    {
+        return $this->belongsTo(User::class,'storing_in_by');
+    }
+    public function storingOutUser()
+    {
+        return $this->belongsTo(User::class,'storing_out_by');
+    }
+
+    public function storingQcStatus()
+    {
+        return $this->belongsTo(QcStatus::class,'storing_qc_status_id');
+    }
+
+    public function storingQcInspector()
+    {
+        return $this->belongsTo(User::class,'storing_qc_by');
+    }
+
     /******** Shipping Actions ********/
     public function shippingUser()
     {

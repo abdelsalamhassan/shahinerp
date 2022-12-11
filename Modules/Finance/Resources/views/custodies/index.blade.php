@@ -10,7 +10,7 @@
                 </div>
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">{{__('إضافة بيان')}}</h6>
+                        <h6 class="panel-title txt-dark">{{__('finance::finance.add_custody')}}</h6>
                     </div>
                     <div class="pull-right">
                         <a class="pull-left inline-block mr-15" data-toggle="collapse" href="#collapse_1"
@@ -31,12 +31,12 @@
                                     <div class="row">
                                         <div class="form-group col-md-4">
                                             <label
-                                                class="control-label mb-10 text-left">{{__('رقم بيان إضافى')}}</label>
+                                                class="control-label mb-10 text-left">{{__('finance::finance.additional_custody_number')}}</label>
                                             <input name="additional_custody_number" id="additional_custody_number" type="text"
                                                    class="form-control input-sm" value="{{ old('additional_custody_number') }}">
                                         </div>
                                         <div class="form-group col-md-4">
-                                            <label class="control-label mb-10 text-left">{{__('أمين العهدة ')}} </label>
+                                            <label class="control-label mb-10 text-left">{{__('finance::finance.custodian')}} </label>
                                             <select name="custodian_id"  required class="select2" style="direction: ltr">
                                                 <option value=""></option>
                                                 @foreach ($custodians as $custodian)
@@ -45,7 +45,7 @@
                                             </select>
                                         </div>
                                         <div class="form-group col-md-4">
-                                            <label class="control-label mb-10 text-left">{{__('نوع العهدة')}} </label>
+                                            <label class="control-label mb-10 text-left">{{__('finance::finance.custody_type')}}</label>
                                             <select name="custody_type_id"  required class="select2" style="direction: ltr">
                                                 <option value=""></option>
                                                 @foreach ($custodyTpes as $custodyTpe)
@@ -55,17 +55,17 @@
                                         </div>
                                         <div class="form-group col-md-4">
                                             <label
-                                                class="control-label mb-10 text-left">{{__('تاريخ البيان')}}</label>
+                                                class="control-label mb-10 text-left">{{__('finance::finance.custody_date')}} </label>
                                             <input name="custody_date" id="custody_date" type="text"
                                                    class="form-control input-sm txt_date_input"
                                                    value="{{ old('custody_date') }}" required>
                                         </div>
                                         <div class="form-group col-md-4">
-                                            <label class="control-label mb-10 text-left">{{__('القيمة ')}}</label>
+                                            <label class="control-label mb-10 text-left">{{__('finance::finance.value')}}</label>
                                             <input name="total_price" id="total_price" type="text"  class="form-control input-sm" value="{{ old('total_price') }}" >
                                         </div>
                                         <div class="form-group col-md-4">
-                                            <label class="control-label mb-10 text-left">{{__('إضافة مرفق الفواتير ')}}</label>
+                                            <label class="control-label mb-10 text-left">{{__('finance::finance.invoice_attachment')}}</label>
                                             <div class="fileinput fileinput-new input-group" data-provides="fileinput">
                                                 <div class="form-control" data-trigger="fileinput"><i
                                                         class="glyphicon glyphicon-file fileinput-exists"></i> <span
@@ -83,7 +83,7 @@
                                             </div>
                                         </div>
                                         <div class="form-group col-md-4">
-                                            <label class="control-label mb-10 text-left">{{__(' إضافة مرفق أمر الشراء ')}}</label>
+                                            <label class="control-label mb-10 text-left">{{__('finance::finance.pr_attachment')}}</label>
                                             <div class="fileinput fileinput-new input-group" data-provides="fileinput">
                                                 <div class="form-control" data-trigger="fileinput"><i
                                                         class="glyphicon glyphicon-file fileinput-exists"></i> <span
@@ -103,14 +103,14 @@
                                     </div>
                                     <div class="row">
                                         <div class="form-group col-md-4">
-                                            <label class="control-label mb-10 text-left">{{__('الملاحظات')}}</label>
+                                            <label class="control-label mb-10 text-left">{{__('finance::finance.notes')}}</label>
                                             <textarea name="custody_notes" class="form-control" rows="3" style="resize: none;">{{ old('custody_notes') }}</textarea>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="form-group mb-0">
                                     <button type="submit" class="btn btn-primary btn-icon-anim">
-                                        <span>{{__('إضافة')}}</span> <i class="fa fa-plus"></i></button>
+                                        <span>{{__('finance::finance.add')}}</span> <i class="fa fa-plus"></i></button>
                                 </div>
                             </form>
                         </div>
@@ -127,7 +127,7 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">{{__('العهد')}}</h6>
+                        <h6 class="panel-title txt-dark">{{__('finance::finance.custodies')}}</h6>
                     </div>
                     <div class="clearfix"></div>
                 </div>
@@ -141,18 +141,18 @@
                                     <tr>
                                         <th>#</th>
                                         <th>id</th>
-                                        <th>{{__('رقم البيان ')}}</th>
-                                        <th>{{__('رقم البيان الإضافى ')}}</th>
-                                        <th>{{__('أمين العهدة')}}</th>
-                                        <th>{{__('نوع العهدة')}}</th>
-                                        <th>{{__('قيمة العهدة ')}}</th>
-                                        <th>{{__('قيمة الفواتير ')}}</th>
+                                        <th>{{__('finance::finance.custody_number')}}</th>
+                                        <th>{{__('finance::finance.additional_custody_number')}}</th>
+                                        <th>{{__('finance::finance.custodian')}}</th>
+                                        <th>{{__('finance::finance.custody_type')}}</th>
+                                        <th>{{__('finance::finance.value')}}</th>
+                                        <th>{{__('finance::finance.invoice_value')}}</th>
                                         <th>{{__('المتبقى من العهدة  ')}}</th>
-                                        <th>{{__('تاريخ البيان')}}</th>
-                                        <th>{{__('الملاحظات ')}}</th>
-                                        <th>{{__('أضيف بواسطة ')}}</th>
-                                        <th>{{__(' حالة الييان ')}}</th>
-                                        <th>{{__('الخيارات')}}</th>
+                                        <th>{{__('finance::finance.custody_date')}}</th>
+                                        <th>{{__('finance::finance.notes')}}</th>
+                                        <th>{{__('finance::finance.add_by')}}</th>
+                                        <th>{{__('finance::finance.status')}}</th>
+                                        <th>{{__('finance::finance.options')}}</th>
 
                                     </tr>
                                     </thead>

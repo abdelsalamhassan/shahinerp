@@ -12,19 +12,21 @@
                 <div class="panel-body">
                     <div class="table-wrap">
                         <div class="table-responsive">
-                            <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
+                            <table id="tblStoreItemIssues"
+                                   class="table table-condensed table-hover table-bordered display txt-center" >
                                 <thead class="bg-primary txt-light">
                                 <tr>
                                     <th>#</th>
+                                    <th>id</th>
                                     <th>{{__('vms::vehicle.item_code')}}</th>
                                     <th>{{__('vms::vehicle.item_type')}}</th>
-                                    <th>{{__('vms::vehicle.part_number')}}</th>
-                                    <th>{{__('vms::vehicle.trade_mark')}}</th>
-                                    {{--<th>{{__('vms::vehicle.store_item_name')}}</th>--}}
+{{--                                    <th>{{__('vms::vehicle.part_number')}}</th>--}}
+{{--                                    <th>{{__('vms::vehicle.trade_mark')}}</th>--}}
+{{--                                    <th>{{__('vms::vehicle.store_item_name')}}</th>--}}
                                     <th>{{__('vms::vehicle.unit')}}</th>
                                     <th>{{__('vms::vehicle.quantity')}}</th>
                                     <th>{{__('vms::vehicle.issued_for')}}</th>
-                                    {{--<th>{{__('vms::vehicle.piece_price')}}</th>--}}
+{{--                                    <th>{{__('vms::vehicle.piece_price')}}</th>--}}
                                     <th>{{__('vms::vehicle.total_price')}}</th>
                                     <th>{{__('vms::vehicle.issue_number')}}</th>
                                     <th>{{__('vms::vehicle.issue_date')}}</th>
@@ -37,64 +39,64 @@
                                 </thead>
 
                                 <tbody>
-                                @forelse($storeIssues as $issue)
-                                    <tr>
-                                        <td>{{$loop->iteration}}</td>
-                                        <td>{{ $issue->storeItem->item_code }}</td>
-                                        <td>{{ $issue->storeItem->itemType->item_type_name }}</td>
-                                        <td>{{ $issue->storeItem->item_specifications }}</td>
-                                        <td>@if($issue->storeItem->itemTrademark){{ $issue->storeItem->itemTrademark->trademark_name }}@endif</td>
-                                        {{--<td>{{ $issue->storeItem->item_description }}</td>--}}
-                                        <td>{{ $issue->storeItem->itemUnit->item_unit_name }}</td>
-                                        <td>{{$issue->quantity}}</td>
-                                        <td>
-                                            @if($issue->issued_for)
-                                                @if($issue->issued_for->plate_number)
-                                                {{ $issue->issued_for->plate_number }}
-                                                @elseif($issue->issued_for->job_order_number)
-                                                    {{ $issue->issued_for->vehicle->plate_number }}<br />{{ $issue->issued_for->job_order_number }}
-                                                @endif
-                                            @else
-                                                {{__('vms::vehicle.workshop')}}
-                                            @endif
-                                        </td>
-                                        {{--<td>{{$issue->unit_price}}</td>--}}
-                                        <td>{{$issue->total_price}}</td>
-                                        <td>{{$issue->issue_number}}</td>
-                                        <td>{{$issue->issue_date}}</td>
-                                        <td>{{$issue->km_reading}}</td>
-                                        <td>{{$issue->user->name}}</td>
-                                        <td>{{$issue->created_at}}</td>
-                                        <td>{{$issue->issue_notes}}</td>
-                                        <td>
-                                            @if($issue->issue_attachment)
-                                                <a href="{{url('/vms')}}/StoreItemIssues/{{$issue->id}}/download" target="_blank">
-                                                    <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-download"></i>
-                                                    </button>
-                                                </a>
-                                            @elseif($issue->issued_for && $issue->issued_for->job_order_attachment)
-                                                <a href="{{url('/vms')}}/JobOrders/{{$issue->issued_for->id}}/download" target="_blank">
-                                                    <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-download"></i>
-                                                    </button>
-                                                </a>
-                                            @else
-                                                <button class="btn btn-default btn-icon-anim btn-square btn-xsm" onclick="uploadIssueAttachment('{{$issue->id}}')">
-                                                    <i class="fa fa-upload"></i>
-                                                </button>
-                                            @endif
-                                            <form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/StoreItemIssues/{{$issue->id}}">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">
-                                                    <i class="fa fa-trash"></i>
-                                                </button>
-                                            </form>
-                                        </td>
-                                    </tr>
-                                @empty
-                                @endforelse
+{{--                                @forelse($storeIssues as $issue)--}}
+{{--                                    <tr>--}}
+{{--                                        <td>{{$loop->iteration}}</td>--}}
+{{--                                        <td>{{ $issue->storeItem->item_code }}</td>--}}
+{{--                                        <td>{{ $issue->storeItem->itemType->item_type_name }}</td>--}}
+{{--                                        <td>{{ $issue->storeItem->item_specifications }}</td>--}}
+{{--                                        <td>@if($issue->storeItem->itemTrademark){{ $issue->storeItem->itemTrademark->trademark_name }}@endif</td>--}}
+{{--                                        --}}{{--<td>{{ $issue->storeItem->item_description }}</td>--}}
+{{--                                        <td>{{ $issue->storeItem->itemUnit->item_unit_name }}</td>--}}
+{{--                                        <td>{{$issue->quantity}}</td>--}}
+{{--                                        <td>--}}
+{{--                                            @if($issue->issued_for)--}}
+{{--                                                @if($issue->issued_for->plate_number)--}}
+{{--                                                {{ $issue->issued_for->plate_number }}--}}
+{{--                                                @elseif($issue->issued_for->job_order_number)--}}
+{{--                                                    {{ $issue->issued_for->vehicle->plate_number }}<br />{{ $issue->issued_for->job_order_number }}--}}
+{{--                                                @endif--}}
+{{--                                            @else--}}
+{{--                                                {{__('vms::vehicle.workshop')}}--}}
+{{--                                            @endif--}}
+{{--                                        </td>--}}
+{{--                                        --}}{{--<td>{{$issue->unit_price}}</td>--}}
+{{--                                        <td>{{$issue->total_price}}</td>--}}
+{{--                                        <td>{{$issue->issue_number}}</td>--}}
+{{--                                        <td>{{$issue->issue_date}}</td>--}}
+{{--                                        <td>{{$issue->km_reading}}</td>--}}
+{{--                                        <td>{{$issue->user->name}}</td>--}}
+{{--                                        <td>{{$issue->created_at}}</td>--}}
+{{--                                        <td>{{$issue->issue_notes}}</td>--}}
+{{--                                        <td>--}}
+{{--                                            @if($issue->issue_attachment)--}}
+{{--                                                <a href="{{url('/vms')}}/StoreItemIssues/{{$issue->id}}/download" target="_blank">--}}
+{{--                                                    <button class="btn btn-default btn-icon-anim btn-square btn-xsm">--}}
+{{--                                                        <i class="fa fa-download"></i>--}}
+{{--                                                    </button>--}}
+{{--                                                </a>--}}
+{{--                                            @elseif($issue->issued_for && $issue->issued_for->job_order_attachment)--}}
+{{--                                                <a href="{{url('/vms')}}/JobOrders/{{$issue->issued_for->id}}/download" target="_blank">--}}
+{{--                                                    <button class="btn btn-default btn-icon-anim btn-square btn-xsm">--}}
+{{--                                                        <i class="fa fa-download"></i>--}}
+{{--                                                    </button>--}}
+{{--                                                </a>--}}
+{{--                                            @else--}}
+{{--                                                <button class="btn btn-default btn-icon-anim btn-square btn-xsm" onclick="uploadIssueAttachment('{{$issue->id}}')">--}}
+{{--                                                    <i class="fa fa-upload"></i>--}}
+{{--                                                </button>--}}
+{{--                                            @endif--}}
+{{--                                            <form class="inline-block frm_del_vClassification" method="post" action="{{url('/vms')}}/StoreItemIssues/{{$issue->id}}">--}}
+{{--                                                @csrf--}}
+{{--                                                @method('DELETE')--}}
+{{--                                                <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit">--}}
+{{--                                                    <i class="fa fa-trash"></i>--}}
+{{--                                                </button>--}}
+{{--                                            </form>--}}
+{{--                                        </td>--}}
+{{--                                    </tr>--}}
+{{--                                @empty--}}
+{{--                                @endforelse--}}
                                 </tbody>
                             </table>
                         </div>
@@ -130,7 +132,7 @@
                         <button type="submit" class="btn btn-primary btn-icon-anim">{{__('vms::vehicle.add_attachment')}}</button>
                     </div>
                 </form>
-                </table>
+{{--                </table>--}}
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" data-dismiss="modal">{{__('vms::vehicle.close')}}</button>

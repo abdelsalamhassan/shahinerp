@@ -1,6 +1,88 @@
 <script>
     $(document).ready(function () {
 
+
+        $('table#tblStoreItemIssues').dataTable( {
+            dom: 'Blfrtip',
+            buttons: [
+                //Copy Table
+                {
+                    extend:    'copyHtml5',
+                    text:      '<i class="fa fa-copy"></i>',
+                    titleAttr: 'Copy'
+                },
+                //EXCEl Sheet
+                {
+                    extend:    'excelHtml5',
+                    text:      '<i class="fa fa-file-excel-o"></i>',
+                    titleAttr: 'Excel'
+                },
+                {
+                    extend: 'print',
+                    text: '<i class="fa fa-print"></i>',
+                    exportOptions: {
+                        columns: ':visible'
+                    },
+                    customize: function ( win ) {
+                        $(win.document.body)
+                            .css( 'font-size', '10pt' )
+                    }
+                },
+                //JSON Collection
+                {
+                    text: '<i class="fa fa-file-code-o"></i>',
+                    titleAttr: 'JSON Collection',
+                    action: function ( e, dt, button, config ) {
+                        var data = dt.buttons.exportData();
+
+                        $.fn.dataTable.fileSave(
+                            new Blob( [ JSON.stringify( data ) ] ),
+                            'Export.json'
+                        );
+                    }
+                },
+                //HIDE Colmuns
+                {
+                    extend:    'colvis',
+                    colvis: 'Change columns',
+                    columnText: function ( dt, idx, title ) {
+                        return (idx+1)+': '+title;
+                    },
+                    text:      '<i class="fa fa-spin fa-eye-slash"></i>',
+                    titleAttr: 'Column visibility'
+                },
+
+            ],
+            stateSave: true,
+            lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
+            processing: true,
+            serverSide: true,
+            ajax: window.location.href,//sys_base_url+'/strumis/customers',
+            columns: [
+                {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData:1, searchable:false },
+                {data: 'id', name: 'id',visible:false},
+                {data: 'storeItem.item_code', name: 'storeItem.item_code'},
+                {data: 'storeItem.itemType.item_type_en', name: 'storeItem.itemType.item_type_en'},
+                // {data: 'storeItem.part_number', name: 'storeItem.part_number'},
+                // {data: 'storeItem.itemTrademark.vehicle_trademark_ar' , name: 'storeItem.itemTrademark.vehicle_trademark_ar'},
+                // {data: 'storeItem.item_description_ar', name: 'storeItem.item_description_ar'},
+                {data: 'storeItem.itemUnit.item_unit_ar', name: 'storeItem.itemUnit.item_unit_ar'},
+                {data: 'quantity', name: 'quantity'},
+                {data:'issued_for', name: 'issued_for'},
+                {data: 'total_price', name: 'total_price'},
+                {data: 'issue_number', name: 'issue_number'},
+                {data: 'issue_date', name: 'issue_date'},
+                {data: 'km_reading', name: 'km_reading'},
+                {data: 'user.name', name: 'user.name'},
+                {data: 'created_at', name: 'created_at'},
+                {data: 'issue_notes', name: 'issue_notes'},
+                {data: 'tbl_options', name: 'tbl_options'},
+
+            ],
+            order: [[ 1, "desc" ]]
+        });
+
+
         $('button.btn_return_qty').click(function () {
             var issue_id    = parseInt($(this).parent().find('input.hid_issue_id').val());
             var item_id     = parseInt($(this).parent().find('input.hid_issue_item_id').val());
