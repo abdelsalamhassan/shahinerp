@@ -16,12 +16,11 @@ class ComposerServiceProvider extends ServiceProvider
      */
     public function boot()
     {
-        //
         // Using Closure based composers...
         View::composer('partials.sideBarLeft', function ($view) {
             $modules = Module::whereHas('units.pages.sections.groups',function($query){
                 $query->whereIn('group_id',Auth::user()->groupsIds());
-            })->with('units.pages')->get();
+            })->with('units.pages.sections.groups')->get();
             $view->with('modules_items', $modules);
         });
     }

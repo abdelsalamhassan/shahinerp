@@ -66,7 +66,7 @@ class StoreItem extends Model
 
     public function itemFreeQuantity(){
 //        return StoreItemQuantity::where('store_item_id',$this->id)->whereNull('vehicle_id')->sum('quantity');
-        return intval($this->itemQuantities()->whereNull('vehicle_id')->sum('available_quantity'));
+        return doubleval($this->itemQuantities()->whereNull('vehicle_id')->sum('available_quantity'));
     }
 
     public function itemReservedQuantity(){

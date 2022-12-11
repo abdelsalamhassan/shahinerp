@@ -28,6 +28,10 @@ class Job extends Model
         return $this->belongsTo(User::class,'created_by');
     }
 
+    public function packing()
+    {
+        return $this->hasMany(Packing::class);
+    }
     public function deliveries()
     {
         return $this->hasMany(Delivery::class);

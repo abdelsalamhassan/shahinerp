@@ -33,6 +33,10 @@
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
                 </th>
                 <th class="second_head_table" style="text-align:center;">
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> الكميه  </p>
+                    <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
+                </th>
+                <th class="second_head_table" style="text-align:center;">
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;font-family:Droidkufi;"> تكلفة العملية </p>
                     <p style="margin-top:0px;margin-bottom:0px;font-size:11px;"></p>
                 </th>
@@ -55,6 +59,7 @@
                         <td class="tbl_td">صرف من المستودع</td>
                         <td class="tbl_td">{{ $issue->storeItem->item_description_ar }}</td>
                         <td class="tbl_td">{{ $issue->issue_date}} </td>
+                        <td class="tbl_td">{{ $issue->quantity}} {{ $issue->storeItem->itemUnit->item_unit_ar }} </td>
                         <td class="tbl_td">{{ $issue-> total_price}} </td>
                     </tr>
                 @empty
@@ -71,6 +76,7 @@
                         <td class="tbl_td">صرف من المستودع</td>
                         <td class="tbl_td">{{ $issue->storeItem->item_description_ar }}</td>
                         <td class="tbl_td">{{ $issue->issue_date }} </td>
+                        <td class="tbl_td">{{ $issue->quantity}} {{ $issue->storeItem->itemUnit->item_unit_ar }} </td>
                         <td class="tbl_td">{{ $issue-> total_price}} </td>
                     </tr>
                     @empty
@@ -88,6 +94,7 @@
                         <td class="tbl_td">صيانة خارجية</td>
                         <td class="tbl_td">{{ $service->purchaseInvoiceService->service_description }}</td>
                         <td class="tbl_td">{{ $service->purchaseInvoiceService->invoice->invoice_date}} </td>
+                        <td class="tbl_td">{{ $service->quantity}}  {{--{{ $service->purchaseInvoiceService->unit->item_unit_ar }}--}}</td>
                         <td class="tbl_td">{{ $service-> total_price}} </td>
                     </tr>
                 @empty
@@ -104,6 +111,7 @@
                         <td class="tbl_td">صيانة خارجية</td>
                         <td class="tbl_td">{{ $service->purchaseInvoiceService->service_description }}</td>
                         <td class="tbl_td">{{ $service->purchaseInvoiceService->invoice->invoice_date}} </td>
+                        <td class="tbl_td">{{ $service->quantity}}  {{--{{ $service->purchaseInvoiceService->unit->item_unit_ar }}--}}</td>
                         <td class="tbl_td">{{ $service-> total_price}} </td>
                     </tr>
                     @empty

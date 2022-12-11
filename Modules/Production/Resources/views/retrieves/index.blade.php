@@ -141,6 +141,13 @@
                                                 <a href="{{route('retrieves.download',$retrieve->id)}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm" >
                                                     <i class="fa fa-download"></i>
                                                 </a>
+
+
+                                                <a href="{{route('print',$retrieve->id)}}">
+                                                    <button class="btn btn-primary btn-icon-anim btn-square btn-xsm">
+                                                        <i class="fa fa-print"></i>
+                                                    </button>
+                                                </a>
                                             </td>
                                         </tr>
                                     @empty

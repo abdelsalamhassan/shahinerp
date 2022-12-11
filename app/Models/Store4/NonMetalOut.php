@@ -10,6 +10,7 @@ use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
 use MichaelAChrisco\ReadOnly\ReadOnlyTrait;
 use Modules\Production\Entities\Delivery;
+use Modules\Production\Entities\Packing;
 use Modules\Production\Entities\QcStatus;
 use Modules\Production\Entities\Retrieve;
 
@@ -58,6 +59,11 @@ class NonMetalOut extends Model
     public function product()
     {
         return $this->belongsTo(ProductsContent::class, 'pro_id');
+    }
+
+    public function packings()
+    {
+        return $this->setConnection('mysql')->belongsToMany(Packing::class,$this->getConnection('mysql')->getDatabaseName().'.accessory_packing','accessory_id','packing_id')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
     }
 
     public function deliveries()

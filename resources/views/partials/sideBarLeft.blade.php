@@ -68,13 +68,9 @@
                         <a href="{{url('/'.strtolower($modules_item->module_name))}}">@lang('Home'){{--{{$modules_item->module_name}} Home--}}</a>
                     </li>
                     @foreach($modules_item->units as $unit)
-                        @if(count($unit->pages()->whereHas('sections.groups',function($query){
-                            $query->whereIn('group_id',Auth::user()->groupsIds());
-                        })->get()))
+                        @if(count($unit->pages))
                             @if(count($unit->pages) == 1)
-                                @if(count($unit->pages->first()->sections()->whereHas('groups',function($query){
-                                    $query->whereIn('group_id',Auth::user()->groupsIds());
-                                })->get()) && ! empty($unit->pages->first()->page_url))
+                                @if(count($unit->pages->first()->sections) && ! empty($unit->pages->first()->page_url))
                                     <li>
                                         <a href="{{(empty($unit->pages->first()->page_url))?'#':url($unit->pages->first()->page_url)}}">@lang($unit->pages->first()->page_name){{--{{$unit->pages->first()->page_name}}--}}</a>
                                     </li>
@@ -84,9 +80,7 @@
                                     <a href="javascript:void(0);" data-toggle="collapse" data-target="#unit_{{$unit->id}}_ul">@lang($unit->unit_name){{--{{$unit->unit_name}}--}}<div class="pull-right"><i class="zmdi zmdi-caret-down"></i></div><div class="clearfix"></div></a>
                                     <ul id="unit_{{$unit->id}}_ul" class="collapse collapse-level-2">
                                         @foreach($unit->pages as $page)
-                                            @if(count($page->sections()->whereHas('groups',function($query){
-                                                $query->whereIn('group_id',Auth::user()->groupsIds());
-                                            })->get()) && !empty($page->page_url))
+                                            @if(count($page->sections) && !empty($page->page_url))
                                             <li>
                                                 <a href="{{(empty($page->page_url))?'#':url($page->page_url)}}">@lang($page->page_name){{--{{$page->page_name}}--}}</a>
                                             </li>

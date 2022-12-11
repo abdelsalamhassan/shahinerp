@@ -10,6 +10,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Maatwebsite\Excel\Facades\Excel as Excel;
 use Modules\production\Entities\Job;
+use Modules\Production\Entities\Piece;
 use Modules\Production\Entities\Retrieve;
 use Modules\Production\Entities\PieceRetrieve;
 use Modules\Management\Entities\User;
@@ -17,7 +18,10 @@ use Modules\Production\Entities\Status;
 use Modules\Vms\Entities\Vehicle;
 use Modules\Vms\Entities\VehicleDriver;
 use Illuminate\Support\Facades\Storage;
+use PhpOffice\PhpSpreadsheet\Calculation\MathTrig\Sum;
 use \PhpOffice\PhpSpreadsheet\Shared\Date;
+use Modules\Production\Entities\QcStatus;
+use function Symfony\Component\HttpFoundation\Session\Storage\Handler\convertStringToInt;
 
 
 class RetrievesController extends Controller
@@ -31,16 +35,15 @@ class RetrievesController extends Controller
         if (!Auth::user()->hasPermission('Return', 'Read')) {
             abort(403);
         }
-        $pageTitle= __('production::production.retrieves');
-        $jobs= Job::with('contract.customer')->latest()->get();
-        $vehicles= Vehicle::all();
-        $vehicle_drivers= VehicleDriver::all();
-        $retrieves= Retrieve::with('job.contract.customer','user','piecesRetrieves.piece.mark')->latest()->get();
+        $pageTitle = __('production::production.retrieves');
+        $jobs = Job::with('contract.customer')->latest()->get();
+        $vehicles = Vehicle::all();
+        $vehicle_drivers = VehicleDriver::all();
+        $retrieves = Retrieve::with('job.contract.customer', 'user', 'piecesRetrieves.piece.mark')->latest()->get();
 
-        return view('production::retrieves.index',compact('pageTitle','jobs',
-                                    'vehicles','vehicle_drivers','retrieves'));
+        return view('production::retrieves.index', compact('pageTitle', 'jobs',
+            'vehicles', 'vehicle_drivers', 'retrieves'));
     }
-
     /**
      * Store a newly created resource in storage.
      * @param Request $request
@@ -137,10 +140,10 @@ class RetrievesController extends Controller
             return back()->with(["error" => "Can't Edit this Retrieve because this Retrieve has been already Saved"]);
         }
         $pageTitle = __('production::production.retrieves');
-        $jobs= Job::with('contract.customer')->latest()->get();
-        $vehicles  = Vehicle::all();
-        $vehicle_drivers  = VehicleDriver::all();
-        return view('production::retrieves.edit',compact(['pageTitle','jobs','vehicles','vehicle_drivers','retrieve']));
+        $jobs = Job::with('contract.customer')->latest()->get();
+        $vehicles = Vehicle::all();
+        $vehicle_drivers = VehicleDriver::all();
+        return view('production::retrieves.edit', compact(['pageTitle', 'jobs', 'vehicles', 'vehicle_drivers', 'retrieve']));
     }
 
     /**
@@ -180,23 +183,23 @@ class RetrievesController extends Controller
 
         if($retrieve->job_id == $request->job_id && $retrieve->vehicle_id == $request->vehicle_id &&
             $retrieve->driver_id == $request->driver_id && $retrieve->return_number == $request->return_number &&
-            $retrieve->return_date == $request->return_date &&$retrieve->departure_date == $request->departure_date &&
+            $retrieve->return_date == $request->return_date && $retrieve->departure_date == $request->departure_date &&
             $retrieve->arrival_date == $request->arrival_date && $retrieve->departure_km == $request->departure_km &&
             $retrieve->arrival_km == $request->arrival_km && $retrieve->weight_no_load == $request->weight_no_load &&
             $retrieve->weight_on_load == $request->weight_on_load && $retrieve->return_reason == $request->return_reason)
         {
 
-            return back()->withErrors(['error'=>'You have no changes to be applied to this Retrieve']);
+            return back()->withErrors(['error' => 'You have no changes to be applied to this Retrieve']);
         }
 
 
-        $duplicate = Retrieve::where('job_id',$request->job_id)->where('vehicle_id',$request->vehicle_id)
-                    ->where('driver_id',$request->driver_id)
-                    ->where('return_number', $request->return_number)->where('return_date', $request->return_date)
-                    ->where('departure_date',$request->departure_date)->where('arrival_date',$request->arrival_date)
-                    ->where('departure_km',$request->departure_km)->where('arrival_km',$request->arrival_km)
-                    ->where('weight_no_load',$request->weight_no_load)->where('weight_on_load',$request->weight_on_load)
-                    ->where('return_reason',$request->return_reason)->first();
+        $duplicate = Retrieve::where('job_id', $request->job_id)->where('vehicle_id', $request->vehicle_id)
+            ->where('driver_id', $request->driver_id)
+            ->where('return_number', $request->return_number)->where('return_date', $request->return_date)
+            ->where('departure_date', $request->departure_date)->where('arrival_date', $request->arrival_date)
+            ->where('departure_km', $request->departure_km)->where('arrival_km', $request->arrival_km)
+            ->where('weight_no_load', $request->weight_no_load)->where('weight_on_load', $request->weight_on_load)
+            ->where('return_reason', $request->return_reason)->first();
 
         if($duplicate){
             return back()->withErrors(['error'=> 'You already added this Retrieve before.']);
@@ -215,13 +218,13 @@ class RetrievesController extends Controller
         $retrieve->return_reason = $request->return_reason;
         $retrieve->vehicle_name = $request->vehicle_name;
         $retrieve->driver_name = $request->driver_name;
-        $retrieve->updated_by= auth()->user()->id;
+        $retrieve->updated_by = auth()->user()->id;
 
         if($retrieve->save()){
             return redirect(route('retrieves.index'))->with(['success_msg'=>"Retrieve has been updated"]);
         }
 
-        return back()->withErrors(["error"=>"Failed To Update Retrieve"])->withInput();
+        return back()->withErrors(["error" => "Failed To Update Retrieve"])->withInput();
     }
 
     /**
@@ -237,8 +240,7 @@ class RetrievesController extends Controller
         if($retrieve->saved_at){
             return back()->with(["error" => "Can't Delete this Retrieve because This Retrieve has been already Saved"]);
         }
-        if($retrieve->created_by!=Auth::id())
-        {
+        if ($retrieve->created_by != Auth::id()) {
             return back()->with(["error" => "Can't Delete this Retrieve"]);
         }
 
@@ -246,10 +248,10 @@ class RetrievesController extends Controller
         {
             return back()->with('success_msg','Retrieve has been deleted successfully');
         }
-        return back()->withErrors(['error'=>'Failed to delete Retrieve']);
+        return back()->withErrors(['error' => 'Failed to delete Retrieve']);
     }
 
-    public function completedSaved(Request $request,Retrieve $retrieve)
+    public function completedSaved(Request $request, Retrieve $retrieve)
     {
 
         if (!Auth::user()->hasPermission('Return ', 'Create')) {
@@ -286,7 +288,7 @@ class RetrievesController extends Controller
             return back()->withErrors(["error" => "Cannot save retrieve with Empty Pieces"]);
         }
 
-        $inCompleteCount= $pieces->where('piece.return_qc_status_id','!=',1)->count();
+        $inCompleteCount = $pieces->where('piece.return_qc_status_id', '!=', 1)->count();
 
         if($inCompleteCount){
             return back()->withErrors(["error" => "Cannot save retrieve with non accepted pieces"]);
@@ -332,5 +334,30 @@ class RetrievesController extends Controller
         {
             return back()->with(['success_msg' => 'Retrieve has been Saved successfully']);
         }
+    }
+
+    public function print(Retrieve $retrieve)
+    {
+        if ($retrieve->created_by != Auth::id()) {
+            return back()->with(["error" => "Can't print this Retrieve "]);
+        }
+        if ($retrieve->saved_at)
+        {
+            $pageTitle = __('Retrieves');
+           // $retrieve->load(['job', 'piecesRetrieves.piece.returnQcInspector', 'piecesRetrieves.piece.returnUser', 'piecesRetrieves.piece.mark']);
+            $pieces = Piece::whereHas('piecesRetrieves', function ($q) use ($retrieve) {
+                $q->where('retrieve_id', $retrieve->id);
+            })->with('mark.building', 'mark.profileName', 'mark.profileSize','returnQcInspector','returnUser')
+                ->select(DB::raw('count(*) as piece_count, mark_id,return_by,return_qc_by'))->groupBy('mark_id')
+                ->get();
+            $sum_total_weight = $retrieve->expected_weight;
+            //$totalQTY= $pieces->sum('piece_count');
+            // $sum_total_weight =$pieces->sum('piece.mark.weight')*$totalQTY;
+            // $sum_total_weight = $retrieve->expected_weight;
+            // dd($pieces);
+            return view('production::retrieves.print', compact('pageTitle','retrieve','pieces','sum_total_weight'));
+        }
+
+        return back()->withErrors(["error" => "You Must Save This Retrieve First,Before Printting it"]);
     }
 }

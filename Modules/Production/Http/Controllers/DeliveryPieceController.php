@@ -136,6 +136,7 @@ class DeliveryPieceController extends Controller
                 'delivery_date' => Carbon::now()->toDateTimeString(),
                 'delivery_by'   => Auth()->id()
             ]);    // update query -> update colume delivery_date and delivery_by in pieces table with value of delivery_date and delivery_by in delivery table
+
             DB::commit();
             return back()->with(['success_msg'=>'pieces have been added to delivery successfully']);
         } catch (\Exception $ex) {

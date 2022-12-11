@@ -63,13 +63,31 @@ class CreatePiecesTable extends Migration
             $table->dateTime('galvanize_receive_qc_date')->nullable()->default(null);
             $table->text('galvanize_receive_qc_note')->nullable()->default(null);
 
-            //   *******       paint     *******  //@
+            //   *******       paint     *******  //
             $table->dateTime('paint_date')->nullable()->default(null);
             $table->integer('paint_by')->unsigned()->nullable()->default(null);
             $table->integer('paint_qc_status_id')->unsigned()->nullable()->default(null);
             $table->dateTime('paint_qc_date')->nullable()->default(null);
             $table->integer('paint_qc_by')->unsigned()->nullable()->default(null);
             $table->text('paint_qc_note')->nullable()->default(null);
+
+            //   *******       Packing     *******  //
+            $table->dateTime('packing_date')->nullable()->default(null);
+            $table->integer('packing_by')->unsigned()->nullable()->default(null);
+            $table->integer('packing_qc_status_id')->unsigned()->nullable()->default(null);
+            $table->dateTime('packing_qc_date')->nullable()->default(null);
+            $table->integer('packing_qc_by')->unsigned()->nullable()->default(null);
+            $table->text('packing_qc_note')->nullable()->default(null);
+
+            //   *******       Storing     *******  //
+            $table->dateTime('storing_in_date')->nullable()->default(null);
+            $table->integer('storing_in_by')->unsigned()->nullable()->default(null);
+            $table->dateTime('storing_out_date')->nullable()->default(null);
+            $table->integer('storing_out_by')->unsigned()->nullable()->default(null);
+            $table->integer('storing_qc_status_id')->unsigned()->nullable()->default(null);
+            $table->dateTime('storing_qc_date')->nullable()->default(null);
+            $table->integer('storing_qc_by')->unsigned()->nullable()->default(null);
+            $table->text('storing_qc_note')->nullable()->default(null);
 
             //   *******       Shipping     *******  //
             $table->dateTime('shipping_date')->nullable()->default(null);
@@ -112,19 +130,32 @@ class CreatePiecesTable extends Migration
             $table->foreign('fit_up_area_id')->references('id')->on('areas');
             $table->foreign('fit_up_qc_status_id')->references('id')->on('qc_statuses');
             $table->foreign('fit_up_qc_by')->references('id')->on('users');
+
             $table->foreign('welding_by')->references('id')->on('users');
             $table->foreign('welding_area_id')->references('id')->on('areas');
             $table->foreign('welding_qc_status_id')->references('id')->on('qc_statuses');
             $table->foreign('welding_qc_by')->references('id')->on('users');
+
             $table->foreign('galvanize_send_by')->references('id')->on('users');
             $table->foreign('galvanize_send_qc_status_id')->references('id')->on('qc_statuses');
             $table->foreign('galvanize_send_qc_by')->references('id')->on('users');
             $table->foreign('galvanize_receive_by')->references('id')->on('users');
             $table->foreign('galvanize_receive_qc_status_id')->references('id')->on('qc_statuses');
             $table->foreign('galvanize_receive_qc_by')->references('id')->on('users');
+
             $table->foreign('paint_by')->references('id')->on('users');
             $table->foreign('paint_qc_status_id')->references('id')->on('qc_statuses');
             $table->foreign('paint_qc_by')->references('id')->on('users');
+
+            $table->foreign('packing_by')->references('id')->on('users');
+            $table->foreign('packing_qc_status_id')->references('id')->on('qc_statuses');
+            $table->foreign('packing_qc_by')->references('id')->on('users');
+
+            $table->foreign('storing_in_by')->references('id')->on('users');
+            $table->foreign('storing_out_by')->references('id')->on('users');
+            $table->foreign('storing_qc_status_id')->references('id')->on('qc_statuses');
+            $table->foreign('storing_qc_by')->references('id')->on('users');
+
             $table->foreign('shipping_by')->references('id')->on('users');
             $table->foreign('delivery_by')->references('id')->on('users');
 //            $table->foreign('delivery_vehicle')->references('id')->on('vehicles');

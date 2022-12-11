@@ -3,6 +3,7 @@
 namespace Modules\Vms\Http\Controllers;
 
 use App\Employee;
+use Yajra\DataTables\Facades\DataTables;
 use function date;
 use function dd;
 use function doubleval;
@@ -92,7 +93,7 @@ class VehicleMaintenanceJobOrderController extends Controller
     /**
      * Show the specified resource.
      * @param int $id
-     * @return Response
+     * @return \Illuminate\Http\JsonResponse
      */
     public function show(VehicleMaintenanceJobOrder $card)
     {
@@ -107,7 +108,78 @@ class VehicleMaintenanceJobOrderController extends Controller
             $query->where('vehicle_id','=',$card->vehicle_id);
         })->with('supplier')->where('is_finance_approved','=',1)->latest()->get();
         $issued_for_type     = 'JobOrder';
-        $storeIssues         = $card->issues()->with(['storeItem','issued_for','user'])->latest()->get();
+        $storeIssues         = $card->issues()->with(['storeItem.itemType','storeItem.itemTrademark','storeItem.itemUnit','issued_for','user'])->latest();
+        if(request()->ajax()){
+            return DataTables::of($storeIssues)
+                ->editColumn('storeItem.item_code', function($storeIssue ){
+                    if($storeIssue->storeItem){
+                        return $storeIssue->storeItem->item_code;
+                    }
+                    return '';
+                })
+                ->editColumn('storeItem.itemType.item_type_en', function($storeIssue){
+                    if($storeIssue->storeItem->itemType){
+                        return $storeIssue->storeItem->itemType->item_type_en;
+                    }
+                    return '';
+                })
+                ->editColumn('storeItem.itemUnit.item_unit_ar', function($storeIssue){
+                    if($storeIssue->storeItem->itemUnit){
+                        return $storeIssue->storeItem->itemUnit->item_unit_ar;
+                    }
+                    return '';
+                })
+                ->addColumn('issued_for', function($storeIssue){
+                    if($storeIssue->issued_for){
+                        if($storeIssue->issued_for->plate_number){
+                            return $storeIssue->issued_for->plate_number;
+                        }else if($storeIssue->issued_for->job_order_number){
+                            return ($storeIssue->issued_for->vehicle->plate_number  ." : ". $storeIssue->issued_for->job_order_number);
+                        }
+                    }
+                    else
+                    {
+                        return  __('vms::vehicle.workshop');
+                    }
+                })
+                ->editColumn('user.name', function($storeIssue){
+                    if($storeIssue->user){
+                        return $storeIssue->user->name;
+                    }
+                    return '';
+                })
+                ->editColumn('created_at', function($storeIssue){
+                    if($storeIssue->created_at){
+                        return $storeIssue->created_at->format('Y-m-d H:i:s');
+                    }
+                    return '';
+                })
+                ->addColumn('tbl_options' , function ($storeIssue) use ($card) {
+                    return '
+                            '.($storeIssue->issue_attachment?'
+                            <a href="'.route('StoreItemIssues.downloadIssueAttachment',$storeIssue->id).'" target="_blank">
+                                <button class="btn btn-default btn-icon-anim btn-square btn-xsm" title="Download Issue Attachment"><i class="fa fa-download" ></i></button>
+                            </a>
+                            ':'
+                            <button class="btn btn-default btn-icon-anim btn-square btn-xsm"   onclick="uploadIssueAttachment('.$storeIssue->id.')">
+                              <i class="fa fa-upload"></i>
+                             </button>
+                         '
+                        ).'
+                        '.(!$card->is_closed?'
+                            <form class="inline-block frm_del_vClassification" method="post"
+                                  action="'.route('StoreItemIssues.destroy',$storeIssue->id).'">'
+                        .csrf_field()
+                        .method_field('Delete').'
+                                <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit"> <i class="fa fa-trash"></i>
+                                </button>
+                            </form>':'') ;
+                })
+                ->rawColumns(['tbl_options'])
+                ->addIndexColumn()
+                ->make(true);
+        }
+
         $itemsReservations   = StoreItem::whereHas('itemQuantities',function ($query) use ($card){
             // $query->where('vehicle_id', '=', $card->vehicle_id);
             $query->where('available_quantity', '>', 0);

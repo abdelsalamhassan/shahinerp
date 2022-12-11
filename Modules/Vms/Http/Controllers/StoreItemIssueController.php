@@ -2,6 +2,7 @@
 
 namespace Modules\Vms\Http\Controllers;
 
+use Yajra\DataTables\Facades\DataTables;
 use function back;
 use function count;
 use function date;
@@ -28,16 +29,87 @@ class StoreItemIssueController extends Controller
 
     /**
      * Display a listing of the resource.
-     * @return Response
+     * @return \Illuminate\Http\JsonResponse
      */
     public function index()
     {
         if(!Auth::user()->hasPermission('Store Issues','Read') && !Auth::user()->hasPermission('Store Issues','Create')){
             abort(403);
         }
-        $storeIssues    = StoreItemIssue::with(['storeItem','issued_for','user'])->latest()->get();
+        $storeIssues    = StoreItemIssue::with(['storeItem.itemType','storeItem.itemTrademark','storeItem.itemUnit','issued_for','user'])->latest();
         $pageTitle      = 'مخرجات المستودع';
-        return view('vms::storeIssues.index',compact(['pageTitle','storeIssues']));
+        if(request()->ajax()){
+            return DataTables::of($storeIssues)
+                ->editColumn('storeItem.item_code', function($storeIssue){
+                    if($storeIssue->storeItem){
+                        return $storeIssue->storeItem->item_code;
+                    }
+                    return '';
+                })
+                ->editColumn('storeItem.itemType.item_type_en', function($storeIssue){
+                    if($storeIssue->storeItem->itemType){
+                        return $storeIssue->storeItem->itemType->item_type_en;
+                    }
+                    return '';
+                })
+                ->editColumn('storeItem.itemUnit.item_unit_ar', function($storeIssue){
+                    if($storeIssue->storeItem->itemUnit){
+                        return $storeIssue->storeItem->itemUnit->item_unit_ar;
+                    }
+                    return '';
+                })
+                ->addColumn('issued_for', function($storeIssue){
+                    if($storeIssue->issued_for){
+                        if($storeIssue->issued_for->plate_number){
+                            return $storeIssue->issued_for->plate_number;
+                        }else if($storeIssue->issued_for->job_order_number){
+                            return ($storeIssue->issued_for->vehicle->plate_number  ." : ". $storeIssue->issued_for->job_order_number);
+                        }
+                    }
+                    else
+                    {
+                        return  __('vms::vehicle.workshop');
+                    }
+                })
+                ->editColumn('user.name', function($storeIssue){
+                    if($storeIssue->user){
+                        return $storeIssue->user->name;
+                    }
+                    return '';
+                })
+                ->editColumn('created_at', function($storeIssue){
+                    if($storeIssue->created_at){
+                        return $storeIssue->created_at->format('Y-m-d H:i:s');
+                    }
+                    return '';
+                })
+                ->addColumn('tbl_options' , function ($storeIssue){
+                    return '
+                            '.($storeIssue->issue_attachment?'
+                            <a href="'.route('StoreItemIssues.downloadIssueAttachment',$storeIssue->id).'" target="_blank">
+                                <button class="btn btn-default btn-icon-anim btn-square btn-xsm" title="Download Issue Attachment"><i class="fa fa-download" ></i></button>
+                            </a>
+                            ':'
+                            <button class="btn btn-default btn-icon-anim btn-square btn-xsm"   onclick="uploadIssueAttachment('.$storeIssue->id.')">
+                              <i class="fa fa-upload"></i>
+                             </button>
+                         '
+                        ).'
+                            <form class="inline-block frm_del_vClassification" method="post"
+                                  action="'.route('StoreItemIssues.destroy',$storeIssue->id).'">'
+                            .csrf_field()
+                            .method_field('Delete').'
+                                <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vClassification_submit"> <i class="fa fa-trash"></i>
+                                </button>
+                            </form>' ;
+                })
+                ->rawColumns(['tbl_options'])
+                ->addIndexColumn()
+                ->make(true);
+        }
+
+        return view('vms::storeIssues.index',['pageTitle'=>$pageTitle,'storeIssues'=>$storeIssues]);
+
     }
 
     public function issueFreeQuantity(Request $request)
@@ -294,6 +366,8 @@ class StoreItemIssueController extends Controller
     }
 
     public function uploadIssueAttachment(Request $request, StoreItemIssue $storeItemIssue){
+
+//        dd($storeItemIssue);
         if(!Auth::user()->hasPermission('Store Issues','Update')){
             abort(403);
         }
