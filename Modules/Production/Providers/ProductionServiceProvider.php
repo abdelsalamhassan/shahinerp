@@ -52,6 +52,7 @@ class ProductionServiceProvider extends ServiceProvider
             $inspection                      = $this->app->request->inspection;
             $piecehistory ->loggable_id      = $piece->id;
             $piecehistory ->loggable_type    = 'Piece';
+//dd( $this->app->request->action  , $this->app->request->inspection , $piece->id );
             switch ( $this->app->request->action ){
                 case 'preparation':
                     if($inspection){
@@ -220,6 +221,63 @@ class ProductionServiceProvider extends ServiceProvider
                         $piecehistory ->action_description  = "Paint Completed";
                     }
                     break;
+                case 'packing':
+                    if ($inspection)
+                    {
+                        switch ($inspection )
+                        {
+                            case '1' :
+                                $piecehistory ->action_type        = "Packing QC";
+                                $piecehistory ->action_description = "Packing QC Accepted";
+                                break;
+                            case '2' :
+                                $piecehistory ->action_type        = "Packing QC";
+                                $piecehistory ->action_description = "Packing QC Rejected";
+                                break;
+                            case '3' :
+                                $piecehistory ->action_type        = "Packing QC";
+                                $piecehistory ->action_description = "Packing QC Put On Hold";
+                                break;
+                            case '4' :
+                                $piecehistory ->action_type        = "Packing QC";
+                                $piecehistory ->action_description = "Packing QC Sent For ReWork";
+                                break;
+                        }
+
+                    }else
+                    {
+                        $piecehistory ->action_type         = "Packing Completed";
+                        $piecehistory ->action_description  = "Packing Completed";
+                    }
+                    break;
+                case 'storing':
+                    if ($inspection)
+                    {
+                        switch ($inspection )
+                        {
+                            case '1' :
+                                $piecehistory ->action_type        = "Storing Out QC";
+                                $piecehistory ->action_description = "Storing Out QC Accepted";
+                                break;
+                            case '2' :
+                                $piecehistory ->action_type        = "Storing Out QC";
+                                $piecehistory ->action_description = "Storing Out QC Rejected";
+                                break;
+                            case '3' :
+                                $piecehistory ->action_type        = "Storing Out QC";
+                                $piecehistory ->action_description = "Storing Out QC Put On Hold";
+                                break;
+                            case '4' :
+                                $piecehistory ->action_type        = "Storing Out QC";
+                                $piecehistory ->action_description = "Storing Out QC Sent For ReWork";
+                                break;
+                        }
+                    }else
+                    {
+                        $piecehistory ->action_type         = "Storing Completed";
+                        $piecehistory ->action_description  = "Storing Completed";
+                    }
+                    break;
                 case 'shipping':
                     if ($inspection)
                     {
@@ -308,20 +366,18 @@ class ProductionServiceProvider extends ServiceProvider
                     }
                     break;
                 default:
-//              if ($routeAction = "PUT"){
-//                  $piecehistory ->action_type           = "Edit Piece";
-//                  $piecehistory ->action_description    = "Edit Piece";
-//              }
-//              else if ($routeAction = "POST"){
-                    $piecehistory ->action_type        = "Piece Updated";
-                    $piecehistory ->action_description = "Piece Updated";
-//                }
+                    if ($inspection) {
+                        $piecehistory->action_type = "Piece Updated";
+                        $piecehistory->action_description = "Piece Updated";
+                    }
                     break;
             }
-            $piecehistory ->action_date                    = Carbon::now()->toDateTimeString();
-            $piecehistory ->additional_data                = json_encode( $piece);
-            $piecehistory ->user_id = Auth::id();
-            $piecehistory ->save();
+            if ($this->app->request->action ) {
+                $piecehistory->action_date = Carbon::now()->toDateTimeString();
+                $piecehistory->additional_data = json_encode($piece);
+                $piecehistory->user_id = Auth::id();
+                $piecehistory->save();
+            }
         });
 
         Piece::deleted(function ($piece){

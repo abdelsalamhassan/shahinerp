@@ -25,7 +25,7 @@ class CustodyController extends Controller
         if (!Auth::user()->hasPermission('Custody Custodies ', 'Read') && !Auth::user()->hasPermission('Custody Custodies', 'Create')) {
             abort(403);
         }
-        $pageTitle = __('العهد');
+        $pageTitle = __('Custodies');
         $custodies  = Custody::with('invoices','custodyType','custodian','user');
         $custodians = Custodian::all();
         $custodyTpes = CustodyType::all();

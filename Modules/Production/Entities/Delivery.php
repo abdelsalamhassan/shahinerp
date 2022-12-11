@@ -27,6 +27,10 @@ class Delivery extends Model
         $this->table = DB::connection($this->connection)->getDatabaseName() . '.' . $this->getTable();
     }
 
+    public function packing()
+    {
+        return $this->belongsToMany(Packing::class,'delivery_packing')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
+    }
     public function pieces()
     {
         return $this->belongsToMany(Piece::class,'delivery_piece')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);

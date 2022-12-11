@@ -73,7 +73,7 @@ class InvoicesController extends Controller
             });
         })->with(['customer.customerType.company','creator']);
         if (Auth::user()->groups()->where('group_name','Einvoice Invoicer')->count()) {
-            $invoicesQB->where('created_by',Auth::id());
+//            $invoicesQB->where('created_by',Auth::id());
         }
         $invoices =  $invoicesQB->get();
         if (Auth::user()->groups()->where('group_name','System Administrator')->count()) {

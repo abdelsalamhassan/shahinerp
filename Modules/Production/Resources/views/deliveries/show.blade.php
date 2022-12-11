@@ -1,0 +1,254 @@
+@extends('layouts.main')
+
+@section('pageContent')
+    @if(!$delivery->saved_at)
+        <div id="collapse_1" class="panel-wrapper collapse in">
+            <div class="panel-body">
+                <div class="pills-struct " id="Tab">
+                    <div class="form-wrap">
+                        <!-- Form Row -->
+                        <div class="row">
+                            <div class="col-md-12">
+                                <div class="panel panel-default card-view border-panel">
+                                    <div class="refresh-container">
+                                        <div class="la-anim-1"></div>
+                                    </div>
+                                    <div class="panel-heading">
+                                        <div class="pull-left">
+                                            <h6 class="panel-title txt-dark">Packing Deliveried</h6>
+                                        </div>
+                                        <div class="pull-right">
+                                            <a class="pull-left inline-block mr-15" data-toggle="collapse"
+                                               href="#collapse_1" aria-expanded="true">
+                                                <i class="zmdi zmdi-chevron-down"></i>
+                                                <i class="zmdi zmdi-chevron-up"></i>
+                                            </a>
+                                        </div>
+                                        <div class="clearfix"></div>
+                                    </div>
+                                    <div id="collapse_1" class="panel-wrapper collapse in">
+                                        <div class="panel-body">
+                                            <div class="form-wrap">
+                                                <form action="{{route('deliveries.addPackingDelivery',$delivery->id)}}"
+                                                      method="post" id="frmGetDvPieces">
+                                                    @csrf
+                                                    <div class="row">
+                                                        <div class="form-group col-md-4">
+                                                            <label class="control-label mb-10 text-left">Choose
+                                                                Packing</label>
+                                                            <select class="optional" required name="packing_id"
+                                                                    id="packing_id">
+                                                                <option value=""></option>
+                                                                @foreach ($packing as $pack)
+                                                                    <option
+                                                                        value="{{$pack->id}}">{{$pack->packing_barcode}}</option>
+                                                                @endforeach
+                                                            </select>
+                                                        </div>
+                                                        <div class="form-group col-md-2">
+                                                            <button type="submit"
+                                                                    class="btn btn-primary btn-icon-anim mt-30"> Add
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- /Form Row -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    @endif
+        <!-- //DataTable Row-->
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="panel panel-default border-panel card-view">
+                    <div class="panel-heading">
+                        <div class="pull-left">
+                            <h6 class="panel-title txt-dark" style="direction: ltr !important;">Pieces of delivery :
+                                <span class="text-danger bolder">{{$delivery->delivery_note_number}}</span>, for Job
+                                : <span class="text-danger bolder">{{$delivery->job->contract->Name}}</span></h6>
+                        </div>
+                        <div class="clearfix"></div>
+                    </div>
+                    <div class="panel-wrapper collapse in">
+                        <div class="panel-body">
+                            <div class="table-wrap">
+                                <div class="table-responsive">
+                                    <table id="datable_1"
+                                           class="table table-condensed table-hover table-bordered display txt-center">
+                                        <thead class="bg-primary txt-light">
+                                        <tr>
+                                            <th>#</th>
+                                            <th>Packing Barcode</th>
+                                            <th>Delivery QC Check</th>
+                                            <th style="width: 10%">{{__('production::production.Options')}}</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        @foreach($delivery->packing as $packing)
+                                            <tr>
+                                                <td>{{$loop->iteration}}</td>
+                                                <td> {{$packing->packing_barcode}}</td>
+                                                <td>
+                                                    @if($packing->delivery_qc_status_id == 1)
+                                                        <span class="label label-success">
+                                                        <i class="fa fa-check-circle fa-1x text-primary" disabled></i> Packing Accept By QC </span>
+                                                         @elseif ($packing->delivery_qc_status_id == 2)
+                                                        <span class="label label-danger">
+                                                        <i class="fa fa-times-circle fa-1x text-primary" disabled ></i> Packing Rejected By QC
+                                                        </span>
+                                                        @elseif ($packing->delivery_qc_status_id == 3)
+                                                        <span class="label label-info">
+                                                          <i class="fa fa-pause text-primary"></i> Packing On Hold By QC
+                                                        </span>
+                                                        @elseif ($packing->delivery_qc_status_id == 4)
+                                                        <button class="btn btn-primary btn-icon-anim btn-square btn-xsm" disabled>
+                                                            <i class="fa fa-repeat"></i>
+                                                        </button>
+                                                    @else
+                                                        <span class="label label-primary">Waiting QC Action</span>
+                                                    @endif
+                                                </td>
+                                                <td>
+                                                    <a href="{{route('deliveries.packingItems' , ['delivery' =>$delivery->id , 'packing'=>$packing->id ])}}">
+                                                        <button class="btn btn-primary btn-icon-anim btn-square btn-xsm">
+                                                            <i class="fa fa-folder-open"></i>
+                                                        </button>
+                                                    </a>
+                                                    @if(!$delivery->saved_at)
+                                                        <form class="inline-block frm_del_vtype" method="post"
+                                                              action="{{route('deliveries.deletePacking',['delivery'=>$delivery->id,'packing'=>$packing->id]) }}">
+                                                            @csrf
+                                                            @method('DELETE')
+                                                            <button type="button"
+                                                                    class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
+                                                                <i class="fa fa-trash"></i>
+                                                            </button>
+                                                        </form>
+                                                    @endif
+                                                </td>
+                                            </tr>
+                                        @endforeach
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            @if(!$delivery->saved_at )
+                                <form action="{{route('deliveries.saveDelivery',$delivery->id)}}" method="post"
+                                      id="frmGetDvPieces">
+                                    @csrf
+                                    <div class="row">
+                                        <div class="col-md-3"></div>
+                                        <div class="form-group col-md-5 mt-25">
+                                                <textarea name="notes" id="delivery_notes" class="form-control"
+                                                          placeholder="Notes...">{{old('notes')??$delivery->notes}}</textarea>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-5"></div>
+                                        <div class="col-md-2">
+                                            <button type="submit"
+                                                    class="btn btn-primary btn-icon-anim">{{__('production::production.Save Deliveries')}}</button>
+                                        </div>
+                                    </div>
+                                </form>
+                            @else
+                                <div class="row">
+                                    <div class="col-md-3"></div>
+                                    <div class="form-group col-md-5 mt-25">
+                                            <textarea name="notes" id="delivery_notes" class="form-control" readonly>{{$delivery->notes}}</textarea>
+                                    </div>
+                                </div>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- /DataTable Row -->
+
+
+
+@endsection
+
+
+@section('addScripts')
+    <script>
+        $(document).ready(function () {
+            $('button.frm_del_vtype_submit').click(function () {
+                var clickedButton = $(this);
+                swal({
+                    title: "هل تريد حقا حذف العنصر ؟",
+                    text: "سيتم حذف العنصر نهائيا من النظام",
+                    type: "warning",
+                    showCancelButton: true,
+                    dangerMode: true,
+                    confirmButtonText: "حذف العنصر",
+                    cancelButtonText: "إلغاء",
+                    closeOnConfirm: false
+                }, function (isConfirmed) {
+                    if (isConfirmed) {
+                        clickedButton.closest('form').submit();
+                    } else {
+                        return false;
+                    }
+                });
+            });
+
+            $('body').on('click' , 'button#showPackingDetailes',function(){
+                let packing_id    = $(this).data('packing_id');
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "",
+                    dataType: 'json',
+                    type: 'POST',
+                    data: {
+                        id: packing_id,
+                    },
+
+                    beforeSend: function() {
+                        $('table#packing_item tbody').empty();
+                        $('table#packing_item').DataTable().clear().destroy();
+                    },
+                    success: function(res) {
+                        $.each(res, function(i, item) {
+                            var $tr = $('<tr>').append(
+                                $('<td>').text(i+1),
+                                $('<td>').text(item.barcode ),
+                                $('<td>').text(item.mark.name ),
+                            ).appendTo('#packingItems');
+                        });
+                        $('table#packing_item').DataTable();
+                        $('div#showPackingDetailes_modal').modal();
+                    },
+                    error: function() {
+                        showError('error','Unexpected error occurred');
+                    },
+                });
+            });
+
+        });
+
+
+    </script>
+@endsection
+{{--@section('addCustomScripts')--}}
+{{--    <script>--}}
+{{--        $(document).ready(function () {--}}
+
+{{--            $('i#showPackingDetailes').click(function () {--}}
+{{--                $('div#showPackingDetailes').modal();--}}
+{{--            });--}}
+{{--        });--}}
+
+{{--    </script>--}}
+{{--@endsection--}}
