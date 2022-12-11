@@ -12,12 +12,6 @@ use Modules\Management\Entities\User;
 
 class Packing extends Model
 {
-//    use HasFactory;
-//    protected static function newFactory()
-//    {
-//        return \Modules\Production\Database\factories\PackingFactory::new();
-//    }
-
     use SoftDeletes;
     protected $guarded = [];
     protected $connection = 'mysql';
@@ -52,11 +46,6 @@ class Packing extends Model
 //        return $this->belongsToMany(::class,$database.'.sandwich_panel_packing','packing_id','item_id')
 //            ->withTimestamps()->withPivot(['id','issue_quantity','qc_status_id','item_qc_check_by'])->wherePivot('deleted_at',null);
 //    }
-
-    public function storing()
-    {
-        return $this->hasMany(Storing::class , 'packing_id');
-    }
 
 
     public function deliveries()
