@@ -70,6 +70,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
    // Route::put('/retrieves/{file}/upload','RetrievesController@uploadFile')->name('retrieves.upload');
     Route::get('/retrieves/{file}/download','RetrievesController@downloadFile')->name('retrieves.download');
     Route::patch('retrieves/save/{retrieve}','RetrievesController@completedSaved')->name('completedSaved');
+    Route::get('retrieves/{retrieve}/print','RetrievesController@print')->name('print');
 
     Route::post('/addRetieveAccessories/{retrieve}', 'RetieveAccessoriesController@store')->name('retieveAccessories.store');
     Route::delete('/retieveAcessory/{retrieve}/destroy/{id}/{type}', 'RetieveAccessoriesController@destroy')->name('retieveAcessory.destroy');
@@ -132,6 +133,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::get('/deliveries/editArrival/{id}', 'DeliveryController@editArrival')->name('deliveries.editArrival');
     Route::put('/deliveries/updateArrival/{deliveries}', 'DeliveryController@updateArrival')->name('deliveries.updateArrival');
     Route::get('deliveries/download/{fileName}','DeliveryController@downloadFile')->name('deliveries.download');
+    Route::get('deliveries/printDelivery/{delivery}','DeliveryController@printDelivery')->name('deliveries.printDelivery');
     Route::get('/deliveriesPieces/{delivery}','DeliveryPieceController@index')->name('deliveriesPieces.index');
     Route::post('/deliveriesPieces', 'DeliveryPieceController@showPieces')->name('deliveries.showPieces');
     Route::post('/addDeliveryPieces/{delivery}', 'DeliveryPieceController@store')->name('deliveryPiece.store');

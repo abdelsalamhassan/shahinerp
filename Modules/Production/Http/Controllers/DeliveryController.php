@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Modules\Production\Entities\Job;
 use Modules\Production\Entities\Piece;
+use Modules\Production\Entities\PieceMark;
 use Modules\Production\Entities\Status;
 use PhpParser\Node\Stmt\TryCatch;
 
@@ -335,6 +336,40 @@ class DeliveryController extends Controller
         }
         return Storage::download($fileName->delivery_note_file);
     }
+
+    //////////////////////////////////////////////////////////////////////
+
+
+
+
+
+
+    public function printDelivery(Delivery $delivery)
+    { 
+       $deliveryPieces = Piece::where('delivery_qc_status_id','=',1)->get();
+       $pieces = Piece::whereHas('deliveries', function ($q) use ($delivery) {
+       $q->where('delivery_id', $delivery->id);
+       })->with('mark.building', 'mark.profileName', 'mark.profileSize' ,'deliveryQcInspector', 'deliveryUser')
+        ->select(DB::raw('count(*) as piece_count, mark_id , delivery_qc_by , delivery_by'))->groupBy('mark_id') 
+        ->get();  
+         
+                                                                                 
+        
+        return view('production::deliveries.printDelivery' , compact('delivery' , 'pieces'));
+        
+    }
+
+    //////////////////////////////////////////////////////////////////////
+
+
+
+
+
+
+
+
+
+
 
     public function saveDelivery(Request $request ,  Delivery $delivery)
     {
