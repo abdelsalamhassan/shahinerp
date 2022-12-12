@@ -110,7 +110,7 @@ class CustodyController extends Controller
            'custody_type_id'             =>'required|integer|exists:custody_types,id',
            'custody_date'               => 'required|date|before:tomorrow',
            'total_price'                => 'nullable', // required sometimes
-           'custody_attachment'         => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:6144',
+           'custody_attachment'         => 'required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:20480',
            'pr_attachment'              => 'sometimes|required|file|mimes:pdf,doc,docx,jpeg,jpg,png,bmp|max:20480',
            'custody_notes'              => 'string|nullable',
        ]);
