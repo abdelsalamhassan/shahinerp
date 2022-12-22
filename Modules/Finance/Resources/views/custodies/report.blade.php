@@ -21,10 +21,12 @@
 				<h1 style="text-align:left;text-decoration: underline;text-align:center;margin-top:7px;">STATEMENT OF EXPENDITURE</h1>
 			</address>
 		</header>
-		<table align="center" style="width:20%;margin:auto;">
+		<table align="center" style="width:40%;margin:auto;">
 			<tr>
-				<td style="text-align:center;font-size:16px;font-family:fantasy;"><span>{{$custody->custody_number}}</span></td>
+				<td style="text-align:center;font-size:16px;font-family:fantasy;"><span>{{$custody->custody_number}}</span> </td>
+                <td style="text-align:center;font-size:16px;font-family:fantasy;"><span>{{$custody->custody_date}}</span></td>
 			</tr>
+
 		</table>
         <br/>
         <table style="width:350px;" class="inventory">
