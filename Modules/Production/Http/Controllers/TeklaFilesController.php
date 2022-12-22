@@ -48,7 +48,7 @@ class TeklaFilesController extends Controller
      */
     public function store(Request $request)
     {
-//        dd($request->all());
+
         if (!Auth::user()->hasPermission('Tekla Files', 'Create')) {
             abort(403);
         }
@@ -62,6 +62,7 @@ class TeklaFilesController extends Controller
         $contract = Contract::find($request->contract_id);
         $org_file_name = $request->file('tekla_file')->getClientOriginalName();
         $filePath = $request->file('tekla_file')->store('tekla');
+
         if(!$filePath){
             return back()->withErrors(['error_msg'=>'Failed To Store Data File']);
         }
@@ -82,6 +83,7 @@ class TeklaFilesController extends Controller
                 'created_by'    => auth()->id(),
             ]);
 
+
             $zone = Zone::where([
                 ['job_id', '=', $job->id],
                 ['name'  , '=', $request->zone_name],
@@ -101,7 +103,6 @@ class TeklaFilesController extends Controller
             ]);
 
             $fileExists = TeklaFile::where('building_id',$building->id)->latest()->first();
-
             if($fileExists){
                 throw new \Exception("Building assembly list has been uploaded before");
             }
@@ -112,11 +113,10 @@ class TeklaFilesController extends Controller
                 'notes'             => $request->tekla_file_notes,
                 'created_by'        => auth()->id()
             ]);
-            $dataFile->save();
 
+            $dataFile->save();
             for($index = 5;$index < count($excelData[0])-1;$index++){
                 $row = $excelData[0][$index];
-
                 if(empty($row)){
                     throw new \Exception("Empty data rows found at row ({$index})");
                 }
@@ -129,12 +129,11 @@ class TeklaFilesController extends Controller
                     (!is_string($row[2]))   ||
                     (!is_string($row[3]))   ||
                     (!is_integer($row[4]))  ||
-                    (!is_float($row[5]))    ||
-                    (!is_float($row[6]))
+                    (!is_float($row[5]) && !is_integer($row[5]))    ||
+                    (!is_float($row[6]) && !is_integer($row[6]))
                 ){
                     throw new \Exception("Incorrect fields data found at row ({$index})");
                 }
-
                 $name           = $row[0];
                 $quantity       = intval($row[1]);
                 $profileName    = $row[2];
@@ -146,6 +145,7 @@ class TeklaFilesController extends Controller
                 $isGalvanized   = !empty($row[8]);
                 $isPreGalvanized = !empty($row[9]);
                 $isFitUp        = !empty($row[10]);
+
 
                 $profile_name   = ProfileName::where('name', $profileName)->first()?:ProfileName::create([
                     'name'      => $profileName,
@@ -169,6 +169,7 @@ class TeklaFilesController extends Controller
                     'is_fitup'          => $isFitUp,
                     'created_by'        => auth()->id()
                 ]);
+
                 for($i=1;$i<=$quantity;$i++){
                     $nextID = Piece::max('id')+1;
                     Piece::create([
@@ -181,7 +182,6 @@ class TeklaFilesController extends Controller
                 $dataFile->is_imported = true;
                 $dataFile->save();
             }
-
 
             DB::commit();
             return back()->with('success_msg','Data File Has Been Uploaded Successfully');

@@ -19,7 +19,7 @@ return [
     'options'          => 'Options',
     'add_custody_invoice'  => 'Add Custody Invoice',
     'invoice_number'  => 'Invoice Number',
-    'po_no'  => 'PO Number',
+    'po_no'  => 'PR Number',
     'department'  => 'Department',
     'supplier'  => 'Supplier',
     'invoice_date'  => 'Invoice Date',
