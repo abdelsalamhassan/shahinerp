@@ -208,7 +208,7 @@ class InvoicesController extends Controller
 //        dd($invoice->invoiceItems);
 
         if(
-            ! ($invoice->customer->customerType->company->invoicers->contains('id',Auth::id()) && $invoice->created_by == Auth::id()) &&
+            ! ($invoice->customer->customerType->company->invoicers->contains('id',Auth::id()) /*&& $invoice->created_by == Auth::id()*/) &&
             ! $invoice->customer->customerType->company->supervisors->contains('id',Auth::id()) &&
             ! Auth::user()->groups()->where('group_name','System Administrator')->count()
         )

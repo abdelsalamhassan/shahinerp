@@ -345,18 +345,18 @@ class DeliveryController extends Controller
 
 
     public function printDelivery(Delivery $delivery)
-    { 
+    {
        $deliveryPieces = Piece::where('delivery_qc_status_id','=',1)->get();
        $pieces = Piece::whereHas('deliveries', function ($q) use ($delivery) {
        $q->where('delivery_id', $delivery->id);
        })->with('mark.building', 'mark.profileName', 'mark.profileSize' ,'deliveryQcInspector', 'deliveryUser')
-        ->select(DB::raw('count(*) as piece_count, mark_id , delivery_qc_by , delivery_by'))->groupBy('mark_id') 
-        ->get();  
-         
-                                                                                 
-        
+        ->select(DB::raw('count(*) as piece_count, mark_id , delivery_qc_by , delivery_by'))->groupBy('mark_id')
+        ->get();
+
+
+
         return view('production::deliveries.printDelivery' , compact('delivery' , 'pieces'));
-        
+
     }
 
     //////////////////////////////////////////////////////////////////////
@@ -408,7 +408,7 @@ class DeliveryController extends Controller
 //            //check column delivery_qc_status_id and get the count
 //        {
 //            return back()->withErrors(['error'=>'Packing Accessory Items  must be accepted by QC to save delivery']);
-//        }
+//        }cfde
 
 //        $dvPieces = $delivery->packing()->whereHas('pieces',function($query){
 //            $query->where('pieces.mark');

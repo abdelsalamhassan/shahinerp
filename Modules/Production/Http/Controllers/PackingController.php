@@ -25,7 +25,7 @@ class PackingController extends Controller
 
     public function index()
     {
-        if ((!Auth::user()->hasPermission('Packing', 'Read')) || (!Auth::user()->hasPermission('Packing', 'Create'))) {
+        if ((!Auth::user()->hasPermission('Packing Piece', 'Read')) || (!Auth::user()->hasPermission('Packing Piece', 'Create'))) {
             abort(403);
         }
         $pageTitle   = 'Packing';
@@ -44,7 +44,7 @@ class PackingController extends Controller
 
     public function store(Request $request)
     {
-        if (!Auth::user()->hasPermission('Packing', 'Create')) {
+        if (!Auth::user()->hasPermission('Packing Piece', 'Create')) {
             abort(403);
         }
         $request->validate([
