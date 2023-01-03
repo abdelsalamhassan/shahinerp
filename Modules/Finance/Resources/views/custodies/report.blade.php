@@ -103,5 +103,6 @@
 
 			</table>
 		</article>
+        <span style="font-size:14px; float:left;margin:0;padding:auto;">{{$custody->created_at}}</span>
 	</body>
 </html>
