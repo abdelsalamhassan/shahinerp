@@ -108,11 +108,23 @@ class AttendanceController extends Controller
             'jsonFile' => 'required|string',
         ]);
         $attendanceData = json_decode(Storage::get('public/attendance/'.$request->jsonFile));
-        return collect($attendanceData)->downloadExcel(
-            date('d').date('M').date('Y').'.xlsx',
-            $writerType = null,
-            $headings = true
-        );
+        $collection     =  collect($attendanceData);
+
+        if($request->start_date && $request->end_date && strtotime($request->start_date) < strtotime($request->end_date)){
+            $collection = $collection->filter(function ($value, $key)use($request){
+                $date= \DateTime::createFromFormat('d/m/Y',$value->date)->format('Y-m-d');
+                return strtotime($date) >= strtotime($request->start_date) && strtotime($date) <= strtotime($request->end_date);
+            });
+        }
+        if($collection->count()>0) {
+            return $collection->downloadExcel(
+                date('d') . date('M') . date('Y') . '.xlsx',
+                $writerType = null,
+                $headings = true
+            );
+        }else{
+            return back()->withErrors(['error_message'=>'No Data Matches selected dates']);
+        }
     }
 
     /**
