@@ -163,9 +163,12 @@ class AttendanceController extends Controller
                 $xmlRowData = $xml->addChild('ROWDATA');
             foreach ($collection as $row) {
                 $xmlRow = $xmlRowData->addChild('ROW');
-                foreach ($row as $attName=>$attVal) {
-                    $xmlRow->addAttribute($attName,$attVal);
-                }
+                $xmlRow->addAttribute("Pin",$row->pin);
+                $xmlRow->addAttribute("sTime",$row->time);
+                $xmlRow->addAttribute("MachineName",$row->machine);
+                $xmlRow->addAttribute("checktype",$row->type);
+                $xmlRow->addAttribute("sensorid",$row->sensor);
+                $xmlRow->addAttribute("sDate",$row->date);
             }
             $doc = new \DOMDocument();
 
