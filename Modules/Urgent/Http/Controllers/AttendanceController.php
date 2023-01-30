@@ -125,6 +125,65 @@ class AttendanceController extends Controller
         }else{
             return back()->withErrors(['error_message'=>'No Data Matches selected dates']);
         }
+    }  /**
+     * Store a newly created resource in storage.
+     * @param Request $request
+     * @return Response
+    */
+    public function exportXML(Request $request)
+    {
+        $request->validate([
+            'jsonFile' => 'required|string',
+        ]);
+        $attendanceData = json_decode(Storage::get('public/attendance/'.$request->jsonFile));
+        $collection     =  collect($attendanceData);
+
+        if($request->start_date && $request->end_date && strtotime($request->start_date) < strtotime($request->end_date)){
+            $collection = $collection->filter(function ($value, $key)use($request){
+                $date= \DateTime::createFromFormat('d/m/Y',$value->date)->format('Y-m-d');
+                return strtotime($date) >= strtotime($request->start_date) && strtotime($date) <= strtotime($request->end_date);
+            });
+        }
+        if($collection->count()>0) {
+            $root = '<?xml version="1.0" encoding="utf-8" standalone="yes"?>'."\n".
+                '<DATAPACKET Version="2.0">'."\n".
+                '<METADATA>'."\n".
+                '<FIELDS>'."\n".
+                '<FIELD FieldName="Pin" DisplayLabel="Pin" FieldType="String" FieldClass="TField"/>'."\n".
+                '<FIELD FieldName="sTime" DisplayLabel="sTime" FieldType="DateTime" FieldClass="TField"/>'."\n".
+                '<FIELD FieldName="MachineName" DisplayLabel="MachineName" FieldType="String" FieldClass="TField"/>'."\n".
+                '<FIELD FieldName="checktype" DisplayLabel="checktype" FieldType="String" FieldClass="TField"/>'."\n".
+                '<FIELD FieldName="sensorid" DisplayLabel="sensorid" FieldType="String" FieldClass="TField"/>'."\n".
+                '<FIELD FieldName="sDate" DisplayLabel="sDate" FieldType="Date" FieldClass="TField"/>'."\n".
+                '</FIELDS>'."\n".
+                '</METADATA>'."\n".
+                "</DATAPACKET>";
+            $xml = new \SimpleXMLElement($root);
+
+                $xmlRowData = $xml->addChild('ROWDATA');
+            foreach ($collection as $row) {
+                $xmlRow = $xmlRowData->addChild('ROW');
+                foreach ($row as $attName=>$attVal) {
+                    $xmlRow->addAttribute($attName,$attVal);
+                }
+            }
+            $doc = new \DOMDocument();
+
+            $doc->preserveWhiteSpace = false;
+            $doc->formatOutput = true;
+
+            $doc->loadXML($xml->asXML());
+
+            return response()->make($doc->saveXML(),200)
+            ->header('Content-Type', 'text/xml')
+            ->header('Cache-Control', 'public')
+            ->header('Content-Description', 'File Transfer')
+            ->header('Content-Disposition', 'attachment; filename=attendance.xml')
+            ->header('Content-Transfer-Encoding', 'binary');
+
+        }else{
+            return back()->withErrors(['error_message'=>'No Data Matches selected dates']);
+        }
     }
 
     /**
