@@ -7,6 +7,7 @@ use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Validator;
 
 class AttendanceController extends Controller
 {
@@ -60,10 +61,13 @@ class AttendanceController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
-            'file' => 'required|file|mimes:xml|max:4096',
+        $validator = Validator::make($request->all(),[
+            'file' => 'required|file|mimes:xml|max:17408',
         ]);
-        $xmlFile = $request->file->store('public/attendancePool');
+        if ($validator->fails()){
+            return \response()->json(['error'=>$validator->errors()->first()],422);
+        }
+        $xmlFile = $request->file->storeAs('public/attendancePool',$request->file->getClientOriginalName());
         return response()->json(200);
 
     }
