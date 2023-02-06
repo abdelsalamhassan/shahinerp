@@ -80,6 +80,12 @@
                                     <i class="fa fa-download"></i>
                                 </button>
                             </a>
+                        @elseif($service->purchaseInvoiceService->invoice)
+                            <a href="{{url('/vms')}}/PurchaseInvoices/{{$service->purchaseInvoiceService->invoice->id}}/download" target="_blank">
+                                <button class="btn btn-default btn-icon-anim btn-square btn-xsm">
+                                    <i class="fa fa-download"></i>
+                                </button>
+                            </a>
                         @else
                             <button class="btn btn-default btn-icon-anim btn-square btn-xsm" onclick="uploadServiceAttachment('{{$service->id}}')">
                                 <i class="fa fa-upload"></i>

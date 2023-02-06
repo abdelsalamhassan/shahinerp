@@ -386,7 +386,10 @@ class PurchaseInvoiceController extends Controller
         if(!Auth::user()->hasPermission('Purchase Invoices','Read')){
             abort(403);
         }
-        return Storage::download($purchaseInvoice->invoice_attachment);
+        if(Storage::exists($purchaseInvoice->invoice_attachment)){
+            return Storage::download($purchaseInvoice->invoice_attachment);
+        }
+        abort(404);
     }
 
     /**
