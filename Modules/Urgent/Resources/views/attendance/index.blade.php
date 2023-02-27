@@ -121,13 +121,62 @@
                                                                                                     @csrf
                                                                                                     @method('POST')
                                                                                                     <input type="hidden" name="jsonFile" value="{{$file->getFileName()}}">
+                                                                                                    <div style="text-align: left;direction: ltr;">
+                                                                                                        <label
+                                                                                                            for="start_date">Start Date</label>
+                                                                                                        <input
+                                                                                                            type="date"
+                                                                                                            id="start_date"
+                                                                                                            name="start_date"
+                                                                                                            placeholder="start_date"/>
+
+                                                                                                    </div>
+                                                                                                    <div style="text-align: left;direction: ltr;padding-top:5px;padding-left:5px;">
+                                                                                                        <label
+                                                                                                            for="end_date">End Date</label>
+                                                                                                        <input
+                                                                                                            type="date"
+                                                                                                            id="end_date"
+                                                                                                            name="end_date"
+                                                                                                            placeholder="end_date"/>
+                                                                                                    </div>
+                                                                                                    <br />
                                                                                                     <button class="btn btn-default btn-rounded btn-icon left-icon pull-right"> <i class="fa fa-file-excel-o"></i> <span>Export Excel</span></button>
+                                                                                                </form>
+                                                                                                <br />
+                                                                                                <br />
+                                                                                                <br />
+                                                                                                <form action="export_xml" method="POST">
+                                                                                                    @csrf
+                                                                                                    @method('POST')
+                                                                                                    <input type="hidden" name="jsonFile" value="{{$file->getFileName()}}">
+                                                                                                    <div style="text-align: left;direction: ltr;">
+                                                                                                        <label
+                                                                                                            for="start_date">Start Date</label>
+                                                                                                        <input
+                                                                                                            type="date"
+                                                                                                            id="start_date"
+                                                                                                            name="start_date"
+                                                                                                            placeholder="start_date"/>
+
+                                                                                                    </div>
+                                                                                                    <div style="text-align: left;direction: ltr;padding-top:5px;padding-left:5px;">
+                                                                                                        <label
+                                                                                                            for="end_date">End Date</label>
+                                                                                                        <input
+                                                                                                            type="date"
+                                                                                                            id="end_date"
+                                                                                                            name="end_date"
+                                                                                                            placeholder="end_date"/>
+                                                                                                    </div>
+                                                                                                    <br />
+                                                                                                    <button class="btn btn-default btn-rounded btn-icon left-icon pull-right"> <i class="fa fa-file-excel-o"></i> <span>Export XML</span></button>
                                                                                                 </form>
                                                                                                 <br>
                                                                                                 <span>Added: {{date('h d-m-Y',$file->getCTime())}}
                                                                                                 </span>
                                                                                             </div>
-                                                                                            
+
                                                                                         </div>
                                                                                     </a>
                                                                                 </div>
