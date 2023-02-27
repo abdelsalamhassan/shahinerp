@@ -58,14 +58,12 @@ class MetalContent extends Model
 		'shelf_id' => 'int',
 		'box_id' => 'int',
 		'project_number' => 'int',
-		'moved' => 'bool'
+		'moved' => 'bool',
+        'update_date'=> 'datetime',
+        'create_date'=> 'datetime',
+        'entry_date'=> 'date'
 	];
 
-	protected $dates = [
-		'update_date',
-		'create_date',
-		'entry_date'
-	];
 
     public function __construct()
     {

@@ -12,7 +12,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class Vehicle extends Model
 {
     use SoftDeletes;
-    protected $dates = ['deleted_at'];
+    protected $casts = ['deleted_at'=>'datetime'];
     protected $fillable = [
         'vehicle_type_id',
         'vehicle_trademark_id',
@@ -146,9 +146,9 @@ class Vehicle extends Model
     {
         return $this->hasMany(VehicleMaintenanceJobOrder::class);
     }
-    
+
     public function delivery()
-    {    
+    {
         return $this->belongsTo(Delivery::class);
     }
 }

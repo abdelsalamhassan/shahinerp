@@ -41,12 +41,11 @@ class NonMetalAllocation extends Model
 		'quantity' => 'int',
 		'project_number' => 'int',
 		'history' => 'bool',
-		'p_id' => 'int'
+		'p_id' => 'int',
+        'created' => 'datetime'
 	];
 
-	protected $dates = [
-		'created'
-	];
+
 //    public function product(){
 //        return $this->belongsTo(ProductsContent::class, 'pro_id');
 //    }
