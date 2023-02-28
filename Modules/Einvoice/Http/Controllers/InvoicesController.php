@@ -282,7 +282,7 @@ class InvoicesController extends Controller
                     }
                 }
             ],
-            'service_description'       => 'required|string|max:190',
+            'service_description'       => 'required|string',
             'quantity'                  => 'required|numeric|min:0.0001',
             'unit_price'                => 'required|numeric|min:0.0001',
             'total_amount'              => 'required|numeric|min:0.0001',
