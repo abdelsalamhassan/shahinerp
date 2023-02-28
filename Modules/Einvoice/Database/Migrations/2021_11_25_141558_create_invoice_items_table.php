@@ -18,7 +18,7 @@ class CreateInvoiceItemsTable extends Migration
             $table->integer('invoice_id')->unsigned();
             $table->integer('billable_id')->unsigned();
             $table->string('billable_type');
-            $table->string('service_description');
+            $table->text('service_description');
             $table->decimal('quantity',15,4);
             $table->decimal('unit_price',15,4);
             $table->decimal('total_amount',15,4);
