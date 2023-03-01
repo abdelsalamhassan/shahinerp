@@ -17,7 +17,7 @@ class CreateNoticesTable extends Migration
             $table->increments('id');
             $table->uuid('unique_id')->unique();
             $table->integer('serial_number');
-            $table->integer('invoice_id')->unsigned();
+            $table->integer('invoice_id')->unsigned()->nullable()->default(null);
             $table->integer('notice_type_id')->unsigned();
             $table->integer('credit_type_id')->unsigned();
             $table->boolean('is_credit')->comment('True Decreases and False Increases Invoice Amount');

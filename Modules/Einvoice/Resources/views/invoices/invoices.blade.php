@@ -277,7 +277,7 @@
                                                         @endforelse
                                                             <li lass='mb-10'>
                                                                 <i class='fa fa-angle-double-left text-info'></i>
-                                                                <a class='pl-5' href='{{ url('/einvoice') }}/notices/{{ $invoice->id }}/create' target='_blank'>
+                                                                <a class='pl-5' href='{{ url('/einvoice') }}/notices/create/{{ $invoice->id }}' target='_blank'>
                                                                             إضافة إشعار جديد
                                                                             <!--
                                                                                 <i class='fa fa-plus bold text-success'></i>-->
