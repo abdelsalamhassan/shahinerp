@@ -73,15 +73,19 @@ class NoticesController extends Controller
         return view('einvoice::notices.index', compact('pageTitle', 'notices'));
     }
 
-    public function create(Invoice $invoice)
+    public function create($id=null)
     {
         if (!Auth::user()->hasPermission('Einvoice Notices', 'Create')) {
             abort(403);
         }
         $pageTitle = 'الإشعارات';
 
-        if ($invoice->saved_by) {
-            $invoice->load('customer.customerType','company.bankAccounts.bank');
+        $invoice = $id?Invoice::findOrFail($id):null;
+        if ($id == null || ($id != null && $invoice->saved_by)) {
+            if($invoice) {
+                $invoice->load('customer.customerType', 'company.bankAccounts.bank');
+            }
+            $companies      = Auth::user()->invoicedCompanies;
             $noticeTypes    = NoticeType::all();
             $creditTypes    = CreditType::all();
             $issTypes       = IssueType::all();
@@ -89,22 +93,25 @@ class NoticesController extends Controller
             $payTypes       = PaymentType::all();
             $payTerms       = PaymentTerm::all();
 
-            return view('einvoice::notices.addNotice', compact('pageTitle', 'invoice', 'noticeTypes', 'creditTypes', 'payTypes', 'payTerms', 'issTypes', 'transTypes'));
+            if (Auth::user()->groups()->where('group_name','System Administrator')->count()) {
+                $companies = Company::all();
+            }
+            return view('einvoice::notices.addNotice', compact('pageTitle', 'invoice', 'companies', 'noticeTypes', 'creditTypes', 'payTypes', 'payTerms', 'issTypes', 'transTypes'));
         } else {
             return back()->withErrors(['error_msg' => 'لا يمكن إضافة إشعار لفاتورة تحت الإنشاء']);
         }
     }
 
-    public function store(Request $request, Invoice $invoice)
+    public function store(Request $request)
     {
         if (!Auth::user()->hasPermission('Einvoice Notices', 'Create')) {
             abort(403);
         }
 
         $request->validate([
-            'invoice_id'            => 'required|integer|exists:invoices,id',
+            'invoice_id'            => 'sometimes|integer|exists:invoices,id',
             'credit_type_id'        => 'required|integer|exists:credit_types,id',
-            'alpha_serial_number'   => "nullable|string|max:190|unique:notices,alpha_serial_number,NULL,id,company_id,{$invoice->company_id}",//required
+            'alpha_serial_number'   => "nullable|string|max:190|unique:notices,alpha_serial_number,NULL,id,company_id".($request->company_id?','.$request->company_id:Invoice::findOrFail($request->invoice_id)->company_id),//required
             'issue_date'            => 'required|date',
             'supply_date'           => 'nullable|date',
             'notice_payment_types'           => [
@@ -141,33 +148,34 @@ class NoticesController extends Controller
             'issue_reason'                 => 'required|string|max:190'
         ]);
 
-        if ($invoice->id !== intval($request->invoice_id)) {
+        $invoice = $request->invoice_id?Invoice::findOrFail($request->invoice_id):null;
+        /*if ($invoice && ($invoice->id !== intval($request->invoice_id))) {
             return back()->withErrors(['error_msg' => 'خطأ فى بيانات الفاتورة']);
-        }
+        }*/
 
         $notice = new Notice([
             'invoice_id'                => $request->invoice_id,
-            'company_id'                => $invoice->company_id,
-            'customer_id'               => $invoice->customer_id,
+            'company_id'                => $invoice?$invoice->company_id:$request->company_id,
+            'customer_id'               => $invoice?$invoice->customer_id:$request->customer_id,
             'alpha_serial_number'       => $request->alpha_serial_number,
             'issue_date'                => Carbon::now()->toDateString(),//$request->issue_date,
             'supply_date'               => $request->supply_date?:Carbon::now()->toDateString(),
             'payment_term_id'           => $request->payment_term_id,
             'credit_type_id'            => $request->credit_type_id,
             'company_bank_account_id'   => $request->company_bank_account_id,
-            'company_address_id'        => $invoice->company_address_id,
-            'company_identifier_id'     => $invoice->company_identifier_id,
-            'customer_address_id'       => $invoice->customer_address_id,
-            'customer_identifier_id'    => $invoice->customer_identifier_id,
+            'company_address_id'        => $invoice?$invoice->company_address_id:$request->company_address_id,
+            'company_identifier_id'     => $invoice?$invoice->company_identifier_id:$request->company_identifier_id,
+            'customer_address_id'       => $invoice?$invoice->customer_address_id:$request->customer_address_id,
+            'customer_identifier_id'    => $invoice?$invoice->customer_identifier_id:$request->customer_identifier_id,
             'issue_reason'              => $request->issue_reason,
             'created_by'                => auth()->user()->id
         ]);
 
-        $company                    = Company::select(['notice_serial_start'])->withCount('notices')->findOrFail($invoice->company_id);
+        $company                    = Company::select(['notice_serial_start'])->withCount('notices')->findOrFail($invoice?$invoice->company_id:$request->company_id);
         $notice->unique_id          = Str::uuid();
         $notice->serial_number      = $company->notice_serial_start + $company->notices_count;
-        $notice->is_simplified      = $invoice->is_simplified;
-        $notice->notice_type_id     = $invoice->invoice_type_id;
+        $notice->notice_type_id     = $invoice?$invoice->invoice_type_id:$request->notice_type_id;
+        $notice->is_simplified      = $invoice?$invoice->is_simplified:$notice->notice_type_id==2;
         $notice->is_credit          = $request->credit_type_id==2;
 
         try{
@@ -179,9 +187,9 @@ class NoticesController extends Controller
             DB::commit();
 
             return redirect(url('/einvoice/notices/' . $notice->id))->with('success_msg', 'تمت عملية إنشاء الإشعار بنجاح');
-        }catch (Exception $e){
+        }catch (\Throwable $e){
             DB::rollBack();
-            return back()->withErrors(['error_msg' => 'فشلت عملية إضافة الإشعار'])->withInput($request->input());
+            return back()->withErrors(['error_msg' => 'فشلت عملية إضافة الإشعار'.$e->getMessage()])->withInput($request->input());
         }
     }
 

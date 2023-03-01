@@ -101,8 +101,8 @@
                         </tr>
                         <tr style="border:2px solid;" class="shadow">
                             <td class="info ">Invoice Number: </td>
-                            <td class="info">{{$notice->invoice->serial_number}}</td>
-                            <td class="info txt_right">{{$notice->invoice->serial_number}}</td>
+                            <td class="info">{{$notice->invoice?$notice->invoice->serial_number:''}}</td>
+                            <td class="info txt_right">{{$notice->invoice?$notice->invoice->serial_number:''}}</td>
                             <td class="info txt_right ">:رقم الفاتورة</td>
                         </tr>
                     </table>
