@@ -122,9 +122,9 @@
                                 <td class="bg-primary" style="">{{__('رقم ألفا للإشعار')}}</td>
                                 <td class="text-center" style="">{{$notice->alpha_serial_number}}</td>
                                 <td class="bg-primary" style="">{{__('رقم الفاتورة')}}</td>
-                                <td class="text-center" style="">{{$notice->invoice->serial_number}}</td>
+                                <td class="text-center" style="">{{$notice->invoice?$notice->invoice->serial_number:''}}</td>
                                 <td class="bg-primary" style="">{{__('رقم ألفا للفاتورة')}}</td>
-                                <td class="text-center" style="">{{$notice->invoice->alpha_serial_number}}</td>
+                                <td class="text-center" style="">{{$notice->invoice?$notice->invoice->alpha_serial_number:''}}</td>
                             </tr>
                             <tr>
                                 <td class="bg-primary" style="">{{__('تاريخ الإصدار')}}</td>
@@ -142,7 +142,7 @@
                                 <td class="bg-primary" style="">{{__('نوع الإشعار')}}</td>
                                 <td class="text-center" style="">{{$notice->creditType->name_ar}}</td>
                                 <td class="bg-primary" style="">{{__('نوع الفاتورة')}}</td>
-                                <td class="text-center" style="">{{$notice->invoice->invoiceType->name_ar}}</td>
+                                <td class="text-center" style="">{{$notice->invoice?$notice->invoice->invoiceType->name_ar:''}}</td>
                                 <td class="bg-primary" style="">{{__('طرق الدفع')}}</td>
                                 <td class="text-center" style="">{{$notice->paymentTypes->pluck('name_ar')->implode(', ')}}</td>
                             </tr>
@@ -234,7 +234,8 @@
                                             </button>
                                         </div>
                                     </form>
-                                    <a href="{{ url('/einvoice') }}/Invoices/{{ $notice->invoice->id }}"
+
+                                    <a href="{{ url('/einvoice') }}/Invoices/{{ $notice->invoice?$notice->invoice->id:'' }}"
                                        target="_blank" style="float: right;margin-right: 15px;">
                                         <button class="btn btn-default btn-icon btn-icon-anim">
                                             <span>{{__('الرجوع للفاتورة')}}</span>
