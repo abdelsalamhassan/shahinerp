@@ -91,10 +91,10 @@ Route::prefix('einvoice')->middleware(['auth', 'isActive'])->group(function () {
 
     // notices Route
     Route::get('notices', 'NoticesController@index');
-    Route::get('notices/{invoice}/create', 'NoticesController@create');
+    Route::get('notices/create/{id?}', 'NoticesController@create');
     Route::post('notices/print', 'NoticesController@printNotice');
     Route::post('notices/send', 'NoticesController@sendNotice');
-    Route::post('notices/{invoice}', 'NoticesController@store');
+    Route::post('notices/create', 'NoticesController@store');
     Route::get('notices/{notice}', 'NoticesController@show');
     Route::post('notices/{notice}/addNoticeItem', 'NoticesController@addNoticeItem');
     Route::delete('notices/{item}/deleteItem', 'NoticesController@deleteNoticeItem');
