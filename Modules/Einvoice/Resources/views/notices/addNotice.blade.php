@@ -22,26 +22,57 @@
                 </div>
                 <div id="collapse_1" class="panel-wrapper collapse in">
                     <div class="panel-body">
-                        <form action="{{ url('/einvoice') }}/notices/{{ $invoice->id }}" method="post" class="formOnce">
+                        <form action="{{ url('/einvoice') }}/notices/create" method="post" class="formOnce">
                             @csrf
                             <div class="row">
-                                <div class="form-group col-md-3">
-                                    <label>رقم الفاتورة</label>
-                                    <select name="invoice_id" id="invoice_id" required class="optional"
-                                            style="direction: ltr" required>
-                                        <option value="{{$invoice->id}}" selected>{{$invoice->serial_number}}
-                                            ({{$invoice->customer->name_ar}})
-                                        </option>
-                                    </select>
-                                </div>
+                                @if($invoice)
+                                    <div class="form-group col-md-3">
+                                        <label>رقم الفاتورة</label>
+                                        <select name="invoice_id" id="invoice_id" required class="optional"
+                                                style="direction: ltr">
+                                            @if($invoice)
+                                                <option value="{{$invoice->id}}" selected>{{$invoice->serial_number}}
+                                                    ({{$invoice->customer->name_ar}})
+                                                </option>
+                                            @endif
+                                        </select>
+                                    </div>
+                                @else
+                                    <div class="form-group col-md-3">
+                                        <label>إسم الشركة</label>
+                                        <select name="company_id" id="company_id" required class="optional"
+                                                style="direction: ltr" required>
+                                            <option value=""></option>
+                                            @foreach ($companies as $company)
+                                                <option value="{{ $company->id }}"
+                                                    {{ old('company_id') == $company->id ? 'selected' : '' }}>
+                                                    {{ $company->name_ar }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label>تصنيف العميل</label>
+                                        <select name="customer_type_id" id="customer_type_id" required
+                                                class="optional" style="direction: ltr">
+
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label>إسم العميل</label>
+                                        <select name="customer_id" id="customer_id" required class="optional"
+                                                style="direction: ltr">
+
+                                        </select>
+                                    </div>
+                                @endif
                                 <div class="form-group col-md-3">
                                     <label>النوع الضريبى</label>
                                     <select name="notice_type_id" id="notice_type_id" required class="optional"
-                                            style="direction: ltr" disabled>
+                                            style="direction: ltr" {{$invoice?'disabled':''}}>
                                         <option value=""></option>
                                         @foreach ($noticeTypes as $noticeType)
                                             <option value="{{ $noticeType->id }}"
-                                                {{ ($invoice->invoice_type_id == $noticeType->id) ? 'selected' : '' }}>
+                                                {{ ($invoice && $invoice->invoice_type_id == $noticeType->id) ? 'selected' : '' }}>
                                                 {{ $noticeType->name_ar }}</option>
                                         @endforeach
                                     </select>
@@ -107,6 +138,7 @@
                                     <select name="company_bank_account_id" id="company_bank_account_id" class="optional"
                                             style="direction: ltr" required>
                                         <option value=""></option>
+                                        @if($invoice)
                                         @forelse ($invoice->company->bankAccounts as $bankAccount)
                                             <option value="{{ $bankAccount->id }}"
                                                 {{ old('company_bank_account_id') == $bankAccount->id ? 'selected' : '' }}>
@@ -114,6 +146,7 @@
                                                 : {{$bankAccount->account_iban}}</option>
                                         @empty
                                         @endforelse
+                                        @endif
                                     </select>
                                 </div>
                                 <div class="form-group col-md-9">
@@ -148,6 +181,38 @@
                                     </select>
                                 </div>
                             </div>
+                            @if(!$invoice)
+                                <div class="row">
+                                    <div class="form-group col-md-3">
+                                        <label>عنوان الشركة</label>
+                                        <select name="company_address_id" id="company_address_id" required class="optional"
+                                                style="direction: ltr" required>
+                                            <option value=""></option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label>معرف أخر للشركة</label>
+                                        <select name="company_identifier_id" id="company_identifier_id" class="optional"
+                                                style="direction: ltr">
+                                            <option value=""></option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label>عنوان العميل</label>
+                                        <select name="customer_address_id" id="customer_address_id" class="optional"
+                                                style="direction: ltr">
+                                            <option value=""></option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group col-md-3">
+                                        <label>معرف أخر للعميل</label>
+                                        <select name="customer_identifier_id" id="customer_identifier_id" class="optional"
+                                                style="direction: ltr">
+                                            <option value=""></option>
+                                        </select>
+                                    </div>
+                                </div>
+                            @endif
                             <div class="row">
                                 <div class="form-group mt-20 col-md-2">
                                     <button type="submit" class="btn btn-primary btn-icon-anim">
@@ -206,6 +271,226 @@
             });
 
             $('select#notice_payment_types').trigger('change');
+
+            @if(!$invoice)
+            $('select#company_id').change(function() {
+                const company = $(this).val();
+                const csrf = $('meta[name="csrf-token"]').attr('content');
+                const blockElm = $(this).closest('div.form-wrap');
+                $('select#customer_type_id').empty();
+                $('select#customer_type_id').append('<option value=""></option>');
+                $('select#salesman_id').empty();
+                $('select#salesman_id').append('<option value=""></option>');
+                $('select#salesman2_id').empty();
+                $('select#salesman2_id').append('<option value=""></option>');
+
+                $('select#customer_id').empty();
+                $('select#customer_id').append('<option value=""></option>');
+
+                $('select#company_bank_account_id').empty();
+                $('select#company_bank_account_id').append('<option value=""></option>');
+
+                $('select#company_address_id').empty();
+                $('select#company_address_id').append('<option value=""></option>');
+
+                $('select#company_identifier_id').empty();
+                $('select#company_identifier_id').append('<option value=""></option>');
+
+                $('select#invoice_type_id').val('');
+                $('select#invoice_type_id').trigger('change');
+                if (company) {
+                    $.ajax({
+                        url: sys_base_url + '/einvoice/GetCompanyDetails',
+                        type: 'POST',
+                        dataType: 'json',
+                        data: {
+                            _token: csrf,
+                            company_id: company
+                        },
+                        beforeSend: function() {
+                            blockElement(blockElm);
+                        },
+                        success: function(result) {
+                            if (result.status) {
+                                for (idx in result.company.customer_types) {
+                                    $('select#customer_type_id').append('<option value="'
+                                        + result.company.customer_types[idx].id + '"'+ (idx===0?' selected':'')+ '>'
+                                        + result.company.customer_types[idx].name_ar
+                                        + '</option>');
+                                }
+                                if (typeof(result.company.customer_types[0])!= "undefined" && typeof(result.company.customer_types[0].customers)!= "undefined") {
+                                    for (idx in result.company.customer_types[0].customers) {
+                                        $('select#customer_id').append('<option value="'
+                                            + result.company.customer_types[0].customers[idx].id + '">'
+                                            + result.company.customer_types[0].customers[idx].name_ar
+                                            + '</option>');
+                                    }
+                                }
+                                for (idx in result.company.bank_accounts) {
+                                    $('select#company_bank_account_id').append('<option value="'
+                                        + result.company.bank_accounts[idx].id + '">'
+                                        + result.company.bank_accounts[idx].bank.name_ar + ' : '
+                                        + result.company.bank_accounts[idx].account_iban
+                                        + '</option>');
+                                }
+                                for (idx in result.company.salesmen) {
+                                    $('select#salesman_id').append('<option value="'
+                                        + result.company.salesmen[idx].id + '">'
+                                        + result.company.salesmen[idx].name_ar + '</option>');
+                                    $('select#salesman2_id').append('<option value="'
+                                        + result.company.salesmen[idx].id + '">'
+                                        + result.company.salesmen[idx].name_ar
+                                        + '</option>');
+                                }
+
+                                if (result.company.address ) {
+                                    $('select#company_address_id').append('<option value="' +
+                                        result.company.address.id + '">'
+                                        + result.company.address.po_box_number+ ' '
+                                        + result.company.address.city.city_name_ar+ ', '
+                                        + result.company.address.postal_code+ ' '
+                                        + result.company.address.district_name+ ', '
+                                        + result.company.address.street_name+ ', '
+                                        + result.company.address.building_number
+                                        + '</option>');
+                                }
+
+                                if (result.company.identifier) {
+                                    $('select#company_identifier_id').append('<option value="' +
+                                        result.company.identifier.id + '">'
+                                        + result.company.identifier.identifier_type.name_ar+ ' : '
+                                        + result.company.identifier.value
+                                        + '</option>');
+                                }
+
+                                $('select#payment_type_id').trigger('change');
+                            } else {
+                                showError('Error', result.message);
+                            }
+                        },
+                        error: function(reqObject, errStatus, errThrown) {
+                            showError('Unexpected Error', 'Code(' + errStatus + ') : ' +
+                                errThrown + ', Please Contact System Admin.');
+                        },
+                        complete: function() {
+                            $(blockElm).unblock();
+                        }
+                    });
+                }
+            });
+
+            $('select#customer_type_id').change(function() {
+                const type = $(this).val();
+                const csrf = $('meta[name="csrf-token"]').attr('content');
+                const blockElm = $(this).closest('div.form-wrap');
+                $('select#customer_id').empty();
+                $('select#customer_id').append('<option value=""></option>');
+
+                $('select#invoice_type_id').val('');
+                $('select#invoice_type_id').trigger('change');
+                if (type) {
+                    $.ajax({
+                        url: sys_base_url + '/einvoice/GetCustomers',
+                        type: 'POST',
+                        dataType: 'json',
+                        data: {
+                            _token: csrf,
+                            type_id: type
+                        },
+                        beforeSend: function() {
+                            blockElement(blockElm);
+                        },
+                        success: function(result) {
+                            if (result.status) {
+                                for (idx in result.customers) {
+                                    $('select#customer_id').append('<option value="' + result
+                                        .customers[idx].id + '">' + result.customers[idx]
+                                        .name_ar + '</option>');
+                                }
+                            } else {
+                                showError('Error', result.message);
+                            }
+                        },
+                        error: function(reqObject, errStatus, errThrown) {
+                            showError('Unexpected Error', 'Code(' + errStatus + ') : ' +
+                                errThrown + ', Please Contact System Admin.');
+                        },
+                        complete: function() {
+                            $(blockElm).unblock();
+                        }
+                    });
+                }
+            });
+
+            $('select#customer_id').change(function() {
+                const customer = $(this).val();
+                const csrf = $('meta[name="csrf-token"]').attr('content');
+                const blockElm = $(this).closest('div.form-wrap');
+                $('select#customer_address_id').empty();
+                $('select#customer_address_id').append('<option value=""></option>');
+                $('select#customer_identifier_id').empty();
+                $('select#customer_identifier_id').append('<option value=""></option>');
+                if (customer) {
+                    $.ajax({
+                        url: sys_base_url + '/einvoice/GetCustomerDetails',
+                        type: 'POST',
+                        dataType: 'json',
+                        data: {
+                            _token: csrf,
+                            customer_id: customer
+                        },
+                        beforeSend: function() {
+                            blockElement(blockElm);
+                        },
+                        success: function(result) {
+                            if (result.status) {
+
+                                if (result.customer.address ) {
+                                    $('select#customer_address_id').append('<option value="' +
+                                        result.customer.address.id + '">'
+                                        + result.customer.address.po_box_number+ ' '
+                                        + result.customer.address.city.city_name_ar+ ', '
+                                        + result.customer.address.postal_code+ ' '
+                                        + result.customer.address.district_name+ ', '
+                                        + result.customer.address.street_name+ ', '
+                                        + result.customer.address.building_number
+                                        + '</option>');
+                                }
+
+                                if (result.customer.identifier) {
+                                    $('select#customer_identifier_id').append('<option value="' +
+                                        result.customer.identifier.id + '">'
+                                        + result.customer.identifier.identifier_type.name_ar+ ' : '
+                                        + result.customer.identifier.value
+                                        + '</option>');
+                                }
+
+                                if(result.customer.is_individual){
+                                    $('select#invoice_type_id').val(2);
+                                    $('select#invoice_type_id').trigger('change');
+
+                                    $('select#customer_address_id').attr('required',false);
+                                }else{
+                                    $('select#invoice_type_id').val(1);
+                                    $('select#invoice_type_id').trigger('change');
+
+                                    $('select#customer_address_id').attr('required',true);
+                                }
+                            } else {
+                                showError('Error', result.message);
+                            }
+                        },
+                        error: function(reqObject, errStatus, errThrown) {
+                            showError('Unexpected Error', 'Code(' + errStatus + ') : ' +
+                                errThrown + ', Please Contact System Admin.');
+                        },
+                        complete: function() {
+                            $(blockElm).unblock();
+                        }
+                    });
+                }
+            });
+            @endif
         });
     </script>
 @endsection

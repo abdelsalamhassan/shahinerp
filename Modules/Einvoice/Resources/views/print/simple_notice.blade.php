@@ -66,8 +66,8 @@
                 </tr>
                 <tr>
                     <th class="txt_left">Invoice Number: </th>
-                    <td class="txt_left">{{$notice->invoice->serial_number}}</td>
-                    <td class="txt_right">{{$notice->invoice->serial_number}}</td>
+                    <td class="txt_left">{{$notice->invoice?$notice->invoice->serial_number:''}}</td>
+                    <td class="txt_right">{{$notice->invoice?$notice->invoice->serial_number:''}}</td>
                     <th class="txt_right">:رقم الفاتورة</th>
                 </tr>
 

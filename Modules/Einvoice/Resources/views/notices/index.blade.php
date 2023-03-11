@@ -38,9 +38,9 @@
                                                 <td>{{$loop->iteration}}</td>
                                                 <td>{{$notice->serial_number}}</td>
                                                 <td>{{$notice->alpha_serial_number}}</td>
-                                                <td>{{$notice->invoice->serial_number}}</td>
-                                                <td>{{$notice->invoice->customer->name_ar}}</td>
-                                                <td>{{$notice->invoice->company->name_ar}}</td>
+                                                <td>{{$notice->invoice?$notice->invoice->serial_number:''}}</td>
+                                                <td>{{$notice->customer->name_ar}}</td>
+                                                <td>{{$notice->company->name_ar}}</td>
                                                 <td>{{$notice->total_amount_with_vat}}</td>
                                                 <td>{{$notice->issue_date}}</td>
                                                 <td>
