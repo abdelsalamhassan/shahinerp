@@ -23,7 +23,7 @@ class ProductionController extends Controller
      * @param Request $request
      * @return \Illuminate\Http\JsonResponse
      */
-    public function index(Builder $builder, $jobId=null , Request $request)
+    public function index(Request $request, $jobId=null)
     {
         $pageTitle  = "Production Dashboard";
         if ((Auth::user()->hasPermission('Production', 'Create'))) {
