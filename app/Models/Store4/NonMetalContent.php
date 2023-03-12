@@ -57,13 +57,10 @@ class NonMetalContent extends Model
 		'shelf_id' => 'int',
 		'box_id' => 'int',
 		'project_number' => 'int',
-		'moved' => 'bool'
-	];
-
-	protected $dates = [
-		'update_date',
-		'create_date',
-		'entry_date'
+		'moved' => 'bool',
+        'update_date'=>'datetime',
+        'create_date'=>'datetime',
+        'entry_date'=>'date'
 	];
 
     public function __construct()

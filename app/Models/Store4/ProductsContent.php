@@ -61,11 +61,8 @@ class ProductsContent extends Model
 		'default_age' => 'int',
 		'exipre' => 'int',
 		'worn_point' => 'int',
-		'storage_area' => 'int'
-	];
-
-	protected $dates = [
-		'created'
+		'storage_area' => 'int',
+		'created'=>'datetime'
 	];
 
     public function metals(){

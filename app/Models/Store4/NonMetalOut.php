@@ -47,13 +47,10 @@ class NonMetalOut extends Model
         'project_number' => 'int',
         'count_of_pro' => 'int',
         'driver_id' => 'int',
-        'machine_id' => 'int'
-    ];
-
-    protected $dates = [
-        'update_date',
-        'create_date',
-        'entry_date'
+        'machine_id' => 'int',
+        'update_date'=>'datetime',
+        'create_date'=>'datetime',
+        'entry_date'=>'date'
     ];
 
     public function product()
