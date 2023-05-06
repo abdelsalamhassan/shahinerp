@@ -35,4 +35,9 @@ class PieceMark extends Model
     {
         return $this->belongsTo(ProfileSize::class);
     }
+
+    public function parts()
+    {
+        return $this->belongsToMany(BuildingPart::class,'mark_parts','mark_id','part_id')->withTimestamps()->withPivot('id')->wherePivot('deleted_at',null);
+    }
 }

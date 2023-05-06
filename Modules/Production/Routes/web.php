@@ -58,7 +58,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::get('foremen/{id}/edit','FormenController@edit')->name('foremen.edit');
     Route::put('foremen/{foreman}','FormenController@update')->name('foremen.update');
     Route::delete('foremen/{id}','FormenController@destroy')->name('foremen.delete');
-    //<editor-fold>
+    //</editor-fold>
 
     /* Retrieves */
     //<editor-fold>
@@ -83,6 +83,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::post('piecesRetrieves/{retrieve}','PiecesRetrievesController@store')->name('piecesRetrieves.store');
     Route::put('piecesRetrieves/{pieceRetrieve}','PiecesRetrievesController@update')->name('piecesRetrieves.update');
     Route::delete('piecesRetrieves/{pieceRetrieve}','PiecesRetrievesController@destroy')->name('piecesRetrieves.delete');
+    //</editor-fold>
 
     /*Tekla Files*/
     //<editor-fold>
@@ -90,6 +91,11 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::post('/teklaFiles', 'TeklaFilesController@store')->name('teklaFile.store');;
     Route::delete('teklaFiles/{file}','TeklaFilesController@destroy')->name('teklaFile.delete');
     Route::get('teklaFiles/{file}/download','TeklaFilesController@downloadFile')->name('teklaFiles.download');
+    //</editor-fold>
+
+    /*PartList Files*/
+    //<editor-fold>
+    Route::resource('partList', 'PartListFileController')->only(['index','store','show','delete']);
     //</editor-fold>
 
     /* Zones */
@@ -144,7 +150,9 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
 
     Route::post('/accessories/completeAccessoryQCAction','PiecesController@completeAccessoryQCAction')->name('accessories.completeAccessoryQCAction');
 //    Route::post('/quantities/getItem/', 'DeliveryAccessoriesController@getQuantityByItem')->name('quantity.byItem');
-        /* Packing*/
+    //</editor-fold>
+
+    /* Packing*/
     //<editor-fold>
     Route::get('/packing','PackingController@index')->name('packing.index');
     Route::post('/packing', 'PackingController@store')->name('packing.store');

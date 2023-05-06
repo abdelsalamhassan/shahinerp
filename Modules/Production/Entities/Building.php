@@ -21,6 +21,11 @@ class Building extends Model
         return $this->hasMany(TeklaFile::class);
     }
 
+    public function partFiles()
+    {
+        return $this->hasMany(PartListFile::class);
+    }
+
     public function user(){
         return $this->belongsTo(User::class,'created_by');
     }

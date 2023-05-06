@@ -193,7 +193,6 @@ class TeklaFilesController extends Controller
         }
     }
 
-
     /**
      * Download Uploaded tekla file.
      * @param TeklaFile $file
