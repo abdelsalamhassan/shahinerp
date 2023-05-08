@@ -18,8 +18,8 @@ class CreatePieceMarksTable extends Migration
             $table->integer('building_id')->unsigned();
             $table->integer('profile_name_id')->unsigned();
             $table->integer('profile_size_id')->unsigned();
+            $table->integer('length_id')->unsigned();
             $table->string('name');
-            $table->integer('length')->comment('Piece Length In Millimeter');
             $table->decimal('area', 10,2)->comment('Piece Area In Square Meter');
             $table->decimal('weight', 10,2)->comment('Piece Weight In Kilogram');
             $table->boolean('is_fitup')->nullable()->default(null);
@@ -35,6 +35,7 @@ class CreatePieceMarksTable extends Migration
             $table->foreign('created_by')->references('id')->on('users');
             $table->foreign('updated_by')->references('id')->on('users');
             $table->foreign('building_id')->references('id')->on('buildings');
+            $table->foreign('length_id')->references('id')->on('lengths');
             $table->unique(['building_id','name']);
         });
     }

@@ -1,0 +1,17 @@
+<?php
+
+namespace Modules\Production\Entities;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Modules\Management\Entities\User;
+
+class Grade extends Model
+{
+    protected $guarded = [];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class,'created_by');
+    }
+}

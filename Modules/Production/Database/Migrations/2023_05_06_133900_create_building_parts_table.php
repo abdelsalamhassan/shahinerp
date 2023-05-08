@@ -16,11 +16,11 @@ return new class extends Migration
         Schema::create('building_parts', function (Blueprint $table) {
             $table->id();
             $table->integer('building_id')->unsigned();
-            $table->integer('part_file_id')->unsigned();
+            $table->bigInteger('part_file_id')->unsigned();
             $table->integer('profile_size_id')->unsigned();
-            $table->integer('grade_id')->unsigned();
+            $table->bigInteger('grade_id')->unsigned();
+            $table->integer('length_id')->unsigned();
             $table->string('name');
-            $table->integer('length')->comment('Part Length In Millimeter');
             $table->decimal('weight', 10,2)->comment('Part Weight In Kilogram');
 
             $table->integer('created_by')->unsigned();
@@ -35,7 +35,8 @@ return new class extends Migration
             $table->foreign('building_id')->references('id')->on('buildings');
             $table->foreign('part_file_id')->references('id')->on('part_list_files');
             $table->foreign('profile_size_id')->references('id')->on('profile_sizes');
-            $table->foreign('grade_id')->references('id')->on('part_grades');
+            $table->foreign('grade_id')->references('id')->on('grades');
+            $table->foreign('length_id')->references('id')->on('lengths');
         });
     }
 
@@ -46,6 +47,8 @@ return new class extends Migration
      */
     public function down()
     {
+        Schema::disableForeignKeyConstraints();
         Schema::dropIfExists('building_parts');
+        Schema::enableForeignKeyConstraints();
     }
 };

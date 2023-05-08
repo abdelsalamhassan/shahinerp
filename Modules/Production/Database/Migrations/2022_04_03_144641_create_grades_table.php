@@ -13,7 +13,7 @@ return new class extends Migration
      */
     public function up()
     {
-        Schema::create('part_grades', function (Blueprint $table) {
+        Schema::create('grades', function (Blueprint $table) {
             $table->id();
             $table->string('name');
             $table->integer('created_by')->unsigned();
@@ -33,6 +33,8 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('part_grades');
+        Schema::disableForeignKeyConstraints();
+        Schema::dropIfExists('grades');
+        Schema::enableForeignKeyConstraints();
     }
 };

@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Log;
 use Maatwebsite\Excel\Facades\Excel as Excel;
 use Modules\Production\Entities\Building;
 use Modules\Production\Entities\Job;
+use Modules\Production\Entities\length;
 use Modules\Production\Entities\Piece;
 use Modules\Production\Entities\PieceMark;
 use Modules\Production\Entities\ProfileName;
@@ -138,7 +139,7 @@ class TeklaFilesController extends Controller
                 $quantity       = intval($row[1]);
                 $profileName    = $row[2];
                 $profileSize    = $row[3];
-                $length         = intval($row[4]);
+                $lengthVal  = intval($row[4]);
                 $area           = floatval($row[5]);
                 $weight         = floatval($row[6]);
                 $isPainted      = !empty($row[7]);
@@ -155,12 +156,16 @@ class TeklaFilesController extends Controller
                     'name'      => $profileSize,
                     'created_by'=> auth()->id()
                 ]);
+                $length         = Length::where('value', $lengthVal)->first()?:Length::create([
+                    'value'     => $lengthVal,
+                    'created_by'=> auth()->id()
+                ]);
                 $pieceMark = PieceMark::create([
                     'building_id'       => $building->id,
                     'profile_name_id'   => $profile_name->id,
                     'profile_size_id'   => $profile_size->id,
                     'name'              => $name,
-                    'length'            => $length,
+                    'length_id'         => $length->id,
                     'area'              => $area,
                     'weight'            => $weight,
                     'is_preGalvanized'  => $isPreGalvanized,

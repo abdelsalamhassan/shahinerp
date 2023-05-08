@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::create('mark_parts', function (Blueprint $table) {
             $table->id();
             $table->integer('mark_id')->unsigned();
-            $table->integer('part_id')->unsigned();
+            $table->bigInteger('part_id')->unsigned();
             $table->integer('quantity');
             $table->integer('created_by')->unsigned();
             $table->integer('updated_by')->unsigned()->nullable()->default(null);
@@ -36,6 +36,8 @@ return new class extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('piece_parts');
+        Schema::disableForeignKeyConstraints();
+        Schema::dropIfExists('mark_parts');
+        Schema::enableForeignKeyConstraints();
     }
 };

@@ -12,7 +12,8 @@ use Illuminate\Support\Facades\Storage;
 use Modules\Production\Entities\Building;
 use Modules\Production\Entities\BuildingPart;
 use Modules\Production\Entities\Job;
-use Modules\Production\Entities\PartGrade;
+use Modules\Production\Entities\Grade;
+use Modules\Production\Entities\Length;
 use Modules\Production\Entities\PartListFile;
 use Modules\Production\Entities\ProfileSize;
 use Modules\Production\Entities\TeklaFile;
@@ -89,14 +90,26 @@ class PartListFileController extends Controller
                                 throw new \Exception('Failed to identify parameters for line No.:'.$fp->key(),663);
                             }
                             $errorStr   = $part_arr[2];
-                            $profile    = substr($errorStr,0,$gradeIndex-$profileIndex);
-                            $grade      = substr($errorStr,strlen($profile));
+                            $profile    = trim(substr($errorStr,0,$gradeIndex-$profileIndex));
+                            $grade      = trim(substr($errorStr,strlen($profile)));
                             $part_arr[2]=$profile;
                             array_splice($part_arr,3,0,[$grade]);
-
                         }else if(count($part_arr)==6){
-                            $profileIndex   = strpos($row,$part_arr[2]);
-                            $gradeIndex     = strpos($row,$part_arr[3]);
+                            if($gradeIndex>0){
+                                $newGradeIndex = strpos($row, $part_arr[3]);
+                                if($gradeIndex>$newGradeIndex){
+                                    throw new \Exception('Failed to identify item grade please make sure that first part record contains grade clearly',663);
+                                }else{
+                                    $lengthIndex= strpos($row,$part_arr[4],$gradeIndex);
+                                    $profile    = trim(substr($row,$profileIndex,$gradeIndex-$profileIndex));
+                                    $grade      = trim(substr($row,$gradeIndex,$lengthIndex-$gradeIndex));
+                                    $part_arr[2]=$profile;
+                                    $part_arr[3]=$grade;
+                                }
+                            }else {
+                                $profileIndex = strpos($row, $part_arr[2]);
+                                $gradeIndex = strpos($row, $part_arr[3]);
+                            }
                         }
                         $partList[$currPm]['parts'][]=$part_arr;
                     }
@@ -104,6 +117,7 @@ class PartListFileController extends Controller
                 $counter++;
                 $fp->next();
             }
+
             $building = Building::with(['partFiles','pieceMarks'=>function($q){
                 $q->withCount('pieces');
             }])->find($request->building_id);
@@ -111,7 +125,7 @@ class PartListFileController extends Controller
                 throw new \Exception('Part List Has been already imported for this building ',663);
             }
             if($building->pieceMarks()->count()!=count($partList)){
-                throw new \Exception('Part List Marks Count Does Not Match Assembly List Marks Count',663);
+                throw new \Exception('Part List Marks Count Does Not Match Assembly List Marks Count '.$building->pieceMarks()->count().':'.count($partList),663);
             }
             $dataFile = PartListFile::create([
                 'building_id'       => $building->id,
@@ -120,43 +134,46 @@ class PartListFileController extends Controller
                 'notes'             => $request->part_list_file_notes,
                 'created_by'        => auth()->id()
             ]);
-
             foreach ($partList as $markName=>$markData){
                 $mark = $building->pieceMarks->where('name',$markName)->first();
                 if(!$mark || $mark->pieces_count != $markData[1]){
-                    throw new \Exception('Part List Mark Quantity Does Not Match Assembly Mark Quantity');
+                    throw new \Exception('Part List Mark Quantity Does Not Match Assembly Mark Quantity for Mark : '.$markName,663);
                 }
-                if(!isset($markData['parts']) && !empty($markData['parts'])){
+                if(isset($markData['parts']) && is_array($markData['parts']) && !empty($markData['parts'])){
                     foreach ($markData['parts'] as $partData) {
+                        $grade = Grade::where('name',$partData[3])->first()?:Grade::create([
+                            'name'      => $partData[3],
+                            'created_by'=> auth()->id()
+                        ]);
+                        $profileSize = ProfileSize::where('name',$partData[2])->first()?:ProfileSize::create([
+                            'name'      => $partData[2],
+                            'created_by'=> auth()->id()
+                        ]);
+
+                        $length         = Length::where('value', $partData[4])->first()?:Length::create([
+                            'value'     => $partData[4],
+                            'created_by'=> auth()->id()
+                        ]);
                         $part = BuildingPart::where([
                             'building_id'   => $building->id,
                             'name'          => $partData[0]
-                        ])->first();
-                        if(!$part){
-                            $grade = PartGrade::where('name',$partData[0])->first()?:PartGrade::create([
-                                'name'      => $partData[2],
-                                'created_by'=> auth()->id()
-                            ]);
-                            $profileSize = ProfileSize::where('name',$partData[0])->first()?:ProfileSize::create([
-                                'name'      => $partData[2],
-                                'created_by'=> auth()->id()
-                            ]);
-                            $part = BuildingPart::create([
-                                'building_id'       => $building->id,
-                                'part_file_id'      => $dataFile->id,
-                                'profile_size_id'   => $profileSize->id,
-                                'grade_id'          => $grade->id,
-                                'name'              => $partData[0],
-                                'length'            => $partData[3],
-                                'weight'            => $partData[4],
-                                'created_by'        => auth()->id()
-                            ]);
-                            $mark->parts()->attach($part->id,['quantity'=>$partData[1],'created_by'=>auth()->id()]);
-                        }
+                        ])->first()?:BuildingPart::create([
+                            'building_id'       => $building->id,
+                            'part_file_id'      => $dataFile->id,
+                            'profile_size_id'   => $profileSize->id,
+                            'grade_id'          => $grade->id,
+                            'name'              => $partData[0],
+                            'length_id'         => $length->id,
+                            'weight'            => $partData[5],
+                            'created_by'        => auth()->id()
+                        ]);
+                        $mark->parts()->attach($part->id,['quantity'=>$partData[1],'created_by'=>auth()->id()]);
                     }
                 }
             }
 
+            $dataFile->is_imported = true;
+            $dataFile->save();
 
             DB::commit();
             return back()->with('success_msg','Data File Has Been Uploaded Successfully');
