@@ -196,7 +196,13 @@ class PartListFileController extends Controller
      */
     public function show($id)
     {
-        return view('production::show');
+        /*if (!Auth::user()->hasPermission('Tekla Files', 'Read')) {
+            abort(403);
+        }*/
+        $file = PartListFile::findOrFail($id);
+        $path = storage_path('app/'.$file->file_path);
+
+        return response()->download($path,$file->original_file_name);
     }
 
     /**

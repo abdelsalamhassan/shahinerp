@@ -150,7 +150,7 @@
                                                 </form>
                                                 @endif
 
-                                                <a href="{{route('teklaFiles.download',$file->id)}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm" >
+                                                <a href="{{route('partList.show',$file->id)}}" class="btn btn-primary btn-icon-anim btn-square btn-xsm" >
                                                     <i class="fa fa-download"></i>
                                                 </a>
                                             </td>
