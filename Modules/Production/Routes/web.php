@@ -217,4 +217,13 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
 //    Route::get('/{jobId?}', 'ProductionController@index');
     Route::get('/', 'ProductionController@index')->name('pieces.completed.byBuilding');
 
+
+    ////////////////Grade Route///////////////////////////////
+    Route::get('/grades', 'GradeController@index');
+    Route::post('/grades', 'GradeController@store')->name('grade.store');
+    Route::get('/editGrade', 'GradeController@edit')->name('grade.edit');
+    Route::post('/editGrade', 'GradeController@update')->name('grade.update');
+    Route::delete('/deleteGrade', 'GradeController@destroy')->name('grade.destroy');
+
+
 });
