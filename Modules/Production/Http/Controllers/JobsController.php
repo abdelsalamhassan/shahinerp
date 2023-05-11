@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Modules\Production\Entities\Job;
 use Modules\Strumis\Entities\Contract;
+use Yajra\DataTables\Facades\DataTables;
 
 class JobsController extends Controller
 {
@@ -22,8 +23,32 @@ class JobsController extends Controller
             abort(403);
         }
         $contracts  = Contract::with('customer')->latest()->get();
-        $jobs       = Job::with('zones.buildings','contract.customer')->latest()->get();
+        $jobs       = Job::with('zones.buildings','contract.customer' , 'user')->latest()->get();
         $pageTitle  = 'Jobs';
+        if(request()->ajax()){
+            return DataTables::of($jobs)
+                ->addColumn('tbl_options' , function ($job){
+                    return'
+                            <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_job_btn" >
+                              <i class="fa fa-pencil"></i> </button>
+                              '.'
+                            <form class="inline-block frm_del_vClassification"   method="post"
+                                  action="'.route('jobs.delete',['id' =>  $job->id]).'" >'
+                        .csrf_field()
+                        .method_field('delete').'
+                            <button type="button"  class="btn btn-danger btn-icon-anim btn-square btn-xsm deleteGrade">
+                             <i class="fa fa-trash"></i>
+                            </button>
+                            </form>'
+                        ;
+                })
+                // ->editColumn('company.name_ar', function($policy)use($lang){
+                //     return $lang=='en'?$policy->company->name_en:$policy->company->name_ar;
+                // })
+                ->rawColumns(['tbl_options'])
+                ->addIndexColumn()
+                ->make(true);
+        }
         // dd($jobs);
         return view('production::jobs.index',compact('pageTitle','contracts','jobs'));
     }

@@ -5,10 +5,18 @@ namespace Modules\Production\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Modules\Management\Entities\User;
+use DateTimeInterface;
+
 
 class Grade extends Model
 {
     protected $guarded = [];
+
+    protected function serializeDate(DateTimeInterface $date)
+    {
+        return $date->format('Y-m-d H:i:s');
+    }
+    
 
     public function user()
     {
