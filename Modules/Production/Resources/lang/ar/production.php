@@ -145,5 +145,6 @@
 
       //lengths
       'all_lengths' =>'كل الأطوال',
-      ''
+      'adding_new_length' => 'اضافة طول جديد',
+      'edit_length'       => 'تغيير الطول',
 ];

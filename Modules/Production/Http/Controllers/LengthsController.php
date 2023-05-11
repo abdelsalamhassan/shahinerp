@@ -25,7 +25,7 @@ class LengthsController extends Controller
             return DataTables::of($lengths)
                 ->addColumn('options',function ($row){
                     return '
-                            <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_contractType_btn" >
+                            <button class="btn btn-success btn-icon-anim btn-square btn-xsm edit_length_btn" >
                               <i class="fa fa-pencil"></i> </button>
                               ' . '
                             <form class="inline-block frm_del_vClassification"   method="post"

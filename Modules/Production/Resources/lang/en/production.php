@@ -142,5 +142,11 @@
     'weight' => 'Weight',
     'building' => 'Building',
     'return_qc' => 'Return QC',
-    'add_piecesRetrieve' => 'Add PiecesRetrieve'
+    'add_piecesRetrieve' => 'Add PiecesRetrieve',
+
+
+      //lengths
+      'all_lengths' =>'All Lengths',
+      'adding_new_length' => 'Add New Length',
+      'edit_length'       => 'Edit Length',
 ];

@@ -1,7 +1,302 @@
-<?php
-/**
- * Created by PhpStorm.
- * User: abdelsalam
- * Date: 5/11/2023
- * Time: 11:38 AM
- */
+@extends('layouts.main')
+
+@section('pageContent')
+    <!-- DataTable Row -->
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="panel panel-default border-panel card-view">
+
+                <div class="panel-heading">
+                    <div class="pull-right">
+                        <a href="javascript:void(0)" class="btn btn-primary fa fa-plus" id="addLength"> {{__('production::production.adding_new_length')}}</a>
+                    </div>
+                    <div class="pull-left"  >
+                        <label class="panel-title txt-dark">{{__('production::production.all_lengths')}}</label>
+                    </div>
+                    <div class="clearfix"></div>
+                </div>
+
+                <div class="panel-wrapper collapse in">
+                    <div class="panel-body">
+                        <div class="table-wrap">
+                            <div class="table-responsive">
+                                <table id="tbl_length" class="table table-condensed table-hover table-bordered data-table display txt-center" >
+                                    <thead class="bg-primary txt-light">
+                                    <tr>
+                                        <th>#</th>
+                                        <th>id</th>
+                                        <th>{{__('production::production.value')}}</th>
+                                        <th>{{__('production::production.created_by')}}</th>
+                                        <th>{{__('production::production.created_at')}}</th>
+                                        <th>{{__('production::production.options')}}</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /DataTable Row -->
+
+    <div class="modal fade" id="lengthModel" aria-hidden="true" role="dialog" aria-labelledby="myModalLabel">
+        <div class="modal-dialog  ">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">×</button>
+                    <h5 class="modal-title" id="modalHeading"></h5>
+                </div>
+                <!--  <div class="modal-body" > --!>
+                      <!-- Form Row -->
+                <div class="row" style="margin: auto;">
+                    <div class="col-md-12">
+                        <div class="panel panel-default card-view border-panel">
+                            <div class="refresh-container">
+                                <div class="la-anim-1"></div>
+                            </div>
+                            <div>
+                                <div class="panel-body">
+                                    <div class="form-wrap">
+                                        <form id="lengthForm"  method="post" role="form">
+                                            @csrf
+                                            <input type="hidden" name="length_id" id="length_id" class="form-control">
+                                            <div class="row">
+                                                <div class="form-group col-md-4">
+                                                    <label class="control-label mb-10 text-left">{{__('production::production.value')}}</label>
+                                                    <input type="text" id="name_ar" name="name_ar"
+                                                           value="{{old('name_ar')}}" class="form-control"
+                                                           required>
+                                                </div>
+                                                <div class="form-group col-md-2">
+                                                    <div class="form-actions">
+                                                        <div class="form-group mt-30 mr-30">
+                                                            <button type="submit" id="saveBtn"
+                                                                    class="btn btn-primary">
+                                                            </button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </form>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">{{__('production::production.close')}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
+
+@section('addCustomScripts')
+    <script>
+        $(document).ready(function(){
+            $.ajaxSetup({
+                headers:{
+                    'X-CSRF-TOKEN':$('meta[name= "csrf-token"]').attr('content')
+                }
+            });
+
+            $('#addLength').click(function () {
+                $('input#length_id').val('');
+                $('#lengthForm').trigger("reset");
+                $("#modalHeading").html("{{__('production::production.adding_new_length')}}");
+                $("#saveBtn").html("{{__('production::production.add_data')}}");
+                $('#lengthModel').modal('show');
+            });
+
+            $('#lengthForm').submit(function (e) {
+                e.preventDefault();
+                // let jobForm = $(this);
+                var formData = new FormData($('#lengthForm')[0]);
+                let length_id = parseInt($('input#length_id').val());
+                // check if had value assign to method PUT ( update route )
+                if (!isNaN(length_id) && length_id > 0) {
+                    formData.append('_method', 'PUT');
+                }
+                console.log(length_id);
+
+                $.ajax({
+                    data:formData, //get all values from Form and then pass this Form to URL.
+                    url: (!isNaN(length_id)) && length_id > 0 ? '{{ route('length.update')}}' : "{{ route('length.store') }}",
+                    type:"POST",
+                    dataType:'json',
+                    processData: false,
+                    contentType: false,
+                    cache: false,
+                    success: function (data) {
+                        if (data.success) {
+                            showSuccess("Success", data.message);
+                        }
+                        $('#lengthForm').each(function () {
+                            $('input#length_id').val('');
+                            this.reset();
+                            //this condition for hidding vacationForm after Updating data.
+                            if(!isNaN(length_id) && length_id >0)
+                            {
+                                $('#lengthModel').modal('hide');
+                            }
+                        });
+                        lengthTbl.draw();
+                    },
+                    error: function (error) {
+                        var err = JSON.parse(error.responseText);
+                        if (typeof err.errors[0] !== "undefined")
+                            showError('error', err.errors[0]);
+                        else
+                            showError('error', err.message);
+                    },
+                });
+            });
+
+            let lengthTbl =  $('table#tbl_length').DataTable({
+                dom: 'Blfrtip',
+                buttons: [
+                    //Copy Table
+                    {
+                        extend:    'copyHtml5',
+                        text:      '<i class="fa fa-copy"></i>',
+                        titleAttr: 'Copy'
+                    },
+                    //EXCEl Sheet
+                    {
+                        extend:    'excelHtml5',
+                        text:      '<i class="fa fa-file-excel-o"></i>',
+                        titleAttr: 'Excel'
+                    },
+                    {
+                        extend: 'print',
+                        text: '<i class="fa fa-print"></i>',
+                        exportOptions: {
+                            columns: ':visible'
+                        },
+                        customize: function ( win ) {
+                            $(win.document.body)
+                                .css( 'font-size', '10pt' )
+                        }
+                    },
+                    //JSON Collection
+                    {
+                        text: '<i class="fa fa-file-code-o"></i>',
+                        titleAttr: 'JSON Collection',
+                        action: function ( e, dt, button, config ) {
+                            var data = dt.buttons.exportData();
+
+                            $.fn.dataTable.fileSave(
+                                new Blob( [ JSON.stringify( data ) ] ),
+                                'Export.json'
+                            );
+                        }
+                    },
+                    //HIDE Colmuns
+                    {
+                        extend:    'colvis',
+                        colvis: 'Change columns',
+                        columnText: function ( dt, idx, title ) {
+                            return (idx+1)+': '+title;
+                        },
+                        text:      '<i class="fa fa-spin fa-eye-slash"></i>',
+                        titleAttr: 'Column visibility'
+                    },
+
+                ],
+                stateSave: true,
+                lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
+                serverSide:true,
+                processing:true,
+
+                ajax:window.location.href,
+                columns:[
+                    {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
+                    {data:'id',name:'id',visible:false},
+                    {data:'value',name:'value'},
+                    {data:'user.name',name:'user.name'},
+                    {data:'created_at',name:'created_at'},
+                    {data:'options',name:'options'},
+                ],
+                order: [[ 1, "desc" ]]
+            });
+
+            // Get Data For One Record To Update It
+            $('table#tbl_length').on('click', ".edit_length_btn", function () {
+                var currentID = lengthTbl.row($(this).closest("tr").find('td:eq(0)')).data().id;
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{route('length.edit')}}",
+                    dataType: 'json',
+                    type: 'GET',
+                    data: {
+                        id: currentID,
+                    },
+                    beforeSend: function () {
+                        $("#modalHeading").html("{{__('production::production.edit_length')}}");
+                        blockElement($('body'));
+                        $("#saveBtn").html("{{__('production::production.update')}}");
+                    },
+                    success: function (data) {
+                        $('input#length_id').val(data.id);
+                        $('input#value').val(data.value);
+                    },
+                    error: function () {
+                        showError('error', 'Unexpected error occurred');
+                    },
+                    complete: function () {
+                        $('body').unblock();
+                    }
+                });
+
+                $('div#lengthModel').modal();
+            });
+
+            $('body').on('click', 'button.frm_del_vClassification_submit', function () {
+                var clickedButton = $(this);
+                swal({
+                    title: "هل تريد حقا حذف العنصر ؟",
+                    text: "سيتم حذف العنصر نهائيا من النظام",
+                    type: "warning",
+                    showCancelButton: true,
+                    dangerMode: true,
+                    confirmButtonText: "حذف العنصر",
+                    cancelButtonText: "إلغاء",
+                    closeOnConfirm: false
+                }, function(isConfirmed){
+                    if(isConfirmed){
+                        let actionUrl = clickedButton.closest('form').attr('action');
+                        $.ajax({
+                            headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            },
+                            url: actionUrl,
+                            dataType: 'json',
+                            type: 'delete',
+                            success: function (data) {
+                                showSuccess('Success',data.message);
+                                lengthTbl.draw(); //Make automatic refresh for yajra table in index page after
+                                                        // deleting record to show remaining values.
+                            },
+                            error: function () {
+                                showError('error', 'Unexpected error occurred');
+                            },
+                            complete: function () {
+                                $('body').unblock();
+                            }
+                        });
+                    }else{
+                        return false;
+                    }
+                });
+            });
+        });
+    </script>
+@endsection
