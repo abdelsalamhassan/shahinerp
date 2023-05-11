@@ -3,9 +3,13 @@
 namespace Modules\Production\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
+use Modules\HRM\Http\Traits;
+
 
 class LengthRequest extends FormRequest
 {
+    use Traits\ErrorTraits;
     /**
      * Get the validation rules that apply to the request.
      *
@@ -14,7 +18,12 @@ class LengthRequest extends FormRequest
     public function rules()
     {
         return [
-            //
+            'value'=> [
+                'required',
+                'integer',
+                'min:0.01',
+                Rule::unique('lengths')->ignore($this->length_id ?? 0),
+            ],
         ];
     }
 
