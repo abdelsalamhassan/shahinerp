@@ -67,8 +67,8 @@
                                             <div class="row">
                                                 <div class="form-group col-md-4">
                                                     <label class="control-label mb-10 text-left">{{__('production::production.value')}}</label>
-                                                    <input type="text" id="name_ar" name="name_ar"
-                                                           value="{{old('name_ar')}}" class="form-control"
+                                                    <input type="text" id="value" name="value"
+                                                           value="{{old('value')}}" class="form-control"
                                                            required>
                                                 </div>
                                                 <div class="form-group col-md-2">

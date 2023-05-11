@@ -4,12 +4,12 @@ namespace Modules\Production\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
-use Modules\HRM\Http\Traits;
+use Modules\Production\Http\Traits;
 
 
 class LengthRequest extends FormRequest
 {
-    use Traits\ErrorTraits;
+    use Traits\ErrorTrait;
     /**
      * Get the validation rules that apply to the request.
      *

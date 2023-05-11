@@ -4,7 +4,7 @@ namespace Modules\Production\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
-use Modules\HRM\Http\Traits;
+use Modules\Production\Http\Traits;
 
 
 class UpdateLengthRequest extends FormRequest
