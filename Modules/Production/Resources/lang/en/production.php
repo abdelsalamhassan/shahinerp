@@ -153,7 +153,7 @@
     'Created at' => 'Created at',
     'OPTIONS'    => 'OPTIONS',
     'Save'       => 'Save',
-    'Close'      => 'Close'
+    'Close'      => 'Close',
     
     
 
