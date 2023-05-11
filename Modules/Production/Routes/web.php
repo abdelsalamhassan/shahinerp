@@ -217,4 +217,11 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
 //    Route::get('/{jobId?}', 'ProductionController@index');
     Route::get('/', 'ProductionController@index')->name('pieces.completed.byBuilding');
 
+    /* Lengths */
+    Route::get('lengths' ,'LengthsController@index')->name('length.index');
+    Route::post('lengths' ,'LengthsController@store')->name('length.store');
+    Route::get('lengths/{id}/edit' ,'LengthsController@edit')->name('length.edit');
+    Route::put('lengths/{id}' ,'LengthsController@update')->name('length.update');
+    Route::delete('lengths/{id}' ,'LengthsController@destroy')->name('length.destroy');
+
 });

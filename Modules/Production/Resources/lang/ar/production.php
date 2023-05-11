@@ -141,4 +141,9 @@
     'building' => 'المبنى',
     'return_qc' => 'فحص ال QC',
     'add_piecesRetrieve' => 'اضف القطع',
+
+
+      //lengths
+      'all_lengths' =>'كل الأطوال',
+      ''
 ];
