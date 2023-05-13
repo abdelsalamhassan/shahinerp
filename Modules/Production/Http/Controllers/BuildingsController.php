@@ -21,7 +21,7 @@ class BuildingsController extends Controller
         if (!Auth::user()->hasPermission('Buildings', 'Read') && !Auth::user()->hasPermission('Buildings', 'Create')) {
             abort(403);
         }
-        $pageTitle = "Buildings";
+        $pageTitle = __('production::production.All Buildings');
         $buildings = Building::with('zone.job.contract','user')->get();
         $zones     = Job::latest()->first()->zones??[];
         $jobs      = Job::latest()->get();

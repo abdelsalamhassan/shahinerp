@@ -45,11 +45,11 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">All Jobs</h6>
+                        <h6 class="panel-title txt-dark">{{__('production::production.All Jobs')}}</h6>
                     </div>
                     <div style="text-align:center;">
                         <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#jobModal" >
-                          Add Job
+                            {{__('production::production.Add Job')}}
                         </button>
                       </div>
                     <div class="clearfix"></div>
@@ -65,8 +65,8 @@
                                     <tr>
                                         <th>#</th>
                                         <th>id</th>
-                                        <th>Job Name</th>
-                                        <th>Customer Name</th>
+                                        <th>{{__('production::production.Job Name')}}</th>
+                                        <th>{{__('production::production.Customer Name')}}</th>
                                         <th>{{__('production::production.Created by')}}</th>
                                         <th>{{__('production::production.Created at')}}</th>
                                         <th>{{__('production::production.OPTIONS')}}</th>
@@ -115,19 +115,19 @@
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
-              <h5 class="modal-title" id="exampleModalLabel"> Add Job</h5>
+              <h5 class="modal-title" id="exampleModalLabel"> {{__('production::production.Add Job')}}</h5>
               <button type="button" class="close" data-dismiss="modal" aria-label="Close">
                 <span aria-hidden="true">&times;</span>
               </button>
             </div>
             <div  class="modal-body">
-              <form id="policyForm" method="POST" role="form">
+              <form id="jobForm" method="POST" role="form">
                   @csrf
-                  <input type="hidden" name="gradeId" id="gradeId" class="form-control"
+                  <input type="hidden" name="jobId" id="jobId" class="form-control"
                   value="0">
                   <div style="width: 500px !important;" class="form-group col-md-4">
 
-                    <label class="control-label mb-10 text-left">{{__('Select Project')}}</label>
+                    <label class="control-label mb-10 text-left">{{__('production::production.Select Project')}}</label>
         
                     <select name="project_id" id="project_id" class="select2" required style="width: 100% !important;">
         
@@ -155,7 +155,7 @@
             </div>
             <div class="modal-footer">
               <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('production::production.Close')}}</button>
-              <button id="saveGrade" class="btn btn-primary btn-icon-anim ">{{__('production::production.Save')}}</button>
+              <button id="saveJob" class="btn btn-primary btn-icon-anim ">{{__('production::production.Save')}}</button>
             </div>
           </div>
         </div>
@@ -238,13 +238,13 @@
        }); 
 
         // Get Data For One Record To Update It
-        $('table#gradeTable').on('click', ".edit_grade_btn", function () {
-                var currentID = gradeTbl.row($(this).closest("tr").find('td:eq(0)')).data().id;
+        $('table#jobTable').on('click', ".edit_job_btn", function () {
+                var currentID = jobTbl.row($(this).closest("tr").find('td:eq(0)')).data().id;
                 $.ajax({
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
-                    url: "{{route('grade.edit')}}",
+                    url: "{{route('jobs.edit')}}",
                     dataType: 'json',
                     type: 'GET',
                     data: {
@@ -254,8 +254,8 @@
                         blockElement($('body'));
                     },
                     success: function (data) {
-                        $('input#gradeId').val(data.id);
-                        $('input#name').val(data.name);
+                        $('input#jobId').val(data.id);
+                        $('select#project_id').val(data.project_id);
                     },
                     error: function () {
                         showError('error', 'Unexpected error occurred');
@@ -265,38 +265,38 @@
                     }
                 });
 
-                $('div#gradeModal').modal();
+                $('div#jobModal').modal();
             });
 
 
 
                // Save Insurance Grade
-        $(document).on('click' , '#saveGrade' , function(e){
+        $(document).on('click' , '#saveJob' , function(e){
             e.preventDefault();
-            let gradeId = parseInt($('input#gradeId').val());
+            let jobId = parseInt($('input#jobId').val());
             console.log( $("input[name = 'name']").val());
             $.ajax({
             type: 'post',
-            url : (!isNaN(gradeId)) && gradeId > 0 ? '{{ route('grade.update')}}' : "{{ route('grade.store') }}" ,
+            url : (!isNaN(jobId)) && jobId > 0 ? '{{ route('jobs.update')}}' : "{{ route('jobs.store') }}" ,
             data: {
-                '_token' : "{{csrf_token()}}" ,
-                'id'     : $("input[name = 'gradeId']").val(),
-                'name'   : $("input[name = 'name']").val(),
+                '_token'       : "{{csrf_token()}}" ,
+                'id'           : $("input[name = 'jobId']").val(),
+                'project_id'   : $("select[name = 'project_id']").val(),
             },
             success: function(data){
                   if (data.success) {
                         showSuccess("Success", data.message);
                     }
-                        $('#typeForm').each(function () {
+                        $('#jobForm').each(function () {
                             // Hide Modal after edit
-                            if ((!isNaN(gradeId)) && gradeId > 0) {
-                                $('div#gradeModal').modal('hide');
+                            if ((!isNaN(jobId)) && jobId > 0) {
+                                $('div#jobModal').modal('hide');
                             }
-                            $('input#gradeModal').val(0);
+                            $('input#jobModal').val(0);
                             // clear form
                             this.reset();
                         });
-                        gradeTbl.draw();
+                        jobTbl.draw();
             }, error:function(reject){
               showError('Error',reject.responseJSON.message)
             }
@@ -306,7 +306,7 @@
 
 
          //Delete Record
-         $('body').on('click', '.deleteGrade', function (e) {
+         $('body').on('click', '.deleteJob', function (e) {
                 e.preventDefault();
                 var clickedButton = $(this);
                 swal({
@@ -330,7 +330,7 @@
                             type: 'delete',
                             success: function (data) {
                                 showSuccess('Success', data.message);
-                                gradeTbl.draw();
+                                jobTbl.draw();
                             },
                             error: function () {
                                 showError('error', data.message);

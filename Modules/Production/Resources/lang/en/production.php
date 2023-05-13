@@ -37,6 +37,20 @@
     'Open'                  => 'Open',
     'Update'                => 'Update',
     'Edit Arrival'          =>'Edit Arrival',
+    'All Jobs'              => 'All Jobs',
+    'Add Job'               => 'Add Job',
+    'Job Name'              => 'Job Name',
+    'Customer Name'         => 'Customer Name',
+    'Select Project'        => 'Select Project',
+
+    ///////////Building//////////////////
+    'All Buildings'          => 'All Buildings',
+    'Add Building'          => 'Add Building',
+    'Insert New Building'   => 'Insert New Building',
+    'Building Name'         => 'Building Name' ,
+    
+
+
 
 
     //pieces delivered

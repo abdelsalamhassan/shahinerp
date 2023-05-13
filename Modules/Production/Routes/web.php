@@ -17,9 +17,9 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     //<editor-fold>
     Route::get('jobs','JobsController@index')->name('jobs.index');
     Route::post('jobs','JobsController@store')->name('jobs.store');
-    Route::get('jobs/{job}/edit','JobsController@edit')->name('jobs.edit');
-    Route::put('jobs/{job}','JobsController@update')->name('jobs.update');
-    Route::delete('jobs/{id}','JobsController@delete')->name('jobs.delete');
+    Route::get('editJob','JobsController@edit')->name('jobs.edit');
+    Route::post('updateJob','JobsController@update')->name('jobs.update');
+    Route::delete('deleteJob','JobsController@delete')->name('jobs.delete');
     //</editor-fold>
 
     /* Zones */

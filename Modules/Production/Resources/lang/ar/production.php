@@ -36,6 +36,18 @@
     'Closed'                => 'مغلق',
     'Open'                  => 'تحت الانشاء',
     'Edit Arrival'          => 'تعديل الوصول',
+    'All Jobs'              => 'المشروعات',
+    'Add Job'              => 'اضف مشروع',
+    'Job Name'              => 'اسم المشروع',
+    'Customer Name'         => 'اسم العميل',
+    'Select Project'        => 'اختر المشروع',
+
+    ///////////Building//////////////////
+    'All Buildings'          => 'كل المبانى',
+    'Add Building'          => 'اضف المبنى',
+    'Insert New Building'   => 'ادخل المبنى الجديد',
+    'Building Name'         => 'اسم المبنى',
+
 
      //pieces delivered
      'Deliveries Pieces'     => 'القطع التى سوف تسلم',

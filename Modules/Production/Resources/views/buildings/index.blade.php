@@ -2,7 +2,7 @@
 
 @section('pageContent')
     <!-- Form Row -->
-    <div class="row">
+    {{-- <div class="row">
         <div class="col-md-12">
             <div class="panel panel-default card-view border-panel">
                 <div class="refresh-container">
@@ -29,7 +29,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </div> --}}
     <!-- /Form Row -->
 
     <!-- DataTable Row -->
@@ -38,8 +38,13 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">All Buildings</h6>
+                        <h6 class="panel-title txt-dark"> {{__('production::production.All Buildings')}}</h6>
                     </div>
+                    <div style="text-align:center;">
+                        <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#jobModal" >
+                            {{__('production::production.Add Building')}}
+                        </button>
+                      </div>
                     <div class="clearfix"></div>
                 </div>
                 <div class="panel-wrapper collapse in">
@@ -95,6 +100,54 @@
         </div>
     </div>
     <!-- /DataTable Row -->
+    <div class="modal fade" id="jobModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="exampleModalLabel"> {{__('production::production.Insert New Building')}}</h5>
+              <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div  class="modal-body">
+              <form id="jobForm" method="POST" role="form">
+                  @csrf
+                  <div class="row">
+                    <div style="width: 500px !important;"  class="form-group col-sm-4">
+                        <label class="control-label mb-10 text-left">{{__('Select Job')}}</label>
+                        <select  class="select2" required name="job_id" id="job_id" required style="width: 100% !important;">
+                        @foreach ($jobs as $item)
+                            <option value="{{$item->id}}">{{$item->contract->Name}}</option>
+                        @endforeach
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div style="width: 500px !important;"  class="form-group col-md-4">
+                        <label class="control-label mb-10 text-left">{{__('production::production.Select Zone')}}</label>
+                        <select  class="select2" required name="zone_id" id="zone_id" required style="width: 100% !important;">
+                        @foreach ($zones as $item)
+                            <option value="{{$item->id}}">{{$item->name}}</option>
+                        @endforeach
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div style="width: 500px !important;"  class="form-group col-md-4">
+                        <label class="control-label mb-10 text-left">{{__('production::production.Building Name')}}</label>
+                        <input type="text" name="name" class="form-control" style="width: 100% !important;" />
+                    </div>
+                </div>
+            
+              </form>
+            </div>
+            <div class="modal-footer">
+              <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('production::production.Close')}}</button>
+              <button id="saveJob" class="btn btn-primary btn-icon-anim ">{{__('production::production.Save')}}</button>
+            </div>
+          </div>
+        </div>
+      </div>
 @endsection
 
 @section('addScripts')
