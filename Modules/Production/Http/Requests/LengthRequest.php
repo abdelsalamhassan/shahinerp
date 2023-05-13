@@ -22,7 +22,9 @@ class LengthRequest extends FormRequest
                 'required',
                 'integer',
                 'min:0.01',
-                Rule::unique('lengths')->ignore($this->length_id ?? 0),
+                Rule::unique('lengths')->where(function ($q){
+                    $q->where('value',$this->value);
+                })->ignore($this->length_id ?? 0)
             ],
         ];
     }

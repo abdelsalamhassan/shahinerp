@@ -94,9 +94,16 @@
     'name_of_qc' => 'Name OF Q.C',
     'signature_of_qc' => 'Signature OF Q.C',
     'name&signature' => 'Name & Signature',
+      'added_successfully'      => 'Added Successfully',
+      'add_failed'              => 'Failed To Add',
+      'updated_successfully'    => 'Updated Successfully',
+      'update_failed'           => 'Failed To Update',
+      'deleted_successfully'    => 'Deleted Successfully',
+      'delete_failed'           => 'Failed To Delete',
 
 
-    //Retrieve
+
+      //Retrieve
     'retrieves' => 'Retrieves',
     'adding_new_retrieve' => 'Adding New Retrieve',
     'select_job' => 'Select Job',

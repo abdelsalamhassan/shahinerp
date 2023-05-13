@@ -93,8 +93,15 @@
     'name_of_qc' => 'اسم مراقب الجوده',
     'signature_of_qc' => 'توقيع مراقب الجوده',
     'name&signature' => 'الاسم&التوقيع',
+      'added_successfully'                => 'تمت عملية الاضافه بنجاح',
+      'add_failed'                        => 'فشلت عملية الاضافه',
+      'updated_successfully'              => 'تمت عملية التعديل بنجاح',
+      'update_failed'                     => 'فشلت عملية التعديل',
+      'deleted_successfully'              => 'تمت عملية الحذف بنجاح',
+      'delete_failed'                     => 'فشلت عملية الحذف',
 
-    //Retrieve
+
+      //Retrieve
     'retrieves' => 'المرتجعات',
     'adding_new_retrieve' => 'اضافة مرتجع جديد',
     'select_job' => 'اختار المشروع',

@@ -61,14 +61,14 @@ class LengthsController extends Controller
                     'success'   => true,
                     'status'    => 200,
                     'errors'    => [],
-                    'message'   => __('hrm::hrm.added_successfully'),
+                    'message'   => __('production::production.added_successfully'),
                 ],200);
             } else {
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => ['فشلت عملية الاضافه'],
-                    'message'   => __('hrm::hrm.add_failed'),
+                    'message'   => __('production::production.add_failed'),
                 ],500);
             }
         }catch (\Throwable $e){
@@ -77,7 +77,7 @@ class LengthsController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['Unexpected error occured, kindly contact system admin'],
-                'message'   => __('hrm::hrm.add_failed'),
+                'message'   => __('production::production.add_failed'),
             ],500);
         }
     }
@@ -110,14 +110,14 @@ class LengthsController extends Controller
                     'success'   => true,
                     'status'    => 200,
                     'errors'    => [],
-                    'message'   => __('hrm::hrm.updated_successfully'),
+                    'message'   => __('production::production.updated_successfully'),
                 ],200);
             }else {
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => ['فشلت عملية التعديل'],
-                    'message'   =>  __('hrm::hrm.update_failed'),
+                    'message'   =>  __('production::production.update_failed'),
                 ],500);
             }
         }catch (\Throwable $e){
@@ -126,7 +126,7 @@ class LengthsController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['Unexpected error occured, kindly contact system admin'],
-                'message'   => __('hrm::hrm.update_failed'),
+                'message'   => __('production::production.update_failed'),
             ],500);
         }
     }
@@ -144,14 +144,14 @@ class LengthsController extends Controller
                     'success'   => true,
                     'status'    => 200,
                     'errors'    => [],
-                    'message'   =>  __('hrm::hrm.deleted_successfully'),
+                    'message'   =>  __('production::production.deleted_successfully'),
                 ],200);
             } else {
                 return response()->json([
                     'success'   => false,
                     'status'    => 500,
                     'errors'    => ['فشلت عملية الحذف'],
-                    'message'   => __('hrm::hrm.delete_failed'),
+                    'message'   => __('production::production.delete_failed'),
                 ],500);
             }
         }catch (\Throwable $e){
@@ -160,7 +160,7 @@ class LengthsController extends Controller
                 'success'   => false,
                 'status'    => 500,
                 'errors'    => ['Unexpected error occured, kindly contact system admin'],
-                'message'   => __('hrm::hrm.delete_failed'),
+                'message'   => __('production::production.delete_failed'),
             ],500);
         }
     }

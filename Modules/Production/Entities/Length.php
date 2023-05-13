@@ -5,6 +5,7 @@ namespace Modules\Production\Entities;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Modules\Management\Entities\User;
+use DateTimeInterface;
 
 class Length extends Model
 {
@@ -14,4 +15,10 @@ class Length extends Model
     {
         return $this->belongsTo(User::class,'created_by');
     }
+
+    protected function serializeDate(DateTimeInterface $date)
+    {
+        return $date->format('Y-m-d H:i:s');
+    }
+
 }
