@@ -24,21 +24,21 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
 
     /* Zones */
     //<editor-fold>
-    Route::get('zones','ZonesController@index')->name('zones.index');
-    Route::post('zones','ZonesController@store')->name('zones.store');
-    Route::get('zones/{zone}/edit','ZonesController@edit')->name('zones.edit');
-    Route::put('zones/{zone}','ZonesController@update')->name('zones.update');
-    Route::delete('zones/{id}','ZonesController@delete')->name('zones.delete');
+    Route::get('zones','ZonesController@index')->name('zone.index');
+    Route::post('zones','ZonesController@store')->name('zone.store');
+    Route::get('zones/edit','ZonesController@edit')->name('zone.edit');
+    Route::put('zones','ZonesController@update')->name('zone.update');
+    Route::delete('zones/{id}','ZonesController@delete')->name('zone.delete');
     //</editor-fold>
 
 
     /* ProfileNames */
     //<editor-fold>
-    Route::get('profileNames','ProfileNamesController@index')->name('profileNames.index');
-    Route::post('profileNames','ProfileNamesController@store')->name('profileNames.store');
-    Route::get('profileNames/{id}/edit','ProfileNamesController@edit')->name('profileNames.edit');
-    Route::put('profileNames/{profileName}','ProfileNamesController@update')->name('profileNames.update');
-    Route::delete('profileNames/{id}','ProfileNamesController@destroy')->name('profileNames.delete');
+    Route::get('profileNames','ProfileNamesController@index')->name('profileName.index');
+    Route::post('profileNames','ProfileNamesController@store')->name('profileName.store');
+    Route::get('profileNames/edit','ProfileNamesController@edit')->name('profileName.edit');
+    Route::put('profileNames','ProfileNamesController@update')->name('profileName.update');
+    Route::delete('profileNames/{id}','ProfileNamesController@destroy')->name('profileName.delete');
     //</editor-fold>
 
 

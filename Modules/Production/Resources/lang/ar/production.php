@@ -155,4 +155,19 @@
       'value' => 'الطول',
       'adding_new_length' => 'اضافة طول جديد',
       'edit_length'       => 'تغيير الطول',
+
+
+      //Zones
+      'all_zones' =>'جميع المناطق',
+      'name' => 'المنطقه',
+      'adding_new_zone' => 'اضافة منطقه جديده',
+      'edit_zone'       => 'تغيير المنطقه',
+
+
+      //ProfileName
+      'all_profileNames' =>'جميع اسماء ملفات التعريف',
+      'name' => 'الاسم',
+      'add_new_profileName' => 'اضافة اسم ملف تعريف جديد',
+      'profile_name' => 'اسم ملف التعريف',
+      'edit_profileName'       => 'تغيير اسم ملف التعريف',
 ];

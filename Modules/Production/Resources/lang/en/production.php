@@ -154,6 +154,22 @@
 
       //lengths
       'all_lengths' =>'All Lengths',
+      'value' => 'Value',
       'adding_new_length' => 'Add New Length',
       'edit_length'       => 'Edit Length',
+
+
+      //Zones
+      'all_zones' =>'All Zones',
+      'name' => 'Name',
+      'adding_new_zone' => 'Add new Zone',
+      'edit_zone'       => 'Edit Zone',
+
+
+      //ProfileName
+      'all_profileNames' =>'All ProfileNames',
+      'name' => 'Name',
+      'add_new_profileName' => 'Add new ProfileName',
+      'profile_name' => 'Profile Name',
+      'edit_profileName'       => 'Edit ProfileName',
 ];
