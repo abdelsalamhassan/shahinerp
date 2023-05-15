@@ -47,6 +47,9 @@
     'Add Building'          => 'اضف المبنى',
     'Insert New Building'   => 'ادخل المبنى الجديد',
     'Building Name'         => 'اسم المبنى',
+    'Job'                   => 'المشروع',
+    'Zone'                  => 'المنطقه',
+    'Building'              => 'المبنى',
 
 
      //pieces delivered

@@ -2,7 +2,7 @@
 
 @section('pageContent')
     <!-- Form Row -->
-    <div class="row">
+    {{-- <div class="row">
         <div class="col-md-12">
             <div class="panel panel-default card-view border-panel">
                 <div class="refresh-container">
@@ -36,7 +36,7 @@
 
             </div>
         </div>
-    </div>
+    </div> --}}
     <!-- /Form Row -->
 
 
@@ -48,6 +48,11 @@
                     <div class="pull-left">
                         <h6 class="panel-title txt-dark">All Jobs</h6>
                     </div>
+                    <div style="text-align:center;">
+                        <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#profileSizeModal" >
+                            {{__('production::production.Add Profile Size')}}
+                        </button>
+                      </div>
                     <div class="clearfix"></div>
                 </div>
 
@@ -60,9 +65,9 @@
                                     <tr>
                                         <th>#</th>
                                         <th>Profile Size</th>
-                                        <th>Created By</th>
-                                        <th>Created At</th>
-                                        <th>Options</th>
+                                        <th>{{__('production::production.Created By')}}</th>
+                                        <th>{{__('production::production.Created At')}}</th>
+                                        <th>{{__('production::production.Options')}}</th>
                                     </tr>
                                     </thead>
 
@@ -102,6 +107,31 @@
         </div>
     </div>
     <!-- /DataTable Row -->
+    <div class="modal fade" id="profileSizeModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title" id="exampleModalLabel"> Add Profile Size</h5>
+            </div>
+            <div  class="modal-body">
+              <form id="jobForm" method="POST" role="form">
+                  @csrf
+                  <input type="hidden" name="jobId" id="jobId" class="form-control"
+                  value="0">
+                  <div class="form-group col-md-4" style="width: 500px !important;">
+                    <label class="control-label mb-10 text-left">{{__('Profile Size')}}</label>
+                    <input type="text" name="name" class="form-control"  placeholder="Enter your ProfileSize Here!" required style="width: 100% !important;">
+                </div>
+        
+              </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('production::production.Close')}}</button>
+                <button id="saveProfileSize" class="btn btn-primary btn-icon-anim ">{{__('production::production.Save')}}</button>
+            </div>
+          </div>
+        </div>
+      </div>
 @endsection
 
 @section('addScripts')

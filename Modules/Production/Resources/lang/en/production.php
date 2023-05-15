@@ -48,6 +48,9 @@
     'Add Building'          => 'Add Building',
     'Insert New Building'   => 'Insert New Building',
     'Building Name'         => 'Building Name' ,
+    'Job'                   => 'Job',
+    'Zone'                  => 'Zone',
+    'Building'              => 'Building',
     
 
 
