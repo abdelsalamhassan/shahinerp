@@ -169,6 +169,9 @@
         'Close'      => 'اغلاق',
         
 
+      /////////////// Profile Size ////////
+    'Add Profile Size' => 'Add Profile Size',
+
 
     
       ////////////Messages/////////////////////////

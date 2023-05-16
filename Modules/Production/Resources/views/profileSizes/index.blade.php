@@ -60,10 +60,11 @@
                     <div class="panel-body">
                         <div class="table-wrap">
                             <div class="table-responsive">
-                                <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
+                                <table id="profileSizeTable" class="table table-condensed table-hover table-bordered display txt-center" >
                                     <thead class="bg-primary txt-light">
                                     <tr>
                                         <th>#</th>
+                                        <th>id</th>
                                         <th>Profile Size</th>
                                         <th>{{__('production::production.Created By')}}</th>
                                         <th>{{__('production::production.Created At')}}</th>
@@ -72,7 +73,7 @@
                                     </thead>
 
                                     <tbody>
-                                    @forelse($profileSizes as $profileSize)
+                                    {{-- @forelse($profileSizes as $profileSize)
                                         <tr>
                                             <td>{{$loop->iteration}}</td>
                                             <td>{{$profileSize->name}}</td>
@@ -96,7 +97,7 @@
                                             </td>
                                         </tr>
                                     @empty
-                                    @endforelse
+                                    @endforelse --}}
                                     </tbody>
                                 </table>
                             </div>
@@ -114,13 +115,13 @@
               <h5 class="modal-title" id="exampleModalLabel"> Add Profile Size</h5>
             </div>
             <div  class="modal-body">
-              <form id="jobForm" method="POST" role="form">
+              <form id="profileSizeForm" method="POST" role="form">
                   @csrf
-                  <input type="hidden" name="jobId" id="jobId" class="form-control"
+                  <input type="hidden" name="profileSizeId" id="profileSizeId" class="form-control"
                   value="0">
                   <div class="form-group col-md-4" style="width: 500px !important;">
                     <label class="control-label mb-10 text-left">{{__('Profile Size')}}</label>
-                    <input type="text" name="name" class="form-control"  placeholder="Enter your ProfileSize Here!" required style="width: 100% !important;">
+                    <input type="text" name="name" id="name" class="form-control"  placeholder="Enter your ProfileSize Here!" required style="width: 100% !important;">
                 </div>
         
               </form>
@@ -134,10 +135,150 @@
       </div>
 @endsection
 
-@section('addScripts')
+@section('addCustomScripts')
     <script>
-        $(document).ready(function(){
-            $('button.frm_del_vtype_submit').click(function(){
+    
+               
+      $(document).ready(function(){
+       //Yajra Table
+       let profileSizeTbl = $('#profileSizeTable').DataTable({
+           dom: 'Blfrtip',
+           buttons: [
+               //Copy Table
+               {
+                   extend: 'copyHtml5',
+                   text: '<i class="fa fa-copy"></i>',
+                   titleAttr: 'Copy'
+               },
+               //EXCEl Sheet
+               {
+                   extend: 'excelHtml5',
+                   text: '<i class="fa fa-file-excel-o"></i>',
+                   titleAttr: 'Excel'
+               },
+               {
+                   extend: 'print',
+                   text: '<i class="fa fa-print"></i>',
+                   exportOptions: {
+                       columns: ':visible'
+                   },
+                   customize: function (win) {
+                       $(win.document.body)
+                           .css('font-size', '10pt')
+                   }
+               },
+               //JSON Collection
+               {
+                   text: '<i class="fa fa-file-code-o"></i>',
+                   titleAttr: 'JSON Collection',
+                   action: function (e, dt, button, config) {
+                       var data = dt.buttons.exportData();
+
+                       $.fn.dataTable.fileSave(
+                           new Blob([JSON.stringify(data)]),
+                           'Export.json'
+                       );
+                   }
+               },
+               //HIDE Colmuns
+               {
+                   extend: 'colvis',
+                   colvis: 'Change columns',
+                   columnText: function (dt, idx, title) {
+                       return (idx + 1) + ': ' + title;
+                   },
+                   text: '<i class="fa fa-spin fa-eye-slash"></i>',
+                   titleAttr: 'Column visibility'
+               },
+
+           ],
+           stateSave: true,
+           lengthMenu: [[10, 25, 50, 100, 200, 500, -1], [10, 25, 50, 100, 200, 500, "All"]],
+           processing: true,
+           serverSide: true,
+           ajax: window.location.href,//sys_base_url+'/strumis/customers',
+           columns: [
+               {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
+               {data: 'id', name: 'id', visible: false},
+               {data: 'name', name: 'name'},
+               {data: 'user.name', name: 'user.name'},
+               {data: 'created_at', name: 'created_at'},
+               {data: 'tbl_options', name: 'tbl_options'}
+           ],
+           order: [[1, "desc"]]
+       }); 
+
+        // Get Data For One Record To Update It
+        $('table#profileSizeTable').on('click', ".edit_profileSize_btn", function () {
+                var currentID = profileSizeTbl.row($(this).closest("tr").find('td:eq(0)')).data().id;
+                $.ajax({
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    url: "{{route('profileSizes.edit')}}",
+                    dataType: 'json',
+                    type: 'GET',
+                    data: {
+                        id: currentID,
+                    },
+                    beforeSend: function () {
+                        blockElement($('body'));
+                    },
+                    success: function (data) {
+                        $('input#profileSizeId').val(data.id);
+                        $('input#name').val(data.name);
+                    },
+                    error: function () {
+                        showError('error', 'Unexpected error occurred');
+                    },
+                    complete: function () {
+                        $('body').unblock();
+                    }
+                });
+
+                $('div#profileSizeModal').modal();
+            });
+
+
+
+               // Save Insurance Grade
+        $(document).on('click' , '#saveProfileSize' , function(e){
+            e.preventDefault();
+            let profileSizeId = parseInt($('input#profileSizeId').val());
+            console.log( $("input[name = 'name']").val());
+            $.ajax({
+            type: 'post',
+            url : (!isNaN(profileSizeId)) && profileSizeId > 0 ? '{{ route('profileSizes.update')}}' : "{{ route('profileSizes.store') }}" ,
+            data: {
+                '_token'       : "{{csrf_token()}}" ,
+                'id'           : $("input[name = 'profileSizeId']").val(),
+                'name'         : $("input[name = 'name']").val(),
+            },
+            success: function(data){
+                  if (data.success) {
+                        showSuccess("Success", data.message);
+                    }
+                        $('#profileSizeForm').each(function () {
+                            // Hide Modal after edit
+                            if ((!isNaN(profileSizeId)) && profileSizeId > 0) {
+                                $('div#profileSizeModal').modal('hide');
+                            }
+                            $('input#profileSizeModal').val(0);
+                            // clear form
+                            this.reset();
+                        });
+                        profileSizeTbl.draw();
+            }, error:function(reject){
+              showError('Error',reject.responseJSON.message)
+            }
+        
+           })
+        });
+
+
+         //Delete Record
+         $('body').on('click', '.deleteProfileSize', function (e) {
+                e.preventDefault();
                 var clickedButton = $(this);
                 swal({
                     title: "هل تريد حقا حذف العنصر ؟",
@@ -148,14 +289,37 @@
                     confirmButtonText: "حذف العنصر",
                     cancelButtonText: "إلغاء",
                     closeOnConfirm: false
-                }, function(isConfirmed){
-                    if(isConfirmed){
-                        clickedButton.closest('form').submit();
-                    }else{
+                }, function (isConfirmed) {
+                    if (isConfirmed) {
+                        let actionUrl = clickedButton.closest('form').attr('action');
+                        $.ajax({
+                          headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            },
+                            url: actionUrl,
+                            dataType: 'json',
+                            type: 'delete',
+                            success: function (data) {
+                                showSuccess('Success', data.message);
+                                profileSizeTbl.draw();
+                            },
+                            error: function () {
+                                showError('error', data.message);
+                            },
+                            complete: function () {
+                                $('body').unblock();
+                            }
+                        });
+                    } else {
                         return false;
                     }
                 });
             });
-        });
-    </script>
+
+       
+      })
+
+
+   </script>
 @endsection
+

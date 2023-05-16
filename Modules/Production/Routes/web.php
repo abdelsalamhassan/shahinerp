@@ -46,9 +46,9 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     //<editor-fold>
     Route::get('profileSizes','ProfileSizesController@index')->name('profileSizes.index');
     Route::post('profileSizes','ProfileSizesController@store')->name('profileSizes.store');
-    Route::get('profileSizes/{id}/edit','ProfileSizesController@edit')->name('profileSizes.edit');
-    Route::put('profileSizes/{profileSize}','ProfileSizesController@update')->name('profileSizes.update');
-    Route::delete('profileSizes/{id}','ProfileSizesController@destroy')->name('profileSizes.delete');
+    Route::get('profileSizes/edit','ProfileSizesController@edit')->name('profileSizes.edit');
+    Route::post('profileSizes/update','ProfileSizesController@update')->name('profileSizes.update');
+    Route::delete('profileSizes/delete','ProfileSizesController@destroy')->name('profileSizes.delete');
     //</editor-fold>
 
     /* Foremen*/
@@ -108,7 +108,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::get('/buildings','BuildingsController@index')->name('buildings.index');
     Route::post('/building', 'BuildingsController@store')->name('building.store');
     Route::post('/buildings/getByZoneId/', 'BuildingsController@getBuildingsByZone')->name('buildings.byZone');
-    Route::get('/building', 'BuildingsController@edit')->name('building.edit');
+    Route::get('/building/edit', 'BuildingsController@edit')->name('building.edit');
     Route::delete('/building/destroy', 'BuildingsController@destroy')->name('building.destroy');
     Route::post('/building/update', 'BuildingsController@update')->name('building.update');
     //</editor-fold>

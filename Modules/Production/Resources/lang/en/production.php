@@ -171,6 +171,9 @@
     'OPTIONS'    => 'OPTIONS',
     'Save'       => 'Save',
     'Close'      => 'Close',
+
+    //////////////// Profile Size ////////
+    'Add Profile Size' => 'Add Profile Size',
     
     
 
