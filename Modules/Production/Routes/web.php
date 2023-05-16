@@ -219,5 +219,6 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::resource('preparation', 'PreparedPartsController');
     Route::get('getProjectProfiles', 'PreparedPartsController@getProjectProfiles')->name('getProjProf');
     Route::get('getProjectProfileLengths', 'PreparedPartsController@getProjectProfileLengths')->name('getProjProfLength');
+    Route::get('getProjectProfileLengthGrades', 'PreparedPartsController@getProjectProfileLengthGrades')->name('getProjProfLengthGrade');
 
 });

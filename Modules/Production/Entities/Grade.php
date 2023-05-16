@@ -14,4 +14,9 @@ class Grade extends Model
     {
         return $this->belongsTo(User::class,'created_by');
     }
+
+    public function buildingParts()
+    {
+        return $this->hasMany(BuildingPart::class);
+    }
 }

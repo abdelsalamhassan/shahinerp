@@ -583,7 +583,7 @@
                     '${pieces[idx].barcode}',
                                 '${pieces[idx].mark.profile_name.name}',
                                 '${pieces[idx].mark.profile_size.name}',
-                                '${pieces[idx].mark.length}',
+                                '${pieces[idx].mark.length.value}',
                                 '${pieces[idx].mark.area}',
                                 '${pieces[idx].mark.weight}'
                                 )">

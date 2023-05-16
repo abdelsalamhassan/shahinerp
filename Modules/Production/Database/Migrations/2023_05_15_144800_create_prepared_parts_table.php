@@ -20,6 +20,7 @@ return new class extends Migration
             $table->integer('length_id')->unsigned();
             $table->bigInteger('grade_id')->unsigned();
             $table->integer('quantity')->unsigned();
+            $table->integer('remaining')->unsigned();
             $table->integer('created_by')->unsigned();
             $table->integer('updated_by')->unsigned()->nullable()->default(null);
             $table->timestamps();

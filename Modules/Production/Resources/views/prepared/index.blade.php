@@ -15,7 +15,7 @@
                         <div  class="panel-body">
                             <div id="add_vehicle_form_tab" class="tab-pane fade active in" role="tabpanel">
                                 <div class="form-wrap">
-                                    <form action="{{url('/production')}}/partList" method="post" enctype="multipart/form-data">
+                                    <form action="{{route('preparation.store')}}" method="post" enctype="multipart/form-data">
                                         @csrf
                                         <div class="form-body">
                                             <div class="row">
@@ -98,6 +98,7 @@
                                             <th>{{__('Length')}}</th>
                                             <th>{{__('Grade')}}</th>
                                             <th>{{__('Quantity')}}</th>
+                                            <th>{{__('Remaining')}}</th>
                                             <th>{{__('Created By')}}</th>
                                             <th>{{__('Create Time')}}</th>
                                             <th>{{__('Options')}}</th>
@@ -105,6 +106,21 @@
                                     </thead>
 
                                     <tbody>
+                                    @forelse($prepared as $item)
+                                        <tr>
+                                            <td>{{$loop->index+1}}</td>
+                                            <td style="direction: ltr !important;">{{$item->job->contract->Name}}</td>
+                                            <td>{{$item->profileSize->name}}</td>
+                                            <td>{{$item->length->value}}</td>
+                                            <td>{{$item->grade->name}}</td>
+                                            <td>{{$item->quantity}}</td>
+                                            <td>{{$item->remaining}}</td>
+                                            <td>{{$item->user->name}}</td>
+                                            <td>{{$item->created_at}}</td>
+                                            <td>--</td>
+                                        </tr>
+                                    @empty
+                                    @endforelse
                                     </tbody>
                                 </table>
                             </div>
@@ -176,6 +192,42 @@
                         $('#length_id').append($("<option/>", {
                             value: value.id,
                             text: value.value,
+                        }));
+                    });
+                },
+                error: function() {
+                    showError('error','Unexpected error occurred');
+                },
+                complete:function(){
+                    $('body').unblock();
+                }
+            });
+        });
+        $('#length_id').change(function() {
+            var length  = $(this).val();
+            var prof    = $('#profile_size_id').val();
+            var job     = $('#job_id').val();
+            $("#grade_id").empty().append("<option><option/>");
+            $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                url: "{{ route('getProjProfLengthGrade')}}",
+                dataType: 'json',
+                type: 'get',
+                data: {
+                    job,
+                    prof,
+                    length
+                },
+                beforeSend: function() {
+                    blockElement($('body'));
+                },
+                success: function(res) {
+                    $.each(res.grades, function(key, value) {
+                        $('#grade_id').append($("<option/>", {
+                            value: value.id,
+                            text: value.name,
                         }));
                     });
                 },

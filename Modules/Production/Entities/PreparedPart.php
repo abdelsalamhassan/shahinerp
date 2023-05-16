@@ -12,6 +12,11 @@ class PreparedPart extends Model
     use SoftDeletes;
     protected $guarded = [];
 
+    public function job()
+    {
+        return $this->belongsTo(Job::class);
+    }
+
     public function profileSize()
     {
         return $this->belongsTo(ProfileSize::class);
