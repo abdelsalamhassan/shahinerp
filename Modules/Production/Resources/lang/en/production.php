@@ -37,6 +37,23 @@
     'Open'                  => 'Open',
     'Update'                => 'Update',
     'Edit Arrival'          =>'Edit Arrival',
+    'All Jobs'              => 'All Jobs',
+    'Add Job'               => 'Add Job',
+    'Job Name'              => 'Job Name',
+    'Customer Name'         => 'Customer Name',
+    'Select Project'        => 'Select Project',
+
+    ///////////Building//////////////////
+    'All Buildings'          => 'All Buildings',
+    'Add Building'          => 'Add Building',
+    'Insert New Building'   => 'Insert New Building',
+    'Building Name'         => 'Building Name' ,
+    'Job'                   => 'Job',
+    'Zone'                  => 'Zone',
+    'Building'              => 'Building',
+    
+
+
 
 
     //pieces delivered
@@ -142,5 +159,37 @@
     'weight' => 'Weight',
     'building' => 'Building',
     'return_qc' => 'Return QC',
-    'add_piecesRetrieve' => 'Add PiecesRetrieve'
+    'add_piecesRetrieve' => 'Add PiecesRetrieve',
+
+
+    ////////////////////Grades///////////////////
+    'All Grades' => 'All Grades',
+    'Add Grade'  => 'Add Grade',
+    'Name'       => 'Name',
+    'Created by' => 'Created by',
+    'Created at' => 'Created at',
+    'OPTIONS'    => 'OPTIONS',
+    'Save'       => 'Save',
+    'Close'      => 'Close',
+
+    //////////////// Profile Size ////////
+    'Add Profile Size' => 'Add Profile Size',
+    'Profile Size'     => 'Profile Size',
+    'All Profile Size' => 'All Profile Size',
+    'Enter your ProfileSize Here!' => 'Enter your ProfileSize Here!',
+    
+    
+
+
+     ////////////Messages/////////////////////////
+   
+  'Record has been deleted successfully'            => 'Record has been deleted successfully',
+  'The deletion has been failed'         => 'The deletion has been failed',
+  'Record has been updated successfully' => 'Record has been updated successfully',
+  'Updating has been failed'             => 'Updating has been failed',
+  'Record has been added successfully'               => 'Record has been added successfully',
+  'Adding has been failed'                              => 'Adding has been failed',
+  'Do you want to delete this record'                    => 'Do you want to delete this record',
+  'The item will be permanently deleted from the system' =>  'The item will be permanently deleted from the system' 
+
 ];

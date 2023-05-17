@@ -36,6 +36,21 @@
     'Closed'                => 'مغلق',
     'Open'                  => 'تحت الانشاء',
     'Edit Arrival'          => 'تعديل الوصول',
+    'All Jobs'              => 'المشروعات',
+    'Add Job'              => 'اضف مشروع',
+    'Job Name'              => 'اسم المشروع',
+    'Customer Name'         => 'اسم العميل',
+    'Select Project'        => 'اختر المشروع',
+
+    ///////////Building//////////////////
+    'All Buildings'          => 'كل المبانى',
+    'Add Building'          => 'اضف المبنى',
+    'Insert New Building'   => 'ادخل المبنى الجديد',
+    'Building Name'         => 'اسم المبنى',
+    'Job'                   => 'المشروع',
+    'Zone'                  => 'المنطقه',
+    'Building'              => 'المبنى',
+
 
      //pieces delivered
      'Deliveries Pieces'     => 'القطع التى سوف تسلم',
@@ -141,4 +156,39 @@
     'building' => 'المبنى',
     'return_qc' => 'فحص ال QC',
     'add_piecesRetrieve' => 'اضف القطع',
+
+
+        ////////////////////Grades///////////////////
+        'All Grades' => 'كل الدرجات',
+        'Add Grade'  => 'اضف الدرجه',
+        'Name'       => 'الاسم',
+        'Created by' => 'اضيف بواسطه',
+        'Created at' => 'تاريخ الاضافه',
+        'OPTIONS'    => 'العمليات',
+        'Save'       => 'حفظ',
+        'Close'      => 'اغلاق',
+        
+
+    //////////////// Profile Size ////////
+    'Add Profile Size' => 'اضف المواصفات',
+    'Profile Size'     => 'مواصفات الماده',
+    'All Profile Size' => 'جميع المواصفات',
+    'Enter your ProfileSize Here!' => 'ادخل المواصفات هنا!',
+
+    
+    
+
+    
+      ////////////Messages/////////////////////////
+
+    'Record has been deleted successfully'                 => 'تمت عملية الحذف بنجاح',
+    'The deletion has been failed'                         => 'فشلت عملية الحذف',
+    'Record has been updated successfully'                 => 'تمت عملية التعديل بنجاح',
+    'Updating has been failed'                             => 'فشلت عملية التعديل',
+    'Record has been added successfully'                   => 'تمت عملية الاضافه بنجاح',
+    'Adding has been failed'                               => 'فشلت عملية الاضافه',
+    'Do you want to delete this record'                    => 'هل تريد حقا حذف العنصر ؟',
+    'The item will be permanently deleted from the system' => 'سيتم حذف العنصر نهائيا من النظام'
+ 
+
 ];
