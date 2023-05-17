@@ -169,9 +169,14 @@
         'Close'      => 'اغلاق',
         
 
-      /////////////// Profile Size ////////
-    'Add Profile Size' => 'Add Profile Size',
+    //////////////// Profile Size ////////
+    'Add Profile Size' => 'اضف المواصفات',
+    'Profile Size'     => 'مواصفات الماده',
+    'All Profile Size' => 'جميع المواصفات',
+    'Enter your ProfileSize Here!' => 'ادخل المواصفات هنا!',
 
+    
+    
 
     
       ////////////Messages/////////////////////////

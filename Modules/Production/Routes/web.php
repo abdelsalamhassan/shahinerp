@@ -216,6 +216,10 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
 
 //    Route::get('/{jobId?}', 'ProductionController@index');
     Route::get('/', 'ProductionController@index')->name('pieces.completed.byBuilding');
+    Route::resource('preparation', 'PreparedPartsController');
+    Route::get('getProjectProfiles', 'PreparedPartsController@getProjectProfiles')->name('getProjProf');
+    Route::get('getProjectProfileLengths', 'PreparedPartsController@getProjectProfileLengths')->name('getProjProfLength');
+    Route::get('getProjectProfileLengthGrades', 'PreparedPartsController@getProjectProfileLengthGrades')->name('getProjProfLengthGrade');
 
 
     ////////////////Grade Route///////////////////////////////

@@ -46,7 +46,7 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">All Jobs</h6>
+                        <h6 class="panel-title txt-dark"> {{__('production::production.All Profile Size')}}</h6>
                     </div>
                     <div style="text-align:center;">
                         <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#profileSizeModal" >
@@ -65,7 +65,7 @@
                                     <tr>
                                         <th>#</th>
                                         <th>id</th>
-                                        <th>Profile Size</th>
+                                        <th>{{__('production::production.Profile Size')}}</th>
                                         <th>{{__('production::production.Created By')}}</th>
                                         <th>{{__('production::production.Created At')}}</th>
                                         <th>{{__('production::production.Options')}}</th>
@@ -112,7 +112,7 @@
         <div class="modal-dialog" role="document">
           <div class="modal-content">
             <div class="modal-header">
-              <h5 class="modal-title" id="exampleModalLabel"> Add Profile Size</h5>
+              <h5 class="modal-title" id="exampleModalLabel"> {{__('production::production.All Profile Size')}}</h5>
             </div>
             <div  class="modal-body">
               <form id="profileSizeForm" method="POST" role="form">
@@ -120,8 +120,8 @@
                   <input type="hidden" name="profileSizeId" id="profileSizeId" class="form-control"
                   value="0">
                   <div class="form-group col-md-4" style="width: 500px !important;">
-                    <label class="control-label mb-10 text-left">{{__('Profile Size')}}</label>
-                    <input type="text" name="name" id="name" class="form-control"  placeholder="Enter your ProfileSize Here!" required style="width: 100% !important;">
+                    <label class="control-label mb-10 text-left">{{__('production::production.Profile Size')}}</label>
+                    <input type="text" name="name" id="name" class="form-control"  placeholder='{{__('production::production.Enter your ProfileSize Here!')}}' required style="width: 100% !important;">
                 </div>
         
               </form>

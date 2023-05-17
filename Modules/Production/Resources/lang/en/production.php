@@ -174,6 +174,9 @@
 
     //////////////// Profile Size ////////
     'Add Profile Size' => 'Add Profile Size',
+    'Profile Size'     => 'Profile Size',
+    'All Profile Size' => 'All Profile Size',
+    'Enter your ProfileSize Here!' => 'Enter your ProfileSize Here!',
     
     
 

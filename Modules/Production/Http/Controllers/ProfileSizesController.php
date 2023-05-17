@@ -22,7 +22,7 @@ class ProfileSizesController extends Controller
         if (!Auth::user()->hasPermission('Profile Size', 'Read') && !Auth::user()->hasPermission('Profile Size', 'Create')) {
             abort(403);
         }
-        $pageTitle = "Profile Size";
+        $pageTitle = __('production::production.All Profile Size');
         $profileSizes  = ProfileSize::latest()->with('user')->get();
         if(request()->ajax()){
             return DataTables::of($profileSizes)
