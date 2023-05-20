@@ -178,6 +178,10 @@
     'All Profile Size' => 'All Profile Size',
     'Enter your ProfileSize Here!' => 'Enter your ProfileSize Here!',
     
+    /////////////// Preperation ///////////
+    'Add Material'         => 'Add Material',
+    'Material Preparation' => 'Material Preparation',
+    
     
 
 

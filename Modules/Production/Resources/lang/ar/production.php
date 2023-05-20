@@ -175,6 +175,11 @@
     'All Profile Size' => 'جميع المواصفات',
     'Enter your ProfileSize Here!' => 'ادخل المواصفات هنا!',
 
+
+    /////////////// Preperation ///////////
+    'Add Material'         => 'اضافه الماده',
+    'Material Preparation' => 'Material Preparation',
+
     
     
 

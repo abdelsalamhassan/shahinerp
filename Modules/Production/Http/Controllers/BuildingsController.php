@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Log;
 use Modules\Production\Entities\Building;
 use Modules\Production\Entities\Job;
-use Modules\Strumis\Entities\Zone;
+use Modules\Production\Entities\Zone;
 use Modules\Strumis\Entities\Contract;
 use Modules\Production\Http\Requests\BuildingRequest;
 use Modules\Production\Http\Requests\JobRequest;

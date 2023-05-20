@@ -288,7 +288,7 @@
                             if ((!isNaN(buildingId)) && buildingId > 0) {
                                 $('div#buildingModal').modal('hide');
                             }
-                            $('input#buildingModal').val(0);
+                            $('input#buildingForm').val(0);
                             // clear form
                             this.reset();
                         });
