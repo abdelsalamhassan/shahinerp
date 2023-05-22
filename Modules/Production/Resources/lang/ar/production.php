@@ -65,7 +65,7 @@
     //table of pieces
     'Code'                  => 'الكود',
     'Mark Name'             => 'رقم القطعه',
-    'Profile'               => 'الملف',
+    'Profile'               => 'وصف الماده',
     'Size'                  => 'الحجم',
     'Length'                => 'الطول',
     'Area'                  => 'المساحه',
@@ -178,7 +178,19 @@
 
     /////////////// Preperation ///////////
     'Add Material'         => 'اضافه الماده',
-    'Material Preparation' => 'Material Preparation',
+    'Material Preparation' => 'تجهيز المواد',
+    'Quantity'             => 'الكميه',
+    'Grade'                => 'الدرجه',
+    'Remaining'            => 'المتبقى',
+    'Job No.'              => 'رقم المشروع',
+    'Job Number'           => 'رقم المشروع',
+    'Prepared Materials'   => 'المواد الجاهزه',
+    'Save Material'        => 'حفظ الماده',
+
+//////////////Tekla File////////////
+'Upload File'=> 'حمل الملف',
+
+     
 
     
     
@@ -193,7 +205,8 @@
     'Record has been added successfully'                   => 'تمت عملية الاضافه بنجاح',
     'Adding has been failed'                               => 'فشلت عملية الاضافه',
     'Do you want to delete this record'                    => 'هل تريد حقا حذف العنصر ؟',
-    'The item will be permanently deleted from the system' => 'سيتم حذف العنصر نهائيا من النظام'
+    'The item will be permanently deleted from the system' => 'سيتم حذف العنصر نهائيا من النظام',
+    'You can not edit and update and delete this record'   => 'لا يمكنك التعديل او حذف هذا العنصر',
  
 
 ];

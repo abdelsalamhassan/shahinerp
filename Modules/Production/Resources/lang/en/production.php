@@ -181,19 +181,28 @@
     /////////////// Preperation ///////////
     'Add Material'         => 'Add Material',
     'Material Preparation' => 'Material Preparation',
-    
-    
+    'Quantity'             => 'Quantity',
+    'Grade'                => 'Grade',
+    'Remaining'            => 'Remaining',
+    'Job No.'              => 'Job No.',
+    'Job Number'           => 'Job Number',
+    'Prepared Materials'   => 'Prepared Materials',
+    'Save Material'        => 'Save Material',
 
+//////////////Tekla File////////////
+    'Upload File'=> 'Upload File',
 
      ////////////Messages/////////////////////////
    
-  'Record has been deleted successfully'            => 'Record has been deleted successfully',
-  'The deletion has been failed'         => 'The deletion has been failed',
-  'Record has been updated successfully' => 'Record has been updated successfully',
-  'Updating has been failed'             => 'Updating has been failed',
-  'Record has been added successfully'               => 'Record has been added successfully',
-  'Adding has been failed'                              => 'Adding has been failed',
+  'Record has been deleted successfully'                 => 'Record has been deleted successfully',
+  'The deletion has been failed'                         => 'The deletion has been failed',
+  'Record has been updated successfully'                 => 'Record has been updated successfully',
+  'Updating has been failed'                             => 'Updating has been failed',
+  'Record has been added successfully'                   => 'Record has been added successfully',
+  'Adding has been failed'                               => 'Adding has been failed',
   'Do you want to delete this record'                    => 'Do you want to delete this record',
-  'The item will be permanently deleted from the system' =>  'The item will be permanently deleted from the system' 
+  'The item will be permanently deleted from the system' => 'The item will be permanently deleted from the system' ,
+  'You can not edit and update and delete this record'   => 'You can not edit and update and delete this record',
+
 
 ];

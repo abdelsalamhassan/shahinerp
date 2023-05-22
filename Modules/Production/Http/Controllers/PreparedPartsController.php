@@ -25,10 +25,10 @@ class PreparedPartsController extends Controller
      */
     public function index()
     {
-        $pageTitle  = "Material Preparation";
+        $pageTitle  = __('production::production.Material Preparation');
         $jobs       = Job::all();
         $dataFiles  = [];
-        $prepared = PreparedPart::with('job.contract','profileSize', 'length','grade' , 'user')->latest()->get();
+        $prepared = PreparedPart::with('job.contract','profileSize', 'length','grade' , 'user');
         if(request()->ajax()){
             return DataTables::of($prepared)
                 ->addColumn('tbl_options' , function ($prepare){
@@ -44,6 +44,7 @@ class PreparedPartsController extends Controller
                              <i class="fa fa-trash"></i>
                             </button>
                             </form>'
+                            
                         ;
                 })
                 // ->editColumn('company.name_ar', function($policy)use($lang){
@@ -199,9 +200,18 @@ class PreparedPartsController extends Controller
         $part = PreparedPart::findOrFail($request->id);
        // return view('production::edit');
        $part->load('job','profileSize' , 'grade' , 'length' , 'job.contract');
-
+       if($part->quantity != $part->remaining){
+        return response()->json([
+            'success'   => false,
+            'status'    => 500,
+            'errors'    => ['فشلت عملية التعديل'],
+            'message'   => __('production::production.You can not edit and update and delete this record'),
+        ],500);
+       }else{
         return response()->json($part);
+       }
     }
+    
 
     /**
      * Update the specified resource in storage.
@@ -212,12 +222,21 @@ class PreparedPartsController extends Controller
     public function update(PreparedPartsRequest $request)
     {
         $part = PreparedPart::findOrFail($request->id);
-        $part->job_id = $request->job_id;
+        if($part->quantity != $part->remaining){
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية التعديل'],
+                'message'   => __('production::production.You can not edit and update and delete this record'),
+            ],500);
+        }
+        $part->job_id          = $request->job_id;
         $part->profile_size_id = $request->profile_size_id;
-        $part->length_id = $request->length_id;
-        $part->grade_id = $request->grade_id;
-        $part->quantity = $request->quantity;
-        $part->remaining = $request->$request->quantity;
+        $part->length_id       = $request->length_id;
+        $part->grade_id        = $request->grade_id;
+        $part->quantity        = $request->quantity;
+        $part->remaining       = $request->quantity;
+        $part->updated_by      = Auth::id();        
         if($part->save()){
             return response()->json([
                 'success'   => true,
@@ -248,6 +267,14 @@ class PreparedPartsController extends Controller
     {
         $part = PreparedPart::findOrFail($request->id);
         $part->load('job','profileSize' , 'grade' , 'length' , 'job.contract');
+          if($part->quantity != $part->remaining){
+            return response()->json([
+                'success'   => false,
+                'status'    => 500,
+                'errors'    => ['فشلت عملية التعديل'],
+                'message'   => __('production::production.You can not edit and update and delete this record'),
+            ],500);
+        }
         try{
             if($part->delete()){
                 return response()->json([

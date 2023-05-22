@@ -87,9 +87,10 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
 
     /*Tekla Files*/
     //<editor-fold>
-    Route::get('/teklaFiles', 'TeklaFilesController@index')->name('teklaFile.index');;
-    Route::post('/teklaFiles', 'TeklaFilesController@store')->name('teklaFile.store');;
-    Route::delete('teklaFiles/{file}','TeklaFilesController@destroy')->name('teklaFile.delete');
+    Route::get('/teklaFiles', 'TeklaFilesController@index')->name('teklaFile.index');
+    Route::post('/teklaFiles', 'TeklaFilesController@store')->name('teklaFile.store');
+    Route::get('/editTeklaFiles', 'TeklaFilesController@store')->name('teklaFile.edit');
+    Route::delete('teklaFiles','TeklaFilesController@destroy')->name('teklaFile.delete');
     Route::get('teklaFiles/{file}/download','TeklaFilesController@downloadFile')->name('teklaFiles.download');
     //</editor-fold>
 
@@ -219,7 +220,7 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     Route::get('/preparation', 'PreparedPartsController@index');
     Route::post('/preparation', 'PreparedPartsController@store')->name('preparation.store');
     Route::get('editPreparation' ,'PreparedPartsController@edit')->name('preparation.edit');
-    Route::post('/updatePreparation', 'PreparedPartsController@store')->name('preparation.update');
+    Route::post('/updatePreparation', 'PreparedPartsController@update')->name('preparation.update');
     Route::delete('/deletePreparation', 'PreparedPartsController@destroy')->name('preparation.delete');
     //Route::resource('preparation', 'PreparedPartsController');
     Route::get('getProjectProfiles', 'PreparedPartsController@getProjectProfiles')->name('getProjProf');

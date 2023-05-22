@@ -81,14 +81,14 @@
             <div class="panel panel-default border-panel card-view">
                 <div class="panel-heading">
                     <div class="pull-left">
-                        <h6 class="panel-title txt-dark">Prepared Materials</h6>
+                        <h6 class="panel-title txt-dark">{{__('production::production.Prepared Materials')}}</h6>
                     </div>
                     <div class="clearfix"></div>
                     <div style="text-align:center;">
                         <button type="button" class="btn btn-primary btn-icon-anim " data-toggle="modal" data-target="#preparedModal" >
                             {{__('production::production.Add Material')}}
                         </button>
-                      </div>
+                    </div>
                 </div>
                 <div class="panel-wrapper collapse in">
                     <div class="panel-body">
@@ -99,15 +99,15 @@
                                         <tr>
                                             <th>#</th>
                                             <th>id</th>
-                                            <th>{{__('Job No.')}}</th>
-                                            <th>{{__('Profile')}}</th>
-                                            <th>{{__('Length')}}</th>
-                                            <th>{{__('Grade')}}</th>
-                                            <th>{{__('Quantity')}}</th>
-                                            <th>{{__('Remaining')}}</th>
-                                            <th>{{__('Created By')}}</th>
-                                            <th>{{__('Create Time')}}</th>
-                                            <th>{{__('Options')}}</th>
+                                            <th>{{__('production::production.Job No.')}}</th>
+                                            <th>{{__('production::production.Profile')}}</th>
+                                            <th>{{__('production::production.Length')}}</th>
+                                            <th>{{__('production::production.Grade')}}</th>
+                                            <th>{{__('production::production.Quantity')}}</th>
+                                            <th>{{__('production::production.Remaining')}}</th>
+                                            <th>{{__('production::production.Created By')}}</th>
+                                            <th>{{__('production::production.Created At')}}</th>
+                                            <th>{{__('production::production.Options')}}</th>
                                         </tr>
                                     </thead>
 
@@ -155,7 +155,7 @@
                   <div class="form-body" >
                     <div class="row">
                         <div class="form-group col-md-3" style="width: 500px !important;">
-                            <label class="control-label mb-10 text-left">{{__('Job Number')}}</label>
+                            <label class="control-label mb-10 text-left">{{__('production::production.Job Number')}}</label>
                             <select name="job_id" id="job_id" class="optional" required style="width: 40% !important;">
                                 <option value=""></option>
                                 @forelse($jobs as $job)
@@ -165,13 +165,13 @@
                             </select>
                         </div>
                         <div class="form-group col-md-3" style="width: 500px !important;">
-                            <label class="control-label mb-10 text-left">{{__('Profile')}}</label>
+                            <label class="control-label mb-10 text-left">{{__('production::production.Profile')}}</label>
                             <select name="profile_size_id" id="profile_size_id" class="optional" required style="width: 40% !important;">
                                 <option value=""></option>
                             </select>
                         </div>
                         <div class="form-group col-md-3" style="width:500px !important;">
-                            <label class="control-label mb-10 text-left">{{__('Length')}}</label>
+                            <label class="control-label mb-10 text-left">{{__('production::production.Length')}}</label>
                             <select name="length_id" id="length_id" class="optional" required style="width: 40% !important;">
                                 <option value=""></option>
                             </select>
@@ -179,13 +179,13 @@
                     </div>
                     <div class="row">
                         <div class="form-group col-md-3" style="width:500px !important;">
-                            <label class="control-label mb-10 text-left">{{__('Grade')}}</label>
+                            <label class="control-label mb-10 text-left">{{__('production::production.Grade')}}</label>
                             <select name="grade_id" id="grade_id" class="optional" required style="width: 40% !important;">
                                 <option value=""></option>
                             </select>
                         </div>
                         <div class="form-group col-md-3" style="width:500px !important;">
-                            <label for="part_list_file" class="control-label mb-10">Quantity</label>
+                            <label for="part_list_file" class="control-label mb-10">{{__('production::production.Quantity')}}</label>
                             <input  class="form-control" type="number" name="quantity" id="quantity" min="1" style="width:100% !important;">
                         </div>
                     </div>
@@ -202,7 +202,7 @@
             </div>
             <div class="modal-footer">
               <button id="close_material" type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('production::production.Close')}}</button>
-              <button id="saveMaterial" class="btn btn-primary btn-icon-anim "><span>{{__('production::production.Add Material')}}</span>&nbsp;<i class="fa fa-plus"></i></button>
+              <button id="saveMaterial" class="btn btn-primary btn-icon-anim "><span>{{__('production::production.Save Material')}}</span>&nbsp;<i class="fa fa-plus"></i></button>
               {{-- <div class="form-group mt-30 mr-30">
                 <button type="submit" class="btn btn-primary btn-icon btn-icon-anim"><span>{{__('Add Material')}}</span>&nbsp;<i class="fa fa-plus"></i> </button>
             </div> --}}
@@ -286,7 +286,7 @@
                {data: 'DT_RowIndex', name: 'DT_RowIndex', orderData: 1, searchable: false},
                {data: 'id', name: 'id', visible: false},
                {data: 'job.contract.Name', name: 'job.contract.Name'},
-               {data: 'profile_size.name', name: 'profile_size.name'},
+               {data: 'profile_size.name', name: 'profileSize.name'},
                {data: 'length.value' , name: 'length.value'},
                {data: 'grade.name' , name: 'grade.name'},
                {data: 'quantity' , name: 'quantity'},
@@ -322,19 +322,18 @@
                         $('select#length_id').val(data.length_id);
                         $('select#grade_id').val(data.grade_id);
                         $('input#quantity').val(data.quantity);
-
-
-
+                        $('div#preparedModal').modal();
                     },
-                    error: function () {
+                    error: function (data) {
+                        if(typeof(data.responseJSON.message)!=="undefined")
+                        showError('error', data.responseJSON.message);
+                        else
                         showError('error', 'Unexpected error occurred');
                     },
                     complete: function () {
                         $('body').unblock();
                     }
                 });
-
-                $('div#preparedModal').modal();
             });
 
             
@@ -407,7 +406,11 @@
                             preparedTbl.draw();
                         },
                         error: function (data) {
-                            showError('error', data.message);
+                            //showError('error', data.message);
+                            if(typeof(data.responseJSON.message)!=="undefined")
+                            showError('error', data.responseJSON.message);
+                            else
+                             showError('error', 'Unexpected error occurred');
                         },
                         complete: function () {
                             $('body').unblock();

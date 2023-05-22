@@ -156,6 +156,12 @@
 @section('addCustomScripts')
     <script>
     
+    
+    function resetForm(){
+            $("#buildingForm")[0].reset();
+            $('#job_id').trigger('change');
+            $('#zone_id').trigger('change');
+        }
                
       $(document).ready(function(){
        //Yajra Table
@@ -283,22 +289,23 @@
                   if (data.success) {
                         showSuccess("Success", data.message);
                     }
-                        $('#buildingForm').each(function () {
-                            // Hide Modal after edit
-                            if ((!isNaN(buildingId)) && buildingId > 0) {
-                                $('div#buildingModal').modal('hide');
-                            }
-                            $('input#buildingForm').val(0);
-                            // clear form
-                            this.reset();
-                        });
-                        buildingTbl.draw();
+                    if ((!isNaN(buildingId)) && buildingId > 0) {
+                        $('div#buildingModal').modal('hide');
+                    }
+                    resetForm();
+                    buildingTbl.draw();
             }, error:function(reject){
               showError('Error',reject.responseJSON.message)
             }
-        
            })
         });
+
+        /////////Clear Form///////////////
+
+        $("#buildingModal").on("hidden.bs.modal", function(){
+            resetForm();
+        });
+
 
 
          //Delete Record
@@ -357,7 +364,8 @@
                         id: job_id,
                     },
                     beforeSend: function() {
-                        blockElement($('body'));
+                       //blockElement($('body'));
+                        blockElement($('#job_id').closest('form'));
                     },
                     success: function(res) {
                         $.each(res, function(key, value) {
@@ -375,7 +383,7 @@
                         showError('error','Unexpected error occurred');
                     },
                     complete:function(){
-                        $('body').unblock();
+                        $('#job_id').closest('form').unblock();
                     }
                 });
             });
