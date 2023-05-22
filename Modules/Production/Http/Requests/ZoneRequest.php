@@ -24,7 +24,6 @@ class ZoneRequest extends FormRequest
                 'string',
                // Rule::unique('zones')->ignore(($this->zone_id) ?? 0),
             ],
-            //'id' => 'required|integer|exists:jobs'
         ];
     }
 

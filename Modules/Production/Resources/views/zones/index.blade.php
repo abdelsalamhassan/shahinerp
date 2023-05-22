@@ -1,77 +1,3 @@
-{{--
-@extends('layouts.main')
-
-@section('pageContent')
-
-    <!-- DataTable Row -->
-    <div class="row">
-        <div class="col-sm-12">
-            <div class="panel panel-default border-panel card-view">
-                <div class="panel-heading">
-                    <div class="pull-left">
-                        <h6 class="panel-title txt-dark">All Jobs</h6>
-                    </div>
-                    <div class="clearfix"></div>
-                </div>
-
-                <div class="panel-wrapper collapse in">
-                    <div class="panel-body">
-                        <div class="table-wrap">
-                            <div class="table-responsive">
-                                <table id="datable_1" class="table table-condensed table-hover table-bordered display txt-center" >
-                                    <thead class="bg-primary txt-light">
-                                    <tr>
-                                        <th>#</th>
-                                        <th>Job Name</th>
-                                        <th>Zones</th>
-                                        <th>Customer Name</th>
-                                        <th>Created By</th>
-                                        <th>Created At</th>
-                                        <th>Options</th>
-                                    </tr>
-                                    </thead>
-
-                                    <tbody>
-                                    @forelse($zones as $zone)
-                                        <tr>
-                                            <td>{{$loop->iteration}}</td>
-                                            <td style="direction: ltr;">{{$zone->job->contract->Name}}</td>
-
-                                            <td>{{$zone->name}}</td>
-
-                                            <td>{{$zone->job->contract->customer->Name}}</td>
-                                            <td>{{$zone->user->name}}</td>
-                                            <td>{{$zone->created_at}}</td>
-                                            <td>
-                                                <a href="{{route('zones.edit',$zone->id)}}">
-                                                    <button class="btn btn-success btn-icon-anim btn-square btn-xsm">
-                                                        <i class="fa fa-pencil"></i>
-                                                    </button>
-                                                </a>
-                                                <form class="inline-block frm_del_vtype" method="post" action="{{route('zones.delete',$zone->id)}}">
-                                                    @csrf
-                                                    @method('DELETE')
-                                                    <button type="button" class="btn btn-danger btn-icon-anim btn-square btn-xsm frm_del_vtype_submit">
-                                                        <i class="fa fa-trash"></i>
-                                                    </button>
-                                                </form>
-                                            </td>
-                                        </tr>
-                                    @empty
-                                    @endforelse
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- /DataTable Row -->
-@endsection
-!--}}
-
 @extends('layouts.main')
 
 @section('pageContent')
@@ -143,7 +69,8 @@
                                             <input type="hidden" name="zone_id" id="zone_id" class="form-control">
                                             <div class="form-group col-md-4">
                                                 <label class="control-label mb-10 text-left">{{__('production::production.select_job')}}</label>
-                                                <select name="job_id" id="job_id" class="select2" required>
+                                                <select name="job_id" id="job_id" class="select2" required dir="ltr">
+                                                    <option value=""></option>
                                                     @forelse($jobs as $job)
 
                                                         <option value="{{$job->id}}"

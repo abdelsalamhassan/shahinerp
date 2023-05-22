@@ -172,4 +172,18 @@
       'add_new_profileName' => 'Add new ProfileName',
       'profile_name' => 'Profile Name',
       'edit_profileName'       => 'Edit ProfileName',
+
+      //PieceMarks
+      'all_pieceMarks'    => 'All PieceMarks',
+      'mark_name'              => 'Mark Name',
+      'add_new_pieceMark' => 'Add New PieceMark',
+      'edit_pieceMark'    => 'Edit PieceMark',
+      'building_name'    => 'Building Name',
+      'profile_size'    => 'Profile Size',
+      'length (mm/Piece)'    => 'Length(MM/Piece)',
+      'area (M2/Piece)'    => 'Area(M2/Piece)',
+      'weight (KG/Piece)'    => 'Weight(KG/Piece)',
+      'need_painting'    => 'Need Painting',
+      'need_galvanization'    => 'Need Galvanization',
+      'need_fit-Up'    => 'Need Fit UP',
 ];

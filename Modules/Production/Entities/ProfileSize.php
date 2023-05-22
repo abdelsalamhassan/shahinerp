@@ -9,6 +9,7 @@ use Modules\Management\Entities\User;
 class ProfileSize extends Model
 {
     use SoftDeletes;
+    protected $table ='profile_sizes';
     protected $guarded = [];
 
     public function user()

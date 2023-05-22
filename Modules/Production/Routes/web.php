@@ -205,12 +205,12 @@ Route::prefix('production')->middleware(['auth','isActive'])->group(function() {
     //</editor-fold>
 
 
-    Route::get('pieceMarks' ,'PieceMarksController@index')->name('pieceMarks.index');
-    Route::post('pieceMarks' ,'PieceMarksController@store')->name('pieceMarks.store');
-    Route::get('pieceMarks/{mark}/edit' ,'PieceMarksController@edit')->name('pieceMarks.edit');
-    Route::put('pieceMarks/{mark}' ,'PieceMarksController@update')->name('pieceMarks.update');
-    Route::delete('pieceMarks/{mark}' ,'PieceMarksController@destroy')->name('pieceMarks.destroy');
-    Route::post('/pieceMarks/getByBuildingId/', 'PieceMarksController@getPieceMarksByBuilding')->name('pieceMarks.byBuilding');
+    Route::get('pieceMarks' ,'PieceMarksController@index')->name('pieceMark.index');
+    Route::post('pieceMarks' ,'PieceMarksController@store')->name('pieceMark.store');
+    Route::get('pieceMarks/edit' ,'PieceMarksController@edit')->name('pieceMark.edit');
+    Route::put('pieceMarks' ,'PieceMarksController@update')->name('pieceMark.update');
+    Route::delete('pieceMarks/{id}' ,'PieceMarksController@destroy')->name('pieceMark.delete');
+    Route::post('/pieceMarks/getByBuildingId/', 'PieceMarksController@getPieceMarksByBuilding')->name('pieceMark.byBuilding');
 
 
 

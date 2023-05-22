@@ -138,8 +138,7 @@
     'back_to_retrieve_page' => 'العوده الى صفحة المرتجع الرئيسيه',
     'items_of_retrieve' => 'عناصر المرتجع',
     'for_job' => 'عن مشروع',
-    'barCode' => 'رقم القطعه',
-    'mark_name' => 'علامه خاصه',
+    'barCode' => 'رقم السرى للقطعه',
     'profile' => 'الملف',
     'size' => 'حجم القطعه',
     'length' => 'طول القطعه',
@@ -165,9 +164,22 @@
 
 
       //ProfileName
-      'all_profileNames' =>'جميع اسماء ملفات التعريف',
-      'name' => 'الاسم',
-      'add_new_profileName' => 'اضافة اسم ملف تعريف جديد',
-      'profile_name' => 'اسم ملف التعريف',
-      'edit_profileName'       => 'تغيير اسم ملف التعريف',
+      'all_profileNames' =>'جميع اسماءالمواد',
+      'add_new_profileName' => 'اضافة ماده جديده',
+      'profile_name' => 'اسم الماده',
+      'edit_profileName'       => 'تغيير اسم الماده',
+
+      //PieceMarks
+      'all_pieceMarks'    => 'جميع ارقام القطع',
+      'mark_name'              => 'اسم القطعه',
+      'add_new_pieceMark' => 'اضافة قطعه جديد',
+      'edit_pieceMark'    => 'تغيير رقم القطعه',
+      'building_name'    => 'اسم المبنى',
+      'profile_size'    => 'حجم الماده',
+      'length (mm/Piece)'    => 'طول القطعه',
+      'area (M2/Piece)'    => 'مساحه القطعه',
+      'weight (KG/Piece)'    => 'وزن القطعه',
+      'need_painting'    => 'محتاجه دهان',
+      'need_galvanization'    => 'محتاجه جلفنه',
+      'need_fit-Up'    => 'محتاجه تنسيق',
 ];

@@ -10,6 +10,7 @@ use DateTimeInterface;
 class ProfileName extends Model
 {
     use SoftDeletes;
+    protected $table= 'profile_names';
     protected $guarded = [];
 
 

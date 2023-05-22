@@ -2,6 +2,7 @@
 
 namespace Modules\Production\Http\Controllers;
 
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Routing\Controller;
@@ -16,15 +17,15 @@ class ProfileNamesController extends Controller
 {
     /**
      * Display a listing of the resource.
-     * @return Response
+     * @return JsonResponse
      */
     public function index(Request $request)
     {
-        /*
+
         if (!Auth::user()->hasPermission('Profile Name', 'Read') && !Auth::user()->hasPermission('Profile Name', 'Create')) {
             abort(403);
         }
-        */
+
         $pageTitle= __('production::production.profile_name');
         $profileNames= ProfileName::with(['user']);
         if($request->ajax()){
@@ -57,11 +58,11 @@ class ProfileNamesController extends Controller
      */
     public function store(ProfileNameRequest $request)
     {
-        /*
+
         if (!Auth::user()->hasPermission('Profile Name', 'Create')) {
             abort(403);
         }
-        */
+
         try {
         $profileName = ProfileName::create([
             'name' =>$request->name,
@@ -102,14 +103,9 @@ class ProfileNamesController extends Controller
      */
     public function edit(Request $request)
     {
-        /*
         if (!Auth::user()->hasPermission('Profile Name', 'Update')) {
             abort(403);
         }
-        */
-        //$pageTitle = "profile Name";
-        //$profileName = profileName::findOrFail($id);
-        //return view('production::profileNames.edit',compact(['pageTitle','profileName']));
         $profileName_id= ProfileName::find($request->id);
         return response()->json($profileName_id);
     }
@@ -121,14 +117,14 @@ class ProfileNamesController extends Controller
      * @return Response
      */
 
-    //public function update(Request $request, ProfileName $profileName)
+
     public function update(UpdateProfileNameRequest $request)
     {
-        /*
+
         if (!Auth::user()->hasPermission('Profile Name', 'Update')) {
             abort(403);
         }
-        */
+
         $profileName = ProfileName::find($request->profileName_id);
         if ($profileName->name == $request->name) {
             return back()->withErrors(['error' => 'You have no changes to be applied to ProfileName']);
@@ -178,13 +174,10 @@ class ProfileNamesController extends Controller
      */
     public function destroy(ProfileName $id)
     {
-        /*
+
         if (!Auth::user()->hasPermission('Profile Name', 'Delete')) {
             abort(403);
         }
-        */
-        //$profileName= ProfileName::findOrFail($id);
-       // if($profileName->delete())
         try {
             if ($id->delete()) {
                 return response()->json([
