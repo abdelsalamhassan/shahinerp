@@ -28,7 +28,7 @@ class BuildingsController extends Controller
         }
         $pageTitle = __('production::production.All Buildings');
         //$buildings = Building::with('zone.job.contract','user' ,'zone.job.contract.Name')->get();
-        $buildings = Building::with('zone','user' ,'zone.job.contract')->get();
+        $buildings = Building::with('user' ,'zone.job.contract')->get();
         $zones     = Job::latest()->first()->zones??[];
         $jobs      = Job::latest()->get();
         if(request()->ajax()){

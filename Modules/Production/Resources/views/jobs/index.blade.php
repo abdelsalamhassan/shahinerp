@@ -129,8 +129,8 @@
 
                     <label class="control-label mb-10 text-left">{{__('production::production.Select Project')}}</label>
         
-                    <select name="project_id" id="project_id" class="select2" required style="width: 100% !important;">
-        
+                    <select name="project_id" id="project_id" class="select2 optional" required style="width: 100% !important;">
+                        <option value=""></option>
                         @forelse($contracts as $contract)
         
                             <option value="{{$contract->ContractID}}"
@@ -155,7 +155,7 @@
             </div>
             <div class="modal-footer">
               <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('production::production.Close')}}</button>
-              <button id="saveJob" class="btn btn-primary btn-icon-anim ">{{__('production::production.Save')}}</button>
+              <button id="saveJob" type="submit" form="jobForm" class="btn btn-primary btn-icon-anim ">{{__('production::production.Save')}}</button>
             </div>
           </div>
         </div>
@@ -166,6 +166,10 @@
 @section('addCustomScripts')
     <script>
     
+    function resetForm(){
+            $("#jobForm")[0].reset();
+            $('#project_id').trigger('change');
+        }
                
       $(document).ready(function(){
        //Yajra Table
@@ -255,7 +259,7 @@
                     },
                     success: function (data) {
                         $('input#jobId').val(data.id);
-                        $('select#project_id').val(data.project_id);
+                        $('select#project_id').val(data.project_id).trigger('change',{jobID:data.project_id});;
                     },
                     error: function () {
                         showError('error', 'Unexpected error occurred');
@@ -271,7 +275,7 @@
 
 
                // Save Insurance Grade
-        $(document).on('click' , '#saveJob' , function(e){
+        $('#jobForm').submit( function(e){
             e.preventDefault();
             let jobId = parseInt($('input#jobId').val());
             console.log( $("input[name = 'name']").val());
@@ -287,22 +291,30 @@
                   if (data.success) {
                         showSuccess("Success", data.message);
                     }
-                        $('#jobForm').each(function () {
-                            // Hide Modal after edit
-                            if ((!isNaN(jobId)) && jobId > 0) {
-                                $('div#jobModal').modal('hide');
-                            }
-                            $('input#jobModal').val(0);
-                            // clear form
-                            this.reset();
-                        });
-                        jobTbl.draw();
+                    if ((!isNaN(jobId)) && jobId > 0) {
+                        $('div#jobModal').modal('hide');
+                    }
+                    resetForm();
+                    jobTbl.draw();
             }, error:function(reject){
               showError('Error',reject.responseJSON.message)
             }
         
            })
         });
+        $('#project_id').on('select2:close', function (e){
+            $('button#saveJob').focus();
+        });
+        // $('#project_id').change(function(){
+        //     alert("A7A")
+        // });
+
+         /////////Clear Form///////////////
+
+         $("#jobModal").on("hidden.bs.modal", function(){
+            resetForm();
+        });
+
 
 
          //Delete Record

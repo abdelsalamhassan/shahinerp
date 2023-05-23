@@ -25,7 +25,7 @@ class JobsController extends Controller
             abort(403);
         }
         $contracts  = Contract::with('customer')->latest()->get();
-        $jobs       = Job::with('zones.buildings','contract.customer' , 'user')->latest()->get();
+        $jobs       = Job::with('zones.buildings','contract.customer' , 'user');
         $pageTitle  = __('production::production.All Jobs');
         if(request()->ajax()){
             return DataTables::of($jobs)

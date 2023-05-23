@@ -137,7 +137,10 @@
 
 @section('addCustomScripts')
     <script>
-    
+     
+     function resetForm(){
+            $("#profileSizeForm")[0].reset();
+        }
                
       $(document).ready(function(){
        //Yajra Table
@@ -258,21 +261,22 @@
                   if (data.success) {
                         showSuccess("Success", data.message);
                     }
-                        $('#profileSizeForm').each(function () {
-                            // Hide Modal after edit
-                            if ((!isNaN(profileSizeId)) && profileSizeId > 0) {
-                                $('div#profileSizeModal').modal('hide');
-                            }
-                            $('input#profileSizeModal').val(0);
-                            // clear form
-                            this.reset();
-                        });
-                        profileSizeTbl.draw();
+                    if ((!isNaN(profileSizeId)) && profileSizeId > 0) {
+                        $('div#profileSizeModal').modal('hide');
+                    }
+                    resetForm();
+                    profileSizeTbl.draw();
             }, error:function(reject){
               showError('Error',reject.responseJSON.message)
             }
         
            })
+        });
+
+        /////////Clear Form///////////////
+
+        $("#profileSizeModal").on("hidden.bs.modal", function(){
+            resetForm();
         });
 
 

@@ -18,7 +18,7 @@ class GradeController extends Controller
      */
     public function index()
     {
-        $pageTitle = 'All Grades';
+        $pageTitle = __('production::production.All Grades');
         $grades = Grade::with('user');
         if(request()->ajax()){
             return DataTables::of($grades)

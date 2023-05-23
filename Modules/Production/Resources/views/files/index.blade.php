@@ -179,7 +179,7 @@
               </button>
             </div>
             <div  class="modal-body">
-              <form id="teklaForm" method="POST" role="form">
+              <form id="teklaForm" method="POST" role="form" enctype="multipart/form-data">
                   @csrf
                   <input type="hidden" name="fileId" id="fileId" class="form-control"
                   value="0">
@@ -385,18 +385,11 @@
         e.preventDefault();
         let fileId = parseInt($('input#fileId').val());
         console.log( $("input[name = 'name']").val());
+        var formData = new FormData($('#teklaForm')[0]);
         $.ajax({
         type: 'post',
         url : (!isNaN(fileId)) && fileId > 0 ? '{{ route('preparation.update')}}' : "{{ route('teklaFile.store') }}" ,
-        data: {
-            '_token'                : "{{csrf_token()}}" ,
-            'id'                    : $("input[name  = 'fileId']").val(),
-            'contract_id'           : $("select[name = 'contract_id']").val(),
-            'zone_name'             : $("input[name  = 'zone_name']").val(),
-            'building_name'         : $("input[name  = 'building_name']").val(),
-            'tekla_file'            : $("input[name  = 'tekla_file']").val(),
-
-        },
+        data: formData,
         success: function(data){
               if (data.success) {
                     showSuccess("Success", data.message);

@@ -202,7 +202,7 @@
             </div>
             <div class="modal-footer">
               <button id="close_material" type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('production::production.Close')}}</button>
-              <button id="saveMaterial" class="btn btn-primary btn-icon-anim "><span>{{__('production::production.Save Material')}}</span>&nbsp;<i class="fa fa-plus"></i></button>
+              <button id="saveMaterial" type="submit" form="preparedModal" class="btn btn-primary btn-icon-anim "><span>{{__('production::production.Save Material')}}</span>&nbsp;<i class="fa fa-plus"></i></button>
               {{-- <div class="form-group mt-30 mr-30">
                 <button type="submit" class="btn btn-primary btn-icon btn-icon-anim"><span>{{__('Add Material')}}</span>&nbsp;<i class="fa fa-plus"></i> </button>
             </div> --}}
@@ -338,7 +338,7 @@
 
             
                // Save Material
-        $(document).on('click' , '#saveMaterial' , function(e){
+        $('#preparedForm').submit(function(e){
             e.preventDefault();
             let materialId = parseInt($('input#materialId').val());
             console.log( $("input[name = 'name']").val());

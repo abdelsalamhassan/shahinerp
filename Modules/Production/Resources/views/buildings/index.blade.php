@@ -146,7 +146,7 @@
             </div>
             <div class="modal-footer">
               <button type="button" style="background-color: #ccc" class="btn btn-secondary" data-dismiss="modal">{{__('production::production.Close')}}</button>
-              <button id="saveBuilding" class="btn btn-primary btn-icon-anim ">{{__('production::production.Save')}}</button>
+              <button id="saveBuilding" type="submit" form="buildingForm" class="btn btn-primary btn-icon-anim ">{{__('production::production.Save')}}</button>
             </div>
           </div>
         </div>
@@ -270,7 +270,7 @@
 
 
                // Save Building
-        $(document).on('click' , '#saveBuilding' , function(e){
+        $('#buildingForm').submit(function(e){
             e.preventDefault();
             let buildingId = parseInt($('input#buildingId').val());
             console.log( $("input[name = 'name']").val());
